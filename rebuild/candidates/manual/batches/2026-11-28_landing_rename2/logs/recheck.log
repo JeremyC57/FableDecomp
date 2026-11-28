@@ -1,0 +1,95 @@
+addr       parity           behav  name
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CEngineMemoryInit (engine/CEngineMemoryInit.h)
+00413c50   RELOCATION_MATCH PASS   InitialiseConsoleVariables
+00417001   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CGameEventPackageSet (engine/CGameEventPackageSet.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CNetworkClient (engine/CNetworkClient.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CFrameRateSmoother (engine/CFrameRateSmoother.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CRoughFrameCounter (engine/CRoughFrameCounter.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CMainGameComponentInit (engine/CMainGameComponentInit.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CGameComponent (engine/CGameComponent.h)
+00417001   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00417001   RELOCATION_MATCH PASS   Render
+0042ec7c   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+0042ec7c   WARN RELOC_NAME: ??1CMainGameComponentInit@@QAE@XZ -> 004131d0 labelled '_global::Dtor_CCharStringBase_004131d0'
+0042ec7c   RELOCATION_MATCH PASS   Run
+0048dbc3   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048dbc3   RELOCATION_MATCH PASS   GetBlackBarHeight
+00492381   WARN RELOC_ALIAS: _strncmp -> 00bfeaf8 is the import thunk 'MSVCR71.DLL::strncmp'
+00492381   WARN RELOC_ALIAS: _wcscmp -> 00bfe94c is the import thunk 'MSVCR71.DLL::wcscmp'
+00492381   WARN RELOC_NAME: ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z -> 00404280 labelled 'std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'
+00492381   RELOCATION_MATCH PASS   ProcessEmbeddedGraphicTags
+00499880   RELOCATION_MATCH PASS   RenderProgress
+00644424   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00644424   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00644424   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00644424   WARN RELOC_NAME: ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z -> 0044a2a0 labelled 'CPlayerManager::DrawGetEnvironmentInfo'
+00644424   RELOCATION_MATCH PASS   Draw
+007e9360   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+007e9360   RELOCATION_MATCH PASS   OnSetInLimbo
+009be980   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009be980   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009be980   WARN RELOC_ALIAS: _floor -> 00bfeb8a is the import thunk 'MSVCR71.DLL::floor'
+009be980   RELOCATION_MATCH PASS   InitVirtualPixels
+009bece0   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+009bece0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009bece0   RELOCATION_MATCH PASS   GetVVisibleTelevisionScreenArea
+009e1e10   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1e10   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1e10   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1e10   RELOCATION_MATCH PASS   GFVXToAX
+009e1e40   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1e40   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1e40   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1e40   RELOCATION_MATCH PASS   GFVYToAY
+00a0db60   WARN RELOC_ALIAS: __CIacos -> 00bfeba2 is the import thunk 'MSVCR71.DLL::_CIacos'
+00a0db60   WARN RELOC_ALIAS: __CIasin -> 00bfedc4 is the import thunk 'MSVCR71.DLL::_CIasin'
+00a0db60   RELOCATION_MATCH PASS   GFInitMaths
+00a9eb90   RELOCATION_MATCH PASS   BlendAnimations
+00b49a70   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00b49a70   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b49a70   RELOCATION_MATCH PASS   Delete
+00b4a060   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00b4a060   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b4a060   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b4a060   RELOCATION_MATCH PASS   DeleteAndClear
+00c1f7e0   WARN RELOC_NAME: ??0CProfile@@QAE@XZ -> 00c34aa0 labelled 'CMember_00c34aa0::CMember_00c34aa0'
+00c1f7e0   RELOCATION_MATCH PASS   CVtable_012b34bc
+
+WINS: 17
+  00413c50 RELOCATION_MATCH _global::?InitialiseConsoleVariables@@YIXXZ
+  00417001 RELOCATION_MATCH CMainGameComponent::?Render@CMainGameComponent@@MAEXXZ
+  0042ec7c RELOCATION_MATCH CNewFrontendGameComponent::?Run@CNewFrontendGameComponent@@UAE_NPAPAVCGameComponent@@@Z
+  0048dbc3 RELOCATION_MATCH CSubtitleRenderer::?GetBlackBarHeight@CSubtitleRenderer@@ABEMXZ
+  00492381 RELOCATION_MATCH CSubtitleRenderer::?ProcessEmbeddedGraphicTags@CSubtitleRenderer@@AAEXXZ
+  00499880 RELOCATION_MATCH CProgressDisplay::?RenderProgress@CProgressDisplay@@AAEXABVCCharString@@M_N1@Z
+  00644424 RELOCATION_MATCH NPlayerGui_CDrawSpiritScores::Draw
+  007e9360 RELOCATION_MATCH CTCAvoidRegionExit::OnSetInLimbo
+  009be980 RELOCATION_MATCH CDisplayManager::InitVirtualPixels
+  009bece0 RELOCATION_MATCH CDisplayManager::GetVVisibleTelevisionScreenArea
+  009e1e10 RELOCATION_MATCH _global::?GFVXToAX@@YIMM@Z
+  009e1e40 RELOCATION_MATCH _global::?GFVYToAY@@YIMM@Z
+  00a0db60 RELOCATION_MATCH _global::?GFInitMaths@@YIXXZ
+  00a9eb90 RELOCATION_MATCH C3DAnimationManager::?BlendAnimations@C3DAnimationManager@@AAEXPAVC3DKeyframe@@PBV2@KM@Z
+  00b49a70 RELOCATION_MATCH CEngineLightingManager::CManagerShadowedSpotLight::?Delete@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ
+  00b4a060 RELOCATION_MATCH CArray::?DeleteAndClear@?$CArray@PAUCManagerShadowedSpotLight@
+  00c1f7e0 RELOCATION_MATCH CVtable_012b34bc::??0CVtable_012b34bc@
+# ---- includers of the landed files
+addr       parity           behav  name
+01212720   RELOCATION_MATCH PASS   Unwind@01212720
+
+WINS: 1
+  01212720 RELOCATION_MATCH _global::Unwind@01212720

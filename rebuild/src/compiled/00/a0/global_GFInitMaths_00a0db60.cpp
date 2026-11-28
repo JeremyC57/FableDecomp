@@ -22,7 +22,7 @@ extern "C" double __cdecl asin(double x);
 
 extern unsigned long GFastOneOverSqrtTable[128];   // 0x013CE558
 extern float GFastCosTable[1026];                  // 0x013CD550 ?GFastCosTable@@3PAMA (PDB float[1025]; this row's bound kept)
-extern float g_ACosTable[1028];                     // 0x013CB530
+extern float GFastArcCosTable[1028];                     // 0x013CB530
 extern float g_ASinTable[1028];                     // 0x013CC540
 
 void __fastcall GFInitMaths()
@@ -42,8 +42,8 @@ void __fastcall GFInitMaths()
     GFastCosTable[1024] = GFastCosTable[0];
 
     for (i = 0; i < 1025; ++i)
-        g_ACosTable[i] = (float)acos((float)i * 0.0019512195f - 1.0f);
-    g_ACosTable[1025] = 0.0f;
+        GFastArcCosTable[i] = (float)acos((float)i * 0.0019512195f - 1.0f);
+    GFastArcCosTable[1025] = 0.0f;
 
     for (i = 0; i < 1025; ++i)
         g_ASinTable[i] = (float)asin((float)i * 0.0019512195f - 1.0f);

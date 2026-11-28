@@ -26,7 +26,7 @@ enum EEngine2DLayer {NativeLayer67=67};
 struct PlayerManagerMethods:CPlayerManager {bool GetSpiritScoreText(long,CWideString&)const;};   // GetPlayer 0x004498C0 / GetMultiplayerColour 0x00449B60: the CPlayerManager.h members (NF289)
 class CPlayerGui:public CPlayerGuiLayout {public:void Draw2DText(const C2DVector&,const CWideString&,const CFontBank&,const CRGBColour&,float,EEngine2DLayer,bool);};   // 0x00438010 (Ego_r)
 struct MainComponentFontView {unsigned char UnrecoveredPrefix[0x1614c];CFontBank* Font;const CFontBank&GetFont()const{return *Font;}};
-extern double g_CoordinateWidth,g_CoordinateHeight;
+extern double g_CoordinateWidth,VIRTUAL_SCREEN_HEIGHT;
 struct DrawSpiritScoresNative {void*VTable;CPlayerGui*PlayerGui;PlayerManagerMethods*PlayerManager;void*World;MainComponentFontView*Component;void*Bank;bool Drawing;void Draw(const CEnginePrimitivePrepareInfo&);};
 #ifdef _MSC_VER
 FABLE_STATIC_ASSERT(sizeof(CRGBColour)==4);
@@ -34,7 +34,7 @@ FABLE_STATIC_ASSERT(offsetof(MainComponentFontView,Font)==0x1614c);
 FABLE_STATIC_ASSERT(offsetof(DrawSpiritScoresNative,Drawing)==0x18);
 #endif
 void DrawSpiritScoresNative::Draw(const CEnginePrimitivePrepareInfo&){
- Drawing=true;C2DVector position(float(g_CoordinateWidth*double(.4f)),float(g_CoordinateHeight*double(.83f)));
+ Drawing=true;C2DVector position(float(g_CoordinateWidth*double(.4f)),float(VIRTUAL_SCREEN_HEIGHT*double(.83f)));
  for(long i=0;i<4;++i){CWideString text;PlayerManager->GetPlayer(i);
   if(PlayerManager->GetSpiritScoreText(i,text)){
    CRGBColour colour=PlayerManager->GetMultiplayerColour(i);

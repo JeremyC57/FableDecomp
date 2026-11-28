@@ -5,7 +5,7 @@
 // loaded before any store (x87 stack: height first, width on top), the two zero floats are immediate dword stores and the
 // stores interleave by the scheduler. C2DBoxF needs a user constructor to come back through the hidden pointer.
 extern double g_VirtualScreenWidth_013961e8;    // 0x013961E8 (65536.0 in the shipped binary)
-extern double g_VirtualScreenHeight_013961f0;   // 0x013961F0 (65536.0 in the shipped binary)
+extern double VIRTUAL_SCREEN_HEIGHT;   // 0x013961F0 (65536.0 in the shipped binary)
 
 class C2DBoxF { public:
     float TLX, TLY, BRX, BRY;
@@ -18,5 +18,5 @@ class CDisplayManager { public:
 
 C2DBoxF CDisplayManager::GetVVisibleTelevisionScreenArea() const
 {
-    return C2DBoxF(0.0f, 0.0f, (float)g_VirtualScreenWidth_013961e8, (float)g_VirtualScreenHeight_013961f0);
+    return C2DBoxF(0.0f, 0.0f, (float)g_VirtualScreenWidth_013961e8, (float)VIRTUAL_SCREEN_HEIGHT);
 }

@@ -547,7 +547,6 @@ _FreeThing@4	00451b82	00453630
 ??9CWideString@@QBE_NPBG@Z	0099b150	0048db98
 ?GFVXToAX@@YIMM@Z	009e1e10	0048dbc3
 ?GFVYToAY@@YIMM@Z	009e1e40	0048dbc3
-?g_screenHeight@@3NA	013961f0	0048dbc3
 ?g_screenWidth@@3NA	013961e8	0048dbc3
 ?g_pGameUI@@3PAUCGameUI@@A	013b8790	0048f230
 ?SetButton1OverrideText@CSubtitleRenderer@@QAEXABVCCharString@@@Z	0048f7c0	004908da
@@ -1724,7 +1723,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?g_framesPerSecond@@3JA	01375550	00643f13
 ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ	004a9210	00644179
 ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z	0044a2a0	00644424
-?g_CoordinateHeight@@3NA	013961f0	00644424
 ?g_CoordinateWidth@@3NA	013961e8	00644424
 ?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ	00438570	006448a4
 ?erase@CRetailDamageList@NPlayerGui@@QAE?AUiterator@12@U312@@Z	00655125	00644ce2
@@ -4089,10 +4087,9 @@ __imp__MoveWindow@24	01440334	009be490
 ?g_texFormatTable@@3PAIA	0129ba40	009be8f0
 ?g_virtualPixelScaleX@@3NA	013ca800	009be980
 ?g_virtualPixelScaleY@@3NA	013ca808	009be980
-?g_virtualScreenHeight@@3NA	013961f0	009be980
+?g_virtualScreenHeight@@3NA	013961f0	009ead60
 ?g_virtualScreenWidth@@3NA	013961e8	009be980
 _floor	00bfeb8a	009be980
-?g_VirtualScreenHeight_013961f0@@3NA	013961f0	009bece0
 ?g_VirtualScreenWidth_013961e8@@3NA	013961e8	009bece0
 __imp__GetWindowRect@8	01440308	009bed10
 ?EndRender@CRenderManagerCore@@QAEXXZ	00a0b520	009bef50
@@ -5464,7 +5461,7 @@ _Flush_00c336a0	00c336a0	00c1c110
 ??1CMember_00c34e60@@QAE@XZ	00c34e60	00c1f5f0
 ??0CMember_00c35170@@QAE@XZ	00c35170	00c1f640
 ??_7CVtable_012b3498@@6B@	012b3498	00c1f720
-??0CMember_00c34aa0@@QAE@XZ	00c34aa0	00c1f7e0
+??0CMember_00c34aa0@@QAE@XZ	00c34aa0	00c1fa20
 ??_7CVtable_012b34bc@@6B@	012b34bc	00c1f7e0
 ??0CMember_00c34b30@@QAE@XZ	00c34b30	00c1f8a0
 ??_7CVtable_012b34e0@@6B@	012b34e0	00c1f8a0
@@ -7246,7 +7243,7 @@ __CIacos	00bfeba2	0084cdf0
 ?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z	006a3f20	006a2540
 ?_M_insert_overflow@CCarrySlotVector@@QAEXPAUCCarrySlot@@ABU2@ABU__false_type@@K_N@Z	006a3a70	006a2540
 ?Erase@CExitWeightMap@@QAEXUCExitWeightIterator@@0@Z	007e99f0	007e9360
-?UpdateMaxExitWeight@CTCAvoidRegionExit@@QAEXXZ	007e9250	007e9360
+?UpdateMaxExitWeight@CTCAvoidRegionExit@@QAEXXZ	007e9250	007e9410
 ?g_AvoidRegionExitWeights@@3UCExitWeightMap@@A	013baf00	007e9360
 ?OnSetInLimbo@CTCBase_Calls@@QAEX_N@Z	00686910	007e9360
 ?OnKill@CTCBase_Calls@@QAEXXZ	006868f0	007e9410
@@ -9950,8 +9947,8 @@ __imp__RegSetValueExA@24	0143fbf4	0099dc50
 _g_HasPerformanceCounter	013caa00	009e1bc0
 _g_PerformanceFrequency	013caa08	009e1bc0
 _g_TimerInitialised	013caa10	009e1bc0
-?g_VirtualWidth@@3NA	013961e8	009e1e10
-?g_VirtualHeight@@3NA	013961f0	009e1e40
+?g_VirtualWidth@@3NA	013961e8	009e1e70
+?g_VirtualHeight@@3NA	013961f0	009e1e70
 ??$__linear_insert@PAU?$pair@VCCharString@@K@std@@U12@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0U10@V?$CKeyPairCompareLess@VCCharString@@K@@@Z	009b5990	009b69e0
 ??$__make_heap@PAVCWideString@@U?$less@VCWideString@@@std@@V1@H@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@0PAH@Z	009b3bb0	009b6a40
 ??$sort_heap@PAVCWideString@@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@@Z	009b5a80	009b6a40
@@ -10363,7 +10360,6 @@ __imp___mbschr	0144001c	00c0d740
 ?IsBusy@CPanelItemSet@@QAEJXZ	00c21df0	00c11f00
 ??$__uninitialized_fill_n@PAVCTextureManagerPoolInfo@@IV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@IABV1@ABU__false_type@@@Z	00b3e390	00b3e920
 ??$__uninitialized_copy@PAVCTextureManagerPoolInfo@@PAV1@@std@@YIPAVCTextureManagerPoolInfo@@PAV1@00ABU__false_type@@@Z	00b3e340	00b3ea70
-?g_ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450	00b4a060
 ?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A	014378b8	00b81450
 ?erase@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@PAV3@@Z	00b835d0	00b81450
 ??$__copy@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00b83330	00b83d30
@@ -16608,7 +16604,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	00af8ad0
 ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z	00454886	00afe660
 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@Z	00b441f0	00b441f0
-?ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450	00b49a70
 ??$__copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00b82ec0	00b840c0
 ?_M_fill_insert@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@IABV3@@Z	00b83e70	00b840c0
 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@Z	00b97580	00b97580
@@ -19397,7 +19392,6 @@ _FtoL	00c6b240	00c6b490
 ?g_NoInstallBuffers@@3JA	01375498	00413c50
 ?g_bExecuteUserSettingsFile@@3_NA	01375444	00413c50
 ?g_bRunFromDVD@@3_NA	013b8615	00413c50
-?g_bUseCompiledAnimationEvents@@3_NA	013b860a	00413c50
 ?g_bUseCompiledDefs@@3_NA	013b8617	00413c50
 ?g_bUseCompiledGlobalThings@@3_NA	013b8609	00413c50
 ?g_bUseCompiledSoundSymbols@@3_NA	013b8619	00413c50
@@ -26082,7 +26076,6 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 _g_emptyWideStringData	0129a8e0	0099bdb0
 ?UnassignString@CWideString@@IAEXXZ	0099b4d0	0099c120
 ?g_RampMaximum@@3MB	0129b3f0	009beaa0
-?g_ACosTable@@3PAMA	013cb530	00a0db60
 ?g_ASinTable@@3PAMA	013cc540	00a0db60
 ?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVC3DVector@@@Z	00a1de30	00a1e030
 ?SetGoal@CSteeringAgent@@QAEXABVC2DVector@@0@Z	00a20970	00a1e030
@@ -27799,7 +27792,7 @@ _SplineRandomSeed	013999c4	00b206b0
 ?GetStringWidth@CFontBank@@QBEMPBG@Z	0048da89	00492381
 ?SkipWhitespace@CWStringParser@@QAEJXZ	00a0c910	00492381
 ?erase@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QAEPAVCEmbeddedGraphic@CSubtitleRenderer@@PAV34@0@Z	00493e2c	00492381
-?g_bLeftAlignText@@3_NA	013b861b	00492381
+?g_bLeftAlignText@@3_NA	013b861b	00491ad2
 ?push_back@?$vector@VCEmbeddedGraphic@CSubtitleRenderer@@V?$allocator@VCEmbeddedGraphic@CSubtitleRenderer@@@std@@@std@@QAEXABVCEmbeddedGraphic@CSubtitleRenderer@@@Z	0049417d	00492381
 ?Clear@CEntityRuntimePersistence@NThingManager@@QAEXXZ	005236f0	005248b0
 ?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@2@@Z	0052a130	005248b0
@@ -28064,7 +28057,7 @@ _WHITE	0137d700	0061ad60
 ?InitialiseEngine@CNewFrontendGameComponent@@AAEXXZ	0042e204	0042ec7c
 ?Input@CNewFrontendGameComponent@@AAEXXZ	0042e3ee	0042ec7c
 ?InstallationComplete@@YI_NXZ	0042e3ce	0042ec7c
-?PInputManager@@3PAVCInputManager@@A	013b8388	0042ec7c
+?PInputManager@@3PAVCInputManager@@A	013b8388	00651b04
 ?Release@?$CTBaseSingleton@VCFileInstaller@@@@SIXXZ	00404490	0042ec7c
 ?ReleaseXMVCode@CNewFrontendGameComponent@@AAEXXZ	0042dbd8	0042ec7c
 ?ResetDimensions@CUIScreenUnitConverter@NUISystem@@SIXXZ	0040f0e0	0042ec7c
@@ -30686,7 +30679,7 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?GFFinishPartialSlerp@NVectorMath@@YAXPAVCQuaternion@@KPBV2@K1KK@Z	00a5c2b0	00a9eb90
 ?g_BlendAnimationsCycles@@3_KA	013d2d88	00a9eb90
 ?g_BlendAnimationsKeyframes@@3_KA	013d2d90	00a9eb90
-?g_CosTable@@3PAMA	013cd550	00a9eb90
+?g_CosTable@@3PAMA	013cd550	00a9f540
 ?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KABV2@@Z	00a5c300	00ae0e60
 ?GetGroupVectorBuffer@CParticleProgram@@CIPAVC4DVector@@K@Z	00ae05a0	00ae0e60
 ?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z	00b2fbf0	00b23b50
@@ -35696,7 +35689,7 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?DrawRetailDisplay@CProgressDisplay@@AAEXABVCCharString@@M_N@Z	00498490	00499880
 ?IsRendering@CRenderManagerCore@@QAE_NXZ	00a0aa60	00499880
 ?SetAWindow@CRenderManagerCore@@QAEXABVC2DBoxI@@@Z	00a0aa90	00499880
-?g_ProgressScreenHeight@@3NA	013961f0	00499880
+?g_ProgressScreenHeight@@3NA	013961f0	00499d90
 ?g_ProgressScreenWidth@@3NA	013961e8	00499880
 ?g_bProgressDisplayEnabled@@3_NA	01375445	00499c50
 ?g_bProgressDisplaySuppressed@@3_NA	013b89d3	00499c50
@@ -35879,7 +35872,6 @@ _z_inflateInit_	00c02310	00a3a840
 ?GetGameTimeOfNextPresentCompletion@CMainGameComponent@@IBENXZ	004166e2	00417001
 ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ	00419680	00417001
 ?IsFreeToRender@CNetworkClient@@QBE_NXZ	004aea70	00417001
-?g_ForceRenderFrames@@3JA	013b8630	00417001
 ?g_l13B7D6C@@3JA	013b7d6c	00417001
 ?RecurseRefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	0059e6bd	0059e6bd
 ?GetButtonPressureForEvent@CInputProcessGameBase@@QBEMABVCInputEvent@@@Z	00687d10	00689050
@@ -38636,3 +38628,4 @@ _COS_45	013bad6c	0121ee10
 ?GetFrequencyTableEntry@@YAKMM@Z	00c6bdc0	00c6be60
 ?g_directionGainsA@@3QAY0FA@$$CBMA	012b9d78	00c6be60
 ?g_directionGainsB@@3QAY0FA@$$CBMA	012bc578	00c6be60
+??0CProfile@@QAE@XZ	00c34aa0	00c1f7e0

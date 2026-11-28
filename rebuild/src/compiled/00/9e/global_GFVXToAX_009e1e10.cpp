@@ -30,10 +30,10 @@ public:
 };
 
 CSystemManager* __fastcall GFGetSystemManager();       // 0x009A4EC0
-extern double g_VirtualWidth;                          // 0x013961E8 (65536.0)
+extern double VIRTUAL_SCREEN_WIDTH;                          // 0x013961E8 (65536.0)
 
 float __fastcall GFVXToAX(float x)
 {
     CDisplayManager* display = GFGetSystemManager()->m_pDisplayManager;
-    return (float)(x * display->GetRenderTargetDimensions().X / g_VirtualWidth);
+    return (float)(x * display->GetRenderTargetDimensions().X / VIRTUAL_SCREEN_WIDTH);
 }

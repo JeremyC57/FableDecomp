@@ -15,7 +15,7 @@
 //   inside GFFastArcCos / GFFastSin (as in the landed C3DKeyframe::BlendWith 0x00AA3C50 and CQuaternion::CalculateSlerpWeights
 //   0x00AA3390). This row carries no asm of its own.
 // Helper texts (FITTED v PROVEN):
-//   GFFastSin `i -= 256; i &= 0x3ff; float a = g_CosTable[i]; float b = g_CosTable[i + 1]; return (1.0f - frac) * a + frac * b;` --
+//   GFFastSin `i -= 256; i &= 0x3ff; float a = GFastCosTable[i]; float b = GFastCosTable[i + 1]; return (1.0f - frac) * a + frac * b;` --
 //     PROVEN-by-size in chunk 2044 (VC7.1 /Od 35i/120b v FableWin ?GFFastSin@@YIMM@Z 37i/121b, the same +2i/+1b residual as the sibling
 //     GFFastCos; the matched pending rows 0x00AA0090 / 0x00A9F540 use this exact text); alone it fixes the SIB order here (grade 2).
 //   GFFastArcCos `float a = g_ArcCosTable[i]; float b = g_ArcCosTable[i + 1]; return ((1.0f - frac) * a + frac * b) * 0.15915494f;` --
@@ -44,7 +44,7 @@
 #include "engine/GFFloatToLongNear.h"
 #include "engine/GFGetCycleCount.h"
 extern float g_ArcCosTable[1026];       // 0x013CB530
-extern float g_CosTable[1025];          // 0x013CD550
+extern float GFastCosTable[1025];          // 0x013CD550
 extern bool GEnableSIMD;             // 0x013D2880
 extern unsigned __int64 g_BlendAnimationsCycles;       // 0x013D2D88 (descriptive)
 extern unsigned __int64 g_BlendAnimationsKeyframes;    // 0x013D2D90 (descriptive)
@@ -78,8 +78,8 @@ FABLE_FORCEINLINE float __fastcall GFFastSin(float angle)
     float frac = angle - (float)i;
     i -= 256;
     i &= 0x3ff;
-    float a = g_CosTable[i];
-    float b = g_CosTable[i + 1];
+    float a = GFastCosTable[i];
+    float b = GFastCosTable[i + 1];
     return (1.0f - frac) * a + frac * b;
 }
 FABLE_FORCEINLINE void CQuaternion::SetSlerpFromIdentity(const CQuaternion& q, float t)

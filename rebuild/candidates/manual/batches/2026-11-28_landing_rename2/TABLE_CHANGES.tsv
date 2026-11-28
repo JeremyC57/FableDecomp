@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0CProfile@@QAE@XZ	00c34aa0	00c1f7e0	rename-pairs: the caller now references the PDB spelling

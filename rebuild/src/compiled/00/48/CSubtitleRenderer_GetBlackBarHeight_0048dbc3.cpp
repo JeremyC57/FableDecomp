@@ -84,11 +84,11 @@ public:
 
 float __fastcall GFVYToAY(float y);                 // 0x009E1E40
 float __fastcall GFVXToAX(float x);                 // 0x009E1E10
-extern double g_screenHeight;                      // 0x013961F0
+extern double VIRTUAL_SCREEN_HEIGHT;                      // 0x013961F0
 extern double g_screenWidth;                       // 0x013961E8
 
 float CSubtitleRenderer::GetBlackBarHeight() const
 {
-    float height = GFVYToAY((float)g_screenHeight);
+    float height = GFVYToAY((float)VIRTUAL_SCREEN_HEIGHT);
     return (height - GFVXToAX((float)g_screenWidth) * 0.5625f) * 0.5f;
 }

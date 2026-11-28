@@ -1,0 +1,18 @@
+symbol	status	addresses
+?g_bUseCompiledAnimationEvents@@3_NA	NONE	
+?g_ForceRenderFrames@@3JA	NONE	
+?PInputManager@@3PAVCInputManager@@A	REFS	00651b04,006ab0e0,0062b070
+?g_screenHeight@@3NA	NONE	
+?g_bLeftAlignText@@3_NA	REFS	00491ad2,00402510
+?g_ProgressScreenHeight@@3NA	REFS	00499d90
+?g_CoordinateHeight@@3NA	NONE	
+?UpdateMaxExitWeight@CTCAvoidRegionExit@@QAEXXZ	REFS	007e9410
+?g_virtualScreenHeight@@3NA	REFS	009ead60
+?g_VirtualScreenHeight_013961f0@@3NA	NONE	
+?g_VirtualWidth@@3NA	REFS	009e1e70,009e1f50,009e22c0,009e2330,009e20f0,009e2240
+?g_VirtualHeight@@3NA	REFS	009e1e70,009e1f50,009e22c0,009e2330,009e20f0,009e2240
+?g_ACosTable@@3PAMA	NONE	
+?g_CosTable@@3PAMA	REFS	00a9f540,00aa0090,00aa0fa0,00aa2110,00b01900
+?ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	NONE	
+?g_ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	NONE	
+??0CMember_00c34aa0@@QAE@XZ	REFS	00c1fa20,00c1fcc0

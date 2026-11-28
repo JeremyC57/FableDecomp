@@ -45,12 +45,12 @@ public:
     }
 };
 
-extern CDynamicObjectHeap<56, 16> g_ShadowedSpotLightHeap;   // 0x01437450 (template sizes descriptive)
+extern CDynamicObjectHeap<56, 16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight;   // 0x01437450 (template sizes descriptive)
 
 class CEngineLightingManager {
 public:
     struct CManagerShadowedSpotLight {
-        static void __fastcall operator delete(void* object) { g_ShadowedSpotLightHeap.Free(object); }
+        static void __fastcall operator delete(void* object) { LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.Free(object); }
     };
 };
 

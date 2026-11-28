@@ -24,7 +24,7 @@
 //   FormatTextForVWindow 0x0048F50C, GetNumberOfCharactersOfTypeInString 0x0048DBF9, CWStringParser(const unsigned short*) 0x00437260 /
 //   ReadAsStringUntilCharacter 0x00A0CCD0 / SkipWhitespace 0x00A0C910 / implicit dtor (~CBaseClass 0x0099A2E0).
 // Data: L"" 0x0122D70C, L" " 0x0122D820, "(HC)" 0x0123172C, 2^32 0x0122DCB4 (the unsigned width), 640.0f 0x01238168, 0.0f 0x0122DEDC,
-//   0.5f 0x0122F59C, VIRTUAL_SCREEN_HEIGHT 0x013961F0, the LeftAlignText config flag 0x013B861B (descriptive g_bLeftAlignText).
+//   0.5f 0x0122F59C, VIRTUAL_SCREEN_HEIGHT 0x013961F0, the LeftAlignText config flag 0x013B861B (descriptive GLeftAlignText).
 // Shape (chunk 2010, measured with the c2 frame-packer trace, tools/pk.sh): the CEmbeddedGraphic record lives in its own block that
 //   closes before the GFFloatToLongFloor expansion: VC7.1 counts every local in scope at an inline-asm block as referenced (+2 IL
 //   weight each), so a record still in scope there weighs 5 and is packed with the extents / box temporaries; at weight 3 it packs
@@ -79,7 +79,7 @@
 
 extern CDisplayManager* GPDisplayManager;                                // 0x013B8390
 extern double VIRTUAL_SCREEN_HEIGHT;                                     // 0x013961F0
-extern bool g_bLeftAlignText;                                            // 0x013B861B (descriptive: the "LeftAlignText" config flag)
+extern bool GLeftAlignText;                                            // 0x013B861B (descriptive: the "LeftAlignText" config flag)
 float __fastcall GFVXToAX(float x);                                      // 0x009E1E10
 long __fastcall GetNumberOfCharactersOfTypeInString(const CWideString& text, unsigned short character);   // 0x0048DBF9
 
@@ -158,7 +158,7 @@ void CSubtitleRenderer::ProcessEmbeddedGraphicTags()
             EmbeddedGraphics[i].Offset = C2DVector(last_extents.X, extents.Y);
             if (EmbeddedGraphics[i].Offset.Y > 0.0f)
                 EmbeddedGraphics[i].Offset.Y -= PFont->GetFontMaxHeight();
-            if (!g_bLeftAlignText) {
+            if (!GLeftAlignText) {
                 CWideString rest = formatted.GetSubString(EmbeddedGraphics[i].CharIndex, formatted.GetLength());
                 CWStringParser rest_parser(rest);
                 CWideString word = rest_parser.ReadAsStringUntilCharacter(L'\n');

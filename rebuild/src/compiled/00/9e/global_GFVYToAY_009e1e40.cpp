@@ -30,10 +30,10 @@ public:
 };
 
 CSystemManager* __fastcall GFGetSystemManager();       // 0x009A4EC0
-extern double g_VirtualHeight;                         // 0x013961F0 (65536.0)
+extern double VIRTUAL_SCREEN_HEIGHT;                         // 0x013961F0 (65536.0)
 
 float __fastcall GFVYToAY(float y)
 {
     CDisplayManager* display = GFGetSystemManager()->m_pDisplayManager;
-    return (float)(y * display->GetRenderTargetDimensions().Y / g_VirtualHeight);
+    return (float)(y * display->GetRenderTargetDimensions().Y / VIRTUAL_SCREEN_HEIGHT);
 }

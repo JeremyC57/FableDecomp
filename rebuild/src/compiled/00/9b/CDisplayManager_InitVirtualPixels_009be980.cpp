@@ -14,7 +14,7 @@ extern "C" double __cdecl floor(double value);     // 0x00BFEB8A
 extern double g_virtualPixelScaleX;                // 0x013CA800
 extern double g_virtualPixelScaleY;                // 0x013CA808
 extern double g_virtualScreenWidth;                // 0x013961E8
-extern double g_virtualScreenHeight;               // 0x013961F0
+extern double VIRTUAL_SCREEN_HEIGHT;               // 0x013961F0
 
 class C2DExtentsI { public:
     long X;                                        // +0x00
@@ -37,5 +37,5 @@ void CDisplayManager::InitVirtualPixels()
     g_virtualPixelScaleX = floor(g_virtualPixelScaleX);
     g_virtualPixelScaleY = floor(g_virtualPixelScaleY);
     g_virtualScreenWidth = RenderTargetDimensions.X * g_virtualPixelScaleX;
-    g_virtualScreenHeight = RenderTargetDimensions.Y * g_virtualPixelScaleY;
+    VIRTUAL_SCREEN_HEIGHT = RenderTargetDimensions.Y * g_virtualPixelScaleY;
 }

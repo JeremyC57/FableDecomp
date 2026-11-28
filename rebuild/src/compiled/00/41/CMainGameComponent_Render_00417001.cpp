@@ -70,7 +70,7 @@ class CWorld { public:
     static long __fastcall GetFrame();                                    // 0x0049D870
 };
 template <class T> const T& __fastcall GFLimitReturn(const T& value, const T& lower, const T& upper);   // 0x0041919C
-extern long g_ForceRenderFrames;                   // 0x013B8630
+extern long GForceRenderFramesPerSec;                   // 0x013B8630
 extern bool g_b13B8688;                            // 0x013B8688
 extern long g_l13B7D6C;                            // 0x013B7D6C
 class CDisplayEngine { public:
@@ -170,10 +170,10 @@ void CMainGameComponent::Render()
     CInterpolationInfo info;
     SetCurrentThingManager(PWorld->GetThingManager());
     if (GFGetSystemManager()->IsApplicationActive() && AllowRender && CWorld::GetFrame() > 1) {
-        if (g_ForceRenderFrames > 0) {
-            if (g_ForceRenderFrames < CMainGameComponent::GetConstantFPS())
-                g_ForceRenderFrames = CMainGameComponent::GetConstantFPS();
-            ForceRender(g_ForceRenderFrames);
+        if (GForceRenderFramesPerSec > 0) {
+            if (GForceRenderFramesPerSec < CMainGameComponent::GetConstantFPS())
+                GForceRenderFramesPerSec = CMainGameComponent::GetConstantFPS();
+            ForceRender(GForceRenderFramesPerSec);
             Rendered = true;
         } else {
             if (!PWorld->Paused) {

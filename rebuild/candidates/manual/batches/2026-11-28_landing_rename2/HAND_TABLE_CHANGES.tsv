@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	?g_bUseCompiledAnimationEvents@@3_NA	013b860a		ref_scan: no landed row references the old spelling any more
+delete	?g_ForceRenderFrames@@3JA	013b8630		ref_scan: no landed row references the old spelling any more
+rewitness	?PInputManager@@3PAVCInputManager@@A	013b8388	00651b04	ref_scan: still referenced by 00651b04,006ab0e0,0062b070
+delete	?g_screenHeight@@3NA	013961f0		ref_scan: no landed row references the old spelling any more
+rewitness	?g_bLeftAlignText@@3_NA	013b861b	00491ad2	ref_scan: still referenced by 00491ad2,00402510
+rewitness	?g_ProgressScreenHeight@@3NA	013961f0	00499d90	ref_scan: still referenced by 00499d90
+delete	?g_CoordinateHeight@@3NA	013961f0		ref_scan: no landed row references the old spelling any more
+rewitness	?UpdateMaxExitWeight@CTCAvoidRegionExit@@QAEXXZ	007e9250	007e9410	ref_scan: still referenced by 007e9410
+rewitness	?g_virtualScreenHeight@@3NA	013961f0	009ead60	ref_scan: still referenced by 009ead60
+delete	?g_VirtualScreenHeight_013961f0@@3NA	013961f0		ref_scan: no landed row references the old spelling any more
+rewitness	?g_VirtualWidth@@3NA	013961e8	009e1e70	ref_scan: still referenced by 009e1e70,009e1f50,009e22c0,009e2330,009e20f0,009e2240
+rewitness	?g_VirtualHeight@@3NA	013961f0	009e1e70	ref_scan: still referenced by 009e1e70,009e1f50,009e22c0,009e2330,009e20f0,009e2240
+delete	?g_ACosTable@@3PAMA	013cb530		ref_scan: no landed row references the old spelling any more
+rewitness	?g_CosTable@@3PAMA	013cd550	00a9f540	ref_scan: still referenced by 00a9f540,00aa0090,00aa0fa0,00aa2110,00b01900
+delete	?ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450		ref_scan: no landed row references the old spelling any more
+delete	?g_ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450		ref_scan: no landed row references the old spelling any more
+rewitness	??0CMember_00c34aa0@@QAE@XZ	00c34aa0	00c1fa20	ref_scan: still referenced by 00c1fa20,00c1fcc0

@@ -4,7 +4,7 @@
 // CTCBase's empty slot-16 implementation @ 0x00686910 (`ret 4`, a direct, qualified call).
 // Callees: the map's equal_range @ 0x007E9AE0 (thiscall, hidden pair result + the key by const
 // reference; manifest "std::map_Tree_Find_Node"), erase(first, last) @ 0x007E99F0 (landed as the
-// CRetailTree erase-range; two 4-byte iterators by value), UpdateMaxExitWeight @ 0x007E9250 (walks
+// CRetailTree erase-range; two 4-byte iterators by value), UpdateBestDist @ 0x007E9250 (walks
 // the map for the largest weight into the global float @ 0x013BAE28; manifest
 // "TreeWalk_FindMaxValue"). Global 0x013BAF00 = a map<CThing*, float> (key +0x10, weight +0x14 of
 // the node, unsigned key compare) of every avoid-region exit by its parent thing.
@@ -95,20 +95,20 @@ struct CTCBase_Calls {                                      // engine/CTCBase.h 
 
 class CTCAvoidRegionExit : public CTCBase_Calls { public:
     unsigned char _body[0x20 - 0x0c];                       // EntranceMarker, ExitMarker, NextFrameCheck
-    void UpdateMaxExitWeight();                             // 0x007E9250
+    void UpdateBestDist();                             // 0x007E9250
     FABLE_FORCEINLINE void RemoveFromExitWeights()
     {
         SExitWeightRange range = g_AvoidRegionExitWeights.EqualRange(GetParentThing());
         g_AvoidRegionExitWeights.Erase(range.first, range.second);
-        UpdateMaxExitWeight();
+        UpdateBestDist();
     }
     void OnSetInLimbo(bool flag);
 };
-long NearSink_s7_0(const void* exit, long seen);   // stand-in: the work UpdateMaxExitWeight does outside this TU
+long NearSink_s7_0(const void* exit, long seen);   // stand-in: the work UpdateBestDist does outside this TU
 #pragma auto_inline(off)
-// Same-TU stand-in for CTCAvoidRegionExit::UpdateMaxExitWeight @ 0x007E9250 (compiled in retail's TU): reads its const reference / pointer-to-const
+// Same-TU stand-in for CTCAvoidRegionExit::UpdateBestDist @ 0x007E9250 (compiled in retail's TU): reads its const reference / pointer-to-const
 // arguments, updates its out-parameters, and lets no argument escape.
-__declspec(noinline) void CTCAvoidRegionExit::UpdateMaxExitWeight()
+__declspec(noinline) void CTCAvoidRegionExit::UpdateBestDist()
 {
     NearSink_s7_0(this, 0);
 }

@@ -1,0 +1,133 @@
+address	verdict	old	new	reason
+00414f30	SKIP	??_7CConsoleCommandBase_Retail@@6B@	??_7CConsoleCommandBase@@6B@	scope CConsoleCommandBase has a shared header or another include defines it (header port)
+00434a00	SKIP	?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	scope CFadeInFadeOutBase has a shared header or another include defines it (header port)
+00434f60	SKIP	?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ	?SetAboutToRun@CDisplayEngine@@QAEXXZ	scope CDisplayEngine has a shared header or another include defines it (header port)
+0044c3ee	SKIP	??_7CCombatAbilityData_Retail@@6B@	??_7CCombatAbilityData@@6B@	scope CCombatAbilityData has a shared header or another include defines it (header port)
+004550ac	SKIP	??0CDefClassBase@@QAE@XZ	??0CParentDefClassBase@@QAE@XZ	scope CParentDefClassBase has a shared header or another include defines it (header port)
+00455c1d	SKIP	??1CSubObj@@QAE@XZ	??1CCharString@@QAE@XZ	scope CCharString has a shared header or another include defines it (header port)
+00485400	SKIP	??0CBase_00993b20@@QAE@XZ	??0CDataInputStream@@QAE@XZ	scope CDataInputStream has a shared header or another include defines it (header port)
+0049166e	SKIP	??0CFadeTimer@@QAE@XZ	??0CFadeInFadeOutBase@@QAE@XZ	scope CFadeInFadeOutBase has a shared header or another include defines it (header port)
+004d959d	SKIP	??1CSurfaceOwner_00a1c950@@QAE@XZ	??1CSteeringAgent@@QAE@XZ	scope CSteeringAgent has a shared header or another include defines it (header port)
+004e284b	SKIP	??0CMember_004e0a05@@QAE@XZ	??0CFireEffectCreationSet@@QAE@XZ	scope CFireEffectCreationSet has a shared header or another include defines it (header port)
+004e284b	SKIP	??0CBase_0044c0c0@@QAE@XZ	??0CSubDefClassBase@@QAE@XZ	scope CSubDefClassBase has a shared header or another include defines it (header port)
+004ea1f0	SKIP	??0CMember_005dd2e0@@QAE@XZ	??0CAnimationSet@@QAE@XZ	scope CAnimationSet has a shared header or another include defines it (header port)
+004ed2f1	SKIP	??4CRecordHead@@QAEAAV0@ABV0@@Z	??4CDefClassBase@@QAEAAV0@ABV0@@Z	scope CDefClassBase has a shared header or another include defines it (header port)
+0050b420	SKIP	??0CBase_009d5f80@@QAE@XZ	??0CBankFileAsync@@QAE@XZ	scope CBankFileAsync has a shared header or another include defines it (header port)
+00550800	SKIP	??_7T@@6B@	??_7CIVCountedPointeeBase@@6B@	scope CIVCountedPointeeBase has a shared header or another include defines it (header port)
+0056c820	SKIP	??1StrA@@QAE@XZ	??1CCharString@@QAE@XZ	scope CCharString has a shared header or another include defines it (header port)
+00594df4	SKIP	??0SEntry_00594df4@@QAE@XZ	??0CFadeInFadeOutBase@@QAE@XZ	scope CFadeInFadeOutBase has a shared header or another include defines it (header port)
+00668ed0	SKIP	??1CTCMapwho@@QAE@XZ	??1CThingBodyReorienter@@QAE@XZ	scope CThingBodyReorienter has a shared header or another include defines it (header port)
+0066fc90	SKIP	?GetCurrentRelativeMovementAngleXY@CThing@@QBEMXZ	?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ	scope CThingPlayerCreature has a shared header or another include defines it (header port)
+00675be0	SKIP	??0CRandomAppearanceMorphMember@@QAE@XZ	??0CRandomAppearanceMorph@@QAE@XZ	scope CRandomAppearanceMorph has a shared header or another include defines it (header port)
+006baa40	SKIP	??0CMember_006ba420Member@@QAE@XZ	??0CFaction@@QAE@XZ	scope CFaction has a shared header or another include defines it (header port)
+006fee20	SKIP	??_7CReactionFrequencyTraits_ControlledCountRetail@@6B@	??_7CReactionFrequencyTraits_ControlledCount@@6B@	scope CReactionFrequencyTraits_ControlledCount has a shared header or another include defines it (header port)
+006ff9a0	SKIP	??_7CReactionFrequencyTraits_LinearTimeRetail@@6B@	??_7CReactionFrequencyTraits_LinearTime@@6B@	scope CReactionFrequencyTraits_LinearTime has a shared header or another include defines it (header port)
+00747660	SKIP	?GetVisibilityMultiplier@CTCVisibility68@@QBEMXZ	?GetVisibilityMultiplier@CTCHeroExperience@@QBEMXZ	scope CTCHeroExperience has a shared header or another include defines it (header port)
+0076bc70	SKIP	??0CElement24_00769040@@QAE@ABU0@@Z	??0AttackParticleAndEndPoints@@QAE@ABU0@@Z	scope AttackParticleAndEndPoints has a shared header or another include defines it (header port)
+00897630	SKIP	??9CCharStringMethods@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z	scope CCharString has a shared header or another include defines it (header port)
+008981c0	SKIP	?GetDefGlobalIndexFromName@CDefinitionManager_Retail@@QBEJABVCCharString@@@Z	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	scope CDefinitionManager has a shared header or another include defines it (header port)
+008986d0	SKIP	?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z	?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z	scope CTCHeroStats has a shared header or another include defines it (header port)
+0089a070	SKIP	?SetMorality@CGSITheftMoralityStats@@QAEXJ@Z	?SetMorality@CTCHeroStats@@QAEXJ@Z	scope CTCHeroStats has a shared header or another include defines it (header port)
+0089a0e0	SKIP	?SetMorality@CGSIPicklockMoralityStats@@QAEXJ@Z	?SetMorality@CTCHeroStats@@QAEXJ@Z	scope CTCHeroStats has a shared header or another include defines it (header port)
+008a1cc0	SKIP	?SetIsAvailableForResidency@CThing@@QAEX_N@Z	?SetIsAvailableForResidency@CThingBuilding@@QAEX_N@Z	scope CThingBuilding has a shared header or another include defines it (header port)
+008d8620	SKIP	??_7CAnimFilter@@6B@	??_7CAnimFilterBase@@6B@	scope CAnimFilterBase has a shared header or another include defines it (header port)
+00904540	SKIP	??1CBase@@UAE@XZ	??1CBaseClass@@UAE@XZ	scope CBaseClass has a shared header or another include defines it (header port)
+0093afc0	SKIP	??_7CCreatureAction_StandUp@@6B@	??_7CCreatureAction_GetUpFromSitting@@6B@	scope CCreatureAction_GetUpFromSitting has a shared header or another include defines it (header port)
+0094f730	SKIP	?Terminate@CJumpAtFleeingMethods@@QAEXXZ	?Terminate@CAIStateGroupBase@@QAEXXZ	scope CAIStateGroupBase has a shared header or another include defines it (header port)
+009bf160	SKIP	?SetViewport@CDisplayManagerSetRenderTargetView@@QAEXABVC2DBoxI@@@Z	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	scope CDisplayManager has a shared header or another include defines it (header port)
+009bf220	SKIP	?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	scope CDisplayManager has a shared header or another include defines it (header port)
+009d5b60	SKIP	??1CCriticalSectionLock_Retail@@QAE@XZ	??1CCriticalSectionLock@@QAE@XZ	scope CCriticalSectionLock has a shared header or another include defines it (header port)
+009fe8e0	SKIP	?GetUnusedFrames@ResourceNative@@QBEKXZ	?GetUnusedFrames@CResource@@QBEKXZ	scope CResource has a shared header or another include defines it (header port)
+00a3ac40	SKIP	?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z	scope CCompressorZlib has a shared header or another include defines it (header port)
+00a63020	SKIP	??_7CVertexShaderConstructorView@@6B@	??_7CVertexShader@@6B@	scope CVertexShader has a shared header or another include defines it (header port)
+00a69ed0	SKIP	?GetUnusedFrames@CManagedTextureData_Calls@@QBEKXZ	?GetUnusedFrames@CResource@@QBEKXZ	scope CResource has a shared header or another include defines it (header port)
+00a87140	SKIP	??_7CPhysicsFacesSegmentLeaf_Retail@@6B@	??_7CPhysicsFacesSegmentLeaf@@6B@	scope CPhysicsFacesSegmentLeaf has a shared header or another include defines it (header port)
+00aa4b00	SKIP	??_7C3DMeshFileXTextureIndexChunkRetail@@6B@	??_7C3DMeshFileXTextureIndexChunk@@6B@	scope C3DMeshFileXTextureIndexChunk has a shared header or another include defines it (header port)
+00aa4c30	SKIP	??_7C3DMeshFileXMappingInfoChunkRetail@@6B@	??_7C3DMeshFileXMappingInfoChunk@@6B@	scope C3DMeshFileXMappingInfoChunk has a shared header or another include defines it (header port)
+00aa4ca0	SKIP	?WriteToFile@C3DMeshFileChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	scope CChunkedFileSuperChunk has a shared header or another include defines it (header port)
+00aa4fb0	SKIP	??_7C3DMeshFileXBoundingSphereChunkRetail@@6B@	??_7C3DMeshFileXBoundingSphereChunk@@6B@	scope C3DMeshFileXBoundingSphereChunk has a shared header or another include defines it (header port)
+00aa5250	SKIP	??_7C3DMeshFileXBoundingBoxChunkRetail@@6B@	??_7C3DMeshFileXBoundingBoxChunk@@6B@	scope C3DMeshFileXBoundingBoxChunk has a shared header or another include defines it (header port)
+00aa7590	SKIP	??_7CChunkedFileChunk_Retail@@6B@	??_7CChunkedFileChunk@@6B@	scope CChunkedFileChunk has a shared header or another include defines it (header port)
+00aa76d0	SKIP	??_7CChunkedFileRawDataChunk_Retail@@6B@	??_7CChunkedFileRawDataChunk@@6B@	scope CChunkedFileRawDataChunk has a shared header or another include defines it (header port)
+00aa83b0	SKIP	??_7CChunkedFileSuperChunk_Retail@@6B@	??_7CChunkedFileSuperChunk@@6B@	scope CChunkedFileSuperChunk has a shared header or another include defines it (header port)
+00aa8490	SKIP	?RemoveAllSubChunks@CChunkedFileSuperChunk_Retail@@QAEXXZ	?RemoveAllSubChunks@CChunkedFileSuperChunk@@QAEXXZ	scope CChunkedFileSuperChunk has a shared header or another include defines it (header port)
+00ac1160	SKIP	?FindFirstMap@CMaterialChunkMethods@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ	?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@XZ	scope C3DMeshFileMaterialChunk has a shared header or another include defines it (header port)
+00ac1160	SKIP	?FindNextMap@CMaterialChunkMethods@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z	?FindNextMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@ABV2@@Z	scope C3DMeshFileMaterialChunk has a shared header or another include defines it (header port)
+00b288c0	SKIP	??0CMember_0042fa30Member@@QAE@XZ	??0CEngineInterpolationInfo@@QAE@XZ	scope CEngineInterpolationInfo has a shared header or another include defines it (header port)
+00b28bc0	SKIP	??0CStateBlocksBase_00b59710@@QAE@XZ	??0CEngineComponent@@QAE@XZ	scope CEngineComponent has a shared header or another include defines it (header port)
+00b2afd0	SKIP	?SetResourceSize@CCompositeSurfaceCache_Retail@@QAEXK@Z	?SetResourceSize@CResource@@QAEXK@Z	scope CResource has a shared header or another include defines it (header port)
+00b3a180	SKIP	??0CEngineInternalPrimitiveAttached@@QAE@XZ	??0CEngineInternalAttachedPrimitive@@QAE@XZ	scope CEngineInternalAttachedPrimitive has a shared header or another include defines it (header port)
+00b3ecc0	SKIP	??0CBankFile_Retail@@QAE@XZ	??0CBankFileAsync@@QAE@XZ	scope CBankFileAsync has a shared header or another include defines it (header port)
+00b59b60	SKIP	??0CEngineBaseGenerator@@QAE@XZ	??0CEngineComponent@@QAE@XZ	scope CEngineComponent has a shared header or another include defines it (header port)
+00b8cee0	SKIP	??0CEnvironmentBase@@QAE@XZ	??0CEngineComponent@@QAE@XZ	scope CEngineComponent has a shared header or another include defines it (header port)
+00b91f50	SKIP	?ClipWorldSpaceBoundingBox@CEngineCameraMethods@@QBE_NABVC3DBoundingBox@@MAA_N@Z	?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@MAA_N@Z	scope CEngineCamera has a shared header or another include defines it (header port)
+00b936e0	SKIP	?RemoveFromList@CPrimitiveMethods@@QAEXXZ	?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ	scope CEngineInternalPrimitiveBase has a shared header or another include defines it (header port)
+00baba70	SKIP	??0CEngineInternalPrimitiveNative@@QAE@JK@Z	??0CEngineInternalPrimitiveBase@@QAE@JK@Z	scope CEngineInternalPrimitiveBase has a shared header or another include defines it (header port)
+00baba70	SKIP	??_7CEngineInternalRepeatedZSpriteNative@@6B@	??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@	scope CEngineInternalPrimitiveRepeatedZSprite has a shared header or another include defines it (header port)
+00baba70	SKIP	??_7CEnginePrimitiveHandleNative@@6B@	??_7CEnginePrimitiveHandle@@6B@	scope CEnginePrimitiveHandle has a shared header or another include defines it (header port)
+00bbf1c0	SKIP	??_7CPixelShaderNativeView@@6B@	??_7CPixelShader@@6B@	scope CPixelShader has a shared header or another include defines it (header port)
+00bbf1c0	SKIP	??_7CShaderBaseNativeView@@6B@	??_7CShaderBase@@6B@	scope CShaderBase has a shared header or another include defines it (header port)
+00bbf1c0	SKIP	??_7CVertexShaderNativeView@@6B@	??_7CVertexShader@@6B@	scope CVertexShader has a shared header or another include defines it (header port)
+00bc5420	SKIP	??_7CPixelShader_Retail@@6B@	??_7CPixelShader@@6B@	scope CPixelShader has a shared header or another include defines it (header port)
+00bc5420	SKIP	??_7CShaderBase_Retail@@6B@	??_7CShaderBase@@6B@	scope CShaderBase has a shared header or another include defines it (header port)
+00bc5420	SKIP	??_7CVertexShader_Retail@@6B@	??_7CVertexShader@@6B@	scope CVertexShader has a shared header or another include defines it (header port)
+00c1f640	SKIP	??0CMember_00c35170@@QAE@XZ	??0CBaseIntelligentPointer@@QAE@XZ	scope CBaseIntelligentPointer has a shared header or another include defines it (header port)
+00c21ba0	SKIP	??0COcclusion_00c21ba0@@QAE@XZ	??0CEnginePrimitiveOcclusionManager@@QAE@XZ	scope CEnginePrimitiveOcclusionManager has a shared header or another include defines it (header port)
+00c31f60	SKIP	??_7CMemoryStream@@6B@	??_7CLandscapeBackgroundPatch@@6B@	scope CLandscapeBackgroundPatch has a shared header or another include defines it (header port)
+00c3f800	SKIP	??0CSalSw2DVoice@@QAE@XZ	??0CAIStateGroupBase@@QAE@XZ	scope CAIStateGroupBase has a shared header or another include defines it (header port)
+00c3f970	SKIP	??0CAIStateGroupBase_00c3f970@@QAE@XZ	??0CAIStateGroupBase@@QAE@XZ	scope CAIStateGroupBase has a shared header or another include defines it (header port)
+00c4e2a0	SKIP	??_7CVtable_012b87f4@@6B@	??_7CBankFile@@6B@	scope CBankFile has a shared header or another include defines it (header port)
+00c572f0	SKIP	??_7CGroupA_00c3ec80@@6B@	??_7CDisplayManager@@6B@	scope CDisplayManager has a shared header or another include defines it (header port)
+00ca6370	SKIP	??1CBaseFilter@@UAE@XZ	??1CJoystickDX@@UAE@XZ	scope CJoystickDX has a shared header or another include defines it (header port)
+00cd2e65	SKIP	??0CElement16_00cd2ae2@@QAE@ABU0@@Z	??0CScreenFilterSThingByPass@@QAE@ABU0@@Z	scope CScreenFilterSThingByPass has a shared header or another include defines it (header port)
+00d37530	SKIP	??1CScriptGameResourceObjectMovieFull@@UAE@XZ	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	scope CScriptGameResourceObjectMovieBase has a shared header or another include defines it (header port)
+00d87cb0	SKIP	?Alloc@CSummonedCreature@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	scope CSUMMONED_CREATURE has a shared header or another include defines it (header port)
+00d97360	SKIP	??_7CEvent_00d97360@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00d9d8f0	SKIP	??_7CEvent_00d9d8f0@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00da29b0	SKIP	??_7CEvent_00da29b0@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00dca660	SKIP	??_7CEvent_00dca660@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00de8300	SKIP	??_7CEvent_00de8300@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00e39100	SKIP	??_7CEvent_00e39100@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00ea7610	SKIP	??_7CEvent_00ea7610@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00eb2000	SKIP	??_7CVtable_012c3224@@6B@	??_7CEntityScriptBase@@6B@	scope CEntityScriptBase has a shared header or another include defines it (header port)
+00ec52f0	SKIP	??_7CEvent_00ec52f0@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00ed76e0	SKIP	??0CScriptBaseNative@@QAE@XZ	??0CScriptBase@@QAE@XZ	scope CScriptBase has a shared header or another include defines it (header port)
+00ed76e0	SKIP	??_7CScriptThingConstructorView@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00ed9960	SKIP	??_7CEvent_00ed9960@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00ef8cc0	SKIP	??_7CEvent_00ef8cc0@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00efeb60	SKIP	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00f06370	SKIP	??_7CEvent_00f06370@@6B@	??_7CScriptThing@@6B@	scope CScriptThing has a shared header or another include defines it (header port)
+00f08c30	SKIP	??9CCharStringCmp@@QBE_NPBD@Z	??9CCharString@@QBE_NPBD@Z	scope CCharString has a shared header or another include defines it (header port)
+0121a630	SKIP	??0CStatic_00a38500@@QAE@XZ	??0CCRCSymbolMap@@QAE@XZ	scope CCRCSymbolMap has a shared header or another include defines it (header port)
+0121ef30	SKIP	??0CStatic_009e5200@@QAE@XZ	??0CSymbolMap@@QAE@XZ	scope CSymbolMap has a shared header or another include defines it (header port)
+00a9d480	SKIP	?g_SSEAvailable@@3_NA	?GEnableSIMD@@3_NA	identifier g_SSEAvailable not in the caller source
+00413c50	ACCEPT	?g_bUseCompiledAnimationEvents@@3_NA	?GUseCompiledAnimationEvents@@3_NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013b860a
+00417001	ACCEPT	?g_ForceRenderFrames@@3JA	?GForceRenderFramesPerSec@@3JA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013b8630
+0042ec7c	ACCEPT	?PInputManager@@3PAVCInputManager@@A	?GPInputManager@@3PAVCInputManager@@A	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013b8388
+0048dbc3	REJECT	?g_screenWidth@@3NA	?VIRTUAL_SCREEN_WIDTH@@3NA	objsec     (6, '?g_screenHeight@@3NA', 6) | (6, '?VIRTUAL_SCREEN_HEIGHT@@3NA', 6) /     (25, '?VIRTUAL_SCREEN_WIDTH@@3NA', 6) | (25, '?g_screenWidth@@3NA', 6) / bad 1 text_sections_equal=0
+0048dbc3	ACCEPT	?g_screenHeight@@3NA	?VIRTUAL_SCREEN_HEIGHT@@3NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013961f0
+00492381	ACCEPT	?g_bLeftAlignText@@3_NA	?GLeftAlignText@@3_NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013b861b
+00499880	REJECT	?g_ProgressScreenWidth@@3NA	?VIRTUAL_SCREEN_WIDTH@@3NA	objsec     (229, '?VIRTUAL_SCREEN_WIDTH@@3NA', 6) | (229, '?g_ProgressScreenWidth@@3NA', 6) /     (243, '?g_ProgressScreenHeight@@3NA', 6) | (243, '?VIRTUAL_SCREEN_HEIGHT@@3NA', 6) / bad 1 text_sections_equal=20
+00499880	ACCEPT	?g_ProgressScreenHeight@@3NA	?VIRTUAL_SCREEN_HEIGHT@@3NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013961f0
+00644424	REJECT	?g_CoordinateWidth@@3NA	?VIRTUAL_SCREEN_WIDTH@@3NA	objsec     (33, '?g_CoordinateHeight@@3NA', 6) | (33, '?VIRTUAL_SCREEN_HEIGHT@@3NA', 6) /     (218, '?VIRTUAL_SCREEN_WIDTH@@3NA', 6) | (218, '?g_CoordinateWidth@@3NA', 6) / bad 1 text_sections_equal=4
+00644424	ACCEPT	?g_CoordinateHeight@@3NA	?VIRTUAL_SCREEN_HEIGHT@@3NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013961f0
+007e9360	ACCEPT	?UpdateMaxExitWeight@CTCAvoidRegionExit@@QAEXXZ	?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ	objsec ALL_EQ, RELOCATION_MATCH PASS; target 007e9250
+00936070	REJECT	??RCThingFilter_OnFire@@QBE_NABVCThing@@@Z	??RCThingFilter_IsOnFire@@QBE_NABVCThing@@@Z	caller's graded symbol moved ??$GetPBestLeafThing@V?$CFilter_Bind2@UCThingFilter_OnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@UCThingFilter_OnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z -> ??$GetPBestLeafThing@V?$CFilter_Bind2@UCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@UCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z
+009be980	REJECT	?g_virtualScreenWidth@@3NA	?VIRTUAL_SCREEN_WIDTH@@3NA	objsec     (106, '?VIRTUAL_SCREEN_WIDTH@@3NA', 6) | (106, '?g_virtualScreenWidth@@3NA', 6) /     (125, '?g_virtualScreenHeight@@3NA', 6) | (125, '?VIRTUAL_SCREEN_HEIGHT@@3NA', 6) / bad 1 text_sections_equal=0
+009be980	ACCEPT	?g_virtualScreenHeight@@3NA	?VIRTUAL_SCREEN_HEIGHT@@3NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013961f0
+009bece0	REJECT	?g_VirtualScreenWidth_013961e8@@3NA	?VIRTUAL_SCREEN_WIDTH@@3NA	objsec     (2, '?g_VirtualScreenHeight_013961f0@@3NA', 6) | (2, '?VIRTUAL_SCREEN_HEIGHT@@3NA', 6) /     (12, '?VIRTUAL_SCREEN_WIDTH@@3NA', 6) | (12, '?g_VirtualScreenWidth_013961e8@@3NA', 6) / bad 1 text_sections_equal=1
+009bece0	ACCEPT	?g_VirtualScreenHeight_013961f0@@3NA	?VIRTUAL_SCREEN_HEIGHT@@3NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013961f0
+009e1d00	REJECT	?g_FableVirtualWidth_013961E8@@3NA	?VIRTUAL_SCREEN_WIDTH@@3NA	grade ('RELOCATION_MATCH', 'LINK_FAIL')
+009e1d50	REJECT	?g_FableVirtualHeight_013961F0@@3NA	?VIRTUAL_SCREEN_HEIGHT@@3NA	grade ('RELOCATION_MATCH', 'LINK_FAIL')
+009e1e10	ACCEPT	?g_VirtualWidth@@3NA	?VIRTUAL_SCREEN_WIDTH@@3NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013961e8
+009e1e40	ACCEPT	?g_VirtualHeight@@3NA	?VIRTUAL_SCREEN_HEIGHT@@3NA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013961f0
+00a0db60	ACCEPT	?g_ACosTable@@3PAMA	?GFastArcCosTable@@3PAMA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013cb530
+00a9eb90	ACCEPT	?g_CosTable@@3PAMA	?GFastCosTable@@3PAMA	objsec ALL_EQ, RELOCATION_MATCH PASS; target 013cd550
+00b49a70	ACCEPT	?ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	objsec ALL_EQ, RELOCATION_MATCH PASS; target 01437450
+00b4a060	ACCEPT	?g_ShadowedSpotLightHeap@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	objsec ALL_EQ, RELOCATION_MATCH PASS; target 01437450
+00c1f7e0	ACCEPT	??0CMember_00c34aa0@@QAE@XZ	??0CProfile@@QAE@XZ	objsec ALL_EQ, RELOCATION_MATCH PASS; target 00c34aa0
+00c3dfd0	REJECT	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	no object (head ('RELOCATION_MATCH', 'PASS'), new ('NOT_GRADED', '-'))
+00c3ec80	REJECT			no object (head ('RELOCATION_MATCH', 'PASS'), new ('NOT_GRADED', '-'))
+00c3ee10	REJECT			no object (head ('RELOCATION_MATCH', 'PASS'), new ('NOT_GRADED', '-'))
+00c56860	REJECT			no object (head ('RELOCATION_MATCH', 'PASS'), new ('NOT_GRADED', '-'))
+00c56cd0	REJECT			no object (head ('RELOCATION_MATCH', 'PASS'), new ('NOT_GRADED', '-'))

@@ -9,7 +9,7 @@
 // Layout: CDynamicObjectHeapBase (Ego_r.pdb, 0x14): vptr, AllocCount +4, TotalAllocatorBlocks +8, RefCountReleaseEnabled +0xC,
 //   HeapNext +0x10; CDynamicObjectHeap<N,M>::FreeList +0x14 (the landed heap constructors 0x00AF8700 / 0x00AF8B40). The heap is
 //   a static object at 0x01437450 (CDynamicObjectHeap<56, 16>, built by the static initialiser 0x01224780 that stores vtable 0x012A20FC); no PDB
-//   data symbol names it, so its identifier `ShadowedSpotLightHeap` is descriptive.
+//   data symbol names it, so its identifier `LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight` is descriptive.
 // Shape: CDynamicObjectHeap::Free (FableWin.pdb ?Free@?$CDynamicObjectHeap@...@@QAEXPAX@Z) inline: AllocCount decremented, the
 //   block pushed on the free list, RefCountedRelease tail-called when the count reaches 0 and release is enabled; no destructor runs (the struct is trivially destructible) and `delete this` has no null test.
 struct CObjectEntry { CObjectEntry* NextEntry; };
@@ -37,13 +37,13 @@ public:
     }
 };
 
-extern CDynamicObjectHeap<56, 16> ShadowedSpotLightHeap;                     // 0x01437450
+extern CDynamicObjectHeap<56, 16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight;                     // 0x01437450
 
 class CEngineLightingManager {
 public:
     struct CManagerShadowedSpotLight {                                  // RTTI .?AUCManagerShadowedSpotLight@CEngineLightingManager@@, vtable 0x012A2120 (one slot)
         virtual void Delete();                                  // slot 0
-        static void __fastcall operator delete(void* object) { ShadowedSpotLightHeap.Free(object); }   // ??3CManagerShadowedSpotLight@CEngineLightingManager@@SIXPAX@Z
+        static void __fastcall operator delete(void* object) { LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.Free(object); }   // ??3CManagerShadowedSpotLight@CEngineLightingManager@@SIXPAX@Z
     };
 };
 

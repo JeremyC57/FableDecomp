@@ -64,7 +64,7 @@
 
 CSystemManager* __fastcall GFGetSystemManager();           // 0x009A4EC0
 extern double g_ProgressScreenWidth;                        // 0x013961E8 (descriptive)
-extern double g_ProgressScreenHeight;                       // 0x013961F0 (descriptive)
+extern double VIRTUAL_SCREEN_HEIGHT;                       // 0x013961F0 (descriptive)
 
 void CProgressDisplay::RenderProgress(const CCharString& textTag, float progress, bool showText, bool force)
 {
@@ -90,7 +90,7 @@ void CProgressDisplay::RenderProgress(const CCharString& textTag, float progress
         display->BeginRender();
     C2DBoxI oldViewport = display->GetViewport();
     CRenderTarget oldTarget = display->GetRenderTarget();
-    renderer->SetVWindow(C2DBoxF(0.0f, 0.0f, (float)g_ProgressScreenWidth, (float)g_ProgressScreenHeight));
+    renderer->SetVWindow(C2DBoxF(0.0f, 0.0f, (float)g_ProgressScreenWidth, (float)VIRTUAL_SCREEN_HEIGHT));
     if (FullScreen)
         display->ClearRenderTarget(CRGBColour(0, 0, 0, 0xff), 7);
     display->SetRenderTargetAsBackScreen();

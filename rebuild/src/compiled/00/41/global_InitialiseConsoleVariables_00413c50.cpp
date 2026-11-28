@@ -156,7 +156,7 @@ extern bool g_bUsePhysicalDVD;                                                  
 extern bool g_bLoadFromAnyDirectory;                                                // 0x013B8646 (bound name)
 extern bool g_bRunFromDVD;                                                          // 0x013B8615
 extern bool g_bRuntimeLevelFiles;                                                   // 0x013B8616 (bound name)
-extern bool g_bUseCompiledAnimationEvents;                                          // 0x013B860A
+extern bool GUseCompiledAnimationEvents;                                          // 0x013B860A
 extern bool g_bUseCompiledGlobalThings;                                             // 0x013B8609
 extern bool g_bUseCompiledDefs;                                                     // 0x013B8617
 extern bool g_bUseCompiledWorldFiles;                                               // 0x013B8618
@@ -176,7 +176,7 @@ void __fastcall InitialiseConsoleVariables()
     CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("UseRetailSaveGameSystem", g_bLoadFromAnyDirectory));
     CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("RunFromDVD", g_bRunFromDVD));
     CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("UseRetailBanks", g_bRuntimeLevelFiles));
-    CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("UseCompiledAnimationEvents", g_bUseCompiledAnimationEvents));
+    CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("UseCompiledAnimationEvents", GUseCompiledAnimationEvents));
     CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("UseCompiledGlobalThings", g_bUseCompiledGlobalThings));
     CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("UseCompiledDefs", g_bUseCompiledDefs));
     CTBaseSingleton<CConsole>::Get().AddInput(new CConsoleVariable("UseCompiledWorldFiles", g_bUseCompiledWorldFiles));

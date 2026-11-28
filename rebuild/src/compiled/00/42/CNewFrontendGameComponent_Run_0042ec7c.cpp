@@ -100,7 +100,7 @@ extern bool g_bFrontEndFlag_01375448;                                    // 0x01
 extern bool g_bFrontEndFlag_137544A;                                     // 0x0137544A
 extern bool g_bRuntimeLevelFiles;                                        // 0x013B8616
 extern CRenderManager* GPRenderManager;                                   // 0x013B8384 (Ego_r / FableWin / Ego_d publics; NF236: was PRenderManager)
-extern CInputManager* PInputManager;                                     // 0x013B8388
+extern CInputManager* GPInputManager;                                     // 0x013B8388
 extern CGameComponent* GOldGameComponentToDelete;                          // 0x013B7D58 (Ego_r / FableWin / Ego_d publics; NF236: was g_pRetiredGameComponent)
 
 bool CNewFrontendGameComponent::Run(CGameComponent** next_component)
@@ -197,7 +197,7 @@ bool CNewFrontendGameComponent::Run(CGameComponent** next_component)
             GFPlayFullScreenXBoxMovie(movie, 0x221, 0, 0, 0x100000, m_pTextBank.Get(), m_pEngine.Get(), true, -1.0f, 0, xmv_buffers, 0);
             CXMVPlayer::SetSkipOnAnyButton(false);
             m_attractModeTimer.Reset();
-            PInputManager->ClearEvents();
+            GPInputManager->ClearEvents();
             m_inputDelayTimer.StartZero();
             GPlayMusic(0.0f);
         }
