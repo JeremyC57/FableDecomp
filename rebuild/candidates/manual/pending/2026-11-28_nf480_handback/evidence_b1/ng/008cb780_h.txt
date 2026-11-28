@@ -1,0 +1,33 @@
+008cb780 CCreatureAction_SummonerSheatheWeapon::PerformAction RELOCATION_MATCH
+FAIL 0040f020 +34    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004c7990 +86    split_fixable    ?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ   [landed: ?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ]
+OK   00669640 +132   agree_pdb        ??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+OK   00692910 +12b   split_fixable    ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ   [landed: ?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ]
+OK   006a1440 +4c    split_fixable    ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ   [landed: ?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ,?GetWeaponInHand@CTCInventoryAbilities@@QBEPAVCThing@@XZ]
+OK   006a19b0 +63    agree_pdb        ?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z
+OK   006a1f80 +a3    agree_pdb        ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z
+OK   007355f0 +13e   agree_pdb        ?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+OK   008b7b10 +ae    agree_pdb        ?PerformAction@CCreatureAction_SheatheWeapons@@UAEXXZ
+OK   008cb780 self   agree_pdb        ?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ
+OK   0099eae0 +98    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +73    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009ad410 +8d    split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+OK   00a01b50 +13    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ -> 004c7990 labelled 'CThing::PeekDefinitionManager'
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureDef: #include "engine/CCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatTypeDef: #include "engine/CCombatTypeDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarrying: #include "engine/CTCCarrying.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCombat: #include "engine/CTCCombat.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_SheatheWeapons: #include "engine/CCreatureAction_SheatheWeapons.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefNonConst: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureAction_SummonerSheatheWeapon: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (19)

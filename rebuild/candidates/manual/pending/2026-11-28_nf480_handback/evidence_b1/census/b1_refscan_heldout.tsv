@@ -1,0 +1,19 @@
+?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z	TOO_MANY	569 sources
+?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z	00500eb0	precheck failed (census compile skipped)
+?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z	00502620	precheck failed (census compile skipped)
+?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	TOO_MANY	2909 sources
+?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00810fe0@@XZ	TOO_MANY	3820 sources
+?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ	TOO_MANY	3820 sources
+?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	TOO_MANY	204 sources
+?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	TOO_MANY	3820 sources
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z	TOO_MANY	2909 sources
+?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ	TOO_MANY	3820 sources
+?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z	00b3cb30	precheck failed (census compile skipped)
+?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z	006d4e60	precheck failed (census compile skipped)
+?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ	00846100	precheck failed (census compile skipped)
+?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ	TOO_MANY	269 sources
+?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	0096ee90	precheck failed (census compile skipped)
+?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	006f4f30	precheck failed (census compile skipped)
+?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	006f4a00	precheck failed (census compile skipped)
+?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	007355f0	precheck failed (census compile skipped)
+?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	0095bcf0	precheck failed (census compile skipped)

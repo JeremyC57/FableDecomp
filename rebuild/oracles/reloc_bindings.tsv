@@ -2793,9 +2793,7 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ?cons_helper_008688f0@@YIXPAX@Z	008688f0	00810f60
 ??_7CEventBase@NEntityEvents@@6B@	0124f2c4	00810fe0
 ??_7CEventReceivedItem@NEntityEvents@@6B@	01272360	00810fe0
-?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00810fe0@@XZ	00a01b50	00810fe0
 ??_7CEventSoldItem@NEntityEvents@@6B@	01272378	00811040
-?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ	00a01b50	00811040
 ??_7CEventHitThing@NEntityEvents@@6B@	01272390	008110a0
 ??_7CEventShownItem@@6B@	012723d8	008116d0
 ??_7CEventHitBase@NEntityEvents@@6B@	01272344	00811be0
@@ -24937,7 +24935,7 @@ _MusicFadeTimes	0137fae8	006bd9b0
 ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840	00787c35
 ?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@PAVC3DVector@@PAVCRightHandedSet@@@Z	007c0ad0	008c6430
 ?GetPlayer@CPlayerManager@@QBEPBVCPlayer@@J@Z	00449910	0083c690
-?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	004c7a00	0083c690
+?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	004c7a00	0083c800
 ?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	0083cfa0	0083cc10
 ??_7CEventOpenedChest@NEntityEvents@@6B@	01274258	008448e0
 ??0CEventShownItem@NEntityEvents@@QAE@PAVCThing@@0@Z	0084aee0	00845270
@@ -30726,7 +30724,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z	00a5d7c0	00b3b5d0
 ?SetVertexFormat@CShaderResource@@QAEXW4EVertexType@@@Z	00a5d4f0	00b3b5d0
 ?SetVertexShaderDeclaration@CShaderResource@@QAEXPBU_D3DVERTEXELEMENT9@@@Z	00a5d4e0	00b3b5d0
-?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z	00a5d7c0	00b3b6d0
 ?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z	00a5d8b0	00b3b6d0
 ??1CGPUScratchBufferTextureManager@@UAE@XZ	00f37570	00b3b8e0
 ??1CMeshDataBank@@UAE@XZ	00a27350	00b3b8e0
@@ -34571,7 +34568,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?GetScriptThing@CThingNative@@QBE?AUScriptMethods@@XZ	004c7e50	0089f910
 ?ExecuteFlyingPath@CAIStateGroup_FlyingThingBase@@QAEXABVC3DVector@@@Z	009130d0	00911f80
 ?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	006d50c0	009212c0
-?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z	006d4e60	006aeea0
 ??0CCreatureAction_PutDownTankard@@QAE@PAVCThingCreatureBase@@@Z	00922f50	009236c0
 ??0CCreatureAction_RemoveFoodFromTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00922ee0	009236c0
 ?GetFood@CTCTavernTable@@QAEPAVCThingObject@@J@Z	007b85c0	009236c0
@@ -35508,7 +35504,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?push_back@CActionEventVector@@QAEXABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z	00696fe0	006946c0
 ?IsChestOpen@CCreatureAction_OpenChest@@QAE_NXZ	006925a0	00842b60
 ??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z	0084b100	00845900
-?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ	00692910	008c8180
 ?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	0084ace0	00846100
 ?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z	006a4dc0	00846410
 ??0CEventSoldItem@NEntityEvents@@QAE@PAVCThing@@0_N@Z	0084af30	00849380
@@ -35788,7 +35783,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?EndUpdateEntries@CBankFileAsync@@QAEXXZ	009cea70	00502170
 ?GetDefaultBankBlockSize@@YAKXZ	00997b30	00502170
 ?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z	00501d30	00502170
-?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z	004faff0	00502170
 ?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	009d5200	00502170
 ?g_WADBuildLevels@@3_NA	0137545a	00502170
 ??0CVideoSys@@QAE@XZ	00a3bc70	00547c90
@@ -36476,7 +36470,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?UpdateFacingDirection@CCombatActionBase@@IAEXXZ	00856b20	00859ef0
 ??_7CChestDef@@6B@	0123acdc	004d3826
 ??ECAttackerIterator@@QAEAAU0@XZ	006ef790	006e97f0
-?ApplyBlockResponse@CTCCombat@@QAEXPAVCThing@@@Z	00733cf0	006eb390
 ?GetBestSpeechForCreature@CombatDialogueManager@@QBEKABVCThingCreatureBase@@0ABVCCombatManager@@@Z	008af990	006eb390
 ?GetMeleeWeaponDef@CThingCreatureBase@@QBEJXZ	006623f0	006eb390
 ?GetRangedWeaponDef@CThingCreatureBase@@QBEJXZ	00662400	006eb390
@@ -38629,3 +38622,4 @@ _COS_45	013bad6c	0121ee10
 ?g_directionGainsA@@3QAY0FA@$$CBMA	012b9d78	00c6be60
 ?g_directionGainsB@@3QAY0FA@$$CBMA	012bc578	00c6be60
 ??0CProfile@@QAE@XZ	00c34aa0	00c1f7e0
+?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z	00733cf0	006eb390

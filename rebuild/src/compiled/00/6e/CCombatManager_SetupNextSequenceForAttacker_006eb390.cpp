@@ -71,9 +71,12 @@ class CTCWeapon { public:
     bool IsProjectileWeapon() const;                      // 0x005DAA40
     bool IsMeleeWeapon() const;                           // 0x005DAA00
 };
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00733CF0 ?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z (was ?ApplyBlockResponse@CTCCombat@@QAEXPAVCThing@@@Z)
+class CThingCreatureBase;
 class CTCCombat { public:
-    void ApplyBlockResponse(CThing* attacked);            // 0x00733CF0
-};
+ public: void UpdateGetHitCounterAttack(CThingCreatureBase const&); };
 
 class CThing : public CBaseObject { public:
     unsigned char _pad00[0x18];
@@ -223,7 +226,7 @@ void CCombatManager::SetupNextSequenceForAttacker(CCombatantInfo& info)
         defenderInfo.PLastAttacker = CIntelligentPointer<CThing>(attacker);
         CTCCombat* combat;
         if (attacker->GetInterface(&combat, 0x30)) {
-            combat->ApplyBlockResponse(defender);
+            reinterpret_cast<CTCCombat*>(combat)->UpdateGetHitCounterAttack(*reinterpret_cast<CThingCreatureBase const*>(defender));
             if (!attacker->IsInMeleeAsAttacker())
                 return;
         }

@@ -1,0 +1,5 @@
+# leaf ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShaderBankNo@@ABVCCharString@@ABVCVertexShaderInput@@@Z
+# leaf ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShaderBankNo@@ABVCCharString@@ABVCVertexShaderInput@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Release@CShaderResourcePointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4CShaderResourcePointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CShaderResourcePointer@@QAE@XZ

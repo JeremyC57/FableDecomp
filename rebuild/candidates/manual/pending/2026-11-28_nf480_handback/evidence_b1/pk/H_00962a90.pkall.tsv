@@ -1,0 +1,4 @@
+# leaf ?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ
+# leaf ?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?IsAlive@CBaseIntelligentPointer@@QAE_NXZ

@@ -1,0 +1,62 @@
+## HEAD set (27 objects): 004498c0_D/w22 004888c0_D/w22 004c7990_D/w22 004c7a00_D/w22 004faff0_D/w22 00692910_D/w22 006d4e60_D/w22 006edc50_D/w22 00733cf0_D/w22 00a01b50_D/w22 00a01b90_D/w22 00a5d7c0_D/w22 00449cb0/work 00502170/work 006e1080/work 00810fe0/work 00811040/work 0083c690/work 00857b70/work 008c0900/work 00941550/work 00b3b6d0/work 006aeea0/work 006eb390/work 008c8180/work 008cb780/work 00962a90/work
+duplicates 0
+UNRESOLVED 1 ?ApplyBlockResponse@CTCCombat@@QAEXPAVCThing@@@Z
+UNRESOLVED 1 ?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ
+UNRESOLVED 1 ?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ
+UNRESOLVED 1 ?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00810fe0@@XZ
+UNRESOLVED 1 ?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ
+UNRESOLVED 2 ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ
+UNRESOLVED 1 ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ
+UNRESOLVED 1 ?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z
+UNRESOLVED 1 ?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ
+UNRESOLVED 1 ?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z
+UNRESOLVED 1 ?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z
+UNRESOLVED 1 ?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z
+UNRESOLVED 1 ?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z
+UNRESOLVED 1 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z
+UNRESOLVED 1 ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z
+UNRESOLVED 1 ?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z
+DEFINED ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ in 00a01b50.obj
+DEFINED ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z in 004498c0.obj
+DEFINED ?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ in 004c7a00.obj
+DEFINED ?GetThingFilenameFromLevelFilename@CWorldMap@@SI?AVCWideString@@ABV2@@Z in 004faff0.obj
+DEFINED ?IsCreatureValidFollower@CTCFollowed@@QBE_NABVCThingAICreature@@PA_N@Z in 006d4e60.obj
+DEFINED ?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z in 00a5d7c0.obj
+DEFINED ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ in 00692910.obj
+DEFINED ?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ in 004c7990.obj
+DEFINED ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z in 006edc50.obj
+DEFINED ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z in 00a01b90.obj
+DEFINED ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z in 004888c0.obj
+DEFINED ?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z in 00733cf0.obj
+## new set (27 objects): 004498c0_D/w22 004888c0_D/w22 004c7990_D/w22 004c7a00_D/w22 004faff0_D/w22 00692910_D/w22 006d4e60_D/w22 006edc50_D/w22 00733cf0_D/w22 00a01b50_D/w22 00a01b90_D/w22 00a5d7c0_D/w22 00449cb0/work 00502170/work 006e1080/work 00810fe0/work 00811040/work 0083c690/work 00857b70/work 008c0900/work 00941550/work 00b3b6d0/work 006aeea0/work 006eb390/work 008c8180/work 008cb780/work 00962a90/work
+duplicates 0
+UNRESOLVED 1 ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ
+DEFINED ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ in 00a01b50.obj
+DEFINED ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z in 004498c0.obj
+DEFINED ?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ in 004c7a00.obj
+DEFINED ?GetThingFilenameFromLevelFilename@CWorldMap@@SI?AVCWideString@@ABV2@@Z in 004faff0.obj
+DEFINED ?IsCreatureValidFollower@CTCFollowed@@QBE_NABVCThingAICreature@@PA_N@Z in 006d4e60.obj
+DEFINED ?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z in 00a5d7c0.obj
+DEFINED ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ in 00692910.obj
+DEFINED ?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ in 004c7990.obj
+DEFINED ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z in 006edc50.obj
+DEFINED ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z in 00a01b90.obj
+DEFINED ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z in 004888c0.obj
+DEFINED ?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z in 00733cf0.obj
+## diff HEAD -> new
+GONE_UNRESOLVED ?ApplyBlockResponse@CTCCombat@@QAEXPAVCThing@@@Z 
+GONE_UNRESOLVED ?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ 
+GONE_UNRESOLVED ?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ 
+GONE_UNRESOLVED ?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00810fe0@@XZ 
+GONE_UNRESOLVED ?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ 
+GONE_UNRESOLVED ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ 
+GONE_UNRESOLVED ?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z 
+GONE_UNRESOLVED ?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ 
+GONE_UNRESOLVED ?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z 
+GONE_UNRESOLVED ?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z 
+GONE_UNRESOLVED ?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z 
+GONE_UNRESOLVED ?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z 
+GONE_UNRESOLVED ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z 
+GONE_UNRESOLVED ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z 
+GONE_UNRESOLVED ?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z 
+LK_DONE

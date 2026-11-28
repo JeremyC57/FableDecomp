@@ -1,0 +1,30 @@
+00502170 CWorldMap::CreateWorldLevelWad RELOCATION_MATCH
+OK   004faff0 +10a   split_fixable    ?GetThingFilenameFromLevelFilename@CWorldMap@@SI?AVCWideString@@ABV2@@Z   [landed: ?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z]
+FAIL 00501d30 +40    split_fixable    ?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z   [landed: ?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z]
+OK   00502170 self   agree_pdb        ?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+DEBT 00997b30 +80    agree_unverified ?GetDefaultBankBlockSize@@YAKXZ
+OK   0099b510 +121   split_fixable    ??1CWideString@@QAE@XZ   [landed: @SubMemberDtor@4]
+OK   0099b720 +f1    split_fixable    ??0CWideString@@QAE@ABV0@@Z   [landed: ??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??0CWideString@N00566180@@QAE@]
+OK   0099eae0 +6a    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +50    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009ce8d0 +9c    split_fixable    ?BeginUpdateEntries@CBankFile@@QAEXXZ   [landed: ?BeginUpdateEntries@CGraphicDataBank@@QAEXXZ]
+FAIL 009cea70 +13b   split_fixable    ?EndUpdateEntries@CBankFileAsync@@QAEXXZ   [landed: ?EndUpdateEntries@CBankFile@@QAEXXZ,?EndUpdateEntries@CGraphicDataBank@@QAEXXZ]
+DEBT 009d5200 +93    agree_unverified ?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z
+OK   009d58a0 +144   agree_pdb        ?Close@CBankFileAsync@@UAEXXZ
+OK   009d5f80 +73    split_fixable    ??0CBankFileAsync@@QAE@XZ   [landed: ??0CBankFile@N_009d5f80@@QAE@XZ,??0CBankFile_Retail@@QAE@XZ,??0CBase_009d5f80@@QAE@XZ]
+OK   009d6490 +14d   split_fixable    ??1CBankFileAsync@@UAE@XZ   [landed: ??1CBankFile@N_009d6490@@UAE@XZ]
+OK   009e9f40 +61    split_fixable    ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z   [landed: ?DisplayProgress@@YIXABVCCharString@@M_N1@Z,?DisplayProgress@@YIXABVCCharString@@_NM1@Z,?DisplayProgress@NFactory006ac910@@YIXABVCCharString@@_NMH@Z,?ReportStat]
+OK   00a3a410 +118   agree_pdb        ?AddFile@CWADBank@@QAEXABVCWideString@@@Z
+OK   00bfea14 +16b   agree_std        _free
+OK   012442dc +7b    agree_pdb        ??_7CWADBank@@6B@
+OK   01375459 +1     agree_pdb        ?GAllowDataGeneration@@3_NA
+DEBT 0137545a +14    agree_unverified ?g_WADBuildLevels@@3_NA
+FAIL RELOC_NAME: ?GetDefaultBankBlockSize@@YAKXZ -> 00997b30 labelled '_global::ReturnConst_2048_00997b30'
+FAIL SHARED_HEADER_AVAILABLE (row) CBankFileAsync: #include "engine/CBankFileAsync.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWADBank: #include "engine/CWADBank.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBankFile: #include "engine/CBankFile.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

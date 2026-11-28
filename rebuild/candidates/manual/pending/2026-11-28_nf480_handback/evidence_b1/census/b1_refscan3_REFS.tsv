@@ -1,0 +1,8 @@
+symbol	status	addresses
+?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ	NONE	
+?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ	NONE	
+?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	NONE	
+?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z	NONE	
+?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	REFS	0083c800
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z	NONE	
+?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	NONE	

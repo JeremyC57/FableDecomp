@@ -1,0 +1,17 @@
+006e1080 CTCDParticleEmitter::SetPEmitter RELOCATION_MATCH
+OK   006e0e80 +82    agree_pdb        ?SendCreationCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z
+OK   006e0f10 +22    split_fixable    ?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z   [landed: ?Notify@Target4@@QAEXXZ]
+OK   006e1080 self   split_fixable    ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z   [landed: ?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z]
+OK   0099efb0 +7a    split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4CCharString@@QAEAAV0@ABV0@@Z,??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   00a01b10 +39    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+FAIL 00a01b50 +16    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAXXZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL 00a01b90 +4b    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3]
+OK   00a01c10 +65    split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   00aee8c0 +30    agree_pdb        ?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ
+FAIL 0125a26c +46    split_fixable    ??_7CIntelligentPointerEmitter@@6B@   [landed: ??_7?$CIntelligentPointer@VCParticleEmitter@@@@6B@,??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@]
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleEmitter: #include "engine/CParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIntelligentPointerEmitter: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

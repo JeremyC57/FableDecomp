@@ -1,0 +1,19 @@
+00941550 CAIStateGroup_KidPlayHopscotch::OnActivate RELOCATION_MATCH
+OK   004c73d0 +3b    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00687540 +4a    agree_pdb        ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z
+OK   008fcfc0 +22    agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+FAIL 00941550 self   agree_unverified ?OnActivate@CAIStateGroup_KidPlayHopscotch@@QAEXXZ
+FAIL 00a01b50 +19    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CMessageEventManager: #include "engine/CMessageEventManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMessageEventManager: #include "engine/CMessageEventManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroup_KidPlayHopscotch: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

@@ -1,0 +1,31 @@
+##### 00449cb0 NOT_EQ sections=2 renames=?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z -> ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z | ?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z -> ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z
+  RELOC ('COMDAT', '?SwapToHero@CPlayerManager@@QAEXJ@Z', '.text')
+  UND delta -['?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z', '?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z'] +['?GetPlayer@CPlayerManager@@QAEAAUCPlayer@@J@Z', '?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAU1@@Z'] (expected -['?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z', '?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z'] +['?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z', '?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z'])
+##### 00502170 ALL_EQ sections=14 renames=?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z -> ?GetThingFilenameFromLevelFilename@CWorldMap@@SI?AVCWideString@@ABV2@@Z
+
+##### 006e1080 ALL_EQ sections=8 renames=?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z -> ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+
+##### 00810fe0 ALL_EQ sections=6 renames=?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00810fe0@@XZ -> ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+
+##### 00811040 ALL_EQ sections=6 renames=?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ -> ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+
+##### 0083c690 ALL_EQ sections=10 renames=?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ -> ?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ
+
+##### 00857b70 ALL_EQ sections=7 renames=?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ -> ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+
+##### 008c0900 ALL_EQ sections=25 renames=?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z -> ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+
+##### 00941550 ALL_EQ sections=2 renames=?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ -> ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+
+##### 00b3b6d0 ALL_EQ sections=5 renames=?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z -> ?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z
+
+##### 006aeea0 ALL_EQ sections=28 renames=?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z -> ?IsCreatureValidFollower@CTCFollowed@@QBE_NABVCThingAICreature@@PA_N@Z
+
+##### 006eb390 ALL_EQ sections=31 renames=?ApplyBlockResponse@CTCCombat@@QAEXPAVCThing@@@Z -> ?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z
+
+##### 008c8180 ALL_EQ sections=21 renames=?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ -> ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ
+
+##### 008cb780 ALL_EQ sections=18 renames=?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ -> ?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ
+
+##### 00962a90 ALL_EQ sections=4 renames=?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z -> ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z
+

@@ -1,0 +1,1 @@
+b1: 15 rows + 12 definers; duplicates HEAD 0 -> new 0; NEW_UNRESOLVED 0; new names defined 12/12; HEAD unresolved stand-ins 16 -> new 1; PASS; old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj

@@ -20,21 +20,25 @@ class CParticleEmitter { public:
     void Kill();                                // 0x00AEE8C0
 };
 }
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00A01B90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z (was ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z)
+class CBaseObject;
 struct CBaseIntelligentPointer {
     virtual void v00();
     void* m_pItem;                              // +0x04
     CBaseIntelligentPointer();                  // 0x00A01B10
     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
     void* GetPItem() const;                     // 0x00A01B50
-    void SetPItem(void* item);                  // 0x00A01B90
+    void SetPItem(CBaseObject*);                  // 0x00A01B90
 };
 struct CIntelligentPointerEmitter : CBaseIntelligentPointer {   // vtable 0x0125A26C
     virtual void v00();
     CIntelligentPointerEmitter() {}
-    CIntelligentPointerEmitter(NParticleEngine::CParticleEmitter* item) { SetPItem(item); }
+    CIntelligentPointerEmitter(NParticleEngine::CParticleEmitter* item) { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
     CIntelligentPointerEmitter& operator=(const CIntelligentPointerEmitter& other)
     {
-        SetPItem(other.CBaseIntelligentPointer::GetPItem());
+        SetPItem(reinterpret_cast<CBaseObject*>(other.CBaseIntelligentPointer::GetPItem()));
         return *this;
     }
     NParticleEngine::CParticleEmitter* GetPItem() const { return (NParticleEngine::CParticleEmitter*)CBaseIntelligentPointer::GetPItem(); }

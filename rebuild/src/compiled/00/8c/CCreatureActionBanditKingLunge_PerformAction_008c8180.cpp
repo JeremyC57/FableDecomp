@@ -136,20 +136,24 @@ class CTCDExplosion { public:
  public: void SetThingAsImmune(CThing&); };
 struct CTCDriver41 {
 };
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00692910 ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ (was ?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ)
+class CGameDefinitionManager;
+class CCreatureAction_BanditKingLunge;
 class CCreatureActionBase { public:
     virtual void v00();
     unsigned char _pad04[4];
     CBaseIntelligentPointer PCreature;                // +0x08
     CThing* GetCreature() const { return ((CThing*)PCreature.GetPItem()); }
-    CDefinitionManager* GetPDefinitionManager() const;   // 0x00692910
-};
+ protected: CGameDefinitionManager const& PeekDefinitionManager() const; public: friend class ::CCreatureAction_BanditKingLunge; };
 class CCreatureAction_BanditKingLunge : public CCreatureActionBase { public:
     void PerformAction();
 };
 
 void CCreatureAction_BanditKingLunge::PerformAction()
 {
-    long index = GetPDefinitionManager()->GetDefGlobalIndexFromName("THING_EXPLOSION_TWINBLADE_POUND");
+    long index = ((CDefinitionManager*)(&reinterpret_cast<const CCreatureActionBase*>(this)->PeekDefinitionManager()))->GetDefGlobalIndexFromName("THING_EXPLOSION_TWINBLADE_POUND");
     if (index > 0) {
         C3DVector offset = GetCreature()->GetPhysics()->GetFacing() * 1.5f;
         C3DVector position = GetCreature()->GetPos() + offset;

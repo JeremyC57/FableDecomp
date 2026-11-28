@@ -174,19 +174,23 @@ struct CTCShotDefinitionBase {
               float a, float b, CDefPointer<CMeleeCombatAbilityDef>* ability);   // 0x007C0690
 };
 
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00A01B90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z (was ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z)
+class CBaseObject;
 struct CBaseIntelligentPointer {
     virtual void v00();
     CThingCreatureBase* m_pItem;
     CBaseIntelligentPointer();                         // 0x00A01B10
     virtual ~CBaseIntelligentPointer();                        // 0x00A01C10
     CThingCreatureBase* GetPItem() const;              // 0x00A01B50
-    void SetPItem(CThing* item);                       // 0x00A01B90
+    void SetPItem(CBaseObject*);                       // 0x00A01B90
 };
 struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
     virtual void v00();
     CIntelligentPointer() { }
-    CIntelligentPointer(CThing* item) { SetPItem(item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+    CIntelligentPointer(CThing* item) { SetPItem(reinterpret_cast<CBaseObject*>(item)); }
+    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(reinterpret_cast<CBaseObject*>(other.GetPItem())); return *this; }
 };
 
 class CCombatActionBase { public:

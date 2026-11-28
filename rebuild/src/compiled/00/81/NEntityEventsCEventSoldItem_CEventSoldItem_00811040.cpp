@@ -11,10 +11,14 @@ struct CThing_00811040 {
     unsigned char m_flags;                         // +0x91
 };
 
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00A01B50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ (was ?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ)
+class CBaseObject;
 struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
     virtual void v00();
     void* m_pItem;                                 // +0x04
-    CThing_00811040* GetPItem();                      // 0x00A01B50
+    CBaseObject* GetPItem() const;                      // 0x00A01B50
     virtual ~CBaseIntelligentPointer();                    // 0x00A01C10
 };
 
@@ -41,9 +45,9 @@ struct CEventSoldItem : CEventBase {                      // vtable 0x01272378
 NEntityEvents::CEventSoldItem::~CEventSoldItem()
 {
     if (m_ownsItem) {
-        if (m_item.GetPItem()) {
-            if (!(m_item.GetPItem()->m_flags & 1))
-                ((CThing*)(m_item.GetPItem()))->Kill(0);
+        if (reinterpret_cast<CThing_00811040*>(m_item.GetPItem())) {
+            if (!(reinterpret_cast<CThing_00811040*>(m_item.GetPItem())->m_flags & 1))
+                ((CThing*)(reinterpret_cast<CThing_00811040*>(m_item.GetPItem())))->Kill(0);
         }
     }
 }

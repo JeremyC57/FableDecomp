@@ -1,0 +1,19 @@
+00b3b6d0 CEngineResourceManager::SetupVertexShaderResource RELOCATION_MATCH
+FAIL 0098b860 +3b    split_fixable    ?CreateResource@CShaderRenderManager@@QAE?AUCShaderResourcePointer@@XZ   [landed: ?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ]
+FAIL 00a5d7c0 +c2    split_fixable    ?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z   [landed: ?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z]
+OK   00a5d8b0 +d3    agree_pdb        ?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z
+FAIL 00b3b6d0 self   split_fixable    ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShaderBankNo@@ABVCCharString@@ABVCVertexShaderInput@@@Z   [landed: ?SetupVertexShaderResource@CEngineResourceManager@@AAEXW4EShaderBankNo@@ABVCCharString@@ABVCVertexShaderInput@@@Z]
+OK   00bfe9bc +74    agree_pdb        ??3@YAXPAX@Z
+OK   01436e14 +36    agree_pdb        ?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderResource: #include "engine/CShaderResource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CShaderResource: #include "engine/CShaderResource.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CVertexShaderInput: #include "engine/CVertexShaderInput.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCPPointerInfoNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CShaderResourcePointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CShaderDataBankNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineResourceManagerNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z	004faff0	00502170	NF480 b1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+delete	?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00810fe0@@XZ	00a01b50	00810fe0	NF480 b1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+delete	?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ	00a01b50	00811040	NF480 b1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+delete	?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z	00a5d7c0	00b3b6d0	NF480 b1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+delete	?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z	006d4e60	006aeea0	NF480 b1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+add	?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z	00733cf0	006eb390	NF480 b1: the respelt caller binds the PDB spelling at this target; no line bound it before
+delete	?ApplyBlockResponse@CTCCombat@@QAEXPAVCThing@@@Z	00733cf0	006eb390	NF480 b1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+delete	?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ	00692910	008c8180	NF480 b1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it

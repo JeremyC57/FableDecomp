@@ -1,0 +1,16 @@
+00449cb0	BAD	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z -> none	004498c0
+00449cb0	BAD	?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z -> none	004888c0
+00502170	OK	?GetThingFilenameFromLevelFilename@CWorldMap@@SI?AVCWideString@@ABV2@@Z -> 004faff0	004faff0
+006e1080	OK	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z -> 00a01b90	00a01b90
+00810fe0	OK	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ -> 00a01b50	00a01b50
+00811040	OK	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ -> 00a01b50	00a01b50
+0083c690	OK	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ -> 004c7a00	004c7a00
+00857b70	OK	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ -> 00a01b50	00a01b50
+008c0900	OK	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z -> 00a01b90	00a01b90
+00941550	OK	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ -> 00a01b50	00a01b50
+00b3b6d0	OK	?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z -> 00a5d7c0	00a5d7c0
+006aeea0	OK	?IsCreatureValidFollower@CTCFollowed@@QBE_NABVCThingAICreature@@PA_N@Z -> 006d4e60	006d4e60
+006eb390	OK	?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z -> 00733cf0	00733cf0
+008c8180	OK	?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ -> 00692910	00692910
+008cb780	OK	?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ -> 004c7990	004c7990
+00962a90	OK	?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z -> 006edc50	006edc50

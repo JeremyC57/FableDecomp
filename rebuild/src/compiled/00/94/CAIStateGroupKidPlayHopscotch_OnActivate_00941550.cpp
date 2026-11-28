@@ -30,10 +30,14 @@ class CWorld { public:
 };
 
 #pragma pack(push, 1)
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00A01B50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ (was ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ)
+class CBaseObject;
 struct CBaseIntelligentPointer {
     void* __vftable;
     CThing* m_pItem;
-    CThing* GetPItem();                     // 0x00A01B50
+    CBaseObject* GetPItem() const;                     // 0x00A01B50
 };
 
 class CAIBrain { public:
@@ -63,7 +67,7 @@ void CAIStateGroup_KidPlayHopscotch::OnActivate()
 {
     ++m_gamesStarted;
     CThing* creature = PBrain->Creature;
-    CThing* marker = m_pMarker.GetPItem();
+    CThing* marker = reinterpret_cast<CThing*>(m_pMarker.GetPItem());
     CMessageEventManager* messages = GetWorld().m_pMessageManager;
-    messages->AddMessage((EMessageEventType)(0x18), 9999999, *((C3DVector*)&marker->GetPos()), creature, m_pMarker.GetPItem(), 0.0f, 0.0f, 0);
+    messages->AddMessage((EMessageEventType)(0x18), 9999999, *((C3DVector*)&marker->GetPos()), creature, reinterpret_cast<CThing*>(m_pMarker.GetPItem()), 0.0f, 0.0f, 0);
 }

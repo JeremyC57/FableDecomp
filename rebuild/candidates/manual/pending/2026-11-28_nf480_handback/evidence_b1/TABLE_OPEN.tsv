@@ -1,0 +1,6 @@
+kind	symbol	target	note
+TABLE_OPEN	?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	00a01b90	witness 006e1080 moves; no proven remaining binder and the census is incomplete (TOO_MANY; held out: TOO_MANY): line left unchanged
+TABLE_OPEN	?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	00a01b50	witness 00857b70 moves; no proven remaining binder and the census is incomplete (TOO_MANY; held out: TOO_MANY): line left unchanged
+TABLE_OPEN	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z	00a01b90	witness 008c0900 moves; no proven remaining binder and the census is incomplete (TOO_MANY; held out: TOO_MANY): line left unchanged
+TABLE_OPEN	?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ	00a01b50	witness 00941550 moves; no proven remaining binder and the census is incomplete (TOO_MANY; held out: TOO_MANY): line left unchanged
+TABLE_OPEN	?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ	004c7990	witness 008cb780 moves; no proven remaining binder and the census is incomplete (TOO_MANY; held out: TOO_MANY): line left unchanged

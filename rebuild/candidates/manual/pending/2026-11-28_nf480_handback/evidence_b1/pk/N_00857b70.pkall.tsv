@@ -1,0 +1,5 @@
+# leaf ?ProcessPlayerControl@CCombatActionBase@@IAEXXZ
+# leaf ?ProcessPlayerControl@CCombatActionBase@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?GetInterface@Creature@@QAE_NPAPAVCTCCombat@@J@Z

@@ -1,0 +1,7 @@
+# leaf ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z
+# leaf ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerEmitter@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerEmitter@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@CIntelligentPointerEmitter@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerEmitter@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointerEmitter@@UAEPAXI@Z

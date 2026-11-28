@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	004c7a00	0083c800	NF480 b1: the witness 0083c690 moved to the PDB spelling; 0083c800 still binds it (compiled HEAD object names the symbol, D5); census incomplete (TOO_MANY), line kept

@@ -29,7 +29,6 @@ class CWideString { public:
     ~CWideString();                                     // 0x0099B510
 };
 namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b); }   // 0x009E9F40
-CWideString __fastcall GetThingFilenameFromLevelFilename(const CWideString& levelFile);    // 0x004FAFF0
 unsigned long GetDefaultBankBlockSize();                // 0x00997B30
 extern bool GAllowDataGeneration;                          // 0x01375459 (Ego_r / FableWin / Ego_d publics; NF236: was g_WADBuildEnabled)
 extern bool g_WADBuildLevels;                           // 0x0137545A
@@ -62,10 +61,13 @@ public:
     CWADBank() { }
     void AddFile(const CWideString& fileName);          // 0x00A3A410 ?AddFile@CWADBank@@QAEXABVCWideString@@@Z (Ego_r / FableWin.pdb; naming wave 20, chunk 686)
 };
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x004FAFF0 ?GetThingFilenameFromLevelFilename@CWorldMap@@SI?AVCWideString@@ABV2@@Z (was ?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z)
 class CWorldMap { public:
     void GetLevelFilesFromWorldFile(const CWideString& worldFile, vector<CWideString>& levelFiles);   // 0x00501D30
     void CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile);
-};
+ public: static CWideString __fastcall GetThingFilenameFromLevelFilename(CWideString const&); };
 CWideString* ReadLevelFileList(const CWideString& worldFile, CWideString* first, CWideString* last);
 // Same-TU stand-in for GetLevelFilesFromWorldFile 0x00501D30 (retail's LTCG knowledge): with its body visible VC7.1
 // knows the level-file vector's address does not escape, so begin/end stay in registers across the later calls.
@@ -94,7 +96,7 @@ void CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideStr
         NProgressDisplay::DisplayProgress("Updating WAD bank entries", -1.0f, false, false);
         CWideString levelFile(levelFiles[i]);
         bank.AddFile(levelFile);
-        CWideString thingFile = GetThingFilenameFromLevelFilename(levelFiles[i]);
+        CWideString thingFile = CWorldMap::GetThingFilenameFromLevelFilename(levelFiles[i]);
         bank.AddFile(thingFile);
     }
     bank.EndUpdateEntries();

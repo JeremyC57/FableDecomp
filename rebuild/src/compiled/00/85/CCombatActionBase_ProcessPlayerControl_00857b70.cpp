@@ -54,7 +54,11 @@ struct Creature {
 };
 bool FABLE_FASTCALL IsThingCarryingMeleeWeapon(Creature* creature); //006A15A0
 struct CBaseObjectPointer {void* object;unsigned long refcount;};
-struct CBaseIntelligentPointer {virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;Creature* GetPItem()const;}; //00A01B50
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00A01B50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ (was ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ)
+class CBaseObject;
+struct CBaseIntelligentPointer {virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;CBaseObject* GetPItem() const;}; //00A01B50
 class CCreatureActionBase { public:
     virtual ~CCreatureActionBase();
     virtual void Validate()const;virtual void EditUpdate(float);virtual void PerformAction();virtual void FinishAction();
@@ -84,7 +88,7 @@ class CCombatActionBase:public CCreatureActionBase { public:
     void FrameUpdate();
 };
 void CCombatActionBase::ProcessPlayerControl(){
-    Creature* creature=PCreature.GetPItem();
+    Creature* creature=reinterpret_cast<Creature*>(PCreature.GetPItem());
     if(IsStrikeEventFinishedBeingActive()){
         float frameRate=(float)CMainGameComponent::GetConstantFPS();
         long afterStrike=LastStrikeEventEndTime+1;
@@ -94,7 +98,7 @@ void CCombatActionBase::ProcessPlayerControl(){
                 float angle=creature->GetCurrentRelativeMovementAngleXY();movement.RotateXY(angle);
                 if(FramesRunning-afterStrike>(long)(frameRate*0.4f)){
                     FinishAction();CTCCombat* combat;
-                    PCreature.GetPItem()->GetInterface(&combat,48);combat->ResetComboChainPos();
+                    reinterpret_cast<Creature*>(PCreature.GetPItem())->GetInterface(&combat,48);combat->ResetComboChainPos();
                 }
             }
         }

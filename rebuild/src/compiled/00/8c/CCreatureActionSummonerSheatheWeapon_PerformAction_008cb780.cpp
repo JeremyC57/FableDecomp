@@ -65,6 +65,10 @@ class CDefinitionManager { public:
 public:
     long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
 };
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x004C7990 ?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ (was ?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ)
+class CGameDefinitionManager;
 class CThing { public:
     unsigned char _pad0[0x20];
     unsigned long m_presentBits[9];             // +0x20
@@ -73,7 +77,6 @@ class CThing { public:
     CDefPointer<CCreatureDef> PDef;             // +0x70
     unsigned char _pad74[0x91 - 0x74];
     unsigned char m_flags91;                    // +0x91 bit 0: dead
-    CDefinitionManager* GetDefinitionManager(); // 0x004C7990
     CDefPointer<CCreatureDef> GetDef() const { return PDef; }
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
     {
@@ -88,7 +91,7 @@ class CThing { public:
         }
         return false;
     }
-};
+ public: CGameDefinitionManager const& PeekDefinitionManager() const; };
 class CBaseObject;
 class CBaseObjectPointer;
 class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
@@ -140,7 +143,7 @@ void CCreatureAction_SummonerSheatheWeapon::PerformAction()
         CThing* weapon = carrying->GetThingInPrimarySlot();
         if (weapon && !(weapon->m_flags91 & 1)) {
             carrying->RemoveThing(*weapon);
-            long slot = PCreature.GetPItem()->GetDefinitionManager()->GetDefGlobalIndexFromName("CARRY_SLOT_PRIMARY_SHEATHE");
+            long slot = ((CDefinitionManager*)(&reinterpret_cast<const CThing*>(PCreature.GetPItem())->PeekDefinitionManager()))->GetDefGlobalIndexFromName("CARRY_SLOT_PRIMARY_SHEATHE");
             carrying->PutThingInCarrySlot(*weapon, slot, true);
         }
     }

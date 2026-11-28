@@ -1,0 +1,34 @@
+0083c690 CThingSwitch::SwitchTriggerPlayerOnlyMultipleTimesInArea RELOCATION_MATCH
+FAIL 0040f020 +114   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004498c0 +80    split_fixable    ?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z   [landed: ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z,?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z,?sub_4498c0@@YIXPAX@Z]
+FAIL 00449910 +62    split_fixable    ?GetPlayer@CPlayerManager@@QBEPBVCPlayer@@J@Z   [landed: ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z,?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z]
+OK   00487dc0 +87    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   004c79f0 +5b    agree_pdb        ?PeekPlayerManager@CThing@@IBEABVCPlayerManager@@XZ
+OK   004c7a00 +79    split_fixable    ?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ   [landed: ?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ,?GetPlayerManager@CThingAICreature@@QAEPAVCPlayerManager@@XZ]
+OK   006a4d00 +1d    agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   008113c0 +143   agree_pdb        ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+OK   0083c690 self   agree_pdb        ?SwitchTriggerPlayerOnlyMultipleTimesInArea@CThingSwitch@@IAEXXZ
+OK   0083cf20 +13b   agree_pdb        ??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z
+OK   0099a330 +69    agree_pdb        ?IsValid@CInitBaseClass@@QBE_NXZ
+OK   00bfea1a +12c   agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCEntityEvents: #include "engine/CTCEntityEvents.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerManager: #include "engine/CPlayerManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingSwitch: #include "engine/CThingSwitch.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCEntityEvents: #include "engine/CTCEntityEvents.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerManager: #include "engine/CPlayerManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingSwitch: #include "engine/CThingSwitch.h"
+FAIL LOCAL_CLASS CEventBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEventTriggered: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (23)

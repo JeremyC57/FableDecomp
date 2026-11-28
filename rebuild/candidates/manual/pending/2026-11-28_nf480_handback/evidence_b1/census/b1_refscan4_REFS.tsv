@@ -1,0 +1,6 @@
+symbol	status	addresses
+?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z	NONE	
+?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z	NONE	
+?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z	NONE	
+?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ	NONE	
+?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	NONE	

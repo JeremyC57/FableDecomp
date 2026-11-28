@@ -1,0 +1,3 @@
+00449cb0	?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	004498c0
+00449cb0	?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z	?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z	004888c0
+00962a90	?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z	006edc50

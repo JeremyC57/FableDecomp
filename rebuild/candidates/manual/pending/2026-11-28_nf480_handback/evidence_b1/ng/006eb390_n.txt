@@ -1,0 +1,55 @@
+006eb390 CCombatManager::SetupNextSequenceForAttacker RELOCATION_MATCH
+FAIL 0040f020 +210   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004365b0 +162   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   005daa00 +178   agree_pdb        ?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
+OK   005daa40 +108   agree_pdb        ?IsProjectileWeapon@CTCWeapon@@QBE_NXZ
+OK   006623f0 +126   agree_pdb        ?GetMeleeWeaponDef@CThingCreatureBase@@QBEJXZ
+OK   00662400 +b2    agree_pdb        ?GetRangedWeaponDef@CThingCreatureBase@@QBEJXZ
+OK   00662410 +232   split_fixable    ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ   [landed: ?IsCombatant@CThing@@QAE_NXZ]
+OK   006a1440 +9b    split_fixable    ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ   [landed: ?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ,?GetWeaponInHand@CTCInventoryAbilities@@QBEPAVCThing@@XZ]
+OK   006e9700 +a7    agree_pdb        ?IsCreatureOnOuterRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
+OK   006ea2c0 +65    agree_pdb        ?PerformSequenceReset@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z
+OK   006eae20 +191   split_fixable    ?GetBestSequenceIndexAttackerOnDefender@CCombatManager@@ABEJABUCCombatantInfo@@0@Z   [landed: ?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z]
+OK   006eb390 self   agree_pdb        ?SetupNextSequenceForAttacker@CCombatManager@@AAEXAAUCCombatantInfo@@@Z
+FAIL 006f0250 +56    split_unknown    ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z   [landed: ?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z]
+OK   00733cf0 +22b   split_fixable    ?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z   [landed: ?ApplyBlockResponse@CTCCombat@@QAEXPAVCThing@@@Z]
+OK   008af990 +253   agree_pdb        ?GetBestSpeechForCreature@CombatDialogueManager@@QBEKABVCThingCreatureBase@@0ABVCCombatManager@@@Z
+OK   008afc40 +260   agree_pdb        ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z
+OK   00a01b10 +1c3   split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +1de   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +1d5   split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a01c10 +1f0   split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   01238c6c +1d0   split_fixable    ??_7?$CIntelligentPointer@VCThing@@@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+FAIL SHARED_HEADER_AVAILABLE (row) CBaseObject: #include "engine/CBaseObject.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureDef: #include "engine/CCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarrying: #include "engine/CTCCarrying.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWeapon: #include "engine/CTCWeapon.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCombat: #include "engine/CTCCombat.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatSequenceBase: #include "engine/CCombatSequenceBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAttackingCombatantInfo: #include "engine/CAttackingCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatantInfo: #include "engine/CCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CombatDialogueManager: #include "engine/CombatDialogueManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatManager: #include "engine/CCombatManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseObject: #include "engine/CBaseObject.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureDef: #include "engine/CCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCCarrying: #include "engine/CTCCarrying.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCWeapon: #include "engine/CTCWeapon.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCCombat: #include "engine/CTCCombat.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatSequenceBase: #include "engine/CCombatSequenceBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAttackingCombatantInfo: #include "engine/CAttackingCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatantInfo: #include "engine/CCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CombatDialogueManager: #include "engine/CombatDialogueManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatManager: #include "engine/CCombatManager.h"
+FAIL LOCAL_CLASS CThingDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSequencePointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (35)

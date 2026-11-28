@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00449cb0	HOLD	?SwapToHero@CPlayerManager@@QAEXJ@Z	?SwapToHero@CPlayerManager@@QAEXJ@Z	objgate NOT_EQ; xrcheck ['BAD', 'BAD']; target 004498c0, 004888c0
+00962a90	HOLD	?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ	?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ	gates all pass (objgate ALL_EQ, vland RELOCATION_MATCH PASS both, name_gate NO_WORSE, pk OK, link PASS, xrcheck OK) but held: target 0x006EDC50 is the T3 nf293 FAMILY UNIT line (RegisterCombatant, 24 rows, all-or-nothing, one family per hand-back); a single caller may not move alone; target 006edc50

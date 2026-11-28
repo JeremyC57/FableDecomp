@@ -15,7 +15,10 @@ class CCharString { public:CCharString();~CCharString();void* Storage;};
 #endif
 enum EShaderBankNo {SHADER_BANK_DEFAULT=0};
 class CCharString;class CVertexShaderInput;struct CShaderDataBankNative;
-class CShaderResource { public:void OpenShaderBank(const CShaderDataBankNative*);void SetVertexShaderInput(const CVertexShaderInput&);}; //00a5d7c0,00a5d8b0
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00A5D7C0 ?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z (was ?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z)
+class CShaderResource { public:void OpenShaderBank(CShaderDataBank const*);void SetVertexShaderInput(const CVertexShaderInput&);}; //00a5d7c0,00a5d8b0
 struct CCountedObject {void Destroy();};
 struct CCPPointerInfoNative {unsigned long RefCount;void (CCountedObject::*DeleteFunc)();CCountedObject* Data;};
 struct CShaderResourcePointer {
@@ -33,6 +36,6 @@ struct CEngineResourceManagerNative {unsigned char EarlierMembers[0x960];CShader
 void CEngineResourceManagerNative::SetupVertexShaderResource(EShaderBankNo bank,const CCharString& name,const CVertexShaderInput& input){
  CShaderDataBankNative* shaderBank=&VShaderBanks[bank];shaderBank->OpenReadOnly(name,0x48);
  VShaderResources[bank]=NEngineInternal::GPShaderRenderManager->CreateResource();
- VShaderResources[bank].Data->OpenShaderBank(shaderBank);
+ VShaderResources[bank].Data->OpenShaderBank(reinterpret_cast<CShaderDataBank const*>(shaderBank));
  VShaderResources[bank].Data->SetVertexShaderInput(input);
 }

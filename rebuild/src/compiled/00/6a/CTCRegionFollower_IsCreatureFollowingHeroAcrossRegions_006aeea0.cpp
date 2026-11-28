@@ -103,8 +103,12 @@ class CTCSummonableCreature : public CTCBase { public:                          
     unsigned char _pad04[0x10 - 0x04];
     bool HasBeenSummoned;                               // +0x10
 };
+// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x006D4E60 ?IsCreatureValidFollower@CTCFollowed@@QBE_NABVCThingAICreature@@PA_N@Z (was ?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z)
+class CThingAICreature;
 class CTCFollowed : public CTCBase { public:                                    // interface 0xBC
-    bool IsCreatureValidFollower(CThing* creature, bool* reason);   // 0x006D4E60
+    bool IsCreatureValidFollower(CThingAICreature const&, bool*) const;   // 0x006D4E60
 };
 class CThing {
 public:
@@ -163,5 +167,5 @@ bool CTCRegionFollower::IsCreatureFollowingHeroAcrossRegions(const CThingAICreat
         return true;
     CTCFollowed* followed;
     ParentThing->PeekTC(TCI_FOLLOWED, &followed);
-    return followed->IsCreatureValidFollower(const_cast<CThingAICreature*>(&creature), 0);
+    return followed->IsCreatureValidFollower(*reinterpret_cast<CThingAICreature const*>(const_cast<CThingAICreature*>(&creature)), 0);
 }

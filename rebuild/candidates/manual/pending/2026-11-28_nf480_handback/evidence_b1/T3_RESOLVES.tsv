@@ -1,0 +1,11 @@
+batch	address	role	t3_line	status
+b1	004c7990	target	nf303 0x004C7990 port (census)	fully
+b1	004c7a00	target	nf311 0x004C7A00 port	partly (other spellings left: 1)
+b1	004faff0	target	nf308 0x004FAFF0 port	fully
+b1	00692910	target	nf303 0x00692910 port (census)	fully
+b1	006d4e60	target	nf307 0x006D4E60 port	fully
+b1	00733cf0	target	nf303 0x00733CF0 port (census)	fully
+b1	00a01b50	target	nf303 0x00A01B50 port (census)	partly (other spellings left: 41)
+b1	00a01b50	target	nf303 0x00A01B50 port (census)	partly (other spellings left: 42)
+b1	00a01b90	target	nf374 0x00A01B90 standin_alias port	partly (other spellings left: 18)
+b1	00a5d7c0	target	nf304 0x00A5D7C0 port	fully

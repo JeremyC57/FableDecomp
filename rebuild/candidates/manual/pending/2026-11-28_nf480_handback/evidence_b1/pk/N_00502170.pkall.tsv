@@ -1,0 +1,16 @@
+# leaf ?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+# leaf ?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z  source_a=yes  
+EQ	EQ	0050b420	c	pickany	18	18	n	n	??0CWADBank@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CWADBank@@UAE@XZ
+NEQ	NEQ	00501d30	a,b	strong	32	1087	y	y	?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCWideString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCWideString@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCWideString@@@@QAEAAVCWideString@@K@Z
+EQ_AMBIG	EQ	0040ec50	b,c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0043dd40	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0043f960	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004852d1	c	pickany	30	28	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	005d8135	c	pickany	30	28	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a606f0	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCWADBank@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1?$vector@VCWideString@@@@QAE@XZ

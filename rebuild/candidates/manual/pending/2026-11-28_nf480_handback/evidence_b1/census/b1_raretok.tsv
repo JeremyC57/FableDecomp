@@ -1,0 +1,9 @@
+?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z	-	cannot narrow (every component is in a shared header or too common)
+?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	-	cannot narrow (every component is in a shared header or too common)
+?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00810fe0@@XZ	CThing_00810fe0	00810fe0
+?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ	CThing_00811040	00811040
+?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	-	cannot narrow (every component is in a shared header or too common)
+?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	-	cannot narrow (every component is in a shared header or too common)
+?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z	-	cannot narrow (every component is in a shared header or too common)
+?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ	-	cannot narrow (every component is in a shared header or too common)
+?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ	-	cannot narrow (every component is in a shared header or too common)

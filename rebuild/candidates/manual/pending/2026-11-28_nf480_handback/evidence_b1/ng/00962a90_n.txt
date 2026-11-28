@@ -1,0 +1,18 @@
+00962a90 CAIStateGroup_VersusEnemyBase::OnActivate RELOCATION_MATCH
+OK   00662410 +a     split_fixable    ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ   [landed: ?IsCombatant@CThing@@QAE_NXZ]
+OK   006edc50 +50    split_fixable    ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z   [landed: ?RegisterCombatant@CCombatManager@@QAEXPAVCThing@@0_N@Z,?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z]
+OK   008fcfc0 +3b    agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+OK   00962a90 self   agree_pdb        ?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ
+FAIL 00a01b50 +19    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatManager: #include "engine/CCombatManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_VersusEnemyBase: #include "engine/CAIStateGroup_VersusEnemyBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatManager: #include "engine/CCombatManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

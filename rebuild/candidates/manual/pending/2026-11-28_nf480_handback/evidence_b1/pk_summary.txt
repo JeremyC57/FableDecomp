@@ -1,0 +1,15 @@
+00449cb0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?SwapToHero@CPlayerManager@@QAEXJ@Z
+00502170	H copies=14 neq=1 | N copies=14 neq=1	OK	leaf ?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+006e1080	H copies=5 neq=0 | N copies=5 neq=0	OK	leaf ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z
+00810fe0	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ??1CEventReceivedItem@NEntityEvents@@QAE@XZ
+00811040	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ??1CEventSoldItem@NEntityEvents@@QAE@XZ
+0083c690	H copies=9 neq=0 | N copies=9 neq=0	OK	leaf ?SwitchTriggerPlayerOnlyMultipleTimesInArea@CThingSwitch@@IAEXXZ
+00857b70	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?ProcessPlayerControl@CCombatActionBase@@IAEXXZ
+008c0900	H copies=20 neq=2 | N copies=20 neq=2	OK	leaf ?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ
+00941550	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?OnActivate@CAIStateGroup_KidPlayHopscotch@@QAEXXZ
+00b3b6d0	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?SetupVertexShaderResource@CEngineResourceManagerNative@@QAEXW4EShaderBankNo@@ABVCCharString@@ABVCVertexShaderInput@@@Z
+006aeea0	H copies=23 neq=2 | N copies=23 neq=2	OK	leaf ?IsCreatureFollowingHeroAcrossRegions@CTCRegionFollower@@QBE_NABVCThingAICreature@@@Z
+006eb390	H copies=29 neq=0 | N copies=29 neq=0	OK	leaf ?SetupNextSequenceForAttacker@CCombatManager@@AAEXAAUCCombatantInfo@@@Z
+008c8180	H copies=16 neq=2 | N copies=16 neq=2	OK	leaf ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ
+008cb780	H copies=16 neq=0 | N copies=16 neq=0	OK	leaf ?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ
+00962a90	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ

@@ -1,0 +1,25 @@
+00857b70 ProcessPlayerControl RELOCATION_MATCH
+FAIL 0040f020 +103   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 006a9640 +a9    split_fixable    ?GetCurrentRelativeMovementAngleXY@Creature@@QBEMXZ   [landed: ?GetCurrentRelativeMovementAngleXY@CThing@@QBEMXZ,?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QBEMXZ]
+OK   00733210 +11b   agree_pdb        ?ResetComboChainPos@CTCCombat@@QAEXXZ
+OK   00857b70 self   agree_pdb        ?ProcessPlayerControl@CCombatActionBase@@IAEXXZ
+OK   00a01b50 +e3    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a14040 +bb    agree_pdb        ?RotateXY@C3DVector@@QAEXM@Z
+OK   00bfea70 +47    agree_pdb        __ftol2
+OK   0129ba3c +8f    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+OK   01375550 +26    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA,?g_logicFramesPerSecond@@3JA]
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBaseObjectPointer: #include "engine/CBaseObjectPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCCombat: #include "engine/CTCCombat.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseObjectPointer: #include "engine/CBaseObjectPointer.h"
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Creature: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (16)

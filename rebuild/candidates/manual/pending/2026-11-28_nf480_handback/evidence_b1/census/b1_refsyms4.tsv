@@ -1,0 +1,5 @@
+?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z	00502170	00500eb0,00502620
+?OpenShaderBank@CShaderResource@@QAEXPBUCShaderDataBankNative@@@Z	00b3b6d0	00b3cb30
+?IsCreatureValidFollower@CTCFollowed@@QAE_NPAVCThing@@PA_N@Z	006aeea0	006d4e60
+?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ	008c8180	00846100
+?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	00962a90	006f4a00,006f4f30,007355f0,0095bcf0,0096ee90

@@ -1,0 +1,14 @@
+address	objgate	vland_head/new	name_gate	pk	xrcheck	link
+00502170	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+006e1080	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+00810fe0	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+00811040	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+0083c690	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+00857b70	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+008c0900	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+00941550	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+00b3b6d0	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+006aeea0	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+006eb390	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+008c8180	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj
+008cb780	ALL_EQ	RELOCATION_MATCH/RELOCATION_MATCH	NO_WORSE	OK	OK	old ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ still bound by 00962a90.obj

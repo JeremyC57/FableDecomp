@@ -1,0 +1,15 @@
+00449cb0	NOT_EQ	RELOC ('COMDAT', '?SwapToHero@CPlayerManager@@QAEXJ@Z', '.text'); UND delta -['?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z', '?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z'] +['?GetPlayer@CPlayerManager@@QAEAAUCPlayer@@J@Z', '?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAU1@@Z'] (expected -['?Ge
+00502170	ALL_EQ	
+006e1080	ALL_EQ	
+00810fe0	ALL_EQ	
+00811040	ALL_EQ	
+0083c690	ALL_EQ	
+00857b70	ALL_EQ	
+008c0900	ALL_EQ	
+00941550	ALL_EQ	
+00b3b6d0	ALL_EQ	
+006aeea0	ALL_EQ	
+006eb390	ALL_EQ	
+008c8180	ALL_EQ	
+008cb780	ALL_EQ	
+00962a90	ALL_EQ	
