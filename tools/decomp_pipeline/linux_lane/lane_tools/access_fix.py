@@ -2,7 +2,7 @@
 """Scripted T2 route: a landed row whose own compiled symbol differs from the PDB symbol only in the member's access letter and / or its
 `const` (naming tracker tier T2, fix `access`; docs/journal/2026-11/2026-11-23_naming_remainder.md). Generate-and-verify; writes candidate
 sources only under <work>.
-usage (repo root, lane env sourced, S set): python3 -u access_fix.py <work> [--max N] [--only addr,addr] [--wide] [--virtual] [--ret] [--alias] [--binders] [--rename] [--unit-self] [--pairs FILE]
+usage (repo root, lane env sourced, S set): python3 -u access_fix.py <work> [--max N] [--only addr,addr] [--wide] [--virtual] [--ret] [--alias] [--binders] [--rename] [--unit-self] [--pairs FILE] [--rename-pairs FILE]
 Edits, in the row's own local class model only (a declaration in a shared header is skipped: that is a header opt-in):
   - access: the declaration statement is wrapped as `<new>:` ... `<old>:`, so no member moves and no vtable slot changes;
   - const: `const` is added to or removed from the declaration and from the out-of-line definition `Class::Method(...)`.
@@ -126,8 +126,9 @@ if "--wide" in argv:
         # unit route (unit_fix.py): the self respell of a row whose old spelling callers still bind; unit_fix.py adds the callers
         open(f"{work}/UNITS.tsv", "w").write("address\told\tnew\n" + "".join(f"{w[0]}\t{w[7]}\t{w[6]}\n" for w in wide))
     rows = wide
-BINDERS = "--binders" in argv or "--rename" in argv or "--pairs" in argv
-RENAME = "--rename" in argv
+BINDERS = "--binders" in argv or "--rename" in argv or "--pairs" in argv or "--rename-pairs" in argv
+RENAME = "--rename" in argv or "--rename-pairs" in argv
+res_pre = []
 if BINDERS:
     # T1 binder respell: the target's own row already defines the PDB symbol P; a caller (table witness) still references a near-miss
     # spelling W (access / const only). Edit the CALLER's local model declaration so its reference becomes P. Proof: the caller's
@@ -166,9 +167,38 @@ if BINDERS:
         for l in open(argv[argv.index("--pairs") + 1]).read().splitlines()[1:]:
             B, P, W, T = l.split("\t")[:4]
             if B in ent: pool.append([B, "", "T2", "access", "", "1", P, W, "", T])
+    if "--rename-pairs" in argv:
+        # explicit caller renames (caller, P, W, T): W and P differ only in the member identifier, or only in a single-segment scope token
+        # (a made-up class / struct name). The token is renamed by whole word in the caller; proof as --rename. A scope token whose PDB class
+        # has engine/<Class>.h or is defined by another include is skipped: renaming the made-up struct to it would create a local model of
+        # a shared-header class (r450b), which is a header port.
+        def parts(s):
+            if s.startswith("??"):
+                m = re.match(r'\?\?(_?[0-9A-Z])(.*?)@@(.*)$', s); return ("??" + m.group(1), m.group(2), m.group(3)) if m else None
+            m = re.match(r'\?([^@?]+)@(.*?)@(.*)$', s); return (m.group(1), m.group(2), m.group(3)) if m else None
+        incl = None
+        pool = []
+        for l in open(argv[argv.index("--rename-pairs") + 1]).read().splitlines()[1:]:
+            B, P, W, T = l.split("\t")[:4]
+            if B not in ent: continue
+            a1, b1 = parts(W), parts(P)
+            if not (a1 and b1): continue
+            if a1[1] == b1[1] and a1[2] == b1[2] and a1[0] != b1[0] and not a1[0].startswith("?") and not b1[0].startswith("?"):
+                ren = a1[0] + "=" + b1[0]
+            elif a1[0] == b1[0] and a1[2] == b1[2] and a1[1] != b1[1] and re.fullmatch(r'\w+', a1[1]) and re.fullmatch(r'\w+', b1[1]):
+                if incl is None:
+                    incl = ""
+                    for root, _, fs in os.walk("rebuild/include"):
+                        for fn in fs:
+                            if fn.endswith(".h"): incl += open(os.path.join(root, fn), encoding="utf-8", errors="replace").read()
+                if os.path.exists(f"rebuild/include/engine/{b1[1]}.h") or re.search(r'\b(?:class|struct)\s+' + re.escape(b1[1]) + r'\b', incl):
+                    res_pre.append((B, "SKIP", W, P, f"scope {b1[1]} has a shared header or another include defines it (header port)")); continue
+                ren = a1[1] + "=" + b1[1]
+            else: continue
+            pool.append([B, "", "T2", "access", "", "1", P, W, "", T, ren])
     print("binder candidates", len(pool), flush=True)
     rows = pool
-res, head, new = [], [], []
+res, head, new = res_pre, [], []
 def block_end(t, i):
     """index just past the `}` matching the `{` at t[i-1]"""
     d = 1
@@ -189,7 +219,7 @@ for r in rows:
         path = "rebuild/src/compiled/" + ent[a]["Source"]; src_head = open(path, encoding="utf-8").read()
         if re.search(r'(?<![\w])' + re.escape(pn) + r'(?![\w])', src_head): res.append((a, "SKIP", old, good, f"the caller already uses the identifier {pn}")); continue
         if not re.search(r'(?<![\w])' + re.escape(wn) + r'(?![\w])', src_head): res.append((a, "SKIP", old, good, f"identifier {wn} not in the caller source")); continue
-        if re.search(r'#\s*include\s*"engine/', src_head) and SPLIT.match(good).group(2).rstrip("@") and \
+        if re.search(r'#\s*include\s*"engine/', src_head) and SPLIT.match(good) and SPLIT.match(good).group(2).rstrip("@") and \
            f'engine/{SPLIT.match(good).group(2).rstrip("@").split("@")[-1]}.h' in src_head:
             res.append((a, "SKIP", old, good, "the callee's class comes from a shared header (a header respell, not a caller edit)")); continue
         # every whole-word use of the identifier is renamed; objsec ALL_EQ under the one rename W -> P proves nothing else moved
