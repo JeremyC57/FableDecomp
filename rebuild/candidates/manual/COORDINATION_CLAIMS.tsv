@@ -672,3 +672,5 @@ date	account	item	kind	status	note
 2026-11-28	A	NF483 self-flip pool + CTCInventoryBase remainder	naming	claimed	agent NF483: 506-row self-flip pool (retail vftable slot, PDB virtual), R482-5 rows; no header changes
 2026-11-28	A	NF481 round 2 (T1 call-site lines)	naming	done	landed 78 rows (b3 b1 b2 b5 b6), 14 reverted at landing (r449d); agree_pdb 31,088
 2026-11-28	A	NF483 self-flip pool + CTCInventoryBase remainder	naming	done	b1 + b2 landed (43 self flips); rest in pending/2026-11-28_nf483_handback
+2026-11-28	A	NF484 self-flip pool round 2	naming	claimed	agent NF484: R483-1 pilot, header-chain collisions, (b) object check; no header changes
+2026-11-28	A	NF485 T1 call-site lines round 3	naming	claimed	agent NF485: NF481 residue-next, q2 tests, R481-3/7/11 research
