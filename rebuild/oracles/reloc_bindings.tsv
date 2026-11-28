@@ -192,7 +192,6 @@ fpair_00a03bb0	00a03bb0	00445920
 ?InnerActivate@@YIXPAUCInner@@PAXE@Z	004495d0	00449650
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00449cb0
 ?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z	004498c0	00449cb0
-?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z	004888c0	00449cb0
 ??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0044a5a0
 ??_7CIntelligentPointer@@6B@	01231c4c	00487b80
 ??_7CPhysicsDef@@6B@	01231e34	0044c146
@@ -547,7 +546,6 @@ _FreeThing@4	00451b82	00453630
 ??9CWideString@@QBE_NPBG@Z	0099b150	0048db98
 ?GFVXToAX@@YIMM@Z	009e1e10	0048dbc3
 ?GFVYToAY@@YIMM@Z	009e1e40	0048dbc3
-?g_screenWidth@@3NA	013961e8	0048dbc3
 ?g_pGameUI@@3PAUCGameUI@@A	013b8790	0048f230
 ?SetButton1OverrideText@CSubtitleRenderer@@QAEXABVCCharString@@@Z	0048f7c0	004908da
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCWideString@@1111KM_N2@Z	00492973	00492e4b
@@ -1723,7 +1721,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?g_framesPerSecond@@3JA	01375550	00643f13
 ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ	004a9210	00644179
 ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z	0044a2a0	00644424
-?g_CoordinateWidth@@3NA	013961e8	00644424
 ?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ	00438570	006448a4
 ?erase@CRetailDamageList@NPlayerGui@@QAE?AUiterator@12@U312@@Z	00655125	00644ce2
 ?UpdateCounter@CDrawQuestInfo@NPlayerGui@@QAEXJJJ@Z	00644e3c	00644efd
@@ -4079,9 +4076,8 @@ __imp__MoveWindow@24	01440334	009be490
 ?g_virtualPixelScaleX@@3NA	013ca800	009be980
 ?g_virtualPixelScaleY@@3NA	013ca808	009be980
 ?g_virtualScreenHeight@@3NA	013961f0	009ead60
-?g_virtualScreenWidth@@3NA	013961e8	009be980
+?g_virtualScreenWidth@@3NA	013961e8	009ead60
 _floor	00bfeb8a	009be980
-?g_VirtualScreenWidth_013961e8@@3NA	013961e8	009bece0
 __imp__GetWindowRect@8	01440308	009bed10
 ?EndRender@CRenderManagerCore@@QAEXXZ	00a0b520	009bef50
 ?InitVirtualPixels@CDisplayManagerSetRenderTargetView@@QAEXXZ	009be980	009bf160
@@ -4172,8 +4168,6 @@ __imp__InitializeCriticalSection@4	0143fee4	009d5eb0
 ?InsertGrow@CRetailVector_CElement60_009de890@@QAEXPAUCElement60_009de890@@ABU2@ABUSScalarTag@@K_N@Z	009e1750	009e1870
 ?g_TimerStartCount_013cb2f0@@3_JA	013cb2f0	009e1cb0
 __imp__timeGetTime@0	014404b4	009e1cb0
-?g_FableVirtualWidth_013961E8@@3NA	013961e8	009e1d00
-?g_FableVirtualHeight_013961F0@@3NA	013961f0	009e1d50
 ?VIRTUAL_SCREEN_WIDTH@@3NA	013961e8	009e1da0
 ?SymbolExists@CSymbolMap@@QBE_NABVCCharString@@@Z	009e51c0	009e2b40
 ?GetEntry@CFontBankB_009e2b40@@QAEPAUCFontEntry_009e2b40@@J@Z	00a5f0a0	009e2b40
@@ -35672,7 +35666,7 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?IsRendering@CRenderManagerCore@@QAE_NXZ	00a0aa60	00499880
 ?SetAWindow@CRenderManagerCore@@QAEXABVC2DBoxI@@@Z	00a0aa90	00499880
 ?g_ProgressScreenHeight@@3NA	013961f0	00499d90
-?g_ProgressScreenWidth@@3NA	013961e8	00499880
+?g_ProgressScreenWidth@@3NA	013961e8	00499d90
 ?g_bProgressDisplayEnabled@@3_NA	01375445	00499c50
 ?g_bProgressDisplaySuppressed@@3_NA	013b89d3	00499c50
 ?g_formatCursor@@3PAHA	0129ba48	009e3620
@@ -36409,7 +36403,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?AddMaintainedEventsToEventStore@CKeyboardDX@@QAEXXZ	00a668e0	00ab6240
 ?EmptyEventStore@CKeyboardDX@@QAEXXZ	00a66760	00ab6240
 ?ProcessMaintainedEventsFromEvent@CKeyboardDX@@QAEXPBVCInputEvent@@@Z	00a669e0	00ab6240
-?UpdateEvents@CKeyboardDX@@QAEXXZ	00ab6240	00ab69f0
 ?UpdateKeyStates@CKeyboardDX@@IAE_NXZ	00ab5ff0	00ab69f0
 ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	004cf810	00ad71b0
 ?_M_erase@?$_Rb_tree@KV?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@V?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@V?$less@K@2@V?$allocator@V?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@V?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@Z	00ad5240	00ad71b0
@@ -38614,3 +38607,4 @@ _COS_45	013bad6c	0121ee10
 ?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ	005b40e6	0089b390
 ?StartSneaking@CTCStealth@@QAEXXZ	00747560	008a1300
 ?Uninitialise@CTextureManager@@QAEXXZ	00a696d0	009fd640
+?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z	004888c0	00449cb0

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_screenWidth@@3NA	013961e8	0048dbc3	NF480 r2a_1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+delete	?g_CoordinateWidth@@3NA	013961e8	00644424	NF480 r2a_1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it
+delete	?g_VirtualScreenWidth_013961e8@@3NA	013961e8	009bece0	NF480 r2a_1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it

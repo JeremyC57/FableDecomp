@@ -1,0 +1,37 @@
+addr       parity           behav  name
+0048dbc3   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0048dbc3   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048dbc3   RELOCATION_MATCH PASS   GetBlackBarHeight
+00499880   RELOCATION_MATCH PASS   RenderProgress
+00644424   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00644424   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00644424   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00644424   WARN RELOC_NAME: ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z -> 0044a2a0 labelled 'CPlayerManager::DrawGetEnvironmentInfo'
+00644424   RELOCATION_MATCH PASS   Draw
+009be980   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009be980   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009be980   WARN RELOC_ALIAS: _floor -> 00bfeb8a is the import thunk 'MSVCR71.DLL::floor'
+009be980   RELOCATION_MATCH PASS   InitVirtualPixels
+009bece0   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+009bece0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009bece0   RELOCATION_MATCH PASS   GetVVisibleTelevisionScreenArea
+009e1d00   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1d00   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1d00   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1d00   WARN RELOC_ALIAS: _floor -> 00bfeb8a is the import thunk 'MSVCR71.DLL::floor'
+009e1d00   RELOCATION_MATCH LINK_FAIL GFRoundVXToNearestPixel
+009e1d50   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1d50   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1d50   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1d50   WARN RELOC_ALIAS: _floor -> 00bfeb8a is the import thunk 'MSVCR71.DLL::floor'
+009e1d50   RELOCATION_MATCH LINK_FAIL GFRoundVYToNearestPixel
+
+WINS: 5
+  0048dbc3 RELOCATION_MATCH CSubtitleRenderer::?GetBlackBarHeight@CSubtitleRenderer@@ABEMXZ
+  00499880 RELOCATION_MATCH CProgressDisplay::?RenderProgress@CProgressDisplay@@AAEXABVCCharString@@M_N1@Z
+  00644424 RELOCATION_MATCH NPlayerGui_CDrawSpiritScores::Draw
+  009be980 RELOCATION_MATCH CDisplayManager::InitVirtualPixels
+  009bece0 RELOCATION_MATCH CDisplayManager::GetVVisibleTelevisionScreenArea

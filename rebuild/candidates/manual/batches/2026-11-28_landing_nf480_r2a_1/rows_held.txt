@@ -1,0 +1,2 @@
+009e1d00	landing recheck ('RELOCATION_MATCH', 'LINK_FAIL') symbol ?GFRoundVXToNearestPixel@@YIMN@Z
+009e1d50	landing recheck ('RELOCATION_MATCH', 'LINK_FAIL') symbol ?GFRoundVYToNearestPixel@@YIMN@Z

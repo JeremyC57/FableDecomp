@@ -36,3 +36,9 @@ link377.py, xrcheck438.py, warncmp.py, defobj.py, nf.py, src.py, prefam.sh, scre
   apply_table_copy.py  unchanged copy of naming_batch/apply_table.py, always run with FABLE_ROOT=<sandbox>.
 Census passes for a batch (finalize480 merges them): 1 tablescan480 prep + ref_scan480; 2 raretok480 + ref_scan480; 3 witness480 +
 ref_scan480; 4 held-out candidates (test precheck failed) with ref_scan480 --no-tests. Release census locks with tablescan480 release.
+Round 2 changes:
+  tablescan480.py  census candidates are no longer locked (coordinator 2026-11-28: census compiles take no locks); CENSUS_LOCKS=1 restores it.
+  finalize480.py   accepts the data-respell link shape: 0 definers, old names unresolved at HEAD, only the PDB data names unresolved after,
+                   duplicates not up (NF302 Q2); the reason carries a link note.
+  sandbox480.py    batches without rows.txt (table-only, e.g. t1) are applied table-only.
+  classrank480.py  groups port-blocked lines (STATUS + COORD_NEXT_ROUND.tsv) by PDB class -> work/CLASS_RANK.tsv (copied to CLASS_RANK.tsv).

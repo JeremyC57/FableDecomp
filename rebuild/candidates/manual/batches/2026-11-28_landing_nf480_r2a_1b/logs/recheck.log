@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009e1d00   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1d00   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1d00   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1d00   WARN RELOC_ALIAS: _floor -> 00bfeb8a is the import thunk 'MSVCR71.DLL::floor'
+009e1d00   RELOCATION_MATCH PASS   GFRoundVXToNearestPixel
+009e1d50   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009e1d50   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009e1d50   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009e1d50   WARN RELOC_ALIAS: _floor -> 00bfeb8a is the import thunk 'MSVCR71.DLL::floor'
+009e1d50   RELOCATION_MATCH PASS   GFRoundVYToNearestPixel
+
+WINS: 2
+  009e1d00 RELOCATION_MATCH _global::?GFRoundVXToNearestPixel@@YIMN@Z
+  009e1d50 RELOCATION_MATCH _global::?GFRoundVYToNearestPixel@@YIMN@Z

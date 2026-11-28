@@ -13,10 +13,14 @@ struct CThingCalls {
 };
 class CThingPlayerCreature : public CThingCalls { };
 
-struct CPlayer {
+// Naming (NF480 gen + k1 key fix, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x004498C0 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z (was ?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z)
+//   0x004888C0 ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z (was ?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z)
+class CPlayer { public:   // NF480 k1 (R480-5): class key as both PDBs give it (?...AAVCPlayer@@); remangles only the two respelt callees
     unsigned char _pad00[0x28];
     long          Number;                                   // +0x28
-    bool SwitchPlayerCharactersWith(CPlayer* other);  // 0x004888C0
+    bool SwitchPlayerCharactersWith(CPlayer&);  // 0x004888C0
     CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0
 };
 
@@ -28,17 +32,17 @@ class CPlayerManager { public:
     long          PlayerNeutral;                            // +0x18
     long          MainPlayer;                               // +0x1c
     bool IsPlayer(long player) const;                             // 0x00449880
-    CPlayer* GetPlayer(long player);                  // 0x004498C0
+    CPlayer& GetPlayer(long);                  // 0x004498C0
     void SwapToHero(long player);
 };
 
 void CPlayerManager::SwapToHero(long player)
 {
     if (IsPlayer(player)) {
-        CPlayer* newPlayer = GetPlayer(player);
-        CPlayer* oldPlayer = GetPlayer(MainPlayer);
+        CPlayer* newPlayer = (&GetPlayer(player));
+        CPlayer* oldPlayer = (&GetPlayer(MainPlayer));
         MainPlayer = newPlayer->Number;
-        if (!newPlayer->SwitchPlayerCharactersWith(oldPlayer))
+        if (!newPlayer->SwitchPlayerCharactersWith(*(oldPlayer)))
             MainPlayer = oldPlayer->Number;
         if (oldPlayer->GetPControlledCreature())
             ((CThing*)(oldPlayer->GetPControlledCreature()))->Kill(true);

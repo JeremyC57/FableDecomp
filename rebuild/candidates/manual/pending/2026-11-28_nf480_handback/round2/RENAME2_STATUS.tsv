@@ -1,0 +1,14 @@
+source	address	status	detail
+rename2	0x0048DBC3	done	batch r2a_1 ACCEPT
+rename2	0x00499880	done	batch r2a_1 ACCEPT
+rename2	0x00644424	done	batch r2a_1 ACCEPT
+rename2	0x009BE980	done	batch r2a_1 ACCEPT
+rename2	0x009BECE0	done	batch r2a_1 ACCEPT
+rename2	0x009E1D00	done	batch r2a_1 ACCEPT
+rename2	0x009E1D50	done	batch r2a_1 ACCEPT
+rename2	0x00936070	residue	functor rename moves the caller's graded template self: needs a self-identity check
+rename2	0x00C3DFD0	residue	GameCODA row, no object in rename2; not attempted
+rename2	0x00C3EC80	residue	GameCODA row, no object in rename2; not attempted
+rename2	0x00C3EE10	residue	GameCODA row, no object in rename2; not attempted
+rename2	0x00C56860	residue	GameCODA row, no object in rename2; not attempted
+rename2	0x00C56CD0	residue	GameCODA row, no object in rename2; not attempted

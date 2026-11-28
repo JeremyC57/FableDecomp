@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00449cb0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00449cb0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00449cb0   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00449cb0   RELOCATION_MATCH PASS   SwapToHero
+
+WINS: 1
+  00449cb0 RELOCATION_MATCH CPlayerManager::?SwapToHero@CPlayerManager@@QAEXJ@Z

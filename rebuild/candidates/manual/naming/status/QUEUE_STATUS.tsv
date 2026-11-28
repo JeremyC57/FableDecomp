@@ -2113,8 +2113,8 @@ line	tag	address	correct_symbol	status	other_spellings
 2458	codex50	006b01d0	?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	open	?ResetPosition@CTCPhysicsBase_Calls@@QAEXABVC3DVector@@@Z || ResetPosition
 2459	codex50	013d28d4	?CurrentAlignment@CMemoryAllocatorBase@@1KA	partial	?g_AllocatorAlignment@@3KA || ?g_CurrentAlignment@@3KA || ?g_LastAllocatorUsage_013d28d4@@3JA || ?g_LastAllocatorUsage_013d28d4@@3KA
 2460	codex50	013d28d8	?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA	partial	?g_AllocatorAlignmentShift@@3KA || ?g_CurrentAlignmentShift@@3KA || ?g_LastAllocatorChunkCounter_013d28d8@@3JA || ?g_LastAllocatorChunkCounter_013d28d8@@3KA || ?g_LastAllocatorChunkCounter_013d28d8@@3PAUCMemoryAreaChunk@@A
-2461	codex50	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_CoordinateWidth@@3NA || ?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_FableVirtualWidth_013961E8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualScreenWidth_013961e8@@3NA || ?g_VirtualWidth@@3NA || ?g_screenWidth@@3NA || ?g_virtualScreenWidth@@3NA
-2462	codex50	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_FableVirtualHeight_013961F0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
+2461	codex50	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualWidth@@3NA || ?g_virtualScreenWidth@@3NA
+2462	codex50	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
 2463	codex50	013bac48	?MAIN_FOCAL_POSITION_NAME@@3VCCharString@@B	closed	
 2464	codex50	013bac50	?TARGETING_CURSOR_POSITION_NAME@@3VCCharString@@B	closed	
 2465	codex50	013ca828	?GDefStringTable@@3VCDefStringTable@@A	partial	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A
@@ -2184,8 +2184,8 @@ line	tag	address	correct_symbol	status	other_spellings
 2548	c649	009a4ec0	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	closed	
 2549	c649	009bedc0	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	closed	
 2550	c649	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	partial	?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z
-2551	c649	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_CoordinateWidth@@3NA || ?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_FableVirtualWidth_013961E8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualScreenWidth_013961e8@@3NA || ?g_VirtualWidth@@3NA || ?g_screenWidth@@3NA || ?g_virtualScreenWidth@@3NA
-2552	c649	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_FableVirtualHeight_013961F0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
+2551	c649	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualWidth@@3NA || ?g_virtualScreenWidth@@3NA
+2552	c649	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
 2553	c649	00989b50	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z	open	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXJPBVC4DVector@@@Z || ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z || ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z
 2559	c650	00af5090	?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAU?$_List_iterator@PAVCParticle@NParticleEngine@@U?$_Nonconst_traits@PAVCParticle@NParticleEngine@@@std@@@std@@@Z	partial	?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z || ?ClearParticle@CParticleSystem@NParticleEngine@@QAEXAAV?$_List_iterator@V?$_List_val@PAVCParticle@NParticleEngine@@V?$allocator@PAVCParticle@NParticleEngine@@@std@@@std@@@std@@@Z
 2560	c650	00af56e0	?DeleteAllParticles@CParticleSystem@NParticleEngine@@QAEXXZ	partial	?Stop@CParticleSystem@@QAEXXZ
@@ -5465,8 +5465,8 @@ line	tag	address	correct_symbol	status	other_spellings
 7423	land1011aq	0122d70e	??_C@_00CNPNBAHC@?$AA@	no_binding	
 7424	land1011aq	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	partial	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ || ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableFill_006a3180@@@FableFill_006a3180@@6B@ || ??_7?$CIntelligent
 7425	land1011aq	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
-7426	land1011aq	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_CoordinateWidth@@3NA || ?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_FableVirtualWidth_013961E8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualScreenWidth_013961e8@@3NA || ?g_VirtualWidth@@3NA || ?g_screenWidth@@3NA || ?g_virtualScreenWidth@@3NA
-7427	land1011aq	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_FableVirtualHeight_013961F0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
+7426	land1011aq	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualWidth@@3NA || ?g_virtualScreenWidth@@3NA
+7427	land1011aq	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
 7428	land1011aq	01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A	closed	
 7429	land1011aq	013b8384	?g_pRenderManager2D@@3PAVCRenderManager2D@@A	partial	?GPRenderManager@@3PAVCRenderManager@@A || ?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A
 7430	land1011aq	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
@@ -9468,8 +9468,8 @@ line	tag	address	correct_symbol	status	other_spellings
 11709	land1120nf127	00988020	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	closed	
 11710	landB1120b6	00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	partial	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z || ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
 11711	landB1120b6	00aeb790	?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z	closed	
-11712	landB1120b6	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_CoordinateWidth@@3NA || ?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_FableVirtualWidth_013961E8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualScreenWidth_013961e8@@3NA || ?g_VirtualWidth@@3NA || ?g_screenWidth@@3NA || ?g_virtualScreenWidth@@3NA
-11713	landB1120b6	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_FableVirtualHeight_013961F0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
+11712	landB1120b6	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualWidth@@3NA || ?g_virtualScreenWidth@@3NA
+11713	landB1120b6	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
 11714	landB1120b6	009e1e10	?GFVXToAX@@YIMM@Z	closed	
 11715	landB1120b6	009e1e40	?GFVYToAY@@YIMM@Z	closed	
 11716	landB1120b6	013ca828	?GDefStringTable@@3VCDefStringTable@@A	partial	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A

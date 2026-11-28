@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z	004888c0	00449cb0	NF480 k1_1: the respelt caller binds the PDB spelling at this target; no line bound it before
+delete	?SwitchPlayerCharactersWith@CPlayer@@QAE_NPAU1@@Z	004888c0	00449cb0	NF480 k1_1: ref_scan census (compiled HEAD objects of every landed row naming the identifier) finds no row outside the run still referencing it

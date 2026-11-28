@@ -665,3 +665,4 @@ date	account	item	kind	status	note
 2026-11-28	A	T1 caller respells, signature tails: 382 caller rows (w22/agentNF480/ENTRIES.tsv)	naming	claimed	agent NF480
 2026-11-28	A	T1 caller respells, made-up scopes and data symbols: 1,092 caller rows (w22/agentNF481/ENTRIES.tsv)	naming	claimed	agent NF481
 2026-11-28	A	T1 scope / identifier / access caller renames: 183 caller rows	naming	claimed	coordinator scripted routes (access_fix --rename-pairs / --pairs)
+2026-11-28	A	NF480 round 2	naming	done	landed t1, r2a_1, r2a_1b, k1_1 (agree_pdb 31,044)

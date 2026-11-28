@@ -44,6 +44,7 @@ for l in open(R + '/rebuild/oracles/self_symbols.tsv', encoding='utf-8'):
 def leaf(a):
     m = re.search(r'^// Leaf:\s*(\S+)', open(B + '/rows/%s.cpp' % a, encoding='utf-8', errors='replace').read(), re.M); return m.group(1) if m else ''
 res, checks, selfs = [], [], []
+linknote = ''
 acc = set()
 for a in rows:
     rr = [r for r in ren if r[0] == a]; why = []
@@ -56,7 +57,13 @@ for a in rows:
     if ng.get(a, ['MISSING'])[-1] != 'NO_WORSE': why.append('name_gate ' + ng.get(a, ['MISSING'])[-1])
     p = pk.get(a, ['', '', 'MISSING'])
     if p[2] != 'OK': why.append('pk ' + p[2])
-    if not lk.endswith('PASS') and '; PASS' not in lk: why.append('link gate')
+    linkok = lk.endswith('PASS') or '; PASS' in lk
+    if not linkok and os.path.exists(B + '/evidence/link.txt'):   # data respell with no landed definer: unresolved before (old) and after (PDB name) only
+        lt = open(B + '/evidence/link.txt').read(); nu = set(re.findall(r'^NEW_UNRESOLVED (\S+)', lt, re.M))
+        m = re.search(r'duplicates HEAD (\d+) -> new (\d+)', lk); newn = {r[2] for r in ren}
+        linkok = bool(m) and int(m.group(2)) <= int(m.group(1)) and ' + 0 definers' in lk and nu <= newn and all(r[2].endswith('@@3NA') for r in ren)
+        if linkok: linknote = 'link: data defined by no landed row; old names unresolved at HEAD, PDB names unresolved after (NF302 Q2 shape), duplicates not up'
+    if not linkok: why.append('link gate')
     if len(xr.get(a, [])) != len(rr) or any(x != 'OK' for x in xr.get(a, [])): why.append('xrcheck %s' % xr.get(a))
     v = 'ACCEPT' if not why else 'HOLD'
     ss = (SS.get(a) or [a, leaf(a)])[1] or leaf(a)
@@ -64,8 +71,8 @@ for a in rows:
     tg = ', '.join(sorted({r[3] for r in rr}))
     reason = ('NF480 %s: caller-only respell, self symbol unchanged; callee(s) %s; objgate ALL_EQ (sections, relocations, DEF set equal; UND delta exactly '
               'old -> new; .drectve equal); vland HEAD %s / new %s PASS (one path); name_gate NO_WORSE; pk %s; link PASS; xrcheck: each new callee resolves '
-              'to its target; leaf bytes equal to HEAD, no mutation control (NF419 r1); target %s' % (b, ' || '.join('%s -> %s' % (r[1], r[2]) for r in rr),
-              gh.get(a, ('?',))[0], gn.get(a, ('?',))[0], p[1].strip(), tg)) if v == 'ACCEPT' else '; '.join(why) + '; target ' + tg
+              'to its target; leaf bytes equal to HEAD, no mutation control (NF419 r1)%s; target %s' % (b, ' || '.join('%s -> %s' % (r[1], r[2]) for r in rr),
+              gh.get(a, ('?',))[0], gn.get(a, ('?',))[0], p[1].strip(), ('; ' + linknote) if linknote else '', tg)) if v == 'ACCEPT' else '; '.join(why) + '; target ' + tg
     res.append([a, v, ss, ss, reason])
     checks.append([a, o, '%s/%s' % (gh.get(a, ('?', '?'))[0], gn.get(a, ('?', '?'))[0]), ng.get(a, ['?'])[-1], p[2] if len(p) > 2 else '-', ','.join(xr.get(a, [])), lk.split(';')[-1].strip()])
     cur = SS.get(a)

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	?g_ProgressScreenWidth@@3NA	013961e8	00499d90	NF480 r2a_1: the witness 00499880 moved to the PDB spelling; 00499d90 still binds it (compiled HEAD object names the symbol, D5)
+rewitness	?g_virtualScreenWidth@@3NA	013961e8	009ead60	NF480 r2a_1: the witness 009be980 moved to the PDB spelling; 009ead60 still binds it (compiled HEAD object names the symbol, D5)

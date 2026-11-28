@@ -24,6 +24,7 @@ mirror(R + '/rebuild/oracles', sb + '/rebuild/oracles', keep=('reloc_bindings.ts
 shutil.copy(R + '/rebuild/oracles/reloc_bindings.tsv', sb + '/rebuild/oracles/reloc_bindings.tsv')
 rows = {}
 for b in bs:
+    if not os.path.exists(A + '/batches/%s/rows.txt' % b): continue
     for a in open(A + '/batches/%s/rows.txt' % b).read().split():
         import csv
         v = {r['address']: r['verdict'] for r in csv.DictReader(open(A + '/batches/%s/RESULTS.tsv' % b), delimiter='\t')}

@@ -21,7 +21,7 @@ class CSystemManager
     CDisplayManager* PDisplayManager;
 };
 
-double g_FableVirtualWidth_013961E8 = 1280.0;
+double VIRTUAL_SCREEN_WIDTH = 1280.0;
 static C2DExtentsI g_Dimensions = {640, 480};
 static CDisplayManager g_DisplayManager;
 static CSystemManager g_SystemManager;

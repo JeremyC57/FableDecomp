@@ -1,0 +1,4 @@
+DEF ?Update@CKeyboardDX@@UAE_NXZ
+DEF ?UpdateAcquired@CKeyboardDX@@QAEXXZ
+UND ?UpdateKeyEvents@CKeyboardDX@@IAE_NXZ
+UND ?UpdateKeyStates@CKeyboardDX@@IAE_NXZ

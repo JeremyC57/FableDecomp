@@ -1,4 +1,5 @@
 #include <math.h>
+// Naming (NF480 r2a, 2026-11-28): the global at 0x013961F0 is bound under its PDB data name VIRTUAL_SCREEN_HEIGHT (was g_FableVirtualHeight_013961F0; rename2 reject, T3 rename2).
 
 #include "rebuild_abi.h"
 // GFRoundVYToNearestPixel(double y) -- round a virtual-screen coordinate down to the nearest whole render-target pixel
@@ -27,7 +28,7 @@ class CSystemManager
     CDisplayManager* PDisplayManager;                // +0x60
 };
 
-extern double g_FableVirtualHeight_013961F0;
+extern double VIRTUAL_SCREEN_HEIGHT;
 
 CSystemManager* FABLE_FASTCALL GFGetSystemManager();
 
@@ -36,7 +37,7 @@ float FABLE_FASTCALL GFRoundVYToNearestPixel(double y)
     CDisplayManager* displayManager =
         GFGetSystemManager()->PDisplayManager;
     const double onePixel =
-        g_FableVirtualHeight_013961F0 /
+        VIRTUAL_SCREEN_HEIGHT /
         displayManager->GetRenderTargetDimensions().Y;
     const fable_i32 pixel =
         static_cast<fable_i32>(floor(y / onePixel));

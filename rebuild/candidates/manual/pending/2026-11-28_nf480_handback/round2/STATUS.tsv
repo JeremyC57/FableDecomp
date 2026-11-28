@@ -1,0 +1,567 @@
+caller	kind	target	status	detail
+004022b0	A_ident_tail	013b8384	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00404a80	A_ident_tail	013b7cd8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00407040	A_ident_tail	009e4bc0	residue	call site: callee text not B->M / B.M ('DeleteFile') [shape name+ret]
+00408820	A_ident_tail	013b864f	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00409140	A_ident_tail	009c05c0	residue	call site: callee text not B->M / B.M ('GetSupportedAntialiasingLevels') [shape name+p0]
+00409fd0	A_ident_tail	0129a168	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape data]
+00412c50	A_tail	00412a50	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope+p1]; round 2: witness compiled, still references the old spelling (line kept)
+00412d20	A_tail	0040fef0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope+p0+p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+00412d20	B_scope_tail	00412a50	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope+p1]; round 2: witness compiled, still references the old spelling (line kept)
+004179ee	A_ident_tail	013b8384	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00418c3b	B_all	0041a2b0	residue	call site: member call through DECL_REF_EXPR [shape scope+name]
+00418c3b	A_tail	009e97b0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0041b800	A_tail	0122f5a4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0041b800	A_tail	0122f5ac	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0041b800	A_tail	0122f5d4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00444ed0	A_tail	004432b0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00449cb0	A_tail	004498c0	done	batch k1_1 ACCEPT
+00449cb0	A_tail	004888c0	done	batch k1_1 ACCEPT
+0044c030	A_ident_tail	0044a140	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0044f7fe	A_ident_tail	0044f81a	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+004563fe	A_ident_tail	0045641a	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00464498	A_ident_tail	00463950	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0046ab33	A_tail	0046aca8	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+00475aa6	A_tail	00475b93	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p0+p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+0047c290	A_tail	0047ba50	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+0047c500	A_tail	0047bb90	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+0048f50c	A_tail	00a0ccd0	rejected	retype changes the code (unsigned short -> wchar_t) (brief: a retype that changes the code is residue / T3)
+0048f50c	S_rename	013961e8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+0049e7c0	B_scope_tail	00403d20	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0049e7c0	A_tail	009ea060	residue	call site: member call through DECL_REF_EXPR [shape ret]
+004a6e30	A_ident_tail	0129cb44	residue	data symbol: the generator has no data route (row: libclang parse errors at HEAD) [shape data]
+004abe60	A_ident_tail	004abe90	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+004b2510	A_tail	00500eb0	rejected	retype changes the code (bool -> CWorldMap::ELoadType) (brief: a retype that changes the code is residue / T3)
+004b2510	A_tail	00501990	rejected	retype changes the code (bool -> CWorldMap::ELoadType) (brief: a retype that changes the code is residue / T3)
+004b3060	A_ident_tail	004b2ca0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+004ce4e0	A_tail	004cdc40	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+004e7cc3	B_scope_tail	005bff07	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+004e7cc3	A_tail	01243558	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+004e7cc3	A_tail	0124356c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+004e9d71	A_tail	004e9f20	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+004fde80	A_tail	0040f8a0	skipped-port	template scope or member template (shared-header route) [shape p0+p1]
+004fe510	A_tail	00820b80	rejected	retype changes the code (long -> bool) (brief: a retype that changes the code is residue / T3)
+00502170	B_scope_tail	004faff0	done	batch b1 ACCEPT
+00502170	A_tail	00501d30	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape p1+access]
+00502170	A_tail	009d5200	skipped-port	virtual PDB method on the row's own model of CBankFileAsync (layout) [shape storage]
+00506940	B_scope_tail	00436fb0	skipped-port	template scope or member template (shared-header route) [shape scope+ret]
+00506940	S_scope	01244284	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00506940	A_tail	01244ab4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00520c80	A_tail	00520330	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CEntityRuntimePersistence defined in the row more than once / in another scope [shape scope]
+00522720	A_tail	00520d00	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+00522880	A_ident_tail	00521eb0	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape name+p2+p3]
+00523b40	A_tail	00521eb0	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+00523cf0	A_tail	0052c6a0	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+005252b0	A_ident_tail	005239c0	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape name+p1]
+0052c7e0	A_tail	00531ec0	skipped-port	virtual PDB method on the row's own model of CComponent (layout) [shape storage]
+0052cc50	A_tail	01245db4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0052cc50	A_tail	01245dbc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0052cc50	A_tail	01245de4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0052d770	A_tail	01245db4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0052d770	A_tail	01245dbc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0053d150	A_tail	00533b50	skipped-port	virtual PDB method on the row's own model of CComponent (layout) [shape p0]
+0053d170	A_tail	0052cab0	skipped-port	virtual PDB method on the row's own model of CChangingStateComponent (layout) [shape p0]
+0053f120	A_tail	012468a4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0053f120	A_tail	012468ac	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0053f120	A_tail	012468d4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0053fc30	A_tail	012468a4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0053fc30	A_tail	012468ac	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0053fc30	A_tail	012468d4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005414a0	A_tail	0052cab0	skipped-port	virtual PDB method on the row's own model of CChangingStateComponent (layout) [shape p0+storage]
+005414a0	A_tail	00533b50	skipped-port	virtual PDB method on the row's own model of CComponent (layout) [shape p0+storage]
+00541870	A_tail	01246e18	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00541870	A_tail	01246e20	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00541870	A_tail	01246e44	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00544010	A_tail	01247330	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00544010	A_tail	01247338	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00544010	A_tail	0124735c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00544b70	A_tail	012475a0	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00545720	A_tail	01247840	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00545720	A_tail	01247848	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00545720	A_tail	0124786c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00546b00	A_tail	01247d98	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00546b00	A_tail	01247da0	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00546b00	A_tail	01247dc4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00546c90	A_tail	00533b50	skipped-port	virtual PDB method on the row's own model of CComponent (layout) [shape p0]
+00546d30	A_tail	01248034	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00546d30	A_tail	0124803c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00546d30	A_tail	01248064	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00547600	A_tail	0124857c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00547600	A_tail	01248584	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00547600	A_tail	012485ac	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00547ab0	A_tail	0124857c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00547ab0	A_tail	01248584	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00547ab0	A_tail	012485ac	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005482d0	A_tail	012487ec	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005482d0	A_tail	012487f4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005482d0	A_tail	0124881c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054a990	A_tail	0052cf40	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CChangingStateComponent defined in the row more than once / in another scope [shape scope+storage]
+0054e0b0	A_tail	01249528	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054e0b0	A_tail	01249530	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054e0b0	A_tail	01249554	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054ea00	S_scope	0122f598	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054ea00	A_tail	01249a30	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054ea00	A_tail	01249a38	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054ea00	A_tail	01249a5c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054f5c0	A_tail	01249c9c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054f5c0	A_tail	01249ca4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0054f5c0	A_tail	01249ccc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00550190	S_scope	0122f598	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00550190	A_tail	01249f6c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00550190	A_tail	01249f74	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00550190	A_tail	01249f9c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005517e0	A_tail	0124a1f4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005517e0	A_tail	0124a1fc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005517e0	A_tail	0124a224	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005545d0	A_tail	0124a46c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005545d0	A_tail	0124a474	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005545d0	A_tail	0124a49c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+005546f0	A_tail	0052c920	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CChangingStateComponent defined in the row more than once / in another scope [shape scope+access+storage]
+00555180	A_tail	0124a700	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00555180	A_tail	0124a708	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00555180	A_tail	0124a72c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00555cf0	A_tail	0040a740	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CUserProfileManager defined in the row more than once / in another scope [shape scope]
+00555cf0	B_all	0040d2a0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CUserProfileManager defined in the row more than once / in another scope [shape scope+name+ret+access+storage]
+00556980	A_tail	005580b0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CKeyRedefiner defined in the row more than once / in another scope [shape scope]
+00557000	A_ident_tail	00556a40	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00557d20	A_tail	00407cd0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CUserProfileManager defined in the row more than once / in another scope [shape scope+p0+p1]
+005580b0	A_tail	005578a0	skipped-port	type: enum EGameAction unknown to the row [shape p0+p1]
+00558540	A_tail	0124ad90	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558540	A_tail	0124ad98	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558540	A_tail	0124adbc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558b30	A_tail	0124ad90	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558b30	A_tail	0124ad98	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558b30	A_tail	0124adbc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558b90	A_tail	0124b01c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558b90	A_tail	0124b024	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00558b90	A_tail	0124b04c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559040	A_tail	0124b2a8	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559040	A_tail	0124b2b0	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559360	A_tail	0124b520	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559360	A_tail	0124b528	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559360	A_tail	0124b54c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559830	A_tail	0124b7b4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559830	A_tail	0124b7bc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00559830	A_tail	0124b7e4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055a9c0	A_tail	0124ba68	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055a9c0	A_tail	0124ba70	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055a9c0	A_tail	0124ba94	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055aba0	A_tail	0124ba68	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055aba0	A_tail	0124ba70	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055aba0	A_tail	0124ba94	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055b460	A_tail	0124bd00	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055b460	A_tail	0124bd08	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055b460	A_tail	0124bd2c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055ba20	A_tail	0124bf88	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055ba20	A_tail	0124bf90	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055ba20	A_tail	0124bfb4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+0055c5b0	A_tail	0041ab00	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CSprite defined in the row more than once / in another scope [shape scope]
+0055c600	A_tail	0041a850	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CSprite defined in the row more than once / in another scope [shape scope+const+storage]
+0055c650	A_tail	0052da20	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CObserver defined in the row more than once / in another scope [shape scope+p0+storage]
+0055f3b0	A_tail	005692b0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00560720	A_tail	005692b0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0056e330	A_tail	0084e420	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0056e5ec	A_tail	005bc65c	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+0056e60f	A_tail	005bc68f	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+0056fdc3	A_tail	005bd273	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+const]
+00574647	A_tail	005bc65b	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+0057469f	A_tail	005bc68e	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+0057832d	A_tail	0124f11c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00580371	A_ident_tail	004ddf0c	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope+name+p0+p1]; round 2: witness compiled, still references the old spelling (line kept)
+00581404	A_tail	0057f9e9	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p0+p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+00581404	A_tail	00581284	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+00581a3b	A_tail	005bc638	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+00581a54	A_tail	005bc649	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+00581b01	A_tail	005bc692	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+00582944	A_tail	005c0121	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+005850df	A_ident_tail	00584157	rejected	retype changes the code (int -> bool) (brief: a retype that changes the code is residue / T3)
+005959ab	A_tail	0059b4fe	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+005ad305	A_tail	005b3325	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+005b76d1	A_tail	00535ad0	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+005bdac5	A_tail	005bd273	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+p0+const]
+005bf77d	A_tail	005bf482	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape p0+const]
+005c12a1	A_tail	005c0a98	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p0+p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+005c2ad8	A_tail	005c19a3	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p0+p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+005e1020	A_tail	005e0e20	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+005f66d9	A_tail	005947b6	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope+p0]; round 2: witness compiled, still references the old spelling (line kept)
+005f6b47	A_tail	005bd1eb	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+00606d20	S_scope	005bff07	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00606d20	A_tail	01257a84	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00606d20	A_tail	01257a9c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+006116e0	A_tail	005bd4ea	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCInventoryBase defined in the row more than once / in another scope [shape scope+storage]
+006116e0	A_ident_tail	0060eeb0	rejected	retype changes the code (long -> bool) (brief: a retype that changes the code is residue / T3)
+00615e10	A_tail	00615e70	skipped-port	template scope or member template (shared-header route) [shape scope+p0+p1+p2]
+00633bf0	A_tail	013b8c88	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00636e90	A_tail	0084e420	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00647ab4	A_tail	007fffb0	skipped-held	row: in a pending RESERVED.tsv
+00657d90	A_ident_tail	00657ba0	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape name+access]
+00658020	B_scope_tail	0043cac0	residue	data symbol: the generator has no data route (template scope or member template (shared-header route)) [shape unparsed]
+00658020	A_ident_tail	00657c80	residue	call site: parameter 0 LongVector& -> std::vector<long, std::allocator<long>>& [shape name+p0+access]
+00658acb	A_tail	00658716	residue	call site: parameter 0 CLongVector const& -> std::vector<long, std::allocator<long>> const& [shape p0+access]
+0065b854	A_tail	006604eb	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+0065c781	A_tail	0065ad37	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+0065f056	A_tail	0082d2d0	skipped-port	generated row fails the clang precheck: no viable conversion from 'CDefPointer<const CSimBuildingDef>' to 'CDefPointer<CBuildingSimDefinition>'
+00663f50	S_scope	00669300	skipped-held	row: libclang parse errors at HEAD
+00663f50	B_scope_tail	00811190	skipped-held	row: libclang parse errors at HEAD
+00663f50	A_tail	00835c80	skipped-held	row: libclang parse errors at HEAD
+00667c00	A_tail	00664d40	skipped-port	generated row fails the clang precheck: 'this' argument to member function 'ReleaseTemporary' has type 'const CCombatTypeDef', but function is not marked const
+0066ea46	S_scope	00434840	skipped-port	class CFadeInFadeOutBase is defined in an included header without the PDB method (header change: _hdr batch) [shape scope]
+0066ea46	A_tail	0066e9e9	residue	call site: parameter 0 NHeroInformationScreens::CVector<NHeroInformationScreens::CBase const*>& -> std::vector<NHeroInformationScreens::CBase const*, std::allocator<NHeroInformationScreens::CBase const*>>& [shape p0]
+0067c020	A_tail	0045e011	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+0067c020	A_tail	0045ed25	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+0067c110	A_tail	0067aa40	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+0067c720	A_tail	00431f90	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+0067c720	A_tail	00471e44	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+0067c7e0	B_scope_tail	00431f90	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+0067c7e0	A_tail	00471e44	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00687db0	A_ident_tail	00a03b50	skipped-port	type: enum EInputDeviceType unknown to the row [shape name+ret]
+0068ae30	A_tail	005fb140	skipped-port	generated row fails the clang precheck: argument type 'C2DVector' is incomplete
+0068f9d0	A_tail	0068ef50	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00691870	A_tail	007e79c0	skipped-port	type: enum EFireheartMinigameInput unknown to the row [shape p0]
+00698430	A_ident_tail	00877c40	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTools defined in the row more than once / in another scope [shape scope+name+p0+p1+p2+p3+p4+p5+p6+const]
+00698d10	A_tail	00879620	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0069e980	S_rename	013961e8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+0069e980	S_rename	013961f0	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+0069e980	S_rename	013b7d70	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+0069e980	A_ident_tail	013b8384	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+0069e980	B_all	013bae1d	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+006a23e0	A_tail	006a2220	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape scope+p0+const]
+006a23e0	B_all	006b83e0	residue	call site: parameter 0 NRemap006a23e0::vector& -> std::vector<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser>> const& [shape scope+name+p0+p1]
+006a23e0	S_scope	00a01b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006a3130	S_scope	00a01b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006a3130	A_tail	00a01b90	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CBaseIntelligentPointer defined in the row more than once / in another scope [shape scope+p0]
+006a3130	B_scope_tail	01238c6c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+006a3180	S_scope	00a01b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006a3180	A_tail	00a01b90	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CBaseIntelligentPointer defined in the row more than once / in another scope [shape scope+p0]
+006a3180	B_scope_tail	01238c6c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+006a31d0	S_scope	00a01b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006a31d0	A_tail	00a01b90	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CBaseIntelligentPointer defined in the row more than once / in another scope [shape scope+p0]
+006a31d0	B_scope_tail	01238c6c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+006a3220	S_scope	00a01b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006a3220	A_tail	00a01b90	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CBaseIntelligentPointer defined in the row more than once / in another scope [shape scope+p0]
+006a3220	B_scope_tail	01238c6c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+006a3300	S_scope	00a01b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006a3300	A_tail	00a01b90	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CBaseIntelligentPointer defined in the row more than once / in another scope [shape scope+p0]
+006a3300	B_scope_tail	01238c6c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+006aeea0	A_tail	006d4e60	done	batch b1 ACCEPT
+006b4900	B_scope_tail	008814c0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006b4900	S_scope	008864a0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006b4900	A_tail	00888260	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CEnvironmentThemeSetDay defined in the row more than once / in another scope [shape scope+p0+const]
+006b4900	S_scope	008883c0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+006b84e0	A_tail	00881690	rejected	retype changes the code (ScreenEffectPriority -> NScreenEffect::ScreenEffectPriority) (brief: a retype that changes the code is residue / T3)
+006b8640	A_ident_tail	00880e50	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CScreenEffectPriorityStack defined in the row more than once / in another scope [shape scope+name]
+006b8640	A_tail	00884e90	residue	call site: parameter 0 CRadialBlurParams const& -> CEnvironmentSpellEffectInterface::CRadialBlurParams const& [shape p0]
+006b8640	A_tail	00884f60	residue	call site: parameter 0 CRadialBlurPositionParams const& -> CEnvironmentSpellEffectInterface::CRadialBlurPositionParams const& [shape p0]
+006b8640	A_tail	00884fe0	residue	call site: parameter 0 CScreenFilterParams const& -> CEnvironmentSpellEffectInterface::CScreenFilterParams const& [shape p0]
+006bbc30	A_tail	006bb860	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+006bbc30	A_tail	006bb940	skipped-port	non-call reference to the member (address taken / member pointer) [shape p1]
+006bc4d0	A_tail	006bd6a0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+006c9e40	A_tail	006c9d50	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+006cc6b0	A_tail	00a18f70	skipped-held	row: libclang parse errors at HEAD
+006cc6b0	A_tail	00a1cbf0	skipped-held	row: libclang parse errors at HEAD
+006d4b40	A_tail	006d4a20	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+006dd580	A_tail	006dc6a0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape p0+p1+const]; round 2: witness compiled, still references the old spelling (line kept)
+006dd580	A_tail	006dd4a0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+006e0db0	A_tail	006e0230	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+006e1080	A_tail	00a01b90	done	batch b1 ACCEPT
+006e9d10	A_tail	006e9200	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CCombatWheel defined in the row more than once / in another scope [shape scope]
+006eb390	A_ident_tail	00733cf0	done	batch b1 ACCEPT
+006eda80	A_tail	00747b80	rejected	retype changes the code (EDangerStatus -> NStealth::EDangerStatus) (brief: a retype that changes the code is residue / T3)
+006f9820	A_tail	006fade0	skipped-port	template scope or member template (shared-header route) [shape scope]
+006f9820	A_ident_tail	00a4ef90	residue	call site: callee text not B->M / B.M ('GetTimingEventNames') [shape name+p0]
+00703590	A_ident_tail	004be490	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCGraphicAppearance defined in the row more than once / in another scope [shape scope+name+p1+p2]
+00705190	A_tail	004c0c80	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00707930	A_tail	007070d0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+007092b0	A_tail	00708830	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+007132c0	A_tail	0099b720	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00714730	A_tail	004c9d60	residue	reference -> pointer parameter [shape p2+ret]
+00714730	S_scope	0125c818	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00717d40	S_scope	004cdb70	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00717d40	B_scope_tail	004cebb0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00717d40	S_scope	004d1db0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00717d40	A_tail	00717950	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0071ab20	A_tail	004c11f0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCGraphicAppearance defined in the row more than once / in another scope [shape scope+p0+const]
+0071dbd0	B_data	0071f930	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0071dbd0	A_tail	0081b0a0	skipped-port	generated row fails the clang precheck: no template named 'vector' in namespace 'std'
+0071de20	A_tail	00721240	skipped-port	template scope or member template (shared-header route) [shape scope]
+00724f80	A_tail	00724010	skipped-port	virtual PDB method on the row's own model of CTCPhysicsStandard (layout) [shape storage]
+00728000	A_tail	0126653c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00733690	A_tail	006668a0	residue	call site: parameter 1 CRetailVector<CAnimationEntry const*>& -> std::vector<CAnimationEntry const*, std::allocator<CAnimationEntry const*>>& [shape p1]
+0074ac80	A_tail	0074da40	skipped-port	template scope or member template (shared-header route) [shape scope]
+00750470	A_ident_tail	0070e8b0	residue	call site: parameter 0 CAnimFrameUpdate const& -> CAnimateThingUpdate const& [shape name+p0]
+00751bc0	A_tail	004bd200	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCGraphicAppearance defined in the row more than once / in another scope [shape scope]
+00753ba0	A_ident_tail	013bace4	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00753ba0	A_ident_tail	013bace8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00757f90	A_tail	00757b30	skipped-port	type: enum EBodyLocation unknown to the row [shape p0]
+0075daa0	A_ident_tail	00877c40	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTools defined in the row more than once / in another scope [shape scope+name+p0+p1+p2+p3+p4+p5+p6+const]
+0075e3f0	A_tail	0075ddf0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00762d80	A_ident_tail	007624e0	residue	call site: parameter 1 CPointVector const& -> std::vector<C3DVector, std::allocator<C3DVector>>& [shape name+p0+p1+ret]
+00762d80	A_tail	00762580	skipped-port	generated row fails the clang precheck: no template named 'CCountedPointer'
+0076e5d0	A_tail	0076e4d0	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+0076ea60	A_tail	0076e4d0	skipped-port	model CTCWeaponTrail has other overloads of GetLastWeaponTrailPoints [shape p0+p1+access]
+0076ea60	B_scope_tail	0076fb00	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00770790	A_tail	0076ff90	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00771230	A_ident_tail	004be4e0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCGraphicAppearance defined in the row more than once / in another scope [shape scope+name]
+007786f0	A_tail	00778610	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape p5]
+007786f0	B_data	00778900	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0077c3e0	A_tail	004bd390	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCGraphicAppearance defined in the row more than once / in another scope [shape scope+p0]
+0077d190	A_ident_tail	0070e8b0	residue	call site: parameter 0 CAnimFrameTime const& -> CAnimateThingUpdate const& [shape name+p0]
+0079e300	A_tail	0079deb0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+007a16f0	A_tail	007a0d90	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape p0+p3+access]
+007a16f0	A_tail	007a1380	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+007ab190	A_tail	007aac50	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+007b5370	A_tail	007b5210	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+007bdac7	A_tail	007bfe30	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCShotDefinitionBase defined in the row more than once / in another scope [shape scope+p0+access+storage]
+007c0fb0	A_tail	007398b0	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+007d4a60	A_tail	005eca50	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+007d7fd0	A_tail	005ec0f0	skipped-research	name: PDB spelling differs from the target self Leaf ?EnterGame@CTCTavernGame@@QAEXXZ
+007de030	A_tail	007dd540	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+007f6df0	A_tail	006a7550	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+007f6df0	A_tail	006a76a0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0080a140	A_tail	008098b0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+0080bab0	A_tail	008098b0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+0080d750	A_tail	0080cd40	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+0080d750	A_tail	0080d300	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00810fe0	A_tail	00a01b50	done	batch b1 ACCEPT
+00811040	A_tail	00a01b50	done	batch b1 ACCEPT
+00814d10	A_ident_tail	00814c70	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CPhysicalPrimitiveSphere defined in the row more than once / in another scope [shape scope+name+p0]
+00814d10	A_tail	00a58790	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00814d90	A_tail	00a58b50	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CSphere defined in the row more than once / in another scope [shape scope+p0]
+00815ba0	A_ident_tail	008158d0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CPhysicalPrimitiveCylinder defined in the row more than once / in another scope [shape scope+name+p0]
+00815ba0	A_tail	00a59fd0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CCylinder defined in the row more than once / in another scope [shape scope+p2+p3]
+00815c40	A_tail	00a593f0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CCylinder defined in the row more than once / in another scope [shape scope+p0+p1+p2]
+00820790	A_tail	0082e9c0	residue	call site: parameter 0 UIDList& -> std::list<unsigned __int64, std::allocator<unsigned __int64>>& [shape p0]
+008209c0	A_tail	0082e910	residue	call site: parameter 0 UIDList& -> std::list<unsigned __int64, std::allocator<unsigned __int64>>& [shape p0]
+00820f80	A_tail	0082e600	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+0082d080	A_ident_tail	004be4e0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCGraphicAppearance defined in the row more than once / in another scope [shape scope+name+p0]
+008326a0	A_tail	006d5d30	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00835ac0	A_ident_tail	004be4e0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCGraphicAppearance defined in the row more than once / in another scope [shape scope+name]
+0083b610	A_tail	00838a40	skipped-research	name: PDB spelling differs from the target self Leaf ?OnCreate@CThingGameObject@@QAE_NXZ
+0083ba20	A_tail	00838a40	skipped-research	name: PDB spelling differs from the target self Leaf ?OnCreate@CThingGameObject@@QAE_NXZ
+0083c230	A_tail	006a5af0	skipped-port	virtual PDB method on the row's own model of CThingPhysical (layout) [shape p0+storage]
+0083c690	A_tail	004498c0	skipped-port	model CPlayerManager has other overloads of GetPlayer [shape ret]
+0083c690	A_tail	00449910	skipped-port	model CPlayerManager has other overloads of GetPlayer [shape ret]
+0083c690	A_tail	004c7a00	done	batch b1 ACCEPT
+0084db30	A_tail	0084d2f0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00853830	A_tail	004c12d0	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape scope+ret]
+008574d0	A_tail	006668a0	residue	call site: parameter 1 CAnimationEntryVector& -> std::vector<CAnimationEntry const*, std::allocator<CAnimationEntry const*>>& [shape p1]
+00857b70	S_scope	006a9640	skipped-research	name: PDB spelling differs from the target self Leaf ?GetCurrentRelativeMovementAngleXY@CThingPlayerCreature@@QAE
+00857b70	A_tail	00a01b50	done	batch b1 ACCEPT
+008597a0	A_tail	008591e0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00862780	A_tail	0073a760	rejected	retype changes the code (EMode -> NCreatureMode::EMode) (brief: a retype that changes the code is residue / T3)
+00862780	A_tail	0073a7d0	rejected	retype changes the code (EMode -> NCreatureMode::EMode) (brief: a retype that changes the code is residue / T3)
+0086bc90	A_tail	0086bc10	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+0086bcc0	A_ident_tail	0086bc10	residue	call site: parameter 0 CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph>& -> CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>& [shape name+p0+p1+access]
+0086dc50	A_tail	006741e0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00873030	A_tail	00872af0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+0087ed70	A_tail	00746ec0	residue	call site: parameter 0 Creature& -> CThing& [shape p0]
+008853a0	A_tail	00885070	rejected	retype changes the code (long -> float) (brief: a retype that changes the code is residue / T3)
+008857e0	A_tail	008854a0	residue	call site: parameter 1 CBlurParams const& -> CEnvironmentSpellEffectInterface::CRadialBlurParams const& [shape p1+p2+ret]
+008857e0	A_tail	00885680	residue	call site: parameter 1 CBlurPositionParams const& -> CEnvironmentSpellEffectInterface::CRadialBlurPositionParams const& [shape p1+p2+ret]
+008859f0	A_ident_tail	00882fe0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CScreenFilterParams defined in the row more than once / in another scope [shape scope+name+p0+ret+const]
+00889b20	A_tail	006b58f0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+008b4820	A_ident_tail	0099ebf0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+008b7640	A_ident_tail	0082b7c0	residue	parameter count differs (identity research) [shape name+nparams]
+008b7640	B_all	013b8790	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+008bc1a0	A_tail	0074a5d0	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+008c0900	A_tail	007c0690	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTCShotDefinitionBase defined in the row more than once / in another scope [shape scope+p0+p3+p7]
+008c0900	A_tail	00a01b90	done	batch b1 ACCEPT
+008c8180	A_ident_tail	00692910	done	batch b1 ACCEPT
+008cb780	A_ident_tail	004c7990	done	batch b1 ACCEPT
+008d6620	A_tail	0073ac50	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CModeBase defined in the row more than once / in another scope [shape scope]
+008d66e0	A_tail	008621a0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CModeStandBase defined in the row more than once / in another scope [shape scope+storage]
+008d6780	A_tail	00662b10	skipped-port	model CThingCreatureBase has other overloads of GetAnimFromName [shape p1+ret+const]
+008d7730	A_tail	004c9b80	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CThing defined in the row more than once / in another scope [shape scope]
+008d79a0	A_tail	00861d00	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CModeStandBase defined in the row more than once / in another scope [shape scope+storage]
+008d87c0	A_tail	008621a0	skipped-port	virtual PDB method on the row's own model of CModeStandBase (layout) [shape storage]
+008db030	A_tail	0099ebf0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+008db460	A_tail	0073ac50	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CModeBase defined in the row more than once / in another scope [shape scope+storage]
+008e0d20	A_tail	0073ac50	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CModeBase defined in the row more than once / in another scope [shape scope+storage]
+008e6940	A_tail	00859a20	skipped-port	virtual PDB method on the row's own model of CCombatActionBase (layout) [shape access]
+008ef390	A_ident_tail	005ec0f0	skipped-research	name: PDB spelling differs from the target self Leaf ?EnterGame@CTCTavernGame@@QAEXXZ
+008ef390	B_data	008f00f0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+008f3100	A_tail	004c08c0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+008f8910	A_tail	008f87a0	skipped-research	name: PDB spelling differs from the target self Leaf ?CreateSocket@LSocket@LHNetworkLib@@SIIABULAddress@2@W4LSOCK
+008f8cc0	A_tail	008f86f0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class LSocket defined in the row more than once / in another scope [shape scope+p0]
+008faf70	A_tail	00877720	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTools defined in the row more than once / in another scope [shape scope+p0+const]
+00902233	A_tail	008fcec0	skipped-port	virtual PDB method on the row's own model of CAIStateGroupBase (layout) [shape p3+storage]
+0090b450	A_tail	0090b160	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class LSocketServer defined in the row more than once / in another scope [shape scope]
+0090c540	A_tail	0097e380	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+00911f80	A_ident_tail	009130d0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00912700	A_ident_tail	0129cb44	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00915890	A_tail	00980770	skipped-port	generated row fails the clang precheck: no type named 'CAIFilterBase' in 'CAIStateGroupBase'; did you mean simply 'CAIFilterBase'?
+009167f0	A_ident_tail	0082d2d0	skipped-port	generated row fails the clang precheck: no viable conversion from 'CDefPointer<const CSimBuildingDef>' to 'CDefPointer<CMaterialDef>'
+009167f0	B_scope_tail	00916790	skipped-port	template scope or member template (shared-header route) [shape scope+const+access]
+00917a10	A_tail	0082d2d0	skipped-port	generated row fails the clang precheck: no viable conversion from 'CDefPointer<const CSimBuildingDef>' to 'CDefPointer<CSimBuildingDef>'
+00917af0	A_tail	00801920	skipped-port	type: enum EIdleStateGroup unknown to the row [shape p1]
+0091c640	A_tail	0091c220	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+0092b110	A_tail	0092a3f0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00935160	A_tail	00449960	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CPlayerManager defined in the row more than once / in another scope [shape scope+ret+const]
+00935160	A_ident_tail	00487dd0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CPlayer defined in the row more than once / in another scope [shape scope+name+ret+const]
+00935160	A_ident_tail	004c73d0	skipped-port	class CThing is defined in an included header without the PDB method (header change: _hdr batch) [shape scope+name+ret]
+00936020	A_tail	00935c40	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+0093d030	A_ident_tail	009130d0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00940240	A_tail	00659efc	skipped-port	generated row fails the clang precheck: no viable conversion from 'CIntelligentPointerThing' to 'CIntelligentPointer<CVillageTaskBase>'
+00940240	B_scope_tail	0125a8a4	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00941550	A_tail	00a01b50	done	batch b1 ACCEPT
+00943cf0	A_tail	00915b60	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+00957940	A_tail	008fcec0	skipped-port	virtual PDB method on the row's own model of CAIStateGroupBase (layout) [shape p3]
+0095fed0	A_ident_tail	006c5630	skipped-port	type: enum EOpinionDeedType unknown to the row [shape name+p0+ret+const]
+00962a90	A_tail	006edc50	held	b1_hold: every gate passes, held on T3 nf293 FAMILY UNIT (RegisterCombatant, all-or-nothing)
+0096aad0	A_ident_tail	0096a3c0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+0096f770	A_ident_tail	00877c40	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CTools defined in the row more than once / in another scope [shape scope+name+p0+p1+p2+p3+p4+p5+p6+const]
+0096ff10	B_all	00692620	skipped-held	row: libclang parse errors at HEAD
+0096ff10	A_tail	00747b80	skipped-held	row: libclang parse errors at HEAD
+009804a0	A_tail	0097d6f0	skipped-port	generated row fails the clang precheck: no viable conversion from 'CIntelligentPointerConstThing' to 'CIntelligentPointer<const CThing>'
+009804a0	A_tail	0097e380	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00991c10	S_rename	0099b2c0	skipped-held	row: newest COORDINATION_CLAIMS line is Account B
+00991c10	A_tail	0099efb0	skipped-held	row: newest COORDINATION_CLAIMS line is Account B
+00991c10	B_scope_tail	009e9f40	skipped-held	row: newest COORDINATION_CLAIMS line is Account B
+009b6eb0	A_tail	009b4b80	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+009b6eb0	A_tail	009b4f30	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+009b79b0	A_tail	009b4d80	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape scope]; round 2: witness compiled, still references the old spelling (line kept)
+009bd910	A_tail	009be100	skipped-port	template scope or member template (shared-header route) [shape scope]
+009bd910	B_all	013ca7f8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+009be8f0	A_ident_tail	0129ba40	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+009c02d0	A_ident_tail	0129ba40	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+009c42f0	A_ident_tail	009c4120	skipped-port	type: unknown nested type CFileInstaller::CActiveRead [shape name+p0+access]
+009c53a0	A_ident_tail	009c3590	skipped-port	generated row fails the clang precheck: no type named 'CActiveFile' in 'CFileInstaller'; did you mean simply 'CActiveFile'?
+009c53a0	A_ident_tail	009c3ae0	skipped-port	generated row fails the clang precheck: no type named 'CActiveFile' in 'CFileInstaller'; did you mean simply 'CActiveFile'?
+009c53a0	A_tail	009c4440	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape p0+const+access]
+009c87c0	A_tail	0129b528	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+009d1090	A_tail	009d0880	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+009e5ad0	A_tail	009e55a0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+009eb590	S_scope	0099eae0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+009eb590	A_tail	0099ed10	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CCharString defined in the row more than once / in another scope [shape scope+ret]
+009eb590	B_all	0129aaf4	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+009ff710	A_tail	009ff220	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CFrameData defined in the row more than once / in another scope [shape scope]
+00a15470	A_ident_tail	00a79240	residue	parameter count differs (identity research) [shape name+nparams]
+00a1fb00	A_ident_tail	00a1e5c0	rejected	retype changes the code (long -> float) (brief: a retype that changes the code is residue / T3)
+00a262b0	A_tail	009d54e0	skipped-research	name: PDB spelling differs from the target self Leaf ?IsFinished@CBankFileAsyncData@@QAE_NXZ
+00a2e290	A_tail	00a2b970	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a39010	A_tail	013d27e8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00a3b730	A_tail	009fa450	skipped-port	generated row fails the clang precheck: calling 'Lock' with incomplete return type 'CSurfaceLockedRect'
+00a577b0	A_tail	00a56ff0	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape scope+p0]
+00a65690	A_ident_tail	00a65390	skipped-port	generated row fails the clang precheck: no type named 'CMemoryAreaChunk' in 'CMemoryAllocatorVariableSize'; did you mean simply 'CMemoryAreaChunk'?
+00a65690	B_all	013d28d8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00a65a50	A_ident_tail	00a65390	skipped-port	type: unknown nested type CMemoryAllocatorVariableSize::CMemoryAreaChunk [shape name+p0+access]
+00a65a50	B_all	00a658e0	skipped-port	outer scope is a class (nested) [shape scope+name+p0]
+00a6da40	A_tail	00a6d0e0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00a6da40	A_tail	00a6d670	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00a84090	A_tail	00517720	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a85010	A_tail	00a83a30	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a85700	A_tail	00a83d70	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a85700	A_tail	00a84940	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a85e40	A_tail	00a83170	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a85e40	B_scope_tail	00a83a30	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a90fc0	A_tail	00a90630	rejected	retype changes the code (int -> bool) (brief: a retype that changes the code is residue / T3)
+00a90fc0	A_ident_tail	00ab37b0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CVertexStreamFormat defined in the row more than once / in another scope [shape scope+name+ret+const]
+00a90fc0	S_scope	00ab3b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a90fc0	A_tail	00ac4d70	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CVertexStreamConverter defined in the row more than once / in another scope [shape scope+p0+p1+p2+p3+p4+p5+p6+p7]
+00a90fc0	S_scope	0129dfb0	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00a91390	A_tail	00a90560	rejected	retype changes the code (int -> bool) (brief: a retype that changes the code is residue / T3)
+00a91390	A_ident_tail	00ab37b0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CVertexStreamFormat defined in the row more than once / in another scope [shape scope+name+ret+const]
+00a91390	S_scope	00ab3b10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a91390	A_tail	00ac4d70	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CVertexStreamConverter defined in the row more than once / in another scope [shape scope+p0+p1+p2+p3+p4+p5+p6+p7]
+00a91390	S_scope	0129dfb8	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00a98680	A_tail	00a90630	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CVertexShaderInputAnimated defined in the row more than once / in another scope [shape scope]
+00a98680	S_scope	0129dfb0	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00a98710	A_tail	00a90560	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CVertexShaderInputStatic defined in the row more than once / in another scope [shape scope]
+00a98710	S_scope	0129dfb8	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00a99840	S_scope	00996af0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00a99840	B_scope_tail	00996b30	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a99840	A_tail	00aa7c70	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CChunkedFileSaver defined in the row more than once / in another scope [shape scope+p0+access]
+00a9ba70	S_scope	00996af0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00a9ba70	B_scope_tail	00996b30	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00a9ba70	A_tail	00aa7c70	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CChunkedFileSaver defined in the row more than once / in another scope [shape scope+p0+access]
+00ab69f0	A_ident_tail	00ab6240	done	batch t1 (table-only): the stale ?UpdateEvents@CKeyboardDX@@QAEXXZ line deleted; the witness binds the PDB spelling
+00ac7e10	A_tail	00ac7300	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00acd900	A_tail	00acd0e0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00ad77f0	A_tail	00ad3a10	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00ad77f0	A_tail	00ad4210	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00ad83d0	A_tail	00ad26d0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00aeb2d0	A_ident_tail	00aeb190	residue	call site: parameter 0 NParticleEngine::CEmitterList& -> std::list<CCountedPointer<NParticleEngine::CParticleEmitter>, std::allocator<CCountedPointer<NParticleEngine::CParticleEmitter>>>& [shape name+p0+p1+access]
+00aeb6d0	B_scope_tail	00ae9450	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00aeb6d0	A_tail	00aeb060	skipped-port	stand-in has a body in the row (inline model, not a callee-only rebind) [shape scope+p0]
+00aed020	A_tail	00af3dc0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CParticleSystem defined in the row more than once / in another scope [shape scope+p0]
+00aed290	A_tail	00af43b0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CParticleSystem defined in the row more than once / in another scope [shape scope+p0]
+00aee9f0	A_tail	00af59a0	skipped-port	generated row fails the clang precheck: no template named 'CParticleUpdateParameters' in namespace 'NParticleEngine'
+00af1600	S_scope	009d6490	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00af1600	S_scope	009fc690	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00af1600	A_tail	0129f380	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00af5330	A_tail	00af5090	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+00af5690	A_tail	00af5430	done-equivalent	done-equivalent (NF301): PDB spelling is the VC10 Dinkumware form
+00af5870	A_ident_tail	00af56e0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CParticleSystem defined in the row more than once / in another scope [shape scope+name]
+00af5870	A_ident_tail	00af5770	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CParticleSystem defined in the row more than once / in another scope [shape scope+name]
+00af58a0	A_tail	00af5090	done-equivalent	done-equivalent (NF301): PDB spelling is the VC10 Dinkumware form
+00af58d0	A_tail	00af5430	done-equivalent	done-equivalent (NF301): PDB spelling is the VC10 Dinkumware form
+00af59a0	A_tail	006e22f0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00b16d50	A_tail	00b16410	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class COrbitState defined in the row more than once / in another scope [shape scope+p0]
+00b1b030	A_tail	00b21940	residue	call site: parameter 0 CParticleUpdateParameters& -> NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long> const& [shape p0+p1]
+00b1b2e0	A_tail	00b22670	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00b21160	A_tail	00b206b0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CSplineRandomOffsetData defined in the row more than once / in another scope [shape scope]
+00b21450	A_tail	00b20d30	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00b215a0	A_tail	00b206b0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CSplineRandomOffsetData defined in the row more than once / in another scope [shape scope]
+00b215a0	A_tail	00b20ba0	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00b21630	A_tail	00b20630	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CSplineRandomOffsetData defined in the row more than once / in another scope [shape scope+const]
+00b24690	A_tail	00b24500	rejected	retype changes the code (ESmartRestoreComponentVideoMemoryResult -> CEngine::ESmartRestoreComponentVideoMemoryResult) (brief: a retype that changes the code is residue / T3)
+00b2f5e0	A_tail	005bb346	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00b321b0	A_ident_tail	00b93290	residue	call site: parameter 0 CBaseClassNonCopyable& -> CEngineSceneEnumerator& [shape name+p0]
+00b321b0	A_tail	00baca20	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00b3b5d0	A_tail	0098b860	skipped-port	generated row fails the clang precheck: no template named 'CCountedPointer'
+00b3b6d0	A_tail	00a5d7c0	done	batch b1 ACCEPT
+00b849f0	A_tail	00b84990	residue	call site: parameter 0 CSubList& -> CArray<CEngineSubPrimitiveRenderer::CSortElement>& [shape p0+access]
+00b869a0	A_tail	009bef80	skipped-held	target: in a pending RESERVED.tsv (Codex reserved target; RULINGS_NEEDED)
+00bad040	A_tail	00bacdb0	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00bd7a00	A_tail	00bd7110	skipped-port	virtual PDB method on the row's own model of CEnginePrimitiveManagerAnimatedMeshesBase (layout) [shape p1+storage]
+00bdd980	A_ident_tail	00be0400	residue	call site: parameter 0 void* -> long [shape name+p0]
+00bdda30	A_ident_tail	00be0400	residue	call site: parameter 0 void* -> long [shape name+p0]
+00bde390	B_scope_tail	00bddf30	skipped-held	row: libclang parse errors at HEAD
+00bde390	A_tail	00bde190	skipped-held	row: libclang parse errors at HEAD
+00bde390	A_ident_tail	00be06b0	skipped-held	row: libclang parse errors at HEAD
+00bde390	S_scope	012a7ddc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00bde680	A_tail	00bde600	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CObjectTypeCollection defined in the row more than once / in another scope [shape scope+p0]
+00bdebf0	A_tail	00bdeb50	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CObjectCacheGroupCollection defined in the row more than once / in another scope [shape scope+p1]
+00bf63e0	A_tail	00be0400	residue	call site: parameter 0 void* -> long [shape p0]
+00bf6f80	A_tail	00be5bb0	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00bf8030	A_ident_tail	00bf8c10	skipped-held	row: libclang parse errors at HEAD
+00bfa8a0	A_tail	00bf9fa0	skipped-port	generated row fails the clang precheck: calling 'SetupPrimitiveDesc' with incomplete return type 'NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc'
+00c1bf00	A_ident_tail	00c25860	skipped-held	row: newest COORDINATION_CLAIMS line is Account B
+00cdf430	A_tail	004abe90	skipped-held	row: libclang parse errors at HEAD
+00d167c0	A_tail	00d16920	skipped-port	non-call reference to the member (address taken / member pointer) [shape p0]
+00d16bb0	A_tail	00d16d00	skipped-port	non-call reference to the member (address taken / member pointer) [shape p0]
+00d7aa30	A_tail	00cbfb7d	residue	data symbol: the generator has no data route (no main-file reference to the wrong spelling under libclang) [shape unparsed]
+00d7aa30	A_tail	00cd3d2e	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00d907b0	A_tail	00d905c0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CQ_HobbeCaveScript defined in the row more than once / in another scope [shape scope]
+00d9c2b0	A_ident_tail	00cbe2ff	skipped-held	row: libclang parse errors at HEAD
+00d9e9e0	A_ident_tail	0143e8f8	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00dbeb20	A_ident_tail	006e7b80	skipped-port	special member / operator (ctor, dtor, operator, ??_G): needs a model edit [shape special]
+00dc0830	A_tail	00cbed82	residue	call site: parameter 1 std::vector<CScriptThing> const& -> std::vector<CScriptThing, std::allocator<CScriptThing>> const& [shape p1]
+00def3b0	A_tail	00cbed00	skipped-held	row: libclang parse errors at HEAD
+00e05360	A_tail	008ac970	residue	not located: libclang finds no main-file reference to the wrong spelling; cause not examined [shape special]; round 2: witness compiled, still references the old spelling (line kept)
+00e57530	A_tail	00e55ce0	residue	re-scope not attempted (scope438 / NF300 Q2 not run): class CBS_Teacher defined in the row more than once / in another scope [shape scope+access]
+00e96110	A_ident_tail	0143e8f8	residue	data symbol: the generator has no data route (row: in a pending RESERVED.tsv) [shape data]
+00e9dac0	A_tail	00e9dc80	skipped-port	non-call reference to the member (address taken / member pointer) [shape p0]
+00ee2a80	A_tail	0143e90c	residue	data symbol: the generator has no data route (name: PDB spelling in neither PDB name set) [shape data]
+00eeed20	A_tail	00eeec00	residue	row not parsed
+00eeed20	S_scope	012f59ac	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00f081e0	S_scope	004aa840	residue	row not parsed
+00f081e0	B_scope_tail	004abe90	residue	row not parsed
+00f081e0	A_tail	00f07b80	residue	row not parsed
+00f081e0	S_scope	01238c8c	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00f081e0	A_tail	012f7ebc	skipped-port	emitted ??_7 vftable spelling (local base-class names): a class-model port, NF308 Q2; vtable change = hand-back decision
+00f09640	A_tail	00f09950	residue	row not parsed
+00f27ea0	A_tail	00f280a0	residue	row not parsed
+00f28610	A_tail	00f28810	residue	row not parsed
+00f33b90	A_tail	00f33d90	residue	row not parsed
+00f349f0	A_tail	00f34bf0	residue	row not parsed
+00f351f0	A_tail	00f353f0	residue	row not parsed
+00f3f3a0	B_scope_tail	00a8d750	residue	row not parsed
+00f3f3a0	A_tail	00f3ea50	residue	row not parsed
+00f3f5a0	A_ident_tail	00f3ea50	residue	row not parsed
+0121e480	A_tail	013babd0	residue	data symbol: the generator has no data route (row not parsed) [shape data]
+01224900	A_tail	0143b8e0	residue	data symbol: the generator has no data route (row not parsed) [shape data]
+01229030	A_ident_tail	013b8c14	residue	data symbol: the generator has no data route (row not parsed) [shape data]
+00ad7050	A_tail	00ad6140	residue	ENTRIES 160-char prefix matches two non-PDB spellings at the target
+00ad77f0	A_tail	00ad5920	residue	ENTRIES 160-char prefix matches two non-PDB spellings at the target
+00b0dc20	A_tail	00af5330	residue	data symbol: the generator has no data route (ENTRIES 160-char prefix matches two non-PDB spellings at the target) [shape unparsed]

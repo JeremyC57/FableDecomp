@@ -1,0 +1,3 @@
+source	address	unit	reason
+rename2	0x009E1D00	self respell	rename2 measured ?g_FableVirtualWidth_013961E8@@3NA -> ?VIRTUAL_SCREEN_WIDTH@@3NA (grade ('RELOCATION_MATCH', 'LINK_FAIL'))
+rename2	0x009E1D50	self respell	rename2 measured ?g_FableVirtualHeight_013961F0@@3NA -> ?VIRTUAL_SCREEN_HEIGHT@@3NA (grade ('RELOCATION_MATCH', 'LINK_FAIL'))

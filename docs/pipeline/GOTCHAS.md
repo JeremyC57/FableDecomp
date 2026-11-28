@@ -587,3 +587,4 @@
 - `equiv_check.py` is void when the old tree is `rebuild/include` itself: GCC drops the `-I` that repeats an `-idirafter` directory and falls through to stub headers (4,776 false diffs). Copy the old tree elsewhere first.
 - `relabel.py` mishandles global functions (no `::`, cut = -1); for a global the catalog name is the name and the module `_global`.
 - 2026-11-28: land_scripted.py's grade loops reused the variable `tag` ("", "_s", "_inc"), so REJECT rows were queued in T3 under `_inc` instead of the run's queue tag; the loops now use `vtag` (rename2's 13 lines retagged).
+- land_scripted.py copied only rows/<addr>.cpp, so a row whose test stub was renamed with it (q2) failed its landing recheck with LINK_FAIL; it now lands <run>/tests/<addr>_test.cpp with the row (2026-11-28, nf480 r2a_1).

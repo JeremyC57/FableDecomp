@@ -1,0 +1,6 @@
+source	address	unit	reason
+rename2	0x0048DBC3	self respell	rename2 measured ?g_screenWidth@@3NA -> ?VIRTUAL_SCREEN_WIDTH@@3NA (objsec     (6, '?g_screenHeight@@3NA', 6) | (6, '?VIRTUAL_SCREEN_HEIGH)
+rename2	0x00499880	self respell	rename2 measured ?g_ProgressScreenWidth@@3NA -> ?VIRTUAL_SCREEN_WIDTH@@3NA (objsec     (229, '?VIRTUAL_SCREEN_WIDTH@@3NA', 6) | (229, '?g_Progress)
+rename2	0x00644424	self respell	rename2 measured ?g_CoordinateWidth@@3NA -> ?VIRTUAL_SCREEN_WIDTH@@3NA (objsec     (33, '?g_CoordinateHeight@@3NA', 6) | (33, '?VIRTUAL_SCREEN)
+rename2	0x009BE980	self respell	rename2 measured ?g_virtualScreenWidth@@3NA -> ?VIRTUAL_SCREEN_WIDTH@@3NA (objsec     (106, '?VIRTUAL_SCREEN_WIDTH@@3NA', 6) | (106, '?g_virtualS)
+rename2	0x009BECE0	self respell	rename2 measured ?g_VirtualScreenWidth_013961e8@@3NA -> ?VIRTUAL_SCREEN_WIDTH@@3NA (objsec     (2, '?g_VirtualScreenHeight_013961f0@@3NA', 6) | (2, '?VIRT)

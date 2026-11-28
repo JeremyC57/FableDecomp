@@ -1,4 +1,5 @@
 // CProgressDisplay::RenderProgress(const CCharString& textTag, float progress, bool showText, bool force) -- render one progress-screen frame: inside a render-state capture block, (re)start rendering, set a full-screen viewport, clear to black when full screen, draw the progress unless debug display is on, then restore the viewport, render target and rendering state
+// Naming (NF480 r2a, 2026-11-28): the global at 0x013961E8 is bound under its PDB data name VIRTUAL_SCREEN_WIDTH (was g_ProgressScreenWidth; rename2 reject, T3 rename2).
 // Leaf: ?RenderProgress@CProgressDisplay@@AAEXABVCCharString@@M_N1@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00499880, 489 bytes + padding (`ret 10h`). Callees: GFGetSystemManager 0x009A4EC0, the render
 // manager's 0x00A0AA60 / 0x00A0B560 / 0x009DA9F0 / 0x00A0AA90, the display manager's 0x009BEF20 (BeginRender, result dropped) / 0x009BE420 / 0x009BF220 / 0x009BEF50 /
@@ -63,7 +64,7 @@
 #include "engine/CProgressDisplay.h"
 
 CSystemManager* __fastcall GFGetSystemManager();           // 0x009A4EC0
-extern double g_ProgressScreenWidth;                        // 0x013961E8 (descriptive)
+extern double VIRTUAL_SCREEN_WIDTH;                        // 0x013961E8 (descriptive)
 extern double VIRTUAL_SCREEN_HEIGHT;                       // 0x013961F0 (descriptive)
 
 void CProgressDisplay::RenderProgress(const CCharString& textTag, float progress, bool showText, bool force)
@@ -90,7 +91,7 @@ void CProgressDisplay::RenderProgress(const CCharString& textTag, float progress
         display->BeginRender();
     C2DBoxI oldViewport = display->GetViewport();
     CRenderTarget oldTarget = display->GetRenderTarget();
-    renderer->SetVWindow(C2DBoxF(0.0f, 0.0f, (float)g_ProgressScreenWidth, (float)VIRTUAL_SCREEN_HEIGHT));
+    renderer->SetVWindow(C2DBoxF(0.0f, 0.0f, (float)VIRTUAL_SCREEN_WIDTH, (float)VIRTUAL_SCREEN_HEIGHT));
     if (FullScreen)
         display->ClearRenderTarget(CRGBColour(0, 0, 0, 0xff), 7);
     display->SetRenderTargetAsBackScreen();

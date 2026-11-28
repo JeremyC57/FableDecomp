@@ -51,3 +51,24 @@ spelling (scratch analysis of `status/OPEN.tsv`):
    - agree_unverified (4,259);
    - the header-debt pool (32,479 local models).
    They follow once T1 is drained.
+
+## Progress (2026-11-28)
+| Batch | Rows | Table | agree_pdb after |
+|---|---:|---|---:|
+| `2026-11-28_landing_rename2` (coordinator, `--rename-pairs`) | 17 | 8 deletes, 9 rewitness, 1 add | 31,026 |
+| `2026-11-28_landing_nf480_b1` | 13 | 7 deletes + 1 add, 1 rewitness | 31,031 |
+| `2026-11-28_landing_nf481_b4` | 14 | 14 deletes + 5 adds | 31,042 |
+| `2026-11-28_landing_nf480_t1` / `_r2a_1` / `_r2a_1b` / `_k1_1` (NF480 round 2) | 8 | 7 deletes + 1 add, 2 rewitness | 31,044 (T1 1,742) |
+
+**What both triages show: T1 is mostly port-blocked.** NF481 found 945 of its 1,348 lines need a class-model port (special members,
+vftables, classes with a shared header); NF480 found 481 port-blocked lines over 245 PDB classes with a flat tail (CLASS_RANK.tsv). The
+call-site routes are nearly drained; the remaining yield is in the class-port route, which moves many lines per class but needs header
+opt-ins and equiv_check.
+
+Rulings: NF481 R481-1..6 and NF480 round 2 are in BRIEF_NF_BATCH.md. Tool fix: land_scripted.py lands a run's `tests/` with its rows.
+
+Next round (two agents):
+- **NF482 (new): class-port route.** NInventory::CTCInventoryBase first, then the NUISystem component family. Input: NF480's
+  CLASS_RANK.tsv plus NF481's 945 skipped-port lines.
+- **NF481 (resumed): call-site work.** Gate ungated_b3 and b1, split b2 by R481-1, q2 stub renames for the b4 test-link holds, destructor
+  calls through stand-ins, friend lines for private data.

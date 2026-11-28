@@ -365,3 +365,25 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     third PDB name set, as the tracker has since 6390e7875e.
   - **R480-7:** a table line left with a stale witness because its identifier is too common to scan is acceptable as booked debt.
 - **Census compiles take no locks (coordinator, 2026-11-28).** Lock only the rows you will change and hand back.
+- NF481 (2026-11-28, advisor decision, owner delegated):
+  - **R481-1: data respells with a type pun `(*reinterpret_cast<OLD*>(&PDB))` are not allowed as one rule.** A data symbol's type is
+    part of its mangled name, so a pun binds a PDB type the row's code never uses. Split by the PDB type:
+    - scalar or pointer: declare the PDB type and drop the cast. objgate ALL_EQ lands; otherwise retail's access disagrees with the PDB
+      type, and the row is held as a revision difference (NF317 Q4);
+    - a class type no include defines: the pun is the data form of r3, allowed with name_gate no worse and one T3 debt line;
+    - a class type with a header: class-port route (r450b, r460d).
+    Check the landed precedent first (NF479 b3's data binders CRC32TAB, NoStrings).
+  - **R481-2: confirmed.** The special-member and vftable lines are ports. Book them per shape; vftables under nf459's line.
+  - **R481-3:** calling-convention / parameter-count mismatches are identity research, never table edits. Cut first by script: the
+    callee's own retail stack cleanup (`ret N`) against P's parameter bytes. Where it fits the witness spelling and not P, the suspect is
+    the target's "proven" name.
+  - **R481-4:** keep the JSON-AST locator; libclang is not installed on this lane (`import clang.cindex` fails) and is not installed for
+    an agent whose own install was refused.
+  - **R481-5:** scratch dirs under `$S/wine/ng` are left as they are.
+  - **R481-6:** adding the PDB member to the row's own local model is allowed for NON-VIRTUAL member declarations, with objgate ALL_EQ,
+    no COMDAT change and name_gate no worse. A virtual grows a stand-in vftable (NF317 Q3) and is a port. (Checked at ruling time: b4's
+    0x004088E0, 0x007FC6F0 and 0x007FC710 each added a non-virtual member.)
+  - **`--rename-pairs` runs take one pair per caller per run.** rename2 accepted HEIGHT and rejected WIDTH for the same five callers;
+    NF480 r2a_1 is that second wave.
+- NF480 round 2 (2026-11-28, coordinator): 0x00962A90 stays held until the nf293 RegisterCombatant unit lands as a unit (its target is in
+  that T3 unit). Class ports start with NInventory::CTCInventoryBase, then the NUISystem component family (CLASS_RANK.tsv).

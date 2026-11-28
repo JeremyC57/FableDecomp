@@ -35,9 +35,11 @@ for s, ex in by.items():
         out.append('%s\t%s' % (s, ','.join(sorted(exl)))); held.append((s, 'TOO_MANY', '%d sources' % len(c))); continue
     for a in c:
         if a in rows or a in locked: continue
-        r = subprocess.run(['bash', LOCK, 'NF480', a], capture_output=True, text=True, env=dict(os.environ, S=S))
-        if not r.stdout.startswith('OK'): exl.add(a); held.append((s, a, r.stdout.strip())); continue
-        locked.append(a)
+        # coordinator 2026-11-28 round 2: census compiles take NO locks (read-only HEAD compiles); lock only rows you change
+        if os.environ.get('CENSUS_LOCKS') == '1':
+            r = subprocess.run(['bash', LOCK, 'NF480', a], capture_output=True, text=True, env=dict(os.environ, S=S))
+            if not r.stdout.startswith('OK'): exl.add(a); held.append((s, a, r.stdout.strip())); continue
+            locked.append(a)
         # precheck (clang, NOWCHAR) of the candidate's landed source and test in this earlier call; a failure keeps the line
         e = ent[a]; ok = True
         for f in ['rebuild/src/compiled/' + e['Source']] + (['rebuild/tests/' + e['TestSource']] if e.get('TestSource') else []):

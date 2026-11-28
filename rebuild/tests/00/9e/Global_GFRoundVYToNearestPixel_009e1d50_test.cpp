@@ -21,7 +21,7 @@ class CSystemManager
     CDisplayManager* PDisplayManager;
 };
 
-double g_FableVirtualHeight_013961F0 = 960.0;
+double VIRTUAL_SCREEN_HEIGHT = 960.0;
 static C2DExtentsI g_Dimensions = {640, 480};
 static CDisplayManager g_DisplayManager;
 static CSystemManager g_SystemManager;

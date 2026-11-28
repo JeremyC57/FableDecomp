@@ -1,4 +1,5 @@
 // CSubtitleRenderer::GetBlackBarHeight() const -- half the gap between the virtual screen height and a 16:9 band of the virtual screen width: (VY(height) - VX(width) * 0.5625) * 0.5
+// Naming (NF480 r2a, 2026-11-28): the global at 0x013961E8 is bound under its PDB data name VIRTUAL_SCREEN_WIDTH (was g_screenWidth; rename2 reject, T3 rename2).
 // Leaf: ?GetBlackBarHeight@CSubtitleRenderer@@ABEMXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0048DBC3, 54 bytes. Callees: GFVYToAY(float) @ 0x009E1E40 and
 // GFVXToAX(float) @ 0x009E1E10 (Ego_r __fastcall float(float); the float travels in a stack slot, callee-popped), the screen size doubles @ 0x013961F0
@@ -85,10 +86,10 @@ public:
 float __fastcall GFVYToAY(float y);                 // 0x009E1E40
 float __fastcall GFVXToAX(float x);                 // 0x009E1E10
 extern double VIRTUAL_SCREEN_HEIGHT;                      // 0x013961F0
-extern double g_screenWidth;                       // 0x013961E8
+extern double VIRTUAL_SCREEN_WIDTH;                       // 0x013961E8
 
 float CSubtitleRenderer::GetBlackBarHeight() const
 {
     float height = GFVYToAY((float)VIRTUAL_SCREEN_HEIGHT);
-    return (height - GFVXToAX((float)g_screenWidth) * 0.5625f) * 0.5f;
+    return (height - GFVXToAX((float)VIRTUAL_SCREEN_WIDTH) * 0.5625f) * 0.5f;
 }

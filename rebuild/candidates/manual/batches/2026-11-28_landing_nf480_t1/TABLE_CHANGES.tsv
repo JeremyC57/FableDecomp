@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?UpdateEvents@CKeyboardDX@@QAEXXZ	00ab6240	00ab69f0	NF480 t1 (R-NF430-2 / NF448 route, table-only): the witness 0x00AB69F0 compiled from its HEAD source binds only the PDB ?UpdateKeyEvents@CKeyboardDX@@IAE_NXZ (already a table line, same witness); the census of every landed source naming UpdateEvents (6 more rows, compiled) finds no object referencing the stand-in
