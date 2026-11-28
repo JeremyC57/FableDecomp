@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0056e5ec   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056e5ec   RELOCATION_MATCH PASS   ProcessButtonAReleased
+0056e60f   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056e60f   RELOCATION_MATCH PASS   ProcessButtonXReleased
+00581a3b   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581a3b   RELOCATION_MATCH PASS   ProcessInventoryInputLeft
+00581a54   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581a54   RELOCATION_MATCH PASS   ProcessInventoryInputRight
+00581b01   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581b01   RELOCATION_MATCH PASS   ProcessButtonYReleased
+005f6b47   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005f6b47   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 6
+  0056e5ec RELOCATION_MATCH CTCInventoryExperience::ProcessButtonAReleased
+  0056e60f RELOCATION_MATCH CTCInventoryExperience::ProcessButtonXReleased
+  00581a3b RELOCATION_MATCH CTCInventory::ProcessInventoryInputLeft
+  00581a54 RELOCATION_MATCH CTCInventory::ProcessInventoryInputRight
+  00581b01 RELOCATION_MATCH CTCInventory::ProcessButtonYReleased
+  005f6b47 RELOCATION_MATCH CTCInventoryAbilities::OnInitialActivate

@@ -59,6 +59,7 @@ spelling (scratch analysis of `status/OPEN.tsv`):
 | `2026-11-28_landing_nf480_b1` | 13 | 7 deletes + 1 add, 1 rewitness | 31,031 |
 | `2026-11-28_landing_nf481_b4` | 14 | 14 deletes + 5 adds | 31,042 |
 | `2026-11-28_landing_nf480_t1` / `_r2a_1` / `_r2a_1b` / `_k1_1` (NF480 round 2) | 8 | 7 deletes + 1 add, 2 rewitness | 31,044 (T1 1,742) |
+| `2026-11-28_landing_nf482_c1` (CTCInventoryBase class port, route B, 6 self flips QAE -> UAE) | 6 | 6 deletes + 3 adds | 31,054 |
 
 **What both triages show: T1 is mostly port-blocked.** NF481 found 945 of its 1,348 lines need a class-model port (special members,
 vftables, classes with a shared header); NF480 found 481 port-blocked lines over 245 PDB classes with a flat tail (CLASS_RANK.tsv). The
@@ -72,3 +73,10 @@ Next round (two agents):
   CLASS_RANK.tsv plus NF481's 945 skipped-port lines.
 - **NF481 (resumed): call-site work.** Gate ungated_b3 and b1, split b2 by R481-1, q2 stub renames for the b4 test-link holds, destructor
   calls through stand-ins, friend lines for private data.
+
+**After NF482 (2026-11-28 night).** Yield per agent today: NF480 21 rows (b1 13, round 2 8), NF481 14 rows (b4), NF482 6 rows (c1, about
+363k tokens), coordinator rename2 17 rows. The class route is narrower than first thought: NF482 marks 840 of its 1,618 lines as vftable /
+special-member ports; only the c1 shape (stand-in base, landed opt-in, no header change) is cheap. **Self-flip pool (coordinator count):** 485
+landed rows whose self is the non-virtual spelling while both PDB name sets give the virtual one and rtti-vtables.tsv has the address in a
+retail vftable slot (21 more with one PDB set; 86 + 12 with no slot). That pool, ranked by whether the row's base has a landed polymorphic
+opt-in, is the next agent's main work (NF483), after the CTCInventoryBase remainder (R482-5).

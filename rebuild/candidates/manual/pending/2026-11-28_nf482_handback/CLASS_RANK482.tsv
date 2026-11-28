@@ -1,0 +1,609 @@
+class	lines	targets	callers	header	stayoff_lines	sample
+CDefClassBase	99	65	97	CDefClassBase	1	??$GetSubDef@VCHeroMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@
+CCharString	68	10	58	-	1	??0CCharString@@QAE@PBDJ@Z
+<global>	37	27	30	-	0	?AreAllowedToCoexist@@YI_NW4EGameAction@@0@Z
+CScriptThing	32	3	26	CScriptThing	0	??0CScriptThing@@QAE@ABV0@@Z
+NInventory::CTCInventoryBase	26	13	26	NInventory_CTCInventoryBase	0	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
+CThingSearchTools	20	12	19	CThingSearchTools	5	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@
+CAIStateGroupBase	19	7	17	CAIStateGroupBase	4	?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@
+CBaseIntelligentPointer	18	2	13	-	0	??0CBaseIntelligentPointer@@QAE@XZ
+std	15	15	15	-	0	??$sort_heap@PAVCWideString@@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@Y
+CThing	15	6	13	CThing	4	?Kill@CThing@@QAEX_N@Z
+CIntelligentPointer<class CThing>	14	3	14	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThing@@@@6B@
+CWideString	14	3	14	-	0	??0CWideString@@QAE@ABV0@@Z
+NUISystem::CChangingStateComponent	13	7	10	NUISystem_CChangingStateComponent	0	??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@
+CDefPointeeBase	13	1	13	CDefPointeeBase	0	??_7CDefPointeeBase@@6B@
+CTCVillage	12	12	7	CTCVillage	0	?RemoveThingFromTask@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing
+std::vector<struct std::pair<unsigned long, class CRandomAppearanceMorph::CTextureMorph>, class std::allocator<struct std::pair<unsigned long, class CRandomAppearanceMorph::CTextureMorph>>>	11	2	11	-	0	??4?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVC
+CTCCreatureModeManager::CModeBase	11	2	11	-	0	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ
+CPlayerGui>	11	1	11	-	0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@
+NGraphicAppearance::CTCGraphicAppearance	10	7	10	NGraphicAppearance_CTCGraphicAppearance	0	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DP
+std::vector<class CCharString, class std::allocator<class CCharString>>	10	1	10	-	0	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+CAInputProcess	10	1	10	CAInputProcess	0	??1CAInputProcess@@UAE@XZ
+CBasicString<char>	9	5	8	-	0	?Compare@?$CBasicString@D@@KIJPBD0@Z
+std::vector<long, class std::allocator<long>>	9	4	9	-	0	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+CParentDefClassBase	8	4	8	CParentDefClassBase	0	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+CResource	8	4	7	CResource	0	??1CResource@@UAE@XZ
+std::vector<struct std::pair<unsigned long, class CDefClassBase::CSubDefInfo>, class std::allocator<struct std::pair<unsigned long, class CDefClassBase::CSubDefInfo>>>	8	3	8	-	0	??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@
+CEngineInternalPrimitiveBase	8	3	8	CEngineInternalPrimitiveBase	1	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z
+CModeStandBase	8	2	8	CModeStandBase	0	?OnActivate@CModeStandBase@@UAEXXZ
+CPlayerManager	7	4	6	CPlayerManager	0	??1CPlayerManager@@UAE@XZ
+NUISystem::CKeyRedefiner	7	4	3	NUISystem_CKeyRedefiner	0	?ClearDuplicateDefinitions@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@@Z
+std::vector<class CIntelligentPointer<class CThing>, class std::allocator<class CIntelligentPointer<class CThing>>>	7	3	7	-	1	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@
+CCombatActionBase	7	2	7	CCombatActionBase	0	?FinishAction@CCombatActionBase@@MAEXXZ
+std::vector<struct std::pair<unsigned __int64, class std::list<class C2DLineF, class std::allocator<class C2DLineF>>>, class std::allocator<struct std::pair<unsigned __int64, class std::list<class C2DLineF, class std::allocator<class C2DLineF>>>>>	7	2	7	-	0	??0?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allo
+CMessageEventManager	7	2	7	CMessageEventManager	0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFil
+CBaseClass	7	2	7	CBaseClass	0	??0CBaseClass@@QAE@XZ
+CAIStateGroup_HoverMovementBase	7	1	7	CAIStateGroup_HoverMovementBase	0	??_7CAIStateGroup_HoverMovementBase@@6B@
+NUISystem::CSprite	6	6	4	CSprite	0	??_7CSprite@NUISystem@@6BCActionParam@1@@
+CTCInventoryExperience	6	6	4	CTCInventoryExperience	0	??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@
+CPersistContext	6	6	6	CPersistContext	1	??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z
+CUserProfileManager	6	4	5	CUserProfileManager	0	?Save@CUserProfileManager@@QAEXXZ
+CTCBase	6	4	6	CTCBase	0	??0CTCBase@@QAE@AAVCThing@@@Z
+NUISystem::CComponent	6	3	6	NUISystem_CComponent	1	?Update@CComponent@NUISystem@@UAEXM@Z
+NUISystem::CScrollingViewport	6	3	2	NUISystem_CScrollingViewport	0	??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@
+NUISystem::CSwappingStateComponent	6	3	2	NUISystem_CSwappingStateComponent	0	??_7CSwappingStateComponent@NUISystem@@6BCActionParam@1@@
+NUISystem::CDraggable	6	3	2	-	0	??_7CDraggable@NUISystem@@6BCActionParam@1@@
+std::vector<class std::list<class C2DLineF, class std::allocator<class C2DLineF>>, class std::allocator<class std::list<class C2DLineF, class std::allocator<class C2DLineF>>>>	6	2	6	-	0	??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC
+CIntelligentPointer<class CThingCreatureBase>	6	2	6	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+std::set<unsigned long, struct std::less<unsigned long>, class std::allocator<unsigned long>>	6	1	6	-	0	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z
+CTCCameraPointShapeActivationBase	6	1	6	-	0	??_7CTCCameraPointShapeActivationBase@@6B@
+CTCCreatureModeManager	6	1	6	CTCCreatureModeManager	0	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ
+CActiveEntityScriptBase	6	1	6	CActiveEntityScriptBase	0	??0CActiveEntityScriptBase@@QAE@ABVCScriptThing@@_KK@Z
+NParticleEngine::CParticleSystem	5	5	4	CParticleSystem	0	?GetSystemCost@CParticleSystem@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z
+std::list<long, class std::allocator<long>>	5	5	5	-	0	?pop_back@?$list@JV?$allocator@J@std@@@std@@QAEXXZ
+CTCDParticleEmitter	5	5	3	CTCDParticleEmitter	0	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z
+CQuestManager	5	4	3	CQuestManager	2	?GetActiveQuestSectionNames@CQuestManager@@QBEXAAV?$set@VCCharString@@U?$less@VCCharString
+CScriptGameResourceObjectScriptedThingBase	5	4	5	CScriptGameResourceObjectScriptedThingBase	0	??0CScriptGameResourceObjectScriptedThingBase@@QAE@ABV0@@Z
+CBankFileAsync	5	3	5	CBankFileAsync	0	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z
+CFadeInFadeOutBase	5	3	5	CFadeInFadeOutBase	0	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+CDisplayManager	5	3	5	CDisplayManager	3	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ
+CTCHeroExperience	5	3	3	CTCHeroExperience	0	?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z
+CDefinitionManager	5	3	5	CDefinitionManager	0	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+CTBaseSingleton<class CEngineManager>	5	2	5	CTBaseSingleton	0	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
+CThingBuilding	5	2	5	CThingBuilding	0	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCSimBuildingDef@@@@XZ
+CMemoryDataOutputStream	5	2	3	CMemoryDataOutputStream	0	??0CMemoryDataOutputStream@@QAE@XZ
+std::vector<class CNavigationAreaUpdate::CSwitchableBlockage, class std::allocator<class CNavigationAreaUpdate::CSwitchableBlockage>>	5	2	5	-	0	??0?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@
+NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>	5	2	4	CParticleUpdateParameters	0	??1?$CParticleUpdateParameters@KK@NParticleEngine@@UAE@XZ
+CIntelligentPointer<class CThingObject>	5	2	5	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+CCodeSectionManager>	5	1	5	-	0	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager
+std::vector<class NUISystem::CComponent *, class std::allocator<class NUISystem::CComponent *>>	5	1	5	-	0	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@
+CPlayerGui	5	1	5	CPlayerGui	2	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+CIntelligentPointer<class CThing const>	5	1	5	CIntelligentPointer	0	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+CFileInstaller	4	4	2	CFileInstaller	0	?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z
+CTCCombat	4	4	2	CTCCombat	0	??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@Q
+CCompressorZlib	4	4	3	CCompressorZlib	0	??_7CCompressorZlib@@6B@
+NEnvironmentInternal::CBlendedEnvironmentTheme	4	3	4	CBlendedEnvironmentTheme	0	??0CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@XZ
+CThingPlayerCreature	4	3	3	CThingPlayerCreature	0	??0CThingPlayerCreature@@QAE@XZ
+CChunkedFileSuperChunk	4	3	4	CChunkedFileSuperChunk	0	?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+CThingManager	4	2	4	CThingManager	0	?SaveEntitiesToScript@CThingManager@@QAEXAAVCCharString@@JABV?$vector@PAVCThing@@V?$alloca
+NCameraModes::CTools	4	2	4	NCameraModes_CTools	0	?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@1
+NScreenEffect::CScreenEffectPriorityStack	4	2	4	NScreenEffect_CScreenEffectPriorityStack	0	??1CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+std::vector<class CTCHeroAttachableAppearanceModifiers::CModifierEntry, class std::allocator<class CTCHeroAttachableAppearanceModifiers::CModifierEntry>>	4	2	4	-	0	??0?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierE
+N3DPrimitive::CVertexShaderInputAnimated	4	2	2	-	0	??_7CVertexShaderInputAnimated@N3DPrimitive@@6B@
+N3DPrimitive::CVertexShaderInputStatic	4	2	2	-	0	??_7CVertexShaderInputStatic@N3DPrimitive@@6B@
+CSurface	4	2	3	CSurface	0	??_7CSurface@@6B@
+std::vector<struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *>>>	4	2	4	-	0	??0?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterf
+std::pair<long, class CDefPointer<class CHeroAbilityDef const>>	4	2	4	-	0	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+std::vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle>>	4	2	4	-	0	??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE
+NThingShot	4	2	4	-	0	?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbil
+std::vector<class CANavQuadTreeNode *, class std::allocator<class CANavQuadTreeNode *>>	4	2	4	-	0	??0?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE@ABV01
+CEngineComponent	4	2	4	CEngineComponent	0	??_7CEngineComponent@@6B@
+CEnginePrimitiveHandle	4	1	4	CEnginePrimitiveHandle	0	??_7CEnginePrimitiveHandle@@6B@
+NCameraModes::CBase	4	1	4	NCameraModes_CBase	0	??0CBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@
+std::vector<enum EOpinionAttitudeType, class std::allocator<enum EOpinionAttitudeType>>	4	1	4	-	0	??4?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEAA
+std::list<class CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, class std::allocator<class CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>	4	1	4	-	0	??4?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@
+std::vector<struct NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight, class std::allocator<struct NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::CThemeWeight>>	4	1	4	-	0	??0?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$all
+std::vector<class CCompositeBlendDesc, class std::allocator<class CCompositeBlendDesc>>	4	1	4	-	0	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01
+CScriptGameResourceObjectMovieBase	4	1	4	CScriptGameResourceObjectMovieBase	0	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+CIntelligentPointer<class CThingPlayerCreature>	4	1	4	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@
+std::vector<class CIntelligentPointer<class CThing const>, class std::allocator<class CIntelligentPointer<class CThing const>>>	4	1	4	-	0	?push_back@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPoin
+CEngineSubPrimitiveBase	4	1	4	CEngineSubPrimitiveBase	0	??3CEngineSubPrimitiveBase@@SIXPAX@Z
+CCountedPointer<class CActiveEntityScriptBase>	4	1	4	CCountedPointer	0	??0?$CCountedPointer@VCActiveEntityScriptBase@@@@QAE@PAVCActiveEntityScriptBase@@@Z
+CWorldMap	3	3	3	CWorldMap	0	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$al
+NUISystem::CDynamicList	3	3	1	NUISystem_CDynamicList	0	??_7CDynamicList@NUISystem@@6BCActionParam@1@@
+NUISystem::CParticleEffect	3	3	1	NUISystem_CParticleEffect	0	??_7CParticleEffect@NUISystem@@6BCActionParam@1@@
+NUISystem::CSpellContainer	3	3	1	NUISystem_CSpellContainer	0	??_7CSpellContainer@NUISystem@@6BCActionParam@1@@
+NUISystem::CZoomingComponent	3	3	1	NUISystem_CZoomingComponent	0	??_7CZoomingComponent@NUISystem@@6BCActionParam@1@@
+NUISystem::CTextContainer	3	3	1	NUISystem_CTextContainer	0	??_7CTextContainer@NUISystem@@6BCActionParam@1@@
+NUISystem::CMovie	3	3	1	CMovie	0	??_7CMovie@NUISystem@@6BCActionParam@1@@
+NUISystem::CFrontEndButton	3	3	1	NUISystem_CFrontEndButton	0	??_7CFrontEndButton@NUISystem@@6BCActionParam@1@@
+NUISystem::CViewport	3	3	1	NUISystem_CViewport	0	??_7CViewport@NUISystem@@6BCActionParam@1@@
+NUISystem::CText	3	3	1	CText	0	??_7CText@NUISystem@@6BCActionParam@1@@
+NUISystem::CMesh	3	3	1	NUISystem_CMesh	0	??_7CMesh@NUISystem@@6BCActionParam@1@@
+NUISystem::CTable	3	3	1	CTable	0	??_7CTable@NUISystem@@6BCActionParam@1@@
+NUISystem::CMorphingSprite	3	3	1	CMorphingSprite	0	??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@
+NUISystem::CScrollableList	3	3	1	NUISystem_CScrollableList	0	??_7CScrollableList@NUISystem@@6BCActionParam@1@@
+NUISystem::CNavButton	3	3	1	NUISystem_CNavButton	0	??_7CNavButton@NUISystem@@6BCActionParam@1@@
+NUISystem::CScrollBarOutside	3	3	1	NUISystem_CScrollBarOutside	0	??_7CScrollBarOutside@NUISystem@@6BCActionParam@1@@
+NUISystem::CScrollBar	3	3	1	NUISystem_CScrollBar	0	??_7CScrollBar@NUISystem@@6BCActionParam@1@@
+NUISystem::CClickable	3	3	1	NUISystem_CClickable	0	??_7CClickable@NUISystem@@6BCActionParam@1@@
+NUISystem::CHoverable	3	3	1	CHoverable	0	??_7CHoverable@NUISystem@@6BCActionParam@1@@
+CTCInventoryMap	3	3	2	CTCInventoryMap	0	??_7CTCInventoryMap@@6BCBase@NHeroInformationScreens@@@
+CTavernTableDef	3	3	3	CTavernTableDef	0	??4CTavernTableDef@@QAEAAV0@ABV0@@Z
+CPatchTesselationEdgeStrip	3	3	3	CPatchTesselationEdgeStrip	1	??1CPatchTesselationEdgeStrip@@UAE@XZ
+CBaseObject	3	3	3	CBaseObject	0	??0CBaseObject@@IAE@XZ
+std::vector<enum ENavigatorType, class std::allocator<enum ENavigatorType>>	3	2	3	-	0	?resize@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEXIW4ENavi
+CMemoryFile	3	2	3	CMemoryFile	0	??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+CThingCreatureBase	3	2	3	CThingCreatureBase	0	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ
+std::map<class CCharString, class C2DVector, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, class C2DVector>>>	3	2	3	-	0	??A?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVC
+CTCParamsPhysicsBase	3	2	3	CTCParamsPhysicsBase	0	??_7CTCParamsPhysicsBase@@6B@
+std::vector<class CDefPointer<class CThingBaseDef const>, class std::allocator<class CDefPointer<class CThingBaseDef const>>>	3	2	3	-	0	?reserve@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCT
+CGraphicInfoFrame::CFrameData	3	2	3	-	0	?UploadFrame@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z
+NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData	3	2	3	-	0	?OffsetSplinePositions@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXXZ
+std::vector<class CScriptThing, class std::allocator<class CScriptThing>>	3	2	3	-	0	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+std::vector<bool, class std::allocator<bool>>	3	2	3	-	0	??4?$vector@_NV?$allocator@_N@std@@@std@@QAEAAV01@ABV01@@Z
+NInventory::CItem	3	2	3	CItem	0	?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ
+std::list<class CIntelligentPointer<class CThingAICreature>, class std::allocator<class CIntelligentPointer<class CThingAICreature>>>	3	2	3	-	0	??0?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@
+CTCCreatureGenerator	3	2	2	CTCCreatureGenerator	0	??_7CTCCreatureGenerator@@6B@
+CIntelligentPointer<class CThingBuilding>	3	2	3	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@
+CTCEntityEvents	3	2	3	CTCEntityEvents	0	??$GetEvent@VCEventExpressionPerformedTo@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEve
+CTCHeroStats	3	2	3	CTCHeroStats	0	?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z
+CThingBaseDef	3	1	3	CThingBaseDef	0	??4CThingBaseDef@@QAEAAV0@ABV0@@Z
+std::map<enum CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, float, struct std::less<enum CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, class std::allocator<struct std::pair<enum CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float>>>	3	1	3	-	0	??A?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@MU?$less@W4EOnlineScoreboard
+std::vector<struct std::pair<long, long>, class std::allocator<struct std::pair<long, long>>>	3	1	3	-	0	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ
+CVertexShaderInput	3	1	3	CVertexShaderInput	0	??0CVertexShaderInput@@QAE@XZ
+std::map<class CCharString, class CScriptGameResourceObjectScriptedThingBase, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, class CScriptGameResourceObjectScriptedThingBase>>>	3	1	3	-	0	??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@
+CSpawnedFunc1<class NScript::CQ_AmbushTradersScript, class CScriptThing>	3	1	3	CSpawnedFunc1	0	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@
+CCountedPointer<class CCodeSectionManager>	3	1	3	CCountedPointer	0	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+std::vector<struct std::pair<long, class CMusicManager::CRegisteredMusicEntry>, class std::allocator<struct std::pair<long, class CMusicManager::CRegisteredMusicEntry>>>	3	1	3	-	0	??1?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCR
+std::set<class CCharString, struct std::less<class CCharString>, class std::allocator<class CCharString>>	3	1	3	-	0	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE
+std::vector<unsigned char, class std::allocator<unsigned char>>	3	1	3	-	0	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z
+CConsole>	3	1	3	-	0	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+CDefendingCombatantInfo::CProng	3	1	3	-	0	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+std::vector<class CEngineTextureMorph, class std::allocator<class CEngineTextureMorph>>	3	1	3	-	0	??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01
+CTCStockItem	3	1	3	CTCStockItem	0	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ
+CIntelligentPointer<class CThingAICreature>	3	1	3	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+CDriveManager>	3	1	3	-	0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManag
+CSmallVector<class CCharString, 8>	3	1	3	CSmallVector	0	?Clear@?$CSmallVector@VCCharString@@$07@@IAEXXZ
+std::map<unsigned long, long, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, long>>>	3	1	3	-	1	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+CVertexShader	3	1	3	CVertexShader	0	??_7CVertexShader@@6B@
+CTCInventoryClothing	2	2	1	CTCInventoryClothing	0	??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@
+NUISystem::CDraggableInto	2	2	1	NUISystem_CDraggableInto	0	??_7CDraggableInto@NUISystem@@6BCActionParam@1@@
+std::deque<class NUISystem::CComponent *, class std::allocator<class NUISystem::CComponent *>>	2	2	2	-	0	??0?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@
+CPersistTraits<class NInventory::CItem>	2	2	2	CPersistTraits	0	?TransferBinaryOut@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCDataOutputStream@@ABVCIte
+CSubtitledMessage	2	2	1	CSubtitledMessage	0	??0CSubtitledMessage@@QAE@XZ
+NThingShot::CTCShotDefinitionBase	2	2	2	NThingShot_CTCShotDefinitionBase	0	?UpdateCollision@CTCShotDefinitionBase@NThingShot@@MAEXAA_N@Z
+NBBBMaths::CCylinder	2	2	2	NBBBMaths_CCylinder	0	?GetFirstIntersectionWithFiniteLine@CCylinder@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z
+CThingPhysical	2	2	2	CThingPhysical	0	?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z
+LHNetworkLib::LSocket	2	2	2	LSocket	0	?ResolveHost@LSocket@LHNetworkLib@@SI_NAAULAddress@2@AAK@Z
+NGameText::CDataBank	2	2	2	NGameText_CDataBank	0	??_7CDataBank@NGameText@@6BCResourceBank@@@
+CLocalDetailCacheMap::CObjectCacheGroupCollection	2	2	2	-	0	??_7CObjectCacheGroupCollection@CLocalDetailCacheMap@@6B@
+CLandscapeBackgroundPatch	2	2	2	CLandscapeBackgroundPatch	0	??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z
+NScript::CQ_BountyHuntScript	2	2	2	CQ_BountyHuntScript	0	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+CInputManager	2	2	2	CInputManager	0	?StreamInputsToFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z
+CCombatAbilityBlockingData	2	2	2	CCombatAbilityBlockingData	0	??1CCombatAbilityBlockingData@@UAE@XZ
+NSpeechGainManager::CDialogueLayerDef	2	2	2	-	0	??_7CDialogueLayerDef@NSpeechGainManager@@6B@
+boost	2	2	1	-	0	??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z
+std::vector<struct std::pair<float, enum EConversationAttitude>, class std::allocator<struct std::pair<float, enum EConversationAttitude>>>	2	2	2	-	0	??0?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationA
+std::pair<class CCharString, class CTCBase::CRegisteredTCInfo>	2	2	2	-	0	??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z
+CMapInfo	2	2	2	CMapInfo	0	??0CMapInfo@@QAE@ABV0@@Z
+CTCInventoryItem	2	2	2	CTCInventoryItem	0	?GetTattooCardDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCTattooDef@@@@J@Z
+NPlayerGui::CStatBar	2	2	2	NPlayerGui_CStatBar	0	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+CIntelligentPointer<class CThingTrackNode const>	2	2	2	CIntelligentPointer	0	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z
+CCountedPointer<class NCameraModes::CBase>	2	2	2	CCountedPointer	0	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@ABV0@@Z
+CTCDoor	2	2	1	CTCDoor	0	?UpdateAnimation@CTCDoor@@IAEXXZ
+CAnimationSet	2	2	2	CAnimationSet	0	??$IsAppropriateEntryExisting@VCIsCombatAnimAppropriateFollowingCombo@@@CAnimationSet@@QBE
+CMap	2	2	1	CMap	0	??_7CMap@@6BCBaseClassNonCopyable@@@
+std::map<unsigned __int64, class CScriptedMapBrush::CThingPosAndOrientation, struct std::less<unsigned __int64>, class std::allocator<struct std::pair<unsigned __int64 const, class CScriptedMapBrush::CThingPosAndOrientation>>>	2	2	2	-	0	??0?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pai
+CCreatureAction_DeclarePlayerACriminal	2	2	1	CCreatureAction_DeclarePlayerACriminal	0	??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ
+CCodeSectionManager	2	2	2	-	0	??1CCodeSectionManager@@UAE@XZ
+NParticleEngine::CDecal	2	2	1	CDecal	0	??1CDecal@NParticleEngine@@QAE@XZ
+CBankFile	2	2	2	CBankFile	0	?AddEntry@CBankFile@@QAEXABVCCharString@@K0V?$CCountedPointer@VCBankStateBlock@@@@@Z
+CDynamicObjectHeap<72, 16>	2	2	1	CDynamicObjectHeap	0	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ
+CEngineLandscapeMap	2	2	1	-	0	?UpdateBackgroundTesselation@CEngineLandscapeMap@@QAEXXZ
+CEntityScriptBase	2	2	2	CEntityScriptBase	0	??1CEntityScriptBase@@UAE@XZ
+CHeroSoulsCreatureDef	2	2	1	CHeroSoulsCreatureDef	0	??1CHeroSoulsCreatureDef@@UAE@XZ
+C3DMeshFileMaterialChunk	2	2	1	C3DMeshFileMaterialChunk	0	?FindFirstMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@
+std::vector<class CHeroLogBook::CQuestObjectiveDesc, class std::allocator<class CHeroLogBook::CQuestObjectiveDesc>>	2	1	2	-	0	??0?$vector@VCQuestObjectiveDesc@CHeroLogBook@@V?$allocator@VCQuestObjectiveDesc@CHeroLogB
+std::vector<class CHeroLogBook::CHeroLogBookEntry, class std::allocator<class CHeroLogBook::CHeroLogBookEntry>>	2	1	2	-	0	??0?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@
+CCountedPointer<class CAProgressDisplay>	2	1	2	CCountedPointer	0	??0?$CCountedPointer@VCAProgressDisplay@@@@QAE@PAVCAProgressDisplay@@@Z
+CSmallVector<class NAnimationEvents::CEvent, 32>	2	1	2	CSmallVector	0	?resize@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXJABVCEvent@NAnimationEvents@@@
+NTCScriptedControl::CActionTalkBase	2	1	2	-	0	??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z
+std::vector<class CIntelligentPointer<class CThingCreatureBase>, class std::allocator<class CIntelligentPointer<class CThingCreatureBase>>>	2	1	2	-	0	?push_back@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelli
+CTCWeaponTrail	2	1	2	CTCWeaponTrail	0	?GetLastWeaponTrailPoints@CTCWeaponTrail@@ABE_NAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?
+CThingCompare_BestForTargeting2	2	1	2	CThingCompare_BestForTargeting2	0	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z
+CTCHeroOpinionDeedLog	2	1	2	CTCHeroOpinionDeedLog	1	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDe
+std::vector<class CMeshDataBank::CLipSyncEntry, class std::allocator<class CMeshDataBank::CLipSyncEntry>>	2	1	2	-	0	??0?$vector@VCLipSyncEntry@CMeshDataBank@@V?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@
+CMemoryAllocatorVariableSize	2	1	2	CMemoryAllocatorVariableSize	0	?DeleteChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+std::list<class C2DLineF, class std::allocator<class C2DLineF>>	2	1	2	-	0	??4?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEAAV01@ABV01@@Z
+CVertexStreamFormat	2	1	2	CVertexStreamFormat	0	?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ
+CVertexStreamConverter	2	1	2	-	0	?ConvertStream@CVertexStreamConverter@@QAEXPBXJABVCVertexStreamFormat@@PAXJ1KABVCVertexCom
+CChunkedFileSaver	2	1	2	-	0	?SaveChunkedFile@CChunkedFileSaver@@IAEKAAVCChunkedFile@@AAVCDataOutputStream@@@Z
+std::vector<class CCountedPointer<class QuadricOptimiserInternals::COptimisedPrimitive>, class std::allocator<class CCountedPointer<class QuadricOptimiserInternals::COptimisedPrimitive>>>	2	1	2	-	0	??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$alloca
+std::vector<struct std::pair<unsigned long, class NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, class std::allocator<struct std::pair<unsigned long, class NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>>>	2	1	2	-	0	??4?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?
+CEnginePrimitiveManager	2	1	2	CEnginePrimitiveManager	0	??0CEnginePrimitiveManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+CSpawnedFunc<class NScript::CTestTheInventoryScript>	2	1	2	CSpawnedFunc	0	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@
+NUISystem::CUIState	2	1	2	NUISystem_CUIState	0	??0CUIState@NUISystem@@QAE@XZ
+CQuestManager::CBoast	2	1	2	-	0	??0CBoast@CQuestManager@@QAE@ABV01@@Z
+std::vector<class CDefIndex, class std::allocator<class CDefIndex>>	2	1	2	-	0	??4?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAV01@ABV01@@Z
+std::vector<class C2DVector, class std::allocator<class C2DVector>>	2	1	2	-	0	??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+std::vector<class C2DLineF, class std::allocator<class C2DLineF>>	2	1	2	-	0	??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z
+std::vector<class NThingManager::CEntityRuntimePersistence::CEntityScriptInfo, class std::allocator<class NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>>	2	1	2	-	0	?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@
+std::vector<class CCountedPointer<class NUISystem::CComponent>, class std::allocator<class CCountedPointer<class NUISystem::CComponent>>>	2	1	2	-	0	?push_back@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPo
+std::pair<long, class CDefPointer<class CContextSensitiveItemDef const>>	2	1	2	-	0	??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ
+NInventory::CCategory	2	1	2	CCategory	0	??4CCategory@NInventory@@QAEAAV01@ABV01@@Z
+std::vector<unsigned long, class std::allocator<unsigned long>>	2	1	2	-	0	??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z
+CIntelligentPointer<class CThingPhysical const>	2	1	2	CIntelligentPointer	0	??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z
+NPlayerGui::CDrawQuestInfo::CQuestInfoElement	2	1	2	-	0	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+CDefString	2	1	2	CDefString	0	??8CDefString@@QBE_NABVCCharString@@@Z
+CSuspendableProcessMicrothread	2	1	2	CSuspendableProcessMicrothread	0	??1CSuspendableProcessMicrothread@@MAE@XZ
+std::vector<struct std::pair<enum EAttackHistoryType, enum EDamageAttribute>, class std::allocator<struct std::pair<enum EAttackHistoryType, enum EDamageAttribute>>>	2	1	2	-	0	??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W
+CIntelligentPointer<class NParticleEngine::CParticleEmitter>	2	1	2	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@
+*CThing	2	1	2	-	0	?PCurrentThingManager@CThing@@0PAVCThingManager@@A
+CTCPhysicsBase	2	1	2	CTCPhysicsBase	0	?OnCreate@CTCPhysicsBase@@UAEXXZ
+CTCPerceiveThing	2	1	2	CTCPerceiveThing	0	?SetLastAwareInfo@CTCPerceiveThing@@AAEXXZ
+CIntelligentPointer<class CThingCreatureBase const>	2	1	2	CIntelligentPointer	0	??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@
+CGameDefinitionManager	2	1	2	CGameDefinitionManager	0	?Get@CGameDefinitionManager@@SIAAV1@XZ
+std::vector<class C3DVector, class std::allocator<class C3DVector>>	2	1	2	-	0	?push_back@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z
+CGameScriptInterface	2	1	2	CGameScriptInterface	0	?Rest@CGameScriptInterface@@IBEXM@Z
+std::list<class CIntelligentPointer<class CThing>, class std::allocator<class CIntelligentPointer<class CThing>>>	2	1	2	-	0	??0?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@
+CGenericVar	2	1	2	CGenericVar	0	??_7CGenericVar@@6B@
+CEngineDynamic3DResourceManager<class CEngineDynamic3DResource<class CVertexBufferWin32, 3>>	2	1	2	-	0	??_7?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02
+CMovableResource	2	1	2	CMovableResource	1	??_7CMovableResource@@6B@
+CEngineInternalPrimitiveMeshBase	2	1	2	CEngineInternalPrimitiveMeshBase	0	?CollectStats@CEngineInternalPrimitiveMeshBase@@SIXABVC3DMeshInfo@@AAV?$map@KKU?$less@K@st
+std::pair<class CCharString, class CCountedPointer<class CEntityScriptBindingBase>>	2	1	2	-	0	??4?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAEAAU01@ABU
+CCountedPointer<class CScriptGameResourceObjectScriptedThingBase>	2	1	2	CCountedPointer	0	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z
+CSpawnedFunc1<class NScript::CQ_BountyHuntScript, class CScriptThing>	2	1	2	CSpawnedFunc1	0	??_7?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@6B@
+std::map<class CCharString, class CCharString, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, class CCharString>>>	2	1	2	-	0	??1?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharStrin
+CCountedPointer<class CScriptGameResourceObjectMovieBase>	2	1	2	CCountedPointer	0	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+CEngineManager>	2	1	2	-	0	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A
+CMovieSubtitles	2	1	2	CMovieSubtitles	0	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A
+CPixelShader	2	1	2	CPixelShader	0	??_7CPixelShader@@6B@
+CShaderBase	2	1	2	CShaderBase	0	??_7CShaderBase@@6B@
+CPersistTraits<enum ETutorialCategory>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@W4ETutorialCategory@@@@QAEXAAVCMemoryDataInputStream@@A
+std::deque<struct std::pair<class CCharString, long>, class std::allocator<struct std::pair<class CCharString, long>>>	1	1	1	-	0	??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@
+CHeroMarriageDef	1	1	1	CHeroMarriageDef	0	??1CHeroMarriageDef@@UAE@XZ
+CAppearanceModifierDef	1	1	1	CAppearanceModifierDef	0	??1CAppearanceModifierDef@@UAE@XZ
+std::vector<class CSoundBankEntry, class std::allocator<class CSoundBankEntry>>	1	1	1	-	0	?resize@?$vector@VCSoundBankEntry@@V?$allocator@VCSoundBankEntry@@@std@@@std@@QAEXI@Z
+CPersistTraits<enum EGameAction>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@W4EGameAction@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGa
+std::vector<class CMusicEntry, class std::allocator<class CMusicEntry>>	1	1	1	-	0	?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXI@Z
+CPersistTraits<unsigned long>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+CIDrawWorldMap	1	1	1	CIDrawWorldMap	0	??_7CIDrawWorldMap@@6B@
+NThingManager::CEntityRuntimePersistence	1	1	1	NThingManager_CEntityRuntimePersistence	0	?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z
+NUISystem::CSpellContainerList	1	1	1	NUISystem_CSpellContainerList	0	??_7CSpellContainerList@NUISystem@@6BCObserver@1@@
+NUISystem::CObserver	1	1	1	CObserver	0	?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+CPersistTraits<enum EHeroTrainingStatus>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@W4EHeroTrainingStatus@@@@QAEXAAVCMemoryDataInputStream@
+CPersistTraits<class CHeroMarriageInfo>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCMemoryDataInputStream@@AA
+std::vector<class CHeroMarriageInfo, class std::allocator<class CHeroMarriageInfo>>	1	1	1	-	0	?resize@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z
+std::pair<unsigned long, class CAnimationEntry>	1	1	1	-	0	??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z
+CPersistTraits<class CTCInventoryMap::CUIRegionInfo>	1	1	1	CPersistTraits	0	?TransferIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAV
+NPlayerGui::CDrawAbilityButtonsPC	1	1	1	-	0	?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$alloca
+CPersistTraits<enum EOpinionReactionType>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@W4EOpinionReactionType@@@@QAEXAAVCMemoryDataInputStream
+CPersistTraits<enum EOpinionAttitudeType>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@W4EOpinionAttitudeType@@@@QAEXAAVCMemoryDataInputStream
+CPersistTraits<enum EOpinionTargetingConditionType>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@W4EOpinionTargetingConditionType@@@@QAEXAAVCMemoryDataI
+CInputEvent	1	1	1	CInputEvent	0	?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ
+CTCFireheartMinigame	1	1	1	-	0	?ProcessInput@CTCFireheartMinigame@@QAEXW4EFireheartMinigameInput@@@Z
+NCameraModes::CProjectileWeapon	1	1	1	NCameraModes_CProjectileWeapon	0	??0CProjectileWeapon@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCamer
+CTCCarrying	1	1	1	CTCCarrying	0	?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@
+NEnvironmentInternal::CEnvironmentThemeSetDay	1	1	1	-	0	?GetBlendedTheme@CEnvironmentThemeSetDay@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentT
+NEnvironmentInternal::CEnvironmentThemePriorityStack	1	1	1	CEnvironmentThemePriorityStack	0	??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@J@Z
+CGameTimeManager	1	1	1	CGameTimeManager	0	?ConsoleSetDaySpeed@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGen
+std::vector<struct std::pair<long, class COpinionDeed *>, class std::allocator<struct std::pair<long, class COpinionDeed *>>>	1	1	1	-	0	?resize@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@s
+std::vector<struct std::pair<class CCharString, long>, class std::allocator<struct std::pair<class CCharString, long>>>	1	1	1	-	0	?resize@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2
+CPersistTraits<class CAttackHistoryCombo>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@VCAttackHistoryCombo@@@@QAEXAAVCMemoryDataInputStream@@
+std::vector<class CAttackHistoryCombo, class std::allocator<class CAttackHistoryCombo>>	1	1	1	-	0	?resize@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEX
+CDefendingCombatantInfo::CCombatWheel	1	1	1	-	0	?SetAttackerProngAsBlocked@CCombatWheel@CDefendingCombatantInfo@@QAEXABVCThingCreatureBase
+CTextureMorphs	1	1	1	-	0	?GetAllMorphsOfType@CTextureMorphs@@QBE_NW4EHeroMorphType@@AAV?$vector@VCTextureMorphEntry
+CTCPhysicsStandard	1	1	1	CTCPhysicsStandard	0	?OnCreate@CTCPhysicsStandard@@UAEXXZ
+CTCRandomAppearanceMorph	1	1	1	CTCRandomAppearanceMorph	0	??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@
+CTCWound	1	1	1	CTCWound	0	?AddWound@CTCWound@@QAEXW4EBodyLocation@@@Z
+CTCShapeManager	1	1	1	CTCShapeManager	0	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
+std::vector<struct std::pair<class C3DVector, class C3DVector>, class std::allocator<struct std::pair<class C3DVector, class C3DVector>>>	1	1	1	-	0	??0?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std
+CTCWillLightning	1	1	1	CTCWillLightning	0	?GetTargets@CTCWillLightning@@AAE_NAAV?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLig
+std::vector<class CCrimeWaitingForBribe, class std::allocator<class CCrimeWaitingForBribe>>	1	1	1	-	0	?resize@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@
+CThingFilter_EnemyCreature	1	1	1	CThingFilter_EnemyCreature	0	??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z
+CThingFilter_IsNot	1	1	1	CThingFilter_IsNot	0	??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+NHitLocations::CPhysicalPrimitiveSphere	1	1	1	NHitLocations_CPhysicalPrimitiveSphere	0	?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+NBBBMaths::CSphere	1	1	1	CSphere	0	?GetFirstIntersectionWithTriangle@CSphere@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$alloc
+NHitLocations::CPhysicalPrimitiveCylinder	1	1	1	-	0	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVect
+CScriptedMapBrush	1	1	1	CScriptedMapBrush	0	??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z
+CEnvironmentSpellEffectInterface::CScreenFilterParams	1	1	1	-	0	?LerpTo@CScreenFilterParams@CEnvironmentSpellEffectInterface@@QAE?AU12@ABU12@M@Z
+LHNetworkLib::LSocketServer	1	1	1	-	0	?Think@LSocketServer@LHNetworkLib@@SIX_N@Z
+CAIStateGroup_WorkBase<class CAIStateGroupBase>	1	1	1	CAIStateGroup_WorkBase	0	?IsInSchoolHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ
+CTCIdleScheduler	1	1	1	CTCIdleScheduler	0	?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z
+CPlayer	1	1	1	CPlayer	0	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+CIntelligentPointer<class CVillageTaskBase>	1	1	1	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@
+CArray<class CDefinitionManager::CInstantiatedDefInfo *>	1	1	1	CArray	0	?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ
+std::vector<class CDefinitionManager::CInstantiatedDefInfo *, class std::allocator<class CDefinitionManager::CInstantiatedDefInfo *>>	1	1	1	-	0	?reserve@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiate
+std::list<struct CSubTitle, class std::allocator<struct CSubTitle>>	1	1	1	-	0	?pop_front@?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAEXXZ
+CTexture	1	1	1	CTexture	0	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z
+C2DLineF	1	1	1	C2DLineF	0	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z
+CMemoryAllocatorVariableSize::CMemoryAreaChunk	1	1	1	-	0	?FreeArea@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z
+std::map<unsigned long, float, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, float>>>	1	1	1	-	0	??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABV01@@Z
+CCountedPointer<class NParticleEngine::CParticleEmitter>	1	1	1	CCountedPointer	0	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticl
+NParticleEngine::CParticleEmitterList	1	1	1	CParticleEmitterList	0	?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@
+CResourceBank	1	1	1	CResourceBank	0	??1CResourceBank@@UAE@XZ
+NParticleEngine::CParticleDataBank	1	1	1	-	0	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@
+NParticleEngine::CPSCOrbit::COrbitState	1	1	1	-	0	?Update@COrbitState@CPSCOrbit@NParticleEngine@@QAEXABVCOrbitSettings@23@AAVCMatrix3x4@@M@Z
+CEngineScenePrimitiveStatsEnumerator	1	1	1	-	0	??0CEngineScenePrimitiveStatsEnumerator@@QAE@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pai
+CShaderRenderManager	1	1	1	CShaderRenderManager	0	?CreateResource@CShaderRenderManager@@QAE?AV?$CCountedPointer@VCShaderResource@@@@XZ
+CEnginePrimitiveManagerAnimatedMeshesBase	1	1	1	CEnginePrimitiveManagerAnimatedMeshesBase	0	?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveB
+CLocalDetailCacheMap::CObjectTypeCollection	1	1	1	-	0	?CreatePrimitiveOfType@CObjectTypeCollection@CLocalDetailCacheMap@@QAEPAVCLocalDetailPrimi
+CLocalDetailPrimitiveMeshZSpriteBatch	1	1	1	CLocalDetailPrimitiveMeshZSpriteBatch	0	?SetupPrimitiveDesc@CLocalDetailPrimitiveMeshZSpriteBatch@@AAE?AUCAddPrimitiveDesc@NEngine
+NScript::CQ_HobbeCaveScript	1	1	1	CQ_HobbeCaveScript	0	?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z
+NScript::CV_BookCollectingScript::CBS_Teacher	1	1	1	-	0	?AskForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAE_NJVCCharString@@@Z
+NScript::CV_IntroductionToTrophiesScript	1	1	1	CV_IntroductionToTrophiesScript	0	?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z
+NUISystem::CIME	1	1	1	NUISystem_CIME	0	?Shutdown@CIME@NUISystem@@QAEXXZ
+std::vector<class CDisplayModeDesc, class std::allocator<class CDisplayModeDesc>>	1	1	1	-	0	??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z
+std::queue<enum ETutorialCategory, class std::deque<enum ETutorialCategory, class std::allocator<enum ETutorialCategory>>>	1	1	1	-	0	?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCa
+CWorld	1	1	1	CWorld	0	??0CWorld@@QAE@ABVCWorldInit@@@Z
+CTBaseSingletonNoDefaultAlloc<class CPlayerGui>	1	1	1	CTBaseSingletonNoDefaultAlloc	0	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@
+CMiniMapDisplay	1	1	1	CMiniMapDisplay	0	??1CMiniMapDisplay@@UAE@XZ
+CCombatAbilityStrafingData	1	1	1	CCombatAbilityStrafingData	0	??0CCombatAbilityStrafingData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+CCombatAbilityProjectileAttackData	1	1	1	CCombatAbilityProjectileAttackData	0	??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+CCountedPointer<class CGameDefinitionManager>	1	1	1	CCountedPointer	0	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z
+CInventoryDef	1	1	1	CInventoryDef	0	??1CInventoryDef@@UAE@XZ
+CCreatureGenerationFamilyDef	1	1	1	CCreatureGenerationFamilyDef	0	??1CCreatureGenerationFamilyDef@@UAE@XZ
+std::vector<class CTextureReplacementDef::CEntry, class std::allocator<class CTextureReplacementDef::CEntry>>	1	1	1	-	0	??4?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@
+COpinionPersonalityDef	1	1	1	COpinionPersonalityDef	0	??_7COpinionPersonalityDef@@6B@
+CSpecialAbilitiesBerserkDef	1	1	1	CSpecialAbilitiesBerserkDef	0	??1CSpecialAbilitiesBerserkDef@@UAE@XZ
+CSpecialAbilitiesBulletTimeDef	1	1	1	CSpecialAbilitiesBulletTimeDef	0	??1CSpecialAbilitiesBulletTimeDef@@UAE@XZ
+CSpecialAbilitiesPhysicalShieldDef	1	1	1	CSpecialAbilitiesPhysicalShieldDef	0	??1CSpecialAbilitiesPhysicalShieldDef@@UAE@XZ
+CSpecialAbilitiesDrainLifeDef	1	1	1	CSpecialAbilitiesDrainLifeDef	0	??1CSpecialAbilitiesDrainLifeDef@@UAE@XZ
+CSpecialAbilitiesDivineWrathDef	1	1	1	CSpecialAbilitiesDivineWrathDef	0	??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ
+std::vector<enum ECreatureGeneratorGenerateType, class std::allocator<enum ECreatureGeneratorGenerateType>>	1	1	1	-	0	??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateTyp
+std::vector<class CAtmosBankEntry, class std::allocator<class CAtmosBankEntry>>	1	1	1	-	0	??4?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QAEAAV01@ABV01@@Z
+std::vector<enum EActionRegisteredType, class std::allocator<enum EActionRegisteredType>>	1	1	1	-	0	??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAE
+std::vector<enum EWeaponClass, class std::allocator<enum EWeaponClass>>	1	1	1	-	0	??4?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEAAV01@ABV01@@Z
+CSimVoice	1	1	1	-	0	??4CSimVoice@@QAEAAV0@ABV0@@Z
+std::list<class CStringParserCommentBoundaries, class std::allocator<class CStringParserCommentBoundaries>>	1	1	1	-	0	??0?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@
+CTCNoiseDef	1	1	1	CTCNoiseDef	0	??4CTCNoiseDef@@QAEAAV0@ABV0@@Z
+std::vector<class CLensFlareElementDef, class std::allocator<class CLensFlareElementDef>>	1	1	1	-	0	??4?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEAAV0
+CNearestBuildingWithProperty	1	1	1	-	0	??0CNearestBuildingWithProperty@@QAE@ABV0@@Z
+CQuickAccessItemButtonGuiDef	1	1	1	CQuickAccessItemButtonGuiDef	0	??0CQuickAccessItemButtonGuiDef@@QAE@ABV0@@Z
+std::vector<class CEngineLocalDetailLayerDef, class std::allocator<class CEngineLocalDetailLayerDef>>	1	1	1	-	0	??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@
+std::vector<class CEngineLocalDetailObjectDef, class std::allocator<class CEngineLocalDetailObjectDef>>	1	1	1	-	0	??0?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@
+std::vector<class CAbilityTrackLevelDef, class std::allocator<class CAbilityTrackLevelDef>>	1	1	1	-	0	??0?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@A
+CAbilityTrackLevelDef	1	1	1	CAbilityTrackLevelDef	0	??0CAbilityTrackLevelDef@@QAE@ABV0@@Z
+std::deque<class C2DVector, class std::allocator<class C2DVector>>	1	1	1	-	0	??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+CInsertNameInSet	1	1	1	-	0	??RCInsertNameInSet@@QBEXPBVCThing@@@Z
+CTestQuest	1	1	1	CTestQuest	0	??0CTestQuest@@QAE@ABV0@@Z
+CCountedPointer<class CScriptBase>	1	1	1	CCountedPointer	0	?DeleteData@?$CCountedPointer@VCScriptBase@@@@SIXPAX@Z
+std::list<class CQuestManager::CQuestCard, class std::allocator<class CQuestManager::CQuestCard>>	1	1	1	-	0	??$remove_if@VCIsQuestCardWithFeatIndex@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@V
+std::vector<char, class std::allocator<char>>	1	1	1	-	0	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+std::list<class NGraphicAppearance::CAGraphicAppearanceComponent *, class std::allocator<class NGraphicAppearance::CAGraphicAppearanceComponent *>>	1	1	1	-	0	?remove@?$list@PAVCAGraphicAppearanceComponent@NGraphicAppearance@@V?$allocator@PAVCAGraph
+CTCSimpleAppearanceMorph	1	1	1	-	0	??0CTCSimpleAppearanceMorph@@QAE@AAVCThing@@@Z
+NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh	1	1	1	NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh	0	??0CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
+CTCPhysicalShieldSpell	1	1	1	CTCPhysicalShieldSpell	1	??0CTCPhysicalShieldSpell@@QAE@AAVCThing@@@Z
+std::vector<enum EVillageTaskType, class std::allocator<enum EVillageTaskType>>	1	1	1	-	0	??4?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@QAEAAV01@ABV0
+std::vector<struct std::pair<long, class CCharString>, class std::allocator<struct std::pair<long, class CCharString>>>	1	1	1	-	0	??1?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std
+std::vector<class CEngineGraphic, class std::allocator<class CEngineGraphic>>	1	1	1	-	0	?resize@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEXI@Z
+CCardPositionsDef	1	1	1	CCardPositionsDef	0	??_7CCardPositionsDef@@6B@
+CCountedPointer<class NUISystem::CComponent>	1	1	1	CCountedPointer	0	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z
+std::list<class NUISystem::CHoverable *, class std::allocator<class NUISystem::CHoverable *>>	1	1	1	-	0	??0?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE@A
+std::map<long, class CCountedPointer<class CTexture>, struct std::less<long>, class std::allocator<struct std::pair<long const, class CCountedPointer<class CTexture>>>>	1	1	1	-	0	??A?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCou
+NCameraModes::CCameraPointModeBase	1	1	1	-	0	??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+NCameraModes::CSnapToPoint	1	1	1	-	0	??_7CSnapToPoint@NCameraModes@@6B@
+std::pair<enum EHeroAbility const, struct SExpSpendUndo>	1	1	1	-	0	??_G?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAEPAXI@Z
+std::pair<class CCharString, class CCharString>	1	1	1	-	0	??0?$pair@VCCharString@@V1@@std@@QAE@ABU01@@Z
+std::map<long, long, struct std::less<long>, class std::allocator<struct std::pair<long const, long>>>	1	1	1	-	0	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
+std::vector<struct std::pair<enum EClothingSuitPart, class NUISystem::CComponent *>, class std::allocator<struct std::pair<enum EClothingSuitPart, class NUISystem::CComponent *>>>	1	1	1	-	0	?push_back@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@V?$allocat
+std::map<enum EClothingSuitPart, long, struct std::less<enum EClothingSuitPart>, class std::allocator<struct std::pair<enum EClothingSuitPart const, long>>>	1	1	1	-	0	??A?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$C
+CCountedPointer<class NInventory::CPerItemData>	1	1	1	CCountedPointer	0	?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z
+CCountedPointer<class std::vector<class NInventory::CItem, class std::allocator<class NInventory::CItem>>>	1	1	1	CCountedPointer	0	??4?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@s
+CCountedPointer<class std::vector<class CCharString, class std::allocator<class CCharString>>>	1	1	1	CCountedPointer	0	??4?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEA
+std::vector<struct std::pair<enum EAnimComponent, class CIVCountedPointer<class CAnimComponentBase>>, class std::allocator<struct std::pair<enum EAnimComponent, class CIVCountedPointer<class CAnimComponentBase>>>>	1	1	1	-	0	?reserve@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@s
+std::vector<class NThingMap::CThingMapManager::CThingMapInfo, class std::allocator<class NThingMap::CThingMapManager::CThingMapInfo>>	1	1	1	-	0	?resize@?$vector@VCThingMapInfo@CThingMapManager@NThingMap@@V?$allocator@VCThingMapInfo@CT
+CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar>	1	1	1	CCountedPointer	0	?ReleaseData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ
+CCountedPointer<class NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick>	1	1	1	CCountedPointer	0	?ReleaseData@?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ
+NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick	1	1	1	-	0	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@ABVCWideString@@_NM@Z
+CEnginePrimitive2DText	1	1	1	CEnginePrimitive2DText	0	??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+NPlayerGui::CStatBar::CChangeText	1	1	1	-	0	??0CChangeText@CStatBar@NPlayerGui@@QAE@ABV012@@Z
+std::list<class CCountedPointer<class CVillageTaskTorch>, class std::allocator<class CCountedPointer<class CVillageTaskTorch>>>	1	1	1	-	0	??$remove_if@V?$CIsNotValid@VCVillageTaskTorch@@@@@?$list@V?$CCountedPointer@VCVillageTask
+std::list<class CCountedPointer<class CVillageTaskHorn>, class std::allocator<class CCountedPointer<class CVillageTaskHorn>>>	1	1	1	-	0	??$remove_if@V?$CIsNotValid@VCVillageTaskHorn@@@@@?$list@V?$CCountedPointer@VCVillageTaskH
+std::list<class CCountedPointer<class CVillageTaskPatrol>, class std::allocator<class CCountedPointer<class CVillageTaskPatrol>>>	1	1	1	-	0	??$remove_if@V?$CIsNotValid@VCVillageTaskPatrol@@@@@?$list@V?$CCountedPointer@VCVillageTas
+std::list<class CCountedPointer<class CVillageTaskPickCrops>, class std::allocator<class CCountedPointer<class CVillageTaskPickCrops>>>	1	1	1	-	0	??$remove_if@V?$CIsNotValid@VCVillageTaskPickCrops@@@@@?$list@V?$CCountedPointer@VCVillage
+std::list<class CCountedPointer<class CVillageTaskSecuritySweep>, class std::allocator<class CCountedPointer<class CVillageTaskSecuritySweep>>>	1	1	1	-	0	??$remove_if@V?$CIsNotValid@VCVillageTaskSecuritySweep@@@@@?$list@V?$CCountedPointer@VCVil
+std::vector<struct CRegionMinimap::RegionMinimapCellData, class std::allocator<struct CRegionMinimap::RegionMinimapCellData>>	1	1	1	-	0	?resize@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellDat
+std::vector<class CRandomAppearanceMorph::CBodyPartMesh, class std::allocator<class CRandomAppearanceMorph::CBodyPartMesh>>	1	1	1	-	0	??4?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppe
+std::vector<struct std::pair<long, class CRandomAppearanceMorph::CSkeletalMorph>, class std::allocator<struct std::pair<long, class CRandomAppearanceMorph::CSkeletalMorph>>>	1	1	1	-	0	??4?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JV
+std::vector<class CVectorMap<unsigned long, class CRandomAppearanceMorph::CTextureMorph, class CKeyPairCompareLess<unsigned long, class CRandomAppearanceMorph::CTextureMorph>>, class std::allocator<class CVectorMap<unsigned long, class CRandomAppearanceMorph::CTextureMorph, class CKeyPairCompareLess<unsigned long, class CRandomAppearanceMorph::CTextureMorph>>>>	1	1	1	-	0	??4?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@K
+std::vector<class CArray<class CRandomAppearanceMorph::CBodyPartMesh>, class std::allocator<class CArray<class CRandomAppearanceMorph::CBodyPartMesh>>>	1	1	1	-	0	??4?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V?$allocator@V?$CArray@VCBo
+std::vector<struct std::pair<enum EExpressionType, class CExpressionSet::CEntry>, class std::allocator<struct std::pair<enum EExpressionType, class CExpressionSet::CEntry>>>	1	1	1	-	0	??4?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@
+std::vector<struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry>, class std::allocator<struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry>>>	1	1	1	-	0	??4?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EB
+CPersistTraits<class std::list<class CReactionMatch *, class std::allocator<class CReactionMatch *>>>	1	1	1	CPersistTraits	0	?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMat
+CReactionMatch	1	1	1	CReactionMatch	0	??_7CReactionMatch@@6B@
+CBlurredAttitudesDef	1	1	1	CBlurredAttitudesDef	0	??_7CBlurredAttitudesDef@@6B@
+std::list<class CReactionMatch *, class std::allocator<class CReactionMatch *>>	1	1	1	-	0	??4?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEAAV01@ABV01@@Z
+std::vector<class CBlurredAttitudesDef, class std::allocator<class CBlurredAttitudesDef>>	1	1	1	-	0	??4?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEAAV0
+std::vector<struct std::pair<enum EReactionSpeechType, long>, class std::allocator<struct std::pair<enum EReactionSpeechType, long>>>	1	1	1	-	0	?resize@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpe
+CCountedPointer<class CConsole>	1	1	1	CCountedPointer	0	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+std::vector<class CCountedPointer<class NCreatureAction::CActionEventBase>, class std::allocator<class CCountedPointer<class NCreatureAction::CActionEventBase>>>	1	1	1	-	0	?push_back@?$vector@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@V?$allocator@V
+NCameraModes::CScriptedControl	1	1	1	NCameraModes_CScriptedControl	0	??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCamera
+CIDrawEnvironmentParams::CThemeChannel	1	1	1	-	0	??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+std::pair<unsigned long, class CCountedPointer<class CFaction>>	1	1	1	-	0	??4?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEAAU01@ABU01@@Z
+CLevelLoader::CObject	1	1	1	-	1	?Load@CObject@CLevelLoader@@AAEXAAVCASuspendableProcess@@@Z
+CStringParser	1	1	1	CStringParser	0	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ
+std::map<unsigned __int64, class CThingCreatureBase *, struct std::less<unsigned __int64>, class std::allocator<struct std::pair<unsigned __int64 const, class CThingCreatureBase *>>>	1	1	1	-	0	??0?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCrea
+std::vector<class CDefendingCombatantInfo::CCombatRing, class std::allocator<class CDefendingCombatantInfo::CCombatRing>>	1	1	1	-	0	??0?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingComb
+std::vector<class CCountedPointer<class CCombatSequenceBase>, class std::allocator<class CCountedPointer<class CCombatSequenceBase>>>	1	1	1	-	0	??0?$vector@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCC
+CCombatAction_GenericStrikeResponseBase	1	1	1	CCombatAction_GenericStrikeResponseBase	0	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z
+NAnimationEvents::CFillEvents	1	1	1	-	0	??RCFillEvents@NAnimationEvents@@QAEXABVCEvent@1@@Z
+std::vector<struct std::pair<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32>>, class std::allocator<struct std::pair<unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32>>>>	1	1	1	-	0	?reserve@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$alloc
+std::list<class CAnimSet, class std::allocator<class CAnimSet>>	1	1	1	-	0	??$remove_if@VCHasTypeFlags@CAnimSet@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@st
+std::vector<class CTransitionBlendAlpha, class std::allocator<class CTransitionBlendAlpha>>	1	1	1	-	0	??0?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@A
+std::vector<short, class std::allocator<short>>	1	1	1	-	0	??0?$vector@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z
+CCountedPointer<class CTCCreatureModeManager::CModeBase>	1	1	1	CCountedPointer	0	?DeleteData@?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@SIXPAX@Z
+std::map<class CCharString, struct std::pair<long, class CDateAndTime>, struct std::less<class CCharString>, class std::allocator<struct std::pair<class CCharString const, struct std::pair<long, class CDateAndTime>>>>	1	1	1	-	0	??A?$map@VCCharString@@U?$pair@JVCDateAndTime@@@std@@U?$less@VCCharString@@@3@V?$allocator
+CCompositeBlendDesc	1	1	1	CCompositeBlendDesc	0	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+std::vector<class CTCSmokeGenerator::CGenerationPos, class std::allocator<class CTCSmokeGenerator::CGenerationPos>>	1	1	1	-	0	??1?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenera
+CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature	1	1	1	-	0	??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z
+CAnimationEntry	1	1	1	CAnimationEntry	0	??$GetComponent@VCAnimComponentCombatComboChain@@@CAnimationEntry@@QBEXPAPBVCAnimComponent
+std::set<enum EWeaponClass, struct std::less<enum EWeaponClass>, class std::allocator<enum EWeaponClass>>	1	1	1	-	0	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@st
+std::list<class CCountedPointer<class CTCCreatureModeManager::CModeBase>, class std::allocator<class CCountedPointer<class CTCCreatureModeManager::CModeBase>>>	1	1	1	-	0	??$remove_if@VCIsType@CModeBase@CTCCreatureModeManager@@@?$list@V?$CCountedPointer@VCModeB
+CMessageEvent	1	1	1	CMessageEvent	0	??$GetPTarget@VCThingCreatureBase@@@CMessageEvent@@QBEPAVCThingCreatureBase@@XZ
+CTCContainerRewardHero	1	1	1	CTCContainerRewardHero	0	??0CTCContainerRewardHero@@QAE@AAVCThing@@@Z
+std::vector<class CTCSkeletalMorph::CSkeletalMorph, class std::allocator<class CTCSkeletalMorph::CSkeletalMorph>>	1	1	1	-	0	??1?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorp
+std::vector<class CThingGameObject *, class std::allocator<class CThingGameObject *>>	1	1	1	-	0	?push_back@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE
+CTCSpecialAbilities	1	1	1	CTCSpecialAbilities	0	?FadeOrKillEffect@CTCSpecialAbilities@@SIXAAV?$CIntelligentPointer@VCThing@@@@@Z
+CTCShop	1	1	1	CTCShop	0	?OpenShoppingInterface@CTCShop@@QAEXXZ
+CTCWillLightning::CLightningBeam	1	1	1	-	0	??1CLightningBeam@CTCWillLightning@@QAE@XZ
+CTCTavernGame	1	1	1	CTCTavernGame	0	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z
+CCreatureAction_PickupGameObject	1	1	1	CCreatureAction_PickupGameObject	0	??0CCreatureAction_PickupGameObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+CCreatureAction_UseWallMount	1	1	1	CCreatureAction_UseWallMount	0	??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+std::map<enum EIdleStateGroup, long, struct std::less<enum EIdleStateGroup>, class std::allocator<struct std::pair<enum EIdleStateGroup const, long>>>	1	1	1	-	0	??A?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4E
+std::vector<class CSkeletalMorphs::CEntry, class std::allocator<class CSkeletalMorphs::CEntry>>	1	1	1	-	0	?resize@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std
+CIDrawMap	1	1	1	CIDrawMap	0	??_7CIDrawMap@@6B@
+std::pair<long, class CCountedPointer<class CContainmentVolume>>	1	1	1	-	0	??4?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@QAEAAU01@ABU01@@Z
+CAFile	1	1	1	CAFile	0	??$ReadVar@E@CAFile@@QAEXAAEPAVCASuspendableProcess@@@Z
+std::set<unsigned __int64, struct std::less<unsigned __int64>, class std::allocator<unsigned __int64>>	1	1	1	-	0	??0?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@ABV01@@Z
+std::vector<class CScriptedMapBrush::CScriptedMapCell, class std::allocator<class CScriptedMapBrush::CScriptedMapCell>>	1	1	1	-	0	??0?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScriptedMapCell@CScriptedM
+CReplaceSerialise<class COldFileFormatHeightMapCell6, class COldFileFormatHeightMapCell5>	1	1	1	-	0	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatHeightMapCell6@@VCOldFileFormatHeightMapCel
+std::pair<long, class CCountedPointer<class CRegionConnectionNode>>	1	1	1	-	0	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z
+std::list<class CMiniMapDisplay::CMarkerInfo, class std::allocator<class CMiniMapDisplay::CMarkerInfo>>	1	1	1	-	0	??$remove_if@VCIsMarkerAutoMarker@CMiniMapDisplay@@@?$list@VCMarkerInfo@CMiniMapDisplay@@V
+std::vector<enum CMinimapData::MinimapTheme, class std::allocator<enum CMinimapData::MinimapTheme>>	1	1	1	-	0	??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@
+NEntityEvents::CEventHitBase	1	1	1	NEntityEvents_CEventHitBase	0	??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z
+CThingVillage	1	1	1	CThingVillage	0	??_7CThingVillage@@6B@
+NEntityEvents::CEventTalkedToAnyone	1	1	1	-	0	??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z
+NCameraModes::CPhysicsLeaf<class NCameraModes::CPhysicsTargetModelGoTo, class NCameraModes::CPhysicsForceModelGotoOutsideSimple, class NCameraModes::CPhysicsCoordCartesian>	1	1	1	NCameraModes_CPhysicsLeaf	0	??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSi
+boost::scoped_ptr<class NCameraModes::CPhysicsForceModelBase>	1	1	1	-	0	??1?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@XZ
+NCameraModes::CPhysicsLeaf<class NCameraModes::CPhysicsTargetModelGoTo, class NCameraModes::CPhysicsForceModelRigid, class NCameraModes::CPhysicsCoordRigid>	1	1	1	NCameraModes_CPhysicsLeaf	0	??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhy
+NCreatureHitNotification::CFlash	1	1	1	-	0	??0CFlash@NCreatureHitNotification@@QAE@ABV01@@Z
+NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	1	1	1	CEnvironmentThemePriorityStackEntry	0	??0CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABV01@@Z
+std::vector<class CBrainUpdateZone, class std::allocator<class CBrainUpdateZone>>	1	1	1	-	0	??4?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEAAV01@ABV01@
+CQuestManager>	1	1	1	-	0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManag
+COpenDoor	1	1	1	-	0	??RCOpenDoor@@QBEXPAVCThing@@@Z
+CTCQuestCompletionUI	1	1	1	CTCQuestCompletionUI	0	?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2
+CCreatureAction_InterruptableMidAttack	1	1	1	CCreatureAction_InterruptableMidAttack	0	??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+CCreatureAction_JackGetUp	1	1	1	-	0	??0CCreatureAction_JackGetUp@@QAE@AAVCThingCreatureBase@@@Z
+CCreateItemNamesFromIndices	1	1	1	-	0	??RCCreateItemNamesFromIndices@@QAEXABU?$pair@JVCCharString@@@std@@@Z
+CCreateIndicesFromItemNames	1	1	1	-	0	??RCCreateIndicesFromItemNames@@QAEXABVCCharString@@@Z
+Coin	1	1	1	Coin	0	??0Coin@@QAE@ABV0@@Z
+NCombatActionHelpers	1	1	1	-	0	?GetDustCreationHelperNames@NCombatActionHelpers@@YI_NABVCThing@@AAV?$vector@VCCharString@
+NCameraModes::CPhysicsForceModelBase	1	1	1	NCameraModes_CPhysicsForceModelBase	0	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisi
+CAIStateGroup_JackOfBladesBase	1	1	1	CAIStateGroup_JackOfBladesBase	0	??1CAIStateGroup_JackOfBladesBase@@UAE@XZ
+CCreatureAction_FodderPrimaryAttack	1	1	1	CCreatureAction_FodderPrimaryAttack	0	??0CCreatureAction_FodderPrimaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+CCreatureAction_FodderUnblockablePrimaryAttack	1	1	1	CCreatureAction_FodderUnblockablePrimaryAttack	0	??0CCreatureAction_FodderUnblockablePrimaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@
+CCreatureAction_FodderSecondaryAttack	1	1	1	CCreatureAction_FodderSecondaryAttack	0	??0CCreatureAction_FodderSecondaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+CCreatureAction_FodderIdle	1	1	1	CCreatureAction_FodderIdle	0	??0CCreatureAction_FodderIdle@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+CCreatureAction_VillagerAttack	1	1	1	CCreatureAction_VillagerAttack	0	??0CCreatureAction_VillagerAttack@@QAE@AAVCThingCreatureBase@@0@Z
+CCreatureAction_VillagerAdvance	1	1	1	CCreatureAction_VillagerAdvance	0	??0CCreatureAction_VillagerAdvance@@QAE@AAVCThingCreatureBase@@0@Z
+CCreatureAction_VillagerBackOff	1	1	1	CCreatureAction_VillagerBackOff	0	??0CCreatureAction_VillagerBackOff@@QAE@AAVCThingCreatureBase@@0@Z
+CCreatureAction_LeapLong	1	1	1	CCreatureAction_LeapLong	0	??0CCreatureAction_LeapLong@@QAE@AAVCThingCreatureBase@@0@Z
+CMessageEventFilter_IsOriginatedByThing	1	1	1	-	0	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+CIntelligentPointer<class CThingGameObject const>	1	1	1	CIntelligentPointer	0	??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@
+CIntelligentPointer<class CThingGameObject>	1	1	1	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@
+CCreatureAction_AddFoodToTable	1	1	1	-	0	??0CCreatureAction_AddFoodToTable@@QAE@AAVCThingCreatureBase@@@Z
+CAIStateGroup_ApprenticeHero	1	1	1	CAIStateGroup_ApprenticeHero	1	?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharStr
+CCreatureAction_CallSpouseHome	1	1	1	CCreatureAction_CallSpouseHome	0	??0CCreatureAction_CallSpouseHome@@QAE@AAVCThingCreatureBase@@@Z
+CIntelligentPointer<class CThingDeadCreature>	1	1	1	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCThingDeadCreature@@@@6B@
+CCreatureActionBase	1	1	1	CCreatureActionBase	0	??1CCreatureActionBase@@UAE@XZ
+CIntelligentPointer<class CVillageTaskTorch>	1	1	1	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCVillageTaskTorch@@@@6B@
+CAIStateGroup_WorkAtSchool	1	1	1	CAIStateGroup_WorkAtSchool	0	?PlayLoop@CAIStateGroup_WorkAtSchool@@IAE_NMABVCCharString@@00@Z
+CIntelligentPointer<class CVillageTaskCarryCrate>	1	1	1	CIntelligentPointer	0	??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@
+CAIStateGroup_MazeTutorialBattleRespondToLightning	1	1	1	CAIStateGroup_MazeTutorialBattleRespondToLightning	0	?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ
+CAIStateGroup_MinionReactToCrime	1	1	1	CAIStateGroup_MinionReactToCrime	0	?GetSomeoneElseGettingHelpMessage@CAIStateGroup_MinionReactToCrime@@AAEPBVCMessageEvent@@J
+CAIStateGroup_VersusEnemyBase	1	1	1	CAIStateGroup_VersusEnemyBase	0	?IsStillRunnable@CAIStateGroup_VersusEnemyBase@@MAE_NXZ
+CCreatureAction_StartFillingTankard	1	1	1	CCreatureAction_StartFillingTankard	0	??0CCreatureAction_StartFillingTankard@@QAE@AAVCThingCreatureBase@@@Z
+CCreatureAction_StopFillingTankard	1	1	1	CCreatureAction_StopFillingTankard	0	??0CCreatureAction_StopFillingTankard@@QAE@AAVCThingCreatureBase@@@Z
+CCreatureAction_StartEatingAtTable	1	1	1	-	0	??_7CCreatureAction_StartEatingAtTable@@6B@
+CCreatureAction_StopEatingAtTable	1	1	1	-	0	??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z
+CIndexedArray<class CCharString>	1	1	1	CIndexedArray	0	?push_back@?$CIndexedArray@VCCharString@@@@QAEXABVCCharString@@@Z
+std::vector<class CShaderRenderManager::CLightInfo, class std::allocator<class CShaderRenderManager::CLightInfo>>	1	1	1	-	0	??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManage
+std::map<class CThreadedFileManager::CPendingObjectSortKey, class CThreadedFileManager::CFileObject *, struct std::less<class CThreadedFileManager::CPendingObjectSortKey>, class std::allocator<struct std::pair<class CThreadedFileManager::CPendingObjectSortKey const, class CThreadedFileManager::CFileObject *>>>	1	1	1	-	0	??A?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingOb
+std::map<unsigned long, class CThreadedFileManager::CFileObject *, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, class CThreadedFileManager::CFileObject *>>>	1	1	1	-	0	??A?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPA
+CFontBank	1	1	1	CFontBank	0	??_7CFontBank@@6B@
+CProfileManager	1	1	1	-	0	??1CProfileManager@@QAE@XZ
+CACompressor	1	1	1	CACompressor	0	??_7CACompressor@@6B@
+std::vector<class NGameText::CDataBankTextEntry, class std::allocator<class NGameText::CDataBankTextEntry>>	1	1	1	-	0	?reserve@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameTex
+std::vector<class NGameText::CDataBankGroupEntry, class std::allocator<class NGameText::CDataBankGroupEntry>>	1	1	1	-	0	?reserve@?$vector@VCDataBankGroupEntry@NGameText@@V?$allocator@VCDataBankGroupEntry@NGameT
+CArray<struct std::pair<unsigned long, unsigned long>>	1	1	1	CArray	0	?DeallocateUnusedMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ
+CQuickDrawTriInfo	1	1	1	CQuickDrawTriInfo	0	??0CQuickDrawTriInfo@@QAE@ABV0@@Z
+CBaseClassNonCopyable	1	1	1	CBaseClassNonCopyable	0	??0CBaseClassNonCopyable@@IAE@XZ
+std::vector<struct std::pair<class CCharString, class CSymbolMap::CSymbolInfo>, class std::allocator<struct std::pair<class CCharString, class CSymbolMap::CSymbolInfo>>>	1	1	1	-	0	??1?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCh
+CConsoleCommandLine	1	1	1	CConsoleCommandLine	0	??_7CConsoleCommandLine@@6B@
+CInputEventPackage	1	1	1	CInputEventPackage	0	??0CInputEventPackage@@QAE@ABV0@@Z
+CProfile	1	1	1	-	0	??0CProfile@@QAE@ABV0@@Z
+std::vector<struct CProfileManager::CProfileTreeEntry *, class std::allocator<struct CProfileManager::CProfileTreeEntry *>>	1	1	1	-	0	??0?$vector@PAUCProfileTreeEntry@CProfileManager@@V?$allocator@PAUCProfileTreeEntry@CProfi
+CManagedTexture	1	1	1	CManagedTexture	0	??_7CManagedTexture@@6B@
+std::vector<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame>>	1	1	1	-	0	?resize@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXI@Z
+std::vector<class CGraphicInfo, class std::allocator<class CGraphicInfo>>	1	1	1	-	0	?resize@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXI@Z
+CHandleBasedMemoryPool	1	1	1	CHandleBasedMemoryPool	0	??1CHandleBasedMemoryPool@@UAE@XZ
+CClassFactory	1	1	1	CClassFactory	0	??0CClassFactory@@IAE@E@Z
+std::vector<class C3DMeshInfo, class std::allocator<class C3DMeshInfo>>	1	1	1	-	0	?reserve@?$vector@VC3DMeshInfo@@V?$allocator@VC3DMeshInfo@@@std@@@std@@QAEXI@Z
+std::vector<class CPhysicsMeshInfo, class std::allocator<class CPhysicsMeshInfo>>	1	1	1	-	0	?reserve@?$vector@VCPhysicsMeshInfo@@V?$allocator@VCPhysicsMeshInfo@@@std@@@std@@QAEXI@Z
+std::vector<class C3DAnimationInfo, class std::allocator<class C3DAnimationInfo>>	1	1	1	-	0	?reserve@?$vector@VC3DAnimationInfo@@V?$allocator@VC3DAnimationInfo@@@std@@@std@@QAEXI@Z
+C3DAnimationInfo	1	1	1	C3DAnimationInfo	0	??4C3DAnimationInfo@@QAEAAV0@ABV0@@Z
+CMeshBankStateBlock::CLODStateBlock	1	1	1	-	0	??4CLODStateBlock@CMeshBankStateBlock@@QAEAAV01@ABV01@@Z
+CPreAllocVectorMap<unsigned long, class C3DHelperPoint, class CKeyPairCompareLess<unsigned long, class C3DHelperPoint>>	1	1	1	CPreAllocVectorMap	0	?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint
+CLipSyncDataBankEntry::CData	1	1	1	-	0	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ
+C3DAnimation2	1	1	1	C3DAnimation2	0	??_GC3DAnimation2@@UAEPAXI@Z
+std::vector<struct std::pair<long, class CCountedPointer<class CContainmentVolume>>, class std::allocator<struct std::pair<long, class CCountedPointer<class CContainmentVolume>>>>	1	1	1	-	0	??4?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@
+std::vector<class CVertexShaderInput::CStreamInfo, class std::allocator<class CVertexShaderInput::CStreamInfo>>	1	1	1	-	0	??4?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@
+CMemoryAllocatorFixedSize	1	1	1	CMemoryAllocatorFixedSize	0	?InternalAlloc@CMemoryAllocatorFixedSize@@IAEKKPAPAX@Z
+CVectorMap<long, class CCountedPointer<class CNavConnectorNode>, class CKeyPairCompareLess<long, class CCountedPointer<class CNavConnectorNode>>>	1	1	1	CVectorMap	0	?DeallocateMemory@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompar
+CIPhysicsFacesSegmentBase	1	1	1	CIPhysicsFacesSegmentBase	0	?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVec
+std::vector<class CMatrix3x4, class std::allocator<class CMatrix3x4>>	1	1	1	-	0	?reserve@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAEXI@Z
+std::vector<class QuadricOptimiserInternals::COptimisedBone, class std::allocator<class QuadricOptimiserInternals::COptimisedBone>>	1	1	1	-	0	??0?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@Quadri
+QuadricOptimiserInternals::CUniqueVertex	1	1	1	-	0	??1CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ
+std::vector<class QuadricOptimiserInternals::COptimisedSubMesh, class std::allocator<class QuadricOptimiserInternals::COptimisedSubMesh>>	1	1	1	-	0	??1?$vector@VCOptimisedSubMesh@QuadricOptimiserInternals@@V?$allocator@VCOptimisedSubMesh@
+std::pair<long, class CCountedPointer<class NParticleEngine::CParticleEmitter>>	1	1	1	-	0	??4?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEAAU01@ABU01@@Z
+CDynamicObjectHeap<24, 853>	1	1	1	CDynamicObjectHeap	0	?Release@?$CDynamicObjectHeap@$0BI@$0DFF@@@EAEXXZ
+CCountedPointer<class NParticleEngine::CPSCSplineBase::CSplinePosParamData>	1	1	1	CCountedPointer	0	?DeleteData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@SIXPA
+CEnginePrimitiveRenderer	1	1	1	CEnginePrimitiveRenderer	0	??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+CVertexShaderConstantLayout	1	1	1	CVertexShaderConstantLayout	0	??1CVertexShaderConstantLayout@@UAE@XZ
+CDynamicObjectHeap<12, 16>	1	1	1	CDynamicObjectHeap	0	?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ
+CLocalDetailCacheMap	1	1	1	CLocalDetailCacheMap	0	??0CLocalDetailCacheMap@@QAE@PAVCEngineMap@@@Z
+CEngineLandscapeMemoryManager	1	1	1	CEngineLandscapeMemoryManager	0	?FreeDisposalList@CEngineLandscapeMemoryManager@@QAEXXZ
+CEngineWaterRenderer	1	1	1	CEngineWaterRenderer	0	??_B?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56
+CArray<class CCountedPointer<class CParticleSimulation>>	1	1	1	CArray	0	?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ
+CEngineSubPrimitiveRenderer	1	1	1	CEngineSubPrimitiveRenderer	0	??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z
+std::vector<class CCountedPointer<class CEngineSceneGrid>, class std::allocator<class CCountedPointer<class CEngineSceneGrid>>>	1	1	1	-	0	??1?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngi
+CEngineSimulationManager	1	1	1	CEngineSimulationManager	0	?AddSimulationInfo@CEngineSimulationManager@@QAEXABV?$CIVCountedPointer@VCEnginePrimitiveS
+CEngineSubPrimitiveBoundingBox	1	1	1	CEngineSubPrimitiveBoundingBox	0	??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z
+std::vector<class CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator, class std::allocator<class CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator>>	1	1	1	-	0	?resize@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@V
+CEngineVertexBufferPool	1	1	1	CEngineVertexBufferPool	0	??_7CEngineVertexBufferPool@@6B@
+std::vector<class CEngineInternalPrimitiveSpriteTrail::CSpriteTrailEntry, class std::allocator<class CEngineInternalPrimitiveSpriteTrail::CSpriteTrailEntry>>	1	1	1	-	0	?resize@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSp
+CTemporaryBuffer	1	1	1	-	1	??1CTemporaryBuffer@@UAE@XZ
+std::vector<struct std::pair<long, class CCompositeSurfaceInfo>, class std::allocator<struct std::pair<long, class CCompositeSurfaceInfo>>>	1	1	1	-	0	?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCComposite
+CVertexBufferWin32	1	1	1	CVertexBufferWin32	0	?Initialise@CVertexBufferWin32@@QAE_NW4EVertexType@@JJKW4EVertexBufferPool@@@Z
+CLandscapeLayerMesh	1	1	1	-	0	??_7CLandscapeLayerMesh@@6B@
+CCountedPointer<class CEntityScriptBindingBase>	1	1	1	CCountedPointer	0	?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z
+std::vector<struct NScript::CQ_BountyHuntScript::TeleportData, class std::allocator<struct NScript::CQ_BountyHuntScript::TeleportData>>	1	1	1	-	0	??1?$vector@UTeleportData@CQ_BountyHuntScript@NScript@@V?$allocator@UTeleportData@CQ_Bount
+CScriptGameResourceObjectBase	1	1	1	CScriptGameResourceObjectBase	0	??_7CScriptGameResourceObjectBase@@6B@
+CFireHeartPatternDef	1	1	1	CFireHeartPatternDef	0	??_7CFireHeartPatternDef@@6B@
+CSpawnedFunc1<class NScript::CQ_UndeadRisingScript, class CScriptThing>	1	1	1	CSpawnedFunc1	0	??_7?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@6B@
+std::vector<class CArenaCreatureDef, class std::allocator<class CArenaCreatureDef>>	1	1	1	-	0	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV0
+CArenaWaveDef	1	1	1	CArenaWaveDef	0	??0CArenaWaveDef@@QAE@ABV0@@Z
+CBankFileManager	1	1	1	CBankFileManager	0	??0CBankFileManager@@QAE@XZ
+CProgressDisplay	1	1	1	CProgressDisplay	0	?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A
+CConsoleCommandBase	1	1	1	CConsoleCommandBase	0	??_7CConsoleCommandBase@@6B@
+CDisplayEngine	1	1	1	CDisplayEngine	0	?SetAboutToRun@CDisplayEngine@@QAEXXZ
+CCombatAbilityData	1	1	1	CCombatAbilityData	0	??_7CCombatAbilityData@@6B@
+CDataInputStream	1	1	1	CDataInputStream	0	??0CDataInputStream@@QAE@XZ
+CSteeringAgent	1	1	1	CSteeringAgent	0	??1CSteeringAgent@@QAE@XZ
+CFireEffectCreationSet	1	1	1	CFireEffectCreationSet	0	??0CFireEffectCreationSet@@QAE@XZ
+CSubDefClassBase	1	1	1	CSubDefClassBase	0	??0CSubDefClassBase@@QAE@XZ
+CIVCountedPointeeBase	1	1	1	CIVCountedPointeeBase	0	??_7CIVCountedPointeeBase@@6B@
+CThingBodyReorienter	1	1	1	CThingBodyReorienter	0	??1CThingBodyReorienter@@QAE@XZ
+CRandomAppearanceMorph	1	1	1	CRandomAppearanceMorph	0	??0CRandomAppearanceMorph@@QAE@XZ
+CFaction	1	1	1	CFaction	0	??0CFaction@@QAE@XZ
+CReactionFrequencyTraits_ControlledCount	1	1	1	CReactionFrequencyTraits_ControlledCount	0	??_7CReactionFrequencyTraits_ControlledCount@@6B@
+CReactionFrequencyTraits_LinearTime	1	1	1	CReactionFrequencyTraits_LinearTime	0	??_7CReactionFrequencyTraits_LinearTime@@6B@
+AttackParticleAndEndPoints	1	1	1	AttackParticleAndEndPoints	0	??0AttackParticleAndEndPoints@@QAE@ABU0@@Z
+CAnimFilterBase	1	1	1	CAnimFilterBase	0	??_7CAnimFilterBase@@6B@
+CCreatureAction_GetUpFromSitting	1	1	1	CCreatureAction_GetUpFromSitting	0	??_7CCreatureAction_GetUpFromSitting@@6B@
+CCriticalSectionLock	1	1	1	CCriticalSectionLock	0	??1CCriticalSectionLock@@QAE@XZ
+CPhysicsFacesSegmentLeaf	1	1	1	CPhysicsFacesSegmentLeaf	0	??_7CPhysicsFacesSegmentLeaf@@6B@
+C3DMeshFileXTextureIndexChunk	1	1	1	C3DMeshFileXTextureIndexChunk	0	??_7C3DMeshFileXTextureIndexChunk@@6B@
+C3DMeshFileXMappingInfoChunk	1	1	1	C3DMeshFileXMappingInfoChunk	0	??_7C3DMeshFileXMappingInfoChunk@@6B@
+C3DMeshFileXBoundingSphereChunk	1	1	1	C3DMeshFileXBoundingSphereChunk	0	??_7C3DMeshFileXBoundingSphereChunk@@6B@
+C3DMeshFileXBoundingBoxChunk	1	1	1	C3DMeshFileXBoundingBoxChunk	0	??_7C3DMeshFileXBoundingBoxChunk@@6B@
+CChunkedFileChunk	1	1	1	CChunkedFileChunk	0	??_7CChunkedFileChunk@@6B@
+CChunkedFileRawDataChunk	1	1	1	CChunkedFileRawDataChunk	0	??_7CChunkedFileRawDataChunk@@6B@
+CEngineInterpolationInfo	1	1	1	CEngineInterpolationInfo	0	??0CEngineInterpolationInfo@@QAE@XZ
+CEngineInternalAttachedPrimitive	1	1	1	CEngineInternalAttachedPrimitive	0	??0CEngineInternalAttachedPrimitive@@QAE@XZ
+CEngineCamera	1	1	1	CEngineCamera	0	?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@MAA_N@Z
+CEngineInternalPrimitiveRepeatedZSprite	1	1	1	CEngineInternalPrimitiveRepeatedZSprite	0	??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@
+CEnginePrimitiveOcclusionManager	1	1	1	CEnginePrimitiveOcclusionManager	0	??0CEnginePrimitiveOcclusionManager@@QAE@XZ
+CJoystickDX	1	1	1	CJoystickDX	0	??1CJoystickDX@@UAE@XZ
+CScreenFilterSThingByPass	1	1	1	CScreenFilterSThingByPass	0	??0CScreenFilterSThingByPass@@QAE@ABU0@@Z
+NScript::CQ_HeroSoulsNostroScript::CSUMMONED_CREATURE	1	1	1	-	0	?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntit
+CScriptBase	1	1	1	CScriptBase	0	??0CScriptBase@@QAE@XZ
+CCRCSymbolMap	1	1	1	CCRCSymbolMap	0	??0CCRCSymbolMap@@QAE@XZ
+CSymbolMap	1	1	1	CSymbolMap	0	??0CSymbolMap@@QAE@XZ
+std::list<struct std::pair<long, long>, class std::allocator<struct std::pair<long, long>>>	1	1	1	-	0	??0?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV01@@Z
+CThingGameObject	1	1	1	CThingGameObject	0	??1CThingGameObject@@UAE@XZ
+CFileDataInputStream	1	1	1	CFileDataInputStream	0	??1CFileDataInputStream@@UAE@XZ
+CEngineInternalPrimitiveOcclusionBase	1	1	1	CEngineInternalPrimitiveOcclusionBase	0	??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ

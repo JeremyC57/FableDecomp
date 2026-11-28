@@ -13,6 +13,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **Landed today:** rename2, nf480 b1, nf481 b4, nf480 round 2 (t1 / r2a_1 / r2a_1b / k1_1). agree_pdb 31,023 -> 31,044, T1 1,763 -> 1,742.
   T1 is mostly port-blocked (both triages); next round is NF482 class ports (CTCInventoryBase, NUISystem components) + NF481 call sites.
   Rulings R481-1..6 in BRIEF_NF_BATCH.md. land_scripted.py now lands a run's tests/ with its rows.
+- **nf482 c1 landed** (6 CTCInventoryBase callers, route B, selves QAE -> UAE): agree_pdb 31,054. Rulings R482-1/2/4/5. Next: NF483 on the
+  CTCInventoryBase remainder and the 485-row self-flip pool (rows at a retail vftable slot whose PDB spelling is virtual).
 
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units

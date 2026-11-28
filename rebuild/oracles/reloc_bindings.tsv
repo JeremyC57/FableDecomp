@@ -1357,8 +1357,6 @@ _puts	00bfeaf2	00565360
 ??1CBase_0056e2d0@@QAE@XZ	0056e2d0	0056e3e0
 ??_7CSnapToPoint@@6B@	0124de5c	0056e3e0
 ?Erase@CRetailTree_erase0056de50@@QAEXPAUnode@1@@Z	0056de50	0056e450
-?ProcessButtonAReleased@CTCInventoryBase@@QAEXXZ	005bc65c	0056e5ec
-?ProcessButtonXReleased@CTCInventoryBase@@QAEXXZ	005bc68f	0056e60f
 ?DecrementStatIndicator@CTCInventoryExperience@@QAEXXZ	0056e5de	0056ec8c
 ?UpdateIndicatorSlider@CTCInventoryBase@@QAEXPAUSLongVector@@JJ@Z	005bc58c	0056ec8c
 ?IncrementStatIndicator@CTCInventoryExperience@@QAEXXZ	0056e5ca	0056eccb
@@ -1422,10 +1420,7 @@ _PersistHelper_580371@12	00580371	005806c4
 _helper@16	005810da	00581266
 ?RangeInitialize@CRangeString_00581376@@QAIXABUSScalarTag@@USIterator@@1PAX@Z	0058123a	00581376
 ?GetCanItemBeQuickAssigned@CTCInventoryBase@@QAE_NXZ	005bc501	00581a14
-?ProcessInventoryInputLeft@CTCInventoryBase@@QAEXXZ	005bc638	00581a3b
 ?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z	00581a14	00581a3b
-?ProcessInventoryInputRight@CTCInventoryBase@@QAEXXZ	005bc649	00581a54
-?ProcessButtonYReleased@CTCInventoryBase@@QAEXXZ	005bc692	00581b01
 ?g_itemButtonTable_first@@3PAUEntry@@A	013b8b40	00581bde
 ?g_itemButtonTable_last@@3PAUEntry@@A	013b8b44	00581bde
 ?g_itemButtonBegin@@3PAUItemButtonEntry@@A	013b8b40	00581bfe
@@ -27293,7 +27288,6 @@ _s_SpreadShotAngle	013bae7c	007bbe34
 ?FindCharPos@CWideString@@QBEJG@Z	0099b070	0054f8e0
 ?GetCharWidthW@CText@NUISystem@@SIIG@Z	0054f4b0	0054f8e0
 ?CycleAssignedExpressions@CTCInventoryAbilities@@QAEX_N@Z	005f6793	005f6b47
-?OnInitialActivate@CTCInventoryBase@@QAEXXZ	005bd1eb	005f6b47
 ?GetNavigationLevelAt@CPhysicsMeshObject@@QBEJABVC3DVector@@@Z	00a11d10	0063efb0
 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	004ab8f0	00658ec3
 ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	00a01b50	00658ec3
@@ -38608,3 +38602,6 @@ _COS_45	013bad6c	0121ee10
 ?StartSneaking@CTCStealth@@QAEXXZ	00747560	008a1300
 ?Uninitialise@CTextureManager@@QAEXXZ	00a696d0	009fd640
 ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z	004888c0	00449cb0
+?ProcessInventoryInputLeft@CTCInventoryBase@NInventory@@UAEXXZ	005bc638	00581a3b
+?ProcessInventoryInputRight@CTCInventoryBase@NInventory@@UAEXXZ	005bc649	00581a54
+?ProcessButtonYReleased@CTCInventoryBase@NInventory@@UAEXXZ	005bc692	00581b01

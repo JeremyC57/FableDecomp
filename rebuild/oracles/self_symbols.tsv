@@ -5179,9 +5179,9 @@ address	symbol	status	leaf_given
 0056e4e0	??1CRetailTree_erase0056de50@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase0056de50@
 0056e5ca	?IncrementStatIndicator@CTCInventoryExperience@@QAEXXZ	MATCH	IncrementStatIndicator@CTCInventoryExperience
 0056e5de	?DecrementStatIndicator@CTCInventoryExperience@@QAIPAHXZ	MATCH	DecrementStatIndicator
-0056e5ec	?ProcessButtonAReleased@CTCInventoryExperience@@QAEXXZ	RELOCATION_MATCH	ProcessButtonAReleased
+0056e5ec	?ProcessButtonAReleased@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	ProcessButtonAReleased
 0056e60a	_Forward	RELOCATION_MATCH	vfunc_55
-0056e60f	?ProcessButtonXReleased@CTCInventoryExperience@@QAEXXZ	RELOCATION_MATCH	ProcessButtonXReleased
+0056e60f	?ProcessButtonXReleased@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	ProcessButtonXReleased
 0056e62d	_Forward	RELOCATION_MATCH	vfunc_57
 0056e674	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAEJJ@Z	RELOCATION_MATCH	GetHeroTrainableAbilityType
 0056e6b6	?GetExperienceStatMovieName@CTCInventoryExperience@@QAE?AVCCharString@@W4EHeroTrainableStatType@@@Z	RELOCATION_MATCH	GetExperienceStatMovieName
@@ -5433,11 +5433,11 @@ address	symbol	status	leaf_given
 005819dd	?ConstructItemDescription@CTCInventory@@QAEXAAVCWideString@@J@Z	MATCH	ConstructItemDescription@CTCInventory
 005819f2	?ValidateIndex@CTCInventory@@QAEJJ@Z	RELOCATION_MATCH	ValidateIndex
 00581a14	?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z	RELOCATION_MATCH	SetQuickAccessAssign
-00581a3b	?ProcessInventoryInputLeft@CTCInventory@@QAEXXZ	RELOCATION_MATCH	ProcessInventoryInputLeft
-00581a54	?ProcessInventoryInputRight@CTCInventory@@QAEXXZ	RELOCATION_MATCH	ProcessInventoryInputRight
+00581a3b	?ProcessInventoryInputLeft@CTCInventory@@UAEXXZ	RELOCATION_MATCH	ProcessInventoryInputLeft
+00581a54	?ProcessInventoryInputRight@CTCInventory@@UAEXXZ	RELOCATION_MATCH	ProcessInventoryInputRight
 00581ab3	?ProcessButtonBReleased@CTCInventory@@QAEXXZ	MATCH	ProcessButtonBReleased
 00581ae1	?ProcessButtonXReleased@CTCInventory@@QAEXXZ	RELOCATION_MATCH	ProcessButtonXReleased
-00581b01	?ProcessButtonYReleased@CTCInventory@@QAEXXZ	RELOCATION_MATCH	ProcessButtonYReleased
+00581b01	?ProcessButtonYReleased@CTCInventory@@UAEXXZ	RELOCATION_MATCH	ProcessButtonYReleased
 00581bde	?GetContextSensitivePreferredItemButtonIndex@@YIHH@Z	RELOCATION_MATCH	GetContextSensitivePreferredItemButtonIndex
 00581bfe	?GetContextSensitivePreferredItemButtonIndex@@YIJJ@Z	RELOCATION_MATCH	GetContextSensitivePreferredItemButtonIndex
 00581c1e	?StartGameRendering@CTCInventory@@QAEXXZ	RELOCATION_MATCH	StartGameRendering
@@ -6269,7 +6269,7 @@ address	symbol	status	leaf_given
 005f66d9	?SetExpressionToButton@CTCInventoryAbilities@@QAEXJJ@Z	RELOCATION_MATCH	SetExpressionToButton
 005f694d	?ResetAssignedAbilities@CTCInventoryAbilities@@QAEXXZ	RELOCATION_MATCH	ResetAssignedAbilities
 005f6a6f	?ResetAssignedAbilitiesPC@CTCInventoryAbilities@@QAEXXZ	RELOCATION_MATCH	ResetAssignedAbilitiesPC
-005f6b47	?OnInitialActivate@CTCInventoryAbilities@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
+005f6b47	?OnInitialActivate@CTCInventoryAbilities@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 005f6e40	?OnSerialise@CTCInventoryAbilities@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCInventoryAbilities@@UAEXAAVCPersistContext@@_N@Z
 005f7b76	??$__copy@PAW4EHeroAbility@@PAW41@H@std@@YIPAW4EHeroAbility@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@
 005f7c13	??$__copy_backward@PAW4EHeroAbility@@PAW41@H@std@@YIPAW4EHeroAbility@@PAW41@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@

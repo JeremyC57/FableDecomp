@@ -8,14 +8,22 @@
 // EnableQuickAccessAssign +0x1cc, EnableQuickAccessRemove +0x1cd.
 // Shape: /Os cross-jumping merges the two SetQuickAccessAssign calls behind their different pushes
 // (`push eax` = false / `push 1`) and the byte tests compare against the zeroed eax.
-struct CTCInventoryBase {
-    unsigned char _pad_0x000[0x1c];
-    long          InventorySelectionState;           // +0x1c (PDB +0x20)
-    unsigned char _pad_0x020[0x1ac];
-    void ProcessButtonYReleased();                   // 0x005BC692
-};
+// NF482 class port (2026-11-28): the base is the shared NInventory::CTCInventoryBase (engine/NInventory_CTCInventoryBase.h: retail
+// layout, sizeof 0x130 asserted; its _VTABLE opt-in declares the class's virtuals in retail slot order, Ego_r / FableWin spellings),
+// replacing this row's global-scope stand-in model; the qualified base call now binds the PDB spelling, and the override is virtual
+// (the Ego_r / FableWin U spelling of the self). CTCInventory stays the row's local retail-offset model, from +0x130.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTHING
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NInventory_CTCInventoryBase.h"
 
-class CTCInventory : public CTCInventoryBase { public:
+class CTCInventory : public NInventory::CTCInventoryBase { public:
+    unsigned char _pad_0x130[0x1cc - 0x130];
     bool EnableQuickAccessAssign;                    // +0x1cc (PDB +0x204)
     bool EnableQuickAccessRemove;                    // +0x1cd (PDB +0x205)
     void SetQuickAccessAssign(bool assign);          // 0x00581A14
@@ -30,5 +38,5 @@ void CTCInventory::ProcessButtonYReleased()
         else if (!EnableQuickAccessRemove)
             SetQuickAccessAssign(true);
     }
-    CTCInventoryBase::ProcessButtonYReleased();
+    NInventory::CTCInventoryBase::ProcessButtonYReleased();
 }

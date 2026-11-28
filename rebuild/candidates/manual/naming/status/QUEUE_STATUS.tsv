@@ -3154,7 +3154,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3637	c695	00a0d3d0	??1CAInputProcess@@UAE@XZ	partial	??1CHitParametersBase_00a0d3d0@@QAE@XZ || ?Destroy@CInputProcessClickPastText@@QAEXXZ || ?Destroy@CInputProcessInventoryMapScreen@@QAEXXZ || ?ScalarDtor@CInputProcessConsole@@QAEXXZ || ?destroy@CInputProcessInventoryWeapons@@QAEXXZ || ?destroy@CInputProcessTargetLockCycleTargets@@QAEXXZ || ?dtor@CInputProcessControlCreature@@QAEXXZ || ?dtor@CInputProcessControlCreatureActivateZTargetOnPress@@QAEXX
 3638	c695	00838a00	??1CThingGameObject@@UAE@XZ	partial	??1CThingGameObject@@QAE@XZ
 3639	c695	005bc527	?AddCloseInventoryEvent@CTCInventoryBase@NInventory@@UAEXXZ	closed	
-3640	c695	005bc65c	?ProcessButtonAReleased@CTCInventoryBase@NInventory@@UAEXXZ	partial	?ProcessButtonAReleased@CTCInventoryBase@@QAEXXZ || ?ProcessButtonAReleased@CTCInventoryBase_Map@@QAEXXZ
+3640	c695	005bc65c	?ProcessButtonAReleased@CTCInventoryBase@NInventory@@UAEXXZ	partial	?ProcessButtonAReleased@CTCInventoryBase_Map@@QAEXXZ
 3641	c695	0061b5f0	?ProcessButtonBReleased@CTCInventoryQuests@@UAEXXZ	no_binding	
 3642	c696	004aa840	??1CScriptThing@@UAE@XZ	partial	??1CScriptThing@@QAE@XZ || ??1CScriptThingCopy@@UAE@XZ || ??1CScriptThingParam@@UAE@XZ || ??1CScriptThingRuntime@@UAE@XZ || ??1ScriptMethods@@UAE@XZ || ??1ScriptThingCopy@@QAE@XZ
 3643	c696	00995e70	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	closed	

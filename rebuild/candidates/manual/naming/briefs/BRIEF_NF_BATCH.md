@@ -387,3 +387,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     NF480 r2a_1 is that second wave.
 - NF480 round 2 (2026-11-28, coordinator): 0x00962A90 stays held until the nf293 RegisterCombatant unit lands as a unit (its target is in
   that T3 unit). Class ports start with NInventory::CTCInventoryBase, then the NUISystem component family (CLASS_RANK.tsv).
+- NF482 (2026-11-28, advisor decision, owner delegated):
+  - **R482-1: route B is accepted.** A caller row replaces its stand-in BASE model with the shared header (a landed opt-in) and derives its
+    EXISTING local model of the derived class from it. Conditions: the derived local model already exists at HEAD (a new local model of a
+    class with a header stays barred, r450b); it declares only overrides of slots the real base header declares; objgate ALL_EQ with no new
+    COMDAT; name_gate no worse; every new callee spelling string-equals its entry's PDB spelling (objgate caught a silent bind to
+    `CTCBase::OnInitialActivate` in c1). The derived class's own header port stays existing header debt; no new T3 line.
+  - **R482-2: a QAE -> UAE self flip under a class port is an in-place fix, as a unit of one** (the unit_fix `--virtual` precedent): both
+    PDB name sets spell the virtual, rtti-vtables.tsv puts the row at the slot of the base member it overrides, and a compiled census of
+    every landed row naming the method finds NONE. A census hit makes it a unit with those callers. Update self_symbols.tsv at landing.
+  - **R482-4:** the NUISystem component family (ctor-emitted sub-vftables, ~40 classes, 109 lines) stays booked in T3; no pilot now.
+  - **R482-5: yes,** the CTCInventoryBase OnCreate / `_Map` rows may be ported using the landed 0x0061A6A0 define set, each row opened and
+    gated itself ("by sibling shape" is not proof), landed opt-ins only, and all 8 OnCreate callers in one batch.

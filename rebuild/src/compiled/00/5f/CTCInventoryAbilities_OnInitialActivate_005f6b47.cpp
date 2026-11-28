@@ -15,14 +15,23 @@
 
 template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? b : a; }
 
-struct CTCInventoryBase {
-    void*         __vftable;                         // +0x00
-    void*         ParentThing;                       // +0x04 CTCBase
-    unsigned char _pad_0x08[0x13C];
-    void OnInitialActivate();                        // 0x005BD1EB
-};
+// NF482 class port (2026-11-28): the base is the shared NInventory::CTCInventoryBase (engine/NInventory_CTCInventoryBase.h: retail
+// layout, sizeof 0x130 asserted; its _VTABLE opt-in declares the class's virtuals in retail slot order, Ego_r / FableWin spellings),
+// replacing this row's global-scope stand-in model; the qualified base call now binds the PDB spelling, and the override is virtual
+// (the Ego_r / FableWin U spelling of the self). CTCInventoryAbilities stays the row's local retail-offset model, from +0x130.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCINVENTORYBASE_ONINITIALACTIVATE   // existing landed opt-in (the callee's virtual declaration)
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NInventory_CTCInventoryBase.h"
 
-class CTCInventoryAbilities : public CTCInventoryBase { public:
+class CTCInventoryAbilities : public NInventory::CTCInventoryBase { public:
+    unsigned char _pad_0x130[0x144 - 0x130];
     long          CurrentAssignedAbilityLevel;       // +0x144
     unsigned char _pad_0x148[0x70];
     long          CurrentAssignedExpressionLevel;    // +0x1B8
@@ -38,7 +47,7 @@ class CTCInventoryAbilities : public CTCInventoryBase { public:
 
 void CTCInventoryAbilities::OnInitialActivate()
 {
-    CTCInventoryBase::OnInitialActivate();
+    NInventory::CTCInventoryBase::OnInitialActivate();
     UpdateWillMorph();
     CurrentAssignedAbilityLevel = Max(CurrentAssignedAbilityLevel - GetNumAssignableSpecialMoveButtons(), -GetNumAssignableSpecialMoveButtons());
     CurrentAssignedExpressionLevel = Max(CurrentAssignedExpressionLevel - GetNumAssignableSpecialMoveButtons(), -GetNumAssignableSpecialMoveButtons());
