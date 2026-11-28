@@ -7,6 +7,10 @@
 // PProximityParticle +0x28.
 // Shape: a bool member test (`mov al,[ecx+1Ch] ; test al,al ; je`) guarding a call on ParentThing with `true`; a
 // void call that is not the last statement of a two-way body keeps `call ; ret` (no tail jump with an argument push).
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block: the opt-in defines below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCExplodingObject stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
 
 #define FABLE_RETAIL_CTHING

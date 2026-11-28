@@ -43,15 +43,15 @@ class CGameDefinitionManager : public CDefinitionManager { public:   // RTTI CGa
     const CHeroStatsDef* PHeroStatsDef;              // +0xDC (descriptive name, shared engine/CGameDefinitionManager.h)
 };
 
-class CTCBase { public:                              // the component base (members this row reads)
-    virtual ~CTCBase();
-    void*         ParentThing;                       // +0x04
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
-};
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCHeroStats stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 
-class CTCHeroStats : public CTCBase { public:
-    unsigned char _pad_0x08[0x20];
+class CTCHeroStats : public CTCBase {
+    unsigned char _pad_0xc[0x28 - 0xc];   // NF483: the derived model's own bytes from sizeof(base)
+ public:
     long          Morality;                          // +0x28 (PDB +0x30)
     bool          MoralityChangingEnabled;           // +0x2C
     unsigned char _pad_0x2d[0x3];

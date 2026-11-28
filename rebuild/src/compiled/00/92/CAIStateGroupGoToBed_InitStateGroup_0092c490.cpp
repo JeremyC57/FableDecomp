@@ -21,19 +21,12 @@ inline unsigned long WorldRandomStep(unsigned long& seed)
     return seed;
 }
 
-class CAIStateGroupBase { public:
-    virtual void v00();
-    void* PBrain;                               // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    protected:
-    unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
-    public:
-};
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CAIStateGroupBase (its engine header under the landed define
+// block below, copied from the landed includer 00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp), replacing this row's stand-in `CAIStateGroupBase`; CAIStateGroup_GoToBed stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#include "engine/CAIStateGroupBase.h"
 
 struct CAIStateGroup_GoToBed : CAIStateGroupBase {
     unsigned char PBed[8];                      // +0x14 CIntelligentPointer<CThing>

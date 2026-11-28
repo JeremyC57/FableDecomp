@@ -1,0 +1,2 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+005bc6ed	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	Ego_r.pdb spelling recorded at engine/NInventory_CTCInventoryBase.h FABLE_RETAIL_CTCINVENTORYBASE_CAPTUREBACKBUFFER (landed opt-in, row 0x0058F649); the 0x006116E0 stand-in comment names the same address 0x005BC6ED	?ResetOpenState@CTCInventoryBase@@QAEXXZ (0x006116E0 CTCInventoryMap::OpenInventory stand-in)

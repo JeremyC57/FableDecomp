@@ -92,20 +92,14 @@ class CWorld { public:
     CBulletTime*  m_pBulletTime;                // +0x68
 };
 
-class CTCBase
-{
-public:
-    virtual void v00();
-protected:
-    const CWorld& PeekWorld() const;   // 0x00686A80
-};
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCAnimatingObject stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 
 class CTCAnimatingObject : public CTCBase {
 public:
-    CThing*                ParentThing;         // +0x04
-    bool                   ToBeRemoved;         // +0x08
-    bool                   IsInGlobalUpdateTCs; // +0x09
-    unsigned char          _pad0a[2];
     bool                   Animating;           // +0x0c
     long                   CurrentAnimationPriority;   // +0x10
     CRetailList<CAnimInit> QueuedAnims;         // +0x14

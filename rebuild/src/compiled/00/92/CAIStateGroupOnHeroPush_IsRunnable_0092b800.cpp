@@ -1,4 +1,9 @@
 // CAIStateGroup_OnHeroPush::IsRunnable() -- copy and table-normalize an angry hero-push direction; retail 0x0092b800, 254 bytes. Callees: CVectorMap::LowerBound 0x004365b0, CTCOnHeroPush::IsAngry 0x007bba50. Globals: inverse-square-root table 0x013ce558, three 0x0122ded4, half 0x0122f59c.
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CAIStateGroupBase (its engine header under the landed define
+// block: the opt-in defines below, copied from the landed includer 00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp), replacing this row's stand-in `CAIStateGroupBase`; CAIStateGroup_OnHeroPush stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
 #include "engine/CThingAICreature.h"

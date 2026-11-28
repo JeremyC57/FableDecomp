@@ -15,6 +15,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   Rulings R481-1..6 in BRIEF_NF_BATCH.md. land_scripted.py now lands a run's tests/ with its rows.
 - **nf482 c1 landed** (6 CTCInventoryBase callers, route B, selves QAE -> UAE): agree_pdb 31,054. Rulings R482-1/2/4/5. Next: NF483 on the
   CTCInventoryBase remainder and the 485-row self-flip pool (rows at a retail vftable slot whose PDB spelling is virtual).
+- **nf481 round 2** (78 rows; 14 reverted at landing for r449d, strict check now required) and **nf483 b1 / b2** (43 self flips, pool
+  `pending/2026-11-28_nf483_handback/SELF_FLIP_POOL.tsv`) landed: agree_pdb 31,131, T1 1,704, T3 19,873. Rulings R481-7..13, R483-1..5.
+  Next: R483-1 pilot (10 rows, 3 bases), the pool's header-chain collision rows, NF481's 176 residue-next lines.
 
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units

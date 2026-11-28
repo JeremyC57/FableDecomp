@@ -11,6 +11,11 @@
 // no virtuals (and therefore no additional vptr). CBaseIntelligentPointer's real virtual destructor models
 // its native two-word typed pointer and its converting temporaries.
 #define CAIStateGroupBase CAIStateGroupBaseLayout
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CAIStateGroupBase (its engine header under the landed define
+// block: the opt-in defines below, copied from the landed includer 00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp), replacing this row's stand-in `CAIStateGroupBase`; CAIStateGroup_NonVillageGuardPatrol stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #include "engine/CAIStateGroupBase.h"
 #undef CAIStateGroupBase
 

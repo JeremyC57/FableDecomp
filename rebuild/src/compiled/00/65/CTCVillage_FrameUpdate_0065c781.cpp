@@ -1,5 +1,5 @@
 // CTCVillage::FrameUpdate() -- per-frame village upkeep: prune members, refresh tasks and crowds, run the def's task updaters, crimes and enemy status; every 30 frames switch the village lights with the day and recount the working villagers; play the curfew / cook-time change announcement near the hero; then update the curfew
-// Leaf: ?FrameUpdate@CTCVillage@@QAEXXZ
+// Leaf: ?FrameUpdate@CTCVillage@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed re-padded by-value maps +8.
 // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -152,18 +152,15 @@ class CVillageDef { public:
     CCharString CookEndText;                    // +0xf0
     CCharString CookStartText;                  // +0xf4
 };
-class CTCBase
-{
-protected:
-    CPlayerManager& GetPlayerManager();   // 0x00686D40
-    CWorldMap& GetWorldMap();   // 0x00686D30
-    const CWorld& PeekWorld() const;   // 0x00686A80
-};
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCVillage stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 
-class CTCVillage : public CTCBase { public:
-    void* _vfptr;
-    CThing* ParentThing;                        // +0x04
-    unsigned char _pad08[0x2c - 0x08];
+class CTCVillage : public CTCBase {
+    unsigned char _pad_0xc[0x2c - 0xc];   // NF483: the derived model's own bytes from sizeof(base)
+ public:
     SNode<CIntelligentPointer<CThingAICreature> >* VillagePeople;   // +0x2c
     SNode<CIntelligentPointer<CThing> >* Lights;     // +0x30
     unsigned char _pad34[0x88 - 0x34];

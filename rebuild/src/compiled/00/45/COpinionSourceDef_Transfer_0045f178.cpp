@@ -47,11 +47,14 @@ class COpinionSet { public:
     float* Values;
     long   _pad[2];
 };
-class CDefClassBase { public:
-    virtual void v00();
-    unsigned char _pad04[0x38];
-};
-class COpinionSourceDef : public CDefClassBase { public:
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CDefClassBase (its engine header under the landed define
+// block below, copied from the landed includer 00/42/CDefClassBase_RemoveSubDef_0042da40.cpp), replacing this row's stand-in `CDefClassBase`; COpinionSourceDef stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+class COpinionSourceDef : public CDefClassBase {
+    unsigned char _pad_0x28[0x3c - 0x28];   // NF483: the derived model's bytes from the end of its bases
+ public:
     COpinionMap   ProducedOpinion;              // +0x3c
     bool          AlwaysAwareOf;                // +0x48
     bool          UnknownThreatSource;          // +0x49

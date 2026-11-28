@@ -60,6 +60,8 @@ spelling (scratch analysis of `status/OPEN.tsv`):
 | `2026-11-28_landing_nf481_b4` | 14 | 14 deletes + 5 adds | 31,042 |
 | `2026-11-28_landing_nf480_t1` / `_r2a_1` / `_r2a_1b` / `_k1_1` (NF480 round 2) | 8 | 7 deletes + 1 add, 2 rewitness | 31,044 (T1 1,742) |
 | `2026-11-28_landing_nf482_c1` (CTCInventoryBase class port, route B, 6 self flips QAE -> UAE) | 6 | 6 deletes + 3 adds | 31,054 |
+| `2026-11-28_landing_nf481_b3` / `_b1` / `_b2` / `_b5` / `_b6` (NF481 round 2; 14 rows reverted at landing, r449d) | 78 | 58 deletes + 16 adds - reverts, 33 rewitness | 31,088 (T1 1,704) |
+| `2026-11-28_landing_nf483_b1` / `_b2` (self-flip pool, route B) | 43 | none | 31,131 (T3 19,873) |
 
 **What both triages show: T1 is mostly port-blocked.** NF481 found 945 of its 1,348 lines need a class-model port (special members,
 vftables, classes with a shared header); NF480 found 481 port-blocked lines over 245 PDB classes with a flat tail (CLASS_RANK.tsv). The
@@ -80,3 +82,9 @@ special-member ports; only the c1 shape (stand-in base, landed opt-in, no header
 landed rows whose self is the non-virtual spelling while both PDB name sets give the virtual one and rtti-vtables.tsv has the address in a
 retail vftable slot (21 more with one PDB set; 86 + 12 with no slot). That pool, ranked by whether the row's base has a landed polymorphic
 opt-in, is the next agent's main work (NF483), after the CTCInventoryBase remainder (R482-5).
+
+**Late night.** NF481 round 2 landed 78 of 92 rows: a coordinator strict-header check (r449d) found 14 rows whose bodiless declaration of a
+class with a header turned strict PASS into HEADER_POLICY, and they were restored (the rule is now in BRIEF_NF_BATCH.md and GOTCHAS).
+NF483 landed 43 self flips from the 506-row pool (a 326 / b 14 / c 33 / d 133). Rulings R481-7..13 and R483-1..5 are in the brief.
+Day total: agree_pdb 31,023 -> 31,131 (+108), T1 1,763 -> 1,704. Next: the R483-1 pilot and the header-chain collision rows (86) of the
+pool; NF481's 176 residue-next lines and the R481-7 / R481-11 research; the 14 reverted rows as header-opt-in ports.

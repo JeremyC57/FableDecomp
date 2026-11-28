@@ -10,6 +10,10 @@
 // Shape: the def pointer's address held in edi for the call and the release; the zero register (ebx) is set right after
 // the call and serves the release's null test, both zero stores of `PDef = 0` (release + unconditional store), the byte
 // and dword clears; the def re-read after the reset; the stores follow member order.
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block: the opt-in defines below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCFlammable stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
 
 struct CDefPointee {

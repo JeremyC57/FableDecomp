@@ -46,18 +46,11 @@ public:
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual bool GetLayerAt(const C3DVector& position) const;                    // slot 16 (+0x40)
 };
-class CNavigatorBase {
-public:
-    virtual void v00();                            // +0x00 vptr
-    unsigned char                _pad04[0x10];     // CClass registration
-    CNavigatorExternalInterface* PInterface;       // +0x14
-    bool                         OnRoute;          // +0x18
-    bool                         Interrupted;      // +0x19
-    CNavigatorManager*           NavigationManager;   // +0x1c
-    void*                        SteeringAgent;    // +0x20
-protected:
-    const CANavQuadTreeNode* FindNearestNavigableNode(const CANavQuadTreeNode* from, const CANavQuadTreeNode* blocked, const C3DVector& pos, float radius, const CNavigatorManager* manager) const;   // 0x00A475C0 ?FindNearestNavigableNode@CNavigatorBase@@IBEPBVCANavQuadTreeNode@@PBV2@0ABVC3DVector@@MPBVCNavigatorManager@@@Z (Ego_r + FableWin)
-};
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CNavigatorBase (its engine header under the landed define
+// block below, copied from the landed includer 00/a1/CNavigatorBase_CalculateNavigableWidthOfLine_00a19ae0.cpp), replacing this row's stand-in `CNavigatorBase`; CNavigatorAStar stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CNAVIGATORBASE
+#include "engine/CNavigatorBase.h"
 class CNavigatorAStar : public CNavigatorBase {
 public:
     unsigned char      _pad24[0x64];

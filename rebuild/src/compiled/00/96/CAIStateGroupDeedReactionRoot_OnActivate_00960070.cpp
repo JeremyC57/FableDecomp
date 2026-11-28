@@ -108,16 +108,14 @@ struct CThingWithUID                                // CThing::UniqueID at +0x18
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_CLEARPENDINGDEEDS
 #include "engine/CTCCreatureOpinionOfHero.h"   // ClearPendingDeeds 0x00683B00 (NF167 opt-in)
 
-class CAIStateGroupBase                            // a real base: a flat class with a vptr and an __int64 pads the vptr to 8
-{ public:
-    virtual void v00();
-    CAIBrain* PBrain;                               // +0x04
-    unsigned char _pad08[0x0c];                     // +0x08 priority, name, flags
-    void Terminate();                               // 0x008FCF40
-};
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CAIStateGroupBase (its engine header under the landed define
+// block below, copied from the landed includer 00/8f/CAIStateGroupChickenWander_CAIStateGroupChickenWander_008fd732.cpp), replacing this row's stand-in `CAIStateGroupBase`; CAIStateGroup_DeedReactionRoot stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#include "engine/CAIStateGroupBase.h"
 
-struct CAIStateGroup_DeedReactionRoot : CAIStateGroupBase
-{
+struct CAIStateGroup_DeedReactionRoot : CAIStateGroupBase {
     CIntelligentPointer<const CThing> ThingReactingTo;   // +0x14
     long CurrentDeedType;                           // +0x1c
     long CurrentDeedHandle;                         // +0x20

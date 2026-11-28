@@ -11,6 +11,10 @@
 // Shape: as the landed CTCActivationTrigger::OnSerialise (0x0077B0D0): the saving arm remaps into a zero-initialised local
 // that is transferred, the loading arm transfers the member and remaps it in place when non-zero.
 #define CTCBase CTCBaseLayout
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block: the opt-in defines below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCDRegionExit stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
 #undef CTCBase
 class CThingManager;

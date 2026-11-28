@@ -112,14 +112,13 @@ extern CWideString GInputFileName;         // 0x013B865C
 extern bool g_PresentationInterval;                // 0x013B8628
 extern CGameComponent* GOldGameComponentToDelete;           // 0x013B7D58 (Ego_r / FableWin / Ego_d publics; NF236: was g_pLastComponent)
 
-class CGameComponent { public:
-    virtual void v00();
-    long            _04;
-    bool            Quit;                          // +0x08
-    bool            Running;                       // +0x09
-};
-class CMainGameComponent : public CGameComponent { public:
-    unsigned char      _pad0c[0x18];
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CGameComponent (its engine header under the landed define
+// block below, copied from the landed includer 00/41/CGameComponent_Init_00415920.cpp), replacing this row's stand-in `CGameComponent`; CMainGameComponent stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#include "engine/CGameComponent.h"
+class CMainGameComponent : public CGameComponent {
+    unsigned char _pad_0x10[0x24 - 0x10];   // NF483: the derived model's bytes from the end of its bases
+ public:
     CWorld*            PWorld;                     // +0x24
     CDisplayEngine*    PDisplayEngine;             // +0x28
     unsigned char      _pad2c[8];

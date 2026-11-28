@@ -1,5 +1,5 @@
 // CTCCreatureGeneratorCreator::OnInitialActivate() -- resolve the saved generator UID into the generator pointer (then forget the UID and the generated flag); a generator that is still alive is killed and the pointer cleared
-// Leaf: ?OnInitialActivate@CTCCreatureGeneratorCreator@@QAEXXZ
+// Leaf: ?OnInitialActivate@CTCCreatureGeneratorCreator@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007C9920, 204 bytes (plain `ret`; 8-byte frame = the intelligent-pointer temporary).
 // Callees: CTCBase::GetThingManager() @ 0x00686AE0, CThingManager::GetPThingWithUID(__int64) @ 0x0051ED80, CBaseIntelligentPointer
 // ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10 (CIntelligentPointer<CThing> vtable
@@ -21,14 +21,11 @@ class CBaseObjectPointer;
 #include "engine/CIntelligentPointer.h"
 
 #pragma pack(pop)
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04
-    bool    ToBeRemoved;                                // +0x08
-    bool    IsInGlobalUpdateTCs;                        // +0x09
-protected:
-    CThingManager& GetThingManager();   // 0x00686AE0
-};
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCCreatureGeneratorCreator stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 struct CTCCreatureGeneratorCreator : CTCBase {
     long                FrameToRegenerate;              // +0x0c
     bool                Generated;                      // +0x10
