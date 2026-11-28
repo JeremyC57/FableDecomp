@@ -86,6 +86,8 @@ class CTCBase { public:
 protected:
     const CWorld& PeekWorld() const;   // 0x00686A80 (Ego_r.pdb CTCBase, protected)
 };
+// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Map@@UAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Map : public CTCBase {  // retail 0x130 bytes
     virtual void v01();
     virtual void v02();
@@ -121,7 +123,7 @@ void CTCInventoryMap::OnCreate()
         thingDef->Destroy();
     CCreatureDef* mapDef = const_cast<CCreatureDef*>(def.Object);
     SetPDef(mapDef->InventoryDefIndex);
-    CTCInventoryBase_Map::OnCreate();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
     MapScreenPrimitiveHandles.resize(2);
     MapScreenQuestPrimitiveHandles.clear();
     MapScreenTeleportPrimitiveHandles.clear();

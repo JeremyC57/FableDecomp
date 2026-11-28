@@ -53,6 +53,8 @@ namespace NUISystem { class CManager { public:
     static CManager* __fastcall GetInstance(); //0041E5F2
     CSpriteGraphicsPointer GetGraphicsBank() const {return PGraphicsBank;}
 }; }
+// Naming (NF481 gen): 0x0052C730 ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ (was ?Initialise@CChangingStateComponentInitialiseCalls@NUISystem@@QAEXXZ, MEMBER)
+namespace NUISystem { class CChangingStateComponent { public: virtual void Initialise(void); }; }  // NF481: PDB declaration (bodiless, r3)
 namespace NUISystem {
 struct CChangingStateComponentInitialiseCalls {
     void* VTable;
@@ -64,7 +66,7 @@ struct CChangingStateComponentInitialiseCalls {
 };
 struct CSpriteInitialiseView : CChangingStateComponentInitialiseCalls {void Initialise();};
 void CSpriteInitialiseView::Initialise() {
-    CChangingStateComponentInitialiseCalls::Initialise();
+    reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::Initialise();
     SizeX=(float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameWidth(GraphicIndex,0);
     SizeY=(float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameHeight(GraphicIndex,0);
 }

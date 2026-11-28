@@ -38,7 +38,7 @@ class C3DMeshInfo { public:
 class CMeshDataBank { public:
     const C3DMeshInfo* PeekMesh(unsigned long index) const;             // 0x00A24270 NF35: Ego_r + FableWin ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z (was GetMeshInfo)
 };
-extern CMeshDataBank* g_pMeshDataBank;                      // 0x013B8A04
+                      // 0x013B8A04
 
 class CEnginePrimitiveHandle { public:
     long  m_header;
@@ -61,11 +61,12 @@ struct CPrimitiveListNode {
     CPrimitive          _M_data;
 };
 
+// Naming (NF481 gen): 0x013B8A04 ?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A (was ?g_pMeshDataBank@@3PAVCMeshDataBank@@A, DATA)
 class CTCGraphicAppearance { public:
     unsigned char       _pad00[0x38];
     CPrimitiveListNode* Primitives;                         // +0x38 STLport list<CPrimitive> (sentinel)
     const CPrimitive* GetFirstPrimitiveWithDummyObject(const CCharString& name) const;
-};
+protected: static CMeshDataBank * PMeshBank;  /* NF481: PDB member added to the row's model */ };
 
 const CPrimitive* CTCGraphicAppearance::GetFirstPrimitiveWithDummyObject(const CCharString& name) const
 {
@@ -73,7 +74,7 @@ const CPrimitive* CTCGraphicAppearance::GetFirstPrimitiveWithDummyObject(const C
     for (CPrimitiveListNode* node = Primitives->_M_next; node != Primitives; node = node->_M_next) {
         const CPrimitive& primitive = node->_M_data;
         if ((primitive.Type == PRIMITIVE_TYPE_MESH_1 || primitive.Type == PRIMITIVE_TYPE_MESH_2) && primitive.BankIndex != 0) {
-            const C3DMeshInfo* meshInfo = g_pMeshDataBank->PeekMesh(primitive.BankIndex);
+            const C3DMeshInfo* meshInfo = NGraphicAppearance::CTCGraphicAppearance::PMeshBank->PeekMesh(primitive.BankIndex);
             if (meshInfo->GetMeshStats()->HasDummyObject(key))
                 return &primitive;
         }

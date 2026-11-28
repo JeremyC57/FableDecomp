@@ -67,10 +67,10 @@ for a in rows:
             cl = calls + [(k, r, n)]
         if k == 'DeclRefExpr':
             rd = (n.get('referencedDecl') or {}).get('id')
-            refs.append(dict(kind=k, id=rd, r=r, call=[(c[0], c[1]) for c in cl[-1:]] if cl and cl[-1][2].get('inner') and cl[-1][2]['inner'][0] is not None else []))
+            refs.append(dict(kind=k, id=rd, r=r, fn=fn, call=[(c[0], c[1]) for c in cl[-1:]] if cl and cl[-1][2].get('inner') and cl[-1][2]['inner'][0] is not None else []))
         if k == 'MemberExpr':
             rd = n.get('referencedMemberDecl')
-            refs.append(dict(kind=k, id=rd, r=r, arrow=n.get('isArrow'), name=n.get('name'), call=[(c[0], c[1]) for c in cl[-1:]] if cl else [], node=n))
+            refs.append(dict(kind=k, id=rd, r=r, fn=fn, arrow=n.get('isArrow'), name=n.get('name'), call=[(c[0], c[1]) for c in cl[-1:]] if cl else [], node=n))
         if k in ('CXXRecordDecl', 'ClassTemplateSpecializationDecl') and n.get('completeDefinition') and r['locok'] and not n.get('isImplicit'):
             recs.append(dict(name=n.get('name'), tag=n.get('tagUsed'), r=r, chain=[(c[0], c[1]) for c in chain]))
         for c in n.get('inner', []) or []:
@@ -99,4 +99,5 @@ for a in rows:
         else: x.pop('node', None)
     cc = [c for c in calls_all if c['id'] in ids]
     for c in cc: c['sym'] = idinfo[c['id']]
-    out.write(json.dumps(dict(row=a, src=src, errs=errs, decls=decls, refs=rr, calls=cc, pdecls=pdecls, qrecs=qrecs, recs=recs, want=W, inc=re.findall(r'^\s*#\s*include\s*["<]([^">]+)', open(src, encoding='utf-8', errors='replace').read(), re.M))) + '\n'); out.flush()
+    import hashlib
+    out.write(json.dumps(dict(row=a, src=src, sha1=hashlib.sha1(open(src, 'rb').read()).hexdigest(), errs=errs, decls=decls, refs=rr, calls=cc, pdecls=pdecls, qrecs=qrecs, recs=recs, want=W, inc=re.findall(r'^\s*#\s*include\s*["<]([^">]+)', open(src, encoding='utf-8', errors='replace').read(), re.M))) + '\n'); out.flush()

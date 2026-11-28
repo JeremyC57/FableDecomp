@@ -5,7 +5,9 @@
 #include "fable_compiler.h"
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
 class CRenderStateManager;
-extern CRenderStateManager* g_pRenderStateManager_013cb508;   // 0x013CB508
+// Naming (NF481 gen): 0x013CB508 ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A (was ?g_pRenderStateManager_013cb508@@3PAVCRenderStateManager@@A, DATA)
+class CRenderStateManager;  // NF481: forward declaration
+class CRenderStateCaptureBlock { friend class ::CRenderStateManager; private: static CRenderStateManager * StateManager; };  /* NF481: PDB declaration (bodiless, r3) */   // 0x013CB508
 struct CBaseClassNonCopyable {
 protected:
     virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
@@ -15,7 +17,7 @@ class CRenderStateManager : public CBaseClassNonCopyable { public:              
     void* m_4;                                     // +0x04
     FABLE_FORCEINLINE virtual ~CRenderStateManager()
     {
-        g_pRenderStateManager_013cb508 = 0;
+        CRenderStateCaptureBlock::StateManager = 0;
         m_4 = 0;
     }
 };

@@ -14,14 +14,15 @@
 extern "C" int __cdecl _stricmp(const char* a, const char* b); // 0x00BFEBA8 MSVCR71 _stricmp (import thunk)
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
-extern const char g_emptyString[];                 // "" @ 0x0129AAF4
+                 // "" @ 0x0129AAF4
 
 class CCharStringData { public: const char* Text; };
+// Naming (NF481 gen): 0x0129AAF4 ?NullChar@CCharString@@1DB (was ?g_emptyString@@3QBDB, DATA)
 class CCharString { public:
     CCharStringData* PStringData;
     ~CCharString();                                // 0x0099EAE0
-    const char* c_str() const { return PStringData == 0 ? g_emptyString : PStringData->Text; }
-};
+    const char* c_str() const { return PStringData == 0 ? (&CCharString::NullChar) : PStringData->Text; }
+protected: static char const NullChar;  /* NF481: PDB member added to the row's model */ };
 class CWideString {
 public:
     CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)

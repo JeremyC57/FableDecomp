@@ -6,6 +6,9 @@
 // Shape: the intelligent pointer's address is kept in edi for both GetPItem calls; `test ch,20h` is bit 13 of the
 // creature's flag word at +0x28; the Finished byte at +0x114 (retail CCombatActionBase is 0x114 bytes) is stored
 // after the branch, between the two pops. PerformAction has no arguments (`ret`).
+// Naming (NF481 gen): 0x004C9840 ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z (was ?OnPropertyChanged@CBaseObject@@QAEXJ@Z, MEMBER)
+#include "engine/ETCInterfaceType.h"
+class CThing { public: void RemoveTC(ETCInterfaceType); };  // NF481: PDB declaration (bodiless, r3)
 class CBaseObject { public:
     unsigned char _pad[0x28];
     unsigned long m_flags28;                   // +0x28: bit 13 tested here
@@ -27,6 +30,6 @@ class CCreatureAction_WhisperSommersaultForward { public:   // CCombatActionBase
 void CCreatureAction_WhisperSommersaultForward::PerformAction()
 {
     if (PCreature.GetPItem()->m_flags28 & 0x2000)
-        PCreature.GetPItem()->OnPropertyChanged(77);
+        reinterpret_cast<CThing*>(PCreature.GetPItem())->RemoveTC((ETCInterfaceType)(77));
     Finished = 1;
 }

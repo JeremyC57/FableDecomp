@@ -28,7 +28,8 @@ public:
     bool BankExists(const CCharString& bank) const;     // 0x009A80B0
 };
 
-extern CBankFileManager g_BankFileManager;               // 0x013CA79C
+// Naming (NF481 gen): 0x013CA79C ?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A (was ?g_BankFileManager@@3VCBankFileManager@@A, DATA)
+namespace NBankFileManager { extern CBankFileManager GBankFileManager; }  /* NF481: PDB declaration (bodiless, r3) */               // 0x013CA79C
 extern unsigned long g_Language;                         // 0x013B8684
 
 namespace NLocalisation {
@@ -47,7 +48,7 @@ enum ELanguageCode {
 static FABLE_FORCEINLINE bool LanguageBankExists(const char* bank)
 {
     CCharString name(bank);
-    return g_BankFileManager.BankExists(name);
+    return NBankFileManager::GBankFileManager.BankExists(name);
 }
 
 unsigned long __fastcall GetLanguage()

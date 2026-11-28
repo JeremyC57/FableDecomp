@@ -8,8 +8,10 @@ struct SVarChunk_00a64e20 {
     unsigned char       _pad0c[0x14];
     SVarChunk_00a64e20* m_pNext;                   // +0x20
 };
-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
+// Naming (NF481 gen): 0x013D28D8 ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA (was ?g_LastAllocatorChunkCounter_013d28d8@@3KA, DATA); 0x013D28D4 ?CurrentAlignment@CMemoryAllocatorBase@@1KA (was ?g_LastAllocatorUsage_013d28d4@@3KA, DATA)
+class CMemoryAllocatorVariableSize;  // NF481: forward declaration
+class CMemoryAllocatorBase { friend class ::CMemoryAllocatorVariableSize; protected: static unsigned long CurrentAlignmentShift; friend class ::CMemoryAllocatorVariableSize; protected: static unsigned long CurrentAlignment; };  /* NF481: PDB declaration (bodiless, r3) */   // 0x013D28D8
+// NF481: CMemoryAllocatorBase member declared in the declaration above          // 0x013D28D4
 
 class CMemoryAllocatorVariableSize { public:
     unsigned char _pad00[0xc10];
@@ -22,9 +24,9 @@ class CMemoryAllocatorVariableSize { public:
 unsigned long CMemoryAllocatorVariableSize::GetHeaderOverhead()
 {
     unsigned long shift = m_alignmentShift;
-    g_LastAllocatorChunkCounter_013d28d8 = shift;
+    CMemoryAllocatorBase::CurrentAlignmentShift = shift;
     unsigned long usage = m_usage;
-    g_LastAllocatorUsage_013d28d4 = usage;
+    CMemoryAllocatorBase::CurrentAlignment = usage;
     unsigned long total = 0;
     for (SVarChunk_00a64e20* chunk = m_pFirstChunk; chunk; chunk = chunk->m_pNext)
         total += chunk->m_noAreas * (((usage + 0x1f) >> shift) << shift) + (((usage + 0x33) >> shift) << shift);   // loop-invariant: hoisted after the entry test

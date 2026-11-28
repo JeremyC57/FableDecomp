@@ -159,6 +159,8 @@ class CThingCreatureBase : public CThing { public:
     bool IsFreeToPerformAction(const CCreatureActionBase&) const; //00662210 accepts native CCreatureActionBase prefix
     bool SetCurrentAction(const CCreatureActionBase&); //006644F0
 };
+// Naming (NF481 gen): 0x0085F0C0 ?IsIncapacitated@NCreatureMode@@YI_NABVCThing@@@Z (was ?IsIncapacitated@@YI_NPAVCThingCreatureBase@@@Z, FREE); 0x008B7CF0 ?ShouldPlayUnsheatheWeaponAction@CCreatureAction_UnsheatheWeapons@@SI_NABVCThingCreatureBase@@W4EUnsheatheWeaponType@@AA_N2@Z (was ?ShouldPlayUnsheatheWeaponAction@@YI_NPAVCThingCreatureBase@@JPA_N1@Z, STATIC)
+#include "engine/EUnsheatheWeaponType.h"
 class CCreatureAction_UnsheatheWeapons : public CCombatActionBase { public:
     long WeaponType;
     CCreatureAction_UnsheatheWeapons(CThingCreatureBase&,long); //008B85D0
@@ -166,18 +168,18 @@ class CCreatureAction_UnsheatheWeapons : public CCombatActionBase { public:
     virtual void FinishAction(); //008B69D0
     virtual CCreatureActionBase* Clone()const; //008B8AC0
     virtual void Initialise(); //008B7ED0
-};
+public: static bool __fastcall ShouldPlayUnsheatheWeaponAction(CThingCreatureBase const &, EUnsheatheWeaponType, bool &, bool &);  /* NF481: PDB member added to the row's model */ };
 FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UnsheatheWeapons)==0x118);
-extern bool FABLE_FASTCALL ShouldPlayUnsheatheWeaponAction(CThingCreatureBase*,long,bool*,bool*); //008B7CF0
-extern bool FABLE_FASTCALL IsIncapacitated(CThingCreatureBase*); //0085F0C0
+ //008B7CF0
+namespace NCreatureMode { bool __fastcall IsIncapacitated(CThing const &); }  /* NF481: PDB declaration (bodiless, r3) */ //0085F0C0
 namespace NCreatureMode { bool FABLE_FASTCALL IsKnockedDown(const CThing&); } //0085F010
 class CCombatManager { public:void CreatureUnsheathWeapon(CThingCreatureBase*,long);};
 void CCombatManager::CreatureUnsheathWeapon(CThingCreatureBase* creature,long weapon)
 {
     bool animate;
     bool secondary=false;
-    if(!ShouldPlayUnsheatheWeaponAction(creature,weapon,&animate,&secondary)) return;
-    if(IsIncapacitated(creature)) return;
+    if(!CCreatureAction_UnsheatheWeapons::ShouldPlayUnsheatheWeaponAction(*(creature),(EUnsheatheWeaponType)(weapon),*(&animate),*(&secondary))) return;
+    if(NCreatureMode::IsIncapacitated(*reinterpret_cast<CThing const*>(creature))) return;
     if(((signed char)creature->UsingComponents[4] & 0x80) != 0) return;
     if(NCreatureMode::IsKnockedDown(*creature)) return;
     if(!(creature->UsingComponents[1]&0x10000)) return;

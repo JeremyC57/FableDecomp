@@ -112,7 +112,10 @@ struct CTCAttackTarget                              // interface type 8 componen
     virtual CThing* GetTarget();                    // slot 29 (+0x74)
 };
 
-bool __fastcall IsBestTargetForAttack(CThing* creature, CThing* target);   // 0x00864840
+// Naming (NF481 gen): 0x00864840 ?IsBestTargetForAttack@NCreatureAI@@YI_NABVCThingAICreature@@PBVCThingCreatureBase@@@Z (was ?IsBestTargetForAttack@@YI_NPAVCThing@@0@Z, FREE)
+class CThingAICreature;  // NF481: forward declaration
+class CThingCreatureBase;  // NF481: forward declaration
+namespace NCreatureAI { bool __fastcall IsBestTargetForAttack(CThingAICreature const &, CThingCreatureBase const *); }  /* NF481: PDB declaration (bodiless, r3) */   // 0x00864840
 
 struct CIntelligentPointerConstThing : CBaseIntelligentPointer    // CIntelligentPointer<const CThing>, vtable 0x0123E7D8
 {
@@ -143,7 +146,7 @@ bool CAIStateGroup_CreatureRangedCombat2::IsRunnable()
         && PBrain->Creature->HasTC(8))
     {
         CThing* target = ((CTCAttackTarget*)PBrain->Creature->FindEntry(8)->second)->GetTarget();
-        if (target && IsBestTargetForAttack(PBrain->Creature, target))
+        if (target && NCreatureAI::IsBestTargetForAttack(*reinterpret_cast<CThingAICreature const*>(PBrain->Creature), reinterpret_cast<CThingCreatureBase const *>(target)))
         {
             {
                 CIntelligentPointerConstThing item(target);

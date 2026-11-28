@@ -27,8 +27,9 @@ struct CRetailList_Creature {                               // STLport list: the
 };
 
 extern long g_GeneratedCreatureLimit;                       // 0x013824A8
-extern long g_GeneratedCreatureCount;                       // 0x013BAD54
+                       // 0x013BAD54
 
+// Naming (NF481 gen): 0x013BAD54 ?RegionCreationCount@CTCCreatureGenerator@@1JA (was ?g_GeneratedCreatureCount@@3JA, DATA)
 class CTCCreatureGenerator { public:
     void*                __vftable;                         // +0x00
     unsigned char        _pad04[0x14];                      // +0x04 CTCBase, CreatureFamilies
@@ -39,13 +40,13 @@ class CTCCreatureGenerator { public:
     unsigned char        _pad44[0x40];                      // +0x44
     long                 CreationCount;                     // +0x84
     bool HasHitCreationLimit() const;
-};
+protected: static long RegionCreationCount;  /* NF481: PDB member added to the row's model */ };
 
 bool CTCCreatureGenerator::HasHitCreationLimit() const
 {
     if (ActiveCreatureLimit != -1 && CreatedCreatures.size() >= (unsigned long)ActiveCreatureLimit)
         return true;
-    if (g_GeneratedCreatureLimit != -1 && g_GeneratedCreatureCount >= g_GeneratedCreatureLimit)
+    if (g_GeneratedCreatureLimit != -1 && CTCCreatureGenerator::RegionCreationCount >= g_GeneratedCreatureLimit)
         return true;
     if (TotalGenerationLimit != -1 && CreationCount >= TotalGenerationLimit)
         return true;

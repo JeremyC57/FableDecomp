@@ -49,7 +49,8 @@ private: public:
 };
 CWideString __fastcall operator+(const CWideString& left, const wchar16* right);   // 0x0099BF30
 CCharString __fastcall GFIntToCharString(long value);                              // 0x0099F830
-CWideString __fastcall GetSaveDir();                                               // 0x0041A5B0
+// Naming (NF481 gen): 0x0041A5B0 ?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ (was ?GetSaveDir@@YI?AVCWideString@@XZ, FREE)
+namespace NResourceDirectoryNames { CWideString __fastcall GetScoreboardImageCacheDir(void); }  /* NF481: PDB declaration (bodiless, r3) */                                               // 0x0041A5B0
 
 struct CFindFileData {
     wchar16       FileName[260];
@@ -108,7 +109,7 @@ CCharString CTCHeroOnlineScoreboard::GetCachedClanLogosAsString()
     for (SListNode<CClanInfo>* it = MyClans._M_node->_M_next; it != MyClans._M_node; it = it->_M_next) {
         result += GFIntToCharString(it->_M_data.ID);
         result += "\r\n";
-        CWideString path = GetSaveDir() + (const wchar16*)L"ClanData\\";
+        CWideString path = NResourceDirectoryNames::GetScoreboardImageCacheDir() + (const wchar16*)L"ClanData\\";
         path += GFIntToCharString(it->_M_data.ID).ToWideString();
         path += (const wchar16*)L"\\logo.*";
         CCharString extension("0", -1);

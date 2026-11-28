@@ -49,9 +49,11 @@ namespace NScript {
 }
 using NScript::CIsThingAlive;
 
+// Naming (NF481 gen): 0x00F35B10 ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z (was ?RegisterFilter@CBanditCronies@CQ_TraderEscortScript@NScript@@QAEXAAVCIsThingAlive@3@@Z, MEMBER)
+namespace NScript { class CPredicateBase; }  // NF481: forward declaration
 class CEntityScriptBase { public:   // the PDB class the accessor belongs to
     bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb CEntityScriptBase, const)
-};
+public: void SetPredicate(NScript::CPredicateBase const &);  /* NF481: PDB member added to the row's model */ };
 namespace NScript {
 class CQ_TraderEscortScript {    // the PDB owner script; only its nested entity class is modelled here
 public:
@@ -75,7 +77,7 @@ void NScript::CQ_TraderEscortScript::CBanditCronies::Main()
 {
     {
         CIsThingAlive filter(Me);
-        RegisterFilter(filter);
+        reinterpret_cast<CEntityScriptBase*>(this)->SetPredicate(reinterpret_cast<NScript::CPredicateBase const &>(filter));
     }
     Game->NewScriptFrame();
     if (((const CEntityScriptBase*)this)->IsActiveThreadTerminating())

@@ -670,3 +670,4 @@ date	account	item	kind	status	note
 2026-11-28	A	NF481 round 2 (T1 call-site lines)	naming	claimed	agent NF481 resumed: ungated_b3 / b1 / b2 (R481-1 split), q2 stubs, dtor calls, friend lines
 2026-11-28	A	NF482 class-port route (T1 port-blocked lines, CLASS_RANK)	naming	done	c1 landed (6 rows); remainder to NF483
 2026-11-28	A	NF483 self-flip pool + CTCInventoryBase remainder	naming	claimed	agent NF483: 506-row self-flip pool (retail vftable slot, PDB virtual), R482-5 rows; no header changes
+2026-11-28	A	NF481 round 2 (T1 call-site lines)	naming	done	landed 78 rows (b3 b1 b2 b5 b6), 14 reverted at landing (r449d); agree_pdb 31,088

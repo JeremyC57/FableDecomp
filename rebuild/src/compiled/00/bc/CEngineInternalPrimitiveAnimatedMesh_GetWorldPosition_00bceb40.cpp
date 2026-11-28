@@ -20,7 +20,9 @@ class CEngineInterpolationInfo { public:
     long                        WFServerCurrentTime;   // +0x48
     CEngineInterpolationInfoSet InterpolationSetList[3];   // +0x4c
 };
-extern CEngineInterpolationInfo g_EngineInterpolationInfo;   // 0x0143B8E0 (list WFInterpolate at 0x0143B934)
+// Naming (NF481 gen): 0x0143B8E0 ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A (was ?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A, DATA)
+class CEngineInternalPrimitiveAnimatedMesh;  // NF481: forward declaration
+class CEngineInternalPrimitiveBase { friend class ::CEngineInternalPrimitiveAnimatedMesh; private: static CEngineInterpolationInfo CurrentInterpolationInfo; };  /* NF481: PDB declaration (bodiless, r3) */   // 0x0143B8E0 (list WFInterpolate at 0x0143B934)
 
 class CEngineInternalPrimitiveAnimatedMesh {
 public:
@@ -35,7 +37,7 @@ public:
 
 bool CEngineInternalPrimitiveAnimatedMesh::GetWorldPosition(C3DVector& position)
 {
-    float t = g_EngineInterpolationInfo.InterpolationSetList[InterpolationSet].WFInterpolate;
+    float t = CEngineInternalPrimitiveBase::CurrentInterpolationInfo.InterpolationSetList[InterpolationSet].WFInterpolate;
     position = (m_positionEnd - m_positionStart) * t + m_positionStart;
     return true;
 }

@@ -44,7 +44,8 @@ struct CUserProfileManager_Retail {
     bool AreTutorialsOn() const { return m_hasActiveProfile ? m_profileTutorialsOn : m_defaultTutorialsOn; }
 };
 class CUserProfileManager : public CUserProfileManager_Retail { public: static CUserProfileManager& __fastcall Get(); };   // 0x0040D2A0 ?Get@CUserProfileManager@@SIAAV1@XZ
-extern bool g_tutorialsEnabled;                     // 0x01375740
+// Naming (NF481 gen): 0x01375740 ?GEnableTutorials@NGlobalConsole@@3_NA (was ?g_tutorialsEnabled@@3_NA, DATA)
+namespace NGlobalConsole { extern bool GEnableTutorials; }  /* NF481: PDB declaration (bodiless, r3) */                     // 0x01375740
 struct CWorldMap_Retail;
 struct CDefinitionManager_Retail;
 struct CPlayerManager_Retail;
@@ -69,7 +70,7 @@ class CWorld { public:
 
 bool CGameScriptInterface::MsgIsTutorialClickedPast() const
 {
-    if (g_tutorialsEnabled && CUserProfileManager::Get().AreTutorialsOn()) {
+    if (NGlobalConsole::GEnableTutorials && CUserProfileManager::Get().AreTutorialsOn()) {
         long frame = GetMinWorldFrameForMessages();
         long maxFrame = GetMaxWorldFrameForMessages();
         CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;

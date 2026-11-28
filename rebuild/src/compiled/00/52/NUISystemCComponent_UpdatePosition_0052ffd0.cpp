@@ -16,7 +16,8 @@ class C2DVector { public:
     C2DVector& operator+=(const C2DVector& o) { X += o.X; Y += o.Y; return *this; }
 };
 inline void Add(C2DVector& a, const C2DVector& b) { a.X += b.X; a.Y += b.Y; }
-C2DVector __fastcall ConvertToScreen(C2DVector position);   // 0x0052E580
+// Naming (NF481 gen): 0x0052E580 ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z (was ?ConvertToScreen@@YI?AVC2DVector@@V1@@Z, STATIC)
+namespace NUISystem { class CUIScreenUnitConverter { public: static C2DVector __fastcall ConvertVector(C2DVector); }; }  /* NF481: PDB declaration (bodiless, r3) */   // 0x0052E580
 
 #define VF(n) virtual void v##n();
 #define VF10(p) VF(p##0) VF(p##1) VF(p##2) VF(p##3) VF(p##4) VF(p##5) VF(p##6) VF(p##7) VF(p##8) VF(p##9)
@@ -66,7 +67,7 @@ void CComponent::UpdatePosition(float dt)
     }
     RenderPosition = Position;
     if (IsPositionScaled())
-        RenderPositionSave = ConvertToScreen(Position);
+        RenderPositionSave = NUISystem::CUIScreenUnitConverter::ConvertVector(Position);
     else
         RenderPositionSave = Position;
     if (!IsPositionIndependent()) {

@@ -74,6 +74,8 @@ struct ExperienceSpendEvent {                   // 8 bytes
     bool initiate;                              // +1
     long time;                                  // +4
 };
+// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Experience@@UAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Experience {            // retail 0x130 bytes
     virtual void v00();
     virtual void v01();
@@ -110,7 +112,7 @@ void CTCInventoryExperience::OnCreate()
         thingDef->Destroy();
     CCreatureDef* creatureDef = const_cast<CCreatureDef*>(def.Object);
     SetPDef(creatureDef->ExperienceScreenInventory);
-    CTCInventoryBase_Experience::OnCreate();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
     ResetStatIndicatorValues();
     ExperienceSpendMagnitude = 0;
     ExperienceSpendAdd.enable = false;

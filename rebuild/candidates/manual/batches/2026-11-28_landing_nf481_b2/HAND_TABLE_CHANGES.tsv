@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+rewitness	?g_bettingAmount@@3JA	013bae20	007e50c0	NF481 b2: ?g_bettingAmount@@3JA -> ?BettingAmount@CTCAIScratchpad@@2JA at 013bae20 (rows 0088fb90); census: 007e50c0,007e4e30 still bind(s) the old symbol
+rewitness	?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A	01436e58	00b91140	NF481 b2: ?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusion -> ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePri at 01436e58 (rows 00b26360); census: 00b91140,00babf70,00b9a4a0 still bind(s) the old symbol
+rewitness	?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A	01436e1c	00b2cb40	NF481 b2: ?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A -> ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A at 01436e1c (rows 00b665e0); census: 00b2cb40,00bea110 still bind(s) the old symbol

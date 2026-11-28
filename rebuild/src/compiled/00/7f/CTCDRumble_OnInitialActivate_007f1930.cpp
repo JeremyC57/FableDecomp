@@ -125,7 +125,9 @@ protected:
 public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
-float __fastcall RumbleDistanceFalloff(const C3DVector& from, const C3DVector& to);   // 0x007F1840
+// Naming (NF481 gen): 0x007F1840 ?GetRumbleDistanceAttenuationAtPos@NRumble@@YIMABVC3DVector@@0@Z (was ?RumbleDistanceFalloff@@YIMABVC3DVector@@0@Z, FREE)
+class C3DVector;  // NF481: forward declaration
+namespace NRumble { float __fastcall GetRumbleDistanceAttenuationAtPos(C3DVector const &, C3DVector const &); }  /* NF481: PDB declaration (bodiless, r3) */   // 0x007F1840
 
 class CTCBase {
 public:
@@ -164,7 +166,7 @@ void CTCDRumble::OnInitialActivate()
         float scale = 1.0f;
         if (!GlobalRumble) {
             CThing* thing = ParentThing;
-            scale = RumbleDistanceFalloff(thing->GetPos(), hero->GetPos());
+            scale = NRumble::GetRumbleDistanceAttenuationAtPos(thing->GetPos(), hero->GetPos());
         }
         long joystick = hero->GetJoystickDeviceNumber();
         CJoystickDevice* device = GPInputManager->Joysticks[joystick].Device;

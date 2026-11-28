@@ -95,7 +95,8 @@ class CThing { public:
     CPlayer& GetPlayer();                         // 0x004C7A30
 };
 inline bool IsAlive(const CThing* thing) { return thing && !(thing->m_flags91 & 1); }
-bool __fastcall IsValidRangedWeaponTargetForShooter(CThing* shooter, CThing* target, float angle);   // 0x0085F8D0
+// Naming (NF481 gen): 0x0085F8D0 ?IsValidRangedWeaponTargetForShooter@NCreatureMode@@YI_NABVCThing@@0M@Z (was ?IsValidRangedWeaponTargetForShooter@@YI_NPAVCThing@@0M@Z, FREE)
+namespace NCreatureMode { bool __fastcall IsValidRangedWeaponTargetForShooter(CThing const &, CThing const &, float); }  /* NF481: PDB declaration (bodiless, r3) */   // 0x0085F8D0
 class CCamera { public:
     unsigned char _pad0[0x1c];
     C3DVector     Forward;                              // +0x1c
@@ -143,7 +144,7 @@ bool CModeStrafe::GetBestFrameInAimingAnim(float& frame) const
     C3DVector direction = parent->PTCDriver->GetForward();
     bool validTarget = false;
     if (IsAlive(targeting->GetTarget())
-        && IsValidRangedWeaponTargetForShooter(ParentThing, targeting->GetTarget(), 45.0f))
+        && NCreatureMode::IsValidRangedWeaponTargetForShooter(*(ParentThing), *(targeting->GetTarget()), 45.0f))
         validTarget = true;
     if (ParentThing->GetPlayer().IsFirstPersonTargeting() || ParentThing->GetPlayer().m_bLockedOn) {
         CCamera* camera;

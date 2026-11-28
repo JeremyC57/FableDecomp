@@ -22,8 +22,9 @@ public:
     unsigned long StringLength;                 // +0x04
 };
 
-extern const char g_EmptyString[];              // 0x0129AAF4
+              // 0x0129AAF4
 
+// Naming (NF481 gen): 0x0129AAF4 ?NullChar@CCharString@@1DB (was ?g_EmptyString@@3QBDB, DATA)
 class CCharString {
 public:
     CCharStringData* PStringData;
@@ -31,9 +32,9 @@ public:
     ~CCharString();                             // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
     CCharString GetAsLowerCase() const;                // 0x0099ED10
-    const char* GetPString() const { return PStringData == 0 ? g_EmptyString : PStringData->PData; }
+    const char* GetPString() const { return PStringData == 0 ? (&CCharString::NullChar) : PStringData->PData; }
     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
-};
+protected: static char const NullChar;  /* NF481: PDB member added to the row's model */ };
 
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 

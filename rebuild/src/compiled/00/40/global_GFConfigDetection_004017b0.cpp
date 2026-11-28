@@ -27,6 +27,7 @@ class CWideString {
 public:
     void* PStringData;
 };
+// Naming (NF481 gen): 0x013BCA28 ?GAME_REG_KEY@CSystemRegistry@@2VCWideString@@B (was ?g_ConfigRegistryKey@@3VCWideString@@A, DATA); 0x013BCA2C ?GFX_RESET_KEY_NAME@CSystemRegistry@@2VCWideString@@B (was ?g_ConfigRegistryValue@@3VCWideString@@A, DATA)
 class CSystemRegistry {                                 // 8 bytes {root key, open key}
 public:
     CSystemRegistry(const CWideString& subKey, long rootSelection);   // 0x0099CF10
@@ -36,7 +37,7 @@ public:
 private:
     void* RootKey;
     void* OpenKey;
-};
+public: static CWideString const GAME_REG_KEY;  /* NF481: PDB member added to the row's model */ public: static CWideString const GFX_RESET_KEY_NAME;  /* NF481: PDB member added to the row's model */ };
 
 // Naming (NF183, 2026-11-20, q4245): the descriptive SConfigDetectionInfo / g_pConfigDetectionInfo model of the result block moved onto
 //   the shared engine/ConfigDetection.h: 0x013BD6E8 is Ego_d.pdb's public ?pConfig@@3PAVConfigDetection@@A (the spelling the landed
@@ -57,8 +58,8 @@ extern "C" int __stdcall DisplayErrorDialog(const SErrorDialogParams* params, in
 
 HINSTANCE__*          g_hConfigDetection;               // 0x013B7C8C
 ConfigDetection*      pConfig;                          // 0x013BD6E8 ?pConfig@@3PAVConfigDetection@@A
-extern CWideString    g_ConfigRegistryKey;              // 0x013BCA28
-extern CWideString    g_ConfigRegistryValue;            // 0x013BCA2C
+              // 0x013BCA28
+            // 0x013BCA2C
 extern long  g_MaxDetailA;                              // 0x0137507C
 extern long  g_MaxDetailB;                              // 0x01375078
 extern long  g_MaxDetailC;                              // 0x01375070
@@ -127,8 +128,8 @@ bool GFConfigDetection()
             if (pConfig->cf_GenericFlag1 > 0)
                 g_MemoryB = pConfig->cf_GenericFlag1;
 
-            CSystemRegistry registry(g_ConfigRegistryKey, 0);
-            int askSoftwareMode = registry.GetBOOL(g_ConfigRegistryValue, 0);
+            CSystemRegistry registry(const_cast<CWideString&>(CSystemRegistry::GAME_REG_KEY), 0);
+            int askSoftwareMode = registry.GetBOOL(const_cast<CWideString&>(CSystemRegistry::GFX_RESET_KEY_NAME), 0);
             g_UseSoftwareMode = pConfig->cf_SafeMode != 0;
             if (!g_UseSoftwareMode && askSoftwareMode) {
                 SErrorDialogParams params;
@@ -137,7 +138,7 @@ bool GFConfigDetection()
                 if (DisplayErrorDialog(&params, 0) == 1)
                     g_UseSoftwareMode = true;
             }
-            registry.WriteBOOL(g_ConfigRegistryValue, 1);
+            registry.WriteBOOL(const_cast<CWideString&>(CSystemRegistry::GFX_RESET_KEY_NAME), 1);
             if (g_UseSoftwareMode) {
                 g_MaxDetailA = 0;
                 g_MaxDetailB = 0;

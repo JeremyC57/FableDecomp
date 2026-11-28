@@ -81,6 +81,8 @@ __declspec(noinline) SExitWeightRange CExitWeightMap::EqualRange(CThing* const& 
 #pragma auto_inline(on)
 extern CExitWeightMap g_AvoidRegionExitWeights;             // 0x013BAF00
 
+// Naming (NF481 gen): 0x006868F0 ?OnKill@CTCBase@@UAEXXZ (was ?OnKill@CTCBase_Calls@@QAEXXZ, MEMBER)
+class CTCBase { public: virtual void OnKill(void); };  // NF481: PDB declaration (bodiless, r3)
 struct CTCBase_Calls {                                      // engine/CTCBase.h layout (0xc bytes)
     void*   __vftable;                                      // +0x00
     CThing* ParentThing;                                    // +0x04
@@ -115,6 +117,6 @@ __declspec(noinline) void CTCAvoidRegionExit::UpdateMaxExitWeight()
 
 void CTCAvoidRegionExit::OnKill()
 {
-    CTCBase_Calls::OnKill();
+    reinterpret_cast<CTCBase*>(this)->CTCBase::OnKill();
     RemoveFromExitWeights();
 }

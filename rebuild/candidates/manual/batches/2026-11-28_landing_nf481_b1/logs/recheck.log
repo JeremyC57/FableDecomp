@@ -1,0 +1,105 @@
+addr       parity           behav  name
+00439e00   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+00439e00   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00439e00   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00439e00   RELOCATION_MATCH PASS   UpdateRenown
+004ca390   WARN SHARED_HEADER_AVAILABLE CLevelLoader (engine/CLevelLoader.h)
+004ca390   RELOCATION_MATCH PASS   ConstructFromBinarySave
+0055e850   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0055e850   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0055e850   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055e850   RELOCATION_MATCH PASS   GetCachedClanLogosAsString
+005849ea   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005849ea   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+005849ea   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+005849ea   RELOCATION_MATCH PASS   IsQuickAccessItemUsable
+005bc6b3   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005bc6b3   RELOCATION_MATCH PASS   GetItemDescription
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005beb57   RELOCATION_MATCH PASS   GetMiniMapGraphic
+00691560   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CTCBetting (engine/CTCBetting.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CInputProcessBetting (engine/CInputProcessBetting.h)
+00691560   RELOCATION_MATCH PASS   ProcessInput
+007a5420   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007a5420   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+  WARN leaf 'CFlash_' matches no symbol in 007a5420.obj; graded the largest function
+  WARN leaf 'CFlash_' matches no symbol in 007a5420.obj; graded the largest function
+007a5420   WARN STANDIN_LEAF ?NotifyOwnerProperty150@CFlashPropertySender150@@QAEXXZ (catalog _Dest_val_std::allocator_NCreatureHitNotification::CFlash_,NCreatureHitNotification::CFlash_; names another function)
+007a5420   RELOCATION_MATCH PASS   CFlash_
+007cc9c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007cc9c0   WARN SHARED_HEADER_AVAILABLE CTCMultiStrike (engine/CTCMultiStrike.h)
+007cc9c0   WARN GENERIC_STRUCT module=CTCMultiStrike (use engine/CTCMultiStrike.h)
+007cc9c0   RELOCATION_MATCH PASS   CancelForCutscene
+00865c20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00865c20   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00865c20   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00865c20   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00865c20   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00865c20   WARN SHARED_HEADER_AVAILABLE CCombatAction_GenericStrikeResponseBase (engine/CCombatAction_GenericStrikeResponseBase.h)
+00865c20   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00865c20   RELOCATION_MATCH PASS   FrameUpdate
+00891e30   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00891e30   RELOCATION_MATCH PASS   GetWanderingPopulationScriptDefNameInRegion
+0089aff0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0089aff0   RELOCATION_MATCH PASS   EntitySetCombatAbility
+008a0820   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008a0820   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008a0820   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a0820   RELOCATION_MATCH PASS   CancelHeroTeleportEffects
+008c0b40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c0b40   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008c0b40   RELOCATION_MATCH PASS   PerformAction
+008e9460   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008e9460   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008e9460   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+008e9460   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008e9460   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e9460   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+008e9460   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+008e9460   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008e9460   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+008e9460   WARN RELOC_ALIAS: __CIacos -> 00bfeba2 is the import thunk 'MSVCR71.DLL::_CIacos'
+008e9460   RELOCATION_MATCH PASS   GetBestFrameInAimingAnim
+0093b8b0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0093b8b0   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+0093b8b0   RELOCATION_MATCH PASS   IsStillRunnable
+00e03810   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e03810   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e03810   RELOCATION_MATCH PASS   Main
+
+WINS: 17
+  00439e00 RELOCATION_MATCH CPlayerGui::?UpdateRenown@CPlayerGui@@AAEXXZ
+  004ca390 RELOCATION_MATCH CThing::?ConstructFromBinarySave@CThing@@UAEXAAVCMemoryDataInputStream@@ABVCSerialiseInfo@1@@Z
+  0055e850 RELOCATION_MATCH CTCHeroOnlineScoreboard::?GetCachedClanLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ
+  005849ea RELOCATION_MATCH CTCInventory::IsQuickAccessItemUsable
+  005bc6b3 RELOCATION_MATCH NInventory::CTCInventoryBase::GetItemDescription
+  005beb57 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z
+  00691560 RELOCATION_MATCH CInputProcessBetting::ProcessInput
+  007a5420 RELOCATION_MATCH CBaseObjectPropertyForwarder::CFlash_
+  007cc9c0 RELOCATION_MATCH CTCMultiStrike::CancelForCutscene
+  00865c20 RELOCATION_MATCH CCombatAction_GenericStrikeResponseBase::?FrameUpdate@CCombatAction_GenericStrikeResponseBase@@UAEXXZ
+  00891e30 RELOCATION_MATCH CGameScriptInterface::GetWanderingPopulationScriptDefNameInRegion
+  0089aff0 RELOCATION_MATCH CGameScriptInterface::?EntitySetCombatAbility@CGameScriptInterface@@UBEXABVCScriptThing@@M@Z
+  008a0820 RELOCATION_MATCH CGameScriptInterface::?CancelHeroTeleportEffects@CGameScriptInterface@@UBEXXZ
+  008c0b40 RELOCATION_MATCH CCreatureAction_WhisperSommersaultForward::?PerformAction@CCreatureAction_WhisperSommersaultForward@@UAEXXZ
+  008e9460 RELOCATION_MATCH NCreatureMode::CModeStrafe::?GetBestFrameInAimingAnim@CModeStrafe@NCreatureMode@@ABE_NAAM@Z
+  0093b8b0 RELOCATION_MATCH CAIStateGroup_SeekEnemy::IsStillRunnable
+  00e03810 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CBanditCronies::?Main@CBanditCronies@CQ_TraderEscortScript@NScript@@EAEXXZ

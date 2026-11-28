@@ -23,10 +23,11 @@ class CWideString { public:
 };
 CWideString __fastcall operator+(const CWideString& a, const CWideString& b);        // 0x0099BE70
 CWideString __fastcall operator+(const CWideString& a, const unsigned short* b);     // 0x0099BF30
+// Naming (NF481 gen): 0x00998F60 ?CompareFiles@CAFile@@SI_NAAV1@0@Z (was ?FilesAreIdentical@@YI_NAAVCDiskFileWin32@@0@Z, STATIC)
 class CAFile {
 public:
     static bool __fastcall PathExists(const CWideString&);   // 0x00999230
-};        // 0x00999230
+public: static bool __fastcall CompareFiles(CAFile &, CAFile &);  /* NF481: PDB member added to the row's model */ };        // 0x00999230
 CWideString __fastcall GetValidProfileName(const CWideString& name);   // 0x00406350
 namespace NResourceDirectoryNames {
 CWideString __fastcall GetTattooUserDir();                       // 0x0041A650 Ego_r.pdb (body: GetMyDocumentsDir + "My Games\\Fable\\Tattoos\\"; was GetSaveDir_0041a650)
@@ -49,7 +50,7 @@ class CDiskFileWin32 { public:                                     // 0x1c bytes
     CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
     virtual ~CDiskFileWin32();                              // 0x00401630
 };
-bool __fastcall FilesAreIdentical(CDiskFileWin32& a, CDiskFileWin32& b);   // 0x00998F60 (name inferred from use)
+   // 0x00998F60 (name inferred from use)
 class CTattooDef { public:
     void* __vftable;
     unsigned char _pad04[0x30];
@@ -71,7 +72,7 @@ bool CTattooDef::IsInvalidCustomTattoo() const
         CDiskFileWin32 file(profileDir + CustomFileName.ToWideString(), FILE_ACCESS_READ, 2);
         if (CAFile::PathExists(baseDir + CustomFileNameBase.ToWideString())) {
             CDiskFileWin32 baseFile(baseDir + CustomFileNameBase.ToWideString(), FILE_ACCESS_READ, 2);
-            if (!FilesAreIdentical(file, baseFile))
+            if (!CAFile::CompareFiles(reinterpret_cast<CAFile &>(file), reinterpret_cast<CAFile &>(baseFile)))
                 return false;
         }
     }

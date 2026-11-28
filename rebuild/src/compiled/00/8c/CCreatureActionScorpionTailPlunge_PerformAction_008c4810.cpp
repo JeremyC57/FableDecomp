@@ -29,7 +29,7 @@ class CThing { public:
         return false;
     }
 };
-CThing* __fastcall CreateThing(long defIndex, const C3DVector& position);   // 0x0080C460
+   // 0x0080C460
 
 class CCharString { public:
     void* m_pData;
@@ -72,7 +72,9 @@ class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase { public:
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z (was ?AddExcludedThing@CExplosionDriver@@QAEXPAVCThing@@@Z)
-class CTCDExplosion { public: void SetThingAsImmune(CThing&); };
+// Naming (NF481 gen): 0x0080C460 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z (was ?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z, STATIC)
+class C3DVector;  // NF481: forward declaration
+class CTCDExplosion { public: void SetThingAsImmune(CThing&); public: static CThing * __fastcall Create(long, C3DVector const &);  /* NF481: PDB member added to the row's model */ };
 void CCreatureAction_ScorpionTailPlunge::PerformAction()
 {
     long explosionIndex;
@@ -80,7 +82,7 @@ void CCreatureAction_ScorpionTailPlunge::PerformAction()
         CCharString name("THING_EXPLOSION_SCORPION_KING_PLUNGE", -1);
         explosionIndex = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(name);
     }
-    CThing* explosion = CreateThing(explosionIndex, PCreature.GetPItem()->GetPos());
+    CThing* explosion = CTCDExplosion::Create(explosionIndex, PCreature.GetPItem()->GetPos());
     if (explosion) {
         CExplosionDriver* driver;
         explosion->GetTCDriver(&driver);

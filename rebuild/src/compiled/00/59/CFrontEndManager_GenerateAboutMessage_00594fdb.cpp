@@ -84,6 +84,7 @@ using NGameText::CDataBank;
 // NF47 (round 7): 0x013B871C is ?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A (private static, read through the
 //   inline CNewFrontendGameComponent::Get(), engine/CNewFrontendGameComponent.h), m_pTextBank +0x60 through the inline GetTextBank(); was the stand-in g_pNewFrontendGameComponent (and the local CNewFrontendGameComponent model).
 #include "engine/CNewFrontendGameComponent.h"
+// Naming (NF481 gen): 0x013BCA34 ?PID_KEY_NAME@CSystemRegistry@@2VCWideString@@B (was ?g_RegistryAboutValue@@3VCWideString@@A, DATA); 0x013BCA30 ?GAME_LOCAL_MACHINE_REG_KEY@CSystemRegistry@@2VCWideString@@B (was ?g_RegistryProductKey@@3VCWideString@@A, DATA)
 class CSystemRegistry {
 public:
     CSystemRegistry(const CWideString& subKey, long rootSelection);   // 0x0099CF10
@@ -92,9 +93,9 @@ public:
 private:
     void* m_vfptr_or_root;
     void* m_key;
-};
-extern CWideString g_RegistryProductKey;                   // 0x013BCA30
-extern CWideString g_RegistryAboutValue;                   // 0x013BCA34
+public: static CWideString const PID_KEY_NAME;  /* NF481: PDB member added to the row's model */ public: static CWideString const GAME_LOCAL_MACHINE_REG_KEY;  /* NF481: PDB member added to the row's model */ };
+                   // 0x013BCA30
+                   // 0x013BCA34
 
 struct CFrontEndManager {
     CWideString GenerateAboutMessage();
@@ -112,8 +113,8 @@ CWideString CFrontEndManager::GenerateAboutMessage()
             message += (const unsigned short*)L"\n\n";
         }
     }
-    CSystemRegistry registry(g_RegistryProductKey, 1);
-    CWideString value = registry.GetString(g_RegistryAboutValue, (const unsigned short*)L"");
+    CSystemRegistry registry(const_cast<CWideString&>(CSystemRegistry::GAME_LOCAL_MACHINE_REG_KEY), 1);
+    CWideString value = registry.GetString(const_cast<CWideString&>(CSystemRegistry::PID_KEY_NAME), (const unsigned short*)L"");
     if (value.GetLength()) {
         message += value;
         message += (const unsigned short*)L"\n\n";

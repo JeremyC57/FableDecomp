@@ -42,7 +42,8 @@ public:
         return false;
     }
 };
-extern CCharString g_CCharString_013bab2c;              // 0x013BAB2C ("AM3")
+// Naming (NF481 gen): 0x013BAB2C ?MarriageEnabledMaleVoice@CTCWife@@2VCCharString@@B (was ?g_CCharString_013bab2c@@3VCCharString@@A, DATA)
+class CTCWife { public: static CCharString const MarriageEnabledMaleVoice; };  /* NF481: PDB declaration (bodiless, r3) */              // 0x013BAB2C ("AM3")
 
 float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
 
@@ -127,7 +128,7 @@ void CThingAICreature::AutoSetupSexuality(float maleChance)
         }
     } else if (GetSex() == SEX_MALE) {
         const CTCTalk* talk;
-        bool marriageable = GetInterface(&talk, 0xf) && talk->GetDialogueVoice() == g_CCharString_013bab2c &&
+        bool marriageable = GetInterface(&talk, 0xf) && talk->GetDialogueVoice() == const_cast<CCharString&>(CTCWife::MarriageEnabledMaleVoice) &&
                             GFFloatRandom(1.0f, GetPWorldSeed()) < maleChance;
         if (marriageable) {
             CanBeCourted = true;

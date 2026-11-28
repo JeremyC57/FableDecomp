@@ -52,7 +52,8 @@ class CPlayerGuiDef { public:
     unsigned char      _pad00[0x94c];
     CCharStringLongMap MiniMapGraphics;         // +0x94c
 };
-CPlayerGuiDef* __fastcall PeekGuiDef();         // 0x00438570
+// Naming (NF481 gen): 0x00438570 ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (was ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ, STATIC)
+class CPlayerGui { public: static CPlayerGuiDef const & __fastcall PeekGuiDef(void); };  /* NF481: PDB declaration (bodiless, r3) */         // 0x00438570
 class CRegion { public:
     unsigned char _pad00[0x28];
     CCharString   MiniMapGraphic;               // +0x28
@@ -88,7 +89,7 @@ class CTCInventoryBase : public CTCBase { public:
 };
 unsigned long CTCInventoryBase::GetMiniMapGraphic(CRegion& region) const
 {
-    CPlayerGuiDef* guiDef = PeekGuiDef();
+    CPlayerGuiDef* guiDef = const_cast<CPlayerGuiDef *>(&CPlayerGui::PeekGuiDef());
     long graphic = 0;
     bool isPrisonCourtyard = false;
     SGraphicNode* found = guiDef->MiniMapGraphics.find(region.MiniMapGraphic);

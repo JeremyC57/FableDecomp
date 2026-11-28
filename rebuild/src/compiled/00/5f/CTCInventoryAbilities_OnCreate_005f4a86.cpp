@@ -99,6 +99,8 @@ protected:
     const CWorld& PeekWorld() const;   // 0x00686A80
 };
 
+// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Abilities@@UAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Abilities : public CTCBase {
     virtual void OnCreate();
                   // retail 0x130 bytes
@@ -129,7 +131,7 @@ void CTCInventoryAbilities::OnCreate()
         thingDef->Destroy();
     CCreatureDef* abilitiesDef = const_cast<CCreatureDef*>(def.Object);
     SetPDef(abilitiesDef->InventoryDefIndex);
-    CTCInventoryBase_Abilities::OnCreate();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
     if (!Initialised) {
         if (!PeekWorld().SerialisingAboutToLoadHeroState) {
             InitialiseAbilities();

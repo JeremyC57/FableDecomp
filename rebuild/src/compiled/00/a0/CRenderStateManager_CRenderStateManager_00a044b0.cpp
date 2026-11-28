@@ -11,7 +11,9 @@
 struct IDirect3DDevice9;
 class CRenderStateManager;
 
-extern CRenderStateManager* g_pRenderStateManager;   // 0x013CB508
+// Naming (NF481 gen): 0x013CB508 ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A (was ?g_pRenderStateManager@@3PAVCRenderStateManager@@A, DATA)
+class CRenderStateManager;  // NF481: forward declaration
+class CRenderStateCaptureBlock { friend class ::CRenderStateManager; private: static CRenderStateManager * StateManager; };  /* NF481: PDB declaration (bodiless, r3) */   // 0x013CB508
 
 struct CBaseClassNonCopyable {
 protected:
@@ -26,6 +28,6 @@ class CRenderStateManager : public CBaseClassNonCopyable { public: // vtable 0x0
 
 CRenderStateManager::~CRenderStateManager()
 {
-    g_pRenderStateManager = 0;
+    CRenderStateCaptureBlock::StateManager = 0;
     PD3DDevice = 0;
 }

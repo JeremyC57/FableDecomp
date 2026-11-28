@@ -9,7 +9,7 @@
 #pragma optimize("", off)
 struct MicroThreadInfo;
 void __fastcall DeleteMicroThread(MicroThreadInfo* thread);   // 0x009D8640 (`if (thread) delete thread;` through its virtual slot 2)
-void YieldMicrothread();                           // 0x00A44690 (an unoptimised free wrapper around the scheduler switch 0x009D8650)
+                           // 0x00A44690 (an unoptimised free wrapper around the scheduler switch 0x009D8650)
 extern long g_NumMicrothreads;                     // 0x013D283C
 
 // CASuspendableProcess (engine/CASuspendableProcess.h: 0x10 bytes, vptr, Running, StopRunning,
@@ -28,18 +28,19 @@ public:
     bool CheckTermination() const;                 // 0x00A4B220 (`StopRunning != 0`)
 };
 
+// Naming (NF481 gen): 0x00A44690 ?InternalSuspend@CSuspendableProcessMicrothread@@KIXXZ (was ?YieldMicrothread@@YAXXZ, STATIC)
 class CSuspendableProcessMicrothread : public CASuspendableProcess {
 public:
     MicroThreadInfo* PMicrothread;                 // +0x10
     virtual ~CSuspendableProcessMicrothread();
     virtual bool SuspendSuspendableProcess();
-};
+protected: static void __fastcall InternalSuspend(void);  /* NF481: PDB member added to the row's model */ };
 
 bool CSuspendableProcessMicrothread::SuspendSuspendableProcess()
 {
     if (CheckTermination())
         return false;
-    YieldMicrothread();
+    CSuspendableProcessMicrothread::InternalSuspend();
     if (CheckTermination())
         return false;
     return true;

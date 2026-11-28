@@ -30,8 +30,9 @@ class CCharStringData { public:
     char*         PData;                           // characters
     unsigned long Length;                          // character count
 };
-extern char g_emptyLiteral_0129aaf4[];             // "" sentinel returned for an empty string
+             // "" sentinel returned for an empty string
 
+// Naming (NF481 gen): 0x0129AAF4 ?NullChar@CCharString@@1DB (was ?g_emptyLiteral_0129aaf4@@3PADA, DATA)
 class CCharString {
 public:
     CCharStringData* PStringData;                  // null means empty
@@ -40,8 +41,8 @@ public:
     CCharString(const char* text, long length);    // 0x0099EBF0 (-1 = strlen)
     ~CCharString();                                // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0: share the other string's block
-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
-};
+    char* GetString() const { return PStringData == 0 ? const_cast<char*>(&CCharString::NullChar) : PStringData->PData; }
+protected: static char const NullChar;  /* NF481: PDB member added to the row's model */ };
 
 // The comment ranges found while parsing (list<CStringParserCommentBoundaries>): head pointer only.
 struct CStringParserCommentList {

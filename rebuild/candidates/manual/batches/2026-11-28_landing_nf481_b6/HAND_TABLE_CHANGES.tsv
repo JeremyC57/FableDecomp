@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?Initialise@CChangingStateComponentInitialiseCalls@NUISystem@@QAEXXZ	0052c730	0054e640	NF481 b6: ?Initialise@CChangingStateComponentInitialiseCalls@NUISystem -> ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ at 0052c730 (rows 0041a8d0); census: 0054e640 still bind(s) the old symbol

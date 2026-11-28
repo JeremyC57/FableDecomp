@@ -11,6 +11,8 @@
 // Local model (no engine header for CTCInventoryWeapons).
 #pragma optimize("s", on)
 namespace NUISystem { class CComponent; }
+// Naming (NF481 gen): 0x005BF91A ?ReturnAllConfiscatedItems@CTCInventoryBase@NInventory@@UAEXXZ (was ?ReturnAllConfiscatedItems@CTCInventoryBase_Retail@@QAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void ReturnAllConfiscatedItems(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Retail {
     virtual void v00();
     unsigned char _pad_0x04[0x130 - 4];
@@ -28,7 +30,7 @@ class CTCInventoryWeapons : public CTCInventoryBase_Retail, public NHeroInformat
 };
 void CTCInventoryWeapons::ReturnAllConfiscatedItems()
 {
-    CTCInventoryBase_Retail::ReturnAllConfiscatedItems();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::ReturnAllConfiscatedItems();
     if (ConfiscatedActiveMeleeWeaponDefIndex > 0) {
         SetThingAsActiveWeapon(ConfiscatedActiveMeleeWeaponDefIndex, 0);
         ConfiscatedActiveMeleeWeaponDefIndex = 0;

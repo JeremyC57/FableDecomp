@@ -47,3 +47,38 @@ COPIED AND CHANGED
   namegate438.py   name_gate.py runs from work/rsroot with S=work/fakeS, FABLE_ROOT=rsroot, LANDVERIFY_WORK=work/lv: name_gate writes its
                    compiles to $S/wine/ng, which is outside the agent folder (RULINGS R481-5).
   runpair.sh / run443.sh  superseded by runpair481.sh / chain481.sh (they used `rm -rf` and `wait`); not used.
+
+ROUND 2 (2026-11-28)
+  sel481.py        candidate rows for a new batch from a gen481 PLAN: drops rows already batched, rows / targets in any pending
+                   RESERVED.tsv (R480-1), rows another owner locks, rows binding a target an existing batch binds, and (transitively)
+                   rows sharing a target with a dropped row. Read-only.
+  refin481.sh      redo master481's light tail on a gated batch (no compiles): fold the hold split back (finalize481 --fold-only),
+                   xrcheck438 + xr2_438, tablefix -> finalize -> tablefix, UNITS.
+  zs481.py / zsrun481.sh  NF344's VC7.1 `cl /Zs` precheck (ruling D1), LANDVERIFY_WORK redirected to work/lvzs. Control run: a broken
+                   file gives ZS_FAIL rc=2 with the C2065 / C2059 errors, a good one ZS_OK (work/zs_ctl.log).
+  symcache_seed481.py  seeds ref_scan's source-hash symbol cache (work/symcache/<sha1>.syms) from an earlier census payload + wd.
+  abicut481.py     R481-3 cut by script (`ret N` of the target v each spelling's stack cleanup); evidence/abicut.tsv.
+  ref_scan.py      + the symbol cache: key = sha1(source path + compiler flags + text); CACHE481_RESET=1 rebuilds it.
+  ast481.py        + sha1 of each source (the generator refuses a row whose source changed since the locator ran); + the enclosing
+                   function of every data reference (DATA friend lines).
+  gen481.py        + GEN481_MODES route filter; AST481 input; R481-1 split (scalar / pointer: the PDB type with no cast; a class with a
+                   shared header: residue for the class-port route; else the pun); destructor calls (`p->Q::~Q()` on a bodiless
+                   `virtual ~Q();`) with a destructor-identity guard; nested-class guard (an outer scope that is a PDB class); DATA friend
+                   lines for protected / private static data; a row array of T bound to a PDB T: `(&Q::M)` (const_cast when the PDB
+                   element is const); one bodiless declaration per class (later ones folded in); a top-level forward declaration with the
+                   PDB class-key no longer blocks the bodiless definition; duplicate member inserts deduped; a stand-in that is a member
+                   of a class-template instance is template residue; NF281 D1 friend checks (class in pdb_class_keys and the row's own proven
+                   class; a free-function friend only as the row's agree_pdb self name). Backups gen481_v1..v6.py.
+  xr2_438.py       a row with no new object (SRC_FAIL) keeps its BAD line instead of crashing the batch.
+  finalize481.py   --fold-only.
+  triage481.py     gen14 (TRIAGE_GEN), batch renames checked first, b4 counted as landed, class-port lines for NF482, R481-7 suspects.
+  pull481.py       take rows out of an ungated batch (files via clean.py, census symbols rebuilt, locks released) and log them in
+                   batches/PULLED.tsv; finalize481 forces a HOLD for any PULLED row of an already-gated batch.
+  recensus481.sh   rerun the census (scope-token candidates) for gated batches, then refin481.sh.
+  ref_scan.py      round 2: a candidate source must also name every scope token of the mangled name that no shared header names
+                   (superset kept; checked against every round-1 REFS address); `--dry` prints candidate counts / rows, no compile.
+  dtorsym481.py    destructor-call rows: the new object adds no ??_G / ??_E / ??_7 over HEAD (b6 evidence/dtorsym.txt).
+  linkv481.py      round 2: implements its docstring's exception (an old name still bound only by batch rows that do not rename it).
+  xr2_438.py       round 2: a DIR32 value is resolved as retail value minus the addend the new object stores at that offset (a member
+                   displacement such as `[obj+0x54]`), then must equal the target exactly.
+  summ481.py       batch table + HOLD reasons for NOTES; notes481.sh assembles NOTES.md from work/notes_*.md and summ481.

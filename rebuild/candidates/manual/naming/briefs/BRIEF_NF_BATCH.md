@@ -399,3 +399,28 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R482-4:** the NUISystem component family (ctor-emitted sub-vftables, ~40 classes, 109 lines) stays booked in T3; no pilot now.
   - **R482-5: yes,** the CTCInventoryBase OnCreate / `_Map` rows may be ported using the landed 0x0061A6A0 define set, each row opened and
     gated itself ("by sibling shape" is not proof), landed opt-ins only, and all 8 OnCreate callers in one batch.
+- NF481 round 2 (2026-11-28, advisor decision, owner delegated):
+  - **R481-7, R481-11:** destructor-identity and GetDVDMusicDir questions are research, never edits (as R481-3). For CMode* destructor
+    lines, first check whether the caller is a derived destructor: a base-destructor call is normal. 0x006BE080 stays held.
+  - **R481-8: allowed:** a row array bound to a PDB scalar is respelled `(&Q::M)` / `const_cast<char*>(&Q::M)`, while the row's accesses
+    stay inside the PDB object's size; indexing past it is a revision-difference hold.
+  - **R481-9: allowed as r3** (a bodiless class after a forward declaration, for destructor calls), one T3 debt line, when the new object
+    emits no `??_G` / `??_E` / `??_7`.
+  - **R481-10:** b4's three friend lines naming stand-ins (0x0065BFBC, 0x007FC6F0, 0x007FC710) stay, one T3 line each; they go when the
+    row's self moves onto its member.
+  - **R481-12: accepted** (census candidates must also spell every scope no shared header spells), after a recall control over the known
+    referencing rows.
+  - **R481-13a / b: accepted:** an old name left in the link by batch rows that do not rename it keeps its table line; xrcheck subtracts
+    the stored DIR32 addend before comparing with the target.
+  - **r449d applies to every bodiless declaration (coordinator, at landing):** run the strict check (`LANDVERIFY_STRICT_HEADERS=1`) HEAD v
+    new on every row that adds a bodiless declaration of a class with a header; a row that goes strict PASS -> HEADER_POLICY is a header
+    port, not r3. Fourteen nf481 round-2 rows were restored for this. Add it to every agent's gate set.
+- NF483 (2026-11-28, advisor decision, owner delegated):
+  - **R483-1: route B on a local model with no stand-in base is allowed, pilot first.** The dropped fields must be exactly the base's
+    bytes (clang record layout equal for every kept field, sizeof equal); row code that touched a dropped field uses the base header's
+    member, never an offset cast; R482-1 / R482-2 in full. Pilot 10 rows over at least 3 bases before the 128.
+  - **R483-2:** A-own-header rows (the slot is declared only by the class's own header) are held, one T3 family line: the row's own
+    header port is a later route.
+  - **R483-3: yes:** defining a landed opt-in before an existing include is route B (c1's 0x005F6B47 did it).
+  - **R483-4: moot:** nf481 b6 respelled four of the five clean OnCreate callers at the call site; the rest land per row as each gates.
+  - **R483-5: yes:** any subset of landed opt-ins; the row's layout check and objgate are the proof.

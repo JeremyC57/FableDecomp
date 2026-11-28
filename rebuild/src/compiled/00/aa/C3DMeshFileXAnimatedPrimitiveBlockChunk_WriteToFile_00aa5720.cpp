@@ -98,6 +98,8 @@ class CVertexGroupBlock { public:                 // retail 0x18 bytes
     unsigned char GroupToIndexMap[0x0c];   // +0x0c STLport map
 };
 
+// Naming (NF481 gen): 0x00AA78C0 ?WriteToFile@CChunkedFileSuperChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z (was ?WriteToFile@CChunkedFileSuperChunkBase@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z, MEMBER)
+class CChunkedFileSuperChunk { public: virtual void WriteToFile(CDataOutputStream &, CChunkedFileSaver &) const; };  // NF481: PDB declaration (bodiless, r3)
 struct CChunkedFileSuperChunkBase {
     virtual void v0();
     unsigned char _base_body[0x28];        // +0x04 .. +0x2b
@@ -129,5 +131,5 @@ void C3DMeshFileXAnimatedPrimitiveBlockChunk::WriteToFile(CDataOutputStream& out
         out.WriteULONG(w.BoneIndex);
         out.WriteULONG((long)(float)w.Weight);
     }
-    CChunkedFileSuperChunkBase::WriteToFile(out, saver);
+    reinterpret_cast<const CChunkedFileSuperChunk*>(this)->CChunkedFileSuperChunk::WriteToFile(out, saver);
 }

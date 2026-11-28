@@ -65,8 +65,8 @@ struct CTCDriverED {                                  // driver of interface 0xE
 };
 struct CTCDriver41 {                                  // driver of interface 0x41
 };
-CThing* __fastcall CreateObstruction(const C3DVector* a, const C3DVector* b, float radius);   // 0x007FD4B0
-CThing* __fastcall CreateThing(long defIndex, const C3DVector* position, const C3DVector* lookAt);   // 0x0080C500
+   // 0x007FD4B0
+   // 0x0080C500
 class CDefinitionManager { public:
     long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
 };
@@ -87,15 +87,17 @@ class CCreatureAction_SnapDragon : public CCreatureActionBase { public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z (was ?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z)
 //   0x007FD3D0 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z (was ?SetValue@CTCDriverED@@QAEXM@Z)
-class CTCDExplosion { public: void SetThingAsImmune(CThing&); };
-class CTCDPhysicalObstruction { public: void SetLifeTimeSeconds(float); };
+// Naming (NF481 gen): 0x007FD4B0 ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z (was ?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z, STATIC); 0x0080C500 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z (was ?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z, STATIC)
+class C3DVector;  // NF481: forward declaration
+class CTCDExplosion { public: void SetThingAsImmune(CThing&); public: static CThing * __fastcall Create(long, C3DVector const &, C3DVector const &);  /* NF481: PDB member added to the row's model */ };
+class CTCDPhysicalObstruction { public: void SetLifeTimeSeconds(float); public: static CThing * __fastcall Create(C3DVector const &, C3DVector const &, float);  /* NF481: PDB member added to the row's model */ };
 void CCreatureAction_SnapDragon::PerformAction()
 {
     C3DVector mouth = GetCreature()->GetPos();
     CRightHandedSet orientation;
     GetCreature()->GetDummyObject("DRAGON_MOUTH_DUMMY", &mouth, &orientation);
     mouth.Z = GetCreature()->GetPos().Z;
-    CThing* obstruction = CreateObstruction(&mouth, &GetCreature()->GetPos(), 1.5f);
+    CThing* obstruction = CTCDPhysicalObstruction::Create(*(&mouth), *(&GetCreature()->GetPos()), 1.5f);
     if (obstruction) {
         CTCDriverED* driver = 0;
         if (obstruction->HasTC(0xed))
@@ -105,7 +107,7 @@ void CCreatureAction_SnapDragon::PerformAction()
     }
     long explosion = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("THING_EXPLOSION_JACK_DRAGON_BITE");
     C3DVector position = mouth - GetCreature()->GetPhysics()->GetFacing() * 2.5f;
-    CThing* bite = CreateThing(explosion, &position, &GetCreature()->GetPos());
+    CThing* bite = CTCDExplosion::Create(explosion, *(&position), *(&GetCreature()->GetPos()));
     if (bite) {
         CTCDriver41* driver;
         if (bite->HasTC(0x41))

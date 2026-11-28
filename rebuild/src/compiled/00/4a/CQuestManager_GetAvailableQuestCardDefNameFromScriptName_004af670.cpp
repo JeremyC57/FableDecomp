@@ -13,9 +13,10 @@
 class CCharStringData { public: const char* m_pData; unsigned long m_length; };
 long __fastcall Compare_00411570(const char* a, const char* b);   // 0x00411570
 
+// Naming (NF481 gen): 0x013BD804 ?NullString@CCharString@@2V1@A (was ?g_EmptyCharString_013bd804@@3VCCharString@@A, DATA)
 class CCharString { public:
     CCharStringData* PStringData;
-};
+public: static CCharString NullString;  /* NF481: PDB member added to the row's model */ };
 
 FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData* b)
 {
@@ -26,7 +27,7 @@ FABLE_FORCEINLINE bool SameText(const CCharStringData* a, const CCharStringData*
     return false;
 }
 
-extern CCharString g_EmptyCharString_013bd804;          // 0x013BD804
+          // 0x013BD804
 
 struct CQuestCard {
     CCharString DefName;                       // +0x00
@@ -59,5 +60,5 @@ const CCharString& CQuestManager::GetAvailableQuestCardDefNameFromScriptName(con
             node = node->next;
         } while (node != head);
     }
-    return g_EmptyCharString_013bd804;
+    return CCharString::NullString;
 }

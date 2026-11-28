@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""finalize481.py <batch>: collect the gates of one batch and split it into ACCEPT rows (batches/<b>) and HOLD rows (batches/<b>_hold).
+"""finalize481.py <batch> [--fold-only]: (--fold-only: fold an earlier <b>_hold split back into <b> and stop; refin481.sh uses it) collect the gates of one batch and split it into ACCEPT rows (batches/<b>) and HOLD rows (batches/<b>_hold).
 A row is ACCEPT only when: vland HEAD and new grades are equal, MATCH / RELOCATION_MATCH, test PASS on both (work/vland_<b>{h,n}.log);
 objgate ALL_EQ (evidence/objgate_summary.tsv); name_gate NO_WORSE (evidence/namegate_summary.tsv); pk OK (evidence/pk_summary.txt);
 xrcheck OK (evidence/xrcheck.txt after xr2_438); not in HOLD.tsv (tablefix481). The batch-level /FORCE link verdict
@@ -21,6 +21,7 @@ if os.path.exists(hb0 + '/rows.txt'):   # re-finalize: fold an earlier split bac
     rn = open(B + '/renames.tsv').read() + open(hb0 + '/renames.tsv').read(); open(B + '/renames.tsv', 'w').write(rn)
     for f in ('rows.txt', 'renames.tsv', 'RESULTS.tsv'):
         if os.path.exists(hb0 + '/' + f): os.remove(hb0 + '/' + f)
+if '--fold-only' in sys.argv: sys.exit(0)
 rows = open(B + '/rows.txt').read().split()
 ren = [r for r in csv.reader(open(B + '/renames.tsv'), delimiter='\t') if r]
 def grades(k):
@@ -50,6 +51,10 @@ linkok = ': ' in lv and lv.split('\n')[0].rstrip().endswith('PASS')
 ss = {}
 for l in open(R + '/rebuild/oracles/self_symbols.tsv', encoding='utf-8').read().splitlines()[1:]:
     f = l.split('\t'); ss[f[0]] = l
+forced = {}   # batches/PULLED.tsv lines for this batch (a rule found after the batch was gated, e.g. NF281 D1 friends): HOLD
+if os.path.exists(W + '/batches/PULLED.tsv'):
+    for l in csv.reader(open(W + '/batches/PULLED.tsv'), delimiter='\t'):
+        if l and l[0] == b: forced[l[1]] = l[2]
 acc, hold = [], []
 for a in rows:
     why = []
@@ -64,6 +69,7 @@ for a in rows:
     if pk.get(a) != 'OK': why.append('pk %s' % pk.get(a))
     if not xr.get(a) or any(x != 'OK' for x in xr[a]): why.append('xrcheck %s' % xr.get(a))
     if a in hold_t: why.append(hold_t[a])
+    if a in forced: why.append(forced[a])
     if not linkok: why.append('batch /FORCE link verdict not PASS')
     (hold if why else acc).append((a, '; '.join(why)))
 def selfsym(a):
@@ -107,5 +113,9 @@ json.dump(p, open(B + '/head/payload.json', 'w'))
 import subprocess
 for a, _ in hold:
     subprocess.run(['bash', '/home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/lock.sh', 'NF481', a, 'release'], capture_output=True)
+# a re-finalize can turn an earlier HOLD (lock released) into ACCEPT: re-claim, and report any ACCEPT row whose lock is not NF481's
+for a in sorted(keep):
+    r = subprocess.run(['bash', '/home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/lock.sh', 'NF481', a], capture_output=True, text=True)
+    if not r.stdout.startswith('OK'): print('  LOCK_LOST', a, r.stdout.strip())
 print(b, 'ACCEPT', len(keep), 'HOLD', len(hold))
 for a, why in hold: print('  HOLD', a, why[:200])

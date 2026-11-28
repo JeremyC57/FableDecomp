@@ -67,7 +67,9 @@
 
 namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }              // 0x01436E8C
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }             // 0x01436E98
-extern const CEnvironmentDef*    g_pEngineEnvironmentDef;        // 0x01436E24
+// Naming (NF481 gen): 0x01436E24 ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (was ?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B, DATA)
+class CEnvironmentDef;  // NF481: forward declaration
+namespace NEngineInternal { extern CEnvironmentDef const * GPEnvironmentDef; }  /* NF481: PDB declaration (bodiless, r3) */        // 0x01436E24
 extern CDisplayManager*          g_pDisplayManager_01436e1c;     // 0x01436E1C
 
 void CEngineWaterSettings::CalcReflectToRefractBlendFactors(float start, float end)
@@ -98,9 +100,9 @@ void CEngineWaterSettings::UpdateConstants(const CEngineComponentRenderParams& p
     EdgeWakeOffset = (EdgeWakeOffsetHistory[0] - EdgeWakeOffsetHistory[1]) * interp + EdgeWakeOffsetHistory[1];
 
     const CGraphicDataBank* bank = NEngineInternal::GPResourceManager->PeekGraphicBank((EGraphicBankNo)0);
-    const CGraphicInfo* ice = bank->PeekGraphic(g_pEngineEnvironmentDef->IceBumpMapPC);
-    const CGraphicInfo* water = bank->PeekGraphic(g_pEngineEnvironmentDef->WaterBumpMapPC);
-    const CGraphicInfo* sea = bank->PeekGraphic(g_pEngineEnvironmentDef->SeaBumpMapPC);
+    const CGraphicInfo* ice = bank->PeekGraphic(NEngineInternal::GPEnvironmentDef->IceBumpMapPC);
+    const CGraphicInfo* water = bank->PeekGraphic(NEngineInternal::GPEnvironmentDef->WaterBumpMapPC);
+    const CGraphicInfo* sea = bank->PeekGraphic(NEngineInternal::GPEnvironmentDef->SeaBumpMapPC);
     if (ice && ice->GetFrameCount() > 0)
         IceBumpMapPCFrameIndex = GFFloatToLongNear((IceBumpMapPCFrameOffset[0] - IceBumpMapPCFrameOffset[1]) * interp + IceBumpMapPCFrameOffset[1]) % ice->GetFrameCount();
     else

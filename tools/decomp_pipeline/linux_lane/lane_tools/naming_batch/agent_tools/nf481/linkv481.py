@@ -14,8 +14,19 @@ nd = set(re.findall(r'^DEFINED (\S+) in', n, re.M)); d = [int(x) for x in re.fin
 newu = nu - hu; bad = []
 for s in sorted(newu):
     if not any(s in v and o in hu for o, v in old2new.items()): bad.append('NEW_UNRESOLVED not from an unresolved old name: ' + s)
+import glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nf
+def binders(o):   # rows whose NEW object still names o (the exception in the docstring, implemented in round 2)
+    out = set()
+    for a in open(B + '/rows.txt').read().split():
+        og = glob.glob('%s/work/wd_%sn/*/*/%s/%s.obj' % (W, b, a, a))
+        if og and ({'UND ' + o, 'DEF ' + o} & nf.ext_syms(og[0])): out.add(a)
+    return out
 for o in old2new:
-    if o in nu or o in nd: bad.append('old name still in the new set: ' + o)
+    if o in nu or o in nd:
+        by = binders(o); renamers = {r[0] for r in ren if r[1] == o}
+        if by and not (by & renamers): continue   # still bound only by batch rows that do not rename it: the table line stays
+        bad.append('old name still in the new set: %s (bound by %s)' % (o, ','.join(sorted(by)) or '?'))
 if d[1] > d[0]: bad.append('duplicates %d -> %d' % (d[0], d[1]))
 left = sorted(s for s in hu - set(old2new) if s not in nu)
 if left: bad.append('a reference HEAD left unresolved is now resolved?? ' + ' '.join(left[:3]))

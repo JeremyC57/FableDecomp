@@ -52,6 +52,8 @@ class CThing { public:
     CCopiedDefPointer<CDefClassBase> GetDef() const { return PDef; }
 };
 
+// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Magic@@UAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Magic {                 // retail 0x130 bytes
     virtual void v00();
     virtual void v01();
@@ -87,7 +89,7 @@ void CTCInventoryMagic::OnCreate()
         thingDef->Destroy();
     CCreatureDef* magicDef = const_cast<CCreatureDef*>(def.Object);
     SetPDef(magicDef->InventoryDefIndex);
-    CTCInventoryBase_Magic::OnCreate();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
     InventoryMagicPrimitiveHandles.resize(0);
     if (--magicDef->m_refCount == 0)
         magicDef->Destroy();

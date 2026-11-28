@@ -9,6 +9,8 @@
 // (the base class ends at +0x148: the derived flags start there, so +0x149 is the second one).
 class CCharString;
 
+// Naming (NF481 gen): 0x009CB960 ?OpenReadWrite@CBankFile@@UAEXABVCCharString@@KK@Z (was ?OpenReadWrite@CBankFile_Retail@@QAEXABVCCharString@@KK@Z, MEMBER)
+class CBankFile { public: virtual void OpenReadWrite(CCharString const &, unsigned long, unsigned long); };  // NF481: PDB declaration (bodiless, r3)
 struct CBankFile_Retail {
     virtual void v00();
     unsigned char _pad[0x148 - 4];      // the retail base ends at +0x148
@@ -23,6 +25,6 @@ class CBankFileAsync : public CBankFile_Retail { public:
 
 void CBankFileAsync::OpenReadWrite(const CCharString& name, unsigned long flags, unsigned long alignment)
 {
-    CBankFile_Retail::OpenReadWrite(name, flags, alignment);
+    reinterpret_cast<CBankFile*>(this)->CBankFile::OpenReadWrite(name, flags, alignment);
     m_asyncOpen = true;
 }

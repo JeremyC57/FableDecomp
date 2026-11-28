@@ -16,7 +16,7 @@ class CWideString { public:
     ~CWideString();                                         // 0x0099B510
     bool operator!=(const wchar16* text) const;             // 0x0099B150
 };
-bool __fastcall VerifySignature(const CWideString& path);  // 0x00409730
+  // 0x00409730
 enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
 
 class CBaseClassNonCopyable {
@@ -40,6 +40,7 @@ class CDiskFileWin32 : public CAFile { public:                            // vta
     virtual void Close();                                   // slot 2, 0x0099A920
 };
 
+// Naming (NF481 gen): 0x00409730 ?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z (was ?VerifySignature@@YI_NABVCWideString@@@Z, STATIC)
 class CUserProfileManager { public:
     void*       m_vtable;                                   // +0x00
     unsigned char _pad04[4];
@@ -48,12 +49,12 @@ class CUserProfileManager { public:
     CWideString GetProfilePathname(const CWideString& name, bool forSaving);   // 0x004082D0 (descriptive)
 protected: void LoadGameState(CAFile& file); public:      // 0x0040BCA0 (Ego_r / FableWin ?LoadGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z)
     void Load();
-};
+public: static bool __fastcall VerifySignature(CWideString const &);  /* NF481: PDB member added to the row's model */ };
 
 void CUserProfileManager::Load()
 {
     CWideString path = GetProfilePathname(ProfileName, false);
-    if (path != (const wchar16*)L"" && CAFile::PathExists(path) && VerifySignature(path)) {
+    if (path != (const wchar16*)L"" && CAFile::PathExists(path) && CUserProfileManager::VerifySignature(path)) {
         CDiskFileWin32 file(path, FILE_ACCESS_READ, 2);
         if (file.Opened) {
             LoadGameState(file);

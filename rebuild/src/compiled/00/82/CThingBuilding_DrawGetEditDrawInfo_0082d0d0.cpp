@@ -38,7 +38,7 @@ public:
     CDefString GetDefNameFromGlobalIndex(long)const;
 };
 class CGameDefinitionManager:public CDefinitionManager { };
-extern const char CUnprovenGlobal_0129aaf4[];
+
 #pragma pack(push,1)
 template<class T>class CBasicString {
 protected:T*PData;unsigned char unobservedBasicStringState[9];
@@ -47,6 +47,7 @@ public:const T*PeekData()const{return PData;}
 class CCharStringData {
 public:CBasicString<char>Data;protected:long NoRefs;
 };
+// Naming (NF481 gen): 0x0129AAF4 ?NullChar@CCharString@@1DB (was ?CUnprovenGlobal_0129aaf4@@3QBDB, DATA)
 class CCharString {
 protected:
     CCharStringData*PStringData;
@@ -56,8 +57,8 @@ public:
     CCharString(const CCharString&);
     ~CCharString();
     const CCharString& operator=(const CCharString&);
-    const char* GetAsCharArray()const { return PStringData==0?CUnprovenGlobal_0129aaf4:PStringData->Data.PeekData(); }
-};
+    const char* GetAsCharArray()const { return PStringData==0?(&CCharString::NullChar):PStringData->Data.PeekData(); }
+protected: static char const NullChar;  /* NF481: PDB member added to the row's model */ };
 // Layout: receiver-only table projection, no full object-size claim.
 class CDefStringTable { public:CCharString GetString(long)const; };
 extern CDefStringTable GDefStringTable;

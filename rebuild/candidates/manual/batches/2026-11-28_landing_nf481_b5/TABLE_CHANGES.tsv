@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?g_DebugDrawStealth@@3_NA	013b8a80	006aa2e0	NF481 b5: ?g_DebugDrawStealth@@3_NA -> ?DrawPerceptionDebug@CThingManager@@0_NA at 013b8a80 (rows 006aa2e0); census: no other landed object references the old symbol
+delete	?g_CCharString_013bab2c@@3VCCharString@@A	013bab2c	008330d0	NF481 b5: ?g_CCharString_013bab2c@@3VCCharString@@A -> ?MarriageEnabledMaleVoice@CTCWife@@2VCCharString@@B at 013bab2c (rows 008330d0); census: no other landed object references the old symbol
+delete	?g_emptyCharString@@3PADA	0129aaf4	0099e5a0	NF481 b5: ?g_emptyCharString@@3PADA -> ?NullChar@CCharString@@1DB at 0129aaf4 (rows 0099e5a0); census: no other landed object references the old symbol
+delete	?g_emptyCharStringBuf@@3DA	0129aaf4	0099f0a0	NF481 b5: ?g_emptyCharStringBuf@@3DA -> ?NullChar@CCharString@@1DB at 0129aaf4 (rows 0099f0a0); census: no other landed object references the old symbol

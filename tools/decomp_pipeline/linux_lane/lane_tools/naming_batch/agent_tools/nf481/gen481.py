@@ -27,8 +27,13 @@ out = sys.argv[1]; only = set(sys.argv[2:]); os.makedirs(out + '/rows', exist_ok
 CL = list(csv.reader(open(A + '/work/classified.tsv'), delimiter='\t'))[1:]
 line_of = {(l[0], l[6]): l for l in CL}
 keys = {}
+SELFREC = {}   # NF281 D1 (a friend naming a stand-in is held): a free-function friend must be the row's own PDB-agreed self name
+try: SELFREC = json.load(open(os.environ.get('TRK_REC', os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/work/trk_base_rec.json')))
+except OSError: pass
+CLASSES = set()   # every PDB type name (pdb_class_keys.tsv column 1, qualified): an outer scope found here is a class, not a namespace
 for l in list(csv.reader(open(R + '/ghidra_out/pdb_class_keys.tsv'), delimiter='\t'))[1:]:
     if len(l) > 2: keys[l[0]] = 'struct' if l[2] == 'U' else 'class'
+    if l: CLASSES.add(l[0])
 ENGINE = set(os.listdir(R + '/rebuild/include/engine'))
 def undname(xs):
     o = subprocess.run(['llvm-undname'], input='\n'.join(xs) + '\n', capture_output=True, text=True).stdout; d = {}
@@ -83,7 +88,8 @@ D = undname(SYMS)
 plan, res = [], []
 def residue(t, s, a, why): res.append((t, s, a, why))
 AST = {}
-for l in open(os.environ.get('AST481', A + '/work/ast_all2.jsonl')):
+ASTF = os.environ.get('AST481', A + '/work/ast_all2.jsonl')
+for l in open(ASTF):
     j = json.loads(l); AST[j['row']] = j
 def nswrap(nss, body):
     for n in reversed(nss): body = 'namespace %s { %s }' % (n, body)
@@ -94,7 +100,11 @@ for a in sorted(AST):
     if j.get('errs'):
         for s, t in want.items(): residue(t, s, a, 'row: clang errors at HEAD (%s)' % j['errs'][0][-80:])
         continue
-    text = open(j['src'], 'rb').read().decode('utf-8', 'replace')
+    raw_ = open(j['src'], 'rb').read(); text = raw_.decode('utf-8', 'replace')
+    import hashlib
+    if j.get('sha1') and hashlib.sha1(raw_).hexdigest() != j['sha1'] or (not j.get('sha1') and os.path.getmtime(j['src']) > os.path.getmtime(ASTF)):
+        for s, t in want.items(): residue(t, s, a, 'row: source changed since the locator ran (rerun ast481.py)')
+        continue
     edits = []; inserts = collections.OrderedDict(); fwd = set(); incs = set(); done = []; kill = []
     first_use = None
     for s, t in sorted(want.items()):
@@ -103,10 +113,16 @@ for a in sorted(AST):
         if not dp or (not ds and not s.startswith(('_', '@'))): residue(t, s, a, 'not demangled'); continue
         if any(x.startswith('??$') and not re.match(r'\?\?\$\?', x) for x in (s, P)):
             residue(t, s, a, 'template function instance (function / member template: shared-header route)'); continue
-        if s.startswith('??') or P.startswith('??'):
+        DTOR = P.startswith('??1') and '$' not in P and not s.startswith('??')   # NF481 round 2: a free / cfast / member stand-in for a destructor
+        if DTOR:
+            mq = re.match(r'^[?@_]*(C[A-Z]\w*?)_(?:Destruct|dtor|Dtor|scalar_dtor|Destructor)\b', s); qn = re.match(r'\?\?1(\w+)@', P)
+            if mq and qn and mq.group(1) != qn.group(1):
+                residue(t, s, a, 'destructor identity: the stand-in names %s, the PDB destructor is ~%s (base class or mislabel: identity research)' % (mq.group(1), qn.group(1))); continue
+        if (s.startswith('??') or P.startswith('??')) and not DTOR:
             kind = 'vftable' if '??_7' in s + P else 'special member / operator'
             residue(t, s, a, kind + ': needs a model / header port'); continue
         if '$' in P or '<' in dp.split('(')[0]: residue(t, s, a, 'template scope or template argument (shared-header route)'); continue
+        if ds and '<' in re.sub(r'\b(public|protected|private): ', '', ds).split('(')[0].rsplit('::', 1)[0]: residue(t, s, a, 'stand-in is a member of a class template instance (template scope: shared-header route)'); continue
         decl = [d for d in j['decls'] if d['sym'] == s]
         if not decl: residue(t, s, a, 'stand-in declaration not in the row file (header / implicit / not located)'); continue
         if len(decl) > 1 or decl[0]['body']: residue(t, s, a, 'stand-in has a body or several declarations in the row (inline model)'); continue
@@ -131,6 +147,7 @@ for a in sorted(AST):
         Q = sc[-1] if (sc and isclass) else None
         nss = sc[:-1] if Q else sc
         if Q and any(re.search(r'\b(class|struct)\s+%s\b' % re.escape(n), text) for n in nss): residue(t, s, a, 'nested class scope'); continue
+        if any('::'.join(nss[:i + 1]) in CLASSES for i in range(len(nss))): residue(t, s, a, 'nested class scope (an outer scope is a PDB class, not a namespace)'); continue
         if any(not re.match(r'^[A-Za-z_]\w*$', n) for n in sc): residue(t, s, a, 'scope path not plain identifiers'); continue
         # is Q already a class the row defines / sees?
         # E1 / E2 (NF481 round 2): P already declared (a header the row includes, or the row's own model) -> no declaration; Q modelled in
@@ -145,9 +162,15 @@ for a in sorted(AST):
             if len(recs) != 1 or [c[1] for c in recs[0]['chain'] if c[0] == 'NamespaceDecl'] != list(nss) or any(c[0] != 'NamespaceDecl' for c in recs[0]['chain']):
                 residue(t, s, a, 'class %s modelled in the row in another scope / more than once' % Q); continue
             if pp.get('storage') == 'virtual': residue(t, s, a, 'virtual PDB member on the row\'s own model of %s (layout)' % Q); continue
+            if DTOR: residue(t, s, a, 'destructor of a class the row models (adding a destructor to the model changes it: port)'); continue
             declmode = 'MODEL'
         elif Q and qany: residue(t, s, a, 'class %s comes from an included header that lacks the PDB member (header opt-in route)' % Q); continue
-        elif Q and re.search(r'\b(class|struct)\s+%s\b' % re.escape(Q), text): residue(t, s, a, 'class %s is declared in the row text (forward / other scope)' % Q); continue
+        elif Q and re.search(r'\b(class|struct)\s+%s\b' % re.escape(Q), text):
+            # round 2: a top-level forward declaration with the PDB class-key is no obstacle to the bodiless definition after it
+            allm = re.findall(r'\b(?:class|struct)\s+%s\b' % re.escape(Q), text)
+            fwdm = re.findall(r'(?m)^(class|struct) %s;' % re.escape(Q), text)
+            if nss or len(fwdm) != len(allm) or any(k != keys.get(Q, 'class') for k in fwdm):
+                residue(t, s, a, 'class %s is declared in the row text (forward / other scope)' % Q); continue
         calls = [c for c in j['calls'] if c['sym'] == s]
         refs = [r for r in j['refs'] if r['sym'] == s]
         mode = 'DATA' if not pp['fn'] else ('FREE' if not Q else 'STATIC' if pp['storage'] == 'static' else 'MEMBER')
@@ -171,8 +194,9 @@ for a in sorted(AST):
         if pp.get('access') in ('protected', 'private') and declmode in ('VISIBLE',):
             residue(t, s, a, 'PDB member is %s and its declaration is not the row\'s (friend needs a header / model edit)' % pp['access']); continue
         if pp.get('access') in ('protected', 'private'):
-            if mode == 'DATA': residue(t, s, a, 'PDB data member is %s (friend for data references: not generated)' % pp['access']); continue
-            fz = sorted({json.dumps(c['fn'], sort_keys=True) for c in j['calls'] if c['sym'] == s})
+            if mode == 'DATA' and any('fn' not in r_ for r_ in j['refs'] if r_['sym'] == s): residue(t, s, a, 'PDB data member is %s (rerun ast481.py: references carry no enclosing function)' % pp['access']); continue
+            fz = sorted({json.dumps(c['fn'], sort_keys=True) for c in (j['refs'] if mode == 'DATA' else j['calls']) if c['sym'] == s})
+            if any(json.loads(x) is None for x in fz): residue(t, s, a, 'PDB member is %s: a reference outside any function' % pp['access']); continue
             fdem = undname([json.loads(x)['mangled'] for x in fz if json.loads(x).get('mangled')])
             why = None
             for x in fz:
@@ -184,11 +208,19 @@ for a in sorted(AST):
                     X = pf['scope'][-1]; xn = pf['scope'][:-1]
                     if X == Q and xn == list(nss): continue
                     if any(re.search(r'\b(class|struct)\s+%s\b' % re.escape(n), text) for n in xn): why = 'caller class is nested'; break
+                    if '::'.join(xn + [X]) not in CLASSES: why = 'friend would name the stand-in class %s (NF281 D1: held)' % '::'.join(xn + [X]); break
+                    sr = SELFREC.get(a, {}); xm = '@%s@' % '@'.join([X] + xn[::-1])
+                    sx = sr.get('pdb_spelling') or sr.get('self_leaf') or ''
+                    if not (sr.get('status') in ('agree_pdb', 'rtti_identified') and (xm in sx or re.match(r'\?\?_?[0-9A-Z]%s@' % re.escape(X), sx))):
+                        why = 'friend class %s on an unproven self name (row status %s, self %s): identity first' % ('::'.join(xn + [X]), sr.get('status'), (sr.get('self_leaf') or '-')[:60]); break
                     km = re.search(r'\b(class|struct)\s+%s\b' % re.escape(X), text); key = km.group(1) if km else keys.get(X, 'class')
                     fwd.add(nswrap(xn, '%s %s;' % (key, X))); friends.append('friend %s ::%s;' % (key, '::'.join(xn + [X])))
                 elif not pf['scope'] and f_['kind'] == 'FunctionDecl' and f_.get('body') and not f_['chain']:
                     head = text[f_['b']:f_['body']]; head = ' '.join(re.sub(r'//[^\n]*|/\*.*?\*/', ' ', head, flags=re.S).split())
                     if re.search(r'\b(static|inline|__forceinline|FABLE_FORCEINLINE|template|extern|__declspec)\b|=|:', head.replace('::', '')): why = 'free caller head not plain'; break
+                    sr = SELFREC.get(a, {})
+                    if not (sr.get('status') == 'agree_pdb' and sr.get('self_leaf') == fm):
+                        why = 'friend would name the stand-in function %s (NF281 D1: held; the row\'s PDB self name is %s: self-name port)' % (fm, sr.get('pdb_spelling') or 'unknown'); break
                     friends.append('friend %s;' % head)
                 else: why = 'caller shape for a friend (%s)' % f_['kind']; break
             if why: residue(t, s, a, 'PDB member is %s: %s' % (pp['access'], why)); continue
@@ -213,13 +245,27 @@ for a in sorted(AST):
         if mode == 'DATA':
             tp, to = cty(pp['type']), cty(ps['type'])
             same = norm(pp['type']).replace('const ', '') == norm(ps['type']).replace('const ', '')
+            # R481-1 (advisor decision, owner delegated): split by the PDB type. scalar / pointer -> the PDB type, no cast (objgate decides;
+            # a pointer used through a stand-in pointee then fails to compile: precheck residue); a class object -> class-port route when
+            # an engine header defines the class, else the pun (data form of r3, booked).
+            pty = pp['type'].strip(); dkind = 'same' if same else ('pointer' if pty.endswith('*') else 'class' if re.match(r'^(class|struct|union) ', pty) else 'scalar')
+            if dkind == 'class':
+                cn = re.sub(r'^(class|struct|union) ', '', pty).split('::')
+                if (cn[-1] + '.h') in ENGINE or ('_'.join(cn) + '.h') in ENGINE:
+                    residue(t, s, a, 'R481-1: class-typed PDB data %s has a shared header (class-port route)' % '::'.join(cn)); continue
+            arr = re.match(r'^(.*?)\s*\[\d*\]$', (d0.get('type') or '').strip()) if d0 else None
+            if arr and not same:
+                # the row declares an array (mangled as a pointer); the PDB symbol is the element itself: refer to its address
+                if norm(arr.group(1)).replace('const ', '') != norm(pp['type']).replace('const ', ''):
+                    residue(t, s, a, 'row array of %s vs PDB data type %s' % (arr.group(1), pp['type'])); continue
+                dkind = 'addr'; aty = arr.group(1).strip()
             for r in refs:
-                rep = qual if same else '(*reinterpret_cast<%s*>(&%s))' % (to, qual)
+                rep = qual if dkind in ('same', 'scalar', 'pointer') else (('const_cast<%s*>(&%s)' % (aty, qual)) if 'const' in norm(pp['type']) and 'const' not in norm(aty) else '(&%s)' % qual) if dkind == 'addr' else '(*reinterpret_cast<%s*>(&%s))' % (to, qual)
                 if same and norm(pp['type']) != norm(ps['type']) and 'const' in norm(pp['type']) and 'const' not in norm(ps['type']):
                     rep = 'const_cast<%s&>(%s)' % (to, qual)
                 my.append((r['r']['b'], r['r']['e'], rep))
             mem = 'static %s %s;' % (tp, pp['name'])
-            if Q: decl_txt = nswrap(nss, '%s %s { %s: %s };' % (keys.get(Q, 'class'), Q, acc, mem))
+            if Q: decl_txt = nswrap(nss, '%s %s { %s%s: %s };' % (keys.get(Q, 'class'), Q, ' '.join(friends) + (' ' if friends else ''), acc, mem))
             else: decl_txt = nswrap(nss, 'extern %s %s;' % (tp, pp['name']))
         else:
             ret = cty(pp['ret']); prm = ', '.join(cty(x) for x in pp['params']) or 'void'
@@ -227,6 +273,7 @@ for a in sorted(AST):
                 body = '%s%s%s %s(%s)%s;' % ('static ' if mode == 'STATIC' else '', 'virtual ' if pp['storage'] == 'virtual' else '', ret,
                                             (pp['cc'] + ' ') if pp['cc'] != '__thiscall' else '', prm, ' const' if pp['const'] else '')
                 body = body.replace(ret + ' ' + (pp['cc'] + ' ' if pp['cc'] != '__thiscall' else '') + '(', ret + ' ' + (pp['cc'] + ' ' if pp['cc'] != '__thiscall' else '') + pp['name'] + '(')
+                if DTOR: body = '%s%s();' % ('virtual ' if pp['storage'] == 'virtual' else '', pp['name'])
                 mem = body
                 decl_txt = nswrap(nss, '%s %s { %s%s: %s };' % (keys.get(Q, 'class'), Q, ' '.join(friends) + (' ' if friends else ''), acc, body))
             else:
@@ -255,7 +302,8 @@ for a in sorted(AST):
                         if not mm: ok = 'callee text not B->M / B.M (%r)' % rest[:30]; break
                         obj = btxt.strip() if mm.group(1) == '->' else '&(%s)' % btxt.strip()
                         cb = bb['b']
-                    new = 'reinterpret_cast<%s*>(%s)->%s' % (qt, obj, ('::'.join(sc) + '::' if pp['storage'] == 'virtual' else '') + pp['name'])
+                    if not (qm and not c['implicit_this']):
+                        new = 'reinterpret_cast<%s*>(%s)->%s' % (qt, obj, ('::'.join(sc) + '::' if pp['storage'] == 'virtual' or DTOR else '') + pp['name'])
                 args = c['args']; atypes = c['argtypes']
                 if objarg:
                     # F(p) -> reinterpret_cast<Q*>(p)->M()
@@ -264,7 +312,7 @@ for a in sorted(AST):
                     isref = ps['params'][0].rstrip().endswith('&')
                     qt = ('const ' if pp['const'] else '') + '::'.join(sc)
                     obj = '&(%s)' % atxt if isref else atxt
-                    my.append((c['r']['b'], c['r']['e'], 'reinterpret_cast<%s*>(%s)->%s()' % (qt, obj, pp['name'])))
+                    my.append((c['r']['b'], c['r']['e'], 'reinterpret_cast<%s*>(%s)->%s()' % (qt, obj, ('::'.join(sc) + '::' if DTOR else '') + pp['name'])))
                     continue
                 if new is not None: my.append((cb, ce, new))
                 for i, (po, pn) in enumerate(zip(ps['params'], pp['params'])):
@@ -344,6 +392,7 @@ for a in sorted(AST):
         for s, P, t, m in done: residue(t, s, a, 'row has no header comment block (the declaration would land on line 1)')
         continue
     for b, ds_ in inserts.items():
+        ds_ = list(dict.fromkeys(ds_))   # two wrong spellings of one PDB member: declare it once
         txt = ''.join((x if 'NF481: PDB member added' in x else '%s  // NF481: PDB declaration (bodiless, r3)\n' % x) for x in ds_)
         if b == first:
             if text[b - 1:b] == '}' or (ds_ and 'NF481: PDB member added' in ds_[0]):
@@ -363,6 +412,20 @@ for a in sorted(AST):
         continue
     newt = text
     for b, o, e, r in sorted(ops, key=lambda x: (x[0], x[1]), reverse=True): newt = newt[:b] + r + newt[e:]
+    # one bodiless declaration per class: fold a later `class Q { ... };` (same namespaces) into the first one
+    BL = re.compile(r'^(?P<pre>(?:namespace \w+ \{ )*)(?P<k>class|struct) (?P<Q>\w+) \{ (?P<body>.*?) \};(?P<post>(?: \})*)(?P<tail>.*NF481: PDB declaration \(bodiless, r3\).*)$', re.M)
+    seen = {}; lines = newt.split('\n')
+    for i, ln in enumerate(lines):
+        m = BL.match(ln)
+        if not m: continue
+        key = (m.group('pre'), m.group('Q'))
+        if key not in seen: seen[key] = i; continue
+        f = BL.match(lines[seen[key]])
+        if m.group('body') in f.group('body'):
+            lines[i] = '// NF481: %s member declared in the declaration above%s' % (m.group('Q'), m.group('tail').split('*/', 1)[-1] if '*/' in m.group('tail') else ''); continue
+        lines[seen[key]] = ln[:0] + f.group('pre') + f.group('k') + ' ' + f.group('Q') + ' { ' + f.group('body') + ' ' + m.group('body') + ' };' + f.group('post') + f.group('tail')
+        lines[i] = '// NF481: %s member declared in the declaration above%s' % (m.group('Q'), m.group('tail').split('*/', 1)[-1] if '*/' in m.group('tail') else '')
+    newt = '\n'.join(lines)
     open(out + '/rows/%s.cpp' % a, 'w', encoding='utf-8').write(newt)
     for s, P, t, m in done: plan.append((a, m, s, P, t, 'fwd=%d inc=%d' % (len(fwd), len(incs))))
 with open(out + '/PLAN.tsv', 'w') as f:

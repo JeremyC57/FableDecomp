@@ -62,6 +62,8 @@ class CPlayerGui { public:
     NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
 };
 
+// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Weapons@@UAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Weapons {               // retail 0x130 bytes
     virtual void v00();
     virtual void v01();
@@ -90,7 +92,7 @@ void CTCInventoryWeapons::OnCreate()
         thingDef->Destroy();
     CCreatureDef* weaponsDef = const_cast<CCreatureDef*>(def.Object);
     SetPDef(weaponsDef->InventoryDefIndex);
-    CTCInventoryBase_Weapons::OnCreate();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
     if (--weaponsDef->m_refCount == 0)
         weaponsDef->Destroy();
 }

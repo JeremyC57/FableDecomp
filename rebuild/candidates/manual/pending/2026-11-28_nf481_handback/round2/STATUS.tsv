@@ -1,0 +1,1349 @@
+caller	target	caller_spelling	status	note
+004016b0	0099a920	?Member599270@@YIXPAX@Z	skipped-port	virtual PDB member on the row's own model of CDiskFileWin32 (layout)
+004017b0	013bca28	?g_ConfigRegistryKey@@3VCWideString@@A	done	batch b3 ACCEPT (handed back)
+004017b0	013bca2c	?g_ConfigRegistryValue@@3VCWideString@@A	done	batch b3 ACCEPT (handed back)
+00401b80	013ca79c	?g_BankFileManager@@3UCBankFileManager@@A	held	gated in b3: objgate NOT_EQ; xrcheck ['BAD']
+00401fe0	013bca28	?g_RegistryKeyLocation@@3VCWideString@@A	done	batch b3 ACCEPT (handed back)
+00403a10	0129aaf4	?g_EmptyCharString_0129AAF4@@3PADA	skipped-port	PDB member is protected: friend would name the stand-in function ?CCharString_operator_char_const@@YIPBDPBVCCharString@@@Z (NF281 D1: held; the row's PDB self name is ?GetAsCharArray@CCharString@@QBEPBDXZ: self-name port)
+00403c20	0129aaf4	?g_emptyLiteral_0129aaf4@@3PADA	done	batch b5 ACCEPT (handed back)
+00405350	013b7cd8	_g_FableImeEnabled_013B7CD8	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00405350	00405a60	?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00405650	004051c0	?Reset@NativeCIME@NUISystem@@QAEXXZ	skipped-port	class CIME comes from an included header that lacks the PDB member (header opt-in route)
+00406df0	013b7d4c	?g_pointer_013b7d4c@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+00407e10	0129aaf4	?g_EmptyCharString@@3PADA	residue-next	PDB member is protected: a reference outside any function
+004088e0	004085f0	?Populate@@YIXPAVCUserProfileManager@@@Z	done	batch b4, landed by the coordinator
+00408900	00410460	??0CDisplayModeVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0040bb30	00410ed0	?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ	skipped-port	template scope or template argument (shared-header route)
+0040d350	00409730	?VerifySignature@@YI_NABVCWideString@@@Z	done	batch b3 ACCEPT (handed back)
+0040f5b0	0099b720	?Assign@ULSlot@@QAEXK@Z	skipped-port	special member / operator: needs a model / header port
+004120c0	009e9390	?Cleanup_5d72d0@@YIXPAX@Z	skipped-port	virtual PDB member on the row's own model of CMemoryFile (layout)
+004120c0	0122e0fc	?CMemoryFile_vtbl@@3PAPBXA	skipped-port	vftable: needs a model / header port
+00413120	00403d20	??0CCountedProgressDisplayPointer@@QAE@PAUCProgressDisplay@@@Z	skipped-port	special member / operator: needs a model / header port
+00414ce0	00413590	?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	skipped-port	template scope or template argument (shared-header route)
+00414ce0	013caa68	?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPointer@@A	skipped-port	template scope or template argument (shared-header route)
+00415070	013ca79c	?g_BankFileManager@@3VCBankFileManager@@A	done	batch b3 ACCEPT (handed back)
+00416268	009f4cf0	?Begin@CLoader@@QAEXABVCVersion@@H@Z	residue-next	callee text not B->M / B.M ('Begin(G')
+0041627f	009f5e10	?Begin_009f5e10@CLoader@@QAEXABVCVersion@@H@Z	residue-next	callee text not B->M / B.M ('Begin_009f5e10(G')
+0041735a	0099eae0	??1CCharString2@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0041735a	0099ebf0	??0CCharString2@@QAE@HH@Z	skipped-port	special member / operator: needs a model / header port
+0041735a	004a67d0	?Construct@WorldObj@@QAEPAU1@PAUWorldCtx@@@Z	skipped-port	special member / operator: needs a model / header port
+0041735a	009e9f40	@DisplayProgress@16	residue-next	parameter 3 type int) __attribute__((fastcall) -> bool
+0041a8d0	0052c730	?Initialise@CChangingStateComponentInitialiseCalls@NUISystem@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+0041c9c0	0122f84c	?CSurface_vftable@@3PBXB	skipped-port	vftable: needs a model / header port
+004294d1	0052e5d0	?Initialise@CClass_004294d1@@QAEXXZ	skipped-port	special member / operator: needs a model / header port
+0042f75e	009bcf70	?StaticLoadXMVCode@@YAXXZ	done	batch b3 ACCEPT (handed back)
+00432c70	00431f90	??4?$CRetailVector@UCSubDefInfo@@@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004336bc	00434660	?CreateConfigOptionsDefaultsDef@@YAPAXXZ	residue-next	row: clang errors at HEAD (address of a temporary object of type 'SDefinitionType' [-Waddress-of-temporary])
+004336bc	00432180	?CreateControlSchemeDef@@YAPAXXZ	residue-next	row: clang errors at HEAD (address of a temporary object of type 'SDefinitionType' [-Waddress-of-temporary])
+004336bc	004343f0	?CreateEngineDef@@YAPAXXZ	residue-next	row: clang errors at HEAD (address of a temporary object of type 'SDefinitionType' [-Waddress-of-temporary])
+004336bc	00434540	?CreateEngineVideoOptionsDef@@YAPAXXZ	residue-next	row: clang errors at HEAD (address of a temporary object of type 'SDefinitionType' [-Waddress-of-temporary])
+00435000	00639e40	?GiveGold@CTCHeroMoney@@QBEXJ@Z	residue-next	parameter 0 type long -> class CInterpolationInfo const &
+004354c0	00436fb0	?FableDisplayGetSubsystem_004354c0@@YGPAUCDisplaySubsystem@@PAUCDisplayRenderTarget@@@Z	skipped-port	template scope or template argument (shared-header route)
+004360f0	0123156c	??_7CTBaseSingleton@@6B@	skipped-port	vftable: needs a model / header port
+00439e00	00438570	?PeekGuiDef@@YAPAVCPlayerGuiDef@@XZ	done	batch b1 ACCEPT (handed back)
+0043cb60	01231720	??_7CTBaseSingletonNoDefaultAlloc@@6B@	skipped-port	vftable: needs a model / header port
+0043f450	0122f598	?C3DAnimationBlendState_vtable@@3QAXA	skipped-port	vftable: needs a model / header port
+00443cf0	00442610	@Sub28_clear@4	skipped-port	virtual PDB member on the row's own model of CMiniMapDisplay (layout)
+0044c57d	0044c4ab	??0CCombatAbilityStrafingData_Calls@@QAE@J@Z	skipped-port	special member / operator: needs a model / header port
+0044c59d	0044c4d5	??0CCombatAbilityProjectileAttackData_Calls@@QAE@J@Z	skipped-port	special member / operator: needs a model / header port
+0044c71f	00450142	?Allocate@CAllocator@@QAEPAXI@Z	skipped-port	template scope or template argument (shared-header route)
+0044f6ba	01230ba0	?CPhysicsDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+0044faba	01230ba0	?CHairCardDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+00450b79	01230ba0	?CThingMultiArrowShotDef_vftable@@3PBXB	skipped-port	vftable: needs a model / header port
+00453e51	00453e1a	@Member_dtor_00453e1a@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+004554aa	004554c6	?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z	done	batch b6 ACCEPT (handed back)
+00455ff4	00456010	?CCreatureGenerationFamilyDef_dtor@@YIXPAVCCreatureGenerationFamilyDef@@@Z	skipped-port	virtual PDB member on the row's own model of CCreatureGenerationFamilyDef (layout)
+00456244	00456263	?Copy@CSub@@QAEXPBU1@@Z	skipped-port	special member / operator: needs a model / header port
+00456531	00414ea0	@Sub_dtor_00414ea0@4	skipped-port	special member / operator: needs a model / header port
+004568bc	00995030	?Fetch@ObjA@@QAEPAHPAUSVec2@@@Z	skipped-ruling	parameter count differs (identity research)
+004568bc	00404500	?Marker@@YGXPBD@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00456903	00993fd0	?LM_Handle3@@YIXPAXUPBox@@@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00456903	00404500	?Prof_Enter@@YGXPBD@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00456dc0	00414ea0	@sub_A@4	skipped-port	special member / operator: needs a model / header port
+00456fd8	01233f8c	?g_vtbl_01233f8c@@3HB	skipped-port	vftable: needs a model / header port
+0045720a	00414ea0	?CSub_dtor@@YIXPAUCSub@@@Z	skipped-port	special member / operator: needs a model / header port
+004573e1	004573fd	?CSpecialAbilitiesBerserkDef_dtor@@YIXPAVCSpecialAbilitiesBerserkDef@@@Z	skipped-port	virtual PDB member on the row's own model of CSpecialAbilitiesBerserkDef (layout)
+004575e0	004575fc	?CSpecialAbilitiesBulletTimeDef_dtor@@YIXPAVCSpecialAbilitiesBulletTimeDef@@@Z	skipped-port	virtual PDB member on the row's own model of CSpecialAbilitiesBulletTimeDef (layout)
+0045782f	0045784b	@CSpecialAbilitiesPhysicalShieldDef_scalar_dtor@4	skipped-port	virtual PDB member on the row's own model of CSpecialAbilitiesPhysicalShieldDef (layout)
+0045791a	00457936	?CSpecialAbilitiesDrainLifeDef_dtor@@YIXPAVCSpecialAbilitiesDrainLifeDef@@@Z	done	batch b6 ACCEPT (handed back)
+004580f5	00458111	?CSpecialAbilitiesDivineWrathDef_dtor@@YIXPAVCSpecialAbilitiesDivineWrathDef@@@Z	skipped-port	virtual PDB member on the row's own model of CSpecialAbilitiesDivineWrathDef (layout)
+00458a4f	00414ea0	@CGlobalDef_dtor_100@4	skipped-port	special member / operator: needs a model / header port
+0045bdb6	00431ed0	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0045c614	0045c64d	??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0045c8d3	0045c95a	?GFSerialiseMapBinaryIn_ULongLong@@YIXPAVCMemoryDataInputStream@@PAUCULongLongMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0045ce22	01230ba0	?HHQ_vtbl@@3HA	skipped-port	vftable: needs a model / header port
+0045dee9	0045df5e	??$GFSerialiseMapBinaryIn@_NW4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionReactionType@@_NU?$	residue-next	not demangled
+0045dee9	0045df1e	??$GFSerialiseMapBinaryOut@_NW4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionReactionType@@_NU?$less	residue-next	not demangled
+00460a61	00460c41	??4CAtmosBankEntryVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00461b98	00431f10	?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z	skipped-port	special member / operator: needs a model / header port
+00461d50	00461da1	??4CActionRegisteredTypeVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00462451	004624c6	??4CWeaponClassVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00462e2d	00462e78	??4CBoolVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0046311f	00431ed0	?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z	skipped-port	special member / operator: needs a model / header port
+0046311f	0046313e	?Copy@SubVoices@@QAEXPBU1@@Z	skipped-port	special member / operator: needs a model / header port
+00463334	0046367a	?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0046381b	00463871	??0CStringParserCommentList@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00463923	004537e9	?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z	skipped-port	special member / operator: needs a model / header port
+00463923	00463950	?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z	skipped-port	special member / operator: needs a model / header port
+00463f3c	00463f9c	?GFSerialiseVectorBinaryIn_CRGBColour_00463f9c@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0046ca94	0046caf4	?GFSerialiseVectorBinaryIn_CRGBColour_0046caf4@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0046f4f0	0046f565	??4CLensFlareElementDefVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00471c79	00471c9a	??0SubObj@@QAE@J@Z	skipped-port	special member / operator: needs a model / header port
+00471e17	00471e44	??4CAttitudeVector@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+004720c3	00472123	?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00472b63	01230ba0	?WaypointDestroyVtbl_01230ba0@@3QBQAXB	skipped-port	vftable: needs a model / header port
+00472b63	0123543c	?WaypointApplyVtbl_0123543c@@3QBQAXB	skipped-port	vftable: needs a model / header port
+00472e58	004663e7	??0CDialogueLayerDef@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0047550f	00475a51	?TransferMapOut_00475a51@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00476505	0046ee2d	??4Elem@@QAEAAU0@K@Z	skipped-port	special member / operator: needs a model / header port
+00477288	004772a7	?Copy@MemberSub@@QAEXPBU1@@Z	skipped-port	special member / operator: needs a model / header port
+004773f1	004774d6	??0CRetailObjectDefVector_004774d6@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004786cf	0047876b	??0CAbilityTrackLevelDefVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00478ebc	004787f6	??0CElement72_004787f6@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0047b5c0	0099b720	??0CWideString@N0047b5c0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0047c250	0047ba50	??0CDefInfoContainer@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0047ed0a	00485125	??$?0VCWideString@@_N@?$pair@$$CBVCWideString@@_N@std@@QAE@ABU?$pair@VCWideString@@_N@1@@Z	skipped-port	special member / operator: needs a model / header port
+0047eee4	005ccc91	?GetTimeSpentInGame@CTCHeroStats@@SI?AVCWideString@@J_N@Z	residue-next	parameter 1 type bool -> class NGameText::CDataBank const *
+00485125	0099b720	??4CBaseTableDef@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+00485a46	004853bd	??0value_type@CRetailList_node0x18@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00485b44	004859ad	?Transfer@CPersistContext@@QAEXPBDAAVC3DVector@@ABV2@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00487b80	01231c4c	??_7CIntelligentPointer@@6B@	skipped-port	vftable: needs a model / header port
+0048b3b0	00a0d3d0	?ScalarDtor@CInputProcessConsole@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b400	00a0d3d0	?dtor@CInputProcessControlCreature@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b440	00a0d3d0	?dtor@CInputProcessControlCreatureActivateZTargetOnPress@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b4a0	00a0d3d0	?destroy@CInputProcessTargetLockCycleTargets@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b500	00a0d3d0	?dtor@CInputProcessInventory@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b540	00a0d3d0	?destroy@CInputProcessInventoryWeapons@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b580	00a0d3d0	?Destroy@CInputProcessInventoryMapScreen@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b660	00a0d3d0	?Destroy@CInputProcessClickPastText@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048b6c0	00a0d3d0	?lbp_scalar_dtor@CInputProcessToggleViewHeroMode@@QAEXXZ	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0048cec0	00a0d3d0	??1CHitParametersBase_00a0d3d0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0048d680	0048d520	?DestructMember_0048d520@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+0048f230	013b8790	?g_pGameUI@@3PAUCGameUI@@A	skipped-port	template scope or template argument (shared-header route)
+00493617	0099b720	??4CBase_0099b720@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00497620	00497570	?sort_heap@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00497f80	00497a60	?WordWrapText@CProgressDisplayFormatTextView@@QBE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z	held	gated in b1: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('RELOCATION_MATCH', 'LINK_FAIL'); new grade RELOCATION_MATCH LINK_FAIL; NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+0049d4b0	004071c0	?GetText@CWideString@@QAEPBGXZ	residue-next	return type unsigned short const * -> class CWideString
+0049d4b0	0040d2a0	?GFGetSaveGameDirectoryName@@YG?AVCWideString@@XZ	skipped-ruling	calling convention differs (__stdcall v __fastcall)
+0049d850	004498c0	?sub_4498c0@@YIXPAX@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+004a3200	0041a1a0	?GetProfileDirectory@@YI?AVCWideString@@XZ	done	batch b6 ACCEPT (handed back)
+004a6ab0	004add30	?CheckedDeleteGameTimeManager@@YIXPAVCGameTimeManager@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+004a6ab0	004ae080	?CheckedDeleteBulletTimeManager@@YIXPAVCBulletTimeManager@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+004ad890	004ad3d0	??RCDisplayRentFunctor@@QAEXPAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+004adf40	004a89d0	??0CElement28_004a89d0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004ae3e0	004ae040	??1CWideStringRecordVector@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+004ae450	004ae040	??1CRecordVector@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+004ae510	004ae040	??1CEntryVector@CMusicManager@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+004af670	013bd804	?g_EmptyCharString_013bd804@@3VCCharString@@A	done	batch b3 ACCEPT (handed back)
+004b0310	004b6ad0	?DestroyScript@@YIXPAX@Z	skipped-port	template scope or template argument (shared-header route)
+004b0540	013bd804	?g_defaultQuestName@@3VCCharString@@A	not-reached	generated, not batched (target shared with a batch / reserved / locked elsewhere: next round)
+004b1590	004b91a0	?remove_if@CQuestCardList@@QAEXVCIsQuestCardWithFeatIndex@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+004b1960	004b73a0	??0CBoast@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004b6380	00411910	??0CByteArray@N_00411910@@QAE@K@Z	skipped-port	special member / operator: needs a model / header port
+004bbfd0	013b8a04	?g_thingmgr@@3PAXA	skipped-port	PDB member is protected: friend would name the stand-in function ?fn_004bbfd0@@YIXPAX@Z (NF281 D1: held; the row's PDB self name is ?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z: self-name port)
+004bc410	013b8a04	?g_pMeshDataBank@@3PAVCMeshDataBank@@A	done	batch b5 ACCEPT (handed back)
+004c0000	004c3460	?remove@CComponentListObject@@QAEXABQAVCAGraphicAppearanceComponent@NGraphicAppearance@@@Z	skipped-port	template scope or template argument (shared-header route)
+004c7ca0	00487510	?GetDeviceNumber@CInputProvider@@QAEJXZ	residue-next	overlapping edits
+004c7ca0	00449910	?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z	residue-next	overlapping edits
+004c9560	004cc290	??0CComponentVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004c97b0	004cc290	??0CInterfaceVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004ca390	013bab0c	?g_DefaultSerialisationSectionName@@3VCCharString@@A	done	batch b1 ACCEPT (handed back)
+004ca930	004cc9b0	?reserve@CComponentMap@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+004cd2b0	004cc290	??0CPairVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004d1fe0	004d07a0	??0?$CTagVector@W4EConversationAttitude@@@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004d2a14	00727580	??0CComponentContainer@@QAE@J@Z	skipped-port	special member / operator: needs a model / header port
+004d3a3e	0123aedc	?g_CTCCameraPointShapeActivationBase_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d43f8	0077b250	??0CTCGraphicAppearanceAnimatedMesh@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+004d4c88	0079e5f0	??0CClass_0079e5f0@@QAE@PAUCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+004d7b7f	01230ba0	?g_CBuyHouseDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d8203	0123aedc	?g_CTCCameraPointFixedPoint_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d8242	0123aedc	?g_CTCCameraPointFixedDolly_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d8281	0123aedc	?g_CTCCameraPointTrack_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d82c0	0123aedc	?g_CTCCameraPointGeneralCase_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d82ff	0123aedc	?g_CTCCameraPointDead_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d875a	01230ba0	?g_CBoastingPodiumDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d8a48	01230ba0	?g_CActivateQuestDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d928e	01230ba0	?g_CAICreatureWillPowerIndicatorDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004d9701	01230ba0	?g_CBettingDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004da4fa	004d788d	??0CElement16_004d788d@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004da809	01230ba0	?g_CBedDef_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+004db15e	004a96f0	??0CIntelligentPointer_CThing@NThingShot@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+004db2e7	004a96f0	??0CIntelligentPointerConstThing@N_004a96f0@@QAE@PBVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+004dc83e	004dc858	?Register@Registrar@@QAEXPAUCMemberArg@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+004e0d62	004e0d7e	?CBossDef_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CBossDef, the PDB destructor is ~CPatchTesselationEdgeStrip (base class or mislabel: identity research)
+004e108c	009fc550	??1CMemoryBlock@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+004e1e06	004e201f	??4CVillageTaskTypeVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004e241c	00414ea0	?DestructMember_00414ea0@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+004e249b	004e24ba	?Copy@Member28@@QAEXABU1@@Z	skipped-port	special member / operator: needs a model / header port
+004e32f9	00414ea0	?CMember_dtor_00414ea0@@YIXPAUCMember@@@Z	skipped-port	special member / operator: needs a model / header port
+004e3c6e	004e34b2	??1CMap_004e34b2@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+004e422f	004e424b	?CHeroMorphDef_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CHeroMorphDef, the PDB destructor is ~CPatchTesselationEdgeStrip (base class or mislabel: identity research)
+004e6d8a	004d9d2f	??0SPair@@QAE@ABVCCharString@@ABUCRegisteredTCInfo@@@Z	skipped-port	special member / operator: needs a model / header port
+004e8997	004e89f7	?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+004ea2c9	004ea398	?resize@?$CArray@VCEngineGraphic@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+004eb9e8	004df84e	??0CMapLongDefString@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+004ebbf2	00431f10	?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	skipped-port	special member / operator: needs a model / header port
+004ebdb0	0046eabd	??4C2DVectorVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004ebdf1	012439dc	??_7CCardPositionsDef@N004ebdf1@@6B@	skipped-port	vftable: needs a model / header port
+004ebdf1	0046ee98	??0CParentDefClassBase@N004ebdf1@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+004ebebc	00431ed0	?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z	skipped-port	special member / operator: needs a model / header port
+004ebebc	0046eabd	?CopySub@SubMember@@QAEXPBX@Z	skipped-port	special member / operator: needs a model / header port
+004ec174	00454886	??4CLongVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+004ecd36	004ecdac	??$GFSerialiseMapBinaryIn@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionAttitudeType@@MU?$le	residue-next	not demangled
+004fd020	00821850	?sub_821850@@YIXPAX@Z	skipped-port	PDB member is protected: friend would name the stand-in function ?ConsVal_ParticleMorphs@@YIXPAUObj@@HH@Z (NF281 D1: held; the row's PDB self name is ?PostLoadInitialise@CWorldMap@@QAEXJ@Z: self-name port)
+004feec0	00436fb0	?Get@CEngineManager@@SIAAU1@XZ	skipped-port	template scope or template argument (shared-header route)
+004ff490	0099eae0	??1CSectionName@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+004ff490	0099ebf0	??0CSectionName@@QAE@PBDH@Z	skipped-port	special member / operator: needs a model / header port
+004ff490	004b2ca0	?BuildLoadSections@CSectionManager@@QAEXPAUCSectionSet@@@Z	skipped-port	template scope or template argument (shared-header route)
+004ff490	00514400	??0CSectionSet@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005063d0	00502620	?fl_helper@@YGXJH@Z	skipped-port	class CWorldMap comes from an included header that lacks the PDB member (header opt-in route)
+00513830	005110b0	??0CElement72_005110b0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005150e0	00513bf0	??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00517200	00454886	??4SArray0C_00454886@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0051a900	00518e80	??0?$CRetailMap@VCCharString@@VC2DVector@@@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0051a900	00514160	??0?$CRetailVector@J@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0051bb80	00514eb0	?CopyFrom@CCharString@@QAEXPAX@Z	skipped-port	special member / operator: needs a model / header port
+0051bb80	0051b4c0	?CopyFrom@CArrayUL@@QAEXPAX@Z	skipped-port	special member / operator: needs a model / header port
+0051c110	00514160	??0?$vector@J@std@@QAE@ABV01@@Z	residue-next	row: clang errors at HEAD (c110.cpp:86:49: error: expected '(' for function-style cast or type construction)
+0051c710	0051bcd0	??4SVector_0051bcd0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0051caa0	0051bcd0	??4?$CVector@VCSwitchableBlockage@CNavigationAreaUpdate@@@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+0051cae0	0051bcd0	??4SArray0C_0051bcd0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0051d400	00514eb0	??0A_0051d400@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0051d400	0051b4c0	??0B_0051d400@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00523790	0052c6a0	?resize@CEntityScriptArray@CEntityRuntimePersistence@NThingManager@@QAEXI@Z	skipped-port	template scope or template argument (shared-header route)
+00527bb0	0099ec30	??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+005299c0	005296b0	??0CThing@@QAE@J@Z	skipped-port	special member / operator: needs a model / header port
+0052b4e0	005290e0	??0CArrayByte@N0052b4e0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0052b9d0	00527c10	??$fill@UElement@N0052b9d0@@@N0052b9d0@@YIXPAUElement@0@0ABU10@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0052c150	005290e0	??0Inner_0052c150@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0052c8b0	0052f1b0	?IsIndependentByDefault40@CChangingStateComponent@@QAE_NXZ	skipped-port	class CComponent modelled in the row in another scope / more than once
+0052ffd0	0052e580	?ConvertToScreen@@YI?AVC2DVector@@V1@@Z	done	batch b3 ACCEPT (handed back)
+005383a4	0052cab0	?AddChildDynamically@CChangingStateComponent_005383a4@@QAEXPAUCComponent_005383a4@@@Z	skipped-port	template scope or template argument (shared-header route)
+005383a4	00486024	?push_back@CRetailPointerVector_005383a4@@QAEXABQAUCComponent_005383a4@@@Z	skipped-port	template scope or template argument (shared-header route)
+0053843b	00533b50	?AddChild@CChangingStateComponent_0053843b@@QAEXABUSComponentRef_0053843b@@@Z	skipped-port	template scope or template argument (shared-header route)
+0053843b	00486024	?push_back@CRetailPointerVector_0053843b@@QAEXABQAUCComponent_0053843b@@@Z	skipped-port	template scope or template argument (shared-header route)
+00538465	0052cab0	?AddChildDynamically@CChangingStateComponent_00538465@@QAEXABUSComponentRef_00538465@@@Z	skipped-port	template scope or template argument (shared-header route)
+00538465	00486024	?push_back@CRetailPointerVector_00538465@@QAEXABQAUCComponent_00538465@@@Z	skipped-port	template scope or template argument (shared-header route)
+0053fcd0	00486024	?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z	skipped-port	template scope or template argument (shared-header route)
+00546140	009ccdc0	?GetFont@CFontBank@NUISystem@@QAEPAUCFont@2@ABVCCharString@2@@Z	residue-next	callee text not B->M / B.M ('GetFont')
+00546140	0099eae0	??1CCharString@NUISystem@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00547160	0052c730	?Initialise@CChangingStateComponentCalls@NUISystem@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+00549a00	0052ccf0	??1CDraggableInto@NUISystem@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0054c270	0052cf40	?ChangeState@CChangingStateComponent_0054c270@@QAEXJ@Z	done	batch b6 ACCEPT (handed back)
+005518e0	00429c15	??0Pointer@RetailUI@@QAE@PAUComponent@1@@Z	skipped-port	special member / operator: needs a model / header port
+00558770	00535ad0	?push_back@CChildVector@NUISystem@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	skipped-port	template scope or template argument (shared-header route)
+0055aef0	0055b9a0	?OnUnhovered@CHoverable_Retail@@QAEXXZ	skipped-port	PDB member is protected: friend would name the stand-in class CClickable_Retail (NF281 D1: held)
+0055bf10	0055c4c0	??0?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0055c510	0041ab40	??1CSprite@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0055ddf0	0055dc00	?AddToInterfaceBase@@YIXPAVCEditInputProcessCopyPaste@@@Z	skipped-port	PDB member is private: friend would name the stand-in function ?CEditInputProcessCopyPaste_AddToInterface@@YIXPAVCEditInputProcessCopyPaste@@@Z (NF281 D1: held; the row's PDB self name is unknown: self-name port)
+0055e850	0041a5b0	?GetSaveDir@@YI?AVCWideString@@XZ	done	batch b1 ACCEPT (handed back)
+0055f480	005692b0	??ACScoreMap@@QAEAAMABW4EOnlineScoreboardActivity@@@Z	skipped-port	special member / operator: needs a model / header port
+0055fc90	005698a0	??ACPictureMap@@QAEAAUCTexturePointer@@ABJ@Z	skipped-port	special member / operator: needs a model / header port
+00566180	0099b720	??0CWideString@N00566180@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+005661c0	0099b720	??0CWideString@N005661c0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00566430	0099ec30	??0CCharString@FableCopy_00566430@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0056cb60	004b73a0	??0CSecond_004b73a0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0056e3e0	0056e2d0	??1CBase_0056e2d0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0056e3e0	0124de5c	??_7CSnapToPoint@@6B@	skipped-port	vftable: needs a model / header port
+0056f4ba	005791b5	?pop_back@CLongList@@QAEXXZ	skipped-port	template scope or template argument (shared-header route)
+0056f597	0042b687	?push_back@CLongList@@QAEXABJ@Z	skipped-port	template scope or template argument (shared-header route)
+00572672	0056ff3d	?GetTCHeroExperience@CTCInventoryExperience_Methods@@QAEPAUCTCHeroExperience_Calls@@XZ	skipped-port	class CTCInventoryExperience comes from an included header that lacks the PDB member (header opt-in route)
+00572689	0056ffc5	?GetTCInventoryAbilities@CTCInventoryExperience_Methods@@QAEPAUCTCInventoryAbilities_Calls@@XZ	skipped-port	class CTCInventoryExperience comes from an included header that lacks the PDB member (header opt-in route)
+0057462c	00572636	?vb_helper@@YIXPAX@Z	residue-next	row has no header comment block (the declaration would land on line 1)
+0057463b	00572636	@FableVectorBool_BaseDtor_00572636@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00576c0b	005721fa	?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ	skipped-port	class CTCInventoryExperience comes from an included header that lacks the PDB member (header opt-in route)
+00576c0b	005746f7	?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z	skipped-port	class CTCInventoryExperience comes from an included header that lacks the PDB member (header opt-in route)
+00576c0b	005747a3	?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z	skipped-port	class CTCInventoryExperience comes from an included header that lacks the PDB member (header opt-in route)
+0057713f	005c0121	?OnCreate@CTCInventoryBase_Experience@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+00579c35	00579a1c	??0CLongList@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00579dce	005799fd	?Destroy_005799fd@CInner@@QAEXH@Z	skipped-port	special member / operator: needs a model / header port
+0057adb8	00580034	?GetSubDef@CDefClassBase@@QBE_NPAUCHeroDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+005806c4	00580371	_PersistHelper_580371@12	skipped-port	template function instance (function / member template: shared-header route)
+00581765	00998f60	?FilesAreIdentical@@YI_NAAVCDiskFileWin32@@0@Z	done	batch b3 ACCEPT (handed back)
+005849ea	005d97f0	?IsAugmentation@@YI_NJ@Z	done	batch b1 ACCEPT (handed back)
+00587a41	00556470	?BaseDeleteMenuComponents@CTCInventory@@QAEXXZ	skipped-ruling	member stand-in for a free / static function
+00590d32	004433f0	?reserve@?$CPODVector@J@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+0059330e	0059256c	??0value_type@CRetailList_node0x10@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00593800	00592dfb	??0CElement8_00592dfb@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005938d5	005930f3	?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+00594697	005930f3	?AnimPair_Destroy@@YIXPAUAnimPair@@@Z	skipped-port	special member / operator: needs a model / header port
+0059474e	00592dfb	??0SAbilityEntry@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00594c77	00594b8d	?sort_heap@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@1@0VCContextSensitivePriorityCompare@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00594fdb	013bca30	?g_RegistryProductKey@@3VCWideString@@A	done	batch b3 ACCEPT (handed back)
+00594fdb	013bca34	?g_RegistryAboutValue@@3VCWideString@@A	done	batch b3 ACCEPT (handed back)
+00595582	013b8b5c	_FableFrontEndManagerSingleton	held	gated in b5: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('RELOCATION_MATCH', 'LINK_FAIL'); new grade RELOCATION_MATCH LINK_FAIL
+0059a238	0059b039	?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ	skipped-port	template scope or template argument (shared-header route)
+0059c8f2	005c0121	?OnCreate@CTCInventoryBase_Trade@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+0059c983	005d9aa0	?GetTattooCardDef@@YI?AU?$CClearingDefPointer@UCTattooCardDef@@@@J@Z	skipped-port	template scope or template argument (shared-header route)
+0059eb0c	004df86c	??0CLongLongMap@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+005ae86b	00486024	?push_back@CComponentVector@@QAEXABQAVCComponent@NUISystem@@@Z	skipped-port	template scope or template argument (shared-header route)
+005b37f7	0042b0a2	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+005b4771	005bba5b	?push_back@CClothingMenuEntryVector@@QAEXABUSClothingMenuEntry@@@Z	skipped-port	template scope or template argument (shared-header route)
+005b4795	005bbbf3	??ACSuitPartMap@@QAEAAJABJ@Z	skipped-port	special member / operator: needs a model / header port
+005b4ea8	005b43a2	?h_005b4ea8@@YGHHH@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+005bc6b3	005d9630	?GetItemDefDescription@@YI?AVCWideString@@J@Z	done	batch b1 ACCEPT (handed back)
+005bce49	005bcafe	?Draw2DText@@YIXPAVC2DVector@@PAVCWideString@@PAVCFontBank@@PAVCRGBColour@@M_N@Z	done	batch b3 ACCEPT (handed back)
+005bd8a0	005bd82e	?GetInventoryItemDef@CItem_Methods@@QBE?AV?$CIVCountedPointer@UCInventoryItemDef_Retail@@@@XZ	skipped-port	template scope or template argument (shared-header route)
+005be028	005d98b0	?IsTutorialSubDefItem@@YI_NJ@Z	skipped-port	class CTCInventoryItem comes from an included header that lacks the PDB member (header opt-in route)
+005beb57	00438570	?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ	done	batch b1 ACCEPT (handed back)
+005bec40	005c1946	?Reset@CCountedPointer_PerItemData@@QAEXPAUCPerItemData@@@Z	skipped-port	template scope or template argument (shared-header route)
+005bf03c	005947b6	?PushBack@CItemPairVector_005bf03c@@QAEXABUSItemPair_005bf03c@@@Z	skipped-port	template scope or template argument (shared-header route)
+005bfb96	005c07e4	??4CSerialisedItemsPointer@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005bfb96	005c0800	??4CSerialisedSelectedItemsPointer@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005c1121	005c0c24	?Destroy@Pair@@QAEXPAUAllocator@@@Z	skipped-port	special member / operator: needs a model / header port
+005c135e	005c0c24	??4CItem_Assignable@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005c14c4	00514160	??0CLongVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005c18ef	00414ea0	?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+005c1981	00414ea0	@FableH1_5c281c@4	skipped-port	special member / operator: needs a model / header port
+005c2f27	005bd4ea	?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ	skipped-port	virtual PDB member on the row's own model of CTCInventoryBase (layout)
+005c3057	005c0121	?OnCreate@CTCInventoryBase_Weapons@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+005c311a	005bf3f1	?GetItemOfTypeInInventory@CTCInventoryBase_Retail@@QAEPAVCThing@@J@Z	done	batch b6 ACCEPT (handed back)
+005cb742	005bf91a	?ReturnAllConfiscatedItems@CTCInventoryBase_Retail@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+005ccf86	005bd4ea	?OpenInventory@CTCInventoryBase_Stats@@QAEXXZ	skipped-port	virtual PDB member on the row's own model of CTCInventoryBase (layout)
+005cd33f	005c0121	?OnCreate@CTCInventoryBase_Stats@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+005cdd86	005d85de	??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+005d8c6a	005d8978	?CPersistContext_TransferHelper@@YGXPADPAJ1@Z	skipped-port	template function instance (function / member template: shared-header route)
+005d8e20	005bc499	?Release@COwner@@QAEXH@Z	residue-next	parameter 0 type int -> class CThing &
+005d9430	005da180	?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+005da6a0	00686800	??0CTCBase_Calls@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+005dbe30	0044fc00	?Cons_val@InnerAlloc@@QAEXPAUPair@@PBU2@@Z	skipped-ruling	parameter count differs (identity research)
+005dd090	005e24d0	?reserve@CComponentVector@@QAEXI@Z	skipped-port	template scope or template argument (shared-header route)
+005e0de0	0099eae0	??1CInstanceCountedBase@@UAE@XZ	skipped-port	special member / operator: needs a model / header port
+005eefb7	005edd04	?GetAbilityInventoryThingName@CTCInventoryAbilities_Retail@@QAE?AVCCharString@@J@Z	held	gated in b1: NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+005f05e5	00414ea0	??1CCharStringVector@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+005f3dc6	005f9bb2	??4CAbilityButtonMap@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+005f4a86	005c0121	?OnCreate@CTCInventoryBase_Abilities@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+005f80a1	0099b720	??0value_type@CRetailList_node0xc@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+005f8d31	005f8736	?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+005f9eea	005947b6	?push_back@CLongPairVector_005f9eea@@QAEXABUSLongPair_005f9eea@@@Z	skipped-port	template scope or template argument (shared-header route)
+005fae90	00686af0	?GetThingManager@CTCInventoryMap@@QAEPAVCThingManager@@XZ	skipped-port	class CTCBase comes from an included header that lacks the PDB member (header opt-in route)
+005fc620	00617780	?GetAllThings@CThingSearchTools@@QAEXABUCFilter_Bind2@@AAU?$list@PAVCThing@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+005fcb10	005bd1eb	?OnInitialActivate@CTCInventoryBase_Map@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+00602e30	005c0121	?OnCreate@CTCInventoryBase_Map@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+00602f30	005bc65c	?ProcessButtonAReleased@CTCInventoryBase_Map@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+00603000	00617780	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@	residue-next	not demangled
+00619950	0047bb90	??0CRetailVector12@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0061b530	005bdd8c	?ProcessInventoryInputUp@CTCInventoryBase_Calls@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+0061b560	005bddb8	?ProcessInventoryInputDown@CTCInventoryBase_Calls@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+0061b5f0	0061ac60	?CTCInventoryQuests_HelperA@@YIXPAVCTCInventoryQuests@@@Z	done	batch b6 ACCEPT (handed back)
+00621720	006255b0	??4CQuestCard@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00623700	0099ec30	??0CCharString@FableCopy_00623700@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00625350	0045bc09	??4CAssignedMember@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00625820	006255b0	??4CElement44_006255b0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006327a0	00632830	??$GFSerialiseMapBinaryIn@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETableSprites@NUISyste	residue-next	not demangled
+00632af0	00632b90	??$GFSerialiseMapBinaryIn@VCCharString@@KU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KVCCharString@@U?$less@K@std@@@std@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00638540	00639810	?resize@CGameMapCellVector@NThingMap@@QAEXI@Z	skipped-port	template scope or template argument (shared-header route)
+0063e950	0063fd40	?ForEachInRoughArea@CThingSearchTools@@QAEXABVC2DBoxI@@ABUCBoundThingFilter@@AAUCThingList@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00643e52	004348d0	?Ring_GetValue@@YIMPAX@Z	done	batch b4, landed by the coordinator
+00643e9a	0082b7c0	?Method_0082b7c0@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ	skipped-ruling	parameter count differs (identity research)
+00643f13	01375550	?g_framesPerSecond@@3JA	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+006448a4	00438570	?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ	skipped-port	class CPlayerGui comes from an included header that lacks the PDB member (header opt-in route)
+006463ff	00655145	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+006463ff	0040dce0	?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00646567	00644627	?base_644627@@YIXPAUCDraw2DText@@@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(24v25)', 'FAIL'); new grade DIFFER(24v25) FAIL; objgate NOT_EQ; xrcheck ['BAD']
+0064a1ae	0076d2f0	?AreThingsEnemies@@YI_NPBVCThing@@0@Z	residue-next	stand-in has a body or several declarations in the row (inline model)
+0064a1ae	0076d4f0	?AreThingsAllies@@YI_NPBVCThing@@0@Z	residue-next	stand-in has a body or several declarations in the row (inline model)
+0064a3c7	00655ece	?push_front@CRetailLongList@@QAEXABJ@Z	skipped-port	template scope or template argument (shared-header route)
+0064a450	00655145	??0CIntelligentPointer_CThingPhysical@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+0064a450	00656795	??0CQuestInfoElement@@QAE@M@Z	skipped-port	special member / operator: needs a model / header port
+0064da5c	0064b668	?h_0064da5c@@YIXPAUOH@@@Z	done	batch b4, landed by the coordinator
+0064f6dc	00438570	?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ	skipped-port	class CPlayerGui comes from an included header that lacks the PDB member (header opt-in route)
+0064f6dc	013b8790	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A	skipped-port	template scope or template argument (shared-header route)
+0064f7fc	00654b0a	??1?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@@@NPlayerGui@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0064f885	00654b36	??$?0UCQuestInfoElementBar@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementBar@NPlayerGui@	residue-next	not demangled
+0064fa0f	00654bc0	??$?0VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInf	residue-next	not demangled
+0064fadf	00654c4a	??$?0VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoEl	residue-next	not demangled
+0064fb47	00654c4a	??$?0UCQuestInfoElementTick@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementTick@NPlayerGu	residue-next	not demangled
+0064fb47	00654c1e	??1?$CCountedPointer@UCQuestInfoElementTick@NPlayerGui@@@NPlayerGui@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0064fb47	00656c77	??0CQuestInfoElementTick@NPlayerGui@@QAE@ABVCWideString@@_NM@Z	skipped-port	special member / operator: needs a model / header port
+006542a4	004a96f0	??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00654392	0065431d	??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	skipped-port	special member / operator: needs a model / header port
+0065572d	004a9760	?destroy@Pair@@QAEXUAlloc@@@Z	skipped-port	special member / operator: needs a model / header port
+00655c86	00655048	??0value_type@CRetailList_node0x34@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0065602f	0065564b	??0value_type@CRetailList_node0x2c@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00657d60	00485d30	??ACRetailHandleMap@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@J@Z	skipped-port	special member / operator: needs a model / header port
+00658ea0	0065f884	?FindBestCrateTaskForThing@CTCVillage_Retail@@QAEPAUCVillageTaskCarryCrateCalls@@PAVCThing@@PAPAUCVillageTaskListNode@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00658ec3	00a01b50	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ	skipped-port	stand-in is a member of a class template instance (template scope: shared-header route)
+00658ec3	00a01b50	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ	skipped-port	stand-in is a member of a class template instance (template scope: shared-header route)
+006590c4	00660034	?Apply@CClass_006590c4@@QAEXPAX0@Z	skipped-port	template function instance (function / member template: shared-header route)
+006590d4	00660062	?Apply@CClass_006590d4@@QAEXPAX0@Z	skipped-port	template function instance (function / member template: shared-header route)
+006590e4	00660090	?Apply@CClass_006590e4@@QAEXPAX0@Z	skipped-port	template function instance (function / member template: shared-header route)
+006590f4	006600be	?Apply@CClass_006590f4@@QAEXPAX0@Z	skipped-port	template function instance (function / member template: shared-header route)
+006592e2	004a96f0	??0CIntelligentPointer@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+006594bb	00811380	?CanStartEvent@CTCCrowdEvents@@QAE_NJJ@Z	residue-next	enum NEntityEvents::EEventType unknown to the row (no shared enum header)
+006594bb	0065f604	??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00659800	0065f744	??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAV	residue-next	not demangled
+00659ea9	00660787	??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskTorch@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00659ea9	00660894	??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskHorn@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00659ea9	0066090a	??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskPatrol@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00659ea9	00660980	??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskPickCrops@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00659ea9	006609f6	??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskSecuritySweep@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00659ea9	00660a6c	??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskCarryCrate@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0065bfbc	0065a852	?h_0065bfbc@@YIXPAUIF@@@Z	done	batch b4, landed by the coordinator
+0065c36e	00519420	??0CPeopleList@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0065ee66	0099a380	??0CVillageTask@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0065ee66	0065e0f8	??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z	skipped-port	special member / operator: needs a model / header port
+0065ee66	01237f1c	??_7CIntelligentPointerConstThing@@6B@	skipped-port	vftable: needs a model / header port
+0065ef94	004a96f0	??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+0066106d	006603a0	?Method_006603a0@CSelfTarget_006603a0@@QAEXPAU1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0066107f	006603dd	?Method_006603dd@CSelfTarget_006603dd@@QAEXPAU1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00661091	0066041a	?Method_0066041a@CSelfTarget_0066041a@@QAEXPAU1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+006610a3	00660457	?Method_00660457@CSelfTarget_00660457@@QAEXPAU1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+006610b5	00660494	?Method_00660494@CSelfTarget_00660494@@QAEXPAU1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00662820	004c7ab0	?GFGetDisplayEngine@@YAPAUCDisplayEngineCalls@@XZ	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00664680	00663990	?CreateWeaponForThingFromDef@@YIXPAVCThing@@J@Z	done	batch b3 ACCEPT (handed back)
+00664c60	00811340	?IsInMode@CTCCreatureModeQuery@@QBE_NJ@Z	residue-next	enum NEntityEvents::EEventType unknown to the row (no shared enum header)
+00665f90	0065f604	?GetSubDef@CThingCreatureDef@@QAE_NPAV?$CDefPointer@UCCreatureSoundSubDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00666d10	00664d40	?GetPCombatTypeDef@CThingCreatureBase_Methods@@QAE?AUCDefPointer_CombatTypeDef@@XZ	skipped-port	template scope or template argument (shared-header route)
+0066b040	0065f604	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@UCSoundPlayerDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0066b1d0	0065f604	?GetSubDef_0065f604@CDefClassBase@@QAE_NAAU?$CDefOut@VCEntitySoundDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0066cc40	00514160	?Build@RegionVec@@QAEXPAVCRegion@@@Z	skipped-port	special member / operator: needs a model / header port
+0066dc50	0066e6d0	?resize@CCellVector@@QAEXI@Z	skipped-port	template scope or template argument (shared-header route)
+00671160	006714b0	??4CNavigatorTypeVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00674ce0	00673e10	??0CEntryVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00674d80	006741e0	??4?$vector@V?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00674fa0	00673e10	??0CTextureMorphVector@FableCopy_00674fa0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00675790	006755e0	??4CElement12_006755e0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00675b60	006741e0	??4?$CArray@UCTextureMorph@@@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+00675b60	00674300	??4?$CArray@UCSkeletalMorph@@@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+00675b60	006753f0	??4?$CArray@V?$CVectorMap@KUCTextureMorph@@@@@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+00675b60	00675980	??4?$CArray@V?$CArray@UCBodyPartMesh@@@@@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+00675c00	00674400	??4CExpressionEntryVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00675c00	00674520	??4CWoundMorphEntryVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00679740	0045df5e	?GFSerialiseMapBinaryIn@@YIXPAVCMemoryDataInputStream@@PAUCReactionBoolMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00679740	004ecdac	?GFSerialiseMapBinaryIn@@YIXPAVCMemoryDataInputStream@@PAUCAttitudeFloatMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00679740	0045df1e	?GFSerialiseMapBinaryOut@@YIXPAVCDataOutputStream@@PAUCReactionBoolMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00679740	0067b8b0	?GFSerialiseMapBinaryOut@@YIXPAVCDataOutputStream@@PAUCReactionAttitudeMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00679740	0067b930	?GFSerialiseMapBinaryOut@@YIXPAVCDataOutputStream@@PAUCReactionTargetingMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00679740	0067b9b0	?GFSerialiseMapBinaryOut@@YIXPAVCDataOutputStream@@PAUCReactionFloatMap@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0067bfb0	006782b0	?TransferBinaryIn@CPersistTraitsReactionMatchList@@QAEXPAVCMemoryDataInputStream@@PAUCReactionMatchList@@@Z	skipped-port	template scope or template argument (shared-header route)
+0067c350	0125b6d0	?CSystemRegistry_vftable@@3QBQAXB	skipped-port	vftable: needs a model / header port
+0067c490	00431f90	??4CRetailVector_long@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0067c490	00471e44	??4CSubObject_00471e44@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0067c9f0	0125b8ac	??_7CBlurredAttitudesDef@FableCopy_0067c9f0@@6B@	skipped-port	vftable: needs a model / header port
+0067c9f0	0046644c	??0CDefClassBase@FableCopy_0067c9f0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0067c9f0	01230cbc	??_7CParentDefClassBase@FableCopy_0067c9f0@@6B@	skipped-port	vftable: needs a model / header port
+0067c9f0	0046eecf	??0CSubDefInfoVector@FableCopy_0067c9f0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0067ce50	0067cf40	??4CReactionMatchList@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0067ce50	0067d450	??4CBlurredAttitudesDefVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00680950	00681340	?resize@?$CArray@UCVoiceEntry@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00687f80	00413520	?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z	skipped-port	template scope or template argument (shared-header route)
+00687f80	013caa40	?g_pConsole@@3UCCountedPointer_CConsole@@A	skipped-port	template scope or template argument (shared-header route)
+00688ba0	0068eb20	?IsInThirdPersonRangedMode@CThingCreatureBase@@QAE_NXZ	skipped-ruling	member stand-in for a free / static function
+00688eb0	00689270	??9@YI_NABUCBaseIntelligentPointer@@PBVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00691560	013bae1d	?g_bBettingInputEnabled@@3_NA	done	batch b1 ACCEPT (handed back)
+00692920	004c7a10	?dv_h2_004c7a10@@YIXPAX@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('SRC_FAIL', 'PASS'); new grade SRC_FAIL PASS; objgate NO_OBJECT; pk None; xrcheck ['BAD']
+006946c0	00696fe0	?push_back@CActionEventVector@@QAEXABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z	skipped-port	template scope or template argument (shared-header route)
+00697080	00a0c380	?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z	done	batch b4, landed by the coordinator
+00698e40	0056c050	??0CCameraModePointer@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00699090	0099eae0	??1ScopedGuard@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00699090	0099ebf0	??0ScopedGuard@@QAE@PBDH@Z	skipped-port	special member / operator: needs a model / header port
+0069e3d0	0069dfe0	??0CCameraMode_0069dfe0@@QAE@PAUCCombatSequence_WillLightning@@PBUSCameraDescriptor@@PBV?$CCountedPointer@VCThing@@@@@Z	skipped-port	special member / operator: needs a model / header port
+0069e460	0056c0f0	?Destroy_0056c0f0@@YIXPAX@Z	skipped-port	template scope or template argument (shared-header route)
+006a2540	006a2fa0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCarryingDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+006a4b80	004bfa50	?sub_4bfa50@@YIXPAUSub64@@HM@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+006a73f0	0085f0c0	@MorphPair_CtorHelper@4	residue-next	parameter 0 type MorphPair *) __attribute__((fastcall) -> class CThing const &
+006a7400	0085f2b0	@Real_Cons_val_pair_morph_c@4	residue-next	parameter 0 type void *) __attribute__((fastcall) -> class CThing const &
+006a7c00	004b7980	@helper_4b7980@4	skipped-port	special member / operator: needs a model / header port
+006a7f70	00a01b50	?GetHomeId@HomeObj@@QAEHXZ	residue-next	return type int -> class CBaseObject *
+006a7f90	00a01b50	?GetId@Subobject@@QAEHXZ	residue-next	return type int -> class CBaseObject *
+006a8d30	0073a6e0	?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ	residue-next	generated text needs a fix (precheck)
+006aa2e0	013b8a80	?g_DebugDrawStealth@@3_NA	done	batch b5 ACCEPT (handed back)
+006ac910	006a06e0	??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	skipped-port	special member / operator: needs a model / header port
+006ac910	004c7380	?Allocate@NFactory006ac910@@YIPAXI_N@Z	skipped-port	special member / operator: needs a model / header port
+006ac910	0052ab20	??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006ac910	006a9dd0	?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z	skipped-port	class CThingPlayerCreature modelled in the row in another scope / more than once
+006ac910	009e9f40	?DisplayProgress@NFactory006ac910@@YIXABVCCharString@@_NMH@Z	residue-next	generated text needs a fix (precheck)
+006b14f0	00686830	??1CBase_00686830@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006b55a0	008814c0	??1CMember_008814c0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006b62b0	006b58f0	??0CThemeWeightArray@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAE@ABU012@@Z	skipped-port	special member / operator: needs a model / header port
+006b63c0	006b5df0	??4CBlendedEnvironmentTheme@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006b6590	006b6010	??0CThemeChannel@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006b6670	006b58f0	??0CThemeWeightArray@N006b6670@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+006b6710	006b58f0	??0CThemeWeightArray@NEnvironmentInternal@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+006b7380	008814c0	??1CScreenEffectPriorityStack@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006b8370	00881780	?Do@CopyHelper@@QAEPAVCCharString@@UTreeIter@@PAV2@0@Z	residue-next	enum NScreenEffect::ScreenEffectPriority unknown to the row (no shared enum header)
+006b9f10	006b8e20	??4?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006bab80	00514400	??0SStringSet@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006bc510	00995030	?Read@CMemoryDataInputStream@@QAEXPAVC2DVector@@@Z	skipped-ruling	parameter count differs (identity research)
+006bc510	006bd6a0	??ACExitTextOffsetMap@@QAEAAVC2DVector@@ABVCCharString@@@Z	skipped-port	special member / operator: needs a model / header port
+006be080	0041a3f0	?GetSoundDataDirectory@@YI?AVCWideString@@XZ	held	gated in b6: new multi-target symbol in the tracker dry run: ?GetDVDMusicDir@NResourceDirectoryNames@@ would bind 0041a3f0 (this row; the target self row and tracker pdb_spelling agree) while landed caller 0042ded5 binds it to 0041a3d0 (self GetHDMusicDir; five identical Data\Sound getters named by TU position): identity research (R481-11)
+006be700	0099b720	??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+006c2710	006c2170	?Load@CLevelLoaderObject@@QAEXPAVCASuspendableProcess@@@Z	skipped-port	nested class scope
+006c2e90	00a44620	?CLevelLoader_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CLevelLoader, the PDB destructor is ~CSuspendableProcessMicrothread (base class or mislabel: identity research)
+006c3c30	004ad520	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	skipped-port	template scope or template argument (shared-header route)
+006c9350	009e2590	?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z	held	gated in b6: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('RELOCATION_MATCH', 'LINK_FAIL'); new grade RELOCATION_MATCH LINK_FAIL; census TOO_MANY: the witness 006c9350 is in the batch and the line can be neither deleted nor rewitnessed
+006cd9c0	004c79e0	?Lookup@CThingCreatureBase@@QAEPAUCTerrainResult@@ABVC3DVector@@@Z	skipped-ruling	parameter count differs (identity research)
+006cd9c0	0063a300	?GetHeight@CTerrainResult@@QAEMXZ	skipped-ruling	parameter count differs (identity research)
+006cefe0	006d3d00	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CHeroMarriageDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+006cf480	006d3dc0	?GetSubDef@CDefClassBase@@QAE_NPAPAVCWifeDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+006d41f0	00411570	?Compare@N006d41f0@@YIHPBD0@Z	skipped-port	template scope or template argument (shared-header route)
+006d41f0	004115a0	?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z	skipped-port	special member / operator: needs a model / header port
+006d41f0	0099e4b0	??0CCharString@N006d41f0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006d41f0	0099eae0	??1CCharString@N006d41f0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006d41f0	009ba790	?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ	skipped-port	class CStringParser comes from an included header that lacks the PDB member (header opt-in route)
+006d50c0	006604eb	?push_back@CAICreaturePointerList@@QAEXABUCIntelligentPointerAICreature@@@Z	skipped-port	template scope or template argument (shared-header route)
+006d5a90	0088bcb0	@sub_88bcb0@16	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+006d5a90	01375756	?g_updateBrainEnabled@@3EA	done	batch b2 ACCEPT (handed back)
+006d8770	006d7e70	?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('RELOCATION_MATCH', 'LINK_FAIL'); new grade RELOCATION_MATCH LINK_FAIL
+006d8770	006d7f20	?helper_6d7f20@@YGXH@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+006d8ad0	006d8170	?UpdateAbilitiesForStat@CTCHeroExperience_Methods@@QAEXJ_N@Z	skipped-port	class CTCHeroExperience comes from an included header that lacks the PDB member (header opt-in route)
+006d8ad0	006d83b0	?OnStatLevelChange@CTCHeroExperience_Methods@@QAEX_N@Z	skipped-port	class CTCHeroExperience comes from an included header that lacks the PDB member (header opt-in route)
+006dba30	004f9408	?CopyCtor@CWideString@@QAEXPAUPairSrc@@@Z	skipped-port	special member / operator: needs a model / header port
+006dca50	004f9408	??0CPairVector@@QAE@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+006dda20	005da300	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrophyDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+006dff30	0125a26c	??_7CIntelligentPointerEmitter@@6B@	skipped-port	vftable: needs a model / header port
+006e0fa0	006e0f10	?Notify@Target4@@QAEXXZ	skipped-ruling	member stand-in for a free / static function
+006e11f0	0099eae0	??1CCharString@X_006e11f0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006e11f0	0099ebf0	??0CCharString@X_006e11f0@@QAE@PBDH@Z	skipped-port	special member / operator: needs a model / header port
+006e11f0	009ad410	?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z	skipped-port	class CDefinitionManager comes from an included header that lacks the PDB member (header opt-in route)
+006e11f0	006e1080	?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z	skipped-port	class CTCDParticleEmitter modelled in the row in another scope / more than once
+006e11f0	006a06e0	??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	skipped-port	special member / operator: needs a model / header port
+006e11f0	004c9b80	?Kill@CThing@X_006e11f0@@QAEX_N@Z	skipped-port	class CThing modelled in the row in another scope / more than once
+006e11f0	004c9ca0	?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ	skipped-port	class CThing modelled in the row in another scope / more than once
+006e11f0	004ca1d0	?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z	skipped-port	class CThing modelled in the row in another scope / more than once
+006e11f0	013b8a1c	?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A	skipped-port	class CThing modelled in the row in another scope / more than once
+006e2570	006e22f0	??4CUpdateParamVector@NParticleEngine@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+006e26f0	006e2500	?Cleanup@Sub28@@QAEXXZ	skipped-port	special member / operator: needs a model / header port
+006e4bd0	00a01b10	??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+006e4bd0	01238c6c	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@	skipped-port	vftable: needs a model / header port
+006e65a0	0099ec30	??0CCharString@FableCopy_006e65a0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+006eb9f0	006eae20	?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z	skipped-port	PDB member is private: friend would name the stand-in class CCombatManager_Retail (NF281 D1: held)
+006ebdd0	008b7cf0	?ShouldPlayUnsheatheWeaponAction@@YI_NPAVCThingCreatureBase@@JPA_N1@Z	done	batch b3 ACCEPT (handed back)
+006ebdd0	0085f0c0	?IsIncapacitated@@YI_NPAVCThingCreatureBase@@@Z	done	batch b3 ACCEPT (handed back)
+006f3f00	006eff60	??0Element_006f3f00@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006f42a0	006eff60	??0CElement28_006eff60@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006f46d0	006f33a0	??0CAttackerMap@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006f46d0	006f43c0	??0CCombatRingVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006f4990	006f19f0	??0CCountedPointerSequenceVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006f8560	0062f3b0	??0CBase_0062f3b0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006f8980	006f83c0	??0CBase_006f83c0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+006fa3f0	006fade0	?resize@EventVector@NAnimationEvents@@QAEXJABVCEvent@2@@Z	skipped-port	template scope or template argument (shared-header route)
+006fce00	006fcc80	??RCCollectEventNames@@QAEXABVCEvent@NAnimationEvents@@@Z	skipped-port	special member / operator: needs a model / header port
+006fd0b0	006fc2d0	?reserve@?$CArray@USEventListPair@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00706d10	00708830	??0CModifierEntryList@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00709030	00708830	??0CElement12_00708830@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00709090	00708ca0	??4CElement12_00708ca0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00709a50	00514400	??0CHiddenMaterialSet@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00709a50	005bbdf1	??0CTextureMorphVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00709ce0	005bbdf1	??0CEngineTextureMorphArray@@QAE@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+0070a570	005bb346	??0CCompositeBlendDescVector@@QAE@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+0070d900	007118c0	?Push@CSubList@@QAEXPAUCComponentPtr@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00710b80	007101a0	??0CVectorTransitionBlendAlpha@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00710b80	00710700	??0CVectorShort@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00713290	0099b720	?Init@CResult@@QAEXPAX@Z	skipped-port	special member / operator: needs a model / header port
+00715a70	007197c0	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_None@@@CThingSear	residue-next	not demangled
+00718a00	007180b0	?Destroy_007180b0@@YIXPAX@Z	skipped-port	template scope or template argument (shared-header route)
+00719e80	00719470	??4?$CTagVector@W4EConversationAttitude@@@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0071c7c0	0071f930	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0071d3b0	00721640	??ACBankMap@@QAEAAUCBankEntry@@ABVCCharString@@@Z	skipped-port	special member / operator: needs a model / header port
+0071da70	005b3325	?push_back@CThingDefVector@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	skipped-port	template scope or template argument (shared-header route)
+00720cb0	005ba48a	??0SRecordTail@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00722590	00722d30	?GetSubDef@CDefClassBase@@QAE_NPAUCSmokeDefPtr@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00723240	00722eb0	?DestructMember_00722eb0@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+007232e0	006b0780	?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ	skipped-port	class CTCPhysicsBase comes from an included header that lacks the PDB member (header opt-in route)
+00725b70	00725f10	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSea	residue-next	not demangled
+00726660	00726160	??RCApplyAdditionalImpulseIfInCombatAndTooClose@@QAEXPAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00726750	006b0c10	?CTCPhysicsNavigator_Notify@@YIHPAXHPBUVec3@@@Z	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00726be0	00725f10	?GetAllThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAU?$vector@PAVCThingCreatureBase@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007275c0	007086f0	?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0072ab40	0138306c	?CurrentCreatureGlobalDefNum@CTCSpecialAbilities@@2JA	held	gated in b5: class friend on an unproven self name: the row (self OnSerialise@CTCSpecialAbilities, tracker agree_unverified, no pdb_spelling) would befriend itself into the PRIVATE static of CTCSummonSpell; identity research first (R481-7 family)
+0072dc70	005c0121	?OnCreate@CTCInventoryBase_Magic@@UAEXXZ	done	batch b6 ACCEPT (handed back)
+0072e7f0	0072ef60	?Sub@BObj@@QAEXPAUField14@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007306c0	0042b0a2	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007311f0	007308f0	?UpdateAnimation@CTCDoor_Methods@@QAEXXZ	skipped-port	class CTCDoor comes from an included header that lacks the PDB member (header opt-in route)
+007311f0	00730f90	?UpdateOpenStatusTriggerTypePerson@CTCDoor_Methods@@QAEXXZ	skipped-port	class CTCDoor comes from an included header that lacks the PDB member (header opt-in route)
+00733950	00738f90	?IsAppropriateEntryExisting@CAnimationSet@@QBE_NABVCIsCombatAnimAppropriateFollowingCombo@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00734320	00739360	@sub_D@4	skipped-port	template function instance (function / member template: shared-header route)
+00736ae0	007339e0	?UpdateCombatTimers@CTCCombat_Methods@@QAEXXZ	skipped-port	class CTCCombat comes from an included header that lacks the PDB member (header opt-in route)
+00736ae0	00736590	?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ	skipped-port	class CTCCombat comes from an included header that lacks the PDB member (header opt-in route)
+00736ae0	00736760	?UpdateFlourishParticles@CTCCombat_Methods@@QAEXXZ	skipped-port	class CTCCombat comes from an included header that lacks the PDB member (header opt-in route)
+00738f90	00738980	??$GetComponent@VCAnimComponentCombatComboChain@@@CAnimationEntry@@QBEXPAPAVCAnimComponentCombatComboChain@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00739760	01232dec	??_7CCombatAbilityBlockingData_Retail@@6B@	skipped-port	vftable: needs a model / header port
+00739760	00738dc0	??0CRetailSet_EWeaponClass@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0073a690	013b86a0	?g_pApplication@@3PAUCApplication@@A	residue-next	generated text needs a fix (precheck)
+0073aba0	0073e790	?remove_if@CModeList@@QAEXUCIsType@CModeBase@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0073af60	0073dbe0	??$GetSubDef@VCCreatureModeDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0073afc0	0073dbe0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0073fe70	00739e20	?CModeCrouch_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CModeCrouch, the PDB destructor is ~CModeBase (base class or mislabel: identity research)
+007408c0	00739e20	?CModeKnockedDown_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CModeKnockedDown, the PDB destructor is ~CModeBase (base class or mislabel: identity research)
+00740990	00739e20	?CModeForcePushed_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CModeForcePushed, the PDB destructor is ~CModeBase (base class or mislabel: identity research)
+007449e0	00744730	?Do_744730@@YIXPAVCTCPerceiveThing@@@Z	skipped-port	class CTCPerceiveThing comes from an included header that lacks the PDB member (header opt-in route)
+00744d00	006af520	?GetPThing@CGameScriptThing@@QAEPAVCThing@@XZ	skipped-port	template function instance (function / member template: shared-header route)
+00746eb0	0085ef70	?ewu_probe@@YIEPAUSub@@@Z	residue-next	stand-in declaration shares its line
+00749ea0	0074d160	?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer_CreatureGeneratorDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0074a190	013bad54	?g_GeneratedCreatureCount@@3JA	done	batch b5 ACCEPT (handed back)
+0074ab00	01268c24	?GeneratorVtable_01268c24@@3PAIA	skipped-port	vftable: needs a model / header port
+0074ab00	013bad54	?CreatureCount_013bad54@@3HA	skipped-port	class CTCCreatureGenerator comes from an included header that lacks the PDB member (header opt-in route)
+0074c5f0	00466aa7	?GFSerialiseVectorBinaryInLong@@YIXPAVCMemoryDataInputStream@@PAUCLongVector@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007508d0	0074e6b0	??0CTCContainerRewardHero_Calls@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00750be0	007510d0	??$GetSubDef@VCExplodingObjectDef@@@CThingDefClass@@QBE_NPAV?$CDefPointer@$$CBVCExplodingObjectDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00750be0	00751190	??$GetSubDef@VCExplosionDef@@@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00753c70	0085f200	?IsLookTurningOverridenByParent@CThing@@QAE_NXZ	skipped-ruling	member stand-in for a free / static function
+00759420	007590c0	?sort_heap@std@@YIXPAU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@1@0UCKeyPairCompareLess@1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0075a530	00a358f0	?GetMatrixFromRHSet@@YIABVC3DMatrix@@AAV1@ABVCRightHandedSet@@@Z	skipped-ruling	parameter count differs (identity research)
+0075e460	0075ddf0	?Refresh@CLipSyncDataBank_0075e460@@QAEXXZ	skipped-port	PDB member is private: friend would name the stand-in class CLipSyncDataBank_0075e460 (NF281 D1: held)
+007696a0	0099ec30	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00770200	0076ff90	??4CElement4_0076ff90@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00770230	0076ff90	??4SListHandle04_0076ff90@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00770fa0	007398b0	?push_back@CThingPointerVector@@QAEXABUCIntelligentPointer@@@Z	skipped-port	template scope or template argument (shared-header route)
+00771510	007713c0	?SetupFromDef@CStateStackOwner_00771510@@QAEXPAUCStateDef@@@Z	residue-next	parameter 0 type struct CStateDef * -> long
+00773dc0	0074da40	?PushBack@CShopperList@@QAEXABUCIntelligentPointer@@@Z	skipped-port	template scope or template argument (shared-header route)
+007791f0	013bd804	?g_EmptyName@@3VCCharString@@A	skipped-port	class CCharString comes from an included header that lacks the PDB member (header opt-in route)
+00779d20	0042b0a2	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	residue-next	row: clang errors at HEAD (ss of a temporary object of type 'CTCParamsPhysicsBase' [-Waddress-of-temporary])
+0077cb60	0077d080	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0077cbe0	0077d080	?GetSubDef@CDefClassBase@@QAE_NAAUCHighlightItemDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0077cd50	0077d080	?GetSubDefRaw@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0077d3d0	0077e430	?Register_0077e430@CRegistry@@QAEXPAUSEntry@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0077dbc0	00739b40	?resize@CThingPointerVector@@QAEXI@Z	skipped-port	template scope or template argument (shared-header route)
+00780d20	007815a0	?GetSubDef@CDefClassBase@@QAE_NPAUCFlammableDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007868a0	00787060	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSkeletalMorphDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00786d60	0099ec30	??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+007874c0	00787340	??1CSkeletalMorphArray@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00787c0c	00787bf1	@Cleanup@8	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00787d4f	00788e53	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrapDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00787e12	0040dce0	?IS_THING_ALIVE@@YI_NABQAVCThing@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00787e12	004cc340	?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThing@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0078839a	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	skipped-port	template scope or template argument (shared-header route)
+007892ea	0073a6e0	?GetObject@CTCInterface31@@QBEPAUCTypedObject@@XZ	residue-next	generated text needs a fix (precheck)
+0078954d	00436500	?GetMapwhoArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	residue-next	stand-in has a body or several declarations in the row (inline model)
+0078954d	013ba848	?g_NoMapwhoLevels@NThingMap@@3JA	residue-next	stand-in declaration shares its line
+0078971d	0078915c	?push_back@ThingVector@@QAEXABQAVCThingGameObject@@@Z	skipped-port	template scope or template argument (shared-header route)
+00789e60	0073a6e0	?GetCurrentMode@CTCModeOwner@@QAEPAUCMode@@XZ	residue-next	generated text needs a fix (precheck)
+0078bd60	0125a858	??_7CIntelligentPointer_CThingObject@@6B@	skipped-port	vftable: needs a model / header port
+00794c10	0072abd0	?FadeOrKillEffect@@YIXAAVCBaseIntelligentPointer@@@Z	skipped-port	template scope or template argument (shared-header route)
+00799120	00773b20	?od2@@YIXPAUS@@@Z	residue-next	stand-in declaration shares its line
+0079c240	0079c4b0	?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0079c640	004c9840	?m@That@@QAEXH@Z	residue-next	row has no header comment block (the declaration would land on line 1)
+0079e500	0079ddb0	_FableUninit_79e500@4	residue-next	spelling not parsed
+007a4120	007a0770	@Mapwho_Member@4	skipped-port	nested class scope (an outer scope is a PDB class, not a namespace)
+007a5420	004c9840	?OnPropertyChanged@CBaseObject@@QAEXH@Z	done	batch b1 ACCEPT (handed back)
+007a6740	007a6ca0	?GetSubDef_007a6ca0@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007b2a90	007b44e0	?DoThing@SomeInner@@QAEXPAUVec3@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007b5ca0	0073a6e0	?GetKindObject@CTC31@@QBEPAUCKindObject@@XZ	residue-next	generated text needs a fix (precheck)
+007b7140	0065f7b4	??$GetSubDef@$$CBVCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007bb800	007bb920	?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007bd2a7	007be7ea	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBUCMultiArrowDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007c04a0	0066ace0	?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z	residue-next	parameter 0 type unsigned char const & -> long
+007c04a0	007197c0	?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABUCThingFilter_All@@AAUCThingVector@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007c04a0	00725f10	?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCThingVector@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007c04a0	0065f604	?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007c3e90	004c9840	?Dtor@Sub@@QAEXH@Z	residue-next	row has no header comment block (the declaration would land on line 1)
+007c6760	0123e7d8	??_7CThingIntelligentPointer@@6B@	skipped-port	vftable: needs a model / header port
+007c78c0	007c8000	?GetSubDef_007c8000@CDefClassBase@@QAE_NPAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007cc9c0	004c9840	?Cancel@Sub@@QAEXH@Z	done	batch b1 ACCEPT (handed back)
+007cf110	0077e580	?reserve@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+007d5ad0	005ea000	?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z	skipped-port	template scope or template argument (shared-header route)
+007ddf90	0125aaec	??_7CIntelligentPointerConstCreature@@6B@	skipped-port	vftable: needs a model / header port
+007df610	007df9e0	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CWallMountEffectsDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007dfee0	007e0540	?GetSubDef_007e0540@CDefClassBase@@QAE_NPAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e0e70	007e1230	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e1570	007e1400	?GetSubDef_007e1400@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e1eb0	007e1d30	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e36a0	007e39d0	?Transfer_007e39d0@CPersistContext@@QAEXPBDAAJABJ@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e50c0	007e5820	?GetSubDef_007e5820@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBettingDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e5230	013bae1d	?g_BettingActive@@3_NA	residue-next	generated text needs a fix (precheck)
+007e5230	013bae20	?g_CurrentBet@@3JA	residue-next	generated text needs a fix (precheck)
+007e5680	00646a46	?DrawStatBoxWithText@@YIXABVCEnginePrimitivePrepareInfo@@AAUCHandleVector@@ABVC2DVector@@JABVCWideString@@JE_N@Z	skipped-port	template scope or template argument (shared-header route)
+007e5680	007e5820	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBettingDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e8140	007e8200	?Consume@Consumer@@QAEXPAH@Z	skipped-port	template function instance (function / member template: shared-header route)
+007e9410	006868f0	?OnKill@CTCBase_Calls@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+007eb110	007eb030	??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z	skipped-port	special member / operator: needs a model / header port
+007ebbc0	00782390	?OnBoastAccepted@CTCBoastingPosition_Calls@@QAEXPAVCThingCreatureBase@@@Z	held	gated in b1: name_gate WORSE (9 -> 10 FAIL lines)
+007ed0a0	007ecfd0	??0CCreatureAction_AlertToPlayer@@QAE@PAVCThingAICreature@@@Z	residue-next	row: clang errors at HEAD (emporary object of type 'CCreatureAction_AlertToPlayer' [-Waddress-of-temporary])
+007ed170	005d8e50	?OnUseFailed@CTCInterface1A@@QAEXXZ	residue-next	row: clang errors at HEAD (porary object of type 'CCreatureAction_GiveItemToThing' [-Waddress-of-temporary])
+007ed870	007ed780	??0CCreatureAction_ShowItem@@QAE@PAVCThingCreatureBase@@PAVCThing@@1@Z	residue-next	row: clang errors at HEAD (f a temporary object of type 'CCreatureAction_ShowItem' [-Waddress-of-temporary])
+007edbe0	007e1d30	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007edcd0	00843610	??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	skipped-port	special member / operator: needs a model / header port
+007edd60	007e1d30	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007ef600	007b5680	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCActivateQuestDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f08b0	007f16b0	?GetSubDef@CDefClassBaseT@@QBE_NPAV?$CDefPointer@$$CBVCKrakenTentacleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f1930	007f1ee0	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f1930	007f1840	?RumbleDistanceFalloff@@YIMABVC3DVector@@0@Z	done	batch b3 ACCEPT (handed back)
+007f1b70	0099eae0	??1CCharString@NFactory007f1b70@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+007f1b70	0099ebf0	??0CCharString@NFactory007f1b70@@QAE@PBDH@Z	skipped-port	special member / operator: needs a model / header port
+007f1b70	0044c6b0	?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	skipped-port	class CGameDefinitionManager modelled in the row in another scope / more than once
+007f1b70	00528760	?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f1b70	007f1ee0	?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f4d50	005936c2	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAbilityDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f5050	007f4fc0	?Check@CTCStockItem_Methods@@QAEHXZ	skipped-port	class CTCStockItem comes from an included header that lacks the PDB member (header opt-in route)
+007f5070	007f4fc0	?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	skipped-port	class CTCStockItem comes from an included header that lacks the PDB member (header opt-in route)
+007f59c0	007ea960	?GetSubDef@CDefClassBase@@QAE_NPAPAUCSubDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f7850	007f7b70	?_For_each@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f8890	004bde90	?GetNoHelperPoints@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	skipped-port	class CTCGraphicAppearance modelled in the row in another scope / more than once
+007f8890	007f87a0	?GetSubDef@CDefClassBase@@QAE_NPAPBVCParticleAttacherDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f8890	004ad520	?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	skipped-port	template scope or template argument (shared-header route)
+007f90b0	007f9330	?GetSubDef_007f9330@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007f98e0	007ea960	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007fbe50	0080cbf0	?AddExcludedThing@CExplosionDriver@@QAEXPAVCThing@@@Z	residue-next	row: clang errors at HEAD (address of a temporary object of type 'const C3DVector' [-Waddress-of-temporary])
+007fc6f0	007fc210	?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z	done	batch b4, landed by the coordinator
+007fc710	007fc210	?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z	done	batch b4, landed by the coordinator
+007fd580	007fda80	?ForEach@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007fde70	007fe5b0	?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+007ffeb0	007398b0	?push_back@CPtrVector@@QAEXABUCIntelligentPointerConstThing@@@Z	skipped-port	template scope or template argument (shared-header route)
+00800d30	00800b90	?Transfer@CPersistContext@@QAEXPBDAAVC2DVector@@ABV2@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00801a50	00802190	??ACWeightMap@@QAEAAJABJ@Z	skipped-port	special member / operator: needs a model / header port
+00802370	013baf20	?g_TargetingFlag_013baf20@@3_NA	skipped-port	PDB member is private: friend would name the stand-in function ?InitTargetingPlayerFlags_00802370@@YAXXZ (NF281 D1: held; the row's PDB self name is ?StatRegisterClass@CTCTargetingPlayer@@SIXXZ: self-name port)
+00802370	013baf21	?g_TargetingFlag_013baf21@@3_NA	skipped-port	PDB member is private: friend would name the stand-in function ?InitTargetingPlayerFlags_00802370@@YAXXZ (NF281 D1: held; the row's PDB self name is ?StatRegisterClass@CTCTargetingPlayer@@SIXXZ: self-name port)
+008039a0	007ea960	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCTargetingDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0080c3c0	00751190	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@VCExplosionDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0080fad0	00668b60	??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+008100a0	00810c80	?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCExplosiveTrailDef_Retail@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00810f60	008688f0	?cons_helper_008688f0@@YIXPAX@Z	done	batch b4, landed by the coordinator
+0081ae50	0081df50	?resize@CEntryVector@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+0081d0b0	00819320	??$fill@PAVCTextureMorphEntry@@V1@@std@@YIXPAVCTextureMorphEntry@@0ABV1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0081d580	0081c7d0	??$__sort_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$	residue-next	not demangled
+00820c90	00820b80	?ApplyScriptedMapBrush@CMapBrushApplier_00820c90@@QAEXPAX@Z	skipped-ruling	parameter count differs (identity research)
+00820e20	0099eae0	??1CCharString@NManager00820e20@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00820e20	01272494	?CIDrawMap_vftable_01272494@NManager00820e20@@3PAHA	skipped-port	vftable: needs a model / header port
+00820e20	01272524	?CMap_vftable_CBaseClassNonCopyable_01272524@NManager00820e20@@3PAHA	skipped-port	vftable: needs a model / header port
+00820e20	0127252c	?CMap_vftable_CIDrawMap_0127252c@NManager00820e20@@3PAHA	skipped-port	vftable: needs a model / header port
+00825b80	00825090	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80@@@FableHeap_00825b80@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+008269a0	00516e10	?ReadVar@CAFile@@QAEXPAEPAVCASuspendableProcess@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00827040	008267c0	??0CThingPosMap@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00827040	00826000	??0CThingIDSet@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00827040	00824dd0	??0CScriptedMapCellVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+008275b0	00826560	?GetMaxSize@COldFileFormatHeightMapCell6@@SIJJJ@Z	skipped-port	template scope or template argument (shared-header route)
+00828dc0	00827f80	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@FableHeap_00828dc0@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0082a460	00485d30	??0CEnginePrimitiveHandleVector@@QAE@K@Z	skipped-port	special member / operator: needs a model / header port
+0082b750	0082c6e0	?remove_if@CMarkerList_0082c6e0@@QAEXUCIsMarkerBoundToThing@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0082c5e0	00a01b10	??0CBaseIntelligentPointer@N0082c5e0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0082c5e0	01237f1c	??_7CThingConstPointer@N0082c5e0@@6B@	skipped-port	vftable: needs a model / header port
+0082cd00	0082c980	??4SMember0C_8@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0082d0d0	0129aaf4	?CUnprovenGlobal_0129aaf4@@3QBDB	done	batch b5 ACCEPT (handed back)
+0082ea50	0082fb90	??ACThingsToMoveMap@@QAEAAUCThingPosAndOrientation@@AB_K@Z	skipped-port	special member / operator: needs a model / header port
+00830360	01244344	??_7CBuildingPointer@@6B@	skipped-port	vftable: needs a model / header port
+00831f80	0123e7e0	??_7CAICreaturePointer@@6B@	skipped-port	vftable: needs a model / header port
+008330d0	00411570	?Compare@@YIJPBD0@Z	skipped-port	template scope or template argument (shared-header route)
+008330d0	013bab2c	?g_CCharString_013bab2c@@3VCCharString@@A	done	batch b5 ACCEPT (handed back)
+00833a70	0079bd80	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCAIBrainDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00835c20	0125aaec	??_7CCreaturePointer@@6B@	skipped-port	vftable: needs a model / header port
+008385b0	013b8a1c	?global@NFactory008385b0@@3PAUGlobal@1@A	residue-next	generated text needs a fix (precheck)
+00838bc0	00696130	?GetDamageMultiplierDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@UCDamageMultiplierDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0083af30	00811760	??0CEventHitBase@@QAE@PAVCHitParameters@@@Z	skipped-port	special member / operator: needs a model / header port
+0083b390	012451bc	?g_vtbl@@3HA	skipped-port	vftable: needs a model / header port
+0083be20	00838a40	?OnCreate@CThingSwitch@@QAEEXZ	held	gated in b3: census TOO_MANY: the witness 0083be20 is in the batch and the line can be neither deleted nor rewitnessed
+0083d6f0	00838a40	?OnCreate@CThingPhysicalSwitch@@QAEEXZ	held	gated in b3: census TOO_MANY: the witness 0083d6f0 is in the batch and the line can be neither deleted nor rewitnessed
+0083f640	0083f420	?glp_helper@@YIXPAUS@@@Z	residue-next	stand-in declaration shares its line
+00843790	0123e7e0	??_7CIntelligentPointerAICreature@@6B@	skipped-port	vftable: needs a model / header port
+00843790	01244344	??_7CIntelligentPointerBuilding@@6B@	skipped-port	vftable: needs a model / header port
+00845900	0084b100	??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+0084a5f0	00845ce0	?DropWeapon@@YIXPAVCThing@@PAVCTCCarrying@@PAVCThingCreatureBase@@@Z	residue-next	generated text needs a fix (precheck)
+00850670	01275974	??_7CPhysicsLeaf@@6B@	skipped-port	vftable: needs a model / header port
+00850670	00850530	?DiscardAsyncData_00850530@@YIXPAUCAsyncData_00850530@@@Z	skipped-port	special member / operator: needs a model / header port
+00853120	01237f1c	??_7CIntelligentPointer_CThingConst@@6B@	skipped-port	vftable: needs a model / header port
+00858130	0066e630	?push_back@?$CVector@VC3DVector@@@@QAEXABVC3DVector@@@Z	skipped-port	template scope or template argument (shared-header route)
+00858a20	00696130	?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCCreatureStatsDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0085ca40	01276aec	??_7CPhysicsLeaf_0085ca40@@6B@	skipped-port	vftable: needs a model / header port
+0085e570	0085d680	??$fill@UElement@N0085e570@@@N0085e570@@YIXPAUElement@0@0ABU10@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008650e0	0076ff90	??4CWeaponTrailList@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+008658b0	00864f80	??0CElement8_00864f80@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00865c20	008f7860	?IsToCreateCombatParticleEffects@@YI_NPAVCThing@@0@Z	done	batch b1 ACCEPT (handed back)
+00865e20	00859a20	?FinishAction_00859a20@Base@@UAEXXZ	held	gated in b6: class friend on a disputed self name: the row (self FinishAction@CCreatureAction_Die, tracker rtti_conflict; RTTI names CCombatAction_GenericResponseToDecapitation) befriends CCreatureAction_Die into a protected member; identity research first (R481-7 family)
+00868100	00739e20	?CModeExplosiveForcePushed_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CModeExplosiveForcePushed, the PDB destructor is ~CModeBase (base class or mislabel: identity research)
+0086d0c0	0086c890	??$__sort_heap@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@KVCTe	residue-next	not demangled
+0086d5e0	006741e0	??4SVector_006741e0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0086d870	00673e10	??0SVector_0086d870@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0086d980	006741e0	??4?$CVector@U?$CKeyValuePair@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+0086e3b0	00673e10	??0Inner_0086e3b0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0086e4b0	00673e10	??0Inner_0086e4b0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0086e5c0	0086d9d0	??$fill@UElement@N0086e5c0@@@N0086e5c0@@YIXPAUElement@0@0ABU10@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0086e5c0	00673e10	??0Buffer@N0086e5c0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00870750	00686f60	?FindRegisteredTCInfo@@YIPBUCRegisteredTCInfo@@ABVCCharString@@@Z	residue-next	generated text needs a fix (precheck)
+00875550	00874f80	?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z	residue-next	non-call reference (address taken / member pointer)
+00877d20	008786e0	??$GetAllThingsInRoughArea@$$CBVCThingGameObject@@UCThingConstPtrVector@@VCThingFilter_None@@@CThingSearchTools@@QAEXABVC2DBoxI@@ABVCThingFilter_None@@AAUCThing	residue-next	not demangled
+0087b910	0084d080	?Refresh_0084d080@CTrack@NCameraModes@@QAEXXZ	held	gated in b3: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('SRC_FAIL', 'PASS'); new grade SRC_FAIL PASS; objgate NO_OBJECT; pk None; xrcheck ['BAD']
+0087c420	0087c490	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CSubDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00880200	006af630	_FableSpellWrap_880200@4	residue-next	spelling not parsed
+00880200	0063a300	@FableSpellConsume_880200@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00880e50	00883530	??$Process@U?$list@UCRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEff	residue-next	not demangled
+00880e50	00883640	??$Process@U?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffect	residue-next	not demangled
+00880e50	00883750	??$Process@U?$list@UCScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenE	residue-next	not demangled
+00889950	006b5df0	??4CElement500_006b5df0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00889da0	006b62b0	??0CEnvironmentThemePriorityStackEntry@N00889da0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+0088a070	008894a0	??0Element_0088a070@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0088c160	00462cb0	??4CBrainUpdateZoneVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+0088e8d0	0085f600	?RemoveMovementBlockingModes@CThing_Retail@@QAEXXZ	skipped-ruling	member stand-in for a free / static function
+0088ed20	007f1ac0	?CGSI_Rumble_Create@@YIXPBVC3DVector@@EMM@Z	held	gated in b1: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(147v128)', 'PASS'); new grade DIFFER(147v128) PASS; objgate NOT_EQ; xrcheck ['BAD']
+0088fb80	013bae20	?g_bettingAmount@@3HA	done	batch b2 ACCEPT (handed back)
+0088fb90	013bae20	?g_bettingAmount@@3JA	done	batch b2 ACCEPT (handed back)
+0088fba0	013bae24	?g_countBetMoneyDown@@3EA	done	batch b2 ACCEPT (handed back)
+0088fbb0	013bae24	?g_countBetMoneyDown@@3_NA	done	batch b2 ACCEPT (handed back)
+0088fbe0	013bae28	?g_globalTargetingDistanceOffset@@3MA	residue-next	stand-in has a body or several declarations in the row (inline model)
+0088fbf0	013bae28	?g_GlobalTargetingDistanceOffset@@3MA	done	batch b3 ACCEPT (handed back)
+008902b0	00661f70	@Hero_CheckChild@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00891220	006bdea0	?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z	held	gated in b6: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(126v125)', 'PASS'); new grade DIFFER(126v125) PASS; objgate NOT_EQ; xrcheck ['BAD', 'BAD']
+00891220	006bdf40	?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z	held	gated in b6: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(126v125)', 'PASS'); new grade DIFFER(126v125) PASS; objgate NOT_EQ; xrcheck ['BAD', 'BAD']
+008912a0	006bdef0	?CGSIStopMusic_ResumeEvent@@YIXPAUCGSIStopMusicEvent@@@Z	done	batch b6 ACCEPT (handed back)
+008912a0	006bdf90	?CGSIStopMusic_StopEvent@@YIXPAUCGSIStopMusicEvent@@@Z	done	batch b6 ACCEPT (handed back)
+008918c0	013b8790	?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	skipped-port	template scope or template argument (shared-header route)
+00891c30	00647319	?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z	done	batch b4, landed by the coordinator
+00891c30	013b8790	?g_gameObj@@3PAUGameObj@@A	skipped-port	template scope or template argument (shared-header route)
+00891e30	004fc180	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z	residue-next	return type struct CRegion_Retail & -> class CRegion const &
+00891e30	004fc210	?GetRegionNumberFromName@CWorldMap_Retail@@QAEJABVCCharString@@@Z	done	batch b1 ACCEPT (handed back)
+00892030	0082a300	@sub_method@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00892030	013b8790	?g_obj@@3PAUCObj@@A	skipped-port	template scope or template argument (shared-header route)
+00892050	004374d0	?Hud_Enable@@YIXPAUCHud@@@Z	done	batch b6 ACCEPT (handed back)
+00892050	00438440	?Hud_Disable@@YIXPAUCHud@@@Z	done	batch b6 ACCEPT (handed back)
+00892050	013b8790	?g_hud@@3PAUCHud@@A	skipped-port	template scope or template argument (shared-header route)
+008922c0	013b8790	?g_cutscene@@3PAUInner@@A	skipped-port	template scope or template argument (shared-header route)
+00892810	0043a2a0	?ShowOnScreenMessage@CGameUI_Retail@@QAEXABVCWideString@@JJJ@Z	residue-next	parameter 1 type long -> class C2DVector const &
+00892d80	013b89fc	?g_pQuestManager@@3PAUCQuestManager_Retail@@A	skipped-port	template scope or template argument (shared-header route)
+00892fd0	006e71f0	?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z	skipped-port	class CGameScriptInterface comes from an included header that lacks the PDB member (header opt-in route)
+008933f0	008abed0	?FindMostRecentMessage@CMessageEventManager_Retail@@QAEPAUCMessageEvent_Retail@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeen	residue-next	not demangled
+00893960	008abf20	?FindMostRecentMessage@CMessageEventManager_Retail@@QAEPAUCMessageEvent_Retail@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraD	residue-next	not demangled
+00893ab0	008abed0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?	residue-next	not demangled
+00894300	006e7510	@Gsi_A@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00894300	006e7530	@Gsi_B@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00894300	008abed0	?Query@GsiDispatcher@@QAEPAUGsiResult@@PAX@Z	skipped-port	template function instance (function / member template: shared-header route)
+00894370	006e7510	?GetThing1@@YIHXZ	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+00894370	006e7530	?GetThing2@@YIHPAX@Z	residue-next	PDB member is protected and its declaration is not the row's (friend needs a header / model edit)
+00894370	008abed0	?Dispatch@Obj@@QAEHPAURange@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008943c0	01375740	?g_tutorialsEnabled@@3_NA	done	batch b3 ACCEPT (handed back)
+00895db0	008ad530	??RCOpenDoor_Retail@@QAEXPAUCThing_Retail@@@Z	skipped-port	special member / operator: needs a model / header port
+00896a30	004af610	?IsQuestCardActive@QuestManagerMethods@@QBE_NABVCCharString@@@Z	skipped-port	class CQuestManager comes from an included header that lacks the PDB member (header opt-in route)
+00896a30	004b0c80	?GetActiveQuestCardFromScriptName@QuestManagerMethods@@QBEPAUCThingNative@@ABVCCharString@@@Z	skipped-port	class CQuestManager comes from an included header that lacks the PDB member (header opt-in route)
+00896a30	004b0d30	?SetQuestCardObjective@QuestManagerMethods@@QAE_NABVCCharString@@000@Z	skipped-port	class CQuestManager comes from an included header that lacks the PDB member (header opt-in route)
+00896d20	005e4740	?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z	skipped-port	class CTCQuestCompletionUI comes from an included header that lacks the PDB member (header opt-in route)
+00899c10	00789a60	?IsPCReady_GetReadiness@@YIMPAX@Z	done	batch b4, landed by the coordinator
+00899cf0	006d63a0	@Sub_InvokeTarget@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+0089a210	0057a57a	?CalcPct@@YIMPAX@Z	done	batch b4, landed by the coordinator
+0089aff0	00734210	?SetCombatAbility@CTCInterface30@@QAEXM_N@Z	done	batch b1 ACCEPT (handed back)
+0089b110	013b8790	?g_MovieTransitionState@@3PAUMovieTransitionState@@A	skipped-port	template scope or template argument (shared-header route)
+0089b330	00706290	@TCShop_GetName@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+0089b390	005b40e6	?DoRemove@@YIXPAX@Z	done	batch b4, landed by the coordinator
+0089f910	006e0970	?CreateParticle@@YIPAUCThingNative@@ABVCCharString@@ABVC3DVector@@_N@Z	skipped-port	class CTCDParticleEmitter comes from an included header that lacks the PDB member (header opt-in route)
+0089f910	004c7e50	?GetScriptThing@CThingNative@@QBE?AUScriptMethods@@XZ	residue-next	return type struct ScriptMethods -> class CScriptThing
+008a0820	004c9840	?RemoveTC@CThingKill_Retail@@QAEXJ@Z	done	batch b1 ACCEPT (handed back)
+008a0cb0	009c8990	?GetAllTextEntriesForNarrator@CTextDataBank@@QAEXABVCCharString@@AAUCStringSet@@J@Z	skipped-port	template scope or template argument (shared-header route)
+008a1300	00747560	?FinalCall@@YIXPAX@Z	done	batch b4, landed by the coordinator
+008a80f0	008adf90	?push_back@CScriptThingVector@@QAEXABVCScriptThing@@@Z	skipped-port	template scope or template argument (shared-header route)
+008a8440	013b8790	?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A	skipped-port	template scope or template argument (shared-header route)
+008a8eb0	008ae160	??0CCreatureAction_AttackThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+008a9020	004e24ba	??4IndexVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+008a9db0	008ae660	?CGameScriptInterface_FindOrCreateRumourCategory@@YGXVCCharString@@@Z	skipped-ruling	calling convention differs (__stdcall v __fastcall)
+008a9dd0	008ae5e0	?CGameScriptInterface_AddRumourToCategoryEx@@YGXVCCharString@@0@Z	skipped-ruling	calling convention differs (__stdcall v __fastcall)
+008a9e30	008ae810	?CGameScriptInterface_AddGossipVillageEx@@YGXVCCharString@@0@Z	skipped-ruling	calling convention differs (__stdcall v __fastcall)
+008a9e60	008aea40	?AddGossipFactionToCategory_Impl@@YGXVCCharString@@0@Z	skipped-ruling	calling convention differs (__stdcall v __fastcall)
+008b6530	00859ef0	@FableBase_8b6530@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+008b7ed0	008b7cf0	?ShouldPlayUnsheatheWeaponAction@@YI_NPAVCThing@@W4EUnsheatheWeaponType@@PA_N2@Z	residue-next	generated text needs a fix (precheck)
+008c0b40	004c9840	?OnPropertyChanged@CBaseObject@@QAEXJ@Z	done	batch b1 ACCEPT (handed back)
+008c2490	008c3810	??0CCreatureAction_GoUnderground@N_008c3810@@QAE@PAVCThingCreatureBase@@@Z	skipped-port	special member / operator: needs a model / header port
+008c2810	008c3510	?GetSubDef@CDefClassBase@@QBE_NAAUCMazeBattleDefPointer@@@Z	residue-next	row: clang errors at HEAD (porary object of type 'CCombatAction_WillForcePushInto' [-Waddress-of-temporary])
+008c44b0	008c5a50	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008c4680	008c5a50	?GetScorpionBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCScorpionKingBattleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008c4810	0080c460	?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z	done	batch b3 ACCEPT (handed back)
+008c6430	007c0ad0	?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@PAVC3DVector@@PAVCRightHandedSet@@@Z	skipped-port	template scope or template argument (shared-header route)
+008c6b20	0080c460	?CreateThing@@YIPAVCThing@@JPBVC3DVector@@@Z	residue-next	generated text needs a fix (precheck)
+008c6b20	0080cbf0	?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z	residue-next	generated text needs a fix (precheck)
+008c6b20	007fd3d0	?SetValue@CTCDriverED@@QAEXJ@Z	residue-next	generated text needs a fix (precheck)
+008c6b20	008c79b0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollGroundPoundDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008c74f0	008c78f0	?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008c89d0	007c0e80	?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z	skipped-port	template scope or template argument (shared-header route)
+008cb940	00692950	?GetWorld@CCombatActionBase@@QBEPAVCWorld@@XZ	residue-next	callee text not B->M / B.M ('')
+008cb940	008cbff0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008cbb90	004ad520	?PushBack@IntelligentThingVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	skipped-port	template scope or template argument (shared-header route)
+008cc8e0	008cd0d0	??$GetSubDef@UCLungeDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCLungeDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008ccd70	008cd0d0	?GetSubDef@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008d03a0	004c9c40	?SetToKillOnLevelUnload@CThing_Retail@@QAEXJ@Z	held	gated in b1: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(59v54)', 'PASS'); new grade DIFFER(59v54) PASS; objgate NOT_EQ; xrcheck ['BAD']
+008d0610	008d46d0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@	residue-next	not demangled
+008d1890	00810fc0	?GetPHitBy@HitEventBase@@QBEPAUCThingNative@@XZ	done	batch b2 ACCEPT (handed back)
+008d1890	00704730	?GetNullScriptThing@GameScriptThingManager@@QAE?AUScriptMethods@@XZ	residue-next	return type struct ScriptMethods -> class CScriptThing
+008d29c0	0040dce0	?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008d5970	007c0ad0	?CreateShot@@YIPAVCThing@@JPAV1@0PBV1@MMMABU?$DefPointer@VCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z	skipped-port	template scope or template argument (shared-header route)
+008d68e0	008621a0	?BaseMode_OnActivate@@YIXPAX@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(27v28)', 'PASS'); new grade DIFFER(27v28) PASS; objgate NOT_EQ; xrcheck ['BAD']
+008d6900	00861d00	?CMode_Base_OnActivate@@YIXPAX@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(27v28)', 'FAIL'); new grade DIFFER(27v28) FAIL; objgate NOT_EQ; xrcheck ['BAD']
+008d69d0	00861d00	?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(26v27)', 'PASS'); new grade DIFFER(26v27) PASS; objgate NOT_EQ; xrcheck ['BAD']
+008d6a10	00861d00	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(27v28)', 'PASS'); new grade DIFFER(27v28) PASS; objgate NOT_EQ; xrcheck ['BAD']
+008d6a30	007e4330	?h2@FableDestValV_008d6a30_inner@@QAIXD@Z	skipped-ruling	parameter count differs (identity research)
+008d74b0	00a01b10	??0CBaseIntelligentPointer@NCreatureMode@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+008d74b0	01238c6c	??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@	skipped-port	vftable: needs a model / header port
+008d79f0	004c9840	?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z	skipped-port	class CThing modelled in the row in another scope / more than once
+008d9220	004cd9c0	?GetAnimGroupName@@YIABVCCharString@@J@Z	held	gated in b3: objgate NOT_EQ; name_gate WORSE (8 -> 9 FAIL lines); xrcheck ['BAD']
+008d9530	0073ac50	?BaseFrameUpdate@CModeBerserk@@QAEXXZ	skipped-port	nested class scope (an outer scope is a PDB class, not a namespace)
+008d9530	006a1440	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ	done	batch b6 ACCEPT (handed back)
+008d9530	006a15a0	?IsThingCarryingMeleeWeapon@@YI_NPBUThingNative@@@Z	done	batch b6 ACCEPT (handed back)
+008d99b0	008c33e0	?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008d9e30	00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008d9e30	008c5a50	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCScorpionKingBattleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008da690	00861d00	?StandDeactivate@ModeScreamer@@QAEXXZ	skipped-port	class CModeStandBase comes from an included header that lacks the PDB member (header opt-in route)
+008da890	0073ac50	?BaseFrameUpdate@ModeDrained@@QAEXXZ	skipped-port	nested class scope
+008da890	0073a6e0	?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ	skipped-port	nested type CTCCreatureModeManager::CModeBase
+008ddd70	00669580	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008e36b0	00739e20	?CModeRockTrollVulnerable_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CModeRockTrollVulnerable, the PDB destructor is ~CModeBase (base class or mislabel: identity research)
+008e39d0	00739e20	?CModeConversation_Destruct@@YIXPAX@Z	skipped-ruling	destructor identity: the stand-in names CModeConversation, the PDB destructor is ~CModeBase (base class or mislabel: identity research)
+008e9110	008e8e50	?GetStrafeAnimationName@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z	done	batch b2 ACCEPT (handed back)
+008e9460	0085f8d0	?IsValidRangedWeaponTargetForShooter@@YI_NPAVCThing@@0M@Z	done	batch b1 ACCEPT (handed back)
+008ed4d0	008ed3b0	??4CDefNameInserter8@@QAEAAU0@ABUSDefEntry8@@@Z	skipped-port	special member / operator: needs a model / header port
+008ed510	008ed440	??4CDefNameInserter4@@QAEAAU0@ABUSDefEntry4@@@Z	skipped-port	special member / operator: needs a model / header port
+008efa00	008f00f0	?GetDef@CThingDefHolder@@QAE_NPAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008f0280	008eff40	??0CElement60_008eff40@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+008f2ae0	00857520	?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z	held	gated in b4: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(26v27)', 'PASS'); new grade DIFFER(26v27) PASS; objgate NOT_EQ; xrcheck ['BAD']
+008f2c60	008571c0	?gcf_helper@@YINPAUS@@@Z	residue-next	stand-in declaration shares its line
+008f3020	007c0ad0	?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAUCDefPointerMelee@@PAVC3DVector@@PAVCRightHandedSet@@@Z	skipped-port	template scope or template argument (shared-header route)
+008f5060	0080c500	?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z	done	batch b3 ACCEPT (handed back)
+008f5060	007fd4b0	?CreateObstruction@@YIPAVCThing@@PBVC3DVector@@0M@Z	done	batch b3 ACCEPT (handed back)
+008f5060	004ad520	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z	skipped-port	template scope or template argument (shared-header route)
+008f7bd0	0099a2d0	??0CBaseClass@NFoot008f7bd0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+008f7bd0	006e2500	??1CParticleUpdateParameters@NFoot008f7bd0@@UAE@XZ	skipped-port	special member / operator: needs a model / header port
+008f7bd0	0125ffdc	??_7CParticleUpdateParameters@NFoot008f7bd0@@6B@	skipped-port	vftable: needs a model / header port
+008f7bd0	006e0880	?Create@CTCDParticleEmitter@NFoot008f7bd0@@SIPAUCThing@2@JABUC3DVector@2@_N@Z	skipped-port	class CTCDParticleEmitter modelled in the row in another scope / more than once
+008f7bd0	006e0be0	?AttachToThing@CTCDParticleEmitter@NFoot008f7bd0@@QAEXPAUCThingCreatureBase@2@HABUCCharString@2@HH@Z	skipped-port	class CTCDParticleEmitter modelled in the row in another scope / more than once
+008f7bd0	006e11a0	?SetEmitterUpdateParameters@CTCDParticleEmitter@NFoot008f7bd0@@QAEXABUCParticleUpdateParameters@2@@Z	skipped-port	template scope or template argument (shared-header route)
+008f7bd0	004c73d0	?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ	skipped-port	class CThing modelled in the row in another scope / more than once
+008f7bd0	008f78e0	?GetBones@NFoot008f7bd0@@YI_NPAUCThingCreatureBase@1@AAU?$vector@UCCharString@NFoot008f7bd0@@@1@@Z	skipped-port	template scope or template argument (shared-header route)
+008f7bd0	013756f5	?Enabled@NFoot008f7bd0@@3_NA	residue-next	stand-in declaration shares its line
+008f7bd0	00414ea0	??1?$vector@UCCharString@NFoot008f7bd0@@@NFoot008f7bd0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+008f8c00	008f8bb0	?ConvertSockaddr2LAddress@@YI_NPAUsockaddr_in@@PAULAddress@@@Z	skipped-port	class LSocket modelled in the row in another scope / more than once
+008fa280	006d3ef0	?GetSubDef@CThingBaseDef@@QAE_NPAUCDefPointer_CGiftDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+008fadb0	008fc430	?UpdateScan@CPhysicsForceModelBase@NCameraModes@@QAEXAAVCPhysicsCollisionPointsObject@2@ABVCWorldMap@@ABVC3DVector@@JM@Z	skipped-port	template function instance (function / member template: shared-header route)
+008fda24	008fd288	_ForwardTarget_008fd288	residue-next	spelling not parsed
+008fe105	0128a1dc	?g_CAIStateGroup_HoverMovementBase_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+009009ea	01237f1c	??_7CIntelligentPointerOfThing@@6B@	skipped-port	vftable: needs a model / header port
+00900c19	0128a1dc	?g_CAIStateGroup_HoverWander_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+00900c54	0128a1dc	?g_CAIStateGroup_HoverAttack_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+00900c8f	0128a1dc	?g_CAIStateGroup_HoverAttackUnlessTargetIsFleeing_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+00900d06	0128a1dc	?g_CAIStateGroup_HoverKeepInArea_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+00900d41	0128a1dc	?g_CAIStateGroup_HoverAttackArea_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+00900d7c	0128a1dc	?g_CAIStateGroup_HoverHornetQueenTakeDamage_vftable@@3QAXA	skipped-port	vftable: needs a model / header port
+00903265	00903046	??1CMember_00903046@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00905550	008cd0d0	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00906150	008b0b10	?AddAction@CCombatSequenceBase_008b0650@@QAEXABUCCountedPointer@@@Z	skipped-port	PDB member is protected: friend would name the stand-in class CCombatSequence_GenericLeader (NF281 D1: held)
+00906380	008b0b10	?AddAction@CCombatSequence_BanditUnblockableAttack_NativeView@@QAEXABUCCountedPointer@@@Z	skipped-port	PDB member is protected: friend would name the stand-in class CCombatSequence_BanditUnblockableAttack (NF281 D1: held)
+009070e0	00907320	??0CCombatAction_00907320@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00907170	009073a0	??0CCombatAction_009073a0@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00907200	00907440	??0CCombatAction_00907440@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00907290	009074c0	??0CCombatAction_009074c0@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00907670	01375550	?g_logicFramesPerSecond@@3JA	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+00908090	0099efe0	?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z	skipped-port	special member / operator: needs a model / header port
+00908140	0099efe0	?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z	skipped-port	special member / operator: needs a model / header port
+009081d0	0099efe0	?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z	skipped-port	special member / operator: needs a model / header port
+00908780	0097cf30	??0CCombatAction_0097cf30@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+009088d0	0097cff0	??0CCombatAction_0097cff0@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00908c80	0097d050	??0CCombatAction_0097d050@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00908e90	008b8190	??0CCombatAction_008b8190@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00909070	008e3240	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCThunderBattleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+009093f0	008b0b10	?AddAction@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z	held	gated in b1: census TOO_MANY: the witness 009093f0 is in the batch and the line can be neither deleted nor rewitnessed; NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+0090c1a0	0065f744	?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0090e590	0090ca60	@BaseGroupOnReplace@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+0090ee20	006af2b0	??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+0090ee20	0090edc0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_0	residue-next	not demangled
+009101c0	009107b0	??$GetPBestThing@VCThingFilter_HasDefGlobalIndex@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_	residue-next	not demangled
+00910d50	00910cf0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@UCMessage	residue-next	not demangled
+00910df0	00910cf0	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMess	residue-next	not demangled
+00911630	0097d6f0	?AIAction_LookAtThing@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@JM@Z	skipped-port	template scope or template argument (shared-header route)
+00911630	0097e380	?AIAction_MoveToThingProximity@CAIStateGroupBaseA@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@MPA_NW4EMovementType@@_N444M@Z	skipped-port	template scope or template argument (shared-header route)
+00911630	0125c29c	??_7CIntelligentPointerTarget@@6B@	skipped-port	vftable: needs a model / header port
+00911c20	008af0a0	?GetEvent_008af0a0@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00911f00	008fcf40	?f4@@YIXPAX@Z	held	gated in b4: census TOO_MANY: the witness 00911f00 is in the batch and the line can be neither deleted nor rewitnessed
+009183a0	0127b4d8	??_7CIntelligentPointerGameObject@@6B@	skipped-port	vftable: needs a model / header port
+009195d0	006cd2f0	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerNavigation@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0091a9b0	0091a750	?FindThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingCreatureBase@@@s	residue-next	not demangled
+0091cdc0	008d46d0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@	residue-next	not demangled
+0091d120	0091d0a0	?GetEvent@CTCEntityEvents@@QAE_NPAPBUCEventHitBy@@ABUCEventFilter_None@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0091d190	0091d0a0	??$GetEvent@VCEventApologyReceived@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventApologyReceived@NEntityEvents@@ABVCEventFilter_None@2@@	residue-next	not demangled
+0091e700	00811340	?HasMode@CTCModeHolder@@QAE_NK@Z	residue-next	enum NEntityEvents::EEventType unknown to the row (no shared enum header)
+0091eb60	00864840	?IsBestTargetForAttack@@YI_NPAVCThing@@0@Z	done	batch b3 ACCEPT (handed back)
+00921630	0056d050	?GetPFirstThing@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+009236c0	00922f50	??0CCreatureAction_PutDownTankard@@QAE@PAVCThingCreatureBase@@@Z	skipped-port	special member / operator: needs a model / header port
+00929b10	01231c4c	??_7CIntelligentPointerPlayerCreature@@6B@	skipped-port	vftable: needs a model / header port
+0092a0c0	00929fc0	?FindDummy@CAIStateGroupApprenticeHeroMethods@@QAEPAVCThingGameObject@@ABVCCharString@@@Z	skipped-port	class CAIStateGroup_ApprenticeHero comes from an included header that lacks the PDB member (header opt-in route)
+0092a3f0	0091a5b0	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@@C	residue-next	not demangled
+0092c070	006cd2f0	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerNav@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0092c5a0	00811340	?IsModeActive@CTCModeManager42@@QBE_NK@Z	residue-next	enum NEntityEvents::EEventType unknown to the row (no shared enum header)
+0092e950	00725f10	?GetThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCCreatureVector@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00931010	0050f380	??0CIntelligentPointerBuilding@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00931010	01231c4c	??_7CIntelligentPointerPlayer@@6B@	skipped-port	vftable: needs a model / header port
+00933310	01231c4c	??_7CIntelligentPointerHero@@6B@	skipped-port	vftable: needs a model / header port
+00933bb0	00933cc0	??0CCreatureAction_AlertToPlayer@N_00933cc0@@QAE@PAVCThingAICreature@@@Z	skipped-port	special member / operator: needs a model / header port
+00934920	008128f0	?GetNearestMember@CTCCreatureGroupTag@@QAEPAVCThing@@ABVC3DVector@@@Z	residue-next	generated text needs a fix (precheck)
+00934920	00934e50	?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@UCT	residue-next	not demangled
+00934920	00935040	?GetPBestThing_00935040@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00936a60	0128b080	??_7CIntelligentPointerDead@@6B@	skipped-port	vftable: needs a model / header port
+00937b10	00937420	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_I	residue-next	not demangled
+00937c20	00937690	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_I	residue-next	not demangled
+00938960	00811340	?HasMode_00811340@CTCCreatureModeManager@@QBE_NJ@Z	residue-next	enum NEntityEvents::EEventType unknown to the row (no shared enum header)
+00939d00	00939c60	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00939d70	00939cb0	?FindMostRecentMessage_00939cb0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHea	residue-next	not demangled
+00939dd0	0090dee0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@	residue-next	not demangled
+0093a080	0097e380	?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z	skipped-port	template scope or template argument (shared-header route)
+0093a080	00910b20	??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0093a080	00910c30	??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	skipped-port	special member / operator: needs a model / header port
+0093a5c0	00693ef0	??1CCreatureAction_PlayAnimationBase@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+0093ae80	0125a858	??_7CIntelligentPointerThingObject@@6B@	skipped-port	vftable: needs a model / header port
+0093b8b0	008648a0	?IsWillingToAttackTarget@@YI_NPAVCThingAICreature@@PAVCThing@@@Z	done	batch b1 ACCEPT (handed back)
+0093c420	0071aab0	?SetState@CTCStealthState@@QAEXJJJMJ@Z	residue-next	enum CTCEmoteIcon::EEmotePriority unknown to the row (no shared enum header)
+0093cc60	0125a894	??_7CIntelligentPointerTrackNode@@6B@	skipped-port	vftable: needs a model / header port
+0093cc60	0093cdb0	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0093e8c0	0128b088	??_7CTaskPointer@@6B@	skipped-port	vftable: needs a model / header port
+00940bd0	008fcfa0	@Act_940bd0_A@0	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+009415b0	0090dee0	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedBy	residue-next	not demangled
+00942820	009426d0	?PlayLoop@CAIStateGroup_WorkAtSchool_Methods@@QAE_NJABVCCharString@@00@Z	skipped-port	class CAIStateGroup_WorkAtSchool comes from an included header that lacks the PDB member (header opt-in route)
+00942d40	009107b0	?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00944470	0128b0b0	??_7CIntelligentPointerCrate@@6B@	skipped-port	vftable: needs a model / header port
+00944730	00618da0	??0CThingList@N_004b96f0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00944e80	00618da0	??0CThingList@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00946630	008fcfa0	@GetS_946630@0	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+0094bca0	00668b60	??0CIntelligentPointerConstThing@N_00668b60@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+0094ca80	009498b0	?OnReplace@CAIStateGroup_SeatBase@@UAEXXZ	skipped-port	PDB member is protected: friend would name the stand-in class CAIStateGroup_GameMaster (NF281 D1: held)
+0094d680	008c78f0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollThrowDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0094feb0	0097e200	?AIAction_DoNothing@DragonMethods@@QAEJXZ	skipped-port	PDB member is protected: friend would name the stand-in class DragonMethods (NF281 D1: held)
+0094fff0	008e3300	?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00951b20	0066e630	?push_back@CVector3DList@@QAEXABVC3DVector@@@Z	skipped-port	template scope or template argument (shared-header route)
+009547d0	0123e7d8	??_7MazeCreaturePointer@@6B@	skipped-port	vftable: needs a model / header port
+00954b50	008c3510	?GetSubDef@MazeDefinitionNative@@QAE_NAAUCDefPointer@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00954cd0	00956590	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCWhisperBattleDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00954e30	00954c60	?HasBeenHitByLightning@LightningMethods@@QAE_NXZ	skipped-port	class CAIStateGroup_MazeTutorialBattleRespondToLightning comes from an included header that lacks the PDB member (header opt-in route)
+00958cb0	00958770	?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z	skipped-port	class CAIStateGroup_MinionReactToCrime comes from an included header that lacks the PDB member (header opt-in route)
+0095b280	0095cac0	??0CCreatureAction_DragonRoar@@QAE@PAVCThing@@0@Z	residue-next	row: clang errors at HEAD (a temporary object of type 'CCreatureAction_DragonRoar' [-Waddress-of-temporary])
+0095b280	00662410	?IsCombatant@CThing@@QAE_NXZ	residue-next	row: clang errors at HEAD (a temporary object of type 'CCreatureAction_DragonRoar' [-Waddress-of-temporary])
+0095b820	008e3eb0	??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CTh	residue-next	not demangled
+00960760	006c5630	?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z	skipped-port	template scope or template argument (shared-header route)
+00960760	006cfe80	?IsActive@CTCTutorial@@QBE_NXZ	done	batch b3 ACCEPT (handed back)
+00961e80	004a96f0	??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00961fb0	008c7a70	?GetSubDef@CDefClassBase@@QBE_NPAUCDefPointerSnowTroll@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+009635c0	00962af0	?IsStillRunnable@CAIStateGroup_VersusEnemyBase_Methods@@QAE_NXZ	skipped-port	class CAIStateGroup_VersusEnemyBase comes from an included header that lacks the PDB member (header opt-in route)
+00963810	00811340	?IsModeActive@CTCCreatureModeManager@@QBE_NJ@Z	residue-next	enum NEntityEvents::EEventType unknown to the row (no shared enum header)
+00966ad0	0097f870	?Act@TavernServer@@QAEHHH@Z	residue-next	PDB member is protected: calling function not demangled (@WanderWithinTavern@4)
+00967650	0065e133	??0CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAE@PAVCThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00967a20	0125a858	??_7CIntelligentPointerObject@@6B@	skipped-port	vftable: needs a model / header port
+00967b40	00842a80	??0CCreatureAction_FillTankardFromJug@@QAE@PAVCThingAICreature@@@Z	skipped-port	special member / operator: needs a model / header port
+00967b40	00842af0	??0CCreatureAction_PutDownJug@@QAE@PAVCThingAICreature@@@Z	skipped-port	special member / operator: needs a model / header port
+00968230	0097d580	?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z	skipped-port	PDB member is protected: friend would name the stand-in class CAIStateGroupTavernKeeperMethods (NF281 D1: held)
+00968230	0097ec00	?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z	skipped-port	PDB member is protected: friend would name the stand-in class CAIStateGroupTavernKeeperMethods (NF281 D1: held)
+0096a7a0	00956590	??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0096c2e0	008e3240	??$GetSubDef@UCThunderDef@@@CDefClassBase@@QAE_NPAPAUCThunderDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0096c9a0	01296c9c	??_7CCreatureAction_PickUpFoodAtTable@@6B@	skipped-port	vftable: needs a model / header port
+0096c9a0	0096c820	??0CCreatureAction_PutDownTankard@N_0096c820@@QAE@PAVCThingCreatureBase@@@Z	skipped-port	special member / operator: needs a model / header port
+0096f180	0096f260	?GetPFirstThingInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABUCThingFilter_IsDeadSpouse@@PAPAVCThing@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0096fcd0	004cc340	?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z	residue-next	row: clang errors at HEAD ( object of type 'CCreatureAction_SummonerSheatheWeapon' [-Waddress-of-temporary])
+00972340	008c33e0	?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00977b10	008e3eb0	?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAUCCreatureVector@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00977c40	00978250	?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTrackName@@AAUCThingPtrVector@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+0097d360	008d46d0	??$FindMostRecentMessage@U?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@	residue-next	not demangled
+00985420	009852c0	?Method@CClass_00985420@@QAEXJJ@Z	held	gated in b1: vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(13v13)', 'PASS'); new grade DIFFER(13v13) PASS; objgate NOT_EQ; xrcheck ['BAD']; NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+0098b390	0098db20	?Add@CIndexedCharStringArray@@QAEXABVCCharString@@@Z	skipped-port	template scope or template argument (shared-header route)
+0098b420	0098ccc0	??0CLightVector@@QAE@K@Z	skipped-port	special member / operator: needs a model / header port
+0098f0e0	013bc870	?g_AutoTinyThunkObject@@3UAutoTinyThunkTarget@@A	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+0098f0f0	00991350	??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	skipped-port	special member / operator: needs a model / header port
+0098f0f0	009913d0	??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z	skipped-port	special member / operator: needs a model / header port
+009914e0	0129aaf4	?g_EmptyString@@3QBDB	done	batch b5 ACCEPT (handed back)
+0099bc50	0099b560	?MakeOwnCopyOfData@CWideStringLengthView@@QAEXXZ	skipped-port	class CWideString comes from an included header that lacks the PDB member (header opt-in route)
+0099e5a0	0129aaf4	?g_emptyCharString@@3PADA	done	batch b5 ACCEPT (handed back)
+0099ef90	009a01c0	?addAlpha@Inner@@QAEXPAVC3DAnimationStateAlpha@@@Z	skipped-port	template scope or template argument (shared-header route)
+0099f0a0	0129aaf4	?g_emptyCharStringBuf@@3DA	done	batch b5 ACCEPT (handed back)
+0099f180	009a0460	?Append@CBasicStringChar@@QAEXDJ@Z	skipped-port	template scope or template argument (shared-header route)
+0099f390	0099eaf0	@CCharString_Detach@4	skipped-ruling	free stand-in for a member with arguments (calling convention differs)
+0099f400	009a0080	?Truncate@CBasicStringChar@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+009a04e0	009a01c0	?Reserve@CBasicStringChar@@QAEXI@Z	skipped-port	template scope or template argument (shared-header route)
+009a0b00	0129ab38	?g_CInputProcessManager_vtbl@@3HB	skipped-port	vftable: needs a model / header port
+009a60d0	013caa28	?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A	skipped-port	template scope or template argument (shared-header route)
+009a73b0	009f9020	_helper_9f9020	residue-next	spelling not parsed
+009a78d0	0129aaf4	?g_emptyString@@3QBDB	done	batch b5 ACCEPT (handed back)
+009aef60	00999c50	?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	residue-next	row: clang errors at HEAD (the address of a temporary object of type 'CWideString' [-Waddress-of-temporary])
+009aef60	00999cb0	?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	residue-next	row: clang errors at HEAD (the address of a temporary object of type 'CWideString' [-Waddress-of-temporary])
+009b6ad0	009b5af0	??$__sort_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase	residue-next	not demangled
+009bde70	0099e4b0	?Release@SubB@@QAE_JXZ	skipped-port	special member / operator: needs a model / header port
+009bde70	0099aed0	?Release@SubA@@QAE_JXZ	skipped-port	special member / operator: needs a model / header port
+009c7060	0129b424	??_7CACompressor_Retail@@6B@	skipped-port	vftable: needs a model / header port
+009c7060	01245974	??_7CCompressorZlib_Retail@@6B@	skipped-port	vftable: needs a model / header port
+009c7060	005290e0	??0?$CRetailVector@E@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+009c82c0	009cb1f0	?reserve@?$CArray@VCDataBankTextEntry@NGameText@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+009c82c0	009cb2a0	?reserve@?$CArray@VCDataBankGroupEntry@NGameText@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+009cb910	0099e4b0	?HelperReset@C3DAnimationBlendState@@QAEXXZ	skipped-port	special member / operator: needs a model / header port
+009ccdf0	0099ed10	?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ	skipped-port	class CCharString comes from an included header that lacks the PDB member (header opt-in route)
+009cd3c0	009d2110	?Clear@CFilenameVector@@QAEXXZ	skipped-port	template scope or template argument (shared-header route)
+009cd850	009d2110	??1CSmallFilenameVector@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+009cfb70	009b7b10	?DeallocateUnusedMemory@CCRCVectorMap@@QAEXXZ	skipped-port	template scope or template argument (shared-header route)
+009d0380	009cbfe0	?GetRecoveryFilePath@CBankFile_Retail@@QAE?AVCWideString@@XZ	skipped-port	PDB member is private: friend would name the stand-in class CBankFile_Retail (NF281 D1: held)
+009d0380	009cfbc0	?ReadEntryList@CBankFile_Retail@@QAE_NAAVCFileDataInputStream@@KK@Z	skipped-port	PDB member is private: friend would name the stand-in class CBankFile_Retail (NF281 D1: held)
+009d3100	009d2110	?CInner_dtor@@YIXPAUCInner@@@Z	skipped-port	template scope or template argument (shared-header route)
+009d3a20	009d1bb0	??$fill@UElement@N009d3a20@@@N009d3a20@@YIXPAUElement@0@0ABU10@@Z	skipped-port	template function instance (function / member template: shared-header route)
+009d51d0	009cb960	?OpenReadWrite@CBankFile_Retail@@QAEXABVCCharString@@KK@Z	done	batch b6 ACCEPT (handed back)
+009e1750	009de890	??0CQuickDrawTriInfo@QuickDraw@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+009e2e30	0099a2f0	??0CBaseObject@N_0099a2f0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+009e6fa0	0099efb0	??4SymbolString@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+009e7bd0	006fcf10	?DestructSecondMember_006fcf10@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+009edfe0	0099ec30	??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+009edfe0	0129c3e4	??_7CGenericVar@FableCons_009edfe0@@6B@	skipped-port	vftable: needs a model / header port
+009ee180	0099ec30	??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+009ee180	0129c400	??_7CConsoleCommandLine@FableCons_009ee180@@6B@	skipped-port	vftable: needs a model / header port
+009f1540	009f1560	?DestroyCodeSectionManager@@YIXPAVCCodeSectionManager@@@Z	done	batch b6 ACCEPT (handed back)
+009f6fe0	009f69b0	??0CElement48_009f69b0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+009f9a90	009f9450	??0CProfile@N009f9a90@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+009f9a90	009f9930	??0CChildVector@N009f9a90@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+009f9ee0	009e3830	?Initialise@CPixelFormatByteLengthView@@QAEXI@Z	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+009fc540	009fc170	_Helper_9fc540@4	residue-next	spelling not parsed
+009fd640	00a696d0	?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z	done	batch b4, landed by the coordinator
+009fe380	0099a2d0	??0CBaseNative@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+009fe380	0129c89c	?g_FrameDataVtable@@3PAPAXA	skipped-port	vftable: needs a model / header port
+009fe380	0129c880	?g_ManagedTextureVtable@@3PAPAXA	skipped-port	vftable: needs a model / header port
+009fe380	009fbec0	??0CResourceNative@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+009fe380	009fbf20	?SetResourceSize@CResourceNative@@QAEXK@Z	skipped-port	class CResource comes from an included header that lacks the PDB member (header opt-in route)
+009ff440	00a016f0	?resize@FrameArray@@QAEXI@Z	skipped-port	template scope or template argument (shared-header route)
+009ff6b0	009ff220	?UploadFrame@CFrameData_009ff6b0@@QAE_NJ@Z	skipped-port	nested class scope
+009ff8b0	00a01820	?Notify@Sub@@QAEXPAX@Z	skipped-port	template scope or template argument (shared-header route)
+00a006e0	0099a2e0	??1CBase_0099a2e0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00a044b0	013cb508	?g_pRenderStateManager@@3PAVCRenderStateManager@@A	done	batch b5 ACCEPT (handed back)
+00a07980	013cb508	?g_pRenderStateManager_013cb508@@3PAVCRenderStateManager@@A	done	batch b5 ACCEPT (handed back)
+00a14b40	00a02db0	??1CBase_00a02db0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00a15670	00a373b0	??0CNavigatorBase_00a373b0@@QAE@J@Z	skipped-port	special member / operator: needs a model / header port
+00a16d50	0099e4b0	?Init@SubInit@@QAEXXZ	skipped-port	special member / operator: needs a model / header port
+00a26660	00a2c210	?reserve@?$CArray@VC3DMeshInfo@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00a26660	00a2c2b0	?reserve@?$CArray@VCPhysicsMeshInfo@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00a26660	00a2c360	?reserve@?$CArray@VC3DAnimationInfo@@@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00a2bc70	00a2b4e0	??4CElement40_00a2b4e0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a2d6c0	00a2cf50	??4CResourceRef_00a2d6c0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a2daf0	00a2b970	?ctor2@AllocSecond@@QAEXPAUCArrayUL@@@Z	skipped-port	special member / operator: needs a model / header port
+00a2ed10	00a316b0	?LowerBound@CHelperPointMap@@QAEPAUSHelperPointEntry@@ABK@Z	skipped-port	template scope or template argument (shared-header route)
+00a31e70	0099ec30	??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00a35330	00a351b0	?SortRecords@@YIXPAUCRecord38@@0UCRecordCompare@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00a3ab00	00a3a9c0	?ZlibAlloc@@YAPAXPAXII@Z	skipped-port	class CCompressorZlib comes from an included header that lacks the PDB member (header opt-in route)
+00a3ab00	00a3aa00	?ZlibFree@@YAXPAX0@Z	skipped-port	class CCompressorZlib comes from an included header that lacks the PDB member (header opt-in route)
+00a40df0	00a3fdc0	??$swap@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@std@@YIXAAU?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@0@0@Z	skipped-port	template function instance (function / member template: shared-header route)
+00a42fc0	00a42ea0	?BuildLipSync@CLipSyncEntryData@@QAEXXZ	skipped-port	nested class scope
+00a44740	00a446a0	?MicrothreadEntry@@YAXPAX@Z	residue-next	non-call reference (address taken / member pointer)
+00a44840	00a44690	?YieldMicrothread@@YAXXZ	done	batch b3 ACCEPT (handed back)
+00a49b70	0099ec30	??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00a55400	00a555c0	?Override_00a555c0@CMulti_00a555c0@@UAEXXZ	skipped-port	special member / operator: needs a model / header port
+00a5aca0	00a5ae00	?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z	skipped-port	special member / operator: needs a model / header port
+00a5d8b0	00a5e9c0	??4?$CArray@USStreamInput@@@@QAEAAV0@ABV0@@Z	skipped-port	special member / operator: needs a model / header port
+00a63db0	0129aaf4	?EmptyString@@3PADA	skipped-port	class CCharString comes from an included header that lacks the PDB member (header opt-in route)
+00a64530	013d28d4	?g_LastAllocatorUsage_013d28d4@@3JA	done	batch b5 ACCEPT (handed back)
+00a64530	013d28d8	?g_LastAllocatorChunkCounter_013d28d8@@3JA	done	batch b5 ACCEPT (handed back)
+00a64590	013d28d4	?g_AllocatorAlignment@@3KA	done	batch b5 ACCEPT (handed back)
+00a64590	013d28d8	?g_AllocatorAlignmentShift@@3KA	done	batch b5 ACCEPT (handed back)
+00a64e20	013d28d4	?g_LastAllocatorUsage_013d28d4@@3KA	done	batch b5 ACCEPT (handed back)
+00a64e20	013d28d8	?g_LastAllocatorChunkCounter_013d28d8@@3KA	done	batch b5 ACCEPT (handed back)
+00a65260	013d28d4	?g_CurrentAlignment@@3KA	residue-next	reference inside a macro expansion
+00a65260	013d28d8	?g_CurrentAlignmentShift@@3KA	residue-next	reference inside a macro expansion
+00a663d0	00a65f40	?InternalAlloc@CMemoryAllocatorFixedSizeChunks@@QAEKKPAPAX@Z	skipped-port	class CMemoryAllocatorFixedSize comes from an included header that lacks the PDB member (header opt-in route)
+00a69830	013d28e8	?g_bStealPendingTextures@@3_NA	skipped-port	PDB member is private: friend would name the stand-in class CPreallocTexturePool (NF281 D1: held)
+00a6bcd0	00a6b000	??$fill@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV1@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00a792e0	00a83fd0	?clear@CNavConnectorNodeMap@@QAEXXZ	skipped-port	template scope or template argument (shared-header route)
+00a82620	00517720	??4CElement4_00517720@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a828c0	00a81d90	??$sort_heap@PAV?$pair@_K_N@std@@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@0V?$CKeyPairCompareLess@_K_N@@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00a829e0	00a81e80	??$sort_heap@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@0V?$CKeyPair	residue-next	not demangled
+00a85360	00a80b80	??0CArrayNodes@N00a85360@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00a85360	00a83170	??0CLineListVector@N00a85360@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00a85360	00a83a30	??0CSwitchableLineVector@N00a85360@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00a85740	00a80ee0	??4SVector0C_0@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a85740	00a83d70	??4SVector0C_C@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a85740	00a84940	??4SVector0C_18@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a85810	00a80ee0	??4?$vector@J@std@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00a85810	00a83d70	??4?$vector@K@std@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00a85810	00a84940	??4?$vector@U?$pair@JUSMapValue12@@@std@@@std@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00a85870	00a80ee0	??4SVectorA@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a85870	00a83d70	??4SVectorB@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a85870	00a84940	??4SVectorC@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00a86b30	00a868c0	?Calculate@CPhysicsFacesSegmentBranch@@SI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JPAVCPlane@@PAV4@4@Z	skipped-port	template scope or template argument (shared-header route)
+00a97f70	00a95b00	??$fill@UElement@N00a97f70@@@N00a97f70@@YIXPAUElement@0@0ABU10@@Z	skipped-port	template function instance (function / member template: shared-header route)
+00aa5720	00aa78c0	?WriteToFile@CChunkedFileSuperChunkBase@@QBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	done	batch b6 ACCEPT (handed back)
+00aaf850	00aafd90	?Reserve@CMatrixArray@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00ac8960	00ad3a10	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00ad62b0	00ad3a10	??0CIndexList@N00ad62b0@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00ad6ae0	00ad3a10	??0SRetailSet_00ad6ae0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00ad75d0	00ad26d0	?Copy@First@@QAEXPAX@Z	skipped-port	special member / operator: needs a model / header port
+00ad75d0	00ad2730	?Copy@Second@@QAEXPAX@Z	skipped-port	special member / operator: needs a model / header port
+00ad7e80	00ad4a70	??1Element@N00ad7e80@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00ad7e80	00ad3a10	??0RetailSet@N00ad7e80@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00ad88c0	00ad83a0	??1CMember_00ad83a0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00ad9b20	00a96e40	??0CGroupToIndexMap@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00adc120	0045bc09	??4SArray0C_0045bc09@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00adc330	00a96e40	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$less@K@2@@std@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00adce60	00a96e40	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00ae7880	00ad3a10	??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00ae9df0	00ae98e0	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00aeb850	013d2e14	?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A	skipped-port	template scope or template argument (shared-header route)
+00aee240	00af0880	??0CEnginePrimitiveParticleGroup2D@@QAE@JABVCMatrix3x4@@ABVC2DVector@@_N2@Z	residue-next	row: clang errors at HEAD (porary object of type 'CEnginePrimitiveParticleGroup2D' [-Waddress-of-temporary])
+00aeefe0	00aeef40	?AddParticleSystem@CParticleEmitter@@QAEXPAVCParticleSystem@NParticleEngine@@@Z	held	gated in b1: name_gate WORSE (12 -> 13 FAIL lines)
+00af10e0	006e2500	??1SUpdateParameters@NParticleEngine@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00af4530	00af28c0	?CreateComponent@CPSCFactory@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@2@@Z	residue-next	overlapping edits
+00af4530	00aeab00	?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ	residue-next	overlapping edits
+00af5900	0099a2e0	??1CBase@NParticleEngine@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00af7ca0	00af7c10	?CDecal_Dtor@@YIXPAUCDecal@@@Z	skipped-port	class CDecal comes from an included header that lacks the PDB member (header opt-in route)
+00af7ca0	00af8ad0	?CDecal_OpDelete@@YIXPAUCDecal@@@Z	skipped-port	special member / operator: needs a model / header port
+00af89a0	00af8780	?Helper_af8780@@YIXPAVCInputProcessManager@@@Z	skipped-port	template scope or template argument (shared-header route)
+00b23170	00b230e0	?Destroy_00b230e0@@YIXPAX@Z	skipped-port	template scope or template argument (shared-header route)
+00b23b90	01436e48	?g_envHost_b23b90@@3PAUCEnvHost@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b26360	01436e58	?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A	done	batch b2 ACCEPT (handed back)
+00b26360	01436e70	?g_pEnginePrimitiveAttachmentManager@@3PAVCEnginePrimitiveAttachmentManager@@A	done	batch b2 ACCEPT (handed back)
+00b27ee0	009f32a0	?InitialiseAsDepthBuffer@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z	skipped-port	class CSurface comes from an included header that lacks the PDB member (header opt-in route)
+00b2c4e0	009ccdc0	?FindEntry@CGraphicDataBank@@QAEKABVCCharString@@@Z	done	batch b6 ACCEPT (handed back)
+00b2c4e0	009cd620	?AddEntry@CGraphicDataBank@@QAEXABVCCharString@@K0V?$CCountedPointer@UCBankStateBlock@@@@@Z	skipped-port	template scope or template argument (shared-header route)
+00b2c4e0	009ce8d0	?BeginUpdateEntries@CGraphicDataBank@@QAEXXZ	done	batch b6 ACCEPT (handed back)
+00b2ef70	005bb346	??0CRetailVector_00b2ef70@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00b31d10	0143b8e0	?g_block_0143b8e0@@3USBlock112@@A	residue-next	stand-in has a body or several declarations in the row (inline model)
+00b32820	00b93df0	?ResetRenderLists@CEngineScene@@QAEXXZ	skipped-held	target identity unproven (NF443: 0x00B93DF0 is mislabelled UnloadBoneConfigs; one source only)
+00b38cc0	00b38d10	?Override_00b38d10@CMulti_00b38d10@@UAEXXZ	skipped-port	special member / operator: needs a model / header port
+00b3b1a0	01436ea8	?g_pEngine_01436ea8@@3PAUCEngineGlobal_01436ea8@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b3eb90	0098d710	??1CLayoutBase@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00b428e0	01436ea8	?gStaticMapEngineState@@3PAUCStaticMapEngineState@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b428e0	009e9f40	?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b495a0	00b48c70	?sub_b48c70@@YIHPAVCInputProcessManager@@@Z	skipped-port	template scope or template argument (shared-header route)
+00b495f0	00b48d40	@MemberDtor_686df0_00b48d40@4	skipped-port	template scope or template argument (shared-header route)
+00b495f0	012a20f0	?g_vtbl_CInputProcessManager_012a20f0@@3QBQBXB	skipped-port	vftable: needs a model / header port
+00b52b30	01436e48	?g_pEngineGlobals_01436e48@@3PAUSEngineGlobals_01436e48@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b54e30	01436e48	?g_pEngineEnvironment_01436e48@@3PAVCEngineEnvironment@@A	done	batch b2 ACCEPT (handed back)
+00b59730	012a2544	?FableVtbl_CEngineComponent_b59730@@3PAPAXA	skipped-port	vftable: needs a model / header port
+00b59800	00bdefc0	??0CLocalDetailMap_00bdefc0@@QAE@PAUSMapEntry@@@Z	skipped-port	special member / operator: needs a model / header port
+00b5a160	01436e1c	?g_pDisplayManager_01436e1c@@3PAUCDisplayManager_01436e1c@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b63010	01436e8c	?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b665e0	01436e1c	?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A	done	batch b2 ACCEPT (handed back)
+00b684f0	00bdc020	?UpdateBackgroundTesselation@CEngineLandscapeMapCallView@@QAEXXZ	skipped-port	class CEngineLandscapeMap comes from an included header that lacks the PDB member (header opt-in route)
+00b684f0	00bdc180	?UpdateBackgroundLOD@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	skipped-port	class CEngineLandscapeMap comes from an included header that lacks the PDB member (header opt-in route)
+00b684f0	00bd9ce0	?ClearTexturePool@CEngineLandscapeMemoryManagerCallView@@QAEXXZ	skipped-port	class CEngineLandscapeMemoryManager comes from an included header that lacks the PDB member (header opt-in route)
+00b76bc0	01396dc8	?g_renderStateValue_01396dc8@@3KA	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b76bc0	01436e18	?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b77e20	01436e8c	?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b7c510	01437884	?$S1@?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	skipped-port	special member / operator: needs a model / header port
+00b81230	00b80940	?CalculateRunState@CEngineSimulationBase@@QAEJABVC3DVector@@M@Z	skipped-port	PDB member is protected: friend would name the stand-in class CEngineClothSimulationAnimatedMesh (NF281 D1: held)
+00b81d60	00b83d30	?clear@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	skipped-port	template scope or template argument (shared-header route)
+00b86510	00b866a0	?Override_00b866a0@CMulti_00b866a0@@UAEXXZ	skipped-port	special member / operator: needs a model / header port
+00b86a10	009bf5e0	?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z	residue-next	overlapping edits
+00b86a10	01436e1c	?g_buyHost_b86a10@@3PAUCBuyHost@@A	residue-next	overlapping edits
+00b870a0	013cb508	?g_pRenderStateManager_013cb508@@3PAUCRenderStateManagerCaptureView@@A	residue-next	generated text needs a fix (precheck)
+00b87680	01436e18	?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b92450	01436e58	?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b98560	00b97af0	?DestructMember_00b97af0@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+00b990b0	01436e48	?g_pEngineSystem_01436e48@@3PAUSEngineSystem_01436e48@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00b99d90	01436e1c	?g_pEngineDisplay@@3PAUCEngineDisplay@@A	residue-next	generated text needs a fix (precheck)
+00b9c150	00beb550	?SubPrim_Delete@@YIXPAUCEngineSubPrimitiveGameMesh@@@Z	skipped-port	special member / operator: needs a model / header port
+00b9de90	00b817d0	?AddSimulationInfo@CEngineSimulationManager_Methods@@QAEXABUSimulationInfoPointer@@_N1@Z	skipped-port	template scope or template argument (shared-header route)
+00b9e570	00b9d8e0	?BaseUpdate@C@@QAEXAAUP@@K@Z	held	gated in b3: name_gate WORSE (6 -> 7 FAIL lines)
+00ba95d0	009fd150	?GetBlankTexture@CGraphicDataBankFull@@QBEPBVCTexture@@W4ETextureType@@@Z	residue-next	generated text needs a fix (precheck)
+00babf70	00b98b10	??0CEngineSubPrimitiveOcclusionTest@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	skipped-port	special member / operator: needs a model / header port
+00bad2e0	01436e18	?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00bad2e0	01436e84	?g_pPrimitiveManagers@@3PAUCEnginePrimitiveManagerTable@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00bb17b0	00beb550	?freeMem@CEngineSubPrimitiveGameMesh@@QAEXXZ	skipped-port	special member / operator: needs a model / header port
+00bb6980	00b8fd40	?Method@C@@QAEXH@Z	held	gated in b1: objgate NOT_EQ; census TOO_MANY: the witness 00bb6980 is in the batch and the line can be neither deleted nor rewitnessed; NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+00bb8090	01396f9c	?g_renderStateDefault_01396f9c@@3KA	skipped-port	PDB member is private: friend would name the stand-in class CEnginePrimitiveManagerParticleDecalGroupMethods (NF281 D1: held)
+00bbce10	0084ace0	?remove@CIdList@@QAEXABJ@Z	skipped-port	template scope or template argument (shared-header route)
+00bbd1a0	00bbdd40	?Resize@CIteratorArray@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00bc5ae0	00bc5e90	?reserve_00bc5e90@CRetailHandleVector@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00bc64d0	00bc5e90	?Add@CInner@@QAEXH@Z	skipped-port	template scope or template argument (shared-header route)
+00bc7f70	00b8fd40	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveLine@@QAEXM@Z	skipped-port	class CEngineInternalPrimitiveBase comes from an included header that lacks the PDB member (header opt-in route)
+00bca770	012a69dc	?CEngineDynamic3DResourceManagerNativeVTable@@3PADA	skipped-port	vftable: needs a model / header port
+00bca770	012a69ec	?CEngineVertexBufferPoolNativeVTable@@3PADA	skipped-port	vftable: needs a model / header port
+00bca770	00a5d5f0	?GetVertexShader@CShaderResource@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z	skipped-ruling	parameter count differs (identity research)
+00bcb800	01436e98	?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00bcbc00	00b8fd40	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveSpriteTrail@@QAEXM@Z	skipped-port	class CEngineInternalPrimitiveBase comes from an included header that lacks the PDB member (header opt-in route)
+00bcbc00	00bcc3b0	?resize@CSpriteTrailVector@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00bcbea0	012a69dc	??_7CEngineDynamic3DResourceManager@@6B@	skipped-port	vftable: needs a model / header port
+00bcd660	00b8fd40	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveWeaponTrail@@QAEXM@Z	skipped-port	class CEngineInternalPrimitiveBase comes from an included header that lacks the PDB member (header opt-in route)
+00bceb40	0143b8e0	?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A	done	batch b5 ACCEPT (handed back)
+00bdc4f0	00bdc450	?cl_h_00bdc4f0@@YIXPAUS@@@Z	residue-next	stand-in declaration shares its line
+00bde860	00a98910	??1CTemporaryBuffer@@QAE@XZ	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00bde860	01436ea8	?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00be2520	00beb550	?FreeMemory@CEngineSubPrimitiveGameMesh@@QAEXXZ	skipped-port	special member / operator: needs a model / header port
+00be3660	01436ea8	?g_pEngine_01436ea8@@3PAVCEngine@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00be6090	0129b860	??_7Movable@Native@@6B@	skipped-port	vftable: needs a model / header port
+00be6090	00bfc410	??1EdgeStrip@Native@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00be61b0	01436ea8	?g_pEngine@@3PAUCEngineGlobal@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00be8920	01436ea8	?DAT_01436ea8@@3PAEA	residue-next	stand-in declaration not in the row file (header / implicit / not located)
+00bea110	01436e24	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	done	batch b3 ACCEPT (handed back)
+00beaa30	01436ea8	?g_asyncRoot@@3PAUAsyncRoot@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00bec8b0	00bec680	?Inner_CollectStats@@YIXPAVCEngineInternalPrimitiveMeshBase@@AAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	skipped-port	template scope or template argument (shared-header route)
+00becba0	00beeb80	?reserve@CCompositeSurfaceMap@@QAEXK@Z	skipped-port	template scope or template argument (shared-header route)
+00bef9c0	005bb346	??0CRetailVector_00befbc0@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00bf3380	00a63150	?Initialise@CVertexBufferWin32Native@@QAE_NHJJKH@Z	skipped-port	class CVertexBufferWin32 comes from an included header that lacks the PDB member (header opt-in route)
+00bf9cc0	00bfb750	?IsObjectOffsetsInRange@@YI_NPAPAVC4DVector@@PAXJ@Z	skipped-port	template function instance (function / member template: shared-header route)
+00bfb210	01436ea8	?g_pEngineLandscape@@3PAUSEngineLandscape@@A	skipped-port	listed for the NF482 class-port route (work/b2_classport.tsv)
+00bfc600	00bfc880	??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryD	residue-next	not demangled
+00bfc600	00bfca20	??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@	residue-next	not demangled
+00bfc600	00bfcbc0	??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@P	residue-next	not demangled
+00bfc600	00bfcd60	??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselation	residue-next	not demangled
+00bfddd0	012a835c	?CLandscapeLayerMesh_vtbl@@3PAXA	skipped-port	vftable: needs a model / header port
+00c27a60	00c22040	?Add@CRegistry_00c27a60@@QAEXPAUCInventoryItem_00c27a60@@@Z	residue-next	parameter 0 type struct CInventoryItem_00c27a60 * -> long
+00c29ee0	00c222b0	?AddGroup@CSteeringGroupList@@QAEXPAUCSteeringGroup@@@Z	residue-next	parameter 0 type struct CSteeringGroup * -> long
+00cb5b90	009f0320	??0CParticleMorphManager@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00cb5b90	00413590	?Reset@CParticleMorphManagerPointer@@QAEXPAUCParticleMorphManager@@@Z	skipped-port	template scope or template argument (shared-header route)
+00cb5b90	013caa68	?g_pParticleMorphManager@@3UCParticleMorphManagerPointer@@A	skipped-port	template scope or template argument (shared-header route)
+00cb8230	00cb8d30	?DeleteData@CEntityScriptBindingBase@@QAEXXZ	skipped-port	template scope or template argument (shared-header route)
+00cbb4d0	00cba700	??4Element@N00cbb4d0@@QAEAAU01@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+00cbbad0	00cba700	??4SBindingPair@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00cd25e8	00905330	??0CElement16_00905330@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00cd2757	004abe90	??0CScriptThingRetail@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00cd2afd	008abd10	?destroy@Pair@@QAEXPAUAlloc@@@Z	skipped-port	special member / operator: needs a model / header port
+00cdff50	004aa840	??1ScriptThingCopy@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00ce0ec0	00f35b40	??1CFrontEndScreen@NUISystem@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00ce15e0	008ab1e0	??4CHandlePImp@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00d169e0	004aa840	??1CScriptThingRuntime@@UAE@XZ	skipped-port	special member / operator: needs a model / header port
+00d169e0	004abe90	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	skipped-port	special member / operator: needs a model / header port
+00d169e0	01238c8c	??_7CScriptThingRuntime@@6B@	skipped-port	vftable: needs a model / header port
+00d169e0	012ca5e0	??_7CSpawnedFuncPhase3@@6B@	skipped-port	vftable: needs a model / header port
+00d16dc0	012ca5e0	??_7CSpawnedFuncBounty@@6B@	skipped-port	vftable: needs a model / header port
+00d1cac0	008ac970	??1CScriptThingVector@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00d1cbd0	00cdbc90	??1CMember_00cdbc90@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00d246c0	0099a430	??1CBaseObjectDtor@@UAE@XZ	skipped-port	special member / operator: needs a model / header port
+00d246c0	008ab1e0	??4CCountedPointerWords@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00d246c0	0126008c	??_7CScriptGameResourceObjectBaseDtor@@6B@	skipped-port	vftable: needs a model / header port
+00d246c0	007e74d0	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	skipped-port	virtual PDB member on the row's own model of CScriptGameResourceObjectScriptedThingBase (layout)
+00d34d10	004abe90	??0CElement12_004abe90@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00d34ec0	012ccc50	??_7CDefWithByteVector@@6B@	skipped-port	vftable: needs a model / header port
+00d34ec0	00d34f00	??0CByteVector@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00d34fd0	00462e78	??4?$vector@_N@std@@QAEAAV01@ABV01@@Z	skipped-port	special member / operator: needs a model / header port
+00d408b0	01231710	??_7CBaseClassNative@@6B@	residue-next	row: clang errors at HEAD (: error: deleted function '~CSpeedFriend' cannot override a non-deleted function)
+00d408b0	004aa840	??1ScriptMethods@@UAE@XZ	residue-next	row: clang errors at HEAD (: error: deleted function '~CSpeedFriend' cannot override a non-deleted function)
+00d408b0	004abe90	??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z	residue-next	row: clang errors at HEAD (: error: deleted function '~CSpeedFriend' cannot override a non-deleted function)
+00d6b240	0143e8e0	?g_ZeroVector@@3VC3DVector@@A	residue-next	row: clang errors at HEAD ( error: deleted function '~CHTE_Audience' cannot override a non-deleted function)
+00d7c2e0	00ce1110	??0CActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@QAE@PAVCScriptThing@@III@Z	skipped-port	special member / operator: needs a model / header port
+00d7c2e0	00ce10b0	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d7c2e0@@@Z	skipped-port	special member / operator: needs a model / header port
+00d7c6d0	009ac310	?AutoTinyMemberDestructor_009ac310@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+00d7fab0	00ce1110	??0CActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@QAE@PAVCScriptThing@@III@Z	skipped-port	special member / operator: needs a model / header port
+00d7fab0	00ce10b0	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d7fab0@@@Z	skipped-port	special member / operator: needs a model / header port
+00d82210	00ce1110	??0CActiveEntityScriptBase@EntityScriptBinding_00d82210@@QAE@PAVCScriptThing@@III@Z	skipped-port	special member / operator: needs a model / header port
+00d82210	00ce10b0	??0?$CCountedPointer@UCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@@QAE@PAUCActiveEntityScriptBase@EntityScriptBinding_00d82210@@@Z	skipped-port	special member / operator: needs a model / header port
+00d844a0	00ce1110	??0CActiveEntityScriptBase@EntityScriptBinding_00d844a0@@QAE@PAVCScriptThing@@III@Z	skipped-port	special member / operator: needs a model / header port
+00d84b20	009ac310	?AutoTinySecondMemberDestructor_009ac310@@YIXPAX@Z	skipped-port	special member / operator: needs a model / header port
+00d874f0	004aa840	??1CScriptThingCopy@@UAE@XZ	skipped-port	special member / operator: needs a model / header port
+00d874f0	004abe90	??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00d89580	00ce1110	??0CActiveEntityScriptBase@EntityScriptBinding_00d89580@@QAE@PAVCScriptThing@@III@Z	skipped-port	special member / operator: needs a model / header port
+00ddd030	007e72a0	?Construct@CScriptedThingStorage@@QAEXXZ	skipped-port	special member / operator: needs a model / header port
+00df2d30	006e7ab0	??1CMovieImpPointer@@QAE@XZ	residue-next	row: clang errors at HEAD (ror: deleted function '~CFireHeartHolder' cannot override a non-deleted function)
+00e02e50	00f35b10	?SetPredicate@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	held	gated in b1: census TOO_MANY: the witness 00e02e50 is in the batch and the line can be neither deleted nor rewitnessed
+00e03810	00f35b10	?RegisterFilter@CBanditCronies@CQ_TraderEscortScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	done	batch b1 ACCEPT (handed back)
+00e0e2e0	012e0088	??_7CSpawnedFunc1@@6B@	skipped-port	vftable: needs a model / header port
+00e2a320	006e7ab0	??1CResourcePImp@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00e5f2b0	00411570	?Compare_00411570@@YIJPBD0@Z	residue-next	row: clang errors at HEAD (ror: deleted function '~CHenchmanComment' cannot override a non-deleted function)
+00e6aac0	01238c8c	??_7CScriptThingArg@@6B@	skipped-port	vftable: needs a model / header port
+00e6aac0	00e6ad20	?WatchForAcolyteDeath@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	residue-next	non-call reference (address taken / member pointer)
+00e80d60	00cbfb7d	?RunCutsceneMacro@Row00e80d60@@YIXABVCCharString@@PAUCCutsceneCastMap@1@HPAUCCutsceneArgMap@1@HH@Z	skipped-port	template scope or template argument (shared-header route)
+00e80d60	0099a3b0	?CopyBase@CScriptGameResourceObjectScriptedThingBase@Row00e80d60@@QAEXABU12@@Z	skipped-port	special member / operator: needs a model / header port
+00e80d60	00cd3d2e	??ACCutsceneCastMap@Row00e80d60@@QAEAAUCScriptGameResourceObjectScriptedThingBase@1@ABVCCharString@@@Z	skipped-port	special member / operator: needs a model / header port
+00ead800	004abe90	??0CScriptThing_Calls@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00edc720	00edc980	?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	residue-next	non-call reference (address taken / member pointer)
+00edc720	00edcb80	?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	residue-next	non-call reference (address taken / member pointer)
+00eed6b0	00f35b10	?SetPredicate@CSignpost@CPersonalScript_alextestScript@NScript@@QAEXABVCIsThingAlive@3@@Z	residue-next	generated text needs a fix (precheck)
+00eed6b0	004abe90	??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z	skipped-port	special member / operator: needs a model / header port
+00ef7800	00ef7ab0	??1CIsThingStored@NScript@@UAE@XZ	residue-next	row: clang errors at HEAD (6: error: deleted function '~COpinionMan' cannot override a non-deleted function)
+00ef7800	012c2fe8	??_7CIsThing@NScript@@6B@	residue-next	row: clang errors at HEAD (6: error: deleted function '~COpinionMan' cannot override a non-deleted function)
+00ef7800	00ef7b50	??0CPredicate_And@NScript@@QAE@ABUCIsThing@1@ABVCIsThingAlive@1@@Z	residue-next	row: clang errors at HEAD (6: error: deleted function '~COpinionMan' cannot override a non-deleted function)
+00ef7800	012f6818	??_7CPredicate_And@NScript@@6B@	residue-next	row: clang errors at HEAD (6: error: deleted function '~COpinionMan' cannot override a non-deleted function)
+00f083a0	012f7ebc	??_7CSpawnedFuncEnemyDeath@@6B@	skipped-port	vftable: needs a model / header port
+00f08a30	012f7ebc	??_7CSpawnedFuncAmbush@@6B@	residue-next	row: clang errors at HEAD (ror: deleted function '~CAT_Phase1Archer' cannot override a non-deleted function)
+00f1cb50	00ce1110	??0CActiveEntityScriptBase@ArenaBinding@@QAE@PAVCScriptThing@@III@Z	skipped-port	special member / operator: needs a model / header port
+00f1cb50	00ce10b0	??0?$CCountedPointer@UCActiveEntityScriptBase@ArenaBinding@@@@QAE@PAUCActiveEntityScriptBase@ArenaBinding@@@Z	skipped-port	special member / operator: needs a model / header port
+00f25f60	00f25f90	??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00f274d0	00f270d0	??1CCreatureEntry@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00f274d0	00f27650	??0CCreatureEntry@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+00f283d0	00f25c60	??0CElement60_00f25c60@@QAE@ABU0@@Z	skipped-port	special member / operator: needs a model / header port
+00f2a0f0	00f2a0d0	?AllocCCutsceneDef@@YAPAVCDefClassBase@@XZ	residue-next	non-call reference (address taken / member pointer)
+00f2a0f0	00f29fa0	?AllocCRegionScriptDef@@YAPAVCDefClassBase@@XZ	residue-next	non-call reference (address taken / member pointer)
+00f2a0f0	00f29f40	?AllocCScriptDef@@YAPAVCDefClassBase@@XZ	residue-next	non-call reference (address taken / member pointer)
+00f37390	009f32a0	?CreateDepthBufferSurface@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z	skipped-port	class CSurface comes from an included header that lacks the PDB member (header opt-in route)
+00f37390	0122f84c	?g_CSurfaceVtable@@3PAPAXA	skipped-port	vftable: needs a model / header port
+00f38410	00514160	??0CArrayLong@N00f38410@@QAE@ABU01@@Z	skipped-port	special member / operator: needs a model / header port
+01223d20	013bc870	?g_CThreadedFileManager_013bc870@@3VCThreadedFileManager@@A	residue-next	no reference located
+01224010	009a7ac0	??0CStatic_009a7ac0@@QAE@XZ	skipped-port	special member / operator: needs a model / header port
+01224010	013ca79c	?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	residue-next	no reference located
+01228bb0	013b8998	?g_pointer_013b8998@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+01229190	013ba854	?g_pointer_013ba854@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122a700	013ca7f8	?g_pointer_013ca7f8@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122a830	013caa28	?g_pointer_013caa28@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122a900	013caa40	?g_pointer_013caa40@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122a960	013caa68	?g_pointer_013caa68@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122ab70	013d2e14	?g_pointer_013d2e14@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122abb0	013d2e1c	?g_pointer_013d2e1c@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122abf0	013d2e24	?g_pointer_013d2e24@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)
+0122ac30	013d2e2c	?g_pointer_013d2e2c@@3UCCountedPointerStatic@@A	skipped-port	template scope or template argument (shared-header route)

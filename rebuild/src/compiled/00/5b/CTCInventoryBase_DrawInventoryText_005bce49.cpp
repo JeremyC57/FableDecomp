@@ -26,8 +26,8 @@ public:
     float GetVStringWidth(const CWideString&) const;   // 0x0043E4D0
 };
 
-void __fastcall Draw2DText(C2DVector* position, CWideString* text, CFontBank* font, CRGBColour* colour,
-                           float scale, bool shadow);                    // 0x005BCAFE
+// Naming (NF481 gen): 0x005BCAFE ?Draw2DText@CTCInventoryBase@NInventory@@SIXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@M_N@Z (was ?Draw2DText@@YIXPAVC2DVector@@PAVCWideString@@PAVCFontBank@@PAVCRGBColour@@M_N@Z, STATIC)
+namespace NInventory { class CTCInventoryBase { public: static void __fastcall Draw2DText(C2DVector const &, CWideString const &, CFontBank const &, CRGBColour const &, float, bool); }; }  /* NF481: PDB declaration (bodiless, r3) */                    // 0x005BCAFE
 
 enum ETextLayout {
     TEXT_LAYOUT_LEFT = 0,
@@ -52,5 +52,5 @@ void CTCInventoryBase_Retail::DrawInventoryText(C2DVector position, CFontBank* f
         position.X -= font->GetVStringWidth(*text) * 0.5f;
     else if (layout == TEXT_LAYOUT_RIGHT)
         position.X -= font->GetVStringWidth(*text);
-    Draw2DText(&position, text, font, colour, 1.0f, shadow);
+    NInventory::CTCInventoryBase::Draw2DText(*(&position), *(text), *(font), *(colour), 1.0f, shadow);
 }

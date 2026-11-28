@@ -1,0 +1,85 @@
+addr       parity           behav  name
+00403c20   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00403c20   RELOCATION_MATCH PASS   Init
+004bc410   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+004bc410   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+004bc410   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+004bc410   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bc410   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+004bc410   RELOCATION_MATCH PASS   GetFirstPrimitiveWithDummyObject
+006aa2e0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006aa2e0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+0074a190   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+0074a190   RELOCATION_MATCH PASS   HasHitCreationLimit
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0082d0d0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0082d0d0   RELOCATION_MATCH PASS   DrawGetEditDrawInfo
+008330d0   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008330d0   RELOCATION_MATCH PASS   AutoSetupSexuality
+009914e0   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009914e0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+009914e0   RELOCATION_MATCH PASS   CalcFromPathname
+0099e5a0   WARN RELOC_ALIAS: _strchr -> 00bfeda0 is the import thunk 'MSVCR71.DLL::strchr'
+0099e5a0   RELOCATION_MATCH PASS   FindCharPos
+0099f0a0   RELOCATION_MATCH PASS   operator+=
+009a78d0   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+009a78d0   WARN RELOC_ALIAS: __stricmp -> 00bfeba8 is the import thunk 'MSVCR71.DLL::_stricmp'
+009a78d0   RELOCATION_MATCH PASS   CloseRetailBank
+00a044b0   WARN SHARED_HEADER_AVAILABLE CRenderStateCaptureBlock (engine/CRenderStateCaptureBlock.h)
+00a044b0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a044b0   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+00a044b0   RELOCATION_MATCH PASS   ~CRenderStateManager
+00a07980   WARN SHARED_HEADER_AVAILABLE CRenderStateCaptureBlock (engine/CRenderStateCaptureBlock.h)
+00a07980   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a07980   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+00a07980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a64530   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a64530   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64530   RELOCATION_MATCH PASS   GetNoAreas
+00a64590   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a64590   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64590   RELOCATION_MATCH PASS   GetFragmentation
+00a64e20   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a64e20   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64e20   RELOCATION_MATCH PASS   GetHeaderOverhead
+00bceb40   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+00bceb40   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bceb40   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMesh (engine/CEngineInternalPrimitiveAnimatedMesh.h)
+00bceb40   RELOCATION_MATCH PASS   GetWorldPosition
+
+WINS: 16
+  00403c20 RELOCATION_MATCH CStringParser::?Init@CStringParser@@QAEXABVCCharString@@
+  004bc410 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::GetFirstPrimitiveWithDummyObject
+  006aa2e0 RELOCATION_MATCH CThingPlayerCreature::?DrawPreparePrimitivesForRendering@CThingPlayerCreature@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  0074a190 RELOCATION_MATCH CTCCreatureGenerator::HasHitCreationLimit
+  0082d0d0 RELOCATION_MATCH CThingBuilding::?DrawGetEditDrawInfo@CThingBuilding@@UBE_NMPAVCEditEngineDrawInfo@@@Z
+  008330d0 RELOCATION_MATCH CThingAICreature::AutoSetupSexuality
+  009914e0 RELOCATION_MATCH CCRC::?CalcFromPathname@CCRC@@SIKABVCCharString@@@Z
+  0099e5a0 RELOCATION_MATCH CCharString::FindCharPos
+  0099f0a0 RELOCATION_MATCH CCharString::??YCCharString@@QAEABV0@ABV0@@Z
+  009a78d0 RELOCATION_MATCH CBankFileManager::CloseRetailBank
+  00a044b0 RELOCATION_MATCH CRenderStateManager::??1CRenderStateManager
+  00a07980 RELOCATION_MATCH CRenderStateManager::??_GCRenderStateManager@@UAEPAXI@Z
+  00a64530 RELOCATION_MATCH CMemoryAllocatorVariableSize::GetNoAreas
+  00a64590 RELOCATION_MATCH CMemoryAllocatorVariableSize::GetFragmentation
+  00a64e20 RELOCATION_MATCH CMemoryAllocatorVariableSize::?GetHeaderOverhead@CMemoryAllocatorVariableSize@@UAEKXZ
+  00bceb40 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::GetWorldPosition

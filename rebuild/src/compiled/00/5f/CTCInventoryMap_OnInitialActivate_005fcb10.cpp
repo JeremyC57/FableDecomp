@@ -59,6 +59,8 @@ protected:
     CThingManager& GetThingManager();   // 0x00686AE0
 };
 
+// Naming (NF481 gen): 0x005BD1EB ?OnInitialActivate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnInitialActivate@CTCInventoryBase_Map@@UAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void OnInitialActivate(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Map : public CTCBase {
     virtual void OnInitialActivate();
 
@@ -70,7 +72,7 @@ class CTCInventoryMap : public CTCInventoryBase_Map { public:
 };
 void CTCInventoryMap::OnInitialActivate()
 {
-    CTCInventoryBase_Map::OnInitialActivate();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnInitialActivate();
     CUIDVector* uids = SerialisedTeleporterUIDs.Data;
     if (uids) {
         for (unsigned __int64* it = uids->_M_start; it != uids->_M_finish; ++it) {

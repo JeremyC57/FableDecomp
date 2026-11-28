@@ -25,7 +25,8 @@ class CTCBase;
 #include "engine/CThing.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-bool __fastcall IsAugmentation(long item);           // 0x005D97F0
+// Naming (NF481 gen): 0x005D97F0 ?IsWeapon@CTCInventoryItem@@SI_NJ@Z (was ?IsAugmentation@@YI_NJ@Z, STATIC)
+class CTCInventoryItem { public: static bool __fastcall IsWeapon(long); };  /* NF481: PDB declaration (bodiless, r3) */           // 0x005D97F0
 
 class CTCHero { public:                         // interface type 0x29
     unsigned char _pad_0x00[0xC];
@@ -54,7 +55,7 @@ bool CTCInventory::IsQuickAccessItemUsable(long slot) const
     if (QuickAccessItems[slot] > 0) {
         const CTCHero* hero = 0;
         ParentThing->PeekTC(TCI_HERO, &hero);
-        return hero->AllowAugmentations || !IsAugmentation(QuickAccessItems[slot]);
+        return hero->AllowAugmentations || !CTCInventoryItem::IsWeapon(QuickAccessItems[slot]);
     }
     return false;
 }

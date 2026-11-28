@@ -24,14 +24,15 @@ class CCharStringData { public:                        // 17 bytes
 };
 #pragma pack(pop)
 extern "C" char* __cdecl strchr(const char* text, int c);   // 0x00BFEDA0
-extern char g_emptyCharString[1];                            // 0x0129AAF4
+                            // 0x0129AAF4
 
+// Naming (NF481 gen): 0x0129AAF4 ?NullChar@CCharString@@1DB (was ?g_emptyCharString@@3PADA, DATA)
 class CCharString {
 public:
     CCharStringData* PStringData;               // +0x00
-    const char* GetText() const { return PStringData == 0 ? g_emptyCharString : PStringData->Data.PData; }
+    const char* GetText() const { return PStringData == 0 ? const_cast<char*>(&CCharString::NullChar) : PStringData->Data.PData; }
     long FindCharPos(char c) const;
-};
+protected: static char const NullChar;  /* NF481: PDB member added to the row's model */ };
 
 long CCharString::FindCharPos(char c) const
 {

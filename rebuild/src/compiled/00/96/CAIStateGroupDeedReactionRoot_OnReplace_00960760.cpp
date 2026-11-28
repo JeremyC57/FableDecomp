@@ -77,9 +77,10 @@ struct CTCTutorial {                            // interface 0xD7 (0x006CFE80 is
 //   0x006C9FA0 is ?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z (was CTCTutorialGiver, long, void); Ego_r + FableWin.
 #define FABLE_RETAIL_TUTORIAL_CATEGORIES_PASS26   // the shared ETutorialCategory enum (Ego_d TPI 0xCE58), as 0x005EE418
 #include "engine/ETutorialCategory.h"
+// Naming (NF481 gen): 0x006CFE80 ?IsAttractedToHero@CTCWife@@QBE_NXZ (was ?IsActive@CTCTutorial@@QBE_NXZ, MEMBER)
 class CTCWife { public:                         // interface 0xD7
     void InitiateDivorce();                     // 0x006CEF20
-};
+public: bool IsAttractedToHero(void) const;  /* NF481: PDB member added to the row's model */ };
 class CTCHero { public:                         // interface 0x29
     bool GiveTutorialForCategory(ETutorialCategory category, bool force);   // 0x006C9FA0
 };
@@ -168,7 +169,7 @@ void CAIStateGroup_DeedReactionRoot::OnReplace()
                 }
                 reaction->ReactionFrame = (&reinterpret_cast<const CTCBase*>(reaction)->GetWorld())->GetFrame();
                 const CThingCreatureBase* me = GetCreature();
-                if (me->HasTC(0xd7) && ((const CTCTutorial*)me->GetTC(0xd7))->IsActive()) {
+                if (me->HasTC(0xd7) && reinterpret_cast<const CTCWife*>(((const CTCTutorial*)me->GetTC(0xd7)))->IsAttractedToHero()) {
                     CThing* target = ThingReactingTo.GetPItem();
                     if (target->HasTC(0x29)) {
                         CTCHero* giver = (CTCHero*)target->GetTC(0x29);

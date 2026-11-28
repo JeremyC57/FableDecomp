@@ -81,6 +81,10 @@ class CTexture { public:
 };
 
 class CTextureManager;
+// Naming (NF481 gen): 0x009CE8D0 ?BeginUpdateEntries@CBankFile@@QAEXXZ (was ?BeginUpdateEntries@CGraphicDataBank@@QAEXXZ, MEMBER); 0x009CCDC0 ?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z (was ?FindEntry@CGraphicDataBank@@QAEKABVCCharString@@@Z, MEMBER)
+class CCharString;  // NF481: forward declaration
+class CBankFile { public: void BeginUpdateEntries(void); public: unsigned long FindIndexBySymbol(CCharString const &) const; };  // NF481: PDB declaration (bodiless, r3)
+// NF481: CBankFile member declared in the declaration above
 class CGraphicDataBank { public:
     virtual void v00();
     virtual void v01();
@@ -145,8 +149,8 @@ unsigned long CEngineSurfaceCompositionManager::AddCustomMorphTexture(CTexture& 
         create = 1;
     CustomTextureBankFile.Close();
     CustomTextureBankFile.OpenFileReadWrite(CustomTextureBankFileName, create, 0x1000);
-    CustomTextureBankFile.BeginUpdateEntries();
-    unsigned long index = CustomTextureBankFile.FindEntry(name);
+    reinterpret_cast<CBankFile*>(&(CustomTextureBankFile))->BeginUpdateEntries();
+    unsigned long index = reinterpret_cast<const CBankFile*>(&(CustomTextureBankFile))->FindIndexBySymbol(name);
     if (index == 0) {
         CCountedPointer<CBankStateBlock> state(new CGraphicBankStateBlock);
         state->GetDefault(*state);
@@ -154,7 +158,7 @@ unsigned long CEngineSurfaceCompositionManager::AddCustomMorphTexture(CTexture& 
             CCharString filename("");
             CustomTextureBankFile.AddEntry(name, 0, filename, state);
         }
-        index = CustomTextureBankFile.FindEntry(name);
+        index = reinterpret_cast<const CBankFile*>(&(CustomTextureBankFile))->FindIndexBySymbol(name);
     }
     unsigned long width = NextPowerOfTwo(texture.GetDimensions(0).X);
     unsigned long height = NextPowerOfTwo(texture.GetDimensions(0).Y);

@@ -40,7 +40,8 @@ public:
 };
 class CWorldMap;
 class CGameDefinitionManager;
-bool __fastcall IsToCreateCombatParticleEffects(CThing* creature, CThing* target);   // 0x008F7860
+// Naming (NF481 gen): 0x008F7860 ?IsToCreateCombatParticleEffects@NCombatActionHelpers@@YI_NABVCThing@@PBV2@@Z (was ?IsToCreateCombatParticleEffects@@YI_NPAVCThing@@0@Z, FREE)
+namespace NCombatActionHelpers { bool __fastcall IsToCreateCombatParticleEffects(CThing const &, CThing const *); }  /* NF481: PDB declaration (bodiless, r3) */   // 0x008F7860
 // agentNF57 (q10436): the dust helper is Ego_r.pdb 0x0091BB60 / FableWin.pdb 0x02B0A440
 //   ?CreateDustEffectForCreature@NCombatActionHelpers@@YIXAAVCThingCreatureBase@@ABVCWorldMap@@ABVCGameDefinitionManager@@ABVC3DVector@@PAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 //   (the spelling the landed caller 0x0087CA30 binds); the vector is the STLport one of stlport/fable_containers.h. Was a global
@@ -89,7 +90,7 @@ void CCombatAction_GenericStrikeResponseBase::FrameUpdate()
     CCombatActionBase::FrameUpdate();
     if (CurrentFrame == FrameForDust) {
         CThing* creature = PCreature.GetPItem();
-        if (IsToCreateCombatParticleEffects(creature, PTarget.GetPItem()) && CreateDustEffect) {
+        if (NCombatActionHelpers::IsToCreateCombatParticleEffects(*(creature), PTarget.GetPItem()) && CreateDustEffect) {
             CThingCreatureBase* dustCreature = (CThingCreatureBase*)PCreature.GetPItem();
             NCombatActionHelpers::CreateDustEffectForCreature(*dustCreature, *(&reinterpret_cast<CCreatureActionBase*>(this)->GetWorldMap()), *(&reinterpret_cast<const CCreatureActionBase*>(this)->PeekDefinitionManager()), DustTravelDirection, 0);
         }

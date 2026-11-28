@@ -68,7 +68,9 @@ struct CThingNativeState : CThing {
     }
 };
 
-extern bool FABLE_FASTCALL IsWillingToAttackTarget(CThingAICreature*, CThing*); // 0x008648a0
+// Naming (NF481 gen): 0x008648A0 ?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z (was ?IsWillingToAttackTarget@@YI_NPAVCThingAICreature@@PAVCThing@@@Z, FREE)
+class CThingAICreature;  // NF481: forward declaration
+namespace NCreatureAI { bool __fastcall IsWillingToAttackTarget(CThingAICreature const *, CThing const *); }  /* NF481: PDB declaration (bodiless, r3) */ // 0x008648a0
 // 0x008645E0 Ego_r.pdb + FableWin.pdb ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (name-fix 2026-11-12)
 namespace NCreatureAI { bool FABLE_FASTCALL IsAwareOfThing(const CThingAICreature* creature, const CThing* thing, bool flag); }
 // NF166 (round 10, q11679 / q11691 / q11725): 0x01375550 is ?ConstantFPS@CMainGameComponent@@1JA (protected static long,
@@ -119,7 +121,7 @@ bool CAIStateGroup_SeekEnemyAccess::IsStillRunnable()
         if (((CThing*)PEnemy.GetPItem()) == target) {
             CAIBrain* willingBrain = GetBrain();
             CThingAICreature& attacker = *willingBrain->Creature;
-            if (IsWillingToAttackTarget(&attacker, ((CThing*)PEnemy.GetPItem()))) {
+            if (NCreatureAI::IsWillingToAttackTarget(&attacker, ((CThing*)PEnemy.GetPItem()))) {
                 const CThing* perceived = perception->GetPerceivedThing();
                 if (((CThing*)PEnemy.GetPItem()) == perceived && perception->IsAwareOfThing()) {
                     fable_i32 frames = perception->FramesSinceDirectlyPerceivedThing;

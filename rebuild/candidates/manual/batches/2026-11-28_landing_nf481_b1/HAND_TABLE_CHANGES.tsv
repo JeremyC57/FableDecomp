@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+rewitness	?g_DefaultSerialisationSectionName@@3VCCharString@@A	013bab0c	004caa00	NF481 b1: ?g_DefaultSerialisationSectionName@@3VCCharString@@A -> ?GlobalSectionName@CLevelLoader@@2VCCharString@@A at 013bab0c (rows 004ca390); census: 004caa00 still bind(s) the old symbol
+rewitness	?GetSaveDir@@YI?AVCWideString@@XZ	0041a5b0	0055ea80	NF481 b1: ?GetSaveDir@@YI?AVCWideString@@XZ -> ?GetScoreboardImageCacheDir@NResourceDirectoryNames@@YI?AVCW at 0041a5b0 (rows 0055e850); census: 0055ea80,0055fc90,00561980,005621b0 still bind(s) the old symbol
+rewitness	?IsAugmentation@@YI_NJ@Z	005d97f0	005cbcea	NF481 b1: ?IsAugmentation@@YI_NJ@Z -> ?IsWeapon@CTCInventoryItem@@SI_NJ@Z at 005d97f0 (rows 005849ea); census: 005cbcea,005bec92 still bind(s) the old symbol
+rewitness	?GetItemDefDescription@@YI?AVCWideString@@J@Z	005d9630	005b5cf8	NF481 b1: ?GetItemDefDescription@@YI?AVCWideString@@J@Z -> ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z at 005d9630 (rows 005bc6b3); census: 005b5cf8,005b62fe still bind(s) the old symbol
+rewitness	?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ	00438570	0082ba00	NF481 b1: ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ -> ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ at 00438570 (rows 005beb57); census: 0082ba00,0082be60 still bind(s) the old symbol
+rewitness	?g_bBettingInputEnabled@@3_NA	013bae1d	007e5680	NF481 b1: ?g_bBettingInputEnabled@@3_NA -> ?BettingActive@CTCAIScratchpad@@2_NA at 013bae1d (rows 00691560); census: 007e5680 still bind(s) the old symbol
+rewitness	?OnPropertyChanged@CBaseObject@@QAEXH@Z	004c9840	007cbee0	NF481 b1: ?OnPropertyChanged@CBaseObject@@QAEXH@Z -> ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z at 004c9840 (rows 007a5420); census: 007cbee0 still bind(s) the old symbol

@@ -24,6 +24,8 @@ class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);   // 0x004CC340
+// Naming (NF481 gen): 0x005BF3F1 ?GetItemOfTypeInInventory@CTCInventoryBase@NInventory@@UAEPAVCThing@@J@Z (was ?GetItemOfTypeInInventory@CTCInventoryBase_Retail@@QAEPAVCThing@@J@Z, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual CThing * GetItemOfTypeInInventory(long); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Retail {
     virtual void v00();
     unsigned char _pad_0x04[0x130 - 4];
@@ -45,5 +47,5 @@ CThing* CTCInventoryWeapons::GetItemOfTypeInInventory(long itemType)
         return ((CThing*)((CBaseIntelligentPointer*)&PActiveMeleeWeapon)->GetPItem());
     if (IS_THING_ALIVE(PActiveRangedWeapon) && ((CThing*)((CBaseIntelligentPointer*)&PActiveRangedWeapon)->GetPItem())->GetDefIndex() == itemType)
         return ((CThing*)((CBaseIntelligentPointer*)&PActiveRangedWeapon)->GetPItem());
-    return CTCInventoryBase_Retail::GetItemOfTypeInInventory(itemType);
+    return reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::GetItemOfTypeInInventory(itemType);
 }

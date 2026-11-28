@@ -24,7 +24,9 @@ class CCharString { public:
 #include "engine/C3DVector.h"
 enum EMovementType { MOVEMENT_TYPE_0 };
 
-CCharString __fastcall GetStrafeAnimationName(const C3DVector& a, const C3DVector& b, EMovementType type);   // 0x008E8E50
+// Naming (NF481 gen): 0x008E8E50 ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z (was ?GetStrafeAnimationName@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z, FREE)
+class C3DVector;  // NF481: forward declaration
+namespace NCreatureMode { CCharString __fastcall GetStrafingAnimationName(C3DVector const &, C3DVector const &, EMovementType); }  /* NF481: PDB declaration (bodiless, r3) */   // 0x008E8E50
 
 class C3DAnimationInfo { public:
     float GetNonLoopingDuration() const;             // 0x00A23CE0
@@ -78,7 +80,7 @@ struct CModeStrafe : CModeBase {
 
 float NCreatureMode::CModeStrafe::GetMovementSpeed(const C3DVector& a, const C3DVector& b, EMovementType type) const
 {
-    CCharString name = GetStrafeAnimationName(a, b, type);
+    CCharString name = NCreatureMode::GetStrafingAnimationName(a, b, type);
     CMeshDataBank* bank = CThingCreatureBase::PeekWorld().PMainMeshBank;
     CThingCreatureBase* creature = ParentThing;
     long animIndex = const_cast<CAnimationEntry*>(reinterpret_cast<const CAnimationEntry*>(&creature->GetAnimFromName(name, 0)))->BankIndex;

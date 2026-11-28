@@ -13,8 +13,9 @@ class CCharStringData
 };
 #pragma pack(pop)
 
-extern char g_emptyCharStringBuf;
 
+
+// Naming (NF481 gen): 0x0129AAF4 ?NullChar@CCharString@@1DB (was ?g_emptyCharStringBuf@@3DA, DATA)
 class CCharString
 { public:
     CCharStringData* data;
@@ -23,7 +24,7 @@ protected:
     void MakeOwnCopyOfData();
 public:
     const CCharString& operator+=(const CCharString& rhs);
-};
+protected: static char const NullChar;  /* NF481: PDB member added to the row's model */ };
 
 const CCharString& CCharString::operator+=(const CCharString& rhs)
 {
@@ -32,7 +33,7 @@ const CCharString& CCharString::operator+=(const CCharString& rhs)
         MakeOwnCopyOfData();
 
         CCharStringData* rhsData = rhs.data;
-        char* rhsText = &g_emptyCharStringBuf;
+        char* rhsText = &const_cast<char&>(CCharString::NullChar);
         if (rhsData != 0)
         {
             rhsText = rhsData->text;

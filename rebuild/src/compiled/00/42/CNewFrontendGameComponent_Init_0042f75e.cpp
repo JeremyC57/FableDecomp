@@ -22,7 +22,8 @@ public:
     static T& __fastcall Get();                    // 0x00414C90 (CConsole) ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ (FableWin)
 };
 
-void StaticLoadXMVCode();                                                    // 0x009BCF70
+// Naming (NF481 gen): 0x009BCF70 ?StaticLoadXMVCode@CXMVPlayer@@SIXXZ (was ?StaticLoadXMVCode@@YAXXZ, STATIC)
+class CXMVPlayer { public: static void __fastcall StaticLoadXMVCode(void); };  /* NF481: PDB declaration (bodiless, r3) */                                                    // 0x009BCF70
 
 // NF47 (round 7): moved onto engine/CNewFrontendGameComponent.h (overlay opt-in FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_INIT: XMVCodeLoaded
 //   +0xB1, private InitialiseDefs 0x0042F722, the virtual Init). 0x013B871C is the class's private static
@@ -36,7 +37,7 @@ void CNewFrontendGameComponent::Init()
 {
     m_pNewFrontendGameComponent = this;
     InitialiseDefs();
-    StaticLoadXMVCode();
+    CXMVPlayer::StaticLoadXMVCode();
     XMVCodeLoaded = true;
     CTBaseSingleton<CConsole>::Get().Initialise('`', (EInputKey)0x29, m_pMenuFont.Get());
 }

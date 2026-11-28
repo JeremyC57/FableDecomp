@@ -55,6 +55,8 @@ class CTCBase { public:
 protected:
     const CWorld& PeekWorld() const;   // 0x00686A80 (Ego_r.pdb CTCBase, protected)
 };
+// Naming (NF481 gen): 0x005BC65C ?ProcessButtonAReleased@CTCInventoryBase@NInventory@@UAEXXZ (was ?ProcessButtonAReleased@CTCInventoryBase_Map@@QAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void ProcessButtonAReleased(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Map : public CTCBase {     // retail 0x130 bytes
     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -110,5 +112,5 @@ void CTCInventoryMap::ProcessButtonAReleased()
             return;
         }
     }
-    CTCInventoryBase_Map::ProcessButtonAReleased();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::ProcessButtonAReleased();
 }

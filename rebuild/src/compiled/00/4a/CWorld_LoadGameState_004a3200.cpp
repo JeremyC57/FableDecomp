@@ -24,7 +24,8 @@ class CWideString { public:
     bool operator!=(const wchar16* text) const;         // 0x0099B150
 };
 CWideString __fastcall operator+(const CWideString& left, const CWideString& right);   // 0x0099BE70
-CWideString __fastcall GetProfileDirectory();          // 0x0041A1A0
+// Naming (NF481 gen): 0x0041A1A0 ?GetDebugSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ (was ?GetProfileDirectory@@YI?AVCWideString@@XZ, FREE)
+namespace NResourceDirectoryNames { CWideString __fastcall GetDebugSaveDir(void); }  /* NF481: PDB declaration (bodiless, r3) */          // 0x0041A1A0
 class CAFile {
 public:
     class CFileScanInfo {
@@ -91,7 +92,7 @@ bool CWorld::LoadGameState(const CWideString& name, bool loadNow)
             return true;
         }
         CWideString fullPath;
-        CWideString pattern = GetProfileDirectory() + name;
+        CWideString pattern = NResourceDirectoryNames::GetDebugSaveDir() + name;
         CAFile::CFileScanInfo finder;
         wchar16 fileName[262];
         if (CAFile::StartFileScan(pattern, finder, fileName))

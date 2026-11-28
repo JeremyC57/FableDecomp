@@ -120,11 +120,14 @@ namespace NEngineInternal { extern CEngineEnvironment* GPEngineEnvironment; }   
 extern CEngineBillboardGenerator*               g_pEngineBillboardGenerator;         // 0x01436E4C
 namespace NEngineInternal { extern CEngineSkyRenderer* GPSkyRenderer; }                // 0x01436E50
 extern CEngineWaterRenderer*                    g_pEngineWaterRenderer;              // 0x01436E54
-extern CEnginePrimitiveOcclusionManager*        g_pPrimitiveOcclusionManager;        // 0x01436E58
+// Naming (NF481 gen): 0x01436E70 ?GPPrimitiveAttachmentManager@NEngineInternal@@3PAVCEnginePrimitiveAttachmentManager@@A (was ?g_pEnginePrimitiveAttachmentManager@@3PAVCEnginePrimitiveAttachmentManager@@A, DATA); 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (was ?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A, DATA)
+class CEnginePrimitiveAttachmentManager;  // NF481: forward declaration
+class CEnginePrimitiveOcclusionManager;  // NF481: forward declaration
+namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager * GPPrimitiveOcclusionManager; }  /* NF481: PDB declaration (bodiless, r3) */        // 0x01436E58
 namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }           // 0x01436E5C
 namespace NEngineInternal { extern CEngineShadowRenderer* GPShadowRenderer; }             // 0x01436E60
 extern CEngineSimulationManager*                g_pEngineSimulationManager;          // 0x01436E68
-extern CEnginePrimitiveAttachmentManager*       g_pEnginePrimitiveAttachmentManager; // 0x01436E70
+namespace NEngineInternal { extern CEnginePrimitiveAttachmentManager * GPPrimitiveAttachmentManager; }  /* NF481: PDB declaration (bodiless, r3) */ // 0x01436E70
 namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74 (Ego_d.pdb PUB32; NF83 respelt from g_pEngineSubPrimitiveRenderer)
 namespace NEngineInternal { extern CEnginePrimitiveRenderer2D* GPPrimitiveRenderer2D; }        // 0x01436E7C
 namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }          // 0x01436E80
@@ -176,7 +179,7 @@ bool CEngine::Initialise(const CEngineInit& init)
     AddEngineComponent(new CEnginePrimitiveTypeInfo(), NEngineInternal::GPPrimitiveTypeInfo, 0);
     AddEngineComponent(new CEngineResourceManager(init, memory_init), NEngineInternal::GPResourceManager, 1);
     AddEngineComponent(new CEngineOcclusionManager(), NEngineInternal::GPOcclusionManager, 0);
-    AddEngineComponent(new CEnginePrimitiveOcclusionManager(), g_pPrimitiveOcclusionManager, 0);
+    AddEngineComponent(new CEnginePrimitiveOcclusionManager(), NEngineInternal::GPPrimitiveOcclusionManager, 0);
     AddEngineComponent(new CEngineEnvironment(), NEngineInternal::GPEngineEnvironment, 0);
     AddEngineComponent(new CEngineCamera(true), NEngineInternal::GPCamera, 0);
     AddEngineComponent(new CEngineStateBlocks(), NEngineInternal::GPEngineStateBlocks, 0);
@@ -187,7 +190,7 @@ bool CEngine::Initialise(const CEngineInit& init)
     AddEngineComponent(new CEnginePrimitiveRenderer(), NEngineInternal::GPPrimitiveRenderer, 0);
     AddEngineComponent(new CEnginePrimitiveRenderer2D(), NEngineInternal::GPPrimitiveRenderer2D, 0);
     AddEngineComponent(new CEngineLightingManager(), NEngineInternal::GPLightingManager, 0);
-    AddEngineComponent(new CEnginePrimitiveAttachmentManager(), g_pEnginePrimitiveAttachmentManager, 0);
+    AddEngineComponent(new CEnginePrimitiveAttachmentManager(), NEngineInternal::GPPrimitiveAttachmentManager, 0);
     AddEngineComponent(new CEngineSurfaceCompositionManager(), g_pEngineSurfaceCompositionManager, 0);
     AddEngineComponent(new CEngineSimulationManager(), g_pEngineSimulationManager, 0);
     AddEngineComponent(new CEngineShadowRenderer(), NEngineInternal::GPShadowRenderer, 0);

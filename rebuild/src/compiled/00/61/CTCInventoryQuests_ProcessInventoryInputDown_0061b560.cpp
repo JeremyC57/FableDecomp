@@ -7,6 +7,8 @@
 // the landed ProcessButton* handlers switch on. Retail's containers are 12 bytes, so the class is modelled locally.
 // Shape: `mov al,[ecx+157h] ; test al,al ; je ; jmp hook` then the switch (`sub eax,0 ; je ; dec eax ; jne ret`): case 0 a
 // tail `jmp` to the base body, case 1 a tail `jmp [eax+0x11c]`.
+// Naming (NF481 gen): 0x005BDDB8 ?ProcessInventoryInputDown@CTCInventoryBase@NInventory@@UAEXXZ (was ?ProcessInventoryInputDown@CTCInventoryBase_Calls@@QAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void ProcessInventoryInputDown(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Calls {
     virtual void v00();
     virtual void v01();
@@ -100,7 +102,7 @@ void CTCInventoryQuests::ProcessInventoryInputDown()
     }
     switch (m_menuMode) {
     case 0:
-        CTCInventoryBase_Calls::ProcessInventoryInputDown();
+        reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::ProcessInventoryInputDown();
         break;
     case 1:
         vfunc_71();

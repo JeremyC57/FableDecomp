@@ -46,7 +46,9 @@
 
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }           // 0x01436EA0
-extern CDisplayManager* g_pDisplayManager_01436e1c;                     // 0x01436E1C (established descriptive spelling)
+// Naming (NF481 gen): 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A (was ?g_pDisplayManager_01436e1c@@3PAVCDisplayManager@@A, DATA)
+class CDisplayManager;  // NF481: forward declaration
+namespace NEngineInternal { extern CDisplayManager * GPDisplayManager; }  /* NF481: PDB declaration (bodiless, r3) */                     // 0x01436E1C (established descriptive spelling)
 extern float g_skyZBufferStart_0139a704;                                // 0x0139A704 (established descriptive spelling)
 float __fastcall GFAXToVX(float x);                                     // 0x009E1DA0
 float __fastcall GFAYToVY(float y);                                     // 0x009E1DD0
@@ -59,7 +61,7 @@ void CEngineSkyRenderer::GetEnvironmentMap(CTexture* texture, const CEngineCompo
     CSurface surface;
     surface = texture->GetSurfaceLevel(0);
     render_target.AttachTarget(surface);
-    g_pDisplayManager_01436e1c->SetRenderTarget(render_target);
+    NEngineInternal::GPDisplayManager->SetRenderTarget(render_target);
     NEngineInternal::GPRenderManager->SetVWindow(C2DBoxF(0.0f, 0.0f, GFAXToVX((float)surface.GetWidth()), GFAYToVY((float)surface.GetHeight())));
     NEngineInternal::GPRenderManager->ClearRenderTarget(CRGBColour(0, 0, 0, 255), 4);
     NEngineInternal::GPRenderManager->SetFogEnable(false);
@@ -89,7 +91,7 @@ void CEngineSkyRenderer::GetEnvironmentMap(CTexture* texture, const CEngineCompo
     NEngineInternal::GPRenderManager->SetZBufferEnable(false);
     RenderSky(interpolate, sky_pos, true);
 
-    g_pDisplayManager_01436e1c->SetRenderTargetAsBackScreen();
+    NEngineInternal::GPDisplayManager->SetRenderTargetAsBackScreen();
     render_target.DetachTarget();
     render_target.DetachZBuffer();
     NEngineInternal::GPCamera->RefreshD3DTransforms();

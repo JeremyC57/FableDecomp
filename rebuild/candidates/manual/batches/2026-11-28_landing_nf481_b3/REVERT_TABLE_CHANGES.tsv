@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+add	?g_RegistryKeyLocation@@3VCWideString@@A	013bca28	00401fe0	coordinator revert (r449d strict HEADER_POLICY): row 00401fe0 restored to HEAD
+add	?g_GlobalTargetingDistanceOffset@@3MA	013bae28	0088fbf0	coordinator revert (r449d strict HEADER_POLICY): row 0088fbf0 restored to HEAD
+add	?SetCombatAbility@CTCInterface30@@QAEXM_N@Z	00734210	0089aff0	coordinator revert (r449d strict HEADER_POLICY): row 0089aff0 restored to HEAD
+delete	?SetBlockPercentageChance@CTCCombat@@QAEXMW4EWeaponClass@@@Z	00734210	0089aff0	coordinator revert (r449d strict HEADER_POLICY): row 0089aff0 restored to HEAD
+add	?g_bettingAmount@@3HA	013bae20	0088fb80	coordinator revert (r449d strict HEADER_POLICY): row 0088fb80 restored to HEAD
+add	?g_countBetMoneyDown@@3EA	013bae24	0088fba0	coordinator revert (r449d strict HEADER_POLICY): row 0088fba0 restored to HEAD
+add	?g_countBetMoneyDown@@3_NA	013bae24	0088fbb0	coordinator revert (r449d strict HEADER_POLICY): row 0088fbb0 restored to HEAD
+add	?g_DebugDrawStealth@@3_NA	013b8a80	006aa2e0	coordinator revert (r449d strict HEADER_POLICY): row 006aa2e0 restored to HEAD
+add	?Hud_Disable@@YIXPAUCHud@@@Z	00438440	00892050	coordinator revert (r449d strict HEADER_POLICY): row 00892050 restored to HEAD
+delete	?ForceClose@CPlayerGui@@QAEXXZ	00438440	00892050	coordinator revert (r449d strict HEADER_POLICY): row 00892050 restored to HEAD
+add	?Hud_Enable@@YIXPAUCHud@@@Z	004374d0	00892050	coordinator revert (r449d strict HEADER_POLICY): row 00892050 restored to HEAD
+delete	?ForceOpen@CPlayerGui@@QAEXXZ	004374d0	00892050	coordinator revert (r449d strict HEADER_POLICY): row 00892050 restored to HEAD
+add	?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z	004554c6	004554aa	coordinator revert (r449d strict HEADER_POLICY): row 004554aa restored to HEAD
+delete	??1CInventoryDef@@UAE@XZ	004554c6	004554aa	coordinator revert (r449d strict HEADER_POLICY): row 004554aa restored to HEAD
+add	?CSpecialAbilitiesDrainLifeDef_dtor@@YIXPAVCSpecialAbilitiesDrainLifeDef@@@Z	00457936	0045791a	coordinator revert (r449d strict HEADER_POLICY): row 0045791a restored to HEAD
+delete	??1CSpecialAbilitiesDrainLifeDef@@UAE@XZ	00457936	0045791a	coordinator revert (r449d strict HEADER_POLICY): row 0045791a restored to HEAD
+add	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ	006a1440	008d9530	coordinator revert (r449d strict HEADER_POLICY): row 008d9530 restored to HEAD
+add	?IsThingCarryingMeleeWeapon@@YI_NPBUThingNative@@@Z	006a15a0	008d9530	coordinator revert (r449d strict HEADER_POLICY): row 008d9530 restored to HEAD

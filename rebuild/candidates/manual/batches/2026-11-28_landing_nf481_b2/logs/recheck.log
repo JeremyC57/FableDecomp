@@ -1,0 +1,41 @@
+addr       parity           behav  name
+006d5a90   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+006d5a90   WARN STANDIN_LEAF ?UpdateBrain@@YI_NPAVCThingAICreature@@HJPAX@Z (catalog CThingAICreature::UpdateBrain; free function lacks its class)
+006d5a90   RELOCATION_MATCH PASS   UpdateBrain
+0088fb80   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fb80   RELOCATION_MATCH PASS   SetBettingAmount
+0088fb90   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fb90   RELOCATION_MATCH PASS   GetBettingAmount
+0088fba0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fba0   RELOCATION_MATCH PASS   SetCountBetMoneyDown
+0088fbb0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fbb0   RELOCATION_MATCH PASS   GetCountBetMoneyDown
+008d1890   RELOCATION_MATCH PASS   MsgWhoHitMe
+008e9110   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+008e9110   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+008e9110   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008e9110   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008e9110   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008e9110   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e9110   WARN RELOC_NAME: ?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z -> 008e8e50 labelled 'GetStrafeAnimationName'
+008e9110   WARN RELOC_NAME: ?GetNonLoopingDuration@C3DAnimationInfo@@QBEMXZ -> 00a23ce0 labelled '_global::GetMember_float0x14_00a23ce0'
+008e9110   RELOCATION_MATCH PASS   GetMovementSpeed
+00b26360   WARN RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+00b26360   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b26360   WARN RELOC_NAME: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B -> 01436e24 labelled 'g_pEngineEnvironmentDef'
+00b26360   RELOCATION_MATCH PASS   Initialise
+00b54e30   RELOCATION_MATCH PASS   RenderSnow
+00b665e0   WARN RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+00b665e0   RELOCATION_MATCH PASS   GetEnvironmentMap
+
+WINS: 10
+  006d5a90 RELOCATION_MATCH CThingAICreature::UpdateBrain
+  0088fb80 RELOCATION_MATCH CGameScriptInterface::?SetBettingAmount@CGameScriptInterface@@UAEXJ@Z
+  0088fb90 RELOCATION_MATCH CGameScriptInterface::?GetBettingAmount@CGameScriptInterface@@UAEJXZ
+  0088fba0 RELOCATION_MATCH CGameScriptInterface::?SetCountBetMoneyDown@CGameScriptInterface@@UAEX_N@Z
+  0088fbb0 RELOCATION_MATCH CGameScriptInterface::?GetCountBetMoneyDown@CGameScriptInterface@@UAE_NXZ
+  008d1890 RELOCATION_MATCH CGameScriptThing::MsgWhoHitMe@CGameScriptThingMethods
+  008e9110 RELOCATION_MATCH NCreatureMode::CModeStrafe::?GetMovementSpeed@CModeStrafe
+  00b26360 RELOCATION_MATCH CEngine::?Initialise@CEngine@@UAE_NABVCEngineInit@@@Z
+  00b54e30 RELOCATION_MATCH CEngineWeatherRenderer::?RenderSnow@CEngineWeatherRenderer@@AAEXABVCEngineComponentRenderParams@@@Z
+  00b665e0 RELOCATION_MATCH CEngineSkyRenderer::?GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z

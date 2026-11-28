@@ -1,7 +1,8 @@
 // CThingAICreature::UpdateBrain @ 006d5a90
 // if(!g_flag) return false; else tail-call sub_88bcb0(this->f1a8, a, p)
 
-extern unsigned char g_updateBrainEnabled; // [0x1375756]
+// Naming (NF481 gen): 0x01375756 ?EnableUpdateAI@NGlobalConsole@@3_NA (was ?g_updateBrainEnabled@@3EA, DATA)
+namespace NGlobalConsole { extern bool EnableUpdateAI; }  /* NF481: PDB declaration (bodiless, r3) */ // [0x1375756]
 
 class CThingAICreature { public:
     char pad[0x1a8];
@@ -14,7 +15,7 @@ extern "C" bool __fastcall sub_88bcb0(void* self, int /*edx*/, long a, void* out
 // this-in-ECX method modeled as __fastcall(self, edx, a, p)
 bool __fastcall UpdateBrain(CThingAICreature* self, int edx, long a, void* output)
 {
-    if (!g_updateBrainEnabled)
+    if (!NGlobalConsole::EnableUpdateAI)
         return false;
     // tail-call: ecx <- self->f1a8, edx passed through unchanged, same stack args
     return sub_88bcb0(self->f1a8, edx, a, output);

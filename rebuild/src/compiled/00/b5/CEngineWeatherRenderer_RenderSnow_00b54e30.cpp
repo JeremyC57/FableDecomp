@@ -109,7 +109,9 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } 
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }                  // 0x01436E18
 namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }      // 0x01436E14
 extern const CEnvironmentDef* g_pEngineEnvironmentDef;                                // 0x01436E24
-extern CEngineEnvironment* g_pEngineEnvironment_01436e48;                             // 0x01436E48
+// Naming (NF481 gen): 0x01436E48 ?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A (was ?g_pEngineEnvironment_01436e48@@3PAVCEngineEnvironment@@A, DATA)
+class CEngineEnvironment;  // NF481: forward declaration
+namespace NEngineInternal { extern CEngineEnvironment * GPEngineEnvironment; }  /* NF481: PDB declaration (bodiless, r3) */                             // 0x01436E48
 extern CDisplayManager* g_pDisplayManager_01436e1c;                                   // 0x01436E1C
 
 inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
@@ -229,7 +231,7 @@ void CEngineWeatherRenderer::RenderSnow(const CEngineComponentRenderParams& para
     NEngineInternal::GPRenderManager->SetPointSpriteEnable(true);
     NEngineInternal::GPRenderManager->SetPointScaleEnable(true);
 
-    C3DVector wind = g_pEngineEnvironment_01436e48->GetClampedScaledCurrentWindVector(Settings.WeatherWindSpeedMultiplier,
+    C3DVector wind = NEngineInternal::GPEngineEnvironment->GetClampedScaledCurrentWindVector(Settings.WeatherWindSpeedMultiplier,
         Settings.WeatherWindMinSpeed, Settings.WeatherWindMaxSpeed);
     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(1, wind.X * Settings.SnowWindSpeedMultiplier,
         wind.Y * Settings.SnowWindSpeedMultiplier, wind.Z * Settings.SnowWindSpeedMultiplier, Settings.SnowTimePassed);

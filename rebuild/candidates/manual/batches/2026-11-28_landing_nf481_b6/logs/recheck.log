@@ -1,0 +1,184 @@
+addr       parity           behav  name
+0041a8d0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041a8d0   RELOCATION_MATCH PASS   Initialise
+004554aa   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004554aa.obj; graded the largest function
+004554aa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0045791a   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDef (engine/CSpecialAbilitiesDrainLifeDef.h)
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 0045791a.obj; graded the largest function
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 0045791a.obj; graded the largest function
+0045791a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004a3200   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+004a3200   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004a3200   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a3200   RELOCATION_MATCH PASS   LoadGameState
+00547160   RELOCATION_MATCH PASS   Initialise
+0054c270   RELOCATION_MATCH PASS   ChangeState
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057713f   WARN RELOC_NAME: ?resize@SSpendInfoVector@@QAEXK@Z -> 00579f8a labelled 'std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>'
+0057713f   RELOCATION_MATCH PASS   OnCreate
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0059c8f2   RELOCATION_MATCH PASS   OnCreate
+005c3057   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c3057   RELOCATION_MATCH PASS   OnCreate
+005c311a   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c311a   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c311a   RELOCATION_MATCH PASS   GetItemOfTypeInInventory
+005cb742   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005cb742   RELOCATION_MATCH PASS   ReturnAllConfiscatedItems
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cd33f   RELOCATION_MATCH PASS   OnCreate
+005f4a86   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005f4a86   RELOCATION_MATCH PASS   OnCreate
+005fcb10   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+005fcb10   WARN SHARED_HEADER_AVAILABLE CTCTeleporter (engine/CTCTeleporter.h)
+005fcb10   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005fcb10   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fcb10   RELOCATION_MATCH PASS   OnInitialActivate
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00602e30   WARN RELOC_NAME: ?GetNoMaps@CWorldMap@@QBEJXZ -> 004fb470 labelled 'CWorldMap::GetRegionCount'
+00602e30   RELOCATION_MATCH PASS   OnCreate
+00602f30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00602f30   WARN RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+00602f30   RELOCATION_MATCH PASS   ProcessButtonAReleased
+0061b530   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b530   RELOCATION_MATCH PASS   ProcessInventoryInputUp
+0061b560   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b560   RELOCATION_MATCH PASS   ProcessInventoryInputDown
+0061b5f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b5f0   WARN RELOC_NAME: ?CTCInventoryQuests_HelperB@@YIXPAVCTCInventoryQuests@@@Z -> 005bc66f labelled 'NInventory::CTCInventoryBase::ProcessButtonBReleased'
+0061b5f0   RELOCATION_MATCH PASS   ProcessButtonBReleased
+0072dc70   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CTCInventoryMagic (engine/CTCInventoryMagic.h)
+0072dc70   RELOCATION_MATCH PASS   OnCreate
+007e9410   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e9410   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+007e9410   WARN RELOC_NAME: ?UpdateMaxExitWeight@CTCAvoidRegionExit@@QAEXXZ -> 007e9250 labelled 'CTCAvoidRegionExit::UpdateBestDist'
+007e9410   RELOCATION_MATCH PASS   OnKill
+008912a0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+008912a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008912a0   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+008912a0   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+008912a0   RELOCATION_MATCH PASS   StopOverrideMusic
+00892050   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00892050   WARN RELOC_NAME: ?g_hud@@3PAUCHud@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00892050   RELOCATION_MATCH PASS   SetHUDEnabled
+008d9530   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008d9530   RELOCATION_MATCH PASS   FrameUpdate
+009d51d0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009d51d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009d51d0   RELOCATION_MATCH PASS   OpenReadWrite
+009f1540   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00aa5720   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE C3DIndexedBoneWeight (engine/C3DIndexedBoneWeight.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlock (engine/CVertexGroupBlock.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXAnimatedPrimitiveBlockChunk (engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h)
+00aa5720   RELOCATION_MATCH PASS   WriteToFile
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CGraphicBankStateBlock (engine/CGraphicBankStateBlock.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2c4e0   RELOCATION_MATCH PASS   AddCustomMorphTexture
+
+WINS: 28
+  0041a8d0 RELOCATION_MATCH NUISystem::CSprite::Initialise@CSpriteInitialiseView
+  004554aa RELOCATION_MATCH CInventoryDef::`scalar_deleting_destructor'
+  0045791a RELOCATION_MATCH CSpecialAbilitiesDrainLifeDef::`scalar_deleting_destructor'
+  004a3200 RELOCATION_MATCH CWorld::?LoadGameState@CWorld@@QAE_NABVCWideString@@_N@Z
+  00547160 RELOCATION_MATCH NUISystem::CScrollingComponent::Initialise
+  0054c270 RELOCATION_MATCH NUISystem::CListArrow::ChangeState
+  0057713f RELOCATION_MATCH CTCInventoryExperience::OnCreate
+  0059c8f2 RELOCATION_MATCH CTCInventoryTrade::OnCreate
+  005c3057 RELOCATION_MATCH CTCInventoryWeapons::OnCreate
+  005c311a RELOCATION_MATCH CTCInventoryWeapons::GetItemOfTypeInInventory@CTCInventoryWeapons
+  005cb742 RELOCATION_MATCH CTCInventoryWeapons::?ReturnAllConfiscatedItems@CTCInventoryWeapons
+  005cd33f RELOCATION_MATCH CTCInventoryStats::OnCreate
+  005f4a86 RELOCATION_MATCH CTCInventoryAbilities::OnCreate
+  005fcb10 RELOCATION_MATCH CTCInventoryMap::?OnInitialActivate@CTCInventoryMap@@UAEXXZ
+  00602e30 RELOCATION_MATCH CTCInventoryMap::?OnCreate@CTCInventoryMap@@UAEXXZ
+  00602f30 RELOCATION_MATCH CTCInventoryMap::ProcessButtonAReleased
+  0061b530 RELOCATION_MATCH CTCInventoryQuests::ProcessInventoryInputUp
+  0061b560 RELOCATION_MATCH CTCInventoryQuests::ProcessInventoryInputDown
+  0061b5f0 RELOCATION_MATCH CTCInventoryQuests::ProcessButtonBReleased
+  0072dc70 RELOCATION_MATCH CTCInventoryMagic::OnCreate
+  007e9410 RELOCATION_MATCH CTCAvoidRegionExit::OnKill
+  008912a0 RELOCATION_MATCH CGameScriptInterface::?StopOverrideMusic@CGameScriptInterface@@UBEX_N@Z
+  00892050 RELOCATION_MATCH CGameScriptInterface::?SetHUDEnabled@CGameScriptInterface@@UBEX_N@Z
+  008d9530 RELOCATION_MATCH NCreatureMode::CModeBerserk::FrameUpdate
+  009d51d0 RELOCATION_MATCH CBankFileAsync::OpenReadWrite
+  009f1540 RELOCATION_MATCH CCodeSectionManager::ScalarDeletingDestructor
+  00aa5720 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveBlockChunk::WriteToFile@C3DMeshFileXAnimatedPrimitiveBlockChunk
+  00b2c4e0 RELOCATION_MATCH CEngineSurfaceCompositionManager::AddCustomMorphTexture

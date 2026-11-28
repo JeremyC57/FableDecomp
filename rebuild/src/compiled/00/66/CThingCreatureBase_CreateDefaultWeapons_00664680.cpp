@@ -77,7 +77,7 @@ class CTCCarrying { public:
     void PutThingInCarrySlot(CThing& thing, long slot, bool immediately);   // 0x006A1F80 (Ego_r/FableWin ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z)
 };
 
-void __fastcall CreateWeaponForThingFromDef(CThing* thing, long def);   // 0x00663990
+   // 0x00663990
 class CThingObject;
 class CThingObject { public:
     static CThingObject* __fastcall Create(long a0, C3DVector const&a1, long a2, CRightHandedSet const*a3, unsigned long a4, CCharString const&a5);   // 0x00703210 (Ego_r.pdb ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
@@ -95,6 +95,7 @@ class CThingCreatureDef { public:
     unsigned char UseMeleeWeaponAsDefault : 1;          // +0x148 bit 4
 };
 
+// Naming (NF481 gen): 0x00663990 ?CreateWeaponForThingFromDef@CThingCreatureBase@@SIXAAVCThing@@J@Z (was ?CreateWeaponForThingFromDef@@YIXPAVCThing@@J@Z, STATIC)
 class CThingCreatureBase : public CThing { public:
     unsigned char _pad94[0xe0 - 0x94];
     const CThingCreatureDef* PDef;                      // +0xe0 CDefPointer<const CThingCreatureDef>::Object
@@ -102,7 +103,7 @@ class CThingCreatureBase : public CThing { public:
     protected:
     void CreateDefaultWeapons();
     public:
-};
+public: static void __fastcall CreateWeaponForThingFromDef(CThing &, long);  /* NF481: PDB member added to the row's model */ };
 
 void CThingCreatureBase::CreateDefaultWeapons()
 {
@@ -118,8 +119,8 @@ void CThingCreatureBase::CreateDefaultWeapons()
     } else if (GetDef()->InitialWeaponDef) {
         weapon = GetDef()->InitialWeaponDef;
     }
-    CreateWeaponForThingFromDef(this, weapon);
-    CreateWeaponForThingFromDef(this, secondWeapon);
+    CThingCreatureBase::CreateWeaponForThingFromDef(*(this), weapon);
+    CThingCreatureBase::CreateWeaponForThingFromDef(*(this), secondWeapon);
     if (GetDef()->InitialSheathedWeapon > 0) {
         CThing* item = ((CThing*)CThingObject::Create(GetDef()->InitialSheathedWeapon, GetPos(), PlayerNumber, 0, 0, ""));
         if (item && !item->Dead) {

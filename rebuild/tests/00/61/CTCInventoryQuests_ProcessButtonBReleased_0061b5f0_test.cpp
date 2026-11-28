@@ -3,12 +3,13 @@
 class CTCInventoryQuests { public:
     char pad[0x157];
     unsigned char m_flag;   // +0x157
+    void DeactivateSelectedTestQuest(void);   // 0x0061AC60 (NF481 q2: the stub is renamed with the row)
 };
 
 static int g_a = 0;
 static int g_b = 0;
 
-void __fastcall CTCInventoryQuests_HelperA(CTCInventoryQuests* quests) { (void)quests; g_a++; }
+void CTCInventoryQuests::DeactivateSelectedTestQuest(void) { g_a++; }
 void __fastcall CTCInventoryQuests_HelperB(CTCInventoryQuests* quests) { (void)quests; g_b++; }
 
 void __fastcall CTCInventoryQuests_ProcessButtonBReleased(CTCInventoryQuests* quests);

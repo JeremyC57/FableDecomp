@@ -99,9 +99,10 @@ FABLE_FORCEINLINE bool IsThingAlive(const CScriptThing& thing)   // the thing ex
     CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
     return t && !t->m_dead;
 }
+// Naming (NF481 gen): 0x004C9840 ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z (was ?RemoveTC@CThingKill_Retail@@QAEXJ@Z, MEMBER)
 class CThing { public:
     void Kill(bool a0);   // 0x004C9B80 (Ego_r.pdb ?Kill@CThing@@QAEX_N@Z)
-};
+public: void RemoveTC(ETCInterfaceType);  /* NF481: PDB member added to the row's model */ };
 struct CThingKill_Retail : CThing_Retail {
     void RemoveTC(long interfaceType);             // 0x004C9840
 };
@@ -123,7 +124,7 @@ void CGameScriptInterface::CancelHeroTeleportEffects() const
 {
     CThingKill_Retail* hero = (CThingKill_Retail*)PlayerManager->GetMainPlayer().GetPControlledCreature();
     if (hero && !hero->m_dead) {
-        hero->RemoveTC(0xf9);
+        reinterpret_cast<CThing*>(hero)->RemoveTC((ETCInterfaceType)(0xf9));
         CTCTeleport_Retail* teleport;
         if (GetTCOut(hero, 0x29, &teleport)) {
             CThingKill_Retail* effect = ((CThingKill_Retail*)((CBaseIntelligentPointer*)&(teleport->m_effect))->GetPItem());

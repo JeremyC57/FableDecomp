@@ -160,6 +160,9 @@ struct CRegion_Retail {                             // 0x58-byte world-map regio
     unsigned char _pad28[0x2d];
     bool          m_creatureGenerationEnabled;      // +0x55
 };
+// Naming (NF481 gen): 0x004FC210 ?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z (was ?GetRegionNumberFromName@CWorldMap_Retail@@QAEJABVCCharString@@@Z, MEMBER)
+class CRegion;  // NF481: forward declaration
+class CWorldMap { public: long GetRegionNumberFromName(CCharString const &) const; };  // NF481: PDB declaration (bodiless, r3)
 struct CWorldMap_Retail {
     long GetCurrentRegionNumber();                  // 0x004FB150 (the label "CWorld::DrawGetEnvironment" is propagated)
     CRegion_Retail& GetRegion(long region);         // 0x004FC180
@@ -199,7 +202,7 @@ struct CDefinitionManager_Retail;
 
 void CGameScriptInterface::GetWanderingPopulationScriptDefNameInRegion(const CCharString& regionName, CCharString& defName) const
 {
-    long region = World->PeekWorldMap()->GetRegionNumberFromName(regionName);
+    long region = reinterpret_cast<const CWorldMap*>(World->PeekWorldMap())->GetRegionNumberFromName(regionName);
     if (region > 0) {
         CCountedPointer<CRegionDef_Retail> def(World->PeekWorldMap()->GetRegion(region).m_pDef.Data);
         if (!def.IsNull()) {

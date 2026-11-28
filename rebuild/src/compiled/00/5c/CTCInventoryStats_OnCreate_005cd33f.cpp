@@ -133,6 +133,8 @@ class CPlayerGui { public:
 };
 class CTCHeroExperience;
 class CTCHeroStats;
+// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Stats@@UAEXXZ, MEMBER)
+namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
 struct CTCInventoryBase_Stats {                 // retail 0x130 bytes
     virtual void OnCreate();                    // slot 4
     CThing* ParentThing;                        // +0x04
@@ -162,7 +164,7 @@ void CTCInventoryStats::OnCreate()
     if (thingDef && --thingDef->m_refCount == 0)
         thingDef->Destroy();
     SetPDef(def->StatsScreenInventory);
-    CTCInventoryBase_Stats::OnCreate();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
     ParentThing->GetInterface(0x68, &pTCHeroExperience);
     ParentThing->GetInterface(4, &pTCHeroStats);
     const_cast<CCreatureDef*>(def.Object)->Release();

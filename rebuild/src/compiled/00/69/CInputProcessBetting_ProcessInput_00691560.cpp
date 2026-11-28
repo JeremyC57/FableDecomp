@@ -63,11 +63,12 @@ private: public:
     unsigned char   _pad[0x1c];
     CPlayerManager* PlayerManager;                 // +0x1c
 };
-extern bool g_bBettingInputEnabled;                // 0x013BAE1D
+// Naming (NF481 gen): 0x013BAE1D ?BettingActive@CTCAIScratchpad@@2_NA (was ?g_bBettingInputEnabled@@3_NA, DATA)
+class CTCAIScratchpad { public: static bool BettingActive; };  /* NF481: PDB declaration (bodiless, r3) */                // 0x013BAE1D
 class CTCBetting : public CTCBase { public:
     void ProcessInputIfEnabled(const CInputEvent& event, CProcessedInput& processed, CInputProcessBetting* process)
     {
-        if (g_bBettingInputEnabled)
+        if (CTCAIScratchpad::BettingActive)
             ProcessBettingInput(event, processed, process);
     }
 };

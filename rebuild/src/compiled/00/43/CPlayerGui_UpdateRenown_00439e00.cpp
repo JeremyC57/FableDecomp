@@ -16,7 +16,7 @@ class CPlayerGuiDef { public:
     float         RenownBarValueA;                     // +0x4e8
     float         RenownBarValueB;                     // +0x4ec
 };
-CPlayerGuiDef* __cdecl PeekGuiDef();                   // 0x00438570
+                   // 0x00438570
 
 extern "C" long __cdecl _ftol2(double);
 extern "C" double __cdecl fabs(double);
@@ -55,6 +55,7 @@ struct CDrawStatUpdates {
     long          PendingRenown;                       // +0x28
 };
 
+// Naming (NF481 gen): 0x00438570 ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (was ?PeekGuiDef@@YAPAVCPlayerGuiDef@@XZ, STATIC)
 class CPlayerGui { public:
     unsigned char     _pad000[8];
     CPlayerManager*   PlayerManager;                   // +0x08
@@ -67,7 +68,7 @@ class CPlayerGui { public:
     public:
 private:
     void UpdateStat(float value, float speed, float steps, float a, float b, NPlayerGui::CStatBase& stat) const;   // 0x00437AE0
-};
+public: static CPlayerGuiDef const & __fastcall PeekGuiDef(void);  /* NF481: PDB member added to the row's model */ };
 
 void CPlayerGui::UpdateRenown()
 {
@@ -80,7 +81,7 @@ void CPlayerGui::UpdateRenown()
         long steps = (long)((PRenown->GetValueChange() - 0.2f) * 0.5f);
         if (steps < 1)
             steps = 1;
-        UpdateStat((float)pending, 0.01f, (float)steps, PeekGuiDef()->RenownBarValueA, PeekGuiDef()->RenownBarValueB, *renown);
+        UpdateStat((float)pending, 0.01f, (float)steps, const_cast<CPlayerGuiDef *>(&CPlayerGui::PeekGuiDef())->RenownBarValueA, const_cast<CPlayerGuiDef *>(&CPlayerGui::PeekGuiDef())->RenownBarValueB, *renown);
         PRenown->PreviousUpdateCount = PRenown->UpdateCount;
         ++PRenown->UpdateCount;
     } else {

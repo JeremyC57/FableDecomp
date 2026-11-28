@@ -1,0 +1,239 @@
+addr       parity           behav  name
+00401fe0   WARN SHARED_HEADER_AVAILABLE CSystemRegistry (engine/CSystemRegistry.h)
+00401fe0   HEADER_POLICY    -      DoEULAThings
+0042f75e   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+0042f75e   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0042f75e   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+0042f75e   HEADER_POLICY    -      Init
+0052ffd0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0052ffd0   HEADER_POLICY    -      UpdatePosition
+005bce49   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005bce49   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+005bce49   HEADER_POLICY    -      DrawInventoryText
+0088fbf0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fbf0   HEADER_POLICY    -      GetGlobalTargetingDistanceOffset
+004ca390   WARN SHARED_HEADER_AVAILABLE CLevelLoader (engine/CLevelLoader.h)
+004ca390   HEADER_POLICY    -      ConstructFromBinarySave
+005849ea   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005849ea   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+005849ea   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+005849ea   HEADER_POLICY    -      IsQuickAccessItemUsable
+005bc6b3   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005bc6b3   HEADER_POLICY    -      GetItemDescription
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005beb57   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005beb57   HEADER_POLICY    -      GetMiniMapGraphic
+00691560   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CTCBetting (engine/CTCBetting.h)
+00691560   WARN SHARED_HEADER_AVAILABLE CInputProcessBetting (engine/CInputProcessBetting.h)
+00691560   HEADER_POLICY    -      ProcessInput
+007a5420   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007a5420   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+007a5420   HEADER_POLICY    -      CFlash_
+007cc9c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007cc9c0   WARN SHARED_HEADER_AVAILABLE CTCMultiStrike (engine/CTCMultiStrike.h)
+007cc9c0   WARN GENERIC_STRUCT module=CTCMultiStrike (use engine/CTCMultiStrike.h)
+007cc9c0   HEADER_POLICY    -      CancelForCutscene
+00891e30   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00891e30   HEADER_POLICY    -      GetWanderingPopulationScriptDefNameInRegion
+0089aff0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0089aff0   HEADER_POLICY    -      EntitySetCombatAbility
+008c0b40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c0b40   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008c0b40   HEADER_POLICY    -      PerformAction
+0088fb80   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fb80   HEADER_POLICY    -      SetBettingAmount
+0088fb90   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fb90   HEADER_POLICY    -      GetBettingAmount
+0088fba0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fba0   HEADER_POLICY    -      SetCountBetMoneyDown
+0088fbb0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+0088fbb0   HEADER_POLICY    -      GetCountBetMoneyDown
+008d1890   RELOCATION_MATCH PASS   MsgWhoHitMe
+006aa2e0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006aa2e0   HEADER_POLICY    -      DrawPreparePrimitivesForRendering
+008330d0   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008330d0   HEADER_POLICY    -      AutoSetupSexuality
+00a044b0   WARN SHARED_HEADER_AVAILABLE CRenderStateCaptureBlock (engine/CRenderStateCaptureBlock.h)
+00a044b0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a044b0   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+00a044b0   HEADER_POLICY    -      ~CRenderStateManager
+00a07980   WARN SHARED_HEADER_AVAILABLE CRenderStateCaptureBlock (engine/CRenderStateCaptureBlock.h)
+00a07980   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a07980   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+00a07980   HEADER_POLICY    -      `scalar deleting destructor'
+00a64530   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a64530   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64530   HEADER_POLICY    -      GetNoAreas
+00a64590   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a64590   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64590   HEADER_POLICY    -      GetFragmentation
+00a64e20   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorBase (engine/CMemoryAllocatorBase.h)
+00a64e20   WARN SHARED_HEADER_AVAILABLE CMemoryAllocatorVariableSize (engine/CMemoryAllocatorVariableSize.h)
+00a64e20   HEADER_POLICY    -      GetHeaderOverhead
+00bceb40   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+00bceb40   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bceb40   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMesh (engine/CEngineInternalPrimitiveAnimatedMesh.h)
+00bceb40   HEADER_POLICY    -      GetWorldPosition
+0041a8d0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041a8d0   HEADER_POLICY    -      Initialise
+004554aa   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+004554aa   HEADER_POLICY    -      `scalar_deleting_destructor'
+0045791a   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDef (engine/CSpecialAbilitiesDrainLifeDef.h)
+0045791a   HEADER_POLICY    -      `scalar_deleting_destructor'
+00547160   RELOCATION_MATCH PASS   Initialise
+0054c270   RELOCATION_MATCH PASS   ChangeState
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0057713f   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057713f   HEADER_POLICY    -      OnCreate
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0059c8f2   WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+0059c8f2   HEADER_POLICY    -      OnCreate
+005c3057   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005c3057   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c3057   HEADER_POLICY    -      OnCreate
+005c311a   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c311a   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c311a   HEADER_POLICY    -      GetItemOfTypeInInventory
+005cb742   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005cb742   HEADER_POLICY    -      ReturnAllConfiscatedItems
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005cd33f   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cd33f   HEADER_POLICY    -      OnCreate
+005f4a86   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005f4a86   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005f4a86   HEADER_POLICY    -      OnCreate
+005fcb10   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+005fcb10   WARN SHARED_HEADER_AVAILABLE CTCTeleporter (engine/CTCTeleporter.h)
+005fcb10   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005fcb10   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fcb10   HEADER_POLICY    -      OnInitialActivate
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00602e30   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00602e30   HEADER_POLICY    -      OnCreate
+00602f30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00602f30   HEADER_POLICY    -      ProcessButtonAReleased
+0061b530   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b530   HEADER_POLICY    -      ProcessInventoryInputUp
+0061b560   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b560   HEADER_POLICY    -      ProcessInventoryInputDown
+0072dc70   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0072dc70   WARN SHARED_HEADER_AVAILABLE CTCInventoryMagic (engine/CTCInventoryMagic.h)
+0072dc70   HEADER_POLICY    -      OnCreate
+007e9410   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e9410   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+007e9410   HEADER_POLICY    -      OnKill
+008912a0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+008912a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008912a0   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+008912a0   HEADER_POLICY    -      StopOverrideMusic
+00892050   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00892050   HEADER_POLICY    -      SetHUDEnabled
+008d9530   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008d9530   HEADER_POLICY    -      FrameUpdate
+009d51d0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009d51d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009d51d0   HEADER_POLICY    -      OpenReadWrite
+00aa5720   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE C3DIndexedBoneWeight (engine/C3DIndexedBoneWeight.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlock (engine/CVertexGroupBlock.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa5720   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXAnimatedPrimitiveBlockChunk (engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h)
+00aa5720   HEADER_POLICY    -      WriteToFile
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CGraphicBankStateBlock (engine/CGraphicBankStateBlock.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2c4e0   HEADER_POLICY    -      AddCustomMorphTexture
+
+WINS: 3
+  008d1890 RELOCATION_MATCH CGameScriptThing::MsgWhoHitMe@CGameScriptThingMethods
+  00547160 RELOCATION_MATCH NUISystem::CScrollingComponent::Initialise
+  0054c270 RELOCATION_MATCH NUISystem::CListArrow::ChangeState

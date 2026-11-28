@@ -144,6 +144,10 @@ FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Scrip
 namespace NEntityEvents {enum EEventType { HitThing=29,MoralityChanged=35,CutSceneAnimEvent=36 };}
 struct EventBase { EventBase(); /* PDB01D93440 */ virtual ~EventBase(); virtual NEntityEvents::EEventType GetType()const=0; virtual void OnAdd(const CTCEntityEvents&); virtual long GetLifeTime()const; virtual bool IsReadyToDie()const; long WorldFrame; };
 class CHitParameters;
+// Naming (NF481 gen): 0x00810FC0 ?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ (was ?GetPHitBy@HitEventBase@@QBEPAUCThingNative@@XZ, MEMBER)
+class CScriptThing;  // NF481: forward declaration
+class CThing;  // NF481: forward declaration
+namespace NEntityEvents { class CEventHitBase { public: CThing * GetPHitBy(void) const; }; }  // NF481: PDB declaration (bodiless, r3)
 struct HitEventBase:EventBase {HitEventBase(const CHitParameters&);virtual ~HitEventBase();virtual long GetLifeTime()const;virtual bool IsFlourish()const;CHitParameters* HitParams;void*HitParamsInfo;CThingNative* GetPHitBy()const;float GetBuildupTime()const;}; // PDB008078C0 ctor,00807010 virtual IsFlourish; native00810F30 GetBuildupTime
 struct HitByEvent:HitEventBase {HitByEvent(const CHitParameters&);virtual ~HitByEvent();virtual NEntityEvents::EEventType GetType()const;}; // PDB00815E20 genuine const-reference ctor
 
@@ -163,7 +167,7 @@ ScriptMethods CGameScriptThingMethods::MsgWhoHitMe()const {
  EntityEventsMethods* events;
  {ETCInterfaceType key = (ETCInterfaceType)(66);ComponentMap* map=&thing->Components;const ComponentEntry*it=map->LowerBound(key);const ComponentEntry*end=map->Finish;events=static_cast<EntityEventsMethods*>(((void*)(it==end||it->first>66?end:it)->second));}
  const HitByEvent* event;
- if(events->GetEvent(&event,Bind3(HasHitByThing(),CreatedAfter(last),CreatedBeforeOrOn(current))))return event->GetPHitBy()->GetScriptThing();
+ if(events->GetEvent(&event,Bind3(HasHitByThing(),CreatedAfter(last),CreatedBeforeOrOn(current))))return reinterpret_cast<CThingNative *>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(event)->GetPHitBy())->GetScriptThing();
 
  }
  }

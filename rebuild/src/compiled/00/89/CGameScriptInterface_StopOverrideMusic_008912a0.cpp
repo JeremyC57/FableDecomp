@@ -24,8 +24,9 @@ class CWorld
 #include "engine/CASoundManager.h"
 
 
-extern void __fastcall CGSIStopMusic_StopEvent(CGSIStopMusicEvent* event);
-extern void __fastcall CGSIStopMusic_ResumeEvent(CGSIStopMusicEvent* event);
+// Naming (NF481 gen): 0x006BDEF0 ?ClearOverridingMusicSet@CMusicManager@@QAEXXZ (was ?CGSIStopMusic_ResumeEvent@@YIXPAUCGSIStopMusicEvent@@@Z, MEMBER); 0x006BDF90 ?ClearCinematicOverridingMusicSet@CMusicManager@@QAEXXZ (was ?CGSIStopMusic_StopEvent@@YIXPAUCGSIStopMusicEvent@@@Z, MEMBER)
+class CMusicManager { public: void ClearCinematicOverridingMusicSet(void); public: void ClearOverridingMusicSet(void); };  /* NF481: PDB declaration (bodiless, r3) */
+// NF481: CMusicManager member declared in the declaration above
 
 void CGameScriptInterface::StopOverrideMusic(bool enabled) const
 {
@@ -42,8 +43,8 @@ void CGameScriptInterface::StopOverrideMusic(bool enabled) const
                 value = section->primaryValue;
             PSoundManager->SetGainFader(0x100, value, 500.0f);
         }
-        CGSIStopMusic_StopEvent(World->event);
+        reinterpret_cast<CMusicManager*>(World->event)->ClearCinematicOverridingMusicSet();
         return;
     }
-    CGSIStopMusic_ResumeEvent(World->event);
+    reinterpret_cast<CMusicManager*>(World->event)->ClearOverridingMusicSet();
 }

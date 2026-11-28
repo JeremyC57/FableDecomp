@@ -13,6 +13,8 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #include "stlport/fable_map.h"
+// Naming (NF481 gen): 0x0052C730 ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ (was ?Initialise@CChangingStateComponentCalls@NUISystem@@QAEXXZ, MEMBER)
+namespace NUISystem { class CChangingStateComponent { public: virtual void Initialise(void); }; }  // NF481: PDB declaration (bodiless, r3)
 namespace NUISystem {
 typedef std::map<unsigned long, CUIState> CStateMap;   // STLport, 12 bytes (0x0042D5B1 operator[])
 struct CComponentCalls {
@@ -81,7 +83,7 @@ struct CChangingStateComponentCalls {
 };
 struct CScrollingComponentInitialiseView : CChangingStateComponentCalls { void Initialise(); };
 void CScrollingComponentInitialiseView::Initialise() {
-    CChangingStateComponentCalls::Initialise();
+    reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::Initialise();
     float maximum=0.0f;
     unsigned long lowest=0;
     for(unsigned long i=0;i<size();++i) {

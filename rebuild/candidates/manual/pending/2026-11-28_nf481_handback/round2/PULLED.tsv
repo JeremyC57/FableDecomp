@@ -1,0 +1,13 @@
+b5	00403a10	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b5	00802370	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b5	00a69830	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b6	0055aef0	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b6	0094ca80	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b1	00497f80	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b1	005eefb7	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b1	009093f0	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b1	00985420	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b1	00bb6980	NF281 D1: the generated friend line names a stand-in (class not in pdb_class_keys / made-up free function); held, self-name or class port first
+b6	006be080	new multi-target symbol in the tracker dry run: ?GetDVDMusicDir@NResourceDirectoryNames@@ would bind 0041a3f0 (this row; the target self row and tracker pdb_spelling agree) while landed caller 0042ded5 binds it to 0041a3d0 (self GetHDMusicDir; five identical Data\Sound getters named by TU position): identity research (R481-11)
+b5	0072ab40	class friend on an unproven self name: the row (self OnSerialise@CTCSpecialAbilities, tracker agree_unverified, no pdb_spelling) would befriend itself into the PRIVATE static of CTCSummonSpell; identity research first (R481-7 family)
+b6	00865e20	class friend on a disputed self name: the row (self FinishAction@CCreatureAction_Die, tracker rtti_conflict; RTTI names CCombatAction_GenericResponseToDecapitation) befriends CCreatureAction_Die into a protected member; identity research first (R481-7 family)
