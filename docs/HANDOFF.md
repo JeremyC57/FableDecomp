@@ -5,6 +5,12 @@ naming debt, the order of work). This session's details: `docs/journal/2026-11/2
 of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the end of `docs/pipeline/GOTCHAS.md`. Agent rules:
 `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`. The 2026-11-01 page is at the end of
 `docs/journal/HANDOFF_ARCHIVE.md`.
+## Account A, 2026-11-28 late (owner: naming resumed, two agents)
+- **Owner (2026-11-28):** "start working on continuing naming based on the latest naming audit. Use two agents opus 5.5 high. Make a plan
+  first to be efficient." This lifts the 2026-11-26/27 naming pause.
+- **Plan:** `docs/journal/2026-11/2026-11-28_naming_resume_plan.md`. Drain the T1 / T2 queue: scripted routes first, then two agents
+  (NF480 signature tails, NF481 made-up scopes and data), partitioned by caller row.
+
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units
   backed out for name splits; 55 rows stay reserved CODEX30 (43 primary-matching with link holds). Progress 99.13% of known functions,

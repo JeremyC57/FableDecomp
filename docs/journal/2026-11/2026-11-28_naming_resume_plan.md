@@ -1,0 +1,53 @@
+# 2026-11-28 — naming resumed: plan (Account A)
+
+Owner (2026-11-28): "Pull from remote, then start working on continuing naming based on the latest naming audit. Use two agents opus 5.5
+high. Make a plan first to be efficient." This lifts the 2026-11-26/27 naming pause.
+
+## Starting point
+- **Pulled:** FullDecomp at d820e327ab. FullDecomp-B is already merged (dceeeacb04).
+- **Audit:** `rebuild/candidates/manual/audits/2026-11-28_naming_header_inventory/README.md`.
+- **Tracker** (`naming_status.py`, 2026-11-28): agree_pdb 31,023 of 64,184; tiers T1 1,763, T2 27, T3 19,886.
+
+## Where the cheap, certain gains are: the T1 / T2 queue
+T1 means the target's PDB name is already proven and only callers (or the self) still spell it differently. An address flips to
+agree_pdb once every spelling of it is fixed. The non-PDB spellings of the T1 / T2 targets, classified by how they differ from the PDB
+spelling (scratch analysis of `status/OPEN.tsv`):
+
+| Difference | Spellings | Caller rows | Route |
+|---|---:|---:|---|
+| same identifier and tail, scope token differs (made-up class / struct name) | 286 | 255 | **script**: scope rename, objsec ALL_EQ under one rename |
+| same scope and tail, identifier differs | 37 | 29 | script: `access_fix.py --rename` |
+| same name and scope, access / const letter only | 16 | 16 | script: `access_fix.py --binders` |
+| same name and scope, parameter / return tail differs | 592 | 429 | **agent A**: caller-side signature ports |
+| same scope, identifier and tail differ | 120 | 113 | agent A |
+| same identifier, scope and tail differ (made-up namespaces such as `Row00e80d60`) | 692 | 606 | **agent B**: scope + signature ports |
+| everything differs (made-up namespaces, data) | 620 | 544 | agent B |
+| C / data symbols (`_g_..._<va>` -> PDB data names) | 364 | 272 | agent B |
+
+## Plan
+1. **Coordinator, scripted routes first** (owner, 2026-11-23: anything a tool can do correctly is done by a tool):
+   - add a scope-rename mode to access_fix.py, then run it with `--rename` and `--binders` on the T1 pool;
+   - land the results with land_scripted.py: staleness, unit atomicity, recheck;
+   - table lines per the ref_scan rule: `delete` W when no landed row references it any more, `rewitness` when the witness moved;
+   - unit3 (51 deferred units) after these.
+2. **Two agents, Opus 5.5 at high effort, partitioned by CALLER ROW**, so no source is edited by both. Each caller row goes to the agent
+   that owns most of its spellings, and rows the scripts handle are taken out first.
+   - **Agent A (NF480):** signature-tail ports. The caller's local declaration is retyped to the PDB parameter and return types. Build
+     the retype step as a script, extending NF324's retype rules. The proof is objsec ALL_EQ under the one rename.
+   - **Agent B (NF481):** made-up scopes and data. Move the declaration out of its made-up namespace or class, retype it, and respell
+     data globals to their PDB data names. Script first.
+   - **Both:**
+     - work target-complete where possible (all of a target's callers in one batch), so addresses flip;
+     - hand back land_scripted-ready run dirs in batches (RESULTS.tsv, rows/, head/payload.json, TABLE_CHANGES.tsv), so the coordinator
+       lands as they go;
+     - prove every table line with ref_scan.
+3. **Landing:**
+   - batches without header changes land without a coordinator equiv_check (owner speed rule, 2026-11-25); a header change needs
+     equiv_check;
+   - release the agent's locks before landing;
+   - after each finished piece: merge FullDecomp-B, commit, push (COORDINATION.md section 0); refresh the tracker.
+4. **Not in this round:**
+   - the T3 research pool (19,886);
+   - agree_unverified (4,259);
+   - the header-debt pool (32,479 local models).
+   They follow once T1 is drained.

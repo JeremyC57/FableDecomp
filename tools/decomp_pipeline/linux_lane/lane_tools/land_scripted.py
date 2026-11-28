@@ -37,7 +37,7 @@ rel_tag = set(argv[argv.index("--release-t3") + 1].split(",")) if "--release-t3"
 mentions = {}
 for i, r in enumerate(q):
     if len(r) > 2:
-        for x in {r[1].lower().replace("0x", "")} | {x.lower() for x in re.findall(r"0x([0-9a-fA-F]{8})", r[2])}: mentions.setdefault(x, []).append(i)
+        for x in {r[1].lower().replace("0x", "")} | {x.lower() for x in re.findall(r"0x([0-9a-fA-F]{8})", r[1] + " " + r[2])}: mentions.setdefault(x, []).append(i)
 released = {}                                                   # address -> its queue line indices (released for this run)
 if rel_tag:
     for a in acc:
