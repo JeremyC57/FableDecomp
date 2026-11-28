@@ -662,3 +662,6 @@ date	account	item	kind	status	note
 2026-11-28	Codex	0x0064FDB4 0x0078FD60 0x00795300	author	released	released by A on the owner's instruction (2026-11-28: "release any locks or reservations on these and put them together for a codex hand off"); see pending/2026-11-28_codex_pass31/README.md
 2026-11-28	A	Codex pass 31: 57 rows (pending/2026-11-28_codex_pass31/rows.tsv)	authoring	claimed	reserved for Codex; Claude agents off them; locks CODEX31 in nflocks
 2026-11-28	A	0x005458A0 0x0064FDB4 0x007D75A0 0x009F3DA0 0x009F4590 0x00D05A60 0x00D06130 0x00D2D1A0 0x00D67890 0x00DA71E0 0x00DB3FA0 0x00E0CA50 0x00E70460 0x00EB5750 0x00EBE620 0x00F277F0	land	claimed	bytes match at HEAD (2026-11-28 regrade), held for gate work and landing by A (owner: matching rows stay out of the Codex hand-off); locks A_MATCHED_HOLD
+2026-11-28	A	T1 caller respells, signature tails: 382 caller rows (w22/agentNF480/ENTRIES.tsv)	naming	claimed	agent NF480
+2026-11-28	A	T1 caller respells, made-up scopes and data symbols: 1,092 caller rows (w22/agentNF481/ENTRIES.tsv)	naming	claimed	agent NF481
+2026-11-28	A	T1 scope / identifier / access caller renames: 183 caller rows	naming	claimed	coordinator scripted routes (access_fix --rename-pairs / --pairs)
