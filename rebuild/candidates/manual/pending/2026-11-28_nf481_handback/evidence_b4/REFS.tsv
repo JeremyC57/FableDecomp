@@ -1,0 +1,25 @@
+symbol	status	addresses	locked_not_compiled
+?f4@@YIXPAX@Z	TOO_MANY	340 sources	
+?BaseMode_OnActivate@@YIXPAX@Z	NONE		
+?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z	NONE		
+?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z	NONE		
+?CMode_Base_OnActivate@@YIXPAX@Z	NONE		
+?CTCInventoryQuests_HelperA@@YIXPAVCTCInventoryQuests@@@Z	NONE		
+?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z	NONE		
+?CalcPct@@YIMPAX@Z	NONE		
+?DoRemove@@YIXPAX@Z	NONE		
+?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	NONE		
+?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	REFS	008d6aa0	
+?FinalCall@@YIXPAX@Z	NONE		
+?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z	NONE		
+?IsPCReady_GetReadiness@@YIMPAX@Z	NONE		
+?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z	NONE		
+?Populate@@YIXPAVCUserProfileManager@@@Z	NONE		
+?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z	NONE		
+?Ring_GetValue@@YIMPAX@Z	NONE		
+?base_644627@@YIXPAUCDraw2DText@@@Z	NONE		
+?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z	NONE		
+?cons_helper_008688f0@@YIXPAX@Z	NONE		
+?dv_h2_004c7a10@@YIXPAX@Z	NONE		
+?h_0064da5c@@YIXPAUOH@@@Z	NONE		
+?h_0065bfbc@@YIXPAUIF@@@Z	NONE		

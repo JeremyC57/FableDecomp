@@ -1,0 +1,7 @@
+009fd640 CEngine::ChangeCameraAngle RELOCATION_MATCH
+FAIL 009fd640 self   agree_unverified ?CEngine_ChangeCameraAngle@@YIXPAVCEngine@@@Z
+DEBT 00a696d0 +a     agree_unverified ?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z
+FAIL RELOC_NAME: ?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z -> 00a696d0 labelled 'CTextureManager::Uninitialise'
+FAIL SHARED_HEADER_AVAILABLE (row) CEngine: #include "engine/CEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngine: #include "engine/CEngine.h"
+NAME_GATE FAIL (4)

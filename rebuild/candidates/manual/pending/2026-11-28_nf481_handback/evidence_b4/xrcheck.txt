@@ -1,0 +1,24 @@
+004088e0	OK	?ResetAssignedInputs@CUserProfileManager@@QAEXXZ -> 004085f0	004085f0
+0061b5f0	OK	?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ -> 0061ac60	0061ac60
+00643e52	OK	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ -> 004348d0	004348d0
+00646567	BAD	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ -> none	00644627
+0064da5c	OK	?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ -> 0064b668	0064b668
+0065bfbc	OK	?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ -> 0065a852	0065a852
+00692920	BAD	no new object
+00697080	OK	?GetAngleXY@CCamera@@QBEMXZ -> 00a0c380	00a0c380
+006d8770	OK	?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ -> 006d7e70	006d7e70
+007fc6f0	OK	?CreateTentacles@CTCKraken@@AAEXXZ -> 007fc210	007fc210
+007fc710	OK	?CreateTentacles@CTCKraken@@AAEXXZ -> 007fc210	007fc210
+00810f60	OK	?IsExplosionStrike@CHitParameters@@QBE_NXZ -> 008688f0	008688f0
+00891c30	OK	?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ -> 00647319	00647319
+00899c10	OK	?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ -> 00789a60	00789a60
+0089a210	OK	?GetStaminaPercentage@CTCHeroStats@@QBEMXZ -> 0057a57a	0057a57a
+0089b390	OK	?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ -> 005b40e6	005b40e6
+008a1300	OK	?StartSneaking@CTCStealth@@QAEXXZ -> 00747560	00747560
+008d68e0	BAD	?OnActivate@CModeStandBase@@UAEXXZ -> none	008621a0
+008d6900	BAD	?OnDeactivate@CModeStandBase@@UAEXXZ -> none	00861d00
+008d69d0	BAD	?OnDeactivate@CModeStandBase@@UAEXXZ -> none	00861d00
+008d6a10	BAD	?OnDeactivate@CModeStandBase@@UAEXXZ -> none	00861d00
+008f2ae0	BAD	?Initialise@CCombatActionBase@@UAEXXZ -> none	00857520
+00911f00	OK	?Terminate@CAIStateGroupBase@@QAEXXZ -> 008fcf40	008fcf40
+009fd640	OK	?Uninitialise@CTextureManager@@QAEXXZ -> 00a696d0	00a696d0

@@ -23,7 +23,8 @@ class CPlayer;
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
-extern void  __fastcall DoRemove(void* self);    // 0xffd18d56
+// Naming (NF481 gen): 0x005B40E6 ?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ (was ?DoRemove@@YIXPAX@Z, MEMBER)
+class CTCInventoryClothing { public: void RemoveAllClothing(void); };  /* NF481: PDB declaration (bodiless, r3) */    // 0xffd18d56
 
 struct HeroData {
     char pad[0x20];
@@ -54,6 +55,6 @@ void CGameScriptInterface::RemoveHeroClothing() const
     } else {
         it = end;
     }
-    DoRemove(it->second);
+    reinterpret_cast<CTCInventoryClothing*>(it->second)->RemoveAllClothing();
 }
 // Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_RemoveHeroClothing -> CGameScriptInterface::RemoveHeroClothing, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

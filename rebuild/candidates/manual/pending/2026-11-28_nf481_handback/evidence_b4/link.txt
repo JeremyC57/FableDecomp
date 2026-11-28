@@ -1,0 +1,94 @@
+## HEAD set (44 objects): 004085f0_D/w22 004348d0_D/w22 004c7a10_D/w22 0057a57a_D/w22 005b40e6_D/w22 0061ac60_D/w22 00644627_D/w22 00647319_D/w22 0064b668_D/w22 0065a852_D/w22 006d7e70_D/w22 00747560_D/w22 00789a60_D/w22 007fc210_D/w22 00857520_D/w22 00861d00_D/w22 008621a0_D/w22 008688f0_D/w22 008fcf40_D/w22 00a0c380_D/w22 00a696d0_D/w22 004088e0/work 0061b5f0/work 00643e52/work 00646567/work 0064da5c/work 0065bfbc/work 00697080/work 006d8770/work 007fc6f0/work 007fc710/work 00810f60/work 00891c30/work 00899c10/work 0089a210/work 0089b390/work 008a1300/work 008d68e0/work 008d6900/work 008d69d0/work 008d6a10/work 008f2ae0/work 00911f00/work 009fd640/work
+duplicates 0
+UNRESOLVED 1 ?BaseMode_OnActivate@@YIXPAX@Z
+UNRESOLVED 1 ?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z
+UNRESOLVED 1 ?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z
+UNRESOLVED 1 ?CMode_Base_OnActivate@@YIXPAX@Z
+UNRESOLVED 1 ?CTCInventoryQuests_HelperA@@YIXPAVCTCInventoryQuests@@@Z
+UNRESOLVED 1 ?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z
+UNRESOLVED 1 ?CalcPct@@YIMPAX@Z
+UNRESOLVED 1 ?DoRemove@@YIXPAX@Z
+UNRESOLVED 1 ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z
+UNRESOLVED 1 ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z
+UNRESOLVED 1 ?FinalCall@@YIXPAX@Z
+UNRESOLVED 1 ?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z
+UNRESOLVED 1 ?IsPCReady_GetReadiness@@YIMPAX@Z
+UNRESOLVED 1 ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z
+UNRESOLVED 1 ?Populate@@YIXPAVCUserProfileManager@@@Z
+UNRESOLVED 1 ?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z
+UNRESOLVED 1 ?Ring_GetValue@@YIMPAX@Z
+UNRESOLVED 1 ?base_644627@@YIXPAUCDraw2DText@@@Z
+UNRESOLVED 1 ?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z
+UNRESOLVED 1 ?cons_helper_008688f0@@YIXPAX@Z
+UNRESOLVED 1 ?f4@@YIXPAX@Z
+UNRESOLVED 1 ?h_0064da5c@@YIXPAUOH@@@Z
+UNRESOLVED 1 ?h_0065bfbc@@YIXPAUIF@@@Z
+DEFINED ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ in 00647319.obj
+DEFINED ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ in 00644627.obj
+DEFINED ?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ in 0064b668.obj
+DEFINED ?CreateTentacles@CTCKraken@@AAEXXZ in 007fc210.obj
+DEFINED ?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ in 0061ac60.obj
+DEFINED ?GetAngleXY@CCamera@@QBEMXZ in 00a0c380.obj
+DEFINED ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ in 004348d0.obj
+DEFINED ?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ in 00789a60.obj
+DEFINED ?GetStaminaPercentage@CTCHeroStats@@QBEMXZ in 0057a57a.obj
+DEFINED ?Initialise@CCombatActionBase@@UAEXXZ in 00857520.obj
+DEFINED ?IsExplosionStrike@CHitParameters@@QBE_NXZ in 008688f0.obj
+DEFINED ?OnActivate@CModeStandBase@@UAEXXZ in 008621a0.obj
+DEFINED ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ in 006d7e70.obj
+DEFINED ?OnDeactivate@CModeStandBase@@UAEXXZ in 00861d00.obj
+DEFINED ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ in 004c7a10.obj
+DEFINED ?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ in 005b40e6.obj
+DEFINED ?ResetAssignedInputs@CUserProfileManager@@QAEXXZ in 004085f0.obj
+DEFINED ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ in 0065a852.obj
+DEFINED ?StartSneaking@CTCStealth@@QAEXXZ in 00747560.obj
+DEFINED ?Terminate@CAIStateGroupBase@@QAEXXZ in 008fcf40.obj
+DEFINED ?Uninitialise@CTextureManager@@QAEXXZ in 00a696d0.obj
+## new set (44 objects): 004085f0_D/w22 004348d0_D/w22 004c7a10_D/w22 0057a57a_D/w22 005b40e6_D/w22 0061ac60_D/w22 00644627_D/w22 00647319_D/w22 0064b668_D/w22 0065a852_D/w22 006d7e70_D/w22 00747560_D/w22 00789a60_D/w22 007fc210_D/w22 00857520_D/w22 00861d00_D/w22 008621a0_D/w22 008688f0_D/w22 008fcf40_D/w22 00a0c380_D/w22 00a696d0_D/w22 004088e0/work 0061b5f0/work 00643e52/work 00646567/work 0064da5c/work 0065bfbc/work 00697080/work 006d8770/work 007fc6f0/work 007fc710/work 00810f60/work 00891c30/work 00899c10/work 0089a210/work 0089b390/work 008a1300/work 008d68e0/work 008d6900/work 008d69d0/work 008d6a10/work 008f2ae0/work 00911f00/work 009fd640/work
+duplicates 0
+DEFINED ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ in 00647319.obj
+DEFINED ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ in 00644627.obj
+DEFINED ?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ in 0064b668.obj
+DEFINED ?CreateTentacles@CTCKraken@@AAEXXZ in 007fc210.obj
+DEFINED ?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ in 0061ac60.obj
+DEFINED ?GetAngleXY@CCamera@@QBEMXZ in 00a0c380.obj
+DEFINED ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ in 004348d0.obj
+DEFINED ?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ in 00789a60.obj
+DEFINED ?GetStaminaPercentage@CTCHeroStats@@QBEMXZ in 0057a57a.obj
+DEFINED ?Initialise@CCombatActionBase@@UAEXXZ in 00857520.obj
+DEFINED ?IsExplosionStrike@CHitParameters@@QBE_NXZ in 008688f0.obj
+DEFINED ?OnActivate@CModeStandBase@@UAEXXZ in 008621a0.obj
+DEFINED ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ in 006d7e70.obj
+DEFINED ?OnDeactivate@CModeStandBase@@UAEXXZ in 00861d00.obj
+DEFINED ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ in 004c7a10.obj
+DEFINED ?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ in 005b40e6.obj
+DEFINED ?ResetAssignedInputs@CUserProfileManager@@QAEXXZ in 004085f0.obj
+DEFINED ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ in 0065a852.obj
+DEFINED ?StartSneaking@CTCStealth@@QAEXXZ in 00747560.obj
+DEFINED ?Terminate@CAIStateGroupBase@@QAEXXZ in 008fcf40.obj
+DEFINED ?Uninitialise@CTextureManager@@QAEXXZ in 00a696d0.obj
+## diff HEAD -> new
+GONE_UNRESOLVED ?BaseMode_OnActivate@@YIXPAX@Z 
+GONE_UNRESOLVED ?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z 
+GONE_UNRESOLVED ?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z 
+GONE_UNRESOLVED ?CMode_Base_OnActivate@@YIXPAX@Z 
+GONE_UNRESOLVED ?CTCInventoryQuests_HelperA@@YIXPAVCTCInventoryQuests@@@Z 
+GONE_UNRESOLVED ?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z 
+GONE_UNRESOLVED ?CalcPct@@YIMPAX@Z 
+GONE_UNRESOLVED ?DoRemove@@YIXPAX@Z 
+GONE_UNRESOLVED ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z 
+GONE_UNRESOLVED ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z 
+GONE_UNRESOLVED ?FinalCall@@YIXPAX@Z 
+GONE_UNRESOLVED ?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z 
+GONE_UNRESOLVED ?IsPCReady_GetReadiness@@YIMPAX@Z 
+GONE_UNRESOLVED ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z 
+GONE_UNRESOLVED ?Populate@@YIXPAVCUserProfileManager@@@Z 
+GONE_UNRESOLVED ?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z 
+GONE_UNRESOLVED ?Ring_GetValue@@YIMPAX@Z 
+GONE_UNRESOLVED ?base_644627@@YIXPAUCDraw2DText@@@Z 
+GONE_UNRESOLVED ?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z 
+GONE_UNRESOLVED ?cons_helper_008688f0@@YIXPAX@Z 
+GONE_UNRESOLVED ?f4@@YIXPAX@Z 
+GONE_UNRESOLVED ?h_0064da5c@@YIXPAUOH@@@Z 
+GONE_UNRESOLVED ?h_0065bfbc@@YIXPAUIF@@@Z 
+LK_DONE

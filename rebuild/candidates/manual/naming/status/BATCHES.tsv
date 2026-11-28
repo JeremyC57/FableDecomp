@@ -63,6 +63,7 @@ T1	standin_alias	CCombatAbilityBlockingData	2	2	engine/CCombatAbilityBlockingDat
 T1	standin_alias	CCompressorZlib	2	2	engine/CCompressorZlib.h	00a3aa40 01245974
 T1	standin_alias	CCreatureAction_DeclarePlayerACriminal	2	1	engine/CCreatureAction_DeclarePlayerACriminal.h	00910b20 00910c30
 T1	standin_alias	CDynamicObjectHeap	2	1	engine/CDynamicObjectHeap.h	00b48d40 012a20f0
+T1	standin_alias	CFadeInFadeOutBase	2	2	engine/CFadeInFadeOutBase.h	00434840 004348d0
 T1	standin_alias	CMap	2	1	engine/CMap.h	01272524 0127252c
 T1	standin_alias	CMapInfo	2	2	engine/CMapInfo.h	005110b0 00513bf0
 T1	standin_alias	CMorphingSprite	2	1	engine/CMorphingSprite.h	0124a46c 0124a49c
@@ -70,7 +71,6 @@ T1	standin_alias	CTCCarrying	2	2	engine/CTCCarrying.h	006a22d0 006a2520
 T1	standin_alias	CTCDoor	2	1	engine/CTCDoor.h	007308f0 00730f90
 T1	standin_alias	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d8170 006d83b0
 T1	standin_alias	CTCTargetingPlayer	2	1	engine/CTCTargetingPlayer.h	013baf20 013baf21
-T1	standin_alias	CTCVillage	2	2	engine/CTCVillage.h	0065a852 0065b349
 T1	standin_alias	CV_TempleOfLightScript	2	1	engine/CV_TempleOfLightScript.h	00edc980 00edcb80
 T1	standin_alias	GFSerialiseMapBinaryOut	2	2		004314c8 00475a51
 T1	standin_alias	AttackParticleAndEndPoints	1	1	engine/AttackParticleAndEndPoints.h	00769040
@@ -133,7 +133,6 @@ T1	standin_alias	CDefClassBase	1	1	engine/CDefClassBase.h	0046644c
 T1	standin_alias	CDialogueLayerDef	1	1		0123543c
 T1	standin_alias	CDisplayEngine	1	1	engine/CDisplayEngine.h	00434cd0
 T1	standin_alias	CDisplayManager	1	1	engine/CDisplayManager.h	012b8df8
-T1	standin_alias	CDrawQuickAccessIcons	1	1		0064b668
 T1	standin_alias	CEngineCamera	1	1	engine/CEngineCamera.h	00b308e0
 T1	standin_alias	CEngineInternalPrimitiveAnimatedMesh	1	1	engine/CEngineInternalPrimitiveAnimatedMesh.h	00bd9250
 T1	standin_alias	CEngineInternalPrimitiveBase	1	1	engine/CEngineInternalPrimitiveBase.h	00b8fe60
@@ -147,7 +146,6 @@ T1	standin_alias	CEngineVSConstantLayoutBasic	1	1	engine/CEngineVSConstantLayout
 T1	standin_alias	CEntityScriptBase	1	1	engine/CEntityScriptBase.h	012c3224
 T1	standin_alias	CEnvironmentSpellEffectInterface	1	1	engine/CEnvironmentSpellEffectInterface.h	00885070
 T1	standin_alias	CFaction	1	1	engine/CFaction.h	006ba420
-T1	standin_alias	CFadeInFadeOutBase	1	1	engine/CFadeInFadeOutBase.h	00434840
 T1	standin_alias	CFeatDef	1	1	engine/CFeatDef.h	012fb778
 T1	standin_alias	CFireEffectCreationSet	1	1	engine/CFireEffectCreationSet.h	004e0a05
 T1	standin_alias	CFlash	1	1		00864f80
@@ -156,7 +154,6 @@ T1	standin_alias	CGameScriptInterface	1	2	engine/CGameScriptInterface.h	006e71f0
 T1	standin_alias	CGameScriptThingManager	1	1		00704730
 T1	standin_alias	CGroundNavigatorExternalInterface	1	1	engine/CGroundNavigatorExternalInterface.h	006ce670
 T1	standin_alias	CHandleBasedMemoryPool	1	1	engine/CHandleBasedMemoryPool.h	00a02db0
-T1	standin_alias	CHitParameters	1	1	engine/CHitParameters.h	008688f0
 T1	standin_alias	CHoverable	1	1	engine/CHoverable.h	0055b9a0
 T1	standin_alias	CIDrawMap	1	1	engine/CIDrawMap.h	01272494
 T1	standin_alias	CIVCountedPointeeBase	1	1	engine/CIVCountedPointeeBase.h	012354d0
@@ -202,6 +199,7 @@ T1	standin_alias	CTCInventoryItem	1	1	engine/CTCInventoryItem.h	005d9320
 T1	standin_alias	CTCOpinionSource	1	1	engine/CTCOpinionSource.h	007713c0
 T1	standin_alias	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079e5f0
 T1	standin_alias	CTCQuestCompletionUI	1	1	engine/CTCQuestCompletionUI.h	005e4740
+T1	standin_alias	CTCVillage	1	1	engine/CTCVillage.h	0065b349
 T1	standin_alias	CTCWife	1	1	engine/CTCWife.h	013bab2c
 T1	standin_alias	CTCWillResponse	1	1	engine/CTCWillResponse.h	007e4330
 T1	standin_alias	CTestQuest	1	1	engine/CTestQuest.h	004a89d0
@@ -381,9 +379,9 @@ T1	other	CThing	10	25	engine/CThing.h	004c7380 004c73d0 004c7990 004c79d0 004c79
 T1	other	NCreatureMode	10	11	engine/NCreatureMode.h	0085ef70 0085f0c0 0085f120 0085f200 0085f2b0 0085f3e0 0085f600 0085f8d0 0085fbc0 008e8e50
 T1	other	CThingCreatureBase	9	11	engine/CThingCreatureBase.h	00661d20 00661f70 00662410 006627f0 00662a00 00662ef0 00662fa0 00663990 00664d40
 T1	other	CTCAIScratchpad	8	14	engine/CTCAIScratchpad.h	008ae5e0 008ae660 008ae810 008aea40 013bae1d 013bae20 013bae24 013bae28
-T1	other	CUserProfileManager	8	8	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 004085f0 00409730 0040a740 0040d2a0
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
 T1	other	CCreatureActionBase	7	9	engine/CCreatureActionBase.h	00692620 006927f0 00692950 00693030 00693ef0 00694430 00694d10
+T1	other	CUserProfileManager	7	7	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 00409730 0040a740 0040d2a0
 T1	other	fill	7	7		00527c10 00819320 0085d680 0086d9d0 009d1bb0 00a6b000 00a95b00
 T1	other	CParticleSystem	6	9	engine/CParticleSystem.h	00af3dc0 00af43b0 00af5090 00af5430 00af56e0 00af5770
 T1	other	CTBaseSingleton	6	16	engine/CTBaseSingleton.h	00414c90 00436fb0 0123156c 013ba854 013caa40 013caa68
@@ -474,14 +472,12 @@ T1	other	CCylinder	2	2		00a593f0 00a59fd0
 T1	other	CDataOutputStream	2	2	engine/CDataOutputStream.h	00993eb0 00993fd0
 T1	other	CDecal	2	1	engine/CDecal.h	00af7c10 00af8ad0
 T1	other	CDrawAbilityButtonsPC	2	2		00657ba0 00657c80
-T1	other	CDrawQuestInfo	2	3		00644efd 00647319
 T1	other	CDynamicObjectHeap	2	2	engine/CDynamicObjectHeap.h	00af8780 00b48c70
 T1	other	CEngineComponent	2	4	engine/CEngineComponent.h	00b59710 012a2544
 T1	other	CEngineLandscapeMap	2	1		00bdc020 00bdc180
 T1	other	CEngineScene	2	3	engine/CEngineScene.h	00b93290 00b94060
 T1	other	CEntityScriptBase	2	4	engine/CEntityScriptBase.h	00f35b10 00f35b40
 T1	other	CEventHitBase	2	2		00810fc0 00811760
-T1	other	CFadeInFadeOutBase	2	5	engine/CFadeInFadeOutBase.h	004348d0 00436560
 T1	other	CFrameData	2	3		009ff220 0129c89c
 T1	other	CGameScriptInterface	2	4	engine/CGameScriptInterface.h	006e7510 006e7530
 T1	other	CHeroSoulsCreatureDef	2	1	engine/CHeroSoulsCreatureDef.h	00f270d0 00f27650
@@ -518,12 +514,10 @@ T1	other	CTCCreatureModeManager	2	8	engine/CTCCreatureModeManager.h	0073a6e0 007
 T1	other	CTCDPhysicalObstruction	2	2	engine/CTCDPhysicalObstruction.h	007fd3d0 007fd4b0
 T1	other	CTCEnemy	2	2	engine/CTCEnemy.h	0076d2f0 0076d4f0
 T1	other	CTCEntityEvents	2	6	engine/CTCEntityEvents.h	00811340 00811380
-T1	other	CTCHeroStats	2	3	engine/CTCHeroStats.h	0057a57a 0057c2e6
 T1	other	CTCParamsPhysicsBase	2	3	engine/CTCParamsPhysicsBase.h	006a06e0 0125c818
 T1	other	CTCRegionDisplay	2	2	engine/CTCRegionDisplay.h	00639ba0 00639e40
 T1	other	CTCSoundPlayer	2	2	engine/CTCSoundPlayer.h	0066ace0 0066add0
 T1	other	CTCTavernGame	2	2	engine/CTCTavernGame.h	005ea000 005eda50
-T1	other	CTextureManager	2	2	engine/CTextureManager.h	00a696d0 013d28e8
 T1	other	CThingBuilding	2	5	engine/CThingBuilding.h	0082d2d0 0082e090
 T1	other	CThingPhysical	2	2	engine/CThingPhysical.h	005296b0 006a6880
 T1	other	CThingSearchTools	2	3	engine/CThingSearchTools.h	00436500 0049c770
@@ -582,7 +576,7 @@ T1	other	CBankFileAsyncData	1	1	engine/CBankFileAsyncData.h	009d5620
 T1	other	CBankStateBlock	1	1	engine/CBankStateBlock.h	0129c82c
 T1	other	CBoast	1	2		004b73a0
 T1	other	CBulletTimeManager	1	1	engine/CBulletTimeManager.h	004c5fa0
-T1	other	CCamera	1	2	engine/CCamera.h	00a0c380
+T1	other	CCamera	1	1	engine/CCamera.h	00a0c380
 T1	other	CCameraManagerDef	1	1	engine/CCameraManagerDef.h	0045d505
 T1	other	CCardPositionsDef	1	1	engine/CCardPositionsDef.h	012439dc
 T1	other	CCategory	1	2	engine/CCategory.h	006255b0
@@ -621,6 +615,7 @@ T1	other	CDialogueLayerDef	1	1		004663e7
 T1	other	CDiskFileWin32	1	1	engine/CDiskFileWin32.h	0099a920
 T1	other	CDisplacementMonochromeEffectColourEntry	1	1		01277ff8
 T1	other	CDrawBase	1	1		00644627
+T1	other	CDrawQuestInfo	1	2		00644efd
 T1	other	CDriveManager	1	1	engine/CDriveManager.h	009e4bc0
 T1	other	CEngine	1	2	engine/CEngine.h	00b24500
 T1	other	CEngineClothSimulationMeshBase	1	1	engine/CEngineClothSimulationMeshBase.h	00b80940
@@ -656,6 +651,7 @@ T1	other	CEventDied	1	1		00669300
 T1	other	CEventKilledCreature	1	1		00811190
 T1	other	CEventShownItem	1	1		012723d8
 T1	other	CEventTalkedToAnyone	1	1		0084b100
+T1	other	CFadeInFadeOutBase	1	3	engine/CFadeInFadeOutBase.h	00436560
 T1	other	CFillEvents	1	1		006fcc80
 T1	other	CFireHeartPatternDef	1	1	engine/CFireHeartPatternDef.h	012ccc50
 T1	other	CFrontEndManager	1	1	engine/CFrontEndManager.h	013b8b5c
@@ -772,15 +768,13 @@ T1	other	CTCGatherPointBase	1	1	engine/CTCGatherPointBase.h	007ffdb0
 T1	other	CTCGraphicAppearanceAnimatedMesh	1	1		0077b250
 T1	other	CTCHeroAttachableAppearanceModifiers	1	1	engine/CTCHeroAttachableAppearanceModifiers.h	00706290
 T1	other	CTCHeroOpinionDeedLog	1	2	engine/CTCHeroOpinionDeedLog.h	006c5630
-T1	other	CTCHeroRangedAttacks	1	1	engine/CTCHeroRangedAttacks.h	00789a60
 T1	other	CTCHeroReceiveItems	1	1	engine/CTCHeroReceiveItems.h	007cab30
+T1	other	CTCHeroStats	1	2	engine/CTCHeroStats.h	0057c2e6
 T1	other	CTCInventoryAbilities	1	1	engine/CTCInventoryAbilities.h	00c222b0
-T1	other	CTCInventoryClothing	1	1	engine/CTCInventoryClothing.h	005b40e6
 T1	other	CTCInventoryExperience	1	2	engine/CTCInventoryExperience.h	00572636
 T1	other	CTCInventoryMap	1	1	engine/CTCInventoryMap.h	0060eeb0
 T1	other	CTCInventoryQuests	1	1	engine/CTCInventoryQuests.h	0061ac60
 T1	other	CTCInventoryStats	1	1	engine/CTCInventoryStats.h	005ccc91
-T1	other	CTCKraken	1	2	engine/CTCKraken.h	007fc210
 T1	other	CTCMeleeTrap	1	1	engine/CTCMeleeTrap.h	0078809b
 T1	other	CTCNoiseDef	1	1	engine/CTCNoiseDef.h	004537e9
 T1	other	CTCParticleAttachmentTracker	1	1		0071a940
@@ -793,13 +787,13 @@ T1	other	CTCShotDefinitionFireballSpell	1	1		01241064
 T1	other	CTCSimpleAppearanceMorph	1	1		00727580
 T1	other	CTCSkeletalMorph	1	1	engine/CTCSkeletalMorph.h	00786670
 T1	other	CTCSpecialAbilities	1	1	engine/CTCSpecialAbilities.h	0072abd0
-T1	other	CTCStealth	1	1	engine/CTCStealth.h	00747560
 T1	other	CTCStockItem	1	3	engine/CTCStockItem.h	007f4fc0
 T1	other	CTCSummonSpell	1	1	engine/CTCSummonSpell.h	0138306c
 T1	other	CTCTrapBase	1	1	engine/CTCTrapBase.h	00787bf1
 T1	other	CTCVillage	1	1	engine/CTCVillage.h	0065914b
 T1	other	CTCWife	1	1	engine/CTCWife.h	006cfe80
 T1	other	CTestTheInventoryScript	1	1	engine/CTestTheInventoryScript.h	00eeec00
+T1	other	CTextureManager	1	1	engine/CTextureManager.h	013d28e8
 T1	other	CThemeChannel	1	1		006b6010
 T1	other	CThingAICreature	1	1	engine/CThingAICreature.h	006d5ab0
 T1	other	CThingBaseDef	1	3	engine/CThingBaseDef.h	00463950

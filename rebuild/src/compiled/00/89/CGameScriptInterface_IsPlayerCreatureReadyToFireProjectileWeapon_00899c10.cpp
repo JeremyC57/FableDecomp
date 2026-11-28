@@ -52,7 +52,8 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
-extern float  __fastcall IsPCReady_GetReadiness(void* weapon);               /* call ffeefe50 */
+// Naming (NF481 gen): 0x00789A60 ?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ (was ?IsPCReady_GetReadiness@@YIMPAX@Z, MEMBER)
+class CTCHeroRangedAttacks { public: float GetShotBuildupTime(void) const; };  /* NF481: PDB declaration (bodiless, r3) */               /* call ffeefe50 */
 extern const float DELTA_NOTIONAL_ZERO;
 
 bool CGameScriptInterface::IsPlayerCreatureReadyToFireProjectileWeapon(float& out) const
@@ -85,7 +86,7 @@ bool CGameScriptInterface::IsPlayerCreatureReadyToFireProjectileWeapon(float& ou
         node = end;
     }
 
-    float readiness = IsPCReady_GetReadiness(((void*)node->second));
+    float readiness = reinterpret_cast<const CTCHeroRangedAttacks*>(((void*)node->second))->GetShotBuildupTime();
 
     /* fcom threshold; taken (return false) when readiness <= threshold */
     if (readiness > DELTA_NOTIONAL_ZERO)

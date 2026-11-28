@@ -8,7 +8,8 @@
 // The retail operand uses the pooled 255.0f literal.
 
 // subobject method at 0x4348d0: __fastcall, returns float in st0
-extern float __fastcall Ring_GetValue(void* self);
+// Naming (NF481 gen): 0x004348D0 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ (was ?Ring_GetValue@@YIMPAX@Z, MEMBER)
+class CFadeInFadeOutBase { public: float GetFadeInOutAlpha(void) const; };  /* NF481: PDB declaration (bodiless, r3) */
 
 // flags at +0x100 and +0x10c are bytes; subobjects at +0x100 and +0x138.
 unsigned char __fastcall GetRingAlpha(char* self)
@@ -16,8 +17,8 @@ unsigned char __fastcall GetRingAlpha(char* self)
     if (*(unsigned char*)(self + 0x10c) == 0 &&
         *(unsigned char*)(self + 0x100) != 0)
     {
-        int v = (int)(Ring_GetValue(self + 0x138) * 255.0f);
+        int v = (int)(reinterpret_cast<const CFadeInFadeOutBase*>(self + 0x138)->GetFadeInOutAlpha() * 255.0f);
         return (unsigned char)(0xff - v);
     }
-    return (unsigned char)(int)(Ring_GetValue(self + 0x100) * 255.0f);
+    return (unsigned char)(int)(reinterpret_cast<const CFadeInFadeOutBase*>(self + 0x100)->GetFadeInOutAlpha() * 255.0f);
 }

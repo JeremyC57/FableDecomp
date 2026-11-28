@@ -1,0 +1,6 @@
+00643e52 NPlayerGui::CDrawMiniMap::GetRingAlpha RELOCATION_MATCH
+OK   004348d0 +19    split_fixable    ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ   [landed: ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ,?Ring_GetValue@@YIMPAX@Z]
+FAIL 00643e52 self   agree_unverified ?GetRingAlpha@@YIEPAD@Z
+OK   00bfea70 +24    agree_pdb        __ftol2
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+NAME_GATE FAIL (2)

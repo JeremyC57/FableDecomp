@@ -10,7 +10,8 @@
 struct SomeObj;
 
 // external float __fastcall helper at 0x00a0c380
-float __fastcall Helper_0x00a0c380(SomeObj *self);
+// Naming (NF481 gen): 0x00A0C380 ?GetAngleXY@CCamera@@QBEMXZ (was ?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z, MEMBER)
+class CCamera { public: float GetAngleXY(void) const; };  /* NF481: PDB declaration (bodiless, r3) */
 
 // 0x38-byte scratch temp (matches sub esp,0x38)
 struct ScratchTemp {
@@ -29,5 +30,5 @@ float CAIGameCameraBase::GetControlAngleXY()
 {
     ScratchTemp tmp;
     SomeObj *o = this->GetSomeObj(&tmp, 1.0f);
-    return Helper_0x00a0c380(o);
+    return reinterpret_cast<const CCamera*>(o)->GetAngleXY();
 }

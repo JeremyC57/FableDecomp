@@ -1,0 +1,6 @@
+0065bfbc CInputProcessGameBase::AddToInterface RELOCATION_MATCH
+FAIL 0065a852 +b     split_fixable    ?h_0065bfbc@@YIXPAUIF@@@Z   [landed: ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ]
+FAIL 0065bfbc self   split_unknown    ?fn_0065bfbc@@YIXPAUIF@@HH@Z   [landed: ?SetAttitude@CTCVillage_Retail@@QAEXJ@Z]
+FAIL RELOC_NAME: ?h_0065bfbc@@YIXPAUIF@@@Z -> 0065a852 labelled 'CTCVillage::SetEnemyToHeroStatus'
+FAIL LOCAL_CLASS IF: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

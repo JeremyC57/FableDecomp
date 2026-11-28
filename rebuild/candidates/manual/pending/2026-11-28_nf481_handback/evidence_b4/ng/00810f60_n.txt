@@ -1,0 +1,5 @@
+00810f60 std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&> RELOCATION_MATCH
+FAIL 00810f60 self   split_unknown    ?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z   [landed: ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z]
+OK   008688f0 +8     split_fixable    ?IsExplosionStrike@CHitParameters@@QBE_NXZ   [landed: ?cons_helper_008688f0@@YIXPAX@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CHitParameters: #include "engine/CHitParameters.h"
+NAME_GATE FAIL (2)

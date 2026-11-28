@@ -1,0 +1,8 @@
+00697080 CAIGameCameraBase::GetControlAngleXY RELOCATION_MATCH
+FAIL 00697080 self   agree_unverified ?GetControlAngleXY@CAIGameCameraBase@@QAEMXZ
+FAIL 00a0c380 +15    split_fixable    ?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z   [landed: ?GetAngleXY@CCamera@@QBEMXZ,?GetAngleXY@CTransform@@QBEMXZ]
+FAIL RELOC_NAME: ?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z -> 00a0c380 labelled 'CCamera::GetAngleXY'
+FAIL SHARED_HEADER_AVAILABLE (row) CAIGameCameraBase: #include "engine/CAIGameCameraBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIGameCameraBase: #include "engine/CAIGameCameraBase.h"
+FAIL LOCAL_CLASS ScratchTemp: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

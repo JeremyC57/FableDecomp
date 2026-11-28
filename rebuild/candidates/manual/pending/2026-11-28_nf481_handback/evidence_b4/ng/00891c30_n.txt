@@ -1,0 +1,7 @@
+00891c30 CGameScriptInterface::RemoveAllQuestInfoElements RELOCATION_MATCH
+OK   00647319 +c     split_fixable    ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ   [landed: ?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z]
+OK   00891c30 self   agree_pdb        ?RemoveAllQuestInfoElements@CGameScriptInterface@@UBEXXZ
+FAIL 013b8790 +1     split_fixable    ?g_gameObj@@3PAUGameObj@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A,?g_GlobalCountedPointer@]
+FAIL RELOC_NAME: ?g_gameObj@@3PAUGameObj@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+FAIL LOCAL_CLASS CDrawQuestInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

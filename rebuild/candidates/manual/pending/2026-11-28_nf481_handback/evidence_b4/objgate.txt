@@ -1,0 +1,58 @@
+##### 004088e0 ALL_EQ sections=2 renames=?Populate@@YIXPAVCUserProfileManager@@@Z -> ?ResetAssignedInputs@CUserProfileManager@@QAEXXZ
+
+##### 0061b5f0 ALL_EQ sections=2 renames=?CTCInventoryQuests_HelperA@@YIXPAVCTCInventoryQuests@@@Z -> ?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+
+##### 00643e52 ALL_EQ sections=3 renames=?Ring_GetValue@@YIMPAX@Z -> ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+
+##### 00646567 NOT_EQ sections=2 renames=?base_644627@@YIXPAUCDraw2DText@@@Z -> ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  DATA ('COMDAT', '?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z', '.text')
+  RELOC ('COMDAT', '?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z', '.text')
+  UND delta -['?base_644627@@YIXPAUCDraw2DText@@@Z'] +[] (expected -['?base_644627@@YIXPAUCDraw2DText@@@Z'] +['?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ'])
+##### 0064da5c ALL_EQ sections=2 renames=?h_0064da5c@@YIXPAUOH@@@Z -> ?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+
+##### 0065bfbc ALL_EQ sections=2 renames=?h_0065bfbc@@YIXPAUIF@@@Z -> ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
+
+##### 00697080 ALL_EQ sections=2 renames=?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z -> ?GetAngleXY@CCamera@@QBEMXZ
+
+##### 006d8770 ALL_EQ sections=2 renames=?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z -> ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ
+
+##### 007fc6f0 ALL_EQ sections=2 renames=?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z -> ?CreateTentacles@CTCKraken@@AAEXXZ
+
+##### 007fc710 ALL_EQ sections=2 renames=?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z -> ?CreateTentacles@CTCKraken@@AAEXXZ
+
+##### 00810f60 ALL_EQ sections=2 renames=?cons_helper_008688f0@@YIXPAX@Z -> ?IsExplosionStrike@CHitParameters@@QBE_NXZ
+
+##### 00891c30 ALL_EQ sections=2 renames=?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z -> ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ
+
+##### 00899c10 ALL_EQ sections=2 renames=?IsPCReady_GetReadiness@@YIMPAX@Z -> ?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ
+
+##### 0089a210 ALL_EQ sections=2 renames=?CalcPct@@YIMPAX@Z -> ?GetStaminaPercentage@CTCHeroStats@@QBEMXZ
+
+##### 0089b390 ALL_EQ sections=2 renames=?DoRemove@@YIXPAX@Z -> ?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ
+
+##### 008a1300 ALL_EQ sections=2 renames=?FinalCall@@YIXPAX@Z -> ?StartSneaking@CTCStealth@@QAEXXZ
+
+##### 008d68e0 NOT_EQ sections=2 renames=?BaseMode_OnActivate@@YIXPAX@Z -> ?OnActivate@CModeStandBase@@UAEXXZ
+  DATA ('COMDAT', '?OnActivate@CModeSummonerSummon@@QAEXXZ', '.text')
+  RELOC ('COMDAT', '?OnActivate@CModeSummonerSummon@@QAEXXZ', '.text')
+  UND delta -['?BaseMode_OnActivate@@YIXPAX@Z'] +[] (expected -['?BaseMode_OnActivate@@YIXPAX@Z'] +['?OnActivate@CModeStandBase@@UAEXXZ'])
+##### 008d6900 NOT_EQ sections=2 renames=?CMode_Base_OnActivate@@YIXPAX@Z -> ?OnDeactivate@CModeStandBase@@UAEXXZ
+  DATA ('COMDAT', '?CModeChargeForcePush_OnActivate@@YIXPAUCModeChargeForcePush@@@Z', '.text')
+  RELOC ('COMDAT', '?CModeChargeForcePush_OnActivate@@YIXPAUCModeChargeForcePush@@@Z', '.text')
+  UND delta -['?CMode_Base_OnActivate@@YIXPAX@Z'] +[] (expected -['?CMode_Base_OnActivate@@YIXPAX@Z'] +['?OnDeactivate@CModeStandBase@@UAEXXZ'])
+##### 008d69d0 NOT_EQ sections=2 renames=?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z -> ?OnDeactivate@CModeStandBase@@UAEXXZ
+  DATA ('COMDAT', '?OnActivate@CModeDragonRearUp@@QAEXXZ', '.text')
+  RELOC ('COMDAT', '?OnActivate@CModeDragonRearUp@@QAEXXZ', '.text')
+  UND delta -['?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z'] +[] (expected -['?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z'] +['?OnDeactivate@CModeStandBase@@UAEXXZ'])
+##### 008d6a10 NOT_EQ sections=2 renames=?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z -> ?OnDeactivate@CModeStandBase@@UAEXXZ
+  DATA ('COMDAT', '?OnDeactivate@CModeDragonRearUp@@QAEXXZ', '.text')
+  RELOC ('COMDAT', '?OnDeactivate@CModeDragonRearUp@@QAEXXZ', '.text')
+  UND delta -['?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z'] +[] (expected -['?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z'] +['?OnDeactivate@CModeStandBase@@UAEXXZ'])
+##### 008f2ae0 NOT_EQ sections=3 renames=?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z -> ?Initialise@CCombatActionBase@@UAEXXZ
+  DATA ('COMDAT', '?Initialise@CCreatureAction_DragonFlight@@UAEXXZ', '.text')
+  RELOC ('COMDAT', '?Initialise@CCreatureAction_DragonFlight@@UAEXXZ', '.text')
+  UND delta -['?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z'] +[] (expected -['?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z'] +['?Initialise@CCombatActionBase@@UAEXXZ'])
+##### 00911f00 ALL_EQ sections=2 renames=?f4@@YIXPAX@Z -> ?Terminate@CAIStateGroupBase@@QAEXXZ
+
+##### 009fd640 ALL_EQ sections=2 renames=?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z -> ?Uninitialise@CTextureManager@@QAEXXZ
+

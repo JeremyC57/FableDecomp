@@ -1,0 +1,15 @@
+00899c10 CGameScriptInterface::IsPlayerCreatureReadyToFireProjectileWeapon RELOCATION_MATCH
+FAIL 004365b0 +37    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00449970 +5     agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +c     agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00789a60 +50    split_fixable    ?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ   [landed: ?IsPCReady_GetReadiness@@YIMPAX@Z]
+OK   00899c10 self   agree_pdb        ?IsPlayerCreatureReadyToFireProjectileWeapon@CGameScriptInterface@@UBE_NAAM@Z
+OK   0129ba3c +56    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroRangedAttacks: #include "engine/CTCHeroRangedAttacks.h"
+FAIL LOCAL_CLASS IsPCReady_Self: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS IsPCReady_Creature: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

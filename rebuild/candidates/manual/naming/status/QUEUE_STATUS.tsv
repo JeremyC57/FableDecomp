@@ -1750,7 +1750,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1982	c615	007239c0	?SetRHSet@CTCPhysicsStandard@@UAEXABVCRightHandedSet@@@Z	no_binding	
 1983	c615	00a14040	?RotateXY@C3DVector@@QAEXM@Z	closed	
 1984	c615	00a14440	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	closed	
-1985	c615	00a0c380	?GetAngleXY@CCamera@@QBEMXZ	partial	?GetAngleXY@CTransform@@QBEMXZ || ?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z
+1985	c615	00a0c380	?GetAngleXY@CCamera@@QBEMXZ	partial	?GetAngleXY@CTransform@@QBEMXZ
 1986	c615	0049d9d0	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	closed	
 1987	c615	00692940	?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ	closed	
 1988	c615	00800020	?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ	partial	UpdateActionSpeedMultiplier
@@ -2442,7 +2442,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2815	c665	006ed200	?Update@CCombatManager@@QAEXXZ	closed	
 2816	c666	007fc6f0	?InitTentaclesOnly@CTCKraken@@AAEXXZ	open	InitTentaclesAndHead
 2817	c666	007fc710	?InitTentaclesAndHead@CTCKraken@@AAEXXZ	open	?CTCKraken_InitTentaclesAndHead@@YIXPAVCTCKraken@@@Z
-2818	c666	007fc210	?CreateTentacles@CTCKraken@@AAEXXZ	partial	?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z || ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z
+2818	c666	007fc210	?CreateTentacles@CTCKraken@@AAEXXZ	closed	
 2819	c666	007fb150	?EndHeadEffects@CTCKraken@@QAEXXZ	closed	
 2820	c666	006a62e0	?InternalModifyHealth@CThingPhysical@@AAEXM_N@Z	partial	InternalModifyHealth
 2821	c666	006a6880	?WorldUpdate@CThingPhysical@@UAE_NXZ	partial	?Helper1@CThingCreatureBase@@QAE_NXZ
@@ -3327,7 +3327,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3815	c704	007fc7a0	?StartLowAttackBeam@CTCKraken@@QAEXXZ	closed	
 3816	c704	007fc6f0	?InitTentaclesOnly@CTCKraken@@AAEXXZ	open	InitTentaclesAndHead
 3817	c704	007fc710	?InitTentaclesAndHead@CTCKraken@@AAEXXZ	open	?CTCKraken_InitTentaclesAndHead@@YIXPAVCTCKraken@@@Z
-3818	c704	007fc210	?CreateTentacles@CTCKraken@@AAEXXZ	partial	?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z || ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z
+3818	c704	007fc210	?CreateTentacles@CTCKraken@@AAEXXZ	closed	
 3819	c704	00ca7310	??1CBaseVideoRenderer@@UAE@XZ	closed	
 3820	c704	00ca73d0	??_GCBaseVideoRenderer@@UAEPAXI@Z	open	?VecDel@T@@QAEPAXI@Z
 3821	c704	00ca6370	??1CBaseRenderer@@UAE@XZ	closed	
@@ -3733,7 +3733,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4251	cx11c	00436c80	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z	closed	
 4252	cx11c	004c7ae0	?GetPWorldSeed@CThing@@IBEPAKXZ	closed	
 4253	cx11c	006cb6b0	?InterruptNavigation@CTCCreatureNavigation@@QAEXXZ	closed	
-4254	cx11c	008688f0	?IsExplosionStrike@CHitParameters@@QBE_NXZ	partial	?cons_helper_008688f0@@YIXPAX@Z
+4254	cx11c	008688f0	?IsExplosionStrike@CHitParameters@@QBE_NXZ	closed	
 4255	cx11c	0048c5c0	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ	partial	??1CCountedPointer@@QAE@XZ
 4256	cx11c	0066a560	??0CCombatAction_GenericResponseToDecapitation@@QAE@AAVCThingCreatureBase@@@Z	closed	
 4257	cx11c	008679c0	??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	closed	
@@ -4921,14 +4921,14 @@ line	tag	address	correct_symbol	status	other_spellings
 6685	land0811h	00a14440	?Normalise@C3DVector@@QAEXXZ	open	?AccurateNormalise@C3DVector@@QAEAAV1@XZ
 6686	land0811h	004c7ab0	?GetWorld@CThing@@IAEAAVCWorld@@XZ	open	?CThingCreatureBase_GetCombatManagerHelper@@YIPAUCThingCreatureHelperResult@@PAX@Z || ?Call_004c7ab0@CThingCreatureBase_Calls@@QAEPAXXZ || ?GFGetDisplayEngine@@YAPAUCDisplayEngineCalls@@XZ || ?GetDisplayEngine@CThingPlayerCreature@@QAEPAVCDisplayEngine@@XZ || ?GetWorld@CThingCreatureBase@@QAEPAVCWorld@@XZ || ?GetWorld@CThingCreatureBase@@QBEPAVCWorld@@XZ || ?PeekWorld@CThing@@IBEABVCWorld@@XZ
 6687	land0811h	0049d9d0	?GetCurrentPlayer@CWorld@@QBEPAVCPlayer@@XZ	open	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ
-6688	land0811h	00a0c380	?GetAngleXY@CTransform@@QBEMXZ	partial	?GetAngleXY@CCamera@@QBEMXZ || ?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z
+6688	land0811h	00a0c380	?GetAngleXY@CTransform@@QBEMXZ	partial	?GetAngleXY@CCamera@@QBEMXZ
 6689	land0811j	00a4efc0	?InitialiseFromChunk@C3DAnimationSequenceData@@QAEXABVC3DAnimFileSequenceChunk@@J@Z	open	?InitialiseFromFileData@C3DAnimationSequenceData@@QAE_NABVC3DAnimFileSequenceChunk@@AAVCSimpleMemoryPool@@@Z
 6690	land0811j	0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@QAEPAUCMenuBranch@@JPAUCMenuTree@@PAJ@Z	open	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
 6691	land0811j	00989a60	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXJPBVC3DVector@@M@Z	open	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC3DVector@@M@Z
 6692	land0811j	00497b60	?CalculateNextTextTag@CProgressDisplay@@QAEXXZ	open	?CalculateNextTextTag@CProgressDisplay@@AAEXXZ
 6693	land0811j	009f2f90	?GetRect@CSurface_Methods@@QAEPAURect@@PAU2@@Z,	open	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
 6695	land0811k	0048da30	?IsOpen@CFadeInFadeOutBase@@QAE_NXZ	open	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ || ?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ
-6696	land0811k	004348d0	?GetAlpha@CFadeInFadeOutBaseCalls@@QAEMXZ	open	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ || ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ || ?Ring_GetValue@@YIMPAX@Z
+6696	land0811k	004348d0	?GetAlpha@CFadeInFadeOutBaseCalls@@QAEMXZ	open	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ || ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ
 6697	land0811k	00643ca1	?GFAnchorToTopRight@@YI?AVC2DVector@@ABV1@@Z	open	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
 6698	land0811l	0122aef0	?CreateCRC@CFontBankStateBlock@@QAEKXZ-style	no_binding	
 6715	land0811t	00c42850	?Open@CWADFile_00c347b0@@QAE_NPAX0@Z	partial	?Open@CPKRiffReader_00c427d0@@UAE_NPBXK@Z
@@ -9437,7 +9437,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11676	land1120nf128	00662100	?GetDefHoverFastSpeed@CThingCreatureBase@@QBEMXZ	closed	
 11677	landB1120b4	005da950	?IsProjectileWeaponAutoLoading@CTCWeapon@@QBE_NXZ	closed	
 11678	landB1120b4	00789ce0	?GetDamageMultiplierFromThingAtBuildUpTime@?A0x0524c104@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z	open	?GetDamageMultiplierFromThingAtBuildUpTime@ || ?GetDamageMultiplierFromThingAtBuildUpTime@?A0x277421ce@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z || ?GetDamageMultiplierFromThingAtBuildUpTime@?A0x9f6d64a0@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z
-11679	landB1120b4	00789a60	?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ	partial	?IsPCReady_GetReadiness@@YIMPAX@Z
+11679	landB1120b4	00789a60	?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ	closed	
 11680	landB1120b4	005daa40	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	closed	
 11681	landB1120b4	00789e60	?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ	partial	IsAbleToUseRangedWeapon
 11682	landB1120b4	0078a390	?FireRangedWeapon@CTCHeroRangedAttacks@@AAEXXZ	closed	

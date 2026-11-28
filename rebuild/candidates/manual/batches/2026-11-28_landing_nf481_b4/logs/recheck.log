@@ -1,0 +1,67 @@
+addr       parity           behav  name
+004088e0   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+004088e0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004088e0   RELOCATION_MATCH PASS   GetAssignedInputsPassive
+00643e52   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00643e52   WARN STANDIN_LEAF ?GetRingAlpha@@YIEPAD@Z (catalog NPlayerGui::CDrawMiniMap::GetRingAlpha; free function lacks its class)
+00643e52   RELOCATION_MATCH PASS   GetRingAlpha
+  WARN leaf 'OnHeroHit' matches no symbol in 0064da5c.obj; graded the largest function
+  WARN leaf 'OnHeroHit' matches no symbol in 0064da5c.obj; graded the largest function
+0064da5c   WARN STANDIN_LEAF ?fn_0064da5c@@YIXPAUOH@@@Z (catalog NPlayerGui::CDrawQuickAccessIcons::OnHeroHit; address-only name)
+0064da5c   RELOCATION_MATCH PASS   OnHeroHit
+0065bfbc   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+  WARN leaf 'AddToInterface' matches no symbol in 0065bfbc.obj; graded the largest function
+  WARN leaf 'AddToInterface' matches no symbol in 0065bfbc.obj; graded the largest function
+0065bfbc   WARN STANDIN_LEAF ?fn_0065bfbc@@YIXPAUIF@@HH@Z (catalog CInputProcessGameBase::AddToInterface; address-only name)
+0065bfbc   RELOCATION_MATCH PASS   AddToInterface
+00697080   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00697080   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+00697080   RELOCATION_MATCH PASS   GetControlAngleXY
+007fc6f0   WARN SHARED_HEADER_AVAILABLE CTCKraken (engine/CTCKraken.h)
+007fc6f0   WARN STANDIN_LEAF ?InitTentaclesAndHead@@YIXPAVCTCKraken@@@Z (catalog CTCKraken::InitTentaclesOnly; names another function)
+007fc6f0   RELOCATION_MATCH PASS   InitTentaclesOnly
+007fc710   WARN SHARED_HEADER_AVAILABLE CTCKraken (engine/CTCKraken.h)
+007fc710   RELOCATION_MATCH PASS   InitTentaclesAndHead
+00810f60   WARN SHARED_HEADER_AVAILABLE CHitParameters (engine/CHitParameters.h)
+  WARN leaf 'CEntry>_const&>' matches no symbol in 00810f60.obj; graded the largest function
+  WARN leaf 'CEntry>_const&>' matches no symbol in 00810f60.obj; graded the largest function
+00810f60   RELOCATION_MATCH PASS   CEntry>_const&>
+00891c30   WARN RELOC_NAME: ?g_gameObj@@3PAUGameObj@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00891c30   RELOCATION_MATCH PASS   RemoveAllQuestInfoElements
+00899c10   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00899c10   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00899c10   WARN SHARED_HEADER_AVAILABLE CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h)
+00899c10   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00899c10   RELOCATION_MATCH PASS   IsPlayerCreatureReadyToFireProjectileWeapon
+0089a210   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089a210   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089a210   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0089a210   RELOCATION_MATCH PASS   GetHeroWillEnergyPercentage
+0089b390   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+0089b390   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089b390   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089b390   RELOCATION_MATCH PASS   RemoveHeroClothing
+008a1300   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008a1300   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008a1300   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+008a1300   WARN GENERIC_STRUCT module=CGameScriptInterface (use engine/CGameScriptInterface.h)
+008a1300   RELOCATION_MATCH PASS   StartSneaking
+009fd640   WARN SHARED_HEADER_AVAILABLE CTextureManager (engine/CTextureManager.h)
+009fd640   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+009fd640   RELOCATION_MATCH PASS   ChangeCameraAngle
+
+WINS: 14
+  004088e0 RELOCATION_MATCH CUserProfileManager::GetAssignedInputsPassive
+  00643e52 RELOCATION_MATCH CDrawMiniMap::?GetRingAlpha@@YIEPAD@Z
+  0064da5c RELOCATION_MATCH CDrawQuickAccessIcons::OnHeroHit
+  0065bfbc RELOCATION_MATCH CInputProcessGameBase::AddToInterface
+  00697080 RELOCATION_MATCH CAIGameCameraBase::GetControlAngleXY
+  007fc6f0 RELOCATION_MATCH _global::InitTentaclesAndHead
+  007fc710 RELOCATION_MATCH _global::?CTCKraken_InitTentaclesAndHead@@YIXPAVCTCKraken@@@Z
+  00810f60 RELOCATION_MATCH _global::CEntry>_const&>
+  00891c30 RELOCATION_MATCH CGameScriptInterface::?RemoveAllQuestInfoElements@CGameScriptInterface@@UBEXXZ
+  00899c10 RELOCATION_MATCH CGameScriptInterface::?IsPlayerCreatureReadyToFireProjectileWeapon@CGameScriptInterface@@UBE_NAAM@Z
+  0089a210 RELOCATION_MATCH CGameScriptInterface::?GetHeroWillEnergyPercentage@CGameScriptInterface@@UBEJXZ
+  0089b390 RELOCATION_MATCH CGameScriptInterface::?RemoveHeroClothing@CGameScriptInterface@@UBEXXZ
+  008a1300 RELOCATION_MATCH CGameScriptInterface::?StartSneaking@CGameScriptInterface@@UBEXXZ
+  009fd640 RELOCATION_MATCH CEngine::?CEngine_ChangeCameraAngle@@YIXPAVCEngine@@@Z

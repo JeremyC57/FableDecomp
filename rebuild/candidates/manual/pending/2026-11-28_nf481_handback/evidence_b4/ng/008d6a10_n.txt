@@ -1,0 +1,2 @@
+008d6a10 NCreatureMode::CModeDragonRearUp::OnDeactivate DIFFER(27v28)
+NAME_GATE FAIL (row does not match: DIFFER(27v28))

@@ -1,0 +1,7 @@
+00891c30 CGameScriptInterface::RemoveAllQuestInfoElements RELOCATION_MATCH
+FAIL 00647319 +c     split_fixable    ?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z   [landed: ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ]
+OK   00891c30 self   agree_pdb        ?RemoveAllQuestInfoElements@CGameScriptInterface@@UBEXXZ
+FAIL 013b8790 +1     split_fixable    ?g_gameObj@@3PAUGameObj@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A,?g_GlobalCountedPointer@]
+FAIL RELOC_NAME: ?g_gameObj@@3PAUGameObj@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+FAIL RELOC_NAME: ?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z -> 00647319 labelled 'NPlayerGui::CDrawQuestInfo::Clear'
+NAME_GATE FAIL (4)

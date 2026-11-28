@@ -1,0 +1,6 @@
+0064da5c NPlayerGui::CDrawQuickAccessIcons::OnHeroHit RELOCATION_MATCH
+FAIL 0064b668 +4     split_fixable    ?h_0064da5c@@YIXPAUOH@@@Z   [landed: ?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ]
+FAIL 0064da5c self   split_fixable    ?fn_0064da5c@@YIXPAUOH@@@Z   [landed: ?OnHeroHit@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ]
+FAIL RELOC_NAME: ?h_0064da5c@@YIXPAUOH@@@Z -> 0064b668 labelled 'NPlayerGui::CDrawQuickAccessIcons::ClearSoundEffects'
+FAIL LOCAL_CLASS OH: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

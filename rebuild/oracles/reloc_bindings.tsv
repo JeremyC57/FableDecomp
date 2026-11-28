@@ -1754,7 +1754,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CDrawSpiritScores@NPlayerGui@@6B@	0125a598	0064d389
 ??0CRetailList_node0x14@@QAE@ABUCRetailAllocator@@@Z	00655b18	0064d3da
 ??_7CDrawDamage@@6B@	0125a5a4	0064d3da
-?h_0064da5c@@YIXPAUOH@@@Z	0064b668	0064da5c
 ??_7CDrawScriptScreenText@NPlayerGui@@6B@	0125a5c4	0064da6e
 ??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z	00655b4e	0064da8a
 ??_7CDraw2DText@@6B@	0125a5d0	0064da8a
@@ -1843,7 +1842,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?Release54@CGuiControlComboBox_0065be32@@QAEXPAUCMember_0065be32@@@Z	00661091	0065be32
 ?Release58@CGuiControlComboBox_0065be32@@QAEXPAUCMember_0065be32@@@Z	006610a3	0065be32
 ?Release5c@CGuiControlComboBox_0065be32@@QAEXPAUCMember_0065be32@@@Z	006610b5	0065be32
-?h_0065bfbc@@YIXPAUIF@@@Z	0065a852	0065bfbc
 ?RemoveCrimeIfApologisable@CTCVillage@@QAEXJ@Z	0065c1fc	0065ce56
 _RbIncrement	004292c0	0065ce56
 ?Destroy_0065d263@@YIXPAX@Z	0065d263	0065e1db
@@ -2004,7 +2002,6 @@ _GetActionRegistrar	006f90b0	00692380
 ?UpdateActionAnimation@CCreatureActionBase@@QAEXXZ	00694890	00694d10
 ?Destroy_00696560@@YIXPAX@Z	00696560	00696830
 ?Erase@CRetailTree_erase00696970@@QAEXPAUnode@1@@Z	00696970	00696d60
-?Helper_0x00a0c380@@YIMPAUSomeObj@@@Z	00a0c380	00697080
 ??_7CAIGameCameraBase@@6B@	0125c1f4	006971a0
 ?Handle@@YIXPAUInner@@@Z	00878b00	00698470
 ?find@CModeMap@@QAE?AUCModeMapIterator@@ABJ@Z	0069cf90	00698840
@@ -2790,7 +2787,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ?InsertionSort_00809f30@@YIXPAUSElement8@@0USCompare@@@Z	00809f30	0080b4f0
 ?IntrosortLoop_0080af70@@YIXPAUSElement8@@00JUSCompare@@@Z	0080af70	0080b4f0
 ?UnguardedInsertionSortAux_00807320@@YIXPAUSElement8@@00USCompare@@@Z	00807320	0080b4f0
-?cons_helper_008688f0@@YIXPAX@Z	008688f0	00810f60
 ??_7CEventBase@NEntityEvents@@6B@	0124f2c4	00810fe0
 ??_7CEventReceivedItem@NEntityEvents@@6B@	01272360	00810fe0
 ??_7CEventSoldItem@NEntityEvents@@6B@	01272378	00811040
@@ -3174,7 +3170,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?ChangeBarColour@CDrawQuestInfo@NPlayerGui@@QAEXJABVCRGBColour@@0@Z	00644df8	00891ba0
 ?UpdateTick_00643f79@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z	00643f79	00891bb0
 ?UpdateCounterList@CDrawQuestInfo@NPlayerGui@@QAEXJJJ@Z	00644e80	00891be0
-?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z	00647319	00891c30
 ?g_gameObj@@3PAUGameObj@@A	013b8790	00891c30
 ?method@Inner@@QAEXHHH@Z	00644efd	00891c80
 ??8CDefString@@QBE_NABVCCharString@@@Z	004b7980	00891db0
@@ -3224,7 +3219,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?CheckBlocking@@YIDPAX@Z	007331e0	00899ba0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00899ba0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00899c10
-?IsPCReady_GetReadiness@@YIMPAX@Z	00789a60	00899c10
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00899c90
 @Sub_InvokeTarget@4	006d63a0	00899cf0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0089a210
@@ -3239,7 +3233,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?g_pPlayerGui@@3PAUCPlayerGuiCalls_Retail@@A	013b8790	0089d600
 ?RemoveTC@CThingKill_Retail@@QAEXJ@Z	004c9840	008a0820
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	008a12a0
-?FinalCall@@YIXPAX@Z	00747560	008a1300
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008a1300
 ?IsTurncoated@CTCTurncoat_Retail@@QAE_NXZ	007c7890	008a19b0
 ??0CopyString@@QAE@ABVCCharString@@@Z	0099ec30	008a7e00
@@ -4280,7 +4273,6 @@ _Helper_9fc540@4	009fc170	009fc540
 ?Helper@CVolume@@QAEXPAX@Z	00a67440	009fcd40
 ?SetScene@CResourceList_009fd0c0@@QAEXJ@Z	009fc160	009fd0c0
 ?WritePixelFormat@CDataOutputStream@@QAEXPAUSPixelFormat_009fd1e0@@@Z	00993f60	009fd1e0
-?CCameraSub_Reset@@YIXPAUCCameraSub@@@Z	00a696d0	009fd640
 ??_7CGraphicInfoFrame@@6B@	0129c878	009fdb80
 ?Sizeof@CGraphicFrameData@@QBEKXZ	009fcbf0	009fdde0
 ??0CBaseNative@@QAE@XZ	0099a2d0	009fe380
@@ -13239,7 +13231,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetManualSaveDisplayName@CUserProfileManager@@QBE?AVCWideString@@J@Z	00406ae0	00407e10
 ?GetDirectoryNameFromProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ	004071c0	00408120
 ?CPlayerGui_Reset@@YIXPAVCPlayerGui@@@Z	00407370	00408360
-?Populate@@YIXPAVCUserProfileManager@@@Z	004085f0	004088e0
 ??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	009e97b0	0040a740
 ?SaveGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z	00409fd0	0040a740
 ?LoadGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z	0040bca0	0040d350
@@ -14531,8 +14522,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@VCThingCompare_BestForTargeting2@@@Z	007fa0e0	007fa290
 ?__pop_heap_aux@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z	007fa7b0	007fa980
 ?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@3@@Z	007fce10	007fb500
-?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z	007fc210	007fc6f0
-?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z	007fc210	007fc710
 ?Construct@CTCDPhysicalObstruction@@AAEXABVC3DVector@@@Z	007fd430	007fd4b0
 ??$GetAllThingsInRoughArea@VCThingCreatureBase@@U?$CRetailVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@@CThingSearchTools@@QAEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@AAU?$CRetailVector@PAVCThingCreatureBase@@@@@Z	007fdb10	007fd580
 ?ForEach@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z	007fda80	007fd580
@@ -19414,7 +19403,6 @@ _swd_initdict	00c06de0	00c06f30
 _swd_insertdict	00c06e50	00c06f30
 ?Find@CObjectMap_00c196a0@@QAEPAUCObject_00c196a0@@PBUSObjectKey_00c196a0@@@Z	00c196a0	00c11ac0
 __onexit	00401296	004012bc
-?CalcPct@@YIMPAX@Z	0057a57a	0089a210
 _D3DXFilterTexture@16	00bfefce	009f9e60
 _D3DXMatrixInverse@12	00bfefe0	00a5cb00
 _timeSetEvent@20	00cb0c10	00ca6f90
@@ -25565,7 +25553,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 @Sub_ResetExperiencePickUpMultiplier@4	006d8770	00899d50
 ?SetMorality@CGSITheftMoralityStats@@QAEXJ@Z	0057c2e6	0089a070
 ?SetMorality@CGSIPicklockMoralityStats@@QAEXJ@Z	0057c2e6	0089a0e0
-?DoRemove@@YIXPAX@Z	005b40e6	0089b390
 ?Add@Mapped@@QAEXPAVCThing@@@Z	007352d0	0089dff0
 ?Remove@Mapped@@QAEXPAVCThing@@@Z	00734190	0089dff0
 ?d@AstmTarget@@QAEXPAXM_NHH@Z	00639ba0	0089e4c0
@@ -38332,7 +38319,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ??$TransferVector@M@CPersistContext@@QAEXPBDAAV?$vector@MV?$allocator@M@std@@@std@@@Z	00569fe0	00560720
 ??$GetSubDef@VCContextSensitiveItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@Z	005933c8	005d9b90
 ?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	013b8c14	005d9b90
-?Ring_GetValue@@YIMPAX@Z	004348d0	00643e52
 ??0CEnginePrimitive2DClockSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKABVCRGBColour@@KK3W4EEnginePrimitiveBlendMode@@MM11KW4EEngineInterpolationSet@@@Z	0065595c	0064619f
 ?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	00645ce9	0064619f
 ?PopEntry@SubList@@QAEXXZ	00655fe9	0064ae66
@@ -38623,3 +38609,8 @@ _COS_45	013bad6c	0121ee10
 ?g_directionGainsB@@3QAY0FA@$$CBMA	012bc578	00c6be60
 ??0CProfile@@QAE@XZ	00c34aa0	00c1f7e0
 ?UpdateGetHitCounterAttack@CTCCombat@@QAEXABVCThingCreatureBase@@@Z	00733cf0	006eb390
+?GetShotBuildupTime@CTCHeroRangedAttacks@@QBEMXZ	00789a60	00899c10
+?GetStaminaPercentage@CTCHeroStats@@QBEMXZ	0057a57a	0089a210
+?RemoveAllClothing@CTCInventoryClothing@@QAEXXZ	005b40e6	0089b390
+?StartSneaking@CTCStealth@@QAEXXZ	00747560	008a1300
+?Uninitialise@CTextureManager@@QAEXXZ	00a696d0	009fd640

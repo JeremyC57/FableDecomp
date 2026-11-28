@@ -1,0 +1,14 @@
+008a1300 CGameScriptInterface::StartSneaking RELOCATION_MATCH
+FAIL 0040f020 +3a    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00449970 +5     agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +c     agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00747560 +50    split_fixable    ?StartSneaking@CTCStealth@@QAEXXZ   [landed: ?FinalCall@@YIXPAX@Z]
+OK   008a1300 self   agree_pdb        ?StartSneaking@CGameScriptInterface@@UBEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCStealth: #include "engine/CTCStealth.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CGameScriptInterface: #include "engine/CGameScriptInterface.h"
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Obj: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS M14: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

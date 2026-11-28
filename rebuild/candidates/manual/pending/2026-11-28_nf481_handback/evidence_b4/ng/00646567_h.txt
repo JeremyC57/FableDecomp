@@ -1,0 +1,9 @@
+00646567 NPlayerGui::CDraw2DText::ClearPrimitivesIfNecessary RELOCATION_MATCH
+FAIL 00440770 +d     split_unknown    ?helper_440770@@YIXPAUSub28@@@Z   [landed: ?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ,?clear@CRetailTextList@NPlayerGui@@QAEXXZ]
+FAIL 00644627 +15    split_fixable    ?base_644627@@YIXPAUCDraw2DText@@@Z   [landed: ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ]
+FAIL 00646567 self   agree_unverified ?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z
+FAIL RELOC_NAME: ?helper_440770@@YIXPAUSub28@@@Z -> 00440770 labelled 'CGuiControlTreePane::SortTreeRecursively'
+FAIL RELOC_NAME: ?base_644627@@YIXPAUCDraw2DText@@@Z -> 00644627 labelled 'NPlayerGui::CDrawBase::ClearPrimitivesIfNecessary'
+FAIL LOCAL_CLASS Sub28: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDraw2DText: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

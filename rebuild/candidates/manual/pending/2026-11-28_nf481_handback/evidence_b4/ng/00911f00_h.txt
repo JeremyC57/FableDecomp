@@ -1,0 +1,10 @@
+00911f00 CAIStateGroup_ChickenBeg::Update RELOCATION_MATCH
+OK   00449970 +b     agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dd0 +12    split_fixable    ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ   [landed: ?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ]
+FAIL 008fcf40 +1a    split_fixable    ?f4@@YIXPAX@Z   [landed: ?Terminate@CAIStateGroupBase@@QAEXXZ,?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ,?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ,?Terminate]
+FAIL 008fcf90 +4     split_fixable    ?f1@@YIPAUChickenBegStageA@@PAX@Z   [landed: ?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ,?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlaye]
+OK   00911f00 self   agree_pdb        ?Update@CAIStateGroup_ChickenBeg@@UAEXXZ
+FAIL RELOC_NAME: ?f1@@YIPAUChickenBegStageA@@PAX@Z -> 008fcf90 labelled 'CAIStateGroupBase::GetPlayerManager'
+FAIL RELOC_NAME: ?f4@@YIXPAX@Z -> 008fcf40 labelled 'CAIStateGroupBase::Terminate'
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+NAME_GATE FAIL (5)

@@ -33,7 +33,8 @@ struct M14 { char d; };
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
-extern void __fastcall FinalCall(void* p);           // ecx
+// Naming (NF481 gen): 0x00747560 ?StartSneaking@CTCStealth@@QAEXXZ (was ?FinalCall@@YIXPAX@Z, MEMBER)
+class CTCStealth { public: void StartSneaking(void); };  /* NF481: PDB declaration (bodiless, r3) */           // ecx
 
 void CGameScriptInterface::StartSneaking() const
 {
@@ -53,6 +54,6 @@ void CGameScriptInterface::StartSneaking() const
     } else {
         r = e;
     }
-    FinalCall(((void*)r->second));
+    reinterpret_cast<CTCStealth*>(((void*)r->second))->StartSneaking();
 }
 // Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_StartSneaking -> CGameScriptInterface::StartSneaking, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

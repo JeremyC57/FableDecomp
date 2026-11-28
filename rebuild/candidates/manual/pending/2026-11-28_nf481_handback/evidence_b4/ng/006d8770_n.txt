@@ -1,0 +1,9 @@
+006d8770 _global::Dtor_OnComboMultiplierDecreaseBase_006d8770 RELOCATION_MATCH
+OK   006d7e70 +15    split_fixable    ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ   [landed: ?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z]
+FAIL 006d7f20 +d     split_fixable    ?helper_6d7f20@@YGXH@Z   [landed: ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z]
+FAIL 006d8770 self   split_fixable    ?CTCElectrocutedEffect_OnInitialActivate@@YIXPAVCTCElectrocutedEffect@@@Z   [landed: ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ,@Sub_ResetExperiencePickUpMultiplier@4]
+FAIL RELOC_NAME: ?helper_6d7f20@@YGXH@Z -> 006d7f20 labelled 'CTCHeroExperience::UpdateComboMultiplier'
+FAIL SHARED_HEADER_AVAILABLE (row) CTCElectrocutedEffect: #include "engine/CTCElectrocutedEffect.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroExperience: #include "engine/CTCHeroExperience.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCElectrocutedEffect: #include "engine/CTCElectrocutedEffect.h"
+NAME_GATE FAIL (6)

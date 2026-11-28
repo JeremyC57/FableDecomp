@@ -1,0 +1,9 @@
+0061b5f0 CTCInventoryQuests::ProcessButtonBReleased RELOCATION_MATCH
+DEBT 005bc66f +16    split_unknown    ?CTCInventoryQuests_HelperB@@YIXPAVCTCInventoryQuests@@@Z   [landed: ?CTCInventoryBase_ProcessButtonBReleased@@YIXPAUCTCInventoryBase@@@Z,?ProcessButtonBReleased@CTCInventoryBase_Retail@@QAEXXZ,@Tail_005bc66f@4]
+DEBT 0061ac60 +e     agree_unverified ?CTCInventoryQuests_HelperA@@YIXPAVCTCInventoryQuests@@@Z
+FAIL 0061b5f0 self   agree_unverified ?CTCInventoryQuests_ProcessButtonBReleased@@YIXPAVCTCInventoryQuests@@@Z
+FAIL RELOC_NAME: ?CTCInventoryQuests_HelperA@@YIXPAVCTCInventoryQuests@@@Z -> 0061ac60 labelled 'CTCInventoryQuests::DeactivateSelectedTestQuest'
+FAIL RELOC_NAME: ?CTCInventoryQuests_HelperB@@YIXPAVCTCInventoryQuests@@@Z -> 005bc66f labelled 'NInventory::CTCInventoryBase::ProcessButtonBReleased'
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryQuests: #include "engine/CTCInventoryQuests.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInventoryQuests: #include "engine/CTCInventoryQuests.h"
+NAME_GATE FAIL (5)

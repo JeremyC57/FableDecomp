@@ -36,7 +36,8 @@ class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
-extern float __fastcall CalcPct(void* value);          // call C: this=value, returns a float (st0)
+// Naming (NF481 gen): 0x0057A57A ?GetStaminaPercentage@CTCHeroStats@@QBEMXZ (was ?CalcPct@@YIMPAX@Z, MEMBER)
+class CTCHeroStats { public: float GetStaminaPercentage(void) const; };  /* NF481: PDB declaration (bodiless, r3) */          // call C: this=value, returns a float (st0)
 
 long CGameScriptInterface::GetHeroWillEnergyPercentage() const
 {
@@ -52,7 +53,7 @@ long CGameScriptInterface::GetHeroWillEnergyPercentage() const
         } else {
             it = end;
         }
-        return (long)CalcPct(((void*)it->second));       // (long) float: call __ftol2 0x00BFEA70
+        return (long)reinterpret_cast<const CTCHeroStats*>(((void*)it->second))->GetStaminaPercentage();       // (long) float: call __ftol2 0x00BFEA70
     }
     return 0;
 }

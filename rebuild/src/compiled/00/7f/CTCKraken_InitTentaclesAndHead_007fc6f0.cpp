@@ -5,6 +5,7 @@ struct ListNode {
     ListNode* next;
 };
 
+// Naming (NF481 gen): 0x007FC210 ?CreateTentacles@CTCKraken@@AAEXXZ (was ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z, MEMBER)
 class CTCKraken {
 public:
     void EndHeadEffects();   // 0x007FB150 (Ego_r.pdb ?EndHeadEffects@CTCKraken@@QAEXXZ)
@@ -14,16 +15,16 @@ private: public:
 
 public:
     void RaiseSunkenTentacles();   // 0x007FB610
-};
+friend void __fastcall InitTentaclesAndHead(CTCKraken* self); private: void CreateTentacles(void);  /* NF481: PDB member added to the row's model */ };
 
 // callees (thiscall members modeled as __fastcall free fns)
-void __fastcall Kraken_sub_7fc210(CTCKraken* self);
+
 
 void __fastcall InitTentaclesAndHead(CTCKraken* self)
 {
     ListNode* n = self->list;
     if (n->next == n) {
-        Kraken_sub_7fc210(self);
+        reinterpret_cast<CTCKraken*>(self)->CreateTentacles();
     }
     ((CTCKraken*)(self))->RaiseSunkenTentacles();
     ((CTCKraken*)self)->EndHeadEffects();

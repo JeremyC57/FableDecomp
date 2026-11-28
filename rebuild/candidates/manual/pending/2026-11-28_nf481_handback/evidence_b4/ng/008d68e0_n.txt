@@ -1,0 +1,2 @@
+008d68e0 NCreatureMode::CModeSummonerSummon::OnActivate DIFFER(27v28)
+NAME_GATE FAIL (row does not match: DIFFER(27v28))

@@ -1,0 +1,10 @@
+007fc6f0 CTCKraken::InitTentaclesOnly RELOCATION_MATCH
+OK   007fb150 +1c    agree_pdb        ?EndHeadEffects@CTCKraken@@QAEXXZ
+OK   007fb610 +14    agree_pdb        ?RaiseSunkenTentacles@CTCKraken@@QAEXXZ
+FAIL 007fc210 +d     split_fixable    ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z   [landed: ?CTCKraken_ClearTentacles@@YIXPAVCTCKraken@@@Z,?CreateTentacles@CTCKraken@@AAEXXZ]
+FAIL 007fc6f0 self   agree_unverified ?InitTentaclesAndHead@@YIXPAVCTCKraken@@@Z
+FAIL RELOC_NAME: ?Kraken_sub_7fc210@@YIXPAVCTCKraken@@@Z -> 007fc210 labelled 'CTCKraken::CreateTentacles'
+FAIL SHARED_HEADER_AVAILABLE (row) CTCKraken: #include "engine/CTCKraken.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCKraken: #include "engine/CTCKraken.h"
+FAIL LOCAL_CLASS ListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

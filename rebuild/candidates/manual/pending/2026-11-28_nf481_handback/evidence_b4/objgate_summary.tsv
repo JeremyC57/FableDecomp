@@ -1,0 +1,24 @@
+004088e0	ALL_EQ	
+0061b5f0	ALL_EQ	
+00643e52	ALL_EQ	
+00646567	NOT_EQ	DATA ('COMDAT', '?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z', '.text'); RELOC ('COMDAT', '?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z', '.text'); UND delta -['?base_644627@@YIXPAUCDraw2DText@@@Z'] +[] (expected -['?base_644627@@YIXPAUCDraw2DText@@@Z'] +['?Clear
+0064da5c	ALL_EQ	
+0065bfbc	ALL_EQ	
+00692920	NO_OBJECT	HEAD or new object missing (compile failed)
+00697080	ALL_EQ	
+006d8770	ALL_EQ	
+007fc6f0	ALL_EQ	
+007fc710	ALL_EQ	
+00810f60	ALL_EQ	
+00891c30	ALL_EQ	
+00899c10	ALL_EQ	
+0089a210	ALL_EQ	
+0089b390	ALL_EQ	
+008a1300	ALL_EQ	
+008d68e0	NOT_EQ	DATA ('COMDAT', '?OnActivate@CModeSummonerSummon@@QAEXXZ', '.text'); RELOC ('COMDAT', '?OnActivate@CModeSummonerSummon@@QAEXXZ', '.text'); UND delta -['?BaseMode_OnActivate@@YIXPAX@Z'] +[] (expected -['?BaseMode_OnActivate@@YIXPAX@Z'] +['?OnActivate@CModeStandBase@@UAEXXZ'])
+008d6900	NOT_EQ	DATA ('COMDAT', '?CModeChargeForcePush_OnActivate@@YIXPAUCModeChargeForcePush@@@Z', '.text'); RELOC ('COMDAT', '?CModeChargeForcePush_OnActivate@@YIXPAUCModeChargeForcePush@@@Z', '.text'); UND delta -['?CMode_Base_OnActivate@@YIXPAX@Z'] +[] (expected -['?CMode_Base_OnActivate@@YIXPAX@Z'] +['?OnDeact
+008d69d0	NOT_EQ	DATA ('COMDAT', '?OnActivate@CModeDragonRearUp@@QAEXXZ', '.text'); RELOC ('COMDAT', '?OnActivate@CModeDragonRearUp@@QAEXXZ', '.text'); UND delta -['?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z'] +[] (expected -['?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z'] +['?OnDeactivate@CModeS
+008d6a10	NOT_EQ	DATA ('COMDAT', '?OnDeactivate@CModeDragonRearUp@@QAEXXZ', '.text'); RELOC ('COMDAT', '?OnDeactivate@CModeDragonRearUp@@QAEXXZ', '.text'); UND delta -['?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z'] +[] (expected -['?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z'] +['?OnDeactivate@CM
+008f2ae0	NOT_EQ	DATA ('COMDAT', '?Initialise@CCreatureAction_DragonFlight@@UAEXXZ', '.text'); RELOC ('COMDAT', '?Initialise@CCreatureAction_DragonFlight@@UAEXXZ', '.text'); UND delta -['?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z'] +[] (expected -['?CCreatureAction_Base_Initialise@@YIXPAUCCreat
+00911f00	ALL_EQ	
+009fd640	ALL_EQ	

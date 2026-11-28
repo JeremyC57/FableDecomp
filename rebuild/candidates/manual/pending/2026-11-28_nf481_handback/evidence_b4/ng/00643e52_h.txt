@@ -1,0 +1,6 @@
+00643e52 NPlayerGui::CDrawMiniMap::GetRingAlpha RELOCATION_MATCH
+FAIL 004348d0 +19    split_fixable    ?Ring_GetValue@@YIMPAX@Z   [landed: ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ,?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ]
+FAIL 00643e52 self   agree_unverified ?GetRingAlpha@@YIEPAD@Z
+OK   00bfea70 +24    agree_pdb        __ftol2
+FAIL RELOC_NAME: ?Ring_GetValue@@YIMPAX@Z -> 004348d0 labelled 'CFadeInFadeOutBase::GetFadeInOutAlpha'
+NAME_GATE FAIL (3)

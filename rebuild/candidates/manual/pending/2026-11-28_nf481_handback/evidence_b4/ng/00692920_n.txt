@@ -1,0 +1,2 @@
+00692920 std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_> SRC_FAIL
+NAME_GATE FAIL (row does not match: SRC_FAIL)

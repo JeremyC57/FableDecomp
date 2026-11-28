@@ -1,0 +1,9 @@
+008d69d0 NCreatureMode::CModeDragonRearUp::OnActivate RELOCATION_MATCH
+OK   00833a10 +15    agree_pdb        ?SuspendAI@CThingAICreature@@QAEX_NPAX@Z
+FAIL 00861d00 +4     split_fixable    ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z   [landed: ?CMode_Base_OnActivate@@YIXPAX@Z,?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z,?OnDeactivate@CModeStandBase@@UAEXXZ,?OnDeactivate@CModeStandBase@NCreatu]
+FAIL 008d69d0 self   agree_unverified ?OnActivate@CModeDragonRearUp@@QAEXXZ
+FAIL RELOC_NAME: ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z -> 00861d00 labelled 'CModeStandBase::OnDeactivate'
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL LOCAL_CLASS CSomeState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeDragonRearUp: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

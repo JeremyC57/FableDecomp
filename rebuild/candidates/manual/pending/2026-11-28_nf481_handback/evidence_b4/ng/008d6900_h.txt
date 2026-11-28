@@ -1,0 +1,10 @@
+008d6900 NCreatureMode::CModeSummonerSummon::OnDeactivate RELOCATION_MATCH
+OK   00833a10 +17    agree_pdb        ?SuspendAI@CThingAICreature@@QAEX_NPAX@Z
+FAIL 00861d00 +4     split_fixable    ?CMode_Base_OnActivate@@YIXPAX@Z   [landed: ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z,?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z,?OnDeactivate@CModeStandBase@@UAEXXZ,?OnDeactivate@C]
+FAIL 008d6900 self   agree_unverified ?CModeChargeForcePush_OnActivate@@YIXPAUCModeChargeForcePush@@@Z
+FAIL RELOC_NAME: ?CMode_Base_OnActivate@@YIXPAX@Z -> 00861d00 labelled 'CModeStandBase::OnDeactivate'
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL LOCAL_CLASS CMember: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeChargeForcePush: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

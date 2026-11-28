@@ -1,0 +1,7 @@
+008d68e0 NCreatureMode::CModeSummonerSummon::OnActivate RELOCATION_MATCH
+OK   00833a10 +17    agree_pdb        ?SuspendAI@CThingAICreature@@QAEX_NPAX@Z
+FAIL 008621a0 +4     split_fixable    ?BaseMode_OnActivate@@YIXPAX@Z   [landed: ?OnActivate@CModeStandBase@@QAEXXZ,?OnActivate@CModeStandBase@@UAEXXZ,?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ]
+FAIL 008d68e0 self   agree_unverified ?OnActivate@CModeSummonerSummon@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL LOCAL_CLASS CModeSummonerSummon: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

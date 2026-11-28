@@ -4,12 +4,13 @@
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"   // switch route: the real class model
 struct QuestMgr;
-extern void __fastcall QuestMgr_RemoveAll(QuestMgr* self);
+// Naming (NF481 gen): 0x00647319 ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ (was ?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z, MEMBER)
+namespace NPlayerGui { class CDrawQuestInfo { public: void Clear(void); }; }  /* NF481: PDB declaration (bodiless, r3) */
 
 struct GameObj;
 extern GameObj* g_gameObj;
 
 void CGameScriptInterface::RemoveAllQuestInfoElements() const
 {
-    QuestMgr_RemoveAll(*(QuestMgr**)((char*)g_gameObj + 0x1c8));
+    reinterpret_cast<NPlayerGui::CDrawQuestInfo*>(*(QuestMgr**)((char*)g_gameObj + 0x1c8))->Clear();
 }

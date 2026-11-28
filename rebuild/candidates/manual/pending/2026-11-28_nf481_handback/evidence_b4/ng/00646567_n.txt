@@ -1,0 +1,2 @@
+00646567 NPlayerGui::CDraw2DText::ClearPrimitivesIfNecessary DIFFER(24v25)
+NAME_GATE FAIL (row does not match: DIFFER(24v25))
