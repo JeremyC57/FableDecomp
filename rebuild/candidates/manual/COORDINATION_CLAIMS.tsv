@@ -666,3 +666,5 @@ date	account	item	kind	status	note
 2026-11-28	A	T1 caller respells, made-up scopes and data symbols: 1,092 caller rows (w22/agentNF481/ENTRIES.tsv)	naming	claimed	agent NF481
 2026-11-28	A	T1 scope / identifier / access caller renames: 183 caller rows	naming	claimed	coordinator scripted routes (access_fix --rename-pairs / --pairs)
 2026-11-28	A	NF480 round 2	naming	done	landed t1, r2a_1, r2a_1b, k1_1 (agree_pdb 31,044)
+2026-11-28	A	NF482 class-port route (T1 port-blocked lines, CLASS_RANK)	naming	claimed	agent NF482: CTCInventoryBase, NUISystem components, then down the ranking; header opt-ins with equiv_check
+2026-11-28	A	NF481 round 2 (T1 call-site lines)	naming	claimed	agent NF481 resumed: ungated_b3 / b1 / b2 (R481-1 split), q2 stubs, dtor calls, friend lines
