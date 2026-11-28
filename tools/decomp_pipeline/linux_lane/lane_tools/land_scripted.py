@@ -115,9 +115,9 @@ wdir.update(vgrade("", [a for a in land if a not in s_unit], False))       # eve
 wdir.update(vgrade("_s", [a for a in land if a in s_unit], True))           # option S members: strict leaf
 wdir.update(vgrade("_inc", sorted(inc_of), False))                          # includers of the landed files
 st = {}
-for tag in ("", "_s", "_inc"):
-    if not os.path.exists(f"{W}/recheck{tag}.log"): continue
-    for l in open(f"{W}/recheck{tag}.log", errors="replace"):
+for vtag in ("", "_s", "_inc"):
+    if not os.path.exists(f"{W}/recheck{vtag}.log"): continue
+    for l in open(f"{W}/recheck{vtag}.log", errors="replace"):
         m = re.match(r"([0-9a-f]{8})\s+(\S+)\s+(\S+)\s", l)
         if m and m.group(2) != "WARN": st.setdefault(m.group(1), (m.group(2), m.group(3)))
 bad = []
@@ -157,10 +157,10 @@ land = [a for a in land if a not in bad]
 B = f"rebuild/candidates/manual/batches/{batch}"; os.makedirs(f"{B}/logs", exist_ok=True)
 shutil.copyfile(f"{run}/RESULTS.tsv", f"{B}/RESULTS.tsv")
 with open(f"{B}/logs/recheck.log", "w") as lo:
-    for tag in ("", "_s", "_inc"):
-        if os.path.exists(f"{W}/recheck{tag}.log"):
-            if tag: lo.write(f"# ---- {'option S members (LANDVERIFY_STRICT_LEAF=1)' if tag == '_s' else 'includers of the landed files'}\n")
-            lo.write(open(f"{W}/recheck{tag}.log", errors="replace").read())
+    for vtag in ("", "_s", "_inc"):
+        if os.path.exists(f"{W}/recheck{vtag}.log"):
+            if vtag: lo.write(f"# ---- {'option S members (LANDVERIFY_STRICT_LEAF=1)' if vtag == '_s' else 'includers of the landed files'}\n")
+            lo.write(open(f"{W}/recheck{vtag}.log", errors="replace").read())
 if inc_res: open(f"{B}/logs/includers.tsv", "w").write("includer\tincludes_row\tgrade\ttest\tverdict\tsymbol\n" + "".join(l + "\n" for l in inc_res))
 open(f"{B}/rows.txt", "w").write("".join(a + "\n" for a in land))
 open(f"{B}/rows_held.txt", "w").write("".join(f"{a}\t{why}\n" for a, why in sorted(held.items())))

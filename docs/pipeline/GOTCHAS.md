@@ -586,3 +586,4 @@
 - The tracker counts every `??_7` vftable spelling as a compiler name (agree_std), so a stand-in class inside one (`CComponentBase3_Retail`, or a class retail RTTI contradicts) reads as proven: 106 such addresses on 2026-11-27. Check `??_7` class names against `rebuild/manifest/rtti-vtables.tsv` (codex_pass30 `tools/name_answers.py`).
 - `equiv_check.py` is void when the old tree is `rebuild/include` itself: GCC drops the `-I` that repeats an `-idirafter` directory and falls through to stub headers (4,776 false diffs). Copy the old tree elsewhere first.
 - `relabel.py` mishandles global functions (no `::`, cut = -1); for a global the catalog name is the name and the module `_global`.
+- 2026-11-28: land_scripted.py's grade loops reused the variable `tag` ("", "_s", "_inc"), so REJECT rows were queued in T3 under `_inc` instead of the run's queue tag; the loops now use `vtag` (rename2's 13 lines retagged).
