@@ -346,3 +346,22 @@ per changed row), tools/ (every helper you wrote), and the decisions you need. K
 
 ## Option S units (2026-11-24)
 Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 / 0x00B80FE0): one retail .obj slice is ONE translation unit. The owner row's .cpp holds every body in retail address order; each absorbed address is a thin row (its own `// Leaf:`, test and catalog entry) that only `#include "../src/compiled/<owner>.cpp"`, like the EH-funclet rows. Edits go to the owner file, never the thin rows, and an owner edit must regrade every includer. Link and census sets take ONE object per TU: a thin row's object defines every body of the unit, so two of them (or a thin row plus its owner) show duplicate strong definitions that are not real.
+- NF480 (2026-11-28, advisor decision, owner delegated):
+  - **R480-1:** a caller whose target is Codex-reserved (pass 30 / 31) is held, even when the target's landed Leaf already equals the PDB
+    spelling. Codex hand-backs bring their own caller respells.
+  - **R480-2:** emitted `??_7` sub-vftable spellings are class-model ports (NF308 Q2). Book them as one T3 family line per shape; extend
+    nf459's "short COMDAT vftables" line when the shape matches.
+  - **R480-3:** stand-in container or template parameter types may be replaced by a forward declaration of the std template, by reference
+    or pointer only, and only when:
+    - the row reaches no stlport header (otherwise use that header's type);
+    - the allocator is spelled in full, with no default template argument;
+    - `.drectve` is equal (r450a) and name_gate is no worse.
+    Pilot it on 3 rows or fewer first. By-value parameters need a complete type: that is r450b (port or hold).
+  - **R480-4:** namespace-only re-scopes go through the `--rename-pairs` header guard (NF481's route). Nested or virtual re-scopes are
+    T3.
+  - **R480-5:** a `struct` -> `class` key change in a local model remangles every symbol of that type in the TU. Add `public:`, list
+    every changed symbol, and check each new spelling is its target's proven name. One that isn't makes the row a hold.
+  - **R480-6:** data spellings use NF481's data route. The screen counts Ego_d carved names (`ghidra_out/egod_carved_names.tsv`) as the
+    third PDB name set, as the tracker has since 6390e7875e.
+  - **R480-7:** a table line left with a stale witness because its identifier is too common to scan is acceptable as booked debt.
+- **Census compiles take no locks (coordinator, 2026-11-28).** Lock only the rows you will change and hand back.
