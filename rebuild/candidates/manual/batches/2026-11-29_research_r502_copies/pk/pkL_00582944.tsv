@@ -1,0 +1,9 @@
+# leaf ?OnCreate@CTCInventory@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NEQ	NEQ	00485815	a,b	strong	27	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0?$CDefPointer@VCThingDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1?$CDefPointer@VCThingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCThingDef@@@@QBEPAVCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetDef@CThing@@QBE?AV?$CDefPointer@VCThingDef@@@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

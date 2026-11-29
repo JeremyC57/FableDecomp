@@ -913,3 +913,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - RHP13-2: R502-2 stops a row gaining a claim on an object with a non-retail leaf copy. A port whose new object is byte- and
       symbol-identical to HEAD's (sections and `.drectve` included, rechecked by the coordinator) and whose tracker rec does not move
       gains none, so it lands. The copy's hold line stays, with the copy's route.
+  - **RHP14 (HP14; coordinator, 2026-11-29):**
+    - RHP14-1: a header edit that moves existing lines under a new macro's `#else` / `#ifndef` is a body change, not add-only. It lands
+      with its includers proven: the coordinator's own equiv_check over the whole closure finds 0 rows differing, and a planted token
+      that every non-flagging row is explained for.
+    - RHP14-2 (narrows RHP10-1): a second copy of a base's slot list is allowed in a flat-view opt-in when the rows on that view cannot
+      use the retail branch without a port. Its declarations must be character-identical, in order, to the retail branch's (extract and
+      diff them). A debt line records that the flat list goes when the flat-view rows port.
+    - RHP14-3: no descriptive_names line is owed for a one-set spelling that is only declared. A line is owed when it becomes a landed
+      self or a symbol a landed object binds (RHP11-2).
+    - RHP14-4: a row may define a cross-header opt-in (here `FABLE_RETAIL_CTCBASE` beside `FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS`) on
+      the layout and object proof. A generator writes both defines together, above the first include.
+    - RHP14-5: a new-spelling census scoped to the text namers is enough when no inline body in `rebuild/include` names the members
+      (grep). A hit means running R507-3's grouping.

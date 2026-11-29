@@ -1,0 +1,13 @@
+# leaf ?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?LastFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?CurrentFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsEventCreatedAfter@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsEventCreatedBeforeOrOn@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CIsHitEventHitByThingWithScriptName@@QAE@ABVCCharString@@@Z
+NEQ	NEQ	008d4840	a,b	strong	34	166	y	y	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind3@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@UCIsHitEventHitByThingWithScriptName@@@@@Z
+NEQ	NEQ	008d47a0	a,b	strong	34	153	y	y	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind2@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIsHitEventHitByThingWithScriptName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CFilter_Bind3@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@UCIsHitEventHitByThingWithScriptName@@@@QAE@ABUCIsEventCreatedAfter@@ABUCIsEventCreatedBeforeOrOn@@ABUCIsHitEventHitByThingWithScriptName@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@@@QAE@ABUCIsEventCreatedAfter@@ABUCIsEventCreatedBeforeOrOn@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

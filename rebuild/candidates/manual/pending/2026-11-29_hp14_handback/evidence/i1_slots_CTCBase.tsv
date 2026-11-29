@@ -1,0 +1,30 @@
+# CTCBase 0125be0c 29 base CBaseClassNonCopyable 0129a7c4
+0	00687050	override	??_GCTCBase@@UAEPAXI@Z	self_symbols	
+1	00686960	new	?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z	reloc_bindings	
+2	006867f0	new	-	-	-
+3	00686840	new	-	-	-
+4	00686850	new	?OnCreate@CTCBase@@UAEXXZ	self_symbols	
+5	00686860	new	?InitialActivate@CTCBase@@UAEXXZ	self_symbols	
+6	00686870	new	?OnInitialActivate@CTCBase@@UAEXXZ	self_symbols	
+7	00686880	new	-	-	-
+8	00686890	new	-	-	-
+9	006868a0	new	?FrameUpdate@CTCBase@@UAEXXZ	reloc_bindings	
+10	006868b0	new	-	-	-
+11	006868c0	new	-	-	-
+12	006868d0	new	?Copy@CTCBase@@UAEXABV1@@Z	self_symbols	
+13	006868e0	new	?OnDie@CTCBase@@UAEXXZ	reloc_bindings	
+14	006868f0	new	?OnKill@CTCBase@@UAEXXZ	reloc_bindings	
+15	00686900	new	-	-	-
+16	00686910	new	-	-	-
+17	00686920	new	-	-	-
+18	00686930	new	-	-	-
+19	00686940	new	-	-	-
+20	00686950	new	-	-	-
+21	00bfea08	new	-	-	-
+22	00bfea08	new	-	-	-
+23	00686970	new	-	-	-
+24	00686980	new	-	-	-
+25	00686990	new	-	-	-
+26	006869a0	new	-	-	-
+27	006869b0	new	-	-	-
+28	00646e45	new	-	-	-

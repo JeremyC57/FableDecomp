@@ -1,0 +1,22 @@
+# leaf ?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??0CCompositeBlendDesc@@QAE@KJEEEE@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEngineTextureMorphSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CPartArray@CMeshMorphSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CEntryArray@CTextureReplacementDef@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACEntryArray@CTextureReplacementDef@@QBEABVCEntry@1@J@Z
+NEQ	NEQ	007086f0	a,b	strong	25	182	y	y	?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CMeshMorphSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCTextureReplacementDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCTextureReplacementDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCTextureReplacementDef@@@@QBEPAVCTextureReplacementDef@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@UCMeshMorphSet@@@@QBEPAUCMeshMorphSet@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@UCMeshMorphSet@@@@QAEXXZ
+NEQ	NEQ	007222b0	a2	pickany	8	58	n	y	?DeleteData@?$CCountedPointer@UCMeshMorphSet@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ
+EQ	EQ	007222f0	a,b	pickany	103	103	y	y	?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z

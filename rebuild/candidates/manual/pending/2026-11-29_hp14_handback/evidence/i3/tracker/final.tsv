@@ -1,0 +1,7 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	004374f0	split_fixable	agree_pdb	2	1	unit:004374f0	?IsOpen@CPlayerGui@@QBE_NXZ (0055d490,self)
+SPLIT_CLOSED	00437840	split_fixable	agree_pdb	2	1	unit:00437840	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ (004a3740,self)
+SPLIT_CLOSED	00437860	split_fixable	agree_pdb	2	1	unit:00437860	?IsMiniMapActive@CPlayerGui@@QBE_NXZ (0049ea10,self)
+SPLIT_CLOSED	004378d0	split_fixable	agree_pdb	2	1	unit:004378d0	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ (00688360,self)
+CHANGED	006441be	agree_pdb	agree_pdb	1	1	unit:00437840	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ (00437840,self)
+CHANGED	0064e019	agree_pdb	agree_pdb	1	1	unit:004378d0	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ (004378d0,self)

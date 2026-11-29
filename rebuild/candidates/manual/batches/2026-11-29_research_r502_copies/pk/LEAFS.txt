@@ -1,0 +1,15 @@
+0056fad7 ?OpenInventory@CTCInventoryExperience@@UAEXXZ
+00582944 ?OnCreate@CTCInventory@@UAEXXZ
+007f1930 ?OnInitialActivate@CTCDRumble@@UAEXXZ
+00816000 ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+008e7a00 ?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ
+00531ba0 ?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
+006a2540 ?OnCreate@CTCCarrying@@UAEXXZ
+007275c0 ?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ
+00757c90 ?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z
+007e00d0 ?FrameUpdate@CTCTeleporter@@UAEXXZ
+007e2f00 ?FrameUpdate@CTCWobble@@UAEXXZ
+00816150 ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+008d0fb0 ?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d1130 ?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+008d29c0 ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z

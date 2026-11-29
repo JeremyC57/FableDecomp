@@ -1,0 +1,6 @@
+class	address	kind	ruling	note
+CTCPhysicsControlled	00724f80	strict_header_policy_both	RHP6-1	the row keeps its local C3DVector / CTCPhysicsStandard / CTCPhysicsControlled models (3 SHARED_HEADER_AVAILABLE lines, identical HEAD v new)
+CTCPhysicsLight	007232e0 00723320 00723360	tests_keep_flat_standin	RHP11-3	the landed tests are self-contained flat copies (no include of the row); unchanged. Their own objects define the QAE spellings TU-locally (census_i1t), never linked with the game rows
+CTCPhysicsControlled	00724f80	tests_keep_flat_standin	RHP11-3	as above
+CTCPhysicsLight	007232e0	callee_standin_kept	-	the CTCPhysicsBase_Calls::OnCreate stand-in (table line witness 007232e0, target 0x006B0780) stays: with the opt-in the flat base now declares OnCreate, so a qualified `CTCPhysicsBase::OnCreate()` would bind the PDB self ?OnCreate@CTCPhysicsBase@@UAEXXZ (a follow-up unit with a table replace; not a letter edit, so not done here)
+CCombatSequenceDef	00461d50 0046c6f0 006ec4f0 0044c72b	local_model_not_ported	RHP13-1	carried from HP13 unchanged (not attempted this pass, context). Suggested order: 0x0044C72B (registration-interface stand-in only), 0x0046C6F0 (local CPersistContext), then 0x006EC4F0; 0x00461D50 last (its 0x00461DA1 callee respell needs table lines)

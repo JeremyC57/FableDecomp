@@ -1,0 +1,6 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	007232e0	agree_unverified	agree_pdb	1	1	unit:007232e0	?OnCreate@CTCPhysicsLight@@UAEXXZ (self)
+CHANGED	00723320	agree_unverified	agree_pdb	1	1	unit:00723320	?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z (self)
+CHANGED	00723360	agree_unverified	agree_pdb	1	1	unit:00723360	?Move@CTCPhysicsLight@@UAEXXZ (self)
+SPLIT_CLOSED	00724010	split_fixable	agree_pdb	2	1	unit:00724f80	?OnCreate@CTCPhysicsStandard@@UAEXXZ (007268d0,self)
+CHANGED	00724f80	agree_unverified	agree_pdb	1	1	unit:00724f80	?OnCreate@CTCPhysicsControlled@@UAEXXZ (self)

@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+004374f0	?IsOpen@CPlayerGui@@QBE_NXZ	MATCH	?IsOpen@CPlayerGui@@QBE_NXZ
+00437840	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ
+00437860	?IsMiniMapActive@CPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsMiniMapActive@CPlayerGui@@QBE_NXZ
+004378d0	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ

@@ -1,0 +1,98 @@
+# CTCPhysicsBase 0125d2c4 97 base CTCBase 0125be0c
+0	006b14d0	override	-	-	-
+1	006b08f0	override	?OnSerialise@CTCPhysicsBase@@UAEXAAVCPersistContext@@_N@Z	reloc_bindings	
+2	006867f0	inherited	-	-	-
+3	006af700	override	-	-	-
+4	006b0780	override	?OnCreate@CTCPhysicsBase@@UAEXXZ	self_symbols	
+5	006b0b30	override	-	-	-
+6	00686870	inherited	?OnInitialActivate@CTCBase@@UAEXXZ	self_symbols	
+7	00686880	inherited	-	-	-
+8	006b1330	override	-	-	-
+9	006afd60	override	?FrameUpdate@CTCPhysicsBase@@UAEXXZ	self_symbols	
+10	006868b0	inherited	-	-	-
+11	006868c0	inherited	-	-	-
+12	006868d0	inherited	?Copy@CTCBase@@UAEXABV1@@Z	self_symbols	
+13	006868e0	inherited	?OnDie@CTCBase@@UAEXXZ	reloc_bindings	
+14	006868f0	inherited	?OnKill@CTCBase@@UAEXXZ	reloc_bindings	
+15	00686900	inherited	-	-	-
+16	00686910	inherited	-	-	-
+17	00686920	inherited	-	-	-
+18	00686930	inherited	-	-	-
+19	00686940	inherited	-	-	-
+20	006b1380	override	-	-	-
+21	006b1060	override	-	-	-
+22	00bfea08	inherited	-	-	-
+23	006b1370	override	-	-	-
+24	00686980	inherited	-	-	-
+25	006b1390	override	-	-	-
+26	006869a0	inherited	-	-	-
+27	006869b0	inherited	-	-	-
+28	006b13d0	override	-	-	-
+29	006b13f0	new	-	-	-
+30	006b0c10	new	?SetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z	self_symbols	
+31	006b01d0	new	-	-	-
+32	006b1070	new	-	-	-
+33	006b1080	new	-	-	-
+34	006b1090	new	-	-	-
+35	006b10a0	new	-	-	-
+36	006b10b0	new	-	-	-
+37	006b10c0	new	-	-	-
+38	006b10d0	new	-	-	-
+39	006b14b0	new	-	-	-
+40	006b10e0	new	-	-	-
+41	006b10f0	new	-	-	-
+42	006b1100	new	-	-	-
+43	006b1110	new	-	-	-
+44	006b1120	new	-	-	-
+45	006b0150	new	-	-	-
+46	006afca0	new	-	-	-
+47	006b1130	new	-	-	-
+48	006b1140	new	-	-	-
+49	006b1150	new	-	-	-
+50	006b1160	new	-	-	-
+51	006b1170	new	-	-	-
+52	006b1180	new	-	-	-
+53	006b1190	new	-	-	-
+54	006b11a0	new	-	-	-
+55	006b11b0	new	-	-	-
+56	006b11c0	new	-	-	-
+57	006b11d0	new	-	-	-
+58	006b11e0	new	-	-	-
+59	006b11f0	new	-	-	-
+60	006b1200	new	-	-	-
+61	006b1210	new	-	-	-
+62	006b1220	new	-	-	-
+63	006b1230	new	-	-	-
+64	006b1240	new	-	-	-
+65	006b1250	new	-	-	-
+66	006b1260	new	-	-	-
+67	006b1270	new	-	-	-
+68	006b1280	new	-	-	-
+69	006b1430	new	-	-	-
+70	006b1410	new	-	-	-
+71	006b1450	new	-	-	-
+72	006b1290	new	-	-	-
+73	006b12a0	new	-	-	-
+74	006b12b0	new	-	-	-
+75	006b12c0	new	-	-	-
+76	006b1490	new	-	-	-
+77	006b12d0	new	-	-	-
+78	006b12e0	new	-	-	-
+79	006b12f0	new	-	-	-
+80	006af790	new	?ResetInterpolation@CTCPhysicsBase@@UAEXXZ	OPEN.pdb_spelling	
+81	006b1300	new	-	-	-
+82	006b1310	new	-	-	-
+83	006afe50	new	-	-	-
+84	006b1320	new	-	-	-
+85	006b1340	new	-	-	-
+86	006b1350	new	-	-	-
+87	006b1360	new	-	-	-
+88	006afbf0	new	-	-	?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z
+89	006b13a0	new	-	-	-
+90	00880730	new	-	-	-
+91	00880800	new	-	-	-
+92	00880220	new	?HasCollidedWithLandscapeAt@CTCPhysicsBase@@UBE_NABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	self_symbols	
+93	006b13b0	new	-	-	-
+94	006af780	new	?UpdateInterpolation@CTCPhysicsBase@@MAEXXZ	reloc_bindings	
+95	006b13c0	new	-	-	-
+96	006af740	new	-	-	?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ

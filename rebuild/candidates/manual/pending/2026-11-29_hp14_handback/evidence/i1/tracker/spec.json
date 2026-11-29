@@ -1,0 +1,82 @@
+{
+ "units": [
+  {
+   "addr": "007232e0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP14/rows/i1/007232e0.cpp",
+   "relpairs_old": [
+    [
+     "?DELTA_NOTIONAL_ZERO@@3MB",
+     "0129ba3c"
+    ],
+    [
+     "?GetMass@CTCPhysicsBase@@QBEMXZ",
+     "006afe00"
+    ],
+    [
+     "?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ",
+     "006b0780"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?DELTA_NOTIONAL_ZERO@@3MB",
+     "0129ba3c"
+    ],
+    [
+     "?GetMass@CTCPhysicsBase@@QBEMXZ",
+     "006afe00"
+    ],
+    [
+     "?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ",
+     "006b0780"
+    ]
+   ],
+   "head_symbol": "?OnCreate@CTCPhysicsLight@@QAEXXZ",
+   "new_symbol": "?OnCreate@CTCPhysicsLight@@UAEXXZ"
+  },
+  {
+   "addr": "00723320",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP14/rows/i1/00723320.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z",
+   "new_symbol": "?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z"
+  },
+  {
+   "addr": "00723360",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP14/rows/i1/00723360.cpp",
+   "relpairs_old": [
+    [
+     "?g_fGravityStep@@3MA",
+     "01265df0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?g_fGravityStep@@3MA",
+     "01265df0"
+    ]
+   ],
+   "head_symbol": "?Move@CTCPhysicsLight@@QAEXXZ",
+   "new_symbol": "?Move@CTCPhysicsLight@@UAEXXZ"
+  },
+  {
+   "addr": "00724f80",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP14/rows/i1/00724f80.cpp",
+   "relpairs_old": [
+    [
+     "?OnCreate@CTCPhysicsStandard@@QAEXXZ",
+     "00724010"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?OnCreate@CTCPhysicsStandard@@UAEXXZ",
+     "00724010"
+    ]
+   ],
+   "head_symbol": "?OnCreate@CTCPhysicsControlled@@QAEXXZ",
+   "new_symbol": "?OnCreate@CTCPhysicsControlled@@UAEXXZ"
+  }
+ ]
+}

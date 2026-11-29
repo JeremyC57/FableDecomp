@@ -1,0 +1,27 @@
+== 008a7d60
+008a7d60.cpp:16:7: error: redefinition of 'CCharString'
+total errors: 1
+== 0089f910
+0089f910.cpp:12:6: error: redefinition of 'ETCInterfaceType'
+0089f910.cpp:14:80: error: explicit specialization of 'CVectorMap<ETCInterfaceType, CTCBase *>' after instantiation
+0089f910.cpp:17:7: error: redefinition of 'CThing'
+0089f910.cpp:124:176: error: no member named 'Finish' in 'CVectorMap<ETCInterfaceType, CTCBase *>'
+total errors: 4
+== 008d1b80
+008d1b80.cpp:22:6: error: redefinition of 'ETCInterfaceType'
+008d1b80.cpp:23:54: error: redefinition of 'pair'
+008d1b80.cpp:27:19: error: explicit specialization of 'CVectorMap<ETCInterfaceType, CTCBase *>' after instantiation
+008d1b80.cpp:160:161: error: no member named 'Finish' in 'CVectorMap<ETCInterfaceType, CTCBase *>'
+total errors: 4
+== 008d1dd0
+008d1dd0.cpp:22:6: error: redefinition of 'ETCInterfaceType'
+008d1dd0.cpp:23:54: error: redefinition of 'pair'
+008d1dd0.cpp:27:19: error: explicit specialization of 'CVectorMap<ETCInterfaceType, CTCBase *>' after instantiation
+008d1dd0.cpp:161:161: error: no member named 'Finish' in 'CVectorMap<ETCInterfaceType, CTCBase *>'
+total errors: 4
+== 008d21b0
+008d21b0.cpp:22:6: error: redefinition of 'ETCInterfaceType'
+008d21b0.cpp:23:54: error: redefinition of 'pair'
+008d21b0.cpp:27:19: error: explicit specialization of 'CVectorMap<ETCInterfaceType, CTCBase *>' after instantiation
+008d21b0.cpp:161:161: error: no member named 'Finish' in 'CVectorMap<ETCInterfaceType, CTCBase *>'
+total errors: 4

@@ -1,0 +1,18 @@
+# leaf ?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?LastFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?CurrentFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsEventCreatedAfter@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsEventCreatedBeforeOrOn@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CIsHitEventHitByThingWithScriptName@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CEventFilter_HitEventWithNoWeapon@@QAE@_N@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CEventFilter_HitEventWithWeapon@@QAE@J@Z
+NEQ	NEQ	008d48f0	a,b	strong	32	186	y	y	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithNoWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z
+NEQ	NEQ	008d49b0	a,b	strong	32	216	y	y	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIsHitEventHitByThingWithScriptName@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithNoWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@QAE@ABUCIsHitEventHitByThingWithScriptName@@ABUCEventFilter_HitEventWithNoWeapon@@ABUCIsEventCreatedBeforeOrOn@@ABUCIsEventCreatedAfter@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@QAE@ABUCIsHitEventHitByThingWithScriptName@@ABUCEventFilter_HitEventWithWeapon@@ABUCIsEventCreatedBeforeOrOn@@ABUCIsEventCreatedAfter@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??$HasHitFor@UCEventFilter_HitEventWithNoWeapon@@@@YA_NPBUCTCEntityEventsNative@@ABVCCharString@@ABUCEventFilter_HitEventWithNoWeapon@@JJ@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??$HasHitFor@UCEventFilter_HitEventWithWeapon@@@@YA_NPBUCTCEntityEventsNative@@ABVCCharString@@ABUCEventFilter_HitEventWithWeapon@@JJ@Z

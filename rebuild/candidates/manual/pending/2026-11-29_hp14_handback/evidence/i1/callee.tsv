@@ -1,0 +1,9 @@
+i1	007232e0	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	-	closed	NO_SELF
+i1	007232e0	?GetMass@CTCPhysicsBase@@QBEMXZ	006afe00	?GetMass@CTCPhysicsBase@@QBEMXZ	closed	SELF
+i1	007232e0	?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ	006b0780	?OnCreate@CTCPhysicsBase@@UAEXXZ	split_fixable	DIFF_AT_LANDED
+i1	007232e0	-	-	-	-	pairs_same hard_new=0
+i1	00723320	-	-	-	-	pairs_same hard_new=0
+i1	00723360	?g_fGravityStep@@3MA	01265df0	-	closed	NO_SELF
+i1	00723360	-	-	-	-	pairs_same hard_new=0
+i1	00724f80	?OnCreate@CTCPhysicsStandard@@UAEXXZ	00724010	?OnCreate@CTCPhysicsStandard@@UAEXXZ	split_fixable	SELF
+i1	00724f80	-	-	-	-	pairs_differ hard_new=0

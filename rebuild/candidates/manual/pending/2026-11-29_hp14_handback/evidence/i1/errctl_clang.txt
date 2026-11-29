@@ -1,0 +1,4 @@
+== inc_new: /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP14/work/inc_new/engine/CTCPhysicsBase.h:419:2: error: "FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS needs FABLE_RETAIL_CTCBASE (the polymorphic CTCBase) defined by the includer"
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP14/work/inc_new/engine/CTCPhysicsBase.h:436:13: error: unknown type name 'ETCInterfaceType'
+== inc_head: 
+== with CTCBASE (inc_new): 0 errors

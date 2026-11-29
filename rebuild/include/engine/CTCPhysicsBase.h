@@ -407,12 +407,203 @@ class CDefPointeeBase;
 #ifdef FABLE_RETAIL_CTCPHYSICSBASE_DUMMYRHSET
 class CRightHandedSet;
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
+// HP14 opt-in (F506-2; RHP8-4 / RHP9-6 base first): CTCPhysicsBase's retail slot list for rows on this layout view (the CTCPhysicsLight
+// / CTCPhysicsControlled virtual-letter rows 0x007232E0, 0x00723320, 0x00723360, 0x00724F80). The base is the polymorphic retail CTCBase
+// (engine/CTCBase.h under FABLE_RETAIL_CTCBASE, which the includer defines: slots 0-27, vftable 0x0125BE0C), then the class's own
+// declarations in the retail branch's order and text (slots 28-96 of vftable 0x0125D2C4: 97 slots; GetOffsetVector is slot 28, the
+// first one past CTCBase's 28). The CTCBase subobject (vptr, ParentThing, ToBeRemoved / IsInGlobalUpdateTCs + pad, 0xc) takes the
+// place of the flat `__vftable` / `sub` / `_pad_0x08` words; every later field keeps its offset. Included before the pack push so
+// CTCBase keeps its own (natural) layout. Probe proof: evidence/i1 (vtproof).
+#ifndef FABLE_RETAIL_CTCBASE
+#error "FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS needs FABLE_RETAIL_CTCBASE (the polymorphic CTCBase) defined by the includer"
+#endif
+#include "engine/CTCBase.h"
+class C2DVector;
+class C3DVector;
+class CPersistContext;
+class CPhysicsCollideResponse;
+class CPhysicsDebugInfo;
+class CRightHandedSet;
+class CTCParamsBase;
+class CThingPhysicalDebugInfo;
+class CThingPhysicsMeshInfo;
+#endif // FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
+class CTCPhysicsBase : public CTCBase {
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+protected:
+    virtual C2DVector GetOffsetVector() const;
+protected:
+    virtual C3DVector GetOffsetVector3D() const;
+public:
+    virtual void SetPosition(const C3DVector &);
+public:
+    virtual void ResetPosition(const C3DVector &);
+public:
+    virtual void ResetRHSet(const CRightHandedSet &);
+public:
+    virtual void SetPositionToNavigateTo(const C3DVector &);
+public:
+    virtual void SetForcedToMovePos(const C3DVector &,bool);
+public:
+    virtual void ResetMovementState();
+public:
+    virtual void EnablePhysics(bool);
+public:
+    virtual bool IsPhysicsEnabled() const;
+public:
+    virtual void EnableGravity(bool);
+public:
+    virtual bool IsGravityEnabled() const;
+public:
+    virtual void EnableNavigator(bool);
+public:
+    virtual bool IsNavigationEnabled() const;
+public:
+    virtual bool HasNavigationLayers() const;
+public:
+    virtual void SetInteractionFlags(long);
+public:
+    virtual void ReturnToDefaultInteractionFlags();
+public:
+    virtual void OnDroppedFromUpdateList();
+public:
+    virtual void OnAddedToUpdateList();
+public:
+    virtual bool IsAlwaysFacingMovementDirection() const;
+public:
+    virtual bool IsAffectedByGravity() const;
+public:
+    virtual bool IsAffectedByAir() const;
+public:
+    virtual bool IsAffectedByWind() const;
+public:
+    virtual bool IsAngledWithGround() const;
+public:
+    virtual bool IsImmoveable() const;
+public:
+    virtual bool IsOnAnySurface() const;
+public:
+    virtual bool IsOnAnyStationarySurface() const;
+public:
+    virtual bool IsOnMeshSurface() const;
+public:
+    virtual bool IsOnGroundSurface() const;
+public:
+    virtual bool CanCollideWithThings() const;
+public:
+    virtual bool CanCollideWithThingsOneWay() const;
+public:
+    virtual bool CanCollideWithLandscape() const;
+public:
+    virtual bool CanInteractWithThings() const;
+public:
+    virtual bool IsExcludingCreatures() const;
+public:
+    virtual bool IsPhysicsMeshImpassable() const;
+public:
+    virtual float GetFacingAngleXY() const;
+public:
+    virtual float GetFacingAngleYZ() const;
+public:
+    virtual float GetFacingAngleXZ() const;
+public:
+    virtual void SetFacingAngleXY(float);
+public:
+    virtual void SetFacingAngleYZ(float);
+public:
+    virtual void SetFacingAngleXZ(float);
+public:
+    // Retail order (chunk 718 round 3 pending, row 0x0088EDC0; carried here for chunk 732 row 0x006AABE0): the no-argument overload
+    // is declared first, so VC7.1's reversed overload group puts it at slot 70 (+0x118; CTCPhysicsBase vtable 0x0125D2C4: slot 69
+    // 0x006B1430 `ret 8` takes the float, slot 70 0x006B1410 `ret 4` the hidden result only). Ego_r.pdb defines the bodies in the
+    // same order (0x006EE000 XZ, 0x006EE020 M@Z).
+    virtual C3DVector GetFacingVector() const;
+public:
+    virtual C3DVector GetFacingVector(float) const;
+public:
+    virtual const CRightHandedSet & GetRHSet() const;
+public:
+    virtual CRightHandedSet GetRHSet(float) const;
+public:
+    virtual const CRightHandedSet & GetLastRHSet() const;
+public:
+    virtual void SetFacingAnglesFromRHSet(const CRightHandedSet &);
+public:
+    virtual void SetRHSet(const CRightHandedSet &);
+public:
+    virtual C3DVector GetImpulse() const;
+public:
+    virtual void SetRHSetAsFlushOnNormal(const C3DVector &);
+public:
+    virtual void SetRHSetAsFlushOnGround();
+public:
+    virtual float GetRenderZOffset(float) const;
+public:
+    virtual void ResetInterpolation();
+public:
+    virtual void ApplyControlledImpulse(const C3DVector &);
+public:
+    virtual void ApplyControlledAcceleration(const C3DVector &,float);
+public:
+    virtual bool IsPushableByHero() const;
+public:
+    virtual void SetAsPushableByHero(bool);
+public:
+    virtual void FrameUpdate();
+public:
+    virtual bool HasFrameUpdate() const;
+public:
+    virtual void SetPhysicsMeshBankIndex(long);
+public:
+    virtual void SetScaleFromOwner();
+public:
+    virtual void ConstructFromParams(const CTCParamsBase &);
+public:
+    virtual void OnCreate();
+public:
+    virtual void InitialActivate();
+public:
+    virtual void Move();
+public:
+    virtual bool DrawGetPhysicsDebugInfo(CThingPhysicalDebugInfo &) const;
+public:
+    virtual void OnSerialise(CPersistContext &,bool);
+public:
+    virtual bool IsComponentSerialisable() const;
+public:
+    virtual bool IsSerialisableForHeroState() const;
+public:
+    virtual bool IsCopyable() const;
+public:
+    virtual void FillPhysicsDebugInfoForSelf(CPhysicsDebugInfo &) const;
+public:
+    virtual bool HasCollidedWithThingFromTo(const CTCPhysicsBase &,const C3DVector &,const C3DVector &,CPhysicsCollideResponse &) const;
+public:
+    virtual bool HasCollidedWithThingAt(const CTCPhysicsBase &,const C3DVector &,CPhysicsCollideResponse &) const;
+public:
+    virtual bool HasCollidedWithLandscapeAt(const C3DVector &,CPhysicsCollideResponse &) const;
+public:
+    virtual const CThingPhysicsMeshInfo * GetPhysicsMeshInfo() const;
+protected:
+    virtual void UpdateInterpolation();
+protected:
+    virtual void UpdateOldRHSet();
+protected:
+    virtual void UpdateOldPos();
+public:
+    virtual ~CTCPhysicsBase();
+public:
+#else
 class CTCPhysicsBase {
 public:
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
     long             sub;                                    // +0x04 retail-only long (previous header)
     unsigned char    _pad_0x08[0x4];                         // +0x08
+#endif // FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
     float            Position_X;                             // +0x0c C3DVector::X
     float            Position_Y;                             // +0x10 C3DVector::Y
     float            Position_Z;                             // +0x14 C3DVector::Z
@@ -448,8 +639,10 @@ public:
 #pragma pack(pop)
 
 FABLE_STATIC_ASSERT_AT(397, sizeof(CTCPhysicsBase) == 0x40);
+#ifndef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
 FABLE_STATIC_ASSERT_AT(398, offsetof(CTCPhysicsBase, __vftable) == 0x0);
 FABLE_STATIC_ASSERT_AT(399, offsetof(CTCPhysicsBase, sub) == 0x4);
+#endif
 FABLE_STATIC_ASSERT_AT(400, offsetof(CTCPhysicsBase, Position_X) == 0xc);
 FABLE_STATIC_ASSERT_AT(401, offsetof(CTCPhysicsBase, Position_Y) == 0x10);
 FABLE_STATIC_ASSERT_AT(402, offsetof(CTCPhysicsBase, Position_Z) == 0x14);

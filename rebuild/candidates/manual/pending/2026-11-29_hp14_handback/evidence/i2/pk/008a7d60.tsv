@@ -1,0 +1,12 @@
+# leaf ?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z  source_a=yes  
+NEQ	NEQ	005ed860	a	strong	184	140	y	y	?FindThingsWithScriptName@CThingScriptNameSearch_Retail@@QAEXABVCCharString@@AAU?$vector@PAVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?FindThingsWithScriptName@CGameScriptInterface@@QBEXVCCharString@@AAU?$vector@PAVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@PAVCThing@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCThing@@@@QAEPAPAVCThing@@XZ
+EQ	EQ	006e7b40	b	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z

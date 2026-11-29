@@ -1,0 +1,6 @@
+007232e0 census_i1t ?OnCreate@CTCPhysicsLight@@QAEXXZ
+00723320 census_i1t ?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z
+00723360 census_i1t ?Move@CTCPhysicsLight@@QAEXXZ
+00724010 census_i1 ?OnCreate@CTCPhysicsStandard@@UAEXXZ
+00724f80 census_i1t ?OnCreate@CTCPhysicsControlled@@QAEXXZ
+00724f80 census_i1t ?OnCreate@CTCPhysicsStandard@@QAEXXZ

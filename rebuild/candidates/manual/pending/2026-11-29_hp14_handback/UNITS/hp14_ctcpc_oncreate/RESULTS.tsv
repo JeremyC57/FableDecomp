@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00724f80	ACCEPT	?OnCreate@CTCPhysicsControlled@@QAEXXZ	?OnCreate@CTCPhysicsControlled@@UAEXXZ	HP14 item 1 (F506-2): the virtual letter over engine/CTCPhysicsBase.h FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS (CTCPhysicsBase's retail slot list on the flat layout view; R484-1 layout equal); its CTCPhysicsStandard::OnCreate callee turns UAE (the PDB self at 0x00724010)

@@ -1,0 +1,7 @@
+address	field	old	new	note
+004374f0	Module	C3DMeshInfo	CPlayerGui	unit hp14_minimap_3; RHP6-7 (the source file keeps its name); the auto-re name already reads CPlayerGui::IsOpen. The HEAD row's strict HEADER_POLICY was GENERIC_STRUCT module=C3DMeshInfo
+00437840	auto-re-candidates name	_global::Forward_IsFinishedClosing_via0x160_00437840	CPlayerGui::IsMiniMapFinishedClosing	unit hp14_minimap_3; apply before the tracker compare (RHP8-7)
+00437840	Module	_global	CPlayerGui	same unit
+00437860	Module	_global	CPlayerGui	same unit; the auto-re name already reads CPlayerGui::IsMiniMapActive
+004378d0	auto-re-candidates name	_global::Forward_ToggleCentering_via0x160_004378d0	CPlayerGui::ToggleMiniMapCentering	same unit; apply before the tracker compare
+004378d0	Module	_global	CPlayerGui	same unit

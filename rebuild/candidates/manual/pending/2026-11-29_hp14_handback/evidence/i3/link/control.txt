@@ -1,0 +1,5 @@
+## set 0: 13 objects, duplicates 0 
+## set 1: 14 objects, duplicates 1 
+  DUP ?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ 00437840_new_copy.obj 00437840.obj;
+## added by set 1: 1
+  NEWDUP ?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ 00437840_new_copy.obj 00437840.obj;

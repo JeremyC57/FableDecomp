@@ -1,0 +1,1136 @@
+ unit_1
+
+ Timestamp is 6b0c92ae (Sun Nov 29 21:01:34 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00010245H .text                   CODE
+ 0002:00000000 00002465H .rdata                  DATA
+ 0002:00002465 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0001:00000000       ??0C3DVector@@QAE@MMM@Z    10001000 f i 004bbf00.obj
+ 0001:00000020       ??0C3DVector@@QAE@ABV0@@Z  10001020 f i 004bbf00.obj
+ 0001:00000040       ??GC3DVector@@QBE?BV0@ABV0@@Z 10001040 f i 004bbf00.obj
+ 0001:00000070       ??HC3DVector@@QBE?BV0@ABV0@@Z 10001070 f i 004bbf00.obj
+ 0001:000000a0       ??DC3DVector@@QBE?BV0@M@Z  100010a0 f i 004bbf00.obj
+ 0001:000000d0       ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z 100010d0 f i 004bbf00.obj
+ 0001:00000150       ?GetType@CClass@@QBEKXZ    10001150 f i 004bbf00.obj
+ 0001:00000160       ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ 10001160 f i 004bbf00.obj
+ 0001:00000170       ?GetRenderPositionForThing@?A0x083c8f6b@@YI?AVC3DVector@@ABVCThing@@M@Z 10001170 f   004bbf00.obj
+ 0001:00000230       ?CallGetRenderPositionForThing@@YI?AVC3DVector@@ABVCThing@@M@Z 10001230 f   004bbf00.obj
+ 0001:00000243       ?Alloc@CTCPhysicsLight@@SIPAVCTCBase@@AAVCThing@@@Z 10001243 f   004d294b.obj
+ 0001:00000260       ?Alloc@CTCPhysicsControlled@@SIPAVCTCBase@@AAVCThing@@@Z 10001260 f   004d29ae.obj
+ 0001:00000280       ??2@YAPAXIPAX@Z            10001280 f i 004ee23f.obj
+ 0001:00000285       ??0__false_type@std@@QAE@XZ 10001285 f i 004ee23f.obj
+ 0001:00000288       ??0forward_iterator_tag@std@@QAE@XZ 10001288 f i 004ee23f.obj
+ 0001:0000028b       ??0bidirectional_iterator_tag@std@@QAE@XZ 1000128b f i 004ee23f.obj
+ 0001:0000028e       ??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z 1000128e f i 004ee23f.obj
+ 0001:000002a7       ?StatGetClassTypeName@CTCHeroMorph@@SI?AVCCharString@@XZ 100012a7 f i 004ee23f.obj
+ 0001:000002ba       ?StatGetClassTypeName@CTCSimpleAppearanceMorph@@SI?AVCCharString@@XZ 100012ba f i 004ee23f.obj
+ 0001:000002cd       ?StatGetClassTypeName@CTCAtmosPlayer@@SI?AVCCharString@@XZ 100012cd f i 004ee23f.obj
+ 0001:000002e0       ?StatGetClassTypeName@CTCRandomAppearanceMorph@@SI?AVCCharString@@XZ 100012e0 f i 004ee23f.obj
+ 0001:000002f3       ?StatGetClassTypeName@CTCHighlightItem@@SI?AVCCharString@@XZ 100012f3 f i 004ee23f.obj
+ 0001:00000306       ?StatGetClassTypeName@CTCSmokeGenerator@@SI?AVCCharString@@XZ 10001306 f i 004ee23f.obj
+ 0001:00000319       ?StatGetClassTypeName@CTCTimeAppearanceFade@@SI?AVCCharString@@XZ 10001319 f i 004ee23f.obj
+ 0001:0000032c       ?StatGetClassTypeName@CTCPhysicsLight@@SI?AVCCharString@@XZ 1000132c f i 004ee23f.obj
+ 0001:0000033f       ?StatGetClassTypeName@CTCPhysicsStandard@@SI?AVCCharString@@XZ 1000133f f i 004ee23f.obj
+ 0001:00000352       ?StatGetClassTypeName@CTCPhysicsControlled@@SI?AVCCharString@@XZ 10001352 f i 004ee23f.obj
+ 0001:00000365       ?StatGetClassTypeName@CTCCreatureNavigation@@SI?AVCCharString@@XZ 10001365 f i 004ee23f.obj
+ 0001:00000378       ?StatGetClassTypeName@CTCPhysicsNavigator@@SI?AVCCharString@@XZ 10001378 f i 004ee23f.obj
+ 0001:0000038b       ?StatGetClassTypeName@CTCTargetingAI@@SI?AVCCharString@@XZ 1000138b f i 004ee23f.obj
+ 0001:0000039e       ?StatGetClassTypeName@CTCTargetingPlayer@@SI?AVCCharString@@XZ 1000139e f i 004ee23f.obj
+ 0001:000003b1       ?StatGetClassTypeName@CTCTargeted@@SI?AVCCharString@@XZ 100013b1 f i 004ee23f.obj
+ 0001:000003c4       ?StatGetClassTypeName@CTCSpecialAbilities@@SI?AVCCharString@@XZ 100013c4 f i 004ee23f.obj
+ 0001:000003d7       ?StatGetClassTypeName@CTCUndeadSoul@@SI?AVCCharString@@XZ 100013d7 f i 004ee23f.obj
+ 0001:000003ea       ?StatGetClassTypeName@CTCSoundPlayer@@SI?AVCCharString@@XZ 100013ea f i 004ee23f.obj
+ 0001:000003fd       ?StatGetClassTypeName@CTCTalk@@SI?AVCCharString@@XZ 100013fd f i 004ee23f.obj
+ 0001:00000410       ?StatGetClassTypeName@CTCInventory@@SI?AVCCharString@@XZ 10001410 f i 004ee23f.obj
+ 0001:00000423       ?StatGetClassTypeName@CTCInventoryClothing@@SI?AVCCharString@@XZ 10001423 f i 004ee23f.obj
+ 0001:00000436       ?StatGetClassTypeName@CTCInventoryWeapons@@SI?AVCCharString@@XZ 10001436 f i 004ee23f.obj
+ 0001:00000449       ?StatGetClassTypeName@CTCInventoryAbilities@@SI?AVCCharString@@XZ 10001449 f i 004ee23f.obj
+ 0001:0000045c       ?StatGetClassTypeName@CTCInventoryMagic@@SI?AVCCharString@@XZ 1000145c f i 004ee23f.obj
+ 0001:0000046f       ?StatGetClassTypeName@CTCInventoryStats@@SI?AVCCharString@@XZ 1000146f f i 004ee23f.obj
+ 0001:00000482       ?StatGetClassTypeName@CTCInventoryExperience@@SI?AVCCharString@@XZ 10001482 f i 004ee23f.obj
+ 0001:00000495       ?StatGetClassTypeName@CTCInventoryTrade@@SI?AVCCharString@@XZ 10001495 f i 004ee23f.obj
+ 0001:000004a8       ?StatGetClassTypeName@CTCInventoryQuests@@SI?AVCCharString@@XZ 100014a8 f i 004ee23f.obj
+ 0001:000004bb       ?StatGetClassTypeName@CTCInventoryMap@@SI?AVCCharString@@XZ 100014bb f i 004ee23f.obj
+ 0001:000004ce       ?StatGetClassTypeName@CTCInventoryItem@@SI?AVCCharString@@XZ 100014ce f i 004ee23f.obj
+ 0001:000004e1       ?StatGetClassTypeName@CTCCreatureExpression@@SI?AVCCharString@@XZ 100014e1 f i 004ee23f.obj
+ 0001:000004f4       ?StatGetClassTypeName@CTCLook@@SI?AVCCharString@@XZ 100014f4 f i 004ee23f.obj
+ 0001:00000507       ?StatGetClassTypeName@CTCActionUseTorch@@SI?AVCCharString@@XZ 10001507 f i 004ee23f.obj
+ 0001:0000051a       ?StatGetClassTypeName@CTCActionUseScriptedHook@@SI?AVCCharString@@XZ 1000151a f i 004ee23f.obj
+ 0001:0000052d       ?StatGetClassTypeName@CTCActionUseSign@@SI?AVCCharString@@XZ 1000152d f i 004ee23f.obj
+ 0001:00000540       ?StatGetClassTypeName@CTCActionUseReadable@@SI?AVCCharString@@XZ 10001540 f i 004ee23f.obj
+ 0001:00000553       ?StatGetClassTypeName@CTCActionUsePickUp@@SI?AVCCharString@@XZ 10001553 f i 004ee23f.obj
+ 0001:00000566       ?StatGetClassTypeName@CTCActionUsePickUpGenericBox@@SI?AVCCharString@@XZ 10001566 f i 004ee23f.obj
+ 0001:00000579       ?StatGetClassTypeName@CTCActionUsePutInInventory@@SI?AVCCharString@@XZ 10001579 f i 004ee23f.obj
+ 0001:0000058c       ?StatGetClassTypeName@CTCActionUseMapTable@@SI?AVCCharString@@XZ 1000158c f i 004ee23f.obj
+ 0001:0000059f       ?StatGetClassTypeName@CTCActionUseSearch@@SI?AVCCharString@@XZ 1000159f f i 004ee23f.obj
+ 0001:000005b2       ?StatGetClassTypeName@CTCActionUseBlowHorn@@SI?AVCCharString@@XZ 100015b2 f i 004ee23f.obj
+ 0001:000005c5       ?StatGetClassTypeName@CTCActionUseBuyOrSteal@@SI?AVCCharString@@XZ 100015c5 f i 004ee23f.obj
+ 0001:000005d8       ?StatGetClassTypeName@CTCActionUseWindow@@SI?AVCCharString@@XZ 100015d8 f i 004ee23f.obj
+ 0001:000005eb       ?StatGetClassTypeName@CTCActionUseAcceptBoast@@SI?AVCCharString@@XZ 100015eb f i 004ee23f.obj
+ 0001:000005fe       ?StatGetClassTypeName@CTCActionUseStartExtrapolationMorph@@SI?AVCCharString@@XZ 100015fe f i 004ee23f.obj
+ 0001:00000611       ?StatGetClassTypeName@CTCActionUseBed@@SI?AVCCharString@@XZ 10001611 f i 004ee23f.obj
+ 0001:00000624       ?StatGetClassTypeName@CTCActionUseKickChicken@@SI?AVCCharString@@XZ 10001624 f i 004ee23f.obj
+ 0001:00000637       ?StatGetClassTypeName@CTCCarriedActionUseLamp@@SI?AVCCharString@@XZ 10001637 f i 004ee23f.obj
+ 0001:0000064a       ?StatGetClassTypeName@CTCCarriedActionUseDrop@@SI?AVCCharString@@XZ 1000164a f i 004ee23f.obj
+ 0001:0000065d       ?StatGetClassTypeName@CTCCarriedActionUseDropGenericBox@@SI?AVCCharString@@XZ 1000165d f i 004ee23f.obj
+ 0001:00000670       ?StatGetClassTypeName@CTCCarriedActionUseGive@@SI?AVCCharString@@XZ 10001670 f i 004ee23f.obj
+ 0001:00000683       ?StatGetClassTypeName@CTCCarriedActionUseGiveBeer@@SI?AVCCharString@@XZ 10001683 f i 004ee23f.obj
+ 0001:00000696       ?StatGetClassTypeName@CTCCarriedActionUseGoldBag@@SI?AVCCharString@@XZ 10001696 f i 004ee23f.obj
+ 0001:000006a9       ?StatGetClassTypeName@CTCCarriedActionUseShow@@SI?AVCCharString@@XZ 100016a9 f i 004ee23f.obj
+ 0001:000006bc       ?StatGetClassTypeName@CTCCarriedActionUseTrophy@@SI?AVCCharString@@XZ 100016bc f i 004ee23f.obj
+ 0001:000006cf       ?StatGetClassTypeName@CTCCarriedActionUsePotion@@SI?AVCCharString@@XZ 100016cf f i 004ee23f.obj
+ 0001:000006e2       ?StatGetClassTypeName@CTCCarriedActionUseFood@@SI?AVCCharString@@XZ 100016e2 f i 004ee23f.obj
+ 0001:000006f5       ?StatGetClassTypeName@CTCCarriedActionUseFish@@SI?AVCCharString@@XZ 100016f5 f i 004ee23f.obj
+ 0001:00000708       ?StatGetClassTypeName@CTCActionUseSwitch@@SI?AVCCharString@@XZ 10001708 f i 004ee23f.obj
+ 0001:0000071b       ?StatGetClassTypeName@CTCScriptedControl@@SI?AVCCharString@@XZ 1000171b f i 004ee23f.obj
+ 0001:0000072e       ?StatGetClassTypeName@CTCMeshAutomaticEntityCreator@@SI?AVCCharString@@XZ 1000172e f i 004ee23f.obj
+ 0001:00000741       ?StatGetClassTypeName@CTCThingOwner@@SI?AVCCharString@@XZ 10001741 f i 004ee23f.obj
+ 0001:00000754       ?StatGetClassTypeName@CTCVillage@@SI?AVCCharString@@XZ 10001754 f i 004ee23f.obj
+ 0001:00000767       ?StatGetClassTypeName@CTCVillageMember@@SI?AVCCharString@@XZ 10001767 f i 004ee23f.obj
+ 0001:0000077a       ?StatGetClassTypeName@CTCBuyableHouse@@SI?AVCCharString@@XZ 1000177a f i 004ee23f.obj
+ 0001:0000078d       ?StatGetClassTypeName@CTCActionUseBuyHouse@@SI?AVCCharString@@XZ 1000178d f i 004ee23f.obj
+ 0001:000007a0       ?StatGetClassTypeName@CTCDummyVillager@@SI?AVCCharString@@XZ 100017a0 f i 004ee23f.obj
+ 0001:000007b3       ?StatGetClassTypeName@CTCWife@@SI?AVCCharString@@XZ 100017b3 f i 004ee23f.obj
+ 0001:000007c6       ?StatGetClassTypeName@CTCJackShield@@SI?AVCCharString@@XZ 100017c6 f i 004ee23f.obj
+ 0001:000007d9       ?StatGetClassTypeName@CTCJackPillar@@SI?AVCCharString@@XZ 100017d9 f i 004ee23f.obj
+ 0001:000007ec       ?StatGetClassTypeName@CTCDoor@@SI?AVCCharString@@XZ 100017ec f i 004ee23f.obj
+ 0001:000007ff       ?StatGetClassTypeName@CTCLight@@SI?AVCCharString@@XZ 100017ff f i 004ee23f.obj
+ 0001:00000812       ?StatGetClassTypeName@CTCSpotLight@@SI?AVCCharString@@XZ 10001812 f i 004ee23f.obj
+ 0001:00000825       ?StatGetClassTypeName@CTCClock@@SI?AVCCharString@@XZ 10001825 f i 004ee23f.obj
+ 0001:00000838       ?StatGetClassTypeName@CTCHero@@SI?AVCCharString@@XZ 10001838 f i 004ee23f.obj
+ 0001:0000084b       ?StatGetClassTypeName@CTCWeatherVane@@SI?AVCCharString@@XZ 1000184b f i 004ee23f.obj
+ 0001:0000085e       ?StatGetClassTypeName@CTCSingleUserActionPoints@@SI?AVCCharString@@XZ 1000185e f i 004ee23f.obj
+ 0001:00000871       ?StatGetClassTypeName@CTCNamedUserActionPoints@@SI?AVCCharString@@XZ 10001871 f i 004ee23f.obj
+ 0001:00000884       ?StatGetClassTypeName@CTCExclusiveUse@@SI?AVCCharString@@XZ 10001884 f i 004ee23f.obj
+ 0001:00000897       ?StatGetClassTypeName@CTCRotate@@SI?AVCCharString@@XZ 10001897 f i 004ee23f.obj
+ 0001:000008aa       ?StatGetClassTypeName@CTCCombat@@SI?AVCCharString@@XZ 100018aa f i 004ee23f.obj
+ 0001:000008bd       ?StatGetClassTypeName@CTCCreatedEntity@@SI?AVCCharString@@XZ 100018bd f i 004ee23f.obj
+ 0001:000008d0       ?StatGetClassTypeName@CTCOwnedEntity@@SI?AVCCharString@@XZ 100018d0 f i 004ee23f.obj
+ 0001:000008e3       ?StatGetClassTypeName@CTCCreatureModeManager@@SI?AVCCharString@@XZ 100018e3 f i 004ee23f.obj
+ 0001:000008f6       ?StatGetClassTypeName@CTCPerceiveThing@@SI?AVCCharString@@XZ 100018f6 f i 004ee23f.obj
+ 0001:00000909       ?StatGetClassTypeName@CTCBed@@SI?AVCCharString@@XZ 10001909 f i 004ee23f.obj
+ 0001:0000091c       ?StatGetClassTypeName@CTCStealth@@SI?AVCCharString@@XZ 1000191c f i 004ee23f.obj
+ 0001:0000092f       ?StatGetClassTypeName@CTCNoise@@SI?AVCCharString@@XZ 1000192f f i 004ee23f.obj
+ 0001:00000942       ?StatGetClassTypeName@CTCCupboard@@SI?AVCCharString@@XZ 10001942 f i 004ee23f.obj
+ 0001:00000955       ?StatGetClassTypeName@CTCTrophy@@SI?AVCCharString@@XZ 10001955 f i 004ee23f.obj
+ 0001:00000968       ?StatGetClassTypeName@CTCMapwho@@SI?AVCCharString@@XZ 10001968 f i 004ee23f.obj
+ 0001:0000097b       ?StatGetClassTypeName@CTCCreatureGenerator@@SI?AVCCharString@@XZ 1000197b f i 004ee23f.obj
+ 0001:0000098e       ?StatGetClassTypeName@CTCChest@@SI?AVCCharString@@XZ 1000198e f i 004ee23f.obj
+ 0001:000009a1       ?StatGetClassTypeName@CTCSearchableContainer@@SI?AVCCharString@@XZ 100019a1 f i 004ee23f.obj
+ 0001:000009b4       ?StatGetClassTypeName@CTCActionUseChest@@SI?AVCCharString@@XZ 100019b4 f i 004ee23f.obj
+ 0001:000009c7       ?StatGetClassTypeName@CTCDiscovery@@SI?AVCCharString@@XZ 100019c7 f i 004ee23f.obj
+ 0001:000009da       ?StatGetClassTypeName@CTCExplodingObject@@SI?AVCCharString@@XZ 100019da f i 004ee23f.obj
+ 0001:000009ed       ?StatGetClassTypeName@CTCContainerRewardHero@@SI?AVCCharString@@XZ 100019ed f i 004ee23f.obj
+ 0001:00000a00       ?StatGetClassTypeName@CTCEntityEvents@@SI?AVCCharString@@XZ 10001a00 f i 004ee23f.obj
+ 0001:00000a13       ?StatGetClassTypeName@CTCHeroStats@@SI?AVCCharString@@XZ 10001a13 f i 004ee23f.obj
+ 0001:00000a26       ?StatGetClassTypeName@CTCHeroRememberCrimes@@SI?AVCCharString@@XZ 10001a26 f i 004ee23f.obj
+ 0001:00000a39       ?StatGetClassTypeName@CTCWound@@SI?AVCCharString@@XZ 10001a39 f i 004ee23f.obj
+ 0001:00000a4c       ?StatGetClassTypeName@CTCPhysicsRigidBody@@SI?AVCCharString@@XZ 10001a4c f i 004ee23f.obj
+ 0001:00000a5f       ?StatGetClassTypeName@CTCDCameraPoint@@SI?AVCCharString@@XZ 10001a5f f i 004ee23f.obj
+ 0001:00000a72       ?StatGetDriverType@CTCDCameraPoint@@SIKXZ 10001a72 f i 004ee23f.obj
+ 0001:00000a76       ?StatGetClassTypeName@CTCCameraPointFixedPoint@@SI?AVCCharString@@XZ 10001a76 f i 004ee23f.obj
+ 0001:00000a89       ?StatGetClassTypeName@CTCCameraPointBuilding@@SI?AVCCharString@@XZ 10001a89 f i 004ee23f.obj
+ 0001:00000a9c       ?StatGetClassTypeName@CTCCameraPointFixedDolly@@SI?AVCCharString@@XZ 10001a9c f i 004ee23f.obj
+ 0001:00000aaf       ?StatGetClassTypeName@CTCCameraPointTrack@@SI?AVCCharString@@XZ 10001aaf f i 004ee23f.obj
+ 0001:00000ac2       ?StatGetClassTypeName@CTCCameraPointGeneralCase@@SI?AVCCharString@@XZ 10001ac2 f i 004ee23f.obj
+ 0001:00000ad5       ?StatGetClassTypeName@CTCCameraPointDead@@SI?AVCCharString@@XZ 10001ad5 f i 004ee23f.obj
+ 0001:00000ae8       ?StatGetClassTypeName@CTCCameraPointScripted@@SI?AVCCharString@@XZ 10001ae8 f i 004ee23f.obj
+ 0001:00000afb       ?StatGetClassTypeName@CTCCameraPointScriptedSpline@@SI?AVCCharString@@XZ 10001afb f i 004ee23f.obj
+ 0001:00000b0e       ?StatGetClassTypeName@CTCShapeManager@@SI?AVCCharString@@XZ 10001b0e f i 004ee23f.obj
+ 0001:00000b21       ?StatGetClassTypeName@CTCEmoteIcon@@SI?AVCCharString@@XZ 10001b21 f i 004ee23f.obj
+ 0001:00000b34       ?StatGetClassTypeName@CTCWeapon@@SI?AVCCharString@@XZ 10001b34 f i 004ee23f.obj
+ 0001:00000b47       ?StatGetClassTypeName@CTCCarrying@@SI?AVCCharString@@XZ 10001b47 f i 004ee23f.obj
+ 0001:00000b5a       ?StatGetClassTypeName@CTCCarryable@@SI?AVCCharString@@XZ 10001b5a f i 004ee23f.obj
+ 0001:00000b6d       ?StatGetClassTypeName@CTCEnemy@@SI?AVCCharString@@XZ 10001b6d f i 004ee23f.obj
+ 0001:00000b80       ?StatGetClassTypeName@CTCBandit@@SI?AVCCharString@@XZ 10001b80 f i 004ee23f.obj
+ 0001:00000b93       ?StatGetClassTypeName@CTCDParticleEmitter@@SI?AVCCharString@@XZ 10001b93 f i 004ee23f.obj
+ 0001:00000ba6       ?StatGetDriverType@CTCDParticleEmitter@@SIKXZ 10001ba6 f i 004ee23f.obj
+ 0001:00000baa       ?StatGetClassTypeName@CTCWeaponTrail@@SI?AVCCharString@@XZ 10001baa f i 004ee23f.obj
+ 0001:00000bbd       ?StatGetClassTypeName@CTCSolidToThing@@SI?AVCCharString@@XZ 10001bbd f i 004ee23f.obj
+ 0001:00000bd0       ?StatGetClassTypeName@CTCSmashableWindow@@SI?AVCCharString@@XZ 10001bd0 f i 004ee23f.obj
+ 0001:00000be3       ?StatGetClassTypeName@CTCSmashableBarrier@@SI?AVCCharString@@XZ 10001be3 f i 004ee23f.obj
+ 0001:00000bf6       ?StatGetClassTypeName@CTCDegradableBarrier@@SI?AVCCharString@@XZ 10001bf6 f i 004ee23f.obj
+ 0001:00000c09       ?StatGetClassTypeName@CTCHeroOpinionDeedLog@@SI?AVCCharString@@XZ 10001c09 f i 004ee23f.obj
+ 0001:00000c1c       ?StatGetClassTypeName@CTCCreatureOpinionOfHero@@SI?AVCCharString@@XZ 10001c1c f i 004ee23f.obj
+ 0001:00000c2f       ?StatGetClassTypeName@CTCOpinionSource@@SI?AVCCharString@@XZ 10001c2f f i 004ee23f.obj
+ 0001:00000c42       ?StatGetClassTypeName@CTCHeroPodium@@SI?AVCCharString@@XZ 10001c42 f i 004ee23f.obj
+ 0001:00000c55       ?StatGetClassTypeName@CTCShop@@SI?AVCCharString@@XZ 10001c55 f i 004ee23f.obj
+ 0001:00000c68       ?StatGetClassTypeName@CTCBlacksmiths@@SI?AVCCharString@@XZ 10001c68 f i 004ee23f.obj
+ 0001:00000c7b       ?StatGetClassTypeName@CTCStockItem@@SI?AVCCharString@@XZ 10001c7b f i 004ee23f.obj
+ 0001:00000c8e       ?StatGetClassTypeName@CTCGift@@SI?AVCCharString@@XZ 10001c8e f i 004ee23f.obj
+ 0001:00000ca1       ?StatGetClassTypeName@CTCFamilyMember@@SI?AVCCharString@@XZ 10001ca1 f i 004ee23f.obj
+ 0001:00000cb4       ?StatGetClassTypeName@CTCDNavigationSeed@@SI?AVCCharString@@XZ 10001cb4 f i 004ee23f.obj
+ 0001:00000cc7       ?StatGetDriverType@CTCDNavigationSeed@@SIKXZ 10001cc7 f i 004ee23f.obj
+ 0001:00000ccb       ?StatGetClassTypeName@CTCDHeroSuit@@SI?AVCCharString@@XZ 10001ccb f i 004ee23f.obj
+ 0001:00000cde       ?StatGetDriverType@CTCDHeroSuit@@SIKXZ 10001cde f i 004ee23f.obj
+ 0001:00000ce2       ?StatGetClassTypeName@CTCDNone@@SI?AVCCharString@@XZ 10001ce2 f i 004ee23f.obj
+ 0001:00000cf5       ?StatGetDriverType@CTCDNone@@SIKXZ 10001cf5 f i 004ee23f.obj
+ 0001:00000cf9       ?StatGetClassTypeName@CTCDInternalMarker@@SI?AVCCharString@@XZ 10001cf9 f i 004ee23f.obj
+ 0001:00000d0c       ?StatGetDriverType@CTCDInternalMarker@@SIKXZ 10001d0c f i 004ee23f.obj
+ 0001:00000d10       ?StatGetClassTypeName@CTCDRegionEntrance@@SI?AVCCharString@@XZ 10001d10 f i 004ee23f.obj
+ 0001:00000d23       ?StatGetDriverType@CTCDRegionEntrance@@SIKXZ 10001d23 f i 004ee23f.obj
+ 0001:00000d27       ?StatGetClassTypeName@CTCDRegionExit@@SI?AVCCharString@@XZ 10001d27 f i 004ee23f.obj
+ 0001:00000d3a       ?StatGetDriverType@CTCDRegionExit@@SIKXZ 10001d3a f i 004ee23f.obj
+ 0001:00000d3e       ?StatGetClassTypeName@CTCActivationReceptorChest@@SI?AVCCharString@@XZ 10001d3e f i 004ee23f.obj
+ 0001:00000d51       ?StatGetClassTypeName@CTCActivationReceptorCreatureGenerator@@SI?AVCCharString@@XZ 10001d51 f i 004ee23f.obj
+ 0001:00000d64       ?StatGetClassTypeName@CTCActivationReceptorDoor@@SI?AVCCharString@@XZ 10001d64 f i 004ee23f.obj
+ 0001:00000d77       ?StatGetClassTypeName@CTCActivationReceptorRelay@@SI?AVCCharString@@XZ 10001d77 f i 004ee23f.obj
+ 0001:00000d8a       ?StatGetClassTypeName@CTCActivationTrigger@@SI?AVCCharString@@XZ 10001d8a f i 004ee23f.obj
+ 0001:00000d9d       ?StatGetClassTypeName@CTCHeroExperience@@SI?AVCCharString@@XZ 10001d9d f i 004ee23f.obj
+ 0001:00000db0       ?StatGetClassTypeName@CTCDExperienceOrb@@SI?AVCCharString@@XZ 10001db0 f i 004ee23f.obj
+ 0001:00000dc3       ?StatGetDriverType@CTCDExperienceOrb@@SIKXZ 10001dc3 f i 004ee23f.obj
+ 0001:00000dc7       ?StatGetClassTypeName@CTCGraphicAppearance@NGraphicAppearance@@SI?AVCCharString@@XZ 10001dc7 f i 004ee23f.obj
+ 0001:00000dda       ?StatGetClassTypeName@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@SI?AVCCharString@@XZ 10001dda f i 004ee23f.obj
+ 0001:00000ded       ?StatGetClassTypeName@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@SI?AVCCharString@@XZ 10001ded f i 004ee23f.obj
+ 0001:00000e00       ?StatGetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@SI?AVCCharString@@XZ 10001e00 f i 004ee23f.obj
+ 0001:00000e13       ?StatGetClassTypeName@CTCGraphicAppearanceSprite@NGraphicAppearance@@SI?AVCCharString@@XZ 10001e13 f i 004ee23f.obj
+ 0001:00000e26       ?StatGetClassTypeName@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@SI?AVCCharString@@XZ 10001e26 f i 004ee23f.obj
+ 0001:00000e39       ?StatGetClassTypeName@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SI?AVCCharString@@XZ 10001e39 f i 004ee23f.obj
+ 0001:00000e4c       ?StatGetClassTypeName@CTCAnimationComplex@@SI?AVCCharString@@XZ 10001e4c f i 004ee23f.obj
+ 0001:00000e5f       ?StatGetClassTypeName@CTCHeroAttachableAppearanceModifiers@@SI?AVCCharString@@XZ 10001e5f f i 004ee23f.obj
+ 0001:00000e72       ?StatGetClassTypeName@CTCCreatureItemLevitationHero@@SI?AVCCharString@@XZ 10001e72 f i 004ee23f.obj
+ 0001:00000e85       ?StatGetClassTypeName@CTCCreatureItemLevitationNymph@@SI?AVCCharString@@XZ 10001e85 f i 004ee23f.obj
+ 0001:00000e98       ?StatGetClassTypeName@CTCCreatureHive@@SI?AVCCharString@@XZ 10001e98 f i 004ee23f.obj
+ 0001:00000eab       ?StatGetClassTypeName@CTCHeroCentre@@SI?AVCCharString@@XZ 10001eab f i 004ee23f.obj
+ 0001:00000ebe       ?StatGetClassTypeName@CTCHeroCentreDoorMarker@@SI?AVCCharString@@XZ 10001ebe f i 004ee23f.obj
+ 0001:00000ed1       ?StatGetClassTypeName@CTCHeroGuide@@SI?AVCCharString@@XZ 10001ed1 f i 004ee23f.obj
+ 0001:00000ee4       ?StatGetClassTypeName@CTCQuestCard@@SI?AVCCharString@@XZ 10001ee4 f i 004ee23f.obj
+ 0001:00000ef7       ?StatGetClassTypeName@CTCFlammable@@SI?AVCCharString@@XZ 10001ef7 f i 004ee23f.obj
+ 0001:00000f0a       ?StatGetClassTypeName@CTCBoastingPodium@@SI?AVCCharString@@XZ 10001f0a f i 004ee23f.obj
+ 0001:00000f1d       ?StatGetClassTypeName@CTCBoastingPosition@@SI?AVCCharString@@XZ 10001f1d f i 004ee23f.obj
+ 0001:00000f30       ?StatGetClassTypeName@CTCBoastingArea@@SI?AVCCharString@@XZ 10001f30 f i 004ee23f.obj
+ 0001:00000f43       ?StatGetClassTypeName@CTCBoastingCrowdControl@@SI?AVCCharString@@XZ 10001f43 f i 004ee23f.obj
+ 0001:00000f56       ?StatGetClassTypeName@CTCCreatureGroupBoastingCrowd@@SI?AVCCharString@@XZ 10001f56 f i 004ee23f.obj
+ 0001:00000f69       ?StatGetClassTypeName@CTCVolumeContainmentTracker@@SI?AVCCharString@@XZ 10001f69 f i 004ee23f.obj
+ 0001:00000f7c       ?StatGetClassTypeName@CTCDeadShotInThingTracker@@SI?AVCCharString@@XZ 10001f7c f i 004ee23f.obj
+ 0001:00000f8f       ?StatGetClassTypeName@CTCShotDefinitionNymphFun@NThingShot@@SI?AVCCharString@@XZ 10001f8f f i 004ee23f.obj
+ 0001:00000fa2       ?StatGetClassTypeName@CTCShotDefinitionQueenHornetShot@NThingShot@@SI?AVCCharString@@XZ 10001fa2 f i 004ee23f.obj
+ 0001:00000fb5       ?StatGetClassTypeName@CTCShotDefinitionSpreadShotProjectile@NThingShot@@SI?AVCCharString@@XZ 10001fb5 f i 004ee23f.obj
+ 0001:00000fc8       ?StatGetClassTypeName@CTCShotDefinitionProjectile@NThingShot@@SI?AVCCharString@@XZ 10001fc8 f i 004ee23f.obj
+ 0001:00000fdb       ?StatGetClassTypeName@CTCShotDefinitionThrow@NThingShot@@SI?AVCCharString@@XZ 10001fdb f i 004ee23f.obj
+ 0001:00000fee       ?StatGetClassTypeName@CTCShotDefinitionThrowPredictive@NThingShot@@SI?AVCCharString@@XZ 10001fee f i 004ee23f.obj
+ 0001:00001001       ?StatGetClassTypeName@CTCShotDefinitionProjectilePredictive@NThingShot@@SI?AVCCharString@@XZ 10002001 f i 004ee23f.obj
+ 0001:00001014       ?StatGetClassTypeName@CTCShotDefinitionTearInGround@NThingShot@@SI?AVCCharString@@XZ 10002014 f i 004ee23f.obj
+ 0001:00001027       ?StatGetClassTypeName@CTCShotDefinitionForcePushBall@NThingShot@@SI?AVCCharString@@XZ 10002027 f i 004ee23f.obj
+ 0001:0000103a       ?StatGetClassTypeName@CTCShotDefinitionDragonFireball@NThingShot@@SI?AVCCharString@@XZ 1000203a f i 004ee23f.obj
+ 0001:0000104d       ?StatGetClassTypeName@CTCShotDefinitionMultiArrow@NThingShot@@SI?AVCCharString@@XZ 1000204d f i 004ee23f.obj
+ 0001:00001060       ?StatGetClassTypeName@CTCShotDefinitionDrainLife@NThingShot@@SI?AVCCharString@@XZ 10002060 f i 004ee23f.obj
+ 0001:00001073       ?StatGetClassTypeName@CTCShotDefinitionFireballSpell@NThingShot@@SI?AVCCharString@@XZ 10002073 f i 004ee23f.obj
+ 0001:00001086       ?StatGetClassTypeName@CTCBurntEffect@@SI?AVCCharString@@XZ 10002086 f i 004ee23f.obj
+ 0001:00001099       ?StatGetClassTypeName@CTCElectrocutedEffect@@SI?AVCCharString@@XZ 10002099 f i 004ee23f.obj
+ 0001:000010ac       ?StatGetClassTypeName@CTCCreatureTintEffect@@SI?AVCCharString@@XZ 100020ac f i 004ee23f.obj
+ 0001:000010bf       ?StatGetClassTypeName@CTCSkeletalMorph@@SI?AVCCharString@@XZ 100020bf f i 004ee23f.obj
+ 0001:000010d2       ?StatGetClassTypeName@CTCGatherPointBuilding@@SI?AVCCharString@@XZ 100020d2 f i 004ee23f.obj
+ 0001:000010e5       ?StatGetClassTypeName@CTCGatherPointRadialArea@@SI?AVCCharString@@XZ 100020e5 f i 004ee23f.obj
+ 0001:000010f8       ?StatGetClassTypeName@CTCSwitchableNavigation@@SI?AVCCharString@@XZ 100020f8 f i 004ee23f.obj
+ 0001:0000110b       ?StatGetClassTypeName@CTCRegionFollower@@SI?AVCCharString@@XZ 1000210b f i 004ee23f.obj
+ 0001:0000111e       ?StatGetClassTypeName@CTCDayOrNightOnlySupport@@SI?AVCCharString@@XZ 1000211e f i 004ee23f.obj
+ 0001:00001131       ?StatGetClassTypeName@CTCMeleeTrap@@SI?AVCCharString@@XZ 10002131 f i 004ee23f.obj
+ 0001:00001144       ?StatGetClassTypeName@CTCProjectileTrap@@SI?AVCCharString@@XZ 10002144 f i 004ee23f.obj
+ 0001:00001157       ?StatGetClassTypeName@CTCHitLocations@@SI?AVCCharString@@XZ 10002157 f i 004ee23f.obj
+ 0001:0000116a       ?StatGetClassTypeName@CTCMoneyReceiver@@SI?AVCCharString@@XZ 1000216a f i 004ee23f.obj
+ 0001:0000117d       ?StatGetClassTypeName@CTCHeroRangedAttacks@@SI?AVCCharString@@XZ 1000217d f i 004ee23f.obj
+ 0001:00001190       ?StatGetClassTypeName@CTCParticleAttacher@@SI?AVCCharString@@XZ 10002190 f i 004ee23f.obj
+ 0001:000011a3       ?StatGetClassTypeName@CTCAnimatingObject@@SI?AVCCharString@@XZ 100021a3 f i 004ee23f.obj
+ 0001:000011b6       ?StatGetClassTypeName@CTCBerserk@@SI?AVCCharString@@XZ 100021b6 f i 004ee23f.obj
+ 0001:000011c9       ?StatGetClassTypeName@CTCDivineWrath@@SI?AVCCharString@@XZ 100021c9 f i 004ee23f.obj
+ 0001:000011dc       ?StatGetClassTypeName@CTCUnholyPower@@SI?AVCCharString@@XZ 100021dc f i 004ee23f.obj
+ 0001:000011ef       ?StatGetClassTypeName@CTCHaste@@SI?AVCCharString@@XZ 100021ef f i 004ee23f.obj
+ 0001:00001202       ?StatGetClassTypeName@CTCForcePushed@@SI?AVCCharString@@XZ 10002202 f i 004ee23f.obj
+ 0001:00001215       ?StatGetClassTypeName@CTCRegionDisplay@@SI?AVCCharString@@XZ 10002215 f i 004ee23f.obj
+ 0001:00001228       ?StatGetClassTypeName@CTCExpression@@SI?AVCCharString@@XZ 10002228 f i 004ee23f.obj
+ 0001:0000123b       ?StatGetClassTypeName@CTCCarriedActionUseExpression@@SI?AVCCharString@@XZ 1000223b f i 004ee23f.obj
+ 0001:0000124e       ?StatGetClassTypeName@CTCMultiStrike@@SI?AVCCharString@@XZ 1000224e f i 004ee23f.obj
+ 0001:00001261       ?StatGetClassTypeName@CTCMultiArrow@@SI?AVCCharString@@XZ 10002261 f i 004ee23f.obj
+ 0001:00001274       ?StatGetClassTypeName@CTCDrainLife@@SI?AVCCharString@@XZ 10002274 f i 004ee23f.obj
+ 0001:00001287       ?StatGetClassTypeName@CTCHealLife@@SI?AVCCharString@@XZ 10002287 f i 004ee23f.obj
+ 0001:0000129a       ?StatGetClassTypeName@CTCGhostSword@@SI?AVCCharString@@XZ 1000229a f i 004ee23f.obj
+ 0001:000012ad       ?StatGetClassTypeName@CTCEffectOnDie@@SI?AVCCharString@@XZ 100022ad f i 004ee23f.obj
+ 0001:000012c0       ?StatGetClassTypeName@CTCWillResponse@@SI?AVCCharString@@XZ 100022c0 f i 004ee23f.obj
+ 0001:000012d3       ?StatGetClassTypeName@CTCFireballSpell@@SI?AVCCharString@@XZ 100022d3 f i 004ee23f.obj
+ 0001:000012e6       ?StatGetClassTypeName@CTCTurncoatSpell@@SI?AVCCharString@@XZ 100022e6 f i 004ee23f.obj
+ 0001:000012f9       ?StatGetClassTypeName@CTCTurncoat@@SI?AVCCharString@@XZ 100022f9 f i 004ee23f.obj
+ 0001:0000130c       ?StatGetClassTypeName@CTCSummonableCreature@@SI?AVCCharString@@XZ 1000230c f i 004ee23f.obj
+ 0001:0000131f       ?StatGetClassTypeName@CTCShopKeeper@@SI?AVCCharString@@XZ 1000231f f i 004ee23f.obj
+ 0001:00001332       ?StatGetClassTypeName@CTCSummonSpell@@SI?AVCCharString@@XZ 10002332 f i 004ee23f.obj
+ 0001:00001345       ?StatGetClassTypeName@CTCBulletTime@@SI?AVCCharString@@XZ 10002345 f i 004ee23f.obj
+ 0001:00001358       ?StatGetClassTypeName@CTCPhysicalShieldSpell@@SI?AVCCharString@@XZ 10002358 f i 004ee23f.obj
+ 0001:0000136b       ?StatGetClassTypeName@CTCWillLightning@@SI?AVCCharString@@XZ 1000236b f i 004ee23f.obj
+ 0001:0000137e       ?StatGetClassTypeName@CTCWillEnflame@@SI?AVCCharString@@XZ 1000237e f i 004ee23f.obj
+ 0001:00001391       ?StatGetClassTypeName@CTCForcePushPower@@SI?AVCCharString@@XZ 10002391 f i 004ee23f.obj
+ 0001:000013a4       ?StatGetClassTypeName@CTCPreCalculatedNavigationRoute@@SI?AVCCharString@@XZ 100023a4 f i 004ee23f.obj
+ 0001:000013b7       ?StatGetClassTypeName@CTCCreatureGroup@@SI?AVCCharString@@XZ 100023b7 f i 004ee23f.obj
+ 0001:000013ca       ?StatGetClassTypeName@CTCBattleCharge@@SI?AVCCharString@@XZ 100023ca f i 004ee23f.obj
+ 0001:000013dd       ?StatGetClassTypeName@CTCAssassinRush@@SI?AVCCharString@@XZ 100023dd f i 004ee23f.obj
+ 0001:000013f0       ?StatGetClassTypeName@CTCCreatureGroupTag@@SI?AVCCharString@@XZ 100023f0 f i 004ee23f.obj
+ 0001:00001403       ?StatGetClassTypeName@CTCAIScratchpad@@SI?AVCCharString@@XZ 10002403 f i 004ee23f.obj
+ 0001:00001416       ?StatGetClassTypeName@CTCSinglePersonOccupiable@@SI?AVCCharString@@XZ 10002416 f i 004ee23f.obj
+ 0001:00001429       ?StatGetClassTypeName@CTCBoss@@SI?AVCCharString@@XZ 10002429 f i 004ee23f.obj
+ 0001:0000143c       ?StatGetClassTypeName@CTCRockTrollShield@@SI?AVCCharString@@XZ 1000243c f i 004ee23f.obj
+ 0001:0000144f       ?StatGetClassTypeName@CTCCombatLeader@@SI?AVCCharString@@XZ 1000244f f i 004ee23f.obj
+ 0001:00001462       ?StatGetClassTypeName@CTCFishingSpot@@SI?AVCCharString@@XZ 10002462 f i 004ee23f.obj
+ 0001:00001475       ?StatGetClassTypeName@CTCFishing@@SI?AVCCharString@@XZ 10002475 f i 004ee23f.obj
+ 0001:00001488       ?StatGetClassTypeName@CTCStealableItemLocation@@SI?AVCCharString@@XZ 10002488 f i 004ee23f.obj
+ 0001:0000149b       ?StatGetClassTypeName@CTCGuard@@SI?AVCCharString@@XZ 1000249b f i 004ee23f.obj
+ 0001:000014ae       ?StatGetClassTypeName@CTCInterestingToVillagers@@SI?AVCCharString@@XZ 100024ae f i 004ee23f.obj
+ 0001:000014c1       ?StatGetClassTypeName@CTCCarriedActionUseActivateQuest@@SI?AVCCharString@@XZ 100024c1 f i 004ee23f.obj
+ 0001:000014d4       ?StatGetClassTypeName@CTCWaterWader@@SI?AVCCharString@@XZ 100024d4 f i 004ee23f.obj
+ 0001:000014e7       ?StatGetClassTypeName@CTCCrateStack@@SI?AVCCharString@@XZ 100024e7 f i 004ee23f.obj
+ 0001:000014fa       ?StatGetClassTypeName@CTCOverheadDisplay@@SI?AVCCharString@@XZ 100024fa f i 004ee23f.obj
+ 0001:0000150d       ?StatGetClassTypeName@CTCTavernTable@@SI?AVCCharString@@XZ 1000250d f i 004ee23f.obj
+ 0001:00001520       ?StatGetClassTypeName@CTCTavernBar@@SI?AVCCharString@@XZ 10002520 f i 004ee23f.obj
+ 0001:00001533       ?StatGetClassTypeName@CTCTavernTankard@@SI?AVCCharString@@XZ 10002533 f i 004ee23f.obj
+ 0001:00001546       ?StatGetClassTypeName@CTCTavernJug@@SI?AVCCharString@@XZ 10002546 f i 004ee23f.obj
+ 0001:00001559       ?StatGetClassTypeName@CTCTavern@@SI?AVCCharString@@XZ 10002559 f i 004ee23f.obj
+ 0001:0000156c       ?StatGetClassTypeName@CTCObjectAugmentations@@SI?AVCCharString@@XZ 1000256c f i 004ee23f.obj
+ 0001:0000157f       ?StatGetClassTypeName@CTCFollowed@@SI?AVCCharString@@XZ 1000257f f i 004ee23f.obj
+ 0001:00001592       ?StatGetClassTypeName@CTCTrespasser@@SI?AVCCharString@@XZ 10002592 f i 004ee23f.obj
+ 0001:000015a5       ?StatGetClassTypeName@CTCTrespassable@@SI?AVCCharString@@XZ 100025a5 f i 004ee23f.obj
+ 0001:000015b8       ?StatGetClassTypeName@CTCGossip@@SI?AVCCharString@@XZ 100025b8 f i 004ee23f.obj
+ 0001:000015cb       ?StatGetClassTypeName@CTCHitOnCollision@@SI?AVCCharString@@XZ 100025cb f i 004ee23f.obj
+ 0001:000015de       ?StatGetClassTypeName@CTCDrunkenness@@SI?AVCCharString@@XZ 100025de f i 004ee23f.obj
+ 0001:000015f1       ?StatGetClassTypeName@CTCOnHeroPush@@SI?AVCCharString@@XZ 100025f1 f i 004ee23f.obj
+ 0001:00001604       ?StatGetClassTypeName@CTCInGameMenu@@SI?AVCCharString@@XZ 10002604 f i 004ee23f.obj
+ 0001:00001617       ?StatGetClassTypeName@CTCElectrocuteOnTouch@@SI?AVCCharString@@XZ 10002617 f i 004ee23f.obj
+ 0001:0000162a       ?StatGetClassTypeName@CTCCoopSpirit@@SI?AVCCharString@@XZ 1000262a f i 004ee23f.obj
+ 0001:0000163d       ?StatGetClassTypeName@CTCGeneratesExperienceOnKilling@@SI?AVCCharString@@XZ 1000263d f i 004ee23f.obj
+ 0001:00001650       ?StatGetClassTypeName@CTCCreatureGeneratorCreator@@SI?AVCCharString@@XZ 10002650 f i 004ee23f.obj
+ 0001:00001663       ?StatGetClassTypeName@CTCHeroReceiveItems@@SI?AVCCharString@@XZ 10002663 f i 004ee23f.obj
+ 0001:00001676       ?StatGetClassTypeName@CTCActionUseActivateQuest@@SI?AVCCharString@@XZ 10002676 f i 004ee23f.obj
+ 0001:00001689       ?StatGetClassTypeName@CTCGold@@SI?AVCCharString@@XZ 10002689 f i 004ee23f.obj
+ 0001:0000169c       ?StatGetClassTypeName@CTCTargetingSpirit@@SI?AVCCharString@@XZ 1000269c f i 004ee23f.obj
+ 0001:000016af       ?StatGetClassTypeName@CTCCreatureHitNotification@@SI?AVCCharString@@XZ 100026af f i 004ee23f.obj
+ 0001:000016c2       ?StatGetClassTypeName@CTCAICreatureWillPowerIndicator@@SI?AVCCharString@@XZ 100026c2 f i 004ee23f.obj
+ 0001:000016d5       ?StatGetClassTypeName@CTCTavernGameShoveHaPenny@@SI?AVCCharString@@XZ 100026d5 f i 004ee23f.obj
+ 0001:000016e8       ?StatGetClassTypeName@CTCTavernGameCoinGolf@@SI?AVCCharString@@XZ 100026e8 f i 004ee23f.obj
+ 0001:000016fb       ?StatGetClassTypeName@CTCTavernGameCardSorting@@SI?AVCCharString@@XZ 100026fb f i 004ee23f.obj
+ 0001:0000170e       ?StatGetClassTypeName@CTCTavernGameCardPairs@@SI?AVCCharString@@XZ 1000270e f i 004ee23f.obj
+ 0001:00001721       ?StatGetClassTypeName@CTCTavernGameSpotTheAddition@@SI?AVCCharString@@XZ 10002721 f i 004ee23f.obj
+ 0001:00001734       ?StatGetClassTypeName@CTCTavernGameCardBlackjack@@SI?AVCCharString@@XZ 10002734 f i 004ee23f.obj
+ 0001:00001747       ?StatGetClassTypeName@CTCGamePlayer@@SI?AVCCharString@@XZ 10002747 f i 004ee23f.obj
+ 0001:0000175a       ?StatGetClassTypeName@CTCDecapitation@@SI?AVCCharString@@XZ 1000275a f i 004ee23f.obj
+ 0001:0000176d       ?StatGetClassTypeName@CTCTavernGameMaster@@SI?AVCCharString@@XZ 1000276d f i 004ee23f.obj
+ 0001:00001780       ?StatGetClassTypeName@CTCParticleAttachmentTracker@@SI?AVCCharString@@XZ 10002780 f i 004ee23f.obj
+ 0001:00001793       ?StatGetClassTypeName@CTCCreatureFlyOnSpline@@SI?AVCCharString@@XZ 10002793 f i 004ee23f.obj
+ 0001:000017a6       ?StatGetClassTypeName@CTCCreatureFlyInCircles@@SI?AVCCharString@@XZ 100027a6 f i 004ee23f.obj
+ 0001:000017b9       ?StatGetClassTypeName@CTCWallMount@@SI?AVCCharString@@XZ 100027b9 f i 004ee23f.obj
+ 0001:000017cc       ?StatGetClassTypeName@CTCWallMountEffects@@SI?AVCCharString@@XZ 100027cc f i 004ee23f.obj
+ 0001:000017df       ?StatGetClassTypeName@CTCFish@@SI?AVCCharString@@XZ 100027df f i 004ee23f.obj
+ 0001:000017f2       ?StatGetClassTypeName@CTCTeleporter@@SI?AVCCharString@@XZ 100027f2 f i 004ee23f.obj
+ 0001:00001805       ?StatGetClassTypeName@CTCActionUseWallMount@@SI?AVCCharString@@XZ 10002805 f i 004ee23f.obj
+ 0001:00001818       ?StatGetClassTypeName@CTCDExplosion@@SI?AVCCharString@@XZ 10002818 f i 004ee23f.obj
+ 0001:0000182b       ?StatGetDriverType@CTCDExplosion@@SIKXZ 1000282b f i 004ee23f.obj
+ 0001:0000182f       ?StatGetClassTypeName@CTCCarriedActionUseWallMount@@SI?AVCCharString@@XZ 1000282f f i 004ee23f.obj
+ 0001:00001842       ?StatGetClassTypeName@CTCCarriedActionUseFishingRod@@SI?AVCCharString@@XZ 10002842 f i 004ee23f.obj
+ 0001:00001855       ?StatGetClassTypeName@CTCCarriedActionUseSpade@@SI?AVCCharString@@XZ 10002855 f i 004ee23f.obj
+ 0001:00001868       ?StatGetClassTypeName@CTCResurrectionItem@@SI?AVCCharString@@XZ 10002868 f i 004ee23f.obj
+ 0001:0000187b       ?StatGetClassTypeName@CTCKraken@@SI?AVCCharString@@XZ 1000287b f i 004ee23f.obj
+ 0001:0000188e       ?StatGetClassTypeName@CTCKrakenTentacle@@SI?AVCCharString@@XZ 1000288e f i 004ee23f.obj
+ 0001:000018a1       ?StatGetClassTypeName@CTCHeroSpecialMovement@@SI?AVCCharString@@XZ 100028a1 f i 004ee23f.obj
+ 0001:000018b4       ?StatGetClassTypeName@CTCInfoDisplay@@SI?AVCCharString@@XZ 100028b4 f i 004ee23f.obj
+ 0001:000018c7       ?StatGetClassTypeName@CTCIdleScheduler@@SI?AVCCharString@@XZ 100028c7 f i 004ee23f.obj
+ 0001:000018da       ?StatGetClassTypeName@CTCCarriedActionUseRead@@SI?AVCCharString@@XZ 100028da f i 004ee23f.obj
+ 0001:000018ed       ?StatGetClassTypeName@CTCAmbientBird@@SI?AVCCharString@@XZ 100028ed f i 004ee23f.obj
+ 0001:00001900       ?StatGetClassTypeName@CTCTextureDecal@@SI?AVCCharString@@XZ 10002900 f i 004ee23f.obj
+ 0001:00001913       ?StatGetClassTypeName@CTCFishingRod@@SI?AVCCharString@@XZ 10002913 f i 004ee23f.obj
+ 0001:00001926       ?StatGetClassTypeName@CTCBoastUI@@SI?AVCCharString@@XZ 10002926 f i 004ee23f.obj
+ 0001:00001939       ?StatGetClassTypeName@CTCThingUIDDummyForSerialisation@@SI?AVCCharString@@XZ 10002939 f i 004ee23f.obj
+ 0001:0000194c       ?StatGetClassTypeName@CTCDRumble@@SI?AVCCharString@@XZ 1000294c f i 004ee23f.obj
+ 0001:0000195f       ?StatGetDriverType@CTCDRumble@@SIKXZ 1000295f f i 004ee23f.obj
+ 0001:00001963       ?StatGetClassTypeName@CTCDPhysicalObstruction@@SI?AVCCharString@@XZ 10002963 f i 004ee23f.obj
+ 0001:00001976       ?StatGetDriverType@CTCDPhysicalObstruction@@SIKXZ 10002976 f i 004ee23f.obj
+ 0001:0000197a       ?StatGetClassTypeName@CTCDiggingSpot@@SI?AVCCharString@@XZ 1000297a f i 004ee23f.obj
+ 0001:0000198d       ?StatGetClassTypeName@CTCDiceGame@@SI?AVCCharString@@XZ 1000298d f i 004ee23f.obj
+ 0001:000019a0       ?StatGetClassTypeName@CTCPlot@@SI?AVCCharString@@XZ 100029a0 f i 004ee23f.obj
+ 0001:000019b3       ?StatGetClassTypeName@CTCSleep@@SI?AVCCharString@@XZ 100029b3 f i 004ee23f.obj
+ 0001:000019c6       ?StatGetClassTypeName@CTCFineDialogue@@SI?AVCCharString@@XZ 100029c6 f i 004ee23f.obj
+ 0001:000019d9       ?StatGetClassTypeName@CTCBob@@SI?AVCCharString@@XZ 100029d9 f i 004ee23f.obj
+ 0001:000019ec       ?StatGetClassTypeName@CTCSoundAtmosphereVillage@@SI?AVCCharString@@XZ 100029ec f i 004ee23f.obj
+ 0001:000019ff       ?StatGetClassTypeName@CTCQuickAccessMenu@@SI?AVCCharString@@XZ 100029ff f i 004ee23f.obj
+ 0001:00001a12       ?StatGetClassTypeName@CTCNymph@@SI?AVCCharString@@XZ 10002a12 f i 004ee23f.obj
+ 0001:00001a25       ?StatGetClassTypeName@CTCAISummon@@SI?AVCCharString@@XZ 10002a25 f i 004ee23f.obj
+ 0001:00001a38       ?StatGetClassTypeName@CTCWobble@@SI?AVCCharString@@XZ 10002a38 f i 004ee23f.obj
+ 0001:00001a4b       ?StatGetClassTypeName@CTCCameraCollision@@SI?AVCCharString@@XZ 10002a4b f i 004ee23f.obj
+ 0001:00001a5e       ?StatGetClassTypeName@CTCFadeOutAndIn@@SI?AVCCharString@@XZ 10002a5e f i 004ee23f.obj
+ 0001:00001a71       ?StatGetClassTypeName@CTCFlashOnHit@@SI?AVCCharString@@XZ 10002a71 f i 004ee23f.obj
+ 0001:00001a84       ?StatGetClassTypeName@CTCQuestCompletionUI@@SI?AVCCharString@@XZ 10002a84 f i 004ee23f.obj
+ 0001:00001a97       ?StatGetClassTypeName@CTCCreditsUI@@SI?AVCCharString@@XZ 10002a97 f i 004ee23f.obj
+ 0001:00001aaa       ?StatGetClassTypeName@CTCDestroyThingOnActionFinish@@SI?AVCCharString@@XZ 10002aaa f i 004ee23f.obj
+ 0001:00001abd       ?StatGetClassTypeName@CTCObstacle@@SI?AVCCharString@@XZ 10002abd f i 004ee23f.obj
+ 0001:00001ad0       ?StatGetClassTypeName@CTCFlourishTarget@@SI?AVCCharString@@XZ 10002ad0 f i 004ee23f.obj
+ 0001:00001ae3       ?StatGetClassTypeName@CTCBetting@@SI?AVCCharString@@XZ 10002ae3 f i 004ee23f.obj
+ 0001:00001af6       ?StatGetClassTypeName@CTCLifeTimer@@SI?AVCCharString@@XZ 10002af6 f i 004ee23f.obj
+ 0001:00001b09       ?StatGetClassTypeName@CTCFireRangedWeaponOnLeavingStateGroup@@SI?AVCCharString@@XZ 10002b09 f i 004ee23f.obj
+ 0001:00001b1c       ?StatGetClassTypeName@CTCAvoidRegionExit@@SI?AVCCharString@@XZ 10002b1c f i 004ee23f.obj
+ 0001:00001b2f       ?StatGetClassTypeName@CTCOracleMinigame@@SI?AVCCharString@@XZ 10002b2f f i 004ee23f.obj
+ 0001:00001b42       ?StatGetClassTypeName@CTCFireheartMinigame@@SI?AVCCharString@@XZ 10002b42 f i 004ee23f.obj
+ 0001:00001b55       ?StatGetClassTypeName@CTCDestroyThingOnSpecialAbilityFinish@@SI?AVCCharString@@XZ 10002b55 f i 004ee23f.obj
+ 0001:00001b68       ?StatGetClassTypeName@CTCLightningOrb@@SI?AVCCharString@@XZ 10002b68 f i 004ee23f.obj
+ 0001:00001b7b       ?StatGetClassTypeName@CTCLightningNode@@SI?AVCCharString@@XZ 10002b7b f i 004ee23f.obj
+ 0001:00001b8e       ?StatGetClassTypeName@CTCHasName@@SI?AVCCharString@@XZ 10002b8e f i 004ee23f.obj
+ 0001:00001ba1       ?StatGetClassTypeName@CTCHeroOnlineScoreboard@@SI?AVCCharString@@XZ 10002ba1 f i 004ee23f.obj
+ 0001:00001bb4       ?StatGetClassTypeName@CTCPhotojournalCapture@@SI?AVCCharString@@XZ 10002bb4 f i 004ee23f.obj
+ 0001:00001bc7       ?StatGetClassTypeName@CTCDExplosiveTrail@@SI?AVCCharString@@XZ 10002bc7 f i 004ee23f.obj
+ 0001:00001bda       ?StatGetDriverType@CTCDExplosiveTrail@@SIKXZ 10002bda f i 004ee23f.obj
+ 0001:00001bde       ?StatGetClassTypeName@CTCCarriedActionUseAbility@@SI?AVCCharString@@XZ 10002bde f i 004ee23f.obj
+ 0001:00001bf1       ?StatGetClassTypeName@CTCAbsorbHits@@SI?AVCCharString@@XZ 10002bf1 f i 004ee23f.obj
+ 0001:00001c04       ?StatGetClassTypeName@CTCGeneratedCreature@@SI?AVCCharString@@XZ 10002c04 f i 004ee23f.obj
+ 0001:00001c17       ??1CRegisteredTCInfo@CTCBase@@QAE@XZ 10002c17 f i 004ee23f.obj
+ 0001:00001c1f       ??1CDefClassInit@@QAE@XZ   10002c1f f i 004ee23f.obj
+ 0001:00001c24       ??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ 10002c24 f i 004ee23f.obj
+ 0001:00001c37       ?begin@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@XZ 10002c37 f i 004ee23f.obj
+ 0001:00001c3a       ?end@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@XZ 10002c3a f i 004ee23f.obj
+ 0001:00001c3e       ??0CRegisteredTCInfo@CTCBase@@QAE@ABV01@@Z 10002c3e f i 004ee23f.obj
+ 0001:00001c61       ?size@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QBEIXZ 10002c61 f i 004ee23f.obj
+ 0001:00001c6a       ?_M_set@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@00@Z 10002c6a f i 004ee23f.obj
+ 0001:00001c81       ?allocate@?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@QAEPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@IPBX@Z 10002c81 f i 004ee23f.obj
+ 0001:00001c9a       ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z 10002c9a f i 004ee23f.obj
+ 0001:00001cbb       ?deallocate@?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@QAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@I@Z 10002cbb f i 004ee23f.obj
+ 0001:00001ccf       ??$max@I@std@@YAABIABI0@Z  10002ccf f i 004ee23f.obj
+ 0001:00001ce0       ??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z 10002ce0 f i 004ee23f.obj
+ 0001:00001d03       ??_G?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEPAXI@Z 10002d03 f i 004ee23f.obj
+ 0001:00001d1f       ??0random_access_iterator_tag@std@@QAE@XZ 10002d1f f i 004ee23f.obj
+ 0001:00001d22       ?Sort@?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@QAEXXZ 10002d22 f i 004ee23f.obj
+ 0001:00001d3b       ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABVCCharString@@ABVCRegisteredTCInfo@CTCBase@@@Z 10002d3b f i 004ee23f.obj
+ 0001:00001d59       ??$_Construct@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@ABU10@@Z 10002d59 f i 004ee23f.obj
+ 0001:00001d6b       ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YAPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z 10002d6b f i 004ee23f.obj
+ 0001:00001d94       ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@IU12@@std@@YAPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@IABU10@ABU__false_type@0@@Z 10002d94 f i 004ee23f.obj
+ 0001:00001dbc       ??4?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAEAAU01@ABU01@@Z 10002dbc f i 004ee23f.obj
+ 0001:00001ddd       ??$_Destroy@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@@Z 10002ddd f i 004ee23f.obj
+ 0001:00001de6       ?Update@?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@QAEXXZ 10002de6 f i 004ee23f.obj
+ 0001:00001df2       ??$__copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z 10002df2 f i 004ee23f.obj
+ 0001:00001e1f       ??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0ABU__false_type@0@@Z 10002e1f f i 004ee23f.obj
+ 0001:00001e38       ??$__copy_ptrs@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YAPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z 10002e38 f i 004ee23f.obj
+ 0001:00001e52       ??$__destroy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@00@Z 10002e52 f i 004ee23f.obj
+ 0001:00001e6b       ??$_Destroy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0@Z 10002e6b f i 004ee23f.obj
+ 0001:00001e84       ?_M_clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXXZ 10002e84 f i 004ee23f.obj
+ 0001:00001ea2       ?erase@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@PAU32@0@Z 10002ea2 f i 004ee23f.obj
+ 0001:00001ed6       ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@ABU32@ABU__false_type@2@I_N@Z 10002ed6 f i 004ee23f.obj
+ 0001:00001f8d       ?clear@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXXZ 10002f8d f i 004ee23f.obj
+ 0001:00001f98       ?push_back@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@@Z 10002f98 f i 004ee23f.obj
+ 0001:00001fd0       ?Insert@?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@QAEXABVCCharString@@ABVCRegisteredTCInfo@CTCBase@@@Z 10002fd0 f i 004ee23f.obj
+ 0001:00002008       ?RegisterTCs@CTCBase@@SIXXZ 10003008 f   004ee23f.obj
+ 0001:0000cf10       ?GetRadius@CTCPhysicsBase@@QBEMXZ 1000df10 f i 00666d40.obj
+ 0001:0000cf20       ?Initialise@C2DBoxI@@QAEXJJJJ@Z 1000df20 f i 00666d40.obj
+ 0001:0000cf40       ??0C2DBoxI@@QAE@JJJJ@Z     1000df40 f i 00666d40.obj
+ 0001:0000cf60       ??0CThingFilter_SolidToThing@@QAE@ABVCThing@@@Z 1000df60 f i 00666d40.obj
+ 0001:0000cf80       ??0CThingFilter_PhysicsFlagsSolidToThing@@QAE@ABVCThing@@@Z 1000df80 f i 00666d40.obj
+ 0001:0000cfa0       ??0CThingFilter_OverlappingCircle@@QAE@ABVC3DVector@@M@Z 1000dfa0 f i 00666d40.obj
+ 0001:0000cfc0       ??0CThingFindHeightZBelowAt@?A0x4e92016f@@QAE@ABVC3DVector@@0M@Z 1000dfc0 f i 00666d40.obj
+ 0001:0000cfe0       ?GetHeight@CThingFindHeightZBelowAt@?A0x4e92016f@@QBEMXZ 1000dfe0 f i 00666d40.obj
+ 0001:0000cff0       ??0?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@QAE@ABVCThingFilter_SolidToThing@@ABVCThingFilter_PhysicsFlagsSolidToThing@@ABVCThingFilter_OverlappingCircle@@@Z 1000dff0 f i 00666d40.obj
+ 0001:0000d010       ??$GFFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@YI?AV?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@ABVCThingFilter_SolidToThing@@ABVCThingFilter_PhysicsFlagsSolidToThing@@ABVCThingFilter_OverlappingCircle@@@Z 1000e010 f i 00666d40.obj
+ 0001:0000d030       ?GetHeightZBelowAt@CThingCreatureBase@@QBEMABVC3DVector@@_N1@Z 1000e030 f   00666d40.obj
+ 0001:0000d190       ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ 1000e190 f i 00692aa0.obj
+ 0001:0000d1a0       ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ 1000e1a0 f i 00692aa0.obj
+ 0001:0000d1b0       ?UpdateActionMovement@CCreatureActionBase@@IAEXXZ 1000e1b0 f   00692aa0.obj
+ 0001:0000d240       ?AddRef@CIVCountedPointeeBase@@QBEXXZ 1000e240 f i 006a9dd0.obj
+ 0001:0000d250       ?StatGetTypeName@CAppearanceDef@@SI?AVCCharString@@XZ 1000e250 f i 006a9dd0.obj
+ 0001:0000d270       ??0?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@W4ENullDef@@@Z 1000e270 f i 006a9dd0.obj
+ 0001:0000d280       ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ 1000e280 f i 006a9dd0.obj
+ 0001:0000d290       ?Get@?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ 1000e290 f i 006a9dd0.obj
+ 0001:0000d2a0       ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ 1000e2a0 f i 006a9dd0.obj
+ 0001:0000d2c0       ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ 1000e2c0 f i 006a9dd0.obj
+ 0001:0000d2e0       ?Release@?$CDefPointer@$$CBVCAppearanceDef@@@@QAEXXZ 1000e2e0 f i 006a9dd0.obj
+ 0001:0000d300       ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ 1000e300 f i 006a9dd0.obj
+ 0001:0000d310       ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ 1000e310 f i 006a9dd0.obj
+ 0001:0000d320       ?Assign@?$CDefPointer@$$CBVCAppearanceDef@@@@AAEXPAVCDefPointeeBase@@@Z 1000e320 f i 006a9dd0.obj
+ 0001:0000d350       ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ 1000e350 f i 006a9dd0.obj
+ 0001:0000d360       ??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ 1000e360 f i 006a9dd0.obj
+ 0001:0000d370       ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ 1000e370 f i 006a9dd0.obj
+ 0001:0000d390       ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ 1000e390 f i 006a9dd0.obj
+ 0001:0000d3b0       ??1?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@XZ 1000e3b0 f i 006a9dd0.obj
+ 0001:0000d3d0       ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z 1000e3d0 f i 006a9dd0.obj
+ 0001:0000d3f0       ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z 1000e3f0 f i 006a9dd0.obj
+ 0001:0000d422       ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z 1000e422 f i 006a9dd0.obj
+ 0001:0000d4d0       ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z 1000e4d0 f   006a9dd0.obj
+ 0001:0000d5f0       _sqrtf                     1000e5f0 f i 006afa40.obj
+ 0001:0000d600       ?sqrt@@YAMM@Z              1000e600 f i 006afa40.obj
+ 0001:0000d610       ?GetLength@C3DVector@@QBEMXZ 1000e610 f i 006afa40.obj
+ 0001:0000d640       ??DC3DVector@@QBE?AV0@M@Z  1000e640 f i 006afa40.obj
+ 0001:0000d670       ??ZC3DVector@@QAEAAV0@ABV0@@Z 1000e670 f i 006afa40.obj
+ 0001:0000d6a0       ?Dot@@YAMABVC3DVector@@0@Z 1000e6a0 f i 006afa40.obj
+ 0001:0000d6c0       ?ImpulseRespondToCollisonWithCylinder@CTCPhysicsBase@@IBE_NABVCPhysicsCollideResponse@@AAVC3DVector@@@Z 1000e6c0 f   006afa40.obj
+ 0001:0000d770       ?GetMass@CTCPhysicsBase@@QBEMXZ 1000e770 f   006afe00.obj
+ 0001:0000d780       ?CanCollideWithThings@CTCPhysicsBase@@UBE_NXZ 1000e780 f   006b11d0.obj
+ 0001:0000d790       ?CanCollideWithThingsOneWay@CTCPhysicsBase@@UBE_NXZ 1000e790 f   006b11e0.obj
+ 0001:0000d7a0       ?CanCollideWithLandscape@CTCPhysicsBase@@UBE_NXZ 1000e7a0 f   006b11f0.obj
+ 0001:0000d7b0       ?CanInteractWithThings@CTCPhysicsBase@@UBE_NXZ 1000e7b0 f   006b1200.obj
+ 0001:0000d7c0       ?GetFacingAngleXY@CTCPhysicsBase@@UBEMXZ 1000e7c0 f   006b1230.obj
+ 0001:0000d7d0       ?GetFacingAngleYZ@CTCPhysicsBase@@UBEMXZ 1000e7d0 f   006b1240.obj
+ 0001:0000d7e0       ?GetFacingAngleXZ@CTCPhysicsBase@@UBEMXZ 1000e7e0 f   006b1250.obj
+ 0001:0000d7f0       ?SetFacingAngleXY@CTCPhysicsBase@@UAEXM@Z 1000e7f0 f   006b1260.obj
+ 0001:0000d800       ?SetFacingAngleYZ@CTCPhysicsBase@@UAEXM@Z 1000e800 f   006b1270.obj
+ 0001:0000d810       ?SetFacingAngleXZ@CTCPhysicsBase@@UAEXM@Z 1000e810 f   006b1280.obj
+ 0001:0000d820       ?GetRHSet@CTCPhysicsBase@@UBEABVCRightHandedSet@@XZ 1000e820 f   006b1290.obj
+ 0001:0000d830       ?GetLastRHSet@CTCPhysicsBase@@UBEABVCRightHandedSet@@XZ 1000e830 f   006b12a0.obj
+ 0001:0000d840       ?SetFacingAnglesFromRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z 1000e840 f   006b12b0.obj
+ 0001:0000d850       ?SetRHSet@CTCPhysicsBase@@UAEXABVCRightHandedSet@@@Z 1000e850 f   006b12c0.obj
+ 0001:0000d860       ?SetPhysicsMeshBankIndex@CTCPhysicsBase@@UAEXJ@Z 1000e860 f   006b1340.obj
+ 0001:0000d870       ?GetPhysicsMeshInfo@CTCPhysicsBase@@UBEPBVCThingPhysicsMeshInfo@@XZ 1000e870 f   006b13b0.obj
+ 0001:0000d880       ??0C2DVector@@QAE@MM@Z     1000e880 f i 006b13d0.obj
+ 0001:0000d8a0       ?GetOffsetVector@CTCPhysicsBase@@UBE?AVC2DVector@@XZ 1000e8a0 f   006b13d0.obj
+ 0001:0000d8c0       ?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@XZ 1000e8c0 f   006b1410.obj
+ 0001:0000d8e0       ?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@M@Z 1000e8e0 f   006b1430.obj
+ 0001:0000d900       ?GetDef@CTCPhysicsBase_Methods@@QBEPBVCPhysicsDef@@XZ 1000e900 f i 006b14b0.obj
+ 0001:0000d910       ?HasPositiveMass@CTCPhysicsBase_Methods@@QBEJXZ 1000e910 f   006b14b0.obj
+ 0001:0000d930       ?FillPhysicsDebugInfoForSelf@CTCPhysicsLight@@UBEXAAVCPhysicsDebugInfo@@@Z 1000e930 f   00723350.obj
+ 0001:0000d940       ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ 1000e940 f i 007233b0.obj
+ 0001:0000d950       ?SetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z 1000e950 f   007233b0.obj
+ 0001:0000d9a0       ??0CTCPhysicsLight@@QAE@AAVCThing@@@Z 1000e9a0 f   00723400.obj
+ 0001:0000d9c0       ?GetClassTypeName@CTCPhysicsLight@@UBE?AVCCharString@@XZ 1000e9c0 f   00723420.obj
+ 0001:0000d9e0       ?IsAffectedByGravity@CTCPhysicsLight@@UBE_NXZ 1000e9e0 f   00723440.obj
+ 0001:0000d9f0       ?ScalarDeletingDestructor@CTCPhysicsLight@@QAEPAXI@Z 1000e9f0 f   00723450.obj
+ 0001:0000da10       ?FillPhysicsDebugInfoForSelf@CTCPhysicsStandard@@UBEXAAVCPhysicsDebugInfo@@@Z 1000ea10 f   007236c0.obj
+ 0001:0000da30       ?Release@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXXZ 1000ea30 f i 00723f90.obj
+ 0001:0000da50       ??1?$CDefPointer@$$CBVCPhysicsDef@@@@QAE@XZ 1000ea50 f i 00723f90.obj
+ 0001:0000da70       ??1CTCPhysicsBase@@UAE@XZ  1000ea70 f i 00723f90.obj
+ 0001:0000daa0       ??1CTCPhysicsStandard@@UAE@XZ 1000eaa0 f   00723f90.obj
+ 0001:0000dae0       ??_ECTCPhysicsStandard@@UAEPAXI@Z 1000eae0 f i 00723f90.obj
+ 0001:0000dae0       ??_GCTCPhysicsStandard@@UAEPAXI@Z 1000eae0 f i 00723f90.obj
+ 0001:0000db30       _fabsf                     1000eb30 f i 00724010.obj
+ 0001:0000db40       ?fabs@@YAMM@Z              1000eb40 f i 00724010.obj
+ 0001:0000db50       ?Clear@C3DVector@@QAEXXZ   1000eb50 f i 00724010.obj
+ 0001:0000db60       ??0__true_type@std@@QAE@XZ 1000eb60 f i 00724010.obj
+ 0001:0000db70       ?IsValid@CGraphicDataRef@@QBE_NXZ 1000eb70 f i 00724010.obj
+ 0001:0000db80       ?GetTCGraphicAppearance@CThing@@QAEPAUCTCGraphicAppearance@NGraphicAppearance@@XZ 1000eb80 f i 00724010.obj
+ 0001:0000db90       ??0?$allocator@PAVCThing@@@std@@QAE@XZ 1000eb90 f i 00724010.obj
+ 0001:0000dba0       ??1?$allocator@PAVCThing@@@std@@QAE@XZ 1000eba0 f i 00724010.obj
+ 0001:0000dbb0       ??1?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ 1000ebb0 f i 00724010.obj
+ 0001:0000dbc0       ?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z 1000ebc0 f i 00724010.obj
+ 0001:0000dbe0       ??0?$allocator@PAVCThing@@@std@@QAE@ABV01@@Z 1000ebe0 f i 00724010.obj
+ 0001:0000dbf0       ??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z 1000ebf0 f i 00724010.obj
+ 0001:0000dc00       ??1?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ 1000ec00 f i 00724010.obj
+ 0001:0000dc10       ??0?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@PAPAVCThing@@@Z 1000ec10 f i 00724010.obj
+ 0001:0000dc20       ??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z 1000ec20 f i 00724010.obj
+ 0001:0000dc30       ??0?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z 1000ec30 f i 00724010.obj
+ 0001:0000dc40       ??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z 1000ec40 f i 00724010.obj
+ 0001:0000dc50       ??0?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z 1000ec50 f i 00724010.obj
+ 0001:0000dc60       ??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ 1000ec60 f i 00724010.obj
+ 0001:0000dc70       ?OnCreate@CTCPhysicsStandard@@UAEXXZ 1000ec70 f   00724010.obj
+ 0001:0000dea0       ?GetOffsetVector3D@CTCPhysicsStandard@@MBE?AVC3DVector@@XZ 1000eea0 f   00724d50.obj
+ 0001:0000dec0       ??0C3DVector@@QAE@XZ       1000eec0 f i 00724f50.obj
+ 0001:0000ded0       ??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z 1000eed0 f   00724f50.obj
+ 0001:0000df00       ?Set@C3DVector@@QAEXMMM@Z  1000ef00 f i 00724fc0.obj
+ 0001:0000df20       ?ClearMovement@CTCPhysicsControlled@@QAEXXZ 1000ef20 f   00724fc0.obj
+ 0001:0000df50       ?SetForcedMoveToPos@CTCPhysicsControlled@@QAEXABVC3DVector@@_N@Z 1000ef50 f   00725000.obj
+ 0001:0000df90       ?FillPhysicsDebugInfoForSelf@CTCPhysicsControlled@@UBEXAAVCPhysicsDebugInfo@@@Z 1000ef90 f   00725040.obj
+ 0001:0000dfb0       _atan2f                    1000efb0 f i 00725060.obj
+ 0001:0000dfc0       ?atan2@@YAMMM@Z            1000efc0 f i 00725060.obj
+ 0001:0000dfd0       ?GetSquaredMagnitude@C3DVector@@QBEMXZ 1000efd0 f i 00725060.obj
+ 0001:0000dff0       ?GetMagnitude@C3DVector@@QBEMXZ 1000eff0 f i 00725060.obj
+ 0001:0000e020       ?DotProduct@@YAMABVC3DVector@@0@Z 1000f020 f i 00725060.obj
+ 0001:0000e040       ?WrapAngle@@YAMM@Z         1000f040 f i 00725060.obj
+ 0001:0000e090       ?ApplyControlledAcceleration@CTCPhysicsControlled@@QAEXABVC3DVector@@M@Z 1000f090 f   00725060.obj
+ 0001:0000e280       ??YC3DVector@@QAEABV0@ABV0@@Z 1000f280 f i 00725250.obj
+ 0001:0000e2b0       ?AddImpulseVelocity@CTCPhysicsControlled@@QAEXABVC3DVector@@@Z 1000f2b0 f   00725250.obj
+ 0001:0000e2f0       ??0CPhysicsCollideResponse@@QAE@XZ 1000f2f0 f i 00725290.obj
+ 0001:0000e300       ?begin@?$vector@PAVCThing@@@@QBEPAPAVCThing@@XZ 1000f300 f i 00725290.obj
+ 0001:0000e310       ?end@?$vector@PAVCThing@@@@QBEPAPAVCThing@@XZ 1000f310 f i 00725290.obj
+ 0001:0000e320       ?UpdateOnSurface@CTCPhysicsControlled@@QAEXABU?$vector@PAVCThing@@@@AAVC3DVector@@@Z 1000f320 f   00725290.obj
+ 0001:0000e510       ?__copy_trivial@std@@YAPAXPBX0PAX@Z 1000f510 f i 007254b0.obj
+ 0001:0000e540       ?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ 1000f540 f i 007254b0.obj
+ 0001:0000e550       ?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ 1000f550 f i 007254b0.obj
+ 0001:0000e560       ??$__copy_ptrs@PAPAVCThing@@PAPAV1@@std@@YAPAPAVCThing@@PAPAV1@00ABU__true_type@0@@Z 1000f560 f i 007254b0.obj
+ 0001:0000e590       ?erase@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@PAPAV3@0@Z 1000f590 f i 007254b0.obj
+ 0001:0000e5d0       ?AdjustThingListForDebugHelpers@CTCPhysicsControlled@@AAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z 1000f5d0 f   007254b0.obj
+ 0001:0000e620       ?__stl_throw_out_of_range@std@@YAXPBD@Z 1000f620 f i 00725500.obj
+ 0001:0000e640       ?GFFastOneOverSqrt@@YIMM@Z 1000f640 f i 00725500.obj
+ 0001:0000e6a0       ?GFSqr@@YIMM@Z             1000f6a0 f i 00725500.obj
+ 0001:0000e6b0       ?Dot@C3DVector@@QBE?BMABV1@@Z 1000f6b0 f i 00725500.obj
+ 0001:0000e6d0       ??XC3DVector@@QAEABV0@M@Z  1000f6d0 f i 00725500.obj
+ 0001:0000e700       ??_0C3DVector@@QAEABV0@M@Z 1000f700 f i 00725500.obj
+ 0001:0000e730       ?Normalise@C3DVector@@QAEAAV1@XZ 1000f730 f i 00725500.obj
+ 0001:0000e7c0       ?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ 1000f7c0 f i 00725500.obj
+ 0001:0000e7d0       ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z 1000f7d0 f i 00725500.obj
+ 0001:0000e7e0       ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z 1000f7e0 f i 00725500.obj
+ 0001:0000e7f0       ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z 1000f7f0 f i 00725500.obj
+ 0001:0000e800       ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z 1000f800 f i 00725500.obj
+ 0001:0000e810       ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z 1000f810 f i 00725500.obj
+ 0001:0000e840       ?test@?$bitset@$0BBC@@std@@QBE_NI@Z 1000f840 f i 00725500.obj
+ 0001:0000e880       ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z 1000f880 f i 00725500.obj
+ 0001:0000e8c0       ?PerformImpulseBasedMovement@CTCPhysicsControlled@@QAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z 1000f8c0 f   00725500.obj
+ 0001:0000edf0       ??0C2DCoordI@@QAE@XZ       1000fdf0 f i 00725a30.obj
+ 0001:0000ee00       ??0C2DBoxI@@QAE@XZ         1000fe00 f i 00725a30.obj
+ 0001:0000ee10       ??0C2DBoxI@@QAE@ABV0@@Z    1000fe10 f i 00725a30.obj
+ 0001:0000ee30       ??$Min@M@@YAMMM@Z          1000fe30 f i 00725a30.obj
+ 0001:0000ee50       ??$Max@M@@YAMMM@Z          1000fe50 f i 00725a30.obj
+ 0001:0000ee70       ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@UBE?AVC2DBoxI@@XZ 1000fe70 f   00725a30.obj
+ 0001:0000efb0       ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 1000ffb0 f i 00725b70.obj
+ 0001:0000efc0       ?_M_incr@_List_iterator_base@std@@QAEXXZ 1000ffc0 f i 00725b70.obj
+ 0001:0000efd0       ??9_List_iterator_base@std@@QBE_NABU01@@Z 1000ffd0 f i 00725b70.obj
+ 0001:0000eff0       ?IsIncludedInThingScans@CThing@@QBE_NXZ 1000fff0 f i 00725b70.obj
+ 0001:0000f010       ?IsNonScriptedEntitesPauseMode@CThingManager@@QBE_NXZ 10010010 f i 00725b70.obj
+ 0001:0000f020       ?IsAllEntitesPauseMode@CThingManager@@QBE_NXZ 10010020 f i 00725b70.obj
+ 0001:0000f030       ??0CThingFilter_IsNot@@QAE@PBVCThing@@@Z 10010030 f i 00725b70.obj
+ 0001:0000f040       ??0CApplyAdditionalImpulseIfInCombatAndTooClose@@QAE@ABVC3DVector@@MPAVCTCPhysicsControlled@@@Z 10010040 f i 00725b70.obj
+ 0001:0000f070       ??0CApplyAdditionalImpulseIfInCombatAndTooClose@@QAE@ABV0@@Z 10010070 f i 00725b70.obj
+ 0001:0000f0a0       ??0CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QAE@PAVCTCPhysicsControlled@@@Z 100100a0 f i 00725b70.obj
+ 0001:0000f0b0       ?begin@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAEPAPAVCThingCreatureBase@@XZ 100100b0 f i 00725b70.obj
+ 0001:0000f0c0       ?end@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAEPAPAVCThingCreatureBase@@XZ 100100c0 f i 00725b70.obj
+ 0001:0000f0d0       ??0?$allocator@PAVCThingCreatureBase@@@std@@QAE@XZ 100100d0 f i 00725b70.obj
+ 0001:0000f0e0       ??1?$allocator@PAVCThingCreatureBase@@@std@@QAE@XZ 100100e0 f i 00725b70.obj
+ 0001:0000f0f0       ??1?$_STLP_alloc_proxy@PAPAVCThingCreatureBase@@PAV1@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ 100100f0 f i 00725b70.obj
+ 0001:0000f100       ?deallocate@?$allocator@PAVCThingCreatureBase@@@std@@QAEXPAPAVCThingCreatureBase@@I@Z 10010100 f i 00725b70.obj
+ 0001:0000f120       ??0?$allocator@PAVCThingCreatureBase@@@std@@QAE@ABV01@@Z 10010120 f i 00725b70.obj
+ 0001:0000f130       ??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z 10010130 f i 00725b70.obj
+ 0001:0000f180       ??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z 10010180 f i 00725b70.obj
+ 0001:0000f1c0       ??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ 100101c0 f i 00725b70.obj
+ 0001:0000f1d0       ??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ 100101d0 f i 00725b70.obj
+ 0001:0000f1e0       ??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z 100101e0 f i 00725b70.obj
+ 0001:0000f1f0       ??$_Construct@PAVCThingCreatureBase@@PAV1@@std@@YAXPAPAVCThingCreatureBase@@ABQAV1@@Z 100101f0 f i 00725b70.obj
+ 0001:0000f210       ?size@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QBEIXZ 10010210 f i 00725b70.obj
+ 0001:0000f220       ?_M_set@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@IAEXPAPAVCThingCreatureBase@@00@Z 10010220 f i 00725b70.obj
+ 0001:0000f240       ?allocate@?$allocator@PAVCThingCreatureBase@@@std@@QAEPAPAVCThingCreatureBase@@IPBX@Z 10010240 f i 00725b70.obj
+ 0001:0000f260       ??$fill_n@PAPAVCThingCreatureBase@@IPAV1@@std@@YAPAPAVCThingCreatureBase@@PAPAV1@IABQAV1@@Z 10010260 f i 00725b70.obj
+ 0001:0000f280       ??$__destroy_aux@PAPAVCThingCreatureBase@@@std@@YAXPAPAVCThingCreatureBase@@0ABU__true_type@0@@Z 10010280 f i 00725b70.obj
+ 0001:0000f290       ??1?$_Vector_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ 10010290 f i 00725b70.obj
+ 0001:0000f2a0       ??0?$_STLP_alloc_proxy@PAPAVCThingCreatureBase@@PAV1@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PAVCThingCreatureBase@@@1@PAPAVCThingCreatureBase@@@Z 100102a0 f i 00725b70.obj
+ 0001:0000f2b0       ?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ 100102b0 f i 00725b70.obj
+ 0001:0000f2c0       ?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ 100102c0 f i 00725b70.obj
+ 0001:0000f2d0       ??$__destroy@PAPAVCThingCreatureBase@@PAV1@@std@@YAXPAPAVCThingCreatureBase@@00@Z 100102d0 f i 00725b70.obj
+ 0001:0000f2e0       ??0?$_Vector_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PAVCThingCreatureBase@@@1@@Z 100102e0 f i 00725b70.obj
+ 0001:0000f2f0       ??$_Destroy@PAPAVCThingCreatureBase@@@std@@YAXPAPAVCThingCreatureBase@@0@Z 100102f0 f i 00725b70.obj
+ 0001:0000f300       ?_M_clear@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@IAEXXZ 10010300 f i 00725b70.obj
+ 0001:0000f310       ??0?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PAVCThingCreatureBase@@@1@@Z 10010310 f i 00725b70.obj
+ 0001:0000f320       ??1?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ 10010320 f i 00725b70.obj
+ 0001:0000f330       ?_M_insert_overflow@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@IAEXPAPAVCThingCreatureBase@@ABQAV3@ABU__true_type@2@I_N@Z 10010330 f i 00725b70.obj
+ 0001:0000f410       ?push_back@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAEXABQAVCThingCreatureBase@@@Z 10010410 f i 00725b70.obj
+ 0001:0000f450       ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z 10010450 f i 00725b70.obj
+ 0001:0000f4d0       ?UpdateAdditionalImpulse@CTCPhysicsControlled@@AAEXXZ 100104d0 f   00725b70.obj
+ 0001:0000f5a0       ?Move@CTCPhysicsControlled@@UAEXXZ 100105a0 f   00725c40.obj
+ 0001:0000f7a0       ?GetClassTypeName@CTCPhysicsControlled@@UBE?AVCCharString@@XZ 100107a0 f   00725e40.obj
+ 0001:0000f7c0       ?GetRenderZOffset@CTCPhysicsControlled@@UBEMM@Z 100107c0 f   00725e60.obj
+ 0001:0000f7e0       ?GetImpulse@CTCPhysicsControlled@@UBE?AVC3DVector@@XZ 100107e0 f   00725ec0.obj
+ 0001:0000f810       ?CTCPhysicsControlled_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsControlled@@HI@Z 10010810 f   00725ef0.obj
+ 0001:0000f830       ??GC3DVector@@QBE?BV0@XZ   10010830 f i 00726160.obj
+ 0001:0000f850       ?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ 10010850 f i 00726160.obj
+ 0001:0000f860       ?StatGetInterfaceType@CTCSolidToThing@@SI?AW4ETCInterfaceType@@XZ 10010860 f i 00726160.obj
+ 0001:0000f870       ?Get@CMainGameComponent@@SIPAV1@XZ 10010870 f i 00726160.obj
+ 0001:0000f880       ?PeekWorld@CMainGameComponent@@QBEABVCWorld@@XZ 10010880 f i 00726160.obj
+ 0001:0000f890       ?GetPushRotationExtentDegrees@CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@ABEMXZ 10010890 f i 00726160.obj
+ 0001:0000f8a0       ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100108a0 f i 00726160.obj
+ 0001:0000f8b0       ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100108b0 f i 00726160.obj
+ 0001:0000f8c0       ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCSolidToThing@@@@YIPAVCTCSolidToThing@@PAVCTCBase@@PAV0@@Z 100108c0 f i 00726160.obj
+ 0001:0000f8d0       ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 100108d0 f i 00726160.obj
+ 0001:0000f910       ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 10010910 f i 00726160.obj
+ 0001:0000f940       ??$GetTC@VCTCSolidToThing@@@CThing@@QAE_NPAPAVCTCSolidToThing@@@Z 10010940 f i 00726160.obj
+ 0001:0000f990       ??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z 10010990 f   00726160.obj
+ 0001:0000fb70       ??$for_each@PAPAVCThing@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThing@@0V1@@Z 10010b70 f i 00726660.obj
+ 0001:0000fbb0       ??0CTCPhysicsNavigator@@QAE@PAVCThing@@@Z 10010bb0 f   007266c0.obj
+ 0001:0000fbf0       ?PositionToNavigateToVector@CTCPhysicsNavigator_Methods@@QAEAAVC3DVector@@XZ 10010bf0 f i 00726700.obj
+ 0001:0000fc00       ?ForcedMoveToPosVector@CTCPhysicsNavigator_Methods@@QAEAAVC3DVector@@XZ 10010c00 f i 00726700.obj
+ 0001:0000fc10       ?Flags@CTCPhysicsNavigator_Methods@@QAEAAUSNavigatorFlags@@XZ 10010c10 f i 00726700.obj
+ 0001:0000fc20       ?ResetPosition@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z 10010c20 f   00726700.obj
+ 0001:0000fc70       ?AdditionalImpulseVector@CTCPhysicsNavigator_Methods@@QAEAAVC3DVector@@XZ 10010c70 f i 00726780.obj
+ 0001:0000fc80       ?AddImpulse@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z 10010c80 f   00726780.obj
+ 0001:0000fcc0       ?GetPossibleCollidedWithAreaWithImpulse@CTCPhysicsNavigator@@ABE?AVC2DBoxI@@ABVC3DVector@@@Z 10010cc0 f   007267c0.obj
+ 0001:0000fdd0       ?FillPhysicsDebugInfoForSelf@CTCPhysicsNavigator@@UBEXAAVCPhysicsDebugInfo@@@Z 10010dd0 f   00726960.obj
+ 0001:0000fdf0       ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z 10010df0 f i 0075aec0.obj
+ 0001:0000fe20       ?GetRowY@CMatrix3x4@@QBE?AVC3DVector@@XZ 10010e20 f i 0075aec0.obj
+ 0001:0000fe40       ?GetRowZ@CMatrix3x4@@QBE?AVC3DVector@@XZ 10010e40 f i 0075aec0.obj
+ 0001:0000fe60       ?TransformVector@CMatrix3x4@@QBEXAAVC3DVector@@@Z 10010e60 f i 0075aec0.obj
+ 0001:0000feb0       ?Move@CTCPhysicsRigidBody@@UAEXXZ 10010eb0 f   0075aec0.obj
+ 0001:0000fff0       ??$GetTC@VCTCNymph@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCNymph@@@Z 10010ff0 f i 008ca170.obj
+ 0001:00010060       ?Initialise@CCreatureAction_NymphTeleportOutOfLimbo@@UAEXXZ 10011060 f   008ca170.obj
+ 0001:00010110       ?Base@CTCPhysicsLight@@QAEPAUCTCPhysicsBase_Calls@@XZ 10011110 f i 007232e0.obj
+ 0001:00010120       ?OnCreate@CTCPhysicsLight@@UAEXXZ 10011120 f   007232e0.obj
+ 0001:00010160       ?PositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ 10011160 f i 00723320.obj
+ 0001:00010170       ?OldPositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ 10011170 f i 00723320.obj
+ 0001:00010180       ?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z 10011180 f   00723320.obj
+ 0001:000101b0       ?VelocityVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ 100111b0 f i 00723360.obj
+ 0001:000101c0       ?Move@CTCPhysicsLight@@UAEXXZ 100111c0 f   00723360.obj
+ 0001:00010210       ?OnCreate@CTCPhysicsControlled@@UAEXXZ 10011210 f   00724f80.obj
+ 0002:00000000       __real@3f800000            10012000     004bbf00.obj
+ 0002:00000004       ??_C@_0N@BIEOGLBN@CTCHeroMorph?$AA@ 10012004     004ee23f.obj
+ 0002:00000014       ??_C@_0BJ@BCCFNJGH@CTCSimpleAppearanceMorph?$AA@ 10012014     004ee23f.obj
+ 0002:00000030       ??_C@_0P@BAPIFMBF@CTCAtmosPlayer?$AA@ 10012030     004ee23f.obj
+ 0002:00000040       ??_C@_0BJ@HJOKFNAP@CTCRandomAppearanceMorph?$AA@ 10012040     004ee23f.obj
+ 0002:0000005c       ??_C@_0BB@FEFHEIHK@CTCHighlightItem?$AA@ 1001205c     004ee23f.obj
+ 0002:00000070       ??_C@_0BC@CNFPNDLM@CTCSmokeGenerator?$AA@ 10012070     004ee23f.obj
+ 0002:00000084       ??_C@_0BG@IGALJOGN@CTCTimeAppearanceFade?$AA@ 10012084     004ee23f.obj
+ 0002:0000009c       ??_C@_0BA@KGPALGFJ@CTCPhysicsLight?$AA@ 1001209c     004ee23f.obj
+ 0002:000000ac       ??_C@_0BD@PIJPIELP@CTCPhysicsStandard?$AA@ 100120ac     004ee23f.obj
+ 0002:000000c0       ??_C@_0BF@KBBPDPNH@CTCPhysicsControlled?$AA@ 100120c0     004ee23f.obj
+ 0002:000000d8       ??_C@_0BG@KAEODCEC@CTCCreatureNavigation?$AA@ 100120d8     004ee23f.obj
+ 0002:000000f0       ??_C@_0BE@GOFLODKE@CTCPhysicsNavigator?$AA@ 100120f0     004ee23f.obj
+ 0002:00000104       ??_C@_0P@NGBENEOE@CTCTargetingAI?$AA@ 10012104     004ee23f.obj
+ 0002:00000114       ??_C@_0BD@OFDLELJM@CTCTargetingPlayer?$AA@ 10012114     004ee23f.obj
+ 0002:00000128       ??_C@_0M@NJMGGILE@CTCTargeted?$AA@ 10012128     004ee23f.obj
+ 0002:00000134       ??_C@_0BE@FDFJEJL@CTCSpecialAbilities?$AA@ 10012134     004ee23f.obj
+ 0002:00000148       ??_C@_0O@PLDBIBGE@CTCUndeadSoul?$AA@ 10012148     004ee23f.obj
+ 0002:00000158       ??_C@_0P@CIHAIBJE@CTCSoundPlayer?$AA@ 10012158     004ee23f.obj
+ 0002:00000168       ??_C@_07OKFECJLL@CTCTalk?$AA@ 10012168     004ee23f.obj
+ 0002:00000170       ??_C@_0N@DBMFGGHN@CTCInventory?$AA@ 10012170     004ee23f.obj
+ 0002:00000180       ??_C@_0BF@INIIFAN@CTCInventoryClothing?$AA@ 10012180     004ee23f.obj
+ 0002:00000198       ??_C@_0BE@KDHJCLCE@CTCInventoryWeapons?$AA@ 10012198     004ee23f.obj
+ 0002:000001ac       ??_C@_0BG@OJLNDCMN@CTCInventoryAbilities?$AA@ 100121ac     004ee23f.obj
+ 0002:000001c4       ??_C@_0BC@PGIFJPIG@CTCInventoryMagic?$AA@ 100121c4     004ee23f.obj
+ 0002:000001d8       ??_C@_0BC@BMAOJJDB@CTCInventoryStats?$AA@ 100121d8     004ee23f.obj
+ 0002:000001ec       ??_C@_0BH@LGIJABHO@CTCInventoryExperience?$AA@ 100121ec     004ee23f.obj
+ 0002:00000204       ??_C@_0BC@IOPFEKIO@CTCInventoryTrade?$AA@ 10012204     004ee23f.obj
+ 0002:00000218       ??_C@_0BD@GEALGOOG@CTCInventoryQuests?$AA@ 10012218     004ee23f.obj
+ 0002:0000022c       ??_C@_0BA@ILNEFJCN@CTCInventoryMap?$AA@ 1001222c     004ee23f.obj
+ 0002:0000023c       ??_C@_0BB@BNKNPNDA@CTCInventoryItem?$AA@ 1001223c     004ee23f.obj
+ 0002:00000250       ??_C@_0BG@GBLOCFHK@CTCCreatureExpression?$AA@ 10012250     004ee23f.obj
+ 0002:00000268       ??_C@_07FIFNDMJC@CTCLook?$AA@ 10012268     004ee23f.obj
+ 0002:00000270       ??_C@_0BC@NPCELPJL@CTCActionUseTorch?$AA@ 10012270     004ee23f.obj
+ 0002:00000284       ??_C@_0BJ@JINDODNM@CTCActionUseScriptedHook?$AA@ 10012284     004ee23f.obj
+ 0002:000002a0       ??_C@_0BB@DPDBCNNM@CTCActionUseSign?$AA@ 100122a0     004ee23f.obj
+ 0002:000002b4       ??_C@_0BF@MCIJCCJO@CTCActionUseReadable?$AA@ 100122b4     004ee23f.obj
+ 0002:000002cc       ??_C@_0BD@NOKMDAJF@CTCActionUsePickUp?$AA@ 100122cc     004ee23f.obj
+ 0002:000002e0       ??_C@_0BN@NEFEEDEN@CTCActionUsePickUpGenericBox?$AA@ 100122e0     004ee23f.obj
+ 0002:00000300       ??_C@_0BL@KKPNDCPG@CTCActionUsePutInInventory?$AA@ 10012300     004ee23f.obj
+ 0002:0000031c       ??_C@_0BF@PAGJDBBD@CTCActionUseMapTable?$AA@ 1001231c     004ee23f.obj
+ 0002:00000334       ??_C@_0BD@GNKKKAHN@CTCActionUseSearch?$AA@ 10012334     004ee23f.obj
+ 0002:00000348       ??_C@_0BF@GPIMLCLF@CTCActionUseBlowHorn?$AA@ 10012348     004ee23f.obj
+ 0002:00000360       ??_C@_0BH@EJCDPEBH@CTCActionUseBuyOrSteal?$AA@ 10012360     004ee23f.obj
+ 0002:00000378       ??_C@_0BD@NNEFCMHN@CTCActionUseWindow?$AA@ 10012378     004ee23f.obj
+ 0002:0000038c       ??_C@_0BI@BJJBMHJG@CTCActionUseAcceptBoast?$AA@ 1001238c     004ee23f.obj
+ 0002:000003a4       ??_C@_0CE@HFIBLAAO@CTCActionUseStartExtrapolationMo@ 100123a4     004ee23f.obj
+ 0002:000003c8       ??_C@_0BA@OELDNHKE@CTCActionUseBed?$AA@ 100123c8     004ee23f.obj
+ 0002:000003d8       ??_C@_0BI@BNFHNDEM@CTCActionUseKickChicken?$AA@ 100123d8     004ee23f.obj
+ 0002:000003f0       ??_C@_0BI@HHLMDDBB@CTCCarriedActionUseLamp?$AA@ 100123f0     004ee23f.obj
+ 0002:00000408       ??_C@_0BI@GOEFEMP@CTCCarriedActionUseDrop?$AA@ 10012408     004ee23f.obj
+ 0002:00000420       ??_C@_0CC@BJLJBBBO@CTCCarriedActionUseDropGenericBo@ 10012420     004ee23f.obj
+ 0002:00000444       ??_C@_0BI@OCBOIAGK@CTCCarriedActionUseGive?$AA@ 10012444     004ee23f.obj
+ 0002:0000045c       ??_C@_0BM@FCDFKOML@CTCCarriedActionUseGiveBeer?$AA@ 1001245c     004ee23f.obj
+ 0002:00000478       ??_C@_0BL@CKIFBKIK@CTCCarriedActionUseGoldBag?$AA@ 10012478     004ee23f.obj
+ 0002:00000494       ??_C@_0BI@KEMBDOGB@CTCCarriedActionUseShow?$AA@ 10012494     004ee23f.obj
+ 0002:000004ac       ??_C@_0BK@PPIDJMGB@CTCCarriedActionUseTrophy?$AA@ 100124ac     004ee23f.obj
+ 0002:000004c8       ??_C@_0BK@IOGJIFKC@CTCCarriedActionUsePotion?$AA@ 100124c8     004ee23f.obj
+ 0002:000004e4       ??_C@_0BI@PAPJFPLI@CTCCarriedActionUseFood?$AA@ 100124e4     004ee23f.obj
+ 0002:000004fc       ??_C@_0BI@GMBLBFHM@CTCCarriedActionUseFish?$AA@ 100124fc     004ee23f.obj
+ 0002:00000514       ??_C@_0BD@DGKPBHPA@CTCActionUseSwitch?$AA@ 10012514     004ee23f.obj
+ 0002:00000528       ??_C@_0BD@JJADMDNC@CTCScriptedControl?$AA@ 10012528     004ee23f.obj
+ 0002:0000053c       ??_C@_0BO@EJNCEMCK@CTCMeshAutomaticEntityCreator?$AA@ 1001253c     004ee23f.obj
+ 0002:0000055c       ??_C@_0O@NBKFGHCD@CTCThingOwner?$AA@ 1001255c     004ee23f.obj
+ 0002:0000056c       ??_C@_0L@PECJFMDG@CTCVillage?$AA@ 1001256c     004ee23f.obj
+ 0002:00000578       ??_C@_0BB@JOEKOJFJ@CTCVillageMember?$AA@ 10012578     004ee23f.obj
+ 0002:0000058c       ??_C@_0BA@DBFHHKKJ@CTCBuyableHouse?$AA@ 1001258c     004ee23f.obj
+ 0002:0000059c       ??_C@_0BF@FDCJHDCK@CTCActionUseBuyHouse?$AA@ 1001259c     004ee23f.obj
+ 0002:000005b4       ??_C@_0BB@ILHHODAH@CTCDummyVillager?$AA@ 100125b4     004ee23f.obj
+ 0002:000005c8       ??_C@_07PLFENDNM@CTCWife?$AA@ 100125c8     004ee23f.obj
+ 0002:000005d0       ??_C@_0O@FBODLDKL@CTCJackShield?$AA@ 100125d0     004ee23f.obj
+ 0002:000005e0       ??_C@_0O@KPPJMON@CTCJackPillar?$AA@ 100125e0     004ee23f.obj
+ 0002:000005f0       ??_C@_07PDCNNOEL@CTCDoor?$AA@ 100125f0     004ee23f.obj
+ 0002:000005f8       ??_C@_08BNLIHALA@CTCLight?$AA@ 100125f8     004ee23f.obj
+ 0002:00000604       ??_C@_0N@HEKJNEMP@CTCSpotLight?$AA@ 10012604     004ee23f.obj
+ 0002:00000614       ??_C@_08CALFIEIF@CTCClock?$AA@ 10012614     004ee23f.obj
+ 0002:00000620       ??_C@_07LCPCIPBB@CTCHero?$AA@ 10012620     004ee23f.obj
+ 0002:00000628       ??_C@_0P@MFCAIHNC@CTCWeatherVane?$AA@ 10012628     004ee23f.obj
+ 0002:00000638       ??_C@_0BK@ICGCJOJL@CTCSingleUserActionPoints?$AA@ 10012638     004ee23f.obj
+ 0002:00000654       ??_C@_0BJ@OMNNBJJC@CTCNamedUserActionPoints?$AA@ 10012654     004ee23f.obj
+ 0002:00000670       ??_C@_0BA@BFEENNOJ@CTCExclusiveUse?$AA@ 10012670     004ee23f.obj
+ 0002:00000680       ??_C@_09GIAGDCEI@CTCRotate?$AA@ 10012680     004ee23f.obj
+ 0002:0000068c       ??_C@_09JPNOLNKE@CTCCombat?$AA@ 1001268c     004ee23f.obj
+ 0002:00000698       ??_C@_0BB@EHLKGLNJ@CTCCreatedEntity?$AA@ 10012698     004ee23f.obj
+ 0002:000006ac       ??_C@_0P@BGGLKNCG@CTCOwnedEntity?$AA@ 100126ac     004ee23f.obj
+ 0002:000006bc       ??_C@_0BH@FGJGPNGB@CTCCreatureModeManager?$AA@ 100126bc     004ee23f.obj
+ 0002:000006d4       ??_C@_0BB@KOILDOGH@CTCPerceiveThing?$AA@ 100126d4     004ee23f.obj
+ 0002:000006e8       ??_C@_06OBKMBAMD@CTCBed?$AA@ 100126e8     004ee23f.obj
+ 0002:000006f0       ??_C@_0L@DMPLIBJM@CTCStealth?$AA@ 100126f0     004ee23f.obj
+ 0002:000006fc       ??_C@_08HMEFDMKJ@CTCNoise?$AA@ 100126fc     004ee23f.obj
+ 0002:00000708       ??_C@_0M@BKNKPCLO@CTCCupboard?$AA@ 10012708     004ee23f.obj
+ 0002:00000714       ??_C@_09LIEAIHBH@CTCTrophy?$AA@ 10012714     004ee23f.obj
+ 0002:00000720       ??_C@_09KMLLKDAC@CTCMapwho?$AA@ 10012720     004ee23f.obj
+ 0002:0000072c       ??_C@_0BF@IPCHMPBF@CTCCreatureGenerator?$AA@ 1001272c     004ee23f.obj
+ 0002:00000744       ??_C@_08GLPEGPMP@CTCChest?$AA@ 10012744     004ee23f.obj
+ 0002:00000750       ??_C@_0BH@MDPIPKNL@CTCSearchableContainer?$AA@ 10012750     004ee23f.obj
+ 0002:00000768       ??_C@_0BC@EEEIMAKD@CTCActionUseChest?$AA@ 10012768     004ee23f.obj
+ 0002:0000077c       ??_C@_0N@FFELNLPL@CTCDiscovery?$AA@ 1001277c     004ee23f.obj
+ 0002:0000078c       ??_C@_0BD@EJFGLEEC@CTCExplodingObject?$AA@ 1001278c     004ee23f.obj
+ 0002:000007a0       ??_C@_0BH@IMGHAIDF@CTCContainerRewardHero?$AA@ 100127a0     004ee23f.obj
+ 0002:000007b8       ??_C@_0BA@CHNOAIGI@CTCEntityEvents?$AA@ 100127b8     004ee23f.obj
+ 0002:000007c8       ??_C@_0N@NKDBDFFC@CTCHeroStats?$AA@ 100127c8     004ee23f.obj
+ 0002:000007d8       ??_C@_0BG@JGADAIGI@CTCHeroRememberCrimes?$AA@ 100127d8     004ee23f.obj
+ 0002:000007f0       ??_C@_08EPLGIGLP@CTCWound?$AA@ 100127f0     004ee23f.obj
+ 0002:000007fc       ??_C@_0BE@DAEMNAKB@CTCPhysicsRigidBody?$AA@ 100127fc     004ee23f.obj
+ 0002:00000810       ??_C@_0BA@CPNNOCLB@CTCDCameraPoint?$AA@ 10012810     004ee23f.obj
+ 0002:00000820       ??_C@_0BJ@OIGEADFO@CTCCameraPointFixedPoint?$AA@ 10012820     004ee23f.obj
+ 0002:0000083c       ??_C@_0BH@CJFGIHEN@CTCCameraPointBuilding?$AA@ 1001283c     004ee23f.obj
+ 0002:00000854       ??_C@_0BJ@PBNHBJMC@CTCCameraPointFixedDolly?$AA@ 10012854     004ee23f.obj
+ 0002:00000870       ??_C@_0BE@OFGNLOKD@CTCCameraPointTrack?$AA@ 10012870     004ee23f.obj
+ 0002:00000884       ??_C@_0BK@MLLHHNIH@CTCCameraPointGeneralCase?$AA@ 10012884     004ee23f.obj
+ 0002:000008a0       ??_C@_0BD@IAAPHIHO@CTCCameraPointDead?$AA@ 100128a0     004ee23f.obj
+ 0002:000008b4       ??_C@_0BH@NEGLCHG@CTCCameraPointScripted?$AA@ 100128b4     004ee23f.obj
+ 0002:000008cc       ??_C@_0BN@FIOLIEPM@CTCCameraPointScriptedSpline?$AA@ 100128cc     004ee23f.obj
+ 0002:000008ec       ??_C@_0BA@DKCHJBKE@CTCShapeManager?$AA@ 100128ec     004ee23f.obj
+ 0002:000008fc       ??_C@_0N@NIPEIALF@CTCEmoteIcon?$AA@ 100128fc     004ee23f.obj
+ 0002:0000090c       ??_C@_09CIIHIDNL@CTCWeapon?$AA@ 1001290c     004ee23f.obj
+ 0002:00000918       ??_C@_0M@GCGHJNMH@CTCCarrying?$AA@ 10012918     004ee23f.obj
+ 0002:00000924       ??_C@_0N@GLBLLEPE@CTCCarryable?$AA@ 10012924     004ee23f.obj
+ 0002:00000934       ??_C@_08JBPLIJEF@CTCEnemy?$AA@ 10012934     004ee23f.obj
+ 0002:00000940       ??_C@_09GPHLKDNE@CTCBandit?$AA@ 10012940     004ee23f.obj
+ 0002:0000094c       ??_C@_0BE@FPNDNBDC@CTCDParticleEmitter?$AA@ 1001294c     004ee23f.obj
+ 0002:00000960       ??_C@_0P@KBDHEJBO@CTCWeaponTrail?$AA@ 10012960     004ee23f.obj
+ 0002:00000970       ??_C@_0BA@JOOOCGM@CTCSolidToThing?$AA@ 10012970     004ee23f.obj
+ 0002:00000980       ??_C@_0BD@CDMOLEKA@CTCSmashableWindow?$AA@ 10012980     004ee23f.obj
+ 0002:00000994       ??_C@_0BE@GNDFIPAA@CTCSmashableBarrier?$AA@ 10012994     004ee23f.obj
+ 0002:000009a8       ??_C@_0BF@DHMHLLCI@CTCDegradableBarrier?$AA@ 100129a8     004ee23f.obj
+ 0002:000009c0       ??_C@_0BG@IIBMCFEL@CTCHeroOpinionDeedLog?$AA@ 100129c0     004ee23f.obj
+ 0002:000009d8       ??_C@_0BJ@OLFIBFKA@CTCCreatureOpinionOfHero?$AA@ 100129d8     004ee23f.obj
+ 0002:000009f4       ??_C@_0BB@MHGLABCB@CTCOpinionSource?$AA@ 100129f4     004ee23f.obj
+ 0002:00000a08       ??_C@_0O@GDALIAEC@CTCHeroPodium?$AA@ 10012a08     004ee23f.obj
+ 0002:00000a18       ??_C@_07IOAMMPOC@CTCShop?$AA@ 10012a18     004ee23f.obj
+ 0002:00000a20       ??_C@_0P@MGNFFDMF@CTCBlacksmiths?$AA@ 10012a20     004ee23f.obj
+ 0002:00000a30       ??_C@_0N@IBCAPPDD@CTCStockItem?$AA@ 10012a30     004ee23f.obj
+ 0002:00000a40       ??_C@_07MIGNGHEO@CTCGift?$AA@ 10012a40     004ee23f.obj
+ 0002:00000a48       ??_C@_0BA@OCNHNDNN@CTCFamilyMember?$AA@ 10012a48     004ee23f.obj
+ 0002:00000a58       ??_C@_0BD@GPOLFJCN@CTCDNavigationSeed?$AA@ 10012a58     004ee23f.obj
+ 0002:00000a6c       ??_C@_0N@EHFJCHPK@CTCDHeroSuit?$AA@ 10012a6c     004ee23f.obj
+ 0002:00000a7c       ??_C@_08BAOKHGIE@CTCDNone?$AA@ 10012a7c     004ee23f.obj
+ 0002:00000a88       ??_C@_0BD@OOKHHOGF@CTCDInternalMarker?$AA@ 10012a88     004ee23f.obj
+ 0002:00000a9c       ??_C@_0BD@GGLNNDEC@CTCDRegionEntrance?$AA@ 10012a9c     004ee23f.obj
+ 0002:00000ab0       ??_C@_0P@GDFIGFGN@CTCDRegionExit?$AA@ 10012ab0     004ee23f.obj
+ 0002:00000ac0       ??_C@_0BL@KHPMBCG@CTCActivationReceptorChest?$AA@ 10012ac0     004ee23f.obj
+ 0002:00000adc       ??_C@_0CH@KMONAADD@CTCActivationReceptorCreatureGen@ 10012adc     004ee23f.obj
+ 0002:00000b04       ??_C@_0BK@BDHMOEJF@CTCActivationReceptorDoor?$AA@ 10012b04     004ee23f.obj
+ 0002:00000b20       ??_C@_0BL@ONGBJCHA@CTCActivationReceptorRelay?$AA@ 10012b20     004ee23f.obj
+ 0002:00000b3c       ??_C@_0BF@CMPEOALF@CTCActivationTrigger?$AA@ 10012b3c     004ee23f.obj
+ 0002:00000b54       ??_C@_0BC@NNDBHIDL@CTCHeroExperience?$AA@ 10012b54     004ee23f.obj
+ 0002:00000b68       ??_C@_0BC@MLGABEJP@CTCDExperienceOrb?$AA@ 10012b68     004ee23f.obj
+ 0002:00000b7c       ??_C@_0BF@JIEFJDKG@CTCGraphicAppearance?$AA@ 10012b7c     004ee23f.obj
+ 0002:00000b94       ??_C@_0CB@OPJPCMG@CTCGraphicAppearanceAnimatedMesh@ 10012b94     004ee23f.obj
+ 0002:00000bb8       ??_C@_0BP@FALOLMFI@CTCGraphicAppearanceStaticMesh?$AA@ 10012bb8     004ee23f.obj
+ 0002:00000bd8       ??_C@_0DB@NDIHHJOP@CTCGraphicAppearanceStaticMeshFa@ 10012bd8     004ee23f.obj
+ 0002:00000c0c       ??_C@_0BL@JBHIEENH@CTCGraphicAppearanceSprite?$AA@ 10012c0c     004ee23f.obj
+ 0002:00000c28       ??_C@_0CE@CAPBMFAL@CTCGraphicAppearanceReplaceableM@ 10012c28     004ee23f.obj
+ 0002:00000c4c       ??_C@_0CJ@NNLHPJEA@CTCGraphicAppearanceMultipleStat@ 10012c4c     004ee23f.obj
+ 0002:00000c78       ??_C@_0BE@GFLJCFOI@CTCAnimationComplex?$AA@ 10012c78     004ee23f.obj
+ 0002:00000c8c       ??_C@_0CF@CDKAAFLF@CTCHeroAttachableAppearanceModif@ 10012c8c     004ee23f.obj
+ 0002:00000cb4       ??_C@_0BO@KODBKDBJ@CTCCreatureItemLevitationHero?$AA@ 10012cb4     004ee23f.obj
+ 0002:00000cd4       ??_C@_0BP@KFKIECNG@CTCCreatureItemLevitationNymph?$AA@ 10012cd4     004ee23f.obj
+ 0002:00000cf4       ??_C@_0BA@PGDFGACE@CTCCreatureHive?$AA@ 10012cf4     004ee23f.obj
+ 0002:00000d04       ??_C@_0O@LBPDCOBJ@CTCHeroCentre?$AA@ 10012d04     004ee23f.obj
+ 0002:00000d14       ??_C@_0BI@JHOIFAPC@CTCHeroCentreDoorMarker?$AA@ 10012d14     004ee23f.obj
+ 0002:00000d2c       ??_C@_0N@LKBMGCCH@CTCHeroGuide?$AA@ 10012d2c     004ee23f.obj
+ 0002:00000d3c       ??_C@_0N@HDOMLKLF@CTCQuestCard?$AA@ 10012d3c     004ee23f.obj
+ 0002:00000d4c       ??_C@_0N@IHJIACIF@CTCFlammable?$AA@ 10012d4c     004ee23f.obj
+ 0002:00000d5c       ??_C@_0BC@JBMHNKCA@CTCBoastingPodium?$AA@ 10012d5c     004ee23f.obj
+ 0002:00000d70       ??_C@_0BE@FLAMFIDM@CTCBoastingPosition?$AA@ 10012d70     004ee23f.obj
+ 0002:00000d84       ??_C@_0BA@BMDAGOPD@CTCBoastingArea?$AA@ 10012d84     004ee23f.obj
+ 0002:00000d94       ??_C@_0BI@NHOIEHB@CTCBoastingCrowdControl?$AA@ 10012d94     004ee23f.obj
+ 0002:00000dac       ??_C@_0BO@NBHFIHJP@CTCCreatureGroupBoastingCrowd?$AA@ 10012dac     004ee23f.obj
+ 0002:00000dcc       ??_C@_0BM@HGHDNLCM@CTCVolumeContainmentTracker?$AA@ 10012dcc     004ee23f.obj
+ 0002:00000de8       ??_C@_0BK@OKDNMCLJ@CTCDeadShotInThingTracker?$AA@ 10012de8     004ee23f.obj
+ 0002:00000e04       ??_C@_0BK@ELKLNJK@CTCShotDefinitionNymphFun?$AA@ 10012e04     004ee23f.obj
+ 0002:00000e20       ??_C@_0CB@ENCGLPCC@CTCShotDefinitionQueenHornetShot@ 10012e20     004ee23f.obj
+ 0002:00000e44       ??_C@_0CG@PGPPALJN@CTCShotDefinitionSpreadShotProje@ 10012e44     004ee23f.obj
+ 0002:00000e6c       ??_C@_0BM@DGNFPBKO@CTCShotDefinitionProjectile?$AA@ 10012e6c     004ee23f.obj
+ 0002:00000e88       ??_C@_0BH@MNOOCCJF@CTCShotDefinitionThrow?$AA@ 10012e88     004ee23f.obj
+ 0002:00000ea0       ??_C@_0CB@OKIGMDPP@CTCShotDefinitionThrowPredictive@ 10012ea0     004ee23f.obj
+ 0002:00000ec4       ??_C@_0CG@OJMBOGME@CTCShotDefinitionProjectilePredi@ 10012ec4     004ee23f.obj
+ 0002:00000eec       ??_C@_0BO@HPDDKNPA@CTCShotDefinitionTearInGround?$AA@ 10012eec     004ee23f.obj
+ 0002:00000f0c       ??_C@_0BP@FHIOONJA@CTCShotDefinitionForcePushBall?$AA@ 10012f0c     004ee23f.obj
+ 0002:00000f2c       ??_C@_0CA@EIIKFKDH@CTCShotDefinitionDragonFireball?$AA@ 10012f2c     004ee23f.obj
+ 0002:00000f4c       ??_C@_0BM@BOPJFJDK@CTCShotDefinitionMultiArrow?$AA@ 10012f4c     004ee23f.obj
+ 0002:00000f68       ??_C@_0BL@LAPPNPGA@CTCShotDefinitionDrainLife?$AA@ 10012f68     004ee23f.obj
+ 0002:00000f84       ??_C@_0BP@MBEHKBO@CTCShotDefinitionFireballSpell?$AA@ 10012f84     004ee23f.obj
+ 0002:00000fa4       ??_C@_0P@DLGOJBG@CTCBurntEffect?$AA@ 10012fa4     004ee23f.obj
+ 0002:00000fb4       ??_C@_0BG@JMAFBGFO@CTCElectrocutedEffect?$AA@ 10012fb4     004ee23f.obj
+ 0002:00000fcc       ??_C@_0BG@KDIAEKIC@CTCCreatureTintEffect?$AA@ 10012fcc     004ee23f.obj
+ 0002:00000fe4       ??_C@_0BB@PNNMPCBG@CTCSkeletalMorph?$AA@ 10012fe4     004ee23f.obj
+ 0002:00000ff8       ??_C@_0BH@ONGELICO@CTCGatherPointBuilding?$AA@ 10012ff8     004ee23f.obj
+ 0002:00001010       ??_C@_0BJ@ODPICBNN@CTCGatherPointRadialArea?$AA@ 10013010     004ee23f.obj
+ 0002:0000102c       ??_C@_0BI@BJGJMHOO@CTCSwitchableNavigation?$AA@ 1001302c     004ee23f.obj
+ 0002:00001044       ??_C@_0BC@DLKCCHJH@CTCRegionFollower?$AA@ 10013044     004ee23f.obj
+ 0002:00001058       ??_C@_0BJ@JPGNFJKP@CTCDayOrNightOnlySupport?$AA@ 10013058     004ee23f.obj
+ 0002:00001074       ??_C@_0N@JBNHIDNM@CTCMeleeTrap?$AA@ 10013074     004ee23f.obj
+ 0002:00001084       ??_C@_0BC@JPCANBOD@CTCProjectileTrap?$AA@ 10013084     004ee23f.obj
+ 0002:00001098       ??_C@_0BA@GEDHKIAE@CTCHitLocations?$AA@ 10013098     004ee23f.obj
+ 0002:000010a8       ??_C@_0BB@GFPFPBFH@CTCMoneyReceiver?$AA@ 100130a8     004ee23f.obj
+ 0002:000010bc       ??_C@_0BF@BLFBFEMF@CTCHeroRangedAttacks?$AA@ 100130bc     004ee23f.obj
+ 0002:000010d4       ??_C@_0BE@PPLGIMDC@CTCParticleAttacher?$AA@ 100130d4     004ee23f.obj
+ 0002:000010e8       ??_C@_0BD@KJEKLOAE@CTCAnimatingObject?$AA@ 100130e8     004ee23f.obj
+ 0002:000010fc       ??_C@_0L@BLBILBGJ@CTCBerserk?$AA@ 100130fc     004ee23f.obj
+ 0002:00001108       ??_C@_0P@CNBBFJID@CTCDivineWrath?$AA@ 10013108     004ee23f.obj
+ 0002:00001118       ??_C@_0P@GGHPIMNB@CTCUnholyPower?$AA@ 10013118     004ee23f.obj
+ 0002:00001128       ??_C@_08CPMHMAKL@CTCHaste?$AA@ 10013128     004ee23f.obj
+ 0002:00001134       ??_C@_0P@KJDGPFFE@CTCForcePushed?$AA@ 10013134     004ee23f.obj
+ 0002:00001144       ??_C@_0BB@OIAAJKML@CTCRegionDisplay?$AA@ 10013144     004ee23f.obj
+ 0002:00001158       ??_C@_0O@NFJELNID@CTCExpression?$AA@ 10013158     004ee23f.obj
+ 0002:00001168       ??_C@_0BO@IDNMFOOM@CTCCarriedActionUseExpression?$AA@ 10013168     004ee23f.obj
+ 0002:00001188       ??_C@_0P@FOHJNNBP@CTCMultiStrike?$AA@ 10013188     004ee23f.obj
+ 0002:00001198       ??_C@_0O@LJFIPDHA@CTCMultiArrow?$AA@ 10013198     004ee23f.obj
+ 0002:000011a8       ??_C@_0N@HGHDPEIE@CTCDrainLife?$AA@ 100131a8     004ee23f.obj
+ 0002:000011b8       ??_C@_0M@FOHGOMJE@CTCHealLife?$AA@ 100131b8     004ee23f.obj
+ 0002:000011c4       ??_C@_0O@ONHKLLGN@CTCGhostSword?$AA@ 100131c4     004ee23f.obj
+ 0002:000011d4       ??_C@_0P@MCFDPKGK@CTCEffectOnDie?$AA@ 100131d4     004ee23f.obj
+ 0002:000011e4       ??_C@_0BA@OBHDALHH@CTCWillResponse?$AA@ 100131e4     004ee23f.obj
+ 0002:000011f4       ??_C@_0BB@IECALFLC@CTCFireballSpell?$AA@ 100131f4     004ee23f.obj
+ 0002:00001208       ??_C@_0BB@OGFEKCMC@CTCTurncoatSpell?$AA@ 10013208     004ee23f.obj
+ 0002:0000121c       ??_C@_0M@EDKLJJBO@CTCTurncoat?$AA@ 1001321c     004ee23f.obj
+ 0002:00001228       ??_C@_0BG@DFGPKMLL@CTCSummonableCreature?$AA@ 10013228     004ee23f.obj
+ 0002:00001240       ??_C@_0O@OGHJLJMF@CTCShopKeeper?$AA@ 10013240     004ee23f.obj
+ 0002:00001250       ??_C@_0P@KFBIMFGG@CTCSummonSpell?$AA@ 10013250     004ee23f.obj
+ 0002:00001260       ??_C@_0O@KEAAHPMF@CTCBulletTime?$AA@ 10013260     004ee23f.obj
+ 0002:00001270       ??_C@_0BH@FINPLIFJ@CTCPhysicalShieldSpell?$AA@ 10013270     004ee23f.obj
+ 0002:00001288       ??_C@_0BB@MNEPGPIB@CTCWillLightning?$AA@ 10013288     004ee23f.obj
+ 0002:0000129c       ??_C@_0P@DMDIADEC@CTCWillEnflame?$AA@ 1001329c     004ee23f.obj
+ 0002:000012ac       ??_C@_0BC@ELFOCLDB@CTCForcePushPower?$AA@ 100132ac     004ee23f.obj
+ 0002:000012c0       ??_C@_0CA@OLLDBEEM@CTCPreCalculatedNavigationRoute?$AA@ 100132c0     004ee23f.obj
+ 0002:000012e0       ??_C@_0BB@MEJLAHGE@CTCCreatureGroup?$AA@ 100132e0     004ee23f.obj
+ 0002:000012f4       ??_C@_0BA@HBNOOPNM@CTCBattleCharge?$AA@ 100132f4     004ee23f.obj
+ 0002:00001304       ??_C@_0BA@GFGFBAJD@CTCAssassinRush?$AA@ 10013304     004ee23f.obj
+ 0002:00001314       ??_C@_0BE@EAIEHLLB@CTCCreatureGroupTag?$AA@ 10013314     004ee23f.obj
+ 0002:00001328       ??_C@_0BA@OFDIDFNO@CTCAIScratchpad?$AA@ 10013328     004ee23f.obj
+ 0002:00001338       ??_C@_0BK@OAECPJPK@CTCSinglePersonOccupiable?$AA@ 10013338     004ee23f.obj
+ 0002:00001354       ??_C@_07HAEKEALO@CTCBoss?$AA@ 10013354     004ee23f.obj
+ 0002:0000135c       ??_C@_0BD@LAOKNPGG@CTCRockTrollShield?$AA@ 1001335c     004ee23f.obj
+ 0002:00001370       ??_C@_0BA@MCIPADMI@CTCCombatLeader?$AA@ 10013370     004ee23f.obj
+ 0002:00001380       ??_C@_0P@NOMAGFNH@CTCFishingSpot?$AA@ 10013380     004ee23f.obj
+ 0002:00001390       ??_C@_0L@HHMBAKHB@CTCFishing?$AA@ 10013390     004ee23f.obj
+ 0002:0000139c       ??_C@_0BJ@BPICIHCN@CTCStealableItemLocation?$AA@ 1001339c     004ee23f.obj
+ 0002:000013b8       ??_C@_08KMHHJBNL@CTCGuard?$AA@ 100133b8     004ee23f.obj
+ 0002:000013c4       ??_C@_0BK@NOFGMKGH@CTCInterestingToVillagers?$AA@ 100133c4     004ee23f.obj
+ 0002:000013e0       ??_C@_0CB@HEIALHAF@CTCCarriedActionUseActivateQuest@ 100133e0     004ee23f.obj
+ 0002:00001404       ??_C@_0O@OOMJCCEB@CTCWaterWader?$AA@ 10013404     004ee23f.obj
+ 0002:00001414       ??_C@_0O@FDICEEFE@CTCCrateStack?$AA@ 10013414     004ee23f.obj
+ 0002:00001424       ??_C@_0BD@DNOFMAPC@CTCOverheadDisplay?$AA@ 10013424     004ee23f.obj
+ 0002:00001438       ??_C@_0P@EABHGKCH@CTCTavernTable?$AA@ 10013438     004ee23f.obj
+ 0002:00001448       ??_C@_0N@MNKEFNDG@CTCTavernBar?$AA@ 10013448     004ee23f.obj
+ 0002:00001458       ??_C@_0BB@GLMGODJF@CTCTavernTankard?$AA@ 10013458     004ee23f.obj
+ 0002:0000146c       ??_C@_0N@CEIKJIGB@CTCTavernJug?$AA@ 1001346c     004ee23f.obj
+ 0002:0000147c       ??_C@_09CDAHAHEM@CTCTavern?$AA@ 1001347c     004ee23f.obj
+ 0002:00001488       ??_C@_0BH@MNLIAJAP@CTCObjectAugmentations?$AA@ 10013488     004ee23f.obj
+ 0002:000014a0       ??_C@_0M@ELFJLAGO@CTCFollowed?$AA@ 100134a0     004ee23f.obj
+ 0002:000014ac       ??_C@_0O@CIIPEOGI@CTCTrespasser?$AA@ 100134ac     004ee23f.obj
+ 0002:000014bc       ??_C@_0BA@MAJOPJEO@CTCTrespassable?$AA@ 100134bc     004ee23f.obj
+ 0002:000014cc       ??_C@_09DGJLBEBC@CTCGossip?$AA@ 100134cc     004ee23f.obj
+ 0002:000014d8       ??_C@_0BC@LJPAJHED@CTCHitOnCollision?$AA@ 100134d8     004ee23f.obj
+ 0002:000014ec       ??_C@_0P@MCAOKEAM@CTCDrunkenness?$AA@ 100134ec     004ee23f.obj
+ 0002:000014fc       ??_C@_0O@PHLJGOJB@CTCOnHeroPush?$AA@ 100134fc     004ee23f.obj
+ 0002:0000150c       ??_C@_0O@FHAJPCCL@CTCInGameMenu?$AA@ 1001350c     004ee23f.obj
+ 0002:0000151c       ??_C@_0BG@HGPMLCN@CTCElectrocuteOnTouch?$AA@ 1001351c     004ee23f.obj
+ 0002:00001534       ??_C@_0O@JNMAFMJO@CTCCoopSpirit?$AA@ 10013534     004ee23f.obj
+ 0002:00001544       ??_C@_0CA@HHNFBNLJ@CTCGeneratesExperienceOnKilling?$AA@ 10013544     004ee23f.obj
+ 0002:00001564       ??_C@_0BM@IJNCCOML@CTCCreatureGeneratorCreator?$AA@ 10013564     004ee23f.obj
+ 0002:00001580       ??_C@_0BE@JMBNGCM@CTCHeroReceiveItems?$AA@ 10013580     004ee23f.obj
+ 0002:00001594       ??_C@_0BK@CCGBCPGL@CTCActionUseActivateQuest?$AA@ 10013594     004ee23f.obj
+ 0002:000015b0       ??_C@_07KKFDKPBF@CTCGold?$AA@ 100135b0     004ee23f.obj
+ 0002:000015b8       ??_C@_0BD@BIPGABMD@CTCTargetingSpirit?$AA@ 100135b8     004ee23f.obj
+ 0002:000015cc       ??_C@_0BL@FNLEFALH@CTCCreatureHitNotification?$AA@ 100135cc     004ee23f.obj
+ 0002:000015e8       ??_C@_0CA@PFHAMJLE@CTCAICreatureWillPowerIndicator?$AA@ 100135e8     004ee23f.obj
+ 0002:00001608       ??_C@_0BK@HMKOKMDE@CTCTavernGameShoveHaPenny?$AA@ 10013608     004ee23f.obj
+ 0002:00001624       ??_C@_0BG@KDINJONC@CTCTavernGameCoinGolf?$AA@ 10013624     004ee23f.obj
+ 0002:0000163c       ??_C@_0BJ@BPAGFJGI@CTCTavernGameCardSorting?$AA@ 1001363c     004ee23f.obj
+ 0002:00001658       ??_C@_0BH@KMBNMKCO@CTCTavernGameCardPairs?$AA@ 10013658     004ee23f.obj
+ 0002:00001670       ??_C@_0BN@DDNNAMCJ@CTCTavernGameSpotTheAddition?$AA@ 10013670     004ee23f.obj
+ 0002:00001690       ??_C@_0BL@EPIEMKGA@CTCTavernGameCardBlackjack?$AA@ 10013690     004ee23f.obj
+ 0002:000016ac       ??_C@_0O@NELAECDJ@CTCGamePlayer?$AA@ 100136ac     004ee23f.obj
+ 0002:000016bc       ??_C@_0BA@BBILOLL@CTCDecapitation?$AA@ 100136bc     004ee23f.obj
+ 0002:000016cc       ??_C@_0BE@PEIHMNM@CTCTavernGameMaster?$AA@ 100136cc     004ee23f.obj
+ 0002:000016e0       ??_C@_0BN@EIABCHNK@CTCParticleAttachmentTracker?$AA@ 100136e0     004ee23f.obj
+ 0002:00001700       ??_C@_0BH@BLCJFHNL@CTCCreatureFlyOnSpline?$AA@ 10013700     004ee23f.obj
+ 0002:00001718       ??_C@_0BI@EPIOCDIO@CTCCreatureFlyInCircles?$AA@ 10013718     004ee23f.obj
+ 0002:00001730       ??_C@_0N@KGMGDCGO@CTCWallMount?$AA@ 10013730     004ee23f.obj
+ 0002:00001740       ??_C@_0BE@OEHDNJME@CTCWallMountEffects?$AA@ 10013740     004ee23f.obj
+ 0002:00001754       ??_C@_07JJHHCDI@CTCFish?$AA@ 10013754     004ee23f.obj
+ 0002:0000175c       ??_C@_0O@GBDHCKHH@CTCTeleporter?$AA@ 1001375c     004ee23f.obj
+ 0002:0000176c       ??_C@_0BG@OGLDLMGF@CTCActionUseWallMount?$AA@ 1001376c     004ee23f.obj
+ 0002:00001784       ??_C@_0O@JBGGEJJN@CTCDExplosion?$AA@ 10013784     004ee23f.obj
+ 0002:00001794       ??_C@_0BN@FNOBHOFL@CTCCarriedActionUseWallMount?$AA@ 10013794     004ee23f.obj
+ 0002:000017b4       ??_C@_0BO@DGOJBOEE@CTCCarriedActionUseFishingRod?$AA@ 100137b4     004ee23f.obj
+ 0002:000017d4       ??_C@_0BJ@IMLELJEL@CTCCarriedActionUseSpade?$AA@ 100137d4     004ee23f.obj
+ 0002:000017f0       ??_C@_0BE@CCBMJGFO@CTCResurrectionItem?$AA@ 100137f0     004ee23f.obj
+ 0002:00001804       ??_C@_09BMKFBCAK@CTCKraken?$AA@ 10013804     004ee23f.obj
+ 0002:00001810       ??_C@_0BC@KFEJAGIN@CTCKrakenTentacle?$AA@ 10013810     004ee23f.obj
+ 0002:00001824       ??_C@_0BH@OMEOPNML@CTCHeroSpecialMovement?$AA@ 10013824     004ee23f.obj
+ 0002:0000183c       ??_C@_0P@DMIECPHA@CTCInfoDisplay?$AA@ 1001383c     004ee23f.obj
+ 0002:0000184c       ??_C@_0BB@LPKDCGMO@CTCIdleScheduler?$AA@ 1001384c     004ee23f.obj
+ 0002:00001860       ??_C@_0BI@LKKDJE@CTCCarriedActionUseRead?$AA@ 10013860     004ee23f.obj
+ 0002:00001878       ??_C@_0P@DJNGOAGA@CTCAmbientBird?$AA@ 10013878     004ee23f.obj
+ 0002:00001888       ??_C@_0BA@OFEGLFB@CTCTextureDecal?$AA@ 10013888     004ee23f.obj
+ 0002:00001898       ??_C@_0O@GAKBPNCL@CTCFishingRod?$AA@ 10013898     004ee23f.obj
+ 0002:000018a8       ??_C@_0L@EIDPLIKN@CTCBoastUI?$AA@ 100138a8     004ee23f.obj
+ 0002:000018b4       ??_C@_0CB@NMKEJFBF@CTCThingUIDDummyForSerialisation@ 100138b4     004ee23f.obj
+ 0002:000018d8       ??_C@_0L@GHIKKBCE@CTCDRumble?$AA@ 100138d8     004ee23f.obj
+ 0002:000018e4       ??_C@_0BI@GGDACAJM@CTCDPhysicalObstruction?$AA@ 100138e4     004ee23f.obj
+ 0002:000018fc       ??_C@_0P@MDAHBFAL@CTCDiggingSpot?$AA@ 100138fc     004ee23f.obj
+ 0002:0000190c       ??_C@_0M@OBEMLMDB@CTCDiceGame?$AA@ 1001390c     004ee23f.obj
+ 0002:00001918       ??_C@_07CCKCOHGB@CTCPlot?$AA@ 10013918     004ee23f.obj
+ 0002:00001920       ??_C@_08OBGFNBFC@CTCSleep?$AA@ 10013920     004ee23f.obj
+ 0002:0000192c       ??_C@_0BA@FJDOLEKI@CTCFineDialogue?$AA@ 1001392c     004ee23f.obj
+ 0002:0000193c       ??_C@_06LKGBDCJD@CTCBob?$AA@ 1001393c     004ee23f.obj
+ 0002:00001944       ??_C@_0BK@CGJBPJNI@CTCSoundAtmosphereVillage?$AA@ 10013944     004ee23f.obj
+ 0002:00001960       ??_C@_0BD@PNDEIFFJ@CTCQuickAccessMenu?$AA@ 10013960     004ee23f.obj
+ 0002:00001974       ??_C@_08KLGPAJMI@CTCNymph?$AA@ 10013974     004ee23f.obj
+ 0002:00001980       ??_C@_0M@NIMPLJFJ@CTCAISummon?$AA@ 10013980     004ee23f.obj
+ 0002:0000198c       ??_C@_09NFBOCCOL@CTCWobble?$AA@ 1001398c     004ee23f.obj
+ 0002:00001998       ??_C@_0BD@IFAHFCDD@CTCCameraCollision?$AA@ 10013998     004ee23f.obj
+ 0002:000019ac       ??_C@_0BA@HLFIMGIL@CTCFadeOutAndIn?$AA@ 100139ac     004ee23f.obj
+ 0002:000019bc       ??_C@_0O@DDBDBHKL@CTCFlashOnHit?$AA@ 100139bc     004ee23f.obj
+ 0002:000019cc       ??_C@_0BF@KBEKEFDE@CTCQuestCompletionUI?$AA@ 100139cc     004ee23f.obj
+ 0002:000019e4       ??_C@_0N@NNNOMEKE@CTCCreditsUI?$AA@ 100139e4     004ee23f.obj
+ 0002:000019f4       ??_C@_0BO@CBDCEPFL@CTCDestroyThingOnActionFinish?$AA@ 100139f4     004ee23f.obj
+ 0002:00001a14       ??_C@_0M@HEGNALFC@CTCObstacle?$AA@ 10013a14     004ee23f.obj
+ 0002:00001a20       ??_C@_0BC@FIAHBEBL@CTCFlourishTarget?$AA@ 10013a20     004ee23f.obj
+ 0002:00001a34       ??_C@_0L@IMDOCEME@CTCBetting?$AA@ 10013a34     004ee23f.obj
+ 0002:00001a40       ??_C@_0N@KCDDCCJG@CTCLifeTimer?$AA@ 10013a40     004ee23f.obj
+ 0002:00001a50       ??_C@_0CH@CHOHDALL@CTCFireRangedWeaponOnLeavingStat@ 10013a50     004ee23f.obj
+ 0002:00001a78       ??_C@_0BD@BLEPPBCJ@CTCAvoidRegionExit?$AA@ 10013a78     004ee23f.obj
+ 0002:00001a8c       ??_C@_0BC@GGJLHHFO@CTCOracleMinigame?$AA@ 10013a8c     004ee23f.obj
+ 0002:00001aa0       ??_C@_0BF@GJBBNBAM@CTCFireheartMinigame?$AA@ 10013aa0     004ee23f.obj
+ 0002:00001ab8       ??_C@_0CG@MEOGJGJN@CTCDestroyThingOnSpecialAbilityF@ 10013ab8     004ee23f.obj
+ 0002:00001ae0       ??_C@_0BA@KIPJANEO@CTCLightningOrb?$AA@ 10013ae0     004ee23f.obj
+ 0002:00001af0       ??_C@_0BB@BCNINADI@CTCLightningNode?$AA@ 10013af0     004ee23f.obj
+ 0002:00001b04       ??_C@_0L@OKOBHILE@CTCHasName?$AA@ 10013b04     004ee23f.obj
+ 0002:00001b10       ??_C@_0BI@BKFDHGHP@CTCHeroOnlineScoreboard?$AA@ 10013b10     004ee23f.obj
+ 0002:00001b28       ??_C@_0BH@MAJIOEGE@CTCPhotojournalCapture?$AA@ 10013b28     004ee23f.obj
+ 0002:00001b40       ??_C@_0BD@JDKADLAJ@CTCDExplosiveTrail?$AA@ 10013b40     004ee23f.obj
+ 0002:00001b54       ??_C@_0BL@FEBPNOME@CTCCarriedActionUseAbility?$AA@ 10013b54     004ee23f.obj
+ 0002:00001b70       ??_C@_0O@NIOPBNHL@CTCAbsorbHits?$AA@ 10013b70     004ee23f.obj
+ 0002:00001b80       ??_C@_0BF@PKLMENGI@CTCGeneratedCreature?$AA@ 10013b80     004ee23f.obj
+ 0002:00001b98       ??_C@_0M@MFPEENND@CHasNameDef?$AA@ 10013b98     004ee23f.obj
+ 0002:00001ba4       ??_C@_0BB@DJDHDK@CLightningOrbDef?$AA@ 10013ba4     004ee23f.obj
+ 0002:00001bb8       ??_C@_0BG@ODIKDBJD@CFireheartMinigameDef?$AA@ 10013bb8     004ee23f.obj
+ 0002:00001bd0       ??_C@_0BD@IHGMIPDN@COracleMinigameDef?$AA@ 10013bd0     004ee23f.obj
+ 0002:00001be4       ??_C@_0M@JBGHPIPI@CBettingDef?$AA@ 10013be4     004ee23f.obj
+ 0002:00001bf0       ??_C@_0BE@KADPAEPF@CCameraCollisionDef?$AA@ 10013bf0     004ee23f.obj
+ 0002:00001c04       ??_C@_0L@CECHGMEA@CSummonDef?$AA@ 10013c04     004ee23f.obj
+ 0002:00001c10       ??_C@_09ONHLGPOM@CNymphDef?$AA@ 10013c10     004ee23f.obj
+ 0002:00001c1c       ??_C@_0BF@BIDBACLF@CSoundAtmospheresDef?$AA@ 10013c1c     004ee23f.obj
+ 0002:00001c34       ??_C@_0N@PPNCCNNK@CShopItemDef?$AA@ 10013c34     004ee23f.obj
+ 0002:00001c44       ??_C@_08CCPNJGOJ@CShipDef?$AA@ 10013c44     004ee23f.obj
+ 0002:00001c50       ??_C@_0L@MMOJDECI@CRumbleDef?$AA@ 10013c50     004ee23f.obj
+ 0002:00001c5c       ??_C@_0P@FBJOOHKG@CFishingRodDef?$AA@ 10013c5c     004ee23f.obj
+ 0002:00001c6c       ??_C@_0BH@FNGIFGJD@CAreaOfEffectAttackDef?$AA@ 10013c6c     004ee23f.obj
+ 0002:00001c84       ??_C@_0BE@IECJDFIK@CBalverineBattleDef?$AA@ 10013c84     004ee23f.obj
+ 0002:00001c98       ??_C@_0BA@ODEADOLC@CTrollBattleDef?$AA@ 10013c98     004ee23f.obj
+ 0002:00001ca8       ??_C@_0P@JPDBCODG@CMazeBattleDef?$AA@ 10013ca8     004ee23f.obj
+ 0002:00001cb8       ??_C@_0BE@MALMLELF@CWaspQueenBattleDef?$AA@ 10013cb8     004ee23f.obj
+ 0002:00001ccc       ??_C@_0BC@EAHCFDLC@CWhisperBattleDef?$AA@ 10013ccc     004ee23f.obj
+ 0002:00001ce0       ??_C@_0BC@LHIJLOOG@CThunderBattleDef?$AA@ 10013ce0     004ee23f.obj
+ 0002:00001cf4       ??_C@_0BH@LJJCDGEC@CScorpionKingBattleDef?$AA@ 10013cf4     004ee23f.obj
+ 0002:00001d0c       ??_C@_0BH@IGNEIONI@CJackOfBladesBattleDef?$AA@ 10013d0c     004ee23f.obj
+ 0002:00001d24       ??_C@_0BE@BPKCNHCK@CCarriedReadableDef?$AA@ 10013d24     004ee23f.obj
+ 0002:00001d38       ??_C@_0BC@DLEAKDNP@CIdleSchedulerDef?$AA@ 10013d38     004ee23f.obj
+ 0002:00001d4c       ??_C@_0BI@OGGGIIAP@CHeroSpecialMovementDef?$AA@ 10013d4c     004ee23f.obj
+ 0002:00001d64       ??_C@_0BD@FGFKPPNI@CKrakenTentacleDef?$AA@ 10013d64     004ee23f.obj
+ 0002:00001d78       ??_C@_0L@OBNLMDIG@CKrakenDef?$AA@ 10013d78     004ee23f.obj
+ 0002:00001d84       ??_C@_0BF@EDGGEDIP@CResurrectionItemDef?$AA@ 10013d84     004ee23f.obj
+ 0002:00001d9c       ??_C@_0O@KNMHJILO@CExplosionDef?$AA@ 10013d9c     004ee23f.obj
+ 0002:00001dac       ??_C@_0P@ODCNFFNK@CTeleporterDef?$AA@ 10013dac     004ee23f.obj
+ 0002:00001dbc       ??_C@_08ECAMFPKM@CFishDef?$AA@ 10013dbc     004ee23f.obj
+ 0002:00001dc8       ??_C@_0BF@BJAOFBGM@CWallMountEffectsDef?$AA@ 10013dc8     004ee23f.obj
+ 0002:00001de0       ??_C@_0BF@LFLOANCN@CCoinGameObstacleDef?$AA@ 10013de0     004ee23f.obj
+ 0002:00001df8       ??_C@_0BB@KLNDKJDN@CDecapitationDef?$AA@ 10013df8     004ee23f.obj
+ 0002:00001e0c       ??_C@_0BO@HFALFICM@CTavernGameSpotTheAdditionDef?$AA@ 10013e0c     004ee23f.obj
+ 0002:00001e2c       ??_C@_0BH@LOBFKPMC@CTavernGameCoinGolfDef?$AA@ 10013e2c     004ee23f.obj
+ 0002:00001e44       ??_C@_0BL@MLBDJKHA@CTavernGameShoveHaPennyDef?$AA@ 10013e44     004ee23f.obj
+ 0002:00001e60       ??_C@_0BH@BDOKBAGF@CTavernGameCoinBaseDef?$AA@ 10013e60     004ee23f.obj
+ 0002:00001e78       ??_C@_0BH@LPMMLOC@CTavernGameCardBaseDef?$AA@ 10013e78     004ee23f.obj
+ 0002:00001e90       ??_C@_0P@BAGNNJCA@CTavernGameDef?$AA@ 10013e90     004ee23f.obj
+ 0002:00001ea0       ??_C@_0N@DJADJPCE@CKickableDef?$AA@ 10013ea0     004ee23f.obj
+ 0002:00001eb0       ??_C@_0CB@NMAPDOLL@CAICreatureWillPowerIndicatorDef@ 10013eb0     004ee23f.obj
+ 0002:00001ed4       ??_C@_08NKAGDHEH@CGoldDef?$AA@ 10013ed4     004ee23f.obj
+ 0002:00001ee0       ??_C@_0BA@KPLAFFJA@CDrunkennessDef?$AA@ 10013ee0     004ee23f.obj
+ 0002:00001ef0       ??_C@_0BI@FEMOMFCC@CObjectAugmentationsDef?$AA@ 10013ef0     004ee23f.obj
+ 0002:00001f08       ??_C@_0L@JKKBBGBL@CTavernDef?$AA@ 10013f08     004ee23f.obj
+ 0002:00001f14       ??_C@_0BA@KKLKKOBD@CTavernTableDef?$AA@ 10013f14     004ee23f.obj
+ 0002:00001f24       ??_C@_0BE@DNCBJDPG@COverheadDisplayDef?$AA@ 10013f24     004ee23f.obj
+ 0002:00001f38       ??_C@_0P@JJFDKMHL@CCrateStackDef?$AA@ 10013f38     004ee23f.obj
+ 0002:00001f48       ??_C@_0BC@MMMADCMM@CActivateQuestDef?$AA@ 10013f48     004ee23f.obj
+ 0002:00001f5c       ??_C@_0BL@CFCILMDE@CInterestingToVillagersDef?$AA@ 10013f5c     004ee23f.obj
+ 0002:00001f78       ??_C@_09FJOPOKIG@CGuardDef?$AA@ 10013f78     004ee23f.obj
+ 0002:00001f84       ??_C@_0M@HEPHCCFJ@CFishingDef?$AA@ 10013f84     004ee23f.obj
+ 0002:00001f90       ??_C@_08LCKGMCPP@CBossDef?$AA@ 10013f90     004ee23f.obj
+ 0002:00001f9c       ??_C@_0P@MGMPCKNA@COccupiableDef?$AA@ 10013f9c     004ee23f.obj
+ 0002:00001fac       ??_C@_0BB@GNGMBFK@CAIScratchpadDef?$AA@ 10013fac     004ee23f.obj
+ 0002:00001fc0       ??_C@_0BH@FKGHIINO@CSummonableCreatureDef?$AA@ 10013fc0     004ee23f.obj
+ 0002:00001fd8       ??_C@_0N@KDHENPGN@CTurncoatDef?$AA@ 10013fd8     004ee23f.obj
+ 0002:00001fe8       ??_C@_0BB@HALECENE@CWillResponseDef?$AA@ 10013fe8     004ee23f.obj
+ 0002:00001ffc       ??_C@_0BC@EPEDAJNC@CExpressionSubDef?$AA@ 10013ffc     004ee23f.obj
+ 0002:00002010       ??_C@_0BE@HLLNHGAB@CAnimatingObjectDef?$AA@ 10014010     004ee23f.obj
+ 0002:00002024       ??_C@_0BF@IEIFMBDL@CParticleAttacherDef?$AA@ 10014024     004ee23f.obj
+ 0002:0000203c       ??_C@_08HMFNOBN@CTrapDef?$AA@ 1001403c     004ee23f.obj
+ 0002:00002048       ??_C@_0BC@JNDEKLKD@CSkeletalMorphDef?$AA@ 10014048     004ee23f.obj
+ 0002:0000205c       ??_C@_0BH@MCGJALPH@CFireballSpellLevelDef?$AA@ 1001405c     004ee23f.obj
+ 0002:00002074       ??_C@_0BH@NJPMDKGC@CThingDrainLifeShotDef?$AA@ 10014074     004ee23f.obj
+ 0002:0000208c       ??_C@_0BP@PDFKIJCA@CTCVolumeContainmentTrackerDef?$AA@ 1001408c     004ee23f.obj
+ 0002:000020ac       ??_C@_0BD@KAHHBFOL@CBoastingPodiumDef?$AA@ 100140ac     004ee23f.obj
+ 0002:000020c0       ??_C@_0O@HMICFLFD@CFlammableDef?$AA@ 100140c0     004ee23f.obj
+ 0002:000020d0       ??_C@_0O@CDJNCPKC@CQuestCardDef?$AA@ 100140d0     004ee23f.obj
+ 0002:000020e0       ??_C@_0P@FJABHAIN@CHeroCentreDef?$AA@ 100140e0     004ee23f.obj
+ 0002:000020f0       ??_C@_0BE@FGDEAENP@CMultiStaticMeshDef?$AA@ 100140f0     004ee23f.obj
+ 0002:00002104       ??_C@_0BE@OBIJOONE@CReplaceableMeshDef?$AA@ 10014104     004ee23f.obj
+ 0002:00002118       ??_C@_0P@CEAPBEJD@CExperienceDef?$AA@ 10014118     004ee23f.obj
+ 0002:00002128       ??_C@_0BD@HIOLNAHE@CHeroExperienceDef?$AA@ 10014128     004ee23f.obj
+ 0002:0000213c       ??_C@_0N@LJNLLNAI@CHeroSuitDef?$AA@ 1001413c     004ee23f.obj
+ 0002:0000214c       ??_C@_08HIKNLGJJ@CGiftDef?$AA@ 1001414c     004ee23f.obj
+ 0002:00002158       ??_C@_0O@NJPJHNLJ@CStockItemDef?$AA@ 10014158     004ee23f.obj
+ 0002:00002168       ??_C@_08PEKEHFPE@CShopDef?$AA@ 10014168     004ee23f.obj
+ 0002:00002174       ??_C@_0BC@HJDODGJD@COpinionOfHeroDef?$AA@ 10014174     004ee23f.obj
+ 0002:00002188       ??_C@_09MIHHCIBD@CEnemyDef?$AA@ 10014188     004ee23f.obj
+ 0002:00002194       ??_C@_0O@OPJPICHM@CCarryableDef?$AA@ 10014194     004ee23f.obj
+ 0002:000021a4       ??_C@_0N@NHJCJKGM@CCarryingDef?$AA@ 100141a4     004ee23f.obj
+ 0002:000021b4       ??_C@_0L@NAKKGGAK@CWeaponDef?$AA@ 100141b4     004ee23f.obj
+ 0002:000021c0       ??_C@_0BI@HCEFFLCB@CContainerRewardHeroDef?$AA@ 100141c0     004ee23f.obj
+ 0002:000021d8       ??_C@_0BE@OBEEDDFG@CExplodingObjectDef?$AA@ 100141d8     004ee23f.obj
+ 0002:000021ec       ??_C@_09LMEOPPEE@CChestDef?$AA@ 100141ec     004ee23f.obj
+ 0002:000021f8       ??_C@_0BG@OLIGADMM@CCreatureGeneratorDef?$AA@ 100141f8     004ee23f.obj
+ 0002:00002210       ??_C@_0L@CJHDJLKJ@CTrophyDef?$AA@ 10014210     004ee23f.obj
+ 0002:0000221c       ??_C@_0M@MLLGPJND@CStealthDef?$AA@ 1001421c     004ee23f.obj
+ 0002:00002228       ??_C@_07LDBNMECM@CBedDef?$AA@ 10014228     004ee23f.obj
+ 0002:00002230       ??_C@_0BD@CCBGJECI@CPerceivedThingDef?$AA@ 10014230     004ee23f.obj
+ 0002:00002244       ??_C@_0BB@GCNGHKCN@CCreatureModeDef?$AA@ 10014244     004ee23f.obj
+ 0002:00002258       ??_C@_08OJFKCIFP@CHeroDef?$AA@ 10014258     004ee23f.obj
+ 0002:00002264       ??_C@_09HNBCKMDI@CClockDef?$AA@ 10014264     004ee23f.obj
+ 0002:00002270       ??_C@_0O@IHDDDBBF@CSpotLightDef?$AA@ 10014270     004ee23f.obj
+ 0002:00002280       ??_C@_09FBNDNDHK@CLightDef?$AA@ 10014280     004ee23f.obj
+ 0002:0000228c       ??_C@_08DNLNCACI@CDoorDef?$AA@ 1001428c     004ee23f.obj
+ 0002:00002298       ??_C@_08FJJGDJIA@CWifeDef?$AA@ 10014298     004ee23f.obj
+ 0002:000022a4       ??_C@_0N@MOMFFMMC@CBuyHouseDef?$AA@ 100142a4     004ee23f.obj
+ 0002:000022b4       ??_C@_0BB@PNIEJAFI@CBuyableHouseDef?$AA@ 100142b4     004ee23f.obj
+ 0002:000022c8       ??_C@_0BC@FGKIJMNG@CVillageMemberDef?$AA@ 100142c8     004ee23f.obj
+ 0002:000022dc       ??_C@_0M@EDBCCJAH@CVillageDef?$AA@ 100142dc     004ee23f.obj
+ 0002:000022e8       ??_C@_0N@HJOEMFGC@CReadableDef?$AA@ 100142e8     004ee23f.obj
+ 0002:000022f8       ??_C@_08IDKIMOGO@CLookDef?$AA@ 100142f8     004ee23f.obj
+ 0002:00002304       ??_C@_0BC@BGOMMHE@CInventoryItemDef?$AA@ 10014304     004ee23f.obj
+ 0002:00002318       ??_C@_0BH@EDNJHHNO@CCreatureNavigationDef?$AA@ 10014318     004ee23f.obj
+ 0002:00002330       ??_C@_0BH@HEMMDANP@CTimeAppearanceFadeDef?$AA@ 10014330     004ee23f.obj
+ 0002:00002348       ??_C@_0BD@HLGIPEPM@CSmokeGeneratorDef?$AA@ 10014348     004ee23f.obj
+ 0002:0000235c       ??_C@_0BC@LILJIFNE@CHighlightItemDef?$AA@ 1001435c     004ee23f.obj
+ 0002:00002370       ??_C@_0O@FEANBFIL@CHeroMorphDef?$AA@ 10014370     004ee23f.obj
+ 0002:00002380       __real@42480000            10014380     00666d40.obj
+ 0002:00002384       ??_C@_0P@BOGKAFI@CAppearanceDef?$AA@ 10014384     006a9dd0.obj
+ 0002:00002394       ??_C@_0CM@LADFDFAN@CThingPlayerCreature?3?3ConstructF@ 10014394     006a9dd0.obj
+ 0002:000023c0       ??_C@_00CNPNBAHC@?$AA@     100143c0     006a9dd0.obj
+ 0002:000023c4       ??_C@_0CM@JLBIGGMO@CThingPlayerCreature?3?3ConstructF@ 100143c4     006a9dd0.obj
+ 0002:000023f0       __real@00000000            100143f0     006afa40.obj
+ 0002:000023f4       ??_7CTCPhysicsLight@@6B@   100143f4     00723400.obj
+ 0002:000023f8       ??_7CTCPhysicsStandard@@6B@ 100143f8     00723f90.obj
+ 0002:000023fc       ??_7CTCPhysicsControlled@@6B@ 100143fc     00724f50.obj
+ 0002:00002400       __real@3ff0000000000000    10014400     00725060.obj
+ 0002:00002408       __real@3be56042            10014408     00725060.obj
+ 0002:0000240c       __real@bbe56042            1001440c     00725060.obj
+ 0002:00002410       __real@3e22f983            10014410     00725060.obj
+ 0002:00002414       __real@3d4ccccd            10014414     00725060.obj
+ 0002:00002418       __real@3e4bc6a8            10014418     00725290.obj
+ 0002:0000241c       __real@3f000000            1001441c     00725290.obj
+ 0002:00002420       __real@40400000            10014420     00725500.obj
+ 0002:00002424       ??_C@_06CBNGNPJL@bitset?$AA@ 10014424     00725500.obj
+ 0002:0000242c       __real@3e000000            1001442c     00725500.obj
+ 0002:00002430       __real@3c23d70a            10014430     00725500.obj
+ 0002:00002434       __real@3a83126f            10014434     00725500.obj
+ 0002:00002438       __real@41600000            10014438     00725500.obj
+ 0002:0000243c       __real@40a00000            1001443c     00725a30.obj
+ 0002:00002440       __real@40900000            10014440     00725c40.obj
+ 0002:00002444       __real@41f00000            10014444     00726160.obj
+ 0002:00002448       __real@3b360b61            10014448     00726160.obj
+ 0002:0000244c       ??_7CTCPhysicsNavigator@@6B@ 1001444c     007266c0.obj
+ 0002:00002450       ??_C@_0BF@KCFPPJKH@TELEPORT_OUTOF_LIMBO?$AA@ 10014450     008ca170.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

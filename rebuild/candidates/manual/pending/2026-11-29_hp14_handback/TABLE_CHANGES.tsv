@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?OnCreate@CTCPhysicsStandard@@QAEXXZ	00724010	00724f80	HP14 item 1 (unit hp14_ctcpc_oncreate): with the polymorphic base the row's local CTCPhysicsStandard::OnCreate overrides slot 4, so the qualified base call binds ?OnCreate@CTCPhysicsStandard@@UAEXXZ (reloc_identity on the new object, evidence/i1/callee.tsv), the PDB self at 0x00724010; that pair already has its line (witness 007268d0), so the stand-in line goes
+add	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	006441be	00437840	HP14 item 3 (unit hp14_minimap_3): the CPlayerGui forward's one relocation, re-derived from its new object (evidence/i3/callee.tsv; was the stand-in ?Run_006441be@Sub@@QAEXXZ, never tabled)
+add	?IsActive@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00643e09	00437860	HP14 item 3 (unit hp14_minimap_3): as above (was ?Run_00643e09@Sub@@QAEXXZ, never tabled; the target's self is its Leaf line, R507-4)
+add	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	0064e019	004378d0	HP14 item 3 (unit hp14_minimap_3): as above (was ?Run_0064e019@Sub@@QAEXXZ, never tabled)

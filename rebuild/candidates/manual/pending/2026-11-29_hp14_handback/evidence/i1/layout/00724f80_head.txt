@@ -1,0 +1,55 @@
+         0 | struct CTCPhysicsStandard
+         0 |   class CTCPhysicsBase (base)
+         0 |     void * __vftable
+         4 |     long sub
+         8 |     unsigned char[4] _pad_0x08
+        12 |     float Position_X
+        16 |     float Position_Y
+        20 |     float Position_Z
+        24 |     float OldPosition_X
+        28 |     float OldPosition_Y
+        32 |     float OldPosition_Z
+        36 |     long OldPositionLastFrameSet
+        40 |     float Velocity_X
+        44 |     float Velocity_Y
+        48 |     float Velocity_Z
+        52 |     float Radius
+        56 |     CDefPointeeBase * PhysicsDef_Object
+        60 |     unsigned char[4] OldMoving
+        64 |   unsigned char[72] _standard
+           | [sizeof=136, align=1,
+           |  nvsize=136, nvalign=1]
+
+         0 | struct CTCPhysicsControlled
+         0 |   struct CTCPhysicsStandard (base)
+         0 |     class CTCPhysicsBase (base)
+         0 |       void * __vftable
+         4 |       long sub
+         8 |       unsigned char[4] _pad_0x08
+        12 |       float Position_X
+        16 |       float Position_Y
+        20 |       float Position_Z
+        24 |       float OldPosition_X
+        28 |       float OldPosition_Y
+        32 |       float OldPosition_Z
+        36 |       long OldPositionLastFrameSet
+        40 |       float Velocity_X
+        44 |       float Velocity_Y
+        48 |       float Velocity_Z
+        52 |       float Radius
+        56 |       CDefPointeeBase * PhysicsDef_Object
+        60 |       unsigned char[4] OldMoving
+        64 |     unsigned char[72] _standard
+       136 |   class C3DVector ImpulseVelocity
+       136 |     float X
+       140 |     float Y
+       144 |     float Z
+       148 |   class C3DVector ForcedMoveToPos
+       148 |     float X
+       152 |     float Y
+       156 |     float Z
+       160 |   unsigned char ForcedFlags
+       164 |   float RenderZOffset
+       168 |   float LastRenderZOffset
+           | [sizeof=172, align=4,
+           |  nvsize=172, nvalign=4]

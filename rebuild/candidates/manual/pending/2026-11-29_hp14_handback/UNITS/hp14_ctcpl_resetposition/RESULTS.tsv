@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00723320	ACCEPT	?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z	HP14 item 1 (F506-2): the virtual letter over engine/CTCPhysicsBase.h FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS (CTCPhysicsBase's retail slot list on the flat layout view; R484-1 layout equal)

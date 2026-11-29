@@ -1,0 +1,7 @@
+i3	004374f0	-	-	-	-	pairs_same hard_new=0
+i3	00437840	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	006441be	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	closed	SELF
+i3	00437840	-	-	-	-	pairs_differ hard_new=0
+i3	00437860	?IsActive@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00643e09	-	closed	NO_SELF
+i3	00437860	-	-	-	-	pairs_differ hard_new=0
+i3	004378d0	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	0064e019	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	closed	SELF
+i3	004378d0	-	-	-	-	pairs_differ hard_new=0
