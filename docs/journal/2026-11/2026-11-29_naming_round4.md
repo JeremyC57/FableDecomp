@@ -438,3 +438,15 @@ the retry. Per batch, each compared with the one before:
   - all in HOLDS.tsv.
 - **0x00AEDDC0 (HS2, R505-3):** an unscoped census of 61 compiled rows: no old-spelling binder outside the row and no second definer
   of the new spelling. Strict PASS, pk 0 NEQ at HEAD and new. Catalog relabel; 1 move. `IsEmitter2D` is booked as debt.
+
+**HP11 landed** (`batches/2026-11-29_landing_hp11_{headers,cgst,msgishitby}/`, rulings RHP11-1..6): 3 headers, 30 rows, 28 moves.
+- **Headers:** gen_virtuals.py wrote three derived-class override lists with no hand edit: CGameScriptThing 79 of 79 slots,
+  CCombatSequenceGeneric 20 of 20, CScriptGameResourceObjectScriptedThing 31 of 31. The coordinator reran each probe on today's tree,
+  and each dropped override flips its slot alone. equiv: 0 of 79 includers differ; the token flags 79 of 79.
+- **CGST:** port_cgst.py moved 30 rows onto the list. HP11 had run no pk on the 10 strict-debt rows, so the coordinator ran it after
+  landing. 3 objects carry leaf-referenced NEQ strong copies (GetEvent stubs, IS_THING_ALIVE): those rows were reverted and held
+  (R502-2), and 0x008D0FB0's relabel was withdrawn. 27 land, exactly 27 moves.
+- **MsgIsHitBy unit:** a census of all 257 namers, then 0x00DA7830 + 0x00F09950 + the self 0x004AAB30. The leaf-referenced IsAlive
+  copy is now EQ, which clears HP10's R502-2 hold. 1 move.
+- **Launched HP12:** the 8 CGST out-of-shape rows, CCombatSequenceGeneric's and the third class's rows, 0x009F2E70 as Option S on
+  0x009F2E20, and CPlayerGui's MiniMap rows. Its 13 CPlayerGui rows do not overlap NF506's 20 binders of 0x013B8790.
