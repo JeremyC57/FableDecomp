@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00816150	ACCEPT	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	HP17 item 2 (R502-2): the held letter respell (virtual Init, NF505 V2 / NF506 V4) plus the same-TU CPersistTraits<float>::TransferIn copy given the genuine body of 0x0040F7E0 (pk NEQ 27v135 -> EQ 135v135; leaf raw-equal; spelling unchanged)

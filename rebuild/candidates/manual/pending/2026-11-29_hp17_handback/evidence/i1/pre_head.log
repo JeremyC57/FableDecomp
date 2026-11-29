@@ -1,0 +1,3 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/72/CTCSimpleAppearanceMorph_OnCreate_007275c0.cpp
+FAIL /home/user/FableDecomp/rebuild/src/compiled/00/72/CTCSimpleAppearanceMorph_OnCreate_007275c0_test.cpp clang: error: no such file or directory: '/home/user/FableDecomp/rebuild/src/compiled/00/72/CTCSimpleAppearanceMorph_OnCreate_007275c0_test.cpp'
+PRE_DONE

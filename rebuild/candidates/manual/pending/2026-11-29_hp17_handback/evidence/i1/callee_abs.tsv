@@ -1,0 +1,5 @@
+row	symbol	target	self_at_target	verdict
+007275c0	??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z	007086f0	-	TARGET_OPEN:split_fixable
+007275c0	??2@YAPAXI@Z	00bfea1a	-	DIFF_AT_CLOSED
+007275c0	?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z	006ca950	-	TARGET_OPEN:split_fixable
+007275c0	?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z	007222f0	?Reset@CCountedPointer_007222b0@@QAEXPAX@Z	TARGET_OPEN:split_fixable

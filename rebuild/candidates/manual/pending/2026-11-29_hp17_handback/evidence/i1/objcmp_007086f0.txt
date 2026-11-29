@@ -1,0 +1,4 @@
+graded True ??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z
+leaf_raw_equal True leaf_masked_equal True 182 182
+DEF ??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z strong/code -> pickany/code
+DEF ?ReferenceGetSubDefCTextureReplacementDef@?A0x3420ba7d@@YAP8CDefClassBase@@BE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@ZXZ - -> strong/code

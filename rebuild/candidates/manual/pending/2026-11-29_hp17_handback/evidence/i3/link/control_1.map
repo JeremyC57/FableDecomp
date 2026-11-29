@@ -1,0 +1,71 @@
+ control_1
+
+ Timestamp is 6b0cb200 (Sun Nov 29 23:15:12 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000534H .text                   CODE
+ 0002:00000000 00000018H .rdata                  DATA
+ 0002:00000018 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0001:00000000       ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ 10001000 f   00442760.obj
+ 0001:00000001       ??B?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QBE_NXZ 10001001 f i 00644393.obj
+ 0001:00000009       ??C?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QBEPAVCMultiStatBar@NPlayerGui@@XZ 10001009 f i 00644393.obj
+ 0001:0000000c       ?ClearPrimitivesIfNecessary@CDrawStatUpdates@NPlayerGui@@UAEXXZ 1000100c f   00644393.obj
+ 0001:00000030       ?SetMoralityChange@CDrawStatUpdates@NPlayerGui@@QAEXJ@Z 10001030 f i 00437930.obj
+ 0001:00000040       ??C?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ 10001040 f i 00437930.obj
+ 0001:00000050       ?AddMoralityChange@CPlayerGui@@QAEXJ@Z 10001050 f   00437930.obj
+ 0001:00000060       ?IsDead@CThing@@QBE_NXZ    10001060 f i 0043a080.obj
+ 0001:00000070       ?GetPlayerGuiDef@@YAPBVCPlayerGuiDef@@XZ 10001070 f i 0043a080.obj
+ 0001:000000b0       ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ 100010b0 f i 0043a080.obj
+ 0001:000000c0       ??C?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QBEPAVCDrawAutoPickups@NPlayerGui@@XZ 100010c0 f i 0043a080.obj
+ 0001:000000d0       ??C?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QBEPAVCDrawPerceivers@NPlayerGui@@XZ 100010d0 f i 0043a080.obj
+ 0001:000000e0       ??C?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QBEPAVCDrawDamage@NPlayerGui@@XZ 100010e0 f i 0043a080.obj
+ 0001:000000f0       ??C?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEPAVCDrawQuestInfo@NPlayerGui@@XZ 100010f0 f i 0043a080.obj
+ 0001:00000100       ??C?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QBEPAVCDrawGuildSeal@NPlayerGui@@XZ 10001100 f i 0043a080.obj
+ 0001:00000110       ??C?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QBEPAVCDrawQuickAccessIcons@NPlayerGui@@XZ 10001110 f i 0043a080.obj
+ 0001:00000120       ??C?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEPAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ 10001120 f i 0043a080.obj
+ 0001:00000130       ??1CScriptScreenText@NPlayerGui@@QAE@XZ 10001130 f i 0043a080.obj
+ 0001:00000150       ??1CScreenMessage@NPlayerGui@@QAE@XZ 10001150 f i 0043a080.obj
+ 0001:00000160       ?GetPlayerCharacter@CPlayer@@QBEPAVCThing@@XZ 10001160 f i 0043a080.obj
+ 0001:00000170       ??_GCScriptScreenText@NPlayerGui@@QAEPAXI@Z 10001170 f i 0043a080.obj
+ 0001:000001a0       ??_GCScreenMessage@NPlayerGui@@QAEPAXI@Z 100011a0 f i 0043a080.obj
+ 0001:000001c0       ?erase@?$CList@VCScriptScreenText@NPlayerGui@@@@QAEPAU?$SListNode@VCScriptScreenText@NPlayerGui@@@@PAU2@@Z 100011c0 f i 0043a080.obj
+ 0001:00000200       ?erase@?$CList@VCScreenMessage@NPlayerGui@@@@QAEPAU?$SListNode@VCScreenMessage@NPlayerGui@@@@PAU2@@Z 10001200 f i 0043a080.obj
+ 0001:00000230       ?Update@CPlayerGui@@QAEX_N@Z 10001230 f   0043a080.obj
+ 0001:0000044e       ??0__true_type@std@@QAE@XZ 1000144e f i 0064e0a1.obj
+ 0001:00000451       ??0?$allocator@J@std@@QAE@XZ 10001451 f i 0064e0a1.obj
+ 0001:00000454       ??1?$allocator@J@std@@QAE@XZ 10001454 f i 0064e0a1.obj
+ 0001:00000455       ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ 10001455 f i 0064e0a1.obj
+ 0001:00000456       ??1?$allocator@PAVCEnginePrimitiveHandle@@@std@@QAE@XZ 10001456 f i 0064e0a1.obj
+ 0001:00000457       ?deallocate@?$allocator@PAVCEnginePrimitiveHandle@@@std@@QAEXPAPAVCEnginePrimitiveHandle@@I@Z 10001457 f i 0064e0a1.obj
+ 0001:0000046b       ?deallocate@?$allocator@J@std@@QAEXPAJI@Z 1000146b f i 0064e0a1.obj
+ 0001:0000047f       ??0?$allocator@J@std@@QAE@ABV01@@Z 1000147f f i 0064e0a1.obj
+ 0001:00000484       ??$__destroy_aux@PAPAVCEnginePrimitiveHandle@@@std@@YAXPAPAVCEnginePrimitiveHandle@@0ABU__true_type@0@@Z 10001484 f i 0064e0a1.obj
+ 0001:00000485       ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z 10001485 f i 0064e0a1.obj
+ 0001:00000486       ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ 10001486 f i 0064e0a1.obj
+ 0001:00000494       ??1?$_STLP_alloc_proxy@PAPAVCEnginePrimitiveHandle@@PAV1@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ 10001494 f i 0064e0a1.obj
+ 0001:00000495       ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z 10001495 f i 0064e0a1.obj
+ 0001:000004a0       ??$__destroy@PAPAVCEnginePrimitiveHandle@@PAV1@@std@@YAXPAPAVCEnginePrimitiveHandle@@00@Z 100014a0 f i 0064e0a1.obj
+ 0001:000004a1       ??$__destroy@PAJJ@std@@YAXPAJ00@Z 100014a1 f i 0064e0a1.obj
+ 0001:000004a2       ??1?$_Vector_base@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ 100014a2 f i 0064e0a1.obj
+ 0001:000004b0       ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z 100014b0 f i 0064e0a1.obj
+ 0001:000004bf       ??$_Destroy@PAPAVCEnginePrimitiveHandle@@@std@@YAXPAPAVCEnginePrimitiveHandle@@0@Z 100014bf f i 0064e0a1.obj
+ 0001:000004c0       ??$_Destroy@PAJ@std@@YAXPAJ0@Z 100014c0 f i 0064e0a1.obj
+ 0001:000004c1       ??1?$vector@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ 100014c1 f i 0064e0a1.obj
+ 0001:000004cf       ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z 100014cf f i 0064e0a1.obj
+ 0001:000004de       ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ 100014de f i 0064e0a1.obj
+ 0001:000004ec       ??1CDrawBase@NPlayerGui@@QAE@XZ 100014ec f i 0064e0a1.obj
+ 0001:000004fb       ??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z 100014fb f   0064e0a1.obj
+ 0002:00000000       ??_C@_0O@ICPGPMLM@PLAYER_GUI_PC?$AA@ 10002000     0043a080.obj
+ 0002:00000010       ??_7CDrawStatUpdates@NPlayerGui@@6B@ 10002010     0064e0a1.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

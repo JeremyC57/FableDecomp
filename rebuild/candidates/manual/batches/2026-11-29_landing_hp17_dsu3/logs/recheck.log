@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00437930   MATCH            PASS   AddMoralityChange
+0043a080   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0043a080   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0043a080   WARN RELOC_NAME: ?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ -> 00643eb1 labelled '_global::Nop_ret0_00643eb1'
+0043a080   RELOCATION_MATCH PASS   Update
+0064e0a1   RELOCATION_MATCH PASS   CDrawStatUpdates
+
+WINS: 3
+  00437930 MATCH CPlayerGui::?AddMoralityChange@CPlayerGui@@QAEXJ@Z
+  0043a080 RELOCATION_MATCH CPlayerGui::?Update@CPlayerGui@@QAEX_N@Z
+  0064e0a1 RELOCATION_MATCH NPlayerGui::CDrawStatUpdates::??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

@@ -63,8 +63,9 @@ class CSubtitleRenderer { public:
     void Update(bool paused);                               // 0x004930D7
 };
 namespace NHeroInformationScreens { class CManager { public: void Update(); }; }   // 0x0066E8EE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES               // HP17 (RHP16-2): the class from its shared header
+#include "engine/NPlayerGui_CDrawStatUpdates.h"
 namespace NPlayerGui {
-class CDrawStatUpdates { public: void Update(); };                 // 0x0064A060
 class CDrawAutoPickups { public: void Update(); };                 // 0x00643EB1
 class CDrawPerceivers { public: void Update(); };                  // 0x0064A1AE
 class CDrawDamage { public: void Update(); };                      // 0x00644CE2

@@ -1,0 +1,61 @@
+ control_0
+
+ Timestamp is 6b0cb03c (Sun Nov 29 23:07:40 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000009f6H .text                   CODE
+ 0002:00000000 00000062H .rdata                  DATA
+ 0002:00000062 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0001:00000000       ??0CParsedItem@@QAE@XZ     10001000 f i 009ba900.obj
+ 0001:00000010       ??1CParsedItem@@QAE@XZ     10001010 f i 009ba900.obj
+ 0001:00000020       ?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ 10001020 f   009ba900.obj
+ 0001:00000090       ?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ 10001090 f   009ba6f0.obj
+ 0001:00000130       ??0CCharStringData@@QAE@PBD@Z 10001130 f i 0099f690.obj
+ 0001:00000150       ??0CCharStringData@@QAE@PBDK@Z 10001150 f i 0099f690.obj
+ 0001:00000180       ??0CCharString@@QAE@ABV0@@Z 10001180 f i 0099f690.obj
+ 0001:000001c0       ??1CCharString@@QAE@XZ     100011c0 f i 0099f690.obj
+ 0001:000001d0       ?AllocStringData@CCharString@@QAEPAVCCharStringData@@PBDJ@Z 100011d0 f i 0099f690.obj
+ 0001:00000230       ??0CCharString@@QAE@PBDJ@Z 10001230 f i 0099f690.obj
+ 0001:00000270       ??H@YI?AVCCharString@@PBDABV0@@Z 10001270 f   0099f690.obj
+ 0001:00000310       ?IsFloat@CParsedItem@@QBE_NXZ 10001310 f i 009ba650.obj
+ 0001:00000320       ?IsInteger@CParsedItem@@QBE_NXZ 10001320 f i 009ba650.obj
+ 0001:00000330       ?GetFloat@CParsedItem@@QBEMXZ 10001330 f i 009ba650.obj
+ 0001:00000340       ?GetInteger@CParsedItem@@QBEJXZ 10001340 f i 009ba650.obj
+ 0001:00000350       ?ReadAsFloat@CStringParser@@QAEMXZ 10001350 f   009ba650.obj
+ 0001:000003f0       ?end@CSymbolVectorMap@@QBEPAUSSymbolPair@@XZ 100013f0 f i 009e5170.obj
+ 0001:00000400       ?Find@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z 10001400 f i 009e5170.obj
+ 0001:00000430       ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z 10001430 f   009e5170.obj
+ 0001:00000480       ?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z 10001480 f   009baa90.obj
+ 0001:00000530       ?GetSymbolMap@CPersistContext@@QBEPAVCSymbolMap@@XZ 10001530 f i 0040f7e0.obj
+ 0001:00000540       ?TransferIn@?$CPersistTraits@M@@QBEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 10001540 f   0040f7e0.obj
+ 0001:000005d0       ??8CCharString@@QBE_NPBD@Z 100015d0 f i 00816000.obj
+ 0001:00000600       ??0CDefString@@QAE@XZ      10001600 f i 00816000.obj
+ 0001:00000610       ?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ 10001610 f i 00816000.obj
+ 0001:00000620       ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 10001620 f   00816000.obj
+ 0001:000006b0       ??0?$CPersistTraits@VCDefString@@@@QAE@XZ 100016b0 f i 00816000.obj
+ 0001:000006c0       ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ 100016c0 f i 00816000.obj
+ 0001:000006d0       ??0?$CPersistTraits@M@@QAE@XZ 100016d0 f i 00816000.obj
+ 0001:000006e0       ??1CStringParser@@UAE@XZ   100016e0 f i 00816000.obj
+ 0001:00000710       ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 10001710 f   00816000.obj
+ 0001:00000860       ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 10001860 f   00816150.obj
+ 0002:00000000       ??_C@_00CNPNBAHC@?$AA@     10002000     009ba6f0.obj
+ 0002:00000004       ??_C@_0BF@CDIHJKFC@Error?5parsing?5string?$AA@ 10002004     009ba6f0.obj
+ 0002:0000001c       __real@00000000            1000201c     009ba650.obj
+ 0002:00000020       ??_C@_0BE@JCONHCEG@Error?5parsing?5float?$AA@ 10002020     009ba650.obj
+ 0002:00000034       ??_C@_01ODHLEDKK@?$CI?$AA@ 10002034     009baa90.obj
+ 0002:00000038       ??_C@_01PKGAHCOL@?$CJ?$AA@ 10002038     009baa90.obj
+ 0002:0000003c       ??_C@_0M@PMAPIENO@?5?3?5error?5?3?5?$AA@ 1000203c     009baa90.obj
+ 0002:00000048       ??_C@_0BH@MMJLNBA@Unable?5to?5find?5symbol?5?$AA@ 10002048     0040f7e0.obj
+ 0002:00000060       ??_C@_01IHBHIGKO@?0?$AA@   10002060     00816000.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

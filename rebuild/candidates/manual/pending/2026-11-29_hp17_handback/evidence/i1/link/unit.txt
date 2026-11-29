@@ -1,0 +1,4 @@
+## set 0: 4 objects, duplicates 1 
+  DUP ??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z 007086f0.obj 007070d0.obj;
+## set 1: 4 objects, duplicates 0 
+## added by set 1: 0

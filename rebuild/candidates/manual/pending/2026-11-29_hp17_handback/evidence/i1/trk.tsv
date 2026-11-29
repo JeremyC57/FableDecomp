@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	007086f0	split_fixable	agree_pdb	2	1	unit:007086f0,unit:007275c0	??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z (007070d0,self)

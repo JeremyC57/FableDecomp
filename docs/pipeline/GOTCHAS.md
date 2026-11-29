@@ -616,3 +616,4 @@
 - **A batch chain must export FABLE_HDR_OVERLAY for the new-side compile only** (NF510 F510-2, 2026-11-29). If the HEAD compile sees the overlay too, an Option S thin row's "HEAD" object is built against the batch owner, so HEAD v new reads ALL_EQ for the wrong reason. Recompile HEAD with the overlay unset.
 - **An Option S thin row keeps its own `// Retail-asm:` line when its owner runs a shared asm helper** (NF510 F3V, 2026-11-29). purity.py grades a thin row `retail_asm` only through that line; without it the row reads `genuine`.
 - **`naming_status.row_sha1` takes the catalog Source path** (`00/40/x.cpp`), not `rebuild/src/compiled/...`. Given a full path it returns "" silently.
+- **The lane env.sh `cd`s into the repo** (HP17, 2026-11-29). A relative path written after `source $S/wine/env.sh` lands in the repo (HP17's `work/inc_head`). Agents write only to absolute paths under their own folder.

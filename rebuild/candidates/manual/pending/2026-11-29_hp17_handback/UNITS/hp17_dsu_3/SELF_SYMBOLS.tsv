@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00437930	?AddMoralityChange@CPlayerGui@@QAEXJ@Z	MATCH	?AddMoralityChange@CPlayerGui@@QAEXJ@Z
+0043a080	?Update@CPlayerGui@@QAEX_N@Z	RELOCATION_MATCH	?Update@CPlayerGui@@QAEX_N@Z
+0064e0a1	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

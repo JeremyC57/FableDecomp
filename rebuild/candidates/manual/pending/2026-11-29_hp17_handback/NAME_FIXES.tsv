@@ -1,0 +1,2 @@
+address	symbol_or_class	correct	evidence	wrong_spellings_seen
+0040f7e0	CPersistTraits<float>::TransferIn	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	Ego_r 0040c690 / FableWin 01898880 (both sets; engine/CPersistTraits.h declares it; 0x0040F7B0 already binds it)	?TransferIn@?$CPersistTraits@M@@QBEXAAVCPersistContext@@AAVCStringParser@@PAM@Z (the landed self); ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z (the copy name in 0x00816000 / 0x00816150, and other TU-mate copies)

@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 1 
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 00816150.obj 00816000.obj;
+## set 1: 9 objects, duplicates 1 
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 00816150.obj 00816000.obj;
+## added by set 1: 0

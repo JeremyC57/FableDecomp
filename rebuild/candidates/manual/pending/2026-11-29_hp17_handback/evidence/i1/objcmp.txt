@@ -1,0 +1,37 @@
+graded True ?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 240 240
+DEF ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z - -> pickany/code
+DEF ??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z - -> pickany/code
+DEF ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z - -> pickany/code
+DEF ??0?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@W4ENullDef@@@Z - -> pickany/code
+DEF ??0?$CDefPointer@VCTextureReplacementDef@@@@QAE@XZ pickany/code -> -
+DEF ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@VCTextureReplacementDef@@@@QAE@XZ pickany/code -> -
+DEF ??A?$CArray@VCEntry@CTextureReplacementDef@@@@QBEABVCEntry@CTextureReplacementDef@@I@Z - -> pickany/code
+DEF ??ACEntryArray@CTextureReplacementDef@@QBEABVCEntry@1@J@Z pickany/code -> -
+DEF ??C?$CDefPointer@$$CBVCTextureReplacementDef@@@@QBEPBVCTextureReplacementDef@@XZ - -> pickany/code
+DEF ??C?$CDefPointer@VCTextureReplacementDef@@@@QBEPAVCTextureReplacementDef@@XZ pickany/code -> -
+DEF ??_C@_0BH@PDGNBLOP@CTextureReplacementDef?$AA@ - -> pickany/data
+DEF ?AddRef@CDefBase@@QAEXXZ pickany/code -> -
+DEF ?AddRef@CIVCountedPointeeBase@@QBEXXZ - -> pickany/code
+DEF ?Assign@?$CDefPointer@$$CBVCTextureReplacementDef@@@@AAEXPAVCDefPointeeBase@@@Z - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCTextureReplacementDef@@@@QBEPBVCTextureReplacementDef@@XZ - -> pickany/code
+DEF ?Get@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ - -> pickany/code
+DEF ?GetEntry@CTextureReplacementDef@@QBEABVCEntry@1@J@Z - -> pickany/code
+DEF ?GetNoEntries@CTextureReplacementDef@@QBEJXZ - -> pickany/code
+DEF ?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z strong/code -> -
+DEF ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ - -> pickany/code
+DEF ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ - -> pickany/code
+DEF ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ - -> pickany/code
+DEF ?Release@?$CDefPointer@$$CBVCTextureReplacementDef@@@@QAEXXZ - -> pickany/code
+DEF ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ - -> pickany/code
+DEF ?Release@CDefBase@@QAEXXZ pickany/code -> -
+DEF ?StatGetTypeName@CTextureReplacementDef@@SI?AVCCharString@@XZ - -> pickany/code
+DEF ?size@?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@CEntryArray@CTextureReplacementDef@@QBEJXZ pickany/code -> -
+UND ??0CCharString@@QAE@PBDJ@Z - new
+UND ??1CCharString@@QAE@XZ - new
+UND ?FindDef_CDefClassBase_GetSubDef_007086f0_0@@YAPAXXZ head -
+UND ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z - new
+BODY_DIFF ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ 17 27

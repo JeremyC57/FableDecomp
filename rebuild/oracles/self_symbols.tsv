@@ -9618,7 +9618,7 @@ address	symbol	status	leaf_given
 00727200	?CTCPhysicsNavigator_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsNavigator@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00727500	?for_each@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	RELOCATION_MATCH	for_each
 007275b0	?Get@T@@QAEHXZ	MATCH	vfunc_29
-007275c0	?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ	RELOCATION_MATCH	OnCreate
+007275c0	?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ
 007276b0	?GetClassTypeName@CTCSimpleAppearanceMorph@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCSimpleAppearanceMorph@@UBE?AVCCharString@@XZ
 007276d0	?CTCSimpleAppearanceMorph_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00727c20	?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAU?$vector@VCMeshInfo@NGraphicAppearance@@@@@Z	RELOCATION_MATCH	GetMeshesUsed
@@ -28634,3 +28634,5 @@ address	symbol	status	leaf_given
 004a2d70	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	RELOCATION_MATCH	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z
 00c8bb20	@ov_read@28	RELOCATION_MATCH	@ov_read@28
 00c8bee0	@ov_read_float@16	RELOCATION_MATCH	@ov_read_float@16
+007086f0	??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z
+0064e0a1	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

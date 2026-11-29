@@ -1,0 +1,7 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/CPlayerGui_AddMoralityChange_00437930.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_AddMoralityChange_00437930_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+TOOLCHAIN_ONLY /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_Update_0043a080_test.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71/include/functional:154:12: error: expected a qualified name after 'typename' /tmp/claude-0/-home-user-Fab
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/64/NPlayerGuiCDrawStatUpdates_CDrawStatUpdates_0064e0a1.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/64/NPlayerGuiCDrawStatUpdates_CDrawStatUpdates_0064e0a1_test.cpp
+PRE_DONE

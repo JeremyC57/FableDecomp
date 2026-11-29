@@ -18,33 +18,31 @@
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
 
-#include "fable_string.h"
+// Header port (HP17, 2026-11-29; R495-1 with the 0x007275C0 route-2 pilot): the explicit specialization this row defined strongly, on
+//   a row-local CTextureReplacementDef / CDefinitionManager, would clash (LNK4006 / LNK2005) with the pick-any COMDAT that 0x007275C0
+//   now emits from engine/CDefClassBase_GetSubDef.h for the same instance (pk EQ here). The row now instantiates that shared body (the
+//   same statements) on engine/CTextureReplacementDef.h and takes its address in an anonymous-namespace helper, so it emits the one
+//   pick-any COMDAT too (the landed 0x006D3EF0 / 0x008C7A70 form).
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#include "fable_string.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefPointer.h"
-
-class CTextureReplacementDef : public CSubDefClassBase {                    // RTTI .?AVCTextureReplacementDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTextureReplacementDef", -1); }   // ?StatGetTypeName@CTextureReplacementDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CTextureReplacementDef@@UAEKXZ
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-template <>
-bool CDefClassBase::GetSubDef<CTextureReplacementDef>(CDefPointer<const CTextureReplacementDef>* out) const
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CTextureReplacementDef.h"
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the shared GetSubDef<CTextureReplacementDef> so this object emits it out of
+// line as a pick-any COMDAT (retail 0x007086F0 is that out-of-line copy). Internal to this TU; never called.
+bool (CDefClassBase::* ReferenceGetSubDefCTextureReplacementDef())(CDefPointer<const CTextureReplacementDef>*) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CTextureReplacementDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
+    return &CDefClassBase::GetSubDef<CTextureReplacementDef>;
+}
 }

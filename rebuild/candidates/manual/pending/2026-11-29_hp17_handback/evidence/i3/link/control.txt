@@ -1,0 +1,5 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 1 
+  DUP ??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z 0064e0a1_new_copy.obj 0064e0a1.obj;
+## added by set 1: 1
+  NEWDUP ??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z 0064e0a1_new_copy.obj 0064e0a1.obj;

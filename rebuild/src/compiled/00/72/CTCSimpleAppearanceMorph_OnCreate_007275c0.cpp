@@ -45,55 +45,21 @@ struct CMeshMorphSet {                                  // CTCAppearanceMorphBas
     CEngineTextureMorphSet OriginalMeshTextureMorphs;           // +0x0c
 };
 #include "engine/CCountedPointer.h"
-struct CDefBase {
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-    long RefCount;                                      // +0x04
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
-    ~CDefPointer() { if (Object) Object->Release(); }
-    T* operator->() const { return Object; }
-};
-template <class T> struct CDefOut {                     // the out slot (released by the holder below)
-    T* Object;
-    CDefOut() : Object(0) { }
-};
-template <class T> struct CDefHolder {                  // the def read once from the out slot, released at scope end
-    T* Object;
-    CDefHolder(T* object) : Object(object) { }
-    ~CDefHolder() { if (Object) Object->Release(); }
-    T* operator->() const { return Object; }
-};
-class CTextureReplacementDef : public CDefBase { public:
-    class CEntry { public: unsigned long OriginalTexture; unsigned long ReplacementTexture; };
-    unsigned char _pad08[0x28 - 0x08];
-    struct CEntryArray {                                // CArray<CEntry> (12 bytes)
-        CEntry* m_first; CEntry* m_last; CEntry* m_end;
-        long size() const { return m_last - m_first; }
-        const CEntry& operator[](long i) const { return *(m_first + i); }
-    } Entries;                                          // +0x28
-};
-class CDefClassBase : public CDefBase { public:
-    bool GetSubDef_007086f0(CDefPointer<CTextureReplacementDef>& out);   // 0x007086F0
-};
-void* FindDef_CDefClassBase_GetSubDef_007086f0_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef_007086f0(CDefPointer<CTextureReplacementDef>& out)
-{
-    void* def = FindDef_CDefClassBase_GetSubDef_007086f0_0();
-    if (!def)
-        return false;
-    *(void**)&out = def;
-    return true;
-}
-#pragma auto_inline(on)
+// HP16 item 3 (route-2 pilot, R502-2): the local CDefBase / CDefPointer / CDefOut / CDefHolder / CTextureReplacementDef / CDefClassBase
+//   models and the same-TU noinline GetSubDef_007086f0 stand-in body are gone: the retail def headers (CDefPointer.h, CDefClassBase.h,
+//   CTextureReplacementDef.h) and the genuine member-template body (CDefClassBase_GetSubDef.h, NOINLINE variant), so the TU's copy is
+//   the real ??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z instance.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_HERO_MODIFIER_DRAW_PASS29              // HP17 (RHP16-3): the header's signed GetNoEntries() / GetEntry(i) accessors
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFINITIONMANAGER                // the manager the template body calls (as the landed 0x0066BC10)
+#define FABLE_RETAIL_CRESOURCELIST
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CTextureReplacementDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 class CThing { public:
     unsigned char _pad00[0x70];
     CDefPointer<CDefClassBase> PDef;                    // +0x70
@@ -110,12 +76,12 @@ struct CTCSimpleAppearanceMorph {
 void CTCSimpleAppearanceMorph::OnCreate()
 {
     PMeshMorphSet.Reset(new CMeshMorphSet);
-    CDefClassBase* thingDef = ParentThing->GetPDef().Object;
-    CDefPointer<CTextureReplacementDef> replacements;
-    thingDef->GetSubDef_007086f0(replacements);
-    for (long i = 0; i < replacements->Entries.size(); ++i) {
-        const CTextureReplacementDef::CEntry& entry = replacements->Entries[i];
+    CDefClassBase* thingDef = ParentThing->GetPDef().Get();
+    CDefPointer<const CTextureReplacementDef> replacements;
+    thingDef->GetSubDef(&replacements);
+    for (long i = 0; i < replacements->GetNoEntries(); ++i) {
+        const CTextureReplacementDef::CEntry& entry = replacements->GetEntry(i);
         PMeshMorphSet->OriginalMeshTextureMorphs.AddTextureMorph(entry.OriginalTexture,
-            CCompositeBlendDesc(entry.ReplacementTexture, 3, 0, 0, 0, 255));
+            CCompositeBlendDesc(entry.NewTexture, 3, 0, 0, 0, 255));
     }
 }

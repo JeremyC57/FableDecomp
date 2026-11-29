@@ -1,0 +1,5 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveSphere_vfunc4_00816000.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/81/NHitLocationsCPhysicalPrimitiveSphere_vfunc4_00816000_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_Init_00816150.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/81/NHitLocationsCPhysicalPrimitiveCylinder_Init_00816150_test.cpp
+PRE_DONE

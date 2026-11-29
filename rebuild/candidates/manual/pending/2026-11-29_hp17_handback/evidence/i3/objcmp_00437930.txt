@@ -1,0 +1,3 @@
+graded True ?AddMoralityChange@CPlayerGui@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ?SetMoralityChange@CDrawStatUpdates@NPlayerGui@@QAEXJ@Z - -> pickany/code

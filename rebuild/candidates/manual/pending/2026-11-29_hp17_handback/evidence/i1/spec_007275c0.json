@@ -1,0 +1,44 @@
+{
+ "units": [
+  {
+   "addr": "007275c0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP17/rows/i1/007275c0.cpp",
+   "relpairs_old": [
+    [
+     "??2@YAPAXI@Z",
+     "00bfea1a"
+    ],
+    [
+     "?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z",
+     "006ca950"
+    ],
+    [
+     "?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z",
+     "007086f0"
+    ],
+    [
+     "?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z",
+     "007222f0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z",
+     "007086f0"
+    ],
+    [
+     "??2@YAPAXI@Z",
+     "00bfea1a"
+    ],
+    [
+     "?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z",
+     "006ca950"
+    ],
+    [
+     "?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z",
+     "007222f0"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z	007086f0	007275c0	HP17 item 1 (unit hp17_getsubdef_trd): 0x007275C0 now binds the PDB self ??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z at 0x007086F0 (reloc_identity on the new object, evidence/i1/spec_007275c0.json); that pair has its line (witness 007070d0), so the stand-in line goes. The other 3 pairs re-derive unchanged; 0x007086F0 has no leaf relocation change

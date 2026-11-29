@@ -1,0 +1,4 @@
+007275c0   HEADER_POLICY    -      OnCreate
+007275c0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)

@@ -991,3 +991,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R510-6:** a non-PDB NOADDR inline copy from a row-local container model, not leaf-referenced, is class debt (DEBT_BY_CLASS).
     The reloc_bindings count of the name must not change.
   - **Overlay:** set `FABLE_HDR_OVERLAY` for the new-side compile only (GOTCHAS).
+- **HP17 (2026-11-29; coordinator via the advisor):**
+  - **RHP17-1:** a copy made EQ may keep HEAD's spelling when HEAD already carries the name. Condition: the lander object's defined
+    symbols gain nothing outside the PDB sets. The respell to the PDB spelling is a separate census and unit.
+  - **RHP17-2:** a row-local model of a class that has a shared header is new strict debt even when the owner models it locally, so
+    the TransferIn units hold. HP18 ports the copy body onto engine/CPersistContext.h and engine/CSymbolMap.h, with the owner 0x0040F7E0
+    and its `QBE..PAM` -> `QAE..AAM` respell, under a two-spelling stop rule. If that fails with the difference written, HP17's units
+    land as they are, with one DEBT line per class.
+  - **RHP17-3:** a new `NPlayerGui_<Class>.h` header lands with its rows even though r449d cannot see it. Teaching r449d the mapping
+    waits for a count of what it would newly flag.
+  - **Agents write only to absolute paths under their folder:** env.sh changes directory into the repo (GOTCHAS).

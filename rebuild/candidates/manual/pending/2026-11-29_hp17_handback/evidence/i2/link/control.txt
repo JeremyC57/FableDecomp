@@ -1,0 +1,8 @@
+## set 0: 9 objects, duplicates 1 
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 00816150.obj 00816000.obj;
+## set 1: 10 objects, duplicates 3 
+  DUP ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 00816000_new_copy.obj 00816000.obj;
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 00816000_new_copy.obj 00816000.obj;
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 00816150.obj 00816000.obj;
+## added by set 1: 1
+  NEWDUP ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 00816000_new_copy.obj 00816000.obj;

@@ -5,8 +5,8 @@
 //   AddMoralityChange 0x0044A5D0 matches retail 0x00437920 (+0x28) / 0x00437930 (+0x2c).
 // Layout: NPlayerGui::CDrawStatUpdates (Ego_r.pdb, struct_layouts_egor.tsv: CDrawBase, LastRenownChange, LastMoralityChange, Initialised,
 //   PreviousStats); retail offsets 4 lower than Ego_r's (CDrawBase is 0x28 in retail, engine/NPlayerGui_CDrawBase.h), so
-//   LastMoralityChange is +0x2c, as the landed ctor 0x0064E0A1 models it. No shared header for the class: a row-local model (RHP2-2; the
-//   fields the row writes only, public here as the out-of-line CPlayerGui member reaches them).
+//   LastMoralityChange is +0x2c, as the landed ctor 0x0064E0A1 stores it. HP17: the class from engine/NPlayerGui_CDrawStatUpdates.h;
+//   the store is FableWin.pdb's inline ?SetMoralityChange@CDrawStatUpdates@NPlayerGui@@QAEXJ@Z.
 // HP16 (2026-11-29, HP14 item 3 sub-shapes): was the flat stand-in T::Set(int); the class from engine/CPlayerGui.h (_MEMBERS).
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCHARSTRING
@@ -24,17 +24,10 @@
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CPlayerGui.h"
-#include "engine/NPlayerGui_CDrawBase.h"
-
-namespace NPlayerGui {
-class CDrawStatUpdates : public CDrawBase {
-public:
-    long LastRenownChange;                  // +0x28
-    long LastMoralityChange;                // +0x2c
-};
-}
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES               // HP17 (RHP16-2): the class from its shared header
+#include "engine/NPlayerGui_CDrawStatUpdates.h"
 
 void CPlayerGui::AddMoralityChange(long change)
 {
-    PDrawStatUpdates->LastMoralityChange = change;
+    PDrawStatUpdates->SetMoralityChange(change);
 }

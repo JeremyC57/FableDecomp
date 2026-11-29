@@ -1,0 +1,5 @@
+00816150   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00816150   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00816150   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00816150   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00816150   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)

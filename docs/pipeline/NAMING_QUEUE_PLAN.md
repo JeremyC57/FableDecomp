@@ -185,6 +185,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | NF509 | 8 / 9 / 12 | 2 (+2 thin) | 0x00B751F0 resize copy EQ + 0x00B7F3B0 thin row; CLoadingMemoryFailureHandler dtor Option S unit; 0 CTCPhysicsBase letters left; vorbis_ftoi lsp.c side stays external (R509-1); one-set audit to the owner |
 | 2026-11-29 | HP16 | header lane / 3 | 3 | 0x00724010 qualified base OnCreate closes 0x006B0780; MiniMap unit 2 (0x00437930 closes, 0x00437800 narrows); GetSubDef route-2 pilot holds on an unsigned loop bound (one retry, RHP16-3) |
 | 2026-11-29 | NF510 | 8 / 9 / 12 | 1 (+0 narrowing x2) | P5 datum binders (0x013CAA28 3 -> 2); C3 ctor joins the dtor unit (retail ??_7); F3V vorbisfile vorbis_ftoi static + thin row; s_unit_check extern "C" block read |
+| 2026-11-29 | HP17 | header lane / 3 | 1 (+4 rows no move) | GetSubDef pilot lands (0x007086F0 closes); NPlayerGui_CDrawStatUpdates.h + 3 rows; TransferIn held on shared-header debt (RHP17-2, HP18) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

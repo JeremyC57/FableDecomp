@@ -1,0 +1,8 @@
+address	unit	strict0_head	strict0_new	strict_head	strict_new	leaf	pk_leafref_neq	tracker
+007275c0	hp17_getsubdef_trd	RELOCATION_MATCH	RELOCATION_MATCH	HEADER_POLICY(7)	HEADER_POLICY(4)	raw-equal 240	1 -> 0 (GetSubDef copy EQ at 007086f0)	rec unchanged
+007086f0	hp17_getsubdef_trd	RELOCATION_MATCH	RELOCATION_MATCH	HEADER_POLICY	RELOCATION_MATCH	raw-equal 182	0 -> 0	split_fixable -> agree_pdb (+1)
+00816000	hp17_r502_00816000	RELOCATION_MATCH	RELOCATION_MATCH	HEADER_POLICY	HEADER_POLICY(+2 lines)	raw-equal 324	1 -> 0 (TransferIn copy EQ at 0040f7e0)	agree_unverified -> agree_pdb (+1)
+00816150	hp17_r502_00816150	RELOCATION_MATCH	RELOCATION_MATCH	HEADER_POLICY	HEADER_POLICY(+2 lines)	raw-equal 406	1 -> 0 (TransferIn copy EQ at 0040f7e0)	agree_unverified -> agree_pdb (+1)
+00437930	hp17_dsu_3	MATCH	MATCH	MATCH	MATCH	raw-equal 16	0 -> 0	see NOTES
+0043a080	hp17_dsu_3	RELOCATION_MATCH	RELOCATION_MATCH	HEADER_POLICY(9)	HEADER_POLICY(9)	raw-equal 542	0 -> 0	see NOTES
+0064e0a1	hp17_dsu_3	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	RELOCATION_MATCH	raw-equal 57	0 -> 0	see NOTES

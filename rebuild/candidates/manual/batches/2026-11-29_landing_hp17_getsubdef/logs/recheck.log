@@ -1,0 +1,10 @@
+addr       parity           behav  name
+007086f0   RELOCATION_MATCH PASS   GetSubDef<CTextureReplacementDef>
+007275c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007275c0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 2
+  007086f0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z
+  007275c0 RELOCATION_MATCH CTCSimpleAppearanceMorph::OnCreate

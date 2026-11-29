@@ -1,0 +1,27 @@
+graded True ??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 57 57
+DEF ??$_Destroy@PAJ@std@@YAXPAJ0@Z - -> pickany/code
+DEF ??$_Destroy@PAPAVCEnginePrimitiveHandle@@@std@@YAXPAPAVCEnginePrimitiveHandle@@0@Z - -> pickany/code
+DEF ??$__destroy@PAJJ@std@@YAXPAJ00@Z - -> pickany/code
+DEF ??$__destroy@PAPAVCEnginePrimitiveHandle@@PAV1@@std@@YAXPAPAVCEnginePrimitiveHandle@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAPAVCEnginePrimitiveHandle@@@std@@YAXPAPAVCEnginePrimitiveHandle@@0ABU__true_type@0@@Z - -> pickany/code
+DEF ??0?$allocator@J@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@J@std@@QAE@XZ - -> pickany/code
+DEF ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z - -> pickany/code
+DEF ??0?$vector@JV?$allocator@J@std@@@std@@QAE@XZ pickany/code -> -
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAPAVCEnginePrimitiveHandle@@PAV1@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@J@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@PAVCEnginePrimitiveHandle@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CDrawBase@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ?deallocate@?$allocator@J@std@@QAEXPAJI@Z - -> pickany/code
+DEF ?deallocate@?$allocator@PAVCEnginePrimitiveHandle@@@std@@QAEXPAPAVCEnginePrimitiveHandle@@I@Z - -> pickany/code
+UND ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?EmptyVirtual_00442760@CDrawBase@NPlayerGui@@UAEXXZ head -
+UND _free - new

@@ -615,3 +615,17 @@ agree_pdb 31,900.
   1. 0x0049E740;
   2. one destructor class as a C3-shaped unit, with an object census first;
   3. the lsp.c vorbis_ftoi Option S unit.
+
+**HP17 landed** (`batches/2026-11-29_landing_hp17_{getsubdef,dsu3}/`, rulings RHP17-1..3): 5 rows plus one new header; agree_pdb
+31,902 -> 31,903.
+- **GetSubDef pilot:** the retry with the header's signed accessors is raw-equal. 0x007275C0 lands on the retail def headers, and its
+  owner 0x007086F0 closes (agree_pdb). nf291 closes too.
+- **CDrawStatUpdates:** a new header `engine/NPlayerGui_CDrawStatUpdates.h`, with offsets pinned to retail code. Three rows are on it.
+  0x0064E0A1's vtable slot 1 is now `CDrawBase::ClearPrimitives`.
+- **Held: the TransferIn rows** 0x00816000 / 0x00816150 (RHP17-2). Their EQ copy needs row-local CPersistContext / CSymbolMap models
+  while shared headers exist. HP18 ports them onto the headers, and HP17's units are the fallback.
+- **Repo write:** HP17 wrote under the repo's work/ (env.sh `cd`s into the repo) and moved it out; the tree was clean (GOTCHAS).
+- **HP18 launched** (beside NF511):
+  1. TransferIn on the shared headers, with the owner's respell;
+  2. the GetSubDef family rest and 0x007498E0;
+  3. the CDrawStatUpdates rest plus 0x00437920, and an r449d mapping count.
