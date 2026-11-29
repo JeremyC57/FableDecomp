@@ -74773,7 +74773,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437660'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437660.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437660_test.cpp'
         PassPattern = 'PASS_00437660'
@@ -74899,14 +74899,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437a00'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a00.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a00_test.cpp'
         PassPattern = 'PASS_00437a00'
     }
     [pscustomobject]@{
         Address = '00437d00'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437d00.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437d00_test.cpp'
         PassPattern = 'PASS_00437d00'

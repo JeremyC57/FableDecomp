@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00461D50, length 81 bytes.
 // Pragma: #pragma optimize("s", on) (one register, eax, for every copy pair).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0,
-//          vector<EActionRegisteredType>::operator= @ 0x00461DA1.
+//          std::vector<EActionRegisteredType>::operator= @ 0x00461DA1.
 // Identity: the manifest label "CParentDefClassBase::operator=" is propagated. The body is reached
 // through a `jmp` thunk at 0x00461D4B in slot 19 of vtable 0x01234BBC = CCombatSequenceDef
 // (rtti-vtables.tsv); the touched offsets are the PDB CCombatSequenceDef members 4 bytes lower
@@ -13,36 +13,15 @@
 // PreferIfValid +0x64.
 // Shape: compiler-generated memberwise assignment in declaration order; the enums are 4-byte
 // values and the float is copied with an integer load/store pair (plain assignment, no FPU).
-// The PDB header (engine/CParentDefClassBase.h) describes the Ego layout, so the retail base is
-// modelled locally.
+// Model (HP15, RHP13-1): the class from engine/CCombatSequenceDef.h's retail branch (FABLE_RETAIL_CCOMBATSEQUENCEDEF over
+// engine/CParentDefClassBase.h's retail branch, FABLE_RETAIL_DEF_CLASS_BASE); ActionList is the shared STLport
+// std::vector<EActionRegisteredType> with its out-of-line operator= declared (FABLE_RETAIL_STLP_VECTOR_ASSIGN), so the
+// callee binds 0x00461DA1's own self ??4?$vector@W4EActionRegisteredType@@...@std@@QAEAAV01@ABV01@@Z (FableWin.pdb).
 #pragma optimize("s", on)   // the def module is size-optimised: every copy pair goes through eax
-
-class CParentDefClassBase { public:
-    virtual void v00();
-    unsigned char _body[0x38];                                            // +0x04..+0x3c
-    CParentDefClassBase& operator=(const CParentDefClassBase& other);     // 0x00431ED0
-};
-
-struct CActionRegisteredTypeVector {                                      // retail std::vector (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CActionRegisteredTypeVector& operator=(const CActionRegisteredTypeVector& other);   // 0x00461DA1
-};
-
-class CCombatSequenceDef : public CParentDefClassBase { public:                         // vtable 0x01234BBC
-    long                        ValidCombatZones;                         // +0x3c
-    long                        Type;                                     // +0x40 ECombatSequenceType
-    long                        InterruptionType;                         // +0x44 ECombatSequenceInterruptionType
-    long                        IsValidType;                              // +0x48 ECombatSequenceIsValidType
-    long                        OnStartType;                              // +0x4c ECombatSequenceOnStartModuleType
-    long                        OnStopType;                               // +0x50 ECombatSequenceOnStopModuleType
-    CActionRegisteredTypeVector ActionList;                               // +0x54
-    float                       SecondsToPredictTargetPosition;           // +0x60
-    bool                        PreferIfValid;                            // +0x64
-    virtual void v00();
-    CCombatSequenceDef& operator=(const CCombatSequenceDef& other);
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#include "engine/CCombatSequenceDef.h"
 
 CCombatSequenceDef& CCombatSequenceDef::operator=(const CCombatSequenceDef& other)
 {

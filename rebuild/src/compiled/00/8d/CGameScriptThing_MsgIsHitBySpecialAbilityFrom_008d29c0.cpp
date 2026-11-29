@@ -1,5 +1,5 @@
 // CGameScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility heroAbility, const CCharString& name) const -- whether this live thing was hit, during the current script frame interval, by the given special ability (entity event 27) from a live performer whose script name matches (any performer for an empty name)
-// Leaf: MsgIsHitBySpecialAbilityFrom@
+// Leaf: ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -21,7 +21,6 @@
 //   performer passed to IS_THING_ALIVE is bound through its const-reference parameter (a frame temporary).
 #include "fable_compiler.h"
 #include <string.h>
-#include "engine/CGameScriptThing.h"
 #include "engine/CTCEntityEvents.h"
 #include "engine/CSpawnedFuncBase.h"
 
@@ -136,7 +135,12 @@ struct OriginatorEvent : EventBase {
 #pragma auto_inline(off)
 bool __fastcall IS_THING_ALIVE(CThingNative* const& thing)   // 0x0040DCE0 (same-TU stand-in)
 {
-    return thing && !(thing->LifeFlags & 1);
+    // HP15 (R502-2): engine/ThingAlive.h's body shape (two returns, as retail 0x0040DCE0), so the copy is EQ there.
+    if (thing != 0) {
+        if (!(thing->LifeFlags & 1))
+            return true;
+    }
+    return false;
 }
 #pragma auto_inline(on)
 struct CSpecialAbilityEvent : EventBase {               // type 27
@@ -149,9 +153,11 @@ struct EventList { EventNode* Head; };
 
 enum EHeroAbility { HERO_ABILITY_NULL };
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    bool MsgIsHitBySpecialAbilityFrom(EHeroAbility heroAbility, const CCharString& name) const;
-};
+// HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
@@ -161,9 +167,9 @@ class CThing { public: CScriptThing GetScriptThing() const; };
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x00810FC0 ?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ (was ?GetPPerformer@CSpecialAbilityEvent@@QBEPAUCThingNative@@XZ)
 namespace NEntityEvents { class CEventHitBase { public: CThing* GetPHitBy() const; }; }
-bool CGameScriptThingMethods::MsgIsHitBySpecialAbilityFrom(EHeroAbility heroAbility, const CCharString& name) const
+bool CGameScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility heroAbility, const CCharString& name) const
 {
-    const PointerView* p = reinterpret_cast<const PointerView*>(PThing);
+    const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);

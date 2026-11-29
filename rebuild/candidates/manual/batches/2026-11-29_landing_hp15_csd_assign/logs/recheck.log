@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00461d50   RELOCATION_MATCH PASS   operator=
+
+WINS: 1
+  00461d50 RELOCATION_MATCH CCombatSequenceDef::??4CCombatSequenceDef

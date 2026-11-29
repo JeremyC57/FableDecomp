@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008d29c0	ACCEPT	?MsgIsHitBySpecialAbilityFrom@CGameScriptThingMethods@@QBE_NW4EHeroAbility@@ABVCCharString@@@Z	?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	HP15 item 2 (R502-2, IS_THING_ALIVE family): HP11 hp11_cgst's CGameScriptThing port, with the same-TU IS_THING_ALIVE stand-in body in ThingAlive.h's two-return shape so its copy is EQ at 0x0040DCE0

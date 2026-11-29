@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00437660   RELOCATION_MATCH PASS   DrawReceivedItems
+004379b0   RELOCATION_MATCH PASS   OnEventAttack
+00437a00   RELOCATION_MATCH PASS   IsShowingScreenshotMessage
+00437a10   RELOCATION_MATCH PASS   ToggleQuickAccessCharge
+00437d00   RELOCATION_MATCH PASS   DrawBettingHUD
+
+WINS: 5
+  00437660 RELOCATION_MATCH CPlayerGui::?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  004379b0 RELOCATION_MATCH CPlayerGui::?OnEventAttack@CPlayerGui@@QAEXXZ
+  00437a00 RELOCATION_MATCH CPlayerGui::?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ
+  00437a10 RELOCATION_MATCH CPlayerGui::?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z
+  00437d00 RELOCATION_MATCH CPlayerGui::?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008d29c0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d29c0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d29c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d29c0   RELOCATION_MATCH PASS   MsgIsHitBySpecialAbilityFrom
+
+WINS: 1
+  008d29c0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z

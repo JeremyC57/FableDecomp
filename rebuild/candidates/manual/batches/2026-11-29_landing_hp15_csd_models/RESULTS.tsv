@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0046c6f0	ACCEPT	?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z	HP15 item 1 (RHP13-1): the row-local CCombatSequenceDef model replaced by engine/CCombatSequenceDef.h's retail class; object byte- and symbol-identical to HEAD
+006ec4f0	ACCEPT	?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z	?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z	HP15 item 1 (RHP13-1): the row-local CCombatSequenceDef model replaced by engine/CCombatSequenceDef.h's retail class; object byte- and symbol-identical to HEAD
+0044c72b	ACCEPT	?InitAndCompile@CGameDefinitionManager@@UAEXXZ	?InitAndCompile@CGameDefinitionManager@@UAEXXZ	HP15 item 1 (RHP13-1): the row-local CCombatSequenceDef model replaced by engine/CCombatSequenceDef.h's retail class; object byte- and symbol-identical to HEAD

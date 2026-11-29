@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ	006b0780	007232e0	HP15 item 4 (unit hp15_ctcpl_oncreate_direct): the qualified base call binds ?OnCreate@CTCPhysicsBase@@UAEXXZ (reloc_identity on the new object, evidence/i4/callee.tsv), the PDB self at 0x006B0780; that pair already has its line (witness 0075b2d0), so the stand-in line goes

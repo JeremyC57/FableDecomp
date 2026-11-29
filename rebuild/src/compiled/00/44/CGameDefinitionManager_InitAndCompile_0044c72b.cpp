@@ -114,6 +114,7 @@
 #define FABLE_RETAIL_CTHINGSHOTDEF_ALLOC
 #define FABLE_RETAIL_CTHINGVILLAGEDEF_ALLOC
 #define FABLE_RETAIL_CUIDEF_ALLOC
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CGameDefinitionManager.h"
@@ -207,6 +208,7 @@
 #include "engine/NUISystem_CUIDef.h"
 #include "engine/NUISystem_CUILocaleGraphicsDef.h"
 #include "engine/NUISystem_CUIMiscThingsDef.h"
+#include "engine/CCombatSequenceDef.h"                  // HP15 (RHP13-1): CCombatSequenceDef (Alloc 0x00461EBD), the retail class
 
 namespace NBankFileManager { CWideString __fastcall GetHeaderDir(); }               // 0x009A76A0
 namespace NResourceDirectoryNames { CWideString __fastcall GetDefDir(); }           // 0x0041A080
@@ -260,7 +262,6 @@ class CHitLocationsDef { public: DEF_CLASS_REGISTRATION_INTERFACE(CHitLocationsD
 class CCoopSpiritDef { public: DEF_CLASS_REGISTRATION_INTERFACE(CCoopSpiritDef) };   // Alloc 0x0044f931
 class CMeleeCombatKnockdownEffects { public: DEF_CLASS_REGISTRATION_INTERFACE(CMeleeCombatKnockdownEffects) };   // Alloc 0x00462654
 class CAbilityDef { public: DEF_CLASS_REGISTRATION_INTERFACE(CAbilityDef) };   // Alloc 0x0044ff53
-class CCombatSequenceDef { public: DEF_CLASS_REGISTRATION_INTERFACE(CCombatSequenceDef) };   // Alloc 0x00461ebd
 class CDragonActionNapalmDef { public: DEF_CLASS_REGISTRATION_INTERFACE(CDragonActionNapalmDef) };   // Alloc 0x0044fe81
 class CDragonActionHoverDef { public: DEF_CLASS_REGISTRATION_INTERFACE(CDragonActionHoverDef) };   // Alloc 0x0044fec7
 namespace NUISystem { class CUIIconsDef { public: DEF_CLASS_REGISTRATION_INTERFACE(CUIIconsDef) }; }   // Alloc 0x00432e00

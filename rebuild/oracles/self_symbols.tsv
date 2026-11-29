@@ -540,9 +540,9 @@ address	symbol	status	leaf_given
 00437930	?Set@T@@QAEXH@Z	MATCH	AddMoralityChange
 00437940	?AddDamageChange@CPlayerGui@@QAEXM_N@Z	RELOCATION_MATCH	CEntry>_const&>
 00437950	?OnHeroHit@CPlayerGui@@QAEXM@Z	RELOCATION_MATCH	OnHeroHit@CPlayerGui
-004379b0	?Run@T@@QAEXXZ	RELOCATION_MATCH	OnEventAttack
+004379b0	?OnEventAttack@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?OnEventAttack@CPlayerGui@@QAEXXZ
 004379f0	?Hide@CPlayerGui_Methods@@QAEXXZ	MATCH	HideScreenshotMessage
-00437a10	?Run@T@@QAEXXZ	RELOCATION_MATCH	ToggleQuickAccessCharge
+00437a10	?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z	RELOCATION_MATCH	?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z
 00437ce0	?DoSizeof@T@@QAEPAHXZ	MATCH	DoSizeof
 00438020	??0CScreenMessage@@QAE@ABVCWideString@@JJ@Z	RELOCATION_MATCH	??0CScreenMessage@
 004380a0	?GetText@CScreenMessage@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetText
@@ -11518,7 +11518,7 @@ address	symbol	status	leaf_given
 007dfeb0	?SetAsActive@CTCTeleporter@@QAEX_N@Z	RELOCATION_MATCH	SetAsActive
 007dfee0	??0CTCTeleporter@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCTeleporter@
 007dff90	?StartTeleporting@CTCTeleporter@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	StartTeleporting
-007e00d0	?FrameUpdate@CTCTeleporter@@QAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTeleporter
+007e00d0	?FrameUpdate@CTCTeleporter@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTeleporter@@UAEXXZ
 007e0460	?Release@?$CDefPointer@$$CBVCTeleporterDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCTeleporterDef@@@@QAEXXZ
 007e0490	??1?$CDefPointer@$$CBVCTeleporterDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCTeleporterDef@@@@QAE@XZ
 007e0500	?GetClassTypeName@CTCTeleporter@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTeleporter@@UBE?AVCCharString@@XZ
@@ -15086,7 +15086,7 @@ address	symbol	status	leaf_given
 008d2610	?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z	RELOCATION_MATCH	?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z
 008d27e0	?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ	RELOCATION_MATCH	?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ
 008d28d0	?MsgPerformedAnyNonAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ	RELOCATION_MATCH	?MsgPerformedAnyNonAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ
-008d29c0	?MsgIsHitBySpecialAbilityFrom@CGameScriptThingMethods@@QBE_NW4EHeroAbility@@ABVCCharString@@@Z	RELOCATION_MATCH	MsgIsHitBySpecialAbilityFrom@
+008d29c0	?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	RELOCATION_MATCH	?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
 008d2bb0	?MsgIsHitByAnySpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	?MsgIsHitByAnySpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
 008d2d90	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
 008d2f80	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
@@ -28622,3 +28622,8 @@ address	symbol	status	leaf_given
 00437840	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ
 00437860	?IsMiniMapActive@CPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsMiniMapActive@CPlayerGui@@QBE_NXZ
 004378d0	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ
+0044c72b	?InitAndCompile@CGameDefinitionManager@@UAEXXZ	RELOCATION_MATCH	?InitAndCompile@CGameDefinitionManager@@UAEXXZ
+0046c6f0	?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z
+00437660	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00437a00	?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ	RELOCATION_MATCH	?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ
+00437d00	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

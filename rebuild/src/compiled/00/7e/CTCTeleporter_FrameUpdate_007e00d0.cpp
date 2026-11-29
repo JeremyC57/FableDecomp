@@ -1,5 +1,5 @@
 // CTCTeleporter::FrameUpdate() -- finish a teleport held back for a tutorial; otherwise, while the hero is in the teleporter's region, activate the teleporter for named guild markers, start teleporting (or a tutorial) when the hero steps inside the radius, keep the active particle effect alive, and kill it when teleporting is disabled
-// Leaf: ?FrameUpdate@CTCTeleporter
+// Leaf: ?FrameUpdate@CTCTeleporter@@UAEXXZ
 // NF179 (PRIORITY q12048): CTCBase::GetWorldMap 0x00686D30 declared in place on the row's existing local CTCBase model under the
 //   Ego_r.pdb 0x006B2120 / FableWin.pdb 0x02191500 spelling ?GetWorldMap@CTCBase@@IAEAAVCWorldMap@@XZ (protected, returns CWorldMap&; the
 //   other 32 landed referencers bind it); was the derived stand-in ?GetWorldMap@CTCTeleporter@@QAEPAVCWorldMap@@XZ.
@@ -83,7 +83,13 @@ class CThing { public:
 class CThingPlayerCreature : public CThing { public: };
 template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBD0 (T = CThingPlayerCreature*: fed by GetPControlledCreature 0x00487DC0 at 25 of 32 retail call sites)
 {
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
+    // HP15 (R502-2): engine/ThingAlive.h's body shape (two returns: retail `mov al,1 ; ret` / `xor al,al ; ret`), so the copy is EQ
+    // at 0x0043DBD0; CThing's dead bit +0x91 (IsDead) read through the row's local model.
+    if (thing != 0) {
+        if (!(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1))
+            return true;
+    }
+    return false;
 }
 
 #pragma pack(push, 1)
@@ -174,7 +180,7 @@ class CTCTeleporter : public CTCBase { public:
     CIntelligentPointer<CThing> PParticle;                      // +0x13
     bool WaitingForTutorialToFinish;                    // +0x1b
     void StartTeleporting(CThingPlayerCreature* hero);  // 0x007DFF90
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 #pragma pack(pop)
 

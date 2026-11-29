@@ -17,9 +17,15 @@
 //          CCombatTypeDef: CombatSequence vector<CCharString> +0x50, CombatSequenceDef vector<long> +0x5c (PDB +0x58/+0x68);
 //          CCombatSequenceGeneric::Def +0x28 (retail 0x2c bytes); map node value {CCharString +0x10, creator +0x14}.
 // Name fix (agentNF5 2026-11-10): CDefStringTable::GetString 0x009D49B0 is ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (Ego_r.pdb / FableWin.pdb): const, takes the long table index (the CDefString's one word).
+// Model (HP15, RHP13-1): CCombatSequenceDef is engine/CCombatSequenceDef.h's retail class (FABLE_RETAIL_CCOMBATSEQUENCEDEF over
+//          FABLE_RETAIL_DEF_CLASS_BASE): the def pointer's count is CIVCountedPointeeBase::IVRefCount (+0x04) and its release
+//          calls slot 1 Delete() const (0x0042D930's slot); the placement operator new comes from VC7.1 <new> (the same text
+//          the row carried; the header chain includes it). The row's global __false_type stays (the shared one is std::).
 #include <string.h>
 struct __false_type { __false_type() {} };
-inline void* operator new(size_t, void* where) { return where; }
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#include "engine/CCombatSequenceDef.h"
 void __cdecl operator delete(void* block);          // 0x00BFE9BC
 
 #pragma pack(push, 1)
@@ -73,16 +79,11 @@ class CThingCreatureBase { public:
     unsigned char ThingClass;                       // +0x10
     const CCombatTypeDef& GetCombatTypeDef() const; // 0x00666D10 ?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ (Ego_r / FableWin)
 };
-class CCombatSequenceDef { public:
-    virtual void v00();
-    virtual void Destroy();
-    long RefCount;
-};
 template<class T> class CDefPointer { public:
     T* Data;
     CDefPointer() : Data(0) {}
-    CDefPointer(const CDefPointer& o) { T* d = o.Data; Data = d; if (d) ++d->RefCount; }
-    ~CDefPointer() { if (Data) { if (--Data->RefCount == 0) Data->Destroy(); } }
+    CDefPointer(const CDefPointer& o) { T* d = o.Data; Data = d; if (d) ++d->IVRefCount; }
+    ~CDefPointer() { if (Data) { if (--Data->IVRefCount == 0) Data->Delete(); } }
 };
 CCombatSequenceDef* LookupSequenceDef(long index);   // stand-in: the def table lookup
 struct CDefManager {
@@ -96,7 +97,7 @@ __declspec(noinline) void CDefManager::GetDef(long index, CDefPointer<CCombatSeq
         CCombatSequenceDef* def = LookupSequenceDef(index);
         if (def) {
             out->Data = def;
-            ++def->RefCount;
+            ++def->IVRefCount;
         }
     }
 }

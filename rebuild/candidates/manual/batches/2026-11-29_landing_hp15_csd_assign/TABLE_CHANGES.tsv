@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??4CActionRegisteredTypeVector@@QAEAAU0@ABU0@@Z -> ??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z	00461da1	00461d50	HP15 item 1 (unit hp15_csd_assign): re-derived from the new object (reloc_identity, evidence/i1/callee_00461d50.tsv); the new symbol is 0x00461DA1's Leaf / self (FableWin.pdb name set)

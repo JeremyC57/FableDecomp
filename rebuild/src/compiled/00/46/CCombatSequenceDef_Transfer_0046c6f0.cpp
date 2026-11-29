@@ -6,40 +6,18 @@
 //   overloads match Ego_r.pdb CCombatSequenceDef's members and types exactly (retail offset = Ego_r offset - 4 up to ActionList, - 8 after it: STLport vectors are 12 bytes). Family G057 (seven def Transfers of nine fields).
 // Callees: CPersistContext::Transfer(unsigned long&) 0x00431020, Transfer(long&) 0x00431102, Transfer(float&) 0x00431061,
 //   Transfer(bool&) 0x0043314A (each bound under that name by landed defs); member-template instances Transfer<ECombatSequenceType> 0x0046C760, Transfer<ECombatSequenceInterruptionType> 0x0046C804, Transfer<ECombatSequenceIsValidType> 0x0046C8A8, Transfer<ECombatSequenceOnStartModuleType> 0x0046C94C, Transfer<ECombatSequenceOnStopModuleType> 0x0046C9F0, Transfer<vector<EActionRegisteredType>> 0x0046CA94.
+// Model (HP15, RHP13-1): CCombatSequenceDef from engine/CCombatSequenceDef.h's retail branch (FABLE_RETAIL_CCOMBATSEQUENCEDEF
+//   over FABLE_RETAIL_DEF_CLASS_BASE: the Ego_r members at retail offsets, the five enums forward-declared there, EActionRegisteredType
+//   from engine/EActionRegisteredType.h, ActionList the shared STLport std::vector); CPersistContext stays a row-local model (its
+//   member template Transfer<T>(T&) binds the instances above).
 // Shape: context in edi and this in esi for the whole body; the last field's address is `add esi, N` in place.
 #pragma optimize("s", on)
-enum ECombatSequenceInterruptionType { ECombatSequenceInterruptionType_Force32 = 0x7fffffff };
-enum ECombatSequenceIsValidType { ECombatSequenceIsValidType_Force32 = 0x7fffffff };
-enum ECombatSequenceOnStartModuleType { ECombatSequenceOnStartModuleType_Force32 = 0x7fffffff };
-enum ECombatSequenceOnStopModuleType { ECombatSequenceOnStopModuleType_Force32 = 0x7fffffff };
-enum ECombatSequenceType { ECombatSequenceType_Force32 = 0x7fffffff };
-enum EActionRegisteredType { EActionRegisteredType_Force32 = 0x7fffffff };
-namespace std {
-template <class _Tp> class allocator { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport: three pointers
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-};
-}
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#include "engine/CCombatSequenceDef.h"
 class CPersistContext {
 public:
     template <class T> void Transfer(T& value);            // enum / container instances in this TU
-};
-class CCombatSequenceDef {                                              // retail fields from +0x3c
-public:
-    virtual void Transfer(CPersistContext& context);
-    unsigned char _base[0x38];                    // +0x04 def base body
-    long ValidCombatZones;                   // +0x3c
-    ECombatSequenceType Type;                // +0x40
-    ECombatSequenceInterruptionType InterruptionType; // +0x44
-    ECombatSequenceIsValidType IsValidType;  // +0x48
-    ECombatSequenceOnStartModuleType OnStartType; // +0x4c
-    ECombatSequenceOnStopModuleType OnStopType; // +0x50
-    std::vector<EActionRegisteredType> ActionList; // +0x54
-    float SecondsToPredictTargetPosition;    // +0x60
-    bool PreferIfValid;                      // +0x64
 };
 void CCombatSequenceDef::Transfer(CPersistContext& context)
 {

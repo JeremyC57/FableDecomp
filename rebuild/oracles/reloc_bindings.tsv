@@ -444,7 +444,7 @@ _FreeThing@4	00451b82	00453630
 ??4CReverbEnvironmentEntryVector@@QAEAAU0@ABU0@@Z	00461017	00460a61
 ??4CSoundBankEntryVector@@QAEAAU0@ABU0@@Z	00460aca	00460a61
 ?Copy@Member28@@QAEXPBU1@@Z	00461bb7	00461d2c
-??4CActionRegisteredTypeVector@@QAEAAU0@ABU0@@Z	00461da1	00461d50
+??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z	00461da1	00461d50
 ??4CHeroCombatDef@@QAEAAV0@ABV0@@Z	00461f7c	00461f77
 @BaseCopy@12	00431ed0	00462888
 ??4CBoolVector@@QAEAAU0@ABU0@@Z	00462e78	00462e2d
@@ -25607,7 +25607,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?_M_erase@CCutSceneEventMap@@QAEXPAUSRbTreeNodeBase@@@Z	00451b4b	00693ef0
 ?_M_clear@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	006d45c0	006d4680
 ?Erase@CCombatantMap@@QAEXPAUSNode@@@Z	006f4c20	006f4e40
-?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ	006b0780	007232e0
 ?ClearDeadEntries@CTCThingOwner@@QAEXXZ	0071b240	0072e4c0
 ?FrameUpdate@COpenCloseHelper@@QAEXM@Z	0074ff60	00750780
 ?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ	0074ee90	00750780
@@ -38775,3 +38774,7 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	00643e52	00437880
 ?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	006441be	00437840
 ?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	0064e019	004378d0
+?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00649952	00437d00
+?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ	00644587	004379b0
+?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z	0064d92a	00437a10
+?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ	00657240	00437a00

@@ -6,6 +6,8 @@
 // Shape: a bool:1 assigned a float compare: the compare branches and each arm inserts its own constant through the
 //   x ^= (x ^ v) & 1 sequence (`mov al,1` / `xor al,al` not folded).
 // Leaf: ?OnCreate@CTCPhysicsLight@@UAEXXZ
+// HP15 (2026-11-29, HP14 follow-up): the CTCPhysicsBase_Calls stand-in is gone; with FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS the base
+//   declares OnCreate, so the qualified call binds the PDB self of 0x006B0780 (Ego_r.pdb / FableWin.pdb ?OnCreate@CTCPhysicsBase@@UAEXXZ).
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 #define FABLE_RETAIL_CTCPHYSICSBASE_GETMASS
 #define FABLE_RETAIL_CTCBASE                    // HP14 (F506-2): the polymorphic CTCBase the slot list below derives from
@@ -14,18 +16,13 @@
 
 extern const float DELTA_NOTIONAL_ZERO; // 0x0129BA3C (0.0f)
 
-struct CTCPhysicsBase_Calls {
-    void  OnCreate();                       // CTCPhysicsBase::OnCreate 0x006B0780
-};
-
 struct CTCPhysicsLight : CTCPhysicsBase {
     bool AffectedByGravity : 1;             // +0x40 bit 0
-    CTCPhysicsBase_Calls* Base() { return reinterpret_cast<CTCPhysicsBase_Calls*>(this); }
     virtual void OnCreate();
 };
 
 void CTCPhysicsLight::OnCreate()
 {
-    Base()->OnCreate();
+    CTCPhysicsBase::OnCreate();                                // 0x006B0780 ?OnCreate@CTCPhysicsBase@@UAEXXZ (slot 4 of the opt-in list; qualified: a direct call)
     AffectedByGravity = GetMass() > DELTA_NOTIONAL_ZERO;     // CTCPhysicsBase::GetMass 0x006AFE00 (?GetMass@CTCPhysicsBase@@QBEMXZ)
 }

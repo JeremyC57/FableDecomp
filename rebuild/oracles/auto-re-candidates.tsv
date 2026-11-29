@@ -10640,7 +10640,7 @@ address	name	length	bytes
 00429d8e	CCountedPointer<NUISystem::CList>::~CCountedPointer	5	e9f5f4ffff
 0043368d	CStartupDefinitionManager::Get	6	a160873b01c3
 00437570	CPlayerGui::ChangeGraphicsBankScene	8	8b4914e9485b5c00
-00437660	_global::Forward_Draw_via0x198_00437660	11	8b8998010000e90d732100
+00437660	CPlayerGui::DrawReceivedItems	11	8b8998010000e90d732100
 00437830	CPlayerGui::IsMiniMapFinishedOpening	11	8b8960010000e93ec92000
 00437860	CPlayerGui::IsMiniMapActive	11	8b8960010000e99ec52000
 004378b0	_global::Forward_SetRegion_via0x160_004378b0	11	8b8960010000e923672100
@@ -10658,8 +10658,8 @@ address	name	length	bytes
 004379c0	_global::Forward_MoveCursor_via0x240_004379c0	11	8b8940020000e9a5fa2100
 004379d0	CPlayerGui::SetNPCNameDisplay	11	8b8948020000e955f82100
 004379e0	CPlayerGui::ShowScreenshotMessage	11	8b8948020000e995f82100
-00437a00	_global::Forward_IsShowingScreenshotMessage_via0x248_00437a00	11	8b8948020000e935f82100
-00437d00	_global::Forward_Draw_via0x210_00437d00	11	8b8910020000e9471c2100
+00437a00	CPlayerGui::IsShowingScreenshotMessage	11	8b8948020000e935f82100
+00437d00	CPlayerGui::DrawBettingHUD	11	8b8910020000e9471c2100
 00437ff0	_global::Forward_Clear_via0x1f0_00437ff0	11	8b89f0010000e90ee72000
 00438000	_global::Forward_Draw_via0x238_00438000	11	8b8938020000e9c6c12100
 00438010	CPlayerGui::Draw2DText	11	8b8938020000e9bf362100

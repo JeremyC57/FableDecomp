@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007232e0	ACCEPT	?OnCreate@CTCPhysicsLight@@UAEXXZ	?OnCreate@CTCPhysicsLight@@UAEXXZ	HP15 item 4 (HP14 follow-up): the CTCPhysicsBase_Calls stand-in replaced by the qualified CTCPhysicsBase::OnCreate() the opt-in declares (binds 0x006B0780's PDB self)

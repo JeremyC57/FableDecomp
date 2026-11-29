@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007e00d0	ACCEPT	?FrameUpdate@CTCTeleporter@@QAEXXZ	?FrameUpdate@CTCTeleporter@@UAEXXZ	HP15 item 2 (R502-2, IS_THING_ALIVE family): NF506 V4's virtual-letter respell, with the same-TU IS_THING_ALIVE stand-in body in ThingAlive.h's two-return shape so its copy is EQ at 0x0043DBD0
