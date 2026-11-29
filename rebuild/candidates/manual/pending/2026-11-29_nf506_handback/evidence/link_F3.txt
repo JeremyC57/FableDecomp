@@ -1,0 +1,9 @@
+## HEAD set (1 objects): 00c89be0/work
+duplicates 0
+DEFINED _FtoL@8 in 00c89be0.obj
+## new set (1 objects): 00c89be0/work
+duplicates 0
+DEFINED _vorbis_ftoi@8 in 00c89be0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE _FtoL@8
+LK_DONE

@@ -1,0 +1,86 @@
+##### 00747110 ALL_EQ sections=7 renames=?OnSetInLimbo@CTCStealth@@QAEX_N@Z -> ?OnSetInLimbo@CTCStealth@@UAEX_N@Z
+
+##### 00757c90 ALL_EQ sections=27 renames=?OnSerialise@CTCWound@@QAEXAAVCPersistContext@@_N@Z -> ?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z
+
+##### 00760990 ALL_EQ sections=4 renames=?FrameUpdate@CTCShapeManager@@QAEXXZ -> ?FrameUpdate@CTCShapeManager@@UAEXXZ
+
+##### 00787d4f ALL_EQ sections=3 renames=?OnInitialActivate@CTCTrapBase@@QAEXXZ -> ?OnInitialActivate@CTCTrapBase@@UAEXXZ
+
+##### 0079b9d0 ALL_EQ sections=30 renames=?FrameUpdate@CTCSummonSpell@@QAEXXZ -> ?FrameUpdate@CTCSummonSpell@@UAEXXZ
+
+##### 0079c290 ALL_EQ sections=10 renames=?OnDie@CTCSummonableCreature@@QAEXXZ -> ?OnDie@CTCSummonableCreature@@UAEXXZ
+
+##### 007a6740 ALL_EQ sections=2 renames=?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXXZ -> ?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
+
+##### 007cf5b0 ALL_EQ sections=9 renames=?GetBestScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ -> ?GetBestScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ
+
+##### 007cf690 ALL_EQ sections=8 renames=?GetCurrentScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ -> ?GetCurrentScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ
+
+##### 007cf740 ALL_EQ sections=8 renames=?GetRequiredScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ -> ?GetRequiredScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ
+
+##### 007cff40 ALL_EQ sections=26 renames=?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ -> ?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ
+
+##### 007d0850 ALL_EQ sections=13 renames=?UpdateValues@CTCTavernGameShoveHaPenny@@QAE_NXZ -> ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ
+
+##### 007d2a00 ALL_EQ sections=11 renames=?GetBestScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ -> ?GetBestScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
+
+##### 007d2b70 ALL_EQ sections=8 renames=?GetCurrentScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ -> ?GetCurrentScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
+
+##### 007d2c20 ALL_EQ sections=8 renames=?GetRequiredScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ -> ?GetRequiredScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
+
+##### 007d3700 ALL_EQ sections=26 renames=?GetAdditionalInfo@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ -> ?GetAdditionalInfo@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
+
+##### 007d4410 ALL_EQ sections=15 renames=?UpdateValues@CTCTavernGameCoinGolf@@QAE_NXZ -> ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ
+
+##### 007d5290 ALL_EQ sections=10 renames=?GetBestScore@CTCTavernGameCardSorting@@QAE?AVCWideString@@XZ -> ?GetBestScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ
+
+##### 007d5450 ALL_EQ sections=9 renames=?GetRequiredScore@CTCTavernGameCardSorting@@QAE?AVCWideString@@XZ -> ?GetRequiredScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ
+
+##### 007d5730 ALL_EQ sections=13 renames=?UpdateValues@CTCTavernGameCardSorting@@QAE_NXZ -> ?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ
+
+##### 007d6560 ALL_EQ sections=10 renames=?GetBestScore@CTCTavernGameCardPairs@@QAE?AVCWideString@@XZ -> ?GetBestScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ
+
+##### 007d6720 ALL_EQ sections=9 renames=?GetRequiredScore@CTCTavernGameCardPairs@@QAE?AVCWideString@@XZ -> ?GetRequiredScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ
+
+##### 007d6f70 ALL_EQ sections=13 renames=?UpdateValues@CTCTavernGameCardPairs@@QAE_NXZ -> ?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ
+
+##### 007d7c80 ALL_EQ sections=9 renames=?GetBestScore@CTCTavernGameSpotTheAddition@@QAE?AVCWideString@@XZ -> ?GetBestScore@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ
+
+##### 007d7fd0 ALL_EQ sections=28 renames=?EnterGame@CTCTavernGameSpotTheAddition@@QAEXXZ -> ?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+
+##### 007d8160 ALL_EQ sections=27 renames=?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@QAE?AVCWideString@@XZ -> ?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ
+
+##### 007d83c0 ALL_EQ sections=30 renames=?OnInitialActivate@CTCTavernGameSpotTheAddition@@QAEXXZ -> ?OnInitialActivate@CTCTavernGameSpotTheAddition@@UAEXXZ
+
+##### 007d8ab0 ALL_EQ sections=13 renames=?UpdateValues@CTCTavernGameSpotTheAddition@@QAE_NXZ -> ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ
+
+##### 007e00d0 ALL_EQ sections=16 renames=?FrameUpdate@CTCTeleporter@@QAEXXZ -> ?FrameUpdate@CTCTeleporter@@UAEXXZ
+
+##### 007e1570 ALL_EQ sections=2 renames=?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAEXXZ -> ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ
+
+##### 007e2f00 ALL_EQ sections=6 renames=?FrameUpdate@CTCWobble@@QAEXXZ -> ?FrameUpdate@CTCWobble@@UAEXXZ
+
+##### 007eec50 ALL_EQ sections=7 renames=?OnDie@CTCSmashableBase@@QAEXXZ -> ?OnDie@CTCSmashableBase@@UAEXXZ
+
+##### 00816150 ALL_EQ sections=11 renames=?Init@CPhysicalPrimitiveCylinder@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z -> ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+
+##### 00833ba0 ALL_EQ sections=4 renames=?OnLevelUnload@CThingAICreature@@QAEXXZ -> ?OnLevelUnload@CThingAICreature@@UAEXXZ
+
+##### 00834760 ALL_EQ sections=14 renames=?WorldUpdate@CThingAICreature@@QAE_NXZ -> ?WorldUpdate@CThingAICreature@@UAE_NXZ
+
+##### 00851e70 ALL_EQ sections=4 renames=?Update@CScriptModuleGoToLookInDirection@NCameraModes@@QAEXXZ -> ?Update@CScriptModuleGoToLookInDirection@NCameraModes@@UAEXXZ
+
+##### 00852090 ALL_EQ sections=2 renames=?IsFinished@CScriptModuleTransitionBetweenPoints@NCameraModes@@QBE_NXZ -> ?IsFinished@CScriptModuleTransitionBetweenPoints@NCameraModes@@UBE_NXZ
+
+##### 008531e0 ALL_EQ sections=4 renames=?Update@CScriptModuleOpenGate@NCameraModes@@QAEXXZ -> ?Update@CScriptModuleOpenGate@NCameraModes@@UAEXXZ
+
+##### 00871ec0 ALL_EQ sections=10 renames=?OnReset@CStringAndCageBase@NCameraModes@@QAEXXZ -> ?OnReset@CStringAndCageBase@NCameraModes@@UAEXXZ
+
+##### 00872630 ALL_EQ sections=12 renames=?OnInit@CStringAndCageBase@NCameraModes@@QAEXXZ -> ?OnInit@CStringAndCageBase@NCameraModes@@UAEXXZ
+
+##### 00873030 ALL_EQ sections=11 renames=?Update@CZTargetNew@NCameraModes@@QAEXXZ -> ?Update@CZTargetNew@NCameraModes@@UAEXXZ
+
+##### 0087bbf0 ALL_EQ sections=14 renames=?OnDie@CScriptedControl@NCameraModes@@QAEXXZ -> ?OnDie@CScriptedControl@NCameraModes@@UAEXXZ
+
+##### 00b1b710 ALL_EQ sections=4 renames=?Initialise@CPSCDecalRenderer@NParticleEngine@@QAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z -> ?Initialise@CPSCDecalRenderer@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+

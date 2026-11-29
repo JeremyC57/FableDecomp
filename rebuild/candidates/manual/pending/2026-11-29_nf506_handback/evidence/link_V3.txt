@@ -1,0 +1,141 @@
+## HEAD set (45 objects): 0052cee0/work 0052cf10/work 0052ffd0/work 00531ba0/work 005360b1/work 00536dd9/work 0053706f/work 00537956/work 0053fcd0/work 00544110/work 00544190/work 00544210/work 00545670/work 00545df0/work 005491a0/work 0054a990/work 0054abe0/work 0054fb10/work 005562a0/work 00556580/work 005570f0/work 0055c560/work 0055c5b0/work 00581ab3/work 005c2fe1/work 005cac8d/work 005cc6f3/work 005ea1a0/work 005ea250/work 005fd0b0/work 00602f30/work 0061b530/work 0061b560/work 0069e980/work 006a2540/work 007232e0/work 00723320/work 00723360/work 00724f80/work 00725a30/work 00726920/work 007275c0/work 00728470/work 0072a570/work 00731e20/work
+duplicates 0
+DEFINED ?AcceptAssignments@CSpellContainer@NUISystem@@QAEXXZ in 00545670.obj
+DEFINED ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@QAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z in 00545df0.obj
+DEFINED ?AddFakeChild@CViewport@NUISystem@@QAEXPAVCComponent@2@@Z in 0053fcd0.obj
+DEFINED ?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z in 00531ba0.obj
+DEFINED ?ChangePosition@CList@NUISystem@@QAEXABVC2DVector@@M_N@Z in 00537956.obj
+DEFINED ?ChangeState@CSlider@NUISystem@@QAEXK@Z in 0054a990.obj
+DEFINED ?CloseInventory@CTCInventoryStats@@QAEXXZ in 005cc6f3.obj
+DEFINED ?CloseInventory@CTCInventoryWeapons@@QAEXXZ in 005cac8d.obj
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 005c2fe1.obj
+DEFINED ?ForceWidth@CText@NUISystem@@QAEXM@Z in 0054fb10.obj
+DEFINED ?FrameUpdate@CTCRotate@@QAEXXZ in 0072a570.obj
+DEFINED ?GetBet@CTCTavernGame@@QAE?AVCWideString@@XZ in 005ea1a0.obj
+DEFINED ?GetCurrentState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@XZ in 0052cf10.obj
+DEFINED ?GetPlayersMoney@CTCTavernGame@@QAE?AVCWideString@@XZ in 005ea250.obj
+DEFINED ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@QBE?AVC2DBoxI@@XZ in 00725a30.obj
+DEFINED ?GetState@CChangingStateComponent@NUISystem@@QBEPBVCUIState@2@K@Z in 0052cee0.obj
+DEFINED ?HideSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ in 00544190.obj
+DEFINED ?Initialise@CMouseCursor@NUISystem@@QAEXXZ in 0055c560.obj
+DEFINED ?InitialiseOffsets@CSpellContainerList@NUISystem@@QAEXK@Z in 00544210.obj
+DEFINED ?Move@CTCPhysicsLight@@QAEXXZ in 00723360.obj
+DEFINED ?OnActivate@CRedefinerList@NUISystem@@QAEXXZ in 005570f0.obj
+DEFINED ?OnCreate@CTCCarrying@@QAEXXZ in 006a2540.obj
+DEFINED ?OnCreate@CTCPhysicsControlled@@QAEXXZ in 00724f80.obj
+DEFINED ?OnCreate@CTCPhysicsLight@@QAEXXZ in 007232e0.obj
+DEFINED ?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ in 00728470.obj
+DEFINED ?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ in 007275c0.obj
+DEFINED ?OnCreate@CTCSpotLight@@QAEXXZ in 00731e20.obj
+DEFINED ?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ in 00556580.obj
+DEFINED ?OnDeactivate@CScrollableList@NUISystem@@QAEXXZ in 005562a0.obj
+DEFINED ?ProcessButtonAReleased@CTCInventoryMap@@QAEXXZ in 00602f30.obj
+DEFINED ?ProcessButtonBReleased@CTCInventory@@QAEXXZ in 00581ab3.obj
+DEFINED ?ProcessButtonBReleased@CTCInventoryMap@@QAEXXZ in 005fd0b0.obj
+DEFINED ?ProcessInventoryInputDown@CTCInventoryQuests@@QAEXXZ in 0061b560.obj
+DEFINED ?ProcessInventoryInputUp@CTCInventoryQuests@@QAEXXZ in 0061b530.obj
+DEFINED ?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z in 0069e980.obj
+DEFINED ?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z in 00723320.obj
+DEFINED ?RevertValue@CSlider@NUISystem@@QAEXXZ in 0054abe0.obj
+DEFINED ?RevertValue@CTextSlider@NUISystem@@QAEXXZ in 005491a0.obj
+DEFINED ?ScrollUntilChild@CList@NUISystem@@QAEXPAVCComponent@2@@Z in 00536dd9.obj
+DEFINED ?ScrollUntilChildContaining@CList@NUISystem@@QAEXPAVCComponent@2@@Z in 0053706f.obj
+DEFINED ?SetPositionToNavigateTo@CTCPhysicsNavigator@@QAEXABVC3DVector@@@Z in 00726920.obj
+DEFINED ?SetSelectedChild@CList@NUISystem@@QAEXJ@Z in 005360b1.obj
+DEFINED ?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ in 00544110.obj
+DEFINED ?TurnToPointer@CMouseCursor@NUISystem@@QAEXXZ in 0055c5b0.obj
+DEFINED ?UpdatePosition@CComponent@NUISystem@@QAEXM@Z in 0052ffd0.obj
+## new set (45 objects): 0052cee0/work 0052cf10/work 0052ffd0/work 00531ba0/work 005360b1/work 00536dd9/work 0053706f/work 00537956/work 0053fcd0/work 00544110/work 00544190/work 00544210/work 00545670/work 00545df0/work 005491a0/work 0054a990/work 0054abe0/work 0054fb10/work 005562a0/work 00556580/work 005570f0/work 0055c560/work 0055c5b0/work 00581ab3/work 005c2fe1/work 005cac8d/work 005cc6f3/work 005ea1a0/work 005ea250/work 005fd0b0/work 00602f30/work 0061b530/work 0061b560/work 0069e980/work 006a2540/work 007232e0/work 00723320/work 00723360/work 00724f80/work 00725a30/work 00726920/work 007275c0/work 00728470/work 0072a570/work 00731e20/work
+duplicates 0
+DEFINED ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ in 00545670.obj
+DEFINED ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z in 00545df0.obj
+DEFINED ?AddFakeChild@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z in 0053fcd0.obj
+DEFINED ?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z in 00531ba0.obj
+DEFINED ?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z in 00537956.obj
+DEFINED ?ChangeState@CSlider@NUISystem@@UAEXK@Z in 0054a990.obj
+DEFINED ?CloseInventory@CTCInventoryStats@@UAEXXZ in 005cc6f3.obj
+DEFINED ?CloseInventory@CTCInventoryWeapons@@UAEXXZ in 005cac8d.obj
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z in 005c2fe1.obj
+DEFINED ?ForceWidth@CText@NUISystem@@UAEXM@Z in 0054fb10.obj
+DEFINED ?FrameUpdate@CTCRotate@@UAEXXZ in 0072a570.obj
+DEFINED ?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ in 005ea1a0.obj
+DEFINED ?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ in 0052cf10.obj
+DEFINED ?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ in 005ea250.obj
+DEFINED ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@UBE?AVC2DBoxI@@XZ in 00725a30.obj
+DEFINED ?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z in 0052cee0.obj
+DEFINED ?HideSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ in 00544190.obj
+DEFINED ?Initialise@CMouseCursor@NUISystem@@UAEXXZ in 0055c560.obj
+DEFINED ?InitialiseOffsets@CSpellContainerList@NUISystem@@UAEXK@Z in 00544210.obj
+DEFINED ?Move@CTCPhysicsLight@@UAEXXZ in 00723360.obj
+DEFINED ?OnActivate@CRedefinerList@NUISystem@@UAEXXZ in 005570f0.obj
+DEFINED ?OnCreate@CTCCarrying@@UAEXXZ in 006a2540.obj
+DEFINED ?OnCreate@CTCPhysicsControlled@@UAEXXZ in 00724f80.obj
+DEFINED ?OnCreate@CTCPhysicsLight@@UAEXXZ in 007232e0.obj
+DEFINED ?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ in 00728470.obj
+DEFINED ?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ in 007275c0.obj
+DEFINED ?OnCreate@CTCSpotLight@@UAEXXZ in 00731e20.obj
+DEFINED ?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ in 00556580.obj
+DEFINED ?OnDeactivate@CScrollableList@NUISystem@@UAEXXZ in 005562a0.obj
+DEFINED ?ProcessButtonAReleased@CTCInventoryMap@@UAEXXZ in 00602f30.obj
+DEFINED ?ProcessButtonBReleased@CTCInventory@@UAEXXZ in 00581ab3.obj
+DEFINED ?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ in 005fd0b0.obj
+DEFINED ?ProcessInventoryInputDown@CTCInventoryQuests@@UAEXXZ in 0061b560.obj
+DEFINED ?ProcessInventoryInputUp@CTCInventoryQuests@@UAEXXZ in 0061b530.obj
+DEFINED ?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z in 0069e980.obj
+DEFINED ?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z in 00723320.obj
+DEFINED ?RevertValue@CSlider@NUISystem@@UAEXXZ in 0054abe0.obj
+DEFINED ?RevertValue@CTextSlider@NUISystem@@UAEXXZ in 005491a0.obj
+DEFINED ?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z in 00536dd9.obj
+DEFINED ?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z in 0053706f.obj
+DEFINED ?SetPositionToNavigateTo@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z in 00726920.obj
+DEFINED ?SetSelectedChild@CList@NUISystem@@UAEXJ@Z in 005360b1.obj
+DEFINED ?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ in 00544110.obj
+DEFINED ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ in 0055c5b0.obj
+DEFINED ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z in 0052ffd0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?AcceptAssignments@CSpellContainer@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@QAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+RESOLVED_TO_GONE ?AddFakeChild@CViewport@NUISystem@@QAEXPAVCComponent@2@@Z
+RESOLVED_TO_GONE ?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z
+RESOLVED_TO_GONE ?ChangePosition@CList@NUISystem@@QAEXABVC2DVector@@M_N@Z
+RESOLVED_TO_GONE ?ChangeState@CSlider@NUISystem@@QAEXK@Z
+RESOLVED_TO_GONE ?CloseInventory@CTCInventoryStats@@QAEXXZ
+RESOLVED_TO_GONE ?CloseInventory@CTCInventoryWeapons@@QAEXXZ
+RESOLVED_TO_GONE ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+RESOLVED_TO_GONE ?ForceWidth@CText@NUISystem@@QAEXM@Z
+RESOLVED_TO_GONE ?FrameUpdate@CTCRotate@@QAEXXZ
+RESOLVED_TO_GONE ?GetBet@CTCTavernGame@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetCurrentState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@XZ
+RESOLVED_TO_GONE ?GetPlayersMoney@CTCTavernGame@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@QBE?AVC2DBoxI@@XZ
+RESOLVED_TO_GONE ?GetState@CChangingStateComponent@NUISystem@@QBEPBVCUIState@2@K@Z
+RESOLVED_TO_GONE ?HideSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?Initialise@CMouseCursor@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?InitialiseOffsets@CSpellContainerList@NUISystem@@QAEXK@Z
+RESOLVED_TO_GONE ?Move@CTCPhysicsLight@@QAEXXZ
+RESOLVED_TO_GONE ?OnActivate@CRedefinerList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCCarrying@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCPhysicsControlled@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCPhysicsLight@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCSpotLight@@QAEXXZ
+RESOLVED_TO_GONE ?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?OnDeactivate@CScrollableList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?ProcessButtonAReleased@CTCInventoryMap@@QAEXXZ
+RESOLVED_TO_GONE ?ProcessButtonBReleased@CTCInventory@@QAEXXZ
+RESOLVED_TO_GONE ?ProcessButtonBReleased@CTCInventoryMap@@QAEXXZ
+RESOLVED_TO_GONE ?ProcessInventoryInputDown@CTCInventoryQuests@@QAEXXZ
+RESOLVED_TO_GONE ?ProcessInventoryInputUp@CTCInventoryQuests@@QAEXXZ
+RESOLVED_TO_GONE ?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z
+RESOLVED_TO_GONE ?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z
+RESOLVED_TO_GONE ?RevertValue@CSlider@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?RevertValue@CTextSlider@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?ScrollUntilChild@CList@NUISystem@@QAEXPAVCComponent@2@@Z
+RESOLVED_TO_GONE ?ScrollUntilChildContaining@CList@NUISystem@@QAEXPAVCComponent@2@@Z
+RESOLVED_TO_GONE ?SetPositionToNavigateTo@CTCPhysicsNavigator@@QAEXABVC3DVector@@@Z
+RESOLVED_TO_GONE ?SetSelectedChild@CList@NUISystem@@QAEXJ@Z
+RESOLVED_TO_GONE ?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?TurnToPointer@CMouseCursor@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?UpdatePosition@CComponent@NUISystem@@QAEXM@Z
+LK_DONE

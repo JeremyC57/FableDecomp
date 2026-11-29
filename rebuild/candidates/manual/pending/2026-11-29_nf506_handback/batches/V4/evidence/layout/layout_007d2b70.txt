@@ -1,0 +1,18 @@
+== HEAD CTCTavernGameCoinGolf
+         0 | class CTCTavernGameCoinGolf
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     unsigned char[40] _pad_0x04
+        44 |     float Score
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+
+== NEW
+         0 | class CTCTavernGameCoinGolf
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     unsigned char[40] _pad_0x04
+        44 |     float Score
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+

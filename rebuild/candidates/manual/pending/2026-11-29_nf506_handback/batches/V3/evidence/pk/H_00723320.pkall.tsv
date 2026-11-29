@@ -1,0 +1,4 @@
+# leaf ?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z
+# leaf ?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?OldPositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ

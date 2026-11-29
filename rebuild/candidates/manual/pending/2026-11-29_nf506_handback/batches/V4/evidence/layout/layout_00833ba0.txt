@@ -1,0 +1,32 @@
+== HEAD CThingAICreature
+         0 | class CThingAICreature
+         0 |   class CThing (primary base)
+         0 |     (CThing vftable pointer)
+         4 |   unsigned char[420] _pad04
+       424 |   CAIBrain * PBrain_Data
+       428 |   void * PBrain_Info
+       432 |   unsigned char[24] _pad1b0
+   456:0-0 |   _Bool PerformingVillageTaskFlag
+   456:1-1 |   _Bool AISuspended
+       460 |   struct CSuspenderSet Suspenders
+       460 |     SSuspenderNode * m_header
+       464 |     unsigned long m_size
+           | [sizeof=468, align=4,
+           |  nvsize=468, nvalign=4]
+
+== NEW
+         0 | class CThingAICreature
+         0 |   class CThing (primary base)
+         0 |     (CThing vftable pointer)
+         4 |   unsigned char[420] _pad04
+       424 |   CAIBrain * PBrain_Data
+       428 |   void * PBrain_Info
+       432 |   unsigned char[24] _pad1b0
+   456:0-0 |   _Bool PerformingVillageTaskFlag
+   456:1-1 |   _Bool AISuspended
+       460 |   struct CSuspenderSet Suspenders
+       460 |     SSuspenderNode * m_header
+       464 |     unsigned long m_size
+           | [sizeof=468, align=4,
+           |  nvsize=468, nvalign=4]
+

@@ -1,0 +1,30 @@
+== HEAD CTCTavernGameCardPairs
+         0 | struct CTCTavernGameCardPairs
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     unsigned char[29] _pad_0x04
+        33 |     _Bool GameWon
+        34 |     unsigned char[10] _pad_0x22
+        44 |     float Score
+        48 |     unsigned char[116] _pad_0x30
+       164 |     long NumConsecutiveRoundsWon
+       168 |     unsigned char[172] _pad_0xa8
+       340 |     float Counter
+           | [sizeof=344, align=4,
+           |  nvsize=344, nvalign=4]
+
+== NEW
+         0 | struct CTCTavernGameCardPairs
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     unsigned char[29] _pad_0x04
+        33 |     _Bool GameWon
+        34 |     unsigned char[10] _pad_0x22
+        44 |     float Score
+        48 |     unsigned char[116] _pad_0x30
+       164 |     long NumConsecutiveRoundsWon
+       168 |     unsigned char[172] _pad_0xa8
+       340 |     float Counter
+           | [sizeof=344, align=4,
+           |  nvsize=344, nvalign=4]
+

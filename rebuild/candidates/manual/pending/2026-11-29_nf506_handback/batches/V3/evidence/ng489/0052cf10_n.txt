@@ -1,0 +1,10 @@
+0052cf10 NUISystem::CChangingStateComponent::GetCurrentState RELOCATION_MATCH
+DEBT 0042b402 +14    agree_unverified ?find@CStateMap@NUISystem@@QAE?AUiterator@12@ABK@Z
+OK   0052cf10 self   agree_pdb        ?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+FAIL LOCAL_CLASS CUIState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Rb_tree_node_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SStateNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CStateMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CChangingStateComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

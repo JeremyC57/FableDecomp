@@ -1,0 +1,307 @@
+address	verdict	symbol	target	other_witnesses
+00747110	REPRODUCED	?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	004fb490	
+00747110	sidecar	?GetLoadedRegion@CWorldMap@@QBEJXZ	004fb150	0049ea40
+00747110	sidecar	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	0047d78b
+00757c90	REPRODUCED	?GetPWoundWithIndex@CWoundMorphs@@QBEPBVCEntry@1@J@Z	00757930	
+00757c90	sidecar	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	00485815	008648a0
+00757c90	sidecar	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	00410be0	00d87c60
+00757c90	sidecar	??$Transfer@K@CPersistContext@@QAEXPBDAAKABK@Z	004106f0	00cef8e0
+00757c90	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+00757c90	sidecar	??BCCharString@@QBEPBDXZ	0099e4c0	00eb10c0
+00757c90	sidecar	??H@YI?AVCCharString@@PBDABV0@@Z	0099f690	006b9560
+00757c90	sidecar	?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	006b9560
+00757c90	sidecar	_free	00bfea14	00408900
+00757c90	sidecar	_malloc	00bfea0e	00404690
+00760990	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+00760990	sidecar	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	0047d78b
+00760990	sidecar	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	0049d9d0	00745c70
+00760990	sidecar	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	00633f10,0065196c,00657d90,00684210,0068fee0,00691fe0,0072c230,00896ee0,00899140,008a12a0,00911f00
+00787d4f	REPRODUCED	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrapDef@@@Z	00788e53	
+0079b9d0	REPRODUCED	?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z	0079acc0	
+0079b9d0	REPRODUCED	?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z	0076c810	
+0079b9d0	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+0079b9d0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+0079b9d0	sidecar	?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006a2220	006c3ca0
+0079b9d0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+0079b9d0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+0079b9d0	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+0079b9d0	sidecar	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z	004c9840	0079c660
+0079b9d0	sidecar	?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z	004bfac0	007786f0
+0079b9d0	sidecar	__ftol2	00bfea70	00405f40
+0079b9d0	sidecar	_free	00bfea14	00408900
+0079c290	REPRODUCED	?SetSummonCreatureGlobalDefNum@CTCSummonSpell@@QAEXJABVC3DVector@@0@Z	0079b650	
+0079c290	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+0079c290	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+0079c290	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007a6740	REPRODUCED	?GetSubDef_007a6ca0@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	007a6ca0	
+007cf5b0	REPRODUCED	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	
+007cf5b0	sidecar	??0CWideString@@QAE@ABV0@@Z	0099b720	004082d0
+007cf5b0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007cf5b0	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007cf5b0	sidecar	??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0	0055e6b0
+007cf5b0	sidecar	?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	006b9560
+007cf5b0	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007cf5b0	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007cf5b0	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007cf5b0	sidecar	__ftol2	00bfea70	00405f40
+007cf690	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007cf690	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007cf690	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007cf690	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007cf690	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007cf690	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007cf690	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007cf740	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007cf740	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007cf740	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007cf740	sidecar	?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	006b9560
+007cf740	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007cf740	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007cf740	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007cff40	sidecar	??$GetSubDef@VCTavernGameShoveHaPennyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameShoveHaPennyDef@@@@@Z	007d1260	007cf7e0
+007cff40	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007cff40	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007cff40	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007cff40	sidecar	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
+007cff40	sidecar	?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	006b9560
+007cff40	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007cff40	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007cff40	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d0850	REPRODUCED	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	
+007d0850	REPRODUCED	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	
+007d0850	REPRODUCED	?UpdateValues@CTCTavernGame@@QAE_NXZ	005ea010	
+007d0850	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d0850	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d0850	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d0850	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d0850	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d0850	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d2a00	sidecar	??0CWideString@@QAE@ABV0@@Z	0099b720	004082d0
+007d2a00	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d2a00	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d2a00	sidecar	??8CDefString@@QBE_NPBD@Z	005b3440	0075c4f0
+007d2a00	sidecar	??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0	0055e6b0
+007d2a00	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007d2a00	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d2a00	sidecar	?GetDefName@CThing@@QBE?AVCDefString@@XZ	004c7cc0	004ad3d0
+007d2a00	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d2a00	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d2a00	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d2b70	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d2b70	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d2b70	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007d2b70	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007d2b70	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d2b70	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d2b70	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d2c20	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d2c20	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d2c20	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007d2c20	sidecar	?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	006b9560
+007d2c20	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d2c20	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d2c20	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d3700	sidecar	??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z	007d4bd0	007d2cc0
+007d3700	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d3700	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d3700	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007d3700	sidecar	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
+007d3700	sidecar	?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	006b9560
+007d3700	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d3700	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d3700	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d4410	sidecar	??8CDefString@@QBE_NPBD@Z	005b3440	0075c4f0
+007d4410	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d4410	sidecar	?GetDefName@CThing@@QBE?AVCDefString@@XZ	004c7cc0	004ad3d0
+007d4410	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d4410	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d4410	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d4410	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d4410	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d4410	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d4410	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d4410	sidecar	?UpdateValues@CTCTavernGame@@QAE_NXZ	005ea010	007d0850
+007d5290	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+007d5290	sidecar	??0CWideString@@QAE@ABV0@@Z	0099b720	004082d0
+007d5290	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d5290	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d5290	sidecar	??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0	0055e6b0
+007d5290	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007d5290	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d5290	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d5290	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d5290	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d5450	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+007d5450	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d5450	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d5450	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007d5450	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007d5450	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d5450	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d5450	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d5730	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d5730	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d5730	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d5730	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d5730	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d5730	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d5730	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d5730	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d5730	sidecar	?UpdateValues@CTCTavernGame@@QAE_NXZ	005ea010	007d0850
+007d6560	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+007d6560	sidecar	??0CWideString@@QAE@ABV0@@Z	0099b720	004082d0
+007d6560	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d6560	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d6560	sidecar	??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0	0055e6b0
+007d6560	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007d6560	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d6560	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d6560	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d6560	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d6720	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+007d6720	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d6720	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d6720	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007d6720	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007d6720	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d6720	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d6720	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d6f70	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d6f70	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d6f70	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d6f70	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d6f70	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d6f70	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d6f70	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d6f70	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d6f70	sidecar	?UpdateValues@CTCTavernGame@@QAE_NXZ	005ea010	007d0850
+007d7c80	sidecar	??0CWideString@@QAE@ABV0@@Z	0099b720	004082d0
+007d7c80	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d7c80	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d7c80	sidecar	??YCWideString@@QAEABV0@ABV0@@Z	0099b8d0	0055e6b0
+007d7c80	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+007d7c80	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d7c80	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d7c80	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d7c80	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d7fd0	REPRODUCED	?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z	005ebfa0	
+007d7fd0	REPRODUCED	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0	
+007d7fd0	REPRODUCED	?EnterGame@CTCTavernGame@@QAEXXZ	005ec0f0	
+007d7fd0	sidecar	??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z	007d9a80	007d8e20
+007d7fd0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d7fd0	sidecar	?GDefStringTable@@3VCDefStringTable@@A	013ca828	006d8bf0
+007d7fd0	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d7fd0	sidecar	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	009d49b0	008d1ca0
+007d7fd0	sidecar	?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z	005eabc0	008efa00
+007d8160	sidecar	??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z	007d9a80	007d8e20
+007d8160	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007d8160	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+007d8160	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+007d8160	sidecar	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
+007d8160	sidecar	?GFIntToCharString@@YI?AVCCharString@@J@Z	0099f830	006b9560
+007d8160	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d8160	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+007d8160	sidecar	?ToWideString@CCharString@@QBE?AVCWideString@@XZ	0099e480	00493049
+007d83c0	sidecar	??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z	007d9a80	007d8e20
+007d83c0	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+007d83c0	sidecar	?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z	005ea9b0	007d7fd0
+007d83c0	sidecar	?GetFreeNamedActionPoint@CTCNamedUserActionPoints@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@VCCharString@@AAJJ_N@Z	007ff190	007ba000
+007d83c0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+007d83c0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+007d83c0	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d83c0	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
+007d83c0	sidecar	?OnInitialActivate@CTCTavernGame@@UAEXXZ	005ea650	008ef1a0
+007d83c0	sidecar	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	00686d60	0071ab20
+007d83c0	sidecar	?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z	007d7f10	007d80c0
+007d8ab0	REPRODUCED	?g_bTavernPrizesEnabled@@3_NA	013833d0	
+007d8ab0	REPRODUCED	?g_bTavernScoreReported@@3_NA	013bae25	
+007d8ab0	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d8ab0	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d8ab0	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d8ab0	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d8ab0	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d8ab0	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d8ab0	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d8ab0	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d8ab0	sidecar	?UpdateValues@CTCTavernGame@@QAE_NXZ	005ea010	007d0850
+007e00d0	sidecar	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z	0043dbd0	0065ac0e
+007e00d0	sidecar	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	005c44fa
+007e00d0	sidecar	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	004e2250
+007e00d0	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+007e00d0	sidecar	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00692f30,008fd2ca,008fd544,008fd769
+007e00d0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+007e00d0	sidecar	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	004a9760	007c9180
+007e00d0	sidecar	??9CCharString@@QBE_NPBD@Z	0099e960	00416953
+007e00d0	sidecar	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	006e0be0	0071c7c0
+007e00d0	sidecar	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	006e0880	006e0970
+007e00d0	sidecar	?GetLoadedRegion@CWorldMap@@QBEJXZ	004fb150	0049ea40
+007e00d0	sidecar	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970	008995d0
+007e00d0	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007e00d0	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007e00d0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+007e00d0	sidecar	?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ	00686d40	0047d21c
+007e00d0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+007e00d0	sidecar	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	004fc190	00729c50
+007e00d0	sidecar	?GetWorldMap@CTCBase@@IAEAAVCWorldMap@@XZ	00686d30	0057cdb5
+007e00d0	sidecar	?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z	006c9fa0	00584157
+007e00d0	sidecar	?Kill@CThing@@QAEX_N@Z	004c9b80	00487bd0
+007e00d0	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007e00d0	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	004b0b90
+007e00d0	sidecar	?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ	00686d50	0057b783
+007e00d0	sidecar	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	00686a80	004bc670
+007e00d0	sidecar	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	00686d20	006aebf0
+007e00d0	sidecar	?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z	006e0590	00750540
+007e00d0	sidecar	?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z	007dff90	007df6a0
+007e00d0	sidecar	?UpdateMiniMapMarkers@CPlayerGui@@QAEX_N@Z	004378c0	004fc970
+007e1570	REPRODUCED	?GetSubDef_007e1400@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	007e1400	
+007e2f00	sidecar	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z	004c9840	0079c660
+007e2f00	sidecar	?Rotate@C3DVector@@QAEXABV1@M@Z	00a13c60	00a0c830
+00816150	REPRODUCED	?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	
+00816150	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+00816150	sidecar	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720	004b3760
+00816150	sidecar	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	00998570
+00816150	sidecar	??1CBaseClass@@UAE@XZ	0099a2e0	00a69590
+00816150	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+00816150	sidecar	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	00870fc0
+00816150	sidecar	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z	0040f7e0	00816000
+00816150	sidecar	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z	007e3820	007e37f0
+00833ba0	REPRODUCED	?OnLevelUnload@CThing@@QAEXXZ	004c77d0	
+00833ba0	sidecar	?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z	00835560	00833a10
+00833ba0	sidecar	?OnKill@CAIBrain@@QAEXXZ	0088b6f0	0088bbe0
+00834760	REPRODUCED	?UpdateMovement@CThingAICreature@@IAEXM@Z	008326a0	
+00834760	REPRODUCED	?g_CombatStressTestEnabled@@3_NA	013b86d5	
+00834760	REPRODUCED	?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ	004c7aa0	
+00834760	GONE	?CombatStressTestDebug@?A0x4ed42fe4@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z	00834530	
+00834760	add	?CombatStressTestDebug@?A0x8b249b30@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z	00834530	
+00834760	add	?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ	004c7ae0	
+00834760	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+00834760	sidecar	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d10	006ad9d0
+00834760	sidecar	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	00812ca0,0083be90,0092e950,0093cb20,0094dac0
+00834760	sidecar	?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ	004c7a60	00692990
+00834760	sidecar	?UpdateAction@CThingCreatureBase@@QAEXXZ	006643c0	0082fd90
+00834760	sidecar	?UpdateAnimation@CThingCreatureBase@@IAEXM@Z	00665860	0082fd90
+00834760	sidecar	?UpdateWeaponTrails@CTCWeaponTrail@@QAEXXZ	0076efa0	006ad9d0
+00834760	add	?WorldUpdate@CThingCreatureBase@@QAE_NXZ	006666a0	
+00852090	sidecar	?GetFrame@CWorld@@SIJXZ	0049d870	0057b783
+008531e0	sidecar	?GetFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	004c1060	004c12d0
+008531e0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+00871ec0	sidecar	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	00a14440	006637d0
+00871ec0	sidecar	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	004c12d0	0075daa0
+00871ec0	sidecar	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0	00872050
+00871ec0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+00872630	sidecar	?ConstantFPS@CMainGameComponent@@1JA	01375550	008e72d0
+00872630	sidecar	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	004c12d0	0075daa0
+00872630	sidecar	?GetFrame@CWorld@@SIJXZ	0049d870	0057b783
+00872630	sidecar	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0	00872050
+00872630	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+00872630	sidecar	__ftol2	00bfea70	00405f40
+00873030	REPRODUCED	?GetCameraPosition@CZTargetNew@NCameraModes@@QAE?AVC3DVector@@XZ	00872af0	
+00873030	sidecar	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	004c12d0	0075daa0
+00873030	sidecar	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0	00872050
+00873030	sidecar	?GetTargetingPositionOnThing@NTargeting@@YI?AVC3DVector@@ABVCWorld@@ABVCThing@@M@Z	007ea2f0	007f5950
+00873030	sidecar	?GetWorld@CBase@NCameraModes@@IBEABVCWorld@@XZ	0084d050	0085c470
+00873030	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
+0087bbf0	add	?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	
+0087bbf0	sidecar	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0	00872050
+0087bbf0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+00b1b710	REPRODUCED	??0CEnginePrimitiveParticleDecalGroup@@QAE@J_NW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@MK@Z	00b1b4d0	

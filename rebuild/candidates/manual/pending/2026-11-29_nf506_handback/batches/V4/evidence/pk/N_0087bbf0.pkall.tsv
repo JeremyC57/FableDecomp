@@ -1,0 +1,14 @@
+# leaf ?OnDie@CScriptedControl@NCameraModes@@UAEXXZ
+# leaf ?OnDie@CScriptedControl@NCameraModes@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+EQ	EQ	00c25970	b,c	pickany	33	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?CutCamera@CGameCameraManager@@QAEXXZ

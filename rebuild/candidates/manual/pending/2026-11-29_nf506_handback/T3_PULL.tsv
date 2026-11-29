@@ -1,0 +1,3 @@
+batch	t3_tag	address	line_reason_summary	unit_touches_it	action (R505-1 / R499-8)
+D1	nf374	0x00436FB0	CEngineManager::Get binders 0x004354C0 / 0x004FEDE0 / 0x00506940 (stand-in Get spellings; clang redefinition on the CTBaseSingleton.h route)	no: D1 changes only the datum spelling Instance -> PClass in 0x00436FB0; Get and its binders are untouched	pull nf374 for the run, restore it byte-identical (the 0x00436FB0 line stays: its reason is unanswered)
+D2	nf308	0x00414C90	binder 0x004175E5 binds ?Get@CConsole@@SAPAV1@XZ (class + signature port of Get)	no: D2 changes only the datum spelling in 0x00414C90; Get is untouched	pull nf308 for the run, restore it byte-identical

@@ -1,0 +1,106 @@
+0069e980 NDisplayView::CView3DBase::vfunc_3 RELOCATION_MATCH
+FAIL 0040f020 +205   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004365b0 +2eb   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00436fb0 +75    split_fixable    ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ   [landed: ?FableDisplayGetSubsystem_004354c0@@YGPAUCDisplaySubsystem@@PAUCDisplayRenderTarget@@@Z,?Get@CEngineManager@@SIAAU1@XZ,?Get@CEngineManager@@SIAAV1@XZ,?Get@CEngi]
+OK   004374f0 +16f   agree_pdb        ?IsOpen@CPlayerGui@@QBE_NXZ
+OK   004375f0 +1ab   agree_pdb        ?SetVWindowForDeprecatedDrawInterface@CPlayerGui@@QAEXABVC2DBoxF@@@Z
+OK   00437660 +25a   split_fixable    ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z   [landed: ?Run@T@@QAEXXZ]
+OK   00437670 +28a   agree_pdb        ?DrawScreenFade@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00437d00 +240   split_fixable    ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z   [landed: ?Run@T@@QAEXXZ]
+OK   00438000 +341   split_fixable    ?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z   [landed: ?Run@T@@QAEXXZ]
+OK   00438230 +24a   agree_pdb        ?ClearGui@CPlayerGui@@QAEXXZ
+OK   00438cb0 +26a   agree_pdb        ?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00438ff0 +27a   agree_pdb        ?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00439070 +1bb   agree_pdb        ?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   0043b050 +351   agree_pdb        ?DrawDebugSafeAreas@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00449960 +2b8   split_fixable    ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ   [landed: ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ]
+OK   00449970 +1c9   agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +1d0   agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00487dd0 +2bf   split_fixable    ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ   [landed: ?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ]
+OK   00490494 +2aa   agree_pdb        ?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   0049d380 +100   agree_pdb        ??0CCamera@@QAE@ABV0@@Z
+OK   005e9c30 +311   agree_pdb        ?IsBetting@CTCTavernGame@@QAE_NXZ
+OK   005edc90 +304   agree_pdb        ?GetGame@CTCGamePlayer@@QBEPAVCTCTavernGame@@XZ
+OK   00640000 +c8    agree_pdb        ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+OK   00640020 +11d   agree_pdb        ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+OK   00640030 +137   split_fixable    ?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ   [landed: ?GetDisplayEngine@CView3DBase@NDisplayView@@QAEPAUCDisplayEngine@2@XZ]
+OK   00640500 +7c    agree_pdb        ?OnRender@CEngineManager@@QAEXXZ
+DEBT 0069e870 +97    agree_unverified ?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@QAEXABVCCamera@@@Z
+FAIL 0069e980 self   agree_unverified ?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z
+OK   0069ede0 +365   agree_pdb        ??0CEngineInterpolationInfo@@QAE@ABVCInterpolationInfo@@@Z
+OK   00a0b560 +88    agree_pdb        ?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z
+FAIL 013961e8 +183   split_fixable    ?g_DeprecatedScreenWidth_013961e8@@3NA   [landed: ?VIRTUAL_SCREEN_WIDTH@@3NA,?g_ProgressScreenWidth@@3NA,?g_VirtualScreenWidth@@3NA,?g_VirtualWidth@@3NA,?g_virtualScreenWidth@@3NA]
+FAIL 013961f0 +192   split_fixable    ?g_DeprecatedScreenHeight_013961f0@@3NA   [landed: ?VIRTUAL_SCREEN_HEIGHT@@3NA,?g_ProgressScreenHeight@@3NA,?g_VirtualHeight@@3NA,?g_virtualScreenHeight@@3NA]
+FAIL 013b7d70 +28    split_fixable    ?g_RenderFrame_013b7d70@@3KA   [landed: ?GWorldFrame@@3KA]
+FAIL 013b8384 +82    split_fixable    ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A   [landed: ?GPRenderManager@@3PAVCRenderManager@@A,?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A,?g_pDisplayCaps@@3PAUCDisplayCaps@@A,?g_pRenderManager2D]
+OK   013b8388 +1c    split_fixable    ?GPInputManager@@3PAVCInputManager@@A   [landed: ?PInputManager@@3PAVCInputManager@@A]
+FAIL 013b860c +1     split_unknown    ?g_RenderThrottleEnabled_013b860c@@3EA   [landed: ?g_b13B860C@@3_NA]
+FAIL 013b8629 +13    split_unknown    ?g_RenderThrottlePaused_013b8629@@3EA   [landed: ?g_b13B8629@@3_NA]
+OK   013b86a0 +1c1   split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+OK   013b8790 +16a   split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL 013bae1d +228   split_fixable    ?g_BettingHudEnabled_013bae1d@@3EA   [landed: ?BettingActive@CTCAIScratchpad@@2_NA,?g_bBettingInputEnabled@@3_NA]
+FAIL RELOC_NAME: ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A -> 013b8384 labelled 'PRenderManager'
+FAIL RELOC_NAME: ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ -> 00640020 labelled 'CViewBase::GetDisplayEngine'
+FAIL RELOC_NAME: ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ -> 00640000 labelled 'CViewBase::GetDisplayEngine'
+FAIL RELOC_NAME: ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00437d00 labelled '_global::Forward_Draw_via0x210_00437d00'
+FAIL RELOC_NAME: ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00437660 labelled '_global::Forward_Draw_via0x198_00437660'
+FAIL RELOC_NAME: ?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00438000 labelled '_global::Forward_Draw_via0x238_00438000'
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInterpolationInfo: #include "engine/CInterpolationInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCamera: #include "engine/CCamera.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitivePrepareInfo: #include "engine/CEnginePrimitivePrepareInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInterpolationInfo: #include "engine/CEngineInterpolationInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInitBaseClass: #include "engine/CInitBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIEngine: #include "engine/CIEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineManager: #include "engine/CEngineManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderManagerCore: #include "engine/CRenderManagerCore.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInGameMenu: #include "engine/CTCInGameMenu.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerManager: #include "engine/CPlayerManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCGamePlayer: #include "engine/CTCGamePlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSubtitleRenderer: #include "engine/CSubtitleRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputManager: #include "engine/CInputManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CInterpolationInfo: #include "engine/CInterpolationInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCamera: #include "engine/CCamera.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitivePrepareInfo: #include "engine/CEnginePrimitivePrepareInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineInterpolationInfo: #include "engine/CEngineInterpolationInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseClass: #include "engine/CBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CInitBaseClass: #include "engine/CInitBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIEngine: #include "engine/CIEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineManager: #include "engine/CEngineManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRenderManagerCore: #include "engine/CRenderManagerCore.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInGameMenu: #include "engine/CTCInGameMenu.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerManager: #include "engine/CPlayerManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCGamePlayer: #include "engine/CTCGamePlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSubtitleRenderer: #include "engine/CSubtitleRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CInputManager: #include "engine/CInputManager.h"
+FAIL LOCAL_CLASS CInterpolationInfoSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCameraMovementInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineInterpolationInfoSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CViewBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CView3DBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CView3DThirdPerson: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (74)

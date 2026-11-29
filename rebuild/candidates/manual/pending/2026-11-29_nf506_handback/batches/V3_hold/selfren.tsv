@@ -1,0 +1,4 @@
+007232e0	?OnCreate@CTCPhysicsLight@@QAEXXZ	?OnCreate@CTCPhysicsLight@@UAEXXZ
+00723320	?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z
+00723360	?Move@CTCPhysicsLight@@QAEXXZ	?Move@CTCPhysicsLight@@UAEXXZ
+00724f80	?OnCreate@CTCPhysicsControlled@@QAEXXZ	?OnCreate@CTCPhysicsControlled@@UAEXXZ

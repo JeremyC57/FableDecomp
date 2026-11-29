@@ -1,0 +1,2 @@
+00723360 CTCPhysicsLight::Move DIFFER(68v68)
+NAME_GATE FAIL (row does not match: DIFFER(68v68))

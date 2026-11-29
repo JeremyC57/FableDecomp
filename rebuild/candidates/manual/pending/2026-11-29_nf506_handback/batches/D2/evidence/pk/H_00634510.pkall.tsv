@@ -1,0 +1,8 @@
+# leaf ?UninitModeConsole@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+# leaf ?UninitModeConsole@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetActive@CConsole@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCConsole@@@@QAEXXZ
+EQ	EQ	004132f0	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z
+EQ	EQ	00413520	a,a2,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+EQ	EQ	00414c90	b	pickany	69	69	n	n	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ

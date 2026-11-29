@@ -1,0 +1,2 @@
+007232e0 CTCPhysicsLight::OnCreate DIFFER(63v62)
+NAME_GATE FAIL (row does not match: DIFFER(63v62))

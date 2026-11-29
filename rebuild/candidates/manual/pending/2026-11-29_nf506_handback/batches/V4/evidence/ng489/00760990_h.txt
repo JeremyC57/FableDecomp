@@ -1,0 +1,23 @@
+00760990 CTCShapeManager::FrameUpdate RELOCATION_MATCH
+OK   00487dd0 +1f    split_fixable    ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ   [landed: ?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ]
+OK   0049d9d0 +18    agree_pdb        ?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ
+OK   004c73d0 +3b    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00686a70 +11    agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+FAIL 00760990 self   agree_unverified ?FrameUpdate@CTCShapeManager@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCShapeManager: #include "engine/CTCShapeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCShapeManager: #include "engine/CTCShapeManager.h"
+FAIL LOCAL_CLASS CShape: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CShapePointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

@@ -1,0 +1,14 @@
+== HEAD NUISystem::CMouseCursor
+         0 | class NUISystem::CMouseCursor
+         0 |   struct CSprite (primary base)
+         0 |     (CSprite vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CMouseCursor
+         0 |   struct CSprite (primary base)
+         0 |     (CSprite vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+00436fb0	16	14	FAIL X +1     split_fixable    ?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCEn | FAIL RELOC_NAME: ?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A -> X labelled 'CTBaseSingleton<CEngineManager>::PClass'		NO_WORSE

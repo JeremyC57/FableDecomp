@@ -1,0 +1,47 @@
+== HEAD CTCPhysicsLight
+         0 | struct CTCPhysicsLight
+         0 |   class CTCPhysicsBase (base)
+         0 |     void * __vftable
+         4 |     long sub
+         8 |     unsigned char[4] _pad_0x08
+        12 |     float Position_X
+        16 |     float Position_Y
+        20 |     float Position_Z
+        24 |     float OldPosition_X
+        28 |     float OldPosition_Y
+        32 |     float OldPosition_Z
+        36 |     long OldPositionLastFrameSet
+        40 |     float Velocity_X
+        44 |     float Velocity_Y
+        48 |     float Velocity_Z
+        52 |     float Radius
+        56 |     CDefPointeeBase * PhysicsDef_Object
+        60 |     unsigned char[4] OldMoving
+    64:0-0 |   _Bool AffectedByGravity
+           | [sizeof=65, align=1,
+           |  nvsize=65, nvalign=1]
+
+== NEW
+         0 | struct CTCPhysicsLight
+         0 |   (CTCPhysicsLight vftable pointer)
+         4 |   class CTCPhysicsBase (base)
+         4 |     void * __vftable
+         8 |     long sub
+        12 |     unsigned char[4] _pad_0x08
+        16 |     float Position_X
+        20 |     float Position_Y
+        24 |     float Position_Z
+        28 |     float OldPosition_X
+        32 |     float OldPosition_Y
+        36 |     float OldPosition_Z
+        40 |     long OldPositionLastFrameSet
+        44 |     float Velocity_X
+        48 |     float Velocity_Y
+        52 |     float Velocity_Z
+        56 |     float Radius
+        60 |     CDefPointeeBase * PhysicsDef_Object
+        64 |     unsigned char[4] OldMoving
+    68:0-0 |   _Bool AffectedByGravity
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+

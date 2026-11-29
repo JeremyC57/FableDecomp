@@ -1,0 +1,9 @@
+# leaf ?StaticLoadXMVCode@CXMVPlayer@@SIXXZ
+# leaf ?StaticLoadXMVCode@CXMVPlayer@@SIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCCodeSectionManager@@@@QBEAAVCCodeSectionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCCodeSectionManager@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCCodeSectionManager@@@@QAEXXZ
+NEQ	NEQ	00413300	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCCodeSectionManager@@@@SIXPAX@Z
+EQ	EQ	00413590	a,a2,b	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+EQ	EQ	00414ce0	b	pickany	66	66	n	n	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ

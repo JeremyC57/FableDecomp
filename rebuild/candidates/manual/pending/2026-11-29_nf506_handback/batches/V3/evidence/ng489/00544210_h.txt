@@ -1,0 +1,12 @@
+00544210 NUISystem::CSpellContainerList::InitialiseOffsets RELOCATION_MATCH
+FAIL 00544210 self   agree_unverified ?InitialiseOffsets@CSpellContainerList@NUISystem@@QAEXK@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSpellContainerListDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSpellContainerList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

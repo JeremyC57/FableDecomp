@@ -1,0 +1,100 @@
+##### 0052cee0 ALL_EQ sections=6 renames=?GetState@CChangingStateComponent@NUISystem@@QBEPBVCUIState@2@K@Z -> ?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z
+
+##### 0052cf10 ALL_EQ sections=6 renames=?GetCurrentState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@XZ -> ?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+
+##### 0052ffd0 ALL_EQ sections=16 renames=?UpdatePosition@CComponent@NUISystem@@QAEXM@Z -> ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z
+
+##### 00531ba0 ALL_EQ sections=9 renames=?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z -> ?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
+
+##### 005360b1 ALL_EQ sections=7 renames=?SetSelectedChild@CList@NUISystem@@QAEXJ@Z -> ?SetSelectedChild@CList@NUISystem@@UAEXJ@Z
+
+##### 00536dd9 ALL_EQ sections=9 renames=?ScrollUntilChild@CList@NUISystem@@QAEXPAVCComponent@2@@Z -> ?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z
+
+##### 0053706f ALL_EQ sections=9 renames=?ScrollUntilChildContaining@CList@NUISystem@@QAEXPAVCComponent@2@@Z -> ?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z
+
+##### 00537956 ALL_EQ sections=8 renames=?ChangePosition@CList@NUISystem@@QAEXABVC2DVector@@M_N@Z -> ?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
+
+##### 0053fcd0 ALL_EQ sections=2 renames=?AddFakeChild@CViewport@NUISystem@@QAEXPAVCComponent@2@@Z -> ?AddFakeChild@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
+
+##### 00544110 ALL_EQ sections=2 renames=?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ -> ?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ
+
+##### 00544190 ALL_EQ sections=2 renames=?HideSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ -> ?HideSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ
+
+##### 00544210 ALL_EQ sections=4 renames=?InitialiseOffsets@CSpellContainerList@NUISystem@@QAEXK@Z -> ?InitialiseOffsets@CSpellContainerList@NUISystem@@UAEXK@Z
+
+##### 00545670 ALL_EQ sections=7 renames=?AcceptAssignments@CSpellContainer@NUISystem@@QAEXXZ -> ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ
+
+##### 00545df0 ALL_EQ sections=5 renames=?AddChildAndSetOffsets@CSpellContainer@NUISystem@@QAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z -> ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+
+##### 005491a0 ALL_EQ sections=6 renames=?RevertValue@CTextSlider@NUISystem@@QAEXXZ -> ?RevertValue@CTextSlider@NUISystem@@UAEXXZ
+
+##### 0054a990 ALL_EQ sections=10 renames=?ChangeState@CSlider@NUISystem@@QAEXK@Z -> ?ChangeState@CSlider@NUISystem@@UAEXK@Z
+
+##### 0054abe0 ALL_EQ sections=6 renames=?RevertValue@CSlider@NUISystem@@QAEXXZ -> ?RevertValue@CSlider@NUISystem@@UAEXXZ
+
+##### 0054fb10 ALL_EQ sections=4 renames=?ForceWidth@CText@NUISystem@@QAEXM@Z -> ?ForceWidth@CText@NUISystem@@UAEXM@Z
+
+##### 005562a0 ALL_EQ sections=2 renames=?OnDeactivate@CScrollableList@NUISystem@@QAEXXZ -> ?OnDeactivate@CScrollableList@NUISystem@@UAEXXZ
+
+##### 00556580 ALL_EQ sections=2 renames=?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ -> ?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ
+
+##### 005570f0 ALL_EQ sections=2 renames=?OnActivate@CRedefinerList@NUISystem@@QAEXXZ -> ?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
+
+##### 0055c560 ALL_EQ sections=2 renames=?Initialise@CMouseCursor@NUISystem@@QAEXXZ -> ?Initialise@CMouseCursor@NUISystem@@UAEXXZ
+
+##### 0055c5b0 ALL_EQ sections=2 renames=?TurnToPointer@CMouseCursor@NUISystem@@QAEXXZ -> ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+
+##### 00581ab3 ALL_EQ sections=2 renames=?ProcessButtonBReleased@CTCInventory@@QAEXXZ -> ?ProcessButtonBReleased@CTCInventory@@UAEXXZ
+
+##### 005c2fe1 ALL_EQ sections=5 renames=?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+
+##### 005cac8d ALL_EQ sections=6 renames=?CloseInventory@CTCInventoryWeapons@@QAEXXZ -> ?CloseInventory@CTCInventoryWeapons@@UAEXXZ
+
+##### 005cc6f3 ALL_EQ sections=2 renames=?CloseInventory@CTCInventoryStats@@QAEXXZ -> ?CloseInventory@CTCInventoryStats@@UAEXXZ
+
+##### 005ea1a0 ALL_EQ sections=22 renames=?GetBet@CTCTavernGame@@QAE?AVCWideString@@XZ -> ?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ
+
+##### 005ea250 ALL_EQ sections=22 renames=?GetPlayersMoney@CTCTavernGame@@QAE?AVCWideString@@XZ -> ?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ
+
+##### 005fd0b0 ALL_EQ sections=2 renames=?ProcessButtonBReleased@CTCInventoryMap@@QAEXXZ -> ?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ
+
+##### 00602f30 ALL_EQ sections=4 renames=?ProcessButtonAReleased@CTCInventoryMap@@QAEXXZ -> ?ProcessButtonAReleased@CTCInventoryMap@@UAEXXZ
+
+##### 0061b530 ALL_EQ sections=2 renames=?ProcessInventoryInputUp@CTCInventoryQuests@@QAEXXZ -> ?ProcessInventoryInputUp@CTCInventoryQuests@@UAEXXZ
+
+##### 0061b560 ALL_EQ sections=2 renames=?ProcessInventoryInputDown@CTCInventoryQuests@@QAEXXZ -> ?ProcessInventoryInputDown@CTCInventoryQuests@@UAEXXZ
+
+##### 0069e980 ALL_EQ sections=9 renames=?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z -> ?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+
+##### 006a2540 ALL_EQ sections=26 renames=?OnCreate@CTCCarrying@@QAEXXZ -> ?OnCreate@CTCCarrying@@UAEXXZ
+
+##### 007232e0 NOT_EQ sections=3 renames=?OnCreate@CTCPhysicsLight@@QAEXXZ -> ?OnCreate@CTCPhysicsLight@@UAEXXZ
+  DATA ('COMDAT', '?Base@CTCPhysicsLight@@QAEPAUCTCPhysicsBase_Calls@@XZ', '.text')
+  DATA ('COMDAT', '?OnCreate@CTCPhysicsLight@@UAEXXZ', '.text')
+  RELOC ('COMDAT', '?OnCreate@CTCPhysicsLight@@UAEXXZ', '.text')
+##### 00723320 NOT_EQ sections=4 renames=?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z -> ?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z
+  DATA ('COMDAT', '?OldPositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ', '.text')
+  DATA ('COMDAT', '?PositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ', '.text')
+  DATA ('COMDAT', '?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z', '.text')
+##### 00723360 NOT_EQ sections=5 renames=?Move@CTCPhysicsLight@@QAEXXZ -> ?Move@CTCPhysicsLight@@UAEXXZ
+  DATA ('COMDAT', '??YC3DVector@@QAEABV0@ABV0@@Z', '.text')
+  DATA ('COMDAT', '?Move@CTCPhysicsLight@@UAEXXZ', '.text')
+  RELOC ('COMDAT', '?Move@CTCPhysicsLight@@UAEXXZ', '.text')
+  DATA ('COMDAT', '?PositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ', '.text')
+  DATA ('COMDAT', '?VelocityVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ', '.text')
+##### 00724f80 NOT_EQ sections=3 renames=?OnCreate@CTCPhysicsControlled@@QAEXXZ -> ?OnCreate@CTCPhysicsControlled@@UAEXXZ
+  DATA ('COMDAT', '?OnCreate@CTCPhysicsControlled@@UAEXXZ', '.text')
+  RELOC ('COMDAT', '?OnCreate@CTCPhysicsControlled@@UAEXXZ', '.text')
+  DATA ('COMDAT', '?Set@C3DVector@@QAEXMMM@Z', '.text')
+##### 00725a30 ALL_EQ sections=10 renames=?GetPossibleCollidedWithArea@CTCPhysicsControlled@@QBE?AVC2DBoxI@@XZ -> ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@UBE?AVC2DBoxI@@XZ
+
+##### 00726920 ALL_EQ sections=2 renames=?SetPositionToNavigateTo@CTCPhysicsNavigator@@QAEXABVC3DVector@@@Z -> ?SetPositionToNavigateTo@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+
+##### 007275c0 ALL_EQ sections=23 renames=?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ -> ?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ
+
+##### 00728470 ALL_EQ sections=6 renames=?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ -> ?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ
+
+##### 0072a570 ALL_EQ sections=6 renames=?FrameUpdate@CTCRotate@@QAEXXZ -> ?FrameUpdate@CTCRotate@@UAEXXZ
+
+##### 00731e20 ALL_EQ sections=6 renames=?OnCreate@CTCSpotLight@@QAEXXZ -> ?OnCreate@CTCSpotLight@@UAEXXZ
+

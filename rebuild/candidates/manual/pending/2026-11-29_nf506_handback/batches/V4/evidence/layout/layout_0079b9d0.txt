@@ -1,0 +1,36 @@
+== HEAD CTCSummonSpell
+         0 | class CTCSummonSpell
+         0 |   (CTCSummonSpell vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[8] _pad08
+        16 |   _Bool PendingCreate
+        17 |   class CIntelligentPointer<class CThing> Minion
+        17 |     class CBaseIntelligentPointer (primary base)
+        17 |       (CBaseIntelligentPointer vftable pointer)
+        21 |       CBaseObjectPointer * PData
+        25 |   unsigned char[3] _pad19
+        28 |   long FadeTotal
+        32 |   long FadeFrames
+        36 |   unsigned char[4] _pad24
+        40 |   long FrameCount
+           | [sizeof=44, align=1,
+           |  nvsize=44, nvalign=1]
+
+== NEW
+         0 | class CTCSummonSpell
+         0 |   (CTCSummonSpell vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[8] _pad08
+        16 |   _Bool PendingCreate
+        17 |   class CIntelligentPointer<class CThing> Minion
+        17 |     class CBaseIntelligentPointer (primary base)
+        17 |       (CBaseIntelligentPointer vftable pointer)
+        21 |       CBaseObjectPointer * PData
+        25 |   unsigned char[3] _pad19
+        28 |   long FadeTotal
+        32 |   long FadeFrames
+        36 |   unsigned char[4] _pad24
+        40 |   long FrameCount
+           | [sizeof=44, align=1,
+           |  nvsize=44, nvalign=1]
+

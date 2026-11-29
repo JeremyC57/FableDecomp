@@ -1,0 +1,28 @@
+== HEAD CTCTavernGameCoinGolf
+         0 | class CTCTavernGameCoinGolf
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[25] _pad_0x08
+        33 |     _Bool GameWon
+        34 |     unsigned char[10] _pad_0x22
+        44 |     float Score
+        48 |     unsigned char[116] _pad_0x30
+       164 |     long NumConsecutiveRoundsWon
+           | [sizeof=168, align=4,
+           |  nvsize=168, nvalign=4]
+
+== NEW
+         0 | class CTCTavernGameCoinGolf
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[25] _pad_0x08
+        33 |     _Bool GameWon
+        34 |     unsigned char[10] _pad_0x22
+        44 |     float Score
+        48 |     unsigned char[116] _pad_0x30
+       164 |     long NumConsecutiveRoundsWon
+           | [sizeof=168, align=4,
+           |  nvsize=168, nvalign=4]
+

@@ -1,0 +1,52 @@
+== HEAD CTCShapeManager
+         0 | class CTCShapeManager
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        10 |     unsigned char[2] _pad0a
+        12 |   CShapePointer * PersistantShapes_first
+        16 |   CShapePointer * PersistantShapes_last
+        20 |   CShapePointer * PersistantShapes_end
+        24 |   CShapePointer * SelectedShape
+        28 |   _Bool Activated
+        29 |   _Bool NewShapeActivated
+        30 |   _Bool LeavingShape
+        31 |   unsigned char _pad1f
+        32 |   class C2DBoxF ClosedShapeBounds
+        32 |     class C2DVector TopLeft
+        32 |       float X
+        36 |       float Y
+        40 |     class C2DVector BottomRight
+        40 |       float X
+        44 |       float Y
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+
+== NEW
+         0 | class CTCShapeManager
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        10 |     unsigned char[2] _pad0a
+        12 |   CShapePointer * PersistantShapes_first
+        16 |   CShapePointer * PersistantShapes_last
+        20 |   CShapePointer * PersistantShapes_end
+        24 |   CShapePointer * SelectedShape
+        28 |   _Bool Activated
+        29 |   _Bool NewShapeActivated
+        30 |   _Bool LeavingShape
+        31 |   unsigned char _pad1f
+        32 |   class C2DBoxF ClosedShapeBounds
+        32 |     class C2DVector TopLeft
+        32 |       float X
+        36 |       float Y
+        40 |     class C2DVector BottomRight
+        40 |       float X
+        44 |       float Y
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+

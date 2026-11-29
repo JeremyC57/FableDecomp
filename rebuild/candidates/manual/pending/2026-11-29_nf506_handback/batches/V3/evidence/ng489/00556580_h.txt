@@ -1,0 +1,8 @@
+00556580 NUISystem::CRedefinerList::OnDeactivate RELOCATION_MATCH
+OK   005559d0 +10    agree_pdb        ?HideList@CScrollableList@NUISystem@@IAEXM@Z
+FAIL 00556580 self   agree_unverified ?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ
+FAIL LOCAL_CLASS CListRoot_00556580: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGuiControl_00556580: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScrollableList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRedefinerList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

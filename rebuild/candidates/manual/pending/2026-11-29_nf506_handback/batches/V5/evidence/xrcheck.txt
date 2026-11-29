@@ -1,0 +1,4 @@
+007498e0	BAD	?OnCreate@CTCNoise@@UAEXXZ -> none	007498e0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+007888b4	BAD	?FrameUpdate@CTCTrapBase@@UAEXXZ -> none	007888b4	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+008728c0	BAD	?Update@CStringAndCageBase@NCameraModes@@UAEXXZ -> none	008728c0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+008ea220	BAD	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ -> none	008ea220	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

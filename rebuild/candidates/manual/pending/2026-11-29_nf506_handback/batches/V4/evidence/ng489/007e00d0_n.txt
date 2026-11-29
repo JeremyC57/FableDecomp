@@ -1,0 +1,48 @@
+007e00d0 CTCTeleporter::FrameUpdate RELOCATION_MATCH
+FAIL 0040f020 +1fc   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004378c0 +1cb   agree_pdb        ?UpdateMiniMapMarkers@CPlayerGui@@QAEX_N@Z
+OK   0043dbd0 +144   agree_pdb        ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z
+OK   00449960 +43    split_fixable    ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ   [landed: ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ]
+OK   00449970 +12e   agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +135   agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   004a96f0 +26c   split_fixable    ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z   [landed: ??0CIntelligentPointer@@QAE@PAVCThing@@@Z,??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z,??0CIntelligentPointerConstThing@N_004a96f0@@QAE@PBVCThing@@@Z,??0]
+OK   004a9760 +278   split_fixable    ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z   [landed: ?destroy@Pair@@QAEXUAlloc@@@Z]
+OK   004c73d0 +154   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004c9b80 +326   split_fixable    ?Kill@CThing@@QAEX_N@Z   [landed: ?Kill@CThing@NCreatureMode@@QAEX_N@Z,?Kill@CThing@X_006e11f0@@QAEX_N@Z]
+OK   004cc340 +30e   split_fixable    ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z   [landed: ?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z,?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThing@@@@@Z]
+OK   004fb150 +96    agree_pdb        ?GetLoadedRegion@CWorldMap@@QBEJXZ
+OK   004fc190 +86    agree_pdb        ?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+OK   00686a80 +111   agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   00686d20 +f0    agree_pdb        ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ
+OK   00686d30 +7f    agree_pdb        ?GetWorldMap@CTCBase@@IAEAAVCWorldMap@@XZ
+OK   00686d40 +127   agree_pdb        ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+OK   00686d50 +3c    agree_pdb        ?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ
+OK   006c9fa0 +21a   split_fixable    ?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z   [landed: ?GiveTutorialForCategory@CTCHero@@QAE_NJ_N@Z]
+OK   006e0590 +2fd   agree_pdb        ?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z
+OK   006e0880 +262   split_fixable    ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z   [landed: ?Create@CTCDParticleEmitter@NFoot008f7bd0@@SIPAUCThing@2@JABUC3DVector@2@_N@Z]
+OK   006e0be0 +2eb   split_fixable    ?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z   [landed: ?AttachToThing@CTCDParticleEmitter@NFoot008f7bd0@@QAEXPAUCThingCreatureBase@2@HABUCCharString@2@HH@Z]
+DEBT 007dff90 +231   agree_unverified ?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z
+OK   007e00d0 self   agree_pdb        ?FrameUpdate@CTCTeleporter@@UAEXXZ
+OK   0099e960 +1ac   split_fixable    ??9CCharString@@QBE_NPBD@Z   [landed: ??9CCharStringCmp@@QBE_NPBD@Z,??9CCharStringMethods@@QBE_NPBD@Z,?check@Str@@QAEDH@Z]
+OK   0099eae0 +2f4   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +2d5   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00a01b50 +248   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01c10 +281   split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   013b8790 +1c4   split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHero: #include "engine/CTCHero.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerManager: #include "engine/CPlayerManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTeleporter: #include "engine/CTCTeleporter.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTeleporterDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTeleporterDefPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

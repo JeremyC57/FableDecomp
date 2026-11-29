@@ -1,0 +1,9 @@
+005c2fe1 CTCInventoryWeapons::DrawPreparePrimitivesForRendering RELOCATION_MATCH
+OK   005c2fe1 self   agree_pdb        ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   009e1bc0 +11    agree_pdb        ?GFGetTime@@YINXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitivePrepareInfo: #include "engine/CEnginePrimitivePrepareInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryWeapons: #include "engine/CTCInventoryWeapons.h"
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCBase_Draw: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

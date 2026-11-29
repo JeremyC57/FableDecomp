@@ -1,0 +1,6 @@
+# leaf ?FrameUpdate@CTCWobble@@UAEXXZ
+# leaf ?FrameUpdate@CTCWobble@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NEQ	NEQ	00a13c60	a,b,c	strong	18	120	y	y	?Rotate@C3DVector@@QAEXABV1@M@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+EQ	EQ	0049cf80	b	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z

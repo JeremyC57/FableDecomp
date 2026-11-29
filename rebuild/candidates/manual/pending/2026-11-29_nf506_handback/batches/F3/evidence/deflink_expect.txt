@@ -1,0 +1,11 @@
+planted copy: 00c89be0.obj (row 00c89be0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 9
+  @ov_halfrate@8
+  @ov_open_callbacks@16
+  @ov_pcm_seek@12
+  @ov_pcm_seek_page@12
+  @ov_raw_seek@12
+  @ov_read@28
+  @ov_read_float@16
+  @ov_test_callbacks@16
+  _vorbis_ftoi@8

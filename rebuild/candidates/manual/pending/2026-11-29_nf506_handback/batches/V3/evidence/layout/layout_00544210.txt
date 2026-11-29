@@ -1,0 +1,42 @@
+== HEAD NUISystem::CSpellContainerList
+         0 | class NUISystem::CSpellContainerList
+         0 |   (CSpellContainerList vftable pointer)
+         4 |   unsigned char[344] _component
+       348 |   float LastInputTime
+       352 |   unsigned long SpellIndex
+       356 |   unsigned long SelectedChild
+       360 |   CComponent * SpellSelectionChild
+       364 |   CComponent * SpellIndicationChild
+       368 |   struct NUISystem::CRetailVector<class NUISystem::CComponent *> SpellContainers
+       368 |     class NUISystem::CComponent ** m_start
+       372 |     class NUISystem::CComponent ** m_finish
+       376 |     class NUISystem::CComponent ** m_end
+       380 |   long SpellToAssign
+       384 |   struct NUISystem::C2DVector PositionOffset
+       384 |     float X
+       388 |     float Y
+       392 |   float AlphaOffset
+           | [sizeof=396, align=4,
+           |  nvsize=396, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CSpellContainerList
+         0 |   (CSpellContainerList vftable pointer)
+         4 |   unsigned char[344] _component
+       348 |   float LastInputTime
+       352 |   unsigned long SpellIndex
+       356 |   unsigned long SelectedChild
+       360 |   CComponent * SpellSelectionChild
+       364 |   CComponent * SpellIndicationChild
+       368 |   struct NUISystem::CRetailVector<class NUISystem::CComponent *> SpellContainers
+       368 |     class NUISystem::CComponent ** m_start
+       372 |     class NUISystem::CComponent ** m_finish
+       376 |     class NUISystem::CComponent ** m_end
+       380 |   long SpellToAssign
+       384 |   struct NUISystem::C2DVector PositionOffset
+       384 |     float X
+       388 |     float Y
+       392 |   float AlphaOffset
+           | [sizeof=396, align=4,
+           |  nvsize=396, nvalign=4]
+

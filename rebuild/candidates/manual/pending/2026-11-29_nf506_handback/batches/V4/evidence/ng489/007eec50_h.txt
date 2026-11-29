@@ -1,0 +1,10 @@
+007eec50 CTCSmashableBase::OnDie MATCH
+FAIL 007eec50 self   agree_unverified ?OnDie@CTCSmashableBase@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSmashableDef: #include "engine/CSmashableDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSmashableBase: #include "engine/CTCSmashableBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSmashableDef: #include "engine/CSmashableDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCSmashableBase: #include "engine/CTCSmashableBase.h"
+NAME_GATE FAIL (8)

@@ -1,0 +1,22 @@
+== HEAD CTCWound
+         0 | class CTCWound
+         0 |   (CTCWound vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   unsigned long LastFrameChanged
+        16 |   struct CRetailList<class CTCWound::CWound> Wounds
+        16 |     SListNode<CWound> * _M_node
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+
+== NEW
+         0 | class CTCWound
+         0 |   (CTCWound vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   unsigned long LastFrameChanged
+        16 |   struct CRetailList<class CTCWound::CWound> Wounds
+        16 |     SListNode<CWound> * _M_node
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

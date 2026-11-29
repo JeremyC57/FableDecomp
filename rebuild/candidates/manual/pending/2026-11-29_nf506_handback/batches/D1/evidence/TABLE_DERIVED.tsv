@@ -1,0 +1,7 @@
+address	verdict	symbol	target	other_witnesses
+00436fb0	REPRODUCED	??_7CEngineManager@@6B@	01231584	
+00436fb0	GONE	?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A	013ba854	
+00436fb0	REPRODUCED	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	004366b0	
+00436fb0	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00436fb0	sidecar	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	013ba854	00507650
+00436fb0	sidecar	_malloc	00bfea0e	00404690

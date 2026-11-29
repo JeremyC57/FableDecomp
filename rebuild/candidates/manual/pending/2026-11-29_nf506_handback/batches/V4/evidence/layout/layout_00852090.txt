@@ -1,0 +1,108 @@
+== HEAD NCameraModes::CScriptModuleTransitionBetweenPoints
+         0 | struct NCameraModes::CScriptModuleTransitionBetweenPoints
+         0 |   struct CScriptModuleBase (primary base)
+         0 |     (CScriptModuleBase vftable pointer)
+         4 |     struct CIntelligentPointer_CThingConst PCamPoint
+         4 |       (CIntelligentPointer_CThingConst vftable pointer)
+         8 |       void * m_pItem
+        12 |     struct CIntelligentPointer_CThingConst PThingOrigin
+        12 |       (CIntelligentPointer_CThingConst vftable pointer)
+        16 |       void * m_pItem
+        20 |     class C3DVector CoordOrigin
+        20 |       float X
+        24 |       float Y
+        28 |       float Z
+        32 |     class CRightHandedSet CoordAxis
+        32 |       class C3DVector Up
+        32 |         float X
+        36 |         float Y
+        40 |         float Z
+        44 |       class C3DVector Forward
+        44 |         float X
+        48 |         float Y
+        52 |         float Z
+        56 |     CBase * POwner
+        60 |     CGameCameraManager * PCameraManager
+        64 |     _Bool SelfTerminate
+        65 |     _Bool ShortenOnCollision
+        68 |     long CutOutOverride
+        72 |     float FOVOverride
+        76 |   struct CIntelligentPointer_CThingConst PThing
+        76 |     (CIntelligentPointer_CThingConst vftable pointer)
+        80 |     void * m_pItem
+        84 |   class C3DVector Increment
+        84 |     float X
+        88 |     float Y
+        92 |     float Z
+        96 |   class C3DVector LookAtIncrement
+        96 |     float X
+       100 |     float Y
+       104 |     float Z
+       108 |   class C3DVector LookAtPos
+       108 |     float X
+       112 |     float Y
+       116 |     float Z
+       120 |   class C3DVector StartPos
+       120 |     float X
+       124 |     float Y
+       128 |     float Z
+       132 |   long EndFrame
+       136 |   float FOV
+       140 |   _Bool PreventSelfTermination
+           | [sizeof=144, align=4,
+           |  nvsize=144, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CScriptModuleTransitionBetweenPoints
+         0 |   struct CScriptModuleBase (primary base)
+         0 |     (CScriptModuleBase vftable pointer)
+         4 |     struct CIntelligentPointer_CThingConst PCamPoint
+         4 |       (CIntelligentPointer_CThingConst vftable pointer)
+         8 |       void * m_pItem
+        12 |     struct CIntelligentPointer_CThingConst PThingOrigin
+        12 |       (CIntelligentPointer_CThingConst vftable pointer)
+        16 |       void * m_pItem
+        20 |     class C3DVector CoordOrigin
+        20 |       float X
+        24 |       float Y
+        28 |       float Z
+        32 |     class CRightHandedSet CoordAxis
+        32 |       class C3DVector Up
+        32 |         float X
+        36 |         float Y
+        40 |         float Z
+        44 |       class C3DVector Forward
+        44 |         float X
+        48 |         float Y
+        52 |         float Z
+        56 |     CBase * POwner
+        60 |     CGameCameraManager * PCameraManager
+        64 |     _Bool SelfTerminate
+        65 |     _Bool ShortenOnCollision
+        68 |     long CutOutOverride
+        72 |     float FOVOverride
+        76 |   struct CIntelligentPointer_CThingConst PThing
+        76 |     (CIntelligentPointer_CThingConst vftable pointer)
+        80 |     void * m_pItem
+        84 |   class C3DVector Increment
+        84 |     float X
+        88 |     float Y
+        92 |     float Z
+        96 |   class C3DVector LookAtIncrement
+        96 |     float X
+       100 |     float Y
+       104 |     float Z
+       108 |   class C3DVector LookAtPos
+       108 |     float X
+       112 |     float Y
+       116 |     float Z
+       120 |   class C3DVector StartPos
+       120 |     float X
+       124 |     float Y
+       128 |     float Z
+       132 |   long EndFrame
+       136 |   float FOV
+       140 |   _Bool PreventSelfTermination
+           | [sizeof=144, align=4,
+           |  nvsize=144, nvalign=4]
+

@@ -1,0 +1,5 @@
+# leaf ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+# leaf ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z

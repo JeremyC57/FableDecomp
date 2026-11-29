@@ -1,0 +1,32 @@
+== HEAD CTCInventoryWeapons
+         0 | class CTCInventoryWeapons
+         0 |   struct CTCBase_Draw (primary base)
+         0 |     (CTCBase_Draw vftable pointer)
+         4 |     unsigned char[8] _pad04
+        12 |   struct CComponentVector Components
+        12 |     NUISystem::CComponent ** _M_start
+        16 |     NUISystem::CComponent ** _M_finish
+        20 |     NUISystem::CComponent ** _M_end_of_storage
+        24 |   _Bool FirstRenderFrame
+        25 |   unsigned char[55] _pad19
+        80 |   double LastRenderTime
+        88 |   _Bool InventoryOpen
+           | [sizeof=96, align=8,
+           |  nvsize=96, nvalign=8]
+
+== NEW
+         0 | class CTCInventoryWeapons
+         0 |   struct CTCBase_Draw (primary base)
+         0 |     (CTCBase_Draw vftable pointer)
+         4 |     unsigned char[8] _pad04
+        12 |   struct CComponentVector Components
+        12 |     NUISystem::CComponent ** _M_start
+        16 |     NUISystem::CComponent ** _M_finish
+        20 |     NUISystem::CComponent ** _M_end_of_storage
+        24 |   _Bool FirstRenderFrame
+        25 |   unsigned char[55] _pad19
+        80 |   double LastRenderTime
+        88 |   _Bool InventoryOpen
+           | [sizeof=96, align=8,
+           |  nvsize=96, nvalign=8]
+

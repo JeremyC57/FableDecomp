@@ -1,0 +1,76 @@
+== HEAD NUISystem::CSlider
+         0 | class NUISystem::CSlider
+         0 |   struct CSprite (primary base)
+         0 |     struct IPrimary_0054c050 (primary base)
+         0 |       (IPrimary_0054c050 vftable pointer)
+         4 |     struct CObserver (base)
+         4 |       (CObserver vftable pointer)
+         8 |       unsigned char[16] _pad04
+        24 |     struct ISecondaryB_0054c050 (base)
+        24 |       (ISecondaryB_0054c050 vftable pointer)
+        28 |   unsigned char[392] _pad01c
+       420 |   class C2DVector Value
+       420 |     float X
+       424 |     float Y
+       428 |   _Bool Move
+       429 |   class C2DVector OldValue
+       429 |     float X
+       433 |     float Y
+       437 |   class C2DVector StartValue
+       437 |     float X
+       441 |     float Y
+       445 |   unsigned char[3] _pad1bd
+       448 |   struct CRetailVector<class CCountedPointer<class NUISystem::CAction> > Actions
+       448 |     class CCountedPointer<class NUISystem::CAction> * _M_start
+       452 |     class CCountedPointer<class NUISystem::CAction> * _M_finish
+       456 |     class CCountedPointer<class NUISystem::CAction> * _M_end_of_storage
+       460 |   CRetailList<CCountedPointer<CAction> > * PActionsOnBack
+       464 |   CRetailList<CCountedPointer<CAction> > * PActionsOnSelect
+       468 |   long PDefAction
+       472 |   CComponent * PLeftArrow
+       476 |   CComponent * PRightArrow
+       480 |   class C2DVector PreviousValue
+       480 |     float X
+       484 |     float Y
+       488 |   CComponent * PAcceptButton
+           | [sizeof=492, align=1,
+           |  nvsize=492, nvalign=1]
+
+== NEW
+         0 | class NUISystem::CSlider
+         0 |   struct CSprite (primary base)
+         0 |     struct IPrimary_0054c050 (primary base)
+         0 |       (IPrimary_0054c050 vftable pointer)
+         4 |     struct CObserver (base)
+         4 |       (CObserver vftable pointer)
+         8 |       unsigned char[16] _pad04
+        24 |     struct ISecondaryB_0054c050 (base)
+        24 |       (ISecondaryB_0054c050 vftable pointer)
+        28 |   unsigned char[392] _pad01c
+       420 |   class C2DVector Value
+       420 |     float X
+       424 |     float Y
+       428 |   _Bool Move
+       429 |   class C2DVector OldValue
+       429 |     float X
+       433 |     float Y
+       437 |   class C2DVector StartValue
+       437 |     float X
+       441 |     float Y
+       445 |   unsigned char[3] _pad1bd
+       448 |   struct CRetailVector<class CCountedPointer<class NUISystem::CAction> > Actions
+       448 |     class CCountedPointer<class NUISystem::CAction> * _M_start
+       452 |     class CCountedPointer<class NUISystem::CAction> * _M_finish
+       456 |     class CCountedPointer<class NUISystem::CAction> * _M_end_of_storage
+       460 |   CRetailList<CCountedPointer<CAction> > * PActionsOnBack
+       464 |   CRetailList<CCountedPointer<CAction> > * PActionsOnSelect
+       468 |   long PDefAction
+       472 |   CComponent * PLeftArrow
+       476 |   CComponent * PRightArrow
+       480 |   class C2DVector PreviousValue
+       480 |     float X
+       484 |     float Y
+       488 |   CComponent * PAcceptButton
+           | [sizeof=492, align=1,
+           |  nvsize=492, nvalign=1]
+

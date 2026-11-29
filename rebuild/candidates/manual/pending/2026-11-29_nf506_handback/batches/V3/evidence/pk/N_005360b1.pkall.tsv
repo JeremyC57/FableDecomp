@@ -1,0 +1,5 @@
+# leaf ?SetSelectedChild@CList@NUISystem@@UAEXJ@Z
+# leaf ?SetSelectedChild@CList@NUISystem@@UAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@_N@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@_N@std@@QAEAA_NI@Z

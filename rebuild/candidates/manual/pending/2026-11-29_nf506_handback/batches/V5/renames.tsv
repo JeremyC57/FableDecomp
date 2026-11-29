@@ -1,0 +1,4 @@
+007498e0	?OnCreate@CTCNoise@@QAEXXZ	?OnCreate@CTCNoise@@UAEXXZ	007498e0
+007888b4	?FrameUpdate@CTCTrapBase@@QAEXXZ	?FrameUpdate@CTCTrapBase@@UAEXXZ	007888b4
+008728c0	?Update@CStringAndCageBase@NCameraModes@@QAEXXZ	?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	008728c0
+008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	008ea220

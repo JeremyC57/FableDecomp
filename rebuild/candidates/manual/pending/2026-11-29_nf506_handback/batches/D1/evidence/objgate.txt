@@ -1,0 +1,2 @@
+##### 00436fb0 ALL_EQ sections=26 renames=?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A -> ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A
+

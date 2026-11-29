@@ -1,0 +1,9 @@
+0072a570 CTCRotate::FrameUpdate RELOCATION_MATCH
+OK   004c9840 +92    split_fixable    ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z   [landed: ?Dtor@Sub@@QAEXH@Z,?OnPropertyChanged@CBaseObject@@QAEXH@Z,?OnPropertyChanged@CThingCreature@@QAEXJ@Z,?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z,?m@That@@QAEXH@Z]
+FAIL 0072a570 self   agree_unverified ?FrameUpdate@CTCRotate@@QAEXXZ
+OK   00a22f80 +65    agree_pdb        ?Rotate@CRightHandedSet@@QAEXABVC3DVector@@M@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCRotate: #include "engine/CTCRotate.h"
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

@@ -1,0 +1,114 @@
+== HEAD NParticleEngine::CPSCDecalRenderer
+         0 | class NParticleEngine::CPSCDecalRenderer
+         0 |   class NParticleEngine::CPSCBase (primary base)
+         0 |     (CPSCBase vftable pointer)
+         4 |     void * ParticleSystem
+     8:0-0 |     _Bool UpdateStarted
+     8:1-1 |     _Bool Initialised
+        12 |   float DecalLifeSecs
+        16 |   long DecalBankIndex
+        20 |   unsigned long StartColour
+        24 |   unsigned long MidColour
+        28 |   unsigned long EndColour
+    32:0-2 |   unsigned long BlendMode
+    32:3-5 |   unsigned long BlendOp
+   32:6-15 |   unsigned long Flags
+    34:0-9 |   unsigned long FadeInEndInteger
+    36:0-9 |   unsigned long FadeOutBeginInteger
+   37:2-12 |   unsigned long StartRenderSize
+   38:5-11 |   unsigned long AlphaFadeMinimum
+   40:0-10 |   unsigned long EndRenderSize
+   41:3-16 |   unsigned long AnimationTimeSecs
+    43:1-7 |   unsigned long SizeFadeMinimum
+    44:0-0 |   unsigned long UseStartColour
+    44:1-1 |   unsigned long UseMidColour
+    44:2-2 |   unsigned long UseEndColour
+   44:3-10 |   unsigned long FlickerBias
+   45:3-12 |   unsigned long FlickerMinAlphaInteger
+   46:5-14 |   unsigned long FlickerMinSizeInteger
+   48:0-11 |   unsigned long FlickerSpeed
+    52:0-0 |   unsigned char AlphaFadeEnable
+    52:1-1 |   unsigned char SizeFadeEnable
+    52:2-2 |   unsigned char ForceAnimationTime
+    52:3-3 |   unsigned char FlickerEnable
+    52:4-4 |   unsigned char PoolingEnable
+    52:5-5 |   unsigned char PoolIncreaseAlphaEnable
+    52:6-6 |   unsigned char PoolIncreaseSizeEnable
+    52:7-7 |   unsigned char PoolIncreaseLifeEnable
+    53:0-0 |   unsigned char PoolIncreaseFrameEnable
+        54 |   unsigned char[2] _pad36
+        56 |   float MaxPoolSize
+        60 |   float MaxPoolAlpha
+        64 |   float MaxPoolLife
+        68 |   float PoolFrameIncreaseRate
+        72 |   float StencilCubeWidth
+        76 |   class CEnginePrimitiveHandle LandscapeDecalsPrimHandle
+        76 |     class CBaseClass (primary base)
+        76 |       (CBaseClass vftable pointer)
+        80 |     CEnginePersistentPrimitiveBase * Data
+        84 |   long LandscapeDecalsChildPrimIndex
+        88 |   class CEnginePrimitiveHandle MeshDecalsPrimHandle
+        88 |     class CBaseClass (primary base)
+        88 |       (CBaseClass vftable pointer)
+        92 |     CEnginePersistentPrimitiveBase * Data
+        96 |   long MeshDecalsChildPrimIndex
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+
+== NEW
+         0 | class NParticleEngine::CPSCDecalRenderer
+         0 |   class NParticleEngine::CPSCBase (primary base)
+         0 |     (CPSCBase vftable pointer)
+         4 |     void * ParticleSystem
+     8:0-0 |     _Bool UpdateStarted
+     8:1-1 |     _Bool Initialised
+        12 |   float DecalLifeSecs
+        16 |   long DecalBankIndex
+        20 |   unsigned long StartColour
+        24 |   unsigned long MidColour
+        28 |   unsigned long EndColour
+    32:0-2 |   unsigned long BlendMode
+    32:3-5 |   unsigned long BlendOp
+   32:6-15 |   unsigned long Flags
+    34:0-9 |   unsigned long FadeInEndInteger
+    36:0-9 |   unsigned long FadeOutBeginInteger
+   37:2-12 |   unsigned long StartRenderSize
+   38:5-11 |   unsigned long AlphaFadeMinimum
+   40:0-10 |   unsigned long EndRenderSize
+   41:3-16 |   unsigned long AnimationTimeSecs
+    43:1-7 |   unsigned long SizeFadeMinimum
+    44:0-0 |   unsigned long UseStartColour
+    44:1-1 |   unsigned long UseMidColour
+    44:2-2 |   unsigned long UseEndColour
+   44:3-10 |   unsigned long FlickerBias
+   45:3-12 |   unsigned long FlickerMinAlphaInteger
+   46:5-14 |   unsigned long FlickerMinSizeInteger
+   48:0-11 |   unsigned long FlickerSpeed
+    52:0-0 |   unsigned char AlphaFadeEnable
+    52:1-1 |   unsigned char SizeFadeEnable
+    52:2-2 |   unsigned char ForceAnimationTime
+    52:3-3 |   unsigned char FlickerEnable
+    52:4-4 |   unsigned char PoolingEnable
+    52:5-5 |   unsigned char PoolIncreaseAlphaEnable
+    52:6-6 |   unsigned char PoolIncreaseSizeEnable
+    52:7-7 |   unsigned char PoolIncreaseLifeEnable
+    53:0-0 |   unsigned char PoolIncreaseFrameEnable
+        54 |   unsigned char[2] _pad36
+        56 |   float MaxPoolSize
+        60 |   float MaxPoolAlpha
+        64 |   float MaxPoolLife
+        68 |   float PoolFrameIncreaseRate
+        72 |   float StencilCubeWidth
+        76 |   class CEnginePrimitiveHandle LandscapeDecalsPrimHandle
+        76 |     class CBaseClass (primary base)
+        76 |       (CBaseClass vftable pointer)
+        80 |     CEnginePersistentPrimitiveBase * Data
+        84 |   long LandscapeDecalsChildPrimIndex
+        88 |   class CEnginePrimitiveHandle MeshDecalsPrimHandle
+        88 |     class CBaseClass (primary base)
+        88 |       (CBaseClass vftable pointer)
+        92 |     CEnginePersistentPrimitiveBase * Data
+        96 |   long MeshDecalsChildPrimIndex
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+

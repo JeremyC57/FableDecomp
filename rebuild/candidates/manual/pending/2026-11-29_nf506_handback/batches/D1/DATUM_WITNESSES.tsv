@@ -1,0 +1,2 @@
+row	datum_target	symbol	row_sha1	note
+00436fb0	013ba854	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	4e30253c465a910ff13cd067848f4a8ed7fa46d6	NF506 D1: the row's compiled leaf binds this datum (reloc_identity, evidence/PAIRS_NEW.tsv); a second witness of an existing (symbol, target) pair (R501-1)

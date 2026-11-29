@@ -1,0 +1,2 @@
+EQ  004361e0 11 ?DeleteData@?$CCountedPointer@VCEngineManager@@@@SIXPAX@Z 
+EQ  004366b0 103 ?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z 

@@ -1,0 +1,9 @@
+00726920 CTCPhysicsNavigator::SetPositionToNavigateTo MATCH
+OK   00726920 self   agree_pdb        ?SetPositionToNavigateTo@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsNavigator: #include "engine/CTCPhysicsNavigator.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsNavigator: #include "engine/CTCPhysicsNavigator.h"
+NAME_GATE FAIL (6)

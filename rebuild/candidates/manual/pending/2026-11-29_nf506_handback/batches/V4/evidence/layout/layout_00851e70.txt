@@ -1,0 +1,34 @@
+== HEAD NCameraModes::CScriptModuleGoToLookInDirection
+         0 | struct NCameraModes::CScriptModuleGoToLookInDirection
+         0 |   (CScriptModuleGoToLookInDirection vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   class C3DVector GoTo
+        76 |     float X
+        80 |     float Y
+        84 |     float Z
+        88 |   class C3DVector LookDirection
+        88 |     float X
+        92 |     float Y
+        96 |     float Z
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CScriptModuleGoToLookInDirection
+         0 |   (CScriptModuleGoToLookInDirection vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   class C3DVector GoTo
+        76 |     float X
+        80 |     float Y
+        84 |     float Z
+        88 |   class C3DVector LookDirection
+        88 |     float X
+        92 |     float Y
+        96 |     float Z
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+

@@ -1,0 +1,2 @@
+00723320 CTCPhysicsLight::ResetPosition DIFFER(41v41)
+NAME_GATE FAIL (row does not match: DIFFER(41v41))

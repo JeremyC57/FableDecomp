@@ -1,0 +1,2 @@
+planted copy (rerun D1r): 00435530.obj (CDisplayEngine::DoRender, a census binder of the new PClass spelling with strong definitions; the first plant, the row object, and the datum initializer 0x0121DF10 (a pick-any template static) both have 0 strong definitions)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 2

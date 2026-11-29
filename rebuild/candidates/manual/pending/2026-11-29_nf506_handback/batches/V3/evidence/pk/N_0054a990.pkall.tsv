@@ -1,0 +1,9 @@
+# leaf ?ChangeState@CSlider@NUISystem@@UAEXK@Z
+# leaf ?ChangeState@CSlider@NUISystem@@UAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	static	49	-	n	n	?Differs@NUISystem@@YA_NABVC2DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@V?$CCountedPointer@VCAction@NUISystem@@@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@V?$CCountedPointer@VCAction@NUISystem@@@@@@QBEPAV?$CCountedPointer@VCAction@NUISystem@@@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@V?$CCountedPointer@VCAction@NUISystem@@@@@@QBEAAV?$CCountedPointer@VCAction@NUISystem@@@@I@Z

@@ -1,0 +1,15 @@
+005491a0 NUISystem::CTextSlider::RevertValue RELOCATION_MATCH
+OK   0041e5f2 +54    agree_pdb        ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+FAIL 005491a0 self   agree_unverified ?RevertValue@CTextSlider@NUISystem@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentInterface: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawableInterface: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDraggableInterface: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDraggableInto: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTextSlider: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSliderValue: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSliderTarget: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSliderTargetRef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAction: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

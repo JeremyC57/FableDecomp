@@ -1,0 +1,30 @@
+== HEAD CTCSpotLight
+         0 | class CTCSpotLight
+         0 |   (CTCSpotLight vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _base08
+        12 |   void * _vfptrComponent
+        16 |   class CCountedPointer<struct CSpotLightInfo> PLightInfo
+        16 |     struct CSpotLightInfo * Data
+        20 |     CCPPointerInfo * Info
+        24 |   class CDefPointer<const class CSpotLightDef> PLightDef
+        24 |     const class CSpotLightDef * Object
+        28 |   _Bool Overridden
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+== NEW
+         0 | class CTCSpotLight
+         0 |   (CTCSpotLight vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _base08
+        12 |   void * _vfptrComponent
+        16 |   class CCountedPointer<struct CSpotLightInfo> PLightInfo
+        16 |     struct CSpotLightInfo * Data
+        20 |     CCPPointerInfo * Info
+        24 |   class CDefPointer<const class CSpotLightDef> PLightDef
+        24 |     const class CSpotLightDef * Object
+        28 |   _Bool Overridden
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

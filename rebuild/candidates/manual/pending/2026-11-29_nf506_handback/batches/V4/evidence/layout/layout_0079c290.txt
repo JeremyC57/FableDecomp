@@ -1,0 +1,26 @@
+== HEAD CTCSummonableCreature
+         0 | class CTCSummonableCreature
+         0 |   (CTCSummonableCreature vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   long _base08
+        12 |   const CSummonableCreatureDef * PDef
+        16 |   _Bool HasBeenSummoned
+        17 |   class CBaseIntelligentPointer Summoner
+        17 |     (CBaseIntelligentPointer vftable pointer)
+        21 |     CBaseObjectPointer * PData
+           | [sizeof=25, align=1,
+           |  nvsize=25, nvalign=1]
+
+== NEW
+         0 | class CTCSummonableCreature
+         0 |   (CTCSummonableCreature vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   long _base08
+        12 |   const CSummonableCreatureDef * PDef
+        16 |   _Bool HasBeenSummoned
+        17 |   class CBaseIntelligentPointer Summoner
+        17 |     (CBaseIntelligentPointer vftable pointer)
+        21 |     CBaseObjectPointer * PData
+           | [sizeof=25, align=1,
+           |  nvsize=25, nvalign=1]
+

@@ -860,3 +860,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       symbol the unit gains.
     - RHP11-6: vtproof's scope check stands. An override slot must carry a symbol scoped to the derived class, and an inherited slot
       must not.
+  - **R506 (NF506; coordinator, 2026-11-29):**
+    - R506-1: s_unit_check treats an owner's inline / `FABLE_FORCEINLINE` member as implicit, DEF-checked under `--objdir`. It lands
+      with its first row, 0x00B7EEC0, and is rerun by the coordinator:
+      - the same unit count and 0 failures on the tree, with and without the patch;
+      - without `--objdir` it never passes;
+      - a thin row whose Leaf names a FORCEINLINE member the owner's object does not emit fails.
+    - R506-1b: 0x00B7F3B0 holds. As a thin row it gains its owner's NEQ `vector<CPreTransposedBoneMatrix>::resize` copy, and its leaf
+      references it (R503-1, R502-2). Route: make that copy EQ in 0x00B751F0.
+    - R506-2: no exemption keyed on "vendor". One name at two addresses is legitimate only for a file-static. Read the storage class of
+      `_vorbis_ftoi@8` in 0x00CA3B10's object and in F3's owner.
+      - If it is external, that spelling is the defect; fix it first.
+      - If it is static, the exemption is an admitted list (like einit_anchors.tsv) with a tracker compare, and the s_unit_check
+        `extern "C"` fix lands with F3.
+    - R506-3: "unscoped" (R505-1) means every row or test naming the CLASS, plus the includer closure of headers naming it (B2's recipe).
+      It does not mean every row naming the member.
+    - R506-4: pkgate438's HEAD side read the wrong function when the leaf was renamed. Rows that passed the old version get the
+      absolute R502-2 test (pk_all on the landed objects of their strict-debt rows) before the next regen.

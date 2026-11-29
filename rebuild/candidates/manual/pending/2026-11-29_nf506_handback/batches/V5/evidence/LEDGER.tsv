@@ -1,0 +1,5 @@
+target	route	stage	verdict	reason	old	new
+007498e0	access	gates	ACCEPT		?OnCreate@CTCNoise@@QAEXXZ	?OnCreate@CTCNoise@@UAEXXZ
+007888b4	access	gates	ACCEPT		?FrameUpdate@CTCTrapBase@@QAEXXZ	?FrameUpdate@CTCTrapBase@@UAEXXZ
+008728c0	access	gates	ACCEPT		?Update@CStringAndCageBase@NCameraModes@@QAEXXZ	?Update@CStringAndCageBase@NCameraModes@@UAEXXZ
+008ea220	access	gates	ACCEPT		?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ

@@ -1,0 +1,10 @@
+## HEAD set (1 objects): 00436fb0/work
+duplicates 0
+UNRESOLVED 1 ?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A
+## new set (1 objects): 00436fb0/work
+duplicates 0
+UNRESOLVED 1 ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A
+## diff HEAD -> new
+NEW_UNRESOLVED ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A (not at HEAD)
+GONE_UNRESOLVED ?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A 
+LK_DONE

@@ -1,0 +1,18 @@
+009bd020 CXMVPlayer::GlobalRegisterPlayer RELOCATION_MATCH
+OK   00413590 +2a    split_fixable    ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z   [landed: ?Reset@CCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z,?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z,?Reset@CParticleMorph]
+OK   0099ebf0 +43    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009bd020 self   agree_pdb        ?GlobalRegisterPlayer@CXMVPlayer@@SIXXZ
+OK   009f0320 +1b    split_fixable    ??0CCodeSectionManager@@QAE@XZ   [landed: ??0CParticleMorphManager@@QAE@XZ]
+OK   009f05a0 +59    agree_pdb        ?RegisterSection@CCodeSectionManager@@QAEKVCCharString@@0_N1@Z
+OK   00bfea1a +d     agree_pdb        ??2@YAPAXI@Z
+DEBT 013ca7e0 +5e    agree_unverified ?XMVCodeSection@CXMVPlayer@@2KA
+DEBT 013ca7e8 +64    agree_unverified ?PlayerRegistered@CXMVPlayer@@2_NA
+OK   013caa68 +1     split_fixable    ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A   [landed: ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A,?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPo]
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CXMVPlayer: #include "engine/CXMVPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CXMVPlayer: #include "engine/CXMVPlayer.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCodeSectionManager: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

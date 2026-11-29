@@ -1,0 +1,2 @@
+EQ  004aef50 22 ?IsSaving@CPersistContext@@QBE_NXZ 
+NEQ 00485815 156 ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z LEAF-REFERENCED

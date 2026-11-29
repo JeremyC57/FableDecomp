@@ -1,0 +1,9 @@
+00728470 CTCRandomAppearanceMorph::OnCreate RELOCATION_MATCH
+FAIL 0040f020 +24    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   007280c0 +40    agree_pdb        ?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ
+OK   00728470 self   agree_pdb        ?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCRandomAppearanceMorph: #include "engine/CTCRandomAppearanceMorph.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCRandomAppearanceMorph: #include "engine/CTCRandomAppearanceMorph.h"
+NAME_GATE FAIL (5)

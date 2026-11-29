@@ -1,0 +1,28 @@
+== HEAD CTCSmashableBase
+         0 | class CTCSmashableBase
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   long LastWorldFrameHit
+        16 |   _Bool Smashed
+        20 |   struct CDefPointer Definition
+        20 |     CSmashableDef * m_pDef
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+
+== NEW
+         0 | class CTCSmashableBase
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   long LastWorldFrameHit
+        16 |   _Bool Smashed
+        20 |   struct CDefPointer Definition
+        20 |     CSmashableDef * m_pDef
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+

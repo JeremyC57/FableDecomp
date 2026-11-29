@@ -1,0 +1,13 @@
+005cac8d CTCInventoryWeapons::CloseInventory RELOCATION_MATCH
+OK   0041be70 +b     agree_pdb        ?Clear@CEnginePrimitiveHandle@@QAEXXZ
+OK   0043f360 +1a    agree_std        ??$for_each@PAVCEnginePrimitiveHandle@@V?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@@std@@YI?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@PAVCEnginePrimitiveHandle@@0V10@@Z
+OK   005ca68e +21    agree_pdb        ?SetupActiveWeaponsOnCarrier@CTCInventoryWeapons@@AAEXXZ
+FAIL 005cac8d self   agree_unverified ?CloseInventory@CTCInventoryWeapons@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryWeapons: #include "engine/CTCInventoryWeapons.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInventoryWeapons: #include "engine/CTCInventoryWeapons.h"
+FAIL LOCAL_CLASS CPrimitiveHandleVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInventoryBase_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

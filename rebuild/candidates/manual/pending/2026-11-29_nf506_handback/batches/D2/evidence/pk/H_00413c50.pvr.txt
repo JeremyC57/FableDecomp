@@ -1,0 +1,3 @@
+NEQ 004132f0 8 ?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z not referenced by the leaf
+EQ  00413520 103 ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z 
+EQ  00414c90 69 ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ 

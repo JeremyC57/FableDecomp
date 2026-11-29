@@ -1,0 +1,26 @@
+== HEAD CTCInventoryStats
+         0 | class CTCInventoryStats
+         0 |   struct CTCInventoryBase_Retail (primary base)
+         0 |     (CTCInventoryBase_Retail vftable pointer)
+         4 |     unsigned char[84] _pad_0x04
+        88 |     _Bool InventoryOpen
+        89 |     unsigned char[215] _pad_0x59
+       304 |   unsigned char[16] _pad_0x130
+       320 |   CThing * pMannequin
+       324 |   _Bool UseMannequin
+           | [sizeof=328, align=4,
+           |  nvsize=328, nvalign=4]
+
+== NEW
+         0 | class CTCInventoryStats
+         0 |   struct CTCInventoryBase_Retail (primary base)
+         0 |     (CTCInventoryBase_Retail vftable pointer)
+         4 |     unsigned char[84] _pad_0x04
+        88 |     _Bool InventoryOpen
+        89 |     unsigned char[215] _pad_0x59
+       304 |   unsigned char[16] _pad_0x130
+       320 |   CThing * pMannequin
+       324 |   _Bool UseMannequin
+           | [sizeof=328, align=4,
+           |  nvsize=328, nvalign=4]
+

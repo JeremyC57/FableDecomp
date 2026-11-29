@@ -1,0 +1,12 @@
+00414c90 CTBaseSingleton<CConsole>::Get RELOCATION_MATCH
+OK   00413520 +28    split_fixable    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z   [landed: ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z]
+OK   00414c90 self   split_fixable    ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ   [landed: ?Get@CConsole@@SAPAV1@XZ]
+OK   009ecd80 +1d    agree_pdb        ??0CConsole@@QAE@XZ
+OK   00bfea1a +f     agree_pdb        ??2@YAPAXI@Z
+OK   013caa40 +1     split_fixable    ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A   [landed: ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A,?g_pConsole@@3UCCountedPointer_CConsole@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CConsole: #include "engine/CConsole.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CConsole: #include "engine/CConsole.h"
+NAME_GATE FAIL (5)

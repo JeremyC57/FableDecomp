@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00b7eec0	HOLD	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	F2: NF506: Option S thin row of 0x00B761D0 (R505-4 / R496-1); Leaf ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -- HOLD R506-1 (stock s_unit_check owner text order; every other R505-4 gate passes)
+00b7f3b0	HOLD	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	F2: NF506: Option S thin row of 0x00B751F0 (R505-4 / R496-1); Leaf ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -- HOLD R506-1 (stock s_unit_check owner text order; every other R505-4 gate passes)

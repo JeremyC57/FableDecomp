@@ -1,0 +1,7 @@
+00413c50	test renamed Instance -> PClass, member left public (read outside the class)
+00414c90	test renamed Instance -> PClass, member left public (read outside the class)
+00419d90	test renamed Instance -> PClass, member left public (read outside the class)
+00634510	test renamed Instance -> PClass, member left public (read outside the class)
+009bcf70	test renamed Instance -> PClass, member left public (read outside the class)
+009bcfc0	test renamed Instance -> PClass, member left public (read outside the class)
+009bd020	test renamed Instance -> PClass, member left public (read outside the class)

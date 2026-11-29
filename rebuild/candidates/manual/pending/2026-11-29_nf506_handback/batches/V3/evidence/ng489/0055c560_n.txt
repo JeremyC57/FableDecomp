@@ -1,0 +1,9 @@
+0055c560 NUISystem::CMouseCursor::Initialise RELOCATION_MATCH
+DEBT 0041a8d0 +4     split_unknown    ?Initialise@CSprite@@QAEXXZ   [landed: ?Initialise@CSprite@@UAEXXZ,?sub@@YIXPAUCListArrow@@@Z,@FableStreamBaseClear_5540f0@4]
+OK   0055c560 self   agree_pdb        ?Initialise@CMouseCursor@NUISystem@@UAEXXZ
+DEBT 013b8ad8 +9     split_unknown    ?g_mousePositionX@@3MA   [landed: ?GCursorPosition@CMouseCursor@NUISystem@@2VC2DVector@@A]
+DEBT 013b8adc +12    agree_unverified ?g_mousePositionY@@3MA
+FAIL SHARED_HEADER_AVAILABLE (row) CSprite: #include "engine/CSprite.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSprite: #include "engine/CSprite.h"
+FAIL LOCAL_CLASS CMouseCursor: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

@@ -1,0 +1,15 @@
+00871ec0 NCameraModes::CStringAndCageBase::OnReset RELOCATION_MATCH
+OK   004c12d0 +ee    split_fixable    ?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z   [landed: ?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z]
+OK   004c73d0 +e     split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   0084f1b0 +29    agree_pdb        ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ
+OK   00871ec0 self   agree_pdb        ?OnReset@CStringAndCageBase@NCameraModes@@UAEXXZ
+OK   00a14440 +4a    agree_pdb        ?AccurateNormalise@C3DVector@@QAEAAV1@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingGameObject: #include "engine/CThingGameObject.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingGameObject: #include "engine/CThingGameObject.h"
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CStringAndCageBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

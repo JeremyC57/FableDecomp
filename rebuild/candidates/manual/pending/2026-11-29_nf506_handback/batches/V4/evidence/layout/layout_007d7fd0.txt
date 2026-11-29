@@ -1,0 +1,72 @@
+== HEAD CTCTavernGameSpotTheAddition
+         0 | struct CTCTavernGameSpotTheAddition
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[232] _pad_0x08
+       240 |   long CurrentRound
+       244 |   float CurrentTime
+       248 |   CThing * Cover
+       252 |   float CoverTimer
+       256 |   _Bool UpdatedKnickKnacks
+       260 |   CThingObject * Pointer
+       264 |   float PointerScale
+       268 |   float DistFromObject
+       272 |   unsigned char[12] KnickKnacks
+       284 |   class C3DVector BoardPos
+       284 |     float X
+       288 |     float Y
+       292 |     float Z
+       296 |   class CRightHandedSet BoardRHSet
+       296 |     float[3] Up
+       308 |     float[3] Forward
+       320 |   long HeldTime
+       324 |   long Selected
+       328 |   CThingObject * NewKnickKnack
+       332 |   _Bool FirstRound
+       333 |   class CRightHandedSet GamePositionRHSet
+       333 |     float[3] Up
+       345 |     float[3] Forward
+       357 |   class C3DVector GamePositionPos
+       357 |     float X
+       361 |     float Y
+       365 |     float Z
+           | [sizeof=372, align=4,
+           |  nvsize=372, nvalign=4]
+
+== NEW
+         0 | struct CTCTavernGameSpotTheAddition
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[232] _pad_0x08
+       240 |   long CurrentRound
+       244 |   float CurrentTime
+       248 |   CThing * Cover
+       252 |   float CoverTimer
+       256 |   _Bool UpdatedKnickKnacks
+       260 |   CThingObject * Pointer
+       264 |   float PointerScale
+       268 |   float DistFromObject
+       272 |   unsigned char[12] KnickKnacks
+       284 |   class C3DVector BoardPos
+       284 |     float X
+       288 |     float Y
+       292 |     float Z
+       296 |   class CRightHandedSet BoardRHSet
+       296 |     float[3] Up
+       308 |     float[3] Forward
+       320 |   long HeldTime
+       324 |   long Selected
+       328 |   CThingObject * NewKnickKnack
+       332 |   _Bool FirstRound
+       333 |   class CRightHandedSet GamePositionRHSet
+       333 |     float[3] Up
+       345 |     float[3] Forward
+       357 |   class C3DVector GamePositionPos
+       357 |     float X
+       361 |     float Y
+       365 |     float Z
+           | [sizeof=372, align=4,
+           |  nvsize=372, nvalign=4]
+

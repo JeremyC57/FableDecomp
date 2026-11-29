@@ -1,0 +1,46 @@
+address	head_fail	new_fail	gone	added	verdict
+0052cee0	7	6	FAIL X self   agree_unverified ?GetState@CChangingStateComponent@NUISystem@@QBEPBVCUIState@2@K@Z		NO_WORSE
+0052cf10	7	6	FAIL X self   agree_unverified ?GetCurrentState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@XZ		NO_WORSE
+0052ffd0	5	4	FAIL X self   agree_unverified ?UpdatePosition@CComponent@NUISystem@@QAEXM@Z		NO_WORSE
+00531ba0	9	8	FAIL X self   agree_unverified ?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z		NO_WORSE
+005360b1	6	5	FAIL X self   agree_unverified ?SetSelectedChild@CList@NUISystem@@QAEXJ@Z		NO_WORSE
+00536dd9	13	12	FAIL X self   agree_unverified ?ScrollUntilChild@CList@NUISystem@@QAEXPAVCComponent@2@@Z		NO_WORSE
+0053706f	13	12	FAIL X self   agree_unverified ?ScrollUntilChildContaining@CList@NUISystem@@QAEXPAVCComponent@2@@Z		NO_WORSE
+00537956	8	7	FAIL X self   agree_unverified ?ChangePosition@CList@NUISystem@@QAEXABVC2DVector@@M_N@Z		NO_WORSE
+0053fcd0	5	4	FAIL X self   agree_unverified ?AddFakeChild@CViewport@NUISystem@@QAEXPAVCComponent@2@@Z		NO_WORSE
+00544110	5	4	FAIL X self   agree_unverified ?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ		NO_WORSE
+00544190	5	4	FAIL X self   agree_unverified ?HideSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ		NO_WORSE
+00544210	10	9	FAIL X self   agree_unverified ?InitialiseOffsets@CSpellContainerList@NUISystem@@QAEXK@Z		NO_WORSE
+00545670	4	3	FAIL X self   agree_unverified ?AcceptAssignments@CSpellContainer@NUISystem@@QAEXXZ		NO_WORSE
+00545df0	5	4	FAIL X self   agree_unverified ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@QAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z		NO_WORSE
+005491a0	12	11	FAIL X self   agree_unverified ?RevertValue@CTextSlider@NUISystem@@QAEXXZ		NO_WORSE
+0054a990	22	21	FAIL X self   agree_unverified ?ChangeState@CSlider@NUISystem@@QAEXK@Z		NO_WORSE
+0054abe0	18	17	FAIL X self   agree_unverified ?RevertValue@CSlider@NUISystem@@QAEXXZ		NO_WORSE
+0054fb10	4	3	FAIL X self   agree_unverified ?ForceWidth@CText@NUISystem@@QAEXM@Z		NO_WORSE
+005562a0	6	5	FAIL X self   agree_unverified ?OnDeactivate@CScrollableList@NUISystem@@QAEXXZ		NO_WORSE
+00556580	5	4	FAIL X self   agree_unverified ?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ		NO_WORSE
+005570f0	8	7	FAIL X self   agree_unverified ?OnActivate@CRedefinerList@NUISystem@@QAEXXZ		NO_WORSE
+0055c560	4	3	FAIL X self   agree_unverified ?Initialise@CMouseCursor@NUISystem@@QAEXXZ		NO_WORSE
+0055c5b0	5	4	FAIL X self   agree_unverified ?TurnToPointer@CMouseCursor@NUISystem@@QAEXXZ		NO_WORSE
+00581ab3	3	2	FAIL X self   agree_unverified ?ProcessButtonBReleased@CTCInventory@@QAEXXZ		NO_WORSE
+005c2fe1	6	5	FAIL X self   agree_unverified ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@QAEXABVCEnginePrimitivePrepareInfo@@@Z		NO_WORSE
+005cac8d	8	7	FAIL X self   agree_unverified ?CloseInventory@CTCInventoryWeapons@@QAEXXZ		NO_WORSE
+005cc6f3	5	4	FAIL X self   agree_unverified ?CloseInventory@CTCInventoryStats@@QAEXXZ		NO_WORSE
+005ea1a0	8	7	FAIL X self   agree_unverified ?GetBet@CTCTavernGame@@QAE?AVCWideString@@XZ		NO_WORSE
+005ea250	8	7	FAIL X self   agree_unverified ?GetPlayersMoney@CTCTavernGame@@QAE?AVCWideString@@XZ		NO_WORSE
+005fd0b0	5	4	FAIL X self   agree_unverified ?ProcessButtonBReleased@CTCInventoryMap@@QAEXXZ		NO_WORSE
+00602f30	19	18	FAIL X self   agree_unverified ?ProcessButtonAReleased@CTCInventoryMap@@QAEXXZ		NO_WORSE
+0061b530	5	4	FAIL X self   agree_unverified ?ProcessInventoryInputUp@CTCInventoryQuests@@QAEXXZ		NO_WORSE
+0061b560	5	4	FAIL X self   agree_unverified ?ProcessInventoryInputDown@CTCInventoryQuests@@QAEXXZ		NO_WORSE
+0069e980	74	73	FAIL X self   agree_unverified ?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z		NO_WORSE
+006a2540	26	25	FAIL X self   agree_unverified ?OnCreate@CTCCarrying@@QAEXXZ		NO_WORSE
+007232e0	6	1	FAIL X +4     split_fixable    ?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ   [landed: ?BaseOnCreate@CTCPhysicsStandard@@QAEXXZ,?OnCreate@CTCPhysicsBase@@UAEXXZ] | FAIL X self   agree_unverified ?OnCreate@CTCPhysicsLight@@QAEXXZ | FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> X labelled '?g_NormaliseEpsilon@@3MB' | FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h" | 	NAME_GATE FAIL (row does not match: DIFFER(63v62))	NO_WORSE
+00723320	4	1	FAIL X self   agree_unverified ?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z | FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h" | FAIL LOCAL_CLASS CTCPhysicsLightVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CTCPhysicsLight: a local model; put the class in a header in the overlay (or --local-ok 	NAME_GATE FAIL (row does not match: DIFFER(41v41))	NO_WORSE
+00723360	4	1	FAIL X self   agree_unverified ?Move@CTCPhysicsLight@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h" | FAIL LOCAL_CLASS CTCPhysicsLightVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CTCPhysicsLight: a local model; put the class in a header in the overlay (or --local-ok with evidence)	NAME_GATE FAIL (row does not match: DIFFER(68v68))	NO_WORSE
+00724f80	10	1	FAIL X +4     split_fixable    ?OnCreate@CTCPhysicsStandard@@QAEXXZ   [landed: ?OnCreate@CTCPhysicsStandard@@UAEXXZ] | FAIL X self   agree_unverified ?OnCreate@CTCPhysicsControlled@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h" | FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h" | FAIL SHARED_HEADER_AVAILABLE (row) 	NAME_GATE FAIL (row does not match: DIFFER(56v53))	NO_WORSE
+00725a30	9	8	FAIL X self   agree_unverified ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@QBE?AVC2DBoxI@@XZ		NO_WORSE
+00726920	7	6	FAIL X self   agree_unverified ?SetPositionToNavigateTo@CTCPhysicsNavigator@@QAEXABVC3DVector@@@Z		NO_WORSE
+007275c0	26	25	FAIL X self   agree_unverified ?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ		NO_WORSE
+00728470	6	5	FAIL X self   agree_unverified ?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ		NO_WORSE
+0072a570	5	4	FAIL X self   agree_unverified ?FrameUpdate@CTCRotate@@QAEXXZ		NO_WORSE
+00731e20	8	7	FAIL X self   agree_unverified ?OnCreate@CTCSpotLight@@QAEXXZ		NO_WORSE

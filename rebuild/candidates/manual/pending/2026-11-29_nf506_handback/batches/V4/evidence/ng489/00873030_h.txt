@@ -1,0 +1,23 @@
+00873030 NCameraModes::CZTargetNew::Update RELOCATION_MATCH
+FAIL 004365b0 +57    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004c12d0 +2c    split_fixable    ?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z   [landed: ?GetCameraFocalPos@CTCGraphicAppearance@NCameraModes@@QBE?AUC3DVector@2@M@Z]
+OK   007ea2f0 +96    agree_pdb        ?GetTargetingPositionOnThing@NTargeting@@YI?AVC3DVector@@ABVCWorld@@ABVCThing@@M@Z
+OK   0084d050 +8b    agree_pdb        ?GetWorld@CBase@NCameraModes@@IBEABVCWorld@@XZ
+OK   0084f1b0 +1a    agree_pdb        ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ
+FAIL 00872af0 +13    split_fixable    ?GetCameraPosition@CZTargetNew@NCameraModes@@QAE?AVC3DVector@@XZ   [landed: ?GetCameraPosition@CZTargetNew@NCameraModes@@AAE?AVC3DVector@@XZ]
+FAIL 00873030 self   agree_unverified ?Update@CZTargetNew@NCameraModes@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingGameObject: #include "engine/CThingGameObject.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCameraModeDef: #include "engine/CCameraModeDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCameraModeDef: #include "engine/CCameraModeDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicsState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CZTargetNew: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

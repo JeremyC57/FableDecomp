@@ -1,0 +1,22 @@
+== HEAD CTCInventory
+         0 | class CTCInventory
+         0 |   (CTCInventory vftable pointer)
+         4 |   unsigned char[24] _pad_0x04
+        28 |   long m_menuMode
+        32 |   unsigned char[428] _pad_0x20
+       460 |   _Bool m_suppressA
+       461 |   _Bool m_suppressB
+           | [sizeof=464, align=4,
+           |  nvsize=464, nvalign=4]
+
+== NEW
+         0 | class CTCInventory
+         0 |   (CTCInventory vftable pointer)
+         4 |   unsigned char[24] _pad_0x04
+        28 |   long m_menuMode
+        32 |   unsigned char[428] _pad_0x20
+       460 |   _Bool m_suppressA
+       461 |   _Bool m_suppressB
+           | [sizeof=464, align=4,
+           |  nvsize=464, nvalign=4]
+

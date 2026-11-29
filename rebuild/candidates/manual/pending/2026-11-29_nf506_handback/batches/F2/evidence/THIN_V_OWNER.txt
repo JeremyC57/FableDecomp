@@ -1,0 +1,8 @@
+== 00b7eec0 thin v owner 00b761d0
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0
+== 00b7f3b0 thin v owner 00b751f0
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0

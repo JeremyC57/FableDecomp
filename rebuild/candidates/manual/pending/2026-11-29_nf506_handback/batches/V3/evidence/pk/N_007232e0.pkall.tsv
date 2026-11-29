@@ -1,0 +1,3 @@
+# leaf ?OnCreate@CTCPhysicsLight@@UAEXXZ
+# leaf ?OnCreate@CTCPhysicsLight@@UAEXXZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 77 bytes v retail 62; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?Base@CTCPhysicsLight@@QAEPAUCTCPhysicsBase_Calls@@XZ

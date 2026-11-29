@@ -1,0 +1,64 @@
+== HEAD CThingAICreature
+         0 | class CThingAICreature
+         0 |   class CThingCreatureBase (primary base)
+         0 |     class CThingPhysical (primary base)
+         0 |       (CThingPhysical vftable pointer)
+         4 |     unsigned char[28] _pad04
+        32 |     unsigned long[9] m_presentBits
+        68 |     class CVectorMap<enum ETCInterfaceType, class CTCBase *> m_interfaces
+        68 |       class CArray<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |         class std::vector<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |           class std::_Vector_base<struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > (base)
+        68 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_start
+        72 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_finish
+        76 |             class std::_STLP_alloc_proxy<struct std::pair<enum ETCInterfaceType, class CTCBase *> *, struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > _M_end_of_storage
+        76 |               class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base) (empty)
+        76 |               struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_data
+        80 |       class CKeyPairCompareLess<enum ETCInterfaceType, class CTCBase *> Compare (empty)
+        81 |       _Bool Dirty
+        84 |     unsigned char[61] _pad54
+       145 |     unsigned char m_thingFlags
+       146 |     unsigned char[122] _pad92
+       268 |     class C3DVector MovementVector
+       268 |       float X
+       272 |       float Y
+       276 |       float Z
+       280 |     unsigned char[68] _pad118
+   348:0-0 |     _Bool CurrentlyFrameUpdating
+       349 |     unsigned char m_updateFlags
+       350 |     unsigned char[110] _pad15e
+           | [sizeof=460, align=1,
+           |  nvsize=460, nvalign=1]
+
+== NEW
+         0 | class CThingAICreature
+         0 |   class CThingCreatureBase (primary base)
+         0 |     class CThingPhysical (primary base)
+         0 |       (CThingPhysical vftable pointer)
+         4 |     unsigned char[28] _pad04
+        32 |     unsigned long[9] m_presentBits
+        68 |     class CVectorMap<enum ETCInterfaceType, class CTCBase *> m_interfaces
+        68 |       class CArray<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |         class std::vector<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |           class std::_Vector_base<struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > (base)
+        68 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_start
+        72 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_finish
+        76 |             class std::_STLP_alloc_proxy<struct std::pair<enum ETCInterfaceType, class CTCBase *> *, struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > _M_end_of_storage
+        76 |               class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base) (empty)
+        76 |               struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_data
+        80 |       class CKeyPairCompareLess<enum ETCInterfaceType, class CTCBase *> Compare (empty)
+        81 |       _Bool Dirty
+        84 |     unsigned char[61] _pad54
+       145 |     unsigned char m_thingFlags
+       146 |     unsigned char[122] _pad92
+       268 |     class C3DVector MovementVector
+       268 |       float X
+       272 |       float Y
+       276 |       float Z
+       280 |     unsigned char[68] _pad118
+   348:0-0 |     _Bool CurrentlyFrameUpdating
+       349 |     unsigned char m_updateFlags
+       350 |     unsigned char[110] _pad15e
+           | [sizeof=460, align=1,
+           |  nvsize=460, nvalign=1]
+

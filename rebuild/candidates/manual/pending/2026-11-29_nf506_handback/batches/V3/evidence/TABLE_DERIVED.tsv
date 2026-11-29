@@ -1,0 +1,129 @@
+address	verdict	symbol	target	other_witnesses
+0052cee0	REPRODUCED	?find@CStateMap@NUISystem@@QBE?AUiterator@12@ABK@Z	0052d6b0	
+0052cf10	sidecar	?find@CStateMap@NUISystem@@QAE?AUiterator@12@ABK@Z	0042b402	0052ceb0
+0052ffd0	sidecar	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	0052eec0
+00531ba0	REPRODUCED	?insert_unique@CComponentSet@NUISystem@@QAE?AUCComponentSetInsertResult@2@ABQAVCComponent@2@@Z	00535240	
+00531ba0	REPRODUCED	?ConvertToScreen@@YI?AVC2DVector@@V1@@Z	0052e580	
+00536dd9	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+0053706f	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+00537956	REPRODUCED	?ChangePosition@CComponent@NUISystem@@QAEXABVC2DVector@@M_N@Z	0052e9c0	
+0053fcd0	REPRODUCED	?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z	00486024	
+00545670	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00545df0	sidecar	??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISystem@@ABK@Z	0042d5b1	005416b0
+005491a0	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+0054a990	REPRODUCED	?ChangeState@CChangingStateComponent@@QAEXK@Z	0052cf40	
+0054a990	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+0054abe0	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+0054fb10	REPRODUCED	?GetCharWidthW@@YIKG@Z	0054f4b0	
+0054fb10	sidecar	??0CWideString@@QAE@XZ	0099aed0	009979e0
+0054fb10	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+0054fb10	sidecar	??YCWideString@@QAEABV0@G@Z	0099b9a0	00486c40
+0054fb10	sidecar	?GetAsCharArray@CWideString@@QBEPBGXZ	0099af10	009979e0
+0054fb10	sidecar	?GetLength@CWideString@@QBEJXZ	0099b220	00438020,009979e0
+005562a0	sidecar	?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	00556580,005565c0
+00556580	REPRODUCED	?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	
+005570f0	REPRODUCED	?OnActivate@CScrollableList@NUISystem@@QAEXXZ	00556200	
+005570f0	REPRODUCED	?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	
+005570f0	sidecar	?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z	00555440	00555a90
+0055c560	REPRODUCED	?Initialise@CSprite@@QAEXXZ	0041a8d0	
+0055c560	REPRODUCED	?g_mousePositionX@@3MA	013b8ad8	
+0055c560	REPRODUCED	?g_mousePositionY@@3MA	013b8adc	
+0055c5b0	REPRODUCED	?GetDefaultGraphicIndex@CSprite@@QAEKXZ	0041ab00	
+005c2fe1	sidecar	?GFGetTime@@YINXZ	009e1bc0	004162b5
+005cac8d	sidecar	??$for_each@PAVCEnginePrimitiveHandle@@V?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@@std@@YI?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@PAVCEnginePrimitiveHandle@@0V10@@Z	0043f360	00542730
+005cac8d	sidecar	?Clear@CEnginePrimitiveHandle@@QAEXXZ	0041be70	0043b050
+005cac8d	sidecar	?SetupActiveWeaponsOnCarrier@CTCInventoryWeapons@@AAEXXZ	005ca68e	005cb128
+005cc6f3	sidecar	?Kill@CThing@@QAEX_N@Z	004c9b80	00487bd0
+005ea1a0	REPRODUCED	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	
+005ea1a0	sidecar	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ed4a0	005ea3c0
+005ea1a0	sidecar	??0CWideString@@QAE@ABV0@@Z	0099b720	004082d0
+005ea1a0	sidecar	??0CWideString@@QAE@XZ	0099aed0	009979e0
+005ea1a0	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+005ea1a0	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+005ea1a0	sidecar	?Sprintf@CWideString@@QAAXPBGZZ	0099ba70	004945b0
+005ea250	sidecar	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ed4a0	005ea3c0
+005ea250	sidecar	??0CWideString@@QAE@ABV0@@Z	0099b720	004082d0
+005ea250	sidecar	??0CWideString@@QAE@XZ	0099aed0	009979e0
+005ea250	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+005ea250	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+005ea250	sidecar	?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z	005e9e70	005ea100
+005ea250	sidecar	?Sprintf@CWideString@@QAAXPBGZZ	0099ba70	004945b0
+005fd0b0	REPRODUCED	?ProcessButtonBReleased@CTCInventoryBase_Retail@@QAEXXZ	005bc66f	
+005fd0b0	REPRODUCED	?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ	005fc510	
+00602f30	REPRODUCED	?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ	005fd0f0	
+00602f30	REPRODUCED	?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ	005fd1d0	
+00602f30	REPRODUCED	?TeleportToActiveRegion@CTCInventoryMap@@AAEXXZ	005fbfa0	
+00602f30	REPRODUCED	?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXABVCRegion@@ABVCCharString@@_N@Z	00829d90	
+00602f30	sidecar	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	00437ce0	00603000
+00602f30	sidecar	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	004fc180	00729c50
+00602f30	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	004b0b90
+00602f30	sidecar	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	00686a80	004bc670
+00602f30	sidecar	?ProcessButtonAReleased@CTCInventoryBase@NInventory@@UAEXXZ	005bc65c	0059b777
+00602f30	sidecar	?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ	005fc510	005fd0b0
+0061b530	REPRODUCED	?MoveToPreviousTestQuest@CTCInventoryQuests@@QAEXXZ	0061aa80	
+0061b530	REPRODUCED	?ProcessInventoryInputUp@CTCInventoryBase@NInventory@@UAEXXZ	005bdd8c	
+0061b560	REPRODUCED	?MoveToNextTestQuest@CTCInventoryQuests@@QAEXXZ	0061a9d0	
+0061b560	REPRODUCED	?ProcessInventoryInputDown@CTCInventoryBase@NInventory@@UAEXXZ	005bddb8	
+0069e980	REPRODUCED	??0CEngineInterpolationInfo@@QAE@ABVCInterpolationInfo@@@Z	0069ede0	
+0069e980	REPRODUCED	?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00438000	
+0069e980	REPRODUCED	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00437d00	
+0069e980	REPRODUCED	?DrawDebugSafeAreas@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0043b050	
+0069e980	REPRODUCED	?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00438cb0	
+0069e980	REPRODUCED	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00439070	
+0069e980	REPRODUCED	?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00490494	
+0069e980	REPRODUCED	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00437660	
+0069e980	REPRODUCED	?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00438ff0	
+0069e980	REPRODUCED	?DrawScreenFade@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00437670	
+0069e980	REPRODUCED	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	00640030	
+0069e980	REPRODUCED	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	00640000	
+0069e980	REPRODUCED	?OnRender@CEngineManager@@QAEXXZ	00640500	
+0069e980	REPRODUCED	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	00640020	
+0069e980	REPRODUCED	?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	
+0069e980	REPRODUCED	?SetVWindowForDeprecatedDrawInterface@CPlayerGui@@QAEXABVC2DBoxF@@@Z	004375f0	
+0069e980	REPRODUCED	?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@QAEXABVCCamera@@@Z	0069e870	
+0069e980	REPRODUCED	?g_BettingHudEnabled_013bae1d@@3EA	013bae1d	
+0069e980	REPRODUCED	?g_DeprecatedScreenHeight_013961f0@@3NA	013961f0	
+0069e980	REPRODUCED	?g_DeprecatedScreenWidth_013961e8@@3NA	013961e8	
+0069e980	REPRODUCED	?g_RenderFrame_013b7d70@@3KA	013b7d70	
+0069e980	REPRODUCED	?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A	013b8384	
+0069e980	REPRODUCED	?g_RenderThrottleEnabled_013b860c@@3EA	013b860c	
+0069e980	REPRODUCED	?g_RenderThrottlePaused_013b8629@@3EA	013b8629	
+0069e980	sidecar	??0CCamera@@QAE@ABV0@@Z	0049d380	0049daa0
+0069e980	sidecar	?ClearGui@CPlayerGui@@QAEXXZ	00438230	00438400
+0069e980	sidecar	?GPInputManager@@3PAVCInputManager@@A	013b8388	004022b0
+0069e980	sidecar	?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	00436fb0	004354a0
+0069e980	sidecar	?GetGame@CTCGamePlayer@@QBEPAVCTCTavernGame@@XZ	005edc90	0087c070
+0069e980	sidecar	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970	008995d0
+0069e980	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+0069e980	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+0069e980	sidecar	?IsBetting@CTCTavernGame@@QAE_NXZ	005e9c30	00649952
+0069e980	sidecar	?IsOpen@CPlayerGui@@QBE_NXZ	004374f0	0055d490
+0069e980	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+0069e980	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
+0069e980	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	004b0b90
+0069e980	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+0069e980	sidecar	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	00633f10,0065196c,00657d90,00684210,0068fee0,00691fe0,0072c230,00896ee0,00899140,008a12a0,00911f00
+006a2540	REPRODUCED	?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z	006a3f20	
+006a2540	REPRODUCED	?_M_insert_overflow@CCarrySlotVector@@QAEXPAUCCarrySlot@@ABU2@ABU__false_type@@K_N@Z	006a3a70	
+006a2540	REPRODUCED	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCarryingDef@@@@@Z	006a2fa0	
+006a2540	sidecar	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0044a5a0
+006a2540	sidecar	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00692f30,008fd2ca,008fd544,008fd769
+006a2540	sidecar	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	0077f5c0
+006a2540	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+006a2540	sidecar	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	006ca4e0
+007232e0	GONE	?OnCreate@CTCPhysicsBase_Calls@@QAEXXZ	006b0780	
+00723360	GONE	?g_fGravityStep@@3MA	01265df0	
+00724f80	GONE	?OnCreate@CTCPhysicsStandard@@QAEXXZ	00724010	
+00725a30	sidecar	?ValidateOrientationAndFlip@C2DBoxI@@QAEXXZ	00a3a150	00759870
+00725a30	sidecar	__ftol2	00bfea70	00405f40
+007275c0	REPRODUCED	?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z	007222f0	
+007275c0	REPRODUCED	?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z	007086f0	
+007275c0	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+007275c0	sidecar	?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z	006ca950	00707b10
+00728470	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+00728470	sidecar	?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ	007280c0	00728400
+0072a570	sidecar	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z	004c9840	0079c660
+0072a570	sidecar	?Rotate@CRightHandedSet@@QAEXABVC3DVector@@M@Z	00a22f80	007c89f0
+00731e20	REPRODUCED	?Reset@?$CCountedPointer@UCSpotLightInfo@@@@QAEXPAUCSpotLightInfo@@@Z	007323d0	
+00731e20	REPRODUCED	??$GetSubDef@VCSpotLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpotLightDef@@@@@Z	007325d0	
+00731e20	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20

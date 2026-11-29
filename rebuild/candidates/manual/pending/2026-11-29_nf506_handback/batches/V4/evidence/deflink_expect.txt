@@ -1,0 +1,3 @@
+planted copy: 00747110.obj (row 00747110)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?OnSetInLimbo@CTCStealth@@UAEX_N@Z

@@ -1,0 +1,12 @@
+0054fb10 NUISystem::CText::ForceWidth RELOCATION_MATCH
+DEBT 0054f4b0 +3e    split_unknown    ?GetCharWidthW@@YIKG@Z   [landed: ?GetCharWidthW@CText@NUISystem@@SIIG@Z]
+OK   0054fb10 self   agree_pdb        ?ForceWidth@CText@NUISystem@@UAEXM@Z
+OK   0099aed0 +d     split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+DEBT 0099af10 +33    agree_unverified ?GetAsCharArray@CWideString@@QBEPBGXZ
+OK   0099b220 +24    agree_pdb        ?GetLength@CWideString@@QBEJXZ
+OK   0099b510 +a0    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b9a0 +78    agree_unverified ??YCWideString@@QAEABV0@G@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CText: #include "engine/CText.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CText: #include "engine/CText.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

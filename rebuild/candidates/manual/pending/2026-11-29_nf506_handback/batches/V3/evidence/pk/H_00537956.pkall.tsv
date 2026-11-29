@@ -1,0 +1,8 @@
+# leaf ?ChangePosition@CList@NUISystem@@QAEXABVC2DVector@@M_N@Z
+# leaf ?ChangePosition@CList@NUISystem@@QAEXABVC2DVector@@M_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CIVRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CIVRefCounted@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseTemporary@CListOwner@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCListOwnerPointer@@QBEPAUCListOwner@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1CListOwnerPointer@@QAE@XZ

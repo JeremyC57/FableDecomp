@@ -1,0 +1,17 @@
+005ea250 CTCTavernGame::GetPlayersMoney RELOCATION_MATCH
+OK   005e9e70 +79    agree_pdb        ?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z
+OK   005ea250 self   agree_pdb        ?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ
+OK   005ed4a0 +1b    agree_pdb        ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z
+OK   0099aed0 +33    split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099b510 +5d    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b720 +54    split_fixable    ??0CWideString@@QAE@ABV0@@Z   [landed: ??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??0CWideString@N00566180@@QAE@]
+DEBT 0099ba70 +43    agree_unverified ?Sprintf@CWideString@@QAAXPBGZZ
+OK   0099be70 +86    agree_pdb        ??H@YI?AVCWideString@@ABV0@0@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGame: #include "engine/CTCTavernGame.h"
+NAME_GATE FAIL (7)

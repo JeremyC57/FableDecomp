@@ -1,0 +1,20 @@
+== HEAD NUISystem::CMouseCursor
+         0 | class NUISystem::CMouseCursor
+         0 |   struct CSprite (primary base)
+         0 |     (CSprite vftable pointer)
+         4 |     unsigned char[48] _pad04
+        52 |   float m_positionX
+        56 |   float m_positionY
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CMouseCursor
+         0 |   struct CSprite (primary base)
+         0 |     (CSprite vftable pointer)
+         4 |     unsigned char[48] _pad04
+        52 |   float m_positionX
+        56 |   float m_positionY
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+

@@ -1,0 +1,15 @@
+007a6740 NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::OnCreate RELOCATION_MATCH
+FAIL 007a6740 self   agree_unverified ?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXXZ
+FAIL 007a6ca0 +11    split_fixable    ?GetSubDef_007a6ca0@CDefClassBase@@QAE_NAAUCDefPointer@@@Z   [landed: ??$GetSubDef@VCReplaceableMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReplaceableMeshDef@@@@@Z]
+FAIL RELOC_NAME: ?GetSubDef_007a6ca0@CDefClassBase@@QAE_NAAUCDefPointer@@@Z -> 007a6ca0 labelled 'CDefClassBase::GetSubDef<CReplaceableMeshDef>'
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCBase: #include "engine/CTCBase.h"
+FAIL LOCAL_CLASS CAGraphicAppearanceComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCGraphicAppearanceReplaceableMesh: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

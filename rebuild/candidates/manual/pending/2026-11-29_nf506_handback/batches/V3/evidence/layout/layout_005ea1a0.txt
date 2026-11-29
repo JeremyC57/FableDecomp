@@ -1,0 +1,24 @@
+== HEAD CTCTavernGame
+         0 | class CTCTavernGame
+         0 |   (CTCTavernGame vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[44] _pad08
+        52 |   long BaseBet
+        56 |   long LastBet
+        60 |   long TotalWinnings
+        64 |   long CurrentMoney
+           | [sizeof=68, align=4,
+           |  nvsize=68, nvalign=4]
+
+== NEW
+         0 | class CTCTavernGame
+         0 |   (CTCTavernGame vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[44] _pad08
+        52 |   long BaseBet
+        56 |   long LastBet
+        60 |   long TotalWinnings
+        64 |   long CurrentMoney
+           | [sizeof=68, align=4,
+           |  nvsize=68, nvalign=4]
+

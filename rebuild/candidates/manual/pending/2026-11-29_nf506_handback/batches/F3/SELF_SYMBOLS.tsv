@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+00c89be0	_vorbis_ftoi@8	MATCH	_vorbis_ftoi@8	00c89be0 | _FtoL@8 | MATCH | FtoL

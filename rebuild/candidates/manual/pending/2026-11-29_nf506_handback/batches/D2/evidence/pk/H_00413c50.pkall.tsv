@@ -1,0 +1,22 @@
+# leaf ?InitialiseConsoleVariables@@YIXXZ
+# leaf ?InitialiseConsoleVariables@@YIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CGenericVarRef@@QAE@AA_N@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CGenericVarRef@@QAE@AAJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CGenericVarRef@@QAE@AAM@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CConsoleInputBase@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCConsoleInputBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CConsoleCommandBase@@QAE@ABVCCharString@@W4EGenericVarType@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CConsoleCommandBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??0CConsoleClasslessCommand@@QAE@ABVCCharString@@P6IXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@ZABW4EGenericVarType@@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0CConsoleVariable@@QAE@ABVCCharString@@AA_N@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0CConsoleVariable@@QAE@ABVCCharString@@AAJ@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0CConsoleVariable@@QAE@ABVCCharString@@AAM@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCConsole@@@@QAEXXZ
+NEQ	NEQ	004132f0	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCConsoleCommandBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCConsoleClasslessCommand@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCConsoleVariable@@UAEPAXI@Z
+EQ	EQ	00413520	a,a2,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+EQ	EQ	00414c90	a,b	pickany	69	69	y	y	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ

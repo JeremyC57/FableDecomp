@@ -1,0 +1,22 @@
+== HEAD CTCInventoryQuests
+         0 | class CTCInventoryQuests
+         0 |   struct CTCInventoryBase_Calls (primary base)
+         0 |     (CTCInventoryBase_Calls vftable pointer)
+         4 |     unsigned char[24] _pad_0x04
+        28 |     long m_menuMode
+        32 |   unsigned char[311] _pad_0x20
+       343 |   _Bool m_questListActive
+           | [sizeof=344, align=4,
+           |  nvsize=344, nvalign=4]
+
+== NEW
+         0 | class CTCInventoryQuests
+         0 |   struct CTCInventoryBase_Calls (primary base)
+         0 |     (CTCInventoryBase_Calls vftable pointer)
+         4 |     unsigned char[24] _pad_0x04
+        28 |     long m_menuMode
+        32 |   unsigned char[311] _pad_0x20
+       343 |   _Bool m_questListActive
+           | [sizeof=344, align=4,
+           |  nvsize=344, nvalign=4]
+

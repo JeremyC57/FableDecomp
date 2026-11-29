@@ -1,0 +1,1 @@
+EQ  007323d0 103 ?Reset@?$CCountedPointer@UCSpotLightInfo@@@@QAEXPAUCSpotLightInfo@@@Z 

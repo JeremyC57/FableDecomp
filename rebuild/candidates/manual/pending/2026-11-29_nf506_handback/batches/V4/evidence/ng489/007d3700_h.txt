@@ -1,0 +1,21 @@
+007d3700 CTCTavernGameCoinGolf::GetAdditionalInfo RELOCATION_MATCH
+OK   005e9e70 +84    agree_pdb        ?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z
+OK   005ea000 +16    split_fixable    ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z   [landed: ?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z]
+FAIL 007d3700 self   agree_unverified ?GetAdditionalInfo@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ
+OK   007d4bd0 +2e    agree_pdb        ??$GetSubDef@VCTavernGameCoinGolfDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@@Z
+OK   0099b510 +b0    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099be70 +8f    agree_pdb        ??H@YI?AVCWideString@@ABV0@0@Z
+DEBT 0099bf30 +9a    agree_unverified ??H@YI?AVCWideString@@ABV0@PBG@Z
+OK   0099e480 +4e    agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+OK   0099eae0 +d4    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f830 +47    agree_pdb        ?GFIntToCharString@@YI?AVCCharString@@J@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGameCoinGolf: #include "engine/CTCTavernGameCoinGolf.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGameCoinGolf: #include "engine/CTCTavernGameCoinGolf.h"
+NAME_GATE FAIL (10)

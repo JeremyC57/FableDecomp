@@ -1,0 +1,7 @@
+# leaf ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ
+# leaf ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CCountedVector@VCComponent@NUISystem@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CCountedVector@VCComponent@NUISystem@@@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z
+NEQ	NEQ	004291de	b	pickany	53	44	n	n	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ
+NEQ	NEQ	0042920a	b	pickany	67	38	n	n	?ShareData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@PAVCCPPointerInfo@@@Z
+NEQ	NEQ	00429c58	b	pickany	72	23	n	n	??4?$CCountedPointer@VCComponent@NUISystem@@@@QAEAAV0@ABV0@@Z

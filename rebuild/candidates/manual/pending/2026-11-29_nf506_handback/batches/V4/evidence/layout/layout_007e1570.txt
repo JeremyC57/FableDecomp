@@ -1,0 +1,30 @@
+== HEAD NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes
+         0 | struct NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class NGraphicAppearance::CAGraphicAppearanceComponent (base)
+        12 |     (CAGraphicAppearanceComponent vftable pointer)
+        16 |   CPrimitive **[3] PrimHandles
+        28 |   struct CDefPointer PDef
+        28 |     CSubDef * m_p
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+== NEW
+         0 | struct NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class NGraphicAppearance::CAGraphicAppearanceComponent (base)
+        12 |     (CAGraphicAppearanceComponent vftable pointer)
+        16 |   CPrimitive **[3] PrimHandles
+        28 |   struct CDefPointer PDef
+        28 |     CSubDef * m_p
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

@@ -1,0 +1,13 @@
+# leaf ?UpdatePosition@CComponent@NUISystem@@QAEXM@Z
+# leaf ?UpdatePosition@CComponent@NUISystem@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??DC2DVector@@QBE?AV0@M@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??KC2DVector@@QBE?AV0@M@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??YC2DVector@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Add@@YAXAAVC2DVector@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??$_Pow_int@M@@YAMMH@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?pow@@YAMMH@Z

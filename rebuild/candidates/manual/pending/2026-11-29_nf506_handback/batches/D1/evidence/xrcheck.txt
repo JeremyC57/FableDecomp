@@ -1,0 +1,1 @@
+00436fb0	OK	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A -> 013ba854	013ba854

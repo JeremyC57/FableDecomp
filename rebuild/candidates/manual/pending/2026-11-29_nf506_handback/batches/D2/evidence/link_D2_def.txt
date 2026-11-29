@@ -1,0 +1,22 @@
+## HEAD set (12 objects): 00413c50/work 00414c90/work 00419d90/work 00634510/work 009bcf70/work 009bcfc0/work 009bd020/work 00435530/tc_cem 004b3ce0/tc_cem 004b4260/tc_cem 012241c0/tc_cem 01224230/tc_cem
+duplicates 2
+  DUP  : warning LNK4006: "private: void __thiscall CQuestManager::LoadResourcesForQuests(class CArray<class CCharString> const &)" (?LoadResourcesForQuests@CQuestManager@@AAEXABV?$CArray@VCCharString@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+  DUP e: void __thiscall CQuestManager::ActivateQuests(class CArray<class CQuestManager::CActivateQuestInfo> const &)" (?ActivateQuests@CQuestManager@@AAEXABV?$CArray@VCActivateQuestInfo@CQuestManager@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+UNRESOLVED 3 ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A
+UNRESOLVED 4 ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A
+DEFINED ?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ in 009bcf70.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00413c50.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A in 01224230.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A in 012241c0.obj
+## new set (12 objects): 00413c50/work 00414c90/work 00419d90/work 00634510/work 009bcf70/work 009bcfc0/work 009bd020/work 00435530/tc_cem 004b3ce0/tc_cem 004b4260/tc_cem 012241c0/tc_cem 01224230/tc_cem
+duplicates 2
+  DUP  : warning LNK4006: "private: void __thiscall CQuestManager::LoadResourcesForQuests(class CArray<class CCharString> const &)" (?LoadResourcesForQuests@CQuestManager@@AAEXABV?$CArray@VCCharString@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+  DUP e: void __thiscall CQuestManager::ActivateQuests(class CArray<class CQuestManager::CActivateQuestInfo> const &)" (?ActivateQuests@CQuestManager@@AAEXABV?$CArray@VCActivateQuestInfo@CQuestManager@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+DEFINED ?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ in 009bcf70.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00413c50.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A in 01224230.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A in 012241c0.obj
+## diff HEAD -> new
+GONE_UNRESOLVED ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A 
+GONE_UNRESOLVED ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A 
+LK_DONE

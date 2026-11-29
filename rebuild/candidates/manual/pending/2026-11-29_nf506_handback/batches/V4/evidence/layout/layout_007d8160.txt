@@ -1,0 +1,20 @@
+== HEAD CTCTavernGameSpotTheAddition
+         0 | struct CTCTavernGameSpotTheAddition
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     CThing * Owner
+         8 |     unsigned char[232] _pad_0x08
+       240 |     long CurrentRound
+           | [sizeof=244, align=4,
+           |  nvsize=244, nvalign=4]
+
+== NEW
+         0 | struct CTCTavernGameSpotTheAddition
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     CThing * Owner
+         8 |     unsigned char[232] _pad_0x08
+       240 |     long CurrentRound
+           | [sizeof=244, align=4,
+           |  nvsize=244, nvalign=4]
+

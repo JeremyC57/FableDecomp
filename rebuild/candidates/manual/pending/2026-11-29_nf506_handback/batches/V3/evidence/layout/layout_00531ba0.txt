@@ -1,0 +1,118 @@
+== HEAD NUISystem::CComponent
+         0 | class NUISystem::CComponent
+         0 |   (CComponent vftable pointer)
+         4 |   unsigned char[48] _pad04
+        52 |   class C2DVector Position
+        52 |     float X
+        56 |     float Y
+        60 |   class C2DVector TargetPosition
+        60 |     float X
+        64 |     float Y
+        68 |   class C2DVector InitialPosition
+        68 |     float X
+        72 |     float Y
+        76 |   class C2DVector ParentPosition
+        76 |     float X
+        80 |     float Y
+        84 |   class C2DVector RenderPosition
+        84 |     float X
+        88 |     float Y
+        92 |   class C2DVector Zoom
+        92 |     float X
+        96 |     float Y
+       100 |   class C2DVector TargetZoom
+       100 |     float X
+       104 |     float Y
+       108 |   class C2DVector InitialZoom
+       108 |     float X
+       112 |     float Y
+       116 |   class C2DVector ParentZoom
+       116 |     float X
+       120 |     float Y
+       124 |   class C2DVector RenderZoom
+       124 |     float X
+       128 |     float Y
+       132 |   unsigned char[108] _pad84
+       240 |   class C2DVector RenderPositionSave
+       240 |     float X
+       244 |     float Y
+       248 |   class C2DVector RelativeRenderPosition
+       248 |     float X
+       252 |     float Y
+       256 |   class C2DVector RelativeParentPosition
+       256 |     float X
+       260 |     float Y
+       264 |   class C2DVector RelativeRenderZoom
+       264 |     float X
+       268 |     float Y
+       272 |   class C2DVector RelativeParentZoom
+       272 |     float X
+       276 |     float Y
+       280 |   CComponent * PPositionParent
+       284 |   struct NUISystem::CComponentSet PositionChildren
+       284 |     void * _M_header
+       288 |     unsigned long _M_node_count
+       292 |     unsigned long _M_key_compare
+       296 |   unsigned char[12] _pad128
+           | [sizeof=308, align=4,
+           |  nvsize=308, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CComponent
+         0 |   (CComponent vftable pointer)
+         4 |   unsigned char[48] _pad04
+        52 |   class C2DVector Position
+        52 |     float X
+        56 |     float Y
+        60 |   class C2DVector TargetPosition
+        60 |     float X
+        64 |     float Y
+        68 |   class C2DVector InitialPosition
+        68 |     float X
+        72 |     float Y
+        76 |   class C2DVector ParentPosition
+        76 |     float X
+        80 |     float Y
+        84 |   class C2DVector RenderPosition
+        84 |     float X
+        88 |     float Y
+        92 |   class C2DVector Zoom
+        92 |     float X
+        96 |     float Y
+       100 |   class C2DVector TargetZoom
+       100 |     float X
+       104 |     float Y
+       108 |   class C2DVector InitialZoom
+       108 |     float X
+       112 |     float Y
+       116 |   class C2DVector ParentZoom
+       116 |     float X
+       120 |     float Y
+       124 |   class C2DVector RenderZoom
+       124 |     float X
+       128 |     float Y
+       132 |   unsigned char[108] _pad84
+       240 |   class C2DVector RenderPositionSave
+       240 |     float X
+       244 |     float Y
+       248 |   class C2DVector RelativeRenderPosition
+       248 |     float X
+       252 |     float Y
+       256 |   class C2DVector RelativeParentPosition
+       256 |     float X
+       260 |     float Y
+       264 |   class C2DVector RelativeRenderZoom
+       264 |     float X
+       268 |     float Y
+       272 |   class C2DVector RelativeParentZoom
+       272 |     float X
+       276 |     float Y
+       280 |   CComponent * PPositionParent
+       284 |   struct NUISystem::CComponentSet PositionChildren
+       284 |     void * _M_header
+       288 |     unsigned long _M_node_count
+       292 |     unsigned long _M_key_compare
+       296 |   unsigned char[12] _pad128
+           | [sizeof=308, align=4,
+           |  nvsize=308, nvalign=4]
+

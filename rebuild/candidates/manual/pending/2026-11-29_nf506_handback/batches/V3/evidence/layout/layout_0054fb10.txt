@@ -1,0 +1,18 @@
+== HEAD NUISystem::CText
+         0 | class NUISystem::CText
+         0 |   (CText vftable pointer)
+         4 |   unsigned char[344] _pad04
+       348 |   class CWideString Value
+       348 |     void * PStringData
+           | [sizeof=352, align=4,
+           |  nvsize=352, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CText
+         0 |   (CText vftable pointer)
+         4 |   unsigned char[344] _pad04
+       348 |   class CWideString Value
+       348 |     void * PStringData
+           | [sizeof=352, align=4,
+           |  nvsize=352, nvalign=4]
+

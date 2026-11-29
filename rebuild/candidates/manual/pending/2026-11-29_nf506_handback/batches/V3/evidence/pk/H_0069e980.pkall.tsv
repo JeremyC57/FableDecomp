@@ -1,0 +1,9 @@
+# leaf ?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z
+# leaf ?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CEnginePrimitivePrepareInfo@@QAE@ABVCInterpolationInfo@@PAVCIEngine@@_NABVCCamera@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThingPlayerCreature@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$Get@VCTCInGameMenu@@@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCInGameMenu@@J@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??$Get@VCTCGamePlayer@@@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBVCTCGamePlayer@@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

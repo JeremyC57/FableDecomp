@@ -1,0 +1,11 @@
+00537956 NUISystem::CList::ChangePosition RELOCATION_MATCH
+DEBT 0052e9c0 +76    agree_unverified ?ChangePosition@CComponent@NUISystem@@QAEXABVC2DVector@@M_N@Z
+OK   00537956 self   agree_pdb        ?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CList: #include "engine/CList.h"
+FAIL LOCAL_CLASS CListOwnerVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIVRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CListOwner: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CListOwnerPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

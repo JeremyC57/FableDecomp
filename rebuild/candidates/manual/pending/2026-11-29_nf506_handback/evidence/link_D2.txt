@@ -1,0 +1,14 @@
+## HEAD set (7 objects): 00413c50/work 00414c90/work 00419d90/work 00634510/work 009bcf70/work 009bcfc0/work 009bd020/work
+duplicates 0
+UNRESOLVED 3 ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A
+UNRESOLVED 4 ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A
+## new set (7 objects): 00413c50/work 00414c90/work 00419d90/work 00634510/work 009bcf70/work 009bcfc0/work 009bd020/work
+duplicates 0
+UNRESOLVED 3 ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A
+UNRESOLVED 4 ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+## diff HEAD -> new
+NEW_UNRESOLVED ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A (not at HEAD)
+NEW_UNRESOLVED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A (not at HEAD)
+GONE_UNRESOLVED ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A 
+GONE_UNRESOLVED ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A 
+LK_DONE

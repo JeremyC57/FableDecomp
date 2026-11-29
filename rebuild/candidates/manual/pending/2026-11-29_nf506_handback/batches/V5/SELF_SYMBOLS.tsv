@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	current_line
+007498e0	?OnCreate@CTCNoise@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCNoise@@UAEXXZ	007498e0 | ?OnCreate@CTCNoise@@QAEXXZ | RELOCATION_MATCH | OnCreate
+007888b4	?FrameUpdate@CTCTrapBase@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTrapBase@@UAEXXZ	007888b4 | ?FrameUpdate@CTCTrapBase@@QAEXXZ | RELOCATION_MATCH | ?FrameUpdate@CTCTrapBase
+008728c0	?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	008728c0 | ?Update@CStringAndCageBase@NCameraModes@@QAEXXZ | RELOCATION_MATCH | ?Update@CStringAndCageBase@NCameraModes@@
+008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	008ea220 | ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ | RELOCATION_MATCH | FrameUpdate

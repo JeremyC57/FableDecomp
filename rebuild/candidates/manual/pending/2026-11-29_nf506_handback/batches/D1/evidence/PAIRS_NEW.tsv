@@ -1,0 +1,6 @@
+address	symbol	target	class	target_self
+00436fb0	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00436fb0	??_7CEngineManager@@6B@	01231584	SELF	??_7CEngineManager@@6B@
+00436fb0	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	013ba854	SELF	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A
+00436fb0	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	004366b0	SELF	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z
+00436fb0	_malloc	00bfea0e	SELF	_malloc

@@ -1,0 +1,8 @@
+##### 007498e0 ALL_EQ sections=7 renames=?OnCreate@CTCNoise@@QAEXXZ -> ?OnCreate@CTCNoise@@UAEXXZ
+
+##### 007888b4 ALL_EQ sections=4 renames=?FrameUpdate@CTCTrapBase@@QAEXXZ -> ?FrameUpdate@CTCTrapBase@@UAEXXZ
+
+##### 008728c0 ALL_EQ sections=8 renames=?Update@CStringAndCageBase@NCameraModes@@QAEXXZ -> ?Update@CStringAndCageBase@NCameraModes@@UAEXXZ
+
+##### 008ea220 ALL_EQ sections=20 renames=?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ -> ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ
+

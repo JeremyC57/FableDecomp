@@ -1,0 +1,1 @@
+EQ  00c25970 33 ?GetMagnitude@C3DVector@@QBEMXZ 

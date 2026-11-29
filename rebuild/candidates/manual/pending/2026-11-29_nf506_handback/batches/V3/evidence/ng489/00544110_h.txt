@@ -1,0 +1,7 @@
+00544110 NUISystem::CSpellContainerList::ShowSpellSelectionChild MATCH
+FAIL 00544110 self   agree_unverified ?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRGBColour: #include "engine/CRGBColour.h"
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSpellContainerList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

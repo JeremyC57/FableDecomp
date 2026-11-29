@@ -1,0 +1,15 @@
+00833ba0 CThingAICreature::OnLevelUnload RELOCATION_MATCH
+DEBT 004c77d0 +7     agree_unverified ?OnLevelUnload@CThing@@QAEXXZ
+OK   00833ba0 self   agree_pdb        ?OnLevelUnload@CThingAICreature@@UAEXXZ
+FAIL 00835560 +24    split_unknown    ?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z   [landed: ?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@]
+OK   0088b6f0 +54    agree_pdb        ?OnKill@CAIBrain@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL LOCAL_CLASS SSuspenderIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SSuspenderInsertResult: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSuspenderSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

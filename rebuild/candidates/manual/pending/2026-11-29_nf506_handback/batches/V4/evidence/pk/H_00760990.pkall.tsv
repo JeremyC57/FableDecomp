@@ -1,0 +1,4 @@
+# leaf ?FrameUpdate@CTCShapeManager@@QAEXXZ
+# leaf ?FrameUpdate@CTCShapeManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ

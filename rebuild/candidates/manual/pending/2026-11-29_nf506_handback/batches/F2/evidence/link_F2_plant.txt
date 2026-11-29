@@ -1,0 +1,27 @@
+## HEAD set (2 objects): 00b7eec0/work 00b7f3b0/work
+duplicates 0
+UNRESOLVED 1 ?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+DEFINED ?RenderForeground@CEngineWaterRenderer@@AAEXM@Z in 00b7eec0.obj
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b7f3b0.obj
+DEFINED ?SetForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_NXZ in 00b7eec0.obj
+DEFINED ?SetIceForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_N_N@Z in 00b7f3b0.obj
+DEFINED ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7eec0.obj
+DEFINED ?SetupFresnelPixelShaderConstants@CEngineWaterRenderer@@AAEXXZ in 00b7eec0.obj
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7f3b0.obj
+## new set (3 objects): 00b7eec0/work 00b7f3b0/work d/plant_F2
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "private: void __thiscall CEngineWaterRenderer::RenderForeground(float)" (?RenderForeground@CEngineWaterRenderer@@AAEXM@Z) already defined in 00b7eec0.obj; second definition ignored
+UNRESOLVED 1 ?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+DEFINED ?RenderForeground@CEngineWaterRenderer@@AAEXM@Z in 00b7eec0.obj
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b7f3b0.obj
+DEFINED ?SetForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_NXZ in 00b7eec0.obj
+DEFINED ?SetIceForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_N_N@Z in 00b7f3b0.obj
+DEFINED ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7eec0.obj
+DEFINED ?SetupFresnelPixelShaderConstants@CEngineWaterRenderer@@AAEXXZ in 00b7eec0.obj
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7f3b0.obj
+## diff HEAD -> new
+LK_DONE

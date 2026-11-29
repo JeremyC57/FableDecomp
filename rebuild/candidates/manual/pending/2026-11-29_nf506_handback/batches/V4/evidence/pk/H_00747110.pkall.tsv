@@ -1,0 +1,7 @@
+# leaf ?OnSetInLimbo@CTCStealth@@QAEX_N@Z
+# leaf ?OnSetInLimbo@CTCStealth@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCRegionDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$CDefPointer@VCRegionDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCRegionDef@@@@QBEPAVCRegionDef@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointerTest@VCRegionDef@@@@QAE@ABV?$CDefPointer@VCRegionDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointerTest@VCRegionDef@@@@QAE@XZ

@@ -1,0 +1,2 @@
+NEQ 007086f0 25 ?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z LEAF-REFERENCED
+EQ  007222f0 103 ?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z 

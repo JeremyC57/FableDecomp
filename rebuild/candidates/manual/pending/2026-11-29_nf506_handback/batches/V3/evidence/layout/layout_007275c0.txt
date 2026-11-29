@@ -1,0 +1,22 @@
+== HEAD CTCSimpleAppearanceMorph
+         0 | struct CTCSimpleAppearanceMorph
+         0 |   (CTCSimpleAppearanceMorph vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   class CCountedPointer<struct CMeshMorphSet> PMeshMorphSet
+        12 |     struct CMeshMorphSet * Data
+        16 |     CCPPointerInfo * Info
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+
+== NEW
+         0 | struct CTCSimpleAppearanceMorph
+         0 |   (CTCSimpleAppearanceMorph vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   class CCountedPointer<struct CMeshMorphSet> PMeshMorphSet
+        12 |     struct CMeshMorphSet * Data
+        16 |     CCPPointerInfo * Info
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

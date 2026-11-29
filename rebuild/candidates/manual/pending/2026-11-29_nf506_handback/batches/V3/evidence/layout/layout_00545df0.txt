@@ -1,0 +1,46 @@
+== HEAD NUISystem::CSpellContainer
+         0 | class NUISystem::CSpellContainer
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     (CComponent vftable pointer)
+         4 |     unsigned char[172] _pad04
+       176 |     class CCountedVector<class NUISystem::CComponent> Children
+       176 |       CCountedPointer<CComponent> * _M_start
+       180 |       CCountedPointer<CComponent> * _M_finish
+       184 |       CCountedPointer<CComponent> * _M_end_of_storage
+       188 |     unsigned char[160] _padbc
+       348 |   class CCountedVector<class NUISystem::CComponent> BaseSpells
+       348 |     CCountedPointer<CComponent> * _M_start
+       352 |     CCountedPointer<CComponent> * _M_finish
+       356 |     CCountedPointer<CComponent> * _M_end_of_storage
+       360 |   CComponent * NewSpellComponent
+       364 |   unsigned long NewSpellIndex
+       368 |   long EmptySlot
+       372 |   class C2DVector PositionOffset
+       372 |     float X
+       376 |     float Y
+           | [sizeof=380, align=4,
+           |  nvsize=380, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CSpellContainer
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     (CComponent vftable pointer)
+         4 |     unsigned char[172] _pad04
+       176 |     class CCountedVector<class NUISystem::CComponent> Children
+       176 |       CCountedPointer<CComponent> * _M_start
+       180 |       CCountedPointer<CComponent> * _M_finish
+       184 |       CCountedPointer<CComponent> * _M_end_of_storage
+       188 |     unsigned char[160] _padbc
+       348 |   class CCountedVector<class NUISystem::CComponent> BaseSpells
+       348 |     CCountedPointer<CComponent> * _M_start
+       352 |     CCountedPointer<CComponent> * _M_finish
+       356 |     CCountedPointer<CComponent> * _M_end_of_storage
+       360 |   CComponent * NewSpellComponent
+       364 |   unsigned long NewSpellIndex
+       368 |   long EmptySlot
+       372 |   class C2DVector PositionOffset
+       372 |     float X
+       376 |     float Y
+           | [sizeof=380, align=4,
+           |  nvsize=380, nvalign=4]
+

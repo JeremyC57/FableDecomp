@@ -1,0 +1,24 @@
+# leaf ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
+# leaf ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingleton@VCEngineManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC2DBoxI@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCIEngine@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCEngineManager@@@@QAEXXZ
+EQ	EQ	004361e0	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCEngineManager@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAEPAU?$_List_node@PAVCIEngine@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VC2DBoxI@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$?0PAVCIEngine@@@?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAE@ABV?$allocator@PAVCIEngine@@@1@@Z
+EQ	EQ	004366b0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCIEngine@@@std@@U12@V?$allocator@U?$_List_node@PAVCIEngine@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCIEngine@@@std@@@1@PAU?$_List_node@PAVCIEngine@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$_STLP_alloc_proxy@PAU?$_List_node@PAVCIEngine@@@std@@U12@V?$allocator@U?$_List_node@PAVCIEngine@@@std@@@2@@std@@QAEPAU?$_List_node@PAVCIEngine@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVC2DBoxI@@V1@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV?$allocator@VC2DBoxI@@@1@PAVC2DBoxI@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@ABV?$allocator@PAVCIEngine@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV?$allocator@VC2DBoxI@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@ABV?$allocator@PAVCIEngine@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV?$allocator@VC2DBoxI@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0CEngineManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCEngineManager@@UAEPAXI@Z

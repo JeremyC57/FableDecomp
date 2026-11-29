@@ -1,0 +1,28 @@
+== HEAD NUISystem::CRedefinerList
+         0 | class NUISystem::CRedefinerList
+         0 |   class NUISystem::CScrollableList (primary base)
+         0 |     struct NUISystem::CListRoot_00556580 (primary base)
+         0 |       (CListRoot_00556580 vftable pointer)
+         4 |     struct NUISystem::CGuiControl_00556580 (base)
+         4 |       (CGuiControl_00556580 vftable pointer)
+         8 |     unsigned char[372] _body
+       380 |   _Bool m_bActive
+       381 |   _Bool m_bSelecting
+       384 |   float m_fadeTime
+           | [sizeof=388, align=4,
+           |  nvsize=388, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CRedefinerList
+         0 |   class NUISystem::CScrollableList (primary base)
+         0 |     struct NUISystem::CListRoot_00556580 (primary base)
+         0 |       (CListRoot_00556580 vftable pointer)
+         4 |     struct NUISystem::CGuiControl_00556580 (base)
+         4 |       (CGuiControl_00556580 vftable pointer)
+         8 |     unsigned char[372] _body
+       380 |   _Bool m_bActive
+       381 |   _Bool m_bSelecting
+       384 |   float m_fadeTime
+           | [sizeof=388, align=4,
+           |  nvsize=388, nvalign=4]
+

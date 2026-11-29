@@ -1,0 +1,13 @@
+00731e20 CTCSpotLight::OnCreate RELOCATION_MATCH
+OK   00731e20 self   agree_pdb        ?OnCreate@CTCSpotLight@@UAEXXZ
+DEBT 007323d0 +37    split_unknown    ?Reset@?$CCountedPointer@UCSpotLightInfo@@@@QAEXPAUCSpotLightInfo@@@Z   [landed: ?Reset@CSpotLightInfoPointer@@QAEXPAUCSpotLightInfo@@@Z]
+OK   007325d0 +f     agree_pdb        ??$GetSubDef@VCSpotLightDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpotLightDef@@@@@Z
+OK   00bfea1a +2c    agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSpotLightDef: #include "engine/CSpotLightDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSpotLight: #include "engine/CTCSpotLight.h"
+FAIL LOCAL_CLASS CSpotLightInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

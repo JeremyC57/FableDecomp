@@ -1,0 +1,1 @@
+EQ  005ed4a0 182 ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z 

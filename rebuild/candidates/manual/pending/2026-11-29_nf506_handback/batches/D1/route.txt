@@ -1,0 +1,1 @@
+NF506 item 2 (F505-1): the one stand-in binder of the tp datum 0x013BA854 respelled from the stand-in static Instance onto the datum's PDB name PClass (private static) in its own local CTBaseSingleton model (datum505's B2 form, one-row unit)

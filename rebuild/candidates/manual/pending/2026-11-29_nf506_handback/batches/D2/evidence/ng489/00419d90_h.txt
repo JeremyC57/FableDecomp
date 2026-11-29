@@ -1,0 +1,29 @@
+00419d90 NGlobalConsole::Initialise RELOCATION_MATCH
+OK   00413520 +9e    split_fixable    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z   [landed: ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z]
+OK   00419ce0 +69    agree_pdb        ?ConsoleActivateQuest@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+OK   00419d90 self   agree_pdb        ?Initialise@NGlobalConsole@@YIXXZ
+OK   00419f50 +5c    agree_pdb        ??0CConsoleCommandParameters@@QAE@ABV0@@Z
+OK   0099eae0 +d2    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +28    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099ec30 +4d    split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+OK   009ebb30 +38    agree_pdb        ??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z
+OK   009ec5e0 +aa    agree_pdb        ?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z
+OK   009ecd80 +8f    agree_pdb        ??0CConsole@@QAE@XZ
+OK   00bfea14 +c0    agree_std        _free
+OK   00bfea1a +81    agree_pdb        ??2@YAPAXI@Z
+OK   0122e5b0 +48    agree_pdb        ??_7CConsoleInputBase@@6B@
+OK   0122e638 +57    split_fixable    ??_7CConsoleCommandBase@@6B@   [landed: ??_7CConsoleCommandBase_Retail@@6B@]
+OK   0122e65c +62    agree_pdb        ??_7CConsoleClasslessCommand@@6B@
+FAIL 013caa40 +73    split_fixable    ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A,?g_pConsole@@3UCCountedPointer_CConsole@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CConsoleCommandBase: #include "engine/CConsoleCommandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CConsole: #include "engine/CConsole.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CConsoleCommandBase: #include "engine/CConsoleCommandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CConsole: #include "engine/CConsole.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleCommandParameters: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleInputBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleClasslessCommand: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

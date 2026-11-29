@@ -1,0 +1,28 @@
+== HEAD NUISystem::CScrollableList
+         0 | class NUISystem::CScrollableList
+         0 |   class NUISystem::CComponentRoot (primary base)
+         0 |     (CComponentRoot vftable pointer)
+         4 |   class NUISystem::CObserver (base)
+         4 |     (CObserver vftable pointer)
+         8 |     struct NUISystem::CEventSet EventsToObserve
+         8 |       _Rb_tree_node_base * _M_header
+        12 |       unsigned long _M_node_count
+        16 |       unsigned char _M_key_compare
+        20 |     _Bool PreventObservation
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CScrollableList
+         0 |   class NUISystem::CComponentRoot (primary base)
+         0 |     (CComponentRoot vftable pointer)
+         4 |   class NUISystem::CObserver (base)
+         4 |     (CObserver vftable pointer)
+         8 |     struct NUISystem::CEventSet EventsToObserve
+         8 |       _Rb_tree_node_base * _M_header
+        12 |       unsigned long _M_node_count
+        16 |       unsigned char _M_key_compare
+        20 |     _Bool PreventObservation
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+

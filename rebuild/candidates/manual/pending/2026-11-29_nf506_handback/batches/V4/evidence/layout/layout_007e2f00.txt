@@ -1,0 +1,40 @@
+== HEAD CTCWobble
+         0 | class CTCWobble
+         0 |   (CTCWobble vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad_0x08
+        12 |   class CRightHandedSet ParentRHSet
+        12 |     class C3DVector Up
+        12 |       float X
+        16 |       float Y
+        20 |       float Z
+        24 |     class C3DVector Forward
+        24 |       float X
+        28 |       float Y
+        32 |       float Z
+        36 |   long FramesOfWobbleRemaining
+        40 |   float DirectionLastRotated
+        44 |   float AngleOfWobble
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+
+== NEW
+         0 | class CTCWobble
+         0 |   (CTCWobble vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad_0x08
+        12 |   class CRightHandedSet ParentRHSet
+        12 |     class C3DVector Up
+        12 |       float X
+        16 |       float Y
+        20 |       float Z
+        24 |     class C3DVector Forward
+        24 |       float X
+        28 |       float Y
+        32 |       float Z
+        36 |   long FramesOfWobbleRemaining
+        40 |   float DirectionLastRotated
+        44 |   float AngleOfWobble
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+

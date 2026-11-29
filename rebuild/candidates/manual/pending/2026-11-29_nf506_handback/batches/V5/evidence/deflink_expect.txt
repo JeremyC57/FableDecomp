@@ -1,0 +1,4 @@
+planted copy: 007498e0.obj (row 007498e0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 2
+  ?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z
+  ?OnCreate@CTCNoise@@UAEXXZ

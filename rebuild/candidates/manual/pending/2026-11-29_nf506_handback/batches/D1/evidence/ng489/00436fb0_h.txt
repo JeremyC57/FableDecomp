@@ -1,0 +1,23 @@
+00436fb0 CTBaseSingleton<CEngineManager>::Get RELOCATION_MATCH
+OK   004366b0 +48    agree_pdb        ?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z
+OK   00436fb0 self   split_fixable    ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ   [landed: ?FableDisplayGetSubsystem_004354c0@@YGPAUCDisplaySubsystem@@PAUCDisplayRenderTarget@@@Z,?Get@CEngineManager@@SIAAU1@XZ,?Get@CEngineManager@@SIAAV1@XZ,?Get@CEngi]
+OK   00bfea0e +29    agree_std        _malloc
+OK   00bfea1a +10    agree_pdb        ??2@YAPAXI@Z
+OK   01231584 +1f    agree_pdb        ??_7CEngineManager@@6B@
+FAIL 013ba854 +1     split_fixable    ?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A]
+FAIL RELOC_NAME: ?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A -> 013ba854 labelled 'CTBaseSingleton<CEngineManager>::PClass'
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineManager: #include "engine/CEngineManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineManager: #include "engine/CEngineManager.h"
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _STLP_alloc_proxy: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS list: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Vector_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (16)

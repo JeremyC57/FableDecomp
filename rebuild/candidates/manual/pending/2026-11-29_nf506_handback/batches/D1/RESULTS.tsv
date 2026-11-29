@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00436fb0	ACCEPT	?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	D1: NF506 item 2 (F505-1 / F505-2): the stand-in static Instance respelled onto the datum 0x013BA854's PDB name PClass (private static) in the row's own local CTBaseSingleton model

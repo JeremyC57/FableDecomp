@@ -1,0 +1,26 @@
+== HEAD NUISystem::CChangingStateComponent
+         0 | class NUISystem::CChangingStateComponent
+         0 |   (CChangingStateComponent vftable pointer)
+         4 |   unsigned char[32] _pad04
+        36 |   class NUISystem::CStateMap States
+        36 |     SStateNode * _M_header
+        40 |     unsigned long _M_node_count
+        44 |     unsigned char _M_key_compare
+        48 |   unsigned char[276] _pad30
+       324 |   unsigned long CurrentState
+           | [sizeof=328, align=4,
+           |  nvsize=328, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CChangingStateComponent
+         0 |   (CChangingStateComponent vftable pointer)
+         4 |   unsigned char[32] _pad04
+        36 |   class NUISystem::CStateMap States
+        36 |     SStateNode * _M_header
+        40 |     unsigned long _M_node_count
+        44 |     unsigned char _M_key_compare
+        48 |   unsigned char[276] _pad30
+       324 |   unsigned long CurrentState
+           | [sizeof=328, align=4,
+           |  nvsize=328, nvalign=4]
+

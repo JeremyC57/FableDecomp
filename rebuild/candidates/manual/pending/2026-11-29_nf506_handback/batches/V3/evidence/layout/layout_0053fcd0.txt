@@ -1,0 +1,24 @@
+== HEAD NUISystem::CViewport
+         0 | class NUISystem::CViewport
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     (CComponent vftable pointer)
+         4 |   unsigned char[352] _pad04
+       356 |   struct NUISystem::CComponentVector m_fakeChildren
+       356 |     CComponent * m_pFirst
+       360 |     CComponent * m_pLast
+       364 |     CComponent * m_pEnd
+           | [sizeof=368, align=4,
+           |  nvsize=368, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CViewport
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     (CComponent vftable pointer)
+         4 |   unsigned char[352] _pad04
+       356 |   struct NUISystem::CComponentVector m_fakeChildren
+       356 |     CComponent * m_pFirst
+       360 |     CComponent * m_pLast
+       364 |     CComponent * m_pEnd
+           | [sizeof=368, align=4,
+           |  nvsize=368, nvalign=4]
+

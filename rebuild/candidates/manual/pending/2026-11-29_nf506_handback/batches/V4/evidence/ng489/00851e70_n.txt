@@ -1,0 +1,6 @@
+00851e70 NCameraModes::CScriptModuleGoToLookInDirection::Update MATCH
+OK   00851e70 self   agree_pdb        ?Update@CScriptModuleGoToLookInDirection@NCameraModes@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL LOCAL_CLASS CCameraState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptModuleGoToLookInDirection: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

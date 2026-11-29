@@ -1,0 +1,57 @@
+00413c50 InitialiseConsoleVariables RELOCATION_MATCH
+OK   00413520 +176   split_fixable    ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z   [landed: ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z]
+OK   00413800 +9e    agree_std        ?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+OK   00413840 +142   agree_std        ?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+OK   00413880 +1ea   agree_std        ?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+FAIL 00413c50 self   agree_unverified ?InitialiseConsoleVariables@@YIXXZ
+OK   00414c90 +1029  split_fixable    ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ   [landed: ?Get@CConsole@@SAPAV1@XZ]
+OK   00999230 +fd3   agree_pdb        ?PathExists@CAFile@@SI_NABVCWideString@@@Z
+OK   0099b510 +1009  split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +1020  agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099eae0 +193   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +10f   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099ec30 +125   split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+OK   009ebb30 +135   agree_pdb        ??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z
+OK   009ec5e0 +182   agree_pdb        ?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z
+OK   009ec890 +1001  agree_pdb        ?RunScript@CConsole@@QAEXABVCWideString@@@Z
+OK   009ecd80 +167   agree_pdb        ??0CConsole@@QAE@XZ
+OK   009ed190 +47    split_fixable    ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z   [landed: ?Initialise@CConsole@@QAEXJJPAX@Z]
+OK   00bfea1a +159   agree_pdb        ??2@YAPAXI@Z
+OK   0122e5b0 +120   agree_pdb        ??_7CConsoleInputBase@@6B@
+OK   0122e5c8 +277   agree_pdb        ??_7CConsoleVariable@@6B@
+OK   0122e638 +130   split_fixable    ??_7CConsoleCommandBase@@6B@   [landed: ??_7CConsoleCommandBase_Retail@@6B@]
+OK   0122e65c +13b   agree_pdb        ??_7CConsoleClasslessCommand@@6B@
+DEBT 01375444 +100e  agree_unverified ?g_bExecuteUserSettingsFile@@3_NA
+OK   01375459 +7f0   agree_pdb        ?GAllowDataGeneration@@3_NA
+DEBT 01375494 +88d   agree_unverified ?g_InstallerBufferSize@@3JA
+DEBT 01375498 +92a   agree_unverified ?g_NoInstallBuffers@@3JA
+OK   0137549c +9c7   agree_pdb        ?GEngineMemoryInit@@3VCEngineMemoryInit@@A
+DEBT 013b85f2 +281   agree_unverified ?g_bUsePhysicalDVD@@3_NA
+DEBT 013b8609 +57c   agree_unverified ?g_bUseCompiledGlobalThings@@3_NA
+OK   013b860a +4e0   agree_pdb        ?GUseCompiledAnimationEvents@@3_NA
+DEBT 013b8615 +3af   agree_unverified ?g_bRunFromDVD@@3_NA
+DEBT 013b8616 +446   agree_unverified ?g_bRuntimeLevelFiles@@3_NA
+DEBT 013b8617 +619   agree_unverified ?g_bUseCompiledDefs@@3_NA
+DEBT 013b8618 +6b6   agree_unverified ?g_bUseCompiledWorldFiles@@3_NA
+DEBT 013b8619 +753   agree_unverified ?g_bUseCompiledSoundSymbols@@3_NA
+DEBT 013b8646 +318   agree_unverified ?g_bLoadFromAnyDirectory@@3_NA
+FAIL 013caa40 +14b   split_fixable    ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A,?g_pConsole@@3UCCountedPointer_CConsole@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CConsoleCommandBase: #include "engine/CConsoleCommandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CConsole: #include "engine/CConsole.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAFile: #include "engine/CAFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineMemoryInit: #include "engine/CEngineMemoryInit.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CConsoleCommandBase: #include "engine/CConsoleCommandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CConsole: #include "engine/CConsole.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAFile: #include "engine/CAFile.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineMemoryInit: #include "engine/CEngineMemoryInit.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGenericVarRef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleInputBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleCommandParameters: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleClasslessCommand: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleVariable: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (20)

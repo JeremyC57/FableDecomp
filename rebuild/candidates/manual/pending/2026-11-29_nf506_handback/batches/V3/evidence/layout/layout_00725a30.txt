@@ -1,0 +1,54 @@
+== HEAD CTCPhysicsControlled
+         0 | struct CTCPhysicsControlled
+         0 |   (CTCPhysicsControlled vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   class C3DVector Position
+        12 |     float X
+        16 |     float Y
+        20 |     float Z
+        24 |   class C3DVector OldPosition
+        24 |     float X
+        28 |     float Y
+        32 |     float Z
+        36 |   long OldPositionLastFrameSet
+        40 |   class C3DVector Velocity
+        40 |     float X
+        44 |     float Y
+        48 |     float Z
+        52 |   float Radius
+        56 |   unsigned char[80] _pad38
+       136 |   class C3DVector ImpulseVelocity
+       136 |     float X
+       140 |     float Y
+       144 |     float Z
+           | [sizeof=148, align=4,
+           |  nvsize=148, nvalign=4]
+
+== NEW
+         0 | struct CTCPhysicsControlled
+         0 |   (CTCPhysicsControlled vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   class C3DVector Position
+        12 |     float X
+        16 |     float Y
+        20 |     float Z
+        24 |   class C3DVector OldPosition
+        24 |     float X
+        28 |     float Y
+        32 |     float Z
+        36 |   long OldPositionLastFrameSet
+        40 |   class C3DVector Velocity
+        40 |     float X
+        44 |     float Y
+        48 |     float Z
+        52 |   float Radius
+        56 |   unsigned char[80] _pad38
+       136 |   class C3DVector ImpulseVelocity
+       136 |     float X
+       140 |     float Y
+       144 |     float Z
+           | [sizeof=148, align=4,
+           |  nvsize=148, nvalign=4]
+

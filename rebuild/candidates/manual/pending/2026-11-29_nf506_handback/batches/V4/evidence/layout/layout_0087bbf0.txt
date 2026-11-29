@@ -1,0 +1,104 @@
+== HEAD NCameraModes::CScriptedControl
+         0 | class NCameraModes::CScriptedControl
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     float DefaultFOV
+         8 |     float DefaultRollAngle
+        12 |     float DefaultObservedPositionZOffset
+        16 |     struct CPhysicsState LookAt
+        16 |       class C3DVector Position
+        16 |         float X
+        20 |         float Y
+        24 |         float Z
+        28 |       unsigned char[36] _rest
+        64 |     CGameCameraManager * CameraManager
+        68 |     void * PCameraModeDef
+        72 |     unsigned char[12] SubComponents
+        84 |     struct CPhysicsState GoTo
+        84 |       class C3DVector Position
+        84 |         float X
+        88 |         float Y
+        92 |         float Z
+        96 |       unsigned char[36] _rest
+       132 |     float CameraFOV
+       136 |     float RollAngle
+       140 |     float ObservedPositionZOffset
+       144 |     unsigned char[20] _pad90
+       164 |   CScriptModuleBase * PScriptModule
+       168 |   void * PScriptModuleInfo
+       172 |   float ObservedThingMeshHeightOnInit
+       176 |   class CCamera InitCamera
+       176 |     class C3DVector WorldPosition
+       176 |       float X
+       180 |       float Y
+       184 |       float Z
+       188 |     class CRightHandedSet RHSet
+       188 |       class C3DVector Up
+       188 |         float X
+       192 |         float Y
+       196 |         float Z
+       200 |       class C3DVector Forward
+       200 |         float X
+       204 |         float Y
+       208 |         float Z
+       212 |     _Bool HeightLocked
+       213 |     _Bool ViewVecZLocked
+       216 |     unsigned long FOVFlags
+       220 |     float HorizontalFOV
+       224 |     float VerticalFOV
+       228 |     float Zoom
+           | [sizeof=232, align=4,
+           |  nvsize=232, nvalign=4]
+
+== NEW
+         0 | class NCameraModes::CScriptedControl
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     float DefaultFOV
+         8 |     float DefaultRollAngle
+        12 |     float DefaultObservedPositionZOffset
+        16 |     struct CPhysicsState LookAt
+        16 |       class C3DVector Position
+        16 |         float X
+        20 |         float Y
+        24 |         float Z
+        28 |       unsigned char[36] _rest
+        64 |     CGameCameraManager * CameraManager
+        68 |     void * PCameraModeDef
+        72 |     unsigned char[12] SubComponents
+        84 |     struct CPhysicsState GoTo
+        84 |       class C3DVector Position
+        84 |         float X
+        88 |         float Y
+        92 |         float Z
+        96 |       unsigned char[36] _rest
+       132 |     float CameraFOV
+       136 |     float RollAngle
+       140 |     float ObservedPositionZOffset
+       144 |     unsigned char[20] _pad90
+       164 |   CScriptModuleBase * PScriptModule
+       168 |   void * PScriptModuleInfo
+       172 |   float ObservedThingMeshHeightOnInit
+       176 |   class CCamera InitCamera
+       176 |     class C3DVector WorldPosition
+       176 |       float X
+       180 |       float Y
+       184 |       float Z
+       188 |     class CRightHandedSet RHSet
+       188 |       class C3DVector Up
+       188 |         float X
+       192 |         float Y
+       196 |         float Z
+       200 |       class C3DVector Forward
+       200 |         float X
+       204 |         float Y
+       208 |         float Z
+       212 |     _Bool HeightLocked
+       213 |     _Bool ViewVecZLocked
+       216 |     unsigned long FOVFlags
+       220 |     float HorizontalFOV
+       224 |     float VerticalFOV
+       228 |     float Zoom
+           | [sizeof=232, align=4,
+           |  nvsize=232, nvalign=4]
+

@@ -1,0 +1,45 @@
+0052cee0	ALL_EQ	
+0052cf10	ALL_EQ	
+0052ffd0	ALL_EQ	
+00531ba0	ALL_EQ	
+005360b1	ALL_EQ	
+00536dd9	ALL_EQ	
+0053706f	ALL_EQ	
+00537956	ALL_EQ	
+0053fcd0	ALL_EQ	
+00544110	ALL_EQ	
+00544190	ALL_EQ	
+00544210	ALL_EQ	
+00545670	ALL_EQ	
+00545df0	ALL_EQ	
+005491a0	ALL_EQ	
+0054a990	ALL_EQ	
+0054abe0	ALL_EQ	
+0054fb10	ALL_EQ	
+005562a0	ALL_EQ	
+00556580	ALL_EQ	
+005570f0	ALL_EQ	
+0055c560	ALL_EQ	
+0055c5b0	ALL_EQ	
+00581ab3	ALL_EQ	
+005c2fe1	ALL_EQ	
+005cac8d	ALL_EQ	
+005cc6f3	ALL_EQ	
+005ea1a0	ALL_EQ	
+005ea250	ALL_EQ	
+005fd0b0	ALL_EQ	
+00602f30	ALL_EQ	
+0061b530	ALL_EQ	
+0061b560	ALL_EQ	
+0069e980	ALL_EQ	
+006a2540	ALL_EQ	
+007232e0	NOT_EQ	DATA ('COMDAT', '?Base@CTCPhysicsLight@@QAEPAUCTCPhysicsBase_Calls@@XZ', '.text'); DATA ('COMDAT', '?OnCreate@CTCPhysicsLight@@UAEXXZ', '.text'); RELOC ('COMDAT', '?OnCreate@CTCPhysicsLight@@UAEXXZ', '.text')
+00723320	NOT_EQ	DATA ('COMDAT', '?OldPositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ', '.text'); DATA ('COMDAT', '?PositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ', '.text'); DATA ('COMDAT', '?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z', '.text')
+00723360	NOT_EQ	DATA ('COMDAT', '??YC3DVector@@QAEABV0@ABV0@@Z', '.text'); DATA ('COMDAT', '?Move@CTCPhysicsLight@@UAEXXZ', '.text'); RELOC ('COMDAT', '?Move@CTCPhysicsLight@@UAEXXZ', '.text'); DATA ('COMDAT', '?PositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ', '.text'); DATA ('COMDAT', '?VelocityVector@CTCPhys
+00724f80	NOT_EQ	DATA ('COMDAT', '?OnCreate@CTCPhysicsControlled@@UAEXXZ', '.text'); RELOC ('COMDAT', '?OnCreate@CTCPhysicsControlled@@UAEXXZ', '.text'); DATA ('COMDAT', '?Set@C3DVector@@QAEXMMM@Z', '.text')
+00725a30	ALL_EQ	
+00726920	ALL_EQ	
+007275c0	ALL_EQ	
+00728470	ALL_EQ	
+0072a570	ALL_EQ	
+00731e20	ALL_EQ	

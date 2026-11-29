@@ -1,0 +1,9 @@
+# leaf ?ScrollUntilChild@CList@NUISystem@@QAEXPAVCComponent@2@@Z
+# leaf ?ScrollUntilChild@CList@NUISystem@@QAEXPAVCComponent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1CIconsDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIconsDefPointer@@QBEPAUCUIIconsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QAEAAPAVCComponent@1@I@Z

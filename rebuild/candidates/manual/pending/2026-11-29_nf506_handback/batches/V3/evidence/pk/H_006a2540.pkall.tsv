@@ -1,0 +1,28 @@
+# leaf ?OnCreate@CTCCarrying@@QAEXXZ
+# leaf ?OnCreate@CTCCarrying@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SortIfDirty@CCarrySlotMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CCarrySlot@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin_@CLongVector@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACLongVector@@QBEABJK@Z
+NEQ	NEQ	006a2fa0	a,b	strong	25	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCarryingDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCCarryingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@VCCarryingDef@@@@QAE@PAVCCarryingDef@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefHolder@VCCarryingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@VCCarryingDef@@@@QBEPAVCCarryingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ_AMBIG	EQ	004a9730	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080dec0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080e1a0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0CCarrySlot@@QAE@ABJABV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CCarrySlot@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	93	-	n	n	?push_back@CCarrySlotVector@@QAEXABUCCarrySlot@@@Z
+NOADDR	NOADDR	-	-	pickany	84	-	n	n	?Add@CCarrySlotMap@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z

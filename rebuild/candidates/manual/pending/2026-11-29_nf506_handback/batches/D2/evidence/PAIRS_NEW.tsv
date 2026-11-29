@@ -1,0 +1,83 @@
+address	symbol	target	class	target_self
+00413c50	??0CCharString@@QAE@ABV0@@Z	0099ec30	SELF	??0CCharString@@QAE@ABV0@@Z
+00413c50	??0CCharString@@QAE@PBDJ@Z	0099ebf0	SELF	??0CCharString@@QAE@PBDJ@Z
+00413c50	??0CConsole@@QAE@XZ	009ecd80	SELF	??0CConsole@@QAE@XZ
+00413c50	??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z	009ebb30	SELF	??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z
+00413c50	??0CWideString@@QAE@PBG@Z	0099b6b0	SELF	??0CWideString@@QAE@PBG@Z
+00413c50	??1CCharString@@QAE@XZ	0099eae0	SELF	??1CCharString@@QAE@XZ
+00413c50	??1CWideString@@QAE@XZ	0099b510	SELF	??1CWideString@@QAE@XZ
+00413c50	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00413c50	??_7CConsoleClasslessCommand@@6B@	0122e65c	SELF	??_7CConsoleClasslessCommand@@6B@
+00413c50	??_7CConsoleCommandBase@@6B@	0122e638	SELF	??_7CConsoleCommandBase@@6B@
+00413c50	??_7CConsoleInputBase@@6B@	0122e5b0	SELF	??_7CConsoleInputBase@@6B@
+00413c50	??_7CConsoleVariable@@6B@	0122e5c8	SELF	??_7CConsoleVariable@@6B@
+00413c50	?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z	009ec5e0	SELF	?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z
+00413c50	?GAllowDataGeneration@@3_NA	01375459	SELF	?GAllowDataGeneration@@3_NA
+00413c50	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00413880	DEBT	
+00413c50	?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00413800	DEBT	
+00413c50	?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00413840	DEBT	
+00413c50	?GEngineMemoryInit@@3VCEngineMemoryInit@@A	0137549c	SELF	?GEngineMemoryInit@@3VCEngineMemoryInit@@A
+00413c50	?GUseCompiledAnimationEvents@@3_NA	013b860a	SELF	?GUseCompiledAnimationEvents@@3_NA
+00413c50	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	00414c90	SELF	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ
+00413c50	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z	009ed190	SELF	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+00413c50	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	SELF	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+00413c50	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	SELF	?PathExists@CAFile@@SI_NABVCWideString@@@Z
+00413c50	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	SELF	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+00413c50	?RunScript@CConsole@@QAEXABVCWideString@@@Z	009ec890	SELF	?RunScript@CConsole@@QAEXABVCWideString@@@Z
+00413c50	?g_InstallerBufferSize@@3JA	01375494	DEBT	
+00413c50	?g_NoInstallBuffers@@3JA	01375498	DEBT	
+00413c50	?g_bExecuteUserSettingsFile@@3_NA	01375444	DEBT	
+00413c50	?g_bLoadFromAnyDirectory@@3_NA	013b8646	DEBT	
+00413c50	?g_bRunFromDVD@@3_NA	013b8615	DEBT	
+00413c50	?g_bRuntimeLevelFiles@@3_NA	013b8616	DEBT	
+00413c50	?g_bUseCompiledDefs@@3_NA	013b8617	DEBT	
+00413c50	?g_bUseCompiledGlobalThings@@3_NA	013b8609	DEBT	
+00413c50	?g_bUseCompiledSoundSymbols@@3_NA	013b8619	DEBT	
+00413c50	?g_bUseCompiledWorldFiles@@3_NA	013b8618	DEBT	
+00413c50	?g_bUsePhysicalDVD@@3_NA	013b85f2	DEBT	
+00414c90	??0CConsole@@QAE@XZ	009ecd80	SELF	??0CConsole@@QAE@XZ
+00414c90	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00414c90	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	SELF	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+00414c90	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	SELF	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+00419d90	??0CCharString@@QAE@ABV0@@Z	0099ec30	SELF	??0CCharString@@QAE@ABV0@@Z
+00419d90	??0CCharString@@QAE@PBDJ@Z	0099ebf0	SELF	??0CCharString@@QAE@PBDJ@Z
+00419d90	??0CConsole@@QAE@XZ	009ecd80	SELF	??0CConsole@@QAE@XZ
+00419d90	??0CConsoleCommandParameters@@QAE@ABV0@@Z	00419f50	SELF	??0CConsoleCommandParameters@@QAE@ABV0@@Z
+00419d90	??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z	009ebb30	SELF	??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z
+00419d90	??1CCharString@@QAE@XZ	0099eae0	SELF	??1CCharString@@QAE@XZ
+00419d90	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00419d90	??_7CConsoleClasslessCommand@@6B@	0122e65c	SELF	??_7CConsoleClasslessCommand@@6B@
+00419d90	??_7CConsoleCommandBase@@6B@	0122e638	SELF	??_7CConsoleCommandBase@@6B@
+00419d90	??_7CConsoleInputBase@@6B@	0122e5b0	SELF	??_7CConsoleInputBase@@6B@
+00419d90	?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z	009ec5e0	SELF	?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z
+00419d90	?ConsoleActivateQuest@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00419ce0	SELF	?ConsoleActivateQuest@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+00419d90	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	SELF	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+00419d90	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	SELF	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+00419d90	_free	00bfea14	SELF	_free
+00634510	??0CConsole@@QAE@XZ	009ecd80	SELF	??0CConsole@@QAE@XZ
+00634510	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00634510	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	SELF	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+00634510	?RemoveFromInterface@CAInputProcess@@QAEXXZ	00a0d2d0	SELF	?RemoveFromInterface@CAInputProcess@@QAEXXZ
+00634510	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	SELF	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+009bcf70	??0CCodeSectionManager@@QAE@XZ	009f0320	SELF	??0CCodeSectionManager@@QAE@XZ
+009bcf70	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+009bcf70	?LoadSection@CCodeSectionManager@@QAEXK@Z	009f02c0	SELF	?LoadSection@CCodeSectionManager@@QAEXK@Z
+009bcf70	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	SELF	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A
+009bcf70	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	SELF	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+009bcf70	?XMVCodeLoadCount@CXMVPlayer@@2JA	013ca7e4	DEBT	
+009bcf70	?XMVCodeSection@CXMVPlayer@@2KA	013ca7e0	DEBT	
+009bcfc0	??0CCodeSectionManager@@QAE@XZ	009f0320	SELF	??0CCodeSectionManager@@QAE@XZ
+009bcfc0	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+009bcfc0	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	SELF	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A
+009bcfc0	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	SELF	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+009bcfc0	?UnloadSection@CCodeSectionManager@@QAEXK@Z	009f02f0	SELF	?UnloadSection@CCodeSectionManager@@QAEXK@Z
+009bcfc0	?XMVCodeLoadCount@CXMVPlayer@@2JA	013ca7e4	DEBT	
+009bcfc0	?XMVCodeSection@CXMVPlayer@@2KA	013ca7e0	DEBT	
+009bd020	??0CCharString@@QAE@PBDJ@Z	0099ebf0	SELF	??0CCharString@@QAE@PBDJ@Z
+009bd020	??0CCodeSectionManager@@QAE@XZ	009f0320	SELF	??0CCodeSectionManager@@QAE@XZ
+009bd020	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+009bd020	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	SELF	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A
+009bd020	?PlayerRegistered@CXMVPlayer@@2_NA	013ca7e8	DEBT	
+009bd020	?RegisterSection@CCodeSectionManager@@QAEKVCCharString@@0_N1@Z	009f05a0	SELF	?RegisterSection@CCodeSectionManager@@QAEKVCCharString@@0_N1@Z
+009bd020	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	SELF	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z
+009bd020	?XMVCodeSection@CXMVPlayer@@2KA	013ca7e0	DEBT	

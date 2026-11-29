@@ -1,0 +1,7 @@
+# leaf ?OnDie@CTCSmashableBase@@UAEXXZ
+# leaf ?OnDie@CTCSmashableBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CSmashableDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAVCSmashableDef@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetDef@CTCSmashableBase@@QBE?AUCDefPointer@@XZ

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A	013ba854	00436fb0	NF506 D1: 0x00436FB0 now binds the PDB datum ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A (reloc_identity, evidence/PAIRS_NEW.tsv); the table already binds that spelling at 0x013BA854, so this binding is a sidecar witness (DATUM_WITNESSES.tsv, R501-1)

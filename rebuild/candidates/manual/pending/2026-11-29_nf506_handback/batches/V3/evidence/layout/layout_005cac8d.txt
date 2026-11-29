@@ -1,0 +1,34 @@
+== HEAD CTCInventoryWeapons
+         0 | class CTCInventoryWeapons
+         0 |   struct CTCInventoryBase_Retail (primary base)
+         0 |     (CTCInventoryBase_Retail vftable pointer)
+         4 |     unsigned char[84] _pad_0x04
+        88 |     _Bool InventoryOpen
+        89 |     unsigned char[215] _pad_0x59
+       304 |   class NHeroInformationScreens::CBase (base)
+       304 |     (CBase vftable pointer)
+       308 |   unsigned char[32] _pad_0x134
+       340 |   struct CPrimitiveHandleVector ActiveWeaponPrimitiveHandles
+       340 |     CEnginePrimitiveHandle * _First
+       344 |     CEnginePrimitiveHandle * _Last
+       348 |     CEnginePrimitiveHandle * _End
+           | [sizeof=352, align=4,
+           |  nvsize=352, nvalign=4]
+
+== NEW
+         0 | class CTCInventoryWeapons
+         0 |   struct CTCInventoryBase_Retail (primary base)
+         0 |     (CTCInventoryBase_Retail vftable pointer)
+         4 |     unsigned char[84] _pad_0x04
+        88 |     _Bool InventoryOpen
+        89 |     unsigned char[215] _pad_0x59
+       304 |   class NHeroInformationScreens::CBase (base)
+       304 |     (CBase vftable pointer)
+       308 |   unsigned char[32] _pad_0x134
+       340 |   struct CPrimitiveHandleVector ActiveWeaponPrimitiveHandles
+       340 |     CEnginePrimitiveHandle * _First
+       344 |     CEnginePrimitiveHandle * _Last
+       348 |     CEnginePrimitiveHandle * _End
+           | [sizeof=352, align=4,
+           |  nvsize=352, nvalign=4]
+

@@ -1,0 +1,21 @@
+007d5450 CTCTavernGameCardSorting::GetRequiredScore RELOCATION_MATCH
+OK   005e9e70 +b1    agree_pdb        ?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z
+OK   005ea000 +15    split_fixable    ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z   [landed: ?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z]
+OK   007d5450 self   agree_pdb        ?GetRequiredScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ
+OK   0099b510 +c7    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099be70 +be    agree_pdb        ??H@YI?AVCWideString@@ABV0@0@Z
+OK   0099e480 +3a    agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+OK   0099eae0 +43    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +33    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009a08b0 +96    agree_pdb        ?GFFloatToCharString@@YI?AVCCharString@@NJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCTavernGameCardSorting: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

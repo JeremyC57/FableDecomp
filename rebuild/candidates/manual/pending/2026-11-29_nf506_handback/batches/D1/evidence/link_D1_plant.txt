@@ -1,0 +1,22 @@
+## HEAD set (6 objects): 00436fb0/work 00435530/tc_cem 004feb70/tc_cem 00507650/tc_cem 00507c30/tc_cem 0121df10/tc_cem
+duplicates 0
+DEFINED ??0?$CTBaseSingleton@VCEngineManager@@@@IAE@XZ in 00435530.obj
+DEFINED ??0?$CTBaseSingleton@VCEngineManager@@@@QAE@XZ in 00436fb0.obj
+DEFINED ??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ in 00436fb0.obj
+DEFINED ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ in 00436fb0.obj
+DEFINED ??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z in 00436fb0.obj
+DEFINED ??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z in 00436fb0.obj
+DEFINED ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ in 00436fb0.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A in 0121df10.obj
+## new set (7 objects): 00436fb0/work 00435530/tc_cem 004feb70/tc_cem 00507650/tc_cem 00507c30/tc_cem 0121df10/tc_cem d/plant_D1
+duplicates 0
+DEFINED ??0?$CTBaseSingleton@VCEngineManager@@@@IAE@XZ in 00435530.obj
+DEFINED ??0?$CTBaseSingleton@VCEngineManager@@@@QAE@XZ in 00436fb0.obj
+DEFINED ??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ in 00436fb0.obj
+DEFINED ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ in 00436fb0.obj
+DEFINED ??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z in 00436fb0.obj
+DEFINED ??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z in 00436fb0.obj
+DEFINED ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ in 00436fb0.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A in 0121df10.obj
+## diff HEAD -> new
+LK_DONE

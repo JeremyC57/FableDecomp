@@ -1,0 +1,13 @@
+007e2f00 CTCWobble::FrameUpdate RELOCATION_MATCH
+OK   004c9840 +be    split_fixable    ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z   [landed: ?Dtor@Sub@@QAEXH@Z,?OnPropertyChanged@CBaseObject@@QAEXH@Z,?OnPropertyChanged@CThingCreature@@QAEXJ@Z,?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z,?m@That@@QAEXH@Z]
+FAIL 007e2f00 self   agree_unverified ?FrameUpdate@CTCWobble@@QAEXXZ
+OK   00a13c60 +67    split_fixable    ?Rotate@C3DVector@@QAEXABV1@M@Z   [landed: ?Rotate@CQuakeVector@@QAEXABU1@M@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWobble: #include "engine/CTCWobble.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCWobble: #include "engine/CTCWobble.h"
+NAME_GATE FAIL (9)

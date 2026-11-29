@@ -1,0 +1,85 @@
+address	verdict	symbol	target	other_witnesses
+00413c50	REPRODUCED	??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z	009ebb30	
+00413c50	REPRODUCED	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00413880	
+00413c50	REPRODUCED	?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00413800	
+00413c50	REPRODUCED	?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00413840	
+00413c50	REPRODUCED	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z	009ed190	
+00413c50	REPRODUCED	?g_InstallerBufferSize@@3JA	01375494	
+00413c50	REPRODUCED	?g_NoInstallBuffers@@3JA	01375498	
+00413c50	REPRODUCED	?g_bExecuteUserSettingsFile@@3_NA	01375444	
+00413c50	REPRODUCED	?g_bRunFromDVD@@3_NA	013b8615	
+00413c50	REPRODUCED	?g_bUseCompiledDefs@@3_NA	013b8617	
+00413c50	REPRODUCED	?g_bUseCompiledGlobalThings@@3_NA	013b8609	
+00413c50	REPRODUCED	?g_bUseCompiledSoundSymbols@@3_NA	013b8619	
+00413c50	REPRODUCED	?g_bUseCompiledWorldFiles@@3_NA	013b8618	
+00413c50	REPRODUCED	?g_bUsePhysicalDVD@@3_NA	013b85f2	
+00413c50	sidecar	??0CCharString@@QAE@ABV0@@Z	0099ec30	0046381b
+00413c50	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+00413c50	sidecar	??0CConsole@@QAE@XZ	009ecd80	00687f80
+00413c50	sidecar	??0CWideString@@QAE@PBG@Z	0099b6b0	004065d0,00406e30
+00413c50	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+00413c50	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+00413c50	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00413c50	sidecar	??_7CConsoleClasslessCommand@@6B@	0122e65c	00419d90
+00413c50	sidecar	??_7CConsoleCommandBase@@6B@	0122e638	006bbc30
+00413c50	sidecar	??_7CConsoleInputBase@@6B@	0122e5b0	00414f30
+00413c50	sidecar	??_7CConsoleVariable@@6B@	0122e5c8	009ed190
+00413c50	sidecar	?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z	009ec5e0	00419d90
+00413c50	sidecar	?GAllowDataGeneration@@3_NA	01375459	00435190
+00413c50	sidecar	?GEngineMemoryInit@@3VCEngineMemoryInit@@A	0137549c	00435190
+00413c50	sidecar	?GUseCompiledAnimationEvents@@3_NA	013b860a	006fa4e0
+00413c50	sidecar	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ	00414c90	0042e3ee
+00413c50	sidecar	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	00435530
+00413c50	sidecar	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	0049d4e0
+00413c50	sidecar	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	00414c90
+00413c50	sidecar	?RunScript@CConsole@@QAEXABVCWideString@@@Z	009ec890	0061ab30
+00413c50	sidecar	?g_bLoadFromAnyDirectory@@3_NA	013b8646	004a3200
+00413c50	sidecar	?g_bRuntimeLevelFiles@@3_NA	013b8616	0049ddd0
+00414c90	GONE	?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A	013caa40	
+00414c90	REPRODUCED	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	
+00414c90	sidecar	??0CConsole@@QAE@XZ	009ecd80	00687f80
+00414c90	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00414c90	sidecar	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	00435530
+00419d90	REPRODUCED	??0CConsoleCommandParameters@@QAE@ABV0@@Z	00419f50	
+00419d90	REPRODUCED	??_7CConsoleClasslessCommand@@6B@	0122e65c	
+00419d90	REPRODUCED	?AddInput@CConsole@@QAEXPAVCConsoleInputBase@@@Z	009ec5e0	
+00419d90	REPRODUCED	?ConsoleActivateQuest@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	00419ce0	
+00419d90	sidecar	??0CCharString@@QAE@ABV0@@Z	0099ec30	0046381b
+00419d90	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+00419d90	sidecar	??0CConsole@@QAE@XZ	009ecd80	00687f80
+00419d90	sidecar	??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z	009ebb30	00413c50
+00419d90	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+00419d90	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00419d90	sidecar	??_7CConsoleCommandBase@@6B@	0122e638	006bbc30
+00419d90	sidecar	??_7CConsoleInputBase@@6B@	0122e5b0	00414f30
+00419d90	sidecar	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	00435530
+00419d90	sidecar	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	00414c90
+00419d90	sidecar	_free	00bfea14	00408900
+00634510	sidecar	??0CConsole@@QAE@XZ	009ecd80	00687f80
+00634510	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00634510	sidecar	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	00435530
+00634510	sidecar	?RemoveFromInterface@CAInputProcess@@QAEXXZ	00a0d2d0	00633420
+00634510	sidecar	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	00414c90
+009bcf70	GONE	?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	
+009bcf70	REPRODUCED	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	
+009bcf70	REPRODUCED	?XMVCodeLoadCount@CXMVPlayer@@2JA	013ca7e4	
+009bcf70	REPRODUCED	?XMVCodeSection@CXMVPlayer@@2KA	013ca7e0	
+009bcf70	sidecar	??0CCodeSectionManager@@QAE@XZ	009f0320	004b3a20
+009bcf70	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+009bcf70	sidecar	?LoadSection@CCodeSectionManager@@QAEXK@Z	009f02c0	009f05a0
+009bcf70	sidecar	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	004b3ce0
+009bcfc0	sidecar	??0CCodeSectionManager@@QAE@XZ	009f0320	004b3a20
+009bcfc0	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+009bcfc0	sidecar	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	004b3ce0
+009bcfc0	sidecar	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	009bcf70
+009bcfc0	sidecar	?UnloadSection@CCodeSectionManager@@QAEXK@Z	009f02f0	009f05a0
+009bcfc0	sidecar	?XMVCodeLoadCount@CXMVPlayer@@2JA	013ca7e4	009bcf70
+009bcfc0	sidecar	?XMVCodeSection@CXMVPlayer@@2KA	013ca7e0	009bcf70
+009bd020	REPRODUCED	?PlayerRegistered@CXMVPlayer@@2_NA	013ca7e8	
+009bd020	REPRODUCED	?RegisterSection@CCodeSectionManager@@QAEKVCCharString@@0_N1@Z	009f05a0	
+009bd020	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+009bd020	sidecar	??0CCodeSectionManager@@QAE@XZ	009f0320	004b3a20
+009bd020	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+009bd020	sidecar	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	004b3ce0
+009bd020	sidecar	?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	009bcf70
+009bd020	sidecar	?XMVCodeSection@CXMVPlayer@@2KA	013ca7e0	009bcf70

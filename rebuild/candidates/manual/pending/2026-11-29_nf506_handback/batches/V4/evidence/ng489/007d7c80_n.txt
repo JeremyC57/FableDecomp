@@ -1,0 +1,25 @@
+007d7c80 CTCTavernGameSpotTheAddition::GetBestScore RELOCATION_MATCH
+OK   005e9e70 +37    agree_pdb        ?GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z
+OK   005ea000 +14    split_fixable    ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z   [landed: ?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z]
+OK   005eb4b0 +20    split_fixable    ?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z   [landed: ?GetHeroStats@CTCTavernGame@@QAEXPAPAUCHeroStats@@@Z]
+OK   007d7c80 self   agree_pdb        ?GetBestScore@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ
+OK   0099b510 +89    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b720 +a2    split_fixable    ??0CWideString@@QAE@ABV0@@Z   [landed: ??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??0CWideString@N00566180@@QAE@]
+OK   0099b8d0 +80    agree_pdb        ??YCWideString@@QAEABV0@ABV0@@Z
+OK   0099e480 +76    agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+OK   0099eae0 +92    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009a08b0 +6f    agree_pdb        ?GFFloatToCharString@@YI?AVCCharString@@NJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroStats: #include "engine/CTCHeroStats.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGameSpotTheAddition: #include "engine/CTCTavernGameSpotTheAddition.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCHeroStats: #include "engine/CTCHeroStats.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGameSpotTheAddition: #include "engine/CTCTavernGameSpotTheAddition.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

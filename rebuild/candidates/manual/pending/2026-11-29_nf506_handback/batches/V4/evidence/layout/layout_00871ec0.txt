@@ -1,0 +1,44 @@
+== HEAD NCameraModes::CStringAndCageBase
+         0 | class NCameraModes::CStringAndCageBase
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[12] _pad04
+        16 |     class C3DVector LookAt
+        16 |       float X
+        20 |       float Y
+        24 |       float Z
+        28 |     unsigned char[36] _pad1c
+        64 |     CGameCameraManager * CameraManager
+        68 |     unsigned char[16] _pad44
+        84 |     class C3DVector Position
+        84 |       float X
+        88 |       float Y
+        92 |       float Z
+        96 |     unsigned char[68] _pad60
+       164 |   float DesiredHeightOffset
+       168 |   float DesiredStringLength
+           | [sizeof=172, align=4,
+           |  nvsize=172, nvalign=4]
+
+== NEW
+         0 | class NCameraModes::CStringAndCageBase
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[12] _pad04
+        16 |     class C3DVector LookAt
+        16 |       float X
+        20 |       float Y
+        24 |       float Z
+        28 |     unsigned char[36] _pad1c
+        64 |     CGameCameraManager * CameraManager
+        68 |     unsigned char[16] _pad44
+        84 |     class C3DVector Position
+        84 |       float X
+        88 |       float Y
+        92 |       float Z
+        96 |     unsigned char[68] _pad60
+       164 |   float DesiredHeightOffset
+       168 |   float DesiredStringLength
+           | [sizeof=172, align=4,
+           |  nvsize=172, nvalign=4]
+

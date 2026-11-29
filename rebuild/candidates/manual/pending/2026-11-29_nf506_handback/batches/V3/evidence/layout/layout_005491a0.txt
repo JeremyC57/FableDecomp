@@ -1,0 +1,64 @@
+== HEAD NUISystem::CTextSlider
+         0 | class NUISystem::CTextSlider
+         0 |   class NUISystem::CDraggableInto (primary base)
+         0 |     struct NUISystem::CComponentInterface (primary base)
+         0 |       (CComponentInterface vftable pointer)
+         4 |     struct NUISystem::CDrawableInterface (base)
+         4 |       (CDrawableInterface vftable pointer)
+         8 |       unsigned char[16] _pad04
+        24 |     struct NUISystem::CDraggableInterface (base)
+        24 |       (CDraggableInterface vftable pointer)
+        28 |     unsigned char[320] _pad1c
+       348 |   unsigned long SelectedChild
+       352 |   unsigned long PreviouslySelectedChild
+       356 |   unsigned long StartSelectedChild
+       360 |   _Bool Move
+       364 |   struct CRetailVector<class CCountedPointer<class NUISystem::CAction> > Actions
+       364 |     class CCountedPointer<class NUISystem::CAction> * _M_start
+       368 |     class CCountedPointer<class NUISystem::CAction> * _M_finish
+       372 |     class CCountedPointer<class NUISystem::CAction> * _M_end_of_storage
+       376 |   CRetailList<CCountedPointer<CAction> > * PActionsOnBack
+       380 |   CRetailList<CCountedPointer<CAction> > * PActionsOnSelect
+       384 |   float LastInputTime
+       388 |   float InputDelay
+       392 |   long PDefAction
+       396 |   CComponent * PLeftArrow
+       400 |   CComponent * PRightArrow
+       404 |   unsigned long OriginalSelectedChild
+       408 |   CComponent * PAcceptButton
+       412 |   unsigned long MaxChild
+           | [sizeof=416, align=4,
+           |  nvsize=416, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CTextSlider
+         0 |   class NUISystem::CDraggableInto (primary base)
+         0 |     struct NUISystem::CComponentInterface (primary base)
+         0 |       (CComponentInterface vftable pointer)
+         4 |     struct NUISystem::CDrawableInterface (base)
+         4 |       (CDrawableInterface vftable pointer)
+         8 |       unsigned char[16] _pad04
+        24 |     struct NUISystem::CDraggableInterface (base)
+        24 |       (CDraggableInterface vftable pointer)
+        28 |     unsigned char[320] _pad1c
+       348 |   unsigned long SelectedChild
+       352 |   unsigned long PreviouslySelectedChild
+       356 |   unsigned long StartSelectedChild
+       360 |   _Bool Move
+       364 |   struct CRetailVector<class CCountedPointer<class NUISystem::CAction> > Actions
+       364 |     class CCountedPointer<class NUISystem::CAction> * _M_start
+       368 |     class CCountedPointer<class NUISystem::CAction> * _M_finish
+       372 |     class CCountedPointer<class NUISystem::CAction> * _M_end_of_storage
+       376 |   CRetailList<CCountedPointer<CAction> > * PActionsOnBack
+       380 |   CRetailList<CCountedPointer<CAction> > * PActionsOnSelect
+       384 |   float LastInputTime
+       388 |   float InputDelay
+       392 |   long PDefAction
+       396 |   CComponent * PLeftArrow
+       400 |   CComponent * PRightArrow
+       404 |   unsigned long OriginalSelectedChild
+       408 |   CComponent * PAcceptButton
+       412 |   unsigned long MaxChild
+           | [sizeof=416, align=4,
+           |  nvsize=416, nvalign=4]
+

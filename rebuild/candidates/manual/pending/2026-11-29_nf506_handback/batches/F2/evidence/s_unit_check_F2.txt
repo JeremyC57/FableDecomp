@@ -1,0 +1,18 @@
+# stock s_unit_check (repo tool) over the tree with the two thin rows overlaid (tools/sunit506.py = the repo tool + SUNIT_OVL):
+FAIL owner 00b761d0 00/b7/CEngineWaterRenderer_RenderForeground_00b761d0.cpp members 00b7eec0 :: owner text order 00b7eec0 00b761d0 is not retail address order
+FAIL owner 00b751f0 00/b7/CEngineWaterRenderer_RenderIceForeground_00b751f0.cpp members 00b7f3b0 :: owner text order 00b7f3b0 00b751f0 is not retail address order
+s units: 241 checked, 2 failed, 391 implicit members (0 verified)
+# tree baseline, stock rule:
+s units: 239 checked, 0 failed, 391 implicit members (0 verified)
+# proposed rule SUNIT_INLINE_IMPLICIT=1 (an owner-defined inline / FABLE_FORCEINLINE member is a compiler-placed pick-any COMDAT, implicit):
+OK   owner 00b761d0 00/b7/CEngineWaterRenderer_RenderForeground_00b761d0.cpp members 00b7eec0 implicit 00b7eec0 (not verified)
+OK   owner 00b751f0 00/b7/CEngineWaterRenderer_RenderIceForeground_00b751f0.cpp members 00b7f3b0 implicit 00b7f3b0 (not verified)
+s units: 241 checked, 0 failed, 393 implicit members (0 verified)
+# tree baseline under the proposed rule (must equal the stock baseline):
+s units: 239 checked, 0 failed, 391 implicit members (0 verified)
+# planted control: the owner's Setup definition without FABLE_FORCEINLINE (an explicit out-of-order body) must still FAIL:
+FAIL owner 00b761d0 00/b7/CEngineWaterRenderer_RenderForeground_00b761d0.cpp members 00b7eec0 :: owner text order 00b7eec0 00b761d0 is not retail address order
+s units: 241 checked, 1 failed, 392 implicit members (0 verified)
+# proposed rule with --objdir work/wd_F2n (the thin rows' compiled objects = the owner TU): DEF check of every member leaf
+OK   owner 00b761d0 00/b7/CEngineWaterRenderer_RenderForeground_00b761d0.cpp members 00b7eec0 implicit 00b7eec0 (DEF ok) (objects: DEF checked)
+OK   owner 00b751f0 00/b7/CEngineWaterRenderer_RenderIceForeground_00b751f0.cpp members 00b7f3b0 implicit 00b7f3b0 (DEF ok) (objects: DEF checked)

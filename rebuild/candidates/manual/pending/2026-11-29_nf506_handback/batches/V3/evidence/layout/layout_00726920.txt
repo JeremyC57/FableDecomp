@@ -1,0 +1,134 @@
+== HEAD CTCPhysicsNavigator
+         0 | struct CTCPhysicsNavigator
+         0 |   struct CTCPhysicsStandard (primary base)
+         0 |     class CTCPhysicsBase (primary base)
+         0 |       (CTCPhysicsBase vftable pointer)
+         4 |       void *[2] m_tcBase
+        12 |       class C3DVector Position
+        12 |         float X
+        16 |         float Y
+        20 |         float Z
+        24 |       class C3DVector OldPosition
+        24 |         float X
+        28 |         float Y
+        32 |         float Z
+        36 |       long OldPositionLastFrameSet
+        40 |       class C3DVector Velocity
+        40 |         float X
+        44 |         float Y
+        48 |         float Z
+        52 |       float Radius
+        56 |       void * PhysicsDef
+    60:0-0 |       _Bool Moving
+    60:1-1 |       _Bool OldMoving
+        64 |     void * PPhysicsMeshInfo
+        68 |     class C3DVector OffsetVector3D
+        68 |       float X
+        72 |       float Y
+        76 |       float Z
+        80 |     class CRightHandedSet RHSet
+        80 |       class C3DVector Up
+        80 |         float X
+        84 |         float Y
+        88 |         float Z
+        92 |       class C3DVector Forward
+        92 |         float X
+        96 |         float Y
+       100 |         float Z
+       104 |     class CRightHandedSet OldRHSet
+       104 |       class C3DVector Up
+       104 |         float X
+       108 |         float Y
+       112 |         float Z
+       116 |       class C3DVector Forward
+       116 |         float X
+       120 |         float Y
+       124 |         float Z
+       128 |     long RHSetLastFrameSet
+       132 |     unsigned char m_flags84
+       133 |     unsigned char m_flags85
+       136 |   _Bool Navigating
+       137 |   class C3DVector PositionToNavigateTo
+       137 |     float X
+       141 |     float Y
+       145 |     float Z
+       149 |   class C3DVector AdditionalImpulse
+       149 |     float X
+       153 |     float Y
+       157 |     float Z
+       161 |   class C3DVector ForcedMoveToPos
+       161 |     float X
+       165 |     float Y
+       169 |     float Z
+   173:0-0 |   _Bool ForcedMoveToPosSet
+   173:1-1 |   _Bool ForcedMoveToPosUsePhysics
+           | [sizeof=174, align=1,
+           |  nvsize=174, nvalign=1]
+
+== NEW
+         0 | struct CTCPhysicsNavigator
+         0 |   struct CTCPhysicsStandard (primary base)
+         0 |     class CTCPhysicsBase (primary base)
+         0 |       (CTCPhysicsBase vftable pointer)
+         4 |       void *[2] m_tcBase
+        12 |       class C3DVector Position
+        12 |         float X
+        16 |         float Y
+        20 |         float Z
+        24 |       class C3DVector OldPosition
+        24 |         float X
+        28 |         float Y
+        32 |         float Z
+        36 |       long OldPositionLastFrameSet
+        40 |       class C3DVector Velocity
+        40 |         float X
+        44 |         float Y
+        48 |         float Z
+        52 |       float Radius
+        56 |       void * PhysicsDef
+    60:0-0 |       _Bool Moving
+    60:1-1 |       _Bool OldMoving
+        64 |     void * PPhysicsMeshInfo
+        68 |     class C3DVector OffsetVector3D
+        68 |       float X
+        72 |       float Y
+        76 |       float Z
+        80 |     class CRightHandedSet RHSet
+        80 |       class C3DVector Up
+        80 |         float X
+        84 |         float Y
+        88 |         float Z
+        92 |       class C3DVector Forward
+        92 |         float X
+        96 |         float Y
+       100 |         float Z
+       104 |     class CRightHandedSet OldRHSet
+       104 |       class C3DVector Up
+       104 |         float X
+       108 |         float Y
+       112 |         float Z
+       116 |       class C3DVector Forward
+       116 |         float X
+       120 |         float Y
+       124 |         float Z
+       128 |     long RHSetLastFrameSet
+       132 |     unsigned char m_flags84
+       133 |     unsigned char m_flags85
+       136 |   _Bool Navigating
+       137 |   class C3DVector PositionToNavigateTo
+       137 |     float X
+       141 |     float Y
+       145 |     float Z
+       149 |   class C3DVector AdditionalImpulse
+       149 |     float X
+       153 |     float Y
+       157 |     float Z
+       161 |   class C3DVector ForcedMoveToPos
+       161 |     float X
+       165 |     float Y
+       169 |     float Z
+   173:0-0 |   _Bool ForcedMoveToPosSet
+   173:1-1 |   _Bool ForcedMoveToPosUsePhysics
+           | [sizeof=174, align=1,
+           |  nvsize=174, nvalign=1]
+

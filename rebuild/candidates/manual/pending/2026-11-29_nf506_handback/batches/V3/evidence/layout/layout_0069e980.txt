@@ -1,0 +1,124 @@
+== HEAD NDisplayView::CView3DBase
+         0 | struct NDisplayView::CView3DBase
+         0 |   class NDisplayView::CViewBase (primary base)
+         0 |     (CViewBase vftable pointer)
+         4 |   CIEngine * PEngine
+         8 |   class C2DBoxF Window
+         8 |     float Left
+        12 |     float Top
+        16 |     float Right
+        20 |     float Bottom
+        24 |   struct CCameraMovementInfo CameraMovementInfo
+        24 |     long NoUpdates
+        28 |     _Bool MovementVectorValid
+        32 |     class CCamera CurrentCam
+        32 |       class C3DVector WorldPosition
+        32 |         float X
+        36 |         float Y
+        40 |         float Z
+        44 |       class CRightHandedSet RHSet
+        44 |         class C3DVector Up
+        44 |           float X
+        48 |           float Y
+        52 |           float Z
+        56 |         class C3DVector Forward
+        56 |           float X
+        60 |           float Y
+        64 |           float Z
+        68 |       _Bool HeightLocked
+        69 |       _Bool ViewVecZLocked
+        70 |       unsigned char[2] _pad26
+        72 |       unsigned long FOVFlags
+        76 |       float HorizontalFOV
+        80 |       float VerticalFOV
+        84 |       float Zoom
+        88 |     class CCamera LastCam
+        88 |       class C3DVector WorldPosition
+        88 |         float X
+        92 |         float Y
+        96 |         float Z
+       100 |       class CRightHandedSet RHSet
+       100 |         class C3DVector Up
+       100 |           float X
+       104 |           float Y
+       108 |           float Z
+       112 |         class C3DVector Forward
+       112 |           float X
+       116 |           float Y
+       120 |           float Z
+       124 |       _Bool HeightLocked
+       125 |       _Bool ViewVecZLocked
+       126 |       unsigned char[2] _pad26
+       128 |       unsigned long FOVFlags
+       132 |       float HorizontalFOV
+       136 |       float VerticalFOV
+       140 |       float Zoom
+       144 |     class C3DVector MovementVector
+       144 |       float X
+       148 |       float Y
+       152 |       float Z
+           | [sizeof=156, align=4,
+           |  nvsize=156, nvalign=4]
+
+== NEW
+         0 | struct NDisplayView::CView3DBase
+         0 |   class NDisplayView::CViewBase (primary base)
+         0 |     (CViewBase vftable pointer)
+         4 |   CIEngine * PEngine
+         8 |   class C2DBoxF Window
+         8 |     float Left
+        12 |     float Top
+        16 |     float Right
+        20 |     float Bottom
+        24 |   struct CCameraMovementInfo CameraMovementInfo
+        24 |     long NoUpdates
+        28 |     _Bool MovementVectorValid
+        32 |     class CCamera CurrentCam
+        32 |       class C3DVector WorldPosition
+        32 |         float X
+        36 |         float Y
+        40 |         float Z
+        44 |       class CRightHandedSet RHSet
+        44 |         class C3DVector Up
+        44 |           float X
+        48 |           float Y
+        52 |           float Z
+        56 |         class C3DVector Forward
+        56 |           float X
+        60 |           float Y
+        64 |           float Z
+        68 |       _Bool HeightLocked
+        69 |       _Bool ViewVecZLocked
+        70 |       unsigned char[2] _pad26
+        72 |       unsigned long FOVFlags
+        76 |       float HorizontalFOV
+        80 |       float VerticalFOV
+        84 |       float Zoom
+        88 |     class CCamera LastCam
+        88 |       class C3DVector WorldPosition
+        88 |         float X
+        92 |         float Y
+        96 |         float Z
+       100 |       class CRightHandedSet RHSet
+       100 |         class C3DVector Up
+       100 |           float X
+       104 |           float Y
+       108 |           float Z
+       112 |         class C3DVector Forward
+       112 |           float X
+       116 |           float Y
+       120 |           float Z
+       124 |       _Bool HeightLocked
+       125 |       _Bool ViewVecZLocked
+       126 |       unsigned char[2] _pad26
+       128 |       unsigned long FOVFlags
+       132 |       float HorizontalFOV
+       136 |       float VerticalFOV
+       140 |       float Zoom
+       144 |     class C3DVector MovementVector
+       144 |       float X
+       148 |       float Y
+       152 |       float Z
+           | [sizeof=156, align=4,
+           |  nvsize=156, nvalign=4]
+

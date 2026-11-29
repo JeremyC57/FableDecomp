@@ -1,0 +1,8 @@
+00545df0 NUISystem::CSpellContainer::AddChildAndSetOffsets RELOCATION_MATCH
+OK   0042d5b1 +4e    agree_pdb        ??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISystem@@ABK@Z
+FAIL 00545df0 self   agree_unverified ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@QAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL LOCAL_CLASS CCountedVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSpellContainer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

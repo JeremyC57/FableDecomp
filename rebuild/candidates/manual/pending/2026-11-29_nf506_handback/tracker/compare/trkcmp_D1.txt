@@ -1,0 +1,4 @@
+status changes: {('standin', 'agree_std'): 2, ('split_fixable', 'agree_pdb'): 1}
+   0121df10 standin -> agree_std
+   01229190 standin -> agree_std
+   013ba854 split_fixable -> agree_pdb

@@ -1,0 +1,7 @@
+00545670 NUISystem::CSpellContainer::AcceptAssignments RELOCATION_MATCH
+OK   00545670 self   agree_pdb        ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ
+OK   00bfe9bc +6f    agree_pdb        ??3@YAXPAX@Z
+FAIL LOCAL_CLASS CCountedVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSpellContainer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

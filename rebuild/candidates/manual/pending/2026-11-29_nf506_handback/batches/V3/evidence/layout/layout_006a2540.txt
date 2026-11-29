@@ -1,0 +1,32 @@
+== HEAD CTCCarrying
+         0 | class CTCCarrying
+         0 |   (CTCCarrying vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        12 |   struct CCarrySlotMap CarrySlots
+        12 |     struct CCarrySlotVector Vector
+        12 |       CCarrySlot * _M_start
+        16 |       CCarrySlot * _M_finish
+        20 |       CCarrySlot * _M_end_of_storage
+        24 |     struct CKeyPairCompareLess Compare (empty)
+        25 |     _Bool Dirty
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CTCCarrying
+         0 |   (CTCCarrying vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        12 |   struct CCarrySlotMap CarrySlots
+        12 |     struct CCarrySlotVector Vector
+        12 |       CCarrySlot * _M_start
+        16 |       CCarrySlot * _M_finish
+        20 |       CCarrySlot * _M_end_of_storage
+        24 |     struct CKeyPairCompareLess Compare (empty)
+        25 |     _Bool Dirty
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

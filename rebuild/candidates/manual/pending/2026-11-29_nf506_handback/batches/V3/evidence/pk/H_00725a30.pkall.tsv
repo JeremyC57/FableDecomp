@@ -1,0 +1,7 @@
+# leaf ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@QBE?AVC2DBoxI@@XZ
+# leaf ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@QBE?AVC2DBoxI@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DCoordI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$Min@M@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$Max@M@@YAMMM@Z

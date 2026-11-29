@@ -1,0 +1,3 @@
+NEQ 00413300 8 ?DeleteData@?$CCountedPointer@VCCodeSectionManager@@@@SIXPAX@Z not referenced by the leaf
+EQ  00413590 103 ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z 
+EQ  00414ce0 66 ?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ 

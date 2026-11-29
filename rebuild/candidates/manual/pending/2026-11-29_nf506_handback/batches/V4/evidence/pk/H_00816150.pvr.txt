@@ -1,0 +1,4 @@
+EQ  0042d9d0 9 ??0CDefString@@QAE@XZ 
+NEQ 0040f7e0 27 ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z LEAF-REFERENCED
+NEQ 004046b0 5 ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ not referenced by the leaf
+EQ  004047a0 35 ??1CStringParser@@UAE@XZ 

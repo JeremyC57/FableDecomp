@@ -1,0 +1,24 @@
+00b1b710 NParticleEngine::CPSCDecalRenderer::vfunc_28 RELOCATION_MATCH
+OK   00b1b4d0 +77    agree_pdb        ??0CEnginePrimitiveParticleDecalGroup@@QAE@J_NW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@MK@Z
+OK   00b1b710 self   agree_pdb        ?Initialise@CPSCDecalRenderer@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+FAIL RELOC_NAME: ??0CEnginePrimitiveParticleDecalGroup@@QAE@J_NW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@MK@Z -> 00b1b4d0 labelled 'SDecalRequest::SDecalRequest'
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIEngine: #include "engine/CIEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngine: #include "engine/CEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleSystem: #include "engine/CParticleSystem.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleUpdateParameters: #include "engine/CParticleUpdateParameters.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPSCBase: #include "engine/CPSCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPSCDecalRenderer: #include "engine/CPSCDecalRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitive: #include "engine/CEnginePrimitive.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveParticleDecalGroup: #include "engine/CEnginePrimitiveParticleDecalGroup.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseClass: #include "engine/CBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIEngine: #include "engine/CIEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngine: #include "engine/CEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CParticleSystem: #include "engine/CParticleSystem.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CParticleUpdateParameters: #include "engine/CParticleUpdateParameters.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPSCBase: #include "engine/CPSCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPSCDecalRenderer: #include "engine/CPSCDecalRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitive: #include "engine/CEnginePrimitive.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitiveParticleDecalGroup: #include "engine/CEnginePrimitiveParticleDecalGroup.h"
+NAME_GATE FAIL (20)

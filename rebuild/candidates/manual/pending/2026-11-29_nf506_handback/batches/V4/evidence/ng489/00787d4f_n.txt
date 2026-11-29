@@ -1,0 +1,15 @@
+00787d4f CTCTrapBase::OnInitialActivate RELOCATION_MATCH
+OK   00787d4f self   agree_pdb        ?OnInitialActivate@CTCTrapBase@@UAEXXZ
+FAIL 00788e53 +f     split_fixable    ?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrapDef@@@Z   [landed: ??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTrapDef: #include "engine/CTrapDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTrapBase: #include "engine/CTCTrapBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTrapDef: #include "engine/CTrapDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTrapBase: #include "engine/CTCTrapBase.h"
+FAIL LOCAL_CLASS CDefPointerTrapDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS COwnerObject60: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentFlags: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

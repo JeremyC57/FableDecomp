@@ -1,0 +1,8 @@
+address	head_fail	new_fail	gone	added	verdict
+00413c50	20	19	FAIL X +14b   split_fixable    ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?		NO_WORSE
+00414c90	6	5	FAIL X +1     split_fixable    ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?		NO_WORSE
+00419d90	12	11	FAIL X +73    split_fixable    ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?		NO_WORSE
+00634510	29	28	FAIL X +1     split_fixable    ?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?		NO_WORSE
+009bcf70	8	7	FAIL X +2d    split_fixable    ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A   [landed: ?PClass@?$CTBaseSing		NO_WORSE
+009bcfc0	8	7	FAIL X +2c    split_fixable    ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A   [landed: ?PClass@?$CTBaseSing		NO_WORSE
+009bd020	8	7	FAIL X +1     split_fixable    ?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A   [landed: ?PClass@?$CTBaseSing		NO_WORSE

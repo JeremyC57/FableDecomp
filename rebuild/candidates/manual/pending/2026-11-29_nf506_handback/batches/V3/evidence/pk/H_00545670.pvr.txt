@@ -1,0 +1,3 @@
+NEQ 004291de 53 ?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ not referenced by the leaf
+NEQ 0042920a 67 ?ShareData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@PAVCCPPointerInfo@@@Z not referenced by the leaf
+NEQ 00429c58 72 ??4?$CCountedPointer@VCComponent@NUISystem@@@@QAEAAV0@ABV0@@Z not referenced by the leaf

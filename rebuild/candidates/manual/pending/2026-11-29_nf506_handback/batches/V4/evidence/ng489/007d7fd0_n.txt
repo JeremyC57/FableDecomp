@@ -1,0 +1,29 @@
+007d7fd0 CTCTavernGameSpotTheAddition::EnterGame RELOCATION_MATCH
+OK   005ea000 +1c    split_fixable    ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z   [landed: ?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z]
+OK   005ea9b0 +7c    agree_pdb        ?CreateGamePiece@CTCTavernGame@@QAEPAVCThingObject@@J@Z
+OK   005eabc0 +b6    agree_pdb        ?PositionMesh@CTCTavernGame@@SIXPAVCThing@@ABVC3DVector@@ABVCRightHandedSet@@1MM@Z
+OK   005ebfa0 +42    agree_pdb        ?CameraUseCameraPoint@CTCTavernGame@@QAEXABVCCharString@@@Z
+FAIL 005ec0f0 +8     split_fixable    ?EnterGame@CTCTavernGame@@QAEXXZ   [landed: ?EnterGame@CTCTavernGame@@UAEXXZ,?EnterGameBase@CTCTavernGame@@QAEXXZ]
+OK   007d7fd0 self   agree_pdb        ?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+OK   007d9a80 +63    agree_pdb        ??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z
+OK   0099eae0 +4b    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009d49b0 +36    split_fixable    ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z   [landed: ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z]
+OK   013ca828 +31    split_fixable    ?GDefStringTable@@3VCDefStringTable@@A   [landed: ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingObject: #include "engine/CThingObject.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGameSpotTheAddition: #include "engine/CTCTavernGameSpotTheAddition.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefStringTable: #include "engine/CDefStringTable.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTavernGameSpotTheAdditionDef: #include "engine/CTavernGameSpotTheAdditionDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingObject: #include "engine/CThingObject.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGameSpotTheAddition: #include "engine/CTCTavernGameSpotTheAddition.h"
+NAME_GATE FAIL (18)

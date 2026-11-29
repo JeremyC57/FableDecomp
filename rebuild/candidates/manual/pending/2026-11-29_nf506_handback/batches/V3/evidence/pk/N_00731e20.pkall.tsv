@@ -1,0 +1,6 @@
+# leaf ?OnCreate@CTCSpotLight@@UAEXXZ
+# leaf ?OnCreate@CTCSpotLight@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@UCSpotLightInfo@@@@QAEXXZ
+EQ	EQ	00732330	a2	pickany	8	8	n	y	?DeleteData@?$CCountedPointer@UCSpotLightInfo@@@@SIXPAX@Z
+EQ	EQ	007323d0	a,b	pickany	103	103	y	y	?Reset@?$CCountedPointer@UCSpotLightInfo@@@@QAEXPAUCSpotLightInfo@@@Z

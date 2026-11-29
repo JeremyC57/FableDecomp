@@ -1,0 +1,5 @@
+address	self_class	holders	slot_indexes	holders_not_self_or_derived	verdict
+007498e0	CTCNoise	1	4	-	OK
+007888b4	CTCTrapBase	3	9	-	OK
+008728c0	NCameraModes::CStringAndCageBase	3	1	-	OK
+008ea220	NCreatureMode::CModeStrafe	1	3	-	OK

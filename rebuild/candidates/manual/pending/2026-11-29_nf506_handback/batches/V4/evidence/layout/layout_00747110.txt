@@ -1,0 +1,24 @@
+== HEAD CTCStealth
+         0 | class CTCStealth
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   unsigned char[60] _pad0c
+        72 |   long RegionBasedMaxNumberOfDangerThings
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+
+== NEW
+         0 | class CTCStealth
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   unsigned char[60] _pad0c
+        72 |   long RegionBasedMaxNumberOfDangerThings
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+

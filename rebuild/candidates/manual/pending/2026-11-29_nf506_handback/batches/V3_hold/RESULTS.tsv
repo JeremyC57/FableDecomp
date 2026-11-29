@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+007232e0	HOLD	?OnCreate@CTCPhysicsLight@@QAEXXZ	?OnCreate@CTCPhysicsLight@@UAEXXZ	vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(63v62)', 'PASS'); new grade DIFFER(63v62) PASS; objgate NOT_EQ
+00723320	HOLD	?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z	vland HEAD ('MATCH', 'PASS') v new ('DIFFER(41v41)', 'PASS'); new grade DIFFER(41v41) PASS; objgate NOT_EQ
+00723360	HOLD	?Move@CTCPhysicsLight@@QAEXXZ	?Move@CTCPhysicsLight@@UAEXXZ	vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(68v68)', 'PASS'); new grade DIFFER(68v68) PASS; objgate NOT_EQ
+00724f80	HOLD	?OnCreate@CTCPhysicsControlled@@QAEXXZ	?OnCreate@CTCPhysicsControlled@@UAEXXZ	vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(56v53)', 'PASS'); new grade DIFFER(56v53) PASS; objgate NOT_EQ

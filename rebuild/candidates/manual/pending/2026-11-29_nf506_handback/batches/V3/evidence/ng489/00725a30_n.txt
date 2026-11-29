@@ -1,0 +1,13 @@
+00725a30 CTCPhysicsControlled::GetPossibleCollidedWithArea RELOCATION_MATCH
+OK   00725a30 self   agree_pdb        ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@UBE?AVC2DBoxI@@XZ
+OK   00a3a150 +109   agree_pdb        ?ValidateOrientationAndFlip@C2DBoxI@@QAEXXZ
+OK   00bfea70 +d8    agree_pdb        __ftol2
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsControlled: #include "engine/CTCPhysicsControlled.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DCoordI: #include "engine/C2DCoordI.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsControlled: #include "engine/CTCPhysicsControlled.h"
+NAME_GATE FAIL (8)

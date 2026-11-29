@@ -1,0 +1,44 @@
+conflicts=0 of 43; includers=0
+00747110	?OnSetInLimbo@CTCStealth@@UAEX_N@Z	clean
+00757c90	?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z	clean
+00760990	?FrameUpdate@CTCShapeManager@@UAEXXZ	clean
+00787d4f	?OnInitialActivate@CTCTrapBase@@UAEXXZ	clean
+0079b9d0	?FrameUpdate@CTCSummonSpell@@UAEXXZ	clean
+0079c290	?OnDie@CTCSummonableCreature@@UAEXXZ	clean
+007a6740	?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	UND 007a66f0
+007cf5b0	?GetBestScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ	clean
+007cf690	?GetCurrentScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ	clean
+007cf740	?GetRequiredScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ	clean
+007cff40	?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ	clean
+007d0850	?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ	clean
+007d2a00	?GetBestScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ	clean
+007d2b70	?GetCurrentScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ	clean
+007d2c20	?GetRequiredScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ	clean
+007d3700	?GetAdditionalInfo@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ	clean
+007d4410	?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ	clean
+007d5290	?GetBestScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ	clean
+007d5450	?GetRequiredScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ	clean
+007d5730	?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ	clean
+007d6560	?GetBestScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ	clean
+007d6720	?GetRequiredScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ	clean
+007d6f70	?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ	clean
+007d7c80	?GetBestScore@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ	clean
+007d7fd0	?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ	clean
+007d8160	?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ	clean
+007d83c0	?OnInitialActivate@CTCTavernGameSpotTheAddition@@UAEXXZ	clean
+007d8ab0	?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ	clean
+007e00d0	?FrameUpdate@CTCTeleporter@@UAEXXZ	clean
+007e1570	?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ	UND 007e1510
+007e2f00	?FrameUpdate@CTCWobble@@UAEXXZ	clean
+007eec50	?OnDie@CTCSmashableBase@@UAEXXZ	clean
+00816150	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	clean
+00833ba0	?OnLevelUnload@CThingAICreature@@UAEXXZ	clean
+00834760	?WorldUpdate@CThingAICreature@@UAE_NXZ	clean
+00851e70	?Update@CScriptModuleGoToLookInDirection@NCameraModes@@UAEXXZ	clean
+00852090	?IsFinished@CScriptModuleTransitionBetweenPoints@NCameraModes@@UBE_NXZ	clean
+008531e0	?Update@CScriptModuleOpenGate@NCameraModes@@UAEXXZ	clean
+00871ec0	?OnReset@CStringAndCageBase@NCameraModes@@UAEXXZ	clean
+00872630	?OnInit@CStringAndCageBase@NCameraModes@@UAEXXZ	clean
+00873030	?Update@CZTargetNew@NCameraModes@@UAEXXZ	clean
+0087bbf0	?OnDie@CScriptedControl@NCameraModes@@UAEXXZ	clean
+00b1b710	?Initialise@CPSCDecalRenderer@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	clean

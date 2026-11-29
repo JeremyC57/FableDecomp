@@ -1,0 +1,227 @@
+## HEAD set (45 objects): 00747110/work 00757c90/work 00760990/work 00787d4f/work 0079b9d0/work 0079c290/work 007a6740/work 007cf5b0/work 007cf690/work 007cf740/work 007cff40/work 007d0850/work 007d2a00/work 007d2b70/work 007d2c20/work 007d3700/work 007d4410/work 007d5290/work 007d5450/work 007d5730/work 007d6560/work 007d6720/work 007d6f70/work 007d7c80/work 007d7fd0/work 007d8160/work 007d83c0/work 007d8ab0/work 007e00d0/work 007e1570/work 007e2f00/work 007eec50/work 00816150/work 00833ba0/work 00834760/work 00851e70/work 00852090/work 008531e0/work 00871ec0/work 00872630/work 00873030/work 0087bbf0/work 00b1b710/work 007a66f0/rs_C5 007e1510/rs_C5
+duplicates 0
+UNRESOLVED 1 ?CombatStressTestDebug@?A0x8b249b30@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z
+UNRESOLVED 1 ?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z
+UNRESOLVED 1 ?GetCameraPosition@CZTargetNew@NCameraModes@@QAE?AVC3DVector@@XZ
+UNRESOLVED 1 ?GetClassTypeName@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetClassTypeName@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetInterfaceType@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?GetInterfaceType@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+UNRESOLVED 1 ?GetMeshesUsed@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+UNRESOLVED 1 ?OnAppearanceClear@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ
+UNRESOLVED 1 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
+UNRESOLVED 1 ?OnAppearanceDraw@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+UNRESOLVED 1 ?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+UNRESOLVED 1 ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ
+UNRESOLVED 1 ?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
+UNRESOLVED 1 ?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z
+UNRESOLVED 1 ?SetSummonCreatureGlobalDefNum@CTCSummonSpell@@QAEXJABVC3DVector@@0@Z
+UNRESOLVED 1 ?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z
+UNRESOLVED 1 ?UpdateMovement@CThingAICreature@@IAEXM@Z
+DEFINED ??$GetInterface@VCTCSummonSpell@@@CThing@@QAE_NPAPAVCTCSummonSpell@@J@Z in 0079c290.obj
+DEFINED ??$GetInterface@VCTCSummonableCreature@@@CThing@@QAE_NPAPAVCTCSummonableCreature@@J@Z in 0079c290.obj
+DEFINED ??0?$CListIterator@VCWound@CTCWound@@@@QAE@PAU?$SListNode@VCWound@CTCWound@@@@@Z in 00757c90.obj
+DEFINED ??0CWound@CTCWound@@QAE@ABVCEntry@CWoundMorphs@@KJ@Z in 00757c90.obj
+DEFINED ??1CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE@XZ in 007e1510.obj
+DEFINED ??1CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE@XZ in 007a66f0.obj
+DEFINED ??9?$CListIterator@VCWound@CTCWound@@@@QBE_NABU0@@Z in 00757c90.obj
+DEFINED ??C?$CListIterator@VCWound@CTCWound@@@@QBEPAVCWound@CTCWound@@XZ in 00757c90.obj
+DEFINED ??E?$CListIterator@VCWound@CTCWound@@@@QAEAAU0@XZ in 00757c90.obj
+DEFINED ??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ in 007e1510.obj
+DEFINED ??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCTCBase@@@ in 007e1510.obj
+DEFINED ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ in 007a66f0.obj
+DEFINED ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCTCBase@@@ in 007a66f0.obj
+DEFINED ??_ECTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z in 007e1510.obj
+DEFINED ??_ECTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z in 007a66f0.obj
+DEFINED ??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z in 007e1510.obj
+DEFINED ??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z in 007a66f0.obj
+DEFINED ?AddSuspender@CThingAICreature@@QAEXPAX@Z in 00833ba0.obj
+DEFINED ?EnterGame@CTCTavernGameSpotTheAddition@@QAEXXZ in 007d7fd0.obj
+DEFINED ?FrameUpdate@CTCShapeManager@@QAEXXZ in 00760990.obj
+DEFINED ?FrameUpdate@CTCSummonSpell@@QAEXXZ in 0079b9d0.obj
+DEFINED ?FrameUpdate@CTCTeleporter@@QAEXXZ in 007e00d0.obj
+DEFINED ?FrameUpdate@CTCWobble@@QAEXXZ in 007e2f00.obj
+DEFINED ?GetAdditionalInfo@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ in 007d3700.obj
+DEFINED ?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ in 007cff40.obj
+DEFINED ?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@QAE?AVCWideString@@XZ in 007d8160.obj
+DEFINED ?GetBestScore@CTCTavernGameCardPairs@@QAE?AVCWideString@@XZ in 007d6560.obj
+DEFINED ?GetBestScore@CTCTavernGameCardSorting@@QAE?AVCWideString@@XZ in 007d5290.obj
+DEFINED ?GetBestScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ in 007d2a00.obj
+DEFINED ?GetBestScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ in 007cf5b0.obj
+DEFINED ?GetBestScore@CTCTavernGameSpotTheAddition@@QAE?AVCWideString@@XZ in 007d7c80.obj
+DEFINED ?GetCurrentScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ in 007d2b70.obj
+DEFINED ?GetCurrentScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ in 007cf690.obj
+DEFINED ?GetDef@CTCSmashableBase@@QBE?AUCDefPointer@@XZ in 007eec50.obj
+DEFINED ?GetDef@CTCTavernGameSpotTheAddition@@QAEXPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z in 007d7fd0.obj
+DEFINED ?GetRequiredScore@CTCTavernGameCardPairs@@QAE?AVCWideString@@XZ in 007d6720.obj
+DEFINED ?GetRequiredScore@CTCTavernGameCardSorting@@QAE?AVCWideString@@XZ in 007d5450.obj
+DEFINED ?GetRequiredScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ in 007d2c20.obj
+DEFINED ?GetRequiredScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ in 007cf740.obj
+DEFINED ?GetTrapDef@CTCTrapBase@@QBEABVCTrapDef@@XZ in 00787d4f.obj
+DEFINED ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z in 00816150.obj
+DEFINED ?Initialise@CPSCDecalRenderer@NParticleEngine@@QAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z in 00b1b710.obj
+DEFINED ?IsFinished@CScriptModuleTransitionBetweenPoints@NCameraModes@@QBE_NXZ in 00852090.obj
+DEFINED ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAEXXZ in 007e1570.obj
+DEFINED ?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXXZ in 007a6740.obj
+DEFINED ?OnDie@CScriptedControl@NCameraModes@@QAEXXZ in 0087bbf0.obj
+DEFINED ?OnDie@CTCSmashableBase@@QAEXXZ in 007eec50.obj
+DEFINED ?OnDie@CTCSummonableCreature@@QAEXXZ in 0079c290.obj
+DEFINED ?OnInit@CStringAndCageBase@NCameraModes@@QAEXXZ in 00872630.obj
+DEFINED ?OnInitialActivate@CTCTavernGameSpotTheAddition@@QAEXXZ in 007d83c0.obj
+DEFINED ?OnInitialActivate@CTCTrapBase@@QAEXXZ in 00787d4f.obj
+DEFINED ?OnLevelUnload@CThingAICreature@@QAEXXZ in 00833ba0.obj
+DEFINED ?OnReset@CStringAndCageBase@NCameraModes@@QAEXXZ in 00871ec0.obj
+DEFINED ?OnSerialise@CTCWound@@QAEXAAVCPersistContext@@_N@Z in 00757c90.obj
+DEFINED ?OnSetInLimbo@CTCStealth@@QAEX_N@Z in 00747110.obj
+DEFINED ?Update@CScriptModuleGoToLookInDirection@NCameraModes@@QAEXXZ in 00851e70.obj
+DEFINED ?Update@CScriptModuleOpenGate@NCameraModes@@QAEXXZ in 008531e0.obj
+DEFINED ?Update@CZTargetNew@NCameraModes@@QAEXXZ in 00873030.obj
+DEFINED ?UpdateValues@CTCTavernGameCardPairs@@QAE_NXZ in 007d6f70.obj
+DEFINED ?UpdateValues@CTCTavernGameCardSorting@@QAE_NXZ in 007d5730.obj
+DEFINED ?UpdateValues@CTCTavernGameCoinGolf@@QAE_NXZ in 007d4410.obj
+DEFINED ?UpdateValues@CTCTavernGameShoveHaPenny@@QAE_NXZ in 007d0850.obj
+DEFINED ?UpdateValues@CTCTavernGameSpotTheAddition@@QAE_NXZ in 007d8ab0.obj
+DEFINED ?WorldUpdate@CThingAICreature@@QAE_NXZ in 00834760.obj
+DEFINED ?begin@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ in 00757c90.obj
+DEFINED ?end@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ in 00757c90.obj
+DEFINED ?insert@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@U2@ABVCWound@CTCWound@@@Z in 00757c90.obj
+DEFINED ?pop_back@?$CRetailList@VCWound@CTCWound@@@@QAEXXZ in 00757c90.obj
+DEFINED ?push_back@?$CRetailList@VCWound@CTCWound@@@@QAEXABVCWound@CTCWound@@@Z in 00757c90.obj
+DEFINED ?size@?$CRetailList@VCWound@CTCWound@@@@QBEIXZ in 00757c90.obj
+## new set (45 objects): 00747110/work 00757c90/work 00760990/work 00787d4f/work 0079b9d0/work 0079c290/work 007a6740/work 007cf5b0/work 007cf690/work 007cf740/work 007cff40/work 007d0850/work 007d2a00/work 007d2b70/work 007d2c20/work 007d3700/work 007d4410/work 007d5290/work 007d5450/work 007d5730/work 007d6560/work 007d6720/work 007d6f70/work 007d7c80/work 007d7fd0/work 007d8160/work 007d83c0/work 007d8ab0/work 007e00d0/work 007e1570/work 007e2f00/work 007eec50/work 00816150/work 00833ba0/work 00834760/work 00851e70/work 00852090/work 008531e0/work 00871ec0/work 00872630/work 00873030/work 0087bbf0/work 00b1b710/work 007a66f0/rs_C5 007e1510/rs_C5
+duplicates 0
+UNRESOLVED 1 ?CombatStressTestDebug@?A0x8b249b30@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z
+UNRESOLVED 1 ?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z
+UNRESOLVED 1 ?GetCameraPosition@CZTargetNew@NCameraModes@@QAE?AVC3DVector@@XZ
+UNRESOLVED 1 ?GetClassTypeName@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetClassTypeName@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetInterfaceType@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?GetInterfaceType@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+UNRESOLVED 1 ?GetMeshesUsed@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+UNRESOLVED 1 ?OnAppearanceClear@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ
+UNRESOLVED 1 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
+UNRESOLVED 1 ?OnAppearanceDraw@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+UNRESOLVED 1 ?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+UNRESOLVED 1 ?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z
+UNRESOLVED 1 ?SetSummonCreatureGlobalDefNum@CTCSummonSpell@@QAEXJABVC3DVector@@0@Z
+UNRESOLVED 1 ?StartTeleporting@CTCTeleporter@@QAEXPAVCThingPlayerCreature@@@Z
+UNRESOLVED 1 ?UpdateMovement@CThingAICreature@@IAEXM@Z
+DEFINED ??$GetInterface@VCTCSummonSpell@@@CThing@@QAE_NPAPAVCTCSummonSpell@@J@Z in 0079c290.obj
+DEFINED ??$GetInterface@VCTCSummonableCreature@@@CThing@@QAE_NPAPAVCTCSummonableCreature@@J@Z in 0079c290.obj
+DEFINED ??0?$CListIterator@VCWound@CTCWound@@@@QAE@PAU?$SListNode@VCWound@CTCWound@@@@@Z in 00757c90.obj
+DEFINED ??0CWound@CTCWound@@QAE@ABVCEntry@CWoundMorphs@@KJ@Z in 00757c90.obj
+DEFINED ??1CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE@XZ in 007e1510.obj
+DEFINED ??1CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE@XZ in 007a66f0.obj
+DEFINED ??9?$CListIterator@VCWound@CTCWound@@@@QBE_NABU0@@Z in 00757c90.obj
+DEFINED ??C?$CListIterator@VCWound@CTCWound@@@@QBEPAVCWound@CTCWound@@XZ in 00757c90.obj
+DEFINED ??E?$CListIterator@VCWound@CTCWound@@@@QAEAAU0@XZ in 00757c90.obj
+DEFINED ??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ in 007e1510.obj
+DEFINED ??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCTCBase@@@ in 007e1510.obj
+DEFINED ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ in 007a66f0.obj
+DEFINED ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCTCBase@@@ in 007a66f0.obj
+DEFINED ??_ECTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z in 007e1510.obj
+DEFINED ??_ECTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z in 007a66f0.obj
+DEFINED ??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z in 007e1510.obj
+DEFINED ??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z in 007a66f0.obj
+DEFINED ?AddSuspender@CThingAICreature@@QAEXPAX@Z in 00833ba0.obj
+DEFINED ?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ in 007d7fd0.obj
+DEFINED ?FrameUpdate@CTCShapeManager@@UAEXXZ in 00760990.obj
+DEFINED ?FrameUpdate@CTCSummonSpell@@UAEXXZ in 0079b9d0.obj
+DEFINED ?FrameUpdate@CTCTeleporter@@UAEXXZ in 007e00d0.obj
+DEFINED ?FrameUpdate@CTCWobble@@UAEXXZ in 007e2f00.obj
+DEFINED ?GetAdditionalInfo@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ in 007d3700.obj
+DEFINED ?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ in 007cff40.obj
+DEFINED ?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ in 007d8160.obj
+DEFINED ?GetBestScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ in 007d6560.obj
+DEFINED ?GetBestScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ in 007d5290.obj
+DEFINED ?GetBestScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ in 007d2a00.obj
+DEFINED ?GetBestScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ in 007cf5b0.obj
+DEFINED ?GetBestScore@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ in 007d7c80.obj
+DEFINED ?GetCurrentScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ in 007d2b70.obj
+DEFINED ?GetCurrentScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ in 007cf690.obj
+DEFINED ?GetDef@CTCSmashableBase@@QBE?AUCDefPointer@@XZ in 007eec50.obj
+DEFINED ?GetDef@CTCTavernGameSpotTheAddition@@QAEXPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z in 007d7fd0.obj
+DEFINED ?GetRequiredScore@CTCTavernGameCardPairs@@UAE?AVCWideString@@XZ in 007d6720.obj
+DEFINED ?GetRequiredScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ in 007d5450.obj
+DEFINED ?GetRequiredScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ in 007d2c20.obj
+DEFINED ?GetRequiredScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ in 007cf740.obj
+DEFINED ?GetTrapDef@CTCTrapBase@@QBEABVCTrapDef@@XZ in 00787d4f.obj
+DEFINED ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z in 00816150.obj
+DEFINED ?Initialise@CPSCDecalRenderer@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z in 00b1b710.obj
+DEFINED ?IsFinished@CScriptModuleTransitionBetweenPoints@NCameraModes@@UBE_NXZ in 00852090.obj
+DEFINED ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ in 007e1570.obj
+DEFINED ?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ in 007a6740.obj
+DEFINED ?OnDie@CScriptedControl@NCameraModes@@UAEXXZ in 0087bbf0.obj
+DEFINED ?OnDie@CTCSmashableBase@@UAEXXZ in 007eec50.obj
+DEFINED ?OnDie@CTCSummonableCreature@@UAEXXZ in 0079c290.obj
+DEFINED ?OnInit@CStringAndCageBase@NCameraModes@@UAEXXZ in 00872630.obj
+DEFINED ?OnInitialActivate@CTCTavernGameSpotTheAddition@@UAEXXZ in 007d83c0.obj
+DEFINED ?OnInitialActivate@CTCTrapBase@@UAEXXZ in 00787d4f.obj
+DEFINED ?OnLevelUnload@CThingAICreature@@UAEXXZ in 00833ba0.obj
+DEFINED ?OnReset@CStringAndCageBase@NCameraModes@@UAEXXZ in 00871ec0.obj
+DEFINED ?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z in 00757c90.obj
+DEFINED ?OnSetInLimbo@CTCStealth@@UAEX_N@Z in 00747110.obj
+DEFINED ?Update@CScriptModuleGoToLookInDirection@NCameraModes@@UAEXXZ in 00851e70.obj
+DEFINED ?Update@CScriptModuleOpenGate@NCameraModes@@UAEXXZ in 008531e0.obj
+DEFINED ?Update@CZTargetNew@NCameraModes@@UAEXXZ in 00873030.obj
+DEFINED ?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ in 007d6f70.obj
+DEFINED ?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ in 007d5730.obj
+DEFINED ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ in 007d4410.obj
+DEFINED ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ in 007d0850.obj
+DEFINED ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ in 007d8ab0.obj
+DEFINED ?WorldUpdate@CThingAICreature@@UAE_NXZ in 00834760.obj
+DEFINED ?begin@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ in 00757c90.obj
+DEFINED ?end@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ in 00757c90.obj
+DEFINED ?insert@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@U2@ABVCWound@CTCWound@@@Z in 00757c90.obj
+DEFINED ?pop_back@?$CRetailList@VCWound@CTCWound@@@@QAEXXZ in 00757c90.obj
+DEFINED ?push_back@?$CRetailList@VCWound@CTCWound@@@@QAEXABVCWound@CTCWound@@@Z in 00757c90.obj
+DEFINED ?size@?$CRetailList@VCWound@CTCWound@@@@QBEIXZ in 00757c90.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?EnterGame@CTCTavernGameSpotTheAddition@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCShapeManager@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCSummonSpell@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCTeleporter@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCWobble@@QAEXXZ
+RESOLVED_TO_GONE ?GetAdditionalInfo@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetBestScore@CTCTavernGameCardPairs@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetBestScore@CTCTavernGameCardSorting@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetBestScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetBestScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetBestScore@CTCTavernGameSpotTheAddition@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetCurrentScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetCurrentScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetRequiredScore@CTCTavernGameCardPairs@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetRequiredScore@CTCTavernGameCardSorting@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetRequiredScore@CTCTavernGameCoinGolf@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?GetRequiredScore@CTCTavernGameShoveHaPenny@@QAE?AVCWideString@@XZ
+RESOLVED_TO_GONE ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z
+RESOLVED_TO_GONE ?Initialise@CPSCDecalRenderer@NParticleEngine@@QAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+RESOLVED_TO_GONE ?IsFinished@CScriptModuleTransitionBetweenPoints@NCameraModes@@QBE_NXZ
+RESOLVED_TO_GONE ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXXZ
+RESOLVED_TO_GONE ?OnDie@CScriptedControl@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?OnDie@CTCSmashableBase@@QAEXXZ
+RESOLVED_TO_GONE ?OnDie@CTCSummonableCreature@@QAEXXZ
+RESOLVED_TO_GONE ?OnInit@CStringAndCageBase@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?OnInitialActivate@CTCTavernGameSpotTheAddition@@QAEXXZ
+RESOLVED_TO_GONE ?OnInitialActivate@CTCTrapBase@@QAEXXZ
+RESOLVED_TO_GONE ?OnLevelUnload@CThingAICreature@@QAEXXZ
+RESOLVED_TO_GONE ?OnReset@CStringAndCageBase@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?OnSerialise@CTCWound@@QAEXAAVCPersistContext@@_N@Z
+RESOLVED_TO_GONE ?OnSetInLimbo@CTCStealth@@QAEX_N@Z
+RESOLVED_TO_GONE ?Update@CScriptModuleGoToLookInDirection@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CScriptModuleOpenGate@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CZTargetNew@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?UpdateValues@CTCTavernGameCardPairs@@QAE_NXZ
+RESOLVED_TO_GONE ?UpdateValues@CTCTavernGameCardSorting@@QAE_NXZ
+RESOLVED_TO_GONE ?UpdateValues@CTCTavernGameCoinGolf@@QAE_NXZ
+RESOLVED_TO_GONE ?UpdateValues@CTCTavernGameShoveHaPenny@@QAE_NXZ
+RESOLVED_TO_GONE ?UpdateValues@CTCTavernGameSpotTheAddition@@QAE_NXZ
+RESOLVED_TO_GONE ?WorldUpdate@CThingAICreature@@QAE_NXZ
+NOW_RESOLVED ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ 007e1570.obj
+NOW_RESOLVED ?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ 007a6740.obj
+LK_DONE

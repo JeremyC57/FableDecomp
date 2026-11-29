@@ -1,0 +1,12 @@
+00531ba0 NUISystem::CComponent::AddPositionChild RELOCATION_MATCH
+FAIL 0052e580 +1df   split_fixable    ?ConvertToScreen@@YI?AVC2DVector@@V1@@Z   [landed: ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z]
+FAIL 00531ba0 self   agree_unverified ?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z
+DEBT 00535240 +1e    agree_unverified ?insert_unique@CComponentSet@NUISystem@@QAE?AUCComponentSetInsertResult@2@ABQAVCComponent@2@@Z
+FAIL RELOC_NAME: ?ConvertToScreen@@YI?AVC2DVector@@V1@@Z -> 0052e580 labelled 'NUISystem::CUIScreenUnitConverter::ConvertVector'
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL LOCAL_CLASS CComponentSetIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentSetInsertResult: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

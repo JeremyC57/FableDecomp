@@ -1,0 +1,24 @@
+== HEAD CTCTrapBase
+         0 | class CTCTrapBase
+         0 |   (CTCTrapBase vftable pointer)
+         4 |   CThing * Thing
+         8 |   unsigned char[76] _pad_0x08
+        84 |   struct CDefPointerTrapDef PTrapDef
+        84 |     CTrapDef * Object
+        88 |   unsigned char[4] _pad_0x58
+        92 |   long TrapType
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+
+== NEW
+         0 | class CTCTrapBase
+         0 |   (CTCTrapBase vftable pointer)
+         4 |   CThing * Thing
+         8 |   unsigned char[76] _pad_0x08
+        84 |   struct CDefPointerTrapDef PTrapDef
+        84 |     CTrapDef * Object
+        88 |   unsigned char[4] _pad_0x58
+        92 |   long TrapType
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+

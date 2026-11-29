@@ -1,0 +1,18 @@
+== HEAD NUISystem::CSpellContainerList
+         0 | class NUISystem::CSpellContainerList
+         0 |   (CSpellContainerList vftable pointer)
+         4 |   unsigned char[356] _pad04
+       360 |   CComponent * SpellSelectionChild
+       364 |   CComponent * SpellIndicationChild
+           | [sizeof=368, align=4,
+           |  nvsize=368, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CSpellContainerList
+         0 |   (CSpellContainerList vftable pointer)
+         4 |   unsigned char[356] _pad04
+       360 |   CComponent * SpellSelectionChild
+       364 |   CComponent * SpellIndicationChild
+           | [sizeof=368, align=4,
+           |  nvsize=368, nvalign=4]
+

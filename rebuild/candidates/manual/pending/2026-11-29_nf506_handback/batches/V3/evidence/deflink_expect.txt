@@ -1,0 +1,3 @@
+planted copy: 0052cee0.obj (row 0052cee0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z

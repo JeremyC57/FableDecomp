@@ -1,0 +1,12 @@
+00724f80 CTCPhysicsControlled::OnCreate RELOCATION_MATCH
+FAIL 00724010 +4     split_fixable    ?OnCreate@CTCPhysicsStandard@@QAEXXZ   [landed: ?OnCreate@CTCPhysicsStandard@@UAEXXZ]
+FAIL 00724f80 self   agree_unverified ?OnCreate@CTCPhysicsControlled@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsControlled: #include "engine/CTCPhysicsControlled.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsControlled: #include "engine/CTCPhysicsControlled.h"
+FAIL LOCAL_CLASS SPhysicsBaseFlags: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

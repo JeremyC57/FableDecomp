@@ -1,0 +1,52 @@
+== HEAD NCameraModes::CZTargetNew
+         0 | class NCameraModes::CZTargetNew
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     float DefaultFOV
+         8 |     float DefaultRollAngle
+        12 |     float DefaultObservedPositionZOffset
+        16 |     struct CPhysicsState LookAt
+        16 |       class C3DVector Position
+        16 |         float X
+        20 |         float Y
+        24 |         float Z
+        28 |       unsigned char[36] _rest
+        64 |     void * CameraManager
+        68 |     const CCameraModeDef * PCameraModeDef
+        72 |     void *[3] PCameraModeDefInfo_SubComponents
+        84 |     struct CPhysicsState GoTo
+        84 |       class C3DVector Position
+        84 |         float X
+        88 |         float Y
+        92 |         float Z
+        96 |       unsigned char[36] _rest
+       132 |     unsigned char[32] _pad84
+           | [sizeof=164, align=4,
+           |  nvsize=164, nvalign=4]
+
+== NEW
+         0 | class NCameraModes::CZTargetNew
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     float DefaultFOV
+         8 |     float DefaultRollAngle
+        12 |     float DefaultObservedPositionZOffset
+        16 |     struct CPhysicsState LookAt
+        16 |       class C3DVector Position
+        16 |         float X
+        20 |         float Y
+        24 |         float Z
+        28 |       unsigned char[36] _rest
+        64 |     void * CameraManager
+        68 |     const CCameraModeDef * PCameraModeDef
+        72 |     void *[3] PCameraModeDefInfo_SubComponents
+        84 |     struct CPhysicsState GoTo
+        84 |       class C3DVector Position
+        84 |         float X
+        88 |         float Y
+        92 |         float Z
+        96 |       unsigned char[36] _rest
+       132 |     unsigned char[32] _pad84
+           | [sizeof=164, align=4,
+           |  nvsize=164, nvalign=4]
+

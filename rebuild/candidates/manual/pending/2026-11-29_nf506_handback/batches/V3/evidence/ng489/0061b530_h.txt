@@ -1,0 +1,9 @@
+0061b530 CTCInventoryQuests::ProcessInventoryInputUp RELOCATION_MATCH
+OK   005bdd8c +23    agree_pdb        ?ProcessInventoryInputUp@CTCInventoryBase@NInventory@@UAEXXZ
+OK   0061aa80 +b     agree_pdb        ?MoveToPreviousTestQuest@CTCInventoryQuests@@QAEXXZ
+FAIL 0061b530 self   agree_unverified ?ProcessInventoryInputUp@CTCInventoryQuests@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryQuests: #include "engine/CTCInventoryQuests.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInventoryQuests: #include "engine/CTCInventoryQuests.h"
+FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInventoryBase_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

@@ -1,0 +1,8 @@
+005360b1 NUISystem::CList::SetSelectedChild RELOCATION_MATCH
+OK   005360b1 self   agree_pdb        ?SetSelectedChild@CList@NUISystem@@UAEXJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CList: #include "engine/CList.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CList: #include "engine/CList.h"
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

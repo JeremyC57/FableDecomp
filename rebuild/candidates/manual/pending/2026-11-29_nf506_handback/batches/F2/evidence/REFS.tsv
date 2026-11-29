@@ -1,0 +1,5 @@
+symbol	status	addresses	locked_not_compiled
+?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	NONE		
+?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	REFS	00b761d0	
+?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	NONE		
+?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	REFS	00b751f0	

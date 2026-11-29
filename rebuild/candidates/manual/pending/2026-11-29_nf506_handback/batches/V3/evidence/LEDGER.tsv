@@ -1,0 +1,48 @@
+target	route	stage	verdict	reason	old	new
+0052cee0	access	gates	ACCEPT		?GetState@CChangingStateComponent@NUISystem@@QBEPBVCUIState@2@K@Z	?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z
+0052cf10	access	gates	ACCEPT		?GetCurrentState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@XZ	?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+0052ffd0	access	gates	ACCEPT		?UpdatePosition@CComponent@NUISystem@@QAEXM@Z	?UpdatePosition@CComponent@NUISystem@@UAEXM@Z
+00531ba0	access	gates	ACCEPT		?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z	?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
+005360b1	access	gates	ACCEPT		?SetSelectedChild@CList@NUISystem@@QAEXJ@Z	?SetSelectedChild@CList@NUISystem@@UAEXJ@Z
+00536dd9	access	gates	ACCEPT		?ScrollUntilChild@CList@NUISystem@@QAEXPAVCComponent@2@@Z	?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z
+0053706f	access	gates	ACCEPT		?ScrollUntilChildContaining@CList@NUISystem@@QAEXPAVCComponent@2@@Z	?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z
+00537956	access	gates	ACCEPT		?ChangePosition@CList@NUISystem@@QAEXABVC2DVector@@M_N@Z	?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
+0053fcd0	access	gates	ACCEPT		?AddFakeChild@CViewport@NUISystem@@QAEXPAVCComponent@2@@Z	?AddFakeChild@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
+00544110	access	gates	ACCEPT		?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ	?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ
+00544190	access	gates	ACCEPT		?HideSpellSelectionChild@CSpellContainerList@NUISystem@@QAEXXZ	?HideSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ
+00544210	access	gates	ACCEPT		?InitialiseOffsets@CSpellContainerList@NUISystem@@QAEXK@Z	?InitialiseOffsets@CSpellContainerList@NUISystem@@UAEXK@Z
+00545670	access	gates	ACCEPT		?AcceptAssignments@CSpellContainer@NUISystem@@QAEXXZ	?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ
+00545df0	access	gates	ACCEPT		?AddChildAndSetOffsets@CSpellContainer@NUISystem@@QAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+005491a0	access	gates	ACCEPT		?RevertValue@CTextSlider@NUISystem@@QAEXXZ	?RevertValue@CTextSlider@NUISystem@@UAEXXZ
+0054a990	access	gates	ACCEPT		?ChangeState@CSlider@NUISystem@@QAEXK@Z	?ChangeState@CSlider@NUISystem@@UAEXK@Z
+0054abe0	access	gates	ACCEPT		?RevertValue@CSlider@NUISystem@@QAEXXZ	?RevertValue@CSlider@NUISystem@@UAEXXZ
+0054fb10	access	gates	ACCEPT		?ForceWidth@CText@NUISystem@@QAEXM@Z	?ForceWidth@CText@NUISystem@@UAEXM@Z
+00556200	access	gen	HOLD	access504 --pairs caller 005570f0: Q->U: the difference is not an allowed access / const / virtual / return edit	?OnActivate@CScrollableList@NUISystem@@QAEXXZ	?OnActivate@CScrollableList@NUISystem@@UAEXXZ
+005562a0	access	gates	ACCEPT		?OnDeactivate@CScrollableList@NUISystem@@QAEXXZ	?OnDeactivate@CScrollableList@NUISystem@@UAEXXZ
+00556580	access	gates	ACCEPT		?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ	?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ
+005570f0	access	gates	ACCEPT		?OnActivate@CRedefinerList@NUISystem@@QAEXXZ	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
+0055c560	access	gates	ACCEPT		?Initialise@CMouseCursor@NUISystem@@QAEXXZ	?Initialise@CMouseCursor@NUISystem@@UAEXXZ
+0055c5b0	access	gates	ACCEPT		?TurnToPointer@CMouseCursor@NUISystem@@QAEXXZ	?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+00581ab3	access	gates	ACCEPT		?ProcessButtonBReleased@CTCInventory@@QAEXXZ	?ProcessButtonBReleased@CTCInventory@@UAEXXZ
+005c2fe1	access	gates	ACCEPT		?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+005cac8d	access	gates	ACCEPT		?CloseInventory@CTCInventoryWeapons@@QAEXXZ	?CloseInventory@CTCInventoryWeapons@@UAEXXZ
+005cc6f3	access	gates	ACCEPT		?CloseInventory@CTCInventoryStats@@QAEXXZ	?CloseInventory@CTCInventoryStats@@UAEXXZ
+005ea010	access	gen	HOLD	access504 --pairs caller 007d8ab0: Q->U: the difference is not an allowed access / const / virtual / return edit	?UpdateValues@CTCTavernGame@@QAE_NXZ	?UpdateValues@CTCTavernGame@@UAE_NXZ
+005ea1a0	access	gates	ACCEPT		?GetBet@CTCTavernGame@@QAE?AVCWideString@@XZ	?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ
+005ea250	access	gates	ACCEPT		?GetPlayersMoney@CTCTavernGame@@QAE?AVCWideString@@XZ	?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ
+005fd0b0	access	gates	ACCEPT		?ProcessButtonBReleased@CTCInventoryMap@@QAEXXZ	?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ
+00602f30	access	gates	ACCEPT		?ProcessButtonAReleased@CTCInventoryMap@@QAEXXZ	?ProcessButtonAReleased@CTCInventoryMap@@UAEXXZ
+0061b530	access	gates	ACCEPT		?ProcessInventoryInputUp@CTCInventoryQuests@@QAEXXZ	?ProcessInventoryInputUp@CTCInventoryQuests@@UAEXXZ
+0061b560	access	gates	ACCEPT		?ProcessInventoryInputDown@CTCInventoryQuests@@QAEXXZ	?ProcessInventoryInputDown@CTCInventoryQuests@@UAEXXZ
+0069e980	access	gates	ACCEPT		?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z	?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+006a2540	access	gates	ACCEPT		?OnCreate@CTCCarrying@@QAEXXZ	?OnCreate@CTCCarrying@@UAEXXZ
+007232e0	access	gates	HOLD	gates: vland FAIL RELOCATION_MATCH/PASS -> DIFFER(63v62)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '?Base@CTCPhysicsLight@@QAEPAUCTCPhysicsBase_Calls@@XZ', 	?OnCreate@CTCPhysicsLight@@QAEXXZ	?OnCreate@CTCPhysicsLight@@UAEXXZ
+00723320	access	gates	HOLD	gates: vland FAIL MATCH/PASS -> DIFFER(41v41)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '?OldPositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ'	?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z	?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z
+00723360	access	gates	HOLD	gates: vland FAIL RELOCATION_MATCH/PASS -> DIFFER(68v68)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '??YC3DVector@@QAEABV0@ABV0@@Z', '.text'); DATA ('COMDAT'	?Move@CTCPhysicsLight@@QAEXXZ	?Move@CTCPhysicsLight@@UAEXXZ
+00724f80	access	gates	HOLD	gates: vland FAIL RELOCATION_MATCH/PASS -> DIFFER(56v53)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '?OnCreate@CTCPhysicsControlled@@UAEXXZ', '.text'); RELOC	?OnCreate@CTCPhysicsControlled@@QAEXXZ	?OnCreate@CTCPhysicsControlled@@UAEXXZ
+00725a30	access	gates	ACCEPT		?GetPossibleCollidedWithArea@CTCPhysicsControlled@@QBE?AVC2DBoxI@@XZ	?GetPossibleCollidedWithArea@CTCPhysicsControlled@@UBE?AVC2DBoxI@@XZ
+00726920	access	gates	ACCEPT		?SetPositionToNavigateTo@CTCPhysicsNavigator@@QAEXABVC3DVector@@@Z	?SetPositionToNavigateTo@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+007275c0	access	gates	ACCEPT		?OnCreate@CTCSimpleAppearanceMorph@@QAEXXZ	?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ
+00728470	access	gates	ACCEPT	(first finish held it on pk COPIES 6->5: the HEAD pk leaf was the largest function, not the old self; pkgate438 fixed to map the HEAD leaf through selfren, rerun: 5->5 neq 0)	?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ	?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ
+0072a570	access	gates	ACCEPT		?FrameUpdate@CTCRotate@@QAEXXZ	?FrameUpdate@CTCRotate@@UAEXXZ
+00731e20	access	gates	ACCEPT		?OnCreate@CTCSpotLight@@QAEXXZ	?OnCreate@CTCSpotLight@@UAEXXZ

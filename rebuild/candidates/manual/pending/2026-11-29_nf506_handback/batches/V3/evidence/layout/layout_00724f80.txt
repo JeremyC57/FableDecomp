@@ -1,0 +1,71 @@
+== HEAD CTCPhysicsControlled
+         0 | struct CTCPhysicsControlled
+         0 |   struct CTCPhysicsStandard (base)
+         0 |     class CTCPhysicsBase (base)
+         0 |       void * __vftable
+         4 |       long sub
+         8 |       unsigned char[4] _pad_0x08
+        12 |       float Position_X
+        16 |       float Position_Y
+        20 |       float Position_Z
+        24 |       float OldPosition_X
+        28 |       float OldPosition_Y
+        32 |       float OldPosition_Z
+        36 |       long OldPositionLastFrameSet
+        40 |       float Velocity_X
+        44 |       float Velocity_Y
+        48 |       float Velocity_Z
+        52 |       float Radius
+        56 |       CDefPointeeBase * PhysicsDef_Object
+        60 |       unsigned char[4] OldMoving
+        64 |     unsigned char[72] _standard
+       136 |   class C3DVector ImpulseVelocity
+       136 |     float X
+       140 |     float Y
+       144 |     float Z
+       148 |   class C3DVector ForcedMoveToPos
+       148 |     float X
+       152 |     float Y
+       156 |     float Z
+       160 |   unsigned char ForcedFlags
+       164 |   float RenderZOffset
+       168 |   float LastRenderZOffset
+           | [sizeof=172, align=4,
+           |  nvsize=172, nvalign=4]
+
+== NEW
+         0 | struct CTCPhysicsControlled
+         0 |   (CTCPhysicsControlled vftable pointer)
+         4 |   struct CTCPhysicsStandard (base)
+         4 |     class CTCPhysicsBase (base)
+         4 |       void * __vftable
+         8 |       long sub
+        12 |       unsigned char[4] _pad_0x08
+        16 |       float Position_X
+        20 |       float Position_Y
+        24 |       float Position_Z
+        28 |       float OldPosition_X
+        32 |       float OldPosition_Y
+        36 |       float OldPosition_Z
+        40 |       long OldPositionLastFrameSet
+        44 |       float Velocity_X
+        48 |       float Velocity_Y
+        52 |       float Velocity_Z
+        56 |       float Radius
+        60 |       CDefPointeeBase * PhysicsDef_Object
+        64 |       unsigned char[4] OldMoving
+        68 |     unsigned char[72] _standard
+       140 |   class C3DVector ImpulseVelocity
+       140 |     float X
+       144 |     float Y
+       148 |     float Z
+       152 |   class C3DVector ForcedMoveToPos
+       152 |     float X
+       156 |     float Y
+       160 |     float Z
+       164 |   unsigned char ForcedFlags
+       168 |   float RenderZOffset
+       172 |   float LastRenderZOffset
+           | [sizeof=176, align=4,
+           |  nvsize=176, nvalign=4]
+

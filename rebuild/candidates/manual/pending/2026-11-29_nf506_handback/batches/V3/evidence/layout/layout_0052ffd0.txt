@@ -1,0 +1,116 @@
+== HEAD NUISystem::CComponent
+         0 | class NUISystem::CComponent
+         0 |   (CComponent vftable pointer)
+         4 |   unsigned char[44] _pad04
+        48 |   float Time
+        52 |   class C2DVector Position
+        52 |     float X
+        56 |     float Y
+        60 |   class C2DVector TargetPosition
+        60 |     float X
+        64 |     float Y
+        68 |   class C2DVector InitialPosition
+        68 |     float X
+        72 |     float Y
+        76 |   class C2DVector ParentPosition
+        76 |     float X
+        80 |     float Y
+        84 |   class C2DVector RenderPosition
+        84 |     float X
+        88 |     float Y
+        92 |   class C2DVector Zoom
+        92 |     float X
+        96 |     float Y
+       100 |   class C2DVector TargetZoom
+       100 |     float X
+       104 |     float Y
+       108 |   class C2DVector InitialZoom
+       108 |     float X
+       112 |     float Y
+       116 |   class C2DVector ParentZoom
+       116 |     float X
+       120 |     float Y
+       124 |   class C2DVector RenderZoom
+       124 |     float X
+       128 |     float Y
+       132 |   unsigned long Colour
+       136 |   unsigned long TargetColour
+       140 |   unsigned long InitialColour
+       144 |   unsigned long ParentColour
+       148 |   unsigned long RenderColour
+       152 |   float PositionTimeElapsed
+       156 |   float PositionTime
+       160 |   unsigned char[88] _pada0
+       248 |   class C2DVector RenderPositionSave
+       248 |     float X
+       252 |     float Y
+       256 |   class C2DVector RelativeRenderPosition
+       256 |     float X
+       260 |     float Y
+       264 |   class C2DVector RelativeParentPosition
+       264 |     float X
+       268 |     float Y
+       272 |   class C2DVector RelativeRenderZoom
+       272 |     float X
+       276 |     float Y
+           | [sizeof=280, align=4,
+           |  nvsize=280, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CComponent
+         0 |   (CComponent vftable pointer)
+         4 |   unsigned char[44] _pad04
+        48 |   float Time
+        52 |   class C2DVector Position
+        52 |     float X
+        56 |     float Y
+        60 |   class C2DVector TargetPosition
+        60 |     float X
+        64 |     float Y
+        68 |   class C2DVector InitialPosition
+        68 |     float X
+        72 |     float Y
+        76 |   class C2DVector ParentPosition
+        76 |     float X
+        80 |     float Y
+        84 |   class C2DVector RenderPosition
+        84 |     float X
+        88 |     float Y
+        92 |   class C2DVector Zoom
+        92 |     float X
+        96 |     float Y
+       100 |   class C2DVector TargetZoom
+       100 |     float X
+       104 |     float Y
+       108 |   class C2DVector InitialZoom
+       108 |     float X
+       112 |     float Y
+       116 |   class C2DVector ParentZoom
+       116 |     float X
+       120 |     float Y
+       124 |   class C2DVector RenderZoom
+       124 |     float X
+       128 |     float Y
+       132 |   unsigned long Colour
+       136 |   unsigned long TargetColour
+       140 |   unsigned long InitialColour
+       144 |   unsigned long ParentColour
+       148 |   unsigned long RenderColour
+       152 |   float PositionTimeElapsed
+       156 |   float PositionTime
+       160 |   unsigned char[88] _pada0
+       248 |   class C2DVector RenderPositionSave
+       248 |     float X
+       252 |     float Y
+       256 |   class C2DVector RelativeRenderPosition
+       256 |     float X
+       260 |     float Y
+       264 |   class C2DVector RelativeParentPosition
+       264 |     float X
+       268 |     float Y
+       272 |   class C2DVector RelativeRenderZoom
+       272 |     float X
+       276 |     float Y
+           | [sizeof=280, align=4,
+           |  nvsize=280, nvalign=4]
+

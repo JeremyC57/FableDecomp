@@ -1,0 +1,30 @@
+00757c90 CTCWound::OnSerialise RELOCATION_MATCH
+OK   004106f0 +193   agree_pdb        ??$Transfer@K@CPersistContext@@QAEXPBDAAKABK@Z
+OK   00410be0 +13c   agree_pdb        ??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+OK   00485815 +206   agree_pdb        ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+OK   00757930 +217   agree_pdb        ?GetPWoundWithIndex@CWoundMorphs@@QBEPBVCEntry@1@J@Z
+OK   00757c90 self   agree_pdb        ?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z
+OK   0099e4c0 +181   agree_pdb        ??BCCharString@@QBEPBDXZ
+OK   0099eae0 +104   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f690 +17a   agree_pdb        ??H@YI?AVCCharString@@PBDABV0@@Z
+OK   0099f830 +16b   agree_pdb        ?GFIntToCharString@@YI?AVCCharString@@J@Z
+OK   00bfea0e +26f   agree_std        _malloc
+OK   00bfea14 +2f3   agree_std        _free
+FAIL SHARED_HEADER_AVAILABLE (row) CWoundMorphs: #include "engine/CWoundMorphs.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureDef: #include "engine/CCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWound: #include "engine/CTCWound.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCWound: #include "engine/CTCWound.h"
+FAIL LOCAL_CLASS CEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefNonConst: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CListIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWound: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

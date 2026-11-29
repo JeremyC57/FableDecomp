@@ -1,0 +1,24 @@
+== HEAD CTCInventoryMap
+         0 | class CTCInventoryMap
+         0 |   struct CTCInventoryBase_Retail (primary base)
+         0 |     (CTCInventoryBase_Retail vftable pointer)
+         4 |     unsigned char[24] _pad_0x04
+        28 |     long InventorySelectionState
+        32 |     unsigned char[272] _pad_0x20
+       304 |   unsigned char[260] _pad_0x130
+       564 |   _Bool m_closing
+           | [sizeof=568, align=4,
+           |  nvsize=568, nvalign=4]
+
+== NEW
+         0 | class CTCInventoryMap
+         0 |   struct CTCInventoryBase_Retail (primary base)
+         0 |     (CTCInventoryBase_Retail vftable pointer)
+         4 |     unsigned char[24] _pad_0x04
+        28 |     long InventorySelectionState
+        32 |     unsigned char[272] _pad_0x20
+       304 |   unsigned char[260] _pad_0x130
+       564 |   _Bool m_closing
+           | [sizeof=568, align=4,
+           |  nvsize=568, nvalign=4]
+

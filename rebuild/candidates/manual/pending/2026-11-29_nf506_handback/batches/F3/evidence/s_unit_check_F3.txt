@@ -1,0 +1,8 @@
+# stock s_unit_check rule, root = work/rsroot (its catalog carries the thin row's owner flags, CATALOG_FIELDS.tsv), the thin row overlaid:
+FAIL owner 00c8bb20 00/c8/libvorbis_ovread_00c8bb20.cpp members 00c89be0 implicit 00c89be0 (not verified) :: 00c8bb20 leaf '@ov_read@28' is not a full symbol
+s units: 240 checked, 1 failed, 392 implicit members (0 verified)
+# with --objdir work/wd_F3n (DEF check of the leaf in the unit object):
+FAIL owner 00c8bb20 00/c8/libvorbis_ovread_00c8bb20.cpp members 00c89be0 implicit 00c89be0 (DEF ok) (objects: DEF checked) :: 00c8bb20 leaf '@ov_read@28' is not a full symbol
+s units: 240 checked, 1 failed, 392 implicit members (1 verified)
+# control: the repo catalog (no flag line) must FAIL on CompilerFlags:
+FAIL owner 00c8bb20 00/c8/libvorbis_ovread_00c8bb20.cpp members 00c89be0 implicit 00c89be0 (not verified) :: 00c89be0 CompilerFlags '' != owner '/O2 /Oy /W3 /GS'; 00c8bb20 leaf '@ov_read@28' is not a full symbol

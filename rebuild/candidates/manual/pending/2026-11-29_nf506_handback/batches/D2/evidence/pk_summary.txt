@@ -1,0 +1,7 @@
+00413c50	H copies=20 neq=1 | N copies=20 neq=1	OK	leaf ?InitialiseConsoleVariables@@YIXXZ
+00414c90	H copies=4 neq=0 | N copies=4 neq=0	OK	leaf ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ
+00419d90	H copies=12 neq=0 | N copies=12 neq=0	OK	leaf ?Initialise@NGlobalConsole@@YIXXZ
+00634510	H copies=6 neq=0 | N copies=6 neq=0	OK	leaf ?UninitModeConsole@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+009bcf70	H copies=7 neq=1 | N copies=7 neq=1	OK	leaf ?StaticLoadXMVCode@CXMVPlayer@@SIXXZ
+009bcfc0	H copies=7 neq=1 | N copies=7 neq=1	OK	leaf ?StaticReleaseXMVCode@CXMVPlayer@@SIXXZ
+009bd020	H copies=7 neq=1 | N copies=7 neq=1	OK	leaf ?GlobalRegisterPlayer@CXMVPlayer@@SIXXZ

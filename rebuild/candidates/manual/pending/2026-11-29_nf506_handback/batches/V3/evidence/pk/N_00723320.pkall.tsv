@@ -1,0 +1,4 @@
+# leaf ?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z
+# leaf ?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 56 bytes v retail 41; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?PositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?OldPositionVector@CTCPhysicsLight@@QAEAAVC3DVector@@XZ

@@ -1,0 +1,39 @@
+#include <cstdio>
+#include <new>
+class CCPPointerInfo;
+template <class T> class CCountedPointer {
+public:
+    T*              Data;
+    CCPPointerInfo* Info;
+    void Reset(T* data);                                 // 0x00413520 for CConsole
+};
+template <class T> class CTBaseSingleton {
+public:
+    virtual ~CTBaseSingleton() {}
+    static CCountedPointer<T> PClass;                  // 0x013CAA40 for CConsole
+    static T& __fastcall Get()
+    {
+        if (!PClass.Data)
+            PClass.Reset(new T);
+        return *PClass.Data;
+    }
+};
+class CConsole : public CTBaseSingleton<CConsole> {
+public:
+    CConsole();                                          // 0x009ECD80
+    unsigned char _body[0x9c - 4];
+};
+template CConsole& __fastcall CTBaseSingleton<CConsole>::Get();
+
+static int g_ctor = 0, g_reset = 0;
+CConsole::CConsole() { ++g_ctor; }
+template <class T> void CCountedPointer<T>::Reset(T* data) { ++g_reset; Data = data; Info = 0; }
+template <class T> CCountedPointer<T> CTBaseSingleton<T>::PClass;
+int main()
+{
+    CConsole& a = CTBaseSingleton<CConsole>::Get();
+    CConsole& b = CTBaseSingleton<CConsole>::Get();
+    bool ok = &a == &b && g_ctor == 1 && g_reset == 1 && CTBaseSingleton<CConsole>::PClass.Data == &a;
+    if (ok) std::printf("00414c90_TEST PASS\n");
+    return 0;
+}

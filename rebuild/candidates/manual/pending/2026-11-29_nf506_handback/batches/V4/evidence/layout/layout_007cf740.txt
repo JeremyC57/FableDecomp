@@ -1,0 +1,18 @@
+== HEAD CTCTavernGameShoveHaPenny
+         0 | struct CTCTavernGameShoveHaPenny
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     unsigned char[152] _pad_0x04
+       156 |     long TargetRound
+           | [sizeof=160, align=4,
+           |  nvsize=160, nvalign=4]
+
+== NEW
+         0 | struct CTCTavernGameShoveHaPenny
+         0 |   class CTCTavernGame (primary base)
+         0 |     (CTCTavernGame vftable pointer)
+         4 |     unsigned char[152] _pad_0x04
+       156 |     long TargetRound
+           | [sizeof=160, align=4,
+           |  nvsize=160, nvalign=4]
+

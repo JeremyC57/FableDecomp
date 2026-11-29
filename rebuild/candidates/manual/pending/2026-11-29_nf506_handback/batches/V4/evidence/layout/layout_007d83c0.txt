@@ -1,0 +1,88 @@
+== HEAD CTCTavernGameSpotTheAddition
+         0 | struct CTCTavernGameSpotTheAddition
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |   unsigned char[240] _pad08
+       248 |   CThing * Cover
+       252 |   unsigned char[8] _padfc
+       260 |   void * GamePiece
+       264 |   unsigned char[20] _pad108
+       284 |   class C3DVector CoverPosition
+       284 |     float X
+       288 |     float Y
+       292 |     float Z
+       296 |   class CRightHandedSet CoverRHSet
+       296 |     class C3DVector Forward
+       296 |       float X
+       300 |       float Y
+       304 |       float Z
+       308 |     class C3DVector Up
+       308 |       float X
+       312 |       float Y
+       316 |       float Z
+       320 |   unsigned char[4] _pad140
+       324 |   long CoverState
+       328 |   unsigned char[5] _pad148
+       333 |   class CRightHandedSet GamePositionRHSet
+       333 |     class C3DVector Forward
+       333 |       float X
+       337 |       float Y
+       341 |       float Z
+       345 |     class C3DVector Up
+       345 |       float X
+       349 |       float Y
+       353 |       float Z
+       357 |   class C3DVector GamePositionPos
+       357 |     float X
+       361 |     float Y
+       365 |     float Z
+       369 |   unsigned char[3] _pad171
+       372 |   long GamePositionActionPointIndex
+           | [sizeof=376, align=1,
+           |  nvsize=376, nvalign=1]
+
+== NEW
+         0 | struct CTCTavernGameSpotTheAddition
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |   unsigned char[240] _pad08
+       248 |   CThing * Cover
+       252 |   unsigned char[8] _padfc
+       260 |   void * GamePiece
+       264 |   unsigned char[20] _pad108
+       284 |   class C3DVector CoverPosition
+       284 |     float X
+       288 |     float Y
+       292 |     float Z
+       296 |   class CRightHandedSet CoverRHSet
+       296 |     class C3DVector Forward
+       296 |       float X
+       300 |       float Y
+       304 |       float Z
+       308 |     class C3DVector Up
+       308 |       float X
+       312 |       float Y
+       316 |       float Z
+       320 |   unsigned char[4] _pad140
+       324 |   long CoverState
+       328 |   unsigned char[5] _pad148
+       333 |   class CRightHandedSet GamePositionRHSet
+       333 |     class C3DVector Forward
+       333 |       float X
+       337 |       float Y
+       341 |       float Z
+       345 |     class C3DVector Up
+       345 |       float X
+       349 |       float Y
+       353 |       float Z
+       357 |   class C3DVector GamePositionPos
+       357 |     float X
+       361 |     float Y
+       365 |     float Z
+       369 |   unsigned char[3] _pad171
+       372 |   long GamePositionActionPointIndex
+           | [sizeof=376, align=1,
+           |  nvsize=376, nvalign=1]
+

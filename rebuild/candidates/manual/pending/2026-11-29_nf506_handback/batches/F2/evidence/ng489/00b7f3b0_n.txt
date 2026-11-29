@@ -1,0 +1,25 @@
+00b7f3b0 CEngineWaterRenderer::SetupIceForegroundShaderConstantsAndFog RELOCATION_MATCH
+OK   00988290 +20d   agree_pdb        ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+OK   00988a20 +19f   agree_pdb        ?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+OK   00988a50 +219   agree_pdb        ?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+OK   00989640 +1c5   agree_pdb        ?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ
+OK   00989700 +225   agree_pdb        ?UpdateCameraPos@CShaderRenderManager@@AAEXXZ
+OK   00989760 +1d1   agree_pdb        ?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+OK   009897c0 +1e0   agree_pdb        ?UpdateFogColour@CShaderRenderManager@@AAEXXZ
+OK   00989b00 +18    agree_pdb        ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z
+OK   00989bf0 +1ab   agree_pdb        ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+OK   0098a540 +1fc   agree_pdb        ?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ
+OK   0098a760 +1ee   agree_pdb        ?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ
+OK   0098a7f0 +95    agree_pdb        ?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z
+OK   0098a8e0 +1b7   agree_pdb        ?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ
+OK   0098b930 +191   agree_pdb        ?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z
+OK   00b7edf0 +81    agree_std        ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z
+OK   00b7f3b0 self   agree_pdb        ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+OK   01436e14 +105   agree_pdb        ?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+FAIL SHARED_HEADER_AVAILABLE (test) C4DVector: #include "engine/C4DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRGBFloatColour: #include "engine/CRGBFloatColour.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineWaterSettings: #include "engine/CEngineWaterSettings.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineWaterRenderer: #include "engine/CEngineWaterRenderer.h"
+NAME_GATE FAIL (6)

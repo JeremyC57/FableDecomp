@@ -1,0 +1,5 @@
+00581ab3 CTCInventory::ProcessButtonBReleased MATCH
+OK   00581ab3 self   agree_pdb        ?ProcessButtonBReleased@CTCInventory@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventory: #include "engine/CTCInventory.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInventory: #include "engine/CTCInventory.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,31 @@
+00602f30 CTCInventoryMap::ProcessButtonAReleased RELOCATION_MATCH
+OK   00437ce0 +6d    split_fixable    ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ   [landed: ?GetMiniMapDisplay@CGameUI@@QAEPAVCMiniMapDisplay@@J@Z,?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ,@get_sub@4]
+OK   004fc180 +50    split_fixable    ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z   [landed: ?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z,?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z]
+OK   005bc65c +c9    agree_pdb        ?ProcessButtonAReleased@CTCInventoryBase@NInventory@@UAEXXZ
+OK   005fbfa0 +c1    agree_pdb        ?TeleportToActiveRegion@CTCInventoryMap@@AAEXXZ
+OK   005fc510 +34    agree_pdb        ?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ
+OK   005fd0f0 +7b    agree_pdb        ?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ
+OK   005fd1d0 +82    agree_pdb        ?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ
+FAIL 00602f30 self   agree_unverified ?ProcessButtonAReleased@CTCInventoryMap@@QAEXXZ
+OK   00686a80 +3b    agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   00829d90 +74    agree_pdb        ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXABVCRegion@@ABVCCharString@@_N@Z
+OK   013b8790 +5f    split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMiniMapDisplay: #include "engine/CMiniMapDisplay.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryMap: #include "engine/CTCInventoryMap.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRegion: #include "engine/CRegion.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMiniMapDisplay: #include "engine/CMiniMapDisplay.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInventoryMap: #include "engine/CTCInventoryMap.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInventoryBase_Map: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (19)
