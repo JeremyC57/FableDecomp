@@ -29,10 +29,11 @@ import struct
 import sys
 from pathlib import Path
 
-EXE = Path(r"C:\Programs\Steam\steamapps\common\Fable The Lost Chapters\Fable.exe")
+import os
+EXE = Path(os.environ.get("FABLE_EXE", r"C:\Programs\Steam\steamapps\common\Fable The Lost Chapters\Fable.exe"))
 ROOT = Path(r"D:\Documents\FableTLC")
 IMAGE_BASE = 0x400000
-OUT = ROOT / "rebuild/manifest/rtti-vtables.tsv"
+OUT = Path(os.environ.get("RTTI_OUT", str(ROOT / "rebuild/manifest/rtti-vtables.tsv")))
 
 _cache = None
 
