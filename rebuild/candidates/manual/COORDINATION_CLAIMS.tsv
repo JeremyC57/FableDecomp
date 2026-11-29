@@ -681,3 +681,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF486 self-flip pool round 3 (header route)	naming	done	b1-b3 landed (29 rows), no header change
 2026-11-29	A	NF488 self-flip pool round 4 + access-only triage	naming	claimed	agent NF488: R486-1 census, generator-limit split, stand-in-member pilot, access-only triage; no header changes
 2026-11-29	A	NF487 T1 call-site lines round 4	naming	done	d1-d4 landed (15 rows)
+2026-11-29	A	NF489 call-site leftovers + self-retype pilot	naming	claimed	agent NF489: R487-1 destructor units, R487-2 census, 23 extension lines, signature_unique self-retype pilot; no header changes
