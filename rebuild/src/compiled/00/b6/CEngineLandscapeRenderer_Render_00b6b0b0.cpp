@@ -6,7 +6,11 @@
 //   render the sorted patches and (if enabled) every visible map's foreground under its own capture block with vertex-shader
 //   constant layout 2; for the background pass (4) set the common states and (if enabled) update the lighting and render every
 //   visible map's background under a capture block; each handled pass ends with PostRenderClearRenderStates; finally restore.
-// Leaf: Render
+// Leaf: ?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+// HP12 (brief item 5, R482-2 / R484-1 / R489-3): the self respelled to both PDB sets' ?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+//   (slot 4 of vftable 0x012A2B54, overriding CEngineComponent::Render): the local CEngineRenderParams stand-in is engine/CEngineComponentRenderParams.h's
+//   class (Ego_r.pdb: Params +0, RenderLayer +4 = the switch operand), and the local model takes the vfptr at +0 with its leading pad
+//   shortened by 4 so RenderForegroundEnabled / RenderBackgroundEnabled stay at +0x610 / +0x611. Was ?Render@CEngineLandscapeRenderer@@QAEXABUCEngineRenderParams@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B6B0B0, 489 bytes (+int3), `ret 4`.
 // Callees: CShaderRenderManager::EnableVertexShaders 0x00987FE0 / DisableVertexShaders 0x009880E0 / EnablePixelShaders 0x00988110
 //   / DisablePixelShaders 0x00988190 / SetVertexShaderConstantLayout 0x0098B5E0 (global object 0x013BC470), CEngineLandscapeRenderer
@@ -74,13 +78,11 @@ class CEngineWorldMap { public:
 };
 namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }         // 0x01436E8C
 
-struct CEngineRenderParams {
-    void* _pad00;
-    long  Pass;                                    // +0x04
-};
+#include "engine/CEngineComponentRenderParams.h"
 
 class CEngineLandscapeRenderer { public:
-    unsigned char _pad000[0x610];
+    virtual void Render(const CEngineComponentRenderParams& params);   // slot 4 (vfptr +0)
+    unsigned char _pad004[0x610 - 4];
     bool          RenderForegroundEnabled;         // +0x610
     bool          RenderBackgroundEnabled;         // +0x611
     private: void RenderSortedPatches(); public:                    // 0x00B68DA0
@@ -90,15 +92,14 @@ private:
     void SetupBackgroundStates();                  // 0x00B671A0 ?SetupBackgroundStates@CEngineLandscapeRenderer@@AAEXXZ (Ego_r; respelled from the stand-in UpdateLighting at the chunk 711 landing)
 public:
     private: void PostRenderClearRenderStates(); public:            // 0x00B67510
-    void Render(const CEngineRenderParams& params);
 };
 
-void CEngineLandscapeRenderer::Render(const CEngineRenderParams& params)
+void CEngineLandscapeRenderer::Render(const CEngineComponentRenderParams& params)
 {
     CEngineMapList& maps = NEngineInternal::GPEngineWorldMap->VisibleMapList;
     CScopedShadersEnable shaderStates(true, true);
     g_pRenderStateManager->CreateCaptureBlock();
-    switch (params.Pass) {
+    switch (params.RenderLayer) {
     case 0x40:
         RenderSortedPatches();
         if (RenderForegroundEnabled) {

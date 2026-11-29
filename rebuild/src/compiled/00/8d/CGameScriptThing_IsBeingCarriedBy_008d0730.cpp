@@ -1,7 +1,7 @@
 // CGameScriptThing::IsBeingCarriedBy(const CCharString& name) const -- true when this live thing is being carried (its carryable component, kind 0x47, has a carrying component) and either no name is given or the carrier's script name equals `name`
 // Naming (agentNF31, 2026-11-12): callee 0x00705170 respelled CTCCarryable::GetCarrier() -> GetPCarriedByThing() const returning
 //   const CThing* (Ego_r.pdb 0x00725060 + FableWin.pdb 0x02603B60); the result is read through this row's flattened CThingRetail view.
-// Leaf: IsBeingCarriedBy
+// Leaf: ?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D0730, 233 bytes, `ret 4`.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3 on PThing), the const component-map LowerBound @
@@ -18,7 +18,6 @@
 //   `sete al`); the two-level CCharString == (identity, null tests, length, Compare) then loads Compare's edx first.
 #include "fable_compiler.h"
 #include <string.h>
-#include "engine/CGameScriptThing.h"
 
 class CBaseObject;
 #pragma pack(push, 1)
@@ -110,16 +109,22 @@ class CTCCarryable { public:                              // component kind 0x47
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    CThingRetail* GetThing() const { return (CThingRetail*)((const CBaseIntelligentPointer*)PThing)->GetPItem(); }
-    bool IsBeingCarriedBy(const CCharString& name) const;
-};
+// HP12 (RHP10-2, HP11 generator port_cgst12.py): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
+// HP12: the stand-in's in-class GetThing helper is written out at its three uses (`(CThingRetail*)PThing.GetPItem()`, PThing the
+//   retail CIntelligentPointer<CThing> member +0x0c): a free inline helper emits a renamed non-PDB pick-any copy (R499-3b).
 
-bool CGameScriptThingMethods::IsBeingCarriedBy(const CCharString& name) const
+bool CGameScriptThing::IsBeingCarriedBy(const CCharString& name) const
 {
-    if (GetThing()) {
-        if (!GetThing()->Dead) {
-            CThingRetail* thing = GetThing();
+    if (((CThingRetail*)PThing.GetPItem())) {
+        if (!((CThingRetail*)PThing.GetPItem())->Dead) {
+            CThingRetail* thing = ((CThingRetail*)PThing.GetPItem());
             if (thing->HasTC(0x47)) {
                 CTCCarryable* carryable = (CTCCarryable*)thing->m_tcs.Find(0x47);
                 if (carryable->PCarryingTC)

@@ -1,5 +1,5 @@
 // CGameScriptThing::MsgIsUsedBy(const CCharString& name) const -- whether this live thing received a "used" entity event (type 5) during the current script frame interval from a live thing whose script name matches (any user for an empty name)
-// Leaf: MsgIsUsedBy
+// Leaf: ?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in QuestManager (0x013B89FC) is the private static CCountedPointer<CQuestManager>
@@ -21,7 +21,6 @@
 //   engine/CScriptThing.h spelling; Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CScriptThing::NullString'', initializer 0x01224C50 landed by agentFAM09); was g_EmptyString.
 #include "fable_compiler.h"
 #include <string.h>
-#include "engine/CGameScriptThing.h"
 #include "engine/CTCEntityEvents.h"
 #include "engine/CSpawnedFuncBase.h"
 
@@ -67,24 +66,6 @@ class CCharString { public:
     }
 };
 
-struct CScriptThingImp {                                // vtable view of the pimpl object
-    virtual void v0();
-    virtual const CCharString& GetName() const;         // slot 1
-};
-class CScriptThing { public:                                   // vtable 0x01238C8C
-    virtual ~CScriptThing();                            // 0x004AA840
-    virtual const CCharString& GetName() const
-    {
-        const CScriptThingImp* imp = (const CScriptThingImp*)PImp_Data;
-        if (imp == 0)
-            return CScriptThing::NullString;
-        return imp->GetName();
-    }
-    void* PImp_Data;
-    void* PImp_Info;
-public:
-    static CCharString NullString;                  // 0x0143E8EC ?NullString@CScriptThing@@2VCCharString@@A
-};
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -138,17 +119,30 @@ struct OriginatorEvent : EventBase {
 struct EventNode { EventNode* Next; EventNode* Previous; EventBase* Data; void* Info; };
 struct EventList { EventNode* Head; };
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    bool MsgIsUsedBy(const CCharString& name) const;
-};
+// HP12 (RHP10-2, HP11 generator port_cgst12.py): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
+// HP12: CScriptThing::GetName (slot 1, 0x004AA8B0) inline here: the leaf expands it (devirtualised on the named local);
+//   the landed 0x004AA8B0 text, after engine/CScriptThing.h (its contract comment).
+inline const CCharString& CScriptThing::GetName() const
+{
+    const CScriptThing* imp = PImp.Data;
+    if (imp == 0)
+        return NullString;
+    return imp->GetName();
+}
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?GetScriptThing@CThingNative@@QBE?AVCScriptThing@@XZ)
 class CThing { public: CScriptThing GetScriptThing() const; };
-bool CGameScriptThingMethods::MsgIsUsedBy(const CCharString& name) const
+bool CGameScriptThing::MsgIsUsedBy(const CCharString& name) const
 {
-    const PointerView* p = reinterpret_cast<const PointerView*>(PThing);
+    const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);
         long current = CurrentFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);

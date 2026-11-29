@@ -1,5 +1,5 @@
 // CGameScriptThing::MsgIsKilledBy(const CCharString& killer) const -- whether a "killed" message (type 9) aimed at this thing exists and the killer matches: any killer for an empty name, else the live originator whose script name equals the given one
-// Leaf: MsgIsKilledBy
+// Leaf: ?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D04E0, length 299 bytes (+ int3 padding), `ret 4`.
 // Signature from Ego_r.pdb: ?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z (vtable slot 18).
@@ -17,7 +17,6 @@
 //   destruction flag in the first frame word and the comparison's result in bl.
 #include "fable_compiler.h"
 #include <string.h>
-#include "engine/CGameScriptThing.h"
 #include "engine/CWorld.h"
 
 #pragma pack(push, 1)
@@ -80,15 +79,10 @@ template <class T> inline bool IsThingOfType(const CThingRetail* const& thing)
     unsigned long mask = T::ThingTypeMask;
     return (thing->ThingTypeFlags & mask) == mask;
 }
-struct CBaseIntelligentPointer {
-    void* __vftable;
-    void* Info;
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    CThingRetail* GetPTypedItem() const
-    {
-        return (GetPItem() != 0 && IsThingOfType<CThingRetail>((CThingRetail*)GetPItem())) ? (CThingRetail*)GetPItem() : 0;
-    }
-};
+// HP12: the local CBaseIntelligentPointer model -> engine/CIntelligentPointer.h (retail branch: vptr +0, PData +4; GetPItem 0x00A01B50);
+//   its in-class GetPTypedItem helper is written out at its one use (a free inline helper emits a renamed non-PDB pick-any copy, R499-3b).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
 class CMessageEvent { public:
     unsigned char           _pad00[0x48];
     CBaseIntelligentPointer POriginator;                // +0x48
@@ -113,15 +107,19 @@ class CMessageEventManager { public:
     CMessageEvent* FindMostRecentMessage(const CKilledMeFilter& filter);   // 0x008D46D0
 };
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    bool MsgIsKilledBy(const CCharString& killer) const;
-};
+// HP12 (RHP10-2, HP11 generator port_cgst12.py): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#include "engine/C3DVector.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "engine/CGameScriptThing.h"
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?GetScriptThing@CThingRetail@@QBE?AVCScriptThing@@XZ)
 class CThing { public: CScriptThing GetScriptThing() const; };
-bool CGameScriptThingMethods::MsgIsKilledBy(const CCharString& killer) const
+bool CGameScriptThing::MsgIsKilledBy(const CCharString& killer) const
 {
     CMessageEventManager* messages = World->PMessageEventManager_Data;
     CMessageEvent* message = messages->FindMostRecentMessage(
@@ -132,7 +130,7 @@ bool CGameScriptThingMethods::MsgIsKilledBy(const CCharString& killer) const
                 goto killed;
         } else if (killer.PStringData->Data == "")
             goto killed;
-        CThingRetail* thing = message->POriginator.GetPTypedItem();
+        CThingRetail* thing = ((message->POriginator.GetPItem() != 0 && IsThingOfType<CThingRetail>((CThingRetail*)message->POriginator.GetPItem())) ? (CThingRetail*)message->POriginator.GetPItem() : 0);
         if (thing && !thing->Dead && killer == reinterpret_cast<const CThing*>(thing)->GetScriptThing().GetName())
             goto killed;
     }

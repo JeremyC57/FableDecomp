@@ -1,0 +1,24 @@
+addr       parity           behav  name
+008d04e0   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+008d04e0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008d04e0   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+008d04e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d04e0   RELOCATION_MATCH PASS   MsgIsKilledBy
+008d0730   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+008d0730   RELOCATION_MATCH PASS   IsBeingCarriedBy
+008d0c50   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d0c50   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d0c50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d0c50   RELOCATION_MATCH PASS   MsgIsTriggeredBy
+008d0e00   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d0e00   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d0e00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d0e00   RELOCATION_MATCH PASS   MsgIsUsedBy
+008d2610   RELOCATION_MATCH PASS   MsgPerformedSpecialAbility
+
+WINS: 5
+  008d04e0 RELOCATION_MATCH CGameScriptThing::?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d0730 RELOCATION_MATCH CGameScriptThing::?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d0c50 RELOCATION_MATCH CGameScriptThing::?MsgIsTriggeredBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d0e00 RELOCATION_MATCH CGameScriptThing::?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d2610 RELOCATION_MATCH CGameScriptThing::?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z

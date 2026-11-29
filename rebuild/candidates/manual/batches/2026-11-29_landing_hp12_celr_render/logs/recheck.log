@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00b6b0b0   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+00b6b0b0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b6b0b0   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00b6b0b0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00b6b0b0   RELOCATION_MATCH PASS   Render
+
+WINS: 1
+  00b6b0b0 RELOCATION_MATCH CEngineLandscapeRenderer::?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z

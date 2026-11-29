@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009f2e20   MATCH            PASS   Uninitialise
+009f2e70   MATCH            PASS   operator=
+
+WINS: 2
+  009f2e20 MATCH CSurface::?Uninitialise@CSurface@@QAEXXZ
+  009f2e70 MATCH CSurface::??4CSurface@@QAEAAV0@ABV0@@Z
