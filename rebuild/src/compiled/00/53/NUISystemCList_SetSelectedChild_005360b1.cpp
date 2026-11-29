@@ -1,5 +1,5 @@
 // NUISystem::CList::SetSelectedChild(long) -- select a child and, if it is outside the visible run of scrolling children, scroll the list by 25 units per row to bring it into view
-// Leaf: ?SetSelectedChild@CList@NUISystem@@QAEXJ@Z (Ego_r.pdb UAEXJ @ 0x005B0359; virtual, modelled non-virtual)
+// Leaf: ?SetSelectedChild@CList@NUISystem@@UAEXJ@Z
 // Retail: Fable.exe @ 0x005360B1, 216 bytes, `ret 4`.
 // Body: SelectedChild = child; if child >= 0, child < ScrollingChildrenVisibility.size() and that child is not visible:
 // find the first visible index and the last index of that first visible run (last = size-1 if the run reaches the end);
@@ -40,7 +40,7 @@ public:
     virtual void _v24(); virtual void _v25(); virtual void _v26(); virtual void _v27(); virtual void _v28(); virtual void _v29();
     virtual void _v30(); virtual void _v31(); virtual void _v32();
     virtual void ChangePositionDelta(const C2DVector& delta, float time, bool flag);   // slot 33 (+0x84)
-    void SetSelectedChild(long child);
+    virtual void SetSelectedChild(long child);
     unsigned char     _pad004[0x15c - 4];
     long              SelectedChild;                     // +0x15c
     unsigned char     _pad160[0x1c8 - 0x160];

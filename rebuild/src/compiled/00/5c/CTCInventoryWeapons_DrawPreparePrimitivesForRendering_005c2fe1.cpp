@@ -1,3 +1,4 @@
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 // CTCInventoryWeapons::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- while the inventory is open, advances every UI component by the time since the last render and draws it (skipping the draw on the first render frame)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2FE1, length 118 bytes (`ret 4`). Vtable 0x01253FF4 slot 11.
 // Frame-pointer size TU: optimize("s", on) (`push ecx ; fstp [esp]` float argument, one shared zero register).
@@ -44,7 +45,7 @@ class CTCInventoryWeapons : public CTCBase_Draw { public:                    // 
     unsigned char    _pad19[0x50 - 0x19];
     double           LastRenderTime;                           // +0x50
     bool             InventoryOpen;                            // +0x58
-    void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
 };
 
 void CTCInventoryWeapons::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)

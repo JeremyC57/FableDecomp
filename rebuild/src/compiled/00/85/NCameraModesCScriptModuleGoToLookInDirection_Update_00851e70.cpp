@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleGoToLookInDirection::Update() -- put the owning camera at GoTo and aim it at GoTo + LookDirection
-// Leaf: Update
+// Leaf: ?Update@CScriptModuleGoToLookInDirection@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00851E70, length 91 bytes. No callees.
 // Shape: the owner (POwner, +0x38) gets the plain C3DVector GoTo copied as a whole through re-based
@@ -29,7 +29,7 @@ struct CScriptModuleGoToLookInDirection {
     unsigned char _pad3c[0x10];
     C3DVector     GoTo;                              // +0x4c
     C3DVector     LookDirection;                     // +0x58
-    void Update();
+    virtual void Update();
 };
 
 void CScriptModuleGoToLookInDirection::Update()

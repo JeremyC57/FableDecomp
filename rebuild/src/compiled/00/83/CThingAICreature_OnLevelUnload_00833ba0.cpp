@@ -1,5 +1,5 @@
 // CThingAICreature::OnLevelUnload() -- base OnLevelUnload, add a null suspender (AI suspended while the set is non-empty), then forward the unload to the brain when there is one
-// Leaf: OnLevelUnload
+// Leaf: ?OnLevelUnload@CThingAICreature@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00833BA0, length 92 bytes. CThingAICreature vtable 0x0127293C slot 43.
 // Callees: CThing::OnLevelUnload @ 0x004C77D0 (the slot-43 label of the CThing vtable), the Suspenders set's
 // insert_unique @ 0x00835560 (landed: hidden pair<iterator,bool> result + const key&), the brain's
@@ -53,7 +53,7 @@ class CThingAICreature : public CThing { public:
         Suspenders.InsertUnique(suspender);
         AISuspended = !Suspenders.empty();
     }
-    void OnLevelUnload();
+    virtual void OnLevelUnload();
 };
 
 void CThingAICreature::OnLevelUnload()

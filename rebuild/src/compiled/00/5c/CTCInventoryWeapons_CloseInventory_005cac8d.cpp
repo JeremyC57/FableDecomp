@@ -1,5 +1,5 @@
 // CTCInventoryWeapons::CloseInventory() -- clears every active-weapon primitive handle, re-seats the active weapons on the carrier and marks the inventory closed
-// Leaf: ?CloseInventory@
+// Leaf: ?CloseInventory@CTCInventoryWeapons@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CAC8D, 44 bytes. rtti-vtables: CTCInventoryWeapons 0x01253FF4 slot 31
 // (catalog label "vfunc_31"; slot 31 is CloseInventory in CTCInventoryStats 0x005CC6F3, which also ends by clearing
 // InventoryOpen).
@@ -47,7 +47,7 @@ class CTCInventoryWeapons : public CTCInventoryBase_Retail, public NHeroInformat
     unsigned char _pad_0x134[0x154 - 0x134];
     CPrimitiveHandleVector ActiveWeaponPrimitiveHandles;   // +0x154
     private: void SetupActiveWeaponsOnCarrier(); public:       // 0x005CA68E
-    void CloseInventory();
+    virtual void CloseInventory();
 };
 void CTCInventoryWeapons::CloseInventory()
 {

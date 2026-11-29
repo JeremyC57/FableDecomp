@@ -1,5 +1,5 @@
 // CTCTavernGameCoinGolf::UpdateValues() -- settle the round through the base CTCTavernGame::UpdateValues; on a won coin-golf table (the plain or the Snowspire one, by def name) award the prize once (lower score wins), report score and winning streak to the online scoreboard and keep the hero's best (lowest) coin-golf score
-// Leaf: ?UpdateValues@CTCTavernGameCoinGolf
+// Leaf: ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -112,7 +112,7 @@ class CTCTavernGame { public:
     void GivePrize();                        // 0x005EB590
 };
 class CTCTavernGameCoinGolf : public CTCTavernGame { public:
-    bool UpdateValues();
+    virtual bool UpdateValues();
 };
 
 bool CTCTavernGameCoinGolf::UpdateValues()

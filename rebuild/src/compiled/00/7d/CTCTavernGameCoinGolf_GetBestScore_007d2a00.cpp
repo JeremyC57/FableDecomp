@@ -1,5 +1,5 @@
 // CTCTavernGameCoinGolf::GetBestScore() -- the def's "best score" text followed by the hero's best coin-golf score for this table (Oakvale or Snowspire), when one is set
-// Leaf: GetBestScore
+// Leaf: ?GetBestScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D2A00, 358 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameCoinGolf vtable 0x0126F49C slot 43 (the catalog's "vfunc_43"; slot 43 is GetBestScore in every tavern game:
 // ShoveHaPenny 0x007CF5B0, CardPairs 0x007D6560, SpotTheAddition 0x007D7C80, all landed).
@@ -82,7 +82,7 @@ class CTCTavernGame { public:
 };
 
 class CTCTavernGameCoinGolf : public CTCTavernGame { public:
-    CWideString GetBestScore();
+    virtual CWideString GetBestScore();
 };
 
 CWideString CTCTavernGameCoinGolf::GetBestScore()

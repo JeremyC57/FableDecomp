@@ -1,3 +1,4 @@
+// Leaf: ?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
 // NUISystem::CList::ChangePosition(const C2DVector& position, float time, bool immediate) -- move the list: when the owning component is in scrolling mode (+0x220) the target is first mapped through the list's own position transform (slot 110); then the base component move and the three layout refreshes (slots 185, 187, 186)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00537956, length 159 bytes.
 // Callees: virtual slot 108 (+0x1B0, the owner as a counted pointer returned by hidden pointer), slot 110 (+0x1B8,
@@ -81,7 +82,7 @@ class CComponent { public:
     void ChangePosition(const C2DVector& position, float time, bool immediate);   // 0x0052E9C0
 };
 class CList : public CComponent { public:
-    void ChangePosition(const C2DVector& position, float time, bool immediate);
+    virtual void ChangePosition(const C2DVector& position, float time, bool immediate);
 };
 }
 

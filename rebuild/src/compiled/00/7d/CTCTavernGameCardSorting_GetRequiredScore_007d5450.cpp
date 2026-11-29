@@ -1,5 +1,5 @@
 // CTCTavernGameCardSorting::GetRequiredScore() -- in the timed game type (1), the def's "required score" text followed by the target time to one decimal; otherwise an empty string
-// Leaf: GetRequiredScore
+// Leaf: ?GetRequiredScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D5450, 261 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameCardSorting vtable 0x0126F5B4 slot 45 (the GetRequiredScore slot: ShoveHaPenny 0x007CF740 and CoinGolf
 // 0x007D2C20 sit in slot 45 too). The manifest row says "CTCTavernGameCardPairs::GetBestScore" (propagated from the
@@ -72,7 +72,7 @@ class CTCTavernGame { public:
 };
 
 struct CTCTavernGameCardSorting : CTCTavernGame {
-    CWideString GetRequiredScore();
+    virtual CWideString GetRequiredScore();
 };
 
 CWideString CTCTavernGameCardSorting::GetRequiredScore()

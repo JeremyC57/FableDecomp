@@ -1,3 +1,4 @@
+// Leaf: ?AddFakeChild@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
 // NUISystem::CViewport::AddFakeChild(CComponent* child) -- append the component to the fake-child vector at +0x164 and make this viewport its parent
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0053FCD0, length 48 bytes.
 // Callees: vector<CComponent*>::push_back(const CComponent*&) @ 0x00486024 (manifest "Vector_PushBack"; the
@@ -42,7 +43,7 @@ class CComponent { public:
 class CViewport : public CComponent { public:
     unsigned char    _pad04[0x160];            // +0x004..+0x163
     CComponentVector m_fakeChildren;           // +0x164
-    void AddFakeChild(CComponent* child);
+    virtual void AddFakeChild(CComponent* child);
 };
 
 void CViewport::AddFakeChild(CComponent* child)

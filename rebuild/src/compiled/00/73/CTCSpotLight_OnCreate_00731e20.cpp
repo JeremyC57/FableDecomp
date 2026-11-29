@@ -1,5 +1,5 @@
 // CTCSpotLight::OnCreate() -- fetch the spotlight sub-def; unless overridden, create the light info on demand and copy colour, radii, flicker, angle and width from the def
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCSpotLight@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00731E20, length 121 bytes (padded row 128); CTCSpotLight vtable 0x01266FBC slot 4
 // ("vfunc_4" on CTC classes is OnCreate).
@@ -56,7 +56,7 @@ class CTCSpotLight { public:
     CCountedPointer<CSpotLightInfo>  PLightInfo;    // +0x10
     CDefPointer<const CSpotLightDef> PLightDef;     // +0x18
     bool  Overridden;                               // +0x1c
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCSpotLight::OnCreate()

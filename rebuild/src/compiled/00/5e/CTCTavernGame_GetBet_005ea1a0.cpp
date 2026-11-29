@@ -1,5 +1,5 @@
 // CTCTavernGame::GetBet() -- the tavern game def's "Bet" text followed by the current base bet
-// Leaf: GetBet
+// Leaf: ?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005EA1A0, 166 bytes (`ret 4`: the CWideString result's hidden pointer).
 // Callees: CDefClassBase::GetSubDef_005ed4a0(CDefPointer&) @ 0x005ED4A0 ('CTavernGameDef'; result ignored), CWideString()
 // @ 0x0099AED0, CWideString::Sprintf(const wchar_t*, ...) @ 0x0099BA70 (L"%d" @ 0x0122DE44), CWideString(const
@@ -49,7 +49,7 @@ class CTCTavernGame { public:
     long TotalWinnings;                                 // +0x3c
     long CurrentMoney;                                  // +0x40
     CWideString GetText(unsigned long textId);          // 0x005E9E70
-    CWideString GetBet();
+    virtual CWideString GetBet();
 };
 
 CWideString CTCTavernGame::GetBet()

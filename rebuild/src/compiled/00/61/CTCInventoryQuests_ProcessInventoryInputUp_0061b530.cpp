@@ -1,3 +1,4 @@
+// Leaf: ?ProcessInventoryInputUp@CTCInventoryQuests@@UAEXXZ
 // CTCInventoryQuests::ProcessInventoryInputUp() -- with the +0x157 flag set run the quest-list hook 0x0061AA80; else dispatch on the menu mode (+0x1c): 0 -> CTCInventoryBase::ProcessInventoryInputUp, 1 -> virtual slot 72
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0061B530, length 40 bytes (48 with padding).
 // Vtable 0x012585B4 (CTCInventoryQuests, rtti-vtables.tsv) slot 38; the catalogue row 0061b530 (96 bytes) held slots 38
@@ -92,7 +93,7 @@ class CTCInventoryQuests : public CTCInventoryBase_Calls { public:     // vtable
     unsigned char _pad_0x20[0x157 - 0x20];
     bool          m_questListActive;           // +0x157
     void MoveToPreviousTestQuest();          // 0x0061AA80 ?MoveToPreviousTestQuest@CTCInventoryQuests@@QAEXXZ (Ego_r + FableWin; NF285, was QuestListHook_0061AA80)
-    void ProcessInventoryInputUp();
+    virtual void ProcessInventoryInputUp();
 };
 
 void CTCInventoryQuests::ProcessInventoryInputUp()

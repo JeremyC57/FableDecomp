@@ -1,5 +1,5 @@
 // CTCInventoryStats::CloseInventory() -- stops using the stats-screen mannequin, kills it if one was spawned, and marks the inventory closed
-// Leaf: ?CloseInventory@CTCInventoryStats@@QAEXXZ
+// Leaf: ?CloseInventory@CTCInventoryStats@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005CC6F3, 40 bytes. rtti-vtables: CTCInventoryStats 0x01254ADC slot 31.
 // Callee: CThing::Kill(bool) @ 0x004C9B80 (tests the dead/flag bits at +0x91/+0x92 first).
 //
@@ -20,7 +20,7 @@ class CTCInventoryStats : public CTCInventoryBase_Retail { public:
     unsigned char _pad_0x130[0x140 - 0x130];
     CThing* pMannequin;                       // +0x140
     bool UseMannequin;                        // +0x144
-    void CloseInventory();
+    virtual void CloseInventory();
 };
 void CTCInventoryStats::CloseInventory()
 {

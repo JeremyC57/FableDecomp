@@ -1,5 +1,5 @@
 // NUISystem::CText::ForceWidth(float width) -- rebuilds the text value from its own characters, keeping only the leading run whose accumulated glyph widths stay within the given width, and sets it back through the virtual setter
-// Leaf: ForceWidth
+// Leaf: ?ForceWidth@CText@NUISystem@@UAEXM@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0054FB10, 173 bytes (+3 int3). `ret 4`.
 // Callees: CWideString::CWideString() 0x0099AED0, CWideString::GetLength() 0x0099B220, CWideString::GetAsCharArray()
 //          0x0099AF10, GetCharWidthW(unsigned short) 0x0054F4B0 (`__fastcall`, unsigned result: the
@@ -46,7 +46,7 @@ public:
     virtual void SetValue(const CWideString& value, bool a, bool b);   // slot 144 (+0x240) 0x0054F410
     unsigned char _pad04[0x15c - 0x04];
     CWideString   Value;                                    // +0x15C
-    void ForceWidth(float width);
+    virtual void ForceWidth(float width);
 };
 }
 void NUISystem::CText::ForceWidth(float width)

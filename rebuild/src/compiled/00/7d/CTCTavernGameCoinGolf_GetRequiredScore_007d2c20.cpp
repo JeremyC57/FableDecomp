@@ -1,5 +1,5 @@
 // CTCTavernGameCoinGolf::GetRequiredScore() -- the "required score" text from the tavern-game def followed by the target round count as a number
-// Leaf: GetRequiredScore
+// Leaf: ?GetRequiredScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe @ 0x007D2C20, 156 bytes (`ret 4`, CWideString by hidden pointer); CTCTavernGameCoinGolf vtable
 //         0x0126F49C slot 45. Byte-identical to CTCTavernGameShoveHaPenny's slot-45 body 0x007CF740.
 // Callees: CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; GFIntToCharString(long) 0x0099F830 (__fastcall,
@@ -58,7 +58,7 @@ class CTCTavernGame { public:
 };
 
 class CTCTavernGameCoinGolf : public CTCTavernGame { public:
-    CWideString GetRequiredScore();
+    virtual CWideString GetRequiredScore();
 };
 
 CWideString CTCTavernGameCoinGolf::GetRequiredScore()

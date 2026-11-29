@@ -1,5 +1,5 @@
 // NUISystem::CChangingStateComponent::GetState(unsigned long index) const -- the component's state record with this index, or null (const overload)
-// Leaf: GetState
+// Leaf: ?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0052CEE0, 44 bytes (`ret 4`).
 // Callee: map<unsigned long, CUIState>::find(const unsigned long&) const @ 0x0052D6B0 (landed as
 // CRetailTree_ulongkey::find: lower-bound walk, iterator through a hidden pointer, `ret 8`).
@@ -52,7 +52,7 @@ public:
     virtual void v000();
     unsigned char _pad04[0x24 - 4];
     CStateMap States;                             // +0x24
-    const CUIState* GetState(unsigned long index) const;
+    virtual const CUIState* GetState(unsigned long index) const;
 };
 
 const CUIState* CChangingStateComponent::GetState(unsigned long index) const

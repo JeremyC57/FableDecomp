@@ -6,7 +6,7 @@
 // +0x17d, a float fade time +0x180; the control base (second vptr) sits at +4 as in CKeyRedefiner.
 // Shape: the 0.2f literal is pushed as an immediate and stored as one; the first flag store is scheduled between the push
 // and the call; `this` is converted to the control base once (`add esi,4`) and the second virtual call re-reads its vtable.
-// Leaf: OnDeactivate
+// Leaf: ?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ
 namespace NUISystem {
 
 struct CListRoot_00556580 {                             // primary base (vptr at +0)
@@ -32,7 +32,7 @@ class CRedefinerList : public CScrollableList { public:
     bool  m_bActive;                                    // +0x17c
     bool  m_bSelecting;                                 // +0x17d
     float m_fadeTime;                                   // +0x180
-    void OnDeactivate();
+    virtual void OnDeactivate();
 };
 
 void CRedefinerList::OnDeactivate()

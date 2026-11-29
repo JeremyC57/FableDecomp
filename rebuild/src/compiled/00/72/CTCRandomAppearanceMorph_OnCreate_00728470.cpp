@@ -1,3 +1,4 @@
+// Leaf: ?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ
 // CTCRandomAppearanceMorph::OnCreate() -- fetch the parent thing's skeletal-morph component (TC kind 120) into PTCSkeletalMorph when the thing has one; then rebuild the morph set
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00728470, length 71 bytes (slot 4 of the CTCRandomAppearanceMorph vtable 0x0126653C,
@@ -43,7 +44,7 @@ class CTCRandomAppearanceMorph { public:
     unsigned char _pad08[0x20];                             // +0x08 .. +0x27: flags, PMeshMorphSet, Seed, PrimHandles
     CTCBase*      PTCSkeletalMorph;                         // +0x28 CTCSkeletalMorph*
     private: void UpdateMorphSet(); public:                                  // 0x007280C0
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCRandomAppearanceMorph::OnCreate()

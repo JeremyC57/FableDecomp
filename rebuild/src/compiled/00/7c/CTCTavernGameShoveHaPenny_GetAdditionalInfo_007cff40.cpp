@@ -1,5 +1,5 @@
 // CTCTavernGameShoveHaPenny::GetAdditionalInfo() -- the def's "additional info" text followed by "<round>/<rounds>": the current round (rounds played + 1) and the shove-ha'penny def's round count
-// Leaf: GetAdditionalInfo
+// Leaf: ?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CFF40, 290 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameShoveHaPenny vtable 0x0126F2F4 slot 46 (Ego_r.pdb `?GetAdditionalInfo@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ`).
 // The manifest row says "CTCTavernGameCoinGolf::GetAdditionalInfo" (propagated; the CoinGolf override is 0x007D3700).
@@ -52,7 +52,7 @@ class CTCTavernGame { public:
 };
 
 struct CTCTavernGameShoveHaPenny : CTCTavernGame {
-    CWideString GetAdditionalInfo();
+    virtual CWideString GetAdditionalInfo();
 };
 
 CWideString CTCTavernGameShoveHaPenny::GetAdditionalInfo()

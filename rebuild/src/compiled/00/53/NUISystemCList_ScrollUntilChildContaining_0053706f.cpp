@@ -1,3 +1,4 @@
+// Leaf: ?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z
 // NUISystem::CList::ScrollUntilChildContaining(CComponent* child) -- as ScrollUntilChild, but select the first scrolling child that contains child
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0053706F, 659 bytes; frame-pointer size TU (as ScrollDownProcess 0x00537302).
 #include "fable_compiler.h"
@@ -120,7 +121,7 @@ class CList : public CComponent { public:
     float               LastInputTime;               // +0x160
     Vector<CComponent*> ScrollingChildren;           // +0x164
     Vector<CComponent*> NonScrollingChildren;        // +0x170
-    void ScrollUntilChildContaining(CComponent* child);
+    virtual void ScrollUntilChildContaining(CComponent* child);
 };
 
 void CList::ScrollUntilChildContaining(CComponent* child)

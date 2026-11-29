@@ -1,5 +1,5 @@
 // NUISystem::CSpellContainer::AddChildAndSetOffsets(CCountedPointer<CComponent>& child) -- place the new child one offset step per existing child along X (in its state 0), then add it
-// Leaf: AddChildAndSetOffsets
+// Leaf: ?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00545DF0, 106 bytes (`ret 4`).
 // Callees: the child's virtual slot 82 (+0x148, GetStates(), the state map by reference), map<unsigned long, CUIState>::
@@ -62,7 +62,7 @@ public:
     unsigned long NewSpellIndex;                   // +0x16c
     long          EmptySlot;                       // +0x170
     C2DVector     PositionOffset;                  // +0x174
-    void AddChildAndSetOffsets(CCountedPointer<CComponent>& child);
+    virtual void AddChildAndSetOffsets(CCountedPointer<CComponent>& child);
 };
 
 void CSpellContainer::AddChildAndSetOffsets(CCountedPointer<CComponent>& child)

@@ -1,5 +1,5 @@
 // NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::OnCreate() -- vtable slot 4: once the owner exists, fetch the component's CMultiStaticMeshDef sub-def from the owner's def
-// Leaf: ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@
+// Leaf: ?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E1570, 22 bytes (+10 int3 padding).
 // Name: slot 4 of the vtable 0x0126FFCC (rtti-vtables.tsv); slot 4 of the sibling CTCGraphicAppearanceSprite
 // vtable is the landed OnCreate 0x0077C480 (empty), so this slot is the component's OnCreate.
@@ -45,7 +45,7 @@ class CAGraphicAppearanceComponent { public:
 struct CTCGraphicAppearanceMultipleStaticMeshes : CTCBase, CAGraphicAppearanceComponent {
     CPrimitive** PrimHandles[3];                        // +0x10 retail vector<CPrimitive*>
     CDefPointer  PDef;                                  // +0x1C
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCGraphicAppearanceMultipleStaticMeshes::OnCreate()

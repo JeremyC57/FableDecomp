@@ -1,3 +1,4 @@
+// Leaf: ?OnInitialActivate@CTCTrapBase@@UAEXXZ
 #pragma optimize("s", on)
 // CTCTrapBase::OnInitialActivate() -- fetches the trap def from the owner's def, caches the trap type, hands an optional def value to the owner's +0x60 object, runs InitTrap and sets a flag bit on the owner's +0x64 component
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00787D4F, length 69 bytes. Size TU: the flag set is a read-modify-write
@@ -79,7 +80,7 @@ class CTCTrapBase { public:
     unsigned char      _pad_0x58[0x4];      // +0x58 Active, Triggered, LastTriggerOnProximity
     long               TrapType;            // +0x5C
     const CTrapDef& GetTrapDef() const { return *PTrapDef.Object; }
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCTrapBase::OnInitialActivate()

@@ -1,5 +1,5 @@
 // CTCTavernGameShoveHaPenny::UpdateValues() -- settle the round through the base CTCTavernGame::UpdateValues, award the shove-ha-penny prize once (higher score wins), report score and winning streak to the online scoreboard and keep the best pairs score
-// Leaf: ?UpdateValues@CTCTavernGameShoveHaPenny
+// Leaf: ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -110,7 +110,7 @@ class CTCTavernGame { public:
     void GivePrize();                        // 0x005EB590
 };
 struct CTCTavernGameShoveHaPenny : CTCTavernGame {
-    bool UpdateValues();
+    virtual bool UpdateValues();
 };
 
 bool CTCTavernGameShoveHaPenny::UpdateValues()

@@ -1,3 +1,4 @@
+// Leaf: ?Initialise@CPSCDecalRenderer@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
 #define CIEngine CIEnginePdb
 #include "engine/CIEngine.h"
 #undef CIEngine
@@ -87,7 +88,7 @@ class CPSCDecalRenderer : public CPSCBase { public:
     long LandscapeDecalsChildPrimIndex;          // +0x54
     CEnginePrimitiveHandle MeshDecalsPrimHandle; // +0x58
     long MeshDecalsChildPrimIndex;               // +0x60
-    bool Initialise(CIEngine*, CParticleSystem&,
+    virtual bool Initialise(CIEngine*, CParticleSystem&,
         const CParticleUpdateParameters<unsigned long, unsigned long>&,
         CEnginePrimitiveHandle&);
 };

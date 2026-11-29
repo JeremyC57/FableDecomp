@@ -1,5 +1,5 @@
 // NUISystem::CSpellContainerList::HideSpellSelectionChild() -- fade the spell selection and spell indication children out (alpha 0 over 0.2 s)
-// Leaf: HideSpellSelectionChild
+// Leaf: ?HideSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00544190, 113 bytes (plain `ret`).
 // Callees: each child's virtual slots 14 (+0x38, GetColour() const, the CRGBColour returned through the hidden pointer into
 // the `push ecx` slot) and 38 (+0x98, ChangeColour(const CRGBColour&, float time, bool)).
@@ -32,7 +32,7 @@ public:
     unsigned char _pad04[0x168 - 4];
     CComponent* SpellSelectionChild;              // +0x168
     CComponent* SpellIndicationChild;             // +0x16c
-    void HideSpellSelectionChild();
+    virtual void HideSpellSelectionChild();
 };
 
 void CSpellContainerList::HideSpellSelectionChild()

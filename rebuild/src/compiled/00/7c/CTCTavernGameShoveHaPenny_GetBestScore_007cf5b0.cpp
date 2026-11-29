@@ -1,5 +1,5 @@
 // CTCTavernGameShoveHaPenny::GetBestScore() -- the "best score" text from the tavern-game def, followed by the hero's best shove-ha'penny score when one has been set
-// Leaf: GetBestScore
+// Leaf: ?GetBestScore@CTCTavernGameShoveHaPenny@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CF5B0, 216 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameShoveHaPenny vtable 0x0126F2F4 slot 43. Ego_r.pdb `?GetBestScore@...@@UAE?AVCWideString@@XZ`.
 // Callees: CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; CTCTavernGame::GetHeroStats(CTCHeroStats**)
@@ -71,7 +71,7 @@ class CTCTavernGame { public:
 };
 
 struct CTCTavernGameShoveHaPenny : CTCTavernGame {
-    CWideString GetBestScore();
+    virtual CWideString GetBestScore();
 };
 
 CWideString CTCTavernGameShoveHaPenny::GetBestScore()

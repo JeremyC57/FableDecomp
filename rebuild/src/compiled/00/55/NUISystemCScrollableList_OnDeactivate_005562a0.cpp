@@ -1,5 +1,5 @@
 // NUISystem::CScrollableList::OnDeactivate() -- hide the list over 0.2 s and stop observing events 37 and 36
-// Leaf: OnDeactivate
+// Leaf: ?OnDeactivate@CScrollableList@NUISystem@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005562A0, 37 bytes (plain `ret`).
 // Callees: CScrollableList::HideList(float) @ 0x005559D0, the CObserver subobject's virtual slot 4 (+0x10, IgnoreEvent(EEvent),
 // 0x0052D940 in CObserver's vtable 0x01246020) twice.
@@ -37,7 +37,7 @@ public:
     void HideList(float time);
     public:
                      // 0x005559D0
-    void OnDeactivate();
+    virtual void OnDeactivate();
 };
 
 void CScrollableList::OnDeactivate()

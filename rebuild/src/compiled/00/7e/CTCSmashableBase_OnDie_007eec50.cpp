@@ -1,3 +1,4 @@
+// Leaf: ?OnDie@CTCSmashableBase@@UAEXXZ
 // CTCSmashableBase::OnDie() -- when the smashable def says the thing is smashable and it has not been smashed yet, smash it (virtual Smash)
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007EEC50, 53 bytes. Vtable slot 13 of CTCSmashableBarrier 0x0124017C (shared by
@@ -53,7 +54,7 @@ public:
     bool        Smashed;                                 // +0x10
     CDefPointer Definition;                              // +0x14
     CDefPointer GetDef() const { return Definition; }
-    void OnDie();
+    virtual void OnDie();
 };
 
 void CTCSmashableBase::OnDie()

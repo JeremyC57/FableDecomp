@@ -1,3 +1,4 @@
+// Leaf: ?FrameUpdate@CTCSummonSpell@@UAEXXZ
 // CTCSummonSpell::FrameUpdate() -- on the frame after the cast, create the summoned minion at the owner's position plus its summon offset; afterwards, while the minion lives, keep it on the hero's faction and fade it (and everything it carries) in over the fade frames; once the minion is gone remove this component (TC 0x91) from the owner
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local free operator+ removed (the header member operator+ is the same inline member-wise computation).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
@@ -92,7 +93,7 @@ class CTCSummonSpell { public:
     unsigned char _pad24[0x28 - 0x24];
     long FrameCount;                                    // +0x28
     void CreateMinion(const C3DVector& pos, const C3DVector* facing);   // 0x0079ACC0
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 #pragma pack(pop)
 

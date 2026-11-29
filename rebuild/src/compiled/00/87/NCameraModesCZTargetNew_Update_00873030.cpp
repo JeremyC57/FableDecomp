@@ -1,5 +1,5 @@
 // NCameraModes::CZTargetNew::Update() -- refresh the coordinate system, place the camera, look at the observed thing's focal point and pull the look-at towards a live target's firing point
-// Leaf: ?Update@CZTargetNew
+// Leaf: ?Update@CZTargetNew@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00873030, 293 bytes (+ int3 padding), plain `ret`.
 // Callees: virtual slot 24 UpdateCoordSystem (+0x60, 0x00872EC0), CZTargetNew::GetCameraPosition() 0x00872AF0 (C3DVector
@@ -115,7 +115,7 @@ public:
 class CZTargetNew : public CBase {
 public:
     C3DVector GetCameraPosition();                      // 0x00872AF0
-    void Update();
+    virtual void Update();
 };
 }
 

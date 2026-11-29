@@ -1,6 +1,6 @@
 // NUISystem::CSlider::RevertValue() -- restore the value the slider had before editing, push it into every action's target and re-run the actions
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0054ABE0, 167 bytes (+ int3 padding), `ret`.
-// Leaf: RevertValue
+// Leaf: ?RevertValue@CSlider@NUISystem@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount are the header CCPPointerInfo's (same offsets).
 // Callees: CManager::GetInstance() @ 0x0041E5F2 (static `__fastcall`); the front-end manager's virtual slot 14
 //   (+0x38), called with each action (descriptive name ExecuteAction, as in the landed twin).
@@ -53,7 +53,7 @@ class CSlider : public CSprite { public:                       // vtables 0x0124
     CComponent*   PAcceptButton;                 // +0x1e8
     virtual void a00();
     virtual void b00();
-    void RevertValue();
+    virtual void RevertValue();
 };
 #pragma pack(pop)
 }

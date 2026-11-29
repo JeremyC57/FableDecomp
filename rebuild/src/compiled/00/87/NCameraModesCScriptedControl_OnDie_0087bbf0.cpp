@@ -1,5 +1,5 @@
 // NCameraModes::CScriptedControl::OnDie() -- when the script module is finished, restore the initial camera: go-to point = its position, look-at point = position + forward * distance to the observed thing (1 when gone), the FOV, and a camera cut
-// Leaf: OnDie
+// Leaf: ?OnDie@CScriptedControl@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation); local GetLength respelled GetMagnitude (the header / FableWin.pdb method, same computation).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0087BBF0, length 298 bytes (`ret`).
 // Callees: the script module's virtual slot 7 (+0x1c, bool; descriptive IsFinished), NCameraModes::CBase::GetObservedThing()
@@ -91,7 +91,7 @@ public:
     float              ObservedThingMeshHeightOnInit;     // +0xac
     CCamera            InitCamera;                        // +0xb0
     void OnInit();
-    void OnDie();
+    virtual void OnDie();
 };
 
 void CScriptedControl::OnDie()

@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleTransitionBetweenPoints::IsFinished() -- true when self-termination is allowed (not PreventSelfTermination, SelfTerminate set) and the current frame is past EndFrame
-// Leaf: IsFinished
+// Leaf: ?IsFinished@CScriptModuleTransitionBetweenPoints@NCameraModes@@UBE_NXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00852090, length 41 bytes.
 // Callees: GFGetCurrentFrame @ 0x0049D870 (`__fastcall`, no arguments).
@@ -53,7 +53,7 @@ struct CScriptModuleTransitionBetweenPoints : CScriptModuleBase {
     long      EndFrame;                              // +0x84
     float     FOV;                                   // +0x88
     bool      PreventSelfTermination;                // +0x8c
-    bool IsFinished() const;
+    virtual bool IsFinished() const;
 };
 
 bool CScriptModuleTransitionBetweenPoints::IsFinished() const

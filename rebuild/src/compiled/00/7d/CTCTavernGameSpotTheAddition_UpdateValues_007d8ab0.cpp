@@ -1,5 +1,5 @@
 // CTCTavernGameSpotTheAddition::UpdateValues() -- settle the round through CTCTavernGame::UpdateValues, award the guess-the-addition prize once (only when prizes are enabled; lower time wins), report score and winning streak to the online scoreboard and keep the best sorting time
-// Leaf: ?UpdateValues@CTCTavernGameSpotTheAddition
+// Leaf: ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -110,7 +110,7 @@ class CTCTavernGame { public:
     void GivePrize();                        // 0x005EB590
 };
 struct CTCTavernGameSpotTheAddition : CTCTavernGame {
-    bool UpdateValues();
+    virtual bool UpdateValues();
 };
 
 bool CTCTavernGameSpotTheAddition::UpdateValues()

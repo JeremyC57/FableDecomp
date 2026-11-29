@@ -1,5 +1,5 @@
 // CTCTavernGame::GetPlayersMoney() -- the tavern game def's "PlayersMoney" text followed by the player's money (less the stake when the previous state was 4, bet placed)
-// Leaf: GetPlayersMoney
+// Leaf: ?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005EA250, 182 bytes (`ret 4`: the CWideString result's hidden pointer).
 // Callees: as GetBet 0x005EA1A0: CDefClassBase::GetSubDef_005ed4a0 @ 0x005ED4A0, CWideString() @ 0x0099AED0, FormatWideString
 // @ 0x0099BA70 (L"%d"), CWideString(const CWideString&) @ 0x0099B720, ~CWideString @ 0x0099B510, CTCTavernGame::GetText
@@ -52,7 +52,7 @@ class CTCTavernGame { public:
     unsigned char _pad44[0xc4 - 0x44];
     long PreviousTavernGameState;                               // +0xc4 ETavernGameStates
     CWideString GetText(unsigned long textId);          // 0x005E9E70
-    CWideString GetPlayersMoney();
+    virtual CWideString GetPlayersMoney();
 };
 
 CWideString CTCTavernGame::GetPlayersMoney()

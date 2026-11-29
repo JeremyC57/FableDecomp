@@ -1,5 +1,5 @@
 // NUISystem::CSpellContainer::AcceptAssignments() -- forget the pending spell and make the current children the new base spells
-// Leaf: AcceptAssignments
+// Leaf: ?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount, Destroy->DeleteFunc, Item->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00545670, 163 bytes (plain `ret`).
 // Callees: each released count block's `__fastcall` destroy thunk (+0x04, on the item at +0x08), operator delete @ 0x00BFE9BC.
@@ -36,7 +36,7 @@ public:
     CCountedVector<CComponent> BaseSpells;         // +0x15c
     CComponent*   NewSpellComponent;               // +0x168 NewSpell.first
     unsigned long NewSpellIndex;                   // +0x16c NewSpell.second
-    void AcceptAssignments();
+    virtual void AcceptAssignments();
 };
 
 void CSpellContainer::AcceptAssignments()

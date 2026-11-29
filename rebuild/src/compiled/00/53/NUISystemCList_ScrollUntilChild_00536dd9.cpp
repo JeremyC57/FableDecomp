@@ -1,3 +1,4 @@
+// Leaf: ?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z
 // NUISystem::CList::ScrollUntilChild(CComponent* child) -- select the scrolling child equal to child: unless it is already selected or the list has pending deletions, step the old selection out and the new one in, sync the non-scrolling children's selection states and play the list move (or end) sound; stamp the last input time
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00536DD9, 662 bytes; frame-pointer size TU (as ScrollDownProcess 0x00537302).
 #include "fable_compiler.h"
@@ -120,7 +121,7 @@ class CList : public CComponent { public:
     float               LastInputTime;               // +0x160
     Vector<CComponent*> ScrollingChildren;           // +0x164
     Vector<CComponent*> NonScrollingChildren;        // +0x170
-    void ScrollUntilChild(CComponent* child);
+    virtual void ScrollUntilChild(CComponent* child);
 };
 
 void CList::ScrollUntilChild(CComponent* child)

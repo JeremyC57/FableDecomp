@@ -1,5 +1,5 @@
 // CTCTavernGameCoinGolf::GetAdditionalInfo() -- the def's "additional info" text followed by "<course>/<courses>": the current course + 1 and the coin-golf def's course count
-// Leaf: GetAdditionalInfo
+// Leaf: ?GetAdditionalInfo@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D3700, 287 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameCoinGolf vtable 0x0126F49C slot 46 (Ego_r.pdb `?GetAdditionalInfo@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ`;
 // the manifest row says "vfunc_46").
@@ -50,7 +50,7 @@ class CTCTavernGame { public:
 };
 
 class CTCTavernGameCoinGolf : public CTCTavernGame { public:
-    CWideString GetAdditionalInfo();
+    virtual CWideString GetAdditionalInfo();
 };
 
 CWideString CTCTavernGameCoinGolf::GetAdditionalInfo()

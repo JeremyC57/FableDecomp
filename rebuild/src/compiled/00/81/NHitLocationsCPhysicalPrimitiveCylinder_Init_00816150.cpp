@@ -8,7 +8,7 @@
 //   second ',' marker cannot reuse its word and takes the dead `context` slot as retail. The float TransferIn instantiation is
 //   given a same-TU noinline body (template instantiation compiled in retail's TU): with it VC7.1 knows &value does not
 //   escape and lays the traits temporary and the value on the same word (two separate lea's, as retail).
-// Leaf: ?Init@CPhysicalPrimitiveCylinder@
+// Leaf: ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
 #include <string.h>
 #pragma pack(push, 1)
 template <class T> class CBasicString { public:
@@ -75,7 +75,7 @@ struct CPhysicalPrimitiveCylinder {
     CDefString BaseName;                        // +0x04
     float      Radius;                          // +0x08
     float      Height;                          // +0x0c
-    bool Init(CPersistContext& context, const CCharString& text);
+    virtual bool Init(CPersistContext& context, const CCharString& text);
 };
 
 bool CPhysicalPrimitiveCylinder::Init(CPersistContext& context, const CCharString& text)

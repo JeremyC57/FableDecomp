@@ -1,3 +1,4 @@
+// Leaf: ?OnInitialActivate@CTCTavernGameSpotTheAddition@@UAEXXZ
 // CTCTavernGameSpotTheAddition::OnInitialActivate() -- run the tavern-game activation, find the owner's free game-position action point, create the game piece named by the sub def, then look through the owner's linked things (component 0x21) for the first live one whose type matches the def's cover type: remember it with its position and frame, and lay the cover over the board unless the game is already showing
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
@@ -131,7 +132,7 @@ struct CTCTavernGameSpotTheAddition : public CTCBase {
     void PositionCover(float t);
     public:
                         // 0x007D7F10
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 #pragma pack(pop)
 

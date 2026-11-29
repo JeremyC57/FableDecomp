@@ -1,5 +1,5 @@
 // NCameraModes::CStringAndCageBase::OnInit() -- start the string-and-cage camera: inherit the current string/cage lengths and height from a previous string-and-cage mode (with an expansion timer when the new string is longer), else measure them from the go-to point or, with no previous mode, take the desired values and place the camera behind the thing; then schedule the next auto-go-behind frame
-// Leaf: OnInit
+// Leaf: ?OnInit@CStringAndCageBase@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -90,7 +90,7 @@ public:
     float CurrentCageRadius;                                 // +0xb8
     long  NextAutoGoBehindWF;                                // +0xbc
     long  TimerForExpansion;                                 // +0xc0
-    void OnInit();
+    virtual void OnInit();
 };
 void CStringAndCageBase::OnInit()
 {

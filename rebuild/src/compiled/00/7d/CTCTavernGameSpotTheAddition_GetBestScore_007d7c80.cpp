@@ -1,5 +1,5 @@
 // CTCTavernGameSpotTheAddition::GetBestScore() -- the "best score" text from the tavern-game def, followed by the hero's best spot-the-addition time (one decimal) when one has been set
-// Leaf: GetBestScore
+// Leaf: ?GetBestScore@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D7C80, 212 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameSpotTheAddition vtable 0x0126F814 slot 43. Ego_r.pdb `?GetBestScore@...@@UAE?AVCWideString@@XZ`.
 // Callees: CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; CTCTavernGame::GetHeroStats(CTCHeroStats**)
@@ -74,7 +74,7 @@ class CTCTavernGame { public:
 };
 
 struct CTCTavernGameSpotTheAddition : CTCTavernGame {
-    CWideString GetBestScore();
+    virtual CWideString GetBestScore();
 };
 
 CWideString CTCTavernGameSpotTheAddition::GetBestScore()

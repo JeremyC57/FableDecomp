@@ -1,5 +1,5 @@
 // Flags: 
-// Leaf: ?Render@CView3DBase@NDisplayView@@QAEXABVCInterpolationInfo@@_N@Z
+// Leaf: ?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
 // Shared donor layouts remain visible alongside the retail call views below.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -177,7 +177,7 @@ struct CView3DBase : CViewBase {
     virtual CCamera GetCamera(const CInterpolationInfo&); // vslot 4
     CIEngine* PEngine; C2DBoxF Window; CCameraMovementInfo CameraMovementInfo;
     void UpdateCameraMovementInfo(const CCamera&);
-    void Render(const CInterpolationInfo&,bool);
+    virtual void Render(const CInterpolationInfo&,bool);
 };
 struct CView3DThirdPerson : CView3DBase { CCamera GetCamera(const CInterpolationInfo&); };
 }

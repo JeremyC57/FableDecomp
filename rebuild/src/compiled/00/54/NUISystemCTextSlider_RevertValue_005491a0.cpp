@@ -1,3 +1,4 @@
+// Leaf: ?RevertValue@CTextSlider@NUISystem@@UAEXXZ
 // NUISystem::CTextSlider::RevertValue() -- restore the original selection, push it into every action's target and re-run the actions
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005491A0, 135 bytes (+9 int3). __fastcall, `ret`.
@@ -55,7 +56,7 @@ class CTextSlider : public CDraggableInto { public:            // vtables 0x0124
     CTextSlider(long id);
     virtual void v000();
     void Initialize();                           // 0x00549B20
-    void RevertValue();
+    virtual void RevertValue();
 };
 }
 struct CSliderValue { unsigned char _pad[8]; unsigned long Selected; };          // +0x08

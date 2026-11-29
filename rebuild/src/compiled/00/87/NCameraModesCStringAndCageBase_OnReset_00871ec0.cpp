@@ -1,5 +1,5 @@
 // NCameraModes::CStringAndCageBase::OnReset() -- snap the string-and-cage camera: put it behind the observed thing (the thing's position less its flattened, normalised facing times the desired string length, raised by the desired height offset) and look at the thing's camera focal point
-// Leaf: OnReset
+// Leaf: ?OnReset@CStringAndCageBase@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00871EC0, 270 bytes (+2 int3 padding), `ret`.
 // Callees: NCameraModes::CBase::GetObservedThing() const 0x0084F1B0, CThing::GetPos() const 0x004C73D0
@@ -52,7 +52,7 @@ class CStringAndCageBase : public CBase {
 public:
     float DesiredHeightOffset;                               // +0xa4
     float DesiredStringLength;                               // +0xa8
-    void OnReset();
+    virtual void OnReset();
 };
 void CStringAndCageBase::OnReset()
 {

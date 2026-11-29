@@ -10,7 +10,7 @@
 // AND a user copy constructor (without it the result lands in a frame temporary and is copied with two moves), the
 // two 0.0f arguments are immediates, the component is re-read for the HideComponent call, and the base OnActivate is the
 // shared tail of both paths (`jmp`).
-// Leaf: OnActivate@CRedefinerList
+// Leaf: ?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
 
 
 class C2DVector { public:
@@ -48,7 +48,7 @@ class CRedefinerList : public CScrollableList { public:
     unsigned char _pad184[0x08];                        // +0x184
     CComponent*   m_pComponent;                         // +0x18c
     void Refresh();                                     // 0x00557000
-    void OnActivate();
+    virtual void OnActivate();
 };
 
 void CRedefinerList::OnActivate()

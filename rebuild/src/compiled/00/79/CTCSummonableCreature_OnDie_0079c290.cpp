@@ -1,5 +1,5 @@
 // CTCSummonableCreature::OnDie() -- when the dying creature was killed by a summoned creature of no higher summon level and of a different def, hand the dead creature's def to the killer's summoner's summon spell, at the dead creature's position pushed along its velocity and facing back against it
-// Leaf: OnDie
+// Leaf: ?OnDie@CTCSummonableCreature@@UAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079C290, 336 bytes (`ret`); CTCSummonableCreature vtable 0x0126C41C slot 13.
@@ -85,7 +85,7 @@ public:
     const CSummonableCreatureDef* PDef;             // +0x0c
     bool                          HasBeenSummoned;  // +0x10
     CBaseIntelligentPointer       Summoner;         // +0x11
-    void OnDie();
+    virtual void OnDie();
 };
 #pragma pack(pop)
 

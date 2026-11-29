@@ -1,3 +1,4 @@
+// Leaf: ?SetPositionToNavigateTo@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
 // CTCPhysicsNavigator::SetPositionToNavigateTo(const C3DVector& pos) -- if the navigator accepts a target (virtual slot 41), stores it and marks the body as moving
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00726920, length 53 bytes.
@@ -49,7 +50,7 @@ struct CTCPhysicsNavigator : CTCPhysicsStandard {
     C3DVector ForcedMoveToPos;                 // +0xa1
     bool ForcedMoveToPosSet : 1;               // +0xad bit 0
     bool ForcedMoveToPosUsePhysics : 1;        // +0xad bit 1
-    void SetPositionToNavigateTo(const C3DVector& pos);
+    virtual void SetPositionToNavigateTo(const C3DVector& pos);
 };
 #pragma pack(pop)
 

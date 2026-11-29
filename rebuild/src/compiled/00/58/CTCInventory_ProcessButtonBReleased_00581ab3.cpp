@@ -1,3 +1,4 @@
+// Leaf: ?ProcessButtonBReleased@CTCInventory@@UAEXXZ
 // CTCInventory::ProcessButtonBReleased() -- when neither suppress flag (+0x1cc, +0x1cd) is set, dispatch on the menu mode at +0x1c: 0 -> slot 32, 1 -> slot 46(0)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581AB3, length 46 bytes (no padding: slot 60 follows at 0x00581AE1).
 // Vtable 0x01250DE4 (CTCInventory, rtti-vtables.tsv) slot 59 (ProcessButtonBReleased, named from the landed slot 58/61
@@ -62,7 +63,7 @@ class CTCInventory { public:                            // vtable 0x01250DE4
     unsigned char _pad_0x20[0x1cc - 0x20];
     bool m_suppressA;                          // +0x1cc
     bool m_suppressB;                          // +0x1cd
-    void ProcessButtonBReleased();
+    virtual void ProcessButtonBReleased();
 };
 
 void CTCInventory::ProcessButtonBReleased()

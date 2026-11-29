@@ -1,5 +1,5 @@
 // CThingAICreature::WorldUpdate() -- per-frame update of an AI creature: the optional combat stress test, the action, the creature-base update, the movement vector from the last position, then (alive) movement and animation by distance from the camera and the weapon trails; always false
-// Leaf: WorldUpdate
+// Leaf: ?WorldUpdate@CThingAICreature@@UAE_NXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLength respelled GetMagnitude (the header / FableWin.pdb method, same computation).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00834760, length 328 bytes (plain `ret`, no frame pointer; Ego_r.pdb
@@ -88,7 +88,7 @@ public:
     void UpdateMovement(float distanceToCamera);
     public:
                // 0x008326A0
-    bool WorldUpdate();
+    virtual bool WorldUpdate();
 };
 #pragma pack(pop)
 

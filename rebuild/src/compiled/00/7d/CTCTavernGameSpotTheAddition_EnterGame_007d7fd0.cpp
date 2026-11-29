@@ -1,5 +1,5 @@
 // CTCTavernGameSpotTheAddition::EnterGame() -- tavern-game EnterGame, camera onto the def's camera point, timer reset, then the pointer piece is created from the game def and placed at the game position raised by the pointer height
-// Leaf: ?EnterGame@CTCTavernGameSpotTheAddition
+// Leaf: ?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D7FD0, 234 bytes (plain `ret`); CTCTavernGameSpotTheAddition vtable
 // 0x0126F814 slot 29. Ego_r.pdb `?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ`.
@@ -90,7 +90,7 @@ struct CTCTavernGameSpotTheAddition : CTCTavernGame {
     CRightHandedSet GamePositionRHSet;          // +0x14d
     C3DVector     GamePositionPos;              // +0x165
     void GetDef(CDefPointer<const CTavernGameSpotTheAdditionDef>* out) { ParentThing->PDef->GetSubDef(out); }
-    void EnterGame();
+    virtual void EnterGame();
 };
 
 void CTCTavernGameSpotTheAddition::EnterGame()

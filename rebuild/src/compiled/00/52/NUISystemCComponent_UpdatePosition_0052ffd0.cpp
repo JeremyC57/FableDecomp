@@ -1,5 +1,5 @@
 // NUISystem::CComponent::UpdatePosition(float) -- advance the position move by dt along a decelerating curve (snap to the target when the move time is up) and derive the render position and the saved (screen-converted when scaled) render position, both scaled by and offset from the parent unless position-independent
-// Leaf: UpdatePosition
+// Leaf: ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0052FFD0, 644 bytes (+ int3 padding), `ret 4`.
 // Callees: pow(float, int) (VC7.1 math.h overload, inline _Pow_int), ConvertToScreen 0x0052E580 (__fastcall, C2DVector by value), virtual IsPositionScaled (+0x1d4) / IsPositionIndependent (+0x198).
 // Note: the saved render position offset goes through a free inline Add(a, b) helper -- the member operator+= / explicit forms load RenderPositionSave.X first (x87 operand order), the helper keeps retail fld [RelativeRenderPosition.X] first.
@@ -48,7 +48,7 @@ class CComponent { public:
     C2DVector RelativeRenderPosition;                   // +0x100
     C2DVector RelativeParentPosition;                   // +0x108
     C2DVector RelativeRenderZoom;                       // +0x110
-    void UpdatePosition(float dt);
+    virtual void UpdatePosition(float dt);
 };
 
 void CComponent::UpdatePosition(float dt)

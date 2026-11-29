@@ -3,7 +3,7 @@
 //   restore the start value and re-run the actions when it moved. Then the base state change, and a slider whose range is
 //   empty is made unselectable.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0054A990, 592 bytes, `ret 4`.
-// Leaf: ChangeState
+// Leaf: ?ChangeState@CSlider@NUISystem@@UAEXK@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount are the header CCPPointerInfo's (same offsets).
 // Callees: CManager::GetInstance 0x0041E5F2 (__fastcall); manager AddObserver (+0x08), RemoveObserver (+0x14),
 //   ExecuteAction (+0x38), GetLastInputResult (+0x84, descriptive); CObserver::ObserveEvent (+0x0C) and
@@ -127,7 +127,7 @@ class CSlider : public CChangingStateComponent { public:
     virtual void d138(); virtual void d139(); virtual void d140(); virtual void d141(); virtual void d142(); virtual void d143();
     virtual void d144(); virtual void d145(); virtual void d146(); virtual void d147(); virtual void d148();
     virtual void UpdateValue();                  // slot 150 (+0x258)
-    void ChangeState(unsigned long state);
+    virtual void ChangeState(unsigned long state);
 };
 #pragma pack(pop)
 

@@ -1,5 +1,5 @@
 // CTCRotate::FrameUpdate() -- while rotating: flag the thing's draw state, rotate its orientation about RotationAxis by Timer*RotationSpeed, write it back, and remove this component (type 0x2A) once the timer passes its limit
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCRotate@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe 0x0072A570, 155 bytes (plain `ret`).
 // Callees: the thing's +0x60 physics/placement object virtual slot 72 (+0x120, GetOrientation, returns const
@@ -116,7 +116,7 @@ class CTCRotate { public:
     long      Timer;                                            // +0x20
     long      TimerLimit;                                       // +0x24
     bool      Rotating;                                         // +0x28
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCRotate::FrameUpdate()

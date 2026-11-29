@@ -2,7 +2,7 @@
 // Retry 10b: the alpha is a const REFERENCE to its float temporary (`const float& alpha = 1.0f - half * AlphaOffset;`, B-12 sweep), so it is homed in the dead `count` slot and pushed through eax as in retail; `half` is converted in each if/else arm (the two `mov [count],eax ; fild` pairs).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00544210, length 124 bytes (`ret 4`), slot 148 of vtable 0x012475C4 (NUISystem::CSpellContainerList).
 // Float pool: 0x0122DCB4 = 2^32 (unsigned-to-float fix-up), 0x0122DED8 = 1.0f. Layout as 0x00544480 (PositionOffset +0x180, AlphaOffset +0x188).
-// Leaf: InitialiseOffsets
+// Leaf: ?InitialiseOffsets@CSpellContainerList@NUISystem@@UAEXK@Z
 namespace NUISystem {
 
 struct C2DVector { float X, Y; };
@@ -56,7 +56,7 @@ class CSpellContainerList { public:                     // vtable 0x012475C4 (pr
     long          SpellToAssign;                 // +0x17c
     C2DVector     PositionOffset;                // +0x180
     float         AlphaOffset;                   // +0x188
-    void InitialiseOffsets(unsigned long count);
+    virtual void InitialiseOffsets(unsigned long count);
 };
 
 void CSpellContainerList::InitialiseOffsets(unsigned long count)

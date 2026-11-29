@@ -1,0 +1,198 @@
+addr       parity           behav  name
+0052cee0   RELOCATION_MATCH PASS   vfunc_134
+0052cf10   RELOCATION_MATCH PASS   GetCurrentState
+0052ffd0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0052ffd0   RELOCATION_MATCH PASS   UpdatePosition
+00531ba0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00531ba0   WARN RELOC_NAME: ?ConvertToScreen@@YI?AVC2DVector@@V1@@Z -> 0052e580 labelled 'NUISystem::CUIScreenUnitConverter::ConvertVector'
+00531ba0   RELOCATION_MATCH PASS   AddPositionChild
+005360b1   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005360b1   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+005360b1   RELOCATION_MATCH PASS   SetSelectedChild
+00536dd9   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00536dd9   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+00536dd9   RELOCATION_MATCH PASS   ScrollUntilChild
+0053706f   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0053706f   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053706f   RELOCATION_MATCH PASS   ScrollUntilChildContaining
+00537956   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00537956   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+00537956   RELOCATION_MATCH PASS   ChangePosition
+0053fcd0   RELOCATION_MATCH PASS   AddFakeChild
+00544110   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00544110   MATCH            PASS   ShowSpellSelectionChild
+00544190   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00544190   MATCH            PASS   HideSpellSelectionChild
+00544210   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00544210   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00544210   RELOCATION_MATCH PASS   InitialiseOffsets
+00545670   RELOCATION_MATCH PASS   AcceptAssignments
+00545df0   RELOCATION_MATCH PASS   AddChildAndSetOffsets
+005491a0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005491a0   RELOCATION_MATCH PASS   RevertValue
+0054a990   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0054a990   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0054a990   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054a990   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0054a990   RELOCATION_MATCH PASS   ChangeState
+0054abe0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0054abe0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054abe0   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0054abe0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0054abe0   RELOCATION_MATCH PASS   RevertValue
+0054fb10   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+0054fb10   RELOCATION_MATCH PASS   ForceWidth
+005562a0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005562a0   RELOCATION_MATCH PASS   OnDeactivate
+00556580   RELOCATION_MATCH PASS   OnDeactivate
+005570f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005570f0   RELOCATION_MATCH PASS   OnActivate
+0055c560   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0055c560   RELOCATION_MATCH PASS   Initialise
+0055c5b0   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0055c5b0   RELOCATION_MATCH PASS   vfunc_151
+00581ab3   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581ab3   MATCH            PASS   ProcessButtonBReleased
+005c2fe1   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+005c2fe1   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c2fe1   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+005cac8d   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+005cac8d   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005cac8d   RELOCATION_MATCH PASS   CloseInventory
+005cc6f3   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cc6f3   RELOCATION_MATCH PASS   CloseInventory
+005ea1a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ea1a0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ea1a0   RELOCATION_MATCH PASS   GetBet
+005ea250   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ea250   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ea250   RELOCATION_MATCH PASS   GetPlayersMoney
+005fd0b0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fd0b0   RELOCATION_MATCH PASS   ProcessButtonBReleased
+00602f30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00602f30   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00602f30   WARN RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+00602f30   RELOCATION_MATCH PASS   ProcessButtonAReleased
+0061b530   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b530   RELOCATION_MATCH PASS   ProcessInventoryInputUp
+0061b560   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b560   RELOCATION_MATCH PASS   ProcessInventoryInputDown
+0069e980   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineInterpolationInfo (engine/CEngineInterpolationInfo.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0069e980   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+0069e980   WARN RELOC_NAME: ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A -> 013b8384 labelled 'PRenderManager'
+0069e980   WARN RELOC_NAME: ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ -> 00640020 labelled 'CViewBase::GetDisplayEngine'
+0069e980   WARN RELOC_NAME: ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ -> 00640000 labelled 'CViewBase::GetDisplayEngine'
+0069e980   WARN RELOC_NAME: ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00437d00 labelled '_global::Forward_Draw_via0x210_00437d00'
+0069e980   WARN RELOC_NAME: ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00437660 labelled '_global::Forward_Draw_via0x198_00437660'
+0069e980   WARN RELOC_NAME: ?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> 00438000 labelled '_global::Forward_Draw_via0x238_00438000'
+0069e980   RELOCATION_MATCH PASS   vfunc_3
+006a2540   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a2540   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+006a2540   WARN RELOC_NAME: ?SortCarrySlots@@YIXPAUCCarrySlot@@0UCKeyPairCompareLess@@@Z -> 006a3f20 labelled '_global::Sort_SElement12_006a3f20'
+006a2540   RELOCATION_MATCH PASS   OnCreate
+00725a30   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00725a30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00725a30   WARN SHARED_HEADER_AVAILABLE CTCPhysicsControlled (engine/CTCPhysicsControlled.h)
+00725a30   RELOCATION_MATCH PASS   GetPossibleCollidedWithArea
+00726920   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00726920   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00726920   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+00726920   WARN SHARED_HEADER_AVAILABLE CTCPhysicsNavigator (engine/CTCPhysicsNavigator.h)
+00726920   MATCH            PASS   SetPositionToNavigateTo
+007275c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007275c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007275c0   WARN RELOC_NAME: ?GetSubDef_007086f0@CDefClassBase@@QAE_NAAV?$CDefPointer@VCTextureReplacementDef@@@@@Z -> 007086f0 labelled 'CDefClassBase::GetSubDef<CTextureReplacementDef>'
+007275c0   RELOCATION_MATCH PASS   OnCreate
+00728470   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00728470   WARN SHARED_HEADER_AVAILABLE CTCRandomAppearanceMorph (engine/CTCRandomAppearanceMorph.h)
+00728470   RELOCATION_MATCH PASS   OnCreate
+0072a570   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0072a570   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0072a570   WARN SHARED_HEADER_AVAILABLE CTCRotate (engine/CTCRotate.h)
+0072a570   RELOCATION_MATCH PASS   FrameUpdate
+00731e20   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CSpotLightDef (engine/CSpotLightDef.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00731e20   WARN SHARED_HEADER_AVAILABLE CTCSpotLight (engine/CTCSpotLight.h)
+00731e20   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 41
+  0052cee0 RELOCATION_MATCH NUISystem::CChangingStateComponent::?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z
+  0052cf10 RELOCATION_MATCH NUISystem::CChangingStateComponent::?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+  0052ffd0 RELOCATION_MATCH NUISystem::CComponent::?UpdatePosition@CComponent@NUISystem@@UAEXM@Z
+  00531ba0 RELOCATION_MATCH NUISystem::CComponent::?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
+  005360b1 RELOCATION_MATCH NUISystem::CList::?SetSelectedChild@CList@NUISystem@@UAEXJ@Z
+  00536dd9 RELOCATION_MATCH NUISystem::CList::?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z
+  0053706f RELOCATION_MATCH NUISystem::CList::?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z
+  00537956 RELOCATION_MATCH NUISystem::CList::?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  0053fcd0 RELOCATION_MATCH NUISystem::CViewport::?AddFakeChild@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
+  00544110 MATCH NUISystem::CSpellContainerList::?ShowSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ
+  00544190 MATCH NUISystem::CSpellContainerList::?HideSpellSelectionChild@CSpellContainerList@NUISystem@@UAEXXZ
+  00544210 RELOCATION_MATCH NUISystem::CSpellContainerList::?InitialiseOffsets@CSpellContainerList@NUISystem@@UAEXK@Z
+  00545670 RELOCATION_MATCH NUISystem::CSpellContainer::?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ
+  00545df0 RELOCATION_MATCH NUISystem::CSpellContainer::?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  005491a0 RELOCATION_MATCH NUISystem::CTextSlider::?RevertValue@CTextSlider@NUISystem@@UAEXXZ
+  0054a990 RELOCATION_MATCH NUISystem::CSlider::?ChangeState@CSlider@NUISystem@@UAEXK@Z
+  0054abe0 RELOCATION_MATCH NUISystem::CSlider::?RevertValue@CSlider@NUISystem@@UAEXXZ
+  0054fb10 RELOCATION_MATCH NUISystem::CText::?ForceWidth@CText@NUISystem@@UAEXM@Z
+  005562a0 RELOCATION_MATCH NUISystem::CScrollableList::?OnDeactivate@CScrollableList@NUISystem@@UAEXXZ
+  00556580 RELOCATION_MATCH NUISystem::CRedefinerList::?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ
+  005570f0 RELOCATION_MATCH NUISystem::CRedefinerList::?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
+  0055c560 RELOCATION_MATCH NUISystem::CMouseCursor::?Initialise@CMouseCursor@NUISystem@@UAEXXZ
+  0055c5b0 RELOCATION_MATCH NUISystem::CMouseCursor::?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+  00581ab3 MATCH CTCInventory::?ProcessButtonBReleased@CTCInventory@@UAEXXZ
+  005c2fe1 RELOCATION_MATCH CTCInventoryWeapons::?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  005cac8d RELOCATION_MATCH CTCInventoryWeapons::?CloseInventory@CTCInventoryWeapons@@UAEXXZ
+  005cc6f3 RELOCATION_MATCH CTCInventoryStats::?CloseInventory@CTCInventoryStats@@UAEXXZ
+  005ea1a0 RELOCATION_MATCH CTCTavernGame::?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ
+  005ea250 RELOCATION_MATCH CTCTavernGame::?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ
+  005fd0b0 RELOCATION_MATCH CTCInventoryMap::?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ
+  00602f30 RELOCATION_MATCH CTCInventoryMap::?ProcessButtonAReleased@CTCInventoryMap@@UAEXXZ
+  0061b530 RELOCATION_MATCH CTCInventoryQuests::?ProcessInventoryInputUp@CTCInventoryQuests@@UAEXXZ
+  0061b560 RELOCATION_MATCH CTCInventoryQuests::?ProcessInventoryInputDown@CTCInventoryQuests@@UAEXXZ
+  0069e980 RELOCATION_MATCH NDisplayView::CView3DBase::?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+  006a2540 RELOCATION_MATCH CTCCarrying::?OnCreate@CTCCarrying@@UAEXXZ
+  00725a30 RELOCATION_MATCH CTCPhysicsControlled::?GetPossibleCollidedWithArea@CTCPhysicsControlled@@UBE?AVC2DBoxI@@XZ
+  00726920 MATCH CTCPhysicsNavigator::?SetPositionToNavigateTo@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+  007275c0 RELOCATION_MATCH CTCSimpleAppearanceMorph::?OnCreate@CTCSimpleAppearanceMorph@@UAEXXZ
+  00728470 RELOCATION_MATCH CTCRandomAppearanceMorph::?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ
+  0072a570 RELOCATION_MATCH CTCRotate::?FrameUpdate@CTCRotate@@UAEXXZ
+  00731e20 RELOCATION_MATCH CTCSpotLight::?OnCreate@CTCSpotLight@@UAEXXZ

@@ -1,3 +1,4 @@
+// Leaf: ?ProcessButtonAReleased@CTCInventoryMap@@UAEXXZ
 // CTCInventoryMap::ProcessButtonAReleased() -- A released on the map screen: in selection state 1 with the world map active and a region chosen, leaves the world map (drops the map primitives, starts the mini-map file loading for the region, rebuilds the quest and teleport markers and re-selects); in state 0 with teleporting allowed and the screen not opened from the hero-information screens, teleports to the active region; otherwise the base handler
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
@@ -89,7 +90,7 @@ public:
     public:
            // 0x005FD1D0
     private: void TeleportToActiveRegion(); public:                 // 0x005FBFA0
-    void ProcessButtonAReleased();
+    virtual void ProcessButtonAReleased();
 };
 void CTCInventoryMap::ProcessButtonAReleased()
 {

@@ -1,5 +1,5 @@
 // CTCTavernGameCardSorting::GetBestScore() -- in the timed game type (1), the def's "best score" text followed by the hero's best sorting time (one decimal) when one is set; otherwise an empty string
-// Leaf: GetBestScore
+// Leaf: ?GetBestScore@CTCTavernGameCardSorting@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D5290, 260 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameCardSorting vtable 0x0126F5B4 slot 43 (GetBestScore, as ShoveHaPenny 0x007CF5B0 / SpotTheAddition 0x007D7C80).
 // Callees: CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; CTCTavernGame::GetHeroStats(CTCHeroStats**)
@@ -73,7 +73,7 @@ class CTCTavernGame { public:
 };
 
 struct CTCTavernGameCardSorting : CTCTavernGame {
-    CWideString GetBestScore();
+    virtual CWideString GetBestScore();
 };
 
 CWideString CTCTavernGameCardSorting::GetBestScore()

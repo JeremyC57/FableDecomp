@@ -1,5 +1,5 @@
 // CTCTavernGameCoinGolf::GetCurrentScore() -- the "current score" text from the tavern-game def followed by the score formatted with no decimals
-// Leaf: GetCurrentScore
+// Leaf: ?GetCurrentScore@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D2B70, 159 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameCoinGolf vtable 0x0126F49C slot 44. The catalog's "CTCTavernGameCardBase::GetCurrentScore" is a
 // propagated label: the body is byte-identical to CTCTavernGameShoveHaPenny's slot-44 body 0x007CF690.
@@ -64,7 +64,7 @@ class CTCTavernGame { public:
 };
 
 class CTCTavernGameCoinGolf : public CTCTavernGame { public:
-    CWideString GetCurrentScore();
+    virtual CWideString GetCurrentScore();
 };
 
 CWideString CTCTavernGameCoinGolf::GetCurrentScore()

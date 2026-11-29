@@ -1,5 +1,5 @@
 // CTCTavernGameSpotTheAddition::GetAdditionalInfo() -- the def's "additional info" text followed by "<round>/<rounds>": the current round + 1 and the number of rounds in the spot-the-addition def
-// Leaf: GetAdditionalInfo
+// Leaf: ?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D8160, 299 bytes (`ret 4`, CWideString by hidden pointer);
 // CTCTavernGameSpotTheAddition vtable 0x0126F814 slot 46 (Ego_r.pdb `?GetAdditionalInfo@CTCTavernGameSpotTheAddition@@UAE?AVCWideString@@XZ`;
 // the manifest row says "vfunc_46").
@@ -50,7 +50,7 @@ class CTCTavernGame { public:
 };
 
 struct CTCTavernGameSpotTheAddition : CTCTavernGame {
-    CWideString GetAdditionalInfo();
+    virtual CWideString GetAdditionalInfo();
 };
 
 CWideString CTCTavernGameSpotTheAddition::GetAdditionalInfo()

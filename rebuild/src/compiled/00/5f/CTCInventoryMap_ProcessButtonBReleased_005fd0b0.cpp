@@ -1,3 +1,4 @@
+// Leaf: ?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ
 // CTCInventoryMap::ProcessButtonBReleased() -- with no selection in progress the first B release clears the map screen's primitives and closes the screen; otherwise the base inventory handles it
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005FD0B0, 54 bytes (+10 int3). rtti/abs ref: vtable entry at 0x01257B88.
 // Callees: the map's primitive-handle clear-down @ 0x005FC510 (empties the primitive-handle vectors at +0x1AC, +0x1B8, ...),
@@ -31,7 +32,7 @@ struct CTCInventoryBase_Retail {
 class CTCInventoryMap : public CTCInventoryBase_Retail { public:
     unsigned char _pad_0x130[0x234 - 0x130];
     bool m_closing;                           // +0x234 (name from use)
-    void ProcessButtonBReleased();
+    virtual void ProcessButtonBReleased();
 public:
     void ResetPrimitiveHandles();   // 0x005FC510
 };
