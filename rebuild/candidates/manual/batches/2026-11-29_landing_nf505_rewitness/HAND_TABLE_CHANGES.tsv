@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z	0040f7e0	00816000	NF501 witness: leaf relocation of landed row 00816000 (func, other_spelling; target split_fixable)
+add	?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z	0072f750	00730070	NF501 witness: leaf relocation of landed row 00730070 (func, other_spelling; target agree_pdb)
+add	?FindIfActivated@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	007f7c10	007f7870	NF501 witness: leaf relocation of landed row 007f7870 (func, other_spelling; target agree_std)
+add	?FindIfNotActivated@@YIPAPAVCThing@@PAPAV1@0UCNotTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	007f7ef0	007f7870	NF501 witness: leaf relocation of landed row 007f7870 (func, no_self; target untracked)

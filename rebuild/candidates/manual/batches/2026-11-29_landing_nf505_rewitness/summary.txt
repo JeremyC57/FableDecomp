@@ -1,0 +1,24 @@
+rows by grade: {'MATCH': 2, 'RELOCATION_MATCH': 45}
+pairs by (table, self_check, sym_kind):
+  ('missing', 'no_self', 'func')	1
+  ('missing', 'other_spelling', 'func')	3
+  ('other_witness', 'no_self', 'data')	13
+  ('other_witness', 'no_self', 'func')	3
+  ('other_witness', 'no_self', 'vftable')	6
+  ('other_witness', 'other_spelling', 'func')	15
+  ('other_witness', 'self', 'c')	23
+  ('other_witness', 'self', 'data')	14
+  ('other_witness', 'self', 'func')	321
+  ('other_witness', 'self', 'vftable')	1
+  ('same_witness', 'other_spelling', 'func')	20
+  ('same_witness', 'self', 'func')	33
+R499-2 other-spelling pairs by (table, target status):
+  ('missing', 'agree_pdb')	1
+  ('missing', 'agree_std')	1
+  ('missing', 'split_fixable')	1
+  ('other_witness', 'split_fixable')	14
+  ('other_witness', 'split_unknown')	1
+  ('same_witness', 'split_fixable')	12
+  ('same_witness', 'split_unknown')	8
+rows with >= 1 missing pair: 3 of 47
+add lines: 4 in 1 files
