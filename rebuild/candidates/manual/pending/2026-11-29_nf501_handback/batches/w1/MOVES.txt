@@ -1,0 +1,7 @@
+4 surfaced_split agree_descriptive split_unknown
+1 surfaced_split agree_std split_unknown
+surfaced_split	007ae0e0	agree_std	split_unknown
+surfaced_split	0137cfd4	agree_descriptive	split_unknown
+surfaced_split	0137cfec	agree_descriptive	split_unknown
+surfaced_split	013b8bcc	agree_descriptive	split_unknown
+surfaced_split	013b8be4	agree_descriptive	split_unknown

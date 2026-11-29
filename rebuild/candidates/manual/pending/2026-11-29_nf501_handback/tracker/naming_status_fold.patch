@@ -1,0 +1,18 @@
+1c1
+< # NF501 copy of tools/decomp_pipeline/naming_status.py (working tree 2026-11-29): git stubbed, NS_ROOT / NS_OVERLAY
+---
+> # NF501 copy (+ the R498-5 fold list) of tools/decomp_pipeline/naming_status.py (working tree 2026-11-29): git stubbed, NS_ROOT / NS_OVERLAY
+403a404,410
+>     global FOLDS
+>     FOLDS = collections.defaultdict(list)
+>     _fp = P("rebuild", "oracles", "fold_list.tsv")
+>     if os.path.exists(_fp):
+>         for _l in open(_fp, encoding="utf-8").read().splitlines()[1:]:
+>             _x = _l.split("\t")
+>             if len(_x) > 2 and _x[0].strip(): FOLDS[_x[0].strip().lower().replace("0x", "").zfill(8)].append((norm(_x[1].strip()), norm(_x[2].strip())))
+440a448,452
+>         # R498-5 fold list (NF501 pilot): rebuild/oracles/fold_list.tsv `address  kept  folded  evidence`, one line per pair whose two
+>         # PDB-named bodies were compiled and graded equal at that address (same bytes, same relocation symbols and retail targets): the
+>         # linker folded them, so the folded spelling counts as the kept one there (as ??_E counts as ??_G).
+>         for _k, _f in FOLDS.get(t, ()):
+>             if _f in sp: sp.setdefault(_k, set()).update(sp.pop(_f))

@@ -704,3 +704,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - RHP6-7: a catalog Module relabel from a stand-in class to the real class goes through the catalog; source files keep their names.
     - The plan re-rank (advisor, 2026-11-29): four generators passed under 5%, and their hold reasons point at rows' local class
       models. The header lane's standing order is scripted local-model ports (HP7).
+  - **R501 (NF501, the table blind spot):**
+    - R501-1: a second witness of an existing (symbol, target) pair goes in a sidecar file the tracker reads
+      (`rebuild/oracles/datum_witnesses.tsv`), not in reloc_bindings.tsv. apply_table's `replace` / `rewitness` assume one witness per
+      pair. A sidecar line lists one row's datum binding, with a hash of the row's text. A covered `_$E` row closes only when every
+      datum listed for it is agree_pdb under that symbol. A line whose hash no longer matches the row is ignored.
+    - R501-2: an `_$E1` that only registers its atexit thunk closes as a chain (initializer -> thunk -> datum). The rule lands with the
+      thunk respells, since today it would move 0.
+    - R501-3: a split_pdb_multi address whose PDB-named bodies grade equal at it is folded by a fold list the tracker reads; 0x00A01C10
+      is the first.
+    - R501-4 / R501-5: a TU-local name bound at many targets is not a binding. Neither file-static datums nor `_$E<n>` thunk
+      references go in reloc_bindings.tsv.
+    - R501-6: R498-2 is not loosened for agree_std datums. `is_std()` accepts any `@std@@` name, including a game class static with an
+      std type. Such names are checked against Ego_r / FableWin by scope and member (a spelling family, like wchar_t).
+    - R501-7: a table-only batch is capped at 500 lines, with rows uncapped.
+    - Relocations for callee and witness checks are read with `reloc_identity.check`, not `nf.py xr`. `xr` keeps the addend, so a data
+      reference at an offset is looked up at the wrong address.

@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?Erase_00696970@CRetailTree@@QAEXPAUSNode@@@Z	00696970	012292e0	NF501 witness pass: leaf relocation of landed row 012292e0 resolved against retail (func; self check other_spelling; target split_unknown)
+add	?Erase@CRetailTree@@QAEXPAUSNode@@@Z	007ae0e0	01229d00	NF501 witness pass: leaf relocation of landed row 01229d00 resolved against retail (func; self check other_spelling; target agree_std)
+add	?Erase_007e8fe0@CRetailTree@@QAEXPAUSNode@@@Z	007e8fe0	01229e80	NF501 witness pass: leaf relocation of landed row 01229e80 resolved against retail (func; self check other_spelling; target split_unknown)
+add	?Erase_00999e50@CRetailTree@@QAEXPAUSNode@@@Z	00999e50	0122a4f0	NF501 witness pass: leaf relocation of landed row 0122a4f0 resolved against retail (func; self check other_spelling; target split_unknown)
+add	?Erase_009d8460@CRetailTree@@QAEXPAUSNode@@@Z	009d8460	0122a7c0	NF501 witness pass: leaf relocation of landed row 0122a7c0 resolved against retail (func; self check other_spelling; target split_unknown)
+add	_UPSIDE_DOWN_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION	0137cfd4	0121ad20	NF501 witness pass: leaf relocation of landed row 0121ad20 resolved against retail (c; self check other_spelling; target agree_descriptive)
+add	_UPSIDE_DOWN_LEFT_FORTY_FIVE_DEGREES_ORIENTATION	0137cfec	0121ad50	NF501 witness pass: leaf relocation of landed row 0121ad50 resolved against retail (c; self check other_spelling; target agree_descriptive)
+add	_FORTY_FIVE_DEGREES_ORIENTATION	013b8bcc	0121ac30	NF501 witness pass: leaf relocation of landed row 0121ac30 resolved against retail (c; self check other_spelling; target agree_descriptive)
+add	_UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0	NF501 witness pass: leaf relocation of landed row 0121acd0 resolved against retail (c; self check other_spelling; target agree_descriptive)

@@ -1,0 +1,28 @@
+--- a/tools/decomp_pipeline/naming_status.py
++++ b/tools/decomp_pipeline/naming_status.py
+@@ -395,6 +395,13 @@
+     ent = landed_rows()
+     cat = {r[0].lower(): r[1] for r in read_tsv(P("rebuild", "oracles", "auto-re-candidates.tsv"))[1:] if len(r) > 1}
+     by = table_spellings(open(P("rebuild", "oracles", "reloc_bindings.tsv"), encoding="utf-8", errors="replace").read())
++    global FOLDS
++    FOLDS = collections.defaultdict(list)
++    _fp = P("rebuild", "oracles", "fold_list.tsv")
++    if os.path.exists(_fp):
++        for _l in open(_fp, encoding="utf-8").read().splitlines()[1:]:
++            _x = _l.split("\t")
++            if len(_x) > 2 and _x[0].strip(): FOLDS[_x[0].strip().lower().replace("0x", "").zfill(8)].append((norm(_x[1].strip()), norm(_x[2].strip())))
+     leaf = {ad: leaf_of(e["Source"]) for ad, e in ent.items()}
+     # the measurement pass (lane_tools/self_symbols.py -> rebuild/oracles/self_symbols.tsv, ROADMAP NF302 Q3): the symbol each landed row's
+     # own object defines, read from the grade's own comparison. Trusted only when the grade matched (a DIFFER row may have graded another
+@@ -432,6 +439,11 @@
+             ls, how = resolve_leaf(toolclaim(t), sp)
+             self_leaf, self_how = (norm(ls), "full") if ls else (toolclaim(t), "full")
+         if self_leaf: sp.setdefault(self_leaf, set()).add("self")
++        # R498-5 fold list (NF501 pilot): rebuild/oracles/fold_list.tsv `address  kept  folded  evidence`, one line per pair whose two
++        # PDB-named bodies were compiled and graded equal at that address (same bytes, same relocation symbols and retail targets): the
++        # linker folded them, so the folded spelling counts as the kept one there (as ??_E counts as ??_G).
++        for _k, _f in FOLDS.get(t, ()):
++            if _f in sp: sp.setdefault(_k, set()).update(sp.pop(_f))
+         # The anonymous-namespace tag ?A0x<8 hex>@ is a per-translation-unit hash (from the source path): two rows naming one
+         # file-local global or function spell it with different hashes. Merge such spellings (prefer the PDB one, then the
+         # registered best guess, then the self) so a hash difference alone is not counted as a split (Codex p29 landing).

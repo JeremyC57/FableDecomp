@@ -1,0 +1,2 @@
+add 70 (by self check, target status): {('other_spelling', 'standin'): 8, ('other_spelling', 'split_fixable'): 9, ('other_spelling', 'agree_pdb'): 18, ('other_spelling', 'agree_std'): 6, ('other_spelling', 'agree_descriptive'): 2, ('other_spelling', 'split_unknown'): 11, ('self', 'agree_std'): 5, ('self', 'agree_pdb'): 4, ('other_spelling', 'agree_unverified'): 3, ('other_spelling', 'split_pdb_multi'): 1, ('self', 'split_fixable'): 1, ('no_self', 'split_fixable'): 2}
+held 20: {'multi_target': 6, 'e_thunk_symbol': 3, 'new_address': 11}

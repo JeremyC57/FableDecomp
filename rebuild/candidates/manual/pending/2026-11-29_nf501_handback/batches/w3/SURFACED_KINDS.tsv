@@ -1,0 +1,38 @@
+move	kind	target	new_spelling	self
+surfaced_split	letters_only	0064a37b	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z
+surfaced_split	other_name	004406d0	??1CThingPointerVector@@QAE@XZ	??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+surfaced_split	other_name	00440990	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+surfaced_split	other_name	0066ecbe	??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z	?CTCEnemy_SetFaction@@YIPAVCTCEnemy@@PAV1@HHHH@Z
+surfaced_split	other_name	006924b0	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+surfaced_split	other_name	00794ac0	?CTCUnholyPower_dtor@@YIXPAVCTCUnholyPower@@@Z	??1CTCUnholyPower@@UAE@XZ
+surfaced_split	other_name	007a73f0	?CTCBattleCharge_dtor@@YIXPAVCTCBattleCharge@@@Z	??1CTCBattleCharge@@UAE@XZ
+surfaced_split	other_name	00800020	?RecalculateMultiplier@CTCHaste@@QAEXXZ	?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ
+surfaced_split	other_name	0082e780	?CScriptedMapBrush_dtor@@YIXPAVCScriptedMapBrush@@@Z	??1CScriptedMapBrush@@UAE@XZ
+surfaced_split	other_name	0085d0a0	?Dtor@CThingMap@@QAEXXZ	??1CThingMap@NThingMap@@UAE@XZ
+surfaced_split	other_name	008b0a60	?Dtor@CCombatSequence2StrikeCombo@@QAEXXZ	??1CCombatSequenceBase@@UAE@XZ
+surfaced_split	other_name	008b0a60	?Dtor@CCombatSequence_WillPhysicalShield@@QAEXXZ	??1CCombatSequenceBase@@UAE@XZ
+surfaced_split	other_name	008cc330	?CModeSummonerSummon_dtor@@YIXPAUCModeSummonerSummon@@@Z	??1CModeSummonerSummon@NCreatureMode@@UAE@XZ
+surfaced_split	other_name	00b81cf0	?CEngineSimulationManager_dtor@@YIXPAVCEngineSimulationManager@@@Z	??1CEngineSimulationManager@@UAE@XZ
+surfaced_split	other_name	0129d25c	?g_InvalidSoundHandle@@3KA	?INVALID_SAMPLE_ID@@3KB
+surfaced_split	other_name	0129d25c	?g_InvalidSoundHandle@@3KB	?INVALID_SAMPLE_ID@@3KB
+surfaced_split	standin	00442190	?Cleanup_00442190@T@@QAEXXZ	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ
+surfaced_split	standin	00446000	?Run_00446000@Sub@@QAEXXZ	?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
+surfaced_split	standin	00529ad0	?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z	??1CThingHolySite@@UAE@XZ
+surfaced_split	standin	005c08e6	??0CElement20_005c08e6@@QAE@ABU0@@Z	??0CItem@NInventory@@QAE@ABV01@@Z
+surfaced_split	standin	006c7670	?CActiveFile_Base_006c7670@@YIXPAUCActiveFile@@@Z	?clear@?$_List_base@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXXZ
+surfaced_split	standin	0072d4d0	?clear@list_T_0072d510@std@@QAEXXZ	?clear@?$_List_base@VCUndeadFollower@CTCSpecialAbilities@@V?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@
+surfaced_split	standin	00c3f030	?Dtor_00c3f030@T@@QAEXXZ	??1CLimitedMixBuffer@@UAE@XZ
+surfaced_split	standin	013b8af4	?g_AutoTinyThunkObject_013b8af4@@3UAutoTinyThunkTarget@@A	?ConsoleVarServerScoresAgent@@3VCCharString@@A
+surfaced_split	standin	013bacfc	?g_AutoTinyThunkObject_013bacfc@@3UAutoTinyThunkTarget@@A	?CARRY_SLOT_BELT@@3VCCharString@@B
+surfaced_split	template_instance_pair (fold candidate)	00519970	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$list@JV?$alloc	?_M_erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAI
+surfaced_split	template_instance_pair (fold candidate)	0058119b	?erase@CMultiplierMap@@QAEKABQAX@Z	?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@
+surfaced_split	template_instance_pair (fold candidate)	00990a10	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject
+surfaced_split	template_instance_pair (fold candidate)	00a262b0	?GetMesh@CPhysicsMeshInfo@@QBE?AV?$CIVCountedPointer@VCPhysicsMesh@@@@XZ	?GetMesh@CPhysicsMeshInfo@@QBE?AV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@XZ
+target_other	other_name	00c0de00	?Append@CString@@QAEXK@Z	?AppendSigned_00C0DE00@CString@@QAEXH@Z
+target_other	standin	0042a1e3	?clear@list_T_0042ac25@std@@QAEXXZ	?Clear@List@@QAEXXZ
+target_other	standin	0046c2a4	?Xfer_0046c2a4@CPersistContext@@QAEXPAX@Z	?TransferBinary_0046c2a4@CPersistContext@@QAEXPAUSValue@@@Z
+target_other	standin	00485ac5	?_Rb_tree_00485ac5@map_T_00486055@std@@QAEXPAD0@Z	?ListNode_Initialize_Circular@ListNodeOwner_00485ac5@@QAEPAU1@KK@Z
+target_other	standin	004dd5c4	?_Rb_tree_004dd5c4@map_T_004dfae3@std@@QAEXPAD0@Z	?TextureFormat_Handler_19@ListNodeOwner_004dd5c4@@QAEPAU1@KK@Z
+target_other	standin	00c2b940	?Dtor_00c2b940@T@@QAEXXZ	??1CVtable_012b4460@@QAE@XZ
+target_other	standin	00c3ae40	?Dtor_00c3ae40@T@@QAEXXZ	??1T@@QAE@XZ
+target_other	standin	00c6ac20	?CLandscapeBackgroundPatch_dtor_00c6ac20@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1T@@QAE@XZ

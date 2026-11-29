@@ -1,0 +1,21 @@
+reason	symbol	target	witness	note
+multi_target	?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	01228ea0	func; self check other_spelling; target split_fixable
+e_thunk_symbol	_$E2	01228b10	0121a310	c; self check e_thunk_symbol; target standin
+e_thunk_symbol	_$E2	01229af0	0121eed0	c; self check e_thunk_symbol; target standin
+e_thunk_symbol	_$E2	01229b30	0121ef50	c; self check e_thunk_symbol; target standin
+multi_target	??_7CIntelligentPointerThing@@6B@	01237f1c	0096f180	vftable; self check no_self; target split_fixable
+multi_target	??_7CIntelligentPointer@@6B@	0123e7e0	00512300	vftable; self check no_self; target split_fixable
+multi_target	??_7CIntelligentPointer@@6B@	0125a858	007b85f0	vftable; self check no_self; target split_fixable
+multi_target	??_7T@@6B@	012b1ab0	00c0efa0	vftable; self check no_self; target split_unknown
+multi_target	??_7T@@6B@	012b4160	00c373d0	vftable; self check other_spelling; target standin
+new_address	??_7CHookCoastTeleporter@CQ_EndGameScript@NScript@@6B@	012cbc3c	00d28f70	vftable; self check no_self; target untracked
+new_address	??_7CFH_Prisoner@CQ_FireHeartScript@NScript@@6B@	012ccf10	00d36540	vftable; self check no_self; target untracked
+new_address	??_7CSummoner1@CQ_HeroSoulsArenaScript@NScript@@6B@	012d3eb0	00d7ebe0	vftable; self check no_self; target untracked
+new_address	??_7CMC_SpawnPoint@CQ_MinionCampScript@NScript@@6B@	012d6d44	00d9ed50	vftable; self check no_self; target untracked
+new_address	??_7CM_WhisperFarmRaidIntro@CQ_OrchardFarmRaidScript@NScript@@6B@	012db4d4	00dcf540	vftable; self check no_self; target untracked
+new_address	??_7CTC_BanditFighter@CQ_TraderConflictEvilScript@NScript@@6B@	012de9c8	00df8890	vftable; self check no_self; target untracked
+new_address	??_7CMagicBarrier@CQ_TraderEscortScript@NScript@@6B@	012df6e8	00e03e80	vftable; self check no_self; target untracked
+new_address	??_7CFishermanWasp@CV_FishermanScript@NScript@@6B@	012ea0ec	00e7ba40	vftable; self check no_self; target untracked
+new_address	??_7CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@6B@	012ef2c0	00eaae40	vftable; self check no_self; target untracked
+new_address	??_7CTestPerson@CPersonalScript_EmptyScript@NScript@@6B@	012f6534	00ef4a60	vftable; self check no_self; target untracked
+new_address	?g_AudioClockRate@@3_JA	0139ca20	00c71f10	data; self check no_self; target untracked

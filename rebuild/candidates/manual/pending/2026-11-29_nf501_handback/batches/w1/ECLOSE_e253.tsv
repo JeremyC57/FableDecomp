@@ -1,0 +1,254 @@
+addr	grade	leaf_class	verdict	status_pre	status_dry	n_datums	blocking_status	datums_not_agree
+01219e90	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01219eb0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01219f00	RELOCATION_MATCH	datum	missed	standin	standin	2		
+01219fe0	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121a040	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a110	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a2dc	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a350	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a360	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a389	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a3a0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a3b0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a3e0	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121a400	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121a420	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a430	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121a440	RELOCATION_MATCH	datum	open	standin	standin	1	agree_std	013b8a24=?TCsToBeRemoved@CThing@@0V?$list@U?$pair@V?$CIntelligentPoin:agree_std
+0121a460	RELOCATION_MATCH	datum	open	standin	standin	7	split_unknown	013b8a2c=?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector:split_unknown;013b8a2c=?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector:split_unknown;013b8a2c=?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector:split_unknown;013b8a2c=?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector:split_unknown;013b8a2c=?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector:split_unknown;013b8a2c=?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector:split_unknown;013b8a2c=?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector:split_unknown
+0121a4f0	RELOCATION_MATCH	datum	open	standin	standin	7	agree_std	013b8a38=?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$v:agree_std;013b8a38=?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$v:agree_std;013b8a38=?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$v:agree_std;013b8a38=?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$v:agree_std;013b8a38=?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$v:agree_std;013b8a38=?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$v:agree_std;013b8a38=?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$v:agree_std
+0121a580	RELOCATION_MATCH	datum	open	standin	standin	7	agree_std	013b8a44=?ConversationAttitudeToAnimGroupName@CConversationAttitude@@:agree_std;013b8a44=?ConversationAttitudeToAnimGroupName@CConversationAttitude@@:agree_std;013b8a44=?ConversationAttitudeToAnimGroupName@CConversationAttitude@@:agree_std;013b8a44=?ConversationAttitudeToAnimGroupName@CConversationAttitude@@:agree_std;013b8a44=?ConversationAttitudeToAnimGroupName@CConversationAttitude@@:agree_std;013b8a44=?ConversationAttitudeToAnimGroupName@CConversationAttitude@@:agree_std;013b8a44=?ConversationAttitudeToAnimGroupName@CConversationAttitude@@:agree_std
+0121a6ac	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	013b8a98=?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISys:split_unknown
+0121a8b5	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121ab3f	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ab5a	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ab77	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121abb1	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121abce	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121abeb	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ac30	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ac70	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121aca0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121acd0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ad20	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ad50	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ad80	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121adc0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121adf0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ae20	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121ae30	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121ae80	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121ae90	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121df10	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121dfb0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e000	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e010	RELOCATION_MATCH	datum	open	standin	standin	1	agree_std	013ba8ac=?GlobalUpdateTCs@CTCBase@@1V?$list@PAVCTCBase@@V?$allocator@:agree_std
+0121e030	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std
+0121e0b0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e0c0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121e0e0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121e100	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121e120	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121e140	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e180	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e3d0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+0121e3e0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e410	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e440	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e450	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121e600	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e620	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e640	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e660	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e680	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e6a0	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e6c0	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e6e0	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e700	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e720	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e940	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e960	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121e980	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121ea20	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	013bacb4=?SHOT_CREATION_DUMMY@@3VCCharString@@B:split_fixable
+0121ea80	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121eb60	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0121eba0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	013bace4=?ST_HEAD_TURN_H@@3VCCharString@@B:split_fixable
+0121ebc0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	013bace8=?ST_HEAD_TURN_V@@3VCCharString@@B:split_fixable
+0121ec80	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121ed00	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ed20	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121ed60	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+0121ed70	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121ed80	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121ee20	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+0121f0e0	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std
+0121f120	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std
+0121f160	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std
+0121f220	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+0121f260	RELOCATION_MATCH	datum	open	standin	standin	2	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+0121f4f0	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std
+0121f530	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121f550	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121f680	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013bafa8=?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSeq:agree_std;013bafa8=?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSeq:agree_std;013bafa8=?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSeq:agree_std;013bafa8=?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSeq:agree_std;013bafa8=?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSeq:agree_std
+0121f6c0	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std
+0121f700	RELOCATION_MATCH	datum	open	standin	standin	5	agree_std	013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std
+0121f7e0	RELOCATION_MATCH	datum	open	standin	standin	2	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+0121f810	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121f830	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0121f850	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	013bb000=?GlobalList@LSocket@LHNetworkLib@@2V?$list@PAVLSocket@LHNetw:split_unknown
+01221b60	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221b80	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221b90	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221ba0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221bf0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221c00	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221c10	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221cc0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01221cf0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01223c80	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	01375550=?ConstantFPS@CMainGameComponent@@1JA:split_fixable
+01223d00	RELOCATION_MATCH	datum	missed	standin	standin	1		
+01223da0	RELOCATION_MATCH	datum	missed	standin	standin	1		
+01223ec0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	013bd800=?g_CCharStringInstanceCount@@3JA:split_fixable
+01223ee0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01223ef0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01223fc0	RELOCATION_MATCH	datum	open	standin	standin	1	agree_unverified	013c82f8=?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendi:agree_unverified
+01224030	RELOCATION_MATCH	datum	open	standin	standin	1	agree_descriptive	013ca7d4=?SymbolHeaderDir@NBankFileManager@@3VCWideString@@A:agree_descriptive
+01224070	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224080	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224090	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012240a0	RELOCATION_MATCH	datum	open	standin	standin	1	split_fixable	013ca828=?GDefStringTable@@3VCDefStringTable@@A:split_fixable
+01224160	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224170	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+012241b0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012241c0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224230	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224240	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224290	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012242a0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012242d0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01224310	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012243c0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224420	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224450	RELOCATION_MATCH	datum	open	standin	standin	1	agree_descriptive	013d2db0=?MatrixBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive
+01224470	RELOCATION_MATCH	datum	open	standin	standin	1	agree_descriptive	013d2dcc=?VectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive
+01224490	RELOCATION_MATCH	datum	open	standin	standin	1	agree_descriptive	013d2de8=?GroupVectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive
+012244b0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012244c0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012244d0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012244e0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012245f0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224620	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224630	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224640	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224650	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224660	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224670	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224680	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+012246a0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+012246c0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+012247d0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012247e0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012247f0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224800	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224810	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224820	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224850	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224860	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224870	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224880	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224890	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012248a0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012248d0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+012248e0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012248f0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224910	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224920	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224930	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224940	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224950	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224960	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224980	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224990	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012249a0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012249b0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012249c0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012249d0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012249e0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+012249f0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a00	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a10	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a20	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a30	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a40	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a50	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a60	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a70	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a80	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224a90	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224aa0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224ab0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224ac0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224ad0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224ae0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224af0	RELOCATION_MATCH	datum	open	standin	standin	1	standin	012a1130=?g_angle_012a1130@@3NB:standin
+01224b00	RELOCATION_MATCH	datum	open	standin	standin	1	agree_descriptive	0143bafc=?g_soundLock@@3VPKCCriticalSection@@A:agree_descriptive
+01224b20	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	0143bb14=?g_lock_0143bb14@@3VPKCCriticalSection@@A:split_unknown
+01224b40	RELOCATION_MATCH	datum	open	standin	standin	1	standin	0143bb34=?g_DefaultAllocator_0143bb34@@3VCDefaultAllocator_00c166f0@@:standin
+01224bc0	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	0143bdb0=?g_AudioContext@@3UCAudioContext@@A:split_unknown
+01224c20	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	0143bc78=?g_cpuDetected@@3_NA:split_unknown
+01224c50	RELOCATION_MATCH	datum	open	standin	standin	1	agree_unverified	0143e8ec=?NullString@CScriptThing@@2VCCharString@@A:agree_unverified
+01224c6d	RELOCATION_MATCH	datum	open	standin	standin	1	agree_std	0143e910=?ScriptActiveStatuses@@3V?$map@VCCharString@@W4EScriptActive:agree_std
+01224c83	RELOCATION_MATCH	datum	open	standin	standin	1	agree_descriptive	0143e908=?g_ScriptFormattedText@@3VCWideString@@A:agree_descriptive
+01224c99	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224ca5	RELOCATION_MATCH	datum	missed	standin	standin	1		
+01224cd0	RELOCATION_MATCH	thunk_only	open	standin	standin	0		
+01224ce0	RELOCATION_MATCH	datum	missed	standin	standin	1		
+01228af1	RELOCATION_MATCH	datum	missed	standin	standin	1		
+01228ca0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01228ce0	RELOCATION_MATCH	datum	open	standin	standin	2	agree_std	013b8a24=?TCsToBeRemoved@CThing@@0V?$list@U?$pair@V?$CIntelligentPoin:agree_std;013b8a24=?TCsToBeRemoved@CThing@@0V?$list@U?$pair@V?$CIntelligentPoin:agree_std
+01228df0	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013b8a8c=?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@:agree_std;013b8a8c=?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@:agree_std;013b8a8c=?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@:agree_std;013b8a8c=?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@:agree_std;013b8a8c=?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@:agree_std;013b8a8c=?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@:agree_std;013b8a8c=?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@:agree_std;013b8a8c=?UIDsToReplaceWithUID@NThingMan
+01228e44	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	013b8a98=?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISys:split_unknown
+01228ed8	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	013b8b10=?CrimeText@?A0xe2c3830b@@3PAVCCharString@@A:split_unknown
+01229060	RELOCATION_MATCH	datum	open	standin	standin	2	agree_descriptive	013b8c18=?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInv:agree_descriptive;013b8c18=?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInv:agree_descriptive
+012290c0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229150	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229160	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229170	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229210	RELOCATION_MATCH	datum	open	standin	standin	3	split_unknown	013ba888=?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$:split_unknown;013ba888=?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$:split_unknown;013ba888=?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$:split_unknown
+01229260	RELOCATION_MATCH	datum	open	standin	standin	1	agree_std	013ba8ac=?GlobalUpdateTCs@CTCBase@@1V?$list@PAVCTCBase@@V?$allocator@:agree_std
+01229280	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharS:agree_std;013ba8bc=?RegisteredActionEvents@CCreatu
+012292e0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229370	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229390	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229400	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229630	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229a10	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229be0	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharStrin:agree_std;013bae2c=?ActiveGossipCategories@CTCAISc
+01229c40	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_N:agree_std;013bae38=?IsGossipForPlayer@CTCAIScratch
+01229ca0	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCC:agree_std;013bae44=?Gossip@CTCAIScratchpad@@2V?$ma
+01229d00	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229d60	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229dd0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229de0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229e10	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229e80	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+01229f30	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0:agree_std;013baf2c=?RegisteredHitLocationCodelets@
+0122a100	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequen:agree_std;013bafb4=?OnStartModules@CCombatSequence
+0122a160	RELOCATION_MATCH	datum	open	standin	standin	8	agree_std	013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenc:agree_std;013bafc0=?OnStopModules@CCombatSequenceB
+0122a200	RELOCATION_MATCH	datum	open	standin	standin	1	split_unknown	013bb000=?GlobalList@LSocket@LHNetworkLib@@2V?$list@PAVLSocket@LHNetw:split_unknown
+0122a20a	RELOCATION_MATCH	datum	missed	standin	standin	1		
+0122a4f0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0122a6c0	RELOCATION_MATCH	datum	missed	standin	standin	5		
+0122a790	RELOCATION_MATCH	datum	missed	standin	standin	4		
+0122a7c0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0122a940	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0122a9a0	RELOCATION_MATCH	datum	open	standin	standin	3	agree_descriptive	013caa94=?DestroyWhenEmpty@CMemoryAllocator@@1_NA:agree_descriptive
+0122aa40	RELOCATION_MATCH	datum	open	standin	standin	1	agree_std	013d2770=?LoadingCallbacks@CAsyncLoadingMemoryPool@@2V?$vector@PAVCAs:agree_std
+0122ab10	RELOCATION_MATCH	datum	open	standin	standin	3	agree_descriptive	013d2db0=?MatrixBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive;013d2db0=?MatrixBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive;013d2db0=?MatrixBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive
+0122ab30	RELOCATION_MATCH	datum	open	standin	standin	3	agree_descriptive	013d2dcc=?VectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive;013d2dcc=?VectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive;013d2dcc=?VectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive
+0122ab50	RELOCATION_MATCH	datum	open	standin	standin	3	agree_descriptive	013d2de8=?GroupVectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive;013d2de8=?GroupVectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive;013d2de8=?GroupVectorBufferPool@@3VCSimpleMemoryPool@@A:agree_descriptive
+0122ad60	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0122ad80	RELOCATION_MATCH	datum	open	standin	standin	3	split_unknown	014378b8=?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArr:split_unknown;014378b8=?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArr:split_unknown;014378b8=?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArr:split_unknown
+0122adb0	RELOCATION_MATCH	no_datum_other	open	standin	standin	0		
+0122ae7e	RELOCATION_MATCH	datum	open	standin	standin	2	split_fixable	0143e90c=?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A:split_fixable;0143e90c=?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A:split_fixable

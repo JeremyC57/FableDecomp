@@ -1,0 +1,31 @@
+rows by grade: {'RELOCATION_MATCH': 253}
+pairs by (table, self_check, sym_kind):
+  ('missing', 'e_thunk_symbol', 'c')	128
+  ('missing', 'no_self', 'c')	51
+  ('missing', 'other_spelling', 'c')	15
+  ('missing', 'other_spelling', 'func')	6
+  ('other_witness', 'no_self', 'data')	43
+  ('other_witness', 'no_self', 'func')	5
+  ('other_witness', 'no_self', 'vftable')	1
+  ('other_witness', 'other_spelling', 'c')	129
+  ('other_witness', 'other_spelling', 'func')	4
+  ('other_witness', 'self', 'c')	39
+  ('other_witness', 'self', 'data')	237
+  ('other_witness', 'self', 'func')	101
+  ('other_witness', 'self', 'vftable')	5
+  ('same_witness', 'e_thunk_symbol', 'c')	1
+  ('same_witness', 'no_self', 'c')	95
+  ('same_witness', 'no_self', 'func')	5
+  ('same_witness', 'other_spelling', 'func')	5
+  ('same_witness', 'self', 'c')	5
+  ('same_witness', 'self', 'func')	16
+R499-2 other-spelling pairs by (table, target status):
+  ('missing', 'agree_descriptive')	15
+  ('missing', 'agree_std')	2
+  ('missing', 'split_unknown')	4
+  ('other_witness', 'split_fixable')	132
+  ('other_witness', 'split_unknown')	1
+  ('same_witness', 'split_fixable')	3
+  ('same_witness', 'split_unknown')	2
+rows with >= 1 missing pair: 191 of 253
+add lines: 63 in 1 files

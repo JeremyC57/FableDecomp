@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """defcheck.py <wd> <rec.json> <addrs...>: per object, the defined ??_7 vftables, the GetDimensions/??4CVolume refs, and (R499-2) every
-relocation symbol bound at an agree_pdb address that differs from that address's self."""
+relocation symbol bound at an agree_pdb address that differs from that address's self.
+Limit (advisor, 2026-11-29): the callee pairs come from nf.py `xr`, which keeps the relocation addend, so a DATA reference at an offset
+(`sym+4`) is looked up at the wrong address and passes silently. Calls are exact. For data-side checks use reloc_identity.check, as
+NF501's witness501.py `one` does (pending/2026-11-29_nf501_handback/tools/).
+"""
 import sys, os, json, subprocess, re, glob
 wd, recp = sys.argv[1], sys.argv[2]; addrs = sys.argv[3:]
 rec = json.load(open(recp))

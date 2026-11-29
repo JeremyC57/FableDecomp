@@ -283,3 +283,8 @@ baseline at the same commit; 0 new splits each and combined.
 - **New coordinator tool:** `coordinator/defcheck.py`, for `??_7` definers and the R499-2 callee check, with a planted control.
 - **R501-3 fold list landed:** `rebuild/oracles/fold_list.tsv` (0x00A01C10). The two PDB-named bodies compile to the same 52 bytes and relocations and both grade at 0x00A01C10. Exactly one move: split_pdb_multi -> split_fixable (T1); the control (patch with no list) moves nothing.
 - **R501-1 sidecar landed:** `rebuild/oracles/datum_witnesses.tsv` (28 lines, NF501 w2). The tracker reads each covered `_$E` row's datums from it and checks each row's hash. Exactly the 28 close (standin -> agree_std). Planted controls: a stand-in datum line (0x012245F0), a wrong symbol (0x01219F00) and a stale hash (0x01219FE0) each keep their row open, and nothing else moves.
+- **NF501 table lines landed** (79 `add`, w1 + w3). 42 addresses change; agree_pdb falls by 17. These are splits the table hid. All
+  34 split-surfacing pairs were reproduced by compiling their witness rows; the change list equals NF501's address for address.
+  README: `batches/2026-11-29_landing_nf501_tables/`.
+- **The done figure is overstated.** In a 1,000-row sample, 27 addresses counted as agreed are really split, 17 of them agree_pdb.
+  Scaled, that is up to about 1,500 (an upper bound). No corrected percentage is published until the blind spot's predictors are read.
