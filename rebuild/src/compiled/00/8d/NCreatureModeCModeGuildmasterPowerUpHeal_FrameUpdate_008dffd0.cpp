@@ -70,7 +70,7 @@ namespace NCreatureMode {
 struct CModeGuildmasterPowerUpHeal : CModeStandBase {   // vtable 0x012685BC
     unsigned char Filter[0x0c];            // +0x68 CAnimFilterOfGroup
     long          Timer;                   // +0x74
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

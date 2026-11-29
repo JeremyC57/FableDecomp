@@ -45,7 +45,7 @@ struct CLocalDetailPrimitiveMeshZSpriteBatch : CLocalDetailPrimitiveMeshBase_00b
     bool                  m_44;                    // +0x44
     CBatchRecord_0122f598 m_record;                // +0x48
     CLocalDetailPrimitiveMeshZSpriteBatch(void* owner, void* type);
-    void OnPostRelocation();
+    virtual void OnPostRelocation();
 };
 
 void CLocalDetailPrimitiveMeshZSpriteBatch::OnPostRelocation()

@@ -60,7 +60,7 @@ public:
     virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140();
     virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144();
     virtual void SetGraphicIndex(unsigned long index);     // slot 145 (+0x244)
-    void TurnToHand();
+    virtual void TurnToHand();
 };
 
 void CMouseCursor::TurnToHand()

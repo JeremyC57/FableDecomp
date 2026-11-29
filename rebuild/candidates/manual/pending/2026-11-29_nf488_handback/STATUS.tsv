@@ -1,0 +1,52 @@
+address	class	method	route	status	reason
+004e0a4e	CBoastingPodiumDef	Copy	B-stub-same	skipped-hold	step 3 stand-in-member respell pilot (STUBRENAME): GEN_FAIL STUBRENAME: stub member field28@0x28 is used and the header base has no field at that offset
+004ebbf2	CAnimatingObjectDef	Copy	B-stub-same	skipped-hold	step 3 stand-in-member respell pilot (STUBRENAME): GEN_FAIL STUBRENAME: stub member member@0x28 is used and the header base has no field at that offset
+00540e50	NUISystem::CDynamicList	ScrollSelectionUp	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+00540ec0	NUISystem::CDynamicList	ScrollSelectionDown	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+00540f50	NUISystem::CDynamicList	SetSelectionIndex	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+00541230	NUISystem::CDynamicList	DeleteChild	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails: NUISystem::CDynamicList sizeof 384 -> 388 ['work/bcheck/_lay_00541230_N.cpp:44:1: error: array size is negative'] (a stand-in base / model without a vfptr: `virtual` shifts every field by 4); ruling R488-2
+0055c5b0	NUISystem::CMouseCursor	TurnToPointer	(c)	skipped-port	R486-1 (c) row: T3_PORT_QUEUE mentions it (stay-off)
+0055c810	NUISystem::CMouseCursor	TurnToHand	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+0055c860	NUISystem::CMouseCursor	TurnToClosedHand	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+00581ae1	CTCInventory	ProcessButtonXReleased	B-nobase	done	b2 ACCEPT (batches/b2/RESULTS.tsv)
+00587749	CTCInventory	ProcessDPadUpReleased	B-nobase	done	b2 ACCEPT (batches/b2/RESULTS.tsv)
+005ae86b	CTCInventoryTrade	OpenInventoryPC	(c)	skipped-port	R486-1 (c) row: T3_PORT_QUEUE mentions it (stay-off)
+005db3b0	CAnimComponentCombatFlourishTargetOffset	Clone	B-stub-same	skipped-hold	step 3 stand-in-member respell pilot (STUBRENAME): GEN_FAIL STUBRENAME: stub member f8@0x8 is used and the header base has no field at that offset
+005ee418	CTCInventoryAbilities	FrameUpdate	B-stub-renamed	skipped-hold	step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 005ee418_new_probe.cpp:84:50: error: 'NInventory' is not a class, namespace, or enumeration; 005ee418_new_probe.cpp:84:62: error: expected class name || step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 2: LAYOUT_FAIL 005ee418_new_probe.cpp:82:50: error: 'NInventory' is not a class, namespace, or enumeration; 005ee418_new_probe.cpp:82:62: error: expected class name
+0066eee0	CInputTypeMouseButtonEvent	IsEventOfThisType	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+006ad580	CThingPlayerCreature	OnCollision	B-stub-renamed	skipped-hold	step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 006ad580_new_probe.cpp:90:1: error: extraneous 'template<>' in declaration of variable 'GetTCDriver'; 006ad580_new_probe.cpp:90:47: error: no member named 'GetTCDriver' in 'CThing'
+00726920	CTCPhysicsNavigator	SetPositionToNavigateTo	B-stub-renamed	skipped-hold	step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 00726920_new_probe.cpp:48:9: error: use of undeclared identifier 'vfunc_41' || step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 2: LAYOUT_FAIL 00726920_new_probe.cpp:39:9: error: use of undeclared identifier 'vfunc_41'
+0072e7f0	CTCActionUseBuyHouse	OnCreate	B-nobase	skipped-hold	step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): GEN_FAIL RENAME: pad is still declared elsewhere in the row
+00750780	CTCChest	FrameUpdate	B-stub-renamed	skipped-hold	step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 00750780_new_probe.cpp:66:33: error: use of undeclared identifier 'PeekComponent'; 00750780_new_probe.cpp:67:22: error: use of undeclared identifier 'PeekComponent' || step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 2: LAYOUT_FAIL 00750780_new_probe.cpp:72:33: error: use of undeclared identifier 'PeekComponent'; 00750780_new_probe.cpp:73:22: error: use of undeclared identifier 'PeekComponent' (+5 more define sets, same blocker)
+0075c940	CTCCameraPointDefinitionBase	IsLeafCriteriaMet	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails literally: an EMPTY local model gains only the vfptr (sizeof 1 -> 4); VC7.1 census NO_VTABLE_COMDAT; ruling R488-1
+0075d320	CTCCameraPointScripted	OnSerialseLeaf	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails: CTCCameraPointScripted sizeof 136 -> 144 [] (a stand-in base / model without a vfptr: `virtual` shifts every field by 4); ruling R488-2
+0075d8f0	CTCCameraPointShapeActivationBase	IsLeafCriteriaMet	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails: CTCCameraPointShapeActivationBase sizeof 12 -> 16 [] (a stand-in base / model without a vfptr: `virtual` shifts every field by 4); ruling R488-2
+0075ee00	CTCCameraPointScripted	IsLeafCriteriaMet	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails literally: an EMPTY local model gains only the vfptr (sizeof 1 -> 4); VC7.1 census NO_VTABLE_COMDAT; ruling R488-1
+0075fc10	CTCCameraPointScriptedSpline	IsLeafCriteriaMet	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails literally: an EMPTY local model gains only the vfptr (sizeof 1 -> 4); VC7.1 census NO_VTABLE_COMDAT; ruling R488-1
+007b2a90	CTCActionUseBuyHouse	OnCreate	B-nobase	skipped-hold	step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): GEN_FAIL RENAME: dropped field f0c@0xc is used and the base has ['PActionUseDef', 'Object'] at that offset
+00838ba0	CThingCreatureBase	EditWorldUpdate	(c)	skipped-port	R486-1 (c) row: T3_PORT_QUEUE mentions it (stay-off)
+008c0fb0	CCreatureAction_JackFloatUp	PerformAction	B-stub-same	skipped-hold	step 3 stand-in-member respell pilot (STUBRENAME): GEN_FAIL list index out of range (GEN_CRASH cause: the spec's define-set key maps to an EMPTY block in blocks.json, no landed includer text; NF486 scan2 re-ran these rows on landed sets and they fail on stand-in row code)
+008c6b20	CCreatureAction_TrollGroundPound	PerformAction	B-stub-renamed	skipped-hold	step 3 stand-in-member respell pilot (STUBRENAME): GEN_FAIL list index out of range (GEN_CRASH cause: the spec's define-set key maps to an EMPTY block in blocks.json, no landed includer text; NF486 scan2 re-ran these rows on landed sets and they fail on stand-in row code)
+008d99b0	NCreatureMode::CModeJackOfBladesDeath	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008db240	NCreatureMode::CModeDragonLanded	FrameUpdate	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails: NCreatureMode::CModeDragonLanded sizeof 128 -> 132 [] (a stand-in base / model without a vfptr: `virtual` shifts every field by 4); ruling R488-2
+008dc660	NCreatureMode::CModeDragonStrafe	OnDeactivate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008dff50	NCreatureMode::CModeChargeForcePush	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008dffd0	NCreatureMode::CModeGuildmasterPowerUpHeal	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008e06e0	NCreatureMode::CModeDragonGetHit	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008e0730	NCreatureMode::CModeDragonRearUp	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008e07f0	NCreatureMode::CModeDragonStrafe	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008e0d20	NCreatureMode::CModeScorpionKingTailPlunge	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008e10e0	NCreatureMode::CModeScorpionKingExhausted	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008e7600	NCreatureMode::CModeIntangible	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+008e8940	NCreatureMode::CModeBriarRoseTeleportIntangible	FrameUpdate	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+00903680	NTCScriptedControl::CActionStopScripting	GetActionName	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails literally: an EMPTY local model gains only the vfptr (sizeof 1 -> 4); VC7.1 census NO_VTABLE_COMDAT; ruling R488-1
+00911f80	CAIStateGroup_FireflyWander	Update	B-stub-renamed	skipped-hold	step 2: scanned on an indirect base header (re-parent, R484-5); the direct base CAIStateGroup_FlyingThingBase.h has no landed includer define set (blocks.json): a header / opt-in change
+0093d030	CAIStateGroup_ButterflyWander	Update	B-stub-renamed	skipped-hold	step 2: scanned on an indirect base header (re-parent, R484-5); the direct base CAIStateGroup_FlyingThingBase.h has no landed includer define set (blocks.json): a header / opt-in change
+00a5b0a0	CCachedFile	MovePosition	B-nobase	done	b2 ACCEPT (batches/b2/RESULTS.tsv)
+00a5b260	CCachedFile	Open	B-nobase	skipped-hold	step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): LAYOUT_FAIL 00a5b260_new_probe.cpp:67:32: error: no member named 'ConvertPathToFullPath' in 'CAFile'; 00a5b260_new_probe.cpp:77:93: error: no member named 'ToCharString' in 'CWideString'
+00abcf40	C3DMeshFilePrimitiveChunk	ReadFromFile	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails: C3DMeshFilePrimitiveChunk sizeof 56 -> 60 [] (a stand-in base / model without a vfptr: `virtual` shifts every field by 4); ruling R488-2
+00b599c0	CEngineLocalDetailGenerator	LoadNewScene	(c)	skipped-hold	R486-1 (c) row: R484-1 layout condition fails literally: an EMPTY local model gains only the vfptr (sizeof 1 -> 4); VC7.1 census NO_VTABLE_COMDAT; ruling R488-1
+00bc5970	CEnginePrimitiveChangerManager	RenderPrimitive	B-nobase	skipped-hold	step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): GEN_FAIL cannot drop field SceneList
+00be5d80	CLandscapeBackgroundPatch	OnPostRelocation	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+00bf9b40	CLocalDetailPrimitiveRepeatedMesh	OnPostRelocation	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)
+00bf9b90	CLocalDetailPrimitiveMeshZSpriteBatch	OnPostRelocation	(c)	done	b1 ACCEPT (batches/b1/RESULTS.tsv)

@@ -105,7 +105,7 @@ struct CModeJackOfBladesDeath : CModeStandBase {
     unsigned char Filter[0x0c];                 // +0x68 CAnimFilterOfGroup
     C3DVector     StartPos;                     // +0x74
     long          Timer;                        // +0x80
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CModeJackOfBladesDeath::FrameUpdate()

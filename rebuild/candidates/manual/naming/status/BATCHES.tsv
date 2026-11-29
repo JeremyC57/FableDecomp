@@ -7570,7 +7570,6 @@ T3	emit ??_ECBriarRoseDef@@UAEPAXI@Z	CBriarRoseDef	1	1	engine/CBriarRoseDef.h	00
 T3	emit ?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	CBufferedFileDataOutputStream_Methods	1	1		00994870
 T3	emit ?IsOpen@CCachedFile@@UBE_NXZ	CCachedFile	1	1	engine/CCachedFile.h	008263f0
 T3	emit ??_ECCachedFile@@UAEPAXI@Z	CCachedFile	1	1	engine/CCachedFile.h	00826420
-T3	emit ?MovePosition@CCachedFile@@UAEXJ@Z	CCachedFile	1	1	engine/CCachedFile.h	00a5b0a0
 T3	emit ?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	CCachedFile	1	1	engine/CCachedFile.h	00a5b260
 T3	emit ??_GCCameraManagerDef@@UAEPAXI@Z	CCameraManagerDef	1	1	engine/CCameraManagerDef.h	004567bf
 T3	emit ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z	CCardPositionsDef	1	1	engine/CCardPositionsDef.h	004ebebc
@@ -8190,7 +8189,6 @@ T3	emit ?Update@CAIStateGroup_BalverineJumpAtFleeingEnemy@@MAEXXZ	CJumpAtFleeing
 T3	emit ?GetKeyName@CKeyboardDX@@UBE_NW4EInputKey@@AAVCWideString@@@Z	CKeyboardDX	1	1		00ab6180
 T3	emit ?IsKeyPressed@CKeyboardDX@@UAE_NW4EInputKey@@@Z	CKeyboardDX	1	1		00ab6220
 T3	emit ??_GCMessageEventDef@@UAEPAXI@Z	CLBP_Vtbl	1	1		0045585a
-T3	emit ?OnPostRelocation@CLandscapeBackgroundPatch@@UAEXXZ	CLandscapeBackgroundPatch	1	1	engine/CLandscapeBackgroundPatch.h	00be5d80
 T3	emit ?RelocateData@CLandscapeBackgroundPatch@@UAEXJPAX0J@Z	CLandscapeBackgroundPatch_RelocateData	1	1		00be65a0
 T3	emit ?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJJJW4LANDSCAPE_EDGE_	CLandscapeBackgroundSubNodeSplitBranch	1	1	engine/CLandscapeBackgroundSubNodeSplitBranch.h	00bf6cd0
 T3	RTTI names ??_GCLandscapeBackgroundSubNodeSplitBranch@@UAEPAXI@Z	CLandscapeBackgroundSubNodeSplitBranch	1	1	engine/CLandscapeBackgroundSubNodeSplitBranch.h	00bf8d10

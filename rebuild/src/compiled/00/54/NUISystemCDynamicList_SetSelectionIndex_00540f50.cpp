@@ -55,7 +55,7 @@ public:
     long SelectionIndex;                           // +0x16c
     long NumVisible;                               // +0x170
     CRetailVector<CComponent*> ScrollingChildren;  // +0x174
-    void SetSelectionIndex(unsigned long index);
+    virtual void SetSelectionIndex(unsigned long index);
 };
 
 void CDynamicList::SetSelectionIndex(unsigned long index)

@@ -9,6 +9,7 @@ high").
 | `2026-11-29_landing_nf484_p1` / `_r1` (self flips: R483-1 pilot, R484-2 / 3 / 4) | 47 | none | 31,186 (T3 19,866) |
 | `2026-11-29_landing_nf486_b1` / `_b2` / `_b3` (self flips: R484-1, R484-5, route B) | 29 | none | 31,215 (T3 19,865) |
 | `2026-11-29_landing_nf487_d1` .. `_d4` (call sites, GetHDMusicDir fix, R485-2 pilot) | 15 | 20 deletes + 5 adds | 31,232 (T1 1,680) |
+| `2026-11-29_landing_nf488_b1` / `_b2` (self flips: R486-1, R488-5) | 23 | none | 31,255 (T3 19,863) |
 
 Since the round started on 2026-11-28: agree_pdb 31,023 -> 31,186 (+163), T1 1,763 -> 1,696, T3 19,886 -> 19,866.
 
@@ -22,7 +23,7 @@ lines confirmed, two proposed mislabels, GetDVDMusicDir / GetHDMusicDir). Ruling
 - call sites: gen14 produced only 27 of NF481's 176 residue-next lines; the 159 left need generator extensions or ports.
 - research name fixes (0x0042DED5; 0x004E0D7E / 0x004E424B) are their own gated batches.
 
-**NF486 (round 5).** 29 self flips, no header change: NF486's blocker ranking found no add-only header member that unblocks any row on its
+**NF486 (round 5).** 29 self flips, no header change: NF486's blocker ranking (corrected by NF488: 48 of 159 rows are generator / layout limits, not 66 of 177) found no add-only header member that unblocks any row on its
 own (5 eligible members, 0 rows unblocked); the blocker is row code written against stand-ins. Self-flip yield per agent: 43, 47, 29.
 R484-6 recheck: namegate over the 49 earlier flips, all no worse. Coordinator inventory `pending/2026-11-29_self_edit_classes/`: 693
 landed selves differ from a unique PDB name only in access / virtual / const letters (both name sets), and 1,540 only in parameter / return
@@ -32,3 +33,8 @@ types (one PDB overload, both sets): the largest single-edit classes left. Total
 the R485-2 pilot. The call-site lane is nearly spent: 23 extension lines and 123 ports left of NF481's 159. Signature class check: of the
 1,540 signature-only selves, only 19 differ by wchar_t (`G` / `_W`) and 14 by class key or integer width; the rest are real stand-in
 parameter / return types (a self retype route, self + callers as a unit). Total since 2026-11-28: agree_pdb 31,023 -> 31,232 (+209).
+
+**NF488.** 23 self flips (20 rows that model their own class, 3 route-B rows with the base-callee drop). Self-flip yield per agent: 43, 47,
+29, 23. The stand-in-member respell pilot found no fit (the stand-in fields are really the derived class's own PDB members: R488-4 route).
+Access-only triage (337 rows): none is an ordinary self fix; 164 wait on R488-3 (slot instead of RTTI label), 23 are unit candidates for a
+coordinator unit_fix wave, 32 have a PDB name another address claims (research). Total since 2026-11-28: agree_pdb 31,023 -> 31,255 (+232).

@@ -58,7 +58,7 @@ namespace NCreatureMode {
 struct CModeChargeForcePush : CModeStandBase {
     unsigned char Filter[0x0c];            // +0x68 CAnimFilterOfGroup
     bool          OnlyHitEnemies;          // +0x74
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

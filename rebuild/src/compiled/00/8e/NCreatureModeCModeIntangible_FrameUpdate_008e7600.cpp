@@ -66,7 +66,7 @@ struct CModeIntangible : CModeBase {       // vtable 0x01268514
     long          Timer;                   // +0x30
     long          BossPhase;               // +0x34
     bool          WasDamageable;           // +0x38
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

@@ -14,14 +14,12 @@
 //          copy in the dead `offset` slot; no EH frame, so the message is never destroyed. Both tests spell `Position + offset`
 //          and the store is `Position += offset`: the first sum is only sign-tested (`add ecx,eax ; jns`), the second re-reads
 //          Position into edi across GetLength. A shared `position` local CSEs the sum and drops the frame to 4 bytes.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length);         // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    operator const char*() const;                       // 0x0099E4C0
-    friend CCharString __fastcall operator+(const CCharString& a, const char* b);   // 0x0099F600
-};
+// NF488 class port (2026-11-29, route B-nobase / R483-1, R484-5): the base is the shared CAFile (its engine header under the landed
+// define block below, copied from the landed includer 00/9f/CInputEventPackage_CInputEventPackage_009f5690.cpp). CCachedFile stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#include "engine/CAFile.h"
+// NF488 (header chain): the row's local class CCharString is dropped; the base header's chain defines it
 class CExceptionBase {
 public:
     CExceptionBase(const char*) { }
@@ -32,14 +30,10 @@ public:
     EFileExceptionType Type;
     CBBBFileException(CCharString text, EFileExceptionType type) : CExceptionBase(static_cast<const char*>(text)), Type(type) { }
 };
-class CAFile { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual long GetLength();                   // slot 9 (+0x24)
-};
+// NF488 (route B, R482-1): the row's bodiless callee declaration of the base CAFile is dropped; the base header declares it
 #include "engine/CCountedPointer.h"
-class CCachedFile { public:
-    void*                   _vptr;              // +0x00
+
+class CCachedFile : public CAFile  { public:
     long                    Position;           // +0x04
     long                    BufferStartPosition;// +0x08
     unsigned char           DataBuffer[0x0c];   // +0x0C

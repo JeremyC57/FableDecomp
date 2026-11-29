@@ -49,7 +49,7 @@ struct CModeScorpionKingExhausted : CModeStandBase {   // vtable 0x012858A0
 private:
     void Recover();                        // 0x008DF640 Ego_r.pdb ?Recover@CModeScorpionKingExhausted@NCreatureMode@@AAEXXZ (private)
 public:
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

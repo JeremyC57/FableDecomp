@@ -59,7 +59,7 @@ class CLandscapeBackgroundPatch : public CMovableResource { public:
     bool                            SharedIndexBuffer;       // +0x119
     bool                            WaterOnlyPatch;          // +0x11a
     bool                            IsDefaultSection;        // +0x11b
-    void OnPostRelocation();
+    virtual void OnPostRelocation();
 };
 
 void CLandscapeBackgroundPatch::OnPostRelocation()

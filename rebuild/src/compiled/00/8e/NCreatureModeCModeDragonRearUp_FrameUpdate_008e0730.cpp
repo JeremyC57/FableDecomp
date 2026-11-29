@@ -43,7 +43,7 @@ namespace NCreatureMode {
 struct CModeDragonRearUp : CModeStandBase {   // vtable 0x01268420
     unsigned char Filter[0x0c];            // +0x68 CAnimFilterOfGroup
     long          Timer;                   // +0x74
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

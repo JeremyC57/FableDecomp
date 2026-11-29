@@ -17,7 +17,7 @@ class CInputTypeMouseButtonEvent {
 public:
     virtual void v000();
     long Button;                                         // +0x04
-    bool IsEventOfThisType(const CInputEvent& event) const;
+    virtual bool IsEventOfThisType(const CInputEvent& event) const;
 };
 bool CInputTypeMouseButtonEvent::IsEventOfThisType(const CInputEvent& event) const
 {

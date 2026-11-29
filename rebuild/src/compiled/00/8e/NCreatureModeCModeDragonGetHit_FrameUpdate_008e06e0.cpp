@@ -60,7 +60,7 @@ struct CModeDragonGetHit : CModeStandBase {   // vtable 0x012683E4
     unsigned char           Filter[0x0c];  // +0x68 CAnimFilterOfGroup
     CIntelligentPointer<CThing> PTarget;       // +0x74 CIntelligentPointer<CThing>
     long                    Timer;         // +0x7c
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

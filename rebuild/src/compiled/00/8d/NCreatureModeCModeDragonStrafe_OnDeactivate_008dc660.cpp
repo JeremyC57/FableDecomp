@@ -35,7 +35,7 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 
 namespace NCreatureMode {
 struct CModeDragonStrafe : CModeBase {     // vtable 0x012686C8 (CModeDragonFlyingBase members from +0x1c)
-    void OnDeactivate();
+    virtual void OnDeactivate();
 };
 }
 

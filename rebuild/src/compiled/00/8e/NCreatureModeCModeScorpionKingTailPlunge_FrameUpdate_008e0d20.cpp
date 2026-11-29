@@ -123,7 +123,7 @@ class CModeScorpionKingTailPlunge : public CModeBase { public:
     CIntelligentPointer<CThing> PTarget;           // +0xa1
     CIntelligentPointer<CThing> PTailEmitter;      // +0xa9
     CIntelligentPointer<CThing> PDustTrailEmitter; // +0xb1
-    void FrameUpdate();
+    virtual void FrameUpdate();
     private:
     void Spike();
     public:

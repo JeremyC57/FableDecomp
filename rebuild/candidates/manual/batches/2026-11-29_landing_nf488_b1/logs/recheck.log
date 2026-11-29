@@ -1,0 +1,112 @@
+addr       parity           behav  name
+00540e50   MATCH            PASS   ScrollSelectionUp
+00540ec0   MATCH            PASS   ScrollSelectionDown
+00540f50   MATCH            PASS   SetSelectionIndex
+0055c810   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0055c810   MATCH            PASS   TurnToHand
+0055c860   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0055c860   MATCH            PASS   TurnToClosedHand
+0066eee0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+0066eee0   WARN SHARED_HEADER_AVAILABLE CInputTypeMouseButtonEvent (engine/CInputTypeMouseButtonEvent.h)
+0066eee0   RELOCATION_MATCH PASS   IsEventOfThisType
+008d99b0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008d99b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008d99b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d99b0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008d99b0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d99b0   RELOCATION_MATCH PASS   FrameUpdate
+008dc660   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008dc660   RELOCATION_MATCH PASS   OnDeactivate
+008dff50   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008dff50   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008dff50   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008dff50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008dff50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ForcePushOutOf (engine/CCreatureAction_ForcePushOutOf.h)
+008dff50   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008dff50   RELOCATION_MATCH PASS   FrameUpdate
+008dffd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008dffd0   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+008dffd0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008dffd0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008dffd0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008dffd0   RELOCATION_MATCH PASS   FrameUpdate
+008e06e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SnapDragonOutOf (engine/CCreatureAction_SnapDragonOutOf.h)
+008e06e0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e06e0   RELOCATION_MATCH PASS   FrameUpdate
+008e0730   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e0730   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e0730   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e0730   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonRearUpOutOf (engine/CCreatureAction_DragonRearUpOutOf.h)
+008e0730   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e0730   RELOCATION_MATCH PASS   FrameUpdate
+008e07f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e07f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e07f0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e07f0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e07f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonStrafeOutOf (engine/CCreatureAction_DragonStrafeOutOf.h)
+008e07f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008e07f0   RELOCATION_MATCH PASS   FrameUpdate
+008e0d20   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008e0d20   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+008e0d20   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008e0d20   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+008e0d20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e0d20   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008e0d20   RELOCATION_MATCH PASS   FrameUpdate
+008e10e0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008e10e0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+008e10e0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e10e0   RELOCATION_MATCH PASS   FrameUpdate
+008e7600   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e7600   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+008e7600   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008e7600   RELOCATION_MATCH PASS   FrameUpdate
+008e8940   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e8940   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008e8940   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e8940   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e8940   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BriarRoseConcentrateInto (engine/CCreatureAction_BriarRoseConcentrateInto.h)
+008e8940   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e8940   RELOCATION_MATCH PASS   FrameUpdate
+00be5d80   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00be5d80   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00be5d80   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00be5d80   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00be5d80   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00be5d80   RELOCATION_MATCH PASS   OnPostRelocation
+00bf9b40   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bf9b40   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bf9b40   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveRepeatedMesh (engine/CLocalDetailPrimitiveRepeatedMesh.h)
+00bf9b40   WARN RELOC_NAME: ?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z -> 00bd9ab0 labelled 'CEngineLandscapeMemoryManager::SetMovableResourceHandler'
+00bf9b40   WARN RELOC_NAME: ?RebindBufferOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z -> 00bd9ae0 labelled '_global::Nop_ret8_00bd9ae0'
+00bf9b40   RELOCATION_MATCH PASS   OnPostRelocation
+00bf9b90   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bf9b90   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveMeshZSpriteBatch (engine/CLocalDetailPrimitiveMeshZSpriteBatch.h)
+00bf9b90   WARN RELOC_NAME: ?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAUCMovableResource@@@Z -> 00bd9ab0 labelled 'CEngineLandscapeMemoryManager::SetMovableResourceHandler'
+00bf9b90   RELOCATION_MATCH PASS   OnPostRelocation
+
+WINS: 20
+  00540e50 MATCH NUISystem::CDynamicList::ScrollSelectionUp
+  00540ec0 MATCH NUISystem::CDynamicList::ScrollSelectionDown
+  00540f50 MATCH NUISystem::CDynamicList::SetSelectionIndex
+  0055c810 MATCH NUISystem::CMouseCursor::TurnToHand
+  0055c860 MATCH NUISystem::CMouseCursor::TurnToClosedHand
+  0066eee0 RELOCATION_MATCH CInputTypeMouseButtonEvent::?IsEventOfThisType@
+  008d99b0 RELOCATION_MATCH CModeJackOfBladesDeath::FrameUpdate
+  008dc660 RELOCATION_MATCH NCreatureMode::CModeDragonStrafe::?OnDeactivate@CModeDragonStrafe
+  008dff50 RELOCATION_MATCH NCreatureMode::CModeChargeForcePush::?FrameUpdate@CModeChargeForcePush
+  008dffd0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpHeal::?FrameUpdate@CModeGuildmasterPowerUpHeal
+  008e06e0 RELOCATION_MATCH NCreatureMode::CModeDragonGetHit::?FrameUpdate@CModeDragonGetHit
+  008e0730 RELOCATION_MATCH NCreatureMode::CModeDragonRearUp::?FrameUpdate@CModeDragonRearUp
+  008e07f0 RELOCATION_MATCH NCreatureMode::CModeDragonStrafe::?FrameUpdate@CModeDragonStrafe
+  008e0d20 RELOCATION_MATCH NCreatureMode::CModeScorpionKingTailPlunge::?FrameUpdate@CModeScorpionKingTailPlunge
+  008e10e0 RELOCATION_MATCH NCreatureMode::CModeScorpionKingExhausted::?FrameUpdate@CModeScorpionKingExhausted
+  008e7600 RELOCATION_MATCH NCreatureMode::CModeIntangible::?FrameUpdate@CModeIntangible
+  008e8940 RELOCATION_MATCH NCreatureMode::CModeBriarRoseTeleportIntangible::?FrameUpdate@CModeBriarRoseTeleportIntangible
+  00be5d80 RELOCATION_MATCH CLandscapeBackgroundPatch::OnPostRelocation
+  00bf9b40 RELOCATION_MATCH CLocalDetailPrimitiveRepeatedMesh::OnPostRelocation
+  00bf9b90 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::OnPostRelocation

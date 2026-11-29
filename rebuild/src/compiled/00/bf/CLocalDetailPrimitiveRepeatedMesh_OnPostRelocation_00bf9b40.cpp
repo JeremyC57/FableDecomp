@@ -21,7 +21,7 @@ struct CLocalDetailPrimitiveRepeatedMesh : CMovableResource {   // vtable 0x012A
     void*         m_pBuffer4c;                     // +0x4c
     void*         m_pBlock50;                      // +0x50
     void*         m_pBuffer54;                     // +0x54
-    void OnPostRelocation();
+    virtual void OnPostRelocation();
 };
 
 void CLocalDetailPrimitiveRepeatedMesh::OnPostRelocation()

@@ -1,0 +1,49 @@
+address	class	method	route	gen_cause	sub_cause	other_blocker_classes	nf488_outcome
+0056fad7	CTCInventoryExperience	OpenInventory	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+00581ab3	CTCInventory	ProcessButtonBReleased	B-nobase	NAMED_FIELD_DROP			not re-run (cause needs a ruling or a header / class port)
+00581ae1	CTCInventory	ProcessButtonXReleased	B-nobase	CHAIN_BASE_REDEF	B-nobase local base callee decl		done: b2 ACCEPT (batches/b2/RESULTS.tsv)
+00587749	CTCInventory	ProcessDPadUpReleased	B-nobase	CHAIN_BASE_REDEF	B-nobase local base callee decl		done: b2 ACCEPT (batches/b2/RESULTS.tsv)
+005ee418	CTCInventoryAbilities	FrameUpdate	B-stub-renamed	CHAIN_BASE_REDEF	scanned on an indirect base header (spec error, R484-5)		skipped-hold: step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 005ee418_new_probe.cpp:84:50: error: 'NInventory' is not a class, namespace, or enumeration; 005ee418_new_prob
+0066bbf0	CTCSoundPlayer	FrameUpdate	B-nobase	LAYOUT_GROWS			not re-run (cause needs a ruling or a header / class port)
+006ad580	CThingPlayerCreature	OnCollision	B-stub-renamed	CHAIN_BASE_REDEF	scanned on an indirect base header (spec error, R484-5)		skipped-hold: step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 006ad580_new_probe.cpp:90:1: error: extraneous 'template<>' in declaration of variable 'GetTCDriver'; 006ad580
+007232e0	CTCPhysicsLight	OnCreate	B-stub-same	LAYOUT_GROWS			not re-run (cause needs a ruling or a header / class port)
+00726920	CTCPhysicsNavigator	SetPositionToNavigateTo	B-stub-renamed	CHAIN_BASE_REDEF	scanned on an indirect base header (spec error, R484-5)		skipped-hold: step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 00726920_new_probe.cpp:48:9: error: use of undeclared identifier 'vfunc_41' || step 2 re-spec on the DIRECT (R
+0072a570	CTCRotate	FrameUpdate	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+0072c370	CTCSpecialAbilities	FrameUpdate	B-nobase	LAYOUT_GROWS			not re-run (cause needs a ruling or a header / class port)
+0072e7f0	CTCActionUseBuyHouse	OnCreate	B-nobase	CHAIN_BASE_REDEF	B-nobase local base callee decl		skipped-hold: step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): GEN_FAIL RENAME: pad is still declared elsewhere in the row
+0074f080	CTCContainerRewardHero	OnDie	B-stub-same	LAYOUT_GROWS			not re-run (cause needs a ruling or a header / class port)
+00750780	CTCChest	FrameUpdate	B-stub-renamed	CHAIN_BASE_REDEF	scanned on an indirect base header (spec error, R484-5)		skipped-hold: step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1: LAYOUT_FAIL 00750780_new_probe.cpp:66:33: error: use of undeclared identifier 'PeekComponent'; 00750780_new_probe.cpp:67:2
+00757c90	CTCWound	OnSerialise	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+0075c670	CTCCameraPointDefinitionBase	OnSerialise	B-nobase	NAMED_FIELD_DROP			not re-run (cause needs a ruling or a header / class port)
+00767200	CTCObjectAugmentations	OnSerialise	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+00775b20	CTCShop	OnInitialActivate	B-nobase	LAYOUT_GROWS			not re-run (cause needs a ruling or a header / class port)
+00787d4f	CTCTrapBase	OnInitialActivate	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+0078f4d0	CTCDivineWrath	OnCreate	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+0079b9d0	CTCSummonSpell	FrameUpdate	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+0079c290	CTCSummonableCreature	OnDie	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+007b2a90	CTCActionUseBuyHouse	OnCreate	B-nobase	CHAIN_BASE_REDEF	B-nobase local base callee decl		skipped-hold: step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): GEN_FAIL RENAME: dropped field f0c@0xc is used and the base has ['PActionUseDef', 'Object'] at that offset
+007cf5b0	CTCTavernGameShoveHaPenny	GetBestScore	B-stub-same	MODEL_SMALLER_BASE			not re-run (cause needs a ruling or a header / class port)
+007cf690	CTCTavernGameShoveHaPenny	GetCurrentScore	B-stub-same	MODEL_SMALLER_BASE			not re-run (cause needs a ruling or a header / class port)
+007cf740	CTCTavernGameShoveHaPenny	GetRequiredScore	B-stub-same	MODEL_SMALLER_BASE			not re-run (cause needs a ruling or a header / class port)
+007d2a00	CTCTavernGameCoinGolf	GetBestScore	B-stub-same	MODEL_SMALLER_BASE		FAIL	not re-run (cause needs a ruling or a header / class port)
+007d2b70	CTCTavernGameCoinGolf	GetCurrentScore	B-stub-same	MODEL_SMALLER_BASE			not re-run (cause needs a ruling or a header / class port)
+007d2c20	CTCTavernGameCoinGolf	GetRequiredScore	B-stub-same	MODEL_SMALLER_BASE			not re-run (cause needs a ruling or a header / class port)
+007d7c80	CTCTavernGameSpotTheAddition	GetBestScore	B-stub-same	MODEL_SMALLER_BASE			not re-run (cause needs a ruling or a header / class port)
+007f2410	CTCLightningOrb	OnDie	B-nobase	RENAME_NO_FIELD			not re-run (cause needs a ruling or a header / class port)
+007f7870	CTCActivationReceptorBase	FrameUpdate	B-nobase	NAMED_FIELD_DROP			not re-run (cause needs a ruling or a header / class port)
+00833ba0	CThingAICreature	OnLevelUnload	B-stub-same	LAYOUT_GROWS			not re-run (cause needs a ruling or a header / class port)
+008384f0	CThingTrackNode	WorldUpdate	B-nobase	MODEL_SMALLER_BASE			not re-run (cause needs a ruling or a header / class port)
+00852fd0	NCameraModes::CScriptModuleFOVZoomStayRelative	Update	B-stub-same	CHAIN_BASE_REDEF	derived class defined by the header chain (own-class header, R483-2)		not re-run (cause needs a ruling or a header / class port)
+008534f0	NCameraModes::CScriptModuleGoToLookAt	Update	B-nobase	PLACEHOLDER_USED			not re-run (cause needs a ruling or a header / class port)
+00873030	NCameraModes::CZTargetNew	Update	B-stub-same	CHAIN_STD_REDEF			not re-run (cause needs a ruling or a header / class port)
+0087ebd0	CCombatAction_KickThingOnGround	FinishAction	B-stub-same	CHAIN_STD_REDEF			not re-run (cause needs a ruling or a header / class port)
+008c9f40	CCreatureAction_NymphGetHitDie	FrameUpdate	B-stub-same	GEN_CRASH			not re-run (cause needs a ruling or a header / class port)
+008ca310	CCreatureAction_NymphGetHit	PerformAction	B-stub-renamed	GEN_CRASH			not re-run (cause needs a ruling or a header / class port)
+008ec470	CCreatureAction_UndeadRiseUp	FinishAction	B-stub-renamed	GEN_CRASH			not re-run (cause needs a ruling or a header / class port)
+00911f80	CAIStateGroup_FireflyWander	Update	B-stub-renamed	CHAIN_BASE_REDEF	scanned on an indirect base header (spec error, R484-5)		skipped-hold: step 2: scanned on an indirect base header (re-parent, R484-5); the direct base CAIStateGroup_FlyingThingBase.h has no landed includer define set (blocks.json): a header / opt-in change
+0093d030	CAIStateGroup_ButterflyWander	Update	B-stub-renamed	CHAIN_BASE_REDEF	scanned on an indirect base header (spec error, R484-5)		skipped-hold: step 2: scanned on an indirect base header (re-parent, R484-5); the direct base CAIStateGroup_FlyingThingBase.h has no landed includer define set (blocks.json): a header / opt-in change
+00a5b0a0	CCachedFile	MovePosition	B-nobase	CHAIN_BASE_REDEF	B-nobase local base callee decl		done: b2 ACCEPT (batches/b2/RESULTS.tsv)
+00a5b260	CCachedFile	Open	B-nobase	CHAIN_BASE_REDEF	B-nobase local base callee decl		skipped-hold: step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): LAYOUT_FAIL 00a5b260_new_probe.cpp:67:32: error: no member named 'ConvertPathToFullPath' in 'CAFile'; 00a5b260_new_probe.cpp:77:93: error: no me
+00a65260	CMemoryAllocatorVariableSize	GetAllAllocatedAreas	B-stub-same	STRADDLE_NO_DROP			not re-run (cause needs a ruling or a header / class port)
+00bc5970	CEnginePrimitiveChangerManager	RenderPrimitive	B-nobase	CHAIN_BASE_REDEF	B-nobase local base callee decl		skipped-hold: step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase): GEN_FAIL cannot drop field SceneList
+00bc65d0	CEngineInternalPrimitiveGroup	SetChildPrimitive	B-stub-same	GEN_CRASH			not re-run (cause needs a ruling or a header / class port)

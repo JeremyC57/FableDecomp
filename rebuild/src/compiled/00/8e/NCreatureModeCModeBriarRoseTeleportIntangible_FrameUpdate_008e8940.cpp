@@ -60,7 +60,7 @@ struct CModeBriarRoseTeleportIntangible : CModeStandBase {   // vtable 0x0128026
     unsigned char           Filter[0x0c];  // +0x68 CAnimFilterOfGroup
     long                    Timer;         // +0x74
     CBaseIntelligentPointer PTarget;       // +0x78 CIntelligentPointer<CThingCreatureBase>
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

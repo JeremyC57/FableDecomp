@@ -82,7 +82,7 @@ struct CModeDragonStrafe : CModeBase {     // vtable 0x012686C8
     long          BurninateDuration;       // +0x4c
     bool          Burninated;              // +0x50
     float         Speed;                   // +0x54
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

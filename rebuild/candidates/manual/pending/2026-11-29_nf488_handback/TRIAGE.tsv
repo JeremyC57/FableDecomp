@@ -1,0 +1,250 @@
+address	class	method	route	step	generator_runs	batch	status
+00461d2c	CCombatAbilityBlockProjectileWeaponAttackDef	Copy	B-nobase	2 (R484-5)	gv1:LAYOUT_FAIL		skipped-hold
+00477288	CEngineLocalDetailGeneratorDef	Copy	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0047d60d	CTCInGameMenu	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+004dc83e	CTCActionUseBuyHouse	OnCreate	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+004df6f4	CContextSensitiveItemDef	Transfer	B-nobase	2 (R484-5)	gv1:LAYOUT_OK		skipped-ruling
+004e077d	CGiftDef	Copy	B-stub-same	3 (header-route scan)	gv3:LAYOUT_FAIL gscan:LAYOUT_OK		skipped-hold
+004e0a4e	CBoastingPodiumDef	Copy	B-stub-same	NF488 step 3 stand-in-member respell pilot (STUBRENAME)	gscan:LAYOUT_FAIL		skipped-hold
+004e1225	CDecapitationDef	Copy	B-stub-same	3 (header-route scan)	gv3:LAYOUT_FAIL gscan:LAYOUT_OK		skipped-hold
+004ebbf2	CAnimatingObjectDef	Copy	B-stub-same	NF488 step 3 stand-in-member respell pilot (STUBRENAME)	gscan:LAYOUT_FAIL		skipped-hold
+004ebebc	CCardPositionsDef	Copy	B-nobase	2 (R484-5)			skipped-held
+0052cf10	NUISystem::CChangingStateComponent	GetCurrentState	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00537956	NUISystem::CList	ChangePosition	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0053fc90	NUISystem::CViewport	ClearHandle	B-nobase	2 (R484-5)	gv1:GEN_FAIL gv2:GEN_FAIL		skipped-hold
+00541120	NUISystem::CDynamicList	RemoveChild	B-nobase	2 (R484-5)	gv1:GEN_FAIL gv2:GEN_FAIL		skipped-hold
+0055bbf0	NUISystem::CHoverable	RemoveFromHoveredList	B-nobase	2 (R484-5)	gv1:GEN_FAIL gv2:GEN_FAIL		skipped-hold
+0055c560	NUISystem::CMouseCursor	Initialise	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+0056fad7	CTCInventoryExperience	OpenInventory	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+00581ab3	CTCInventory	ProcessButtonBReleased	B-nobase	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+00581ae1	CTCInventory	ProcessButtonXReleased	B-nobase	NF488 b2 ACCEPT (batches/b2/RESULTS.tsv)	gscan:GEN_FAIL	b2	done
+00587749	CTCInventory	ProcessDPadUpReleased	B-nobase	NF488 b2 ACCEPT (batches/b2/RESULTS.tsv)	gscan:GEN_FAIL	b2	done
+005c2fe1	CTCInventoryWeapons	DrawPreparePrimitivesForRendering	B-stub-renamed	3 (header-route scan)	gv3:LAYOUT_FAIL gscan:LAYOUT_OK		skipped-hold
+005db3b0	CAnimComponentCombatFlourishTargetOffset	Clone	B-stub-same	NF488 step 3 stand-in-member respell pilot (STUBRENAME)	gscan:LAYOUT_FAIL		skipped-hold
+005db4a0	CAnimComponentStrikeResponseAnim	Clone	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+005ee418	CTCInventoryAbilities	FrameUpdate	B-stub-renamed	NF488 step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1	gscan:GEN_FAIL		skipped-hold
+005fd0b0	CTCInventoryMap	ProcessButtonBReleased	B-stub-renamed	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00625950	CTCQuickAccessMenu	DrawPreparePrimitivesForRendering	B-stub-renamed	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+00625ed0	CTCQuickAccessMenu	GlobalUpdate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0065b0b4	CTCVillage	OnKill	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+0066bbf0	CTCSoundPlayer	FrameUpdate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0068b2e0	CInputProcessInventoryExperienceScreen	ProcessInput	B-stub-renamed	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0068b7c0	CInputProcessInventoryTradeScreen	ProcessInput	B-stub-renamed	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00691130	CInputProcessQuestCompletionUI	ProcessInput	B-stub-renamed	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0069b790	CGameCameraManager	Update	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+0069e8f0	NDisplayView::CView3DThirdPerson	GetCamera	b	1 (R484-1)	bcheck484	b1	done
+0069e980	NDisplayView::CView3DBase	Render	b	3 (header-route scan)			skipped-hold
+0069edc0	NDisplayView::CView3DBase	SetVWindow	b	3 (header-route scan)		b1	done
+006ad580	CThingPlayerCreature	OnCollision	B-stub-renamed	NF488 step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1	gscan:GEN_FAIL		skipped-hold
+006cefe0	CTCWife	OnCreate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+006dda20	CTCTrophy	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+006e0fa0	CTCDParticleEmitter	OnDie	B-nobase	2 (R484-5)	gv1:LAYOUT_FAIL gv2:LAYOUT_FAIL		skipped-hold
+006e0fc0	CTCDParticleEmitter	OnSetInLimbo	B-nobase	2 (R484-5)	gv1:LAYOUT_OK	b2	done
+006e13e0	CTCDParticleEmitter	OnCreate	B-nobase	2 (R484-5)	gv1:LAYOUT_OK	b2	done
+007040e0	CThingObject	IsFrameUpdated	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007232e0	CTCPhysicsLight	OnCreate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00723320	CTCPhysicsLight	ResetPosition	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00723360	CTCPhysicsLight	Move	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00723c80	CTCPhysicsStandard	GetRHSet	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00725060	CTCPhysicsControlled	ApplyControlledAcceleration	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00725a30	CTCPhysicsControlled	GetPossibleCollidedWithArea	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00725e60	CTCPhysicsControlled	GetRenderZOffset	B-stub-renamed	3 (header-route scan)	gv3:LAYOUT_OK gscan:LAYOUT_OK	b3	done
+00726920	CTCPhysicsNavigator	SetPositionToNavigateTo	B-stub-renamed	NF488 step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1	gscan:GEN_FAIL		skipped-hold
+007275c0	CTCSimpleAppearanceMorph	OnCreate	B-nobase	2 (R484-5)	gv1:GEN_FAIL gv2:GEN_FAIL		skipped-hold
+00728470	CTCRandomAppearanceMorph	OnCreate	B-nobase	2 (R484-5)	gv1:LAYOUT_FAIL gv2:LAYOUT_FAIL		skipped-hold
+0072a570	CTCRotate	FrameUpdate	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+0072c370	CTCSpecialAbilities	FrameUpdate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0072e7f0	CTCActionUseBuyHouse	OnCreate	B-nobase	NF488 step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase)	gscan:GEN_FAIL		skipped-hold
+0074f080	CTCContainerRewardHero	OnDie	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00750730	CTCChest	OnCreate	B-nobase	2 (R484-5)	gv1:LAYOUT_FAIL gv2:LAYOUT_FAIL		skipped-hold
+00750780	CTCChest	FrameUpdate	B-stub-renamed	NF488 step 2 re-spec on the DIRECT (RTTI primary) base header, landed define set 1	gscan:GEN_FAIL		skipped-hold
+00757c90	CTCWound	OnSerialise	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+00759b40	CTCPhysicsRigidBody	GetRHSet	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0075c670	CTCCameraPointDefinitionBase	OnSerialise	B-nobase	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+00767200	CTCObjectAugmentations	OnSerialise	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+00771290	CTCOpinionSource	FrameUpdate	B-stub-renamed	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+00775b20	CTCShop	OnInitialActivate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00778ef0	CTCDRegionEntrance	OnSerialise	B-nobase	2 (R484-5)	gv1:LAYOUT_OK	b2	done
+0077cb60	CTCHighlightItem	OnInitialActivate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL gsx:LAYOUT_FAIL		skipped-hold
+0077d3d0	CTCHeroCentre	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00785150	CTCVolumeContainmentTracker	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00787550	CTCSwitchableNavigation	OnCreate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+007875d0	CTCSwitchableNavigation	OnSetInLimbo	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+00787690	CTCSwitchableNavigation	InitialActivate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+00787d4f	CTCTrapBase	OnInitialActivate	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+007888b4	CTCTrapBase	FrameUpdate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0078f4d0	CTCDivineWrath	OnCreate	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+0079b9d0	CTCSummonSpell	FrameUpdate	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+0079c290	CTCSummonableCreature	OnDie	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+007b2a90	CTCActionUseBuyHouse	OnCreate	B-nobase	NF488 step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase)	gscan:GEN_FAIL		skipped-hold
+007b2ab0	CTCGuard	OnDie	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007ba550	CTCTavernBar	OnInitialActivate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL gsx:LAYOUT_FAIL		skipped-hold
+007c7840	CTCTurncoat	OnInitialActivate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007c93b0	CTCFireballSpell	FrameUpdate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007cf5b0	CTCTavernGameShoveHaPenny	GetBestScore	B-stub-same	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+007cf690	CTCTavernGameShoveHaPenny	GetCurrentScore	B-stub-same	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+007cf740	CTCTavernGameShoveHaPenny	GetRequiredScore	B-stub-same	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+007cff40	CTCTavernGameShoveHaPenny	GetAdditionalInfo	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d0850	CTCTavernGameShoveHaPenny	UpdateValues	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d2a00	CTCTavernGameCoinGolf	GetBestScore	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL gsx:R483_FAIL		skipped-hold
+007d2b70	CTCTavernGameCoinGolf	GetCurrentScore	B-stub-same	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+007d2c20	CTCTavernGameCoinGolf	GetRequiredScore	B-stub-same	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+007d3700	CTCTavernGameCoinGolf	GetAdditionalInfo	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d4410	CTCTavernGameCoinGolf	UpdateValues	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL gsx:LAYOUT_FAIL		skipped-hold
+007d5290	CTCTavernGameCardSorting	GetBestScore	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d5450	CTCTavernGameCardSorting	GetRequiredScore	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d5730	CTCTavernGameCardSorting	UpdateValues	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d6560	CTCTavernGameCardPairs	GetBestScore	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d6720	CTCTavernGameCardPairs	GetRequiredScore	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d6f70	CTCTavernGameCardPairs	UpdateValues	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d7c80	CTCTavernGameSpotTheAddition	GetBestScore	B-stub-same	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+007d7fd0	CTCTavernGameSpotTheAddition	EnterGame	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL gsx:LAYOUT_FAIL		skipped-hold
+007d8140	CTCTavernGameSpotTheAddition	QuitMidGame	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3(held)	skipped-hold
+007d8160	CTCTavernGameSpotTheAddition	GetAdditionalInfo	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007d8ab0	CTCTavernGameSpotTheAddition	UpdateValues	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007da090	CTCTavernGameCardBlackjack	SelectCard	B-nobase	3 (header-route scan)	gscan:EMPTY_MODEL_OK		skipped-hold
+007e00d0	CTCTeleporter	FrameUpdate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL gsx:LAYOUT_FAIL		skipped-hold
+007e1df0	CTCCarriedActionUseRead	OnCreate	B-nobase	2 (R484-5)	gv1:GEN_FAIL gv2:LAYOUT_FAIL		skipped-hold
+007eec50	CTCSmashableBase	OnDie	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007ef700	CTCDecapitation	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007f04b0	CTCResurrectionItem	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007f1890	CTCDRumble	FrameUpdate	B-nobase	2 (R484-5)	gv1:LAYOUT_OK	b2	done
+007f2410	CTCLightningOrb	OnDie	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+007f4c80	CTCHasName	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+007f7870	CTCActivationReceptorBase	FrameUpdate	B-nobase	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+00800460	CTCPreCalculatedNavigationRoute	OnInitialActivate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+0080c3c0	CTCDExplosion	OnInitialActivate	B-nobase	2 (R484-5)			skipped-held
+0080d750	CTCDExplosion	FrameUpdate	B-nobase	2 (R484-5)	gv1:LAYOUT_OK	b2	done
+008100a0	CTCDExplosiveTrail	OnInitialActivate	B-nobase	2 (R484-5)	gv1:LAYOUT_OK	b2	done
+00813b70	CTCBoastingPodium	OnCreate	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00815ce0	NHitLocations::CPhysicalPrimitiveCylinder	IsPosInside	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00816000	NHitLocations::CPhysicalPrimitiveSphere	Init	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00816150	NHitLocations::CPhysicalPrimitiveCylinder	Init	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00833ba0	CThingAICreature	OnLevelUnload	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+008384f0	CThingTrackNode	WorldUpdate	B-nobase	3 (header-route scan)	gscan:R483_FAIL		skipped-hold
+00839080	CThingGameObject	OnCollision	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00842bc0	CCreatureAction_OpenChest	OnFollowUpActionFailedToAdd	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00845900	CCreatureAction_PlayerInteractionGreet	PerformAction	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00851e70	NCameraModes::CScriptModuleGoToLookInDirection	Update	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00852090	NCameraModes::CScriptModuleTransitionBetweenPoints	IsFinished	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00852160	NCameraModes::CScriptModuleFOVZoom	Update	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00852220	NCameraModes::CScriptModuleFullTransition	Update	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+008522b0	NCameraModes::CScriptModuleDolly	Update	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00852350	NCameraModes::CScriptModuleDollyThing	Update	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00852400	NCameraModes::CScriptModuleCameraOnAStick	Update	B-nobase	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00852fd0	NCameraModes::CScriptModuleFOVZoomStayRelative	Update	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+008531e0	NCameraModes::CScriptModuleOpenGate	Update	B-nobase	2 (R484-5)			skipped-port
+008534f0	NCameraModes::CScriptModuleGoToLookAt	Update	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+00853580	NCameraModes::CScriptModuleTransitionBetweenPoints	Update	B-nobase	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+00853830	NCameraModes::CScriptModuleOpenChest	Update	B-nobase	2 (R484-5)			skipped-held
+00853ba0	NCameraModes::CScriptModuleUseLamp	Update	B-nobase	2 (R484-5)			skipped-port
+00865e70	CCombatAction_GenericStrikeResponseBase	IsOverrideableByActionOfSamePriority	B-nobase	2 (R484-5)	gv1:LAYOUT_FAIL gv2:GEN_FAIL		skipped-hold
+00866d80	CCombatAction_GenericStrikeResponseKnockdownRecoverBase	FrameUpdate	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:GEN_FAIL		skipped-hold
+00871ec0	NCameraModes::CStringAndCageBase	OnReset	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00872630	NCameraModes::CStringAndCageBase	OnInit	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+008728c0	NCameraModes::CStringAndCageBase	Update	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00873030	NCameraModes::CZTargetNew	Update	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+0087bbf0	NCameraModes::CScriptedControl	OnDie	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0087c8b0	CCreatureAction_InterruptableMidAttackAutoTurn	IsAbleToBeAttacked	B-stub-renamed	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0087cd50	CCreatureAction_InterruptableMidAttackAutoTurn	PerformAction	B-stub-renamed	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+0087ebd0	CCombatAction_KickThingOnGround	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:GEN_FAIL		skipped-hold
+008b35b0	CCombatSequence_BanditUnblockableAttack	GetName	B-nobase	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008b3d00	CCombatSequence_FodderUnblockableMainAttack	GetName	B-nobase	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008b4180	CCombatSequence_TrollProjectileAttack	GetName	B-nobase	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008b45b0	CCombatSequence_VillagerAttack	GetName	B-nobase	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008b47a0	CCombatSequence_VillagerCombo	GetName	B-nobase	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008b4a20	CCombatSequenceWhisperAttackCombo	GetName	B-nobase	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008b4e90	CCombatSequenceJacksCombo	GetName	B-nobase	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008b95a0	CCreatureAction_CastWillTurncoatSpell	PerformAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008bac40	CCreatureAction_FinishFireballSpell	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008c0fb0	CCreatureAction_JackFloatUp	PerformAction	B-stub-same	NF488 step 3 stand-in-member respell pilot (STUBRENAME)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008c55b0	CCreatureAction_ScorpionCharge	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008c6b20	CCreatureAction_TrollGroundPound	PerformAction	B-stub-renamed	NF488 step 3 stand-in-member respell pilot (STUBRENAME)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008c8180	CCreatureAction_BanditKingLunge	PerformAction	B-stub-renamed	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008c8f70	CCreatureAction_BanditKingStuck	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008c91e0	CCreatureAction_BanditKingStuckGetHit	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008c9f40	CCreatureAction_NymphGetHitDie	FrameUpdate	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+008ca310	CCreatureAction_NymphGetHit	PerformAction	B-stub-renamed	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+008cafa0	CCreatureAction_SummonerFlameSlice	PerformAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008cb500	CCreatureAction_SummonerLightningOrbOutOfGroundSmash	PerformAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008cd820	CCreatureAction_BattleChargeImpact	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008cda30	CCreatureAction_BattleChargeMiss	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008cf610	CCreatureAction_TentacleRise	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008d6cb0	NCreatureMode::CModeSleepBed	AnimUpdate	b	3 (header-route scan)		b1	done
+008d6d70	NCreatureMode::CModeBlock	OnDeactivate	b	3 (header-route scan)		b1	done
+008d6da0	NCreatureMode::CModeConversation	AnimUpdate	b	1 (R484-1)	bcheck484		skipped-held
+008d6e80	NCreatureMode::CModeForcePushed	AnimUpdate	b	3 (header-route scan)		b1	done
+008d6f20	NCreatureMode::CModeRockTrollVulnerable	AnimUpdate	b	3 (header-route scan)		b1	done
+008d78e0	NCreatureMode::CModeJackOfBladesScream	OnDeactivate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+008d8ab0	NCreatureMode::CModeCrouch	OnDeactivate	b	3 (header-route scan)		b1	done
+008d8b00	NCreatureMode::CModeCrouch	AnimUpdate	b	3 (header-route scan)		b1	done
+008d8dd0	NCreatureMode::CModeBlock	AnimUpdate	b	1 (R484-1)	bcheck484	b1	done
+008d9350	NCreatureMode::CModeConversation	FrameUpdate	b	3 (header-route scan)		b1	done
+008d93c0	NCreatureMode::CModeConversation	OnDeactivate	b	3 (header-route scan)		b1	done
+008e0780	NCreatureMode::CModeDragonFireBeam	FrameUpdate	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+008e0990	NCreatureMode::CModeRockTrollVulnerable	FrameUpdate	b	3 (header-route scan)		b1	done
+008ec470	CCreatureAction_UndeadRiseUp	FinishAction	B-stub-renamed	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+008ec700	CCreatureAction_UndeadReturnToEarth	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+008f2e00	CCreatureAction_DragonFlight	FrameUpdate	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:GEN_FAIL		skipped-hold
+008f47e0	CCreatureAction_DragonTakeOffIntoFlying	FinishAction	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL gsx:LAYOUT_FAIL		skipped-hold
+008f5220	CCreatureAction_SnapDragonFast	PerformAction	B-stub-renamed	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+009064b0	CCombatSequence_NonInterruptableBoxStrafe	OnCreate	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+00909ba0	CCombatSequenceWhisperAdvance	OnCreate	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+00911f80	CAIStateGroup_FireflyWander	Update	B-stub-renamed	NF488 step 2	gscan:GEN_FAIL		skipped-hold
+00931010	CAIStateGroup_MinionReactToCriminal	IsRunnable	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00932990	CAIStateGroup_MinionGuardReactToCriminal	IsRunnable	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+009357f0	CAIStateGroup_MinionFaceHero	Update	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+0093d030	CAIStateGroup_ButterflyWander	Update	B-stub-renamed	NF488 step 2	gscan:GEN_FAIL		skipped-hold
+00954470	CAIStateGroup_MazeRangedCombat	IsRunnable	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00956ce0	CAIStateGroup_BriarRoseWillUse	IsRunnable	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00958000	CAIStateGroup_MinionReactToBurglary	Update	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00977770	CAIStateGroup_Guildmaster	Cleanup	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00a42da0	CLipSyncDataBank	Close	B-stub-renamed	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL		skipped-hold
+00a4e150	C3DAnimation2	GetMovementAtTime	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK		skipped-hold
+00a5b0a0	CCachedFile	MovePosition	B-nobase	NF488 b2 ACCEPT (batches/b2/RESULTS.tsv)	gscan:GEN_FAIL	b2	done
+00a5b260	CCachedFile	Open	B-nobase	NF488 step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase)	gscan:GEN_FAIL		skipped-hold
+00a65260	CMemoryAllocatorVariableSize	GetAllAllocatedAreas	B-stub-same	3 (header-route scan)	gscan:R483_FAIL gscan2:R483_FAIL		skipped-hold
+00b17910	NParticleEngine::CPSCOrbit	GetGUIName	B-nobase	3 (header-route scan)	gscan:EMPTY_MODEL_OK		skipped-hold
+00b18720	NParticleEngine::CPSCAttractor	GetGUIName	B-nobase	3 (header-route scan)	gscan:EMPTY_MODEL_OK		skipped-hold
+00b1a700	NParticleEngine::CPSCLight	DatabaseCopy	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3	done
+00b1b710	NParticleEngine::CPSCDecalRenderer	Initialise	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3(held)	skipped-hold
+00bad8a0	CEngineInternalPrimitive2DSprite	Update	B-stub-same	3 (header-route scan)	gscan:LAYOUT_OK	b3(held)	skipped-hold
+00bc5970	CEnginePrimitiveChangerManager	RenderPrimitive	B-nobase	NF488 step 2 BASEDROP generator (CHAIN_BASE_REDEF, B-nobase)	gscan:GEN_FAIL		skipped-hold
+00bc5c50	CEngineInternalPrimitiveChanger	SetChildPrimitive	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL gscan3:LAYOUT_FAIL		skipped-hold
+00bc65d0	CEngineInternalPrimitiveGroup	SetChildPrimitive	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL		skipped-hold
+00be1ba0	CEnginePrimitive2DViewportManager	Render2DPrimitive	B-nobase	3 (header-route scan)	gscan:EMPTY_MODEL_OK	b3	done
+00be2310	CEngineInternalPrimitive2DViewport	AddChildPrimitive	B-stub-same	3 (header-route scan)	gscan:LAYOUT_FAIL		skipped-hold
+00be23f0	CEngineInternalPrimitive2DViewport	SetChildPrimitive	B-stub-same	3 (header-route scan)	gscan:GEN_FAIL gscan2:LAYOUT_FAIL gscan3:LAYOUT_FAIL		skipped-hold
+00540e50	NUISystem::CDynamicList	ScrollSelectionUp	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+00540ec0	NUISystem::CDynamicList	ScrollSelectionDown	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+00540f50	NUISystem::CDynamicList	SetSelectionIndex	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+00541230	NUISystem::CDynamicList	DeleteChild	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+0055c5b0	NUISystem::CMouseCursor	TurnToPointer	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-port
+0055c810	NUISystem::CMouseCursor	TurnToHand	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+0055c860	NUISystem::CMouseCursor	TurnToClosedHand	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+005ae86b	CTCInventoryTrade	OpenInventoryPC	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-port
+0066eee0	CInputTypeMouseButtonEvent	IsEventOfThisType	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+0075c940	CTCCameraPointDefinitionBase	IsLeafCriteriaMet	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+0075d320	CTCCameraPointScripted	OnSerialseLeaf	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+0075d8f0	CTCCameraPointShapeActivationBase	IsLeafCriteriaMet	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+0075ee00	CTCCameraPointScripted	IsLeafCriteriaMet	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+0075fc10	CTCCameraPointScriptedSpline	IsLeafCriteriaMet	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+00838ba0	CThingCreatureBase	EditWorldUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-port
+008d99b0	NCreatureMode::CModeJackOfBladesDeath	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008db240	NCreatureMode::CModeDragonLanded	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+008dc660	NCreatureMode::CModeDragonStrafe	OnDeactivate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008dff50	NCreatureMode::CModeChargeForcePush	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008dffd0	NCreatureMode::CModeGuildmasterPowerUpHeal	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008e06e0	NCreatureMode::CModeDragonGetHit	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008e0730	NCreatureMode::CModeDragonRearUp	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008e07f0	NCreatureMode::CModeDragonStrafe	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008e0d20	NCreatureMode::CModeScorpionKingTailPlunge	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008e10e0	NCreatureMode::CModeScorpionKingExhausted	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008e7600	NCreatureMode::CModeIntangible	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+008e8940	NCreatureMode::CModeBriarRoseTeleportIntangible	FrameUpdate	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+00903680	NTCScriptedControl::CActionStopScripting	GetActionName	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+00abcf40	C3DMeshFilePrimitiveChunk	ReadFromFile	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+00b599c0	CEngineLocalDetailGenerator	LoadNewScene	(c)	NF488 R486-1 (c)	bcheck488+layout488		skipped-hold
+00be5d80	CLandscapeBackgroundPatch	OnPostRelocation	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+00bf9b40	CLocalDetailPrimitiveRepeatedMesh	OnPostRelocation	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done
+00bf9b90	CLocalDetailPrimitiveMeshZSpriteBatch	OnPostRelocation	(c)	NF488 R486-1 (c)	bcheck488+layout488	b1	done

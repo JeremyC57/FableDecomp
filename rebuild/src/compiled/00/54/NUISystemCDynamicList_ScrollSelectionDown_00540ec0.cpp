@@ -235,7 +235,7 @@ class CDynamicList : public CChangingStateComponent { public:  // vtables 0x0124
     long NumVisible;                             // +0x170
     CRetailVector<CComponent*> ScrollingChildren; // +0x174 (PDB +0x1a4)
     void ScrollSelectionUp();
-    void ScrollSelectionDown();
+    virtual void ScrollSelectionDown();
 };
 
 void CDynamicList::ScrollSelectionDown()

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00581ae1   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581ae1   RELOCATION_MATCH PASS   ProcessButtonXReleased
+00587749   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00587749   RELOCATION_MATCH PASS   ProcessDPadUpReleased
+00a5b0a0   WARN SHARED_HEADER_AVAILABLE CExceptionBase (engine/CExceptionBase.h)
+00a5b0a0   WARN SHARED_HEADER_AVAILABLE CBBBFileException (engine/CBBBFileException.h)
+00a5b0a0   WARN SHARED_HEADER_AVAILABLE CCachedFile (engine/CCachedFile.h)
+00a5b0a0   WARN RELOC_ALIAS: __CxxThrowException@8 -> 00bfeb84 is the import thunk 'MSVCR71.DLL::_CxxThrowException'
+00a5b0a0   RELOCATION_MATCH PASS   MovePosition
+
+WINS: 3
+  00581ae1 RELOCATION_MATCH CTCInventory::ProcessButtonXReleased
+  00587749 RELOCATION_MATCH CTCInventory::ProcessDPadUpReleased
+  00a5b0a0 RELOCATION_MATCH CCachedFile::MovePosition
