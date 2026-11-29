@@ -41,6 +41,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **p31d:** 0x00C6B260 `_salFrameFloatToInt` landed under ASM_RULES (`batches/2026-11-29_landing_p31d/README.md`): new libpk/SalFrameFloatToInt.h
   (two loop macros + portable twin, dual-path test), owner 0x00C6B490 + Option S thin row, retail_asm; purity.py grades a thin row by its owner's
   helper calls when it keeps its own Retail-asm line. NF494 + HP1 hand-backs are in to land next.
+- **Naming-queue plan** (owner request 2026-11-29): `docs/pipeline/NAMING_QUEUE_PLAN.md`. Phase 0 = NF498 (measure); then streams A-G, 2 agents at a time.
 - **nf496 landed** (6 rows; SDK names for 0x00C6B3A0 / 0x00C6B5D0): agree_pdb 31,461. wchar_t plan: one `/Zc:wchar_t` wave gated on a full-catalog run (journal). HP3 running; next naming agent NF497 (0x00557960 Option S unit, Invoke_0099a410 thunks, 4 access-only virtual rows, R496-3 pilot, sal_round lead).
 - **nf495 + hp2 landed** (`batches/2026-11-29_landing_nf495_b{1,2,3}`, `_hp2*`): 23 + 15 rows, Codex 0x00850A80 / 0x009F57A0; agree_pdb 31,457. wchar_t family ruling in the journal. NF496 running (surfaced splits, SDK siblings, wchar pilot, virtual rows). Next: HP3 (HP1/HP2 items 3-4 first, CVolume.h, CWorld default flip, 0x0042D9E0 unit, 0x007EA290 research).
 - **hp1 landed** (`batches/2026-11-29_landing_hp1/README.md`): 2 headers, 8 units (26 rows: 19 R3 definers pick-any + missile unit), 12 Codex pass 31 rows (11 LNK2005 rows + 0x008D5AA0): agree_pdb 31,447. Next: HP2 (header items), NF495 running.

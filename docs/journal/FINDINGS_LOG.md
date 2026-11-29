@@ -1687,3 +1687,8 @@ against CODAApi.lib, or stay compiled C++?
   - `/D_USE_ANSI_CPP` removes it with byte-identical code (157-row sample, 0 NOT_EQ). Whether to apply it lane-wide is an owner item.
 - 2026-11-26 (NF467): NF461's `retail_size` overshoots for at least 38 names; it counted a following data dword as a slot (CThreadedFileCallback is 12 bytes, then "XMV\0"). Its 2,079 "no copy at retail size" figure is an upper bound. Use counted function slots.
   - The r459a port method works: 42 CAIStateGroup ctor rows emit retail-size tables with unchanged ctor bytes. It is blocked on the base destructor's single definition (r467a), in `pending/2026-11-26_nf467_handback/`.
+
+- 2026-11-29 (coordinator, HP3 landing): 0x00BF8810 CLandscapeBackgroundTreeNode::UpdateStaticLOD, a catalog row since compiled
+  candidate 22 (handoff archive: harness PASS/4), grades DIFFER(794v912) on HEAD (`vland --recheck-landed`). It has never matched. HP3's
+  bgtree_private unit (0x00BF6530 / 0x00BF65B0 / 0x00BF8030 / 0x00BF8810, with the background-tree header's LOADTASKS_PRIVATE opt-in) is
+  held, because 0x00BF8810 calls the old spellings. The DIFFER is the work item (booked for HP4).
