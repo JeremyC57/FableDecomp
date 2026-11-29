@@ -24305,7 +24305,7 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?ReleaseData@CGraphicInfoFrame@@ABEXXZ	00a00680	009fe460
 ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	009fe440	009fe460
 ?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ	009fdbe0	009fe460
-?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A	01397130	00a198c0
+?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb3b48a3b@@3VC3DVector@@A	01397130	00a198c0
 ?IsInSameMap@CNavigatorManager@@QBE_NABVC2DVector@@0@Z	00a14fd0	00a198c0
 ?GetParentWorldSpaceBoundingSphereAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVC3DBoundingSphere@@M@Z	00b395e0	00b39fb0
 ?IsVisible@CEnginePrimitiveAttachmentManager@@ABE_NABVC3DBoundingSphere@@MABV?$CArray@PAVCEngineCamera@@@@@Z	00b38ed0	00b39fb0
@@ -38536,3 +38536,5 @@ _COS_45	013bad6c	0121ee10
 ?BuildDerivedShadowMatriciesFromWorldToShadowMatrix@CEngineShadowRenderer@@AAEXXZ	00b4ba60	00b4d370
 ?CalcClipVolume@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z	00b4bcc0	00b4d370
 ?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	00b4b8b0	00b4d370
+?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xbcd7d35d@@3VC3DVector@@A	01397130	00a19430
+?GetSeed@CNavigatorBase@@IBEPAKXZ	00a47100	00a19430

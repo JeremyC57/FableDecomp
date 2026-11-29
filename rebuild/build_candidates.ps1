@@ -405697,6 +405697,13 @@ $catalog = @(
         TestSource = '00/c6/global_salFrameFloatToInt_00c6b260_test.cpp'
         PassPattern = '00c6b260_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a19430'
+        Module = 'CNavigatorFlyer'
+        Source = '00/a1/CNavigatorFlyer_GetRandomNavigablePos_00a19430.cpp'
+        TestSource = '00/a1/CNavigatorFlyer_GetRandomNavigablePos_00a19430_test.cpp'
+        PassPattern = '00a19430_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

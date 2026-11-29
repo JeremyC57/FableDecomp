@@ -120,3 +120,7 @@ Rulings on NF494's questions (advisor, as the expert game RE):
 
 **nf494 b1 landed.** 10 rows in 5 units (IsLoadMenuReceivingInput, ReleaseVolume / InitialiseFromVolumeTextureMipmap, DoUnlock EAE,
 HasPhysicsMesh / IsValid, IsDegenerate); agree_pdb 31,428, 0 new splits.
+
+**nf494 b2 + Codex 0x00A19430 landed.** The binder units 0x00A198C0 (the anonymous datum 0x01397130; the table and registry carry the
+landing hash) and 0x008508B0 (ABE self), then the Codex row GetRandomNavigablePos (RELOCATION_MATCH, genuine): agree_pdb 31,430,
+0 new splits. RESERVED.tsv of pass 31 now records 0x00A19430 and 0x00C6B260 as landed.

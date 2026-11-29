@@ -19,7 +19,7 @@
 #include "engine/CNavigatorFlyer.h"
 #include "engine/CNavigatorManager.h"
 #include "engine/CANavQuadTreeNode.h"
-extern C3DVector ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM;
+namespace { extern C3DVector ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM; }
 C3DVector CNavigatorFlyer::GetRandomNavigablePos(const C3DVector& current_pos,float dist_to_keep_within,const C2DVector& direction_to_head,float accuracy) const
 {
  const CNavigatorManager* nav_manager=NavigationManager;
@@ -33,3 +33,4 @@ C3DVector CNavigatorFlyer::GetRandomNavigablePos(const C3DVector& current_pos,fl
  }
  return current_pos;
 }
+// Naming (NF494, 2026-11-29): datum 0x01397130 ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A -> the anonymous-namespace spelling (Ego_d: `anonymous namespace'::`dynamic initializer for 'ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM''; the landed 0x00A1AD40 / 0x00A1E110 and Codex row 0x00A19430 spell it so); binder unit of Codex row 0x00A19430.

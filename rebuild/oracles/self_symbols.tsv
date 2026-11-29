@@ -12699,7 +12699,7 @@ address	symbol	status	leaf_given
 00850580	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	RELOCATION_MATCH	??0
 00850780	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	MATCH	GetPointType
 00850800	?GetItemAt_00850800@CClass_00850800@@QAEPAXJ@Z	MATCH	GetItemAt_00850800
-008508b0	?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@QBE_NPAVCThingPlayerCreature@@PAVCThingAICreature@@W4EOpinionDeedType@@@Z	RELOCATION_MATCH	TargetCreatureLikelyToReactToDeed
+008508b0	?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z	RELOCATION_MATCH	TargetCreatureLikelyToReactToDeed
 00851700	??0CVirtualKeyboard@@QAE@PAUCComponent@@@Z	RELOCATION_MATCH	??0CVirtualKeyboard
 00851770	?Initialize@CVirtualKeyboard@@QAEJXZ	RELOCATION_MATCH	Initialize
 00851860	?Cancel@CVirtualKeyboard_Methods@@QAEXXZ	RELOCATION_MATCH	Cancel
@@ -18776,6 +18776,8 @@ address	symbol	status	leaf_given
 00a18f10	?IsNewDestinationGoingToCauseRestart@CNavigatorFlyer@@UBE_NABVC3DVector@@M@Z	MATCH	?IsNewDestinationGoingToCauseRestart@CNavigatorFlyer@@UBE_NABVC3DVector@@M@Z
 00a18f20	?CNavigatorFlyer_CalculateRouteFromTo@@YGXHHH@Z	MATCH	CalculateRouteFromTo
 00a18f30	?CNavigatorFlyer_InitialiseFromPreCalculatedRoute@@YGXHHH@Z	MATCH	InitialiseFromPreCalculatedRoute
+00a19430	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z	RELOCATION_MATCH	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z
+00a198c0	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z	RELOCATION_MATCH	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z
 00a19ab0	?Save@CClass@@UAEXAAVCCharString@@@Z	MATCH	?Save@CClass@@UAEXAAVCCharString@@@Z
 00a19ac0	?CNavigatorBase_CreateLineList@@YGXH@Z	MATCH	CreateLineList
 00a19ad0	?Interrupt@CNavigatorBase@@UAEXXZ	MATCH	?Interrupt@CNavigatorBase@@UAEXXZ

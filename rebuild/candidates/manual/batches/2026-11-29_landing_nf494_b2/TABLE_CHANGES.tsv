@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A -> ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x76ab846f@@3VC3DVector@@A	01397130	00a198c0	NF494 b2: binder unit of Codex row 0x00A19430; the anonymous-namespace hash is build-path dependent (lane compile shown; the landing recheck records its own; naming_status merges ?A0x tags); compiled census of the old global spelling NONE outside the unit

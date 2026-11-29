@@ -87,7 +87,8 @@ class CContextSensitiveItemDef { public:
     long SlotIndex;                                   // +0x30
     long ExtraData1;                                  // +0x34
     long ExtraData2;                                  // +0x38
-    bool TargetCreatureLikelyToReactToDeed(CThingPlayerCreature* player, CThingAICreature* target,
+private:
+    bool TargetCreatureLikelyToReactToDeed(const CThingPlayerCreature* player, const CThingAICreature* target,
                                            EOpinionDeedType deed) const;
 };
 
@@ -95,7 +96,7 @@ class CContextSensitiveItemDef { public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x007122C0 ?IsActionListEmpty@CTCScriptedControl@@QBE_NXZ (was ?IsRunning@CTC1F@@QBE_NXZ)
 class CTCScriptedControl { public: bool IsActionListEmpty() const; };
-bool CContextSensitiveItemDef::TargetCreatureLikelyToReactToDeed(CThingPlayerCreature* player, CThingAICreature* target,
+bool CContextSensitiveItemDef::TargetCreatureLikelyToReactToDeed(const CThingPlayerCreature* player, const CThingAICreature* target,
                                                                  EOpinionDeedType deed) const
 {
     const CTC1F* c1f;
@@ -114,3 +115,4 @@ bool CContextSensitiveItemDef::TargetCreatureLikelyToReactToDeed(CThingPlayerCre
     }
     return true;
 }
+// Naming (NF494, 2026-11-29): self ?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@QBE_NPAVCThingPlayerCreature@@PAVCThingAICreature@@W4EOpinionDeedType@@@Z -> ?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z (private, pointers to const: both PDB sets; engine/CContextSensitiveItemDef.h already declares it; R489-3 const family); binder unit of Codex row 0x00850A80.

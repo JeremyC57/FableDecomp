@@ -415,7 +415,7 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 00a182c0	CPhysicsMesh	GetSphereIntersectionFromToUsingFullCollision	1184	parked		0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/00a182c0.cpp	original
 00a18b50	_global	Collision_TestTriangleSphere	848	parked		0	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/00a18b50.cpp	original
 00a18fc0	CNavigatorFlyer	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N2222	1136	parked	codex pass24 PARKED: Frame and scratch-CPU operand assignment differ at entry. The normalisation and final altitude tests also schedule differently.	28	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a18fc0/00a18fc0.cpp	original
-00a19430	CNavigatorFlyer	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z	1168	reserved (Codex pass 31, 2026-11-28; was: parked)	DIFFER(1215v1165)	2	rebuild/candidates/manual/pending/2026-10-23_linux_hand320/differ/00a19430.cpp	original
+00a19430	CNavigatorFlyer	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z	1168	landed (2026-11-29, landing nf494 b2; was: reserved (Codex pass 31))	RELOCATION_MATCH	2	rebuild/candidates/manual/pending/2026-10-23_linux_hand320/differ/00a19430.cpp	original
 00a1a260	CNavigatorAStar	IsRouteClear	1408	parked		0	rebuild/candidates/manual/pending/2026-10-23_linux_hand320/differ/00a1a260.cpp	original
 00a1aff0	CSteeringAgent	Process	1152	parked	DIFFER(1155v1140)	3	rebuild/candidates/manual/pending/2026-11-11_linux_handQ11/differ/00a1aff0.cpp	original
 00a1b5a0	CNavigatorAStar	CNavigatorAStar::GetRandomNavigablePos	1136	parked		0	rebuild/candidates/manual/pending/2026-10-23_linux_hand320/differ/00a1b5a0.cpp	original

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+008508b0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE COpinionDeedEffectsDef (engine/COpinionDeedEffectsDef.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE CContextSensitiveItemDef (engine/CContextSensitiveItemDef.h)
+008508b0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+008508b0   WARN RELOC_NAME: ?IsInScriptGroup@CThingAICreature@@QBE_NABVCCharString@@@Z -> 008302c0 labelled '_global::Forward_IsStateGroupPresentAndEnabled_via0x1a8_008302c0'
+008508b0   RELOCATION_MATCH PASS   TargetCreatureLikelyToReactToDeed
+00a198c0   RELOCATION_MATCH PASS   GetRandomNavigablePos
+
+WINS: 2
+  008508b0 RELOCATION_MATCH CContextSensitiveItemDef::TargetCreatureLikelyToReactToDeed
+  00a198c0 RELOCATION_MATCH CNavigatorFlyer::?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z
