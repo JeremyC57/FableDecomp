@@ -191,7 +191,16 @@ FABLE_STATIC_ASSERT_AT(127, sizeof(NParticleEngine::CParticleEmitter)==0x16c);
 class CCharStringData;
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE
+// HP9 opt-in (R503-5, NF503 HEADER_SCOPE.tsv rows 0x00AED010 / 0x00AED140 / 0x00AED1E0 / 0x00AED250 / 0x00AEDDC0 / 0x00AEE940): both PDB
+// sets spell the class NParticleEngine::CParticleEmitter (`class`, as the FABLE_RETAIL_CPARTICLEEMITTER branch above), so this
+// flattened layout is declared there with the same members and offsets; the using-declaration keeps the unqualified name. Default
+// includers are unchanged.
+namespace NParticleEngine {
+class CParticleEmitter { public:
+#else
 struct CParticleEmitter {
+#endif
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char    _base_0x04[0x4];                        // +0x04 flattened base-class subobject(s)
     unsigned char    ParticleSystems[0xc];                   // +0x08 vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem>_>_>
@@ -220,6 +229,10 @@ struct CParticleEmitter {
     float            FadeInStart;                            // +0x164
     float            FadeInEnd;                              // +0x168
 };
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE
+}   // namespace NParticleEngine
+using NParticleEngine::CParticleEmitter;
+#endif
 #pragma pack(pop)
 
 FABLE_STATIC_ASSERT_AT(175, sizeof(CParticleEmitter) == 0x16c);

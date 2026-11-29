@@ -54,3 +54,10 @@ points here.
 - **Held:** HP9's 8 holds (in `pending/2026-11-29_research/HOLDS.tsv`), plus 0x00A63140, 0x0042D9D0 and 0x00AC41D0 on their HP7 holds.
 - **Headers:** C3DAnimFileSequenceChunk.h and CParticleEmitter.h land in their own commit (RHP9-2 / RHP9-7). CTCStealth.h and
   CTCTavernGameCardBase.h wait with their rows (RHP9-2, HP10 item 2).
+
+## Headers (own commit, after the rows)
+- **C3DAnimFileSequenceChunk.h:** the contract-default gate gains `&& !defined(FABLE_ENGINE_CARRAY_H)`. HP9's RHP8-2 control found this
+  pair compiling with CArray.h included first and unconfigured. With the guard, all 44 of 44 control pairs stop at the `#error`.
+- **CParticleEmitter.h:** the R503-5 opt-in `FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE`, which declares the class in
+  NParticleEngine with a using-declaration (RHP9-7). NF503's 6 rows are NF504's last item.
+- **equiv_check** over the 64-row closure of the two headers: 0 differ. A token planted in both flags 64 of 64.

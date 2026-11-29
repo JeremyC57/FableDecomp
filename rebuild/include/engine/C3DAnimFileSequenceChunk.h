@@ -1,7 +1,9 @@
 // Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_BUILDER_INTERSECTION_PASS29 needs FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22 + FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
 // 1 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
 // (gen_port probe rows 0x00AAF590).
-#if defined(FABLE_RETAIL_BUILDER_INTERSECTION_PASS29)
+// HP9 (RHP8-2 control): engine/CArray.h included first without FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22 compiled through this
+// block, so the block applies only while CArray.h is not yet configured.
+#if defined(FABLE_RETAIL_BUILDER_INTERSECTION_PASS29) && !defined(FABLE_ENGINE_CARRAY_H)
 #ifndef FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
 #define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
 #endif
