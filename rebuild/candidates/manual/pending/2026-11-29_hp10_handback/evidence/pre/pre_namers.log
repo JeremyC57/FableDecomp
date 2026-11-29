@@ -1,0 +1,12 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/6a/CThingPlayerCreature_GetCurrentMaxMovementSpeed_006ab5d0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/7d/CTCTavernGameCardSorting_SelectCard_007d5890.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_SelectCard_007d5fb0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_ProcessInput_007d6870.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CSurface_Unswizzle_009f4360.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CTexture_Unswizzle_009fa100.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CTexture_Swizzle_009fa140.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CTexture_Unswizzle_009fa180.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CSurface_Swizzle_009f4330.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CTexture_UnswizzleAll_009f9fa0.cpp
+PRE_DONE

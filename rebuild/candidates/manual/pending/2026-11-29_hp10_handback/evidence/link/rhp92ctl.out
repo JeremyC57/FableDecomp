@@ -1,0 +1,5 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 8 objects, duplicates 1 
+  DUP ?GetSneakingSpeed@CTCStealth@@QBEMXZ p747.obj 00747020.obj;
+## added by set 1: 1
+  NEWDUP ?GetSneakingSpeed@CTCStealth@@QBEMXZ p747.obj 00747020.obj;

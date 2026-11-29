@@ -1,0 +1,5 @@
+## set 0: 1 objects, duplicates 0 
+## set 1: 2 objects, duplicates 1 
+  DUP ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ celr_plant.obj celr_new.obj;
+## added by set 1: 1
+  NEWDUP ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ celr_plant.obj celr_new.obj;

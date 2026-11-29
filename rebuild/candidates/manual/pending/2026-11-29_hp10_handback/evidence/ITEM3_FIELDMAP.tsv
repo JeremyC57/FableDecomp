@@ -1,0 +1,73 @@
+address	class	source	k_kind	subshape	k_field	real_cover	pdb_member_at_offset
+004303e0	CParentDefClassBase	f_pool_verdicts.tsv	record	real_member_opaque_array	field@0x29:4:struct Sub	SubDefInfoMap:29+10:array	SubDefInfoMap:CVectorMap<unsigned_long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned_long,CDefClassBase::CSubDefInfo>_>
+004374f0	CPlayerGui	f_pool_verdicts.tsv	scalar	real_bytes_are_padding	count@0x294:4:int	_pad_0x138:138+200:array	VWindow:C2DBoxF
+00437660	CPlayerGui	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x198:4:Sub *	_pad_0x138:138+200:array	PDrawCrime:CCountedPointer<NPlayerGui::CDrawCrime>
+00437800	CPlayerGui	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x1d0:4:Sub *	_pad_0x138:138+200:array	PDrawQuestInfo:CCountedPointer<NPlayerGui::CDrawQuestInfo>
+00437830	CPlayerGui	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x160:4:Sub *	_pad_0x138:138+200:array	PDrawSpiritsHealth:CCountedPointer<NPlayerGui::CDrawSpiritsHealth>
+00437840	CPlayerGui	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x160:4:Sub *	_pad_0x138:138+200:array	PDrawSpiritsHealth:CCountedPointer<NPlayerGui::CDrawSpiritsHealth>
+00437860	CPlayerGui	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x160:4:Sub *	_pad_0x138:138+200:array	PDrawSpiritsHealth:CCountedPointer<NPlayerGui::CDrawSpiritsHealth>
+00437880	CPlayerGui	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x160:4:Sub *	_pad_0x138:138+200:array	PDrawSpiritsHealth:CCountedPointer<NPlayerGui::CDrawSpiritsHealth>
+004378d0	CPlayerGui	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x160:4:Sub *	_pad_0x138:138+200:array	PDrawSpiritsHealth:CCountedPointer<NPlayerGui::CDrawSpiritsHealth>
+00437930	CPlayerGui	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x1a8:4:Sub *	_pad_0x138:138+200:array	PDrawFishingGame:CCountedPointer<NPlayerGui::CDrawFishingGame>
+004379b0	CPlayerGui	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x1e8:4:Sub *	_pad_0x138:138+200:array	PDrawScriptScreenText:CCountedPointer<NPlayerGui::CDrawScriptScreenText>
+00437a00	CPlayerGui	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x248:4:Sub *	_pad_0x138:138+200:array	PDrawMouseCursor:CCountedPointer<NPlayerGui::CDrawMouseCursor>
+00437a10	CPlayerGui	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x1d8:4:Sub *	_pad_0x138:138+200:array	PDrawGuildSeal:CCountedPointer<NPlayerGui::CDrawGuildSeal>
+00437d00	CPlayerGui	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x210:4:Sub *	_pad_0x138:138+200:array	PDrawLetterBoxBlackBars:CCountedPointer<NPlayerGui::CDrawLetterBoxBlackBars>
+004afdd0	CQuestManager	f_decl_verdicts.tsv	record	real_bytes_are_padding	m_groups@0x38:4:struct CGroupPtrList	_pad_0x04:4+58:array	-
+004b14f0	CQuestManager	f_decl_verdicts.tsv	record	real_bytes_are_padding	m_params@0x58:4:struct CParamList	_pad_0x04:4+58:array	-
+004df6f4	CFireheartMinigameDef	f_pool_verdicts.tsv	record	real_record_k_models_inner_piece	f0@0x28:4:struct Field	MoonFX_PStringData:28+4:ptr	MoonFX:CCharString
+0057a730	CTCHeroStats	f_decl_verdicts.tsv	scalar	real_bytes_are_padding	Stamina@0x58:4:long	_pad_after_base:c+1d0:array	RewardMoney:long
+0057a774	CTCHeroStats	f_decl_verdicts.tsv	scalar	real_bytes_are_padding	Money@0x3c:4:long	_pad_after_base:c+1d0:array	SunTan:float
+0057ab6a	CTCHeroStats	f_decl_verdicts.tsv	scalar	real_bytes_are_padding	RenownLevel@0x70:4:long	_pad_after_base:c+1d0:array	ScriptOverridePreventStaminaRefill:bool
+0057adb8	CTCHeroStats	f_decl_verdicts.tsv	scalar	real_bytes_are_padding	TrainingStatus@0x114:4:long	_pad_after_base:c+1d0:array	NumTeleports:long
+0059c8ae	CTCInventoryTrade	f_pool_verdicts.tsv	record	real_member_opaque_array	Components@0xc:c:struct CRetailVector<class NUISystem::CComponent *>	Components:c+c:array	_padding_:int
+005edea3	CTCInventoryAbilities	f_errp_verdicts.tsv	record	real_record_k_models_inner_piece	Abilities@0x160:c:struct CAbilityEntryVector	Abilities._M_start:160+4:ptr|Abilities:160+0:record	ExperienceSpentOnAbilities:vector<long,std::allocator<long>_>
+00661e80	CThingCreatureBase	f_errp_verdicts.tsv	scalar	real_member_is_bitfield	flags@0x15c:1:unsigned char	Blinking:15c+1:bitfield|CurrentlyFrameUpdating:15c+1:bitfield|FollowHeroThroughTeleporters:15c+1:bitfield|HeadPosCached:15c+1:bitfield	PreviousActionHandedness:ECombatAnimationHandedness
+006b2be0	CEnvironment	f_pool_verdicts.tsv	scalar	real_member_opaque_array	f@0x1c0:4:float	GameTickState:54+c20:array	-
+006b2bf0	CEnvironment	f_pool_verdicts.tsv	scalar	real_member_opaque_array	f@0x1c8:4:float	GameTickState:54+c20:array	-
+006b7310	CEnvironment	f_pool_verdicts.tsv	scalar	real_member_opaque_array	sub@0xc14:1:char	GameTickState:54+c20:array	-
+006b7320	CEnvironment	f_pool_verdicts.tsv	scalar	real_member_opaque_array	f@0xc10:4:float	GameTickState:54+c20:array	-
+006b7330	CEnvironment	f_pool_verdicts.tsv	scalar	real_member_opaque_array	sub@0xc30:1:char	GameTickState:54+c20:array	-
+006b7340	CEnvironment	f_pool_verdicts.tsv	scalar	real_member_opaque_array	sub@0xc3c:1:char	GameTickState:54+c20:array	-
+006c5a50	CTCHeroOpinionDeedLog	f_pool_verdicts.tsv	record	real_has_no_member_at_offset	OpinionDeedMap@0xc:c:struct COpinionDeedMap	NONE	OpinionDeedMap:map<long,COpinionDeed_*,std::less<long>,std::allocator<std::pair<long_const_,COpinionDeed_*>_>_>
+006d5ac0	CThingAICreature	f_decl_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x1a8:4:Sub *	_pad_0x160:160+68:array	MotherCreature:CIntelligentPointer<CThingAICreature>
+006d6810	CTCHeroExperience	f_pool_verdicts.tsv	ptr	real_member_opaque_array	table@0x24:4:long *	TrainableStatLevels:24+c:array	-
+00787c1b	CTCTrapBase	f_pool_verdicts.tsv	record	real_record_k_models_inner_piece	m_pointer@0x38:8:struct CBaseIntelligentPointer	TrapOpener.Active:38+1:scalar|TrapOpener:38+1c:record	-
+0079a610	CTCSummonSpell	f_pool_verdicts.tsv	ptr	real_has_no_member_at_offset	p@0xc:4:I_0079a610 *	NONE	PDef:CDefPointer<CSpecialAbilitiesSummonSpellDef_const_>
+0079dd80	CTCPhysicalShieldSpell	f_errp_verdicts.tsv	record	real_record_k_models_inner_piece	m_tree@0x48:8:struct CRetailTree_longkey	AllowReactionAttackers._M_t._M_header._M_data:48+4:ptr|AllowReactionAttackers._M_t._M_header:48+4:record|AllowReactionAttackers._M_t:48+c:record|AllowReactionAttackers:48+c:record	AllowReactionAttackers:set<CThing_*,std::less<CThing_*>,std::allocator<CThing_*>_>
+007c5440	CTCGhostSword	f_errd_verdicts.tsv	scalar	real_has_no_member_at_offset	f@0x3c:4:unsigned long	NONE	-
+007febf0	CTCUserActionPointBase	f_pool_verdicts.tsv	ptr	real_has_no_member_at_offset	fc@0xc:4:void *	NONE	FreeActionPointIndexes:vector<long,std::allocator<long>_>
+007fec10	CTCUserActionPointBase	f_decl_verdicts.tsv	scalar	real_has_no_member_at_offset	f0c@0xc:4:int	NONE	FreeActionPointIndexes:vector<long,std::allocator<long>_>
+0081e810	CMap	f_pool_verdicts.tsv	ptr	real_member_opaque_array	HeightMap_ptr@0x1a7c:4:CHeightMap *	HeightMap:1a7c+4:array	-
+0081e920	CMap	f_pool_verdicts.tsv	ptr	real_member_opaque_array	sub@0x8:4:Sub *	CachedVolumes:8+4:array	CachedVolumes:scoped_ptr<CCachedVolumes>
+008302d0	CThingAICreature	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x1a8:4:Sub *	_pad_0x160:160+68:array	MotherCreature:CIntelligentPointer<CThingAICreature>
+008302e0	CThingAICreature	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x1a8:4:Sub *	_pad_0x160:160+68:array	MotherCreature:CIntelligentPointer<CThingAICreature>
+009f1f10	CMemoryAllocator	f_pool_verdicts.tsv	scalar	real_has_no_member_at_offset	f@0x40c:4:unsigned long	NONE	NoAllocations:ulong
+00a03b90	CInputEvent	f_pool_verdicts.tsv	scalar	real_record_k_models_inner_piece	f@0x8:1:unsigned char	Data.Raw:0+20:array|Data:0+20:record	-
+00a03ba0	CInputEvent	f_decl_verdicts.tsv	scalar	real_record_k_models_inner_piece	f@0xc:4:float	Data.Raw:0+20:array|Data:0+20:record	-
+00a03bb0	CInputEvent	f_decl_verdicts.tsv	scalar	real_record_k_models_inner_piece	f@0x14:4:float	Data.Raw:0+20:array|Data:0+20:record	-
+00a14e80	CNavigatorManager	f_pool_verdicts.tsv	ptr	real_member_opaque_array	QuadTrees_Head@0x24:4:CNavQuadTreeMapNode *	QuadTrees:24+4:array	_padding_:int
+00a14eb0	CNavigatorManager	f_decl_verdicts.tsv	ptr	real_member_opaque_array	QuadTrees_Head@0x24:4:CNavQuadTreeMapNode *	QuadTrees:24+4:array	_padding_:int
+00a5d4e0	CShaderResource	f_pool_verdicts.tsv	scalar	real_has_no_member_at_offset	f@0x34:4:unsigned long	NONE	-
+00a5d4f0	CShaderResource	f_pool_verdicts.tsv	ptr	real_has_no_member_at_offset	m_observer@0x38:4:void *	NONE	-
+00a5f090	CStreamingFontDataBank	f_decl_verdicts.tsv	ptr	real_member_opaque_array	arr@0x178:4:int *	Fonts:178+c:array	_padding_:int
+00a635e0	CFontDataBank	f_decl_verdicts.tsv	ptr	real_member_opaque_array	arr@0x120:4:int *	Fonts:120+c:array	_padding_:int
+00abc420	C3DMeshFileVerticesChunk	f_pool_verdicts.tsv	record	real_record_k_models_inner_piece	v@0x10:8:struct Vec32	VertexList._M_start:10+4:ptr|VertexList:10+c:record	VertexList:CArray<C3DVertex2>
+00ac4080	C3DGroup2	f_decl_verdicts.tsv	record	real_record_k_models_inner_piece	v@0x4:8:struct Vec8	VertexBlends._M_start:4+4:ptr|VertexBlends:4+c:record	VertexBlends:CArray<C3DVertexBlend2>
+00ac40a0	C3DGroup2	f_decl_verdicts.tsv	record	real_record_k_models_inner_piece	v@0x4:8:struct Vec8	VertexBlends._M_start:4+4:ptr|VertexBlends:4+c:record	VertexBlends:CArray<C3DVertexBlend2>
+00ae3330	-	f_decl_verdicts.tsv	-	LOCK_HELD:COORD	-	-	-
+00b2ad90	CEngineSurfaceCompositionManager	f_decl_verdicts.tsv	record	real_bytes_are_padding	m_bankAt4FC@0x4fc:30c:struct CGraphicDataBank_Calls	_pad_0x88:88+1054:array	-
+00b31ff0	CEnginePrimitiveRenderer	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	sub@0x280:4:Sub *	_pad_0x274:274+dc:array	-
+00f36ee0	CGPUScratchBufferTextureManager	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	f4@0x4:4:E *	Unmodeled_0x00:0+44:array	Resources:CArray<CGPUScratchBufferTextureManager::CResourceEntry>
+00f36f10	CGPUScratchBufferTextureManager	f_pool_verdicts.tsv	ptr	real_bytes_are_padding	f4@0x4:4:E *	Unmodeled_0x00:0+44:array	Resources:CArray<CGPUScratchBufferTextureManager::CResourceEntry>
+
+# kind ptr	28
+# kind scalar	19
+# kind record	13
+# kind LOCK_HELD:COORD	1
+# subshape real_bytes_are_padding	26
+# subshape real_member_opaque_array	15
+# subshape real_record_k_models_inner_piece	10
+# subshape real_has_no_member_at_offset	8
+# subshape real_member_is_bitfield	1
+# subshape LOCK_HELD:COORD	1

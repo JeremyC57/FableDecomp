@@ -1,0 +1,7 @@
+CTCStealth head DEF_CLASS_BASE errors=8 inc_head/engine/CTCStealth.h:24:1: error: unknown type name 'C3DVector'
+CTCStealth new DEF_CLASS_BASE errors=2 inc_new/engine/CTCStealth.h:33:1: error: unknown type name 'C3DVector'
+CTCStealth PP_DIFFER
+CTCTavernGameCardBase head DEF_CLASS_BASE errors=14 inc_head/engine/CCard.h:47:1: error: array size is negative
+CTCTavernGameCardBase new DEF_CLASS_BASE errors=0 
+CTCTavernGameCardBase PP_DIFFER
+celr all-macros: PASS

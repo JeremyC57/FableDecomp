@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00da7830	HOLD_RULING	?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	HP10 item 4 (RHP9-4): in-class MsgIsHitBy body respelled, its copy NEQ -> EQ at 0x004AAB30; held on R502-2 (pre-existing NEQ leaf-referenced IsAlive copy, strict HEADER_POLICY both sides): ruling RQ3

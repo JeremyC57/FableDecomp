@@ -384,3 +384,22 @@ the retry. Per batch, each compared with the one before:
 - **i2:** a registered best guess; 0 moves, because another instantiation folds at that address.
 - **Letters:** the access route lands 0 of 64; 261 of the 305 virtual-only rows are respells (NF505 item 1).
 - **Not landed:** NF504's tracker rule `anchor_thunk504.py` waits for its first rows (R504-7, NF505 item 3).
+
+**HP10 landed** (`batches/2026-11-29_landing_hp10_{celr,rhp92,swizzle,5ee24b}/`, rulings RHP10-1..9): 7 rows, 4 headers.
+- **Slot lists, base first:** the five top bases (and CScriptThing) already declare their whole retail list under an existing macro
+  set. So "base first" was a proof, not an edit (RHP10-1), and the next work is derived-class headers, which are generated flat
+  (RHP10-2, HP11).
+- **0x00B6CA20:** lands on an override-list opt-in. I first asked for the class's own `??_7` table, but VC7.1 emits it only where the
+  ctor or dtor is defined, so the instrument is a destructor-only probe class (RHP10-7). Rerun on today's tree:
+  - with the header: 13 of 13 slots retail;
+  - at HEAD: slots 1, 3, 4 and 9 DIFF;
+  - control (one override dropped): only that slot DIFF.
+- **0x00747020 / 0x008F09C0:** land on HP9's guard-gated blocks, and the rival binder 0x00664CB0 is respelled. Its table line is a
+  delete, because the PDB spelling already holds the pair.
+- **The Swizzle twins:** identical 3-byte bodies, so object order is the only source. The bracket is half-landed (0x009F2E70 is still
+  a stand-in), so they are registered best guesses (RHP10-8).
+- **Tracker:** exactly 4 to agree_pdb and 2 to agree_descriptive.
+- **land_scripted:** it wants `head/payload.json`, and HP10's run dirs carry `orig/` instead. I built the payload from `orig/` after an
+  equality check (RHP10-9).
+- **Held:** 0x00DA7830 and 0x004AAB30 (R502-2; HP11 item 3).
+- **The witness pass** finished all 9 chunks during the landing; next is its tenth chunk, then the stale reruns and one derive.

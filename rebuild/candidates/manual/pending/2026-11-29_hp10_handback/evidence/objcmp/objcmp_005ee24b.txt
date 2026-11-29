@@ -1,0 +1,9 @@
+graded False ?GetNumAssignedReceivedExpressions@CTCInventoryAbilities_Retail@@QBEJXZ -> ?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ
+leaf_raw_equal True leaf_masked_equal True 61 61
+DEF ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z - -> pickany/code
+DEF ??ACExpressionVector@@QBEABJK@Z pickany/code -> -
+DEF ?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ - -> strong/code
+DEF ?GetNumAssignedReceivedExpressions@CTCInventoryAbilities_Retail@@QBEJXZ strong/code -> -
+DEF ?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ - -> pickany/code
+DEF ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@CExpressionVector@@QBEKXZ pickany/code -> -

@@ -1,0 +1,3 @@
+graded True ?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+leaf_raw_equal True leaf_masked_equal True 1269 1269
+BODY_DIFF ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z 20 17

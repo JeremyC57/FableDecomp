@@ -1,0 +1,3 @@
+== CTCStealth head
+rc -15
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w22\agentHP10\work\root_head\rebuild\include\engine\CDefPointer.h(32) : fatal error C1189: #error :  engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it

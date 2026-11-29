@@ -1,0 +1,63 @@
+address	population	group	error
+0049d4b0	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CWideString)	unknown type name 'CWideString'
+004fb4d0	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a variable of type 'P *' with an lvalue of type 'CRegionConnec
+0056a880	GEN_PORT_POOL.tsv	redefinition (row redefines a header entity)	redefinition of 'CTBaseSingletonNoDefaultAlloc'
+005db210	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+005db240	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+005db330	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+005db440	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+005db520	GEN_PORT_POOL.tsv	access (private / protected member)	'TablePos' is a private member of 'CDefString'
+005db590	GEN_PORT_POOL.tsv	access (private / protected member)	'TablePos' is a private member of 'CDefString'
+006334f0	GEN_PORT_POOL.tsv	no_member_named	no member named 'RemoveFromInterface' in 'CInputProcessClickPastText'
+00633510	GEN_PORT_POOL.tsv	no_member_named	no member named 'RemoveFromInterface' in 'CInputProcessClickPastText'
+006588dc	GEN_PORT_POOL.tsv	undeclared_identifier	use of undeclared identifier 'GetWorld'
+006bd870	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a variable of type 'SMusicEntry_006bd870 *' with an lvalue of 
+006cb5f0	GEN_PORT_POOL.tsv	no_member_named	no member named 'f10' in 'CThingCreatureBase'
+007022e0	GEN_PORT_POOL.tsv	no_member_named	no member named 'm_value' in 'CDefPointeeBase'
+0070d100	GEN_PORT_POOL.tsv	incomplete_type	variable has incomplete type 'void'
+00744440	GEN_PORT_POOL.tsv	redefinition (row redefines a header entity)	redefinition of 'GetSoundRadius'
+0078bec0	GEN_PORT_POOL.tsv	no_member_named	no member named 'DamageToEnemyIncrement' in 'CDefPointeeBase'
+0079e500	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a variable of type 'void *' with an lvalue of type 'unsigned l
+0083e1b0	GEN_PORT_POOL.tsv	reference_bind (stand-in type passed by reference)	reference to type 'const CCharString' could not bind to an rvalue of type 'const
+00919000	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'
+00946650	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'
+00946670	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'
+00987ee0	GEN_PORT_POOL.tsv	no_member_named	no member named 'f' in 'CPixelShaderData'
+009cbe10	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CWideString)	unknown type name 'CWideString'
+009cbf10	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CWideString)	unknown type name 'CWideString'
+009e41c0	GEN_PORT_POOL.tsv	no_member_named	no member named 'b0' in 'CInputEventScanInfo'
+009f16d0	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize return object of type 'const CGameEvent *' with an rvalue of t
+009f1730	GEN_PORT_POOL.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize return object of type 'const CGameEventPackage *' with an rval
+009f17a0	GEN_PORT_POOL.tsv	incomplete_type	member access into incomplete type 'CGameEventDataPackage'
+009fc380	GEN_PORT_POOL.tsv	no_member_named	no member named 'AddResource' in 'CResourceList'
+009fc3d0	GEN_PORT_POOL.tsv	no_member_named	no member named 'AddResource' in 'CResourceList'
+009ff8b0	GEN_PORT_POOL.tsv	no_member_named	no member named 's1e0' in 'CGraphicDataBank'
+00a0d3c0	GEN_PORT_POOL.tsv	reference_bind (stand-in type passed by reference)	reference to type 'const CGameEvent' could not bind to an rvalue of type 'CTextu
+00a5cb00	GEN_PORT_POOL.tsv	no_member_named	no member named 'm' in 'CMatrix4x4'
+00aaa0c0	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CCharString)	unknown type name 'CCharString'
+00ab9f00	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CCharString)	unknown type name 'CCharString'
+00abffb0	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CCharString)	unknown type name 'CCharString'
+00ac0fc0	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CCharString)	unknown type name 'CCharString'
+00ac6180	GEN_PORT_POOL.tsv	unknown_type (missing prerequisite include: CCharString)	unknown type name 'CCharString'
+00449b40	GEN_PORT_DECLS_NOW.tsv	no_matching_function	no matching function for call to 'FableSpellWrap_6a4dd0'
+004fcfc0	GEN_PORT_DECLS_NOW.tsv	access (private / protected member)	'_M_start' is a protected member of 'std::_Vector_base<CMapInfo, std::allocator<
+00662030	GEN_PORT_DECLS_NOW.tsv	no_member_named	no member named 'm_value' in 'CDefPointeeBase'
+006a4d10	GEN_PORT_DECLS_NOW.tsv	reference_bind (stand-in type passed by reference)	reference to type 'const C3DVector' could not bind to an rvalue of type 'CTCPhys
+0070d900	GEN_PORT_DECLS_NOW.tsv	no_member_named	no member named 'Push' in 'std::list<CAnimSet>'
+0078be70	GEN_PORT_DECLS_NOW.tsv	no_member_named	no member named 'SuperRumbleLevel' in 'CDefPointeeBase'
+0078bef0	GEN_PORT_DECLS_NOW.tsv	no_member_named	no member named 'm_value' in 'CDefPointeeBase'
+007cbee0	GEN_PORT_DECLS_NOW.tsv	redefinition (row redefines a header entity)	redefinition of 'CBaseObject'
+008b0750	GEN_PORT_DECLS_NOW.tsv	no_member_named	no member named 'first' in 'std::vector<CCombatAction>'
+009fbf50	GEN_PORT_DECLS_NOW.tsv	cannot_initialize (stand-in / void* type in body)	cannot initialize a variable of type 'P *' with an lvalue of type 'CResourceList
+00a4cd70	GEN_PORT_DECLS_NOW.tsv	incomplete_type	arithmetic on a pointer to an incomplete type 'C3DVectorWord'
+
+# counts
+# no_member_named	16
+# cannot_initialize (stand-in / void* type in body)	13
+# unknown_type	8
+# redefinition (row redefines a header entity)	3
+# access (private / protected member)	3
+# incomplete_type	3
+# reference_bind (stand-in type passed by reference)	3
+# undeclared_identifier	1
+# no_matching_function	1

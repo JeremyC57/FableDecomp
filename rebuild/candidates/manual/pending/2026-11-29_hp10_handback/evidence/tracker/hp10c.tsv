@@ -1,0 +1,7 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	005ee24b	split_fixable	agree_pdb	2	1	unit:005ee24b	?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ (00651b04,self)
+SPLIT_CLOSED	00747020	split_fixable	agree_pdb	3	1	unit:00664cb0,unit:00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ (006ab5d0,self)
+SPLIT_CLOSED	008f09c0	split_fixable	agree_pdb	2	1	unit:008f09c0	?SelectCard@CTCTavernGameCardBase@@UAE_NXZ (007d5890,self)
+SPLIT_CLOSED	009f2e40	split_fixable	agree_pdb	2	1	unit:009f2e40	?Swizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z (009fa140,self)
+SPLIT_CLOSED	009f2e50	split_fixable	agree_pdb	2	1	unit:009f2e50	?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z (009fa180,self)
+CHANGED	00b6ca20	rtti_identified	agree_pdb	1	1	unit:00b6ca20	?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ (self)

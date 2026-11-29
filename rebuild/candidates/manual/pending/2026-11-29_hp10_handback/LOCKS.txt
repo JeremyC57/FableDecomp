@@ -1,0 +1,9 @@
+# HP10 locks (owner HP10), all on rows HP10 edited. Release on the coordinator's word (lock.sh HP10 <addr> release).
+00b6ca20	UNITS/hp10_celr
+00747020	UNITS/hp10_rhp92
+00664cb0	UNITS/hp10_rhp92
+008f09c0	UNITS/hp10_rhp92
+009f2e50	UNITS/hp10_swizzle
+009f2e40	UNITS/hp10_swizzle
+005ee24b	UNITS/hp10_5ee24b
+00da7830	UNITS/hp10_da7830 (RQ3)

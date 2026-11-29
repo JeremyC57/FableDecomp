@@ -810,3 +810,23 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R504-8: the expected count for a planted link copy is its strong external definitions, stated before the run.
     - R504-9: gen502's scope route stands in for a header opt-in the rows never include; strict debt by class, with the R502-2 test.
     - R504-10: a hand table add that surfaces a hidden binder is landed after the binders are compiled with reloc_identity.
+  - **RHP10 (HP10, slot lists base first; coordinator, 2026-11-29):**
+    - RHP10-1: a base header that already declares its whole retail slot list under an existing macro set (with its prerequisites)
+      is that base's list. No second `_VIRTUALS` block duplicates it, and a `_VIRTUALS` macro never defines cross-header macros.
+    - RHP10-2: the base lists pay only through the derived headers, which are generated flat. The next slot work is a derived-class
+      route by script (a retail branch `: public <Base>` with the base's macro set, then the class's own override list), piloted on
+      CGameScriptThing; under 60%, write the routes and stop.
+    - RHP10-3: 0x00DA7830 and 0x004AAB30 stay held (R502-2: the IsAlive copy at 0x004AB130 is NEQ and leaf-referenced). They go as
+      one unit after a compile-only census of the 257 MsgIsHitBy namers, every copy EQ.
+    - RHP10-4: a rival binder's local stand-in may be respelled to the PDB class and member when the row stays strict HEADER_POLICY on
+      both sides (not worse); the strict debt is booked by class (0x00664CB0).
+    - RHP10-5: gen_port's bounded item ends with no fix (no reason covers half its group). The padded-field route goes by class, with a
+      stop rule: CPlayerGui first (13 rows; stop if fewer than 8 land).
+    - RHP10-6: a twin a unit's fix also turns OK may land beside the briefed row when it passes the same gates (0x009F2E40).
+    - RHP10-7: the `??_7` proof for an override list is the probe table of a destructor-only derived class (`FableVt7Probe`). VC7.1
+      emits a class's own table only in a TU that defines its constructor or destructor. The row's slot must be one that flips HEAD v
+      new; the table must have exactly retail's slot count; the control drops one declared override, and that slot must turn DIFF.
+    - RHP10-8: object order in both PDB object lists names twins whose bodies are identical only when the pair is bracketed by landed
+      agree_pdb rows at the adjacent retail addresses. Otherwise the names are registered best guesses
+      (`best-evidence:pdb-object-order`), promoted once the bracket lands (0x009F2E40 / 0x009F2E50: 0x009F2E70 is still a stand-in).
+    - RHP10-9: a run dir without `head/payload.json` gets one from its `orig/` files at landing, after each is checked equal to HEAD.

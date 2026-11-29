@@ -1,0 +1,4 @@
+graded False ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer_Methods@@QAE?AVCCharString@@XZ -> ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ - -> strong/code
+DEF ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer_Methods@@QAE?AVCCharString@@XZ strong/code -> -

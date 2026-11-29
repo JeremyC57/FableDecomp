@@ -1,0 +1,14 @@
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/orig/00747020.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/orig/00747020_test.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/orig/008f09c0.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/orig/008f09c0_test.cpp
+PRE_DONE
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/rows/00747020.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/rows/008f09c0.cpp
+PRE_DONE
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/orig/00664cb0.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/orig/00664cb0_test.cpp
+PRE_DONE
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/rows/00664cb0.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP10/UNITS/hp10_rhp92/tests/00664cb0_test.cpp
+PRE_DONE

@@ -1,0 +1,88 @@
+--- a/rebuild/include/engine/CCombatSequenceBase.h
++++ b/rebuild/include/engine/CCombatSequenceBase.h
+@@ -8,8 +8,17 @@
+ class CCombatSequenceBase {
+ public:
+     virtual ~CCombatSequenceBase();
++#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_VIRTUALS
++    // HP10 opt-in (2026-11-29, RHP8-4 / RHP9-6): the retail slot list of vftable 0x01278FEC (19 slots). Slots 1, 2 and 15 are
++    // _purecall (0x00BFEA08) in retail, so they are pure here; names and signatures from every descendant override at those slots
++    // (OnCreate 54 / GetName 64 / GetZone 64 of 64 classes, RHP7-10). OnCreate keeps its body (Ego_r.pdb + FableWin.pdb
++    // ?OnCreate@CCombatSequenceBase@@UAEXXZ, called qualified by the derived OnCreate rows): a pure virtual with a definition.
++    virtual void OnCreate() = 0;                                         // slot 1  _purecall
++    virtual CCharString GetName() const = 0;                             // slot 2  _purecall
++#else
+     virtual void OnCreate();
+     virtual CCharString GetName() const;
++#endif
+     virtual ECombatSequenceType GetCombatSequenceType() const;
+     virtual ECombatSequenceInterruptionType GetCombatSequenceInterruptionType() const;
+     virtual bool IsInterruptable() const;
+@@ -22,7 +31,11 @@
+     virtual bool IsValid() const;
+     virtual bool IsToPreferSequenceWhenValid() const;
+     virtual bool IsSequenceWithActions() const;
++#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_VIRTUALS
++    virtual unsigned long GetZone() const = 0;                           // slot 15 _purecall
++#else
+     virtual unsigned long GetZone() const;
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE // NF325: retail access (RTTI vftable 0x01278FEC slots 16-18 + FableWin.pdb ?GetFramesToPredictTargetPosition@CCombatSequenceBase@@MBEJXZ, ?OnStart@..@@MAEXXZ, ?OnStop@..@@MAEXXZ)
+ protected:
+ #endif
+--- a/rebuild/include/engine/CEngineLandscapeRenderer.h
++++ b/rebuild/include/engine/CEngineLandscapeRenderer.h
+@@ -137,6 +137,22 @@
+     // override, public virtual; retail 0x00B676A0). Declaration only: an override, no new slot.
+     virtual void OnReleaseDefaultPoolResources();                        // 0x00B676A0
+ #endif
++#ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_VIRTUALS
++    // HP10 opt-in (2026-11-29, RHP8-4 / RHP9-6; row 0x00B6CA20): the class's whole override list in retail order. Retail vftable
++    // 0x012A2B54 has 13 slots, all CEngineComponent's (its list: engine/CEngineComponent.h, FABLE_RETAIL_CENGINECOMPONENT); this class
++    // overrides slots 0 1 3 4 9 10 11 and inherits 2 5 6 7 8 12. Slot 0 (~, above) and slot 10 (PeekSceneFilterFlags, above) are
++    // declared unconditionally; slot 3 and slot 11 already have opt-ins and are declared here only when those are off. Ego_r.pdb and
++    // FableWin.pdb carry every name. Declarations only: an override takes its base's slot and adds none.
++    virtual void FrameStart(const CEngineComponentParams&);              // slot 1  0x00B68610
++#ifndef FABLE_RETAIL_CENGINELANDSCAPERENDERER_LOADFOREGROUND_PASS30
++    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);  // slot 3  0x00B684F0
++#endif
++    virtual void Render(const CEngineComponentRenderParams&);            // slot 4  0x00B6B0B0
++    virtual CCharString GetConsoleEnableFunctionName();                  // slot 9  0x00B6CA20
++#ifndef FABLE_RETAIL_CENGINELANDSCAPERENDERER_ONRELEASEDEFAULTPOOLRESOURCES
++    virtual void OnReleaseDefaultPoolResources();                        // slot 11 0x00B676A0
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_GETSETTINGS
+     // Retail opt-in (chunk 2030, row 0x00BEA110 CEngineWaterSettings::UpdateConstants): Ego_r.pdb / FableWin.pdb
+     // ?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ, inline in retail (0x00BEA579 `fld [ecx+614h]` =
+--- a/rebuild/include/engine/CTCStealth.h
++++ b/rebuild/include/engine/CTCStealth.h
+@@ -1,3 +1,12 @@
++// Contract default (HP9, RHP8-3 form): every one of the 35 landed includers defines FABLE_RETAIL_CTCBASE before this header (the
++// CTCBase.h branch the class body needs). Gated on CTCBase.h's own guard, so the default applies only while CTCBase.h is not yet
++// configured (RHP8-2 control: an includer that configures CTCBase.h first without the macro is left as it was); no includer's
++// preprocessed text changes (equiv_check). Lets the header compile alone (gen_port probe row 0x00747020).
++#if !defined(FABLE_ENGINE_CTCBASE_H)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCSTEALTH_H
+ #define FABLE_ENGINE_CTCSTEALTH_H
+ #include "engine/CTCBase.h"
+--- a/rebuild/include/engine/CTCTavernGameCardBase.h
++++ b/rebuild/include/engine/CTCTavernGameCardBase.h
+@@ -1,3 +1,13 @@
++// Contract default (HP9, RHP8-3 form): the class body needs C3DVector.h's packed branch and CTCTavernGame.h's retail branch; the 15
++// landed source includers define FABLE_RETAIL_C3DVECTOR_PACKED and FABLE_RETAIL_CTCTAVERNGAME first. Each default is gated on the
++// configured header's own guard, so it applies only while that header is not yet configured (RHP8-2 control); no includer's
++// preprocessed text changes (equiv_check). Lets the header compile alone (gen_port probe row 0x008F09C0).
++#if !defined(FABLE_ENGINE_C3DVECTOR_H) && !defined(FABLE_RETAIL_C3DVECTOR_PACKED)
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#endif
++#if !defined(FABLE_ENGINE_CTCTAVERNGAME_H) && !defined(FABLE_RETAIL_CTCTAVERNGAME)
++#define FABLE_RETAIL_CTCTAVERNGAME
++#endif
+ #ifndef FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
+ #define FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
+ // CTCTavernGameCardBase (chunk 2016, row 0x007D6870 CTCTavernGameCardPairs::ProcessInput): the base of the tavern card games (RTTI

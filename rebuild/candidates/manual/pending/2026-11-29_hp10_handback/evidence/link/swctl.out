@@ -1,0 +1,5 @@
+## set 0: 8 objects, duplicates 0 
+## set 1: 9 objects, duplicates 1 
+  DUP ?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z p2e50.obj 009f2e50.obj;
+## added by set 1: 1
+  NEWDUP ?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z p2e50.obj 009f2e50.obj;

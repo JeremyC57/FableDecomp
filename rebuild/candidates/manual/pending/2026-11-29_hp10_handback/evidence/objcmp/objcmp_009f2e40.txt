@@ -1,0 +1,4 @@
+graded False ?M@C009f2e40@@QAEXH@Z -> ?Swizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?M@C009f2e40@@QAEXH@Z strong/code -> -
+DEF ?Swizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z - -> strong/code

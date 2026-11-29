@@ -1,0 +1,4 @@
+orig_00da7830	NEQ	004aab30	20	n	n	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+rows_00da7830	NOADDR	-	3	n	n	??CCCPPointerImp@@QBEPAVCScriptThing@@XZ
+rows_00da7830	EQ	004aab30	17	n	n	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+alt_00da7830_bodyonly	EQ	004aab30	17	n	n	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z

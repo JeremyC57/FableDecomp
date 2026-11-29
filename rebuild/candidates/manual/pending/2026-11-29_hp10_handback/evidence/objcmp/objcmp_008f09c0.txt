@@ -1,0 +1,4 @@
+graded False ?SelectCard@CQuestCardScreen@@QAE_NXZ -> ?SelectCard@CTCTavernGameCardBase@@UAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?SelectCard@CQuestCardScreen@@QAE_NXZ strong/code -> -
+DEF ?SelectCard@CTCTavernGameCardBase@@UAE_NXZ - -> strong/code

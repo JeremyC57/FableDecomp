@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005ee24b	ACCEPT	?GetNumAssignedReceivedExpressions@CTCInventoryAbilities_Retail@@QBEJXZ	?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ	HP10 item 4 (RHP9-3): HP9 gen_port port; extra STLport copies EQ (operator[] at 0x0040F220) or NOADDR with std symbols, none leaf-referenced

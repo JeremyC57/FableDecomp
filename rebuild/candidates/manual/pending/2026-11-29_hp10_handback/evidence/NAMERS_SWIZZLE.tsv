@@ -1,0 +1,3 @@
+self	member	n	rows
+009f2e50	CSurface::Unswizzle	4	009f4360,009fa100,009fa140,009fa180
+009f2e40	CSurface::Swizzle	5	009f4330,009f9fa0,009fa100,009fa140,009fa180

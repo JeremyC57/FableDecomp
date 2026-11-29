@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ	MATCH	?GetSneakingSpeed@CTCStealth@@QBEMXZ
+00664cb0	?GetMaxSneakingSpeed@CThingCreatureBase@@QBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetMaxSneakingSpeed@CThingCreatureBase@@QBEMABVC3DVector@@@Z
+008f09c0	?SelectCard@CTCTavernGameCardBase@@UAE_NXZ	MATCH	?SelectCard@CTCTavernGameCardBase@@UAE_NXZ

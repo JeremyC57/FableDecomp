@@ -1,0 +1,7 @@
+address	field	old	new	note
+00747020	Module	_global	CTCStealth	the self is now CTCStealth::GetSneakingSpeed (unit hp10_ctcstealth, run UNITS/hp10_rhp92); RHP6-7, apply before the tracker compare (RHP8-7)
+00747020	auto-re-candidates name	_global::GetMember_float0x18_00747020	CTCStealth::GetSneakingSpeed	same
+009f2e50	Module	_global	CSurface	the self is now CSurface::Unswizzle(CSurfaceLockedRect &) (unit hp10_unswizzle); RHP6-7, before the tracker compare
+009f2e50	auto-re-candidates name	_global::Nop_ret4_009f2e50	CSurface::Unswizzle	same
+009f2e40	Module	_global	CSurface	the self is now CSurface::Swizzle(CSurfaceLockedRect &) (unit hp10_swizzle)
+009f2e40	auto-re-candidates name	_global::Nop_ret4_009f2e40	CSurface::Swizzle	same

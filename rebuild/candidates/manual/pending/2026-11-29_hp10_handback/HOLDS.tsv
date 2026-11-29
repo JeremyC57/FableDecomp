@@ -1,0 +1,3 @@
+address	item	reason	route	ruling
+0x00DA7830	4	R502-2: NEQ leaf-referenced IsAlive copy (0x004AB130) in the object at HEAD and new, although the respell turns the MsgIsHitBy copy EQ	ruling RQ3; else an IsAlive body that is EQ at 0x004AB130 (three body-only forms measured, none)	R502-2 / RHP9-4
+0x004AAB30	4	pick-any self: its last NEQ copy (0x00DA7830's) turns EQ with UNITS/hp10_da7830, but that unit is on RQ3, and the 257-row MsgIsHitBy namer census is not compiled	land HP7's cst_wrap_t3 004aab30.cpp with UNITS/hp10_da7830 after the census (cl /c each namer, hash every ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z copy, all EQ)	RHP5-9 / RHP9-4

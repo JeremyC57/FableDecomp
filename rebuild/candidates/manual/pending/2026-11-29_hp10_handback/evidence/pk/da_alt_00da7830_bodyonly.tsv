@@ -1,0 +1,19 @@
+# leaf ?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerImp@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+NEQ	NEQ	004ab130	a,b	pickany	27	28	y	y	?IsAlive@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CScriptThing@@QAE@AAV0@@Z
+NEQ	NEQ	004ab170	c	pickany	30	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Thing@CScriptThingView@@QBEABVCScriptThing@@XZ
+NEQ	NEQ	00e241b0	b	pickany	14	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NEQ	NEQ	00cdd4c0	b	pickany	76	35	n	n	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??0?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_MinionClifftopChaseScript@NScript@@P823@AEXVCScriptThing@@@ZV4@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?SuspendableProcess@?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_G?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEPAXI@Z

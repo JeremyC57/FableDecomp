@@ -1,0 +1,4 @@
+pp_CTCStealth_head.txt 899
+pp_CTCStealth_new.txt 968
+pp_CTCTavernGameCardBase_head.txt 1276
+pp_CTCTavernGameCardBase_new.txt 2175
