@@ -1,0 +1,2 @@
+header	kind	detail	rows	note
+engine/CInkeyBuffer.h	suggestion (not done; no header was edited)	the header spells wchar_t (CCharEvent::Char, GetChar(wchar_t*,bool*)) but includes only engine/CInitBaseClass.h; under VC7.1's default wchar_t is a CRT typedef, so every includer must include a CRT header first (0x0122A9E0 and 0x01224250 include <stddef.h>). An add-only `#include <stddef.h>` would make it self-contained.	0122a9e0 (b1)	HP pass if wanted; the b1 row carries the include itself

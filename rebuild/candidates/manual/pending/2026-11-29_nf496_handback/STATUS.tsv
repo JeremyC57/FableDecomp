@@ -1,0 +1,82 @@
+address	status	batch	reason
+005565c0	ACCEPT	b1	see batches/b1/RESULTS.tsv
+00556980	ACCEPT	b1	see batches/b1/RESULTS.tsv
+0122a9e0	ACCEPT	b1	see batches/b1/RESULTS.tsv
+00c6b3a0	ACCEPT	b2	see batches/b2/RESULTS.tsv
+00c6b5d0	ACCEPT	b2	see batches/b2/RESULTS.tsv
+00c546e0	ACCEPT	b2	see batches/b2/RESULTS.tsv
+00557960	HOLD	-	R496-1: a second strong definition (0x00557EB0 defines its own copy) and the nf415 T3 reservation; held/00557960/
+00a03cb0	PILOT	-	wchar_t pilot, evidence only (WCHAR_PILOT.md, R496-2)
+00458504	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+004afdb0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+00529cc0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00529f30	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+0055bde0	triage-OWN_CLASS_SLOT	-	R488-3 identity by COL scan (own-class slot; rtti-vtables.tsv lists only part of that table): blocked, see NOTES
+005c1981	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+005c281c	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00656e3e	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00656fe9	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00657022	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00662160	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+0069e3d0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+006b5870	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+006e26f0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00788aef	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+007e33a0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+007eecf0	triage-OWN_CLASS_SLOT	-	R488-3 identity by COL scan (own-class slot; rtti-vtables.tsv lists only part of that table): blocked, see NOTES
+008529d0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+00852b70	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+00852c40	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+00863260	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+008b0600	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+008faa80	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+008fadb0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+008faf70	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+009d3b70	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+009f2dc0	triage-STAYOFF	-	skipped: on the brief stay-off list (HP2)
+00a39cc0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address
+00a5e650	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00a67410	triage-STAYOFF	-	skipped: on the brief stay-off list (HP2)
+00aa71f0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00aa7210	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 7 rows of this list
+00af70d0	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 2 rows of this list
+00af7170	triage-NO_POINTER	-	identity research (R491-5): no retail vftable lists the address; the PDB name is claimed by 2 rows of this list
+00cdba10	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 2 of the COL-less table 012c2748, whose only code references are NScript::CQ_SunnyvaleMasterData own constructor / Alloc; both PDB sets name the member
+00cdf620	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012c3378, whose only code references are NScript::CPersonalScript_GlobalThingsScript::CHERO_GUILD_TELEPORT_MARKER own constructor / Alloc; both PDB sets name the member
+00d006d0	triage-SCRIPT_COL_LESS	-	research: the table start found (012c8308) is referenced by another class (005331a0 NUISystem::CComponent::GetDataFromDef); identity unproven
+00d03610	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012c88e0, whose only code references are NScript::CQ_BanditCampBossBattleScript own constructor / Alloc; both PDB sets name the member
+00d12d00	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012c9e68, whose only code references are NScript::CQ_BountyHuntScript own constructor / Alloc; both PDB sets name the member
+00d1cc40	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012cab18, whose only code references are NScript::CQ_BreakSiegeScript own constructor / Alloc; both PDB sets name the member
+00d50c60	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012cf6c4, whose only code references are NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster own constructor / Alloc; both PDB sets name the member
+00d7dd80	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012d3c6c, whose only code references are NScript::CQ_HeroSoulsArenaScript::CSummonerToKill own constructor / Alloc; both PDB sets name the member
+00d80cc0	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012d41bc, whose only code references are NScript::CQ_HeroSoulsBriarScript own constructor / Alloc; both PDB sets name the member
+00d83470	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012d45f0, whose only code references are NScript::CQ_HeroSoulsMotherScript own constructor / Alloc; both PDB sets name the member
+00d83dc0	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012d4760, whose only code references are NScript::CQ_HeroSoulsMotherScript::CSummonerToKill own constructor / Alloc; both PDB sets name the member
+00d87b20	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012d4d2c, whose only code references are NScript::CQ_HeroSoulsNostroScript own constructor / Alloc; both PDB sets name the member
+00d88540	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012d4e8c, whose only code references are NScript::CQ_HeroSoulsNostroScript::CSummonerToKill own constructor / Alloc; both PDB sets name the member
+00d89160	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 5 of the COL-less table 012d4f34, whose only code references are NScript::CQ_HeroSoulsNostroScript::CSUMMONED_CREATURE own constructor / Alloc; both PDB sets name the member
+00da4c90	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 6 of the COL-less table 012d7490, whose only code references are NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard own constructor / Alloc; both PDB sets name the member
+00dcf920	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 5 of the COL-less table 012db348, whose only code references are NScript::CQ_OrchardFarmRaidScript::CArtefact own constructor / Alloc; both PDB sets name the member
+00df1230	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012de10c, whose only code references are NScript::CQ_SummoningTheShipScript own constructor / Alloc; both PDB sets name the member
+00df1760	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 2 of the COL-less table 012de1ac, whose only code references are NScript::CQ_SummoningTheShipScript::CSTS_BriarRose own constructor / Alloc; both PDB sets name the member
+00df80b0	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012de92c, whose only code references are NScript::CQ_TraderConflictEvilScript::CTC_BanditFollower own constructor / Alloc; both PDB sets name the member
+00df8970	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012de9c8, whose only code references are NScript::CQ_TraderConflictEvilScript::CTC_BanditFighter own constructor / Alloc; both PDB sets name the member
+00df9180	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012dea2c, whose only code references are NScript::CQ_TraderConflictEvilScript::CTC_Villager own constructor / Alloc; both PDB sets name the member
+00dfb320	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012decd8, whose only code references are NScript::CQ_TraderConflictGoodScript::CTC_BanditGuard own constructor / Alloc; both PDB sets name the member
+00e01760	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 5 of the COL-less table 012df424, whose only code references are NScript::CQ_TraderEscortScript::CDarkwoodTrader own constructor / Alloc; both PDB sets name the member
+00e05360	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012df578, whose only code references are NScript::CQ_TraderEscortScript::CTraderComment own constructor / Alloc; both PDB sets name the member
+00e0b020	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012dfd3c, whose only code references are NScript::CQ_UndeadRisingScript own constructor / Alloc; both PDB sets name the member
+00e15830	triage-SCRIPT_COL_LESS_ACCESS_ONLY	-	ruling needed (R496-4): own-class slot 2 of the COL-less table 012e0a50, whose only code references are NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_WhiteBalverine own constructor / Alloc; both PDB sets name the member
+00e1a870	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012e0f54, whose only code references are NScript::CQ_WizardBattleScript own constructor / Alloc; both PDB sets name the member
+00e5d1f0	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012e6e4c, whose only code references are NScript::CV_BodyGuardScript own constructor / Alloc; both PDB sets name the member
+00e7f030	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 5 of the COL-less table 012ea620, whose only code references are NScript::CV_FishingCompetitionScript::CFishCompOrganiser own constructor / Alloc; both PDB sets name the member
+00ea2d20	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012edce8, whose only code references are NScript::CV_LostTraderScript own constructor / Alloc; both PDB sets name the member
+00eb6bd0	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 3 of the COL-less table 012f0528, whose only code references are NScript::CV_MayorsInvitationScript own constructor / Alloc; both PDB sets name the member
+00ecd390	triage-SCRIPT_COL_LESS_ACCESS_ONLY	-	ruling needed (R496-4): own-class slot 5 of the COL-less table 012f2404, whose only code references are NScript::CV_SickChildScript::CWomanToAttract own constructor / Alloc; both PDB sets name the member
+00edf3a0	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012f41a8, whose only code references are NScript::CV_TravellingHeroesScript::CTH_ThunderBoy own constructor / Alloc; both PDB sets name the member
+00edfa00	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012f4208, whose only code references are NScript::CV_TravellingHeroesScript::CTH_ThunderGirl own constructor / Alloc; both PDB sets name the member
+00ee1500	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012f440c, whose only code references are NScript::CV_TravellingHeroesScript::CTH_MagicBarrier own constructor / Alloc; both PDB sets name the member
+00ee1e40	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012f4278, whose only code references are NScript::CV_TravellingHeroesScript::CTH_Maze own constructor / Alloc; both PDB sets name the member
+00ef49a0	triage-SCRIPT_COL_LESS_ACCESS_ONLY	-	ruling needed (R496-4): own-class slot 2 of the COL-less table 012f6518, whose only code references are NScript::CPersonalScript_EmptyScript::CVillager own constructor / Alloc; both PDB sets name the member
+00ef5cb0	triage-SCRIPT_COL_LESS_ACCESS_ONLY	-	ruling needed (R496-4): own-class slot 1 of the COL-less table 012f610c, whose only code references are NScript::CPersonalScript_EmptyScript::CLookAtMe1 own constructor / Alloc; both PDB sets name the member
+00efc500	triage-SCRIPT_COL_LESS	-	ruling needed (R496-4): own-class slot 2 of the COL-less table 012f6ca8, whose only code references are NScript::CPersonalScript_AardvarkScript own constructor / Alloc; both PDB sets name the member
