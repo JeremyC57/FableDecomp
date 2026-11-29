@@ -691,3 +691,5 @@ date	account	item	kind	status	note
 2026-11-29	A	NF491 self-retype waves	naming	done	b1 b2 b3 c1 landed (87 rows)
 2026-11-29	A	Codex pass 31 landing (57 reserved rows, common header patch: 84 changed + 18 new headers under rebuild/include)	header	done	8 rows + 3 units landed with 84 changed + 17 new headers (batches/2026-11-29_landing_p31); 49 rows stay reserved CODEX31
 2026-11-29	A	NF492 naming research (NF490 claimed-name rows, R491-5 / R491-7, R489-4)	naming	done	research only, no row edits (pending/2026-11-29_nf492_research)
+2026-11-29	A	NF493 apply NF492 name fixes (37 PROVEN lines)	naming	claimed	agent NF493: self + callers units, losing addresses take proven or registered best-guess names; no header changes
+2026-11-29	A	Codex pass 31 wave 2: 0x006E3B90 0x008D5AA0 0x009A2000 0x009F57A0 0x00A19430 0x00850A80 0x00B4D370 0x00879900	authoring	claimed	agent C31W verifies the companion units (owner granted 2026-11-29: "start Codex wave 2"); coordinator lands
