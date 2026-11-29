@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ	004c7ae0	00834760	NF501 witness: leaf relocation of landed row 00834760 (func, other_spelling; target agree_pdb)
+add	?WorldUpdate@CThingCreatureBase@@QAE_NXZ	006666a0	00834760	NF501 witness: leaf relocation of landed row 00834760 (func, other_spelling; target agree_pdb)
+add	?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	0087bbf0	NF501 witness: leaf relocation of landed row 0087bbf0 (func, other_spelling; target agree_pdb)

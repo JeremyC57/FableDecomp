@@ -38771,3 +38771,6 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z	0072f750	00730070
 ?FindIfActivated@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	007f7c10	007f7870
 ?FindIfNotActivated@@YIPAPAVCThing@@PAPAV1@0UCNotTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z	007f7ef0	007f7870
+?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ	004c7ae0	00834760
+?WorldUpdate@CThingCreatureBase@@QAE_NXZ	006666a0	00834760
+?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	0087bbf0
