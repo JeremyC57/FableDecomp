@@ -19,7 +19,7 @@ and landed by the coordinator on the pass 30 route. Codex's stage column ordered
 - **3 units by land_scripted** (batches `2026-11-29_landing_c31_viewport`, `_weathervane` and `_stripifier`):
   - **viewport:** 0x009BEF80 CDisplayManager::SetViewport, the eighth reserved row, replaces the landed asm_bake row. It is now plain C++; the catalog
     `Grade = 'asm_bake'` is gone and PassPattern is `009bef80_TEST PASS`. Also in the unit: 0x009C1220 boost::scoped_ptr<CRenderManager>::get
-    (one-source FableWin, registered in descriptive_names.tsv), 0x00A0AAC0 CRenderManagerCore::OnPostViewportChanged (PDB name;
+    (one-source FableWin, registered in descriptive_names.tsv), 0x00A0AAC0 CRenderManagerCore::OnPostViewportChanged (name in Ego_r and FableWin; the 1-byte body cannot identify it, so the address rests on the 0x009BEF80 call site;
     its old best-guess line `CRenderManager::OnViewportChanged` was removed from descriptive_names.tsv) and 0x00B869A0.
   - **weather-vane:** 0x00732D00.
   - **stripifier:** 0x009B4A20 and 0x00F3B970. The binder 0x00F3D830 was re-booked in T3_PORT_QUEUE (c31 line).

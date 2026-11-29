@@ -59,7 +59,7 @@ SalFrame.h stays out). Coordinator checks: own equivalence run (4 rows change in
 from Fable.exe, a regrade from the repo of the 18 changed rows (all MATCH / RELOCATION_MATCH, tests PASS), tracker 0 new splits,
 bindings / funclets / S units / descriptive names clean. Catalog relabels 0x00A0AAC0 CRenderManagerCore::OnPostViewportChanged (its old
 best-guess line removed) and 0x009C1220 boost::scoped_ptr<CRenderManager>::get (one-source FableWin, registered). 49 rows stay CODEX31:
-17 differ, 11 LNK2005 against landed strong definers (12 c31 header-port lines booked in T3), 6 tracker splits needing Codex's ungranted
+17 differ, 11 LNK2005 against landed strong definers (19 c31 header-port lines booked in T3, one address each), 6 tracker splits needing Codex's ungranted
 companions, 5 pk_all NEQ, 3 purity (incl. 0x00C6B260 under ASM_RULES), 3 bounds (owner: catalog entries at 0x009322B0, 0x00797740,
 0x00797750, 0x00C724F0), 4 single holds. Total since 2026-11-28: agree_pdb 31,023 -> 31,402 (+379).
 

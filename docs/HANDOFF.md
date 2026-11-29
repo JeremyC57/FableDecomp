@@ -34,7 +34,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   verified by agent C31L in a sandbox; land it before the next row-editing naming agent, then reset the symbol caches.
 - **Codex pass 31 landed** (`batches/2026-11-29_landing_p31/README.md`): 8 of 57 rows (incl. 0x009BEF80 off asm_bake), 3 units, 84 + 17
   headers; agree_pdb 31,402, original catalog genuine 49,137 / 49,567. 49 stay CODEX31 with gates in RESERVED.tsv. Owner items: 4 catalog
-  additions for the bounds rows, 0x00C6B260 under ASM_RULES. 12 header-port lines (c31) booked in T3 for the LNK2005 definers.
+  additions for the bounds rows, 0x00C6B260 under ASM_RULES. 19 header-port lines (c31, one address each) booked in T3 for the LNK2005 definers.
 - **NF492 research** (`pending/2026-11-29_nf492_research/`): all 32 claimed-name rows decided, R491-5 / R491-7 owners proven, 37 PROVEN
   NAME_FIXES (two sources each), R489-4: no line takes `self->Member` before its self retype. Next: land NF492's name fixes as a batch,
   Codex wave 2 (companion units for 0x006E3B90 / 0x008D5AA0 / 0x009A2000 / 0x009F57A0 / 0x00A19430; 0x00B4D370 with owner 0x00B4B8B0).

@@ -3954,4 +3954,11 @@ c31	0x00434740	header port	landed strong definition of the header-inline C2DBoxI
 c31	0x0049C810	header port	landed strong definition of the header-inline C2DBoxI::ClipTo blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00642AA0
 c31	0x004AEF50	header port	landed strong definition of the header-inline CPersistContext::IsSaving blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00B079B0
 c31	0x00403EB0	header port	landed strong definition of the header-inline CPersistTraits<bool>::TransferBinaryIn blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00B079B0
-c31	0x00D014C0	header port	script Alloc rows 0x00D014C0, 0x00D07340, 0x00D071F0, 0x00D08E50, 0x00D0C2C0, 0x00D1DCC0, 0x00EF1B70, 0x00EF1F90 need the R2 header route; they block Codex pass 31 rows (batches/2026-11-29_landing_p31)
+c31	0x00D014C0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31	0x00D07340	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31	0x00D071F0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31	0x00D08E50	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31	0x00D0C2C0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31	0x00D1DCC0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31	0x00EF1B70	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31	0x00EF1F90	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)

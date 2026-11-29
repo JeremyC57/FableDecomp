@@ -48,3 +48,12 @@ WINS: 18
   00477964 RELOCATION_MATCH CEngineLocalDetailObjectDef::operator=
   0064e978 RELOCATION_MATCH NPlayerGui::CDrawReceivedItems::?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
   0064ae80 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtons::?DrawAbilityButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@JJJM@Z
+
+# regrade after the catalog relabel (009c1220, 00a0aac0)
+addr       parity           behav  name
+009c1220   MATCH            PASS   get
+00a0aac0   MATCH            PASS   OnPostViewportChanged
+
+WINS: 2
+  009c1220 MATCH boost::scoped_ptr<CRenderManager>::?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ
+  00a0aac0 MATCH CRenderManagerCore::?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ
