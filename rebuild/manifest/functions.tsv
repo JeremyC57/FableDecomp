@@ -40260,7 +40260,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aee240	Initialise	CParticleEmitter	__thiscall	bool	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
 00aee560	PreparePrimitives	CParticleEmitter	__thiscall	void	3	CParticleEmitter *,float,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 00aee8c0	Kill	NParticleEngine::CParticleEmitter	__thiscall	void	1	CParticleEmitter *	1	yes	accepted									
-00aee940	ClearAllPrimitives	CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
+00aee940	ClearAllPrimitives	NParticleEngine::CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
 00aee9f0	Update	NParticleEngine::CParticleEmitter	__thiscall	void	1	CParticleEmitter *	1	yes	accepted									
 00aeeba0	StartFrame	CParticleEmitter	__thiscall	void	3	CParticleEmitter *,float,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 00aeef40	AddParticleSystem	CParticleEmitterManager	__thiscall	void	2	CGuiVarTransferStruct *,CGuiVarTransferBase *	1	yes	accepted									

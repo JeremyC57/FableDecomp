@@ -229075,7 +229075,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aee940'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_ClearAllPrimitives_00aee940.cpp'
         TestSource = '00/ae/CParticleEmitter_ClearAllPrimitives_00aee940_test.cpp'
         PassPattern = '00aee940_TEST PASS'
