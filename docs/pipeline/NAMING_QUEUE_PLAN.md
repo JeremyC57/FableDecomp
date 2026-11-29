@@ -183,6 +183,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | NF508 | 8 / 9 / 12 | 2 | sound-list census R508-2 (9,429 -> 293 rows, control exact); tavern Q -> U unit + CModeStrafe letter; CDriveManager datum reader (0, rewitness); destructor pilot holds on D-e (Option S, R508-4) |
 | 2026-11-29 | HP15 | header lane / 3 | 8 | last 4 CCombatSequenceDef local models ported (debt line closed); IS_THING_ALIVE copies EQ (2); MiniMap unit 4 (5); 0x007232E0 direct base call; GetSubDef family needs route 2 (HP16 pilot) |
 | 2026-11-29 | NF509 | 8 / 9 / 12 | 2 (+2 thin) | 0x00B751F0 resize copy EQ + 0x00B7F3B0 thin row; CLoadingMemoryFailureHandler dtor Option S unit; 0 CTCPhysicsBase letters left; vorbis_ftoi lsp.c side stays external (R509-1); one-set audit to the owner |
+| 2026-11-29 | HP16 | header lane / 3 | 3 | 0x00724010 qualified base OnCreate closes 0x006B0780; MiniMap unit 2 (0x00437930 closes, 0x00437800 narrows); GetSubDef route-2 pilot holds on an unsigned loop bound (one retry, RHP16-3) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

@@ -64,6 +64,7 @@ T1	standin_alias	CItem	2	2	engine/CItem.h	005bd82e 005c08e6
 T1	standin_alias	CMap	2	1	engine/CMap.h	01272524 0127252c
 T1	standin_alias	CMapInfo	2	2	engine/CMapInfo.h	005110b0 00513bf0
 T1	standin_alias	CMorphingSprite	2	1	engine/CMorphingSprite.h	0124a46c 0124a49c
+T1	standin_alias	CPlayerGui	2	2	engine/CPlayerGui.h	00437800 0043a2a0
 T1	standin_alias	CTCCarrying	2	2	engine/CTCCarrying.h	006a22d0 006a2520
 T1	standin_alias	CTCDoor	2	1	engine/CTCDoor.h	007308f0 00730f90
 T1	standin_alias	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d8170 006d83b0
@@ -184,7 +185,6 @@ T1	standin_alias	CPhysicsFacesSegmentLeaf	1	1	engine/CPhysicsFacesSegmentLeaf.h	
 T1	standin_alias	CPhysicsLeaf	1	1		01276aec
 T1	standin_alias	CPixelShaderData	1	1		012b2dec
 T1	standin_alias	CPlayer	1	1	engine/CPlayer.h	00489d40
-T1	standin_alias	CPlayerGui	1	1	engine/CPlayerGui.h	0043a2a0
 T1	standin_alias	CProfile	1	1		00c34aa0
 T1	standin_alias	CRegion	1	1	engine/CRegion.h	0051a110
 T1	standin_alias	CScreenFilterSThingByPass	1	1	engine/CScreenFilterSThingByPass.h	00cd2ae2
@@ -461,7 +461,6 @@ T1	other	CTBaseSingletonNoDefaultAlloc	3	22	engine/CTBaseSingletonNoDefaultAlloc
 T1	other	CTCCombat	3	2	engine/CTCCombat.h	00734190 00734210 007352d0
 T1	other	CTCDExplosion	3	3	engine/CTCDExplosion.h	0080c460 0080c500 0080cbf0
 T1	other	CTCInventory	3	2	engine/CTCInventory.h	005829cd 00584157 0058502d
-T1	other	CTCPhysicsBase	3	3	engine/CTCPhysicsBase.h	006af630 006b0780 006b0c10
 T1	other	CTavernTableDef	3	3	engine/CTavernTableDef.h	00485125 004853bd 005f9bb2
 T1	other	CThingPlayerCreature	3	2	engine/CThingPlayerCreature.h	0052ab20 006a9dd0 006ac200
 T1	other	CWorldMap	3	5	engine/CWorldMap.h	004fc180 00502620 0063a300
@@ -529,6 +528,7 @@ T1	other	CTCDPhysicalObstruction	2	1	engine/CTCDPhysicalObstruction.h	007fd3d0 0
 T1	other	CTCEnemy	2	2	engine/CTCEnemy.h	0076d2f0 0076d4f0
 T1	other	CTCEntityEvents	2	6	engine/CTCEntityEvents.h	00811340 00811380
 T1	other	CTCParamsPhysicsBase	2	3	engine/CTCParamsPhysicsBase.h	006a06e0 0125c818
+T1	other	CTCPhysicsBase	2	2	engine/CTCPhysicsBase.h	006af630 006b0c10
 T1	other	CTCRegionDisplay	2	2	engine/CTCRegionDisplay.h	00639ba0 00639e40
 T1	other	CTCSoundPlayer	2	2	engine/CTCSoundPlayer.h	0066ace0 0066add0
 T1	other	CTCTavernGame	2	2	engine/CTCTavernGame.h	005ea000 005eda50
@@ -909,7 +909,6 @@ T3	standin_alias	CCategory	5	7	engine/CCategory.h	005bc934 005bcf61 005bdec1 005
 T3	standin_alias	CDisplayEngine	5	5	engine/CDisplayEngine.h	004349f0 00434a00 00434ba0 00434f60 004364c0
 T3	standin_alias	CGamePlayerInterface	5	5	engine/CGamePlayerInterface.h	00445920 00445ba0 00445bb0 00445bc0 00445bd0
 T3	standin_alias	CManager	5	5	engine/CManager.h	0041cd89 0041cf1f 0041cf33 0041cf40 006f9b20
-T3	standin_alias	CPlayerGui	5	6	engine/CPlayerGui.h	00437800 004378b0 00437930 004379f0 00438000
 T3	standin_alias	CTCPerceiveThing	5	5	engine/CTCPerceiveThing.h	00643b3b 00744500 00744540 007448b0 00744950
 T3	standin_alias	CUserProfileManager	5	5	engine/CUserProfileManager.h	00548630 00548650 00548690 00548740 0054a570
 T3	standin_alias	CWorld	5	5	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200 0049e740
@@ -931,6 +930,7 @@ T3	standin_alias	CHandleBasedMemoryPool	3	3	engine/CHandleBasedMemoryPool.h	00a0
 T3	standin_alias	CInputProcessGameBase	3	3	engine/CInputProcessGameBase.h	00687c70 00687c80 00687ce0
 T3	standin_alias	CLandscapeBackgroundTreeNode	3	4	engine/CLandscapeBackgroundTreeNode.h	00bf6130 00bf6160 00bf7370
 T3	standin_alias	CNavigatorManager	3	3	engine/CNavigatorManager.h	00a14e80 00a14eb0 00a15670
+T3	standin_alias	CPlayerGui	3	3	engine/CPlayerGui.h	004378b0 004379f0 00438000
 T3	standin_alias	CTCBerserk	3	3	engine/CTCBerserk.h	0078be70 0078bec0 0078bf00
 T3	standin_alias	CTCCoopSpirit	3	3		0066fae0 0066fb00 0066fb20
 T3	standin_alias	CTCDoor	3	4	engine/CTCDoor.h	007305f0 00730c00 00730dd0

@@ -581,3 +581,18 @@ agree_pdb 31,900.
   1. 0x013CAA28's last three binders;
   2. the 0x009D5EB0 ctor port and a destructor prescreen;
   3. the vorbisfile half of vorbis_ftoi.
+
+**HP16 landed** (`batches/2026-11-29_landing_hp16_{ctcps,minimap2}/`, rulings RHP16-1..4): 3 rows, agree_pdb 31,900 -> 31,902.
+- **Headers:** three add-only HP16_DECLS opt-ins (CTCPhysicsBase, CPlayerGui, CDrawGuildSeal). No HEAD row defines them.
+- **Rows:** 0x00724010 calls `CTCPhysicsBase::OnCreate()` qualified, so 0x006B0780 closes and so does its nf303 T3 line. MiniMap unit 2
+  closes 0x00437930 and narrows 0x00437800 to 2 spellings.
+- **Held:** the GetSubDef route-2 pilot (0x007275C0). The only difference is the Entries loop bound: the header's unsigned `size()`
+  against HEAD's signed local one. RHP16-3 allows one retry with the signed accessors.
+- **Rulings:**
+  - RHP16-1: a slot call uses the slot's landed self name.
+  - RHP16-2: CDrawStatUpdates goes on the retail-sized CDrawBase with pinned offsets, not hand-written offsets.
+  - RHP16-4: the `??_7` gate's minimum.
+- **HP17 launched** (beside NF510):
+  1. the pilot retry;
+  2. `CPersistTraits<float>::TransferIn`;
+  3. the CDrawStatUpdates header.

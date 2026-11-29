@@ -734,3 +734,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF509 0x00B7F3B0, destructor unit 0x009D5EE0 (R508-3/4), CTCPhysicsBase letters, vorbis_ftoi unit	naming	done	agent NF509
 2026-11-29	A	HP16 0x00724010 BaseOnCreate, MiniMap 0x00437800 / 0x00437930, GetSubDef route-2 pilot	headers	done	agent HP16, the only agent editing rebuild/include
 2026-11-29	A	NF510 0x013CAA28 last binders, 0x009D5EB0 ctor port + destructor prescreen, vorbisfile vorbis_ftoi half	naming	claimed	agent NF510
+2026-11-29	A	HP17 GetSubDef pilot retry (0x007275C0), CPersistTraits<float>::TransferIn (0x00816000 / 0x00816150), CDrawStatUpdates header	headers	claimed	agent HP17, the only agent editing rebuild/include
