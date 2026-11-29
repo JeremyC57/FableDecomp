@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008ea220   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+008ea220   WARN RELOC_ALIAS: __CIpow -> 00bfeb40 is the import thunk 'MSVCR71.DLL::_CIpow'
+008ea220   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  008ea220 RELOCATION_MATCH NCreatureMode::CModeStrafe::?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ

@@ -99,7 +99,7 @@ class CTCTavernGame { public:
     float         Score;                     // +0x2c
     unsigned char _pad_0x30[0x74];
     long          NumConsecutiveRoundsWon;   // +0xa4
-    bool UpdateValues();                     // 0x005EA010
+    virtual bool UpdateValues();                     // 0x005EA010
     void GetHeroStats(CTCHeroStats** stats); // 0x005EB4B0
     void GetDef(CDefPointer<const CTavernGameDef>* out);           // 0x005EA000
     void GivePrize();                        // 0x005EB590

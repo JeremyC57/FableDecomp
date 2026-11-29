@@ -1,5 +1,5 @@
 // CTCTavernGame::UpdateValues() -- settle the round's bet: a won round pays the first prize score the score reaches (money capped at the hero maximum, winnings grow); a lost round loses the bet; returns whether a prize was paid
-// Leaf: UpdateValues
+// Leaf: ?UpdateValues@CTCTavernGame@@UAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005EA010, 238 bytes (plain `ret`).
 // Callees: CDefClassBase::GetSubDef_005ed4a0(CDefPointer&) @ 0x005ED4A0 (the 'CTavernGameDef' instantiation),
 // CTCBase::GetDefinitions const @ 0x006869D0 (the game definitions; PHeroStatsDef at +0xdc -- landed spelling); the def's
@@ -64,7 +64,7 @@ class CTCTavernGame : public CTCBase { public:
     long CurrentMoney;                                  // +0x40
     unsigned char _pad44[0xa4 - 0x44];
     long NumConsecutiveRoundsWon;                       // +0xa4
-    bool UpdateValues();
+    virtual bool UpdateValues();
 };
 
 bool CTCTavernGame::UpdateValues()

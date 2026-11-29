@@ -85,7 +85,7 @@ address	symbol	status	leaf_given
 00406c20	?GetAutoSaveDisplayName@CUserProfileManager@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetAutoSaveDisplayName@CUserProfileManager@@QBE?AVCWideString@@XZ
 00406cc0	?CaptureBackBufferForUIBackground@CUserProfileManager@@QAEXXZ	RELOCATION_MATCH	CaptureBackBufferForUIBackground
 00406df0	?Release_013b7d4c@@YAXXZ	RELOCATION_MATCH	Release_013b7d4c
-00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	RELOCATION_MATCH	CreateSaveGame
+00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	RELOCATION_MATCH	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
 00406f70	?GetAutoSavePathName@CUserProfileManager@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	GetAutoSavePathName
 00407040	?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	DeleteProfile
 004071c0	?GetDirectoryNameFromProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetDirectoryNameFromProfileName
@@ -6208,7 +6208,7 @@ address	symbol	status	leaf_given
 005e9c30	?CTCTavernGame_IsBetting@@YIHPBVCTCTavernGame@@@Z	MATCH	IsBetting
 005e9c50	?CallFuncAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ01@Z	RELOCATION_MATCH	?CallFuncAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ01@Z
 005e9d60	?CallFuncAfterOK@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ@Z	RELOCATION_MATCH	?CallFuncAfterOK@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ@Z
-005ea010	?UpdateValues@CTCTavernGame@@QAE_NXZ	RELOCATION_MATCH	UpdateValues
+005ea010	?UpdateValues@CTCTavernGame@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGame@@UAE_NXZ
 005ea1a0	?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ	RELOCATION_MATCH	?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ
 005ea250	?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ	RELOCATION_MATCH	?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ
 005ea400	?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	RELOCATION_MATCH	?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z
@@ -15359,7 +15359,7 @@ address	symbol	status	leaf_given
 008e9190	?SetUpCombinationAnims@CModeStrafe@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	SetUpCombinationAnims
 008e9460	?GetBestFrameInAimingAnim@CModeStrafe@NCreatureMode@@ABE_NAAM@Z	RELOCATION_MATCH	GetBestFrameInAimingAnim
 008e9950	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	UpdateWeaponState
-008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
+008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ
 008ea9f0	?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	UpdateHoverAnim
 008eac30	?vfunc_2@CClass_008eac30@@QAEXJ@Z	RELOCATION_MATCH	AnimUpdate
 008eac40	??0CModeHoverBase@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverBase

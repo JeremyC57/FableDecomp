@@ -1,0 +1,70 @@
+addr       parity           behav  name
+005ea010   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+005ea010   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005ea010   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ea010   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005ea010   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ea010   RELOCATION_MATCH PASS   UpdateValues
+007d0850   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d0850   WARN SHARED_HEADER_AVAILABLE CTCTavernGameShoveHaPenny (engine/CTCTavernGameShoveHaPenny.h)
+007d0850   RELOCATION_MATCH PASS   UpdateValues
+007d4410   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d4410   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinGolf (engine/CTCTavernGameCoinGolf.h)
+007d4410   RELOCATION_MATCH PASS   UpdateValues
+007d5730   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007d5730   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d5730   RELOCATION_MATCH PASS   UpdateValues
+007d6f70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d6f70   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCardPairs (engine/CTCTavernGameCardPairs.h)
+007d6f70   RELOCATION_MATCH PASS   UpdateValues
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameSpotTheAddition (engine/CTCTavernGameSpotTheAddition.h)
+007d8ab0   RELOCATION_MATCH PASS   UpdateValues
+
+WINS: 6
+  005ea010 RELOCATION_MATCH CTCTavernGame::?UpdateValues@CTCTavernGame@@UAE_NXZ
+  007d0850 RELOCATION_MATCH CTCTavernGameShoveHaPenny::?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ
+  007d4410 RELOCATION_MATCH CTCTavernGameCoinGolf::?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ
+  007d5730 RELOCATION_MATCH CTCTavernGameCardSorting::?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ
+  007d6f70 RELOCATION_MATCH CTCTavernGameCardPairs::?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ
+  007d8ab0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ

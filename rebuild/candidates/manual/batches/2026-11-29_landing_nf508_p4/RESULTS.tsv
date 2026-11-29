@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00406e30	ACCEPT	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	P4 NF508 F506-4 (P3 shape S1 / S3): the stand-in global g_pDriveManager (CDriveManagerPointer) replaced by engine/CTBaseSingletonNoDefaultAlloc.h (inline Get reads CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass); self unchanged (Leaf completed from the rec dump, R507-4)

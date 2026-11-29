@@ -1,6 +1,6 @@
 // NCreatureMode::CModeStrafe::FrameUpdate() -- refresh the weapon state, then for a creature with a projectile-charge component clamp the charge fraction to [0, 1] as PullBackAmount, cube it into RumbleParam and rumble the creature's joystick with it
 // Grade: RELOCATION_MATCH -- the joystick device is reached through an inline CInputManager::GetJoystick(n) accessor: the device then loads straight into ecx for the virtual Rumble call and the parameter strength is stored before `push 0`, like retail
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008EA220, 226 bytes (`ret`; vtable 0x01268588 slot 3).
 // Callees: CModeStrafe::UpdateWeaponState 0x008E9950; CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x004365B0 (the const
@@ -77,7 +77,7 @@ struct CModeStrafe : CModeBase {           // vtable 0x01268588
     void UpdateWeaponState();
     public:
               // 0x008E9950
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CModeStrafe::FrameUpdate()

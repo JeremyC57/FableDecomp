@@ -106,7 +106,7 @@ class CTCTavernGame { public:
     long          NumConsecutiveRoundsWon;   // +0xa4
     unsigned char _pad_0xa8[0xac];
     float         Counter;                   // +0x154 (CTCTavernGameCardBase)
-    bool UpdateValues();                     // 0x005EA010
+    virtual bool UpdateValues();                     // 0x005EA010
     void GetHeroStats(CTCHeroStats** stats); // 0x005EB4B0
     void GetDef(CDefPointer<const CTavernGameDef>* out);           // 0x005EA000
     void GivePrize();                        // 0x005EB590

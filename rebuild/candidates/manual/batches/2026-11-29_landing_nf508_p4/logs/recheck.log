@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00406e30   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00406e30   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+00406e30   WARN RELOC_ALIAS: _wcsncpy -> 00bfeb04 is the import thunk 'MSVCR71.DLL::wcsncpy'
+00406e30   WARN RELOC_ALIAS: __wchdir -> 00bfeafe is the import thunk 'MSVCR71.DLL::_wchdir'
+00406e30   RELOCATION_MATCH PASS   CreateSaveGame
+
+WINS: 1
+  00406e30 RELOCATION_MATCH _global::?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z

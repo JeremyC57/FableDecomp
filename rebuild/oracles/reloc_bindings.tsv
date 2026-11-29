@@ -8270,7 +8270,7 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??_7CScriptDef@@6B@	012fb5c8	00f28f90
 ??0CWideString@@QAE@PBG@Z	0099b6b0	00406e30
 ??1CWideString@@QAE@XZ	0099b510	00406e30
-?g_pDriveManager@@3UCDriveManagerPointer@@A	013caa28	00406e30
+?g_pDriveManager@@3UCDriveManagerPointer@@A	013caa28	00407040
 ?_M_insert_overflow@?$vector@DV?$allocator@D@std@@@std@@QAEXPADABDABU__true_type@2@I_N@Z	0040f6b0	004110d0
 ??$__introsort_loop@UElement@N004d2330@@UCompare@2@@std@@YIXPAUElement@N004d2330@@0PAHHUCompare@2@@Z	004d2330	004d2330
 ??$__partial_sort@UElement@N004d2330@@UCompare@2@@std@@YIXPAUElement@N004d2330@@00PAHUCompare@2@@Z	004d1c80	004d2330
@@ -30426,7 +30426,7 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?find@CStockMap@@QBE?AUiterator@1@ABJ@Z	00777170	007726b0
 ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
 ?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
-?UpdateValues@CTCTavernGame@@QAE_NXZ	005ea010	007d0850
+?UpdateValues@CTCTavernGame@@UAE_NXZ	005ea010	007d0850
 ?g_bTavernPrizesEnabled@@3_NA	013833d0	007d8ab0
 ?g_bTavernScoreReported@@3_NA	013bae25	007d8ab0
 ?SetText@CTCOracleMinigame@@QAEXK@Z	007e6230	007e62d0
