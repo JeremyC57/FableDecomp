@@ -254,3 +254,4 @@ baseline at the same commit; 0 new splits each and combined.
 - **HP6** launched: the made-up-class rows by generator, then HP5's open rows and the friend units.
 - **Variable-path `rm`:** HP4 and HP5 each ran one (HP5's executed on a nonexistent path), and I used a `find -exec rm -r` on
   `__pycache__` when filing NF499. Briefs now forbid it in bold.
+- **R500-4, the `??_E` / `??_G` alias in pdb_names():** 46 `??_G` selves agree_std -> agree_pdb (their `??_E` twin is in a PDB set). Nothing else moves; SHARED_PDB.tsv is unchanged (202 lines); 0 new splits. agree_pdb 31,549 -> 31,595.

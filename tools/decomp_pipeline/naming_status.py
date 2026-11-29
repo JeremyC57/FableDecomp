@@ -68,7 +68,11 @@ def pdb_names():
     for fn in ("egor_pdb_names.tsv", "fablewin_pdb_names.tsv"):
         for r in read_tsv(P("ghidra_out", fn)):
             if len(r) > 1: s.add(r[1])
-    return s | egod_names()
+    s |= egod_names()
+    # NF500 (R499-6 / R500-4): the deleting-destructor alias pair counts as one name. VC7.1 writes a vftable slot as a weak `??_E<tail>`
+    # that defaults to `??_G<tail>`, and a PDB may record either; every spelling the tracker compares is already norm()-ed (??_E -> ??_G),
+    # so a PDB `??_E<tail>` also stands for its `??_G<tail>` here.
+    return s | {norm(x) for x in s if x.startswith("??_E")}
 
 
 def landed_rows():
