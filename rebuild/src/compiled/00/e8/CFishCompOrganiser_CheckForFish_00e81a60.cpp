@@ -1,6 +1,7 @@
-// CFishCompOrganiser::CheckForFish() -- whether the hero carries any of the competition's rod types: walk RodDef (+0x60) up to FishingRodsInGame (+0x50), stopping at the first item the hero has
+// NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CheckForRod() -- whether the hero carries any of the competition's rod types: walk RodDef (+0x60) up to FishingRodsInGame (+0x50), stopping at the first item the hero has
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E81A60, length 99 bytes (+ int3 padding).
+// Leaf: ?CheckForRod@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ
 // Callees: the game interface (Game, +4) virtual slots 70 (+0x118, GetHero) and 184 (+0x2e0, the "is thing carrying item def" query;
 // descriptive slot name), IsDone @ 0x00F35B30 (on `this`; manifest label "CCreatureAction_TrollWhackGroundBase::Initialise" is propagated).
 // Layout: Ego_r.pdb CFishCompOrganiser with the retail 12-byte map/vectors (see SpeakConversationLine 0x00E80CF0): FishingRodsInGame +0x50,
@@ -81,6 +82,8 @@ public:
     bool IsActiveThreadTerminating() const;   // 0x00F35B30
 };
 
+// NF502 scope route: CFishCompOrganiser lives in NScript::CV_FishingCompetitionScript (the PDB spelling's scope)
+namespace NScript { class CV_FishingCompetitionScript { public: 
 class CFishCompOrganiser : public CEntityScriptBase {
 public:
     void*                 __vftable;          // +0x00
@@ -99,10 +102,15 @@ public:
     CCharString           CompetitionEntry;   // +0x5c
     CCharStringVector     RodDef;             // +0x60
     CCharStringVector     FishDef;            // +0x6c
-    bool CheckForFish();
+    private:   // NF504: the PDB access letter A
+    bool CheckForRod();
+    public:
 };
+}; }
+typedef NScript::CV_FishingCompetitionScript::CFishCompOrganiser CFishCompOrganiser;
 
-bool CFishCompOrganiser::CheckForFish()
+
+bool NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CheckForRod()
 {
     bool found = false;
     for (long i = 0; i < FishingRodsInGame && !found; ++i) {
@@ -114,3 +122,7 @@ bool CFishCompOrganiser::CheckForFish()
     }
     return found;
 }
+// Naming (NF504 item 2, one unit with 0x00E81AD0): this row is the SECOND definer of the old ?CheckForFish@CFishCompOrganiser@@QAE_NXZ, not a caller;
+//   its own name is ?CheckForRod@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ (Ego_r / FableWin name sets; object order Ego_r
+//   register_scripts.obj procs 4517 CheckForRod < 4519 CheckForFish, FableWin 4843 < 4846, retail 0x00E81A60 < 0x00E81AD0; the body walks RodDef /
+//   FishingRodsInGame, 0x00E81AD0 walks FishDef / FishTypesInGame). CFishCompOrganiser moved into its PDB scope (NF502 scope route).

@@ -7,6 +7,7 @@
 // FishTypesInGame +0x54, RodDef +0x60, FishDef +0x6c (vectors of CCharString).
 // Shape: the bool result is a frame byte (spilled across the calls) tested in the loop condition with the count re-read every pass;
 // the nested `Game->Query(Def[i], Game->GetHero())` fetches the outer vtable into ebx before the inner call; the done check before the store returns false through its own `xor al,al` exit.
+// Leaf: ?CheckForFish@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
     void* PStringData;
@@ -81,6 +82,8 @@ public:
     bool IsActiveThreadTerminating() const;   // 0x00F35B30
 };
 
+// NF502 scope route: CFishCompOrganiser lives in NScript::CV_FishingCompetitionScript (the PDB spelling's scope)
+namespace NScript { class CV_FishingCompetitionScript { public: 
 class CFishCompOrganiser : public CEntityScriptBase {
 public:
     void*                 __vftable;          // +0x00
@@ -99,10 +102,15 @@ public:
     CCharString           CompetitionEntry;   // +0x5c
     CCharStringVector     RodDef;             // +0x60
     CCharStringVector     FishDef;            // +0x6c
+    private:   // NF502: the PDB access letter A
     bool CheckForFish();
+    public:
 };
+}; }
+typedef NScript::CV_FishingCompetitionScript::CFishCompOrganiser CFishCompOrganiser;
 
-bool CFishCompOrganiser::CheckForFish()
+
+bool NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CheckForFish()
 {
     bool found = false;
     for (long i = 0; i < FishTypesInGame && !found; ++i) {
@@ -114,3 +122,4 @@ bool CFishCompOrganiser::CheckForFish()
     }
     return found;
 }
+// Naming (NF502 scope route, R499-5): CFishCompOrganiser moved into NScript::CV_FishingCompetitionScript from the PDB spelling (was ?CheckForFish@CFishCompOrganiser@@QAE_NXZ); body unchanged

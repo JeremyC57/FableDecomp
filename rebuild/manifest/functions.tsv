@@ -53317,8 +53317,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e80cf0	SpeakConversationLine	CFishCompOrganiser	__thiscall	void	2	CFishCompOrganiser *,CCharString	1	yes	accepted									
 00e80d60	CTCCarryable_Initialize	_global	unknown	undefined	0		0	yes	accepted									
 00e80f10	AskForFish	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	__thiscall	void	1	CFishCompOrganiser *	1	yes	accepted									
-00e81a60	CheckForFish	CFishCompOrganiser	__thiscall	bool	1	CFishCompOrganiser *	1	yes	accepted									
-00e81ad0	CheckForFish	CFishCompOrganiser	__thiscall	bool	1	CFishCompOrganiser *	1	yes	accepted									
+00e81a60	CheckForRod	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	__thiscall	bool	1	CFishCompOrganiser *	1	yes	accepted									
+00e81ad0	CheckForFish	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	__thiscall	bool	1	CFishCompOrganiser *	1	yes	accepted									
 00e81b40	GetBiggestFishWeight	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	unknown	undefined	0		0	yes	accepted									
 00e81d10	Initialize	CFishCompOrganiser	__thiscall	void	1	CFishCompOrganiser *	1	yes	accepted									
 00e81eb0	Alloc	NScript::CV_FishingCompetitionScript	__fastcall	CScriptBase *	2	CScriptDataBase *,CGameScriptInterfaceBase *	1	yes	accepted									

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00e81a60   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00e81a60   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e81a60   WARN STANDIN_LEAF ?CheckForRod@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ (catalog CFishCompOrganiser::CheckForFish; names another function)
+00e81a60   RELOCATION_MATCH PASS   CheckForFish
+00e81ad0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00e81ad0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e81ad0   RELOCATION_MATCH PASS   CheckForFish
+
+WINS: 2
+  00e81a60 RELOCATION_MATCH CFishCompOrganiser::?CheckForRod@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ
+  00e81ad0 RELOCATION_MATCH CFishCompOrganiser::?CheckForFish@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ

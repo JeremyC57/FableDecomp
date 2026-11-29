@@ -226871,14 +226871,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e81a60'
-        Module = 'CFishCompOrganiser'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
         Source = '00/e8/CFishCompOrganiser_CheckForFish_00e81a60.cpp'
         TestSource = '00/e8/CFishCompOrganiser_CheckForFish_00e81a60_test.cpp'
         PassPattern = '00e81a60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00e81ad0'
-        Module = 'CFishCompOrganiser'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
         Source = '00/e8/CFishCompOrganiser_CheckForFish_00e81ad0.cpp'
         TestSource = '00/e8/CFishCompOrganiser_CheckForFish_00e81ad0_test.cpp'
         PassPattern = '00e81ad0_TEST PASS'
