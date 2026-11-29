@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00437800   RELOCATION_MATCH PASS   AddGuildSealMessage
+00437930   MATCH            PASS   AddMoralityChange
+
+WINS: 2
+  00437800 RELOCATION_MATCH CPlayerGui::?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z
+  00437930 MATCH CPlayerGui::?AddMoralityChange@CPlayerGui@@QAEXJ@Z

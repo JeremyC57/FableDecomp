@@ -1,0 +1,5 @@
+## set 0: 2 objects, duplicates 0 
+## set 1: 3 objects, duplicates 1 
+  DUP ?OnCreate@CTCPhysicsStandard@@UAEXXZ 00724010_new_copy.obj 00724010.obj;
+## added by set 1: 1
+  NEWDUP ?OnCreate@CTCPhysicsStandard@@UAEXXZ 00724010_new_copy.obj 00724010.obj;

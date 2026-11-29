@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+00437800	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	RELOCATION_MATCH	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z
+00437930	?AddMoralityChange@CPlayerGui@@QAEXJ@Z	MATCH	?AddMoralityChange@CPlayerGui@@QAEXJ@Z

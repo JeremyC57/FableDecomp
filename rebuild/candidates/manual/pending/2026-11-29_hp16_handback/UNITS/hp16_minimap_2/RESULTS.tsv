@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00437800	ACCEPT	?Run@T@@QAEXXZ	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	HP16 item 2 (HP14 item 3 sub-shapes, RHP12-3): the flat T/Sub stand-in replaced by engine/CPlayerGui.h (_MEMBERS) and the drawer (HP16_DECLS opt-ins); the self takes its PDB spelling
+00437930	ACCEPT	?Set@T@@QAEXH@Z	?AddMoralityChange@CPlayerGui@@QAEXJ@Z	HP16 item 2 (HP14 item 3 sub-shapes, RHP12-3): the flat T/Sub stand-in replaced by engine/CPlayerGui.h (_MEMBERS) and the drawer (HP16_DECLS opt-ins); the self takes its PDB spelling

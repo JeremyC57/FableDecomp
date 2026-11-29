@@ -537,7 +537,7 @@ address	symbol	status	leaf_given
 00437770	?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ	MATCH	SetCrimeAsDisplaying
 00437820	?GetGuildSealAlpha@CPlayerGui@@QBEMXZ	RELOCATION_MATCH	CEntry>_const&>
 00437920	?Set@T@@QAEXH@Z	MATCH	AddMoralityChange
-00437930	?Set@T@@QAEXH@Z	MATCH	AddMoralityChange
+00437930	?AddMoralityChange@CPlayerGui@@QAEXJ@Z	MATCH	?AddMoralityChange@CPlayerGui@@QAEXJ@Z
 00437940	?AddDamageChange@CPlayerGui@@QAEXM_N@Z	RELOCATION_MATCH	CEntry>_const&>
 00437950	?OnHeroHit@CPlayerGui@@QAEXM@Z	RELOCATION_MATCH	OnHeroHit@CPlayerGui
 004379b0	?OnEventAttack@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?OnEventAttack@CPlayerGui@@QAEXXZ
@@ -9586,7 +9586,7 @@ address	symbol	status	leaf_given
 00723c20	?GetFacingVector@CTCPhysicsStandard@@QAE?AVC3DVector@@M@Z	MATCH	GetFacingVector
 00723c80	?GetRHSet@CTCPhysicsStandard@@QBE?AVCRightHandedSet@@M@Z	RELOCATION_MATCH	GetRHSet
 00723fd0	??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCPhysicsStandard
-00724010	?OnCreate@CTCPhysicsStandard@@UAEXXZ	RELOCATION_MATCH	OnCreate
+00724010	?OnCreate@CTCPhysicsStandard@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCPhysicsStandard@@UAEXXZ
 00724240	?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard_Methods@@QBEXAAUCThingPtrVector@@@Z	RELOCATION_MATCH	?RemoveIntersectingCreaturesFromList@
 00724290	?OnSerialise@CTCPhysicsStandard@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
 00724950	?GetMidpoint@CLineSegment_00724950@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	GetMidpoint
@@ -28629,3 +28629,4 @@ address	symbol	status	leaf_given
 00437d00	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00b751f0	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z	RELOCATION_MATCH	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z
 009d8140	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z
+00437800	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	RELOCATION_MATCH	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z

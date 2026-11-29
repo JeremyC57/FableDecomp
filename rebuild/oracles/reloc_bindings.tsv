@@ -35044,7 +35044,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ2@Z	00980bd0	009352c0
 ?Fired@CAIStateGroup_ScriptingBase@@QAEXXZ	009350c0	009352c0
 ?StartScreenFadeOut@CDisplayEngine@@QAEXMMVCRGBColour@@M@Z	00434c00	006cf920
-?BaseOnCreate@CTCPhysicsStandard@@QAEXXZ	006b0780	00724010
 ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ	006afde0	00724010
 ?HasPhysicsMesh@C3DMeshInfo@@QBE_NXZ	00a23c40	00724010
 ?g_OnGroundTolerance@@3MB	0125a15c	00724010

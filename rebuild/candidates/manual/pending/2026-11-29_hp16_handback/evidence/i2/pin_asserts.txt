@@ -1,0 +1,3 @@
+engine/CPlayerGui.h                                pinned 0
+engine/NPlayerGui_CDrawGuildSeal.h                 pinned 0
+total pinned 0

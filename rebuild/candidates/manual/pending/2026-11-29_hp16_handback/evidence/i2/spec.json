@@ -1,0 +1,32 @@
+{
+ "units": [
+  {
+   "addr": "00437800",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP16/rows/i2/00437800.cpp",
+   "relpairs_old": [
+    [
+     "?Run_0064e0da@Sub@@QAEXXZ",
+     "0064e0da"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?AddMessage@CDrawGuildSeal@NPlayerGui@@QAEXABVCCharString@@J_N@Z",
+     "0064e0da"
+    ]
+   ]
+  },
+  {
+   "addr": "00437930",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP16/rows/i2/00437930.cpp",
+   "relpairs_old": [],
+   "relpairs_new": []
+  }
+ ],
+ "catalog": [
+  [
+   "00437800",
+   "CPlayerGui::AddGuildSealMessage"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+graded False ?Run@T@@QAEXXZ -> ?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ??C?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QBEPAVCDrawGuildSeal@NPlayerGui@@XZ - -> pickany/code
+DEF ?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z - -> strong/code
+DEF ?Run@T@@QAEXXZ strong/code -> -
+UND ?AddMessage@CDrawGuildSeal@NPlayerGui@@QAEXABVCCharString@@J_N@Z - new
+UND ?Run_0064e0da@Sub@@QAEXXZ head -

@@ -1,0 +1,15 @@
+00724010	00724010	?CreatePPhysicsMeshInfo@CTCPhysicsBase@@IAEXABVCEngineGraphic@@@Z	006b05a0	-	closed	NO_SELF
+00724010	00724010	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	-	closed	NO_SELF
+00724010	00724010	?GetAirResistance@CTCPhysicsStandard@@QAEMXZ	006afde0	?GetAirResistance@CTCPhysicsBase@@QAEMXZ	split_unknown	DIFF_AT_LANDED
+00724010	00724010	?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a300	?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	split_fixable	SELF
+00724010	00724010	?GetMass@CTCPhysicsBase@@QBEMXZ	006afe00	?GetMass@CTCPhysicsBase@@QBEMXZ	closed	SELF
+00724010	00724010	?GetPossibleInteractedWithList@CTCPhysicsStandard@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@M@Z	008e57d0	-	closed	NO_SELF
+00724010	00724010	?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ	006af620	-	closed	NO_SELF
+00724010	00724010	?HasPhysicsMesh@C3DMeshInfo@@QBE_NXZ	00a23c40	?HasPhysicsMesh@C3DMeshInfo@@QBE_NXZ	closed	SELF
+00724010	00724010	?OnCreate@CTCPhysicsBase@@UAEXXZ	006b0780	?OnCreate@CTCPhysicsBase@@UAEXXZ	split_fixable	SELF
+00724010	00724010	?PeekAnimatedMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	00a242b0	-	closed	NO_SELF
+00724010	00724010	?PeekStaticMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	00a24280	-	split_fixable	NO_SELF
+00724010	00724010	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	00686a80	-	closed	NO_SELF
+00724010	00724010	?g_OnGroundTolerance@@3MB	0125a15c	-	closed	NO_SELF
+00724010	00724010	_free	00bfea14	-	closed	NO_SELF
+00724010	00724010	-	-	-	-	pairs_differ hard_new=0

@@ -1,0 +1,54 @@
+ control_0
+
+ Timestamp is 6b0ca539 (Sun Nov 29 22:20:41 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000005bcH .text                   CODE
+ 0002:00000000 00000008H .rdata                  DATA
+ 0002:00000008 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0001:00000010       ?Zero@C3DVector@@QAEXXZ    10001010 f i 006b0780.obj
+ 0001:00000020       ??C?$CDefPointer@$$CBVCPhysicsDef@@@@QBEPBVCPhysicsDef@@XZ 10001020 f i 006b0780.obj
+ 0001:00000030       ?Clear@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXXZ 10001030 f i 006b0780.obj
+ 0001:00000060       ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ 10001060 f i 006b0780.obj
+ 0001:00000070       ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z 10001070 f i 006b0780.obj
+ 0001:000000b0       ??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z 100010b0 f i 006b0780.obj
+ 0001:000000f0       ??$ReleaseDef@VCThingBaseDef@@@@YAXPAVCThingBaseDef@@@Z 100010f0 f i 006b0780.obj
+ 0001:00000110       ?CalculateRadius@CTCPhysicsBase@@QAEMXZ 10001110 f i 006b0780.obj
+ 0001:00000140       ??1?$CDefHolder@VCThingBaseDef@@@@QAE@XZ 10001140 f i 006b0780.obj
+ 0001:00000160       ?OnCreate@CTCPhysicsBase@@UAEXXZ 10001160 f   006b0780.obj
+ 0001:00000230       _fabsf                     10001230 f i 00724010.obj
+ 0001:00000240       ?fabs@@YAMM@Z              10001240 f i 00724010.obj
+ 0001:00000250       ??0C3DVector@@QAE@ABV0@@Z  10001250 f i 00724010.obj
+ 0001:00000270       ?Clear@C3DVector@@QAEXXZ   10001270 f i 00724010.obj
+ 0001:00000280       ??0__true_type@std@@QAE@XZ 10001280 f i 00724010.obj
+ 0001:00000290       ?IsValid@CGraphicDataRef@@QBE_NXZ 10001290 f i 00724010.obj
+ 0001:000002a0       ?GetTCGraphicAppearance@CThing@@QAEPAUCTCGraphicAppearance@NGraphicAppearance@@XZ 100012a0 f i 00724010.obj
+ 0001:000002b0       ??0?$allocator@PAVCThing@@@std@@QAE@XZ 100012b0 f i 00724010.obj
+ 0001:000002c0       ??1?$allocator@PAVCThing@@@std@@QAE@XZ 100012c0 f i 00724010.obj
+ 0001:000002d0       ??1?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ 100012d0 f i 00724010.obj
+ 0001:000002e0       ?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z 100012e0 f i 00724010.obj
+ 0001:00000300       ??0?$allocator@PAVCThing@@@std@@QAE@ABV01@@Z 10001300 f i 00724010.obj
+ 0001:00000310       ??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z 10001310 f i 00724010.obj
+ 0001:00000320       ??1?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ 10001320 f i 00724010.obj
+ 0001:00000330       ??0?$_STLP_alloc_proxy@PAPAVCThing@@PAV1@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@PAPAVCThing@@@Z 10001330 f i 00724010.obj
+ 0001:00000340       ??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z 10001340 f i 00724010.obj
+ 0001:00000350       ??0?$_Vector_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z 10001350 f i 00724010.obj
+ 0001:00000360       ??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z 10001360 f i 00724010.obj
+ 0001:00000370       ??0?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z 10001370 f i 00724010.obj
+ 0001:00000380       ??1?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ 10001380 f i 00724010.obj
+ 0001:00000390       ?OnCreate@CTCPhysicsStandard@@UAEXXZ 10001390 f   00724010.obj
+ 0002:00000000       __real@3f800000            10002000     006b0780.obj
+ 0002:00000004       __real@3f000000            10002004     006b0780.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+
+ 0001:00000000       ?DecRefToZero@@YA_NAAJ@Z   10001000 f   006b0780.obj

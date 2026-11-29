@@ -1,0 +1,3 @@
+address	field	old	new	note
+00437800	auto-re-candidates name	_global::Forward_AddMessage_via0x1d0_00437800	CPlayerGui::AddGuildSealMessage	unit hp16_minimap_2; apply before the tracker compare (RHP8-7)
+00437800	Module	_global	CPlayerGui	unit hp16_minimap_2; RHP6-7 (the source file keeps its name)

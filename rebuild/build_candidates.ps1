@@ -77041,7 +77041,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437800'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437800.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437800_test.cpp'
         PassPattern = 'PASS_00437800'

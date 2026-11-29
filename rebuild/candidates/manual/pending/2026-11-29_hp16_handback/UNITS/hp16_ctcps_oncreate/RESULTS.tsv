@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00724010	ACCEPT	?OnCreate@CTCPhysicsStandard@@UAEXXZ	?OnCreate@CTCPhysicsStandard@@UAEXXZ	HP16 item 1 (HP15 follow-up): the local CTCBase / CTCPhysicsBase models and the BaseOnCreate stand-in replaced by engine/CTCPhysicsBase.h's slot-list view (VIRTUALS + CTCBASE, RHP14-4) and the HP16_DECLS opt-in; the qualified CTCPhysicsBase::OnCreate() binds 0x006B0780's PDB self

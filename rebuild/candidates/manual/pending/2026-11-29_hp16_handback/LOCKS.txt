@@ -1,0 +1,5 @@
+HP16 locks held for the handed-back units (release at landing or on a reject):
+00724010
+00437800
+00437930
+Released: 007275c0 (item 3 pilot, measured, held)

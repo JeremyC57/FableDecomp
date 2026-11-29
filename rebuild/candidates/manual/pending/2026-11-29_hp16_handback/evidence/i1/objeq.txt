@@ -1,0 +1,4 @@
+SYMS_DIFF 2
+< ?BaseOnCreate@CTCPhysicsStandard@@QAEXXZ
+> ?OnCreate@CTCPhysicsBase@@UAEXXZ
+SECTIONS_DIFF 2

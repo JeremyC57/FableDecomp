@@ -1,0 +1,4 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/72/CTCSimpleAppearanceMorph_OnCreate_007275c0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/72/CTCSimpleAppearanceMorph_OnCreate_007275c0_test.cpp
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP16/rows/i3/007275c0.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP16/rows/i3/007275c0.cpp:82:39: error: no member named 'ReplacementTexture' in 'CTextureReplacementDef::CEntry'
+PRE_DONE

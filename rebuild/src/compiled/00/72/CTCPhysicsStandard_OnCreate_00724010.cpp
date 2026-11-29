@@ -1,5 +1,5 @@
 // CTCPhysicsStandard::OnCreate() -- start with OldRHSet = RHSet and a zero offset, build the physics mesh info when the parent's graphic data names a (static or animated) mesh that has a physics mesh, run the base OnCreate, take the interaction flags, gravity / air-resistance and pushable flags from the physics def (defaults without one), work out whether the thing starts on the ground, and when it interacts with things settle it on the surface below
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCPhysicsStandard@@UAEXXZ
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00724010, 556 bytes, plain `ret`. CTCPhysicsStandard vtable 0x01265F84 slot 4.
 // Callees: CTCBase::PeekWorld 0x00686A80, the graphic bank's GetMesh 0x00A24280 / GetAnimatedMesh 0x00A242B0,
@@ -19,6 +19,17 @@
 // Callee respelled (NF154, PRIORITY q4976): 0x006B05A0 is ?CreatePPhysicsMeshInfo@CTCPhysicsBase@@IAEXABVCEngineGraphic@@@Z (Ego_r.pdb
 //   0x006ED4C0 / FableWin.pdb 0x02470D50: protected, const CEngineGraphic&, engine/CEngineGraphic.h BankIndex +0 / Type +0xd); was ?CreatePPhysicsMeshInfo@CTCPhysicsStandard@@QAEXABUCGraphicDataRef@@@Z (a CTCPhysicsStandard stand-in).
 //   The pre-existing local CTCPhysicsBase model's declaration is respelled in place.
+// HP16 (2026-11-29, HP15 follow-up): the local CTCBase / CTCPhysicsBase models and the BaseOnCreate stand-in are gone. The base is
+//   engine/CTCPhysicsBase.h's slot-list view (FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS over the polymorphic retail CTCBase, RHP14-4), so the
+//   qualified CTCPhysicsBase::OnCreate() binds 0x006B0780's PDB self (Ego_r.pdb / FableWin.pdb ?OnCreate@CTCPhysicsBase@@UAEXXZ); GetWorldMap /
+//   CreatePPhysicsMeshInfo come from the view's FABLE_RETAIL_CTCPHYSICSBASE_HP16_DECLS opt-in (same spellings as before). The virtual
+//   calls use the base list's names (slot 36 EnablePhysics, 43 SetInteractionFlags, 52 IsImmoveable); slots 97 / 98 are the two
+//   virtuals CTCPhysicsStandard introduces (Ego_r.pdb protected UpdateOnSurface / const GetPossibleCollidedWithArea). Position (+0x0c)
+//   and the physics def (+0x38) are the view's flat Position_X / PhysicsDef_Object words, read in place.
+#define FABLE_RETAIL_CTCBASE                    // HP14 (F506-2): the polymorphic CTCBase the slot list below derives from
+#define FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS    // HP14 (F506-2): CTCPhysicsBase's retail slot list (vftable 0x0125D2C4, 97 slots)
+#define FABLE_RETAIL_CTCPHYSICSBASE_GETMASS
+#define FABLE_RETAIL_CTCPHYSICSBASE_HP16_DECLS  // HP16: GetWorldMap / CreatePPhysicsMeshInfo on this view
 #include "fable_compiler.h"
 #include <math.h>
 #include "engine/CEngineGraphic.h"
@@ -87,45 +98,16 @@ class CPhysicsDef { public:
     bool          PushableByHero;                   // +0x40
 };
 
-#define V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
-class CTCBase { public:
-    virtual ~CTCBase();                                           // slot 0 (0x00686830)
-protected:
-    const CWorld& PeekWorld() const;   // 0x00686A80 (Ego_r.pdb CTCBase, protected)
-};
-class CTCPhysicsBase : public CTCBase {              // Ego_r.pdb base of CTCPhysicsStandard (row-local view: no members modelled here)
-protected:
-    CWorldMap& GetWorldMap();                         // 0x006AF620 Ego_r.pdb ?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ
-public:
-    float GetMass() const;                            // 0x006AFE00 Ego_r.pdb ?GetMass@CTCPhysicsBase@@QBEMXZ
-protected:
-    void CreatePPhysicsMeshInfo(const CEngineGraphic& graphic);   // 0x006B05A0
-public:
-};
-struct CTCPhysicsStandard : public CTCPhysicsBase {
-    virtual void v0b(); virtual void v0c(); virtual void v0d();   // 1-3 (slot 0: ~CTCBase)
-    virtual void OnCreate();                        // slot 4
-    virtual void v5(); virtual void v6(); virtual void v7();
-    V4(2) V4(3) V4(4) V4(5) V4(6) V4(7)             // 8-31
-    V4(8)                                           // 32-35
-    virtual void SetUnknown36(bool value);          // slot 36 (+0x90)
-    virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42();
-    virtual void SetInteractionFlags(long flags);   // slot 43 (+0xac)
-    V4(11) virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual bool InteractsWithThingsCheck();        // slot 52 (+0xd0)
-    virtual void v53(); virtual void v54(); virtual void v55();
-    V4(14) V4(15) V4(16) V4(17) V4(18) V4(19) V4(20) V4(21) V4(22) V4(23)   // 56-95
-    virtual void v96();
-    virtual void UpdateOnSurface(std::vector<CThing*>& things, C3DVector& position);   // slot 97 (+0x184)
-    virtual C2DBoxI GetPossibleCollidedWithArea();  // slot 98 (+0x188)
+#include "engine/CTCPhysicsBase.h"
 
-    CThing*         ParentThing;                    // +0x04
-    long            _pad08;
-    C3DVector       Position;                       // +0x0c
-    unsigned char   _pad18[0x38 - 0x18];
-    const CPhysicsDef* PhysicsDef;                  // +0x38
-    unsigned char   _pad3c[0x44 - 0x3c];
+struct CTCPhysicsStandard : public CTCPhysicsBase {
+    virtual void OnCreate();                        // slot 4 (CTCBase::OnCreate's slot)
+protected:
+    virtual void UpdateOnSurface(std::vector<CThing*>& things, C3DVector& position);   // slot 97 (+0x184)
+    virtual C2DBoxI GetPossibleCollidedWithArea() const;   // slot 98 (+0x188)
+public:
+
+    unsigned char   _pad40[0x44 - 0x40];            // +0x40 PPhysicsMeshInfo
     C3DVector       OffsetVector3D;                 // +0x44
     CRightHandedSet RHSet;                          // +0x50
     CRightHandedSet OldRHSet;                       // +0x68
@@ -145,7 +127,6 @@ struct CTCPhysicsStandard : public CTCPhysicsBase {
     unsigned char   NavigationLayers : 1;
     unsigned char   PushableByHero : 1;
 
-    void BaseOnCreate();                            // 0x006B0780 CTCPhysicsBase::OnCreate
     float GetAirResistance();                       // 0x006AFDE0
 protected:
     void GetPossibleInteractedWithList(const C2DBoxI& area, std::vector<CThing*>& things, float range) const;   // 0x008E57D0 (Ego_r.pdb 0x0090DA20, IBE)
@@ -170,25 +151,25 @@ void CTCPhysicsStandard::OnCreate()
                 CreatePPhysicsMeshInfo(*(const CEngineGraphic*)&data);
         }
     }
-    BaseOnCreate();
-    if (PhysicsDef) {
-        SetInteractionFlags(PhysicsDef->InteractionFlags);
+    CTCPhysicsBase::OnCreate();                     // 0x006B0780 ?OnCreate@CTCPhysicsBase@@UAEXXZ (qualified: a direct call)
+    if (PhysicsDef_Object) {                        // +0x38 the physics def (read in place: reloaded after each virtual call)
+        SetInteractionFlags(((const CPhysicsDef*)PhysicsDef_Object)->InteractionFlags);
         FeelsGravity = GetMass() > DELTA_NOTIONAL_ZERO;
         FeelsAirResistance = GetAirResistance() > DELTA_NOTIONAL_ZERO;
-        PushableByHero = PhysicsDef->PushableByHero;
+        PushableByHero = ((const CPhysicsDef*)PhysicsDef_Object)->PushableByHero;
     } else {
         SetInteractionFlags(0);
         FeelsGravity = false;
         FeelsAirResistance = false;
         PushableByHero = true;
     }
-    C3DVector position(Position);
+    C3DVector position(*(const C3DVector*)&Position_X);   // +0x0c
     OnGround = fabs(position.Z - GetWorldMap().GetGroundSizeZAt(position)) < g_OnGroundTolerance;
-    if (InteractsWithThingsCheck()) {
+    if (IsImmoveable()) {
         std::vector<CThing*> things;
         GetPossibleInteractedWithList(GetPossibleCollidedWithArea(), things, 1.0f);
-        C3DVector here(Position);
+        C3DVector here(*(const C3DVector*)&Position_X);
         UpdateOnSurface(things, here);
-        SetUnknown36(false);
+        EnablePhysics(false);
     }
 }

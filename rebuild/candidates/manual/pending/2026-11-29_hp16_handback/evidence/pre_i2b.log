@@ -1,0 +1,4 @@
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP16/rows/i2/00437800.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP16/work/inc_new/engine/NPlayerGui_CDrawGuildSeal.h:36:7: error: no template named 'queue' in namespace 'std'
+PASS /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_AddMoralityChange_00437930_test.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437800_test.cpp
+PRE_DONE

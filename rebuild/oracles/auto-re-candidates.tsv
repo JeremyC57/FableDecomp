@@ -10964,7 +10964,7 @@ address	name	length	bytes
 00429b72	CCountedPointer::~CCountedPointer	5	e9e9f5ffff
 0042d980	CResource::OnResourceLoadAborted	1	c3
 00435f70	CDisplayEngine::Render	5	e9bbf5ffff
-00437800	_global::Forward_AddMessage_via0x1d0_00437800	11	8b89d0010000e9cf682100
+00437800	CPlayerGui::AddGuildSealMessage	11	8b89d0010000e9cf682100
 00437840	CPlayerGui::IsMiniMapFinishedClosing	11	8b8960010000e973c92000
 00437880	CPlayerGui::GetMiniMapRingAlpha	11	8b8960010000e9c7c52000
 00437a10	CPlayerGui::ToggleQuickAccessCharge	11	8b89d8010000e90f5f2100

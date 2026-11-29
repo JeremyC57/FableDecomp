@@ -966,3 +966,14 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **One-set descriptive lines suspended (coordinator, 2026-11-29):** RHP15-1 and R509-2 are suspended. Do not add one-set
     (`one-source:<pdb>`) descriptive lines at landing, and expect agree_pdb where a dry run with such a line says agree_descriptive. 9,514
     agree_pdb selves are in one PDB set only (`audits/2026-11-29_oneset_agree_pdb/`), so the question is the owner's, not a per-landing rule.
+- **HP16 (2026-11-29; coordinator via the advisor):**
+  - **RHP16-1:** a row on a shared header calls a virtual slot by the name of that slot's landed self (one address, one name), even where
+    the old row text used another name. Example: 0x00724010's slot 52 is `IsImmoveable()` (0x00724C40). The leaf must be raw-equal.
+  - **RHP16-2:** CDrawStatUpdates stays row-local for now. The header route is not hand-written offsets: put the Ego_r member names,
+    types and order on the retail-sized `NPlayerGui_CDrawBase.h`, which should give +0x28 / +0x2c by construction. Pin each offset to
+    retail code (the ctor 0x0064E0A1 plus one reader), follow the sibling drawer headers' form, then port the ten local-model rows.
+  - **RHP16-3:** the GetSubDef route-2 pilot (0x007275C0) gets one retry with the header's signed `GetNoEntries()` / `GetEntry(i)`
+    accessors. The stack adjust must clear too. If the leaf still differs, the family holds with the difference written: no third
+    spelling, no new header.
+  - **RHP16-4:** a `??_7` gate is met when both objects have no `??_7` / `??_R` / `??_G` by symbol-table read, the object diff is
+    explained relocation by relocation, the leaf is raw-equal, and a new-side plant shows the reader is not blind.

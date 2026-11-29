@@ -1,0 +1,5 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 8 objects, duplicates 1 
+  DUP ?AddMoralityChange@CPlayerGui@@QAEXJ@Z 00437930_new_copy.obj 00437930.obj;
+## added by set 1: 1
+  NEWDUP ?AddMoralityChange@CPlayerGui@@QAEXJ@Z 00437930_new_copy.obj 00437930.obj;
