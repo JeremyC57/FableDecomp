@@ -902,7 +902,6 @@ T3	standin_alias	CAppearanceModifierGraphics	4	4	engine/CAppearanceModifierGraph
 T3	standin_alias	CConsole	4	4	engine/CConsole.h	009eac80 009eb260 009eb590 009ec710
 T3	standin_alias	CPersistTraits	4	4	engine/CPersistTraits.h	00632470 006db0f0 00e1e040 00e38eb0
 T3	standin_alias	CTCHeroRangedAttacks	4	4	engine/CTCHeroRangedAttacks.h	007899e0 00789b00 00789c90 00789e60
-T3	standin_alias	CTCInventoryAbilities	4	4	engine/CTCInventoryAbilities.h	005edea3 005ee146 005ee24b 005eedcf
 T3	standin_alias	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	005b406d 005b4771 005b4ea8 005b6881
 T3	standin_alias	(none)	3	5		00401377 00405c10 00864250
 T3	standin_alias	CBusyResourceManager	3	3	engine/CBusyResourceManager.h	00a61880 00a61a80 00a61b10
@@ -918,6 +917,7 @@ T3	standin_alias	CTCBerserk	3	3	engine/CTCBerserk.h	0078be70 0078bec0 0078bf00
 T3	standin_alias	CTCCoopSpirit	3	3		0066fae0 0066fb00 0066fb20
 T3	standin_alias	CTCDoor	3	4	engine/CTCDoor.h	007305f0 00730c00 00730dd0
 T3	standin_alias	CTCHeroExperience	3	3	engine/CTCHeroExperience.h	006d6470 006d6810 006d8ad0
+T3	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edea3 005ee146 005eedcf
 T3	standin_alias	CTCInventoryTrade	3	3	engine/CTCInventoryTrade.h	0042d437 0042d44a 0059c8ae
 T3	standin_alias	CTCShotDefinitionBase	3	3		007bed70 007bed80 007bed90
 T3	standin_alias	CTCTrapBase	3	3	engine/CTCTrapBase.h	00787c1b 00787c23 00788388
@@ -1575,7 +1575,6 @@ T3	other	COptimisedPrimitive	3	3	engine/COptimisedPrimitive.h	00ac7e10 00ac85d0 
 T3	other	CParticleMorphs	3	3		004e793c 004e794c 0081ad50
 T3	other	CSplinePosParamData	3	3		00b21450 00b214c0 00b21c90
 T3	other	CSplineRandomOffsetData	3	3		00b20fd0 00b21090 00b21160
-T3	other	CSurface	3	4	engine/CSurface.h	009f2e40 009f2e50 009f2e70
 T3	other	CTCBuyableHouse	3	3	engine/CTCBuyableHouse.h	006bf7f0 006bfb10 006c04b0
 T3	other	CTCCreatureGenerator	3	3	engine/CTCCreatureGenerator.h	00749d60 00749dc0 00749e20
 T3	other	CTCInventoryClothing	3	3	engine/CTCInventoryClothing.h	005b34bb 005b34c1 005b34c7
@@ -1923,6 +1922,7 @@ T3	other	CStaticBlock	1	1		00a8ea70
 T3	other	CStockItemDef	1	1	engine/CStockItemDef.h	004d8482
 T3	other	CSubtitleRenderer	1	1	engine/CSubtitleRenderer.h	004933e6
 T3	other	CSummonableCreatureDef	1	1		004d885e
+T3	other	CSurface	1	2	engine/CSurface.h	009f2e70
 T3	other	CSymbolMap	1	3	engine/CSymbolMap.h	006fd040
 T3	other	CSystemManager	1	1	engine/CSystemManager.h	009a52c0
 T3	other	CTB_Bard	1	1		00ed99d0
@@ -1988,12 +1988,10 @@ T3	other	CTCShotDefinitionThrowPredictive	1	1		004d8dd8
 T3	other	CTCSimpleAppearanceMorph	1	1		004d2a14
 T3	other	CTCSoundAtmosphereVillage	1	1		004df1cc
 T3	other	CTCSpotLight	1	1	engine/CTCSpotLight.h	00731be0
-T3	other	CTCStealth	1	2	engine/CTCStealth.h	00747020
 T3	other	CTCSummonSpell	1	2	engine/CTCSummonSpell.h	0079a610
 T3	other	CTCTargetingAI	1	2	engine/CTCTargetingAI.h	007f6170
 T3	other	CTCTargetingPlayer	1	1	engine/CTCTargetingPlayer.h	008023a0
 T3	other	CTCTavernBar	1	3		007ba4f0
-T3	other	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f09c0
 T3	other	CTCTavernGameCardSorting	1	1		004d5a11
 T3	other	CTCTavernGameShoveHaPenny	1	1	engine/CTCTavernGameShoveHaPenny.h	004d5995
 T3	other	CTCTavernTankard	1	1	engine/CTCTavernTankard.h	004db124
@@ -7789,7 +7787,6 @@ T3	emit ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z	CEngineLandscapePatch	1
 T3	emit ?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6b0b0
 T3	emit ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6ca10
 T3	emit ??_ECEngineLandscapeRenderer@@UAEPAXI@Z	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6cab0
-T3	emit ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ	CEngineLandscapeRenderer_Methods	1	1		00b6ca20
 T3	emit ?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveB	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b44eb0
 T3	emit ?FrameEnd@CEngineLightingManager@@UAEXABVCEngineComponentParams@@@Z	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b47980
 T3	emit ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPri	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b481e0

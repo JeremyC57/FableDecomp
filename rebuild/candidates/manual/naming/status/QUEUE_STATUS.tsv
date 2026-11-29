@@ -1726,7 +1726,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1949	c612	009852c0	?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z	partial	?Method@CClass_00985420@@QAEXJJ@Z
 1950	c612	007f6170	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z;	open	?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z || ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z || IsThingAttackable
 1955	c614	00783a30	?GetCrowd@CTCBoastingCrowdControl@@AAE_NAAVCThing@@PAPAV2@PAPAVCTCCreatureGroupBoastingCrowd@@_N@Z	closed	
-1956	c614	00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ	partial	?GetMaxSneakingSpeed@CTCSneakMovement@@QBEMXZ || ?M@C00747020@@QAEMXZ
+1956	c614	00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ	closed	
 1957	c614	009fc440	?RemoveFromResourceList@CResource@@QAEXXZ	partial	?CompleteLoad@CFrameData@@QAEXXZ || ?CompleteLoad@CFrameData_009ff6b0@@QAEXXZ || ?RemoveFromList@C3DMeshLODInfo_Methods@@QAEXXZ
 1958	c614	00a4be00	?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z	closed	
 1959	c614	007841f0	?SetHero@CTCCreatureGroupBoastingCrowd@@QAEXAAVCThing@@@Z	closed	

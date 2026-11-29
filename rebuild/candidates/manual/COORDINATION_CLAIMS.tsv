@@ -723,3 +723,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF504 letter-only pilot, two identity leads, thunk follow-ups, anchored file-static thunks	naming	done	handed back: 23 rows in 5 batches + catalog batch c1; access route 0 of 64; anchored-thunk patch waits for rows
 2026-11-29	A	HP10 vftable slot lists base first, the two RHP9-2 headers, bounded gen_port item, small items	headers	done	landed 2026-11-29 (batches/2026-11-29_landing_hp10_*: 7 rows, 4 headers); 0x00DA7830 / 0x004AAB30 held for HP11; was: agent HP10, the only agent editing rebuild/include
 2026-11-29	A	NF505 virtual-letter respells, the 0x013CA818 binders, anchored initializers thunks, small items	naming	claimed	agent NF505, no header changes
+2026-11-29	A	HP11 derived-class slot headers (CGameScriptThing pilot), CCombatSequenceBase consumers, the 0x00DA7830 / 0x004AAB30 unit, CPlayerGui padded fields	headers	claimed	agent HP11, the only agent editing rebuild/include
