@@ -403,3 +403,14 @@ the retry. Per batch, each compared with the one before:
   equality check (RHP10-9).
 - **Held:** 0x00DA7830 and 0x004AAB30 (R502-2; HP11 item 3).
 - **The witness pass** finished all 9 chunks during the landing; next is its tenth chunk, then the stale reruns and one derive.
+
+**Witness pass landed** (`batches/2026-11-29_landing_wpass_tables/`): 139 table lines.
+- All 4,092 rows of NF503's predicted group were compiled, and 142 lines derived. They reproduce from a fresh compile of their 123
+  witnesses.
+- 3 lines are held: untracked non-RTTI targets under `??_7` names that RTTI does not know. The tracker would have counted them done on
+  a borrowed name.
+- agree_pdb goes 31,732 -> 31,707. All 77 movers are targets of the lines, and the 5 new tracked addresses are exactly the kept
+  untracked targets.
+- 20 symbols now bind two addresses. They are classified in MULTI_TARGET.tsv as the follow-up list (witness rows borrowing a name).
+- The hit rate was 9.8% against the sample's 39%, so the predictor missed four-fold and the pass stops.
+- The witness tool only compiles a row's default flags (0x005BC0D3 needs `["s"]`) and skips rows that fail clang (9).
