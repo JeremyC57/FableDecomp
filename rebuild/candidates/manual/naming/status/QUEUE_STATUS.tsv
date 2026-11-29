@@ -1,7 +1,7 @@
 line	tag	address	correct_symbol	status	other_spellings
 1	520	00c28690	?Free@CHandleBasedMemoryPool@@QAEXJ@Z	open	?Free@CHandleBasedMemoryPool_012b4098@@QAEXJ@Z
 2	520	00c28610	?InternalFreeHandle@CHandleBasedMemoryPool@@AAEXJ@Z	open	?FreeHandle@CHandleBasedMemoryPool_012b4098@@QAEXJ@Z || FreeHandle
-3	520	00c27ef0	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	open	?InsertFreeArea_00c27ef0@CHandleBasedMemoryPool_012b4098@@QAEXPAUCHeader@@@Z
+3	520	00c27ef0	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	open	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z || ?InsertFreeArea_00c27ef0@CHandleBasedMemoryPool_012b4098@@QAEXPAUCHeader@@@Z
 4	520	00c282e0	?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z	open	?CombineAdjacentAreas@CHandleBasedMemoryPool_012b4098@@QAEPAUCHeader@@PAU2@@Z
 5	520	00c28380	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	open	?Compute@SubObjectAt360@@QAEHH@Z || ?GetPointerFromHandle@CHandleBasedMemoryPool_012b4098@@QAEPAXJ@Z
 6	520	00c2d260	?UseInstance@CInstanceManager@@QAEXIPAUSThemeRequest@@@Z	partial	?StartInstance@CInstanceManager@@QAEXJPBUSThemeRequest@@@Z
@@ -22,7 +22,7 @@ line	tag	address	correct_symbol	status	other_spellings
 21	521	00416359	?GetPPlayerInterface@CMainGameComponent@@QAEPAVCGamePlayerInterface@@XZ	closed	
 22	521	0044be80	?_M_insert_overflow@?$vector@PAVCPlayer@@V?$allocator@PAVCPlayer@@@std@@@std@@IAEXPAPAVCPlayer@@ABQAV3@ABU__true_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@PAVCUnprovenElement_0044be80@@V?$allocator@PAVCUnprovenElement_0044be80@@@std@@@std@@IAEX
 23	521	004649a3	?_M_fill_insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	closed	
-24	521	00464ace	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	partial	??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z || ?_M_insert_overflow@CULongArray@@QAEXPAKABKABU__true_type@@K_N@Z
+24	521	00464ace	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	partial	??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z || ?InsertGrow_00464ace@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z || ?_M_insert_overflow@CULongArray@@QAEXPAKABKABU__true_type@@K_N@Z
 25	521	0046c18c	?_M_insert_overflow@?$vector@VCReverbEnvironmentEntry@@V?$allocator@VCReverbEnvironmentEntry@@@std@@@std@@IAEXPAVCReverbEnvironmentEntry@@ABV3@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@VCReverbEnvironmentEntry@@@std@@QAEXPAVCReverbEnvironmentEntry@@ABV3@ABU__false_type@2@I_N@Z
 26	521	00476024	??$TransferVectorOfSubComponents@VCQuickAccessItemButtonGuiDef@@@CPersistContext@@QAEXAAV?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@@Z	closed	
 27	521	004769d0	??$TransferVectorOfSubComponents@VCLensFlareElementDef@@@CPersistContext@@QAEXAAV?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@@Z	closed	
@@ -104,7 +104,7 @@ line	tag	address	correct_symbol	status	other_spellings
 103	522	00440c40	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	partial	??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ || ??1CPrimitiveHandleVector@@QAE@XZ || ??1CRetailHandleVector@@QAE@XZ || ??1CRetailHandleVector@NPlayerGui@@QAE@XZ || ??1InnerMember@@QAE@XZ || ?DestructFirstMember_00440c40@@YIXPAX@Z || ?SubObj_dtor@@YIXPAUSubObj@@@Z || @FableBaseDtor_006568bb@4
 104	522	005bade1	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z	closed	
 105	522	0044c6b0	?Get@CGameDefinitionManager@@SIAAV1@XZ	partial	?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z || ?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ
-106	522	013b8c14	?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A	partial	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A || ?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A
+106	522	013b8c14	?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A	partial	?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A || ?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A || ?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A
 107	522	013b8c18	?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	closed	
 108	522	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z
 109	522	00693b30	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	partial	??0CCreatureActionBase@@ || ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z
@@ -147,7 +147,7 @@ line	tag	address	correct_symbol	status	other_spellings
 146	523	006e89b0	?GetAttackerPlacementVector@CCombatWheel@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@0J@Z	closed	
 147	523	006ea2c0	?PerformSequenceReset@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	closed	
 148	523	006ed030	?UpdateAttackingCombatantsList@CCombatManager@@AAEXAAUCCombatantInfo@@_N@Z	closed	
-149	523	006f0250	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@AB_K@Z	open	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z || ?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z
+149	523	006f0250	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@AB_K@Z	open	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z || ?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z || ?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z
 150	523	006f2680	?_M_insert_overflow@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@IAEXPAPAVCThingCreatureBase@@ABQAV3@ABU__true_type@2@I_N@Z	partial	?_M_insert_overflow@?$CResultVector@PAVCThingCreatureBase@@@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABU__true_type@@K_N@Z || ?_M_insert_overflow@?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@IAEX || ?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABUFalseType@@I_N@Z
 151	523	006fb5c0	?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z	partial	?Copy@ || ?Copy@?$CSmallVector@UCEvent@NAnimationEvents@FableHeap_006fbd60@@$0CA@@FableHeap_006fbd60@@QAEXABU12@@Z || ?Copy@?$CSmallVector@UCEvent@NAnimationEvents@N006fb9c0@@$0CA@@N006fb9c0@@QAEXABU12@@Z || ?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXABV1@@Z || ?Copy@CSmallVectorEvents@FableCopy_006fbae0@@QAEXABU12@@Z || ?Copy@CSmallVector_CEvent32@@QAEXABU1@@Z || ?Copy@CSmallVector
 152	523	006fc6a0	?_M_insert_overflow@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@IAEXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@ABU32@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@ || ?_M_insert_overflow@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@@@QAEXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@ABU2@ABU__false_type@@I_N@Z
@@ -295,7 +295,7 @@ line	tag	address	correct_symbol	status	other_spellings
 297	527	00999230	?PathExists@CAFile@@SI_NABVCWideString@@@Z	closed	
 298	527	00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	partial	??0CStringParser@@
 299	527	0099e4b0	??0CCharString@@QAE@XZ	partial	??0CCharString@N006d41f0@@QAE@XZ || ?HelperReset@C3DAnimationBlendState@@QAEXXZ || ?Init@SubInit@@QAEXXZ || ?Release@SubB@@QAE_JXZ
-300	527	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+300	527	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 301	527	009cc6f0	?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	closed	
 302	527	00a62960	?Release@CCriticalSectionLock@@QAEXXZ	partial	?Unlock@CCriticalSectionLock_Retail@@QAEXXZ
 303	527	0042d131	??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z	partial	??A?$map
@@ -618,7 +618,7 @@ line	tag	address	correct_symbol	status	other_spellings
 623	538	00a39d80	??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z	partial	??0CWADFile@@QAE@PAVCBankFileAsync@@ABVCWideString@@W4FileAccessType@@K@Z
 624	538	0099ad80	??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	partial	??0CDiskFileWin32@
 625	538	00501150	?LoadLevelFromFiles@CWorldMap@@IAEXJV?$CCountedPointer@VCAFile@@@@00W4ELoadType@1@@Z	closed	
-626	538	004b9370	?_M_find@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@2@ABVCCharString@@@Z	open	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@1@ABVCCharString@@@Z
+626	538	004b9370	?_M_find@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@2@ABVCCharString@@@Z	open	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@1@ABVCCharString@@@Z || ?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z
 627	538	00436ac0	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	partial	??$_M_insert_overflow@UTag@NFoot008f7bd0@@@CThingVector@NFoot008f7bd0@@QAEXPAPAUCThing@1@ABQAU21@ABUTag@1@HH@Z || ?InsertGrow@?$CRetailPtrVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABUSScalarTag@@K_N@Z || ?InsertGrow@?$CRetailVector@PAUCListItemBase@@@@QAEXPAPAUCListItemBase@@ABQAU2@ABUSScalarTag@@K_N@Z || ?InsertGrow@?$CRetailVector@PAVCThing@@@@QAEXPAPAVCThing@@ABQAV2@ABUSScalarTag@@K_N@Z || ?_
 628	538	005149f0	?_M_fill_insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z	partial	?InsertN@CRetailVector_00517900@@QAEXPAGKABG@Z || ?_M_fill_insert@
 629	538	00517900	?resize@?$vector@GV?$allocator@G@std@@@std@@QAEXIABG@Z	partial	?Resize@?$CArray@G@@QAEXKABG@Z
@@ -767,7 +767,7 @@ line	tag	address	correct_symbol	status	other_spellings
 772	561	00997620	?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z	closed	
 773	561	0099a2e0	??1CBaseClass@@UAE@XZ	partial	??1CBase@@UAE@XZ || ??1CBase@NParticleEngine@@QAE@XZ || ??1CBase_0099a2e0@@QAE@XZ
 774	561	0099a430	??1CBaseObject@@MAE@XZ	partial	??1CBaseObjectDtor@@UAE@XZ
-775	561	0099aed0	??0CWideString@@QAE@XZ	partial	?Release@SubA@@QAE_JXZ
+775	561	0099aed0	??0CWideString@@QAE@XZ	partial	??0CCharString@N_0099aed0@@QAE@XZ || ?Release@SubA@@QAE_JXZ
 776	561	0099b510	??1CWideString@@QAE@XZ	partial	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ || @SubMemberDtor@4
 777	561	0099be70	??H@YI?AVCWideString@@ABV0@0@Z	closed	
 778	561	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
@@ -898,7 +898,7 @@ line	tag	address	correct_symbol	status	other_spellings
 904	566	0097db70	?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z	partial	AIAction_PerformActionAndWait
 905	566	0097e200	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	partial	?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ || ?AIAction_DoNothing@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEJXZ || ?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ || ?AIAction_DoNothing@DragonMethods@@QAEJXZ
 906	566	0099a2e0	??1CBaseClass@@UAE@XZ	partial	??1CBase@@UAE@XZ || ??1CBase@NParticleEngine@@QAE@XZ || ??1CBase_0099a2e0@@QAE@XZ
-907	566	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+907	566	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 908	566	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
 909	566	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 910	566	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
@@ -1040,7 +1040,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1046	578	00f2d4d0	??$Transfer@W4EFeatAttackType@@@CPersistContext@@QAEXPBDAAW4EFeatAttackType@@ABW41@@Z	closed	
 1047	578	00f2d1c0	?_M_clear@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@IAEXXZ	closed	
 1048	578	00f2d690	??$_M_allocate_and_copy@PBVCFeatDef@@@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@IAEPAVCFeatDef@@IPBV2@0@Z	closed	
-1049	578	004b8770	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z	partial	?erase@CStringVector@@QAEPAVCCharString@@PAV2@@Z || erase
+1049	578	004b8770	?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@@Z	partial	?erase@CCharStringVector@@QAEPAVCCharString@@PAV2@@Z || ?erase@CStringVector@@QAEPAVCCharString@@PAV2@@Z || erase
 1050	578	00eb6200	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	no_binding	
 1051	578	00eb5d50	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	open	DoSayingThankYouToHero
 1052	578	00eb5500	?Init@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	closed	
@@ -1495,7 +1495,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1593	sec3	006a9d10	?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z	open	vfunc_34
 1594	sec3	0099a330	?IsValid@CInitBaseClass@@QBE_NXZ	closed	
 1595	sec3	006a4e40	?GetHealthPercentage@CThingPhysical@@QBEMXZ	closed	
-1596	sec3	00449910	?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z	partial	?GetPlayer@CPlayerManager@@QBEPBVCPlayer@@J@Z || ?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z
+1596	sec3	00449910	?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z	partial	?GetPlayer@CPlayerManager@@QBEPBVCPlayer@@J@Z || ?GetPlayer_00449910@CPlayerManager@@QAEPAVCPlayer@@J@Z || ?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z
 1597	sec3	004c79f0	?PeekPlayerManager@CThing@@IBEABVCPlayerManager@@XZ	closed	
 1604	sec2b	0072abd0	?FadeOrKillEffect@CTCSpecialAbilities@@SIXAAV?$CIntelligentPointer@VCThing@@@@@Z	partial	?FadeOrKillEffect@@YIXAAVCBaseIntelligentPointer@@@Z || FadeOrKillEffect
 1605	sec2b	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
@@ -1788,8 +1788,8 @@ line	tag	address	correct_symbol	status	other_spellings
 2031	c617	00661b40	?GetHeadPos@CThingCreatureBase@@QBE?AVC3DVector@@_N@Z	closed	
 2032	c617	0051e480	?PeekThingSearchTools@CThingManager@@QBEABVCThingSearchTools@@XZ	closed	
 2033	c617	0049e1c0	?PeekThingManager@CWorld@@UBEABVCThingManager@@XZ	closed	
-2034	c617	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	closed	
-2035	c617	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	closed	
+2034	c617	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	partial	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z
+2035	c617	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	partial	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
 2036	c617	00788ffc	?_M_insert_overflow@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@IAEXPAPAVCThingGameObject@@ABQAV3@ABU__true_type@2@I_N@Z	partial	?_M_insert_overflow@?$CVector@PAVCThingGameObject@@@@QAEXPAPAVCThingGameObject@@ABQAV2@ABU__true_type@@I_N@Z || ?_M_insert_overflow@?$vector@PAVCThingGameObject@@
 2037	c617	005bc4c4	?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	closed	
 2038	c617	0077dbc0	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	partial	GetQuestCards
@@ -1821,8 +1821,8 @@ line	tag	address	correct_symbol	status	other_spellings
 2069	c618	005d8d50	?AddToInventory@CTCInventoryItem@@QAE_NAAVCTCInventoryBase@NInventory@@_N1J11@Z	closed	
 2070	c618	0065914b	?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z	partial	?IsDeedHandled@CTCVillage@@QAE_NJ@Z
 2071	c618	006668a0	?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z	partial	?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAU?$CRetailVector@PBVCAnimationEntry@@@@@Z || ?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAUCAnimationEntryVector@@@Z
-2077	c619	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	closed	
-2078	c619	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	closed	
+2077	c619	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	partial	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z
+2078	c619	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	partial	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
 2079	c619	0045c95a	??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	partial	?GFSerialiseMapBinaryIn_ULongLong@@YIXPAVCMemoryDataInputStream@@PAUCULongLongMap@@@Z
 2080	c619	0045c91d	??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	partial	?GFSerialiseMapBinaryOut_ULongLong@@YIXPAVCDataOutputStream@@PBUCULongLongMap@@@Z
 2081	c619	0045ca09	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@_N@2@ABU?$pair@$$CBKJ@2@@Z	closed	
@@ -1930,7 +1930,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2213	c630	006af1e0	??RCMessageEventFilter_IsTargettedAtThing@@QBE_NABVCMessageEvent@@@Z	closed	
 2214	c630	006af1c0	??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	closed	
 2215	c630	008d46d0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	partial	??$FindMostRecentMessage@U?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABU?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z || ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOr
-2216	c630	0090dee0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	partial	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z
+2216	c630	0090dee0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	partial	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z || ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z
 2217	c630	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 2218	c630	0084d8b0	?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ	closed	
 2219	c630	004c7a30	?GetPlayer@CThing@@QAEAAVCPlayer@@XZ	closed	
@@ -2078,7 +2078,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2409	c642	00661540	?GFGetAngleXYTo@@YIMABVC3DVector@@0@Z	closed	
 2410	c642	00a441e0	?GFGetSignedAngleDifference@@YIMMM@Z	closed	
 2411	c642	0049eaf0	?HandleMoveHeroToRegionGameEvent@CWorld@@QAEXABVCGameEvent@@@Z	closed	
-2412	c642	013b86a0	?g_pMainGameComponent@@3PAVCMainGameComponent@@A	open	?PMainGameComponent@CMainGameComponent@@1PAV1@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+2412	c642	013b86a0	?g_pMainGameComponent@@3PAVCMainGameComponent@@A	open	?Game_013b86a0@@3PAUGame@@A || ?PMainGameComponent@CMainGameComponent@@1PAV1@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 2413	c642	005fad40	?TeleportHeroToGuildSealRecallLocation@CTCInventoryMap@@QBEXXZ	partial	TeleportHeroToGuildSealRecallLocation
 2414	c642	005fbd90	?TeleportHeroToGuild@CTCInventoryMap@@QBEXXZ	open	TeleportHeroToGuild
 2415	c642	005fb4b0	?TeleportHeroToBoastingArea@CTCInventoryMap@@QBEXXZ	closed	
@@ -2120,7 +2120,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2465	codex50	013ca828	?GDefStringTable@@3VCDefStringTable@@A	partial	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A
 2466	codex50	0070c050	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z	closed	
 2467	codex50	007f8dc0	?PlayAnimation@CTCAnimatingObject@@AAEXABVCAnimInit@@J@Z	partial	PlayAnimation
-2468	codex50	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+2468	codex50	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 2469	codex50	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 2470	codex50	00857520	?Initialise@CCombatActionBase@@UAEXXZ	partial	?BaseInit@CCreatureAction_ScorpionRecover_Methods@@QAEXXZ || ?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z
 2471	codex50	00833a10	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	closed	
@@ -2131,7 +2131,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2476	codex50	005ea000	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	partial	?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z
 2477	codex50	009fbec0	??0CResource@@QAE@XZ	partial	??0CResource || ??0CResourceNative@@QAE@XZ
 2478	codex50	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	partial	?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z || ?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z
-2479	codex50	0085f010	?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z	closed	
+2479	codex50	0085f010	?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z	partial	?Check_0085f010@M@@QAE_NXZ
 2480	codex50	0085f120	?IsUnderground@NCreatureMode@@YI_NABVCThing@@@Z	partial	?h_920710@@YIDPAX@Z
 2481	codex50	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	partial	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z || ?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z || ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z || ?LowerBound@CInterfaceMap@CThing@@QAEPAUSEntry@12@PBJ@Z || ?LowerBound@CTCInterfaceMap@@QBEPAUCTCInterfaceEntry@@ABJ@Z || ?LowerBound@CTCMap@@QBEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@@PBW4ETCInterfaceType@@@Z || ?LowerBound@CTCMap@N00809d60@@
 2482	codex50	0073a6e0	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	partial	?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ || ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ || ?GetCurrentMode@CTCModeOwner@@QAEPAUCMode@@XZ || ?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ || ?GetKindObject@CTC31@@QBEPAUCKindObject@@XZ || ?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ || ?GetObject@CTCInterface31@@QBEPAUCTypedObject@@XZ
@@ -2139,7 +2139,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2484	codex50	0043368c	?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z	closed	
 2485	codex50	00cd3ee0	?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z	closed	
 2486	codex50	009fc520	?SetMaximumMemory@CResourceList@@QAEXK@Z	closed	
-2487	codex50	006f0250	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@...@std@@ABEPAU?$_Rb_tree_node@...@2@AB_K@Z	open	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z || ?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z
+2487	codex50	006f0250	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@...@std@@ABEPAU?$_Rb_tree_node@...@2@AB_K@Z	open	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z || ?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z || ?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z
 2490	c645	00868590	?SetHitLocation@CHitParameters@@QAEXAAVCHitLocation@NHitLocations@@@Z	partial	?M@C_00868590@@QAEXK@Z || ?SetHitLocation@CHitParameters@@QAEXPAVCHitLocation@NHitLocations@@@Z
 2491	c645	00868ce0	?SetWeapon@CHitParameters@@QAEXAAVCThing@@@Z	closed	
 2492	c645	008685f0	?SetThingHitting@CHitParameters@@QAEXAAVCThing@@@Z	closed	
@@ -2291,7 +2291,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2663	c657	008ece80	??_GCTCDegradableBase@@UAEPAXI@Z	no_binding	
 2664	c657	00771120	??_GCTCDegradableBarrier@@UAEPAXI@Z	no_binding	
 2665	c657	007710d0	??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z	no_binding	
-2666	c657	008ec850	??0CTCDegradableBase@@IAE@AAVCThing@@@Z	closed	
+2666	c657	008ec850	??0CTCDegradableBase@@IAE@AAVCThing@@@Z	partial	??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z
 2667	c657	006df730	??0CCreatureAction_ShowTrophy@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@J@Z	closed	
 2668	c657	008679c0	??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	closed	
 2669	c657	00693ef0	??1CCreatureActionBase@@UAE@XZ	partial	??1CCreatureActionBase || ??1CCreatureAction_PlayAnimationBase@@QAE@XZ
@@ -2394,7 +2394,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2767	c663	00824870	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase00824870@@QAEXPAUnode@1@@Z || ?FreeTree_CTreeOwner_00824870@CTreeOwner_00824870@@QAEXPAUSNode@@@Z
 2768	c663	00b95ee0	?_M_erase@?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@2@@Z	partial	?Erase@CBoneConfigTree@@QAEXPAUSRbTreeNodeBase@@@Z || ?Erase@CRetailTree_erase00b95ee0@@QAEXPAUnode@1@@Z
 2769	c663	00b98350	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase00b98350@@QAEXPAUnode@1@@Z
-2770	c663	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+2770	c663	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 2771	c663	0099a430	??1CBaseObject@@MAE@XZ	partial	??1CBaseObjectDtor@@UAE@XZ
 2772	c663	00686830	??1CTCBase@@UAE@XZ	partial	??1CBase_00686830@@QAE@XZ || ??1CTCBase@@QAE@XZ || ?Dtor@CTCBandit@@QAEXXZ
 2773	c663	0052ccf0	??1CChangingStateComponent@NUISystem@@UAE@XZ	partial	??1CDraggableInto@NUISystem@@QAE@XZ || ?Dtor@COk@@QAEXXZ
@@ -2403,7 +2403,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2776	c664	009fc020	?RemoveResource@CResourceList@@QAEXAAVCResource@@@Z	partial	?M@P@@QAEXPAUS@@@Z
 2777	c664	00cbd510	??1CScriptBase@@UAE@XZ	partial	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ || ??1CBase_00cbd510@@QAE@XZ || ??1CRecordSet_00cbd510 || ?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z
 2778	c664	00686830	??1CTCBase@@UAE@XZ	partial	??1CBase_00686830@@QAE@XZ || ??1CTCBase@@QAE@XZ || ?Dtor@CTCBandit@@QAEXXZ
-2779	c664	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+2779	c664	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 2780	c664	00a155c0	??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z	partial	?Notify@SubObject@@QAEXPAX@Z || ?remove_if@CNavigatorList@@QAEXVCIsNavigator@@@Z
 2781	c664	00a21640	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z	partial	?Detach_00a21640@CTCCarryable@@QAEXI@Z || ?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z || ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z || ?_M_erase@CStateMap@@QAEXPAUSStateTreeNode@@@Z
 2782	c664	00a214c0	??1?$_List_base@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QAE@XZ	partial	SortTreeRecursively
@@ -2430,7 +2430,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2803	c665	007acc50	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@_N@std@@@2@@Z	partial	?Erase@CRetailTree_erase007acc50@@QAEXPAUnode@1@@Z
 2804	c665	0098fd80	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@Z	closed	
 2805	c665	00cdb3c0	??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ	partial	??1CCrateTeamManager
-2806	c665	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+2806	c665	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 2807	c665	00d27290	??1CQ_DragonBossFightScript@NScript@@UAE@XZ	closed	
 2808	c665	00d2f640	??1CQ_EndGameFocalSitesScript@NScript@@UAE@XZ	closed	
 2809	c665	00d83350	??1CQ_HeroSoulsBriarScript@NScript@@UAE@XZ	closed	
@@ -2473,7 +2473,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2850	c667	009ac7c0	??1CRetailBank@NBankFileManager@@UAE@XZ	closed	
 2851	c667	00b0a060	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	closed	
 2852	c667	006925c0	?GetFramesRunning@CCreatureActionBase@@QBEJXZ	closed	
-2853	c667	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+2853	c667	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 2854	c668	00b42a90	??1CEngineMap@@QAE@XZ	closed	
 2855	c668	00b44420	??_GCEngineMap@@QAEPAXI@Z	closed	
 2856	c668	00991880	??1CASoundManager@@UAE@XZ	closed	
@@ -2540,11 +2540,11 @@ line	tag	address	correct_symbol	status	other_spellings
 2917	c670	00a40bd0	??1?$vector@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@2@@std@@QAE@XZ	closed	
 2918	c670	00a3ff60	??1?$_List_base@PAVCSoundObjectLH@@V?$allocator@PAVCSoundObjectLH@@@std@@@std@@QAE@XZ	closed	
 2919	c670	00a66f80	??1CMouse@@UAE@XZ	closed	
-2920	c670	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+2920	c670	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 2921	c670	009d5f80	??0CBankFileAsync@@QAE@XZ	partial	??0CBankFile@N_009d5f80@@QAE@XZ || ??0CBankFile_Retail@@QAE@XZ || ??0CBase_009d5f80@@QAE@XZ
 2922	c670	00a0b6c0	?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ	closed	
 2923	c670	009918f0	?ClearBanks_009918f0@CASoundManager@@QAEXXZ	open	?CloseAllBanks@CASoundManager@@QAEXXZ
-2924	c670	0143bac4	?PFrameMemoryPool_0143bac4@@3PAVCSimpleMemoryPool@@A	open	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A
+2924	c670	0143bac4	?PFrameMemoryPool_0143bac4@@3PAVCSimpleMemoryPool@@A	partial	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A
 2925	c671	007c8560	??1CTCHitOnCollision@@UAE@XZ	closed	
 2926	c671	007c8540	??_GCTCHitOnCollision@@UAEPAXI@Z	closed	
 2927	c671	00a84f00	??1CNavSwitchableLeafNode@@UAE@XZ	closed	
@@ -2794,11 +2794,11 @@ line	tag	address	correct_symbol	status	other_spellings
 3187	cg10	009992a0	?GetFileModifiedTime@CAFile@@SI?AVCDateAndTime@@ABVCWideString@@@Z	closed	
 3188	cg10	0099a2d0	??0CBaseClass@@QAE@XZ	partial	??0CBase@N_0099a2d0@@QAE@XZ || ??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ || ??0CBaseClass || ??0CBaseClass@NFoot008f7bd0@@QAE@XZ || ??0CBaseNative@@QAE@XZ
 3189	cg10	0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	partial	??0CBaseClass@N_0099a2f0@@QAE@XZ || ??0CBaseObject@N_0099a2f0@@QAE@XZ
-3190	cg10	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+3190	cg10	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3191	cg10	0099a6a0	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	partial	?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z
 3192	cg10	0099a920	?Close@CDiskFileWin32@@UAEXXZ	partial	?Member599270@@YIXPAX@Z
 3193	cg10	0099a960	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	partial	?Read@ || ?Read@CDiskFileWin32@@QAEXPAXJPAVCASuspendableProcess@@@Z
-3194	cg10	0099aed0	??0CWideString@@QAE@XZ	partial	?Release@SubA@@QAE_JXZ
+3194	cg10	0099aed0	??0CWideString@@QAE@XZ	partial	??0CCharString@N_0099aed0@@QAE@XZ || ?Release@SubA@@QAE_JXZ
 3195	cg10	0099b510	??1CWideString@@QAE@XZ	partial	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ || @SubMemberDtor@4
 3196	cg10	0099b6b0	??0CWideString@@QAE@PBG@Z	closed	
 3197	cg10	0099e4b0	??0CCharString@@QAE@XZ	partial	??0CCharString@N006d41f0@@QAE@XZ || ?HelperReset@C3DAnimationBlendState@@QAEXXZ || ?Init@SubInit@@QAEXXZ || ?Release@SubB@@QAE_JXZ
@@ -2848,8 +2848,8 @@ line	tag	address	correct_symbol	status	other_spellings
 3242	cg10	00c6b240	?sal_round@@YAHM@Z	open	FtoL || _FtoL
 3244	cg10	00cba520	??4?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@QAEAAU01@ABU01@@Z	partial	??4SScriptPair@@QAEAAU0@ABU0@@Z
 3245	cg10	00cef3b0	?CoreQuestReminder@CGameflowScript@NScript@@QAEXXZ	closed	
-3246	cg10	0122d06c	??_7CDiskFileWin32@@6B@	closed	
-3247	cg10	0123e7e0	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	partial	??_7CAICreaturePointer@@6B@ || ??_7CIntelligentPointerAICreature@@6B@ || ??_7CIntelligentPointerGossip@@6B@
+3246	cg10	0122d06c	??_7CDiskFileWin32@@6B@	partial	?CDiskFileWin32_vftable@@3PBXB
+3247	cg10	0123e7e0	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	partial	??_7CAICreaturePointer@@6B@ || ??_7CIntelligentPointerAICreature@@6B@ || ??_7CIntelligentPointerCreature@@6B@ || ??_7CIntelligentPointerGossip@@6B@
 3248	cg10	0125ffdc	??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@	partial	??_7CParticleUpdateParameters@NFoot008f7bd0@@6B@ || ??_7CParticleUpdateParameters@NParticleEngine@@6B@
 3249	cg10	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 3250	cg10	0129ba40	?GD3DFormats@@3QBVCD3DFormatInfo@@B	partial	?g_FablePixelFormatTable@@3PAUFablePixelFormatRecord@@A || ?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A || ?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A || ?g_texFormatTable@@3PAIA
@@ -2858,9 +2858,9 @@ line	tag	address	correct_symbol	status	other_spellings
 3253	cg10	01396fb0	?D3DPolyCullModeTable@CRenderStateManager@@0PAKA	closed	
 3254	cg10	013986c4	?min_height_diff@?1??ShouldIgnoreAgent@CSB@@QAE_NPBVCSteeringAgent@@00@Z@4MA	closed	
 3255	cg10	013b8390	?GPDisplayManager@@3PAVCDisplayManager@@A	closed	
-3256	cg10	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+3256	cg10	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 3257	cg10	013b871c	?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A	closed	
-3258	cg10	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
+3258	cg10	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 3259	cg10	013b8a1c	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	partial	?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A || ?global@NFactory008385b0@@3PAUGlobal@1@A
 3260	cg10	013ba8d8	?DEFAULT_CAMERA_MODE_DEF@?A0xe046c35f@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	open	?DEFAULT_CAMERA_MODE_DEF@?A0x07ae4999@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A || ?DEFAULT_CAMERA_MODE_DEF@?A0x289d77e1@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A || ?DEFAULT_CAMERA_MODE_DEF@?A0x87973973@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A || ?DEFAULT_CAMERA_MODE_DEF@?A0xb4fa33a2@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A || ?DEFAULT_CAMERA_MODE_DEF@?A0xe3357b1b@@3V?$CDefPointer@$$CBVCCameraM
 3261	cg10	013bca24	?NullString@CWideString@@2V1@A	closed	
@@ -2889,7 +2889,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3285	c678	009f7330	??1CVsyncCallbackTimer@@QAE@XZ	partial	??1CDynamicTextureList@@QAE@XZ
 3286	c678	009c2220	??1?$_List_base@PAVCDeviceResetCallback@@V?$allocator@PAVCDeviceResetCallback@@@std@@@std@@QAE@XZ	closed	
 3287	c678	0098a7a0	?Uninitialise@CShaderRenderManager@@QAEXXZ	partial	Uninitialise
-3288	c678	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+3288	c678	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3289	c678	00a358f0	?GetPositionMatrixFromRHSet@C3DMeshObject@@SI?AVCMatrix3x4@@ABVCRightHandedSet@@@Z	partial	?GetMatrixFromRHSet@@YIABVC3DMatrix@@AAV1@ABVCRightHandedSet@@@Z
 3290	c678	00aa7540	??1CChunkedFileLoader@@UAE@XZ	closed	
 3291	c678	009cd850	?CloseEntries@CBankFile@@AAEXXZ	partial	InternalClose
@@ -2911,7 +2911,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3307	c678	00686d60	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	closed	
 3308	c678	0065fba4	?GetPSoundPair@CSoundMap@@QBEPBVCSoundPair@@ABVCCharString@@@Z	closed	
 3309	c678	0066b280	?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z	closed	
-3311	c678	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+3311	c678	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 3312	c681	00e24c80	??1CQR_EscortTraderScript@NScript@@UAE@XZ	closed	
 3313	c681	00e7b2e0	??1CV_ExposeMayorScript@NScript@@UAE@XZ	closed	
 3314	c681	00da2f90	??1CQ_MinionCampScript@NScript@@UAE@XZ	closed	
@@ -2962,7 +2962,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3360	c682	004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	partial	??0?$CIntelligentPointer@
 3374	c680	008fcfa0	?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	partial	@Act_940bd0_A@0 || @GetS_946630@0
 3375	c680	006af2b0	??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z	partial	??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z
-3376	c680	0090dee0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	partial	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z
+3376	c680	0090dee0	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	partial	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z || ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z
 3377	c680	006af1c0	??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	closed	
 3378	c680	006af200	??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z	closed	
 3379	c680	006be5e0	?LowerBound@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@ABJ@Z	partial	?LowerBound@CRegisteredMusicMap@CMusicManager@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@ABJ@Z
@@ -3071,7 +3071,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3542	c690	009cbd50	?SetBankUpdateProgress@CBankFile@@AAEXKK@Z	closed	
 3543	c690	00a620d0	??1CShaderDataBank@@UAE@XZ	closed	
 3544	c690	0099b510	??1CWideString@@QAE@XZ	partial	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ || @SubMemberDtor@4
-3545	c690	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+3545	c690	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3546	w22	006a80a0	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	partial	??RCThingFilter_HasTC
 3549	c691	00cd3f50	?InitAndCompile@CScriptDefinitionManager@@UAEXXZ	closed	
 3550	c691	00e3a6b0	?AdjustTavernPrices@CV_BordelloScript@NScript@@QAEXXZ	closed	
@@ -3186,7 +3186,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3670	c697	0083fbc0	?Reset@LHHttpHeaders@LHNetworkLib@@QAEXXZ	closed	
 3671	c697	00569940	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ	partial	??1LHStringVector@@QAE@XZ
 3672	c697	0099a430	??1CBaseObject@@MAE@XZ	partial	??1CBaseObjectDtor@@UAE@XZ
-3673	c697	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+3673	c697	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3674	c697	00b9c660	??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ	partial	??1CEngineInternalPrimitiveOcclusionBase@@QAE@XZ
 3675	c698	0072da60	??1CTCSpecialAbilities@@UAE@XZ	closed	
 3676	c698	0072da40	??_GCTCSpecialAbilities@@UAEPAXI@Z	no_binding	
@@ -3243,7 +3243,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3730	c700	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 3731	c700	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	partial	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z || ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@
 3732	c700	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	partial	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ || ??1BaseIntelligentPointer@@UAE@XZ || ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ || ??1CBaseIntelligentPointer@N0080df90@@QAE@XZ || ??1CBaseIntelligentPointer@NCreatureMode@@QAE@XZ || ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ || ??1CBaseIntelligentPointerCtor@@Q
-3733	c700	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+3733	c700	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3734	c700	0099a2e0	??1CBaseClass@@UAE@XZ	partial	??1CBase@@UAE@XZ || ??1CBase@NParticleEngine@@QAE@XZ || ??1CBase_0099a2e0@@QAE@XZ
 3735	c700	00aa75c0	??1CChunkedFileChunk@@UAE@XZ	partial	??1CChunkedFileChunk@@QAE@XZ
 3736	c700	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
@@ -3273,7 +3273,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3761	c701	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	partial	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ || ??1BaseIntelligentPointer@@UAE@XZ || ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ || ??1CBaseIntelligentPointer@N0080df90@@QAE@XZ || ??1CBaseIntelligentPointer@NCreatureMode@@QAE@XZ || ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ || ??1CBaseIntelligentPointerCtor@@Q
 3762	c701	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
 3763	c701	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
-3764	c701	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+3764	c701	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3765	c702	00543cf0	??1CParticleEffect@NUISystem@@UAE@XZ	closed	
 3766	c702	005474c0	??1CSwappingStateComponent@NUISystem@@UAE@XZ	closed	
 3767	c702	008d7580	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ	closed	
@@ -3310,7 +3310,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3798	c703	0061a1f0	?OnKill@CTCInventoryQuests@@UAEXXZ	closed	
 3799	c703	005bc9c8	?OnKill@CTCInventoryBase@NInventory@@UAEXXZ	partial	?OnKill@CTCInventoryBase_Retail@@QAEXXZ
 3800	c703	00437cd0	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	closed	
-3801	c703	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
+3801	c703	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 3802	c703	004c7590	?SetGraphicAppearanceChanged@CThing@@QAEXK@Z	open	?SetAsRenderedThisFrame@CThing@@QAEXK@Z
 3803	c704	006b1550	??1CAtmosProcess@@QAE@XZ	closed	
 3804	c704	004a8380	??_GCAtmosProcess@@QAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
@@ -3514,7 +3514,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4005	c712	007b01c0	?RemoveParticles@CTCFishingSpot@@IAEXXZ	partial	RemoveParticles
 4006	c712	00b0c730	?KillAllDecalEmitters@CPSCUpdateNormal@NParticleEngine@@IAEXXZ	partial	KillAllDecalEmitters
 4007	c712	00b0f630	?clear@?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ	closed	
-4008	c712	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CActionFireProjec
+4008	c712	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 4009	c712	0051dfe0	?RemoveFromPhysicalList@CThingManager@@QAEXAAVCThingPhysical@@@Z	closed	
 4010	c712	005283c0	??1?$_List_base@VCHealthOverTimeHelper@CThingPhysical@@V?$allocator@VCHealthOverTimeHelper@CThingPhysical@@@std@@@std@@QAE@XZ	closed	
 4011	c712	00718ec0	??1?$_List_base@U?$pair@JW4EConversationAttitude@@@std@@V?$allocator@U?$pair@JW4EConversationAttitude@@@std@@@2@@std@@QAE@XZ	closed	
@@ -3819,7 +3819,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4341	cx12	0099cf70	??1CSystemRegistry@@QAE@XZ	closed	
 4342	cx12	0099d100	?WriteBOOL@CSystemRegistry@@QBEXABVCWideString@@H@Z	partial	WriteBOOL
 4343	cx12	0099e4c0	??BCCharString@@QBEPBDXZ	closed	
-4344	cx12	0099f2e0	?LoadFromFile@CCharString@@QAEXAAVCAFile@@PAVCASuspendableProcess@@J@Z	closed	
+4344	cx12	0099f2e0	?LoadFromFile@CCharString@@QAEXAAVCAFile@@PAVCASuspendableProcess@@J@Z	partial	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z
 4345	cx12	009b9530	?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z	closed	
 4346	cx12	009ba3e0	?ReadAsStringUntilPastString@CStringParser@@QAE?AVCCharString@@ABV2@@Z	closed	
 4347	cx12	009ba6f0	?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ	closed	
@@ -3853,14 +3853,14 @@ line	tag	address	correct_symbol	status	other_spellings
 4379	dec1103	005d83b3	??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@ABK@Z	closed	
 4380	dec1103	006dab90	??$find@W4EDamageAttribute@@@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Const_traits@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@@1@ABW4EDamageAttribute@@@Z	closed	
 4381	dec1103	006e6990	??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCScriptConversation@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@1@ABJ@Z	closed	
-4382	dec1103	006f0250	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z	partial	?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z
+4382	dec1103	006f0250	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z	partial	?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z || ?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z
 4383	dec1103	0082eeb0	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@1@AB_K@Z	closed	
 4384	dec1103	009ab4f0	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@1@ABVCCharString@@@Z	closed	
 4385	dec1103	009ab560	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@1@ABVCCharString@@@Z	closed	
 4386	dec1103	009ab5d0	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V1@@std@@@1@ABVCCharString@@@Z	closed	
 4387	dec1103	009d2dd0	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@1@ABVCCharString@@@Z	partial	?find@CStringSectionMap@CodeSections@@QAEPAU_Rb_tree_node@2@ABVCCharString@@@Z
 4388	dec1103	00be08e0	??$find@J@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@1@ABJ@Z	closed	
-4389	dec1103	004b9370	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@1@ABVCCharString@@@Z	closed	
+4389	dec1103	004b9370	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@1@ABVCCharString@@@Z	partial	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z
 4390	dec1103	008ac120	??$_Construct@VCScriptThing@@V1@@std@@YIXPAVCScriptThing@@ABV1@@Z	partial	?ConstructCopy_CScriptThing_Retail@@YIXPAUCScriptThing_Retail@@ABU1@@Z
 4393	dec1103	012b5868	??_7CCodaObjectBase@@6B@	partial	??_7CActionBase_00c5d790@@6B@ || ??_7CActionParamBase_00c577b0@@6B@ || ??_7CActionParamBase_00c5eef0@@6B@ || ??_7CBankFileBase_00c4f220@@6B@ || ??_7CBase_00c56370@@6B@ || ??_7CBase_012b5868@@6B@ || ??_7CConsoleVariableBase@@6B@ || ??_7CDisplayManagerBase_00c57310@@6B@ || ??_7CSlotBase_00c3cb30@@6B@ || ??_7CTCFishingSpotBase_00c3cb30@@6B@ || ??_7CTCFishingSpotBase_00c3e2a0@@6B@ || ??_7CTreeNodeSlot
 4394	dec1103	00c68f90	?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z	closed	
@@ -4002,7 +4002,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4536	c723	00989700	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	closed	
 4537	c723	0098a7f0	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	closed	
 4538	c723	0098a8e0	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	closed	
-4539	c718	0099aed0	??0CWideString@@QAE@XZ	partial	?Release@SubA@@QAE_JXZ
+4539	c718	0099aed0	??0CWideString@@QAE@XZ	partial	??0CCharString@N_0099aed0@@QAE@XZ || ?Release@SubA@@QAE_JXZ
 4540	c723	009a0cf0	?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z	closed	
 4541	c723	00a0ad40	?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXKKKK@Z	closed	
 4542	c723	00a5d5f0	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	partial	?GetVertexShader@CShaderResource@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z || ?GetVertexShader@CShaderResourceCallView@@QBEPAVCVertexShader@@PAV2@ABVCCharString@@@Z
@@ -4248,7 +4248,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4792	land0411c	00f36540	?GetGaussian2DNoise@CPerlinNoise@NFractal@@QBEMABVC2DVector@@@Z	closed	
 4793	land0411d	00b15bd0	??$GFInterpolateArray@VC3DVector@@@NParticleEngine@@YI?AV?$CArray@VC3DVector@@@@ABV1@0MABVC3DVector@@@Z	closed	
 4794	land0411d	007c2ab0	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@I@Z	closed	
-4795	land0411d	0075b8d0	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	partial	??4?$vector@VC3DVector@@ || ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z || ??4CPointVector@@QAEAAU0@ABU0@@Z
+4795	land0411d	0075b8d0	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	partial	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z || ??4?$vector@VC3DVector@@ || ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z || ??4CPointVector@@QAEAAU0@ABU0@@Z
 4796	land0411d	0075fa30	?Reset@?$CCountedPointer@VCCardinalSpline@@@@QAEXPAVCCardinalSpline@@@Z	closed	
 4797	land0411d	0075f830	?DeleteData@?$CCountedPointer@VCCardinalSpline@@@@SIXPAX@Z	closed	
 4798	land0411d	00aeab10	?GetEnvironmentInteraction@NParticleEngine@@YIAAVCAEnvironmentInteraction@1@XZ	closed	
@@ -4382,7 +4382,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4973	land0411s	004acb50	??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z	closed	
 4974	land0411s	006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	partial	?Create@CTCDParticleEmitter@NFoot008f7bd0@@SIPAUCThing@2@JABUC3DVector@2@_N@Z
 4975	land0411s	007be05c	?SetSoulEffect@CTCShotDefinitionDrainLife@NThingShot@@QAEXJ@Z	closed	
-4976	land0411s	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	closed	
+4976	land0411s	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	partial	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
 4977	land0411s	006a1540	?IsThingCarryingWeapon@CTCCarrying@@SI_NABVCThing@@@Z	partial	IsThingCarryingWeapon
 4978	land0411s	006a1e00	?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z	partial	RemoveThingFromPrimarySlot
 4979	land0411s	008031e0	?GetPBestThingForMeleeAttack@CTCTargetingPlayer@@UBEPAVCThing@@XZ	closed	
@@ -4884,7 +4884,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6640	land0811a	009ef900	?_M_insert_overflow@...ABU__true_type@2@I_N@Z	open	?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__false_type@2@I_N@Z || ?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__true_type@2@I_N@Z
 6642	land0811a	009ef900	?_M_insert_overflow@...ABU__true_type@2@I_N@Z	open	?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__false_type@2@I_N@Z || ?_M_insert_overflow@?$vector@W4EGenericVarType@@V?$allocator@W4EGenericVarType@@@std@@@std@@IAEXPAW4EGenericVarType@@ABW43@ABU__true_type@2@I_N@Z
 6643	land0811b	0075f180	??0SLipSyncSample_0075e460@@QAE@PBUSSampleSource_0075e460@@PBVC3DVector@@JJMMJ@Z	partial	??0CKeyCamera || ??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABVC3DVector@@0MMMMM@Z
-6644	land0811b	0075f1f0	??0CKeyCamera@@QAE@ABV0@@Z	partial	??0CKeyCamera || ??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z
+6644	land0811b	0075f1f0	??0CKeyCamera@@QAE@ABV0@@Z	partial	??0CKeyCamera || ??0CKeyCamera@@QAE@ABU0@@Z || ??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z
 6645	land0811b	0075f860	?_M_insert_overflow@?$vector@VCKeyCamera@@@std@@QAEXPAVCKeyCamera@@ABV3@ABU__false_type@2@I_N@Z	partial	?InsertGrow@CRetailVector_CKeyCamera@@QAEXPAUCKeyCamera@@ABU2@ABUSScalarTag@@K_N@Z || ?_M_insert_overflow@ || ?_M_insert_overflow@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@ABV34@ABU__false_type@2@I_N@Z
 6647	land0811b	00772490	?IsBarberShop@CTCShopkeeper@@QBE_NXZ	open	?IsBarberShop@CTCShop@@QBE_NXZ
 6648	land0811b	00772510	?IsTattooShop@CTCShopkeeper@@QBE_NXZ	open	?IsTattooShop@CTCShop@@QBE_NXZ
@@ -5188,8 +5188,8 @@ line	tag	address	correct_symbol	status	other_spellings
 7114	land1011v	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 7115	land1011v	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 7116	land1011v	0139c988	?g_SalCaps@@3U_CCAPS@@A	partial	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A || ?g_audioConfig@@3USAudioConfig@@A || ?g_defaults_0139c988@@3USBlock160@@A || ?g_record_0139c988@@3USRecord_00c4d340@@A || ?g_voiceCaps@@3PAUSVoiceCaps@@A
-7117	land1011v	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
-7118	land1011v	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
+7117	land1011v	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+7118	land1011v	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 7119	land1011v	013bb6f0	?GET_UP_FROM_FLOOR_ANIM_NAME@@3VCCharString@@A	open	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x4ae0ba66@@3VCCharString@@A
 7122	land1011v	013caa90	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A	closed	
 7123	land1011v	013ce558	?GFastOneOverSqrtTable@@3PAKA	closed	
@@ -5469,7 +5469,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7427	land1011aq	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
 7428	land1011aq	01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A	open	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb3b48a3b@@3VC3DVector@@A || ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xbcd7d35d@@3VC3DVector@@A
 7429	land1011aq	013b8384	?g_pRenderManager2D@@3PAVCRenderManager2D@@A	partial	?GPRenderManager@@3PAVCRenderManager@@A || ?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A
-7430	land1011aq	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+7430	land1011aq	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 7431	land1011aq	013bae1d	?BettingActive@CTCAIScratchpad@@2_NA	partial	?g_BettingHudEnabled_013bae1d@@3EA || ?g_bBettingInputEnabled@@3_NA
 7432	land1011aq	013bae20	?BettingAmount@CTCAIScratchpad@@2JA	partial	?g_bettingAmount@@3HA || ?g_bettingAmount@@3JA
 7433	land1011aq	013bae24	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	partial	?g_countBetMoneyDown@@3EA || ?g_countBetMoneyDown@@3_NA
@@ -5550,7 +5550,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7521	land1011ba	005bf19c	?IsSpaceInCategoryForItem@CCategory@NInventory@@QBE_NJ@Z	closed	
 7522	land1011ba	00661f70	?IsChild@CThingCreatureBase@@QBE_NXZ	closed	
 7523	land1011ba	009ada40	?GetPDefFromInstantiationName@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@@Z	closed	
-7524	land1011ba	0042d9e0	??0CDefClassBase@@AAE@XZ	closed	
+7524	land1011ba	0042d9e0	??0CDefClassBase@@AAE@XZ	partial	??0CPSCBase@@QAE@XZ
 7525	land1011ba	012e5ff0	??_7CConversation@@6B@	closed	
 7526	land1011ba	007180c0	?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z	partial	DeleteData
 7527	land1011ba	0088bb60	?ForceReset@CAIBrain@@QAEXXZ	closed	
@@ -6022,7 +6022,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8011	land1011bu	00993e30	?WriteEBOOL@CDataOutputStream@@QAEX_N@Z	closed	
 8012	land1011bu	00993eb0	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	partial	?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z
 8013	land1011bu	0099a2d0	??0CBaseClass@@QAE@XZ	partial	??0CBase@N_0099a2d0@@QAE@XZ || ??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ || ??0CBaseClass || ??0CBaseClass@NFoot008f7bd0@@QAE@XZ || ??0CBaseNative@@QAE@XZ
-8014	land1011bu	0099aed0	??0CWideString@@QAE@XZ	partial	?Release@SubA@@QAE_JXZ
+8014	land1011bu	0099aed0	??0CWideString@@QAE@XZ	partial	??0CCharString@N_0099aed0@@QAE@XZ || ?Release@SubA@@QAE_JXZ
 8015	land1011bu	0099b510	??1CWideString@@QAE@XZ	partial	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ || @SubMemberDtor@4
 8016	land1011bu	0099b7d0	??4CWideString@@QAEABV0@ABV0@@Z	closed	
 8017	land1011bu	0099bf30	??H@YI?AVCWideString@@ABV0@PBG@Z	closed	
@@ -6066,8 +6066,8 @@ line	tag	address	correct_symbol	status	other_spellings
 8056	land1011bu	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 8057	land1011bu	013828a0	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A<TU>@@3JA	open	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0x8cc36e08@@3JA || ?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0xc5952ace@@3JA || ?g_WeaponTrailInterpolationSteps@@3JA
 8058	land1011bu	0139c988	?g_SalCaps@@3U_CCAPS@@A	partial	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A || ?g_audioConfig@@3USAudioConfig@@A || ?g_defaults_0139c988@@3USBlock160@@A || ?g_record_0139c988@@3USRecord_00c4d340@@A || ?g_voiceCaps@@3PAUSVoiceCaps@@A
-8059	land1011bu	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
-8060	land1011bu	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
+8059	land1011bu	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+8060	land1011bu	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 8061	land1011bu	013b8a80	?DrawPerceptionDebug@CThingManager@@0_NA	partial	?g_DebugDrawStealth@@3_NA
 8062	land1011bu	013b8b10	?CrimeText@?A<TU>@@3QBVCCharString@@B	open	?CrimeText@?A0x6587d635@@3QBVCCharString@@B || ?CrimeText@?A0xbfacb866@@3PAVCCharString@@A
 8063	land1011bu	013b8b38	?CrimeTotalText@?A<TU>@@3VCCharString@@A	open	?CrimeTotalText@?A0x6587d635@@3VCCharString@@A || ?CrimeTotalText@?A0x7f47dd04@@3VCCharString@@A
@@ -7224,7 +7224,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9303	land1011fv	004068d0	?ClampVideoOption@CUserProfileManager@@AAEXAAMMMMM@Z	closed	
 9304	land1011fv	00409140	?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z	closed	
 9305	land1011fv	00406d90	?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z	closed	
-9306	land1011fv	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
+9306	land1011fv	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 9307	land1011fv	013b871c	?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A	closed	
 9308	land1011fv	01375080	?g_MaxAntialiasing@@3JA	closed	
 9309	land1011fv	01375084	?g_MaxResolutionWidth@@3JA	closed	
@@ -8166,7 +8166,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10278	land1116p23	0143bc7a	?m_bHasMMX@CSalCpuInfo@@0_NA	partial	?g_cpuHasMMX@@3_NA
 10279	land1116p23	00c3efa0	??0CSalMixerLimiter@@QAE@XZ	partial	??0CLimitedMixBuffer@@QAE@XZ
 10280	land1116p23	012b5de0	??_7CSalMixerLimiterSSE2@@6B@	closed	
-10281	land1116p23	012b5d40	??_7CSalMixerLimiterMMX@@6B@	closed	
+10281	land1116p23	012b5d40	??_7CSalMixerLimiterMMX@@6B@	partial	??_7C3DAnimationUtil@@6B@
 10282	land1116p23	00c5eec0	??0CSalOutputNull@@QAE@XZ	closed	
 10283	land1116p23	00c5ed90	??0CSalOutputKS@@QAE@XZ	closed	
 10284	land1116p23	00c3ec80	?CreateSwDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	closed	
@@ -8351,7 +8351,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10492	land1117fu	00931f00	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z	no_binding	
 10493	land1117fu	00692bc0	?GetFrameUpdateTime@CCreatureActionBase@@MBEMXZ	closed	
 10494	land1117fu	006a0150	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@AAVCThing@@PAVCCreatureActionBase@@J@Z	closed	
-10495	land1117fu	0068e3c0	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	closed	
+10495	land1117fu	0068e3c0	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	partial	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ
 10496	land1117fu	006baed0	??$Transfer@VCFaction@@@CPersistContext@@QAEXPBDAAVCFaction@@@Z	closed	
 10497	land1117fu	00913f30	?IsRunnable@CAIStateGroup_BirdFlyToFood@@UAE_NXZ	closed	
 10498	land1117fu	0095ed80	?WaitForTextToLoadThenSpeak@CAIStateGroup_OpinionReactionRoot@@AAE?AW4EAIActionReturn@@ABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@@Z	closed	
@@ -8375,11 +8375,11 @@ line	tag	address	correct_symbol	status	other_spellings
 10517	land1117fu	0064f6dc	?DrawOracleSymbols@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	partial	DrawOracleSymbols
 10518	land1117fu	0095ee70	?SayToThingReactingTo@CAIStateGroup_OpinionReactionRoot@@AAE?AW4EAIActionReturn@@ABVCCharString@@@Z	closed	
 10519	land1117fu	00979910	?IsInMeleeWithCombatWheelAttackers@?A0xeaff0e08@@YI_NABVCThingCreatureBase@@@Z	open	?IsInMeleeWithCombatWheelAttackers@ || ?IsInMeleeWithCombatWheelAttackers@?A0x21f6e53c@@YI_NABVCThingCreatureBase@@@Z || ?IsInMeleeWithCombatWheelAttackers@?A0x376e4df0@@YI_NABVCThingCreatureBase@@@Z
-10520	land1117fu	00c3a9c0	?Reset@CBufferedRangeReader@@QAEXXZ	closed	
+10520	land1117fu	00c3a9c0	?Reset@CBufferedRangeReader@@QAEXXZ	partial	?Reset@CReaderBase_00c4b300@@QAEXXZ
 10521	land1117fu	004fb470	?GetRegionCount@CWorldMap@@QBEJXZ	closed	
 10522	land1117fu	00467831	?_M_insert_overflow@?$vector@_NV?$allocator@_N@std@@@std@@IAEXPA_NAB_NABU__true_type@2@I_N@Z	closed	
 10523	land1117fu	0053cb9b	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@ABV01@@Z	closed	
-10524	land1117fu	005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	closed	
+10524	land1117fu	005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	partial	?CacheDef@CTCInventoryItem@@SI_NJ@Z
 10525	land1117fu	004ac1d0	?_M_clear@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXXZ	closed	
 10526	land1117fu	004675f6	??$GFSerialiseVectorBinaryIn@_N@@YIXAAVCMemoryDataInputStream@@AAV?$vector@_NV?$allocator@_N@std@@@std@@@Z	closed	
 10527	land1117fu	004675c5	??$GFSerialiseVectorBinaryOut@_N@@YIXAAVCDataOutputStream@@AAV?$vector@_NV?$allocator@_N@std@@@std@@@Z	closed	
@@ -8484,7 +8484,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10627	land1117fu	00cd2c5b	?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@ABU?$pair@$$CBHVCCharString@@@2@@Z	closed	
 10629	land1117fu	00411570	?Compare@?$CBasicString@D@@KIJPBD0@Z	partial	?Compare@@YIJPBD0@Z || ?Compare@N006d41f0@@YIHPBD0@Z || ?Compare_00411570@@YIJPBD0@Z
 10631	land1117fu	004428f0	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	partial	?Resize@CRetailVector_long@@QAEXKABJ@Z
-10634	land1117fu	005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	closed	
+10634	land1117fu	005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	partial	?CacheDef@CTCInventoryItem@@SI_NJ@Z
 10635	land1117fu	005d9710	?GetUseButtonActionType@CTCInventoryItem@@SI?AW4EInventoryActionType@@J@Z	closed	
 10636	land1117fu	005d9790	?IsConfiscatable@CTCInventoryItem@@SI_NJ@Z	closed	
 10637	land1117fu	005d97b0	?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z	closed	
@@ -8495,7 +8495,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10642	land1117fu	005d9b70	?GetTutorialCategory@CTCInventoryItem@@SI?AW4ETutorialCategory@@J@Z	closed	
 10643	land1117fu	00625920	?Deactivate@CTCQuickAccessMenu@@QAEXXZ	closed	
 10644	land1117fu	00687a90	?IsEventButtonPressed@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	partial	IsEventButtonPressed
-10645	land1117fu	00c3a9c0	?Reset@CBufferedRangeReader@@QAEXXZ	closed	
+10645	land1117fu	00c3a9c0	?Reset@CBufferedRangeReader@@QAEXXZ	partial	?Reset@CReaderBase_00c4b300@@QAEXXZ
 10646	land1117fu	00979910	?IsInMeleeWithCombatWheelAttackers@?A0xeaff0e08@@YI_NABVCThingCreatureBase@@@Z	open	?IsInMeleeWithCombatWheelAttackers@ || ?IsInMeleeWithCombatWheelAttackers@?A0x21f6e53c@@YI_NABVCThingCreatureBase@@@Z || ?IsInMeleeWithCombatWheelAttackers@?A0x376e4df0@@YI_NABVCThingCreatureBase@@@Z
 10647	land1117fu	00745730	?UpdatePerception@CTCPerceiveThing@@AAEXXZ	closed	
 10648	land1117fu	00981ea0	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCharString@@_NJ@Z	closed	
@@ -8511,7 +8511,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10658	land1117fu	00868ca0	?AddDamageWithAttribute@CHitParameters@@QAEXW4EDamageAttribute@@M@Z	closed	
 10659	land1117fu	0058119b	?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEIABQAX@Z	partial	?erase@?$_Rb_tree@ || ?erase@CMultiplierMap@@QAEKABQAX@Z
 10660	land1117fu	00800020	?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ	partial	?RecalculateMultiplier@CTCHaste@@QAEXXZ || UpdateActionSpeedMultiplier
-10661	land1117fu	00464ace	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	partial	??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z || ?_M_insert_overflow@CULongArray@@QAEXPAKABKABU__true_type@@K_N@Z
+10661	land1117fu	00464ace	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	partial	??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z || ?InsertGrow_00464ace@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z || ?_M_insert_overflow@CULongArray@@QAEXPAKABKABU__true_type@@K_N@Z
 10662	land1117fu	005cdccb	?FrameUpdate@CTCInventoryStats@@UAEXXZ	no_binding	
 10663	land1117fu	004df86c	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	partial	??0CLongLongMap@@QAE@XZ
 10664	land1117fu	004dd2b1	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	partial	??1CLongLongMap@@QAE@XZ
@@ -8571,7 +8571,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10718	land1117fu	008200b0	?GetThemeSizeZAt@CMap@@IBEMABVC3DVector@@@Z	closed	
 10719	land1117fu	00820100	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	closed	
 10720	land1117fu	0081fa90	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	closed	
-10721	land1117fu	00c26580	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	partial	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z || ?Deactivate@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z || ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager_00c123b0@@@Z || ?Reset@CItem_00c12140@@QAEXPAUCTCHero_00c12140@@@Z
+10721	land1117fu	00c26580	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	partial	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z || ?Deactivate@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z || ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z || ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager_00c123b0@@@Z || ?Reset@CItem_00c12140@@QAEXPAUCTCHero_00c12140@@@Z
 10722	land1117fu	00c10cd0	?AssignPendingItems@CSoundEventManager@@QAEXXZ	partial	?Refresh@CInventory_00c11330@@QAEXXZ
 10723	land1117fu	00c276b0	?Update@CPlaybackSlot@@QAEXXZ	partial	?Update@CCodaPlayback@@
 10724	land1117fu	00c2dde0	??1?$PKCTRList@UCSegment@@@@UAE@XZ	closed	
@@ -8633,7 +8633,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10780	land1117fu	004ec33e	??4?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	closed	
 10781	land1117fu	00687b30	?IsEventButtonReleased@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	open	?IsEventButtonHeld@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
 10782	land1117fu	00687bd0	?IsEventButtonHeld@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	open	?IsEventButtonReleased@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
-10783	land1117fu	005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	closed	
+10783	land1117fu	005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	partial	?CacheDef@CTCInventoryItem@@SI_NJ@Z
 10784	land1117fu	005d9710	?GetUseButtonActionType@CTCInventoryItem@@SI?AW4EInventoryActionType@@J@Z	closed	
 10785	land1117fu	005d97b0	?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z	closed	
 10786	land1117fu	00625920	?Deactivate@CTCQuickAccessMenu@@QAEXXZ	closed	
@@ -8651,7 +8651,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10798	land1117fu	00edc980	?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z	partial	?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z
 10799	land1117fu	00edcb80	?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z	partial	?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z
 10800	land1117fu	004e9021	?TransferBinaryIn@?$CPersistTraits@VCWeaponTrailGraphicSet@@@@QAEXAAVCMemoryDataInputStream@@AAVCWeaponTrailGraphicSet@@@Z	closed	
-10801	land1117fu	00c3a9c0	?Reset@CBufferedRangeReader@@QAEXXZ	closed	
+10801	land1117fu	00c3a9c0	?Reset@CBufferedRangeReader@@QAEXXZ	partial	?Reset@CReaderBase_00c4b300@@QAEXXZ
 10802	land1117fu	007ae0e0	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@Z	partial	?Erase@CRetailTree@@QAEXPAUSNode@@@Z
 10803	land1117fu	004fb470	?GetRegionCount@CWorldMap@@QBEJXZ	closed	
 10804	land1117fu	00c31d80	??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z	closed	
@@ -8834,7 +8834,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11011	land1117fu	00662210	?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z	closed	
 11012	land1117fu	00668d90	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	closed	
 11013	land1117fu	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	partial	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ || ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableFill_006a3180@@@FableFill_006a3180@@6B@ || ??_7?$CIntelligent
-11014	land1117fu	0123e7d8	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	partial	??_7CIntelligentPointerCreature@@6B@ || ??_7CIntelligentPointer_CThingCreatureBase@@6B@ || ??_7CThingIntelligentPointer@@6B@ || ??_7MazeCreaturePointer@@6B@
+11014	land1117fu	0123e7d8	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	partial	??_7CIntelligentPointer@@6B@ || ??_7CIntelligentPointerCreature@@6B@ || ??_7CIntelligentPointer_CThingCreatureBase@@6B@ || ??_7CThingIntelligentPointer@@6B@ || ??_7MazeCreaturePointer@@6B@
 11015	land1117fu	0059ac41	?_M_decrement@?$_Deque_iterator_base@PAVCComponent@NUISystem@@@std@@QAEXXZ	closed	
 11016	land1117fu	0059ad35	?_M_pop_back_aux@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXXZ	partial	?_M_pop_back_aux@?$deque@PAVCComponent@NUISystem@@@std@@QAEXXZ
 11017	land1117fu	0059a8f3	?_M_subtract@?$_Deque_iterator_base@PAVCComponent@NUISystem@@@std@@QBEHABU12@@Z	closed	
@@ -8847,7 +8847,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11024	land1117fu	01436e9c	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	closed	
 11025	land1117fu	00b6e260	?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z	closed	
 11026	land1117fu	00b7edf0	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	partial	?resize@?$vector@UCPreTransposedBoneMatrix@@
-11027	land1117fu	0143bac4	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A	closed	
+11027	land1117fu	0143bac4	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A	partial	?PFrameMemoryPool_0143bac4@@3PAVCSimpleMemoryPool@@A
 11028	land1117fu	00beb550	??3CEngineSubPrimitiveBase@@SIXPAX@Z	partial	?FreeMemory@CEngineSubPrimitiveGameMesh@@QAEXXZ || ?SubPrim_Delete@@YIXPAUCEngineSubPrimitiveGameMesh@@@Z || ?freeMem@CEngineSubPrimitiveGameMesh@@QAEXXZ || @SubPrim_opdelete@4
 11029	land1117fu	0059b039	?back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ	partial	?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ
 11030	land1117fu	013ca818	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	partial	?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A
@@ -9078,10 +9078,10 @@ line	tag	address	correct_symbol	status	other_spellings
 11269	land1118eg	00beb660	?GetMaxDrawDistance@CEngineInternalPrimitiveMeshBase@@QBEMXZ	closed	
 11270	land1118eg	004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	partial	??0?$CIntelligentPointer@
 11271	land1118eg	00878430	??$GetAllThingsInRoughArea@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	closed	
-11272	land1118eg	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	closed	
+11272	land1118eg	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	partial	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z
 11273	land1118eg	00436500	?GetMapwhoArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z	partial	?GetMapwhoArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z
 11274	land1118eg	0137dad8	?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B	closed	
-11275	land1118eg	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	closed	
+11275	land1118eg	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	partial	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z
 11276	land1118eg	00659c32	?StartSecuritySweep@CTCVillage@@QAEX_N@Z	partial	StartSecuritySweep
 11279	land1118eg	0088aff0	?GFRemapToThingAfterSerialisation@@YIXAAV?$CIntelligentPointer@VCThing@@@@@Z	closed	
 11280	land1118eg	00659c32	?StartSecuritySweep@CTCVillage@@QAEX_N@Z	partial	StartSecuritySweep
@@ -9602,7 +9602,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11874	land1120nf147	008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	closed	
 11875	land1120nf147	00740450	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	closed	
 11876	land1120nf147	008d7370	?SetSwordObject@CModeJackOfBladesScream@NCreatureMode@@QAEXAAVCThing@@@Z	closed	
-11878	land1120nf147	0075b8d0	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	partial	??4?$vector@VC3DVector@@ || ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z || ??4CPointVector@@QAEAAU0@ABU0@@Z
+11878	land1120nf147	0075b8d0	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	partial	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z || ??4?$vector@VC3DVector@@ || ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z || ??4CPointVector@@QAEAAU0@ABU0@@Z
 11879	land1120nf147	00740450	??0CModeJackOfBladesScream@NCreatureMode@@QAE@PAVCThing@@@Z	open	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z
 11884	land1120b12	00789238	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	partial	??0CHitParameters
 11887	land1120nf148	00956720	?IsToFaceTarget@CCreatureAction_ThrowShotObject@@UBE_NXZ	closed	
@@ -9732,7 +9732,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12056	land1120nf170	00cdceb0	?TransferBinaryIn@?$CPersistTraits@W4EPlaceInHeroSouls@@@@QAEXAAVCMemoryDataInputStream@@AAW4EPlaceInHeroSouls@@@Z	open	?TransferBinaryIn@?$CPersistTraits@W4EPlaceInHeroSouls@@@@QAEXPAVCMemoryDataInputStream@@PAW4EPlaceInHeroSouls@@@Z
 12057	land1120nf170	00cdcb50	?TransferBinaryIn@?$CPersistTraits@W4EGameflowPosition@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGameflowPosition@@@Z	open	?TransferBinaryIn@?$CPersistTraits@W4EGameflowPosition@@@@QAEXPAVCMemoryDataInputStream@@PAW4EGameflowPosition@@@Z
 12058	land1120nf170	00f2d5b0	?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EFeatAttackType@@@Z	open	?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXPAVCMemoryDataInputStream@@PAW4EFeatAttackType@@@Z
-12059	land1120nf170	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	closed	
+12059	land1120nf170	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	partial	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
 12060	land1120nf170	00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	partial	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z || ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
 12062	land1120nf170	005ea3c0	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@...	open	?GetBanter@CTCTavernGame@@QBEJXZ
 12067	land1120nf170	005ea000	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	partial	?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z
@@ -9928,7 +9928,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12377	land1121nf217	00c442f0	?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z	closed	
 12380	land1121nf218	00c44550	?Release@CircularQueue@@QAEXXZ	closed	
 12384	land1121nf219	013bd804	?NullString@CCharString@@2V1@A	partial	?g_EmptyName@@3VCCharString@@A || ?g_EmptyQuestName@@3VCCharString@@A || ?g_defaultQuestName@@3VCCharString@@A
-12385	land1121nf219	013bd800	?NoStrings@CCharString@@1JA	partial	?g_CCharStringInstanceCount@@3JA || ?g_CCharStringInstanceCount_013BD800@@3HA || _g_CCharString_liveCount || _g_charStringCount
+12385	land1121nf219	013bd800	?NoStrings@CCharString@@1JA	partial	?g_CCharStringInstanceCount@@3JA || ?g_CCharStringInstanceCount_013BD800@@3HA || _g_CCharString_liveCount || _g_charStringCount || _g_charStringRefTrace_013bd800
 12386	land1121nf219	0099e9b0	?UnassignString@CCharString@@IAEXXZ	closed	
 12387	land1121nf219	00c443d0	?Clear@CircularQueue@@QAEXXZ	closed	
 12389	land1121nf219	0099b4d0	?UnassignString@CWideString@@IAEXXZ	partial	?UnassignString@CWideString@@AAEXXZ
@@ -10019,7 +10019,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12487	land1122p26	00b8b780	?RenderBillboard@CEngineBillboardGenerator@@QAEXPBVC3DMesh2@@PAVCEngineBillboard@@MMJ@Z	closed	
 12488	land1122p26	00b8d0d0	?BuildUnitBox@CEngineOcclusionManager@@AAEXXZ	closed	
 12489	land1122p26	00baa460	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite@@QBE?AVCEngineFadeDistance@@XZ	open	?GetTransitionFade@CEngineInternalPrimitiveRepeatedZSprite_Methods@@QBE?AVCEngineFadeDistance@@XZ || GetTransitionFade
-12490	land1122p26	00becde0	?InitialiseTextureDecals@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@@Z	closed	
+12490	land1122p26	00becde0	?InitialiseTextureDecals@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@@Z	partial	?MX_00becde0@Sub@@QAEXPAX@Z
 12491	land1122p26	00bef510	?erase@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@PAU32@0@Z	closed	
 12492	land1122p26	00bef830	?_M_insert_overflow@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@ABU32@ABU__false_type@2@I_N@Z	open	?InsertGrow@CEntryVector_00bef9c0@@QAEXPAUSEntry_00befbc0@@ABU2@ABUSScalarTag@@K_N@Z || ?_M_insert_overflow@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@
 12493	land1122p26	00befc20	??$sort@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z	partial	?CGuiVarBool_Apply@@YIXPAUCGuiVarBoolTarget@@HE@Z
@@ -10226,7 +10226,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12982	land1122nf255	006928b0	?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ	closed	
 12983	land1122nf255	008f41d0	?Initialise@CCreatureAction_DragonFireBeamInto@@UAEXXZ	closed	
 12985	land1122nf256	01436ea8	?GPLandscapeRenderer@NEngineInternal@@3PAVCEngineLandscapeRenderer@@A	partial	?DAT_01436ea8@@3PAEA || ?gStaticMapEngineState@@3PAUCStaticMapEngineState@@A || ?g_asyncRoot@@3PAUAsyncRoot@@A || ?g_pEngine@@3PAUCEngineGlobal@@A || ?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A || ?g_pEngineLandscape@@3PAUSEngineLandscape@@A || ?g_pEngine_01436ea8@@3PAUCEngineGlobal_01436ea8@@A || ?g_pEngine_01436ea8@@3PAVCEngine@@A
-12986	land1122nf256	0099a300	??1CAFile@@UAE@XZ	partial	??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClassNonCopyable@@MAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z || ?CActionDoCreatureAction_Destruct@@YIXPAX@Z || ?CA
+12986	land1122nf256	0099a300	??1CAFile@@UAE@XZ	partial	??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@MAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_
 12989	land1122nf257	008b7a20	?Initialise@CCreatureAction_SummonCreatures@@UAEXXZ	closed	
 12990	land1122nf257	006f5c10	?StatRegisterClass@CCreatureActionBase@@SIXXZ	closed	
 12991	land1122nf257	008c2ad0	?FinishAction@CCombatAction_WillHealInto@@UAEXXZ	closed	
@@ -10577,7 +10577,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13415	land1123nf310	009f9de0	?Unlock@CTexture@@QAEXK@Z	closed	
 13416	land1123nf310	00766050	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	partial	HasCombinationOfAugmentations
 13417	land1123nf310	007660c0	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	partial	HasAugmentationOfType
-13418	land1123nf310	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z
+13418	land1123nf310	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
 13420	land1123nf309	009d54e0	?IsFinished@CBankFileAsyncData@@QBE_NXZ	partial	?IsFinished@CBankFileAsyncData@@QAE_NXZ
 13421	land1123nf309	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	partial	?GetState@CThingHolySite@@QAEEXZ || ?GetState@CThingMarker@@QAEEXZ || ?GetState@CThingPhysicalSwitch@@QAEEXZ || EditWorldUpdate
 13422	land1123nf309	008fcf90	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	partial	?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingCharge@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingLunge@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingThrowWeapons@@QAEPAVC
@@ -10597,7 +10597,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13437	nf317	0096d2d0	?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ	closed	
 13438	nf317	006a4cf0	?OnDie@CThingPhysical@@MAEXXZ	partial	_Forward
 13439	nf317	008b0650	?OnCreate@CCombatSequenceBase@@UAEXXZ	partial	?OnCreate@CCombatSequenceBase@@QAEXXZ || ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ || ?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ || ?OnCreateBase@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXXZ
-13440	nf318	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
+13440	nf318	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 13441	nf320	00463bdb	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	no_binding	
 13442	nf321	006e7270	?EndFadeScreen@CGameScriptInterface@@IAEXXZ	partial	?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z || ?Run@T@@QAEXXZ
 13443	nf321	009cbb80	?GetAlignment@CBankFile@@QBEKXZ	partial	?GetAlignment@CBankFileAsync@@QBEKXZ || DrawGetEnvironment
@@ -10760,7 +10760,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13617	nf366	00f39ca0	?Reset@?$CCountedPointer@VCRenderTarget@@@@QAEXPAVCRenderTarget@@@Z	closed	
 13618	nf366	00cd3f40	?Set@CScriptDefinitionManager@@SIXPAV1@@Z	closed	
 13619	acctB_b25	0137544a	?GFullScreen@@3_NA	open	?g_bFrontEndFlag_137544A@@3_NA
-13620	acctB_b25	013b8648	?GOnlyBuildStaticMaps@@3_NA	closed	
+13620	acctB_b25	013b8648	?GOnlyBuildStaticMaps@@3_NA	partial	?g_bCompileFrontendDefinitions@@3_NA
 13621	acctB_b25	013bc864	?m_harddiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA	open	?HardDiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA
 13622	nf370	0099ea60	?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	closed	
 13623	nf370	00736590	?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ	partial	?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ
@@ -10882,7 +10882,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13769	nf453	00686830	??1CTCBase@@UAE@XZ	partial	??1CBase_00686830@@QAE@XZ || ??1CTCBase@@QAE@XZ || ?Dtor@CTCBandit@@QAEXXZ
 13770	nf453	0073e410	??0CModeStandLeft@NCreatureMode@@QAE@AAVCThing@@@Z	closed	
 13771	nf453	00742e60	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@@Z	closed	
-13772	nf453	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
+13772	nf453	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 13773	nf453	0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	partial	?g_ZeroVector@@3VC3DVector@@A
 13774	nf453	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	partial	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A || ?g_pScriptTimerManager@@3PAUCTimerManager@@A
 13775	nf453	0143e8f8	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	partial	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A || ?g_pScriptTimerManager@@3PAUCTimerManager@@A
@@ -10924,7 +10924,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13814	nf458	0097da40	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCombatActionBase@@_N@Z	partial	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCombatActionBase@@_N@Z || ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z || ?AIAction_CombatPerformActionAndWait@CAIStateGroupHoverHornetQueenTakeDamageMethods@@QAEJPAVCCreatureActionBase@@_N@Z || ?AIAction_CombatPerformActionAndWait@CAIStateGroup_BanditKingCharge@@QAEJPAVCCreatureActionBase@@
 13815	nf458	0099af00	??BCWideString@@QBEPB_WXZ	open	??BCWideString@@QBEPBGXZ
 13816	nf458	01231c4c	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	partial	??_7CIntelligentPointer@@6B@ || ??_7CIntelligentPointerHero@@6B@ || ??_7CIntelligentPointerPlayer@@6B@ || ??_7CIntelligentPointerPlayerCreature@@6B@
-13817	nf458	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
+13817	nf458	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 13820	nf464	00baca20	??0CEngineScenePrimitiveStatsEnumerator@@QAE@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	partial	??0CEngineScenePrimitiveStatsEnumerator@@QAE@PAUCPrimitiveStatMap@@ABVC2DBoxF@@JK@Z
 13821	nf476	0091d820	?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	partial	?Initialise@CAIStateGroup_EnemyCreatureBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z || ?base_init@@YIXPAUC@@@Z
 13822	nf476	009705d0	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	no_binding	
