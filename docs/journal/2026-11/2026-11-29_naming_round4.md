@@ -356,3 +356,17 @@ baseline at the same commit; 0 new splits each and combined.
   rows (sample hit rate 39%). It runs in 9 chunks under COORD locks (`$S/r29/wpass/drive.sh`); the lines land by NF501's procedure.
 - **Agents:** NF504 launched (letters pilot, 0x00E81A60 / 0x00AF0710, thunk follow-ups, the anchored file-static thunks). HP9 was sent
   the virtual-letter counts and the CParticleEmitter branch.
+
+**HP9 landed** (rulings RHP9-1..7; hand-back in `pending/2026-11-29_hp9_handback/`).
+- **The measurement:** with HP8's headers, the local-model pool's ceiling went from about 30 to 53 of 252. Every generator-OK row was a
+  known hold. What blocks rows now is row-level clang failures (51) and field maps (61), not headers (38). Header-alone work stops as a
+  stream.
+- **Rows:** 15 land. hp9_port has 8; hp9_cst_killedby has 7, and every MsgIsKilledBy copy at 0x004AAAF0 is EQ, so the self lands.
+  Exactly 9 move to agree_pdb, with 0 narrowed.
+  - The three namers HP9 could not compile under clang were compiled under VC7.1 and hold no copy.
+  - The unit's 7 T3 lines were pulled and restored byte-identical.
+- **Headers:** C3DAnimFileSequenceChunk.h's gate fix and CParticleEmitter.h's NParticleEngine opt-in landed (equiv 0 of 64; planted
+  token 64 of 64). CTCStealth.h and CTCTavernGameCardBase.h wait for RHP9-2's bare-include test (HP10).
+- **Locks:** HP9 held 512, all released. None of the witness pass's finished chunks had skipped a row; the 10 group rows HP9 held fall in
+  later chunks. New rule: a compile-only census takes no lock.
+- **HP10 launched:** slot lists base first (0x00B6CA20, then five bases), the two RHP9-2 headers, one bounded gen_port item, small items.
