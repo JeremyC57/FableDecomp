@@ -5550,7 +5550,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7521	land1011ba	005bf19c	?IsSpaceInCategoryForItem@CCategory@NInventory@@QBE_NJ@Z	closed	
 7522	land1011ba	00661f70	?IsChild@CThingCreatureBase@@QBE_NXZ	closed	
 7523	land1011ba	009ada40	?GetPDefFromInstantiationName@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@@Z	closed	
-7524	land1011ba	0042d9e0	??0CDefClassBase@@AAE@XZ	partial	??0CDefClassBase
+7524	land1011ba	0042d9e0	??0CDefClassBase@@AAE@XZ	closed	
 7525	land1011ba	012e5ff0	??_7CConversation@@6B@	closed	
 7526	land1011ba	007180c0	?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z	partial	DeleteData
 7527	land1011ba	0088bb60	?ForceReset@CAIBrain@@QAEXXZ	closed	
@@ -7872,7 +7872,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9978	land1115gb	006c9c60	??$Transfer@V?$CIntelligentPointer@VCThing@@@@@CPersistContext@@QAEXPBDAAV?$CIntelligentPointer@VCThing@@@@@Z	closed	
 9979	land1115gb	006e5360	??$_Destroy@PAVCLipSyncPhoneme@@@std@@YIXPAVCLipSyncPhoneme@@0@Z	closed	
 9980	land1115gb	006e54d0	??1CLipSyncFrameData@@QAE@XZ	open	??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ
-9981	land1115gb	006e70a0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	no_binding	
+9981	land1115gb	006e70a0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	closed	
 9982	land1115gb	006f09d0	??1?$_List_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ	partial	SortTreeRecursively
 9983	land1115gb	007304c0	??$IS_THING_DEAD@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	closed	
 9984	land1115gb	0074bc20	?DrawDebugInfo@CTCCreatureGenerator@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	closed	

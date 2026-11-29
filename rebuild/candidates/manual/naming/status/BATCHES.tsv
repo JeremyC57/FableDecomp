@@ -1,12 +1,7 @@
 tier	fix	klass	n_targets	n_rows_touched	header	targets
 T1	access	(none)	2	1		013bacb4 013bacb8
-T1	access	CPhysicsMesh	2	1	engine/CPhysicsMesh.h	00a6d0e0 00a6d670
-T1	access	CTCDExplosion	2	1	engine/CTCDExplosion.h	0080cd40 0080d300
-T1	access	CAIStateGroup_ApprenticeHero	1	1	engine/CAIStateGroup_ApprenticeHero.h	0092a3f0
-T1	access	CAIStateGroup_MinionPutOutFires	1	1	engine/CAIStateGroup_MinionPutOutFires.h	00935c40
 T1	access	CBankFile	1	1	engine/CBankFile.h	009d0880
 T1	access	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d5200
-T1	access	CCombatActionBase	1	1	engine/CCombatActionBase.h	008591e0
 T1	access	CComponent	1	1		00531ec0
 T1	access	CEnginePrimitiveManager	1	1	engine/CEnginePrimitiveManager.h	00bacda0
 T1	access	CEnginePrimitiveOcclusionInfo	1	1	engine/CEnginePrimitiveOcclusionInfo.h	00b2f8b0
@@ -14,11 +9,10 @@ T1	access	CFrontEndManager	1	1	engine/CFrontEndManager.h	005955ab
 T1	access	CKeyboardDX	1	1		00ab6450
 T1	access	CMouseDX	1	1	engine/CMouseDX.h	00ab5710
 T1	access	CPSCSplineBase	1	1	engine/CPSCSplineBase.h	00b22670
+T1	access	CPhysicsMesh	1	1	engine/CPhysicsMesh.h	00a6d670
 T1	access	CScriptGameResourceObjectScriptedThingBase	1	1	engine/CScriptGameResourceObjectScriptedThingBase.h	007e7450
-T1	access	CSubtitledMessage	1	1	engine/CSubtitledMessage.h	004cdc40
-T1	access	CTCAssassinRush	1	1	engine/CTCAssassinRush.h	007aac50
 T1	access	CTCBase	1	1	engine/CTCBase.h	00686db0
-T1	access	CTCCreatureFlyInCircles	1	1	engine/CTCCreatureFlyInCircles.h	007dd540
+T1	access	CTCDExplosion	1	1	engine/CTCDExplosion.h	0080d300
 T1	access	CTCDParticleEmitter	1	1	engine/CTCDParticleEmitter.h	006e0230
 T1	access	CTCFishing	1	1	engine/CTCFishing.h	007b1a30
 T1	access	CTCGraphicAppearance	1	1		004bd6e0
@@ -29,7 +23,6 @@ T1	access	CTCPhysicsStandard	1	1	engine/CTCPhysicsStandard.h	00724010
 T1	access	CTCSoundAtmosphere	1	1		007f53a0
 T1	access	CTCSoundPlayer	1	1	engine/CTCSoundPlayer.h	0066bc10
 T1	access	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f1d40
-T1	access	CTCVillage	1	1	engine/CTCVillage.h	0065ad37
 T1	access	CThingPhysical	1	1	engine/CThingPhysical.h	006a4d20
 T1	access	CWideString	1	1		0099b4d0
 T1	access	CZTargetNew	1	1		00872af0
@@ -1302,7 +1295,6 @@ T3	signature	CCrimeStatBar	1	1		00654392
 T3	signature	CDataBankTextEntry	1	1		009c8340
 T3	signature	CDataOutputStream	1	1	engine/CDataOutputStream.h	00995eb0
 T3	signature	CDateAndTime	1	1	engine/CDateAndTime.h	009e9ad0
-T3	signature	CDefClassBase	1	1	engine/CDefClassBase.h	0042d9e0
 T3	signature	CDefClassInit	1	1	engine/CDefClassInit.h	0042dae0
 T3	signature	CDisplayManager	1	2	engine/CDisplayManager.h	009be2d0
 T3	signature	CDrawAbilityButtonsPC	1	1		006579b0
@@ -1498,7 +1490,7 @@ T3	signature	CVersion	1	1		009ea080
 T3	signature	CVideoSys	1	2	engine/CVideoSys.h	00a3b0f0
 T3	signature	CVillageTaskPatrol	1	1	engine/CVillageTaskPatrol.h	0065ee66
 T3	signature	CVirtualKeyboard	1	1	engine/CVirtualKeyboard.h	00851700
-T3	signature	CVolume	1	1		00a674b0
+T3	signature	CVolume	1	1	engine/CVolume.h	00a674b0
 T3	signature	CVolumeTexture	1	1	engine/CVolumeTexture.h	00a67ea0
 T3	signature	CWADFile	1	1	engine/CWADFile.h	00a39d80
 T3	signature	CWitnessesSearchingDeed	1	1	engine/CWitnessesSearchingDeed.h	006c5410
@@ -1565,7 +1557,6 @@ T3	other	CIntelligentPointer	4	6	engine/CIntelligentPointer.h	0050f3d0 00655180 
 T3	other	CManager	4	6	engine/CManager.h	0041ce6a 0066e73d 006f9720 006f9790
 T3	other	CParticleEmitterDatabase	4	7	engine/CParticleEmitterDatabase.h	00ae85b0 00ae8980 00ae89e0 00ae8bf0
 T3	other	CQuestManager	4	5	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004b14f0
-T3	other	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	004e8967 005b34bb 005b34c1 005b34c7
 T3	other	CTCInventoryStats	4	4	engine/CTCInventoryStats.h	004d2fdc 005cc862 005cc9ad 005ccbbd
 T3	other	CTCWife	4	4	engine/CTCWife.h	006cec80 006cec90 006ced30 006ceea0
 T3	other	CThingPhysical	4	5	engine/CThingPhysical.h	006a4b80 006a4cf0 006a4d10 006a4df0
@@ -1586,16 +1577,13 @@ T3	other	CQ_BountyHuntScript	3	3	engine/CQ_BountyHuntScript.h	00d150f0 00d151d0 
 T3	other	CSplinePosParamData	3	3		00b21450 00b214c0 00b21c90
 T3	other	CSplineRandomOffsetData	3	3		00b20fd0 00b21090 00b21160
 T3	other	CSurface	3	4	engine/CSurface.h	009f2e40 009f2e50 009f2e70
-T3	other	CTCAnimationComplex	3	8	engine/CTCAnimationComplex.h	004d44b8 0070b460 0070b470
-T3	other	CTCBerserk	3	3	engine/CTCBerserk.h	004d4a69 0078be60 0078bef0
 T3	other	CTCBuyableHouse	3	3	engine/CTCBuyableHouse.h	006bf7f0 006bfb10 006c04b0
 T3	other	CTCCombat	3	4	engine/CTCCombat.h	007330f0 007331a0 007331e0
 T3	other	CTCCreatureGenerator	3	3	engine/CTCCreatureGenerator.h	00749d60 00749dc0 00749e20
-T3	other	CTCInventoryItem	3	5	engine/CTCInventoryItem.h	004dc5c7 005d9050 005d92d0
+T3	other	CTCInventoryClothing	3	3	engine/CTCInventoryClothing.h	005b34bb 005b34c1 005b34c7
 T3	other	CTCInventoryWeapons	3	3	engine/CTCInventoryWeapons.h	004d2eba 005c2de1 005c2de7
 T3	other	CTCMultiStrike	3	3	engine/CTCMultiStrike.h	004d5896 007cc9b0 007cca80
 T3	other	CTCQuestCard	3	3	engine/CTCQuestCard.h	004d2e44 00702280 007022e0
-T3	other	CTCRandomAppearanceMorph	3	3	engine/CTCRandomAppearanceMorph.h	004d2a44 007283f0 00728460
 T3	other	CTCVillage	3	5	engine/CTCVillage.h	00658603 00658e90 00933280
 T3	other	CTextureMorphs	3	3		004e786c 004e787c 0081ace0
 T3	other	CThingManager	3	3	engine/CThingManager.h	0051df60 0051df70 0051dff0
@@ -1671,23 +1659,20 @@ T3	other	CScreenMessage	2	2		00438020 00438770
 T3	other	CScriptConversation	2	5	engine/CScriptConversation.h	004ae0e0 006e5690
 T3	other	CSkeletalMorphs	2	2		004e78d4 004e78e4
 T3	other	CSoundMap	2	4	engine/CSoundMap.h	0045645d 0047040e
+T3	other	CTCAnimationComplex	2	7	engine/CTCAnimationComplex.h	0070b460 0070b470
+T3	other	CTCBerserk	2	2	engine/CTCBerserk.h	0078be60 0078bef0
 T3	other	CTCBoastUI	2	2	engine/CTCBoastUI.h	004d5fab 0056a860
-T3	other	CTCBulletTime	2	2	engine/CTCBulletTime.h	004d4c58 0079d020
 T3	other	CTCCreatureNavigation	2	2	engine/CTCCreatureNavigation.h	006cb9d0 006cba00
-T3	other	CTCDoor	2	2	engine/CTCDoor.h	004d32da 00730610
-T3	other	CTCDrainLife	2	2	engine/CTCDrainLife.h	004d5600 007c3070
 T3	other	CTCEmoteIcon	2	2	engine/CTCEmoteIcon.h	004d3c61 00669390
-T3	other	CTCFlashOnHit	2	2	engine/CTCFlashOnHit.h	004d94ab 007e33a0
 T3	other	CTCHeroExperience	2	3	engine/CTCHeroExperience.h	006d6830 006d8770
-T3	other	CTCHeroOnlineScoreboard	2	2	engine/CTCHeroOnlineScoreboard.h	004d66da 0055ef00
 T3	other	CTCHitLocations	2	2	engine/CTCHitLocations.h	00814be0 00815870
+T3	other	CTCInventoryItem	2	4	engine/CTCInventoryItem.h	005d9050 005d92d0
 T3	other	CTCInventoryMap	2	2	engine/CTCInventoryMap.h	004d2f13 005fa900
 T3	other	CTCPhysicalShieldSpell	2	2	engine/CTCPhysicalShieldSpell.h	004d4c88 0079e500
 T3	other	CTCPhysicsBase	2	2	engine/CTCPhysicsBase.h	006afd30 006b0170
-T3	other	CTCQuestCompletionUI	2	2	engine/CTCQuestCompletionUI.h	004d62ed 005e3e70
+T3	other	CTCRandomAppearanceMorph	2	2	engine/CTCRandomAppearanceMorph.h	007283f0 00728460
 T3	other	CTCShotDefinitionBase	2	3		007bee20 007c21a0
 T3	other	CTCShotDefinitionProjectile	2	3	engine/CTCShotDefinitionProjectile.h	004dc991 004dea57
-T3	other	CTCSummonSpell	2	3	engine/CTCSummonSpell.h	004d4bde 0079a610
 T3	other	CTCTavernGame	2	3	engine/CTCTavernGame.h	005e9aa0 005e9c30
 T3	other	CTexture	2	2	engine/CTexture.h	009f9e60 009fa230
 T3	other	CThemeChannel	2	2		006b5fb0 006b6180
@@ -1696,7 +1681,7 @@ T3	other	CThingGameObject	2	6	engine/CThingGameObject.h	008389c0 00838ba0
 T3	other	CUIState	2	3		00429e29 0052f440
 T3	other	CUIStateDef	2	4		006250b0 00630350
 T3	other	CV_BordelloScript	2	2	engine/CV_BordelloScript.h	00e44a40 00e44cc0
-T3	other	CVolume	2	4		00a67440 00a67450
+T3	other	CVolume	2	4	engine/CVolume.h	00a67440 00a67450
 T3	other	CXMVPlayer	2	2	engine/CXMVPlayer.h	009bc890 009bc8a0
 T3	other	FindMostRecentMessage	2	6		004ab8b0 0090e090
 T3	other	GFSerialiseMapBinaryOut	2	4		0045c91d 004ecd6b
@@ -1966,12 +1951,9 @@ T3	other	CSystemManager	1	1	engine/CSystemManager.h	009a52c0
 T3	other	CTB_Bard	1	1		00ed99d0
 T3	other	CTBaseSingleton	1	1	engine/CTBaseSingleton.h	00414ce0
 T3	other	CTCAbsorbHits	1	1	engine/CTCAbsorbHits.h	004d990e
-T3	other	CTCActionUseBuyOrSteal	1	1		004d2c12
-T3	other	CTCActionUseReadable	1	1	engine/CTCActionUseReadable.h	004dc004
 T3	other	CTCActivationReceptorBase	1	2	engine/CTCActivationReceptorBase.h	007f76e0
 T3	other	CTCActivationReceptorCreatureGenerator	1	1		004e0827
 T3	other	CTCActivationTrigger	1	1		004d8638
-T3	other	CTCAmbientBird	1	1		004d92e8
 T3	other	CTCAppearanceMorphBase	1	3	engine/CTCAppearanceMorphBase.h	006ca7f0
 T3	other	CTCAtmosPlayer	1	1		007e35f0
 T3	other	CTCAvoidRegionExit	1	1	engine/CTCAvoidRegionExit.h	007e92d0
@@ -1979,6 +1961,7 @@ T3	other	CTCBed	1	1	engine/CTCBed.h	00746810
 T3	other	CTCBoastingCrowdControl	1	1	engine/CTCBoastingCrowdControl.h	004d4759
 T3	other	CTCBoastingPodium	1	1	engine/CTCBoastingPodium.h	008139b0
 T3	other	CTCBoastingPosition	1	1	engine/CTCBoastingPosition.h	00781d80
+T3	other	CTCBulletTime	1	1	engine/CTCBulletTime.h	0079d020
 T3	other	CTCCameraPointDefinitionBase	1	1		0075c0e0
 T3	other	CTCCameraPointFixedPoint	1	1		004d81e6
 T3	other	CTCCameraPointTrack	1	1		004d8264
@@ -2001,22 +1984,18 @@ T3	other	CTCDRegionEntrance	1	1		004d85ff
 T3	other	CTCDRumble	1	1	engine/CTCDRumble.h	004dcdc4
 T3	other	CTCDegradableBarrier	1	1		004d3e99
 T3	other	CTCDivineWrath	1	1	engine/CTCDivineWrath.h	004d4a99
+T3	other	CTCDoor	1	1	engine/CTCDoor.h	00730610
+T3	other	CTCDrainLife	1	1	engine/CTCDrainLife.h	007c3070
 T3	other	CTCDummyVillager	1	1	engine/CTCDummyVillager.h	0072f0e0
-T3	other	CTCEnemy	1	1	engine/CTCEnemy.h	004d3d69
 T3	other	CTCExclusiveUse	1	1	engine/CTCExclusiveUse.h	004daf2e
-T3	other	CTCExplodingObject	1	1	engine/CTCExplodingObject.h	004d3887
 T3	other	CTCExpression	1	1	engine/CTCExpression.h	004dc78f
-T3	other	CTCFadeOutAndIn	1	1	engine/CTCFadeOutAndIn.h	004d624f
 T3	other	CTCFamilyMember	1	1	engine/CTCFamilyMember.h	004d41af
 T3	other	CTCFineDialogue	1	1		004d60a2
 T3	other	CTCFireRangedWeaponOnLeavingStateGroup	1	1		004d9723
-T3	other	CTCFireballSpell	1	1	engine/CTCFireballSpell.h	004d5723
-T3	other	CTCFish	1	1	engine/CTCFish.h	004d5c47
+T3	other	CTCFlashOnHit	1	1	engine/CTCFlashOnHit.h	007e33a0
 T3	other	CTCFollowed	1	2	engine/CTCFollowed.h	006d5850
-T3	other	CTCForcePushPower	1	1		004d4d1b
 T3	other	CTCForcePushed	1	1	engine/CTCForcePushed.h	004d4b12
 T3	other	CTCGeneratedCreature	1	1	engine/CTCGeneratedCreature.h	004daf85
-T3	other	CTCGhostSword	1	1	engine/CTCGhostSword.h	004d5660
 T3	other	CTCGift	1	1	engine/CTCGift.h	008fa2e0
 T3	other	CTCGold	1	1	engine/CTCGold.h	004d580d
 T3	other	CTCGraphicAppearanceAnimatedMesh	1	1		004d43f8
@@ -2026,30 +2005,23 @@ T3	other	CTCGraphicAppearanceSprite	1	1		004d4488
 T3	other	CTCGraphicAppearanceStaticMesh	1	1		004d4428
 T3	other	CTCGraphicAppearanceStaticMeshFadeOutOnProximity	1	1		004d4458
 T3	other	CTCHasName	1	1	engine/CTCHasName.h	004dcf15
-T3	other	CTCHealLife	1	1	engine/CTCHealLife.h	004d5630
 T3	other	CTCHeroCentre	1	1	engine/CTCHeroCentre.h	0077d3e0
-T3	other	CTCHeroOpinionDeedLog	1	1	engine/CTCHeroOpinionDeedLog.h	004d3f50
-T3	other	CTCHeroReceiveItems	1	1	engine/CTCHeroReceiveItems.h	004d57c7
+T3	other	CTCHeroOnlineScoreboard	1	1	engine/CTCHeroOnlineScoreboard.h	0055ef00
 T3	other	CTCHeroStats	1	1	engine/CTCHeroStats.h	0057a5be
 T3	other	CTCHitOnCollision	1	1	engine/CTCHitOnCollision.h	004d56f3
 T3	other	CTCInGameMenu	1	1	engine/CTCInGameMenu.h	004d559d
 T3	other	CTCInterestingToVillagers	1	1	engine/CTCInterestingToVillagers.h	004dc821
-T3	other	CTCInventoryMagic	1	1	engine/CTCInventoryMagic.h	004d2f46
 T3	other	CTCInventoryQuests	1	1	engine/CTCInventoryQuests.h	004d30a8
 T3	other	CTCLightningOrb	1	1	engine/CTCLightningOrb.h	007f2100
 T3	other	CTCMultiArrow	1	1	engine/CTCMultiArrow.h	007cbee0
 T3	other	CTCNamedUserActionPoints	1	1	engine/CTCNamedUserActionPoints.h	004e23ff
 T3	other	CTCObstacle	1	1		004d9580
 T3	other	CTCOpinionSource	1	1	engine/CTCOpinionSource.h	004d3fd0
-T3	other	CTCOracleMinigame	1	1	engine/CTCOracleMinigame.h	004d65bc
 T3	other	CTCPhysicsNavigator	1	1	engine/CTCPhysicsNavigator.h	004d29e1
-T3	other	CTCPhysicsStandard	1	1	engine/CTCPhysicsStandard.h	004d297b
 T3	other	CTCPreCalculatedNavigationRoute	1	2	engine/CTCPreCalculatedNavigationRoute.h	00800500
-T3	other	CTCQuickAccessMenu	1	1	engine/CTCQuickAccessMenu.h	004d6135
-T3	other	CTCRegionDisplay	1	1	engine/CTCRegionDisplay.h	004d4b42
+T3	other	CTCQuestCompletionUI	1	1	engine/CTCQuestCompletionUI.h	005e3e70
 T3	other	CTCResurrectionItem	1	1		004dcc99
 T3	other	CTCSearchableContainer	1	1		004e746d
-T3	other	CTCShapeManager	1	1	engine/CTCShapeManager.h	004d3c31
 T3	other	CTCShotDefinitionDragonFireball	1	1		004d8e50
 T3	other	CTCShotDefinitionFireballSpell	1	1		004deb83
 T3	other	CTCShotDefinitionNymphFun	1	1		004deacf
@@ -2064,15 +2036,14 @@ T3	other	CTCSinglePersonOccupiable	1	1	engine/CTCSinglePersonOccupiable.h	004db0
 T3	other	CTCSoundAtmosphereVillage	1	1		004df1cc
 T3	other	CTCSpotLight	1	1	engine/CTCSpotLight.h	00731be0
 T3	other	CTCStealth	1	2	engine/CTCStealth.h	00747020
+T3	other	CTCSummonSpell	1	2	engine/CTCSummonSpell.h	0079a610
 T3	other	CTCSwitchableNavigation	1	1	engine/CTCSwitchableNavigation.h	004d877c
 T3	other	CTCTargetingAI	1	2	engine/CTCTargetingAI.h	007f6170
 T3	other	CTCTargetingPlayer	1	1	engine/CTCTargetingPlayer.h	008023a0
 T3	other	CTCTargetingSpirit	1	1	engine/CTCTargetingSpirit.h	004e1006
 T3	other	CTCTavernBar	1	3		007ba4f0
 T3	other	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f09c0
-T3	other	CTCTavernGameCardPairs	1	1	engine/CTCTavernGameCardPairs.h	004d5a44
 T3	other	CTCTavernGameCardSorting	1	1		004d5a11
-T3	other	CTCTavernGameCoinGolf	1	1	engine/CTCTavernGameCoinGolf.h	004d59de
 T3	other	CTCTavernGameMaster	1	1	engine/CTCTavernGameMaster.h	004d908d
 T3	other	CTCTavernGameShoveHaPenny	1	1	engine/CTCTavernGameShoveHaPenny.h	004d5995
 T3	other	CTCTavernTankard	1	1	engine/CTCTavernTankard.h	004db124
