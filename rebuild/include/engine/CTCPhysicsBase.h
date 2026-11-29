@@ -635,6 +635,16 @@ protected:
     static CRightHandedSet DummyRHSet;                       // 0x0137F9B4
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_HP16_DECLS
+    // HP16 opt-in (2026-11-29, row 0x00724010 CTCPhysicsStandard::OnCreate on this layout view, RHP15-6: a new opt-in): the retail
+    // branch's declarations of Ego_r.pdb 0x006EC300 / FableWin.pdb 0x0246E030 ?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ and
+    // Ego_r.pdb 0x006ED4C0 / FableWin.pdb 0x02470D50 ?CreatePPhysicsMeshInfo@CTCPhysicsBase@@IAEXABVCEngineGraphic@@@Z (protected,
+    // non-virtual, out of line at 0x006AF620 / 0x006B05A0). Elaborated types: no forward declaration needed. Declarations only.
+protected:
+    class CWorldMap& GetWorldMap();                          // 0x006AF620
+    void CreatePPhysicsMeshInfo(const class CEngineGraphic& graphic);   // 0x006B05A0
+public:
+#endif
 };
 #pragma pack(pop)
 

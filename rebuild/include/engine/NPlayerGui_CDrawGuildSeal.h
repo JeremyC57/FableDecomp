@@ -15,6 +15,11 @@ public:
  void Draw(const CEnginePrimitivePrepareInfo&);
  void SetEnabled(bool);
  bool IsEnabled()const;
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_HP16_DECLS
+ // HP16 opt-in (2026-11-29, row 0x00437800 CPlayerGui::AddGuildSealMessage; RHP15-6): Ego_r.pdb / FableWin.pdb
+ // ?AddMessage@CDrawGuildSeal@NPlayerGui@@QAEXABVCCharString@@J_N@Z (public, non-virtual; retail 0x0064E0DA). Declaration only.
+ void AddMessage(const CCharString&,long,bool);
+#endif
 #ifdef FABLE_RETAIL_DISPLAYNEXTMESSAGE_PASS30
  void ClearMessages();
  void DisplayNextMessage();

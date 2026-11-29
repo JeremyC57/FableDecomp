@@ -401,6 +401,12 @@ public:
     void OnEventAttack();                                                // 0x004379B0 ?OnEventAttack@CPlayerGui@@QAEXXZ (PDrawTargetInfo +0x1e8)
     void ToggleQuickAccessCharge(long, bool);                            // 0x00437A10 ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z (PDrawQuickAccessIcons +0x1d8)
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_HP16_DECLS
+    // HP16 opt-in (2026-11-29, HP14 item 3 sub-shapes; RHP15-6: a new opt-in, not HP13_DECLS): Ego_r.pdb 0x0044A5D0 / FableWin.pdb 0x01A80130
+    // ?AddMoralityChange@CPlayerGui@@QAEXJ@Z (public, non-virtual), out of line in retail at 0x00437930 (`mov ecx,[ecx+1a8h]` PDrawStatUpdates,
+    // then the drawer's LastMoralityChange +0x2c). No other opt-in of this header declares it. Declaration only.
+    void AddMoralityChange(long);                                        // 0x00437930
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_MINIMAPDRAWING
     // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw): Ego_r.pdb 0x0044A510 / FableWin.pdb 0x01A7F700
     // ?IsMiniMapDrawing@CPlayerGui@@QBE_NXZ, out of line in retail at 0x00437870 (reads PDrawMiniMap +0x160 -> CDrawBase::Drawing +0x18).
