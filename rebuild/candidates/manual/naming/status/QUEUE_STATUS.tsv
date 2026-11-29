@@ -34,7 +34,7 @@ line	tag	address	correct_symbol	status	other_spellings
 33	521	0047955b	??1COpinionDeedReactionDef@@UAE@XZ	partial	OnDie
 34	521	004f9cfc	??1CCardPositionsDef@@UAE@XZ	closed	
 35	521	00478722	??1CAbilityTrackDef@@UAE@XZ	closed	
-36	521	00430370	??0CParentDefClassBase@@QAE@XZ	partial	??0CDefClassBase@@QAE@XZ || ??0CParentDefClassBase
+36	521	00430370	??0CParentDefClassBase@@QAE@XZ	partial	??0CDefClassBase@@QAE@XZ
 37	521	00430300	??1CParentDefClassBase@@UAE@XZ	closed	
 38	521	00476123	?resize@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEXIABVCQuickAccessItemButtonGuiDef@@@Z	closed	
 39	521	00478be4	?resize@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXIABVCAbilityTrackLevelDef@@@Z	closed	
@@ -495,7 +495,7 @@ line	tag	address	correct_symbol	status	other_spellings
 500	535	00404500	?CheckCRC@CPersistContext@@IAEXPBD@Z	partial	?Marker@@YGXPBD@Z || ?PrepShadow@@YGXH@Z || ?Prof_Enter@@YGXPBD@Z || ?ProfileEnter@@YGXH@Z || ?SomeGlobalFunc@@YGXPBX@Z || _EnterShadowScope@4
 501	535	00993eb0	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	partial	?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z
 502	535	00993ca0	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	closed	
-503	535	00430370	??0CParentDefClassBase@@QAE@XZ	partial	??0CDefClassBase@@QAE@XZ || ??0CParentDefClassBase
+503	535	00430370	??0CParentDefClassBase@@QAE@XZ	partial	??0CDefClassBase@@QAE@XZ
 504	535	00430300	??1CParentDefClassBase@@UAE@XZ	closed	
 505	535	00b59710	??0CEngineComponent@@QAE@XZ	partial	??0CEngineBaseGenerator@@QAE@XZ || ??0CEnvironmentBase@@QAE@XZ || ??0CStateBlocksBase_00b59710@@QAE@XZ
 506	535	004f9cfc	??1CCardPositionsDef@@UAE@XZ	closed	
@@ -851,7 +851,7 @@ line	tag	address	correct_symbol	status	other_spellings
 857	565	007e39d0	??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@ABV1@@Z	partial	?Transfer_007e39d0@CPersistContext@@QAEXPBDAAJABJ@Z
 858	565	006b82e0	?RadialBlurFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z	closed	
 859	565	00a22f80	?Rotate@CRightHandedSet@@QAEXABVC3DVector@@M@Z	closed	
-860	565	007bed50	?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	partial	?M@C_007bed50@@QAEXE@Z
+860	565	007bed50	?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	closed	
 861	565	0044fc00	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z	partial	?Cons_val@InnerAlloc@@QAEXPAUPair@@PBU2@@Z || ?Put@CShadowSceneB@@QAEXH@Z || ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z || TransferBinaryIn
 862	565	0066bd00	?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	closed	
 863	565	0066add0	?StopAttachedSound@CTCSoundPlayer@@QAEXK@Z	partial	?StopSound@CTCSoundEmitter@@QAEXK@Z
@@ -1081,7 +1081,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1087	580	00f35e00	?InitPerlinNoise@CNoise@NFractal@@AAEXXZ	closed	
 1088	580	00f3a710	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	closed	
 1089	mig1	0067c980	?Copy@CBlurredAttitudesDef@@QAEXPBVCDefClassBase@@@Z	no_binding	
-1092	mig1	00430370	??0CDefClassBase@@QAE@XZ	partial	??0CParentDefClassBase || ??0CParentDefClassBase@@QAE@XZ
+1092	mig1	00430370	??0CDefClassBase@@QAE@XZ	partial	??0CParentDefClassBase@@QAE@XZ
 1093	581	00eff1c0	?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ	closed	
 1094	581	00e1f3a0	?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ	closed	
 1095	581	00ec1ef0	?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ	closed	
@@ -1089,7 +1089,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1097	581	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	partial	?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_HobbeCaveScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ || ?IsActiveThreadTerminating@CScriptBase_Retail@@QAE_NXZ || ?IsActiveThreadTerminating@CV_BordelloScript@NScript@@QAE_NXZ
 1098	581	00cb7e50	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	partial	?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z || ?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z || ?Add@CQ_AmbushTradersScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z || ?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z || ?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncEnemyDeath@@ABVC
 1099	mig2	0067c980	?Copy@CBlurredAttitudesDef@@QAEXPBVCDefClassBase@@@Z	no_binding	
-1100	mig2	00430370	??0CDefClassBase@@QAE@XZ	partial	??0CParentDefClassBase || ??0CParentDefClassBase@@QAE@XZ
+1100	mig2	00430370	??0CDefClassBase@@QAE@XZ	partial	??0CParentDefClassBase@@QAE@XZ
 1101	mig2	00430300	??1CParentDefClassBase@@QAE@XZ	open	??1CParentDefClassBase@@UAE@XZ
 1102	mig2	00431ed0	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z;	open	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z || ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z || ?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z || ?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z || ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z || @BaseCopy@12
 1103	mig2	0046ee98	??0CParentDefClassBase@N004ebdf1@@QAE@ABU01@@Z	partial	??0CParentDefClassBase || ??0CParentDefClassBase@@QAE@ABV0@@Z
@@ -1527,9 +1527,9 @@ line	tag	address	correct_symbol	status	other_spellings
 1652	sec4b	008e3bb0	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVCThingFilter_IsNot@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	closed	
 1653	sec4b	00a14440	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	closed	
 1654	sec4b	00810970	?AddThingToIgnore@CTCDExplosiveTrail@@QAEXAAVCThing@@@Z	closed	
-1655	sec4b	008d5790	?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z	open	?ReleaseMissile@CCreatureAction_FireMissileWeapon@@QAEXPAPAVCThing@@0PAJ@Z
+1655	sec4b	008d5790	?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z	closed	
 1656	sec4b	006a1440	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	partial	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ || ?GetWeaponInHand@CTCInventoryAbilities@@QBEPAVCThing@@XZ
-1657	sec4b	007bed40	?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	open	?M@C_007bed40@@QAEXE@Z
+1657	sec4b	007bed40	?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	closed	
 1658	sec4b	007cc710	?ReleaseShot@CTCMultiArrow@@QAEXXZ	closed	
 1659	sec4b	007c0e80	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z	partial	?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z
 1660	sec4b	00787c1b	?IsOpen@CTCTrapBase@@QBE_NXZ	closed	
@@ -5467,7 +5467,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7425	land1011aq	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 7426	land1011aq	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualWidth@@3NA || ?g_virtualScreenWidth@@3NA
 7427	land1011aq	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
-7428	land1011aq	01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A	closed	
+7428	land1011aq	01397130	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@@3VC3DVector@@A	open	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb3b48a3b@@3VC3DVector@@A || ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xbcd7d35d@@3VC3DVector@@A
 7429	land1011aq	013b8384	?g_pRenderManager2D@@3PAVCRenderManager2D@@A	partial	?GPRenderManager@@3PAVCRenderManager@@A || ?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A
 7430	land1011aq	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 7431	land1011aq	013bae1d	?BettingActive@CTCAIScratchpad@@2_NA	partial	?g_BettingHudEnabled_013bae1d@@3EA || ?g_bBettingInputEnabled@@3_NA
@@ -5494,7 +5494,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7452	land1011ar	004f9cfc	??1CCardPositionsDef@@UAE@XZ	closed	
 7453	land1011ar	00478722	??1CAbilityTrackDef@@UAE@XZ	closed	
 7454	land1011ar	0047747c	??1CEngineLocalDetailLayerDef@@UAE@XZ	closed	
-7455	land1011ar	00430370	??0CParentDefClassBase@@QAE@XZ	partial	??0CDefClassBase@@QAE@XZ || ??0CParentDefClassBase
+7455	land1011ar	00430370	??0CParentDefClassBase@@QAE@XZ	partial	??0CDefClassBase@@QAE@XZ
 7456	land1011ar	00430300	??1CParentDefClassBase@@UAE@XZ	closed	
 7457	land1011ar	004ed04d	?resize@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXI@Z	closed	
 7458	land1011ar	004eda32	?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z	closed	
