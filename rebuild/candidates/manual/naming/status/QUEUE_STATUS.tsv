@@ -3695,7 +3695,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4209	cx11	00aeaa20	?GetFadeOutStartDistance@NParticleEngine@@YIMXZ	closed	
 4210	cx11	00aeaa30	?GetFadeInEndDistance@NParticleEngine@@YIMXZ	closed	
 4211	cx11	00aeaa40	?GetFadeInStartDistance@NParticleEngine@@YIMXZ	closed	
-4212	cx11	00af0710	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	partial	?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z || DeleteData
+4212	cx11	00af0710	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	partial	?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z
 4213	cx11	00af0fa0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@ABV3@ABU__false_type@2@I_N@Z	partial	?InsertGrow@?$CRetailVector@V?$CCountedPointer@VCGuiVarTransferBase@@@@@@QAEXPAV?$CCountedPointer@VCGuiVarTransferBase@@@@ABV2@ABUSScalarTag@@K_N@Z || ?_M_insert_overflow@?$vector@V?$CCountedPointer@
 4214	cx11	00cb7310	??$__introsort_loop@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@HV?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@00HV?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z	closed	
 4215	cx11	0143e8e0	?NullCoord@CScriptThing@@1VC3DVector@@A	partial	?g_ZeroVector@@3VC3DVector@@A
@@ -5349,7 +5349,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7305	land1011al	00a3e420	?AllocateSampleID@CSoundManagerLH@@QAEJXZ	partial	?GetNextEmitterID@CSoundManagerLH@@QAEJXZ
 7307	land1011am	00507650	?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	closed	
 7308	land1011am	004361e0	?DeleteData@?$CCountedPointer@VCEngineManager@@@@SIXPAX@Z	closed	
-7309	land1011am	013ba854	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	partial	?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A || ?g_pointer_013ba854@@3UCCountedPointerStatic@@A
+7309	land1011am	013ba854	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	partial	?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A
 7310	land1011am	00b43720	?PeekThemeId@CEngineMap@@QBEJJJJ@Z	closed	
 7311	land1011am	00b43870	?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z	closed	
 7312	land1011an	00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	partial	?GetHearingRadius@CTCHearing_Retail@@QAEMXZ || ?GetSoundRadius@PerceiveMethods@@QBEMXZ || ?M@C00744440@@QAEMXZ
@@ -8850,7 +8850,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11027	land1117fu	0143bac4	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A	closed	
 11028	land1117fu	00beb550	??3CEngineSubPrimitiveBase@@SIXPAX@Z	partial	?FreeMemory@CEngineSubPrimitiveGameMesh@@QAEXXZ || ?SubPrim_Delete@@YIXPAUCEngineSubPrimitiveGameMesh@@@Z || ?freeMem@CEngineSubPrimitiveGameMesh@@QAEXXZ || @SubPrim_opdelete@4
 11029	land1117fu	0059b039	?back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ	partial	?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ
-11030	land1117fu	013ca818	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	closed	
+11030	land1117fu	013ca818	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	partial	?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A
 11031	land1117fu	01436e74	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	partial	?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A
 11032	land1117fu	00487de0	?SetUpControlsBasedOnAggressiveMode@CPlayer@@AAEXXZ	closed	
 11033	land1117fu	00a25e70	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	partial	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z || ?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z || GetMesh
@@ -9107,9 +9107,9 @@ line	tag	address	correct_symbol	status	other_spellings
 11301	land1118eg	006d63f0	?GetExperiencePickupMultiplierCurrentLevelFractionComplete@CTCHeroExperience@@QBEMXZ	closed	
 11302	land1118eg	009bce70	?GetCharWidthW@CXMVPlayer@@SIIG@Z	closed	
 11303	land1118eg	009bcef0	?GetCharWidthW@CMovieSubtitles@@SIIG@Z	closed	
-11304	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	partial	?g_pSubtitleFont@@3PAVCFontBank@@A
+11304	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	closed	
 11305	land1118eg	013ca7f0	?PlayerFont@CXMVPlayer@@0V?$CCountedPointer@VCFontBank@@@@A	closed	
-11306	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	partial	?g_pSubtitleFont@@3PAVCFontBank@@A
+11306	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	closed	
 11307	land1118eg	009c37a0	?OnFileReadCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z	closed	
 11308	land1118eg	009c3820	?OnFileWriteCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z	closed	
 11309	land1118eg	00c62370	?GetRandomPointInSphere@@YG?AVC3DVector@@M@Z	closed	
