@@ -705,3 +705,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF496 surfaced splits 0x00557960 / 0x013CB2F8, SDK siblings 0x00C6B3A0 / 0x00C6B5D0, wchar_t pilot, virtual no-RTTI rows	naming	claimed	agent NF496, no header changes
 2026-11-29	A	NF496 surfaced splits 0x00557960 / 0x013CB2F8, SDK siblings 0x00C6B3A0 / 0x00C6B5D0, wchar_t pilot, virtual no-RTTI rows	naming	done	landed b1 (3 rows) + b2 (3 rows) (batches/2026-11-29_landing_nf496_b*); 0x00557960 held; pilot + triage in pending/2026-11-29_nf496_handback
 2026-11-29	A	HP3 header items (CUserProfileManager, 0x009D5410 unit, header-class ports, CVolume.h, whole-set duplicates)	header	claimed	agent HP3 in a sandbox include tree; only HP3 may change rebuild/include
+2026-11-29	A	NF497 NF496 follow-ups (CanRedefineAction Option S unit, Invoke_0099a410 thunks, access-only virtual rows, R496-3 pilot, sal_round research)	naming	claimed	agent NF497, no header changes
