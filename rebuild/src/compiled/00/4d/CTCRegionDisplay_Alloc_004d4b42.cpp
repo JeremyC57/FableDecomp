@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCRegionDisplay@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCRegionDisplay::Alloc(CThing&) -- factory: new CTCRegionDisplay(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4B42, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -12,12 +13,16 @@
 // Naming (NF455, r454b): the callee 0x006398B0 is ??0CTCRegionDisplay@@QAE@AAVCThing@@@Z (both PDB name sets; was ??0CTCRegionDisplay@@QAE@PAVCThing@@@Z), so it takes `*owner`: same bytes.
 class CThing;
 
+class CTCBase;
 class CTCRegionDisplay { public:
     unsigned char _body[0x28];       // sizeof(CTCRegionDisplay) = 0x28
     CTCRegionDisplay(CThing& owner);                   // 0x006398B0
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCRegionDisplay* __fastcall CTCRegionDisplay_Alloc(CThing* owner)
+CTCBase* __fastcall CTCRegionDisplay::Alloc(CThing& owner)
 {
-    return new CTCRegionDisplay(*owner);
+    return (CTCBase*)new CTCRegionDisplay(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCRegionDisplay_Alloc -> the PDB static member CTCRegionDisplay::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

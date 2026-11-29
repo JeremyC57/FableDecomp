@@ -1,0 +1,6 @@
+007e7440 CScriptGameResourceObjectScriptedThingBase::UnsheatheWeapons MATCH
+OK   007e7440 self   agree_pdb        ?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptGameResourceObjectScriptedThingBase: #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CScriptGameResourceObjectScriptedThingBase: #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+FAIL LOCAL_CLASS Inner: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

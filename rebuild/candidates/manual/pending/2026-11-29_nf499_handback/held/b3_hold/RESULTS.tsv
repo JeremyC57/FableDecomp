@@ -1,0 +1,11 @@
+address	verdict	old	new	reason
+004d4759	HOLD	?CTCBoastingCrowdControl_Alloc@@YIPAVCTCBoastingCrowdControl@@PAVCThing@@@Z	?Alloc@CTCBoastingCrowdControl@@SIPAVCTCBase@@AAVCThing@@@Z	NF499 census FAIL BAD
+004d5896	HOLD	?CTCMultiStrike_Alloc@@YIPAVCTCMultiStrike@@PAVCThing@@@Z	?Alloc@CTCMultiStrike@@SIPAVCTCBase@@AAVCThing@@@Z	NF499 census FAIL BAD
+004d5a11	HOLD	?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z	?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z	NF499 census FAIL BAD
+004d8942	HOLD	?CTCCombatLeader_Alloc@@YIPAVCTCCombatLeader@@PAVCPlayerGuiDef@@@Z	?Alloc@CTCCombatLeader@@SIPAVCTCBase@@AAVCThing@@@Z	NF499 census FAIL BAD
+004daf4b	HOLD	?CTCCreatedEntity_Alloc@@YIPAVCTCCreatedEntity@@PAVCInputProcessGameBaseInit@@@Z	?Alloc@CTCCreatedEntity@@SIPAVCTCBase@@AAVCThing@@@Z	NF499 census FAIL BAD
+004db124	HOLD	?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z	?Alloc@CTCTavernTankard@@SIPAVCTCBase@@AAVCThing@@@Z	NF499 census FAIL BAD
+004dc821	HOLD	?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z	?Alloc@CTCInterestingToVillagers@@SIPAVCTCBase@@AAVCThing@@@Z	NF499 census FAIL BAD
+007e7400	HOLD	?CScriptGameResourceObjectScriptedThingBase_ClearAllActions@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	name_gate WORSE (1 -> 3 FAIL lines)
+007e7430	HOLD	?CScriptGameResourceObjectScriptedThingBase_DropGenericBox@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	name_gate WORSE (1 -> 3 FAIL lines)
+007e7440	HOLD	?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	name_gate WORSE (1 -> 3 FAIL lines)

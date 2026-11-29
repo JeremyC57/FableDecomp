@@ -1,0 +1,6 @@
+004d92e8 CTCAmbientBird::Alloc RELOCATION_MATCH
+OK   004d5efb +13    agree_pdb        ??0CTCAmbientBird@@QAE@AAVCThing@@@Z
+FAIL 004d92e8 self   split_fixable    ?CTCAmbientBird_Alloc@@YIPAUCTCAmbientBird@@PAVCThing@@@Z   [landed: ?Alloc@CTCAmbientBird@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCAmbientBird: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

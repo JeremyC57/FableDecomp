@@ -1,0 +1,6 @@
+004e0984 CTCCreatureItemLevitationNymph::Alloc RELOCATION_MATCH
+FAIL 004de700 +13    split_fixable    ??0CTCCreatureItemLevitationNymph@@QAE@PAVCInputProcessGameBaseInit@@@Z   [landed: ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z]
+FAIL 004e0984 self   split_fixable    ?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z   [landed: ?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCCreatureItemLevitationNymph: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

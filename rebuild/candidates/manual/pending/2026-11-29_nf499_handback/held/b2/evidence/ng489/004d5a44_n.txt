@@ -1,0 +1,6 @@
+004d5a44 CTCTavernGameCardPairs::Alloc RELOCATION_MATCH
+OK   004d5a44 self   agree_pdb        ?Alloc@CTCTavernGameCardPairs@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   007d7520 +16    agree_pdb        ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGameCardPairs: #include "engine/CTCTavernGameCardPairs.h"
+NAME_GATE FAIL (1)

@@ -230,3 +230,14 @@ baseline at the same commit; 0 new splits each and combined.
 - **Correction to R498-10** (advisor): some landed rows genuinely lack retail code, so the README's landed total includes rows the lane
   has never matched (FINDINGS_LOG).
 - **CVolume.h landed** (6 rows). The nine rows that model CVolume locally keep their land grade (vland before / after). Only strict flips them to HEADER_POLICY, and they are HP5's first item. The landed tree links clean: 20 objects, 0 duplicates. 0x00A67A20 is relabelled DrawBox. HP5 launched (CVolume rows, CSurface pair, made-up-class headers, friend units).
+
+**NF499 landed: 42 rows** (9 T1 access binders, 33 `X::Alloc` rows); agree_pdb 31,525, 0 new splits.
+- **The generator:** `pending/2026-11-29_nf499_handback/tools/gen499.py` (extends unit_fix). Its pilot landed 8%.
+- **Measured projection:** about 63 of the 1,244 member renames, not 1,244 (R499-7).
+- **Held at landing:** 30 alloc rows (R499-2). Each row's own constructor call is spelled with the stand-in parameter type, not the
+  constructor's self. There is no table line for that call, so neither the census nor the tracker could see it. GOTCHAS line added.
+- **VTABLE_UNIT evidence:** the deleting destructor grades MATCH as an Option S member of the constructor's TU; the R499-6 pilot goes to
+  NF500.
+- **Plan:** the budget is now measured, about 70 addresses a pass and about 280 passes, not 200.
+- **Hygiene:** a stray, untracked, empty `D:\Documents\FableTLC` folder was removed, and `crawl/rtti.py` now defaults ROOT to the repo.
+- **NF500** launched.

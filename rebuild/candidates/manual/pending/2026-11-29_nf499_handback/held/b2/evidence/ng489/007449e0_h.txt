@@ -1,0 +1,6 @@
+007449e0 CTCPerceiveThing::SetAsIndirectlyAwareOfPerceivedThing RELOCATION_MATCH
+FAIL 00744730 +1a    split_fixable    ?Do_744730@@YIXPAVCTCPerceiveThing@@@Z   [landed: ?OnDirectlyAwareOfPerceivedThing@CTCPerceiveThing_Methods@@QAEXXZ,?SetLastAwareInfo@CTCPerceiveThing@@AAEXXZ]
+FAIL 007449e0 self   split_fixable    ?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z   [landed: ?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ]
+OK   00a01b50 +7     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?Do_744730@@YIXPAVCTCPerceiveThing@@@Z -> 00744730 labelled 'CTCPerceiveThing::SetLastAwareInfo'
+NAME_GATE FAIL (3)

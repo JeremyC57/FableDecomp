@@ -1,0 +1,6 @@
+004d3c31 CTCShapeManager::Alloc RELOCATION_MATCH
+FAIL 004d3c31 self   split_fixable    ?CTCShapeManager_Alloc@@YIPAVCTCShapeManager@@PAVCThing@@@Z   [landed: ?Alloc@CTCShapeManager@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00762090 +13    agree_pdb        ??0CTCShapeManager@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCShapeManager: #include "engine/CTCShapeManager.h"
+NAME_GATE FAIL (2)

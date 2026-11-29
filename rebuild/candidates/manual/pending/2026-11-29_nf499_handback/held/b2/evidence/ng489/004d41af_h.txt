@@ -1,0 +1,6 @@
+004d41af CTCFamilyMember::Alloc RELOCATION_MATCH
+FAIL 004d41af self   split_fixable    ?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z   [landed: ?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z]
+FAIL 00778ae0 +13    split_fixable    ??0CTCFamilyMember@@QAE@PAVCThing@@@Z   [landed: ??0CTCFamilyMember@@QAE@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFamilyMember: #include "engine/CTCFamilyMember.h"
+NAME_GATE FAIL (3)

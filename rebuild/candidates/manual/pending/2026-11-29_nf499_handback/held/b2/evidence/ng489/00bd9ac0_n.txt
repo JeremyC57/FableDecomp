@@ -1,0 +1,5 @@
+00bd9ac0 CEngineLandscapeMemoryManager::FrameStart MATCH
+OK   00bd9ac0 self   agree_pdb        ?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineLandscapeMemoryManager: #include "engine/CEngineLandscapeMemoryManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineLandscapeMemoryManager: #include "engine/CEngineLandscapeMemoryManager.h"
+NAME_GATE FAIL (2)

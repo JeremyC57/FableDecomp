@@ -1,0 +1,96 @@
+## HEAD set (30 objects): 0049bb30/work 004d297b/work 004d2f46/work 004d30a8/work 004d32da/work 004d3887/work 004d3c31/work 004d3d69/work 004d41af/work 004d44b8/work 004d4a69/work 004d57c7/work 004d59de/work 004d5a44/work 004d65bc/work 004d66da/work 004d7f42/work 004d86b7/work 004d877c/work 004d9580/work 004d990e/work 004db0ad/work 004dc004/work 004dc5c7/work 004dcdc4/work 004e1006/work 004e23ff/work 004e8967/work 007449e0/work 009acca0/work
+duplicates 0
+DEFINED ?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z in 009acca0.obj
+DEFINED ?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIXPAVCGameJoystickManager@@PAXH@Z in 0049bb30.obj
+DEFINED ?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z in 004d990e.obj
+DEFINED ?CTCActionUseReadable_Alloc@@YIPAVCTCActionUseReadable@@PAVCThing@@@Z in 004dc004.obj
+DEFINED ?CTCAnimationComplex_Alloc@@YIPAVCTCAnimationComplex@@PAVCThing@@@Z in 004d44b8.obj
+DEFINED ?CTCBerserk_Alloc@@YIPAVCTCBerserk@@PAVCThing@@@Z in 004d4a69.obj
+DEFINED ?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z in 004d86b7.obj
+DEFINED ?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z in 004d7f42.obj
+DEFINED ?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z in 004dcdc4.obj
+DEFINED ?CTCDoor_Alloc@@YIPAVCTCDoor@@PAVCThing@@@Z in 004d32da.obj
+DEFINED ?CTCEnemy_Alloc@@YIPAVCTCEnemy@@PAVCThing@@@Z in 004d3d69.obj
+DEFINED ?CTCExplodingObject_Alloc@@YIPAVCTCExplodingObject@@PAVCThing@@@Z in 004d3887.obj
+DEFINED ?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z in 004d41af.obj
+DEFINED ?CTCHeroOnlineScoreboard_Alloc@@YIPAVCTCHeroOnlineScoreboard@@PAVCThing@@@Z in 004d66da.obj
+DEFINED ?CTCHeroReceiveItems_Alloc@@YIPAVCTCHeroReceiveItems@@PAVCThing@@@Z in 004d57c7.obj
+DEFINED ?CTCInventoryClothing_Alloc@@YIPAVCTCInventoryClothing@@PAVCThing@@@Z in 004e8967.obj
+DEFINED ?CTCInventoryItem_Alloc@@YIPAVCTCInventoryItem@@PAVCThing@@@Z in 004dc5c7.obj
+DEFINED ?CTCInventoryMagic_Alloc@@YIPAVCTCInventoryMagic@@PAVCThing@@@Z in 004d2f46.obj
+DEFINED ?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z in 004d30a8.obj
+DEFINED ?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z in 004e23ff.obj
+DEFINED ?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z in 004d9580.obj
+DEFINED ?CTCOracleMinigame_Alloc@@YIPAVCTCOracleMinigame@@PAVCThing@@@Z in 004d65bc.obj
+DEFINED ?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z in 007449e0.obj
+DEFINED ?CTCPhysicsStandard_Alloc@@YIPAUCTCPhysicsStandard@@PAVCThing@@@Z in 004d297b.obj
+DEFINED ?CTCShapeManager_Alloc@@YIPAVCTCShapeManager@@PAVCThing@@@Z in 004d3c31.obj
+DEFINED ?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z in 004db0ad.obj
+DEFINED ?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z in 004d877c.obj
+DEFINED ?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z in 004e1006.obj
+DEFINED ?CTCTavernGameCardPairs_Alloc@@YIPAUCTCTavernGameCardPairs@@PAVCThing@@@Z in 004d5a44.obj
+DEFINED ?CTCTavernGameCoinGolf_Alloc@@YIPAVCTCTavernGameCoinGolf@@PAVCThing@@@Z in 004d59de.obj
+## new set (30 objects): 0049bb30/work 004d297b/work 004d2f46/work 004d30a8/work 004d32da/work 004d3887/work 004d3c31/work 004d3d69/work 004d41af/work 004d44b8/work 004d4a69/work 004d57c7/work 004d59de/work 004d5a44/work 004d65bc/work 004d66da/work 004d7f42/work 004d86b7/work 004d877c/work 004d9580/work 004d990e/work 004db0ad/work 004dc004/work 004dc5c7/work 004dcdc4/work 004e1006/work 004e23ff/work 004e8967/work 007449e0/work 009acca0/work
+duplicates 0
+DEFINED ?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z in 004d990e.obj
+DEFINED ?Alloc@CTCActionUseReadable@@SIPAVCTCBase@@AAVCThing@@@Z in 004dc004.obj
+DEFINED ?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z in 004d44b8.obj
+DEFINED ?Alloc@CTCBerserk@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4a69.obj
+DEFINED ?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z in 004d86b7.obj
+DEFINED ?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z in 004d7f42.obj
+DEFINED ?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z in 004dcdc4.obj
+DEFINED ?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z in 004d32da.obj
+DEFINED ?Alloc@CTCEnemy@@SIPAVCTCBase@@AAVCThing@@@Z in 004d3d69.obj
+DEFINED ?Alloc@CTCExplodingObject@@SIPAVCTCBase@@AAVCThing@@@Z in 004d3887.obj
+DEFINED ?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z in 004d41af.obj
+DEFINED ?Alloc@CTCHeroOnlineScoreboard@@SIPAVCTCBase@@AAVCThing@@@Z in 004d66da.obj
+DEFINED ?Alloc@CTCHeroReceiveItems@@SIPAVCTCBase@@AAVCThing@@@Z in 004d57c7.obj
+DEFINED ?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z in 004e8967.obj
+DEFINED ?Alloc@CTCInventoryItem@@SIPAVCTCBase@@AAVCThing@@@Z in 004dc5c7.obj
+DEFINED ?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z in 004d2f46.obj
+DEFINED ?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z in 004d30a8.obj
+DEFINED ?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z in 004e23ff.obj
+DEFINED ?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z in 004d9580.obj
+DEFINED ?Alloc@CTCOracleMinigame@@SIPAVCTCBase@@AAVCThing@@@Z in 004d65bc.obj
+DEFINED ?Alloc@CTCPhysicsStandard@@SIPAVCTCBase@@AAVCThing@@@Z in 004d297b.obj
+DEFINED ?Alloc@CTCShapeManager@@SIPAVCTCBase@@AAVCThing@@@Z in 004d3c31.obj
+DEFINED ?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z in 004db0ad.obj
+DEFINED ?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z in 004d877c.obj
+DEFINED ?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z in 004e1006.obj
+DEFINED ?Alloc@CTCTavernGameCardPairs@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5a44.obj
+DEFINED ?Alloc@CTCTavernGameCoinGolf@@SIPAVCTCBase@@AAVCThing@@@Z in 004d59de.obj
+DEFINED ?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z in 009acca0.obj
+DEFINED ?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ in 007449e0.obj
+DEFINED ?SetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QAEXJ@Z in 0049bb30.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z
+RESOLVED_TO_GONE ?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIXPAVCGameJoystickManager@@PAXH@Z
+RESOLVED_TO_GONE ?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCActionUseReadable_Alloc@@YIPAVCTCActionUseReadable@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCAnimationComplex_Alloc@@YIPAVCTCAnimationComplex@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCBerserk_Alloc@@YIPAVCTCBerserk@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCDoor_Alloc@@YIPAVCTCDoor@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCEnemy_Alloc@@YIPAVCTCEnemy@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCExplodingObject_Alloc@@YIPAVCTCExplodingObject@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCHeroOnlineScoreboard_Alloc@@YIPAVCTCHeroOnlineScoreboard@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCHeroReceiveItems_Alloc@@YIPAVCTCHeroReceiveItems@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInventoryClothing_Alloc@@YIPAVCTCInventoryClothing@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInventoryItem_Alloc@@YIPAVCTCInventoryItem@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInventoryMagic_Alloc@@YIPAVCTCInventoryMagic@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCOracleMinigame_Alloc@@YIPAVCTCOracleMinigame@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z
+RESOLVED_TO_GONE ?CTCPhysicsStandard_Alloc@@YIPAUCTCPhysicsStandard@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCShapeManager_Alloc@@YIPAVCTCShapeManager@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCTavernGameCardPairs_Alloc@@YIPAUCTCTavernGameCardPairs@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCTavernGameCoinGolf_Alloc@@YIPAVCTCTavernGameCoinGolf@@PAVCThing@@@Z
+LK_DONE

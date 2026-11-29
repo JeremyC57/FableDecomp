@@ -1,0 +1,5 @@
+009be800 CDisplayManager::IsSupportingCompressedTextures MATCH
+FAIL 009be800 self   split_fixable    ?CDisplayManager_IsSupportingCompressedTextures@@YIDPAVCDisplayManager@@@Z   [landed: ?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayManager: #include "engine/CDisplayManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDisplayManager: #include "engine/CDisplayManager.h"
+NAME_GATE FAIL (3)

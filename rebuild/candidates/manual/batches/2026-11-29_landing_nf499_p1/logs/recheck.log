@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004d5c47   WARN SHARED_HEADER_AVAILABLE CTCFish (engine/CTCFish.h)
+004d5c47   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  004d5c47 RELOCATION_MATCH CTCFish::?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z

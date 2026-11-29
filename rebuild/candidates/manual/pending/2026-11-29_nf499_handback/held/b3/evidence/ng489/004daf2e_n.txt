@@ -1,0 +1,6 @@
+004daf2e CTCExclusiveUse::Alloc RELOCATION_MATCH
+FAIL 004d7d7e +13    split_fixable    ??0CTCExclusiveUse@@QAE@PAVCInputProcessGameBaseInit@@@Z   [landed: ??0CTCExclusiveUse@@QAE@AAVCThing@@@Z]
+OK   004daf2e self   agree_pdb        ?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCExclusiveUse: #include "engine/CTCExclusiveUse.h"
+NAME_GATE FAIL (2)

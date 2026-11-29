@@ -1,0 +1,6 @@
+004d86b7 CTCCreatureHive::Alloc RELOCATION_MATCH
+FAIL 004d45c7 +13    split_fixable    ??0CTCCreatureHive@@QAE@PAVCThing@@@Z   [landed: ??0CTCCreatureHive@@QAE@AAVCThing@@@Z]
+FAIL 004d86b7 self   split_fixable    ?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z   [landed: ?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureHive: #include "engine/CTCCreatureHive.h"
+NAME_GATE FAIL (3)

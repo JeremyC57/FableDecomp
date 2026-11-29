@@ -1,0 +1,44 @@
+conflicts=2 of 43; includers=0
+0049bb30	?SetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QAEXJ@Z	UND 00599d5c; UND 00449e60; UND 00496cf0
+004d297b	?Alloc@CTCPhysicsStandard@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d2f46	?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d30a8	?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d32da	?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d3887	?Alloc@CTCExplodingObject@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d3c31	?Alloc@CTCShapeManager@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d3d69	?Alloc@CTCEnemy@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d41af	?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d44b8	?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d4a69	?Alloc@CTCBerserk@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d4a99	?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004d4acc	?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004d4b12	?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004d57c7	?Alloc@CTCHeroReceiveItems@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d59de	?Alloc@CTCTavernGameCoinGolf@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d5a44	?Alloc@CTCTavernGameCardPairs@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d65bc	?Alloc@CTCOracleMinigame@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d66da	?Alloc@CTCHeroOnlineScoreboard@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d7f42	?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d86b7	?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d877c	?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d9580	?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d990e	?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004db0ad	?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004dc004	?Alloc@CTCActionUseReadable@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004dc5c7	?Alloc@CTCInventoryItem@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004dcdc4	?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004e1006	?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004e23ff	?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004e8967	?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+0057a5be	?SoberUp@CTCHeroStats@@QAEXXZ	UND 007ec710
+005e3e70	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ	UND 006495a8
+007449e0	?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	UND 0084a720; UND 0090f1c0; UND 007be0f9
+00749e20	?IsDepleted@CTCCreatureGenerator@@QBE_NXZ	UND 0089e9c0
+007e7460	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	UND 00d2c530; UND 00e2ff00
+0099f390	?SetChar@CCharString@@QAEXJD@Z	UND 009ae7c0
+009acca0	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z	UND 006b37a0; UND 006b3600; UND 006b3680; UND 006b3800; UND 006b38d0; UND 006b3e60; UND 00beab40; UND 00b40bd0; UND 00821a80; UND 00b40260; UND 00b412a0; UND 00b40670
+009be800	?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ	UND 00416c8a
+00a02710	?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z	UND 00a892a0; UND 00a98910; UND 00b2c8e0; UND 00a8ad40
+00a5c5c0	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	CONFLICT DEF 00a5c570; UND 00a4fe60; UND 00a50c20
+00b50c80	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z	CONFLICT DEF 00bb6b50
+00bd9ac0	?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ	UND 00b68610

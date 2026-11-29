@@ -89,7 +89,10 @@ public:
     void GetMeshDataFromFileData(const C3DMeshFile& file);
     public:
           // 0x00A6CC10
-    void GetHelperDataFromFileData(const C3DMeshFile& file);        // 0x00A6D0E0
+    private:
+    void GetHelperDataFromFileData(const C3DMeshFile& file);
+    public:
+        // 0x00A6D0E0
     private:
     void CalculateNavigationLineInfo();
     public:

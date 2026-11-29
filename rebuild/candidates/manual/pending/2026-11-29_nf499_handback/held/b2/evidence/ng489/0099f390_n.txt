@@ -1,0 +1,6 @@
+0099f390 CCharString::SetChar RELOCATION_MATCH
+FAIL 0099eaf0 +9     split_fixable    @CCharString_Detach@4   [landed: ?MakeOwnCopyOfData@CCharString@@IAEXXZ]
+OK   0099f390 self   agree_pdb        ?SetChar@CCharString@@QAEXJD@Z
+FAIL LOCAL_CLASS CharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

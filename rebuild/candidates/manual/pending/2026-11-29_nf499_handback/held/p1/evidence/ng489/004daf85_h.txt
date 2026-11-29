@@ -1,0 +1,6 @@
+004daf85 CTCGeneratedCreature::Alloc RELOCATION_MATCH
+FAIL 004d7ff6 +13    split_fixable    ??0CTCGeneratedCreature@@QAE@PAVCInputProcessGameBaseInit@@@Z   [landed: ??0CTCGeneratedCreature@@QAE@AAVCThing@@@Z]
+FAIL 004daf85 self   split_fixable    ?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z   [landed: ?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCGeneratedCreature: #include "engine/CTCGeneratedCreature.h"
+NAME_GATE FAIL (3)

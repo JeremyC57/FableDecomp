@@ -1,0 +1,3 @@
+0049bb30 CGameJoystickManager::SetMainPlayerJoystickDeviceNumber LEAF_MISMATCH(?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIX)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIX))
+  WARN leaf '?SetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QAEXJ@Z' matches no symbol in 0049bb30.obj; graded the largest function

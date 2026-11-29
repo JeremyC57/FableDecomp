@@ -1,0 +1,6 @@
+004d2a44 CTCRandomAppearanceMorph::Alloc RELOCATION_MATCH
+OK   004d2a44 self   agree_pdb        ?Alloc@CTCRandomAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00728000 +13    agree_pdb        ??0CTCRandomAppearanceMorph@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCRandomAppearanceMorph: #include "engine/CTCRandomAppearanceMorph.h"
+NAME_GATE FAIL (1)

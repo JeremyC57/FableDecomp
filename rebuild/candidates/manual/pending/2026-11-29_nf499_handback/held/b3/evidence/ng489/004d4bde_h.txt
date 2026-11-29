@@ -1,0 +1,6 @@
+004d4bde CTCSummonSpell::Alloc RELOCATION_MATCH
+FAIL 004d4bde self   split_fixable    ?CTCSummonSpell_Alloc@@YIPAVCTCSummonSpell@@PAVCThing@@@Z   [landed: ?Alloc@CTCSummonSpell@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   0079a6e0 +13    agree_pdb        ??0CTCSummonSpell@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSummonSpell: #include "engine/CTCSummonSpell.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,6 @@
+004d65bc CTCOracleMinigame::Alloc RELOCATION_MATCH
+FAIL 004d65bc self   split_fixable    ?CTCOracleMinigame_Alloc@@YIPAVCTCOracleMinigame@@PAVCThing@@@Z   [landed: ?Alloc@CTCOracleMinigame@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   007e5f00 +16    agree_pdb        ??0CTCOracleMinigame@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCOracleMinigame: #include "engine/CTCOracleMinigame.h"
+NAME_GATE FAIL (2)

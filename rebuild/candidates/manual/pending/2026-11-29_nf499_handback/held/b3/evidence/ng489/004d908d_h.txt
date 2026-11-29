@@ -1,0 +1,6 @@
+004d908d CTCTavernGameMaster::Alloc RELOCATION_MATCH
+FAIL 004d5b2c +13    split_fixable    ??0CTCTavernGameMaster@@QAE@PAVCPlayerGuiDef@@@Z   [landed: ??0CTCTavernGameMaster@@QAE@AAVCThing@@@Z]
+FAIL 004d908d self   split_fixable    ?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z   [landed: ?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGameMaster: #include "engine/CTCTavernGameMaster.h"
+NAME_GATE FAIL (3)

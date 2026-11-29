@@ -1,0 +1,5 @@
+004d5c47	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z
+004d9723	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z
+004daf85	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z
+004e746d	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z
+00bdc040	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ

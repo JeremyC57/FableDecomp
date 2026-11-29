@@ -635,3 +635,29 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       of a caller keeps its line, with the reason naming that caller.
     - RHP4-7: a departure from the brief (over-cap compile batches, combined calls, lock takeovers from a finished agent) is accepted
       when it is recorded in the landing README.
+  - **R499 (NF499, the split_fixable generator):**
+    - R499-1: when a pilot passes under 60%, scaling inside the generator-ready subset only is accepted. The pilot rate goes in the
+      README.
+    - R499-2: an alloc (`X::Alloc`) identity is proven when the exact symbol is in both PDB sets, there is one Alloc overload, and the
+      retail call target is the agree_pdb constructor. Two more conditions: the constructor spelling the row's own object binds must
+      equal that constructor's self (else it is a constructor split the table does not show, so hold), and no constructor appears
+      twice. The coordinator held 30 of NF499's 63 rows on that first check.
+    - R499-4: a pointer / reference cast between a PDB class and the row's local model of it, or of a class derived from it, inside the
+      PDB signature is accepted as recorded debt. Equal bytes prove there is no adjustment. The debt is kept in one file by class (the
+      header lane's backlog), not as T3 lines.
+    - R499-3a: two PDB sets prove a flatten row's spelling, not its address. A flatten row needs the PDB object-order check (R497-1,
+      `naming/order_match.py`) as a generator gate. Rows re-emit through it; verdicts are never flipped by hand.
+    - R499-3b: name_gate compares like for like. Every symbol the new object carries that HEAD's lacks must be a PDB name.
+    - R499-5: namespaced alloc rows get no T3 line. Taking the scope from the PDB spelling is a generator feature.
+    - R499-6: a deleting destructor may land as an Option S member of its retail owner TU, with a declaration-only `virtual ~X();` in
+      the owner. Conditions:
+      - the set of objects that define `??_7X` is unchanged, with a planted control;
+      - the owner's new undefined `??1X` binds an agree_pdb address under the same spelling;
+      - the owner's leaf bytes stay equal.
+      "Slots match retail" is the claim; there is no COL without `/GR`, and `/GR` is booked beside `/Zc:wchar_t` in Phase 6. Pilot it
+      on 3 classes, then generator only.
+    - R499-7: stream E is about 63 landable addresses by the generator, not 1,244 (NF499's measurement).
+    - R499-8: a target's own T3 line holds its wave unless its tag is released for the pass after reading the reason. Release it when
+      the reason is about the self row's form; keep it when it questions identity.
+    - The stop rule never sends a split_fixable or rtti_identified family to state 2: a best guess never goes over a known PDB name. A
+      failing generator there splits its family by sub-shape, each with a route or a header-lane item.

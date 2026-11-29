@@ -1,0 +1,6 @@
+004dcc99 CTCResurrectionItem::Alloc RELOCATION_MATCH
+FAIL 004db2b5 +13    split_fixable    ??0CTCResurrectionItem@@QAE@PAVCThing@@@Z   [landed: ??0CTCResurrectionItem@@QAE@AAVCThing@@@Z]
+OK   004dcc99 self   agree_pdb        ?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCResurrectionItem: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

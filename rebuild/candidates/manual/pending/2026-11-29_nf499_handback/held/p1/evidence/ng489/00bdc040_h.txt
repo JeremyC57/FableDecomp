@@ -1,0 +1,3 @@
+00bdc040 CEngineLandscapeMap::ReleaseDefaultPoolSurfaces LEAF_MISMATCH(?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngi)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngi))
+  WARN leaf '?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ' matches no symbol in 00bdc040.obj; graded the largest function

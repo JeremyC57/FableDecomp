@@ -1,0 +1,21 @@
+## HEAD set (5 objects): 004d5c47/work 004d9723/work 004daf85/work 004e746d/work 00bdc040/work
+duplicates 0
+DEFINED ?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngineLandscapeMap@@@Z in 00bdc040.obj
+DEFINED ?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z in 004d9723.obj
+DEFINED ?CTCFish_Alloc@@YIPAVCTCFish@@PAVCThing@@@Z in 004d5c47.obj
+DEFINED ?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z in 004daf85.obj
+DEFINED ?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z in 004e746d.obj
+## new set (5 objects): 004d5c47/work 004d9723/work 004daf85/work 004e746d/work 00bdc040/work
+duplicates 0
+DEFINED ?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z in 004d9723.obj
+DEFINED ?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5c47.obj
+DEFINED ?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z in 004daf85.obj
+DEFINED ?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z in 004e746d.obj
+DEFINED ?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ in 00bdc040.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngineLandscapeMap@@@Z
+RESOLVED_TO_GONE ?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCFish_Alloc@@YIPAVCTCFish@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z
+LK_DONE

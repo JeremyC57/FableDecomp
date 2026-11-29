@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCInventoryMagic::Alloc(CThing&) -- factory: new CTCInventoryMagic(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2F46, oracle length 32 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCInventoryMagic { public:
     unsigned char _body[0x140];       // sizeof(CTCInventoryMagic) = 0x140
     CTCInventoryMagic(CThing& owner);                   // 0x0072DB90 ??0CTCInventoryMagic@@QAE@AAVCThing@@@Z (NF52: Ego_r / FableWin take CThing&)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCInventoryMagic* __fastcall CTCInventoryMagic_Alloc(CThing* owner)
+CTCBase* __fastcall CTCInventoryMagic::Alloc(CThing& owner)
 {
-    return new CTCInventoryMagic(*owner);
+    return (CTCBase*)new CTCInventoryMagic(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCInventoryMagic_Alloc -> the PDB static member CTCInventoryMagic::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

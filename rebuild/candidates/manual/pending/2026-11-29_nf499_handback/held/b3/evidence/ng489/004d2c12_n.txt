@@ -1,0 +1,6 @@
+004d2c12 CTCActionUseBuyOrSteal::Alloc RELOCATION_MATCH
+OK   004d2c12 self   agree_pdb        ?Alloc@CTCActionUseBuyOrSteal@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   0072a630 +13    agree_pdb        ??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCActionUseBuyOrSteal: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

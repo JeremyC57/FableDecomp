@@ -1,0 +1,6 @@
+004d62ed CTCQuestCompletionUI::Alloc RELOCATION_MATCH
+OK   004d62ed self   agree_pdb        ?Alloc@CTCQuestCompletionUI@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   005e4030 +16    agree_pdb        ??0CTCQuestCompletionUI@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCQuestCompletionUI: #include "engine/CTCQuestCompletionUI.h"
+NAME_GATE FAIL (1)

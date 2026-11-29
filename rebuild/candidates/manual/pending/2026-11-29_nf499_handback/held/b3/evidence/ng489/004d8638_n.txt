@@ -1,0 +1,6 @@
+004d8638 CTCActivationTrigger::Alloc RELOCATION_MATCH
+FAIL 004d43b9 +13    split_fixable    ??0CTCActivationTrigger@@QAE@PAVCThing@@@Z   [landed: ??0CTCActivationTrigger@@QAE@AAVCThing@@@Z]
+OK   004d8638 self   agree_pdb        ?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCActivationTrigger: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,5 @@
+004d5c47	BAD	?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z -> none	004d5c47	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004d9723	BAD	?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z -> none	004d9723	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004daf85	BAD	?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z -> none	004daf85	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004e746d	BAD	?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z -> none	004e746d	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00bdc040	BAD	?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ -> none	00bdc040	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

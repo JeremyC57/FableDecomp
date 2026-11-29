@@ -1,0 +1,11 @@
+symbol	status	addresses	locked_not_compiled
+?CTCFish_Alloc@@YIPAVCTCFish@@PAVCThing@@@Z	NONE		
+?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z	NONE		
+?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z	NONE		
+?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z	NONE		
+?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngineLandscapeMap@@@Z	NONE		
+?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ	REFS	00b676a0	

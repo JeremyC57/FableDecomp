@@ -1,0 +1,6 @@
+004d990e CTCAbsorbHits::Alloc RELOCATION_MATCH
+FAIL 004d6760 +13    split_fixable    ??0CTCAbsorbHits@@QAE@PAVCPlayerGuiDef@@@Z   [landed: ??0CTCAbsorbHits@@QAE@AAVCThing@@@Z]
+FAIL 004d990e self   split_fixable    ?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z   [landed: ?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCAbsorbHits: #include "engine/CTCAbsorbHits.h"
+NAME_GATE FAIL (3)

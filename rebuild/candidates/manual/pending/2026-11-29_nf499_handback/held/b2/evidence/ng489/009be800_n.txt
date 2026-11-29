@@ -1,0 +1,2 @@
+009be800 CDisplayManager::IsSupportingCompressedTextures DIFFER(45v41)
+NAME_GATE FAIL (row does not match: DIFFER(45v41))

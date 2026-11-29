@@ -1,0 +1,6 @@
+004d7f42 CTCCupboard::Alloc RELOCATION_MATCH
+FAIL 004d369b +13    split_fixable    ??0CTCCupboard@@QAE@PAVCThing@@@Z   [landed: ??0CTCCupboard@@QAE@AAVCThing@@@Z]
+OK   004d7f42 self   agree_pdb        ?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCCupboard: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

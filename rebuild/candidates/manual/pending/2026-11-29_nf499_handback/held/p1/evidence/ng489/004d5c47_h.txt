@@ -1,0 +1,6 @@
+004d5c47 CTCFish::Alloc RELOCATION_MATCH
+FAIL 004d5c47 self   split_fixable    ?CTCFish_Alloc@@YIPAVCTCFish@@PAVCThing@@@Z   [landed: ?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   007dfb20 +13    agree_pdb        ??0CTCFish@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFish: #include "engine/CTCFish.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,6 @@
+004d4c58 CTCBulletTime::Alloc RELOCATION_MATCH
+OK   004d4c58 self   agree_pdb        ?Alloc@CTCBulletTime@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   0079d360 +13    agree_pdb        ??0CTCBulletTime@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBulletTime: #include "engine/CTCBulletTime.h"
+NAME_GATE FAIL (1)

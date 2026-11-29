@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bdc040	HOLD	?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngineLandscapeMap@@@Z	?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ	name_gate WORSE (1 -> 2 FAIL lines)

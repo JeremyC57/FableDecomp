@@ -1,0 +1,132 @@
+## HEAD set (42 objects): 004d2a44/work 004d2c12/work 004d2f13/work 004d3f50/work 004d3fd0/work 004d4759/work 004d4b42/work 004d4bde/work 004d4c58/work 004d4d1b/work 004d5600/work 004d5630/work 004d5660/work 004d5723/work 004d580d/work 004d5896/work 004d5a11/work 004d6135/work 004d624f/work 004d62ed/work 004d7ae9/work 004d81e6/work 004d85ff/work 004d8638/work 004d8942/work 004d908d/work 004d92e8/work 004d94ab/work 004daf2e/work 004daf4b/work 004dafca/work 004db124/work 004dc78f/work 004dc821/work 004dcc99/work 004dcf15/work 004e0827/work 004e0984/work 004ea695/work 007e7400/work 007e7430/work 007e7440/work
+duplicates 0
+DEFINED ?CScriptGameResourceObjectScriptedThingBase_ClearAllActions@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z in 007e7400.obj
+DEFINED ?CScriptGameResourceObjectScriptedThingBase_DropGenericBox@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z in 007e7430.obj
+DEFINED ?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z in 007e7440.obj
+DEFINED ?CTCActionUseBuyOrSteal_Alloc@@YIPAUCTCActionUseBuyOrSteal@@PAVCThing@@@Z in 004d2c12.obj
+DEFINED ?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z in 004e0827.obj
+DEFINED ?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z in 004d8638.obj
+DEFINED ?CTCAmbientBird_Alloc@@YIPAUCTCAmbientBird@@PAVCThing@@@Z in 004d92e8.obj
+DEFINED ?CTCBoastingCrowdControl_Alloc@@YIPAVCTCBoastingCrowdControl@@PAVCThing@@@Z in 004d4759.obj
+DEFINED ?CTCBulletTime_Alloc@@YIPAVCTCBulletTime@@PAVCThing@@@Z in 004d4c58.obj
+DEFINED ?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z in 004d81e6.obj
+DEFINED ?CTCCombatLeader_Alloc@@YIPAVCTCCombatLeader@@PAVCPlayerGuiDef@@@Z in 004d8942.obj
+DEFINED ?CTCCreatedEntity_Alloc@@YIPAVCTCCreatedEntity@@PAVCInputProcessGameBaseInit@@@Z in 004daf4b.obj
+DEFINED ?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z in 004ea695.obj
+DEFINED ?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z in 004e0984.obj
+DEFINED ?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z in 004dafca.obj
+DEFINED ?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z in 004d85ff.obj
+DEFINED ?CTCDrainLife_Alloc@@YIPAVCTCDrainLife@@PAVCThing@@@Z in 004d5600.obj
+DEFINED ?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z in 004daf2e.obj
+DEFINED ?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z in 004dc78f.obj
+DEFINED ?CTCFadeOutAndIn_Alloc@@YIPAVCTCFadeOutAndIn@@PAVCThing@@@Z in 004d624f.obj
+DEFINED ?CTCFireballSpell_Alloc@@YIPAVCTCFireballSpell@@PAVCThing@@@Z in 004d5723.obj
+DEFINED ?CTCFlashOnHit_Alloc@@YIPAVCTCFlashOnHit@@PAVCThing@@@Z in 004d94ab.obj
+DEFINED ?CTCForcePushPower_Alloc@@YIPAVCTCForcePushPower@@PAVCThing@@@Z in 004d4d1b.obj
+DEFINED ?CTCGhostSword_Alloc@@YIPAVCTCGhostSword@@PAVCThing@@@Z in 004d5660.obj
+DEFINED ?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z in 004d580d.obj
+DEFINED ?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z in 004dcf15.obj
+DEFINED ?CTCHealLife_Alloc@@YIPAVCTCHealLife@@PAVCThing@@@Z in 004d5630.obj
+DEFINED ?CTCHeroOpinionDeedLog_Alloc@@YIPAVCTCHeroOpinionDeedLog@@PAVCThing@@@Z in 004d3f50.obj
+DEFINED ?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z in 004dc821.obj
+DEFINED ?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z in 004d2f13.obj
+DEFINED ?CTCMultiStrike_Alloc@@YIPAVCTCMultiStrike@@PAVCThing@@@Z in 004d5896.obj
+DEFINED ?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z in 004d3fd0.obj
+DEFINED ?CTCQuestCompletionUI_Alloc@@YIPAVCTCQuestCompletionUI@@PAVCThing@@@Z in 004d62ed.obj
+DEFINED ?CTCQuickAccessMenu_Alloc@@YIPAVCTCQuickAccessMenu@@PAVCThing@@@Z in 004d6135.obj
+DEFINED ?CTCRandomAppearanceMorph_Alloc@@YIPAVCTCRandomAppearanceMorph@@PAVCThing@@@Z in 004d2a44.obj
+DEFINED ?CTCRegionDisplay_Alloc@@YIPAVCTCRegionDisplay@@PAVCThing@@@Z in 004d4b42.obj
+DEFINED ?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z in 004dcc99.obj
+DEFINED ?CTCSummonSpell_Alloc@@YIPAVCTCSummonSpell@@PAVCThing@@@Z in 004d4bde.obj
+DEFINED ?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z in 004d5a11.obj
+DEFINED ?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z in 004d908d.obj
+DEFINED ?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z in 004db124.obj
+DEFINED ?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z in 004d7ae9.obj
+## new set (42 objects): 004d2a44/work 004d2c12/work 004d2f13/work 004d3f50/work 004d3fd0/work 004d4759/work 004d4b42/work 004d4bde/work 004d4c58/work 004d4d1b/work 004d5600/work 004d5630/work 004d5660/work 004d5723/work 004d580d/work 004d5896/work 004d5a11/work 004d6135/work 004d624f/work 004d62ed/work 004d7ae9/work 004d81e6/work 004d85ff/work 004d8638/work 004d8942/work 004d908d/work 004d92e8/work 004d94ab/work 004daf2e/work 004daf4b/work 004dafca/work 004db124/work 004dc78f/work 004dc821/work 004dcc99/work 004dcf15/work 004e0827/work 004e0984/work 004ea695/work 007e7400/work 007e7430/work 007e7440/work
+duplicates 0
+DEFINED ?Alloc@CTCActionUseBuyOrSteal@@SIPAVCTCBase@@AAVCThing@@@Z in 004d2c12.obj
+DEFINED ?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z in 004e0827.obj
+DEFINED ?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z in 004d8638.obj
+DEFINED ?Alloc@CTCAmbientBird@@SIPAVCTCBase@@AAVCThing@@@Z in 004d92e8.obj
+DEFINED ?Alloc@CTCBoastingCrowdControl@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4759.obj
+DEFINED ?Alloc@CTCBulletTime@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4c58.obj
+DEFINED ?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z in 004d81e6.obj
+DEFINED ?Alloc@CTCCombatLeader@@SIPAVCTCBase@@AAVCThing@@@Z in 004d8942.obj
+DEFINED ?Alloc@CTCCreatedEntity@@SIPAVCTCBase@@AAVCThing@@@Z in 004daf4b.obj
+DEFINED ?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z in 004ea695.obj
+DEFINED ?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z in 004e0984.obj
+DEFINED ?Alloc@CTCDCameraPoint@@SIPAVCTCBase@@AAVCThing@@@Z in 004dafca.obj
+DEFINED ?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z in 004d85ff.obj
+DEFINED ?Alloc@CTCDrainLife@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5600.obj
+DEFINED ?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z in 004daf2e.obj
+DEFINED ?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z in 004dc78f.obj
+DEFINED ?Alloc@CTCFadeOutAndIn@@SIPAVCTCBase@@AAVCThing@@@Z in 004d624f.obj
+DEFINED ?Alloc@CTCFireballSpell@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5723.obj
+DEFINED ?Alloc@CTCFlashOnHit@@SIPAVCTCBase@@AAVCThing@@@Z in 004d94ab.obj
+DEFINED ?Alloc@CTCForcePushPower@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4d1b.obj
+DEFINED ?Alloc@CTCGhostSword@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5660.obj
+DEFINED ?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z in 004d580d.obj
+DEFINED ?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z in 004dcf15.obj
+DEFINED ?Alloc@CTCHealLife@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5630.obj
+DEFINED ?Alloc@CTCHeroOpinionDeedLog@@SIPAVCTCBase@@AAVCThing@@@Z in 004d3f50.obj
+DEFINED ?Alloc@CTCInterestingToVillagers@@SIPAVCTCBase@@AAVCThing@@@Z in 004dc821.obj
+DEFINED ?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z in 004d2f13.obj
+DEFINED ?Alloc@CTCMultiStrike@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5896.obj
+DEFINED ?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z in 004d3fd0.obj
+DEFINED ?Alloc@CTCQuestCompletionUI@@SIPAVCTCBase@@AAVCThing@@@Z in 004d62ed.obj
+DEFINED ?Alloc@CTCQuickAccessMenu@@SIPAVCTCBase@@AAVCThing@@@Z in 004d6135.obj
+DEFINED ?Alloc@CTCRandomAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z in 004d2a44.obj
+DEFINED ?Alloc@CTCRegionDisplay@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4b42.obj
+DEFINED ?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z in 004dcc99.obj
+DEFINED ?Alloc@CTCSummonSpell@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4bde.obj
+DEFINED ?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z in 004d5a11.obj
+DEFINED ?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z in 004d908d.obj
+DEFINED ?Alloc@CTCTavernTankard@@SIPAVCTCBase@@AAVCThing@@@Z in 004db124.obj
+DEFINED ?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z in 004d7ae9.obj
+DEFINED ?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ in 007e7400.obj
+DEFINED ?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ in 007e7430.obj
+DEFINED ?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ in 007e7440.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CScriptGameResourceObjectScriptedThingBase_ClearAllActions@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z
+RESOLVED_TO_GONE ?CScriptGameResourceObjectScriptedThingBase_DropGenericBox@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z
+RESOLVED_TO_GONE ?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z
+RESOLVED_TO_GONE ?CTCActionUseBuyOrSteal_Alloc@@YIPAUCTCActionUseBuyOrSteal@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCAmbientBird_Alloc@@YIPAUCTCAmbientBird@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCBoastingCrowdControl_Alloc@@YIPAVCTCBoastingCrowdControl@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCBulletTime_Alloc@@YIPAVCTCBulletTime@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCombatLeader_Alloc@@YIPAVCTCCombatLeader@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCCreatedEntity_Alloc@@YIPAVCTCCreatedEntity@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCDrainLife_Alloc@@YIPAVCTCDrainLife@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCFadeOutAndIn_Alloc@@YIPAVCTCFadeOutAndIn@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCFireballSpell_Alloc@@YIPAVCTCFireballSpell@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCFlashOnHit_Alloc@@YIPAVCTCFlashOnHit@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCForcePushPower_Alloc@@YIPAVCTCForcePushPower@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCGhostSword_Alloc@@YIPAVCTCGhostSword@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCHealLife_Alloc@@YIPAVCTCHealLife@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCHeroOpinionDeedLog_Alloc@@YIPAVCTCHeroOpinionDeedLog@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCMultiStrike_Alloc@@YIPAVCTCMultiStrike@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCQuestCompletionUI_Alloc@@YIPAVCTCQuestCompletionUI@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCQuickAccessMenu_Alloc@@YIPAVCTCQuickAccessMenu@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCRandomAppearanceMorph_Alloc@@YIPAVCTCRandomAppearanceMorph@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCRegionDisplay_Alloc@@YIPAVCTCRegionDisplay@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCSummonSpell_Alloc@@YIPAVCTCSummonSpell@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z
+LK_DONE

@@ -1,0 +1,6 @@
+004d5630 CTCHealLife::Alloc RELOCATION_MATCH
+FAIL 004d5630 self   split_fixable    ?CTCHealLife_Alloc@@YIPAVCTCHealLife@@PAVCThing@@@Z   [landed: ?Alloc@CTCHealLife@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   007c4bd0 +13    agree_pdb        ??0CTCHealLife@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHealLife: #include "engine/CTCHealLife.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,5 @@
+00bdc040 CEngineLandscapeMap::ReleaseDefaultPoolSurfaces MATCH
+OK   00bdc040 self   agree_pdb        ?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ
+FAIL LOCAL_CLASS ISurface: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineLandscapeMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,4 @@
+0049bb30 CGameJoystickManager::SetMainPlayerJoystickDeviceNumber MATCH
+OK   0049bb30 self   agree_pdb        ?SetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QAEXJ@Z
+FAIL SHARED_HEADER_AVAILABLE (test) CGameJoystickManager: #include "engine/CGameJoystickManager.h"
+NAME_GATE FAIL (1)

@@ -1,0 +1,6 @@
+address	head_fail	new_fail	gone	added	verdict
+004d5c47	2	1	FAIL X self   split_fixable    ?CTCFish_Alloc@@YIPAVCTCFish@@PAVCThing@@@Z   [landed: ?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z]		NO_WORSE
+004d9723	3	2	FAIL X self   split_fixable    ?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z   [landed: ?Alloc@CTCFi		NO_WORSE
+004daf85	3	2	FAIL X self   split_fixable    ?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z   [landed: ?Alloc@CTCGeneratedCreature@@		NO_WORSE
+004e746d	3	2	FAIL X self   split_fixable    ?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z   [landed: ?Alloc@CTCSearchableContainer@@SIPAVC		NO_WORSE
+00bdc040	1	2	NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngi))	FAIL LOCAL_CLASS ISurface: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CEngineLandscapeMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)	WORSE

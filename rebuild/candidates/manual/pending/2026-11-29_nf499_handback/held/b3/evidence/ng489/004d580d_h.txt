@@ -1,0 +1,6 @@
+004d580d CTCGold::Alloc RELOCATION_MATCH
+FAIL 004d580d self   split_fixable    ?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z   [landed: ?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z]
+FAIL 007cbda0 +13    split_fixable    ??0CTCGold@@QAE@PAVCThing@@@Z   [landed: ??0CTCGold@@QAE@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCGold: #include "engine/CTCGold.h"
+NAME_GATE FAIL (3)

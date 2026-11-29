@@ -1,0 +1,6 @@
+004d3d69 CTCEnemy::Alloc RELOCATION_MATCH
+FAIL 004d3d69 self   split_fixable    ?CTCEnemy_Alloc@@YIPAVCTCEnemy@@PAVCThing@@@Z   [landed: ?Alloc@CTCEnemy@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   0076c8a0 +13    agree_pdb        ??0CTCEnemy@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCEnemy: #include "engine/CTCEnemy.h"
+NAME_GATE FAIL (2)

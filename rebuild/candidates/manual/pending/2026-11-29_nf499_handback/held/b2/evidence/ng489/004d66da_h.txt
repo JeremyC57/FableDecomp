@@ -1,0 +1,6 @@
+004d66da CTCHeroOnlineScoreboard::Alloc RELOCATION_MATCH
+FAIL 004d66da self   split_fixable    ?CTCHeroOnlineScoreboard_Alloc@@YIPAVCTCHeroOnlineScoreboard@@PAVCThing@@@Z   [landed: ?Alloc@CTCHeroOnlineScoreboard@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00562ec0 +13    agree_pdb        ??0CTCHeroOnlineScoreboard@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroOnlineScoreboard: #include "engine/CTCHeroOnlineScoreboard.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,6 @@
+004d3fd0 CTCOpinionSource::Alloc RELOCATION_MATCH
+OK   004d3fd0 self   agree_pdb        ?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z
+FAIL 00771360 +16    split_fixable    ??0CTCOpinionSource@@QAE@PAVCThing@@@Z   [landed: ??0CTCOpinionSource@@QAE@AAVCThing@@@Z]
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCOpinionSource: #include "engine/CTCOpinionSource.h"
+NAME_GATE FAIL (2)

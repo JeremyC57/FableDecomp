@@ -1,0 +1,6 @@
+004d94ab CTCFlashOnHit::Alloc RELOCATION_MATCH
+OK   004d6292 +13    agree_pdb        ??0CTCFlashOnHit@@QAE@AAVCThing@@@Z
+FAIL 004d94ab self   split_fixable    ?CTCFlashOnHit_Alloc@@YIPAVCTCFlashOnHit@@PAVCThing@@@Z   [landed: ?Alloc@CTCFlashOnHit@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFlashOnHit: #include "engine/CTCFlashOnHit.h"
+NAME_GATE FAIL (2)

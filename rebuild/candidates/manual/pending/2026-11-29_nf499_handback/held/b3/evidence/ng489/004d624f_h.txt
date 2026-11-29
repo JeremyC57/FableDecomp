@@ -1,0 +1,6 @@
+004d624f CTCFadeOutAndIn::Alloc RELOCATION_MATCH
+FAIL 004d624f self   split_fixable    ?CTCFadeOutAndIn_Alloc@@YIPAVCTCFadeOutAndIn@@PAVCThing@@@Z   [landed: ?Alloc@CTCFadeOutAndIn@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   006c3c30 +13    agree_pdb        ??0CTCFadeOutAndIn@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFadeOutAndIn: #include "engine/CTCFadeOutAndIn.h"
+NAME_GATE FAIL (2)

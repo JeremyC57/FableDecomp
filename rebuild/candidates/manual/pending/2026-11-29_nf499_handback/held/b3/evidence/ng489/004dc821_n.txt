@@ -1,0 +1,6 @@
+004dc821 CTCInterestingToVillagers::Alloc RELOCATION_MATCH
+FAIL 004db0ca +13    split_fixable    ??0CTCInterestingToVillagers@@QAE@PAVCThing@@@Z   [landed: ??0CTCInterestingToVillagers@@QAE@AAVCThing@@@Z]
+OK   004dc821 self   agree_pdb        ?Alloc@CTCInterestingToVillagers@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInterestingToVillagers: #include "engine/CTCInterestingToVillagers.h"
+NAME_GATE FAIL (2)

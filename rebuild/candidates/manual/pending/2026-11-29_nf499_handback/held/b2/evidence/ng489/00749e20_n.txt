@@ -1,0 +1,5 @@
+00749e20 CTCCreatureGenerator::IsDepleted MATCH
+OK   00749e20 self   agree_pdb        ?IsDepleted@CTCCreatureGenerator@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureGenerator: #include "engine/CTCCreatureGenerator.h"
+FAIL LOCAL_CLASS ListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

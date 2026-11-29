@@ -1,0 +1,6 @@
+004d4a99 CTCDivineWrath::Alloc RELOCATION_MATCH
+OK   004d4a99 self   agree_pdb        ?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   0078ecd0 +16    agree_pdb        ??0CTCDivineWrath@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDivineWrath: #include "engine/CTCDivineWrath.h"
+NAME_GATE FAIL (1)

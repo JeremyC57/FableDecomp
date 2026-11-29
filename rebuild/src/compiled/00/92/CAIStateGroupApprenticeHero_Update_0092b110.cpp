@@ -113,7 +113,10 @@ public:
 
 struct CAIStateGroup_ApprenticeHero : CAIStateGroupBase {
     long NextFramePractice;                          // +0x14
-    bool PracticeAgainstApprentice();                // 0x0092A3F0
+    protected:
+    bool PracticeAgainstApprentice();
+    public:
+                // 0x0092A3F0
     protected: bool GoToLibrary(); public:                              // 0x0092ACE0
     protected: bool LookAtLeaderBoard(); public:                        // 0x0092AE70
     protected: bool LookAtMap(); public:                                // 0x0092AFE0

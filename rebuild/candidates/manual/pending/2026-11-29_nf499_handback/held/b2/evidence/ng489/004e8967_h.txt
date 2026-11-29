@@ -1,0 +1,6 @@
+004e8967 CTCInventoryClothing::Alloc RELOCATION_MATCH
+OK   004e7cc3 +16    agree_pdb        ??0CTCInventoryClothing@@QAE@AAVCThing@@@Z
+FAIL 004e8967 self   split_fixable    ?CTCInventoryClothing_Alloc@@YIPAVCTCInventoryClothing@@PAVCThing@@@Z   [landed: ?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryClothing: #include "engine/CTCInventoryClothing.h"
+NAME_GATE FAIL (2)

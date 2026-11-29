@@ -1,0 +1,93 @@
+##### 0049bb30 ALL_EQ sections=2 renames=?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIXPAVCGameJoystickManager@@PAXH@Z -> ?SetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QAEXJ@Z
+
+##### 004d297b ALL_EQ sections=2 renames=?CTCPhysicsStandard_Alloc@@YIPAUCTCPhysicsStandard@@PAVCThing@@@Z -> ?Alloc@CTCPhysicsStandard@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d2f46 ALL_EQ sections=2 renames=?CTCInventoryMagic_Alloc@@YIPAVCTCInventoryMagic@@PAVCThing@@@Z -> ?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d30a8 ALL_EQ sections=2 renames=?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z -> ?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d32da ALL_EQ sections=2 renames=?CTCDoor_Alloc@@YIPAVCTCDoor@@PAVCThing@@@Z -> ?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d3887 ALL_EQ sections=2 renames=?CTCExplodingObject_Alloc@@YIPAVCTCExplodingObject@@PAVCThing@@@Z -> ?Alloc@CTCExplodingObject@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d3c31 ALL_EQ sections=2 renames=?CTCShapeManager_Alloc@@YIPAVCTCShapeManager@@PAVCThing@@@Z -> ?Alloc@CTCShapeManager@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d3d69 ALL_EQ sections=2 renames=?CTCEnemy_Alloc@@YIPAVCTCEnemy@@PAVCThing@@@Z -> ?Alloc@CTCEnemy@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d41af ALL_EQ sections=2 renames=?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z -> ?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d44b8 ALL_EQ sections=2 renames=?CTCAnimationComplex_Alloc@@YIPAVCTCAnimationComplex@@PAVCThing@@@Z -> ?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d4a69 ALL_EQ sections=2 renames=?CTCBerserk_Alloc@@YIPAVCTCBerserk@@PAVCThing@@@Z -> ?Alloc@CTCBerserk@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d4a99 ALL_EQ sections=2 renames=?CTCDivineWrath_Alloc@@YIPAVCTCDivineWrath@@PAVCThing@@@Z -> ?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d4acc ALL_EQ sections=2 renames=?CTCUnholyPower_Alloc@@YIPAVCTCUnholyPower@@PAVCThing@@@Z -> ?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d4b12 ALL_EQ sections=2 renames=?CTCForcePushed_Alloc@@YIPAVCTCForcePushed@@PAVCThing@@@Z -> ?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d57c7 ALL_EQ sections=2 renames=?CTCHeroReceiveItems_Alloc@@YIPAVCTCHeroReceiveItems@@PAVCThing@@@Z -> ?Alloc@CTCHeroReceiveItems@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d59de ALL_EQ sections=2 renames=?CTCTavernGameCoinGolf_Alloc@@YIPAVCTCTavernGameCoinGolf@@PAVCThing@@@Z -> ?Alloc@CTCTavernGameCoinGolf@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d5a44 ALL_EQ sections=2 renames=?CTCTavernGameCardPairs_Alloc@@YIPAUCTCTavernGameCardPairs@@PAVCThing@@@Z -> ?Alloc@CTCTavernGameCardPairs@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d65bc ALL_EQ sections=2 renames=?CTCOracleMinigame_Alloc@@YIPAVCTCOracleMinigame@@PAVCThing@@@Z -> ?Alloc@CTCOracleMinigame@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d66da ALL_EQ sections=2 renames=?CTCHeroOnlineScoreboard_Alloc@@YIPAVCTCHeroOnlineScoreboard@@PAVCThing@@@Z -> ?Alloc@CTCHeroOnlineScoreboard@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d7f42 ALL_EQ sections=2 renames=?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z -> ?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d86b7 ALL_EQ sections=2 renames=?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z -> ?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d877c ALL_EQ sections=2 renames=?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z -> ?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d9580 ALL_EQ sections=2 renames=?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z -> ?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d990e ALL_EQ sections=2 renames=?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z -> ?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004db0ad ALL_EQ sections=2 renames=?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z -> ?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004dc004 ALL_EQ sections=2 renames=?CTCActionUseReadable_Alloc@@YIPAVCTCActionUseReadable@@PAVCThing@@@Z -> ?Alloc@CTCActionUseReadable@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004dc5c7 ALL_EQ sections=2 renames=?CTCInventoryItem_Alloc@@YIPAVCTCInventoryItem@@PAVCThing@@@Z -> ?Alloc@CTCInventoryItem@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004dcdc4 ALL_EQ sections=2 renames=?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z -> ?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004e1006 ALL_EQ sections=2 renames=?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z -> ?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004e23ff ALL_EQ sections=2 renames=?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z -> ?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004e8967 ALL_EQ sections=2 renames=?CTCInventoryClothing_Alloc@@YIPAVCTCInventoryClothing@@PAVCThing@@@Z -> ?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 0057a5be ALL_EQ sections=2 renames=?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z -> ?SoberUp@CTCHeroStats@@QAEXXZ
+
+##### 005e3e70 ALL_EQ sections=2 renames=?CTCQuestCompletionUI_IsOverridingScreenFade@@YI_NPAVCTCQuestCompletionUI@@@Z -> ?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ
+
+##### 007449e0 ALL_EQ sections=2 renames=?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z -> ?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
+
+##### 00749e20 ALL_EQ sections=2 renames=?CTCCreatureGenerator_IsDepleted@@YI_NPAVCTCCreatureGenerator@@@Z -> ?IsDepleted@CTCCreatureGenerator@@QBE_NXZ
+
+##### 007e7460 ALL_EQ sections=2 renames=?CScriptGameResourceObjectScriptedThingBase_IsFollowingThing@@YI_NPAVCScriptGameResourceObjectScriptedThingBase@@@Z -> ?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+
+##### 0099f390 ALL_EQ sections=2 renames=?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z -> ?SetChar@CCharString@@QAEXJD@Z
+
+##### 009acca0 ALL_EQ sections=2 renames=?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z -> ?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z
+
+##### 009be800 NOT_EQ sections=2 renames=?CDisplayManager_IsSupportingCompressedTextures@@YIDPAVCDisplayManager@@@Z -> ?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ
+  DATA ('COMDAT', '?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ', '.text')
+##### 00a02710 ALL_EQ sections=2 renames=?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z -> ?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z
+
+##### 00a5c5c0 NOT_EQ sections=4 renames=?SetCapacity@CSimpleMemoryPool@@QAEXI@Z -> ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+  ADDED ('COMDAT', '??_C@_0L@JEPNAAEG@SETCAP_OK?6?$AA@', '.rdata')
+  ADDED ('COMDAT', '_main', '.text')
+  DEF delta -[] +['??_C@_0L@JEPNAAEG@SETCAP_OK?6?$AA@', '_main']
+  UND delta -[] +['_printf'] (expected -[] +[])
+##### 00b50c80 NOT_EQ sections=5 renames=?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z -> ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+  ADDED ('COMDAT', '??_C@_0BE@FPMMOGHD@00b50c80_TEST?5FAIL?6?$AA@', '.rdata')
+  ADDED ('COMDAT', '??_C@_0BE@KCJNFEED@00b50c80_TEST?5PASS?6?$AA@', '.rdata')
+  ADDED ('COMDAT', '_main', '.text')
+  DEF delta -[] +['??_C@_0BE@FPMMOGHD@00b50c80_TEST?5FAIL?6?$AA@', '??_C@_0BE@KCJNFEED@00b50c80_TEST?5PASS?6?$AA@', '_main']
+  UND delta -[] +['__fltused', '_free', '_malloc', '_printf'] (expected -[] +[])
+##### 00bd9ac0 ALL_EQ sections=2 renames=?CEngineLandscapeMemoryManager_FrameStart@@YIXPAVCEngineLandscapeMemoryManager@@@Z -> ?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ
+

@@ -1,0 +1,6 @@
+004d5a11 CTCTavernGameCardSorting::Alloc RELOCATION_MATCH
+FAIL 004d5a11 self   split_fixable    ?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z   [landed: ?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   007d5ad0 +16    agree_pdb        ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCTavernGameCardSorting: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

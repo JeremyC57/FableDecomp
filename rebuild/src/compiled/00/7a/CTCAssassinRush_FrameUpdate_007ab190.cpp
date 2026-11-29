@@ -132,7 +132,10 @@ class CTCAssassinRush : public CTCBase {
     void CreateTrailingEffect();
     public:
                         // 0x007A9FE0
-    void RushForwards();                                // 0x007AAC50
+    private:
+    void RushForwards();
+    public:
+                                // 0x007AAC50
     void CancelMove();                                  // 0x007AA480
     void FrameUpdate();
 };

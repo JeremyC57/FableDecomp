@@ -1,0 +1,3 @@
+0099f390 CCharString::SetChar LEAF_MISMATCH(?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z))
+  WARN leaf '?SetChar@CCharString@@QAEXJD@Z' matches no symbol in 0099f390.obj; graded the largest function

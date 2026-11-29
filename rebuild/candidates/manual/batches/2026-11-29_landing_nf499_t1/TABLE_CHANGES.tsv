@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+replace	?AddCameraTagFromText@CSubtitledMessage@@QAE_NMABVCCharString@@@Z -> ?AddCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z	004cdc40	004ce4e0	NF499 t1: binder 004ce4e0 now references the PDB spelling of 004cdc40
+replace	?UpdateCurfew@CTCVillage@@QAEXXZ -> ?UpdateCurfew@CTCVillage@@AAEXXZ	0065ad37	0065c781	NF499 t1: binder 0065c781 now references the PDB spelling of 0065ad37
+replace	?RushForwards@CTCAssassinRush@@QAEXXZ -> ?RushForwards@CTCAssassinRush@@AAEXXZ	007aac50	007ab190	NF499 t1: binder 007ab190 now references the PDB spelling of 007aac50
+replace	?UpdateSwoop@CTCCreatureFlyInCircles@@QAEXAAVC3DVector@@0@Z -> ?UpdateSwoop@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z	007dd540	007de030	NF499 t1: binder 007de030 now references the PDB spelling of 007dd540
+replace	?UpdateHitThings@CTCDExplosion@@QAEXABVC3DVector@@0@Z -> ?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z	0080cd40	0080d750	NF499 t1: binder 0080d750 now references the PDB spelling of 0080cd40
+replace	?PerformPossibleDamageAction@CCombatActionBase@@QAEXM@Z -> ?PerformPossibleDamageAction@CCombatActionBase@@IAEXM@Z	008591e0	008597a0	NF499 t1: binder 008597a0 now references the PDB spelling of 008591e0
+replace	?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@QAE_NXZ -> ?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ	0092a3f0	0092b110	NF499 t1: binder 0092b110 now references the PDB spelling of 0092a3f0
+replace	?GoToWell@CAIStateGroup_MinionPutOutFires@@QAE_NXZ -> ?GoToWell@CAIStateGroup_MinionPutOutFires@@AAE_NXZ	00935c40	00936020	NF499 t1: binder 00936020 now references the PDB spelling of 00935c40
+replace	?GetHelperDataFromFileData@CPhysicsMesh@@QAEXABVC3DMeshFile@@@Z -> ?GetHelperDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	00a6d0e0	00a6da40	NF499 t1: binder 00a6da40 now references the PDB spelling of 00a6d0e0

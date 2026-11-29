@@ -1,0 +1,3 @@
+007e7440 CScriptGameResourceObjectScriptedThingBase::UnsheatheWeapons LEAF_MISMATCH(?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons))
+  WARN leaf '?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ' matches no symbol in 007e7440.obj; graded the largest function

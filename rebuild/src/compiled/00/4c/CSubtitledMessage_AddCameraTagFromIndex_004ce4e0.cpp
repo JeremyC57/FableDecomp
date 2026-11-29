@@ -47,7 +47,10 @@ template <class T> class CDefPointer { public:
 };
 class CSubtitledMessage {
 public:
-    bool AddCameraTagFromText(float time, const CCharString& text);   // 0x004CDC40
+    private:
+    bool AddCameraTagFromText(float time, const CCharString& text);
+    public:
+   // 0x004CDC40
     private:
     bool AddCameraTagFromIndex(long index, float time, CDefPointer<const CGlobalDef> def);
     public:

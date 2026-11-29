@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCFadeOutAndIn@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCFadeOutAndIn::Alloc(CThing&) -- factory: new CTCFadeOutAndIn(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D624F, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCFadeOutAndIn { public:
     unsigned char _body[0x24];       // sizeof(CTCFadeOutAndIn) = 0x24
     CTCFadeOutAndIn(CThing& owner);                   // 0x006C3C30
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCFadeOutAndIn* __fastcall CTCFadeOutAndIn_Alloc(CThing* owner)
+CTCBase* __fastcall CTCFadeOutAndIn::Alloc(CThing& owner)
 {
-    return new CTCFadeOutAndIn(*owner);
+    return (CTCBase*)new CTCFadeOutAndIn(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCFadeOutAndIn_Alloc -> the PDB static member CTCFadeOutAndIn::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

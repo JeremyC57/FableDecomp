@@ -1,0 +1,6 @@
+004dc78f CTCExpression::Alloc RELOCATION_MATCH
+FAIL 004db050 +13    split_fixable    ??0CTCExpression@@QAE@PAVCThing@@@Z   [landed: ??0CTCExpression@@QAE@AAVCThing@@@Z]
+FAIL 004dc78f self   split_fixable    ?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z   [landed: ?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCExpression: #include "engine/CTCExpression.h"
+NAME_GATE FAIL (3)

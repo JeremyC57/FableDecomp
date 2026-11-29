@@ -1,0 +1,7 @@
+00b50c80 CEngineWeatherRenderer::AddWeatherMask MATCH
+FAIL 00b50c80 self   split_fixable    ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z   [landed: ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CWeatherMask: #include "engine/CWeatherMask.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineWeatherRenderer: #include "engine/CEngineWeatherRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWeatherMask: #include "engine/CWeatherMask.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineWeatherRenderer: #include "engine/CEngineWeatherRenderer.h"
+NAME_GATE FAIL (5)

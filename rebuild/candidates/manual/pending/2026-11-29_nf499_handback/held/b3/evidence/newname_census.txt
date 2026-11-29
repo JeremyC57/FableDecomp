@@ -1,0 +1,43 @@
+conflicts=0 of 42; includers=0
+004d2a44	?Alloc@CTCRandomAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d2c12	?Alloc@CTCActionUseBuyOrSteal@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d2f13	?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d3f50	?Alloc@CTCHeroOpinionDeedLog@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d3fd0	?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d4759	?Alloc@CTCBoastingCrowdControl@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004d4b42	?Alloc@CTCRegionDisplay@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d4bde	?Alloc@CTCSummonSpell@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d4c58	?Alloc@CTCBulletTime@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d4d1b	?Alloc@CTCForcePushPower@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d5600	?Alloc@CTCDrainLife@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d5630	?Alloc@CTCHealLife@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d5660	?Alloc@CTCGhostSword@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d5723	?Alloc@CTCFireballSpell@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d580d	?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d5896	?Alloc@CTCMultiStrike@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004d5a11	?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004d6135	?Alloc@CTCQuickAccessMenu@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d624f	?Alloc@CTCFadeOutAndIn@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d62ed	?Alloc@CTCQuestCompletionUI@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d7ae9	?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d81e6	?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d85ff	?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d8638	?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d8942	?Alloc@CTCCombatLeader@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004d908d	?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d92e8	?Alloc@CTCAmbientBird@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d94ab	?Alloc@CTCFlashOnHit@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004daf2e	?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004daf4b	?Alloc@CTCCreatedEntity@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004dafca	?Alloc@CTCDCameraPoint@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004db124	?Alloc@CTCTavernTankard@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004dc78f	?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004dc821	?Alloc@CTCInterestingToVillagers@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources
+004dcc99	?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004dcf15	?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004e0827	?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004e0984	?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004ea695	?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+007e7400	?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	UND 00d2c530; UND 00db09e0; UND 00db2b10; UND 00f0d630; UND 00ea59e0; UND 00e07640; UND 00e0f8a0; UND 00d328c0; UND 00ef4b40; UND 00ec68a0
+007e7430	?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	UND 00d2c530; UND 00ef8d30
+007e7440	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	UND 00d2c530; UND 00ef8d30

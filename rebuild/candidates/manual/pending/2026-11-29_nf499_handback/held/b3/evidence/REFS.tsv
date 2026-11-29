@@ -1,0 +1,85 @@
+symbol	status	addresses	locked_not_compiled
+?Alloc@CTCBoastingCrowdControl@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCMultiStrike@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCCombatLeader@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCCreatedEntity@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCTavernTankard@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCInterestingToVillagers@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?CTCRandomAppearanceMorph_Alloc@@YIPAVCTCRandomAppearanceMorph@@PAVCThing@@@Z	NONE		
+?Alloc@CTCRandomAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCActionUseBuyOrSteal_Alloc@@YIPAUCTCActionUseBuyOrSteal@@PAVCThing@@@Z	NONE		
+?Alloc@CTCActionUseBuyOrSteal@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z	NONE		
+?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCHeroOpinionDeedLog_Alloc@@YIPAVCTCHeroOpinionDeedLog@@PAVCThing@@@Z	NONE		
+?Alloc@CTCHeroOpinionDeedLog@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z	NONE		
+?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCBoastingCrowdControl_Alloc@@YIPAVCTCBoastingCrowdControl@@PAVCThing@@@Z	NONE		
+?CTCRegionDisplay_Alloc@@YIPAVCTCRegionDisplay@@PAVCThing@@@Z	NONE		
+?Alloc@CTCRegionDisplay@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCSummonSpell_Alloc@@YIPAVCTCSummonSpell@@PAVCThing@@@Z	NONE		
+?Alloc@CTCSummonSpell@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCBulletTime_Alloc@@YIPAVCTCBulletTime@@PAVCThing@@@Z	NONE		
+?Alloc@CTCBulletTime@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCForcePushPower_Alloc@@YIPAVCTCForcePushPower@@PAVCThing@@@Z	NONE		
+?Alloc@CTCForcePushPower@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCDrainLife_Alloc@@YIPAVCTCDrainLife@@PAVCThing@@@Z	NONE		
+?Alloc@CTCDrainLife@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCHealLife_Alloc@@YIPAVCTCHealLife@@PAVCThing@@@Z	NONE		
+?Alloc@CTCHealLife@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCGhostSword_Alloc@@YIPAVCTCGhostSword@@PAVCThing@@@Z	NONE		
+?Alloc@CTCGhostSword@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCFireballSpell_Alloc@@YIPAVCTCFireballSpell@@PAVCThing@@@Z	NONE		
+?Alloc@CTCFireballSpell@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z	NONE		
+?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCMultiStrike_Alloc@@YIPAVCTCMultiStrike@@PAVCThing@@@Z	NONE		
+?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z	NONE		
+?CTCQuickAccessMenu_Alloc@@YIPAVCTCQuickAccessMenu@@PAVCThing@@@Z	NONE		
+?Alloc@CTCQuickAccessMenu@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCFadeOutAndIn_Alloc@@YIPAVCTCFadeOutAndIn@@PAVCThing@@@Z	NONE		
+?Alloc@CTCFadeOutAndIn@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCQuestCompletionUI_Alloc@@YIPAVCTCQuestCompletionUI@@PAVCThing@@@Z	NONE		
+?Alloc@CTCQuestCompletionUI@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z	NONE		
+?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z	NONE		
+?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z	NONE		
+?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z	NONE		
+?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCCombatLeader_Alloc@@YIPAVCTCCombatLeader@@PAVCPlayerGuiDef@@@Z	NONE		
+?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z	NONE		
+?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCAmbientBird_Alloc@@YIPAUCTCAmbientBird@@PAVCThing@@@Z	NONE		
+?Alloc@CTCAmbientBird@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCFlashOnHit_Alloc@@YIPAVCTCFlashOnHit@@PAVCThing@@@Z	NONE		
+?Alloc@CTCFlashOnHit@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z	NONE		
+?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCCreatedEntity_Alloc@@YIPAVCTCCreatedEntity@@PAVCInputProcessGameBaseInit@@@Z	NONE		
+?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z	NONE		
+?Alloc@CTCDCameraPoint@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z	NONE		
+?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z	NONE		
+?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z	NONE		
+?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z	NONE		
+?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z	NONE		
+?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z	NONE		
+?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z	NONE		
+?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z	NONE		
+?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CScriptGameResourceObjectScriptedThingBase_ClearAllActions@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE		
+?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	REFS	00d2c530,00db09e0,00db2b10,00f0d630,00ea59e0,00e07640,00e0f8a0,00d328c0,00ef4b40,00ec68a0	
+?CScriptGameResourceObjectScriptedThingBase_DropGenericBox@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE		
+?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	REFS	00d2c530,00ef8d30	
+?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE		
+?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ	REFS	00d2c530,00ef8d30	

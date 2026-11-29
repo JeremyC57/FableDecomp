@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCHeroOnlineScoreboard@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCHeroOnlineScoreboard::Alloc(CThing&) -- factory: new CTCHeroOnlineScoreboard(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D66DA, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -12,12 +13,16 @@
 // Naming (NF455, r454b): the callee 0x00562EC0 is ??0CTCHeroOnlineScoreboard@@QAE@AAVCThing@@@Z (both PDB name sets; was ??0CTCHeroOnlineScoreboard@@QAE@PAVCThing@@@Z), so it takes `*owner`: same bytes.
 class CThing;
 
+class CTCBase;
 class CTCHeroOnlineScoreboard { public:
     unsigned char _body[0x68];       // sizeof(CTCHeroOnlineScoreboard) = 0x68
     CTCHeroOnlineScoreboard(CThing& owner);                   // 0x00562EC0
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCHeroOnlineScoreboard* __fastcall CTCHeroOnlineScoreboard_Alloc(CThing* owner)
+CTCBase* __fastcall CTCHeroOnlineScoreboard::Alloc(CThing& owner)
 {
-    return new CTCHeroOnlineScoreboard(*owner);
+    return (CTCBase*)new CTCHeroOnlineScoreboard(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCHeroOnlineScoreboard_Alloc -> the PDB static member CTCHeroOnlineScoreboard::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

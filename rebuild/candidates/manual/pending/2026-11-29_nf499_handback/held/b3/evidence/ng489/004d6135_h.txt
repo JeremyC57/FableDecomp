@@ -1,0 +1,6 @@
+004d6135 CTCQuickAccessMenu::Alloc RELOCATION_MATCH
+FAIL 004d6135 self   split_fixable    ?CTCQuickAccessMenu_Alloc@@YIPAVCTCQuickAccessMenu@@PAVCThing@@@Z   [landed: ?Alloc@CTCQuickAccessMenu@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   006259e0 +13    agree_pdb        ??0CTCQuickAccessMenu@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCQuickAccessMenu: #include "engine/CTCQuickAccessMenu.h"
+NAME_GATE FAIL (2)

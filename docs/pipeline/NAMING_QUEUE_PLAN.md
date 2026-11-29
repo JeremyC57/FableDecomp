@@ -50,13 +50,13 @@ NF498's twelve streams (`pending/2026-11-29_nf498_handback/STREAMS.md`, `FAMILIE
 |---|---|---:|---:|---|---|---|
 | 1 | Caller respells (A) | 1,702 | 60 | 1 | binder generator from `T1_READY.tsv`; the rest follows the ports that block it | 901 behind live T3 port lines, 441 binder held, 253 data / vftable targets |
 | 2 | Self-access letters (A2) | 27 | 2 | 1 | one scripted pass | 25 behind live T3 lines |
-| 3 | RTTI emission (B) | 2,302 | 508 | 1 | inherited slot (the full slot list, R498-1), one vftable per unit | 917 deleting destructors whose fix emits a vftable (R487-1 stop; NF499 evidence); 595 T3; 259 class moves (header lane) |
+| 3 | RTTI emission (B) | 2,302 | 508 by name screen (not yet pre-screened) | 1 | inherited slot (the full slot list, R498-1), one vftable per unit | 917 deleting destructors whose fix emits a vftable (R487-1 stop; NF499 evidence); 595 T3; 259 class moves (header lane) |
 | 4 | CCountedPointer (C1) | 843 | not screened | 1 | generated respell | the pointee type per instance (718 identity) |
 | 5 | STL instances (C2) | 2,486 | not screened | 1 (agree_std) | name derived from the element type | a proof rule for the element type (2,212 identity) |
 | 6 | Invented templates (C3) | 765 | 0 | 1 or 2 | one identity ruling each, then generate | 645 shared made-up names (AutoTinyCountedHandle::Reset 279, CIVCP::Release 157, ...) |
 | 7 | Engine function templates (C4) | 217 | 0 | 1 | the template argument (`??$GetDef` / `Transfer` / `GFSerialise*`) | 209 identity |
 | 8 | Placeholder and unclassed (D) | 6,219 | 0 (382 by counting) | 1, else 2 | PDB object order and size (the R497-1 method); else unify | 4,893 identity; 1,114 shared names; `_$E1` / `_$E2` close by the R498-2 tracker rule (78 closed; of the 472 still open, 253 have no datum line in the binding table, a scripted witness pass, and 219 bind a datum not yet agree_pdb) |
-| 9 | split_fixable units (E) | 2,183 | 1,244 | 1 | the member-rename generator (NF499 pilot), then unit_fix waves | 496 class moves (header lane); 328 T3 |
+| 9 | split_fixable units (E) | 2,183 | ~63 by generator (NF499: 1,244 by name screen, 324 by pre-screen, 106 at the generator) | 1 | gen499 (NF499), then sub-shape routes: scope from the PDB spelling, constructor respell, flatten with the order gate | 496 class moves (header lane); 328 T3; 546 shape holds (PILOT.md) |
 | 10 | libpk / GameCODA (F) | 2,957 | 0 | 2 | match CODAApi.lib members by order and size | 2,583 identity; 79 SDK matches among the unverified |
 | 11 | Class rulings (G) | 141 | 0 | 1 | compile every split_pdb_multi pair; accept equal-grading folds (R498-5) | 13 unchecked pairs; 2 identity conflicts and 0x0052C7E0 to holds |
 | 12 | Real class, unknown member (X) | 1,657 | 0 | 1, else 2 | member order and size within the class's PDB object | 1,259 identity; 317 shared names |
@@ -114,8 +114,9 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 3. The per-family headers each Phase 3 / 4 family asks for.
 
 **Naming lane:** Phases 0 to 6 in order, one pass at a time.
-- Now: NF499, the member-rename generator pilot (package 9's 1,244), then the T1-ready 60, plus the vftable-unit evidence for the 917.
-- Next: the 508 RTTI member renames through the same generator; the unverified letter respells; package 11.
+- Done: NF499 built gen499 and landed 42 (9 T1 binders, 33 alloc rows).
+- Now: NF500, the deleting-destructor units (R499-6: 3 classes, then 101 by generator), the 30 held alloc rows, the flatten order gate, and a pre-screen of the 508 RTTI renames.
+- Next: the scope route (R499-5); the unverified letter respells; package 11.
 - The small hand units (owner ctor retypes, OWNERS35, nf497 b4, the SalFrame unit) fall under the 25-address rule. They run only
   where they unblock a family.
 
@@ -129,10 +130,12 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 - **Generators:** if a generator is still under 200 addresses per pass by its second pass, its family drops to state 2 (by unifying).
 - **Research:** one research pass per address. With no second source, the name is registered.
 - **Hand units:** only when one unblocks 25 or more addresses, or a Codex row.
-- **Budget (measured):** about 1,750 addresses are scripted-ready (1,244 + 508), plus 60 T1 and 382 that close by counting. At 200 per
-  pass that is about ten passes. The other ~19,000 are identity work: they close at generator rates only if the template and
-  object-order rules (packages 4-8, 12) generate; otherwise the stop rule drops a family to state 2. The old figure (about 200 passes)
-  holds only if those identity generators reach 200+ per pass.
+- **Budget (measured, NF499):** the generator lands about 63 of the 1,244 member renames (5%). Measured throughput is about 70 addresses
+  a pass (NF499: 42 landed + 30 re-emitting; nf490 / nf491: 75-87), so the open queue is near **280 passes**. Nothing measured supports
+  the earlier 200. The levers that could change this are the deleting-destructor units (917 addresses, R499-6) and the identity
+  generators for packages 4-8 and 12; the budget is re-measured after NF500.
+- **The stop rule never sends a split_fixable or rtti_identified family to state 2:** a best guess never goes over a known PDB name.
+  A failing generator there splits its family by sub-shape (NF499's `SUBSHAPE.tsv`), each with a route or a header-lane item.
 - **Burn-down:** at every landing, record each package's burn-down from `naming/status/HISTORY.tsv` in the table below. Re-rank the
   packages every four passes.
 
@@ -145,6 +148,9 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 | 2026-11-29 | HP3 | header lane | 8 | 16 rows |
 | 2026-11-29 | NF497 | 9 / 3 | 5 | 8 rows; R496-3 pilot held |
 | 2026-11-29 | NF498 | measure | 0 | Phase 0; 1 Leaf row (0x00C6BE60) |
+| 2026-11-29 | tracker | 8 / 1 | 78 + 85 | R498 rules: 78 `_$E` done, unmeasured 102 -> 17 |
+| 2026-11-29 | HP4 | header lane | 2 | 12 rows; 0 link duplicates |
+| 2026-11-29 | NF499 | 9 / 1 | 42 | 9 T1 + 33 alloc rows; 30 held (R499-2) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

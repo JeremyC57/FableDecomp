@@ -1,0 +1,6 @@
+004d9580 CTCObstacle::Alloc RELOCATION_MATCH
+FAIL 004d63fb +13    split_fixable    ??0CTCObstacle@@QAE@PAVCPlayerGuiDef@@@Z   [landed: ??0CTCObstacle@@QAE@AAVCThing@@@Z]
+OK   004d9580 self   agree_pdb        ?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCObstacle: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

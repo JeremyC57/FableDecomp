@@ -1,0 +1,6 @@
+004d4b42 CTCRegionDisplay::Alloc RELOCATION_MATCH
+FAIL 004d4b42 self   split_fixable    ?CTCRegionDisplay_Alloc@@YIPAVCTCRegionDisplay@@PAVCThing@@@Z   [landed: ?Alloc@CTCRegionDisplay@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   006398b0 +13    agree_pdb        ??0CTCRegionDisplay@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCRegionDisplay: #include "engine/CTCRegionDisplay.h"
+NAME_GATE FAIL (2)

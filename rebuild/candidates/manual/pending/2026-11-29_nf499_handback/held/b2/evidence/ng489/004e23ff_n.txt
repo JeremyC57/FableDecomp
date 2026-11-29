@@ -1,0 +1,6 @@
+004e23ff CTCNamedUserActionPoints::Alloc RELOCATION_MATCH
+FAIL 004e0398 +13    split_fixable    ??0CTCNamedUserActionPoints@@QAE@PAVCThing@@@Z   [landed: ??0CTCNamedUserActionPoints@@QAE@AAVCThing@@@Z]
+OK   004e23ff self   agree_pdb        ?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCNamedUserActionPoints: #include "engine/CTCNamedUserActionPoints.h"
+NAME_GATE FAIL (2)

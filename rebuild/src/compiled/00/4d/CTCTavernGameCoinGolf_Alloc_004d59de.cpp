@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCTavernGameCoinGolf@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCTavernGameCoinGolf::Alloc(CThing&) -- factory: new CTCTavernGameCoinGolf(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D59DE, oracle length 32 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -12,12 +13,16 @@
 // Naming (NF455, r454b): the callee 0x007D49E0 is ??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z (both PDB name sets; was ??0CTCTavernGameCoinGolf@@QAE@PAVCThing@@@Z), so it takes `*owner`: same bytes.
 class CThing;
 
+class CTCBase;
 class CTCTavernGameCoinGolf { public:
     unsigned char _body[0x180];       // sizeof(CTCTavernGameCoinGolf) = 0x180
     CTCTavernGameCoinGolf(CThing& owner);                   // 0x007D49E0
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCTavernGameCoinGolf* __fastcall CTCTavernGameCoinGolf_Alloc(CThing* owner)
+CTCBase* __fastcall CTCTavernGameCoinGolf::Alloc(CThing& owner)
 {
-    return new CTCTavernGameCoinGolf(*owner);
+    return (CTCBase*)new CTCTavernGameCoinGolf(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCTavernGameCoinGolf_Alloc -> the PDB static member CTCTavernGameCoinGolf::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

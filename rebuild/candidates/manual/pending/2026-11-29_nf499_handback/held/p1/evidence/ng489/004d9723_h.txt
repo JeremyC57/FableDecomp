@@ -1,0 +1,6 @@
+004d9723 CTCFireRangedWeaponOnLeavingStateGroup::Alloc RELOCATION_MATCH
+FAIL 004d656f +13    split_fixable    ??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@PAVCThing@@@Z   [landed: ??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@AAVCThing@@@Z]
+FAIL 004d9723 self   split_fixable    ?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z   [landed: ?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCFireRangedWeaponOnLeavingStateGroup: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

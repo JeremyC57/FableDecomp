@@ -123,7 +123,10 @@ class CCombatActionBase : public CCreatureActionBase { public:      // retail si
     unsigned char    _pad108[0x114 - 0x108];
     class CStrikeEvent; protected: CStrikeEvent* GetPActiveStrikeEvent(); public:   // 0x00856E50 (Ego_r + FableWin; NF334, was GetFirstActiveStrikeEvent)
     CThing* GetWeaponUsedInStrikeAction() const;             // 0x00857070
-    void PerformPossibleDamageAction(float fraction);  // 0x008591E0
+    protected:
+    void PerformPossibleDamageAction(float fraction);
+    public:
+  // 0x008591E0
     protected:
     void ProcessStrikeEvents();
     public:

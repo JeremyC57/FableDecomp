@@ -1,0 +1,6 @@
+004d85ff CTCDRegionEntrance::Alloc RELOCATION_MATCH
+FAIL 004d42b2 +13    split_fixable    ??0CTCDRegionEntrance@@QAE@PAVCThing@@@Z   [landed: ??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z]
+OK   004d85ff self   agree_pdb        ?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCDRegionEntrance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

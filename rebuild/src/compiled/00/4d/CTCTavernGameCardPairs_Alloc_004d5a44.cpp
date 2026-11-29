@@ -1,3 +1,4 @@
+// Leaf: ?Alloc@CTCTavernGameCardPairs@@SIPAVCTCBase@@AAVCThing@@@Z
 
 // Naming (NF198, 2026-11-20, q11993): the CTCTavernGameCard* constructors take the PDB CThing& (Ego_r.pdb + FableWin.pdb
 //   ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z 0x008F1CD0, ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z 0x007D5AD0,
@@ -16,12 +17,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 struct CTCTavernGameCardPairs {
     unsigned char _body[0x330];       // sizeof(CTCTavernGameCardPairs) = 0x330
     CTCTavernGameCardPairs(CThing& owner);                   // 0x007D7520
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCTavernGameCardPairs* __fastcall CTCTavernGameCardPairs_Alloc(CThing* owner)
+CTCBase* __fastcall CTCTavernGameCardPairs::Alloc(CThing& owner)
 {
-    return new CTCTavernGameCardPairs(*owner);
+    return (CTCBase*)new CTCTavernGameCardPairs(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCTavernGameCardPairs_Alloc -> the PDB static member CTCTavernGameCardPairs::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

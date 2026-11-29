@@ -1,0 +1,6 @@
+004db124 CTCTavernTankard::Alloc RELOCATION_MATCH
+FAIL 004d8b3c +13    split_fixable    ??0CTCTavernTankard@@QAE@PAVCInputProcessGameBaseInit@@@Z   [landed: ??0CTCTavernTankard@@QAE@AAVCThing@@@Z]
+FAIL 004db124 self   split_fixable    ?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z   [landed: ?Alloc@CTCTavernTankard@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernTankard: #include "engine/CTCTavernTankard.h"
+NAME_GATE FAIL (3)

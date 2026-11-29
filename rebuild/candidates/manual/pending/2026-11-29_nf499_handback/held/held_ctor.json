@@ -1,0 +1,152 @@
+{
+"004d9723": [
+"p1",
+"??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@PAVCThing@@@Z",
+"??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@AAVCThing@@@Z"
+],
+"004daf85": [
+"p1",
+"??0CTCGeneratedCreature@@QAE@PAVCInputProcessGameBaseInit@@@Z",
+"??0CTCGeneratedCreature@@QAE@AAVCThing@@@Z"
+],
+"004e746d": [
+"p1",
+"??0CTCSearchableContainer@@QAE@PAVCPlayerGuiDef@@@Z",
+"??0CTCSearchableContainer@@QAE@AAVCThing@@@Z"
+],
+"004d30a8": [
+"b2",
+"??0CTCInventoryQuests@@QAE@PAVCThing@@@Z",
+"??0CTCInventoryQuests@@QAE@AAVCThing@@@Z"
+],
+"004d41af": [
+"b2",
+"??0CTCFamilyMember@@QAE@PAVCThing@@@Z",
+"??0CTCFamilyMember@@QAE@AAVCThing@@@Z"
+],
+"004d7f42": [
+"b2",
+"??0CTCCupboard@@QAE@PAVCThing@@@Z",
+"??0CTCCupboard@@QAE@AAVCThing@@@Z"
+],
+"004d86b7": [
+"b2",
+"??0CTCCreatureHive@@QAE@PAVCThing@@@Z",
+"??0CTCCreatureHive@@QAE@AAVCThing@@@Z"
+],
+"004d877c": [
+"b2",
+"??0CTCSwitchableNavigation@@QAE@PAVCPlayerGuiDef@@@Z",
+"??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z"
+],
+"004d9580": [
+"b2",
+"??0CTCObstacle@@QAE@PAVCPlayerGuiDef@@@Z",
+"??0CTCObstacle@@QAE@AAVCThing@@@Z"
+],
+"004d990e": [
+"b2",
+"??0CTCAbsorbHits@@QAE@PAVCPlayerGuiDef@@@Z",
+"??0CTCAbsorbHits@@QAE@AAVCThing@@@Z"
+],
+"004db0ad": [
+"b2",
+"??0CTCSinglePersonOccupiable@@QAE@PAVCInputProcessGameBaseInit@@@Z",
+"??0CTCSinglePersonOccupiable@@QAE@AAVCThing@@@Z"
+],
+"004dcdc4": [
+"b2",
+"??0CTCDRumble@@QAE@PAVCThing@@@Z",
+"??0CTCDRumble@@QAE@AAVCThing@@@Z"
+],
+"004e1006": [
+"b2",
+"??0CTCTargetingSpirit@@QAE@PAVCThing@@@Z",
+"??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z"
+],
+"004e23ff": [
+"b2",
+"??0CTCNamedUserActionPoints@@QAE@PAVCThing@@@Z",
+"??0CTCNamedUserActionPoints@@QAE@AAVCThing@@@Z"
+],
+"004d2f13": [
+"b3",
+"??0CTCInventoryMap@@QAE@PAVCThing@@@Z",
+"??0CTCInventoryMap@@QAE@AAVCThing@@@Z"
+],
+"004d3fd0": [
+"b3",
+"??0CTCOpinionSource@@QAE@PAVCThing@@@Z",
+"??0CTCOpinionSource@@QAE@AAVCThing@@@Z"
+],
+"004d580d": [
+"b3",
+"??0CTCGold@@QAE@PAVCThing@@@Z",
+"??0CTCGold@@QAE@AAVCThing@@@Z"
+],
+"004d7ae9": [
+"b3",
+"??0CTCUndeadSoul@@QAE@PAX@Z",
+"??0CTCUndeadSoul@@QAE@AAVCThing@@@Z"
+],
+"004d81e6": [
+"b3",
+"??0CTCCameraPointFixedPoint@@QAE@PAVCThing@@@Z",
+"??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z"
+],
+"004d85ff": [
+"b3",
+"??0CTCDRegionEntrance@@QAE@PAVCThing@@@Z",
+"??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z"
+],
+"004d8638": [
+"b3",
+"??0CTCActivationTrigger@@QAE@PAVCThing@@@Z",
+"??0CTCActivationTrigger@@QAE@AAVCThing@@@Z"
+],
+"004d908d": [
+"b3",
+"??0CTCTavernGameMaster@@QAE@PAVCPlayerGuiDef@@@Z",
+"??0CTCTavernGameMaster@@QAE@AAVCThing@@@Z"
+],
+"004daf2e": [
+"b3",
+"??0CTCExclusiveUse@@QAE@PAVCInputProcessGameBaseInit@@@Z",
+"??0CTCExclusiveUse@@QAE@AAVCThing@@@Z"
+],
+"004dafca": [
+"b3",
+"??0CTCDCameraPoint@@QAE@PAVCThing@@@Z",
+"??0CTCDCameraPoint@@QAE@AAVCThing@@@Z"
+],
+"004dc78f": [
+"b3",
+"??0CTCExpression@@QAE@PAVCThing@@@Z",
+"??0CTCExpression@@QAE@AAVCThing@@@Z"
+],
+"004dcc99": [
+"b3",
+"??0CTCResurrectionItem@@QAE@PAVCThing@@@Z",
+"??0CTCResurrectionItem@@QAE@AAVCThing@@@Z"
+],
+"004dcf15": [
+"b3",
+"??0CTCHasName@@QAE@PAVCThing@@@Z",
+"??0CTCHasName@@QAE@AAVCThing@@@Z"
+],
+"004e0827": [
+"b3",
+"??0CTCActivationReceptorCreatureGenerator@@QAE@PAVCThing@@@Z",
+"??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z"
+],
+"004e0984": [
+"b3",
+"??0CTCCreatureItemLevitationNymph@@QAE@PAVCInputProcessGameBaseInit@@@Z",
+"??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z"
+],
+"004ea695": [
+"b3",
+"??0CTCCreatureHitNotification@@QAE@PAVCThing@@@Z",
+"??0CTCCreatureHitNotification@@QAE@AAVCThing@@@Z"
+]
+}

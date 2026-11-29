@@ -1,0 +1,87 @@
+symbol	status	addresses	locked_not_compiled
+?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY	4772 sources	
+?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIXPAVCGameJoystickManager@@PAXH@Z	NONE		
+?SetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QAEXJ@Z	REFS	00599d5c,00449e60,00496cf0	
+?CTCPhysicsStandard_Alloc@@YIPAUCTCPhysicsStandard@@PAVCThing@@@Z	NONE		
+?Alloc@CTCPhysicsStandard@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCInventoryMagic_Alloc@@YIPAVCTCInventoryMagic@@PAVCThing@@@Z	NONE		
+?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z	NONE		
+?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCDoor_Alloc@@YIPAVCTCDoor@@PAVCThing@@@Z	NONE		
+?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCExplodingObject_Alloc@@YIPAVCTCExplodingObject@@PAVCThing@@@Z	NONE		
+?Alloc@CTCExplodingObject@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCShapeManager_Alloc@@YIPAVCTCShapeManager@@PAVCThing@@@Z	NONE		
+?Alloc@CTCShapeManager@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCEnemy_Alloc@@YIPAVCTCEnemy@@PAVCThing@@@Z	NONE		
+?Alloc@CTCEnemy@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z	NONE		
+?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCAnimationComplex_Alloc@@YIPAVCTCAnimationComplex@@PAVCThing@@@Z	NONE		
+?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCBerserk_Alloc@@YIPAVCTCBerserk@@PAVCThing@@@Z	NONE		
+?Alloc@CTCBerserk@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCDivineWrath_Alloc@@YIPAVCTCDivineWrath@@PAVCThing@@@Z	NONE		
+?CTCUnholyPower_Alloc@@YIPAVCTCUnholyPower@@PAVCThing@@@Z	NONE		
+?CTCForcePushed_Alloc@@YIPAVCTCForcePushed@@PAVCThing@@@Z	NONE		
+?CTCHeroReceiveItems_Alloc@@YIPAVCTCHeroReceiveItems@@PAVCThing@@@Z	NONE		
+?Alloc@CTCHeroReceiveItems@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCTavernGameCoinGolf_Alloc@@YIPAVCTCTavernGameCoinGolf@@PAVCThing@@@Z	NONE		
+?Alloc@CTCTavernGameCoinGolf@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCTavernGameCardPairs_Alloc@@YIPAUCTCTavernGameCardPairs@@PAVCThing@@@Z	NONE		
+?Alloc@CTCTavernGameCardPairs@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCOracleMinigame_Alloc@@YIPAVCTCOracleMinigame@@PAVCThing@@@Z	NONE		
+?Alloc@CTCOracleMinigame@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCHeroOnlineScoreboard_Alloc@@YIPAVCTCHeroOnlineScoreboard@@PAVCThing@@@Z	NONE		
+?Alloc@CTCHeroOnlineScoreboard@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z	NONE		
+?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z	NONE		
+?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z	NONE		
+?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z	NONE		
+?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z	NONE		
+?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z	NONE		
+?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCActionUseReadable_Alloc@@YIPAVCTCActionUseReadable@@PAVCThing@@@Z	NONE		
+?Alloc@CTCActionUseReadable@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCInventoryItem_Alloc@@YIPAVCTCInventoryItem@@PAVCThing@@@Z	NONE		
+?Alloc@CTCInventoryItem@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z	NONE		
+?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z	NONE		
+?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z	NONE		
+?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCInventoryClothing_Alloc@@YIPAVCTCInventoryClothing@@PAVCThing@@@Z	NONE		
+?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z	REFS	004ee23f	
+?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z	NONE		
+?SoberUp@CTCHeroStats@@QAEXXZ	REFS	007ec710	
+?CTCQuestCompletionUI_IsOverridingScreenFade@@YI_NPAVCTCQuestCompletionUI@@@Z	NONE		
+?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ	REFS	006495a8	
+?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z	NONE		
+?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	REFS	0084a720,0090f1c0,007be0f9	
+?CTCCreatureGenerator_IsDepleted@@YI_NPAVCTCCreatureGenerator@@@Z	NONE		
+?IsDepleted@CTCCreatureGenerator@@QBE_NXZ	REFS	0089e9c0	
+?CScriptGameResourceObjectScriptedThingBase_IsFollowingThing@@YI_NPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE		
+?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	REFS	00d2c530,00e2ff00	
+?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z	NONE		
+?SetChar@CCharString@@QAEXJD@Z	REFS	009ae7c0	
+?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z	NONE		
+?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z	REFS	006b37a0,006b3600,006b3680,006b3800,006b38d0,006b3e60,00beab40,00b40bd0,00821a80,00b40260,00b412a0,00b40670	
+?CDisplayManager_IsSupportingCompressedTextures@@YIDPAVCDisplayManager@@@Z	NONE		
+?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ	REFS	00416c8a	
+?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z	NONE		
+?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z	REFS	00a892a0,00a98910,00b2c8e0,00a8ad40	00a67410,00a67860,00a67950,00a67a20
+?SetCapacity@CSimpleMemoryPool@@QAEXI@Z	NONE		
+?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	REFS	00a5c570,00a4fe60,00a50c20	
+?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z	NONE		
+?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z	REFS	00bb6b50	
+?CEngineLandscapeMemoryManager_FrameStart@@YIXPAVCEngineLandscapeMemoryManager@@@Z	NONE		
+?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ	REFS	00b68610	

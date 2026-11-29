@@ -1,0 +1,12 @@
+id	kind	addresses	what	evidence
+F499-1	generator	29 (pool)	namespaced alloc classes: the class model must move into its namespace, which moves the constructor binding (a constructor-binder respell unit)	work/g_proj/LEDGER.tsv `namespaced`
+F499-2	generator	34 (pool)	access route gaps: special members (`??1` x8, operators), convention changes (`QAI` -> `QAE` R493-4; `SA` -> `SI`), class-type returns mis-routed as access (they are return retypes)	work/g_proj/LEDGER.tsv access holds; work/g_proj/access.log
+F499-3	generator	21 (pool)	sr491 / hdrdecl491s cannot read `operator()` (UNKNOWN_SPECIAL: no identifier); the CThingFilter_* functors	work/g_proj/hdr/hdr.tsv
+F499-4	generator	18 (pool)	pick491 drops a row whose self_symbols.tsv has no line (Leaf-only rows); read the Leaf as the current self	work/g_proj/LEDGER.tsv `pick491 dropped`
+F499-5	debt	alloc family	the X_Alloc rows keep the constructor call on its HEAD stand-in binding through `((P*)&owner)`; respell the constructor binders when the class-type retype pilot (R489-3) runs	tools/alloc499.py, RULINGS R499-4
+F499-6	identity	18 (pool)	alloc rows whose constructor is not agree_pdb (13 agree_unverified, 3 split_fixable, 2 split_unknown): the factory's class waits for its constructor's identity	work/g_proj/alloc_idchk/GEN.tsv
+F499-7	header	10 + 8	pre-screen `header` rows (a shared header declares the old type) and flatten rows whose header lacks the member (add-only opt-in): HP lane	work/pre_E/PRESCREEN.tsv, work/g_proj/LEDGER.tsv
+F499-8	tracker	-	the access_fix edit moves a trailing `// 0x...` comment below the access label it adds (cosmetic, existing behaviour)	batches/t1/rows/*.cpp
+F499-9	generator	7 (pool)	flatten rows whose own test calls the old free function: run the test through the locator (as sr491 role `test`) instead of declining	work/g_proj/LEDGER.tsv
+F499-10	findings	3 classes (all lane vftables)	lane rows compile without /GR (VC7.1 default; 2 catalog rows carry it): every emitted ??_7 lacks the Complete Object Locator dword retail has before it. vland grades functions only, so no grade sees it; a FINDINGS_LOG line for whoever grades vftable data	work/vt/ANALYSIS.txt
+F499-11	census	3 (b2)	new-name census TOO_MANY for ?Alloc@CTCDivineWrath / CTCUnholyPower / CTCForcePushed: their class headers declare Alloc, so the R487-2 waiver makes 4,772 sources candidates; a scoped text screen for an out-of-line `X::Alloc(` body would clear them	batches/b2/evidence/GATES.tsv

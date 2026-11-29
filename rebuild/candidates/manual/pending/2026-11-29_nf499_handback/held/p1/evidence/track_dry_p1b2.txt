@@ -1,0 +1,47 @@
+p1 TABLE_CHANGES: {} misses 0
+p1 TABLE_CHANGES: multi-target before 1 after 1 new []
+p1 HAND_TABLE_CHANGES: {} misses 0
+p1 HAND_TABLE_CHANGES: multi-target before 1 after 1 new []
+p1 SELF_SYMBOLS applied 4 of 4
+b2 TABLE_CHANGES: {} misses 0
+b2 TABLE_CHANGES: multi-target before 1 after 1 new []
+b2 HAND_TABLE_CHANGES: {} misses 0
+b2 HAND_TABLE_CHANGES: multi-target before 1 after 1 new []
+b2 SELF_SYMBOLS applied 29 of 30
+total 64204 {'agree_unverified': 3992, 'agree_std': 5223, 'agree_pdb': 31516, 'split_fixable': 4241, 'split_unknown': 6191, 'rtti_identified': 2302, 'agree_descriptive': 2024, 'standin': 8557, 'rtti_conflict': 98, 'split_pdb_multi': 43, 'unmeasured': 17} tiers {'T3': 19660, 'T1': 1702, 'T2': 27} queue {'open': 1180, 'partial': 2949, 'closed': 6614, 'untracked': 2894, 'no_binding': 247}
+status changes: {('split_fixable', 'agree_pdb'): 34, ('agree_unverified', 'agree_pdb'): 1}
+   0042d9e0 split_fixable -> agree_pdb
+   004d297b split_fixable -> agree_pdb
+   004d2f46 split_fixable -> agree_pdb
+   004d30a8 split_fixable -> agree_pdb
+   004d32da split_fixable -> agree_pdb
+   004d3887 split_fixable -> agree_pdb
+   004d3c31 split_fixable -> agree_pdb
+   004d3d69 split_fixable -> agree_pdb
+   004d41af split_fixable -> agree_pdb
+   004d44b8 split_fixable -> agree_pdb
+   004d4a69 split_fixable -> agree_pdb
+   004d57c7 split_fixable -> agree_pdb
+   004d59de split_fixable -> agree_pdb
+   004d5a44 split_fixable -> agree_pdb
+   004d5c47 split_fixable -> agree_pdb
+   004d65bc split_fixable -> agree_pdb
+   004d66da split_fixable -> agree_pdb
+   004d7f42 split_fixable -> agree_pdb
+   004d86b7 split_fixable -> agree_pdb
+   004d877c split_fixable -> agree_pdb
+   004d9580 split_fixable -> agree_pdb
+   004d9723 split_fixable -> agree_pdb
+   004d990e split_fixable -> agree_pdb
+   004daf85 split_fixable -> agree_pdb
+   004db0ad split_fixable -> agree_pdb
+   004dc004 split_fixable -> agree_pdb
+   004dc5c7 split_fixable -> agree_pdb
+   004dcdc4 split_fixable -> agree_pdb
+   004e1006 split_fixable -> agree_pdb
+   004e23ff split_fixable -> agree_pdb
+   004e746d split_fixable -> agree_pdb
+   004e8967 split_fixable -> agree_pdb
+   004fe2a0 agree_unverified -> agree_pdb
+   007449e0 split_fixable -> agree_pdb
+   009acca0 split_fixable -> agree_pdb

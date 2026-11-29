@@ -1,0 +1,6 @@
+004d32da CTCDoor::Alloc RELOCATION_MATCH
+FAIL 004d32da self   split_fixable    ?CTCDoor_Alloc@@YIPAVCTCDoor@@PAVCThing@@@Z   [landed: ?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00730630 +13    agree_pdb        ??0CTCDoor@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDoor: #include "engine/CTCDoor.h"
+NAME_GATE FAIL (2)

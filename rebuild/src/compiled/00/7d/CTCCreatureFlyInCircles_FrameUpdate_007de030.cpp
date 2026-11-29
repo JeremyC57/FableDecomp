@@ -92,7 +92,10 @@ struct CTCCreatureFlyInCircles {
     void CheckForHits();
     public:
                                 // 0x007DD990
-    void UpdateSwoop(C3DVector& pos, C3DVector& facing);    // 0x007DD540
+    protected:
+    void UpdateSwoop(C3DVector& pos, C3DVector& facing);
+    public:
+    // 0x007DD540
     protected: void UpdateFlight(C3DVector& pos, C3DVector& facing); public:   // 0x007DD270
     void FrameUpdate();
 };

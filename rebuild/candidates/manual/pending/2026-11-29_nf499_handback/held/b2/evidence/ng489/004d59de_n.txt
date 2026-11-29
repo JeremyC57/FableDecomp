@@ -1,0 +1,6 @@
+004d59de CTCTavernGameCoinGolf::Alloc RELOCATION_MATCH
+OK   004d59de self   agree_pdb        ?Alloc@CTCTavernGameCoinGolf@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   007d49e0 +16    agree_pdb        ??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGameCoinGolf: #include "engine/CTCTavernGameCoinGolf.h"
+NAME_GATE FAIL (1)

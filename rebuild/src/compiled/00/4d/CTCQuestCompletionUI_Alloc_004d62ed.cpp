@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCQuestCompletionUI@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCQuestCompletionUI::Alloc(CThing&) -- factory: new CTCQuestCompletionUI(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D62ED, oracle length 32 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -12,12 +13,16 @@
 // Naming (NF455, r454b): the callee 0x005E4030 is ??0CTCQuestCompletionUI@@QAE@AAVCThing@@@Z (both PDB name sets; was ??0CTCQuestCompletionUI@@QAE@PAVCThing@@@Z), so it takes `*owner`: same bytes.
 class CThing;
 
+class CTCBase;
 class CTCQuestCompletionUI { public:
     unsigned char _body[0xd8];       // sizeof(CTCQuestCompletionUI) = 0xd8
     CTCQuestCompletionUI(CThing& owner);                   // 0x005E4030
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCQuestCompletionUI* __fastcall CTCQuestCompletionUI_Alloc(CThing* owner)
+CTCBase* __fastcall CTCQuestCompletionUI::Alloc(CThing& owner)
 {
-    return new CTCQuestCompletionUI(*owner);
+    return (CTCBase*)new CTCQuestCompletionUI(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCQuestCompletionUI_Alloc -> the PDB static member CTCQuestCompletionUI::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

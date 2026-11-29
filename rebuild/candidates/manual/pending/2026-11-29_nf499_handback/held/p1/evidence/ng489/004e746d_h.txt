@@ -1,0 +1,6 @@
+004e746d CTCSearchableContainer::Alloc RELOCATION_MATCH
+FAIL 004e48a7 +13    split_fixable    ??0CTCSearchableContainer@@QAE@PAVCPlayerGuiDef@@@Z   [landed: ??0CTCSearchableContainer@@QAE@AAVCThing@@@Z]
+FAIL 004e746d self   split_fixable    ?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z   [landed: ?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCSearchableContainer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

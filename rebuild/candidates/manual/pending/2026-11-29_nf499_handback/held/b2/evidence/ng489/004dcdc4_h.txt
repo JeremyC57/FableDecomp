@@ -1,0 +1,6 @@
+004dcdc4 CTCDRumble::Alloc RELOCATION_MATCH
+FAIL 004db399 +13    split_fixable    ??0CTCDRumble@@QAE@PAVCThing@@@Z   [landed: ??0CTCDRumble@@QAE@AAVCThing@@@Z]
+FAIL 004dcdc4 self   split_fixable    ?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z   [landed: ?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDRumble: #include "engine/CTCDRumble.h"
+NAME_GATE FAIL (3)

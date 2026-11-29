@@ -710,5 +710,6 @@ date	account	item	kind	status	note
 2026-11-29	A	NF498 Phase 0 of the naming-queue plan (measure the queue; Leaf lines for rows without one)	naming	done	handed back: measured streams, T3 audit, Leaf b1 (1 row), rulings R498-1..10
 2026-11-29	A	NF497 NF496 follow-ups (CanRedefineAction Option S unit, Invoke_0099a410 thunks, access-only virtual rows, R496-3 pilot, sal_round research)	naming	done	handed back b1-b3 (8 rows) ready, b4 held (R496-3), SAL_ROUND research; landing nf497
 2026-11-29	A	HP4 booked header work (background-tree LOD row, CDefClassBase and script-base duplicates, CVolume header, friend units, CWorldMap follow-up, NF491 lines)	header	done	handed back 4 units (12 rows); bgtree, CSurface pair and friend units held; to HP5
-2026-11-29	A	NF499 split_fixable generator pilot (member renames), the T1-ready wave, vftable-unit evidence	naming	claimed	agent NF499, no header changes
+2026-11-29	A	NF499 split_fixable generator pilot (member renames), the T1-ready wave, vftable-unit evidence	naming	done	handed back: generator gen499, 9 T1 binders + 63 alloc rows (30 held at landing, R499-2), vftable-unit evidence
 2026-11-29	A	HP5 header lane after HP4 (CVolume header rows, CSurface pair, made-up-class headers, friend units)	header	claimed	agent HP5 in a sandbox include tree; only HP5 may change rebuild/include
+2026-11-29	A	NF500 vftable units (deleting destructors in their owner TU), the held alloc rows, flatten order gate, measurements	naming	claimed	agent NF500, no header changes

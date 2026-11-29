@@ -1,0 +1,6 @@
+004d4acc CTCUnholyPower::Alloc RELOCATION_MATCH
+OK   004d4acc self   agree_pdb        ?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   007941d0 +16    agree_pdb        ??0CTCUnholyPower@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCUnholyPower: #include "engine/CTCUnholyPower.h"
+NAME_GATE FAIL (1)

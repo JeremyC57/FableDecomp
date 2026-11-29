@@ -1,0 +1,6 @@
+004e1006 CTCTargetingSpirit::Alloc RELOCATION_MATCH
+FAIL 004debd4 +13    split_fixable    ??0CTCTargetingSpirit@@QAE@PAVCThing@@@Z   [landed: ??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z]
+OK   004e1006 self   agree_pdb        ?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTargetingSpirit: #include "engine/CTCTargetingSpirit.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,6 @@
+004d3f50 CTCHeroOpinionDeedLog::Alloc RELOCATION_MATCH
+FAIL 004d3f50 self   split_fixable    ?CTCHeroOpinionDeedLog_Alloc@@YIPAVCTCHeroOpinionDeedLog@@PAVCThing@@@Z   [landed: ?Alloc@CTCHeroOpinionDeedLog@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   006c5a80 +16    agree_pdb        ??0CTCHeroOpinionDeedLog@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroOpinionDeedLog: #include "engine/CTCHeroOpinionDeedLog.h"
+NAME_GATE FAIL (2)

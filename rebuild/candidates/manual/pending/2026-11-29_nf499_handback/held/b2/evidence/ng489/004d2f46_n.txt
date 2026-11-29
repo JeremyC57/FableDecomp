@@ -1,0 +1,6 @@
+004d2f46 CTCInventoryMagic::Alloc RELOCATION_MATCH
+OK   004d2f46 self   agree_pdb        ?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   0072db90 +16    agree_pdb        ??0CTCInventoryMagic@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryMagic: #include "engine/CTCInventoryMagic.h"
+NAME_GATE FAIL (1)

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+006e0db0	HOLD	?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z	?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z	NF499 census FAIL BAD
+00707930	HOLD	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	NF499 census FAIL BAD
+009d1090	HOLD			NF499 census FAIL BAD

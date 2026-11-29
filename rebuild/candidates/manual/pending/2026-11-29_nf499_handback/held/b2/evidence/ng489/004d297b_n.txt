@@ -1,0 +1,6 @@
+004d297b CTCPhysicsStandard::Alloc RELOCATION_MATCH
+OK   004d297b self   agree_pdb        ?Alloc@CTCPhysicsStandard@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00723fd0 +16    agree_pdb        ??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+NAME_GATE FAIL (1)

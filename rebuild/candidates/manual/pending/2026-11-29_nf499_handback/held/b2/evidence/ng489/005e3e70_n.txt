@@ -1,0 +1,5 @@
+005e3e70 CTCQuestCompletionUI::IsOverridingScreenFade MATCH
+OK   005e3e70 self   agree_pdb        ?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCQuestCompletionUI: #include "engine/CTCQuestCompletionUI.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCQuestCompletionUI: #include "engine/CTCQuestCompletionUI.h"
+NAME_GATE FAIL (2)

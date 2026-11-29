@@ -1,0 +1,6 @@
+004d877c CTCSwitchableNavigation::Alloc RELOCATION_MATCH
+FAIL 004d483f +13    split_fixable    ??0CTCSwitchableNavigation@@QAE@PAVCPlayerGuiDef@@@Z   [landed: ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z]
+OK   004d877c self   agree_pdb        ?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSwitchableNavigation: #include "engine/CTCSwitchableNavigation.h"
+NAME_GATE FAIL (2)

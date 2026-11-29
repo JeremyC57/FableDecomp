@@ -1,0 +1,3 @@
+005e3e70 CTCQuestCompletionUI::IsOverridingScreenFade LEAF_MISMATCH(?CTCQuestCompletionUI_IsOverridingScreenFade@@YI_NPAVCTCQues)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CTCQuestCompletionUI_IsOverridingScreenFade@@YI_NPAVCTCQues))
+  WARN leaf '?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ' matches no symbol in 005e3e70.obj; graded the largest function

@@ -197,7 +197,10 @@ public:
     void UpdateMirroredCrimeData();             // 0x0065C5BB
     bool IsCurfewTime() const;                  // 0x00658DB3 Ego_r/FableWin ?IsCurfewTime@CTCVillage@@QBE_NXZ
     bool IsWorkTime() const;   // 0x00658B20 ?IsWorkTime@CTCVillage@@QBE_NXZ (Ego_r + FableWin; agentNF25b)
-    void UpdateCurfew();                        // 0x0065AD37
+    private:
+    void UpdateCurfew();
+    public:
+                        // 0x0065AD37
     void FrameUpdate();
 };
 

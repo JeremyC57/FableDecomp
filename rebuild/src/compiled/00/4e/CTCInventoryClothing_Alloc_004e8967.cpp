@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCInventoryClothing::Alloc(CThing&) -- factory: new CTCInventoryClothing(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E8967, oracle length 32 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -12,12 +13,16 @@
 // Naming (NF455, r454b): the callee 0x004E7CC3 is ??0CTCInventoryClothing@@QAE@AAVCThing@@@Z (both PDB name sets; was ??0CTCInventoryClothing@@QAE@PAVCThing@@@Z), so it takes `*owner`: same bytes.
 class CThing;
 
+class CTCBase;
 class CTCInventoryClothing { public:
     unsigned char _body[0x170];       // sizeof(CTCInventoryClothing) = 0x170
     CTCInventoryClothing(CThing& owner);                   // 0x004E7CC3
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCInventoryClothing* __fastcall CTCInventoryClothing_Alloc(CThing* owner)
+CTCBase* __fastcall CTCInventoryClothing::Alloc(CThing& owner)
 {
-    return new CTCInventoryClothing(*owner);
+    return (CTCBase*)new CTCInventoryClothing(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCInventoryClothing_Alloc -> the PDB static member CTCInventoryClothing::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

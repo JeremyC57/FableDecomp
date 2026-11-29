@@ -1,0 +1,6 @@
+004d44b8 CTCAnimationComplex::Alloc RELOCATION_MATCH
+OK   004d44b8 self   agree_pdb        ?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   0070b3f0 +13    agree_pdb        ??0CTCAnimationComplex@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCAnimationComplex: #include "engine/CTCAnimationComplex.h"
+NAME_GATE FAIL (1)

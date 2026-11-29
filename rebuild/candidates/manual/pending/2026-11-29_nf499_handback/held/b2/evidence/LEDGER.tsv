@@ -1,0 +1,51 @@
+target	route	stage	verdict	reason	old	new
+0049bb30	flatten	gates	HOLD	identity basis pdb2 awaits R499-3a (gate-clean)	?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIXPAVCGameJoystickManager@@PAXH@Z	?SetMainPlayerJoystickDeviceNumber@CGameJoystickManager@@QAEXJ@Z
+004d297b	alloc	gates	ACCEPT		?CTCPhysicsStandard_Alloc@@YIPAUCTCPhysicsStandard@@PAVCThing@@@Z	?Alloc@CTCPhysicsStandard@@SIPAVCTCBase@@AAVCThing@@@Z
+004d2e44	alloc	gen	HOLD	alloc identity: the constructor 0x007026a0 reads agree_unverified ??0CTCQuestCard@@QAE@PAVCThing@@@Z (not agree_pdb ??0CTCQuestCard@@)	?CTCQuestCard_Alloc@@YIPAVCTCQuestCard@@PAVCThing@@@Z	?Alloc@CTCQuestCard@@SIPAVCTCBase@@AAVCThing@@@Z
+004d2eba	alloc	gen	HOLD	alloc identity: the constructor 0x005c3947 reads agree_unverified ??0CTCInventoryWeapons@@QAE@PAVCThing@@@ (not agree_pdb ??0CTCInventoryWeapons@@)	?CTCInventoryWeapons_Alloc@@YIPAVCTCInventoryWeapons@@PAVCThing@@@Z	?Alloc@CTCInventoryWeapons@@SIPAVCTCBase@@AAVCThing@@@Z
+004d2f46	alloc	gates	ACCEPT		?CTCInventoryMagic_Alloc@@YIPAVCTCInventoryMagic@@PAVCThing@@@Z	?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z
+004d2fdc	alloc	gen	HOLD	alloc identity: the constructor 0x005cd2a6 reads agree_unverified ??0CTCInventoryStats@@QAE@PAVCThing@@@Z (not agree_pdb ??0CTCInventoryStats@@)	?CTCInventoryStats_Alloc@@YIPAVCTCInventoryStats@@PAVCThing@@@Z	?Alloc@CTCInventoryStats@@SIPAVCTCBase@@AAVCThing@@@Z
+004d30a8	alloc	gates	ACCEPT		?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z	?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z
+004d32da	alloc	gates	ACCEPT		?CTCDoor_Alloc@@YIPAVCTCDoor@@PAVCThing@@@Z	?Alloc@CTCDoor@@SIPAVCTCBase@@AAVCThing@@@Z
+004d37c6	alloc	gen	HOLD	alloc identity: the constructor 0x0074e6b0 reads split_fixable ??0CTCContainerRewardHero@@QAE@AAVCThing (not agree_pdb ??0CTCContainerRewardHero@@)	?CTCContainerRewardHero_Alloc@@YIPAVCTCContainerRewardHero@@PAVCThing@@@Z	?Alloc@CTCContainerRewardHero@@SIPAVCTCBase@@AAVCThing@@@Z
+004d3887	alloc	gates	ACCEPT		?CTCExplodingObject_Alloc@@YIPAVCTCExplodingObject@@PAVCThing@@@Z	?Alloc@CTCExplodingObject@@SIPAVCTCBase@@AAVCThing@@@Z
+004d3c31	alloc	gates	ACCEPT		?CTCShapeManager_Alloc@@YIPAVCTCShapeManager@@PAVCThing@@@Z	?Alloc@CTCShapeManager@@SIPAVCTCBase@@AAVCThing@@@Z
+004d3d69	alloc	gates	ACCEPT		?CTCEnemy_Alloc@@YIPAVCTCEnemy@@PAVCThing@@@Z	?Alloc@CTCEnemy@@SIPAVCTCBase@@AAVCThing@@@Z
+004d41af	alloc	gates	ACCEPT		?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z	?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z
+004d44b8	alloc	gates	ACCEPT		?CTCAnimationComplex_Alloc@@YIPAVCTCAnimationComplex@@PAVCThing@@@Z	?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z
+004d4a69	alloc	gates	ACCEPT		?CTCBerserk_Alloc@@YIPAVCTCBerserk@@PAVCThing@@@Z	?Alloc@CTCBerserk@@SIPAVCTCBase@@AAVCThing@@@Z
+004d4a99	alloc	gates	HOLD	gates: census FAIL BAD	?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling li; newname FAIL 004d4a99	?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources	?CTCDivineWrath_Alloc@@YIPAVCTCDivineWrath@@PAVCThing@@@Z	?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z
+004d4acc	alloc	gates	HOLD	gates: census FAIL BAD	?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling li; newname FAIL 004d4acc	?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources	?CTCUnholyPower_Alloc@@YIPAVCTCUnholyPower@@PAVCThing@@@Z	?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z
+004d4b12	alloc	gates	HOLD	gates: census FAIL BAD	?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling li; newname FAIL 004d4b12	?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z	UNREAD 4772 sources	?CTCForcePushed_Alloc@@YIPAVCTCForcePushed@@PAVCThing@@@Z	?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z
+004d56f3	alloc	gen	HOLD	alloc identity: the constructor 0x007c81b0 reads agree_unverified ??0CTCHitOnCollision@@QAE@PAVCThing@@@Z (not agree_pdb ??0CTCHitOnCollision@@)	?CTCHitOnCollision_Alloc@@YIPAVCTCHitOnCollision@@PAVCThing@@@Z	?Alloc@CTCHitOnCollision@@SIPAVCTCBase@@AAVCThing@@@Z
+004d57c7	alloc	gates	ACCEPT		?CTCHeroReceiveItems_Alloc@@YIPAVCTCHeroReceiveItems@@PAVCThing@@@Z	?Alloc@CTCHeroReceiveItems@@SIPAVCTCBase@@AAVCThing@@@Z
+004d5995	alloc	gen	HOLD	alloc identity: the constructor 0x007d09c0 reads agree_unverified ??0CTCTavernGameShoveHaPenny@@QAE@PAVCTh (not agree_pdb ??0CTCTavernGameShoveHaPenny@@)	?CTCTavernGameShoveHaPenny_Alloc@@YIPAUCTCTavernGameShoveHaPenny@@PAVCThing@@@Z	?Alloc@CTCTavernGameShoveHaPenny@@SIPAVCTCBase@@AAVCThing@@@Z
+004d59de	alloc	gates	ACCEPT		?CTCTavernGameCoinGolf_Alloc@@YIPAVCTCTavernGameCoinGolf@@PAVCThing@@@Z	?Alloc@CTCTavernGameCoinGolf@@SIPAVCTCBase@@AAVCThing@@@Z
+004d5a44	alloc	gates	ACCEPT		?CTCTavernGameCardPairs_Alloc@@YIPAUCTCTavernGameCardPairs@@PAVCThing@@@Z	?Alloc@CTCTavernGameCardPairs@@SIPAVCTCBase@@AAVCThing@@@Z
+004d65bc	alloc	gates	ACCEPT		?CTCOracleMinigame_Alloc@@YIPAVCTCOracleMinigame@@PAVCThing@@@Z	?Alloc@CTCOracleMinigame@@SIPAVCTCBase@@AAVCThing@@@Z
+004d66da	alloc	gates	ACCEPT		?CTCHeroOnlineScoreboard_Alloc@@YIPAVCTCHeroOnlineScoreboard@@PAVCThing@@@Z	?Alloc@CTCHeroOnlineScoreboard@@SIPAVCTCBase@@AAVCThing@@@Z
+004d7f42	alloc	gates	ACCEPT		?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z	?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z
+004d86b7	alloc	gates	ACCEPT		?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z	?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z
+004d877c	alloc	gates	ACCEPT		?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z	?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z
+004d9580	alloc	gates	ACCEPT		?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z	?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z
+004d990e	alloc	gates	ACCEPT		?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z	?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z
+004db0ad	alloc	gates	ACCEPT		?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z	?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z
+004dc004	alloc	gates	ACCEPT		?CTCActionUseReadable_Alloc@@YIPAVCTCActionUseReadable@@PAVCThing@@@Z	?Alloc@CTCActionUseReadable@@SIPAVCTCBase@@AAVCThing@@@Z
+004dc5c7	alloc	gates	ACCEPT		?CTCInventoryItem_Alloc@@YIPAVCTCInventoryItem@@PAVCThing@@@Z	?Alloc@CTCInventoryItem@@SIPAVCTCBase@@AAVCThing@@@Z
+004dcdc4	alloc	gates	ACCEPT		?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z	?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z
+004df1cc	alloc	gen	HOLD	alloc identity: the constructor 0x004dce57 reads agree_unverified ??0CTCSoundAtmosphereVillage@@QAE@J@Z (not agree_pdb ??0CTCSoundAtmosphereVillage@@)	?CTCSoundAtmosphereVillage_Alloc@@YIPAUCTCSoundAtmosphereVillage@@PAX@Z	?Alloc@CTCSoundAtmosphereVillage@@SIPAVCTCBase@@AAVCThing@@@Z
+004e1006	alloc	gates	ACCEPT		?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z	?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z
+004e23ff	alloc	gates	ACCEPT		?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z	?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z
+004e8967	alloc	gates	ACCEPT		?CTCInventoryClothing_Alloc@@YIPAVCTCInventoryClothing@@PAVCThing@@@Z	?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z
+0057a5be	flatten	gates	HOLD	gates: namegate FAIL 1 2	?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z	?SoberUp@CTCHeroStats@@QAEXXZ
+005e3e70	flatten	gates	HOLD	gates: namegate FAIL 1 2	?CTCQuestCompletionUI_IsOverridingScreenFade@@YI_NPAVCTCQuestCompletionUI@@@Z	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ
+007449e0	flatten	gates	HOLD	identity basis pdb2 awaits R499-3a (gate-clean)	?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z	?SetAsIndirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ
+00749e20	flatten	gates	HOLD	gates: namegate FAIL 1 2	?CTCCreatureGenerator_IsDepleted@@YI_NPAVCTCCreatureGenerator@@@Z	?IsDepleted@CTCCreatureGenerator@@QBE_NXZ
+007e7460	flatten	gates	HOLD	gates: namegate FAIL 1 3	?CScriptGameResourceObjectScriptedThingBase_IsFollowingThing@@YI_NPAVCScriptGameResourceObjectScriptedThingBase@@@Z	?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ
+0099f390	flatten	gates	HOLD	gates: namegate FAIL 1 3	?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z	?SetChar@CCharString@@QAEXJD@Z
+009acca0	flatten	gates	HOLD	identity basis pdb2 awaits R499-3a (gate-clean)	?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z
+009be800	flatten	gates	HOLD	gates: vland FAIL MATCH/PASS -> DIFFER(45v41)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ	?CDisplayManager_IsSupportingCompressedTextures@@YIDPAVCDisplayManager@@@Z	?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ
+00a02710	flatten	gates	HOLD	gates: namegate FAIL 1 3; census FAIL BAD	?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z	REFS (new spelling line)	00a892a0,00	?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z	?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z
+00a5c5c0	sr491	gates	HOLD	gates: objgate FAIL NOT_EQ ADDED ('COMDAT', '??_C@_0L@JEPNAAEG@SETCAP_OK?6?$AA@', '.rdata'); ADDED (; newname FAIL 00a5c5c0	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	CONFLICT DEF 00a5c570; UND 00a4	?SetCapacity@CSimpleMemoryPool@@QAEXI@Z	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+00b50c80	sr491	gates	HOLD	gates: objgate FAIL NOT_EQ ADDED ('COMDAT', '??_C@_0BE@FPMMOGHD@00b50c80_TEST?5FAIL?6?$AA@', '.rdata; newname FAIL 00b50c80	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z	CONFLI	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+00bd9ac0	flatten	gates	HOLD	gates: namegate FAIL 1 2	?CEngineLandscapeMemoryManager_FrameStart@@YIXPAVCEngineLandscapeMemoryManager@@@Z	?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ

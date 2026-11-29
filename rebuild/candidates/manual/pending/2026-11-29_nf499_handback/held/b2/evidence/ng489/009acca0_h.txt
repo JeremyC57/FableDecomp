@@ -1,0 +1,6 @@
+009acca0 CDefinitionManager::GetDefClassIndexFromGlobalIndex MATCH
+FAIL 009acca0 self   split_fixable    ?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z   [landed: ?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL LOCAL_CLASS Def: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

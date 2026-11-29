@@ -1,0 +1,5 @@
+address	class	verdict	retail_call_target	reloc_symbol	target_status	target_self
+004d5c47	CTCFish	OK	007dfb20	??0CTCFish@@QAE@AAVCThing@@@Z	agree_pdb	??0CTCFish@@QAE@AAVCThing@@@Z
+004d9723	CTCFireRangedWeaponOnLeavingStateGroup	OK	004d656f	??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@PAVCThing@@@Z	agree_pdb	??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@AAVCThing@@@Z
+004daf85	CTCGeneratedCreature	OK	004d7ff6	??0CTCGeneratedCreature@@QAE@PAVCInputProcessGameBaseInit@@@Z	agree_pdb	??0CTCGeneratedCreature@@QAE@AAVCThing@@@Z
+004e746d	CTCSearchableContainer	OK	004e48a7	??0CTCSearchableContainer@@QAE@PAVCPlayerGuiDef@@@Z	agree_pdb	??0CTCSearchableContainer@@QAE@AAVCThing@@@Z

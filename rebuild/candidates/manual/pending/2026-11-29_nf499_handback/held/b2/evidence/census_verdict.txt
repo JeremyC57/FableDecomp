@@ -1,0 +1,48 @@
+b2: old spellings 43, BAD 4
+OK	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z	NONE	
+OK	?CCharString_SetChar@@YIXPAVCCharString@@HJD@Z	NONE	
+OK	?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z	NONE	
+OK	?CDisplayManager_IsSupportingCompressedTextures@@YIDPAVCDisplayManager@@@Z	NONE	
+OK	?CEngineLandscapeMemoryManager_FrameStart@@YIXPAVCEngineLandscapeMemoryManager@@@Z	NONE	
+OK	?CGameJoystickManager_SetMainPlayerJoystickDeviceNumber@@YIXPAVCGameJoystickManager@@PAXH@Z	NONE	
+OK	?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z	NONE	
+OK	?CScriptGameResourceObjectScriptedThingBase_IsFollowingThing@@YI_NPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE	
+OK	?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z	NONE	
+OK	?CTCActionUseReadable_Alloc@@YIPAVCTCActionUseReadable@@PAVCThing@@@Z	NONE	
+OK	?CTCAnimationComplex_Alloc@@YIPAVCTCAnimationComplex@@PAVCThing@@@Z	NONE	
+OK	?CTCBerserk_Alloc@@YIPAVCTCBerserk@@PAVCThing@@@Z	NONE	
+OK	?CTCCreatureGenerator_IsDepleted@@YI_NPAVCTCCreatureGenerator@@@Z	NONE	
+OK	?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z	NONE	
+OK	?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z	NONE	
+OK	?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z	NONE	
+OK	?CTCDivineWrath_Alloc@@YIPAVCTCDivineWrath@@PAVCThing@@@Z	NONE	
+OK	?CTCDoor_Alloc@@YIPAVCTCDoor@@PAVCThing@@@Z	NONE	
+OK	?CTCEnemy_Alloc@@YIPAVCTCEnemy@@PAVCThing@@@Z	NONE	
+OK	?CTCExplodingObject_Alloc@@YIPAVCTCExplodingObject@@PAVCThing@@@Z	NONE	
+OK	?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z	NONE	
+OK	?CTCForcePushed_Alloc@@YIPAVCTCForcePushed@@PAVCThing@@@Z	NONE	
+OK	?CTCHeroOnlineScoreboard_Alloc@@YIPAVCTCHeroOnlineScoreboard@@PAVCThing@@@Z	NONE	
+OK	?CTCHeroReceiveItems_Alloc@@YIPAVCTCHeroReceiveItems@@PAVCThing@@@Z	NONE	
+OK	?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z	NONE	
+OK	?CTCInventoryClothing_Alloc@@YIPAVCTCInventoryClothing@@PAVCThing@@@Z	NONE	
+OK	?CTCInventoryItem_Alloc@@YIPAVCTCInventoryItem@@PAVCThing@@@Z	NONE	
+OK	?CTCInventoryMagic_Alloc@@YIPAVCTCInventoryMagic@@PAVCThing@@@Z	NONE	
+OK	?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z	NONE	
+OK	?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z	NONE	
+OK	?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z	NONE	
+OK	?CTCOracleMinigame_Alloc@@YIPAVCTCOracleMinigame@@PAVCThing@@@Z	NONE	
+OK	?CTCPerceiveThing_SetAsIndirectlyAwareOfPerceivedThing@@YIXPAVCTCPerceiveThing@@@Z	NONE	
+OK	?CTCPhysicsStandard_Alloc@@YIPAUCTCPhysicsStandard@@PAVCThing@@@Z	NONE	
+OK	?CTCQuestCompletionUI_IsOverridingScreenFade@@YI_NPAVCTCQuestCompletionUI@@@Z	NONE	
+OK	?CTCShapeManager_Alloc@@YIPAVCTCShapeManager@@PAVCThing@@@Z	NONE	
+OK	?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z	NONE	
+OK	?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z	NONE	
+OK	?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z	NONE	
+OK	?CTCTavernGameCardPairs_Alloc@@YIPAUCTCTavernGameCardPairs@@PAVCThing@@@Z	NONE	
+OK	?CTCTavernGameCoinGolf_Alloc@@YIPAVCTCTavernGameCoinGolf@@PAVCThing@@@Z	NONE	
+OK	?CTCUnholyPower_Alloc@@YIPAVCTCUnholyPower@@PAVCThing@@@Z	NONE	
+OK	?SetCapacity@CSimpleMemoryPool@@QAEXI@Z	NONE	
+BAD	?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z	REFS (new spelling line)	00a892a0,00a98910,00b2c8e0,00a8ad40

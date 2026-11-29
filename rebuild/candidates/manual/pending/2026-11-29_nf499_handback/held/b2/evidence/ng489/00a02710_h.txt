@@ -1,0 +1,3 @@
+00a02710 CHandleBasedMemoryPool::Unlock LEAF_MISMATCH(?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool))
+  WARN leaf '?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z' matches no symbol in 00a02710.obj; graded the largest function

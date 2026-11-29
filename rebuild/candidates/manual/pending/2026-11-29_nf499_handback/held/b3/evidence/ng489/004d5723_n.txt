@@ -1,0 +1,6 @@
+004d5723 CTCFireballSpell::Alloc RELOCATION_MATCH
+OK   004d5723 self   agree_pdb        ?Alloc@CTCFireballSpell@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   007c87f0 +16    agree_pdb        ??0CTCFireballSpell@@QAE@AAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFireballSpell: #include "engine/CTCFireballSpell.h"
+NAME_GATE FAIL (1)

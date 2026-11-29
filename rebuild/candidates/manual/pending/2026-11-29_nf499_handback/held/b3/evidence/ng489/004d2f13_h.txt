@@ -1,0 +1,6 @@
+004d2f13 CTCInventoryMap::Alloc RELOCATION_MATCH
+FAIL 004d2f13 self   split_fixable    ?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z   [landed: ?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z]
+FAIL 00606d20 +16    agree_unverified ??0CTCInventoryMap@@QAE@PAVCThing@@@Z
+OK   00bfea1a +9     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryMap: #include "engine/CTCInventoryMap.h"
+NAME_GATE FAIL (3)

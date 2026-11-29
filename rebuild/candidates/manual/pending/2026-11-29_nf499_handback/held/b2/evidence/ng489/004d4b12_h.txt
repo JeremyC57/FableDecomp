@@ -1,0 +1,6 @@
+004d4b12 CTCForcePushed::Alloc RELOCATION_MATCH
+FAIL 004d4b12 self   split_fixable    ?CTCForcePushed_Alloc@@YIPAVCTCForcePushed@@PAVCThing@@@Z   [landed: ?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00798570 +13    agree_pdb        ??0CTCForcePushed@@QAE@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCForcePushed: #include "engine/CTCForcePushed.h"
+NAME_GATE FAIL (2)

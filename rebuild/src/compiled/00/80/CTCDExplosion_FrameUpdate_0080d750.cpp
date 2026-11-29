@@ -77,7 +77,10 @@ class CTCDExplosion : public CTCDriverBase  { public:
     void CreateStaticExplosion();
     public:
                // 0x0080D0B0
-    void UpdateHitThings(const C3DVector& start, const C3DVector& end);   // 0x0080CD40
+    private:
+    void UpdateHitThings(const C3DVector& start, const C3DVector& end);
+    public:
+   // 0x0080CD40
     private:
     void UpdateExplosiveAdditionalImpulse();
     public:

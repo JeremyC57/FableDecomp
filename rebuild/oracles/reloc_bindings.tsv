@@ -663,7 +663,7 @@ _FreeThing@4	00451b82	00453630
 ?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ	004c6060	004c9d20
 ??_7CMessageClearPrimitives@@6B@	01239a8c	004cb750
 ?AdjustHeap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cbed0	004cd130
-?AddCameraTagFromText@CSubtitledMessage@@QAE_NMABVCCharString@@@Z	004cdc40	004ce4e0
+?AddCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z	004cdc40	004ce4e0
 ?find@CIndexTextMap@@QBE?AUCTagIterator@@ABJ@Z	004d0980	004ce4e0
 ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	004cf810	004d0740
 ?__copy_backward@@YIPAUSFloatKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	004cf5c0	004d1000
@@ -3786,7 +3786,7 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_CallSpouseHome@@6B@	0129203c	00933d50
 ??_7CCreatureAction_KickCreature@@6B@	0129215c	00934000
 ?CheckValid@CTCCreatureGroupTag@@QAEHXZ	008138e0	00934100
-?GoToWell@CAIStateGroup_MinionPutOutFires@@QAE_NXZ	00935c40	00936020
+?GoToWell@CAIStateGroup_MinionPutOutFires@@AAE_NXZ	00935c40	00936020
 ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z	009385f0	009387c0
 ??_7CIntelligentPointerTask@@6B@	0125a8a4	00940240
 ??_7CCreatureAction_PickCrop@@6B@	012925f4	009406e0
@@ -14474,7 +14474,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@VCExplosionDef@@@@@Z	00751190	0080c3c0
 ?ApplyLineImpulse@@YIXPAPAVCThing@@0USIterTag@@UCLineImpulse@@@Z	0080e5d0	0080c590
 ?ApplyRingImpulse@@YIXPAPAVCThing@@0USIterTag@@UCRingImpulse@@@Z	0080e530	0080c590
-?UpdateHitThings@CTCDExplosion@@QAEXABVC3DVector@@0@Z	0080cd40	0080d750
+?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z	0080cd40	0080d750
 ?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCExplosiveTrailDef_Retail@@@@@Z	00810c80	008100a0
 ?DeleteData@@YIXPAVCEventBase@NEntityEvents@@@Z	008119a0	008113c0
 ?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z	0074e240	00812370
@@ -19550,7 +19550,7 @@ _floor0_map_lazy_init@12	00ca36e0	00ca39c0
 ?CheckForHits@CTCCreatureFlyInCircles@@IAEXXZ	007dd990	007de030
 ?PlayLoopAnim@CTCCreatureFlyInCircles@@IAEXXZ	007ddda0	007de030
 ?UpdateFlight@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z	007dd270	007de030
-?UpdateSwoop@CTCCreatureFlyInCircles@@QAEXAAVC3DVector@@0@Z	007dd540	007de030
+?UpdateSwoop@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z	007dd540	007de030
 ?IsThingAbleToFish@CTCCarriedActionUseFishingRod@@SI_NABVCThingCreatureBase@@@Z	007eff80	007f01f0
 ?GetHealthPercentage@CThingPhysical@@QBEMXZ	006a4e40	00830cb0
 ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z	00449910	00830cb0
@@ -26113,7 +26113,7 @@ __aullrem	00bfebb0	00770e80
 ?AddThingNotSolidTo@CTCSolidToThing@@QAEXPAVCThing@@@Z	00770fa0	00845ce0
 ?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z	008886e0	008889c0
 ?GetLevelTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXAAVCBlendedEnvironmentTheme@2@MABVCEnvironmentThemeResourcePallette@2@@Z	008884d0	008889c0
-?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a3f0	0092b110
+?PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ	0092a3f0	0092b110
 ?IsThereACratePutDownTask@CTCVillage@@QAE_NXZ	00658e09	009444e0
 ?FoundMessageIsThingHitBy@@YI_NABVCScriptThing@@0@Z	00cbe0c7	00efb8c0
 ?FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z	00efe9f0	00efe8d0
@@ -27207,7 +27207,7 @@ _s_SpreadShotAngle	013bae7c	007bbe34
 ??_7CScriptModuleUseLamp@NCameraModes@@6B@	01275ae4	00853120
 ?EndStrikeAction@CTCObjectAugmentations@@QAEXXZ	00765d40	008597a0
 ?FireCombatAugEffect@CTCObjectAugmentations@@QAEXXZ	00766a60	008597a0
-?PerformPossibleDamageAction@CCombatActionBase@@QAEXM@Z	008591e0	008597a0
+?PerformPossibleDamageAction@CCombatActionBase@@IAEXM@Z	008591e0	008597a0
 ?ResetComboChainPos@CTCCombat@@QAEXXZ	00733210	008597a0
 ?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	0078b230	008c0900
 ?Init@CTCShotDefinitionBase@@QAEXU?$CDefPointerByValue@VCThingShotDef@@@@PAVCThing@@11MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@@Z	007c0690	008c0900
@@ -33722,7 +33722,7 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ?CalculateCentreOfGravity@CPhysicsMesh@@AAEXXZ	00a6c890	00a6da40
 ?CalculateNavigationLineInfo@CPhysicsMesh@@AAEXXZ	00a74360	00a6da40
 ?GetContainmentDataFromFileData@CPhysicsMesh@@QAEXABVC3DMeshFile@@@Z	00a6d670	00a6da40
-?GetHelperDataFromFileData@CPhysicsMesh@@QAEXABVC3DMeshFile@@@Z	00a6d0e0	00a6da40
+?GetHelperDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	00a6d0e0	00a6da40
 ?GetMeshDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	00a6cc10	00a6da40
 ?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z	00a6e9a0	00a6da40
 ?LoadNonPatchData@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@0@Z	00b6daf0	00b41fa0
@@ -36242,7 +36242,7 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?RemoveTimedoutCrimes@CTCVillage@@QAEXXZ	0065a7a9	0065c781
 ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ	0065a852	0065c781
 ?UpdateCrowds@CTCVillage@@AAEXXZ	006594bb	0065c781
-?UpdateCurfew@CTCVillage@@QAEXXZ	0065ad37	0065c781
+?UpdateCurfew@CTCVillage@@AAEXXZ	0065ad37	0065c781
 ?UpdateHornTasks@CTCVillage@@AAEXXZ	0065be6c	0065c781
 ?UpdateSecuritySweepTasks@CTCVillage@@AAEXXZ	0065c08a	0065c781
 ?g_RepopulateVillages@@3_NA	013b86e9	0065c781
@@ -36328,7 +36328,7 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?SetRadialBlurCenterWorldPos@CEnvironmentSpellEffectInterface@@QAEXABVC3DVector@@_N@Z	00885110	0079c750
 ?CancelMove@CTCAssassinRush@@QAEXXZ	007aa480	007ab190
 ?CreateTrailingEffect@CTCAssassinRush@@AAEXXZ	007a9fe0	007ab190
-?RushForwards@CTCAssassinRush@@QAEXXZ	007aac50	007ab190
+?RushForwards@CTCAssassinRush@@AAEXXZ	007aac50	007ab190
 ?OnActivate@CModeStandBase@@QAEXXZ	008621a0	008d87c0
 ??_7CModeConversation@NCreatureMode@@6B@	01285990	008d9220
 ?GetAnimGroupName@@YIABVCCharString@@J@Z	004cd9c0	008d9220

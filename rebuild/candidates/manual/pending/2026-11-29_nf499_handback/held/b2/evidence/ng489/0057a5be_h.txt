@@ -1,0 +1,3 @@
+0057a5be CTCHeroStats::SoberUp LEAF_MISMATCH(?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z))
+  WARN leaf '?SoberUp@CTCHeroStats@@QAEXXZ' matches no symbol in 0057a5be.obj; graded the largest function

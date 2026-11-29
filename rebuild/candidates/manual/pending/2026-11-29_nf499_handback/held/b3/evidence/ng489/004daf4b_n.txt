@@ -1,0 +1,6 @@
+004daf4b CTCCreatedEntity::Alloc RELOCATION_MATCH
+FAIL 004d7de2 +13    split_fixable    ??0CTCCreatedEntity@@QAE@PAVCInputProcessGameBaseInit@@@Z   [landed: ??0CTCCreatedEntity@@QAE@AAVCThing@@@Z]
+OK   004daf4b self   agree_pdb        ?Alloc@CTCCreatedEntity@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatedEntity: #include "engine/CTCCreatedEntity.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,6 @@
+004d8942 CTCCombatLeader::Alloc RELOCATION_MATCH
+FAIL 004d4eef +13    split_fixable    ??0CTCCombatLeader@@QAE@PAVCPlayerGuiDef@@@Z   [landed: ??0CTCCombatLeader@@QAE@AAVCThing@@@Z]
+OK   004d8942 self   agree_pdb        ?Alloc@CTCCombatLeader@@SIPAVCTCBase@@AAVCThing@@@Z
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCombatLeader: #include "engine/CTCCombatLeader.h"
+NAME_GATE FAIL (2)

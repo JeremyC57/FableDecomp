@@ -1,0 +1,6 @@
+conflicts=0 of 5; includers=0
+004d5c47	?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004d9723	?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004daf85	?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+004e746d	?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z	UND 004ee23f
+00bdc040	?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ	UND 00b676a0

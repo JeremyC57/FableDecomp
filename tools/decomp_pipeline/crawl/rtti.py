@@ -31,7 +31,7 @@ from pathlib import Path
 
 import os
 EXE = Path(os.environ.get("FABLE_EXE", r"C:\Programs\Steam\steamapps\common\Fable The Lost Chapters\Fable.exe"))
-ROOT = Path(r"D:\Documents\FableTLC")
+ROOT = Path(os.environ.get("FABLE_ROOT", str(Path(__file__).resolve().parents[3])))   # the repo root (was a fixed Windows path, which made a stray `D:\Documents\FableTLC` folder on Linux)
 IMAGE_BASE = 0x400000
 OUT = Path(os.environ.get("RTTI_OUT", str(ROOT / "rebuild/manifest/rtti-vtables.tsv")))
 

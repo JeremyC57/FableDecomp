@@ -1,0 +1,6 @@
+p1: old spellings 5, BAD 0
+OK	?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngineLandscapeMap@@@Z	NONE	
+OK	?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z	NONE	
+OK	?CTCFish_Alloc@@YIPAVCTCFish@@PAVCThing@@@Z	NONE	
+OK	?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z	NONE	
+OK	?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z	NONE	

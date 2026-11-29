@@ -1,0 +1,10 @@
+##### 004d5c47 ALL_EQ sections=2 renames=?CTCFish_Alloc@@YIPAVCTCFish@@PAVCThing@@@Z -> ?Alloc@CTCFish@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004d9723 ALL_EQ sections=2 renames=?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z -> ?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004daf85 ALL_EQ sections=2 renames=?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z -> ?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 004e746d ALL_EQ sections=2 renames=?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z -> ?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z
+
+##### 00bdc040 ALL_EQ sections=2 renames=?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngineLandscapeMap@@@Z -> ?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ
+

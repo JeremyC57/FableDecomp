@@ -1,0 +1,50 @@
+b3: old spellings 42, BAD 7
+OK	?CScriptGameResourceObjectScriptedThingBase_ClearAllActions@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE	
+OK	?CScriptGameResourceObjectScriptedThingBase_DropGenericBox@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE	
+OK	?CScriptGameResourceObjectScriptedThingBase_UnsheatheWeapons@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	NONE	
+OK	?CTCActionUseBuyOrSteal_Alloc@@YIPAUCTCActionUseBuyOrSteal@@PAVCThing@@@Z	NONE	
+OK	?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z	NONE	
+OK	?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z	NONE	
+OK	?CTCAmbientBird_Alloc@@YIPAUCTCAmbientBird@@PAVCThing@@@Z	NONE	
+OK	?CTCBoastingCrowdControl_Alloc@@YIPAVCTCBoastingCrowdControl@@PAVCThing@@@Z	NONE	
+OK	?CTCBulletTime_Alloc@@YIPAVCTCBulletTime@@PAVCThing@@@Z	NONE	
+OK	?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z	NONE	
+OK	?CTCCombatLeader_Alloc@@YIPAVCTCCombatLeader@@PAVCPlayerGuiDef@@@Z	NONE	
+OK	?CTCCreatedEntity_Alloc@@YIPAVCTCCreatedEntity@@PAVCInputProcessGameBaseInit@@@Z	NONE	
+OK	?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z	NONE	
+OK	?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z	NONE	
+OK	?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z	NONE	
+OK	?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z	NONE	
+OK	?CTCDrainLife_Alloc@@YIPAVCTCDrainLife@@PAVCThing@@@Z	NONE	
+OK	?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z	NONE	
+OK	?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z	NONE	
+OK	?CTCFadeOutAndIn_Alloc@@YIPAVCTCFadeOutAndIn@@PAVCThing@@@Z	NONE	
+OK	?CTCFireballSpell_Alloc@@YIPAVCTCFireballSpell@@PAVCThing@@@Z	NONE	
+OK	?CTCFlashOnHit_Alloc@@YIPAVCTCFlashOnHit@@PAVCThing@@@Z	NONE	
+OK	?CTCForcePushPower_Alloc@@YIPAVCTCForcePushPower@@PAVCThing@@@Z	NONE	
+OK	?CTCGhostSword_Alloc@@YIPAVCTCGhostSword@@PAVCThing@@@Z	NONE	
+OK	?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z	NONE	
+OK	?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z	NONE	
+OK	?CTCHealLife_Alloc@@YIPAVCTCHealLife@@PAVCThing@@@Z	NONE	
+OK	?CTCHeroOpinionDeedLog_Alloc@@YIPAVCTCHeroOpinionDeedLog@@PAVCThing@@@Z	NONE	
+OK	?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z	NONE	
+OK	?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z	NONE	
+OK	?CTCMultiStrike_Alloc@@YIPAVCTCMultiStrike@@PAVCThing@@@Z	NONE	
+OK	?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z	NONE	
+OK	?CTCQuestCompletionUI_Alloc@@YIPAVCTCQuestCompletionUI@@PAVCThing@@@Z	NONE	
+OK	?CTCQuickAccessMenu_Alloc@@YIPAVCTCQuickAccessMenu@@PAVCThing@@@Z	NONE	
+OK	?CTCRandomAppearanceMorph_Alloc@@YIPAVCTCRandomAppearanceMorph@@PAVCThing@@@Z	NONE	
+OK	?CTCRegionDisplay_Alloc@@YIPAVCTCRegionDisplay@@PAVCThing@@@Z	NONE	
+OK	?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z	NONE	
+OK	?CTCSummonSpell_Alloc@@YIPAVCTCSummonSpell@@PAVCThing@@@Z	NONE	
+OK	?CTCTavernGameCardSorting_Alloc@@YIPAUCTCTavernGameCardSorting@@PAVCThing@@@Z	NONE	
+OK	?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z	NONE	
+OK	?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z	NONE	
+OK	?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z	NONE	
+BAD	?Alloc@CTCBoastingCrowdControl@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCMultiStrike@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCTavernGameCardSorting@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCCombatLeader@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCCreatedEntity@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCTavernTankard@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources
+BAD	?Alloc@CTCInterestingToVillagers@@SIPAVCTCBase@@AAVCThing@@@Z	TOO_MANY (new spelling line)	4772 sources

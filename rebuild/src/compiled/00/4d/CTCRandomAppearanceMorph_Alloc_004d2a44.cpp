@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCRandomAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCRandomAppearanceMorph::Alloc(CThing&) -- factory: new CTCRandomAppearanceMorph(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2A44, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCRandomAppearanceMorph { public:
     unsigned char _body[0x2c];       // sizeof(CTCRandomAppearanceMorph) = 0x2c
     CTCRandomAppearanceMorph(CThing& owner);                   // 0x00728000
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
 };
 
-CTCRandomAppearanceMorph* __fastcall CTCRandomAppearanceMorph_Alloc(CThing* owner)
+CTCBase* __fastcall CTCRandomAppearanceMorph::Alloc(CThing& owner)
 {
-    return new CTCRandomAppearanceMorph(*owner);
+    return (CTCBase*)new CTCRandomAppearanceMorph(*((CThing*)&owner));
 }
+// Naming (NF499 gen499 alloc): CTCRandomAppearanceMorph_Alloc -> the PDB static member CTCRandomAppearanceMorph::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

@@ -1,0 +1,6 @@
+004e0827 CTCActivationReceptorCreatureGenerator::Alloc RELOCATION_MATCH
+FAIL 004de623 +13    split_fixable    ??0CTCActivationReceptorCreatureGenerator@@QAE@PAVCThing@@@Z   [landed: ??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z]
+FAIL 004e0827 self   split_fixable    ?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z   [landed: ?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL LOCAL_CLASS CTCActivationReceptorCreatureGenerator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)
