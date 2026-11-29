@@ -1,3 +1,4 @@
+// Leaf: ?ComputeScrollBarZoom@CList@NUISystem@@MAEXXZ
 // NUISystem::CList::ComputeScrollBarZoom -- set scrollbar zoom from visible/total scrolling children
 // Retail0053664c length179. Actual donor CList retained; native STL containers use 12-byte vectors,
 // and native base is15c rather than donor18c. Native visibility is a byte vector, not donor vector<bool>.
@@ -23,8 +24,7 @@ union ComponentMethod {
 class CComponent { public:void* __vftable;};
 template<class T> struct Vector {T* First;T* Last;T* End; unsigned int size()const{return (unsigned int)(Last-First);} bool empty()const{return First==Last;} };
 class CList { public:
-    void*           __vftable;                               // +0x00 vptr, or first dword of a flattened base subobject
-    unsigned char   _pad_0x04[0x4];                          // +0x04
+        unsigned char   _pad_0x04[0x4];                          // +0x04
     unsigned char   _pad_0x08[0x4];                          // +0x08
     unsigned char   _pad_0x0c[0x4];                          // +0x0c
     unsigned char   _pad_0x10[0x4];                          // +0x10
@@ -122,7 +122,10 @@ class CList { public:
  int DefaultChild;Vector<unsigned char> ScrollingChildrenVisibility;
  CComponent* PInitialPositionDummy;CComponent* PScrollBar;CComponent* PScrollBarOutside;CComponent* PListUp;CComponent* PListDown;
  bool RecomputeOffsets;float InputDelay;C2DVector PDefPositionOffset;unsigned char PDefAlphaOffset;
- void ComputeScrollBarZoom();void ScrollToLastChild();
+ protected:
+ virtual void ComputeScrollBarZoom();
+ public:
+void ScrollToLastChild();
 };
 }
 #ifdef _MSC_VER

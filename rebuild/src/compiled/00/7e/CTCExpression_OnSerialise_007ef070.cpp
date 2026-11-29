@@ -1,3 +1,4 @@
+// Leaf: ?OnSerialise@CTCExpression@@MAEXAAVCPersistContext@@_N@Z
 // CTCExpression::OnSerialise(CPersistContext& context, bool) -- persist the expression def by name: saving writes the def's instantiation name (empty without a def), loading reads the name and, when it is not empty, looks the def up again
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EF070, 303 bytes (+ padding), `ret 8`.
 // Callees: CCharString() @ 0x0099E4B0, CCharString(const CCharString&) @ 0x0099EC30, ~CCharString @ 0x0099EAE0,
@@ -63,7 +64,9 @@ protected:
 class CTCExpression : public CTCBase {
 public:
     CDefPointer<const CExpressionDef> PDef;             // +0x0c
-    void OnSerialise(CPersistContext& context, bool);
+    protected:
+    virtual void OnSerialise(CPersistContext& context, bool);
+    public:
 };
 
 void CTCExpression::OnSerialise(CPersistContext& context, bool)

@@ -1,5 +1,5 @@
 // NCreatureMode::CModeStunned::LeafInit() -- on entering the stun, set the stunned creature's targeting flags to 4 and take it out of combat
-// Leaf: ?LeafInit@CModeStunned
+// Leaf: ?LeafInit@CModeStunned@NCreatureMode@@EAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D8FE0, 126 bytes (+ int3 padding), `ret`; CModeStunned vtable slot 12.
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (two inlined lookups: type 9 = bit 9 of the +0x20 dword, type 0x30 = bit 16
@@ -36,7 +36,9 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 
 namespace NCreatureMode {
 struct CModeStunned : CModeBase {
-    void LeafInit();
+    private:
+    virtual void LeafInit();
+    public:
 };
 }
 

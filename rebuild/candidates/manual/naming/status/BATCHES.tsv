@@ -166,6 +166,7 @@ T1	standin_alias	CMemoryAreaChunk	1	1		00a658e0
 T1	standin_alias	CMemoryDataOutputStream	1	2	engine/CMemoryDataOutputStream.h	00996af0
 T1	standin_alias	CMemoryFile	1	2	engine/CMemoryFile.h	0122e0fc
 T1	standin_alias	CMessageEventFilter_IsOriginatedByThing	1	1		006af2b0
+T1	standin_alias	CModeHoverBase	1	1		008ea9f0
 T1	standin_alias	COpenDoor	1	1		008ad530
 T1	standin_alias	COpinionPersonalityDef	1	1	engine/COpinionPersonalityDef.h	01233f8c
 T1	standin_alias	CParentDefClassBase	1	1	engine/CParentDefClassBase.h	01230cbc
@@ -771,6 +772,7 @@ T1	other	CTCShapeManager	1	1	engine/CTCShapeManager.h	007624e0
 T1	other	CTCShotDefinitionFireballSpell	1	1		01241064
 T1	other	CTCSimpleAppearanceMorph	1	1		00727580
 T1	other	CTCSkeletalMorph	1	1	engine/CTCSkeletalMorph.h	00786670
+T1	other	CTCSmashableBase	1	1	engine/CTCSmashableBase.h	007eed20
 T1	other	CTCSpecialAbilities	1	1	engine/CTCSpecialAbilities.h	0072abd0
 T1	other	CTCStockItem	1	3	engine/CTCStockItem.h	007f4fc0
 T1	other	CTCSummonSpell	1	1	engine/CTCSummonSpell.h	0138306c
@@ -785,6 +787,7 @@ T1	other	CThingBodyReorienter	1	1	engine/CThingBodyReorienter.h	00863790
 T1	other	CThingFilter_IsInFOV	1	1	engine/CThingFilter_IsInFOV.h	006a7380
 T1	other	CThingFilter_IsOnFire	1	1		006a8a80
 T1	other	CThingGameObject	1	1	engine/CThingGameObject.h	00838aa0
+T1	other	CThingMap	1	1		0085cfe0
 T1	other	CThreadedFile	1	3		013bc870
 T1	other	CTools	1	3		00877c40
 T1	other	CTrack	1	1		0126a288
@@ -4436,7 +4439,6 @@ T3	-	CGameEvent	3	6	engine/CGameEvent.h	00494168 0059b310 00656d0b
 T3	-	CGameMap	3	5	engine/CGameMap.h	006b74b0 006b7760 008f5ee0
 T3	-	CItemAction	3	5		00c1ee60 00c1f380 00c1f3c0
 T3	-	CLandscapeBackgroundTreeNode	3	7	engine/CLandscapeBackgroundTreeNode.h	00bf6f80 00bf7400 00c55130
-T3	-	CModeHoverBase	3	7		00743d40 008ea9f0 008eac40
 T3	-	CPooledResource	3	8		00c26580 00c265a0 00c265b0
 T3	-	CPreAllocVectorMap	3	5	engine/CPreAllocVectorMap.h	00a31700 00a31790 00a317e0
 T3	-	CRenderLayerWin32	3	4		00c4d240 00c4d440 00c4d4b0
@@ -4531,6 +4533,7 @@ T3	-	CMiniMapDisplay	2	4	engine/CMiniMapDisplay.h	0082a340 0082b750
 T3	-	CModeDragonFireBeam	2	4		008d8620 008db620
 T3	-	CModeDragonFlying	2	6		00743000 008e1150
 T3	-	CModeDragonStrafeBurninate	2	4		00743990 008e1580
+T3	-	CModeHoverBase	2	5		00743d40 008eac40
 T3	-	CModeScorpionKingTailPlunge	2	3		008d7430 008d81f0
 T3	-	CNPCNameMapTree	2	4		00528610 005289c0
 T3	-	CNamedSet	2	5		00c10120 00c101d0
@@ -4588,7 +4591,6 @@ T3	-	CTCInventoryAbilities_Retail	2	4		005edf33 005eefb7
 T3	-	CTCKraken	2	4	engine/CTCKraken.h	004e1437 007fb270
 T3	-	CTCPhysicsBase	2	6	engine/CTCPhysicsBase.h	006afde0 008803e0
 T3	-	CTCWeapon_Getters	2	4		005da850 005dad60
-T3	-	CThingMap	2	4		0085cfe0 0085d370
 T3	-	CThingSearchClient	2	3		00c1e5a0 012b33f0
 T3	-	CThingSearchTools_Calls	2	4		007fdb10 008e60d0
 T3	-	CTools	2	5		00877d20 00c62150
@@ -5542,7 +5544,6 @@ T3	-	CTCPhysicsStandard	1	2	engine/CTCPhysicsStandard.h	00c1bad0
 T3	-	CTCPropertyContainer_00c2a490	1	2		00c2a490
 T3	-	CTCShotDefinitionThrow	1	2		007bee10
 T3	-	CTCSinglePersonOccupiable	1	4	engine/CTCSinglePersonOccupiable.h	0087c420
-T3	-	CTCSmashableBase	1	2	engine/CTCSmashableBase.h	007eed20
 T3	-	CTCTalk	1	2	engine/CTCTalk.h	004faee0
 T3	-	CTCTargetingAI	1	3	engine/CTCTargetingAI.h	007f59c0
 T3	-	CTCTavern	1	2		007babe0
@@ -5577,6 +5578,7 @@ T3	-	CThingFilter_ViableProjectileAimingTarget	1	2		008077b0
 T3	-	CThingFindHeightZBelowAt	1	2		00668ab0
 T3	-	CThingGameObject	1	3	engine/CThingGameObject.h	00839080
 T3	-	CThingGraphicByPassFlagState	1	2		00c308f0
+T3	-	CThingMap	1	2		0085d370
 T3	-	CThingMapManagerClearView	1	2		006380c0
 T3	-	CThingOwner_007504e0	1	2		007504e0
 T3	-	CThingStateCounter_00c3eaa0	1	2		00c3eaa0
@@ -7419,12 +7421,10 @@ T3	emit ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z	CAIStateGroup_BuyFromSeller	1
 T3	emit ?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_Clean	1	1		009174d0
 T3	emit ?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	CAIStateGroup_Clean	1	2		00917a10
 T3	emit ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_CleanHouse	1	1	engine/CAIStateGroup_CleanHouse.h	00917af0
-T3	emit ?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ	CAIStateGroup_CleanWork	1	1		00917db0
 T3	emit ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAV	CAIStateGroup_CreatureAdvanceInCover	1	1	engine/CAIStateGroup_CreatureAdvanceInCover.h	00979260
 T3	emit ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ	CAIStateGroup_CreatureRangedCombat2	1	1	engine/CAIStateGroup_CreatureRangedCombat2.h	0091eb60
 T3	emit ?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		00900e42
 T3	emit ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAIC	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		0091e970
-T3	emit ?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	1	1	engine/CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets.h	0095e260
 T3	emit ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThin	CAIStateGroup_CreatureTakeCover	1	1	engine/CAIStateGroup_CreatureTakeCover.h	0097aae0
 T3	emit ?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICrea	CAIStateGroup_CreatureUseCoverBase	1	1	engine/CAIStateGroup_CreatureUseCoverBase.h	009705d0
 T3	emit ?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	CAIStateGroup_CreatureUseCoverBase	1	1	engine/CAIStateGroup_CreatureUseCoverBase.h	00970600
@@ -7436,11 +7436,9 @@ T3	emit ?Update@CAIStateGroup_FireflyWander@@UAEXXZ	CAIStateGroup_FireflyWander	
 T3	emit ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	CAIStateGroup_GameMaster	1	1		0094c7b0
 T3	emit ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094c7d0
 T3	emit ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094c850
-T3	emit ?IsRunnable@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094c900
 T3	emit ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094cb40
 T3	emit ?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ	CAIStateGroup_Gaze	1	1	engine/CAIStateGroup_Gaze.h	00918ac0
 T3	emit ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	CAIStateGroup_GazeAtWork	1	1	engine/CAIStateGroup_GazeAtWork.h	00918b50
-T3	emit ?IsStillValid@CAIStateGroup_GoToBed@@UBE_NXZ	CAIStateGroup_GoToBed	1	1	engine/CAIStateGroup_GoToBed.h	0092c560
 T3	emit ?Update@CAIStateGroup_GoToBed@@UAEXXZ	CAIStateGroup_GoToBed	1	1	engine/CAIStateGroup_GoToBed.h	0092d7c0
 T3	emit ?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ	CAIStateGroup_Guildmaster	1	1	engine/CAIStateGroup_Guildmaster.h	00977770
 T3	emit ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ	CAIStateGroup_Guildmaster	1	1	engine/CAIStateGroup_Guildmaster.h	00977a30
@@ -7450,16 +7448,12 @@ T3	emit ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornet
 T3	emit ?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		00903137
 T3	emit ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		0095ab30
 T3	emit ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionR	CAIStateGroup_HoverMovementBase	1	1	engine/CAIStateGroup_HoverMovementBase.h	0091d7f0
-T3	emit ?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ	CAIStateGroup_IceTrollIcicleAssault	1	1	engine/CAIStateGroup_IceTrollIcicleAssault.h	00961fb0
-T3	emit ?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ	CAIStateGroup_IceTrollIcicleAttack	1	1	engine/CAIStateGroup_IceTrollIcicleAttack.h	009621f0
 T3	emit ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	CAIStateGroup_IceTrollPoundGroundAttack	1	1	engine/CAIStateGroup_IceTrollPoundGroundAttack.h	009624d0
 T3	emit ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ	CAIStateGroup_IdleAtHome	1	1	engine/CAIStateGroup_IdleAtHome.h	00917330
 T3	emit ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ	CAIStateGroup_JackDragon	1	1	engine/CAIStateGroup_JackDragon.h	009500a0
-T3	emit ?InitStateGroup@CAIStateGroup_KidPlayHopscotch@@MAEXABVCWorld@@AAVCThingAICreatu	CAIStateGroup_KidPlayHopscotch	1	1		00941520
 T3	emit ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	CAIStateGroup_KidPlayHopscotch	1	1		00941550
 T3	emit ?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00940bd0
 T3	emit ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00941210
-T3	emit ?Update@CAIStateGroup_LightHomeCandle@@MAEXXZ	CAIStateGroup_LightHomeCandle	1	1	engine/CAIStateGroup_LightHomeCandle.h	00946850
 T3	emit ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ	CAIStateGroup_MazeRangedCombat	1	1	engine/CAIStateGroup_MazeRangedCombat.h	00954470
 T3	emit ?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ	CAIStateGroup_MazeShieldedChase	1	1	engine/CAIStateGroup_MazeShieldedChase.h	00954900
 T3	emit ?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThing	CAIStateGroup_MazeTutorialBattleTeleport	1	1	engine/CAIStateGroup_MazeTutorialBattleTeleport.h	00953fe0
@@ -7513,7 +7507,6 @@ T3	emit ?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	CAIStateGroup_VersusEne
 T3	emit ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	CAIStateGroup_VersusScorpionKing	1	1	engine/CAIStateGroup_VersusScorpionKing.h	009635c0
 T3	emit ?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXABVCWorld@@AAVCThingAICreat	CAIStateGroup_WanderAroundShops	1	1	engine/CAIStateGroup_WanderAroundShops.h	00946e10
 T3	emit ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ	CAIStateGroup_WanderAroundShops	1	1	engine/CAIStateGroup_WanderAroundShops.h	00946f30
-T3	emit ?IsRunnableLeaf@CAIStateGroup_WhisperPotionCombat@@MAE_NXZ	CAIStateGroup_WhisperPotionCombat	1	1	engine/CAIStateGroup_WhisperPotionCombat.h	0096aad0
 T3	emit ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	CAIStateGroup_WhisperRetreat	1	1	engine/CAIStateGroup_WhisperRetreat.h	0096a7a0
 T3	emit ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009429c0
 T3	emit ?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreatur	CAIStateGroup_WorkHammerAnvil_Methods	1	1		00944cd0
@@ -7738,7 +7731,6 @@ T3	emit ?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	CCreatureA
 T3	emit ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ	CCreatureAction_BattleChargeImpact	1	1	engine/CCreatureAction_BattleChargeImpact.h	008cd820
 T3	emit ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ	CCreatureAction_BattleChargeMiss	1	1	engine/CCreatureAction_BattleChargeMiss.h	008cda30
 T3	emit ??_ECCreatureAction_BlockBroken@@UAEPAXI@Z	CCreatureAction_BlockBroken	1	1	engine/CCreatureAction_BlockBroken.h	00739cc0
-T3	emit ?Clone@CCreatureAction_BlockRespond@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BlockRespond	1	1	engine/CCreatureAction_BlockRespond.h	00855e50
 T3	emit ?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ	CCreatureAction_BlockRespond_Methods	1	1		00855d50
 T3	emit ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BriarRoseConcentrateOutof	1	1		008c3d60
 T3	emit ?Clone@CCreatureAction_BriarRoseShotFarInto@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BriarRoseShotFarInto	1	1	engine/CCreatureAction_BriarRoseShotFarInto.h	009573a0
@@ -7762,7 +7754,6 @@ T3	emit ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	CC
 T3	emit ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	CCreatureAction_GetInBed	1	1	engine/CCreatureAction_GetInBed.h	00848db0
 T3	emit ?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_GetUpFromSitting	1	1	engine/CCreatureAction_GetUpFromSitting.h	00860290
 T3	emit ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	CCreatureAction_GetUpFromSitting	1	1	engine/CCreatureAction_GetUpFromSitting.h	008b6530
-T3	emit ?Clone@CCreatureAction_HobbeSpellcasterAim@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_HobbeSpellcasterAim	1	1		006f8860
 T3	emit ?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_HobbeSpellcasterFire	1	1		006f88e0
 T3	emit ?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_InterruptableMidAttack	1	1	engine/CCreatureAction_InterruptableMidAttack.h	006f8640
 T3	emit ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ	CCreatureAction_InterruptableMidAttackAutoTurn	1	1	engine/CCreatureAction_InterruptableMidAttackAutoTurn.h	0087c8b0
@@ -7774,7 +7765,6 @@ T3	emit ?Clone@CCreatureAction_NymphGetHitDie@@UBEPAVCCreatureActionBase@@XZ	CCr
 T3	emit ?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ	CCreatureAction_NymphGetHitDie	1	1	engine/CCreatureAction_NymphGetHitDie.h	008c9f40
 T3	emit ?OnAnimationLoaded@CCreatureAction_NymphGetHit@@UAEXXZ	CCreatureAction_NymphGetHit_Methods	1	1		008c9dd0
 T3	emit ?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_NymphTeleportIntoLimbo	1	1		008cab70
-T3	emit ?Clone@CCreatureAction_NymphTeleportOutOfLimbo@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_NymphTeleportOutOfLimbo	1	1		008caaa0
 T3	emit ?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	00842bc0
 T3	emit ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	008448e0
 T3	RTTI names ??_ECCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	CCreatureAction_PerformExpressionExtended	1	1	engine/CCreatureAction_PerformExpressionExtended.h	0084b620
@@ -7823,7 +7813,6 @@ T3	emit ??_GCCreatureAction_ThrowGameObject@@UAEPAXI@Z	CCreatureAction_ThrowGame
 T3	emit ?Clone@CCreatureAction_TrollAngryGroundPound@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_TrollAngryGroundPound	1	1	engine/CCreatureAction_TrollAngryGroundPound.h	00908750
 T3	emit ?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ	CCreatureAction_TrollAngryGroundPound_Methods	1	1		008c63a0
 T3	emit ?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	CCreatureAction_TrollGroundPound	1	1	engine/CCreatureAction_TrollGroundPound.h	008c6b20
-T3	emit ?InitAnimation@CCreatureAction_TrollProjectileAttack@@MAEXXZ	CCreatureAction_TrollProjectileAttack	1	1	engine/CCreatureAction_TrollProjectileAttack.h	008c6000
 T3	emit ?Clone@CCreatureAction_TrollProjectileAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_TrollProjectileAttack	1	1	engine/CCreatureAction_TrollProjectileAttack.h	009085b0
 T3	emit ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	CCreatureAction_TrollThrowProjectile	1	1	engine/CCreatureAction_TrollThrowProjectile.h	008c67a0
 T3	emit ?Clone@CCreatureAction_TrollTunnel@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_TrollTunnel	1	1	engine/CCreatureAction_TrollTunnel.h	00908600
@@ -7920,7 +7909,6 @@ T3	emit ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharStrin
 T3	emit ?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveB	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b44eb0
 T3	emit ?FrameEnd@CEngineLightingManager@@UAEXABVCEngineComponentParams@@@Z	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b47980
 T3	emit ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPri	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b481e0
-T3	emit ?LoadNewScene@CEngineLocalDetailGenerator@@UAE_NABVCEngineComponentLoadNewSceneP	CEngineLocalDetailGenerator	1	1	engine/CEngineLocalDetailGenerator.h	00b599c0
 T3	emit ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	CEngineLocalDetailGeneratorDef	1	1		00477288
 T3	emit ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	CEngineLocalDetailGeneratorDef	1	1		0047989b
 T3	emit ??_ECEngineManager@@UAEPAXI@Z	CEngineManager	1	1	engine/CEngineManager.h	00437020

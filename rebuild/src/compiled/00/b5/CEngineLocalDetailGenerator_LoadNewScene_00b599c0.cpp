@@ -31,7 +31,7 @@ namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x0
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }          // 0x01436EA0
 
 class CEngineLocalDetailGenerator { public:
-    bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);
 };
 
 bool CEngineLocalDetailGenerator::LoadNewScene(const CEngineComponentLoadNewSceneParams& params)

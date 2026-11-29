@@ -1,5 +1,5 @@
 // CThing::OnDie() -- forbids adding thing components, tells every component of the thing it has died (for_each over the component map, each TC's virtual OnDie), then permits adding components again
-// Leaf: ?OnDie@CThing@@
+// Leaf: ?OnDie@CThing@@MAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004C7D50, 50 bytes. CThing vtable 0x01239ABC slot 11 (rtti-vtables.tsv).
 // Callees: for_each<pair<ETCInterfaceType, CTCBase*>*, CCallOnDie> @ 0x004CBA30 (SGI algorithm built `/Gr`:
 // first in ecx, last in edx, the 1-byte functor by value on the stack, the functor returned in al; its loop calls
@@ -26,7 +26,7 @@ class CCallOnDie { public:                                  // empty functor: p.
 CCallOnDie __fastcall for_each(SComponentPair* first, SComponentPair* last, CCallOnDie f);   // 0x004CBA30
 
 class CThing { public:
-    unsigned char   m_pad00[0x44];
+    unsigned char m_pad00[0x40];
     SComponentPair* m_componentsFirst;               // +0x44  Components (CVectorMap)
     SComponentPair* m_componentsLast;                // +0x48
     SComponentPair* m_componentsEnd;                 // +0x4c
@@ -38,7 +38,9 @@ class CThing { public:
     unsigned char   LevelIsUnloading : 1;
     unsigned char   IsAffectedByBulletTimeOverride : 1;
     unsigned char   AddingTCsPermitted : 1;          // bit 6
-    void OnDie();
+    protected:
+    virtual void OnDie();
+    public:
 };
 
 void CThing::OnDie()

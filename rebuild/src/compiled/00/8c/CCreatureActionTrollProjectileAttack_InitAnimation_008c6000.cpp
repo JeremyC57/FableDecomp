@@ -1,3 +1,4 @@
+// Leaf: ?InitAnimation@CCreatureAction_TrollProjectileAttack@@MAEXXZ
 // CCreatureAction_TrollProjectileAttack::InitAnimation() -- names the animation from the custom name at +0x118 when the flag at +0x114 is set, else "PROJECTILE_ATTACK"
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C6000, length 80 bytes.
 // Callees: CCombatActionBase::SetCombatAnimation @ 0x008574D0 (twice; manifest label "CTCInGameMenu::SetPDef" is propagated), CCharString::CCharString(const char*, long)
@@ -16,7 +17,9 @@ public:
 class CCreatureAction_TrollProjectileAttack : public CCombatActionBase { public:
     unsigned char m_useCustomAnimation;     // +0x114
     CCharString m_customAnimation;          // +0x118
-    void InitAnimation();
+    protected:
+    virtual void InitAnimation();
+    public:
 };
 
 void CCreatureAction_TrollProjectileAttack::InitAnimation()

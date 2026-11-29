@@ -1,7 +1,7 @@
 // NUISystem::CSpellContainerList::ScrollDown() -- rotate the spell containers one place down: (unless at the first spell)
 //   select the previous spell (clamped to the last), slide each container to the position, alpha and scale of the one
 //   after it, and send the last container to above the first one's old place, faded by AlphaOffset.
-// Leaf: ScrollDown
+// Leaf: ?ScrollDown@CSpellContainerList@NUISystem@@MAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00544810, 855 bytes, plain `ret` (8-byte aligned frame). Mirror of ScrollUp 0x00544520.
 // Callees: the containers' virtuals ChangePosition (+0x7c), ChangeScale (+0x8c, descriptive), ChangeColour (+0x98),
 //   GetPosition (+0xdc), GetColour (+0xe0), GetScale (+0xe4, descriptive), all by value through a hidden pointer;
@@ -54,14 +54,16 @@ template <class T> struct CRetailVector {        // STLport vector (12 bytes)
     T& operator[](unsigned int n) { return *(begin() + n); }
 };
 class CSpellContainerList { public:
-    unsigned char _pad00[0x164];
+    unsigned char _pad00[0x160];
     unsigned long SelectedChild;                 // +0x164
     unsigned char _pad168[0x170 - 0x168];
     CRetailVector<CComponent*> SpellContainers;  // +0x170
     unsigned char _pad17c[0x180 - 0x17c];
     C2DVector     PositionOffset;                // +0x180
     float         AlphaOffset;                   // +0x188
-    void ScrollDown();
+    protected:
+    virtual void ScrollDown();
+    public:
 };
 
 void CSpellContainerList::ScrollDown()

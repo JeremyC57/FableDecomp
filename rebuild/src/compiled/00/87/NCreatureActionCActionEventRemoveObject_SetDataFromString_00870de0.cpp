@@ -1,5 +1,5 @@
 // NCreatureAction::CActionEventRemoveObject::SetDataFromString(const CCharString&) -- parse the event data's first field into Hand
-// Leaf: ?SetDataFromString@CActionEventRemoveObject
+// Leaf: ?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00870DE0, length 23 bytes (+ int3 padding), `ret 4`, vtable 0x0125C1A0 slot 4.
 // Callees: GetDataFromEventString(const CCharString&, long index, CCharString* out) @ 0x00870C90 (__fastcall: string in
 //   ecx, index in edx, out pointer on the stack; landed callers 0x00870D70 / 0x00870FC0 use the same declaration).
@@ -14,10 +14,11 @@ namespace { bool __fastcall GetDataFromEventString(const CCharString& data, long
 
 namespace NCreatureAction {
 struct CActionEventRemoveObject {
-    void* __vftable;                               // +0x00
-    unsigned char _base[0x10];                     // +0x04 CActionEventBase words (Finished, ActivationFrame, PThing, PCameraManager)
+        unsigned char _base[0x10];                     // +0x04 CActionEventBase words (Finished, ActivationFrame, PThing, PCameraManager)
     CCharString Hand;                              // +0x14
-    bool SetDataFromString(const CCharString& data);
+    protected:
+    virtual bool SetDataFromString(const CCharString& data);
+    public:
 };
 }
 

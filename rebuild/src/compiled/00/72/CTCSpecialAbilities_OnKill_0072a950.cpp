@@ -1,5 +1,5 @@
 // CTCSpecialAbilities::OnKill() -- when the parent thing dies, strip its bullet-time component (interface type 0x92) if it has one
-// Leaf: OnKill
+// Leaf: ?OnKill@CTCSpecialAbilities@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072A950, length 23 bytes; vtable 0x0126683C (CTCSpecialAbilities) slot 14,
 // the CTCBase OnKill slot.
 // Callees: CThing::RemoveTC(long interfaceType) @ 0x004C9840 (landed naming, see CCreatureAction_WaspQueenPrimaryAttack
@@ -15,9 +15,10 @@ class CThing { public:
 };
 
 class CTCSpecialAbilities { public:
-    void*   __vftable;                                      // +0x00
-    CThing* ParentThing;                                    // +0x04
-    void OnKill();
+        CThing* ParentThing;                                    // +0x04
+    private:
+    virtual void OnKill();
+    public:
 };
 
 void CTCSpecialAbilities::OnKill()

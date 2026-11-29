@@ -1,3 +1,4 @@
+// Leaf: ?IsRunnable@CAIStateGroup_GameMaster@@MAE_NXZ
 // CAIStateGroup_GameMaster::IsRunnable() -- refresh the tavern from the creature's work building; runnable when the hero is not following the creature (AI or region follower), the tavern lives, the creature belongs to a village and the group's own checks pass
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0094C900, length 384 bytes.
 // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10
@@ -116,7 +117,9 @@ class CAIStateGroupBase { public:
 };
 struct CAIStateGroup_GameMaster : CAIStateGroupBase {
     CBuildingPointer PTavern;                   // +0x14 (descriptive)
-    bool IsRunnable();
+    protected:
+    virtual bool IsRunnable();
+    public:
 };
 
 bool CAIStateGroup_GameMaster::IsRunnable()

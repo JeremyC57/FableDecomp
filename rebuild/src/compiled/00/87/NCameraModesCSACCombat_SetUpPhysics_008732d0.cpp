@@ -1,6 +1,6 @@
 // NCameraModes::CSACCombat::SetUpPhysics() -- give the camera mode a rigid go-to physics leaf as a new sub-component
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008732D0, 124 bytes, plain `ret`.
-// Leaf: ?SetUpPhysics@CSACCombat
+// Leaf: ?SetUpPhysics@CSACCombat@NCameraModes@@MAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Name: vtable 0x012775B4 slot 26; FableWin.pdb ?SetUpPhysics@CSACCombat@NCameraModes@@MAEXXZ (the landed CStringAndCageBase::OnInit
 //       0x00872630 calls slot 26 first, as the physics/base reset).
@@ -53,7 +53,9 @@ public:
 };
 class CSACCombat : public CStringAndCageBase {
 public:
+    protected:
     virtual void SetUpPhysics();
+    public:
 };
 void CSACCombat::SetUpPhysics()
 {

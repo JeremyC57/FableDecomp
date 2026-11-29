@@ -1,5 +1,5 @@
 // CTCCreatureGeneratorCreator::OnSerialise(CPersistContext& context, bool fullState) -- with full state: persist the regeneration frame and the generator's thing UID (saving takes it from a live generator and remaps it; loading remaps a non-zero saved UID back)
-// Leaf: OnSerialise
+// Leaf: ?OnSerialise@CTCCreatureGeneratorCreator@@MAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007C9770, 300 bytes (`ret 8`). Vtable 0x0126EB3C (CTCCreatureGeneratorCreator) slot 1 (catalog
 // "vfunc_1" in the manifest; the catalog's OnSerialise name is the slot's).
 // Callees: CPersistContext::Transfer<long> @ 0x00410BE0 and Transfer<unsigned __int64> @ 0x0044BB00 (manifest "Transfer<signed_char>",
@@ -73,7 +73,9 @@ public:
     CIntelligentPointer<CThing> PGenerator;         // +0x11 CIntelligentPointer<CThing>
     unsigned char _pad19[0x20 - 0x19];
     unsigned __int64 GeneratorUID;              // +0x20
-    void OnSerialise(CPersistContext& context, bool fullState);
+    protected:
+    virtual void OnSerialise(CPersistContext& context, bool fullState);
+    public:
 };
 #pragma pack(pop)
 

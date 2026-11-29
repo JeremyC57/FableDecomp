@@ -1,6 +1,6 @@
 // NUISystem::CList::OnActivate() -- fetch the list's owning component as a counted def pointer (virtual slot 108 (+0x1b0), returned through a hidden pointer into the frame); when that component's byte +0x15c is set, set this list's byte +0x1e8; the def pointer's destructor releases the component (reference count at +4, virtual slot 1 at zero)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005366FF, length 60 bytes.
-// Leaf: OnActivate
+// Leaf: ?OnActivate@CList@NUISystem@@MAEXXZ
 // Shape: the size-optimised frame-pointer module, a 4-byte frame slot for the returned pointer, `this` in esi, `leave ; ret`.
 #include "fable_compiler.h"
 #pragma optimize("y", off)
@@ -53,7 +53,9 @@ class CList { public:
     virtual CDefPointer_005366ff GetOwner();       // slot 108 (+0x1b0)
     unsigned char _pad04[0x1e4];
     bool          m_ownerActive;                   // +0x1e8
-    void OnActivate();
+    protected:
+    virtual void OnActivate();
+    public:
 };
 }
 

@@ -1,3 +1,4 @@
+// Leaf: ?OnObserverRemove@CMenuEntry@NUISystem@@MAEXXZ
 // NUISystem::CMenuEntry::OnObserverRemove() -- a PC-style entry losing its observer drops its hover (OnUnhovered + WasHovered = false)
 // Retail 0x0053D6C0, 81 bytes (vtable 0x0124662C slot 109). Callees: LoadAndReturnDef (slot 108), OnUnhovered (slot 144, +0x240).
 // Same body as CFrontEndButton::OnObserverRemove 0x0054DE70. Name: Ego_r.pdb ?OnObserverRemove@CMenuEntry@NUISystem@@MAEXXZ.
@@ -124,7 +125,9 @@ class CMenuEntry : public CClickable { public:
  void OnUnhovered();
  void OnLeftUnclicked();
  void OnRightClicked();
+ protected:
  void OnObserverRemove();
+ public:
 };
 void CMenuEntry::OnObserverRemove()
 {

@@ -1,5 +1,5 @@
 // CTCSmashableBase::Smash() -- smash the parent thing: when its smashable def names a replacement object, create that object at the thing's position and orientation (same map level), hand a live replacement's smashable component the last hit frame, then kill the thing
-// Leaf: Smash
+// Leaf: ?Smash@CTCSmashableBase@@MAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007EED20, 275 bytes (plain `ret`).
@@ -96,15 +96,16 @@ struct CTCSmashableComponent {                          // interface 0x4E (named
     long          LastWorldFrameHit;                    // +0x0c
 };
 class CTCSmashableBase { public:
-    void*       __vftable;                              // +0x00 (CTCBase)
-    CThing*     ParentThing;                            // +0x04
+        CThing*     ParentThing;                            // +0x04
     bool        ToBeRemoved;                            // +0x08
     bool        IsInGlobalUpdateTCs;                    // +0x09
     long        LastWorldFrameHit;                      // +0x0c
     bool        Smashed;                                // +0x10
     CDefPointer Definition;                             // +0x14
     CDefPointer GetDef() const { return Definition; }
-    void Smash();
+    protected:
+    virtual void Smash();
+    public:
 };
 
 void CTCSmashableBase::Smash()

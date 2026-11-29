@@ -1,5 +1,5 @@
 // NCreatureMode::CModeStunned::Recover() -- vtable slot 15: a stunned creature that is able to recover is given the recover-from-stunned combat action
-// Leaf: ?Recover@CModeStunned@
+// Leaf: ?Recover@CModeStunned@NCreatureMode@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008DE650, 70 bytes (+10 int3 padding).
 // Name: FableWin.pdb ?Recover@CModeStunned@NCreatureMode@@EAEXXZ; slot 15 of the vtable 0x01267C74 (rtti-vtables.tsv;
 // slots 13/14 are the landed GetOutOfActionRecoveryFrames/GetOutOfActionTimeSeconds).
@@ -49,7 +49,9 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase
 };
 
 struct CModeStunned : CModeBase {
+    private:
     virtual void Recover();
+    public:
 };
 
 void CModeStunned::Recover()

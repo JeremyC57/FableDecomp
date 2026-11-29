@@ -1,5 +1,5 @@
 // CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::IsRunnable() -- the creature carries a projectile weapon and its interface-8 component holds a specific target: copy it into PTarget
-// Leaf: IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets
+// Leaf: ?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0095E260, length 199 bytes.
 // Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0, NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon::IsRunnable
 // (slot 0 of vtable 0x0128FFD4 = 0x00982890, called through the vtable of the temporary), CVectorMap<ETCInterfaceType,
@@ -144,7 +144,9 @@ protected:
 struct CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets : CAIStateGroupBase
 {
     CIntelligentPointer<const CThing> PTarget;      // +0x14 Ego_r.pdb CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::PTarget (name-fix 2026-11-12)
-    bool IsRunnable();
+    protected:
+    virtual bool IsRunnable();
+    public:
 };
 
 bool CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::IsRunnable()

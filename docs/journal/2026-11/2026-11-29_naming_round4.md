@@ -11,6 +11,7 @@ high").
 | `2026-11-29_landing_nf487_d1` .. `_d4` (call sites, GetHDMusicDir fix, R485-2 pilot) | 15 | 20 deletes + 5 adds | 31,232 (T1 1,680) |
 | `2026-11-29_landing_nf488_b1` / `_b2` (self flips: R486-1, R488-5) | 23 | none | 31,255 (T3 19,863) |
 | `2026-11-29_landing_nf489_u1` / `_u2` / `_p1` / `_t1` (destructor name fixes, self-retype pilot, R487-2 deletes) | 16 | 2 replaces + 9 deletes | 31,267 (T3 19,855) |
+| `2026-11-29_landing_nf490_b1` / `_b3` / `_b4` / `_b5` (empty models, access-only selves, inherited slots) | 75 | none | 31,336 (T3 19,838) |
 
 Since the round started on 2026-11-28: agree_pdb 31,023 -> 31,186 (+163), T1 1,763 -> 1,696, T3 19,886 -> 19,866.
 
@@ -46,3 +47,5 @@ stale lines went on a tightened census (NONE). Census-hole cross-check: of the 4
 touches a spelling deleted on 2026-11-28 / 29 (current objects). Self-retype family ranking (NOTES): pointer -> reference same type 212
 positions, reference to a stand-in -> PDB class 154, pointer -> reference other type 80, enum 69, pointer to another class 52, const ~60,
 integer ~40. Total since 2026-11-28: agree_pdb 31,023 -> 31,267 (+244).
+
+**NF490.** 75 rows, the best yield of the round: 68 access-only self fixes under R488-3 (own-class slot instead of an RTTI label), 5 empty-model rows, 2 inherited slots. Total since 2026-11-28: agree_pdb 31,023 -> 31,336 (+313).

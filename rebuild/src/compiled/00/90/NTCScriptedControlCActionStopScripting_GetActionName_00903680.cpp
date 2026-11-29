@@ -33,7 +33,7 @@ namespace NTCScriptedControl {
 class CActionStopScripting
 {
 public:
-    CCharString GetActionName() const;
+    virtual CCharString GetActionName() const;
 };
 }
 

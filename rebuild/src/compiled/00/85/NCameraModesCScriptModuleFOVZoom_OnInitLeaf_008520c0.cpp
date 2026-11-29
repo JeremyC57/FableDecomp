@@ -1,6 +1,6 @@
 // NCameraModes::CScriptModuleFOVZoom::OnInitLeaf() -- start the zoom: per-frame FOV step = (FOVFraction - 1) * the owner's FOV / frame count, and put the owning camera at the start position
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008520C0, 44 bytes, plain `ret`.
-// Leaf: ?OnInitLeaf@CScriptModuleFOVZoom
+// Leaf: ?OnInitLeaf@CScriptModuleFOVZoom@NCameraModes@@MAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Name: vtable 0x01275A1C slot 8; FableWin.pdb ?OnInitLeaf@CScriptModuleFOVZoom@NCameraModes@@MAEXXZ.
 // Layout: Ego_r.pdb CScriptModuleFOVZoom as the landed Update 0x00852160: WorldFrames +0x5c, FOVIncrement +0x60, FOVFraction +0x64,
@@ -61,7 +61,9 @@ struct CScriptModuleFOVZoom : CScriptModuleBase {   // vtable 0x01275A1C
     C3DVector     StartPos;                          // +0x74
     bool          ShortenOnOcclusion;                // +0x80
     bool          ResetCamera;                       // +0x81
+    protected:
     virtual void OnInitLeaf();
+    public:
 };
 void CScriptModuleFOVZoom::OnInitLeaf()
 {

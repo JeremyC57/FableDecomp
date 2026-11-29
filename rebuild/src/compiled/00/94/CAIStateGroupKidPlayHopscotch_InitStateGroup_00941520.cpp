@@ -1,3 +1,4 @@
+// Leaf: ?InitStateGroup@CAIStateGroup_KidPlayHopscotch@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 // CAIStateGroup_KidPlayHopscotch::InitStateGroup(const CWorld&, CThingAICreature&) -- reset the hopscotch game state.
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -43,7 +44,9 @@ struct CAIStateGroup_KidPlayHopscotch : CAIStateGroupBase {
     bool m_thrown;                              // +0x5c
     long m_hopCount;                            // +0x60
     long m_currentSquare;                       // +0x64
-    void InitStateGroup(const CWorld& world, CThingAICreature& creature);
+    protected:
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);
+    public:
 };
 
 void CAIStateGroup_KidPlayHopscotch::InitStateGroup(const CWorld& world, CThingAICreature& creature)

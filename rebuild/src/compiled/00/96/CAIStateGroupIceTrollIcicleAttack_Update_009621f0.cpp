@@ -2,7 +2,7 @@
 // NF86 (round 7, q11115): the local CCountBlock / CCountedPointer stand-in is replaced by the shared engine/CCountedPointer.h (Reset declared
 //   only: FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL), so the call at 0x00668D90 binds the explicit instantiation NF83 landed there,
 //   ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z (was ?Reset@CCountedPointer@@QAEXPAX@Z); the local Clone() returns CCreatureActionBase* (its PDB type).
-// Leaf: ?Update@CAIStateGroup_IceTrollIcicleAttack@@QAEXXZ
+// Leaf: ?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
 // Name fix (NF96 part 2, q11460): the local CTCStealth declared SetAsInDanger (CThing* source, long status) and bound a stand-in spelling of 0x00747B80;
 //   now the Ego_r.pdb + FableWin.pdb ?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z (engine/CTCStealth.h signature;
 //   the reference and the enum push the same words).
@@ -137,7 +137,9 @@ protected:
 };
 struct CAIStateGroup_IceTrollIcicleAttack : CAIStateGroupBase {
     CIntelligentPointer<CThing> PTarget;        // +0x14
-    void Update();
+    protected:
+    virtual void Update();
+    public:
 };
 
 void CAIStateGroup_IceTrollIcicleAttack::Update()

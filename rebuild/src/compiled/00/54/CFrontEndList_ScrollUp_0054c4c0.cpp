@@ -1,5 +1,5 @@
 // NUISystem::CFrontEndList::ScrollUp() -- move the front-end list selection up one row (wrapping), shifting every row's colour / position to its neighbour's and refading by distance from the selection
-// Leaf: ?ScrollUp@CFrontEndList@NUISystem@@
+// Leaf: ?ScrollUp@CFrontEndList@NUISystem@@MAEXXZ
 // Retail: Fable.exe @ 0x0054C4C0, 834 bytes, `ret`, /O2. With at most one row, or at the top of a list that does not
 // wrap (a scrolling list: own slot 171, +0x2AC), the front-end manager (CManager::GetInstance 0x0041E5F2) plays the misc-things
 // def's "denied" sound (+0x1A4; manager slots 42 GetMiscThingsDef by value, 40 PlaySound) and returns; otherwise it
@@ -138,7 +138,9 @@ public:
     virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167(); virtual void v168();
     virtual void v169(); virtual void v170();
     virtual bool IsScrollingList();                                                        // slot 171 (+0x2ac) (name descriptive)
-    void ScrollUp();
+    protected:
+    virtual void ScrollUp();
+    public:
     unsigned char    _pad004[0x158];
     long             SelectedChild;             // +0x15c
     float            LastInputTime;             // +0x160

@@ -1,3 +1,4 @@
+// Leaf: ?OnHovered@CFrontEndButton@NUISystem@@MAEXXZ
 // NUISystem::CFrontEndButton::OnHovered() -- PC-style buttons go to state 3 (hovered) and start observing the six click/key events
 // Retail 0x0054DC30, 134 bytes (vtable 0x01249554 slot 143). Callees: LoadAndReturnDef (slot 108), ChangeState (slot 48,
 // +0xC0), CObserver::ObserveEvent (observer vtable slot 3, +0xC on this+4: retail adjusts esi once and reuses it).
@@ -89,7 +90,9 @@ class CFrontEndButton : public CClickable { public:
  float LastEventTime;                 // +0x194
  void Initialise();
  void ProcessEvent(EEvent);
+ protected:
  void OnHovered();
+ public:
  void OnUnhovered();
  void OnObserverRemove();
 };

@@ -29,6 +29,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   wave when the lane is quiet), R488-1..4 pilots, 32 claimed-PDB-name rows (research).
 - **nf489 landed** (destructor name fixes 0x004E424B / 0x004E0D7E, self-retype pilot 14 rows, 9 table deletes): agree_pdb 31,267. R489-1..4.
   Next: retype waves by family (pointer -> reference first), generator per-row clang flags, 18 unreached extension lines.
+- **nf490 landed** (75 self fixes): agree_pdb 31,336. R490-1..7. Open: 3 + 32 unit candidates (unit_fix wave), 71 no-label rows (`--inherited-slot`).
 
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units

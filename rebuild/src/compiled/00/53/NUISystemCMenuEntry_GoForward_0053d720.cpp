@@ -2,7 +2,7 @@
 //   manager; when available, run the pre-actions, put every child into state 5 (noting a child menu, type 8), play the
 //   front-end "forward" sound unless a child menu, pre-actions or actions exist, then run the actions; otherwise just play
 //   the sound. Record the input time, and restart the global menu timer unless the parent menu's def suppresses it.
-// Leaf: ?GoForward@CMenuEntry@NUISystem
+// Leaf: ?GoForward@CMenuEntry@NUISystem@@MAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe @ 0x0053D720, 592 bytes, plain `ret`.
 // Callees: CManager::GetInstance 0x0041E5F2 (__fastcall) and its slots 24 (+0x60), 27 (+0x6c), 40 (+0xa0 play a
@@ -166,7 +166,9 @@ class CMenuEntry { public:
     {
         CManager::GetInstance()->PlaySound(CManager::GetInstance()->GetDef()->ForwardSound, true);
     }
-    void GoForward();
+    protected:
+    virtual void GoForward();
+    public:
 };
 
 }

@@ -1,3 +1,4 @@
+// Leaf: ?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ
 // NUISystem::CMorphingSprite::ProcessChangeState() -- the CChangingStateComponent state change (0x0052C920), then, when the info of the current state (+0x148, virtual slot 135) has flag 8, the morph entry for that state (the map at +0x18c, operator[] @ 0x00553E60) is applied with the sprite's own word at +0x150 (virtual slot 151)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005546F0, length 72 bytes.
 // Callees: CChangingStateComponent::ProcessChangeState @ 0x0052C920, this object's virtual slots 135 (+0x21c, the state by value) and 151 (+0x25c, (entry, word)), the state map's operator[] @ 0x00553E60 (labelled std::map::insert; thiscall with the key by const reference, returning the mapped word's address). Vtable slot 58 of NUISystem::CMorphingSprite. Shape: `this` in esi, the key's address in edi, `ret`.
@@ -172,7 +173,9 @@ class CMorphingSprite : public CChangingStateComponent { public:
     long                   m_morphWord;            // +0x150
     unsigned char          _pad154[0x38];          // +0x154 .. +0x18c
     std::map<unsigned long, unsigned long> m_stateMorphs;   // +0x18c GraphicIndices
-    void ProcessChangeState();
+    protected:
+    virtual void ProcessChangeState();
+    public:
 };
 
 void CMorphingSprite::ProcessChangeState()

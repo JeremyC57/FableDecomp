@@ -1,6 +1,6 @@
 // NUISystem::CFrontEndList::ScrollDown() -- move the selection one row down (wrapping to the top) and rotate the rows'
 //   colours up one place; scrolling lists also slide every row by (0, -30) and fade rows by distance from the selection.
-// Leaf: ?ScrollDown@CFrontEndList@NUISystem
+// Leaf: ?ScrollDown@CFrontEndList@NUISystem@@MAEXXZ
 // Retail: Fable.exe @ 0x0054C810, 977 bytes, /O2 FPO frame (sub esp,20h), plain `ret`.
 // Callees: CManager::GetInstance 0x0041E5F2 (__fastcall), its slots 40 (+0xa0 PlaySound by def member) and 42
 //   (+0xa8 the CUIMiscThingsDef by value: SoundUpDown +0x194, SoundError +0x1a4 = Ego_r.pdb 412/428 minus 8); own slots
@@ -89,7 +89,9 @@ class CFrontEndList { public:
     SLOTS16(l4) SLOTS16(l5) SLOTS16(l6) SLOTS16(l7) SLOTS16(l8) SLOTS16(l9)
     SLOTS4(la0) SLOTS4(la1) virtual void la8(); virtual void la9(); virtual void laa();
     virtual bool IsScrolling();                                                    // slot 171 (+0x2ac)
+    protected:
     virtual void ScrollDown();
+    public:
 
     unsigned char _pad004[0x15c - 4];
     unsigned long SelectedChild;                 // +0x15c

@@ -1,3 +1,4 @@
+// Leaf: ?OnLeftUnclicked@CKeyRedefiner@NUISystem@@MAEXXZ
 // NUISystem::CKeyRedefiner::OnLeftUnclicked() -- start redefining: become the selected redefiner, show TEXT_GUI_PRESS_CONTROL in yellow, observe the input events and take the manager's exclusive observer
 // Retail 0x00557AF0, 222 bytes (vtable 0x0124ADBC slot 147). Callees: CClickable::OnLeftUnclicked 0x0055ACF0,
 // CCharString(const char*, long) 0x0099EBF0, ~CCharString 0x0099EAE0, PKeyText slots 145 (+0x244, SetText(tag, true, true))
@@ -185,7 +186,9 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  void GetActionText(CWideString&, const CCharString&) const;     // 0x00558170
  void OnHovered();
  void OnUnhovered();
+ protected:
  void OnLeftUnclicked();
+ public:
  void ChangeState(unsigned long);
  void SetAction(const CActionInputControl&, const CCharString&);
 };

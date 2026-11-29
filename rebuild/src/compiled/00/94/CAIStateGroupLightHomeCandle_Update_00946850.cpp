@@ -1,3 +1,4 @@
+// Leaf: ?Update@CAIStateGroup_LightHomeCandle@@MAEXXZ
 // CAIStateGroup_LightHomeCandle::Update() -- reserve a free action point on the candle, walk to it and look at the candle while it still needs changing, then use the candle, release the point, clear the candle and terminate
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
@@ -93,7 +94,9 @@ class CAIStateGroupBase { public:
 class CAIStateGroup_LightHomeCandle : public CAIStateGroupBase { public:
     CIntelligentPointer<CThing> PCandle;        // +0x14
     bool IsCandleInNeedOfChanging(CThing* candle);   // 0x00946730
-    void Update();
+    protected:
+    virtual void Update();
+    public:
 };
 
 void CAIStateGroup_LightHomeCandle::Update()

@@ -1,3 +1,4 @@
+// Leaf: ?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ
 // NUISystem::CMenuEntry::OnUnhovered() -- PC style: stop observing the six click/key events; always unlink this entry from the global hovered list
 // Retail 0x0053D970, 177 bytes (vtable 0x0124662C slot 144). Callees: LoadAndReturnDef (slot 108), CHoverable::IgnoreEvent
 // (observer slot 4, +0x10 on this+4), free 0x00BFEA14 (MSVCR71 import) for the list node. The hovered list at 0x013B8AD4 is a
@@ -123,7 +124,9 @@ class CMenuEntry : public CClickable { public:
  void AddChildDynamically(CComponentPointer&);
  void Initialise();
  void OnHovered();
+ protected:
  void OnUnhovered();
+ public:
  void OnLeftUnclicked();
  void OnRightClicked();
  void OnObserverRemove();

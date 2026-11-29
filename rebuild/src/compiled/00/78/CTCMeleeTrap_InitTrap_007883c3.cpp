@@ -1,3 +1,4 @@
+// Leaf: ?InitTrap@CTCMeleeTrap@@MAEXXZ
 // CTCMeleeTrap::InitTrap() -- reset PlayingContinuous / StrikeAnimation; a type-3 trap runs its own start routine (0x00788198), any other trap initialises its "DEFAULT" animation without looping
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007883C3, length 67 bytes.
 // Callees: the type-3 start routine @ 0x00788198 (__fastcall on the trap; manifest "CEngine::ChangeCameraAngle" propagated),
@@ -12,12 +13,14 @@
 #include "fable_string.h"
 
 struct CTCMeleeTrap {
-    unsigned char _pad_0x00[0x5c];
+    unsigned char _pad_0x00[0x58];
     long          m_trapType;                      // +0x5c
     bool          PlayingContinuous;               // +0x60
     bool          StrikeAnimation;                 // +0x61
     void StartType3Trap();                         // 0x00788198
-    void InitTrap();
+    protected:
+    virtual void InitTrap();
+    public:
 private:
     void InitialiseAnimation(const CCharString&, bool);   // 0x0078809B
 };

@@ -1,3 +1,4 @@
+// Leaf: ?OnObserverRemove@CFrontEndButton@NUISystem@@MAEXXZ
 // NUISystem::CFrontEndButton::OnObserverRemove() -- a PC-style button losing its observer drops its hover (OnUnhovered + WasHovered = false)
 // Retail 0x0054DE70, 81 bytes (vtable 0x01249554 slot 109). Callees: LoadAndReturnDef (slot 108), OnUnhovered (slot 144, +0x240).
 // Name from Ego_r.pdb: ?OnObserverRemove@CFrontEndButton@NUISystem@@MAEXXZ.
@@ -90,7 +91,9 @@ class CFrontEndButton : public CClickable { public:
  void ProcessEvent(EEvent);
  void OnHovered();
  void OnUnhovered();
+ protected:
  void OnObserverRemove();
+ public:
 };
 void CFrontEndButton::OnObserverRemove()
 {

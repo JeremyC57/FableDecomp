@@ -37,7 +37,7 @@ namespace NTCScriptedControl {
 class CActionStopScripting
 {
 public:
-    CCharString GetActionName() const;
+    virtual CCharString GetActionName() const;   // NF490: the row now defines the PDB virtual (UBE), R488-1
 };
 }
 

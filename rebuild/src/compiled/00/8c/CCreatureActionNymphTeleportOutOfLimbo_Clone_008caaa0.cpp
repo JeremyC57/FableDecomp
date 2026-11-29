@@ -1,3 +1,4 @@
+// Leaf: ?Clone@CCreatureAction_NymphTeleportOutOfLimbo@@UBEPAVCCreatureActionBase@@XZ
 // CCreatureAction_NymphTeleportOutOfLimbo::Clone() -- new CCreatureAction_NymphTeleportOutOfLimbo(*this)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CAAA0, oracle length 34 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -14,10 +15,10 @@ class CCreatureActionBase { public:
 class CCreatureAction_NymphTeleportOutOfLimbo : public CCreatureActionBase { public:
     unsigned char _body[0x120 - 4];    // sizeof(CCreatureAction_NymphTeleportOutOfLimbo) = 0x120
     CCreatureAction_NymphTeleportOutOfLimbo(const CCreatureAction_NymphTeleportOutOfLimbo& other);             // 0x008CAAD0
-    CCreatureActionBase* Clone();
+    virtual CCreatureActionBase* Clone() const;
 };
 
-CCreatureActionBase* CCreatureAction_NymphTeleportOutOfLimbo::Clone()
+CCreatureActionBase* CCreatureAction_NymphTeleportOutOfLimbo::Clone() const
 {
     return new CCreatureAction_NymphTeleportOutOfLimbo(*this);
 }

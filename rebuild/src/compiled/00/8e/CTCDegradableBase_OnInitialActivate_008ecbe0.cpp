@@ -1,5 +1,5 @@
 // CTCDegradableBase::OnInitialActivate() -- persist the parent when the def is degradable, re-evaluate a damaged parent's stage, and tell a switchable-navigation component whether the thing initially blocks navigation
-// Leaf: OnInitialActivate
+// Leaf: ?OnInitialActivate@CTCDegradableBase@@MAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 //
 // Retail 0x008ECBE0, 151 bytes (plain `ret`; vtable 0x0126A6A4 slot 6, Ego_r.pdb
@@ -93,7 +93,9 @@ class CTCDegradableBase { public:
     void OnParentHealthChanged(bool fromHit);
     public:
                // 0x008ECAC0
-    void OnInitialActivate();
+    protected:
+    virtual void OnInitialActivate();
+    public:
 };
 
 void CTCDegradableBase::OnInitialActivate()

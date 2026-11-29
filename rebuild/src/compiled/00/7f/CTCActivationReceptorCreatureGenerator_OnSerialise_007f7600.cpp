@@ -1,6 +1,6 @@
 // CTCActivationReceptorCreatureGenerator::OnSerialise(CPersistContext& context, bool loading) -- the base receptor's OnSerialise, then the two bools ActivateOnActivate and TriggerOnActivate, each with a false default
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F7600, length 76 bytes.
-// Leaf: ?OnSerialise@CTCActivationReceptorCreatureGenerator
+// Leaf: ?OnSerialise@CTCActivationReceptorCreatureGenerator@@MAEXAAVCPersistContext@@_N@Z
 // Callees: CTCActivationReceptorBase::OnSerialise @ 0x007F77C0 (the manifest's "CAT_BanditAlly::OnPersist" is propagated),
 // CPersistContext::Transfer<bool>(const char*, bool&, const bool&) @ 0x004045C0 (ICF-shared with the signed char
 // instantiation the manifest names). Literals 0x01271F60 = "ActivateOnActivate", 0x01269284 = "TriggerOnActivate".
@@ -20,7 +20,9 @@ class CTCActivationReceptorBase { public:             // retail 0x2c bytes (see 
 struct CTCActivationReceptorCreatureGenerator : CTCActivationReceptorBase {
     bool TriggerOnActivate;                    // +0x2c
     bool ActivateOnActivate;                   // +0x2d
-    void OnSerialise(CPersistContext& context, bool loading);
+    protected:
+    virtual void OnSerialise(CPersistContext& context, bool loading);
+    public:
 };
 
 void CTCActivationReceptorCreatureGenerator::OnSerialise(CPersistContext& context, bool loading)

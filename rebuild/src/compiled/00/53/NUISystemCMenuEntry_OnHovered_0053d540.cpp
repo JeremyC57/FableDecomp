@@ -1,3 +1,4 @@
+// Leaf: ?OnHovered@CMenuEntry@NUISystem@@MAEXXZ
 // NUISystem::CMenuEntry::OnHovered() -- PC style: scroll a redefiner-list parent to this entry, then observe the six click/key events
 // Retail 0x0053D540, 186 bytes (vtable 0x0124662C slot 143). Callees: LoadAndReturnDef (slot 108), Parent->GetType (slot 65,
 // +0x104; 8 = CRedefinerList), CList::AreThereAnyDeletions (slot 169, +0x2A4), CList::ScrollUntilChild (slot 173, +0x2B4),
@@ -122,7 +123,9 @@ class CMenuEntry : public CClickable { public:
  void AddChild(CComponentPointer&);
  void AddChildDynamically(CComponentPointer&);
  void Initialise();
+ protected:
  void OnHovered();
+ public:
  void OnUnhovered();
  void OnLeftUnclicked();
  void OnRightClicked();

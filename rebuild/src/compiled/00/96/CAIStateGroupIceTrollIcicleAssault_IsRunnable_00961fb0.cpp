@@ -1,3 +1,4 @@
+// Leaf: ?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ
 // CAIStateGroup_IceTrollIcicleAssault::IsRunnable() -- runnable against the targeting AI's living target when the boss is ready for a phase change, or when the target is beyond the snow troll def's ice-trail distance limit in XY; caches the target
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
@@ -139,7 +140,9 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_IceTrollIcicleAssault : CAIStateGroupBase {
     CIntelligentPointer PTarget;                // +0x14
-    bool IsRunnable();
+    protected:
+    virtual bool IsRunnable();
+    public:
 };
 
 bool CAIStateGroup_IceTrollIcicleAssault::IsRunnable()

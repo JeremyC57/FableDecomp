@@ -1,3 +1,4 @@
+// Leaf: ?IsStillValid@CAIStateGroup_GoToBed@@UBE_NXZ
 // CAIStateGroup_GoToBed::IsStillValid() -- is the world clock inside this creature's sleep window?
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0092C560, length 62 bytes.
 // Callees: CAIStateGroupBase::GetPWorld @ 0x008FCFC0 (manifest "CPlayer::GetCurrentMode" is a propagated label:
@@ -51,10 +52,10 @@ struct CAIStateGroup_GoToBed : CAIStateGroupBase {
     long m_wakeTimeDelay;                       // +0x24 minutes past sleep end
     long m_pad28;                               // +0x28
     long m_state;                               // +0x2c
-    bool IsStillValid();
+    virtual bool IsStillValid() const;
 };
 
-bool CAIStateGroup_GoToBed::IsStillValid()
+bool CAIStateGroup_GoToBed::IsStillValid() const
 {
     CGameTimeManager* pTime = GetWorld().m_pTime;
     long sleepEnd;

@@ -1,7 +1,7 @@
 // NCameraModes::COrbitGame::OnInit() -- when the hero is playing a tavern game, orbit the camera around a point 1 unit above the game's thing, starting at distance 1 with the default orbit angles, a 0.2 FOV and the previous mode's Z offset
 // Grade: RELOCATION_MATCH (agent902) -- the current mode is read into a local BEFORE the DefaultFOV store: retail loads `[ecx+98h]` above the `[esi+4]` store and the Z offset after it, and VC7.1 cannot move a load across a store through a different base, so the source order is mode read, FOV store, offset read.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0087C070, 214 bytes, plain `ret`.
-// Leaf: ?OnInit@COrbitGame
+// Leaf: ?OnInit@COrbitGame@NCameraModes@@MAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Name: vtable 0x0125C6DC slot 21 (the CBase OnInit slot, as CSimplePointBase::OnInit 0x008734F0); FableWin.pdb
@@ -67,7 +67,9 @@ struct COrbitGame : CBase {
     float     FocusDistance;                         // +0xb0
     float     ZAngle;                                // +0xb4
     float     XAngle;                                // +0xb8
+    protected:
     virtual void OnInit();
+    public:
 };
 void COrbitGame::OnInit()
 {

@@ -1,3 +1,4 @@
+// Leaf: ?ScrollDownProcess@CList@NUISystem@@MAEXXZ
 // NUISystem::CList::ScrollDownProcess() -- scroll the list one child down: run the scroll-down action if one is set, else (unless the list is busy) move the selection, refresh the child states and play the move or end-of-list sound
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00537302, 570 bytes; CList vtable 0x012462E4 slot 183; frame-pointer size TU.
 #include "fable_compiler.h"
@@ -120,7 +121,9 @@ class CList : public CComponent { public:
     unsigned char       _pad_0x17c[0x38];
     CActionPointer      CPActionOnScrollUp;          // +0x1B4
     CActionPointer      CPActionOnScrollDown;        // +0x1BC
-    void ScrollDownProcess();
+    protected:
+    virtual void ScrollDownProcess();
+    public:
 };
 
 void CList::ScrollDownProcess()

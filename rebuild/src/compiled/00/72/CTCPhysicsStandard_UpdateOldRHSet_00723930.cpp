@@ -1,3 +1,4 @@
+// Leaf: ?UpdateOldRHSet@CTCPhysicsStandard@@MAEXXZ
 // CTCPhysicsStandard::UpdateOldRHSet() -- once per world frame, copy RHSet into OldRHSet and remember the frame
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00723930, length 71 bytes (vtable 0x01265F84 slot 95, rtti-vtables.tsv).
@@ -72,7 +73,9 @@ struct CTCPhysicsStandard : CTCPhysicsBase {   // 0x88 bytes
     bool InteractsWithThings : 1;
     bool CollidesWithThings : 1;
     unsigned char m_flags85;                   // +0x85 CollidesWithThingsOneWay .. Impassable
+    protected:
     void UpdateOldRHSet();
+    public:
 };
 
 void CTCPhysicsStandard::UpdateOldRHSet()

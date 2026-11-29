@@ -4993,7 +4993,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6908	land0809e	008e8e50	?GetStrafingAnimationName@NCreatureMode@@YI?AVCCharString@@ABVC3DVector@@0W4EMovementType@@@Z	closed	
 6909	land0809e	00662410	?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ	closed	
 6910	land0809e	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	partial	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ || ?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ
-6911	land0809e	007eed20	?Smash@CTCSmashableBase@@MAEXXZ	open	?Smash@CTCBase@@UAEXXZ || Smash
+6911	land0809e	007eed20	?Smash@CTCSmashableBase@@MAEXXZ	partial	?Smash@CTCBase@@UAEXXZ
 6913	land0809e	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	closed	
 6914	land0809e	007743b0	?GetCurrentSellPrice@CTCShop@@QBEJJJ@Z	closed	
 6915	land0809e	00b21e90	?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z	closed	
@@ -6333,7 +6333,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8332	land1011cf	0042d58a	?GetChange@CManager@NUISystem@@UAE?AW4EChange@12@XZ	closed	
 8333	land1011cf	0042d58e	?GetMetaLayer@CManager@NUISystem@@UAEJXZ	closed	
 8334	land1011cf	0053d120	?RemoveChild@CMenuEntry@NUISystem@@UAEXK@Z	closed	
-8335	land1011cf	0053ddd0	?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ	no_binding	
+8335	land1011cf	0053ddd0	?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ	closed	
 8336	land1011cf	00739e50	?GetAnimFilter@CModeBase@CTCCreatureModeManager@@UBEABVCAnimFilterBase@@XZ	closed	
 8337	land1011cf	00739e80	?IsIdleMode@CModeBase@CTCCreatureModeManager@@UBE_NXZ	closed	
 8338	land1011cf	00739ea0	?IsRemoveOnDeactivate@CModeBase@CTCCreatureModeManager@@UBE_NXZ	closed	

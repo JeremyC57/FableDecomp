@@ -1,3 +1,4 @@
+// Leaf: ?GetMemoryFootprint@CThingMap@NThingMap@@QBEJXZ
 // NThingMap::CThingMap::GetMemoryFootprint() -- bytes held by the per-level cell vectors: sum over the mapwho levels of Cells[level].size() * sizeof(CThingMapCell)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085CFE0, length 35 bytes.
 // No callees; the level count is the global at 0x013BA848 (shared by every thing map).
@@ -26,10 +27,10 @@ class CThingMap { public:
     CRetailVector<long>                          MapwhoLevelInfo;   // +0x04
     void*                                        Manager;           // +0x10
     CRetailVector< CRetailVector<CThingMapCell> > Cells;            // +0x14
-    long GetMemoryFootprint();
+    long GetMemoryFootprint() const;
 };
 
-long CThingMap::GetMemoryFootprint()
+long CThingMap::GetMemoryFootprint() const
 {
     long footprint = 0;
     for (long level = 0; level < MaxLayers; ++level)

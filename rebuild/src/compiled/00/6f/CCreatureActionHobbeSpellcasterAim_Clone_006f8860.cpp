@@ -1,3 +1,4 @@
+// Leaf: ?Clone@CCreatureAction_HobbeSpellcasterAim@@UBEPAVCCreatureActionBase@@XZ
 // CCreatureAction_HobbeSpellcasterAim::Clone() -- new CCreatureAction_HobbeSpellcasterAim(*this)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F8860, oracle length 34 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -14,10 +15,10 @@ class CCreatureActionBase { public:
 class CCreatureAction_HobbeSpellcasterAim : public CCreatureActionBase { public:
     unsigned char _body[0x11c - 4];    // sizeof(CCreatureAction_HobbeSpellcasterAim) = 0x11c
     CCreatureAction_HobbeSpellcasterAim(const CCreatureAction_HobbeSpellcasterAim& other);             // 0x006F8890
-    CCreatureActionBase* Clone();
+    virtual CCreatureActionBase* Clone() const;
 };
 
-CCreatureActionBase* CCreatureAction_HobbeSpellcasterAim::Clone()
+CCreatureActionBase* CCreatureAction_HobbeSpellcasterAim::Clone() const
 {
     return new CCreatureAction_HobbeSpellcasterAim(*this);
 }

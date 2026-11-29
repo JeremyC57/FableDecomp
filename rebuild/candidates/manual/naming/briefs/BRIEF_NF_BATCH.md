@@ -503,3 +503,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     enum comes from its engine header or holds.
   - **R489-4: not research yet:** for the `_x@N` / `_x` lines, check whether the caller is thiscall / fastcall with its own object still in
     ecx at the call; if so try `self->Member(...)` and let objgate decide. A caller with nothing in ecx is research.
+- NF490 (2026-11-29, advisor decision, owner delegated):
+  - **R490-1: yes:** defining a landed opt-in on a header the row already includes is R483-3 (the row's own base does not change); lock it and
+    run the full gates.
+  - **R490-2: yes:** R488-2 also needs every base subobject to stay at its offset (0x008DB240 goes to T3).
+  - **R490-3: yes (q2):** a test that models the class gets the same declaration edit as its row.
+  - **R490-4: yes, it is R486-3:** an inherited slot plus both PDB sets is the identity, unless the base's own vftable lists a different
+    address at that slot (then the row is the derived override: hold).
+  - **R490-5: pilot 3 rows:** a callee respelled const only where that string-equals the callee's PDB name; `const_cast` on `this` only
+    where the callee's PDB name is non-const and no byte changes.
+  - **R490-6:** the FIELD_MOVED rows are holds, except where the +0 stand-in comes from a shared header with a landed opt-in (retry as R490-1).
+  - **R490-7:** an R488-4 field move lands together with the route-B port (alone it changes no symbol).
+  - **One-set names (coordinator):** a self whose PDB spelling is in one name set only lands when the other sets are silent (no rival
+    spelling), with a descriptive_names.tsv line naming the basis; a rival spelling is a hold.

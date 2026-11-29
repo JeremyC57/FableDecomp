@@ -1,5 +1,5 @@
 // CTCHeroExperience::OnSerialise(CPersistContext&, bool) -- persists the experience counters and the per-stat vectors, sizes the vectors and refreshes the abilities after a load
-// Leaf: OnSerialise
+// Leaf: ?OnSerialise@CTCHeroExperience@@MAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D8E30, 221 bytes, `ret 8` (vtable slot 1, catalogued "vfunc_1").
 // Callees: CPersistContext::Transfer(const char*, long&, const long&) @ 0x00410BE0 (x3), CPersistContext::
 //          TransferVector<unsigned long>(const char*, vector*) @ 0x005815D6 (x2), std::vector<long>::resize(n,
@@ -48,7 +48,9 @@ class CTCHeroExperience { public:
     void UpdateAbilitiesForAllStats(bool notify);
     public:
        // 0x006D8AD0
-    void OnSerialise(CPersistContext& context, bool);
+    protected:
+    virtual void OnSerialise(CPersistContext& context, bool);
+    public:
 };
 
 void CTCHeroExperience::OnSerialise(CPersistContext& context, bool)

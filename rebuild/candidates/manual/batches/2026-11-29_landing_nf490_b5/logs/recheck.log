@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0055bf10   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0055bf10   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055bf10   WARN RELOC_NAME: ??0?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@ABU01@@Z -> 0055c4c0 labelled 'std::list<NUISystem::CHoverable *, std::allocator<NUISystem::CHoverable *>>::list'
+0055bf10   WARN RELOC_NAME: ??1?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@XZ -> 0055c300 labelled '_global::StdList_Clear_0055c300'
+0055bf10   RELOCATION_MATCH PASS   UpdateHovering
+008ecbe0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ecbe0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008ecbe0   WARN SHARED_HEADER_AVAILABLE CDegradableDef (engine/CDegradableDef.h)
+008ecbe0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008ecbe0   WARN SHARED_HEADER_AVAILABLE CTCSwitchableNavigation (engine/CTCSwitchableNavigation.h)
+008ecbe0   WARN SHARED_HEADER_AVAILABLE CTCDegradableBase (engine/CTCDegradableBase.h)
+008ecbe0   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 2
+  0055bf10 RELOCATION_MATCH NUISystem::CHoverable::?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
+  008ecbe0 RELOCATION_MATCH CTCDegradableBase::?OnInitialActivate@CTCDegradableBase@@MAEXXZ

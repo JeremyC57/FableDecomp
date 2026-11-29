@@ -1,7 +1,7 @@
 // NUISystem::CList::ComputeScrollBarPosition() -- place the scroll bar thumb: count the visible scrolling children and the
 //   hidden ones before the selection, move the thumb down the bar's free length (bar height - thumb height * scale.Y) by
 //   hiddenBefore / hidden, and give the bar its up/down step offsets and counts ((-1,-1) / 0 when nothing is hidden there).
-// Leaf: ?ComputeScrollBarPosition@CList@NUISystem
+// Leaf: ?ComputeScrollBarPosition@CList@NUISystem@@MAEXXZ
 // Retail: Fable.exe @ 0x0053B0BF, 610 bytes, plain `ret`; /Os + optimize("y", off) TU (as the landed ComputeScrollBarZoom
 //   0x0053664C).
 // Shape: the def pointers release through a CRefCounted base (DecRef / GetRefCount, slot 1 Destroy) and are zeroed;
@@ -108,7 +108,7 @@ template <class T> struct Vector {
 };
 
 class CList { public:
-    unsigned char           _pad000[0x15c];
+    unsigned char _pad000[0x158];
     int                     SelectedChild;                  // +0x15c
     float                   LastInputTime;                  // +0x160
     Vector<CComponent*>     ScrollingChildren;              // +0x164
@@ -116,7 +116,9 @@ class CList { public:
     Vector<unsigned char>   ScrollingChildrenVisibility;    // +0x1c8
     CComponent*             PInitialPositionDummy;          // +0x1d4
     CComponent*             PScrollBar;                     // +0x1d8
-    void ComputeScrollBarPosition();
+    protected:
+    virtual void ComputeScrollBarPosition();
+    public:
 };
 
 void CList::ComputeScrollBarPosition()

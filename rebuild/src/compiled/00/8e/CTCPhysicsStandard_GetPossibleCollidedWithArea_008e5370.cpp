@@ -1,5 +1,5 @@
 // CTCPhysicsStandard::GetPossibleCollidedWithArea() -- the integer box the body can reach this frame: the position grown by radius + 1 and stretched along the XY velocity, orientation-validated
-// Leaf: GetPossibleCollidedWithArea
+// Leaf: ?GetPossibleCollidedWithArea@CTCPhysicsStandard@@MBE?AVC2DBoxI@@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E5370, 258 bytes. CTCPhysicsStandard vtable 0x01265F84 slot 98 (the manifest
 //   label "CTCPhysicsRigidBody" is propagated; the rigid body's own override is 0x00759870, slot 97).
@@ -26,18 +26,19 @@ class C2DBoxI { public:
     void ValidateOrientationAndFlip();          // 0x00A3A150
 };
 struct CTCPhysicsStandard {
-    void*     __vftable;                        // +0x00
-    void*     ParentThing;                      // +0x04
+        void*     ParentThing;                      // +0x04
     unsigned char _pad08[0x4];
     C3DVector Position;                         // +0x0c
     C3DVector OldPosition;                      // +0x18
     long      OldPositionLastFrameSet;          // +0x24
     C3DVector Velocity;                         // +0x28
     float     Radius;                           // +0x34
-    C2DBoxI GetPossibleCollidedWithArea();
+    protected:
+    virtual C2DBoxI GetPossibleCollidedWithArea() const;
+    public:
 };
 
-C2DBoxI CTCPhysicsStandard::GetPossibleCollidedWithArea()
+C2DBoxI CTCPhysicsStandard::GetPossibleCollidedWithArea() const
 {
     float vx = Velocity.X;
     float vy = Velocity.Y;

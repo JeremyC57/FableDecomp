@@ -1,3 +1,4 @@
+// Leaf: ?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ
 #pragma optimize("s", on)
 // NPlayerGui::CDrawMiniMap::IsFinishedClosing() -- true unless the map is still active with the screen faded out, the world showing the mini map on region load and the fade active
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006441BE, length 56 bytes.
@@ -34,10 +35,10 @@ class CDrawMiniMap { public:
     unsigned char       Alpha;                     // +0xec
     unsigned char       _padED[0x100 - 0xed];      // ScreenBox
     CFadeInFadeOutBase  FadeInOut;                 // +0x100
-    bool IsFinishedClosing();
+    bool IsFinishedClosing() const;
 };
 
-bool CDrawMiniMap::IsFinishedClosing()
+bool CDrawMiniMap::IsFinishedClosing() const
 {
     if (Active != 0 && Component->m_pDisplayEngine->IsScreenFullyFadedOut() && World->IsDisplayingMiniMapOnRegionLoad() && FadeInOut.Active != 0)
         return false;

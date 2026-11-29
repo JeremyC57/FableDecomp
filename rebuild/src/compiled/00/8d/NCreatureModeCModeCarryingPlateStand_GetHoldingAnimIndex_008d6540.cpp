@@ -1,5 +1,5 @@
 // NCreatureMode::CModeCarryingPlateStand::GetHoldingAnimIndex() const -- the bank index of the creature's "ST_HOLDING_PLATE" animation
-// Leaf: ?GetHoldingAnimIndex@CModeCarryingPlateStand
+// Leaf: ?GetHoldingAnimIndex@CModeCarryingPlateStand@NCreatureMode@@MBEJXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6540, 51 bytes (+ int3 padding), `ret`; vtable 0x01267AA0 slot 12.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("ST_HOLDING_PLATE" @ 0x0128565C),
 //   CThingCreatureBase::GetAnimFromName(const CCharString&, long) @ 0x00662A00, ~CCharString @ 0x0099EAE0.
@@ -36,7 +36,9 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 
 namespace NCreatureMode {
 struct CModeCarryingPlateStand : CModeBase {   // vtable 0x01267AA0
-    long GetHoldingAnimIndex() const;
+    protected:
+    virtual long GetHoldingAnimIndex() const;
+    public:
 };
 }
 

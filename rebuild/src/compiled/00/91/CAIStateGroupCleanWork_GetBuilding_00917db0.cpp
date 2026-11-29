@@ -1,3 +1,4 @@
+// Leaf: ?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ
 // CAIStateGroup_CleanWork::GetBuilding() -- the creature's work building, except that a shopkeeper whose shop is missing, closed or flagged at +0x50 has none
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00917DB0, length 119 bytes (+ int3 padding).
@@ -87,7 +88,9 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_CleanWork : CAIStateGroupBase {
-    CThingBuilding* GetBuilding();
+    protected:
+    virtual CThingBuilding* GetBuilding();
+    public:
 };
 
 CThingBuilding* CAIStateGroup_CleanWork::GetBuilding()

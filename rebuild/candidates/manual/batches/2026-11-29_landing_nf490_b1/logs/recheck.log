@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0075c940   MATCH            PASS   IsLeafCriteriaMet
+0075ee00   MATCH            PASS   IsLeafCriteriaMet
+0075fc10   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075fc10   MATCH            PASS   IsLeafCriteriaMet
+00903680   RELOCATION_MATCH PASS   GetActionName
+00b599c0   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00b599c0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b599c0   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailGenerator (engine/CEngineLocalDetailGenerator.h)
+00b599c0   WARN RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+00b599c0   RELOCATION_MATCH PASS   LoadNewScene
+
+WINS: 5
+  0075c940 MATCH CTCCameraPointDefinitionBase::IsLeafCriteriaMet
+  0075ee00 MATCH CTCCameraPointScripted::IsLeafCriteriaMet
+  0075fc10 MATCH CTCCameraPointScriptedSpline::IsLeafCriteriaMet
+  00903680 RELOCATION_MATCH NTCScriptedControl::CActionStopScripting::?GetActionName@CActionStopScripting@NTCScriptedControl@@
+  00b599c0 RELOCATION_MATCH CEngineLocalDetailGenerator::LoadNewScene

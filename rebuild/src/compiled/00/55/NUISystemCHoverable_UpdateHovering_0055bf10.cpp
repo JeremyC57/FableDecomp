@@ -1,3 +1,4 @@
+// Leaf: ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
 // NUISystem::CHoverable::UpdateHovering() -- per-frame hover tracking: read the mouse box from the front end, and when this component becomes hovered (and no other component claims the mouse) unhover every lower-priority hovered component, mark this one hovered and append it to the global hover list; unhover it when the mouse leaves
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055BF10, 594 bytes.
 #include <new>
@@ -110,7 +111,9 @@ struct CComponentBase {
 class CHoverable : public CComponentBase, public CObserver { public:
     unsigned char _pad_0x08[0x158];
     bool          Hovered;                           // +0x160
-    void UpdateHovering();
+    protected:
+    virtual void UpdateHovering();
+    public:
 };
 
 void CHoverable::UpdateHovering()

@@ -1,5 +1,5 @@
 // CTCSmashableBarrier::Smash() -- smash as the base does, then, when the smashable def names a smash particle emitter, create that effect at the thing's position
-// Leaf: ?Smash@CTCSmashableBarrier@@
+// Leaf: ?Smash@CTCSmashableBarrier@@MAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007EEB20, 86 bytes. Vtable 0x0124017C (CTCSmashableBarrier, rtti-vtables.tsv) slot 28.
 // CTCSmashableBarrier::Smash 0x007EEB20 and CTCSmashableWindow::Smash 0x007F4E10 are byte-identical bodies (two classes).
@@ -65,7 +65,9 @@ public:
 
 class CTCSmashableBarrier : public CTCSmashableBase {
 public:
+    protected:
     void Smash();
+    public:
 };
 
 void CTCSmashableBarrier::Smash()

@@ -1,3 +1,4 @@
+// Leaf: ?IsRunnableLeaf@CAIStateGroup_WhisperPotionCombat@@MAE_NXZ
 // CAIStateGroup_WhisperPotionCombat::IsRunnableLeaf() -- always runnable in boss phase 1; in phase 2 only once 10 s have passed since the last run: restamp the frame (plus a random 0..5 s delay), and run when the creature is within the combat-type range of the target and a valid jump position is found
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
@@ -126,7 +127,9 @@ struct CAIStateGroup_WhisperPotionCombat : CAIStateGroupBase {
     C3DVector Jump_to_pos;                      // +0x2c
     bool FindValidCombatPositions(C3DVector* jumpPos);   // 0x0096A3C0
     FABLE_FORCEINLINE bool RestampAndCheckRange();
-    bool IsRunnableLeaf();
+    protected:
+    virtual bool IsRunnableLeaf();
+    public:
 };
 
 // Restamp the last-run frame with a random extra delay of up to 5 s, then test the planar distance to the target

@@ -1,0 +1,212 @@
+addr       parity           behav  name
+004c7d50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c7d50   WARN RELOC_NAME: ?for_each@@YI?AVCCallOnDie@@PAUSComponentPair@@0V1@@Z -> 004cba30 labelled 'std::for_each<std::pair<ETCInterfaceType, CTCBase *> *, CCallOnDie>'
+004c7d50   RELOCATION_MATCH PASS   OnDie
+0053664c   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0053664c   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053664c   RELOCATION_MATCH PASS   ComputeScrollBarZoom
+005366ff   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+005366ff   MATCH            PASS   OnActivate
+00537302   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00537302   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+00537302   RELOCATION_MATCH PASS   ScrollDownProcess
+0053753c   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0053753c   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053753c   RELOCATION_MATCH PASS   ScrollUpProcess
+0053b0bf   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0053b0bf   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053b0bf   RELOCATION_MATCH PASS   ComputeScrollBarPosition
+0053d540   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0053d540   MATCH            PASS   OnHovered
+0053d6c0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0053d6c0   MATCH            PASS   OnObserverRemove
+0053d720   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0053d720   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0053d720   RELOCATION_MATCH PASS   GoForward
+0053d970   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0053d970   RELOCATION_MATCH PASS   OnUnhovered
+0053ddd0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0053ddd0   WARN RELOC_NAME: ?MenuStack_013b8a98@NUISystem@@3UStack@1@A -> 013b8a98 labelled 'std::list<NUISystem::CList *, std::allocator<NUISystem::CList *>> NUISystem::CList::GPreviousSelected'
+0053ddd0   RELOCATION_MATCH PASS   vfunc_156
+00544520   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00544520   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00544520   RELOCATION_MATCH PASS   ScrollUp
+00544810   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00544810   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00544810   RELOCATION_MATCH PASS   ScrollDown
+0054c4c0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0054c4c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0054c4c0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0054c4c0   WARN SHARED_HEADER_AVAILABLE CFrontEndList (engine/CFrontEndList.h)
+0054c4c0   RELOCATION_MATCH PASS   ScrollUp
+0054c810   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0054c810   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0054c810   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0054c810   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0054c810   WARN SHARED_HEADER_AVAILABLE CFrontEndList (engine/CFrontEndList.h)
+0054c810   RELOCATION_MATCH PASS   ScrollDown
+0054dc30   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054dc30   MATCH            PASS   OnHovered
+0054dcc0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054dcc0   MATCH            PASS   OnUnhovered
+0054de70   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054de70   MATCH            PASS   OnObserverRemove
+005546f0   WARN SHARED_HEADER_AVAILABLE CMorphingSprite (engine/CMorphingSprite.h)
+005546f0   RELOCATION_MATCH PASS   ProcessChangeState
+00557860   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00557860   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00557860   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00557860   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+00557860   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00557860   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00557860   RELOCATION_MATCH PASS   OnHovered
+00557880   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00557880   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00557880   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00557880   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+00557880   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00557880   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00557880   RELOCATION_MATCH PASS   OnUnhovered
+00557af0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00557af0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00557af0   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00557af0   WARN SHARED_HEADER_AVAILABLE CText (engine/CText.h)
+00557af0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00557af0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00557af0   RELOCATION_MATCH PASS   OnLeftUnclicked
+006441be   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+006441be   RELOCATION_MATCH PASS   IsFinishedClosing
+0069ddc0   MATCH            PASS   SetSACPosition
+006d8e30   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006d8e30   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d8e30   RELOCATION_MATCH PASS   OnSerialise
+006f8860   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006f8860   RELOCATION_MATCH PASS   Clone
+00723930   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00723930   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00723930   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00723930   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00723930   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+00723930   RELOCATION_MATCH PASS   UpdateOldRHSet
+0072a950   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0072a950   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+0072a950   RELOCATION_MATCH PASS   OnKill
+007883c3   WARN SHARED_HEADER_AVAILABLE CTCMeleeTrap (engine/CTCMeleeTrap.h)
+007883c3   WARN RELOC_NAME: ?StartType3Trap@CTCMeleeTrap@@QAEXXZ -> 00788198 labelled 'CTCMeleeTrap::InitialiseContinuousPlay'
+007883c3   RELOCATION_MATCH PASS   InitTrap
+0079a600   WARN SHARED_HEADER_AVAILABLE CTCSummonSpell (engine/CTCSummonSpell.h)
+0079a600   MATCH            PASS   FinalCleanup
+007a4300   MATCH            PASS   FinalCleanup
+007a5450   MATCH            PASS   FinalCleanup
+007c3030   WARN SHARED_HEADER_AVAILABLE CTCDrainLife (engine/CTCDrainLife.h)
+007c3030   MATCH            PASS   FinalCleanup
+007c5470   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+007c5470   MATCH            PASS   FinalCleanup
+007c9770   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c9770   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+007c9770   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007c9770   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007c9770   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c9770   WARN SHARED_HEADER_AVAILABLE CTCCreatureGeneratorCreator (engine/CTCCreatureGeneratorCreator.h)
+007c9770   RELOCATION_MATCH PASS   OnSerialise
+007eeb20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007eeb20   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007eeb20   WARN SHARED_HEADER_AVAILABLE CSmashableDef (engine/CSmashableDef.h)
+007eeb20   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007eeb20   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007eeb20   WARN SHARED_HEADER_AVAILABLE CTCSmashableBase (engine/CTCSmashableBase.h)
+007eeb20   RELOCATION_MATCH PASS   Smash
+007eed20   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007eed20   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007eed20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007eed20   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+007eed20   WARN SHARED_HEADER_AVAILABLE CSmashableDef (engine/CSmashableDef.h)
+007eed20   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007eed20   WARN SHARED_HEADER_AVAILABLE CTCSmashableBase (engine/CTCSmashableBase.h)
+007eed20   RELOCATION_MATCH PASS   Smash
+007ef070   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CExpressionDef (engine/CExpressionDef.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007ef070   WARN SHARED_HEADER_AVAILABLE CTCExpression (engine/CTCExpression.h)
+007ef070   RELOCATION_MATCH PASS   OnSerialise
+007f75c0   WARN SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+007f75c0   RELOCATION_MATCH PASS   Validate
+007f7600   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007f7600   WARN SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+007f7600   RELOCATION_MATCH PASS   OnSerialise
+00852040   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00852040   MATCH            PASS   OnInitLeaf
+008520c0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008520c0   RELOCATION_MATCH PASS   OnInitLeaf
+00855e50   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00855e50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BlockRespond (engine/CCreatureAction_BlockRespond.h)
+00855e50   RELOCATION_MATCH PASS   Clone
+0085cfe0   RELOCATION_MATCH PASS   GetMemoryFootprint
+00870de0   RELOCATION_MATCH PASS   SetDataFromString
+00871e40   RELOCATION_MATCH PASS   SetSACPosition
+00871e60   RELOCATION_MATCH PASS   SetSACPosition
+00873250   WARN RELOC_NAME: ?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z -> 0084e810 labelled 'CBase::SetPhysics'
+00873250   RELOCATION_MATCH PASS   SetUpPhysics
+008732d0   WARN RELOC_NAME: ?AddSubComponent@CBase@NCameraModes@@QAEXV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@_N@Z -> 0084e810 labelled 'CBase::SetPhysics'
+008732d0   RELOCATION_MATCH PASS   SetUpPhysics
+
+WINS: 49
+  004c7d50 RELOCATION_MATCH CThing::?OnDie@CThing@@MAEXXZ
+  0053664c RELOCATION_MATCH NUISystem_CList::?ComputeScrollBarZoom@CList@NUISystem@@MAEXXZ
+  005366ff MATCH NUISystem::CList::?OnActivate@CList@NUISystem@@MAEXXZ
+  00537302 RELOCATION_MATCH NUISystem::CList::?ScrollDownProcess@CList@NUISystem@@MAEXXZ
+  0053753c RELOCATION_MATCH NUISystem::CList::?ScrollUpProcess@CList@NUISystem@@MAEXXZ
+  0053b0bf RELOCATION_MATCH NUISystem::CList::?ComputeScrollBarPosition@CList@NUISystem@@MAEXXZ
+  0053d540 MATCH NUISystem::CMenuEntry::?OnHovered@CMenuEntry@NUISystem@@MAEXXZ
+  0053d6c0 MATCH NUISystem::CMenuEntry::?OnObserverRemove@CMenuEntry@NUISystem@@MAEXXZ
+  0053d720 RELOCATION_MATCH NUISystem::CMenuEntry::?GoForward@CMenuEntry@NUISystem@@MAEXXZ
+  0053d970 RELOCATION_MATCH NUISystem::CMenuEntry::?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ
+  0053ddd0 RELOCATION_MATCH NUISystem::CMenuEntry::?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ
+  00544520 RELOCATION_MATCH NUISystem::CSpellContainerList::?ScrollUp@CSpellContainerList@NUISystem@@MAEXXZ
+  00544810 RELOCATION_MATCH NUISystem::CSpellContainerList::?ScrollDown@CSpellContainerList@NUISystem@@MAEXXZ
+  0054c4c0 RELOCATION_MATCH CFrontEndList::?ScrollUp@CFrontEndList@NUISystem@@MAEXXZ
+  0054c810 RELOCATION_MATCH CFrontEndList::?ScrollDown@CFrontEndList@NUISystem@@MAEXXZ
+  0054dc30 MATCH NUISystem::CFrontEndButton::?OnHovered@CFrontEndButton@NUISystem@@MAEXXZ
+  0054dcc0 MATCH NUISystem::CFrontEndButton::?OnUnhovered@CFrontEndButton@NUISystem@@MAEXXZ
+  0054de70 MATCH NUISystem::CFrontEndButton::?OnObserverRemove@CFrontEndButton@NUISystem@@MAEXXZ
+  005546f0 RELOCATION_MATCH NUISystem::CMorphingSprite::?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ
+  00557860 RELOCATION_MATCH NUISystem::CKeyRedefiner::?OnHovered@CKeyRedefiner@NUISystem@@MAEXXZ
+  00557880 RELOCATION_MATCH NUISystem::CKeyRedefiner::?OnUnhovered@CKeyRedefiner@NUISystem@@MAEXXZ
+  00557af0 RELOCATION_MATCH NUISystem::CKeyRedefiner::?OnLeftUnclicked@CKeyRedefiner@NUISystem@@MAEXXZ
+  006441be RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+  0069ddc0 MATCH NCameraModes::CStringAndCageBase::?SetSACPosition@CStringAndCageBase@NCameraModes@@MAEXABVC3DVector@@@Z
+  006d8e30 RELOCATION_MATCH CTCHeroExperience::?OnSerialise@CTCHeroExperience@@MAEXAAVCPersistContext@@_N@Z
+  006f8860 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterAim::?Clone@CCreatureAction_HobbeSpellcasterAim@@UBEPAVCCreatureActionBase@@XZ
+  00723930 RELOCATION_MATCH CTCPhysicsStandard::?UpdateOldRHSet@CTCPhysicsStandard@@MAEXXZ
+  0072a950 RELOCATION_MATCH CTCSpecialAbilities::?OnKill@CTCSpecialAbilities@@EAEXXZ
+  007883c3 RELOCATION_MATCH CTCMeleeTrap::?InitTrap@CTCMeleeTrap@@MAEXXZ
+  0079a600 MATCH CTCSummonSpell::?FinalCleanup@CTCSummonSpell@@AAEXXZ
+  007a4300 MATCH CTCWillEnflame::?FinalCleanup@CTCWillEnflame@@IAEXXZ
+  007a5450 MATCH CTCForcePushPower::?FinalCleanup@CTCForcePushPower@@AAEXXZ
+  007c3030 MATCH CTCDrainLife::?FinalCleanup@CTCDrainLife@@AAEXXZ
+  007c5470 MATCH CTCGhostSword::?FinalCleanup@CTCGhostSword@@AAEXXZ
+  007c9770 RELOCATION_MATCH CTCCreatureGeneratorCreator::?OnSerialise@CTCCreatureGeneratorCreator@@MAEXAAVCPersistContext@@_N@Z
+  007eeb20 RELOCATION_MATCH CTCSmashableBarrier::?Smash@CTCSmashableBarrier@@MAEXXZ
+  007eed20 RELOCATION_MATCH CTCSmashableBase::?Smash@CTCSmashableBase@@MAEXXZ
+  007ef070 RELOCATION_MATCH CTCExpression::?OnSerialise@CTCExpression@@MAEXAAVCPersistContext@@_N@Z
+  007f75c0 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::?Validate@CTCActivationReceptorCreatureGenerator@@MBE_NAAVCCharString@@@Z
+  007f7600 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::?OnSerialise@CTCActivationReceptorCreatureGenerator@@MAEXAAVCPersistContext@@_N@Z
+  00852040 MATCH NCameraModes::CScriptModuleTransitionBetweenPoints::?OnInitLeaf@CScriptModuleTransitionBetweenPoints@NCameraModes@@MAEXXZ
+  008520c0 RELOCATION_MATCH NCameraModes::CScriptModuleFOVZoom::?OnInitLeaf@CScriptModuleFOVZoom@NCameraModes@@MAEXXZ
+  00855e50 RELOCATION_MATCH CCreatureAction_BlockRespond::?Clone@CCreatureAction_BlockRespond@@UBEPAVCCreatureActionBase@@XZ
+  0085cfe0 RELOCATION_MATCH NThingMap::CThingMap::?GetMemoryFootprint@CThingMap@NThingMap@@QBEJXZ
+  00870de0 RELOCATION_MATCH NCreatureAction::CActionEventRemoveObject::?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVCCharString@@@Z
+  00871e40 RELOCATION_MATCH NCameraModes::CStringAndCage::?SetSACPosition@CStringAndCage@NCameraModes@@MAEXABVC3DVector@@@Z
+  00871e60 RELOCATION_MATCH NCameraModes::CSACCombat::?SetSACPosition@CSACCombat@NCameraModes@@MAEXABVC3DVector@@@Z
+  00873250 RELOCATION_MATCH NCameraModes::CStringAndCage::?SetUpPhysics@CStringAndCage@NCameraModes@@MAEXXZ
+  008732d0 RELOCATION_MATCH NCameraModes::CSACCombat::?SetUpPhysics@CSACCombat@NCameraModes@@MAEXXZ

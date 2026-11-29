@@ -1,3 +1,4 @@
+// Leaf: ?OnUnhovered@CKeyRedefiner@NUISystem@@MAEXXZ
 // NUISystem::CKeyRedefiner::OnUnhovered() -- calls NUISystem::CClickable::OnHovered (sic, retail bug), then switches to state 4 (unhovered)
 // Retail 0x00557880, 22 bytes (vtable 0x0124ADBC slot 144). Callees: 0x0055AEB0 (NUISystem::CClickable::OnHovered, the same target as
 // OnHovered 0x00557860; CClickable::OnUnhovered is the separate 0x0055AEF0), ChangeState (slot 48, +0xC0).
@@ -182,7 +183,9 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  long GetSubTypeForAction(const CActionInputControl&) const;     // 0x00557CA0
  void GetActionText(CWideString&, const CCharString&) const;     // 0x00558170
  void OnHovered();
+ protected:
  void OnUnhovered();
+ public:
  void OnLeftUnclicked();
  void ChangeState(unsigned long);
  void SetAction(const CActionInputControl&, const CCharString&);

@@ -1,3 +1,4 @@
+// Leaf: ?OnHovered@CKeyRedefiner@NUISystem@@MAEXXZ
 // NUISystem::CKeyRedefiner::OnHovered() -- CClickable hover handling, then switch to state 3 (hovered)
 // Retail 0x00557860, 22 bytes (vtable 0x0124ADBC slot 143). Callees: NUISystem::CClickable::OnHovered 0x0055AEB0, ChangeState (slot 48, +0xC0).
 // Name: Ego_r.pdb ?OnHovered@CKeyRedefiner@NUISystem@@MAEXXZ.
@@ -180,7 +181,9 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  void CancelSelection();              // 0x00557BD0
  long GetSubTypeForAction(const CActionInputControl&) const;     // 0x00557CA0
  void GetActionText(CWideString&, const CCharString&) const;     // 0x00558170
+ protected:
  void OnHovered();
+ public:
  void OnUnhovered();
  void OnLeftUnclicked();
  void ChangeState(unsigned long);

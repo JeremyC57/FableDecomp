@@ -1,3 +1,4 @@
+// Leaf: ?Clone@CCreatureAction_BlockRespond@@UBEPAVCCreatureActionBase@@XZ
 // CCreatureAction_BlockRespond::Clone() -- new CCreatureAction_BlockRespond(*this)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00855E50, oracle length 34 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -14,10 +15,10 @@ class CCreatureActionBase { public:
 class CCreatureAction_BlockRespond : public CCreatureActionBase { public:
     unsigned char _body[0x134 - 4];    // sizeof(CCreatureAction_BlockRespond) = 0x134
     CCreatureAction_BlockRespond(const CCreatureAction_BlockRespond& other);             // 0x00855E80
-    CCreatureActionBase* Clone();
+    virtual CCreatureActionBase* Clone() const;
 };
 
-CCreatureActionBase* CCreatureAction_BlockRespond::Clone()
+CCreatureActionBase* CCreatureAction_BlockRespond::Clone() const
 {
     return new CCreatureAction_BlockRespond(*this);
 }

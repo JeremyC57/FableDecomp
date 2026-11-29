@@ -1,6 +1,6 @@
 // CTCActivationReceptorCreatureGenerator::Validate(CCharString& error) const -- valid when exactly one of ActivateOnActivate / TriggerOnActivate is set; otherwise the error text is assigned and false returned
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F75C0, length 49 bytes.
-// Leaf: Validate
+// Leaf: ?Validate@CTCActivationReceptorCreatureGenerator@@MBE_NAAVCCharString@@@Z
 // Callees: CCharString::operator=(const char*) @ 0x0099EFE0. Literal 0x01271F18 = "must set one and only one creature generator
 // flag, not both or none!!!". Ego_r.pdb: `?Validate@CTCActivationReceptorCreatureGenerator@@MBE_NAAVCCharString@@@Z` (the chunk's
 // "vfunc_17"); TriggerOnActivate +0x2c, ActivateOnActivate +0x2d in retail (PDB +0x30/+0x31 behind a 16-byte vector).
@@ -19,7 +19,9 @@ class CTCActivationReceptorBase { public:             // retail 0x2c bytes (see 
 struct CTCActivationReceptorCreatureGenerator : CTCActivationReceptorBase {
     bool TriggerOnActivate;                    // +0x2c
     bool ActivateOnActivate;                   // +0x2d
-    bool Validate(CCharString& error) const;
+    protected:
+    virtual bool Validate(CCharString& error) const;
+    public:
 };
 
 bool CTCActivationReceptorCreatureGenerator::Validate(CCharString& error) const

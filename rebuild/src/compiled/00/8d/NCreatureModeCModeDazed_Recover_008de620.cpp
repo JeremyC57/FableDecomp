@@ -1,5 +1,5 @@
 // NCreatureMode::CModeDazed::Recover() -- the dazed creature recovers: set it performing the "recover from dazed" combat action
-// Leaf: ?Recover@CModeDazed
+// Leaf: ?Recover@CModeDazed@NCreatureMode@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008DE620, 45 bytes (+ int3 padding), `ret`; vtable 0x01267CC4 slot 15.
 // Callees: CCombatAction_RecoverFromDazed::CCombatAction_RecoverFromDazed(CThingCreatureBase*) @ 0x008E43A0 (landed; the
 //   manifest label "CCreatureAction_BattleChargeTurnLeft" is propagated: the ctor stores vtable 0x01285C94 =
@@ -35,7 +35,9 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 
 namespace NCreatureMode {
 struct CModeDazed : CModeBase {            // vtable 0x01267CC4 (CModeOutOfActionBase family)
-    void Recover();
+    private:
+    virtual void Recover();
+    public:
 };
 }
 

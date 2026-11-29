@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# NF484: run482.sh + the r449d strict check (runpair484s.sh, tag <b>s, its own LANDVERIFY_WORK dirs wd_<b>sh / wd_<b>sn) at the end.
+# run484.sh <batch>: launched by the caller with nohup; every grade / link step has `timeout 900` on its own line.
+S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; W=$S/w22/agentNF490; b=$1
+source $S/wine/env.sh >/dev/null 2>&1; export S; unset TMPDIR TMP; export PYTHONDONTWRITEBYTECODE=1
+cd $W
+cut -f4 batches/$b/renames.tsv | sort -u > work/${b}_tg.txt
+todo=""; for t in $(cat work/${b}_tg.txt); do [ -f work/g/${t}_D/$t.obj ] || todo="$todo $t"; done
+[ -n "$todo" ] && timeout 900 python3 tools/defobj.py $todo > work/defobj_$b.out 2>&1
+echo DEFOBJ_DONE > work/run_$b.step
+BATCH=$b bash tools/runpair480.sh $b $(cat batches/$b/rows.txt)
+echo RUNPAIR_DONE > work/run_$b.step
+timeout 900 python3 tools/gate482.py $b $b > work/og_$b.out 2>&1
+timeout 900 python3 tools/namegate438.py $b > work/ng_$b.out 2>&1
+timeout 900 python3 tools/pkgate438.py $b $b > work/pk_$b.out 2>&1
+timeout 900 python3 tools/linkgate438.py $b $b $(cat work/${b}_tg.txt) > work/lk_$b.out 2>&1
+timeout 900 python3 tools/xrcheck438.py $b > work/xr_$b.out 2>&1
+echo GATES_DONE > work/run_$b.step
+BATCH=$b bash tools/runpair484s.sh ${b}s $(cat batches/$b/rows.txt)
+echo STRICT_DONE > work/run_$b.step
+echo done > work/run_$b.done
