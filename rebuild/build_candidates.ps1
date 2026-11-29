@@ -405645,6 +405645,13 @@ $catalog = @(
         TestSource = '00/be/CWaterPatchTesselatorBaseCTVertexSeaBackground_TesselateEdge_00be4fe0_test.cpp'
         PassPattern = '00be4fe0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00931390'
+        Module = 'CAIStateGroup_MinionReactToCriminal'
+        Source = '00/93/CAIStateGroupMinionReactToCriminal_Update_00931390.cpp'
+        TestSource = '00/93/CAIStateGroupMinionReactToCriminal_Update_00931390_test.cpp'
+        PassPattern = '00931390_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

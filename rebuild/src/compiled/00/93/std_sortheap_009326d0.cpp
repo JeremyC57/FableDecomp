@@ -1,45 +1,29 @@
-// std::sort_heap(CThing** first, CThing** last, bool (__fastcall*)(CThing*, CThing*) comp) -- STLport heap-sort tail of the minion's criminal candidates (a plain function-pointer comparator): pop the heap root to the back until one element remains
-// Leaf: ??$sort_heap@PAPAVCThing@@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@0P6I_NPAV1@1@Z@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009326D0, 78 bytes (+ int3 padding to 80), `__fastcall` (/Gr algorithm TU: first in
-//   ecx, last in edx, the 4-byte comparator on the stack), `ret 4`.
-// Identity (proven): _RandomAccessIterator = CThing**, _Compare = bool (__fastcall*)(CThing*, CThing*). its callee 0x00932420 is the landed __adjust_heap<CThing**, int, CThing*, bool (__fastcall*)(CThing*, CThing*)> and its caller the partial_sort 0x00932770 of the same instantiation (catalog binding ??$sort_heap@PAPAVCThing@@P6I_NPAV1@0@Z@..., which this source defines; CAIStateGroup_MinionReactToCriminal::Update sorts with the file-local compare 0x00930D90).
-// Label: the manifest's "_Sort_heap<long*>" is propagated across byte-identical bodies (family H008: seven rows that differ only in
-//   their call displacement; retail has no identical-code folding, so each address is one instantiation).
-// Callee: __adjust_heap(first, 0, len, val, comp) @ 0x00932420 (this instantiation's own COMDAT, __fastcall `ret 0Ch`).
-// Shape: STLport 4.6 `while (last - first > 1) pop_heap(first, last--, comp);` with pop_heap / __pop_heap_aux / __pop_heap
-//   inline (the landed sort_heap 0x0097B2C0 model): `*(last - 1)` is read into the value before `*(last - 1) = *first`, the
-//   comparator word is cached in ebx and pushed straight from it.
+// Recovered original const CThing pointer specialization used by the Minion door sort.
+// Retail: Fable.exe 0x009326D0, 80 bytes.
+// Leaf: ??$sort_heap@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z
+// Flags: none
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 class CThing;
-typedef bool (__fastcall* TComp)(CThing* a, CThing* b);   // e.g. the height compare 0x00930D90
+typedef bool (FABLE_FASTCALL *ThingCompare)(const CThing*,const CThing*);
 namespace std {
-
-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
-                              _Compare __comp);   // 0x00932420
-
-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
-                       _Tp __val, _Compare __comp, _Distance*)
-{
-    *__result = *__first;
-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+template void FABLE_FASTCALL sort_heap(const CThing**,const CThing**,ThingCompare);
 }
-template <class _RandomAccessIterator, class _Tp, class _Compare>
-inline void __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
-{
-    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
-}
-template <class _Tp> inline _Tp* __value_type(_Tp* const&) { return (_Tp*)0; }
-template <class _RandomAccessIterator, class _Compare>
-inline void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
-{
-    __pop_heap_aux(__first, __last, __value_type(__first), __comp);
-}
-template <class _RandomAccessIterator, class _Compare>
-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
-{
-    while (__last - __first > 1)
-        pop_heap(__first, __last--, __comp);
-}
-template void __fastcall sort_heap<CThing**, TComp>(CThing**, CThing**, TComp);
-}   // namespace std

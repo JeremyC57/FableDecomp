@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0097df60	ACCEPT	?AIAction_PerformActionTargetFace@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@PAVCCreatureActionBase@@UCIntelligentPointerConstThing@@@Z	?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z	coordinator self retype to the PDB signature (Ego_r + FableWin): shared CIntelligentPointer<const CThing>, const CCreatureActionBase&, protected; byte-identical 470 B, fixes the split 0x00931390 adds

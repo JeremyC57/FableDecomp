@@ -1,25 +1,29 @@
-// _global::_Push_heap(CThing**, long, long, CThing*, bool (__fastcall*)(CThing*, CThing*)) -- heap sift-up of thing pointers under a function-pointer predicate
-// Leaf: _Push_heap
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00932370, 92 bytes, `ret 0xc`.
-// Label correction: the catalog "_Push_heap<float*,int,float,std::less<float>>" is propagated.  The
-// sort is CAIStateGroup_MinionReactToCriminal::Update (0x00931390): `sort(first, last, 0x00930D90)`
-// where 0x00930D90 is a __fastcall `bool (CThing* a, CThing* b)` comparing the two things'
-// GetPosition() (0x004C73D0) heights (`fld [a+8] ; fcomp [b+8] ; test ah,5 ; jp`).
-// Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the pointer value
-// and the function pointer (4 + 4 + 4 = 0xc).  The predicate takes both pointers BY VALUE in
-// registers (`mov ecx,[parent] ; mov edx,value ; call [esp+1Ch]`).
-// Shape: SGI/STLport `__push_heap`; the drop is tail-duplicated into both exits (as 0x005140A0).
+// Recovered original const CThing pointer specialization used by the Minion door sort.
+// Retail: Fable.exe 0x00932370, 92 bytes.
+// Leaf: ??$__push_heap@PAPBVCThing@@HPBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@HHPBV1@P6I_N11@Z@Z
+// Flags: none
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 class CThing;
-
-typedef bool (__fastcall* TThingCompare)(CThing* a, CThing* b);
-
-void __fastcall _Push_heap(CThing** first, long hole, long top, CThing* value, TThingCompare comp)
-{
-    long parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
+typedef bool (FABLE_FASTCALL *ThingCompare)(const CThing*,const CThing*);
+namespace std {
+template void FABLE_FASTCALL __push_heap(const CThing**,int,int,const CThing*,ThingCompare);
 }

@@ -1,0 +1,20 @@
+action	symbol	target	witness	note
+delete	??$__insertion_sort@PAPAVCThing@@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@0P6I_NPAV1@1@Z@Z	00932660	009328d0	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__insertion_sort@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z	00932660	009328d0	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@00P6I_NPAV1@1@Z@Z	009323d0	009328d0	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__unguarded_insertion_sort_aux@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@00P6I_NPBV1@1@Z@Z	009323d0	009328d0	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$__push_heap@PAPAVCThing@@HPAV1@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@HHPAV1@P6I_N11@Z@Z	00932370	00932420	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__push_heap@PAPBVCThing@@HPBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@HHPBV1@P6I_N11@Z@Z	00932370	00932420	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$__unguarded_linear_insert@PAPAVCThing@@PAV1@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@PAV1@P6I_N11@Z@Z	00932330	00932660	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__unguarded_linear_insert@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@PBV1@P6I_N11@Z@Z	00932330	00932660	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$__adjust_heap@PAPAVCThing@@HPAV1@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@HHPAV1@P6I_N11@Z@Z	00932420	00932770	minion respell unit: the witness now calls the const CThing* spelling
+delete	??$__make_heap@PAPAVCThing@@P6I_NPAV1@0@ZPAV1@H@std@@YIXPAPAVCThing@@0P6I_NPAV1@1@Z0PAH@Z	00932540	00932770	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__make_heap@PAPBVCThing@@P6I_NPBV1@0@ZPBV1@H@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z0PAH@Z	00932540	00932770	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$sort_heap@PAPAVCThing@@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@0P6I_NPAV1@1@Z@Z	009326d0	00932770	minion respell unit: the witness now calls the const CThing* spelling
+add	??$sort_heap@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z	009326d0	00932770	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$__introsort_loop@PAPAVCThing@@PAV1@HP6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@00HP6I_NPAV1@1@Z@Z	009327f0	009327f0	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__introsort_loop@PAPBVCThing@@PBV1@HP6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@00HP6I_NPBV1@1@Z@Z	009327f0	009327f0	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$__partial_sort@PAPAVCThing@@PAV1@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@000P6I_NPAV1@1@Z@Z	00932770	009327f0	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__partial_sort@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@000P6I_NPBV1@1@Z@Z	00932770	009327f0	minion respell unit: const CThing* spelling (Codex pass 31)
+delete	??$__unguarded_partition@PAPAVCThing@@PAV1@P6I_NPAV1@0@Z@std@@YIPAPAVCThing@@PAPAV1@0PAV1@P6I_N11@Z@Z	00932490	009327f0	minion respell unit: the witness now calls the const CThing* spelling
+add	??$__unguarded_partition@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIPAPBVCThing@@PAPBV1@0PBV1@P6I_N11@Z@Z	00932490	009327f0	minion respell unit: const CThing* spelling (Codex pass 31)

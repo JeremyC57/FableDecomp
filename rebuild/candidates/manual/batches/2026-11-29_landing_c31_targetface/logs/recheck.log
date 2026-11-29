@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0097df60   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097df60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097df60   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097df60   WARN RELOC_NAME: ?CountedDestroy@@YIXPAX@Z -> 00668610 labelled 'CCountedPointer<CCreatureActionBase>::DeleteData'
+0097df60   RELOCATION_MATCH PASS   AIAction_PerformActionTargetFace
+
+WINS: 1
+  0097df60 RELOCATION_MATCH CAIStateGroupBase::?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z

@@ -31680,6 +31680,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00931010	IsRunnable	CAIStateGroup_MinionReactToCriminal	__thiscall	bool	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
 00931200	?IsStillValid@CAIStateGroup_MinionReactToCriminal@@UBE_NXZ	CAIStateGroup_MinionReactToCriminal	__thiscall	bool	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
 00931390	?Update@CAIStateGroup_MinionReactToCriminal@@UAEXXZ	CAIStateGroup_MinionReactToCriminal	__thiscall	void	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
+009322b0	operator!=<CThingBuilding>	_global	__fastcall	bool	2	CIntelligentPointer<CThingBuilding> const &,CBaseObject const *	1			discovered	bounds_p31							
 009322d0	__median<CThing *, bool (__fastcall *)(CThing *, CThing *)>	std	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
 00932330	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
 00932370	_Push_heap	_global	__fastcall	void	5	float *,int,int,float *,less<float>	1	yes	accepted									

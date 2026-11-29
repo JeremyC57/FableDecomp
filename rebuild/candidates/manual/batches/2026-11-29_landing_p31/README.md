@@ -59,3 +59,25 @@ Each row's gate is in `pending/2026-11-28_codex_pass31/RESERVED.tsv` and `handba
 ## Files
 `handback/` holds C31L's verdicts, notes, rulings, catalog and evidence (grades, link definers, pk_all, tracker and unit diffs; no
 retail or donor bytes). `logs/` holds the coordinator's regrade, equivalence and T3 records.
+
+## p31b (2026-11-29, coordinator): 0x00931390 and its bounds fix
+- **Catalog addition 0x009322B0** (19 B) in functions.tsv: `operator!=<CThingBuilding>(CIntelligentPointer<CThingBuilding> const&,
+  CBaseObject const*)`. Its identity: FableWin.pdb names it in ai_state_group_minion_react_to_criminal.obj right after Update, retail
+  puts it nine alignment bytes after Update's return, and the body is GetPItem then compare with edx. Ego_r inlines it. Retail has no
+  caller of it (no call, jump or dword reference), and our Update TU inlines that overload, so it emits no copy: the row stays open (not
+  landed). That needs a reason VC7.1 emits it out of line.
+- **0x00931390** CAIStateGroup_MinionReactToCriminal::Update landed at the corrected 3,863 B: RELOCATION_MATCH, test PASS. The oracle
+  was re-cut from Fable.exe and equals C31L's. Its calls to 0x0082DE20 / 0x0082DD90 spell the PDB names IsLocked / IsLockable, which
+  0x00926C50 already spells (no new split).
+- **The 11 minion sort respells** (batch `2026-11-29_landing_c31_minion`, one unit) take the const CThing* spellings. The sources were
+  unchanged at HEAD since the package was built. There were 10 table deletes and 9 adds: apply_table writes nothing when a line misses,
+  and land_scripted's first try missed on one duplicate add, so the table was applied again without it.
+- **0x0097DF60** CAIStateGroupBase::AIAction_PerformActionTargetFace was retyped (batch `2026-11-29_landing_c31_targetface`) to the PDB
+  signature (Ego_r + FableWin), because 0x00931390 spells the PDB name and the self was a stand-in:
+  - the shared CIntelligentPointer<const CThing> (opt-ins ASSIGN + ASSIGN_DIRECT), a const CCreatureActionBase& action, protected;
+  - checks: the 470 B function is byte-identical; strict HEADER_POLICY on HEAD and new (no worse); no other spelling in landed code;
+    0 link duplicates against the landed ??4 / ??_G rows (0x005ED300, 0x0048A4F0).
+- Tracker: agree_pdb 31,402 -> 31,406, split_unknown 6,207 -> 6,204, 0 new splits.
+- **Owner (2026-11-29): "you can unlock any codex rows. codex cannot do work right now".** RESERVED.tsv: 47 rows are released to
+  Claude agents. The 8 wave-2 rows (0x006E3B90, 0x008D5AA0, 0x009A2000, 0x009F57A0, 0x00A19430, 0x00850A80, 0x00B4D370, 0x00879900) are
+  with agent C31W.

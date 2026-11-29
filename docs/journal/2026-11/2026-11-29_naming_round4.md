@@ -68,3 +68,9 @@ discriminators under the same control (object extent, definition-order bracket, 
 are decided (11 the row owns the name, 19 another address, 2 neither); R491-5 (0x006BC4D0 owns SetMiniMapRegionExitTextOffsetX) and
 R491-7 (0x004C7580 owns CThing::SetCurrentMapNumber) proven; 37 PROVEN NAME_FIXES. R489-4: none of the 5 lines can take `self->Member`
 before its own self retype; 0x009A73B0 can take a delete expression now. The 0x0095A3B0..0x0095A420 gap needs a four-way catalog split.
+
+**p31b (coordinator, owner: fix the held rows not worked by an agent, easiest first; Codex rows unlocked).** The bounds row 0x00931390
+landed at 3,863 B, with the 0x009322B0 catalog entry (FableWin operator!=<CThingBuilding>; uncalled in retail, not emitted by our TU,
+row open), the 11 minion sort respells as one unit and a byte-identical PDB self retype of 0x0097DF60 that removed the one split the row
+added. agree_pdb 31,402 -> 31,406. GOTCHA: apply_table writes nothing if any line misses (a duplicate add counts), so check land_scripted's
+`misses` count.

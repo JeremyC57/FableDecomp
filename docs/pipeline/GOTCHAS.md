@@ -589,3 +589,4 @@
 - 2026-11-28: land_scripted.py's grade loops reused the variable `tag` ("", "_s", "_inc"), so REJECT rows were queued in T3 under `_inc` instead of the run's queue tag; the loops now use `vtag` (rename2's 13 lines retagged).
 - land_scripted.py copied only rows/<addr>.cpp, so a row whose test stub was renamed with it (q2) failed its landing recheck with LINK_FAIL; it now lands <run>/tests/<addr>_test.cpp with the row (2026-11-28, nf480 r2a_1).
 - A bodiless r3 declaration of a class that has an engine header can turn a row's strict vland (LANDVERIFY_STRICT_HEADERS=1) from PASS into HEADER_POLICY (r449d); name_gate does not catch it. Run the strict check HEAD v new at landing (2026-11-28, nf481 round 2: 14 rows reverted).
+- 2026-11-29: land_scripted's table step (apply_table.py) writes NOTHING when any TABLE_CHANGES line misses (a duplicate `add` counts): read the `misses` count in its log; drop the duplicate and rerun apply_table on the batch's TABLE_CHANGES.tsv.

@@ -8087,7 +8087,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10198	land1116gn	00a892e0	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	closed	
 10200	land1116gn	0082dd90	?IsLockable@CThingBuilding@@QBE_NXZ	partial	CountMoneyBags
 10201	land1116gn	0082de20	?IsLocked@CThingBuilding@@QBE_NXZ	partial	CountMoneyBags
-10202	land1116gn	00930d90	?OrderByHeight2@@YI_NPBVCThing@@0@Z	no_binding	
+10202	land1116gn	00930d90	?OrderByHeight2@@YI_NPBVCThing@@0@Z	closed	
 10203	land1116gn	00a014d0	?GetGraphicMaxWidth@CGraphicDataBank@@UBEKK@Z	open	?GetGraphicMaxWidth@CGraphicDataBank@@
 10204	land1116gn	00a01540	?GetGraphicMaxHeight@CGraphicDataBank@@UBEKK@Z	open	?GetGraphicMaxHeight@CGraphicDataBank@@
 10205	land1116gn	005d9b30	?IsSellable@CTCInventoryItem@@SI_NJ@Z	closed	

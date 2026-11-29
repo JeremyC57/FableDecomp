@@ -1,5 +1,5 @@
 // CAIStateGroupBase::AIAction_PerformActionTargetFace(CCreatureActionBase* action, CIntelligentPointer<const CThing> target) -- post the action together with a face-the-target look (flags 0x23) for one brain tick; 1 when stopping, else 2
-// Leaf: ?AIAction_PerformActionTargetFace@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@PAVCCreatureActionBase@@UCIntelligentPointerConstThing@@@Z
+// Leaf: ?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0097DF60, length 470 bytes (`ret 0Ch`).
@@ -18,14 +18,11 @@
 #include "engine/C3DVector.h"
 #include "engine/CThing.h"
 class CBaseObject;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
-    virtual void v00();
-    CIntelligentPointerConstThing() : CBaseIntelligentPointer() { }
-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
+typedef CIntelligentPointer<const CThing> CIntelligentPointerConstThing;   // vtable 0x01237F1C (shared engine/CIntelligentPointer.h)
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -128,11 +125,11 @@ class CAIStateGroupBase { public:
     unsigned char _pad08[0x0c];
 protected:
     bool IsStopping() const;                          // 0x008FD010 (Ego_r.pdb protected const)
+    EAIActionReturn AIAction_PerformActionTargetFace(const CCreatureActionBase& action, CIntelligentPointer<const CThing> target);   // protected (Ego_r.pdb + FableWin.pdb)
 public:
-    EAIActionReturn AIAction_PerformActionTargetFace(CCreatureActionBase* action, CIntelligentPointerConstThing target);
 };
 
-EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFace(CCreatureActionBase* action, CIntelligentPointerConstThing target)
+EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFace(const CCreatureActionBase& action, CIntelligentPointer<const CThing> target)
 {
     if (IsStopping())
         return AI_ACTION_STOPPING;
@@ -141,7 +138,7 @@ EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFace(CCreatureAct
     {
         CBrainOutput output;
         output.SetAsLookAtThing(((CThing*)target.GetPItem()), 0x23);
-        output.SetAsPerformAction(action);
+        output.SetAsPerformAction(&action);
         PBrain->SetOutput(output);
     }
     PBrain->SuspendSuspendableProcess();
