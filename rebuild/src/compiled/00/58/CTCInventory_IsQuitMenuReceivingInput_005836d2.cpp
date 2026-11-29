@@ -1,5 +1,5 @@
-// CTCInventory::IsQuitMenuReceivingInput() const -- true when any menu screen has a "load confirm" entry that is in state 2
-// Leaf: IsQuitMenuReceivingInput
+// CTCInventory::IsLoadMenuReceivingInput() const -- true when any menu screen has a "load confirm" entry that is in state 2
+// Leaf: IsLoadMenuReceivingInput
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005836D2, 154 bytes; frame-pointer size TU
 // (`#pragma optimize("y", off)` + `optimize("s", on)`), no EH frame.
 // Callees: std::list<CComponent*>::list(const allocator_type&) @ 0x0042ABAF (default allocator temporary at
@@ -44,10 +44,10 @@ class CTCInventory { public:
     unsigned char _pad_0x08[0x4];
     CRetailVector<CComponent*> Screens;              // +0x0C
 
-    bool IsQuitMenuReceivingInput() const;
+    bool IsLoadMenuReceivingInput() const;
 };
 
-bool CTCInventory::IsQuitMenuReceivingInput() const
+bool CTCInventory::IsLoadMenuReceivingInput() const
 {
     for (unsigned long i = 0; i < Screens.size(); ++i) {
         std::list<CComponent*> entries;
@@ -60,3 +60,4 @@ bool CTCInventory::IsQuitMenuReceivingInput() const
     }
     return false;
 }
+// Naming (NF494, 2026-11-29): self ?IsQuitMenuReceivingInput@CTCInventory@@QBE_NXZ (0x005826FA owns it, NF492 PROVEN) -> ?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ (R493-2 registered best guess; both PDB sets, extent IN tc_inventory, its only retail caller CInputProcessInventory::ProcessInput is the only donor caller, FableWin order IsQuit / IsLoad / IsSave and row + 154 = IsSaveMenuReceivingInput 0x0058376C).

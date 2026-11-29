@@ -1,0 +1,9 @@
+address	old	new	field	batch	note
+005836d2	CTCInventory::IsQuitMenuReceivingInput	CTCInventory::IsLoadMenuReceivingInput	name (auto-re-candidates.tsv catalog label)	b1	new self ?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ
+005836d2	IsQuitMenuReceivingInput / CTCInventory	IsLoadMenuReceivingInput / CTCInventory	name / module (rebuild/manifest/functions.tsv)	b1	new self ?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ
+00a67770	CVolume::InitialiseFromPreallocatedSurface	CVolume::InitialiseFromVolumeTextureMipmap	name (auto-re-candidates.tsv catalog label)	b1	new self ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z
+00a67770	InitialiseFromPreallocatedSurface / CVolume	InitialiseFromVolumeTextureMipmap / CVolume	name / module (rebuild/manifest/functions.tsv)	b1	new self ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z
+0066c610	C3DMeshInfo::HasPhysicsMesh	CRegionMinimap::IsValid	name (auto-re-candidates.tsv catalog label)	b1	new self ?IsValid@CRegionMinimap@@QBE_NXZ
+0066c610	HasPhysicsMesh / C3DMeshInfo	IsValid / CRegionMinimap	name / module (rebuild/manifest/functions.tsv)	b1	new self ?IsValid@CRegionMinimap@@QBE_NXZ
+00ac7030	CTCTargeted::IsZTargetable	QuadricOptimiserInternals::COptimisedFace::IsDegenerate	name (auto-re-candidates.tsv catalog label)	b1	new self ?IsDegenerate@COptimisedFace@QuadricOptimiserInternals@@QBE_NXZ
+00ac7030	IsZTargetable / CTCTargeted	IsDegenerate / QuadricOptimiserInternals::COptimisedFace	name / module (rebuild/manifest/functions.tsv)	b1	new self ?IsDegenerate@COptimisedFace@QuadricOptimiserInternals@@QBE_NXZ

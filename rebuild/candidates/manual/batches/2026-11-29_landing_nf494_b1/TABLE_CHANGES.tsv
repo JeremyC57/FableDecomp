@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?IsLoaded@CRegionMinimap@@QBE_NXZ -> ?IsValid@CRegionMinimap@@QBE_NXZ	0066c610	00829d90	NF494 b1: caller respelled with its callee 0x0066C610 (IsValid, both PDB sets); compiled census of the old spelling NONE outside the unit

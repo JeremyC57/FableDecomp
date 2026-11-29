@@ -17,6 +17,7 @@ class CVolume
 { public:
     int pad0;
     VolObj* m_vol;
+protected:
     void ReleaseVolume();
 };
 
@@ -29,3 +30,4 @@ void CVolume::ReleaseVolume()
         m_vol = 0;
     }
 }
+// Naming (NF494, 2026-11-29): self ?ReleaseVolume@CVolume@@QAEXXZ -> ?ReleaseVolume@CVolume@@IAEXXZ (protected in both PDB sets; NF492: bracket Unlock .. Swizzle, extent IN lib_volume).

@@ -117,3 +117,6 @@ Rulings on NF494's questions (advisor, as the expert game RE):
 - Q3: hold 0x00850A80 and book its 3 definers as T3 port lines.
 - Q4: IsValid@CRegionMinimap as a registered best guess.
 - Q5: accept the QBE remangle, given 0 new splits.
+
+**nf494 b1 landed.** 10 rows in 5 units (IsLoadMenuReceivingInput, ReleaseVolume / InitialiseFromVolumeTextureMipmap, DoUnlock EAE,
+HasPhysicsMesh / IsValid, IsDegenerate); agree_pdb 31,428, 0 new splits.

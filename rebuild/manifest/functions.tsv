@@ -10905,7 +10905,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00582ace	ConstructStyleEntry	CTCInventory	__thiscall	void	5	CTCInventory *,CComponent *,vector<std::pair<long,long>,std::allocator<std::pair<long,long>_>_> *,CCharString *,CComponent *	1	yes	accepted									
 0058301a	CreateEditBoxActions	CTCInventory	__thiscall	void	7	CTCInventory *,CComponent *,CCharString *,CCharString *,CWideString *,bool,CWideString *	1	yes	accepted									
 0058315b	ConstructStyleEntryPC	CTCInventory	__thiscall	void	6	CTCInventory *,CComponent *,vector<std::pair<long,long>,std::allocator<std::pair<long,long>_>_> *,CComponent *,CCharString *,CComponent *	1	yes	accepted									
-005836d2	IsQuitMenuReceivingInput	CTCInventory	__thiscall	bool	1	CTCInventory *	1	yes	accepted									
+005836d2	IsLoadMenuReceivingInput	CTCInventory	__thiscall	bool	1	CTCInventory *	1	yes	accepted									
 0058376c	IsSaveMenuReceivingInput	CTCInventory	__thiscall	bool	1	CTCInventory *	1	yes	accepted									
 00583815	AdjustAudioOptionsSliders	CTCInventory	__thiscall	void	1	CTCInventory *	1	yes	accepted									
 005838dd	AdjustVideoOptionsSliders	CTCInventory	__thiscall	void	1	CTCInventory *	1	yes	accepted									
@@ -14828,7 +14828,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0066c3f0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 0066c4d0	push_back	std::vector<CAnimSet*,std::allocator<CAnimSet*>>	unknown	undefined	0		0	yes	accepted									
 0066c560	ClipTo	C2DBoxF	__thiscall	void	2	C2DBoxF *,C2DBoxF *	1	yes	accepted									
-0066c610	HasPhysicsMesh	C3DMeshInfo	__thiscall	bool	1	C3DMeshInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\C3DMeshInfo_HasPhysicsMesh_0066c610.cpp
+0066c610	IsValid	CRegionMinimap	__thiscall	bool	1	C3DMeshInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\C3DMeshInfo_HasPhysicsMesh_0066c610.cpp
 0066c630	SetRegionMapExtents	CRegionMinimap	__thiscall	void	2	CRegionMinimap *,CMap *	1	yes	accepted									
 0066c6a0	GetRegionMapExtents	CRegionMinimap	__thiscall	void	3	CRegionMinimap *,C2DCoordI *,C2DExtentsI *	1	yes	accepted									
 0066c6d0	GetRegionMapExtents	CRegionMinimap	unknown	undefined	0		0			discovered	gapscan							
@@ -37738,7 +37738,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a67530	ReadOnlyLock	CVolume	__thiscall	CVolumeLockedBox	2	CVolume *,ulong	1	yes	accepted									
 00a67670	CopyFromVolume	CVolume	__thiscall	void	5	CVolume *,C3DBoxI *,CVolume *,C3DBoxI *,ulong	1	yes	accepted									
 00a67730	operator=	CVolume	__thiscall	CVolume *	2	CVolume *,CVolume *	1	yes	accepted									
-00a67770	InitialiseFromPreallocatedSurface	CVolume	__thiscall	void	3	CSurface *,IDirect3DSurface9 *,bool	1	yes	accepted									
+00a67770	InitialiseFromVolumeTextureMipmap	CVolume	__thiscall	void	3	CSurface *,IDirect3DSurface9 *,bool	1	yes	accepted									
 00a677d0	Lock	CVolume	__thiscall	CVolumeLockedBox	2	CVolume *,ulong	1	yes	accepted									
 00a67860	CopyFromMemoryAutoSwizzle	CVolume	__thiscall	void	4	CVolume *,void *,long,long	1	yes	accepted									
 00a67950	Clear	CVolume	__thiscall	void	2	CVolume *,CRGBColour *	1	yes	accepted									
@@ -39616,7 +39616,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ac6e80	operator+=	QuadricOptimiserInternals::CQuadric	__thiscall	void	2	CQuadric *,CQuadric *	1	yes	accepted									
 00ac6ef0	operator*=	QuadricOptimiserInternals::CQuadric	__thiscall	void	2	CQuadric *,double	1	yes	accepted									
 00ac6f50	RemapIndex	COptimisedFace	__thiscall	void	3	COptimisedFace *,ulong,ulong	1	yes	accepted									
-00ac7030	IsZTargetable	CTCTargeted	__thiscall	bool	1	CTCTargeted *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CTCTargeted_IsZTargetable_00ac7030.cpp
+00ac7030	IsDegenerate	QuadricOptimiserInternals::COptimisedFace	__thiscall	bool	1	CTCTargeted *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CTCTargeted_IsZTargetable_00ac7030.cpp
 00ac7050	Initialise	QuadricOptimiserInternals::CQuadric	__thiscall	void	4	CQuadric *,C3DVector *,C3DVector *,float	1	yes	accepted									
 00ac70f0	GetInverseMatrixPart	_global	__thiscall	CMatrix3x4	1	CQuadric *	1	yes	accepted									
 00ac7200	MakeOrthogonal	QuadricOptimiserInternals::COptimisedPrimitive	unknown	undefined	0		0	yes	accepted									

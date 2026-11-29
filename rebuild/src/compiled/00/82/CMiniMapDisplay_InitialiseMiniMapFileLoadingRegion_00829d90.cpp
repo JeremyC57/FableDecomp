@@ -98,7 +98,7 @@ struct CRegionMinimap {
     void InitialiseRegionMinimapSize(CWorldMap* map, const CWorldRegion* region);   // 0x0066CC40
     void LoadRegionMinimapTGAFile(const CWideString& path);                 // 0x0066CA80
     void CreateRegionMinimapTGAFile(const CWorldMap& worldMap, const CWideString& filename);   // 0x0066DC50 (Ego_r.pdb / FableWin.pdb)
-    bool IsLoaded() const;                                                  // 0x0066C610
+    bool IsValid() const;                                                   // 0x0066C610
     void InitialiseTexture();                                               // 0x0066CB00
     CTexture* GetTexture() const;                                           // 0x0066CAF0
     void FreeData();                                                        // 0x0066C7A0
@@ -142,9 +142,10 @@ void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* re
             RegionMinimap.LoadRegionMinimapTGAFile(cachePath);
     } else if (regenerate)
         RegionMinimap.CreateRegionMinimapTGAFile(*worldMap, cachePath);
-    if (RegionMinimap.IsLoaded()) {
+    if (RegionMinimap.IsValid()) {
         RegionMinimap.InitialiseTexture();
         RegionTexture = RegionMinimap.GetTexture();
         RegionMinimap.FreeData();
     }
 }
+// Naming (NF494, 2026-11-29): callee 0x0066C610 ?IsLoaded@CRegionMinimap@@QBE_NXZ (no PDB set) -> ?IsValid@CRegionMinimap@@QBE_NXZ (unit of 0x0066C610).

@@ -1,4 +1,4 @@
-// CVolume::InitialiseFromPreallocatedSurface(IDirect3DVolume9* volume) -- release the current Direct3D volume (ReleaseVolume, inlined), adopt and AddRef the given one, then add the volume's memory footprint (Sizeof: 8 bytes for the object, plus the voxel bytes and one word when a volume is held) to two global memory counters
+// CVolume::InitialiseFromVolumeTextureMipmap(IDirect3DVolume9* volume) -- release the current Direct3D volume (ReleaseVolume, inlined), adopt and AddRef the given one, then add the volume's memory footprint (Sizeof: 8 bytes for the object, plus the voxel bytes and one word when a volume is held) to two global memory counters
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A67770, length 96 bytes.
 // Callees: IDirect3DVolume9::Release (slot 2) / AddRef (slot 1), CVolume::GetByteLength @ 0x00A674E0; the
 // counters 0x013D28DC and 0x013CAAB0 (`add dword ptr [g],eax`).
@@ -22,6 +22,7 @@ class CVolume { public:
     void*             __vftable;                   // +0x00
     IDirect3DVolume9* PD3DVolume;                  // +0x04
 
+protected:
     void ReleaseVolume()                           // 0x00A67420
     {
         if (PD3DVolume) {
@@ -29,6 +30,7 @@ class CVolume { public:
             PD3DVolume = 0;
         }
     }
+public:
     unsigned long GetByteLength() const;           // 0x00A674E0
     unsigned long Sizeof() const
     {
@@ -37,10 +39,10 @@ class CVolume { public:
             size += GetByteLength() + 4;
         return size;
     }
-    void InitialiseFromPreallocatedSurface(IDirect3DVolume9* volume);
+    void InitialiseFromVolumeTextureMipmap(IDirect3DVolume9* volume);
 };
 
-void CVolume::InitialiseFromPreallocatedSurface(IDirect3DVolume9* volume)
+void CVolume::InitialiseFromVolumeTextureMipmap(IDirect3DVolume9* volume)
 {
     ReleaseVolume();
     PD3DVolume = volume;
@@ -48,3 +50,4 @@ void CVolume::InitialiseFromPreallocatedSurface(IDirect3DVolume9* volume)
     g_VolumeMemoryBytes += Sizeof();
     g_GraphicsMemoryBytes += Sizeof();
 }
+// Naming (NF494, 2026-11-29): self ?InitialiseFromPreallocatedSurface@CVolume@@QAEXPAUIDirect3DVolume9@@@Z (no PDB set) -> ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z (both PDB sets; extent IN lib_volume core, bracket IN GetByteLength .. Lock, both retail callers CVolume(IDirect3DVolume9*) / CVolumeTexture::GetVolumeLevel are donor callers); its inline ReleaseVolume (0x00A67420) takes the PDB access ?ReleaseVolume@CVolume@@IAEXXZ (unit of 0x00A67420).

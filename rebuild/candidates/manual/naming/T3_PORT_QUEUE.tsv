@@ -412,7 +412,6 @@ nf296	0x00661E70	12-byte owner body (CTCPhysicsStandard_CanCollideWithLandscape)
 nf296	0x006621A0	17-byte owner body (?M@S@@): identity research	NF296
 nf296	0x0079DCB0	11-byte owner body (?IsSet@T@@): identity research	NF296
 nf296	0x004BFFC0	5-byte jmp owner (_Forward): identity research	NF296
-nf296	0x00A67770	owner defines CSurface::InitialiseFromPreallocatedSurface on CVolume: self port	NF296
 nf296	0x00CB7D60	owner defines CScriptManager::FindScriptBinding; donor body is IsEntityScriptBound: self port / identity	NF296
 nf296	0x0073A840	owner defines func_0073a840: self port	NF296
 nf296	0x005DAA00	owner on stand-in class CTCWeapon_Getters: self port	NF296

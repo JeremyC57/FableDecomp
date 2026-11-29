@@ -1,0 +1,62 @@
+addr       parity           behav  name
+005826fa   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+005826fa   RELOCATION_MATCH PASS   IsQuitMenuReceivingInput
+005836d2   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+005836d2   WARN STANDIN_LEAF ?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ (catalog CTCInventory::IsQuitMenuReceivingInput; names another function)
+005836d2   RELOCATION_MATCH PASS   IsQuitMenuReceivingInput
+0066c610   WARN SHARED_HEADER_AVAILABLE CRegionMinimap (engine/CRegionMinimap.h)
+  WARN leaf 'HasPhysicsMesh' matches no symbol in 0066c610.obj; graded the largest function
+  WARN leaf 'HasPhysicsMesh' matches no symbol in 0066c610.obj; graded the largest function
+0066c610   WARN STANDIN_LEAF ?IsValid@CRegionMinimap@@QBE_NXZ (catalog C3DMeshInfo::HasPhysicsMesh; names another function)
+0066c610   MATCH            PASS   HasPhysicsMesh
+00689df0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryBase (engine/CInputProcessInventoryBase.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventory (engine/CInputProcessInventory.h)
+00689df0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00689df0   RELOCATION_MATCH PASS   ProcessInput
+00829d90   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CRegionMinimap (engine/CRegionMinimap.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00829d90   WARN RELOC_NAME: ?IsValid@CRegionMinimap@@QBE_NXZ -> 0066c610 labelled 'C3DMeshInfo::HasPhysicsMesh'
+00829d90   WARN RELOC_NAME: ?GetTexture@CRegionMinimap@@QBEPAVCTexture@@XZ -> 0066caf0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00829d90   WARN RELOC_NAME: ?FreeData@CRegionMinimap@@QAEXXZ -> 0066c7a0 labelled 'CRenderTarget::DetachTarget'
+00829d90   RELOCATION_MATCH PASS   InitialiseMiniMapFileLoading_Region
+00a23c40   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00a23c40   MATCH            PASS   HasPhysicsMesh
+00a63120   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00a63120   MATCH            PASS   DoUnlock
+00a67420   MATCH            PASS   ReleaseVolume
+  WARN leaf 'InitialiseFromPreallocatedSurface' matches no symbol in 00a67770.obj; graded the largest function
+  WARN leaf 'InitialiseFromPreallocatedSurface' matches no symbol in 00a67770.obj; graded the largest function
+00a67770   WARN STANDIN_LEAF ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z (catalog CVolume::InitialiseFromPreallocatedSurface; names another function)
+00a67770   RELOCATION_MATCH PASS   InitialiseFromPreallocatedSurface
+  WARN leaf 'IsZTargetable' matches no symbol in 00ac7030.obj; graded the largest function
+  WARN leaf 'IsZTargetable' matches no symbol in 00ac7030.obj; graded the largest function
+00ac7030   WARN STANDIN_LEAF ?IsDegenerate@COptimisedFace@QuadricOptimiserInternals@@QBE_NXZ (catalog CTCTargeted::IsZTargetable; names another function)
+00ac7030   MATCH            PASS   IsZTargetable
+
+WINS: 10
+  005826fa RELOCATION_MATCH CTCInventory::IsQuitMenuReceivingInput
+  005836d2 RELOCATION_MATCH CTCInventory::IsLoadMenuReceivingInput
+  0066c610 MATCH C3DMeshInfo::HasPhysicsMesh
+  00689df0 RELOCATION_MATCH CInputProcessInventory::?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  00829d90 RELOCATION_MATCH CMiniMapDisplay::InitialiseMiniMapFileLoading_Region
+  00a23c40 MATCH C3DMeshInfo::HasPhysicsMesh
+  00a63120 MATCH CVertexBufferWin32::DoUnlock
+  00a67420 MATCH CVolume::ReleaseVolume
+  00a67770 RELOCATION_MATCH CVolume::InitialiseFromPreallocatedSurface
+  00ac7030 MATCH CTCTargeted::IsZTargetable

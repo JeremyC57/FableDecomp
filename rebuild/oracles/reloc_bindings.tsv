@@ -33595,7 +33595,7 @@ _kRadiansPerHz	012bed78	00c6c000
 ?GetTexture@CRegionMinimap@@QBEPAVCTexture@@XZ	0066caf0	00829d90
 ?InitialiseRegionMinimapSize@CRegionMinimap@@QAEXPAVCWorldMap@@PBUCWorldRegion@@@Z	0066cc40	00829d90
 ?InitialiseTexture@CRegionMinimap@@QAEXXZ	0066cb00	00829d90
-?IsLoaded@CRegionMinimap@@QBE_NXZ	0066c610	00829d90
+?IsValid@CRegionMinimap@@QBE_NXZ	0066c610	00829d90
 ?LoadRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWideString@@@Z	0066ca80	00829d90
 ?minimapFilePathArtist@@3VCWideString@@A	013baf38	00829d90
 ?minimapFilePathProgmr@@3VCWideString@@A	013baf3c	00829d90

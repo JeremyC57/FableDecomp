@@ -5454,11 +5454,11 @@ address	symbol	status	leaf_given
 00582027	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	MATCH	GetQuickAccessNextFreeSlot
 0058216e	?SetEditBoxValues@CTCInventory@@QAEXXZ	RELOCATION_MATCH	SetEditBoxValues
 00582414	?DeactivateAllEditBoxes@CTCInventory@@QAEX_N@Z	RELOCATION_MATCH	DeactivateAllEditBoxes
-005826fa	?IsQuitMenuReceivingInput@CTCInventory@@QAE_NXZ	RELOCATION_MATCH	IsQuitMenuReceivingInput
+005826fa	?IsQuitMenuReceivingInput@CTCInventory@@QBE_NXZ	RELOCATION_MATCH	
 00582754	?RevertVideoChanges@CTCInventory@@QAEXXZ	RELOCATION_MATCH	RevertVideoChanges
 005829cd	?RemoveContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@@Z	RELOCATION_MATCH	RemoveContextSensitivePreferredItem
 00582a16	?IsButtonHeldForExpression@CTCInventory@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsButtonHeldForExpression
-005836d2	?IsQuitMenuReceivingInput@CTCInventory@@QBE_NXZ	RELOCATION_MATCH	IsQuitMenuReceivingInput
+005836d2	?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ	RELOCATION_MATCH	IsLoadMenuReceivingInput
 0058376c	?IsSaveMenuReceivingInput@CTCInventory@@QBE_NXZ	RELOCATION_MATCH	?IsSaveMenuReceivingInput@CTCInventory@@QBE_NXZ
 00583a6d	?Copy@CTCInventory@@QAEXPBVCTCBase@@@Z	RELOCATION_MATCH	Copy
 00583a92	?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z	RELOCATION_MATCH	UseContextSensitiveItem
@@ -7360,7 +7360,7 @@ address	symbol	status	leaf_given
 0066c2f0	??1CAggregate_0066c2f0@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_0066c2f0@
 0066c4d0	?PushBack_dword_0066c4d0@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	push_back
 0066c560	?ClipTo@C2DBoxF@@QAEXABV1@@Z	MATCH	ClipTo
-0066c610	?HasPhysicsMesh@C3DMeshInfo@@QAE_NXZ	MATCH	HasPhysicsMesh
+0066c610	?IsValid@CRegionMinimap@@QBE_NXZ	MATCH	
 0066c630	?SetRegionMapExtents@CRegionMinimap_SetRegionMapExtents@@QAEXABVCMap@@@Z	MATCH	SetRegionMapExtents
 0066c6a0	?GetRegionMapExtents@CRegionMinimap_GetRegionMapExtents@@QBEXAAUC2DVectorI@@AAVC2DExtentsI@@@Z	MATCH	GetRegionMapExtents
 0066caf0	?M@C_0066caf0@@QAEPAXXZ	MATCH	GetAnimFilter
@@ -7735,6 +7735,7 @@ address	symbol	status	leaf_given
 00689c20	?ProcessInput@CInputProcessInventoryMagicScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
 00689c30	?GetPInventory@CInputProcessInventoryStatsScreen@@MBEPAVCTCInventoryBase@NInventory@@XZ	MATCH	GetPInventory
 00689c40	?ProcessInput@CInputProcessInventoryStatsScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
+00689df0	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 0068ad90	?Init@CInputProcessHeroAbilitiesScreen@@UAEXXZ	RELOCATION_MATCH	Init
 0068ae30	?ProcessInput@CInputProcessInventoryMapScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
 0068b2e0	?ProcessInput@CInputProcessInventoryExperienceScreen@@QAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
@@ -18860,7 +18861,7 @@ address	symbol	status	leaf_given
 00a23a30	?GetDefault@CMeshBankStateBlock@@QAEXPAUCBankStateBlock_00a23a30@@@Z	MATCH	GetDefault
 00a23ac0	?GetDataFormatVersion@CMeshDataBank@@MAEKXZ	MATCH	?GetDataFormatVersion@CMeshDataBank@@MAEKXZ
 00a23b00	?ProcessLoadingQueue@CMeshDataBank@@QAEXPAXN@Z	RELOCATION_MATCH	ProcessLoadingQueue
-00a23c40	?HasPhysicsMesh@C3DMeshInfo@@QAI_NPAX@Z	MATCH	HasPhysicsMesh
+00a23c40	?HasPhysicsMesh@C3DMeshInfo@@QBE_NXZ	MATCH	
 00a23c70	?FreeDeviceSpecificResources@C3DMeshInfo@@UAEXXZ	MATCH	?FreeDeviceSpecificResources@C3DMeshInfo@@UAEXXZ
 00a23de0	?IsResourceLoaded@C3DMeshLODInfo@@UBE_NXZ	RELOCATION_MATCH	?IsResourceLoaded@C3DMeshLODInfo@@UBE_NXZ
 00a23f00	?IsCombinationAnimation@C3DAnimationInfo_Methods@@QAE_NXZ	RELOCATION_MATCH	IsCombinationAnimation
@@ -19510,7 +19511,7 @@ address	symbol	status	leaf_given
 00a62fc0	??0CVertexShaderData@@QAE@PAX0JJJ@Z	RELOCATION_MATCH	??0CVertexShaderData@
 00a63020	??0CVertexShaderConstructorView@@QAE@PBUCShaderBytecodeArray@@PBUD3DVertexElement@@PBX2@Z	RELOCATION_MATCH	??0CVertexShader@
 00a630d0	??_GCVertexShaderData@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVertexShaderData
-00a63120	?DoUnlock@CVertexBufferWin32@@QAEXXZ	MATCH	DoUnlock
+00a63120	?DoUnlock@CVertexBufferWin32@@EAEXXZ	MATCH	
 00a63130	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ	MATCH	?DoIsBusy@CVertexBufferWin32@@EBE_NXZ
 00a63140	?M@C00a63140@@QAEJXZ	MATCH	DoSizeof
 00a63200	?Uninitialise@CVertexBufferWin32@@QAEXXZ	RELOCATION_MATCH	Uninitialise
@@ -19612,13 +19613,13 @@ address	symbol	status	leaf_given
 00a673b0	??_GCMouse@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00a673e0	??0CVolume@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CVolume
 00a67410	?DoUnlock@CVertexBufferWin32@@QAEXXZ	MATCH	DoUnlock
-00a67420	?ReleaseVolume@CVolume@@QAEXXZ	MATCH	ReleaseVolume
+00a67420	?ReleaseVolume@CVolume@@IAEXXZ	MATCH	
 00a67460	?Uninitialise@CVolume@@QAEX_N@Z	MATCH	?Uninitialise@CVolume@@QAEX_N@Z
 00a674b0	?GetDimensions@CVolume@@QBE?AUC3DVectorI@@XZ	MATCH	GetDimensions
 00a674e0	?GetByteLength@CVolume@@QBEKXZ	RELOCATION_MATCH	GetByteLength
 00a67670	?CopyFromVolume@CVolume@@QAEJPBVC3DBoxI@@ABV1@0K@Z	RELOCATION_MATCH	?CopyFromVolume@CVolume@@
 00a67730	??4CVolume@@QAEAAV0@ABV0@@Z	MATCH	??4CVolume
-00a67770	?InitialiseFromPreallocatedSurface@CVolume@@QAEXPAUIDirect3DVolume9@@@Z	RELOCATION_MATCH	InitialiseFromPreallocatedSurface
+00a67770	?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z	RELOCATION_MATCH	
 00a67da0	??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z	RELOCATION_MATCH	??0CVolume
 00a67dd0	??0CVolumeTexture@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CVolumeTexture
 00a67ea0	?GetVolumeLevel@CVolumeTexture@@QAE?AVCVolume@@I@Z	RELOCATION_MATCH	GetVolumeLevel
@@ -20508,7 +20509,7 @@ address	symbol	status	leaf_given
 00ac6e80	??YCQuadric@QuadricOptimiserInternals@@QAEXABV01@@Z	MATCH	??YCQuadric
 00ac6ef0	??XCQuadric@QuadricOptimiserInternals@@QAEXN@Z	MATCH	??XCQuadric
 00ac6f50	?RemapIndex@COptimisedFace@@QAEXJJ@Z	MATCH	RemapIndex
-00ac7030	?IsZTargetable@CTCTargeted@@QAE_NXZ	MATCH	IsZTargetable
+00ac7030	?IsDegenerate@COptimisedFace@QuadricOptimiserInternals@@QBE_NXZ	MATCH	
 00ac7050	?Initialise@CQuadric@QuadricOptimiserInternals@@QAEXABVC3DVector@@0M@Z	MATCH	Initialise
 00ac7940	?RemapIndex@CVertexPairContraction@@QAEXKK@Z	MATCH	RemapIndex
 00ac7990	?Contains@CPairList_00ac7990@@QAE_NPAX@Z	MATCH	Contains

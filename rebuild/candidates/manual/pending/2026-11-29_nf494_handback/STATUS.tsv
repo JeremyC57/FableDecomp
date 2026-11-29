@@ -1,0 +1,27 @@
+address	status	batch	reason
+005836d2	ACCEPT	b1	R493-2: -> ?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ (registered best guess, DESCRIPTIVE.tsv), unit 005826fa
+005826fa	ACCEPT	b1	-> ?IsQuitMenuReceivingInput@CTCInventory@@QBE_NXZ (const; the local vector accessor COMDAT remangles QAE -> QBE, listed R480-5), unit 005826fa
+00689df0	ACCEPT	b1	caller: census found it binds 0x005836D2 as IsQuit QBE (retail calls 0x005836D2); respelled to IsLoad, unit 005826fa
+00a67420	ACCEPT	b1	R493-6: ReleaseVolume IAE, unit with 0x00A67770 (land with --release-t3 nf296)
+00a67770	ACCEPT	b1	R493-6: its inline ReleaseVolume -> IAE, and its own self -> ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z (both PDB sets, extent + bracket IN, both retail callers donor callers): this answers the nf296 T3 line's "self port" reason (single-address line, not multi-address)
+0079dcb0	held	-	R493-6 released nf296, but the edit (struct T -> local CTCPhysicalShieldSpell) is a header class (r449d PASS -> HEADER_POLICY expected) and the header's retail branch does not declare IsShieldActive: HEADER_EDITS.tsv (header-port agent); the nf296 line stays
+00a63120	ACCEPT	b1	vfptr unit (R488-2): DoUnlock EAE; lands alone: its co-definers of the old spelling are held (below); old spelling census REFS = only those two definers, no caller
+009f2dc0	held	-	vfptr unit: ?Unlock@CSurface@@QBEXXZ (PROVEN: both sets, extent + bracket IN, 3/3 loose callers, IDirect3DSurface9 slot 14 UnlockRect) but 4 rows DEFINE pick-any copies from engine/CSurface.h (R493-1: header-port agent)
+00a67410	held	-	vfptr unit: ?Unlock@CVolume@@QBEXXZ (PROVEN: both sets, extent + bracket IN, 1/1 loose caller, IDirect3DVolume9 slot 10 UnlockBox) but 0x00A67860 / 0x00A67950 / 0x00A67A20 DEFINE pick-any copies (local inline models; R491-6 / R493-1)
+00a23c40	ACCEPT	b1	HasPhysicsMesh QBE (R493-4 shape b), unit with loser 0x0066C610 and its caller 0x00829D90
+0066c610	ACCEPT	b1	loser -> ?IsValid@CRegionMinimap@@QBE_NXZ (both sets, extent IN, caller MATCH, layout; bracket OUT -> also DESCRIPTIVE.tsv)
+00829d90	ACCEPT	b1	caller: ?IsLoaded@CRegionMinimap@@QBE_NXZ (no PDB set) -> IsValid (table replace line)
+00ac7030	ACCEPT	b1	loser of IsZTargetable -> ?IsDegenerate@COptimisedFace@QuadricOptimiserInternals@@QBE_NXZ (PROVEN: both sets, extent + bracket IN, size 26 = 26, body = three VertexIndices any equal); lands alone (its owner is held)
+007ea290	held	-	R493-1: 0x008091A0 / 0x006AABE0 / 0x008031E0 DEFINE pick-any copies of ?IsZTargetable@CTCTargeted@@QBE_NXZ from engine/CTCTargeted.h; also shape (a) free fastcall -> member has no ruling yet
+0049d8f0	held	-	R493-1: 0x004A2F10 / 0x004A5A40 / 0x004A3740 DEFINE pick-any copies of ?SetAsPaused@CWorld@@IAEX_N@Z (engine/CWorld.h:629), and 0x0049F3F0 defines a local public copy under the loser's spelling QAEX_N
+00c1c620	held	-	libpk loser (+ funclet 0x01212487): no PDB name; best-guess class from the callee binding (0x00C1C460 = ?Update@CSoundTicker@@QAEXXZ by 0x00C271F0) -> e.g. ?SetPaused@CSoundTicker@@QAEX_N@Z with the callee respelled Refresh@CWorld -> Update@CSoundTicker; not run (owner held, context): ruling / libpk wave
+01212487	held	-	EH funclet includer of 0x00C1C620 (moves with it)
+0081e7b0	held	-	its libpk loser 0x00C1D7F0 (best guess ?GetTotalFrames@CScriptModuleTimer@@QAEKXZ, the class of its caller 0x00C1D850 / the registered CScriptModuleTimer rows) would remangle its stand-in callees GetSubMemA/B@CMap (0x00C1E9F0 / 0x00C1E9C0, folded libpk accessors with 3-6 placeholder spellings each): same ruling NF493 asked for 0x00C1EA80; 0x00C1EA80 is a third definer of the old spelling
+00c1d7f0	held	-	as 0x0081E7B0
+00919a30	held	-	r450b / R491-1: engine/CAIStateGroup_BuyFromSeller.h defines BoughtSomething inline public (QAE) where both PDB sets say private (AAE): header port (HEADER_EDITS.tsv); losers 0x0047CFEE / 0x006BF7B0 / 0x00B86A10 not researched (no names found by NF492; no named callers)
+00a198c0	ACCEPT	b2	binder unit of Codex 0x00A19430: datum 0x01397130 -> anonymous-namespace spelling (table replace line; registry line update in DESCRIPTIVE.tsv)
+008508b0	ACCEPT	b2	binder unit of Codex 0x00850A80: self -> ?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z (lands on its own; the Codex row is held)
+00a19430	LAND (Codex)	land/	RELOCATION_MATCH PASS (strict headers), pk_all 0 NEQ, no vftable, no strong duplicate (rowcheck + /FORCE link with unit + definers: 0 added), purity genuine (crawl/purity.py via purity_why: evidence/codex/purity.txt); tracker dry run row + b2 units: 0 new splits, 4 changed, REPO_STABLE (batches/b2/evidence/codex/land.tsv). Land with batch b2 in the same landing
+00850a80	held (Codex)	-	RELOCATION_MATCH PASS strict, pk 0 NEQ, purity retail_asm (its GFFloatToLongCeil evidence line cites 0x008511C1 fistp; evidence/codex/purity.txt), but the /FORCE link adds 3 LNK4006 (template instances v strong owners 0x0042AF3C / 0x006D3EF0 / 0x005DA300) and Codex's open check stands: RULINGS_NEEDED Q3; 0x00434740 (a definer) is HP1-locked and was not compiled
+009f57a0	not reached	-	Codex binder row with 7 splits (00a03cb0, 00a03ce0, 00a5fac0, 00a66850, 00a66b00, 00a66b70, 013cb2f8): not started (context); 00a66850 / 00a66b00 / 00a66b70 sit beside the nf374 T3 line and the CKeyboard / CMouse rows
+ACCESS_TRIAGE	not reached	-	the access-only unit wave (32 binder rows, 73 virtual rows) was not started

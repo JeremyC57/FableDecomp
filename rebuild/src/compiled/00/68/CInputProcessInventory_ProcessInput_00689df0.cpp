@@ -124,7 +124,7 @@ class CTCInventory { public:
     unsigned char _pad00[0x21c];
     long          CurrentScreen;                  // +0x21C
     bool IsSaveMenuReceivingInput() const;        // 0x0058376C ?IsSaveMenuReceivingInput@CTCInventory@@QBE_NXZ
-    bool IsQuitMenuReceivingInput() const;        // 0x005836D2 ?IsQuitMenuReceivingInput@CTCInventory@@QBE_NXZ
+    bool IsLoadMenuReceivingInput() const;        // 0x005836D2 ?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ
     void OpenInventoryShortcut(long shortcut);    // 0x0058E99F ?OpenInventoryShortcut@CTCInventory@@QAEXJ@Z
 };
 class CThingPlayerCreature : public CThing { };
@@ -312,7 +312,7 @@ notRedefined:
                 CTCInventory* heroInventory;
                 if (CMainGameComponent::Get()->PlayerManager->GetMainPlayer().GetPControlledCreature()->GetTC(TCI_INVENTORY, &heroInventory)
                     && heroInventory && heroInventory->CurrentScreen == 4) {
-                    if (heroInventory->IsSaveMenuReceivingInput() || heroInventory->IsQuitMenuReceivingInput()) {
+                    if (heroInventory->IsSaveMenuReceivingInput() || heroInventory->IsLoadMenuReceivingInput()) {
                         processed.SetAsPerformedEvent();
                         return;
                     }
@@ -328,7 +328,7 @@ notRedefined:
                 CTCInventory* heroInventory;
                 if (CMainGameComponent::Get()->PlayerManager->GetMainPlayer().GetPControlledCreature()->GetTC(TCI_INVENTORY, &heroInventory)
                     && heroInventory && heroInventory->CurrentScreen == 4) {
-                    if (heroInventory->IsSaveMenuReceivingInput() || heroInventory->IsQuitMenuReceivingInput()) {
+                    if (heroInventory->IsSaveMenuReceivingInput() || heroInventory->IsLoadMenuReceivingInput()) {
                         processed.SetAsPerformedEvent();
                         return;
                     }
@@ -475,3 +475,4 @@ notRedefined:
         processed.SetAsPerformedEvent();
     }
 }
+// Naming (NF494, 2026-11-29): callee 0x005836D2 ?IsQuitMenuReceivingInput@CTCInventory@@QBE_NXZ -> ?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ (0x005836D2 is IsLoadMenuReceivingInput, R493-2; this function is its only retail caller).
