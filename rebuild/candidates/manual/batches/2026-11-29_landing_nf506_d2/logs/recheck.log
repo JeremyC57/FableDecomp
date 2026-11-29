@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00413c50   WARN SHARED_HEADER_AVAILABLE CEngineMemoryInit (engine/CEngineMemoryInit.h)
+00413c50   RELOCATION_MATCH PASS   InitialiseConsoleVariables
+00414c90   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00414c90   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00414c90   RELOCATION_MATCH PASS   Get
+00419d90   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+00419d90   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00419d90   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00419d90   RELOCATION_MATCH PASS   Initialise
+00634510   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CInputProcessConsole (engine/CInputProcessConsole.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00634510   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00634510   RELOCATION_MATCH PASS   UninitModeConsole
+009bcf70   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009bcf70   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+009bcf70   RELOCATION_MATCH PASS   StaticLoadXMVCode
+009bcfc0   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009bcfc0   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+009bcfc0   RELOCATION_MATCH PASS   StaticReleaseXMVCode
+009bd020   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+009bd020   WARN SHARED_HEADER_AVAILABLE CXMVPlayer (engine/CXMVPlayer.h)
+009bd020   RELOCATION_MATCH PASS   GlobalRegisterPlayer
+
+WINS: 7
+  00413c50 RELOCATION_MATCH _global::?InitialiseConsoleVariables@@YIXXZ
+  00414c90 RELOCATION_MATCH CTBaseSingleton<CConsole>::?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ
+  00419d90 RELOCATION_MATCH NGlobalConsole::?Initialise@NGlobalConsole@@YIXXZ
+  00634510 RELOCATION_MATCH CPlayer::?UninitModeConsole@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  009bcf70 RELOCATION_MATCH CXMVPlayer::?StaticLoadXMVCode@CXMVPlayer@@SIXXZ
+  009bcfc0 RELOCATION_MATCH CXMVPlayer::?StaticReleaseXMVCode@CXMVPlayer@@SIXXZ
+  009bd020 RELOCATION_MATCH CXMVPlayer::?GlobalRegisterPlayer@CXMVPlayer@@SIXXZ

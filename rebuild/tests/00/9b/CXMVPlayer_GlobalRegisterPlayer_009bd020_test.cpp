@@ -49,13 +49,13 @@ template <class T> class CTBaseSingleton {
 public:
     static T& Get()
     {
-        if (Instance.IsNull())
-            Instance.Reset(new T);
-        return *Instance;
+        if (PClass.IsNull())
+            PClass.Reset(new T);
+        return *PClass;
     }
-    static CCountedPointer<T> Instance;
+    static CCountedPointer<T> PClass;
 };
-template <class T> CCountedPointer<T> CTBaseSingleton<T>::Instance = { 0, 0 };
+template <class T> CCountedPointer<T> CTBaseSingleton<T>::PClass = { 0, 0 };
 
 class CXMVPlayer {
 public:
@@ -85,7 +85,7 @@ unsigned long CXMVPlayer::XMVCodeSection = 0;
 long CXMVPlayer::XMVCodeLoadCount = 0;
 bool CXMVPlayer::PlayerRegistered = false;
 
-static CCodeSectionManager& Mgr() { return *CTBaseSingleton<CCodeSectionManager>::Instance.Data; }
+static CCodeSectionManager& Mgr() { return *CTBaseSingleton<CCodeSectionManager>::PClass.Data; }
 
 int main()
 {

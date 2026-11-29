@@ -47,11 +47,13 @@ template <class T> class CTBaseSingleton {
 public:
     static FABLE_FORCEINLINE T& __fastcall Get()
     {
-        if (Instance.IsNull())
-            Instance.Reset(new T);
-        return *Instance;
+        if (PClass.IsNull())
+            PClass.Reset(new T);
+        return *PClass;
     }
-    static CCountedPointer<T> Instance;                 // 0x013CAA68 for CCodeSectionManager
+private:
+    static CCountedPointer<T> PClass;                 // 0x013CAA68 for CCodeSectionManager (private static, Ego_d ?PClass@...0V...A)
+public:
 };
 
 class CXMVPlayer {
@@ -72,3 +74,6 @@ void __fastcall CXMVPlayer::GlobalRegisterPlayer()
     XMVCodeSection = CTBaseSingleton<CCodeSectionManager>::Get().RegisterSection("XMV", "Xbox Movie Player Code", false, true);
     PlayerRegistered = true;
 }
+// Naming (NF506 item 2, F505-2): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A)
+// respelled onto the datum 0x013CAA68's PDB name, the private static ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A
+// (Ego_d carved name; the shared CTBaseSingleton header's member). Bytes unchanged.

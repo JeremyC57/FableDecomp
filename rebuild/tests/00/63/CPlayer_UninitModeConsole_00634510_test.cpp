@@ -73,15 +73,15 @@ public:
 };
 template <class T> class CTBaseSingleton {
 public:
-    static T* Instance;
+    static T* PClass;
     static T& __fastcall Get()
     {
-        if (!Instance)
-            Instance = new T;
-        return *Instance;
+        if (!PClass)
+            PClass = new T;
+        return *PClass;
     }
 };
-template <class T> T* CTBaseSingleton<T>::Instance = 0;
+template <class T> T* CTBaseSingleton<T>::PClass = 0;
 class CPlayer {
 public:
     CAInputProcess* InputProcessConsole_ptr;
@@ -99,12 +99,12 @@ static void run()
     CPlayer p; p.InputProcessConsole_ptr = &con;
     p.UninitModeConsole(PLAYER_MODE_NONE, 0);
     CHECK(g_consolesMade == 1);
-    CHECK(CTBaseSingleton<CConsole>::Instance != 0 && !CTBaseSingleton<CConsole>::Instance->Active);
+    CHECK(CTBaseSingleton<CConsole>::PClass != 0 && !CTBaseSingleton<CConsole>::PClass->Active);
     CHECK(std::strcmp(g_log, "-CON") == 0);
-    CTBaseSingleton<CConsole>::Instance->Active = true;
+    CTBaseSingleton<CConsole>::PClass->Active = true;
     p.UninitModeConsole(PLAYER_MODE_NONE, 0);
-    CHECK(g_consolesMade == 1 && !CTBaseSingleton<CConsole>::Instance->Active);
-    delete CTBaseSingleton<CConsole>::Instance;
+    CHECK(g_consolesMade == 1 && !CTBaseSingleton<CConsole>::PClass->Active);
+    delete CTBaseSingleton<CConsole>::PClass;
 }
 
 int main()

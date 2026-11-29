@@ -74,12 +74,14 @@ class CProcessedInput;
 template <class T> class CTBaseSingleton {
 public:
     virtual ~CTBaseSingleton() { }
-    static CCountedPointer<T> Instance;                     // 0x013CAA40 for CConsole
+private:
+    static CCountedPointer<T> PClass;                     // 0x013CAA40 for CConsole (private static, Ego_d ?PClass@...0V...A)
+public:
     static T& __fastcall Get()
     {
-        if (!Instance.Data)
-            Instance.Reset(new T);
-        return *Instance.Data;
+        if (!PClass.Data)
+            PClass.Reset(new T);
+        return *PClass.Data;
     }
 };
 class CConsole : public CTBaseSingleton<CConsole> {         // 0x9c bytes, vtable 0x0129C600
@@ -101,3 +103,6 @@ void CPlayer::UninitModeConsole(EPlayerMode mode, CProcessedInput* input)
     CTBaseSingleton<CConsole>::Get().SetActive(false);
     InputProcessConsole_ptr->RemoveFromInterface();
 }
+// Naming (NF506 item 2, F505-2): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A)
+// respelled onto the datum 0x013CAA40's PDB name, the private static ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+// (Ego_d carved name; the shared CTBaseSingleton header's member). Bytes unchanged.

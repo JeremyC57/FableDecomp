@@ -7433,7 +7433,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?resize@?$vector@VCActionInputControl@@@std@@QAEXIABVCActionInputControl@@@Z	004129f0	00412aa0
 ?_M_fill_insert@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXPAVCWideString@@IABV3@@Z	004126e0	00412b20
 ?erase@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@PAV3@0@Z	00412450	00412b20
-?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A	013caa40	00414c90
 ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	00414c90
 ?InitFromCompressedBuffer@CGameEventPackageSet@@QAEXPBE@Z	009f1ac0	00416148
 ?g_ScratchBuffer@@3VCScratchBuffer@@A	013cb498	00416148
@@ -9047,7 +9046,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	009e9f40	004350d0
 ?Reset@?$CCountedPointer@VCDisplayViewManager@@@@QAEXPAVCDisplayViewManager@@@Z	00436cc0	004350d0
 ??_7CEngineManager@@6B@	01231584	00436fb0
-?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A	013ba854	00436fb0
 ?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	004366b0	00436fb0
 ??0CScriptScreenText@NPlayerGui@@QAE@ABV01@@Z	0043f490	0043a2a0
 ?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z	009e21d0	0043a2a0
@@ -9882,7 +9880,6 @@ _g_TimerInitialised	013caa10	009e1bc0
 ??$__copy_backward@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@PAU12@H@std@@YIPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	009b7870	009b8c00
 ?push_back@?$vector@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$allocator@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@2@@std@@QAEXABU?$pair@KVCDefClassInfo@CDefinitionManager@@@2@@Z	009b9170	009b9290
 ?WordWrapText@@YI?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV1@@Z	009bc900	009bc9d0
-?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A	013caa68	009bcf70
 ?Reset@?$CCountedPointer@VCCodeSectionManager@@@@QAEXPAVCCodeSectionManager@@@Z	00413590	009bcf70
 ?XMVCodeLoadCount@CXMVPlayer@@2JA	013ca7e4	009bcf70
 ?XMVCodeSection@CXMVPlayer@@2KA	013ca7e0	009bcf70

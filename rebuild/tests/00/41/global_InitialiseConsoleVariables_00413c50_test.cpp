@@ -135,11 +135,11 @@ template <class T> class CTBaseSingleton
 public:
     static T& __fastcall Get()                                                      // 0x00414C90 (CConsole)
     {
-        if (Instance.IsNull())
-            Instance.Reset(new T);
-        return *Instance.Data;
+        if (PClass.IsNull())
+            PClass.Reset(new T);
+        return *PClass.Data;
     }
-    static CCountedPointer<T> Instance;                                             // 0x013CAA40 (CConsole)
+    static CCountedPointer<T> PClass;                                             // 0x013CAA40 (CConsole)
 };
 
 class CAFile
@@ -243,7 +243,7 @@ static void Narrow(const CWideString& name, char* out)
 }
 void CConsole::RunScript(const CWideString& filename) { Narrow(filename, g_executedNames[g_executed++]); }
 template <> void CCountedPointer<CConsole>::Reset(CConsole* data) { ++g_resets; Data = data; }
-template <> CCountedPointer<CConsole> CTBaseSingleton<CConsole>::Instance = { 0, 0 };
+template <> CCountedPointer<CConsole> CTBaseSingleton<CConsole>::PClass = { 0, 0 };
 static int g_pathChecks = 0;
 bool __fastcall CAFile::PathExists(const CWideString& path)
 {

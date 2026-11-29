@@ -1,0 +1,3 @@
+# nf506 d2 (2026-11-29): tp datum binders respelled to the PDB private static PClass (F505-1 / F505-2, R481-1)
+
+Hand-back: `pending/2026-11-29_nf506_handback/batches/D2` (DATUMS.md). The T3 line (nf374 for D1, nf308 for D2) is about Get's binders, which the unit does not touch. It was pulled for the run and restored, and the queue ends byte-identical (R505-1). datum_witnesses lines were rechecked with row_sha1 on the landed sources. Tracker against the same tree before D1 / D2: D1 0x013BA854 split_fixable -> agree_pdb and its unit 0x0121DF10 / 0x01229190 standin -> agree_std; D2 narrows 0x013CAA40 (3 -> 2 spellings) and 0x013CAA68 (5 -> 4) with no status change. D2 takes all seven binders the unscoped census found, five of which TP_DATUM_BINDERS.tsv did not list.

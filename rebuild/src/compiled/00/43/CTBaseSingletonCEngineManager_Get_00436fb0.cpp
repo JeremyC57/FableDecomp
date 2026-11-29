@@ -24,12 +24,14 @@
 template <class T> class CTBaseSingleton {
 public:
     virtual ~CTBaseSingleton() {}
-    static CCountedPointer<T> Instance;                  // 0x013BA854 for CEngineManager
+private:
+    static CCountedPointer<T> PClass;                    // 0x013BA854 for CEngineManager (private static, Ego_d ?PClass@...0V...A; as 0x00507650)
+public:
     static T& __fastcall Get()
     {
-        if (!Instance.Data)
-            Instance.Reset(new T);
-        return *Instance.Data;
+        if (!PClass.Data)
+            PClass.Reset(new T);
+        return *PClass.Data;
     }
 };
 namespace std {
@@ -93,3 +95,6 @@ public:
     std::vector<C2DBoxI>   ChangedAreas;                 // +0x08
 };
 template CEngineManager& __fastcall CTBaseSingleton<CEngineManager>::Get();
+// Naming (NF506 item 2, F505-1): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V...A)
+// respelled onto the datum 0x013BA854's PDB name, the private static ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A
+// (Ego_d carved name; engine/CTBaseSingleton.h's member; the landed 0x00507650 binds it). Bytes unchanged.

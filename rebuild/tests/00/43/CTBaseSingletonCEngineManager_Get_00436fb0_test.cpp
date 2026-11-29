@@ -11,8 +11,11 @@ public:
 template <class T> class CTBaseSingleton {
 public:
     virtual ~CTBaseSingleton() {}
-    static CCountedPointer<T> Instance;
-    static T& Get() { if (!Instance.Data) Instance.Reset(new T); return *Instance.Data; }
+    friend int main();
+private:
+    static CCountedPointer<T> PClass;
+public:
+    static T& Get() { if (!PClass.Data) PClass.Reset(new T); return *PClass.Data; }
 };
 struct Node { Node* next; Node* prev; void* data; };
 class EngineList { public: EngineList() : node(0) { Node* n = (Node*)std::malloc(sizeof(Node)); n->next = n; n->prev = n; node = n; } Node* node; };
@@ -22,16 +25,16 @@ class CEngineManager : public CTBaseSingleton<CEngineManager> {
 public:
     EngineList Engines; BoxVector ChangedAreas;
 };
-template <> CCountedPointer<CEngineManager> CTBaseSingleton<CEngineManager>::Instance = { 0, 0, 0 };
+template <> CCountedPointer<CEngineManager> CTBaseSingleton<CEngineManager>::PClass = { 0, 0, 0 };
 int main()
 {
     int bad = 0;
     CEngineManager& m = CTBaseSingleton<CEngineManager>::Get();
-    if (CTBaseSingleton<CEngineManager>::Instance.resets != 1 || CTBaseSingleton<CEngineManager>::Instance.Data != &m) bad = 1;
+    if (CTBaseSingleton<CEngineManager>::PClass.resets != 1 || CTBaseSingleton<CEngineManager>::PClass.Data != &m) bad = 1;
     if (!m.Engines.node || m.Engines.node->next != m.Engines.node || m.Engines.node->prev != m.Engines.node) bad = 1;
     if (m.ChangedAreas.start || m.ChangedAreas.finish || m.ChangedAreas.end) bad = 1;
     CEngineManager& again = CTBaseSingleton<CEngineManager>::Get();
-    if (&again != &m || CTBaseSingleton<CEngineManager>::Instance.resets != 1) bad = 1;
+    if (&again != &m || CTBaseSingleton<CEngineManager>::PClass.resets != 1) bad = 1;
     if (bad) { std::printf("00436fb0_TEST FAIL\n"); return 1; }
     std::printf("00436fb0_TEST PASS\n");
     return 0;

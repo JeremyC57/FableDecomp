@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00436fb0   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00436fb0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00436fb0   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00436fb0   RELOCATION_MATCH PASS   Get
+
+WINS: 1
+  00436fb0 RELOCATION_MATCH CTBaseSingleton<CEngineManager>::?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
