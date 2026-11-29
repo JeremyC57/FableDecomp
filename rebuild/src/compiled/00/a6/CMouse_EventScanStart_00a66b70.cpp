@@ -1,25 +1,20 @@
-// CMouse::EventScanStart(CInputEventScanInfo& scan, CInputEvent& event) -- mark the scan started and count a running scan (+0x3408); when events are stored (+0x3404 > 0) the scan count is bumped again, the scan index is 0 and the first stored event (+4) is copied out (13 dwords), returning true
+// CMouse::EventScanStart(CInputEventScanInfo& scan, CInputEvent& event) const -- mark the scan started and count a running scan (+0x3408); when events are stored (+0x3404 > 0) the scan count is bumped again, the scan index is 0 and the first stored event (+4) is copied out (13 dwords), returning true
+// Leaf: ?EventScanStart@CMouse@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66B70, length 74 bytes.
-// No callees. engine/CMouse.h: EventStore +0x04 (CInputEvent[256]), NoStoredEvents +0x3404, NoEventScansRunning +0x3408. Shape: the scan pointer in eax before the saves, the counter incremented twice on the stored path (retail stores both), `rep movsd` through esi/edi, `mov al,1` / `xor al,al` tails, `ret 8`.
-class CInputEvent { public:                               // 0x34 bytes (PDB)
-    unsigned char _body[0x34];
-};
-class CInputEventScanInfo { public:                       // PDB: bool Started +0, long Index +4
-    bool Started;
-    long Index;
-};
-class CInputManager;
+// No callees. Shape: the scan pointer in eax before the saves, the counter incremented twice on the stored path (retail stores both), `rep movsd` through esi/edi, `mov al,1` / `xor al,al` tails, `ret 8`.
+// Body port (NF495, 2026-11-29): was ?EventScanStart@CMouse@@UAE... on a local CMouse model whose slot-0 `virtual` stood in for the vfptr
+//   (engine/CMouse.h: slot 0 is the scalar deleting destructor 0x00A673B0); now defined on the real class of engine/CMouse.h
+//   (FABLE_RETAIL_CMOUSE) with its PDB-const declaration (both PDB name sets: QBE) and `mutable long NoEventScansRunning`, the preamble of
+//   the landed CKeyboard::EventScanStart 0x00A667C0 (NF321). Retail's only caller is CInputManager::Update 0x009F57A0 (the donor caller).
+#define FABLE_RETAIL_CMOUSE
+#include "stlport/fable_containers.h"
+#include "engine/CBaseClass.h"
+#include "engine/CInputEvent.h"
+#include "engine/CInputEventScanInfo.h"
+#include "engine/CMaintainedEvent.h"
+#include "engine/CMouse.h"
 
-class CMouse { public:                                    // engine/CMouse.h layout
-    virtual bool EventScanStart(CInputEventScanInfo& scan, CInputEvent& event);   // slot 0
-    CInputEvent    EventStore[256];                // +0x0004
-    long           NoStoredEvents;                 // +0x3404
-    long           NoEventScansRunning;            // +0x3408
-    unsigned char  MaintainedEventsList[0xc];      // +0x340c
-    CInputManager* InputManager;                   // +0x3418
-};
-
-bool CMouse::EventScanStart(CInputEventScanInfo& scan, CInputEvent& event)
+bool CMouse::EventScanStart(CInputEventScanInfo& scan, CInputEvent& event) const
 {
     scan.Started = true;
     ++NoEventScansRunning;

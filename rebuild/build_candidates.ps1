@@ -35111,14 +35111,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a66850'
-        Module = 'CInputManager'
+        Module = 'CKeyboard'
         Source = '00/a6/CInputManager_EventScanEnd_00a66850.cpp'
         TestSource = '00/a6/CInputManager_EventScanEnd_00a66850_test.cpp'
         PassPattern = '00a66850_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a66b00'
-        Module = 'CInputManager'
+        Module = 'CMouse'
         Source = '00/a6/CInputManager_EventScanEnd_00a66b00.cpp'
         TestSource = '00/a6/CInputManager_EventScanEnd_00a66b00_test.cpp'
         PassPattern = '00a66b00_TEST PASS'

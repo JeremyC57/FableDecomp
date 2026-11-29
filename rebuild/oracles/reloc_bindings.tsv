@@ -18268,7 +18268,7 @@ __setdefaultprecision	0040135c	00401067
 ?_M_insert_overflow@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXPAVCHeroSoulsRoundDef@@ABV3@ABU__false_type@2@I_N@Z	00f357b0	00f35570
 ??$_Construct@VCHeroSoulsWaveDef@@V1@@std@@YIXPAVCHeroSoulsWaveDef@@ABV1@@Z	00f26f00	00f28bd0
 ?CUnprovenGlobal_013CA8A8@@3VCVertexShaderConstantLayoutEmpty@@A	013ca8a8	01224140
-?CUnprovenGlobal_013CB2F8@@3VCInkeyBuffer@@A	013cb2f8	01224250
+?GInkeyBuffer@@3VCInkeyBuffer@@A	013cb2f8	01224250
 ?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A	013cb498	01224270
 ?g_CUnprovenAngle_012a1140@@3NB	012a1140	01224600
 ?g_CUnprovenCosThreshold_01436e04@@3MA	01436e04	01224600

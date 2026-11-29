@@ -18587,8 +18587,8 @@ address	symbol	status	leaf_given
 00a03bf0	?SetAsKeyboardKeyHeld@CInputEvent@@QAEXJN@Z	MATCH	SetAsKeyboardKeyHeld
 00a03c20	?SetAsKeyboardKeyPressed@CInputEvent@@QAEXJNN@Z	MATCH	SetAsKeyboardKeyPressed
 00a03c50	?SetAsKeyboardKeyReleased@CInputEvent@@QAEXJNN@Z	MATCH	SetAsKeyboardKeyReleased
-00a03cb0	?SetAsKeyboardCharacter@CInputEvent@@QAEXGN@Z	MATCH	SetAsKeyboardCharacter
-00a03ce0	?SetAsKeyboardCharacterRepeat@CInputEvent@@QAEXGN@Z	MATCH	SetAsKeyboardCharacterRepeat
+00a03cb0	?SetAsCharPressed@CInputEvent@@QAEXGN@Z	MATCH	SetAsKeyboardCharacter
+00a03ce0	?SetAsCharReleased@CInputEvent@@QAEXGN@Z	MATCH	SetAsKeyboardCharacterRepeat
 00a03ef0	?SetAsExtraMouseButtonPressed@CInputEvent@@QAEXABVC2DVector@@NJ@Z	MATCH	SetAsExtraMouseButtonPressed
 00a03f20	?SetAsExtraMouseButtonHeld@CInputEvent@@QAEXABVC2DVector@@ABVC3DVector@@NNJ@Z	MATCH	SetAsExtraMouseButtonHeld
 00a03f70	?SetAsExtraMouseButtonReleased@CInputEvent@@QAEXABVC2DVector@@NNJ@Z	MATCH	SetAsExtraMouseButtonReleased
@@ -19464,7 +19464,7 @@ address	symbol	status	leaf_given
 00a5f6a0	?CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ	RELOCATION_MATCH	CreateCRC
 00a5f9d0	?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z	RELOCATION_MATCH	GetLastModifiedTime
 00a5fa70	?AddChar@CInkeyBuffer@@QAEXGE@Z	MATCH	AddChar
-00a5fac0	?GetChar@CInkeyBuffer@@QAE_NPAGPAE@Z	MATCH	GetChar
+00a5fac0	?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z	MATCH	GetChar
 00a5fc30	??0CCountedPointer_00a5fc30@@QAE@PAUCObject@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@
 00a5fca0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 00a5fda0	?Move_CountedPointer_00a5fda0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a5fda0
@@ -19602,7 +19602,7 @@ address	symbol	status	leaf_given
 00a66550	?GetFragmentation@CMemoryAllocatorFixedSize@@QAEMXZ	RELOCATION_MATCH	GetFragmentation
 00a66750	?operator_delete@@YIXPAX@Z	RELOCATION_MATCH	operator_delete
 00a667c0	?EventScanStart@CKeyboard@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	MATCH	?EventScanStart@CKeyboard@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z
-00a66850	?M@S@@QAEXPAD@Z	MATCH	EventScanEnd
+00a66850	?EventScanEnd@CKeyboard@@QBEXAAVCInputEventScanInfo@@@Z	MATCH	EventScanEnd
 00a66860	?ClearAllMaintainedEvents@CKeyboard@@QAEXXZ	RELOCATION_MATCH	?ClearAllMaintainedEvents@CKeyboard@@QAEXXZ
 00a66880	?UpdateMaintainedEvents@CKeyboard@@IAEXXZ	RELOCATION_MATCH	?UpdateMaintainedEvents@CKeyboard@@IAEXXZ
 00a668e0	?AddMaintainedEventsToEventStore@CKeyboard@@IAEXXZ	MATCH	?AddMaintainedEventsToEventStore@CKeyboard@@IAEXXZ
@@ -19610,10 +19610,10 @@ address	symbol	status	leaf_given
 00a66ac0	?CKeyboard_SetHasInputFocus@@YGXH@Z	MATCH	SetHasInputFocus
 00a66ad0	?GetKeyName@CKeyboard@@UBE_NW4EInputKey@@AAVCWideString@@@Z	MATCH	?GetKeyName@CKeyboard@@UBE_NW4EInputKey@@AAVCWideString@@@Z
 00a66ae0	??_GCKeyboard@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
-00a66b00	?M@S@@QAEXPAD@Z	MATCH	EventScanEnd
+00a66b00	?EventScanEnd@CMouse@@QBEXAAVCInputEventScanInfo@@@Z	MATCH	EventScanEnd
 00a66b10	?M@C00a66b10@@QAEXXZ	MATCH	EmptyEventStore
 00a66b60	?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z	MATCH	GetEventFromStore
-00a66b70	?EventScanStart@CMouse@@UAE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	MATCH	EventScanStart
+00a66b70	?EventScanStart@CMouse@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	MATCH	EventScanStart
 00a66c00	?ClearAllMaintainedEvents@CMouse@@QAEXXZ	RELOCATION_MATCH	?ClearAllMaintainedEvents@CMouse@@QAEXXZ
 00a66c20	?UpdateMaintainedEvents@CMouse@@IAEXXZ	RELOCATION_MATCH	?UpdateMaintainedEvents@CMouse@@IAEXXZ
 00a66ed0	?AddMaintainedEventsToEventStore@CMouse@@IAEXXZ	MATCH	?AddMaintainedEventsToEventStore@CMouse@@IAEXXZ
@@ -27563,6 +27563,7 @@ address	symbol	status	leaf_given
 012241c0	_$E1	RELOCATION_MATCH	g_CStatic_0122a900_0122a900
 01224230	_$E1	RELOCATION_MATCH	g_CStatic_0122a960_0122a960
 01224240	_$E1	RELOCATION_MATCH	g_CStatic_0122a9a0_0122a9a0
+01224250	_$E1	RELOCATION_MATCH	_$E1
 01224290	_$E1	RELOCATION_MATCH	g_CStatic_0122aa00_0122aa00
 01224310	_$E1	RELOCATION_MATCH	g_CStatic_0122aa80_0122aa80
 012243c0	_$E1	RELOCATION_MATCH	g_CStatic_0122aab0_0122aab0

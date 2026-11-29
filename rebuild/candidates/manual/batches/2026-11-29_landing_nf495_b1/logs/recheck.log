@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00a03cb0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a03cb0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a03cb0   WARN STANDIN_LEAF ?SetAsCharPressed@CInputEvent@@QAEXGN@Z (catalog CInputEvent::SetAsKeyboardCharacter; names another function)
+00a03cb0   MATCH            PASS   SetAsKeyboardCharacter
+00a03ce0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a03ce0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a03ce0   WARN STANDIN_LEAF ?SetAsCharReleased@CInputEvent@@QAEXGN@Z (catalog CInputEvent::SetAsKeyboardCharacterRepeat; names another function)
+00a03ce0   MATCH            PASS   SetAsKeyboardCharacterRepeat
+00a5fac0   WARN SHARED_HEADER_AVAILABLE CInkeyBuffer (engine/CInkeyBuffer.h)
+00a5fac0   MATCH            PASS   GetChar
+00a66850   WARN GENERIC_STRUCT module=CInputManager (use engine/CInputManager.h)
+00a66850   WARN STANDIN_LEAF ?EventScanEnd@CKeyboard@@QBEXAAVCInputEventScanInfo@@@Z (catalog CInputManager::EventScanEnd; names another function)
+00a66850   MATCH            PASS   EventScanEnd
+00a66b00   WARN GENERIC_STRUCT module=CInputManager (use engine/CInputManager.h)
+00a66b00   WARN STANDIN_LEAF ?EventScanEnd@CMouse@@QBEXAAVCInputEventScanInfo@@@Z (catalog CInputManager::EventScanEnd; names another function)
+00a66b00   MATCH            PASS   EventScanEnd
+00a66b70   MATCH            PASS   EventScanStart
+01224250   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+01224250   WARN SHARED_HEADER_AVAILABLE CInkeyBuffer (engine/CInkeyBuffer.h)
+01224250   WARN RELOC_CONFLICT: _$E2 -> 0122a9e0 here, 01228930 in landed 01219f00
+01224250   WARN RELOC_NAME: _$E2 -> 0122a9e0 labelled '_global::AtexitDtor_CInitBaseClass_at_013cb2f8_0122a9e0'
+01224250   RELOCATION_MATCH PASS   sub_01224250
+
+WINS: 7
+  00a03cb0 MATCH CInputEvent::?SetAsCharPressed@CInputEvent@@QAEXGN@Z
+  00a03ce0 MATCH CInputEvent::?SetAsCharReleased@CInputEvent@@QAEXGN@Z
+  00a5fac0 MATCH CInkeyBuffer::?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z
+  00a66850 MATCH CInputManager::?EventScanEnd@CKeyboard@@QBEXAAVCInputEventScanInfo@@@Z
+  00a66b00 MATCH CInputManager::?EventScanEnd@CMouse@@QBEXAAVCInputEventScanInfo@@@Z
+  00a66b70 MATCH CMouse::?EventScanStart@CMouse@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z
+  01224250 RELOCATION_MATCH StaticInitialization::_$E1
+# ---- includers of the landed files
+addr       parity           behav  name
+009f49e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  009f49e0 RELOCATION_MATCH CInkeyBuffer::??_GCInkeyBuffer@@UAEPAXI@Z

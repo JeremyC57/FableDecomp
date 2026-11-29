@@ -5,7 +5,8 @@
 #include <stddef.h>
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CInitBaseClass:public CBaseClass{public:bool Valid;CInitBaseClass();virtual ~CInitBaseClass();virtual void Validate()const;};
-class CUnprovenCharEvent_013CB2F8{public:wchar_t Char;bool Pressed;};class CInkeyBuffer:public CInitBaseClass{public:CUnprovenCharEvent_013CB2F8 Buffer[100];unsigned long FirstChar,LastChar;CInkeyBuffer(){}};CInkeyBuffer CUnprovenGlobal_013CB2F8;
+class CUnprovenCharEvent_013CB2F8{public:wchar_t Char;bool Pressed;};class CInkeyBuffer:public CInitBaseClass{public:CUnprovenCharEvent_013CB2F8 Buffer[100];unsigned long FirstChar,LastChar;CInkeyBuffer(){}};CInkeyBuffer GInkeyBuffer;
 #ifdef _MSC_VER
 typedef char OwnerSize[sizeof(CInkeyBuffer)==416?1:-1];
 #endif
+// Naming (NF495, 2026-11-29): datum 0x013CB2F8 ?CUnprovenGlobal_013CB2F8@@3VCInkeyBuffer@@A -> ?GInkeyBuffer@@3VCInkeyBuffer@@A: Ego_r and FableWin both name this initializer `dynamic initializer for 'GInkeyBuffer'` (and its atexit destructor), Ego_d carves the PUB32 ?GInkeyBuffer@@3VCInkeyBuffer@@A, and engine/CInkeyBuffer.h declares `extern CInkeyBuffer GInkeyBuffer;`; retail CInputManager::Update 0x009F57A0 passes 0x013CB2F8 as GetChar's this (Codex pass 31 binds GInkeyBuffer).

@@ -35700,8 +35700,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a03c20	SetAsKeyboardKeyPressed	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
 00a03c50	SetAsKeyboardKeyReleased	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
 00a03c80	SetAsLeftMouseButtonPressed	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									
-00a03cb0	SetAsKeyboardCharacter	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
-00a03ce0	SetAsKeyboardCharacterRepeat	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
+00a03cb0	SetAsCharPressed	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
+00a03ce0	SetAsCharReleased	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
 00a03d10	SetAsLeftMouseButtonHeld	CInputEvent	__thiscall	void	5	CInputEvent *,C2DVector *,C3DVector *,double,double	1	yes	accepted									
 00a03d60	SetAsLeftMouseButtonReleased	CInputEvent	__thiscall	void	4	CInputEvent *,C2DVector *,double,double	1	yes	accepted									
 00a03d90	SetAsMiddleMouseButtonPressed	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									
@@ -37702,7 +37702,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a66770	AddEventToStore	CKeyboard	__thiscall	bool	2	CJoystick *,CInputEvent *	1	yes	accepted									
 00a667c0	EventScanStart	CKeyboard	__thiscall	bool	3	CJoystick *,CInputEventScanInfo *,CInputEvent *	1	yes	accepted									
 00a66810	EventScanNext	CKeyboard	__thiscall	bool	3	CJoystick *,CInputEventScanInfo *,CInputEvent *	1	yes	accepted									
-00a66850	EventScanEnd	CInputManager	__thiscall	void	2	CInputManager *,CInputEventScanInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CInputManager_EventScanEnd_00a66850.cpp
+00a66850	EventScanEnd	CKeyboard	__thiscall	void	2	CInputManager *,CInputEventScanInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CInputManager_EventScanEnd_00a66850.cpp
 00a66860	Clear	CMemoryDataOutputStream	__thiscall	void	1	CMemoryDataOutputStream *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CMemoryDataOutputStream_Clear_00a66860.cpp
 00a66880	UpdateMaintainedEvents	CKeyboard	__thiscall	void	1	CKeyboard *	1	yes	accepted									
 00a668e0	AddMaintainedEventsToEventStore	CKeyboard	__thiscall	void	1	CJoystick *	1	yes	accepted									
@@ -37712,7 +37712,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a66ac0	SetHasInputFocus	CKeyboard	__thiscall	void	2	CKeyboard *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CKeyboard_SetHasInputFocus_00a66ac0.cpp
 00a66ad0	GetKeyName	CKeyboard	__thiscall	bool	3	CKeyboard *,EInputKey,CWideString &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CKeyboard_GetKeyName_00a66ad0.cpp
 00a66ae0	`scalar deleting destructor'	CKeyboard	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CLandscapeBackgroundPatch_vectordeletingdestructor_00a66ae0.cpp
-00a66b00	EventScanEnd	CInputManager	__thiscall	void	2	CInputManager *,CInputEventScanInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CInputManager_EventScanEnd_00a66b00.cpp
+00a66b00	EventScanEnd	CMouse	__thiscall	void	2	CInputManager *,CInputEventScanInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CInputManager_EventScanEnd_00a66b00.cpp
 00a66b10	EmptyEventStore	CMouse	__thiscall	void	1	CGameEventPackage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\Clear_Clear_00a66b10.cpp
 00a66b20	AddEventToStore	CMouse	__thiscall	bool	2	CJoystick *,CInputEvent *	1	yes	accepted									
 00a66b60	GetEventFromStore	CMouse	__thiscall	CInputEvent *	2	CMouse *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CMouse_GetEventFromStore_00a66b60.cpp
@@ -57347,7 +57347,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01224210	SEPARATOR	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01224230	g_CStatic_0122a960_0122a960	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01224240	g_CStatic_0122a9a0_0122a9a0	_static_init	unknown	undefined	0		0			discovered	gapscan							
-01224250	sub_01224250	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+01224250	`dynamic initializer for 'GInkeyBuffer''	_global	unknown	undefined	0		0			discovered	gapscan							
 01224270	sub_01224270	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 01224290	g_CStatic_0122aa00_0122aa00	_static_init	unknown	undefined	0		0			discovered	gapscan							
 012242a0	g_CStatic_0122aa40_0122aa40	_static_init	unknown	undefined	0		0			discovered	gapscan							

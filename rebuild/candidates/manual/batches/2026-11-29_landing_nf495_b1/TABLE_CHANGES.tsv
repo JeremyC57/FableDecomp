@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?CUnprovenGlobal_013CB2F8@@3VCInkeyBuffer@@A -> ?GInkeyBuffer@@3VCInkeyBuffer@@A	013cb2f8	01224250	NF495 b1: binder unit of Codex row 0x009F57A0 (the datum the row binds as GInkeyBuffer: Ego_r / FableWin dynamic initializer names, Ego_d PUB32, engine/CInkeyBuffer.h extern); compiled census of the old spelling NONE outside the unit (the Option S includer 0x009F49E0 compiles the same file)
