@@ -7,6 +7,7 @@
 // 4 bytes narrower in retail).
 // Shape: the global is loaded into edi before the call -- a named local read first (as an operand inside the expression
 // VC folds it into `imul eax,[g]` after the call); the difference scaled with `imul`, a signed compare against the def member.
+// Naming (NF489 sr489): self ?CheckIfCanAttack@CTCNymph@@QAEXK@Z -> ?CheckIfCanAttack@CTCNymph@@QAEXJ@Z (int p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -32,10 +33,10 @@ class CTCNymph : public CTCBase_0080f210 { public:
     const CNymphDef* PDef;                          // +0x0c
     unsigned char    _pad10[0x58 - 0x10];
     bool             CanAttack;                     // +0x58
-    void CheckIfCanAttack(unsigned long lastTargetTick);
+    void CheckIfCanAttack(long lastTargetTick);
 };
 
-void CTCNymph::CheckIfCanAttack(unsigned long lastTargetTick)
+void CTCNymph::CheckIfCanAttack(long lastTargetTick)
 {
     long framesPerSecond = CMainGameComponent::GetConstantFPS();
     if ((long)(CWorld::GetFrame() - lastTargetTick) * framesPerSecond > PDef->FlyAroundTime)

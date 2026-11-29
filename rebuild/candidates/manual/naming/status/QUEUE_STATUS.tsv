@@ -3151,7 +3151,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3634	c695	0051df60	?AddToPhysicalList@CThingManager@@QAEXAAVCThingPhysical@@@Z	partial	?M@C0051df60@@QAEXH@Z
 3635	c695	0051df70	?AddToGameObjectList@CThingManager@@QAEXAAVCThingGameObject@@@Z	partial	?M@C0051df70@@QAEXH@Z
 3636	c695	00a0d780	?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z	partial	?RemoveInputProcess@CInputProcessManagerCalls@@QAEXPAVCAInputProcess@@@Z || RemoveInputProcess
-3637	c695	00a0d3d0	??1CAInputProcess@@UAE@XZ	partial	??1CHitParametersBase_00a0d3d0@@QAE@XZ || ?Destroy@CInputProcessClickPastText@@QAEXXZ || ?Destroy@CInputProcessInventoryMapScreen@@QAEXXZ || ?ScalarDtor@CInputProcessConsole@@QAEXXZ || ?destroy@CInputProcessInventoryWeapons@@QAEXXZ || ?destroy@CInputProcessTargetLockCycleTargets@@QAEXXZ || ?dtor@CInputProcessControlCreature@@QAEXXZ || ?dtor@CInputProcessControlCreatureActivateZTargetOnPress@@QAEXX
+3637	c695	00a0d3d0	??1CAInputProcess@@UAE@XZ	partial	??1CHitParametersBase_00a0d3d0@@QAE@XZ || ?scalar_destructor@CInputProcessHeroAbilitiesScreen@@QAEXXZ || ?scalar_destructor@CInputProcessInventoryMagicScreen@@QAEXXZ
 3638	c695	00838a00	??1CThingGameObject@@UAE@XZ	partial	??1CThingGameObject@@QAE@XZ
 3639	c695	005bc527	?AddCloseInventoryEvent@CTCInventoryBase@NInventory@@UAEXXZ	closed	
 3640	c695	005bc65c	?ProcessButtonAReleased@CTCInventoryBase@NInventory@@UAEXXZ	closed	

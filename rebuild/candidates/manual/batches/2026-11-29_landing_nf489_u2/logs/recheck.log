@@ -1,0 +1,8 @@
+addr       parity           behav  name
+004e0d7e   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e0d7e   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e0d7e   WARN STANDIN_LEAF ??1CBossDef@@UAE@XZ (catalog CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip; names another function)
+004e0d7e   RELOCATION_MATCH PASS   ~CPatchTesselationEdgeStrip
+
+WINS: 1
+  004e0d7e RELOCATION_MATCH CPatchTesselationEdgeStrip::??1CBossDef@@UAE@XZ

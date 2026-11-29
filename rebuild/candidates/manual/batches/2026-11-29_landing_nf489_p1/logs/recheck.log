@@ -1,0 +1,73 @@
+addr       parity           behav  name
+00408900   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00408900   WARN SHARED_HEADER_AVAILABLE CDisplayModeDesc (engine/CDisplayModeDesc.h)
+00408900   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00408900   WARN RELOC_NAME: ??0CDisplayModeVector@@QAE@ABU0@@Z -> 00410460 labelled 'std::vector<CDisplayModeDesc, std::allocator<CDisplayModeDesc>>::vector'
+00408900   RELOCATION_MATCH PASS   GetMaxResolution
+00408f50   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00408f50   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00408f50   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00408f50   RELOCATION_MATCH PASS   GetAssignedInputForContextSensitiveItemAction
+00548790   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00548790   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00548790   WARN RELOC_NAME: ?IsUsingHeadPhones@CUserProfileManager@@QBE_NXZ -> 00548630 labelled 'CUserProfileManager::IsCameraResetting'
+00548790   WARN RELOC_NAME: ?IsShowingBuddyNames@CUserProfileManager@@QBE_NXZ -> 00548650 labelled 'CUserProfileManager::IsCameraResetting'
+00548790   WARN RELOC_NAME: ?GetResolution@CUserProfileManager@@QBEKXZ -> 005486b0 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetRefreshRate@CUserProfileManager@@QBEKXZ -> 005486d0 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetAntialiasing@CUserProfileManager@@QBEKXZ -> 00548670 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ -> 005486f0 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ -> 00548740 labelled 'IsCameraResetting'
+00548790   RELOCATION_MATCH PASS   GetValueFromProfile
+0063bbc0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0063bbc0   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+0063bbc0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0063bbc0   RELOCATION_MATCH PASS   ClipLinePointsToMapBox
+006473b9   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006473b9   RELOCATION_MATCH PASS   RemoveElementsForThing
+00749e40   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+00749e40   RELOCATION_MATCH PASS   CloneFromCreator
+0080f210   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0080f210   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0080f210   WARN SHARED_HEADER_AVAILABLE CNymphDef (engine/CNymphDef.h)
+0080f210   WARN SHARED_HEADER_AVAILABLE CTCNymph (engine/CTCNymph.h)
+0080f210   RELOCATION_MATCH PASS   CheckIfCanAttack
+00852750   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00852750   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00852750   RELOCATION_MATCH PASS   SetPThingOrigin
+009896b0   WARN SHARED_HEADER_AVAILABLE CMatrix4x4 (engine/CMatrix4x4.h)
+009896b0   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+009896b0   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+009896b0   RELOCATION_MATCH PASS   SetShadowTextureTransform
+009f9fa0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+009f9fa0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+009f9fa0   RELOCATION_MATCH PASS   UnswizzleAll
+00a36010   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00a36010   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+00a36010   RELOCATION_MATCH PASS   SetMesh
+00a36e70   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a36e70   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+00a36e70   RELOCATION_MATCH PASS   C3DMeshObject
+00a892a0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a892a0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a892a0   RELOCATION_MATCH PASS   UnlockPrimitive
+00bf1030   WARN SHARED_HEADER_AVAILABLE CEngineMeshEffect (engine/CEngineMeshEffect.h)
+00bf1030   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderUtil (engine/CEnginePrimitiveRenderUtil.h)
+00bf1030   RELOCATION_MATCH PASS   SetupStencilMask
+
+WINS: 14
+  00408900 RELOCATION_MATCH CUserProfileManager::GetMaxResolution
+  00408f50 RELOCATION_MATCH CUserProfileManager::GetAssignedInputForContextSensitiveItemAction
+  00548790 RELOCATION_MATCH NUISystem::CTextSlider::?GetValueFromProfile@CTextSlider@NUISystem@@
+  0063bbc0 RELOCATION_MATCH CWorldMap::?ClipLinePointsToMapBox@CWorldMap@
+  006473b9 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::RemoveElementsForThing
+  00749e40 RELOCATION_MATCH CTCCreatureGenerator::CloneFromCreator
+  0080f210 RELOCATION_MATCH CTCNymph::CheckIfCanAttack
+  00852750 RELOCATION_MATCH NCameraModes::CScriptModuleBase::SetPThingOrigin
+  009896b0 RELOCATION_MATCH CShaderRenderManager::SetShadowTextureTransform
+  009f9fa0 RELOCATION_MATCH CTexture::UnswizzleAll
+  00a36010 RELOCATION_MATCH C3DMeshObject::SetMesh
+  00a36e70 RELOCATION_MATCH C3DMeshObject::??0C3DMeshObject@
+  00a892a0 RELOCATION_MATCH C3DMesh2::UnlockPrimitive
+  00bf1030 RELOCATION_MATCH CEnginePrimitiveRenderUtil::SetupStencilMask

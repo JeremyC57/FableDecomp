@@ -8,6 +8,7 @@
 // Shape: the sibling GetAssignedInputForAction 0x00408C90 with a match counter (incremented after the index test); each
 // table arm is its own loop (size() recomputed per pass as the signed /28 difference, compared unsigned;
 // the element walk strength-reduced, the hit copied from begin() + i with a 7-dword rep movsd).
+// Naming (NF489 sr489): self ?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJPAVCActionInputControl@@@Z -> ?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJAAVCActionInputControl@@@Z (ptr2ref p3; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 enum EGameAction { GAME_ACTION_NONE = 0 };
 class C2DVector { public: float X, Y; };
 class CActionInputControl { public:
@@ -34,10 +35,10 @@ public:
     CRetailVector<CActionInputControl> AssignedInputsPassive;     // +0x54
     CRetailVector<CActionInputControl> AssignedInputsAggressive;  // +0x60
     void ResetAssignedInputs();                                // 0x004085F0
-    bool GetAssignedInputForContextSensitiveItemAction(EGameAction action, bool passive, long index, CActionInputControl* out);
+    bool GetAssignedInputForContextSensitiveItemAction(EGameAction action, bool passive, long index, CActionInputControl& out);
 };
 
-bool CUserProfileManager::GetAssignedInputForContextSensitiveItemAction(EGameAction action, bool passive, long index, CActionInputControl* out)
+bool CUserProfileManager::GetAssignedInputForContextSensitiveItemAction(EGameAction action, bool passive, long index, CActionInputControl& out)
 {
     if (passive) {
         if (AssignedInputsPassive.empty())
@@ -46,7 +47,7 @@ bool CUserProfileManager::GetAssignedInputForContextSensitiveItemAction(EGameAct
         for (unsigned long i = 0; i < AssignedInputsPassive.size(); ++i) {
             if (AssignedInputsPassive[i].GameAction == action) {
                 if (found == index) {
-                    *out = AssignedInputsPassive[i];
+                    out = AssignedInputsPassive[i];
                     return true;
                 }
                 ++found;
@@ -59,7 +60,7 @@ bool CUserProfileManager::GetAssignedInputForContextSensitiveItemAction(EGameAct
         for (unsigned long i = 0; i < AssignedInputsAggressive.size(); ++i) {
             if (AssignedInputsAggressive[i].GameAction == action) {
                 if (found == index) {
-                    *out = AssignedInputsAggressive[i];
+                    out = AssignedInputsAggressive[i];
                     return true;
                 }
                 ++found;

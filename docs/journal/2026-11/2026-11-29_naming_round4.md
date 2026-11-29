@@ -10,6 +10,7 @@ high").
 | `2026-11-29_landing_nf486_b1` / `_b2` / `_b3` (self flips: R484-1, R484-5, route B) | 29 | none | 31,215 (T3 19,865) |
 | `2026-11-29_landing_nf487_d1` .. `_d4` (call sites, GetHDMusicDir fix, R485-2 pilot) | 15 | 20 deletes + 5 adds | 31,232 (T1 1,680) |
 | `2026-11-29_landing_nf488_b1` / `_b2` (self flips: R486-1, R488-5) | 23 | none | 31,255 (T3 19,863) |
+| `2026-11-29_landing_nf489_u1` / `_u2` / `_p1` / `_t1` (destructor name fixes, self-retype pilot, R487-2 deletes) | 16 | 2 replaces + 9 deletes | 31,267 (T3 19,855) |
 
 Since the round started on 2026-11-28: agree_pdb 31,023 -> 31,186 (+163), T1 1,763 -> 1,696, T3 19,886 -> 19,866.
 
@@ -38,3 +39,10 @@ parameter / return types (a self retype route, self + callers as a unit). Total 
 29, 23. The stand-in-member respell pilot found no fit (the stand-in fields are really the derived class's own PDB members: R488-4 route).
 Access-only triage (337 rows): none is an ordinary self fix; 164 wait on R488-3 (slot instead of RTTI label), 23 are unit candidates for a
 coordinator unit_fix wave, 32 have a PDB name another address claims (research). Total since 2026-11-28: agree_pdb 31,023 -> 31,255 (+232).
+
+**NF489.** The two destructor selves (0x004E424B ~CHeroMorphDef, 0x004E0D7E ~CBossDef) with their catalog labels; their callers wait for
+the class headers. The self-retype pilot was byte-equal on 14 of 14 rows (pointer -> reference, const, integer families). The 9 CInputProcess
+stale lines went on a tightened census (NONE). Census-hole cross-check: of the 4,850 cached references the identifier rule cannot see, none
+touches a spelling deleted on 2026-11-28 / 29 (current objects). Self-retype family ranking (NOTES): pointer -> reference same type 212
+positions, reference to a stand-in -> PDB class 154, pointer -> reference other type 80, enum 69, pointer to another class 52, const ~60,
+integer ~40. Total since 2026-11-28: agree_pdb 31,023 -> 31,267 (+244).

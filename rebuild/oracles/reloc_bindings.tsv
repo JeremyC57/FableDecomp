@@ -11515,7 +11515,7 @@ _fclose	00bfea20	00402130
 ?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z	005237f0	00523b40
 ?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ	00409090	00548790
 ?GetMaxRefreshRate@CUserProfileManager@@QBEKXZ	00406890	00548790
-?GetMaxResolution@CUserProfileManager@@QBEJXZ	00408900	00548790
+?GetMaxResolution@CUserProfileManager@@QBEKXZ	00408900	00548790
 ?GFIntToWideString@@YI?AVCWideString@@J@Z	00405f00	00558170
 ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	009c95e0	00558170
 ?Draw3DScaledText@CRenderManager2D@@QAE_NABVC3DVector@@MVCWideString@@ABVCFontBank@@ABVCRGBColour@@K@Z	009dbff0	005bcafe
@@ -15048,7 +15048,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetHelperPoint@C3DMeshStats@@QBEPBVC3DHelperPoint@@KK@Z	00a2e8c0	00a36350
 ?FindDummyObjectsBegin@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z	00a2e960	00a36480
 ?FindDummyObjectsEnd@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z	00a2e970	00a36480
-?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z	00a36010	00a36e70
+?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z	00a36010	00a36e70
 ?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	00a357b0	00a36e70
 ?_Destroy_range@@YIXPAVCClassTypeInfo@@0ABUSScalarTag@@@Z	00a37af0	00a37360
 ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	0099aa90	00a382e0
@@ -15763,10 +15763,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CUILocaleGraphicsDef_Destruct@@YIXPAX@Z	0045a133	0045a117
 ??1CThingNoiseDef@@UAE@XZ	0045c5f6	0045c5da
 ?AutoTinyScalarDestructor_0045ce22@@YIXPAX@Z	0045ce22	0045ce06
-?ScalarDtor@CInputProcessConsole@@QAEXXZ	00a0d3d0	0048b3b0
-?dtor@CInputProcessInventory@@QAEXXZ	00a0d3d0	0048b500
-?Destroy@CInputProcessInventoryMapScreen@@QAEXXZ	00a0d3d0	0048b580
-?lbp_scalar_dtor@CInputProcessToggleViewHeroMode@@QAEXXZ	00a0d3d0	0048b6c0
 @InnerDtor_004ae0e0@4	004ae0e0	004ae300
 ?CTCAvoidRegionExit_Destruct@@YIXPAX@Z	004d97ce	004d97b2
 ?AutoTinyScalarDestructor_004d78ed@@YIXPAX@Z	004d78ed	004dbe1d
@@ -15910,13 +15906,8 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??1CBase@NCameraModes@@UAE@XZ	0056e0e0	0056e2d0
 @CSoundDef_dtor@4	00458476	0045845a
 ?CAttackPatternDef_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z	00458504	004584e8
-?dtor@CInputProcessControlCreature@@QAEXXZ	00a0d3d0	0048b400
-?dtor@CInputProcessControlCreatureActivateZTargetOnPress@@QAEXXZ	00a0d3d0	0048b440
-?destroy@CInputProcessTargetLockCycleTargets@@QAEXXZ	00a0d3d0	0048b4a0
-?destroy@CInputProcessInventoryWeapons@@QAEXXZ	00a0d3d0	0048b540
 ?scalar_destructor@CInputProcessHeroAbilitiesScreen@@QAEXXZ	00a0d3d0	0048b560
 ?scalar_destructor@CInputProcessInventoryMagicScreen@@QAEXXZ	00a0d3d0	0048b600
-?Destroy@CInputProcessClickPastText@@QAEXXZ	00a0d3d0	0048b660
 ?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	00472033	0047200d
 ?helperB@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z	00686910	00744f90
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0094f090

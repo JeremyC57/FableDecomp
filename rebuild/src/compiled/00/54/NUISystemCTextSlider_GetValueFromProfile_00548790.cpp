@@ -25,6 +25,7 @@
 //   0x5E, 0x54, 0x139, 0x102, 0x13D, 0x109, 0x12C, 0x106, 0x140, 0x13F, 0x143); the bool options share one `movzx` +
 //   three-store tail, the long options store their value and return (the display modes also set MaxChild). VC7.1 lowers
 //   it to a 0x2B..0x2F table, the 0x53 compare and a byte-indexed table for 0x54..0x143.
+// Naming (NF489 sr489): callee ?GetMaxResolution@CUserProfileManager@@QBEJXZ -> ?GetMaxResolution@CUserProfileManager@@QBEKXZ (int ret; unit with the self 0x00408900)
 
 class CUserProfileManager {
 public:
@@ -52,7 +53,7 @@ public:
     bool IsVerticalSyncEnabled() const;                   // 0x00548710
     bool GetShowTargetingStatus() const;                         // 0x00548740
     bool IsSubtitlingEnabled() const;                         // 0x0048DB35
-    long GetMaxResolution() const;                        // 0x00408900
+    unsigned long GetMaxResolution() const;                        // 0x00408900
     unsigned long GetMaxAntialiasing() const;             // 0x00409090
     unsigned long GetMaxRefreshRate() const;                       // 0x00406890
     bool GetOption17() const { return UseSecondProfile ? Profile2Option17 : Profile1Option17; }

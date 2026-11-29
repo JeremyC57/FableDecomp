@@ -9,6 +9,7 @@
 // ActiveCreatureLimit +0x14, TotalGenerationLimit +0x18, NumTriggers +0x1c, ScriptNameOfAllGeneratedCreatures +0x20.
 // Shape: `GenParams = other->GenParams` is the implicit memberwise assignment inlined (integer moves for
 // the floats, the string through its operator=), then the three stores in source order.
+// Naming (NF489 sr489): self ?CloneFromCreator@CTCCreatureGenerator@@QAEXPBV1@@Z -> ?CloneFromCreator@CTCCreatureGenerator@@QAEXABV1@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CCharString { public:
     void* m_pStringData;
     const CCharString& operator=(const CCharString& other);       // 0x0099EFB0
@@ -36,12 +37,12 @@ class CTCCreatureGenerator { public:
     bool                  ExternalTrigger;                  // +0x4f
     bool                  WaitForAllCreaturesDead;          // +0x50
     long                  NumTriggersLeft;                  // +0x54
-    void CloneFromCreator(const CTCCreatureGenerator* creator);
+    void CloneFromCreator(const CTCCreatureGenerator& creator);
 };
 
-void CTCCreatureGenerator::CloneFromCreator(const CTCCreatureGenerator* creator)
+void CTCCreatureGenerator::CloneFromCreator(const CTCCreatureGenerator& creator)
 {
-    GenParams = creator->GenParams;
+    GenParams = creator.GenParams;
     Active = GenParams.SelfTrigger;
     NumTriggersLeft = GenParams.NumTriggers;
     ReadyToInitialise = false;

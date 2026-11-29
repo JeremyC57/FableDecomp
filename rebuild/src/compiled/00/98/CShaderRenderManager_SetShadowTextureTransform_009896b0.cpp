@@ -4,6 +4,7 @@
 // Callees: CShaderRenderManager::SetVSMatrixConstantTransposed @ 0x00988840 (`__fastcall`, register, matrix, vector count).
 // Shape: a member forwarder on `this` (ecx kept), the matrix argument read first, the layout register second,
 // `push 4` as the row count; three pushed arguments against one received, so no tail jump (`call ; ret 4`).
+// Naming (NF489 sr489): self ?SetShadowTextureTransform@CShaderRenderManager@@QAEXPBVCMatrix4x4@@@Z -> ?SetShadowTextureTransform@CShaderRenderManager@@QAEXABVCMatrix4x4@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CMatrix4x4 { public: float m[16]; };
 
 #include "engine/CVertexShaderConstantLayout.h"
@@ -24,10 +25,10 @@ class CShaderRenderManager { public:
     CVertexShaderConstantLayout* CurrentVSConstantLayout;   // +0x004
 
     void SetVSMatrixConstantTransposed(unsigned long startRegister, const CMatrix4x4* matrix, unsigned long rows);   // 0x00988840
-    void SetShadowTextureTransform(const CMatrix4x4* matrix);
+    void SetShadowTextureTransform(const CMatrix4x4& matrix);
 };
 
-void CShaderRenderManager::SetShadowTextureTransform(const CMatrix4x4* matrix)
+void CShaderRenderManager::SetShadowTextureTransform(const CMatrix4x4& matrix)
 {
-    SetVSMatrixConstantTransposed(ConstantRange(CurrentVSConstantLayout->ShadowTextureTransform).Offset, matrix, 4);
+    SetVSMatrixConstantTransposed(ConstantRange(CurrentVSConstantLayout->ShadowTextureTransform).Offset, (&matrix), 4);
 }

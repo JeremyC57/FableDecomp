@@ -1,0 +1,8 @@
+addr       parity           behav  name
+004e424b   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e424b   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e424b   WARN STANDIN_LEAF ??1CHeroMorphDef@@UAE@XZ (catalog CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip; names another function)
+004e424b   RELOCATION_MATCH PASS   ~CPatchTesselationEdgeStrip
+
+WINS: 1
+  004e424b RELOCATION_MATCH CPatchTesselationEdgeStrip::??1CHeroMorphDef@@UAE@XZ

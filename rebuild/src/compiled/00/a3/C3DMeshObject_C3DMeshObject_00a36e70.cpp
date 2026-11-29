@@ -12,6 +12,7 @@
 // (CCountedPointer<C3DMeshStats const>, zeroed by its inline constructor), +0x10 PositionMatrix,
 // +0x40 InversePositionMatrixSetup (false), +0x44 InversePositionMatrix, +0x74 Scale. MeshInfo and the
 // matrices are left to SetMesh / SetPositionMatrix. The scale is forwarded as the raw 4-byte argument.
+// Naming (NF489 sr489): callee ?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z (cv_add p0; unit with the self 0x00A36010)
 class C3DMeshInfo;
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: C3DVector Up, Forward; };
@@ -34,7 +35,7 @@ class C3DMeshObject : public CBaseClass { public:
     float           Scale;                 // +0x74
 
     C3DMeshObject(C3DMeshInfo* pMeshInfo, const C3DVector& position, const CRightHandedSet& orientation, float scale);
-    void SetMesh(C3DMeshInfo* pMeshInfo);                                                        // 0x00A36010
+    void SetMesh(const C3DMeshInfo* pMeshInfo);                                                        // 0x00A36010
     void SetPositionMatrix(const C3DVector& position, const CRightHandedSet& orientation, float scale); // 0x00A357B0
 };
 

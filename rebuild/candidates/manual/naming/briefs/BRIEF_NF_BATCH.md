@@ -490,3 +490,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R488-5: yes, route B:** dropping a bodiless declaration of the direct base (kept for qualified base calls) for the base's header
     replaces an r3 declaration with the header; the empty UND delta shows the callees kept their spellings. Each row must sit in the class's
     primary vftable (a slot in a secondary vftable overrides the second base: hold).
+- NF489 (2026-11-29, advisor decision, owner delegated):
+  - **R489-1: yes:** a self lands alone when its callers bind stand-ins, not the self's old spelling (the unit rule ties a self only to
+    callers of its old spelling); the catalog label and self_symbols.tsv line go with the self; one T3 line per held caller.
+  - **R489-2: no:** "name_gate no worse" stays as counted; a LOCAL_CLASS FAIL from a bodiless declaration counts even where the stand-in it
+    replaces was a DEBT line.
+  - **R489-3: the self-retype route is accepted for the three piloted families** (pointer -> reference of the same type, const, integer
+    width / sign / bool), when the new self string-equals the PDB candidate and no shared header declares the old signature. Pointer ->
+    reference: a body that null-tests, reassigns or indexes the parameter is a revision-difference hold (NF317 Q4). `const_cast` only where
+    the stored-to member's PDB type is non-const and no byte changes. Class-type families (reference / pointer to a stand-in -> PDB class)
+    need their own pilot (forward declaration only, strict check, hold where row code reaches into the type); by-value classes hold; an
+    enum comes from its engine header or holds.
+  - **R489-4: not research yet:** for the `_x@N` / `_x` lines, check whether the caller is thiscall / fastcall with its own object still in
+    ecx at the call; if so try `self->Member(...)` and let objgate decide. A caller with nothing in ecx is research.

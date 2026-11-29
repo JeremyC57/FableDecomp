@@ -8,6 +8,7 @@
 // retail); CDisplayModeDesc (16 bytes): Dimensions (C2DExtentsI: Width, Height) +0, BitsPerPixel +8, RefreshRate +0xc.
 // Shape: the capped branch first (retail lays the uncapped `size() - 1` return last); the walk counts in esi from -1
 // and stops on the first wider mode.
+// Naming (NF489 sr489): self ?GetMaxResolution@CUserProfileManager@@QBEJXZ -> ?GetMaxResolution@CUserProfileManager@@QBEKXZ (int ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 extern "C" void __cdecl free(void* block);         // 0x00BFEA14
 extern long g_MaxResolutionWidth;                   // 0x01375084
 class C2DExtentsI { public: long Width; long Height; };
@@ -29,9 +30,9 @@ struct CDisplayModeVector {                        // STLport vector<CDisplayMod
 class CUserProfileManager { public:
     unsigned char      _pad00[0x80];
     CDisplayModeVector DisplayModes;               // +0x80
-    long GetMaxResolution() const;
+    unsigned long GetMaxResolution() const;
 };
-long CUserProfileManager::GetMaxResolution() const
+unsigned long CUserProfileManager::GetMaxResolution() const
 {
     CDisplayModeVector modes(DisplayModes);
     if (g_MaxResolutionWidth != -1)

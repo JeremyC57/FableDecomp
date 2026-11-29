@@ -15,6 +15,7 @@
 // through the out-of-line base dtor. The position is CThing::GetPosition inlined (placeholder at +0x60,
 // position at +0xc); both records are plain implicit copies.
 // Layout: PDB NCameraModes::CScriptModuleBase (see 0x005ED070).
+// Naming (NF489 sr489): self ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXPBVCThing@@@Z -> ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CBaseObject;
 
 #include "engine/C3DVector.h"
@@ -96,12 +97,12 @@ class CScriptModuleBase { public:                           // vtable 0x01255F74
     bool                            ShortenOnCollision; // +0x41
     long                            CutOutOverride;  // +0x44
     float                           FOVOverride;     // +0x48
-    void SetPThingOrigin(const CThing* thing);
+    void SetPThingOrigin(const CThing& thing);
 };
 
-void CScriptModuleBase::SetPThingOrigin(const CThing* thing)
+void CScriptModuleBase::SetPThingOrigin(const CThing& thing)
 {
-    PThingOrigin = thing;
+    PThingOrigin = (&thing);
     CPlaceholder* placeholder = PThingOrigin->GetPlaceholder();
     CoordOrigin = placeholder->Position;
     CoordAxis = *placeholder->GetRHSet();

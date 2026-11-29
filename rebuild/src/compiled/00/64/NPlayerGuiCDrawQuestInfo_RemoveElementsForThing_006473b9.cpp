@@ -1,3 +1,4 @@
+// Naming (NF489 sr489): self ?RemoveElementsForThing@CDrawQuestInfo@NPlayerGui@@QAEXPBVCThing@@@Z -> ?RemoveElementsForThing@CDrawQuestInfo@NPlayerGui@@QAEXABVCThing@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #pragma optimize("s", on)
 // NPlayerGui::CDrawQuestInfo::RemoveElementsForThing(const CThing*) -- remove the first bar element (type 1) that tracks the given thing
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006473B9, length 74 bytes.
@@ -69,7 +70,7 @@ class CDrawQuestInfo { public:                            // PDB 116 bytes; reta
     CRetailElementList  Elements;                  // +0x58
     void DisplayQuestInfo(bool display);           // 0x00643F13
     void RemoveElement(long id);                   // 0x00647357
-    void RemoveElementsForThing(const CThing* thing);
+    void RemoveElementsForThing(const CThing& thing);
 };
 
 struct CBaseIntelligentPointer {                  // CIntelligentPointer<const CThingPhysical>: item + info
@@ -92,13 +93,13 @@ struct CQuestInfoElementBar : CQuestInfoElement {
 };
 #pragma pack(pop)
 
-void CDrawQuestInfo::RemoveElementsForThing(const CThing* thing)
+void CDrawQuestInfo::RemoveElementsForThing(const CThing& thing)
 {
     for (CRetailElementList::iterator it = Elements.begin(); it != Elements.end(); ++it) {
         CQuestInfoElement* element = (*it).m_pObject;
         if (element->GetType() == 1) {
             CQuestInfoElementBar* bar = static_cast<CQuestInfoElementBar*>(element);
-            if (bar->ThingValid && bar->PThing.GetPItem() == thing) {
+            if (bar->ThingValid && bar->PThing.GetPItem() == (&thing)) {
                 RemoveElement(element->ID);
                 return;
             }

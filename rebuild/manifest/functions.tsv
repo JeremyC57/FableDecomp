@@ -7387,7 +7387,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e0d30	IsComponentSerialisable	CTCPreCalculatedNavigationRoute	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004e0d33	Copy	COccupiableDef	__thiscall	void	2	COccupiableDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\COccupiableDef_Copy_004e0d33.cpp
 004e0d62	`scalar_deleting_destructor'	CBossDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e0d62.cpp
-004e0d7e	~CPatchTesselationEdgeStrip	CPatchTesselationEdgeStrip	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
+004e0d7e	~CBossDef	CBossDef	__thiscall	void	1	CBossDef *	1	yes	accepted									
 004e0dcf	`scalar_deleting_destructor'	CFishingDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e0dcf.cpp
 004e0deb	~CFishingDef	CFishingDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CTCInventoryItem_OnDie_004e0deb.cpp
 004e0e0a	Copy	CInterestingToVillagersDef	__thiscall	void	2	CInterestingToVillagersDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CInterestingToVillagersDef_Copy_004e0e0a.cpp
@@ -7694,7 +7694,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004e41c0	__destroy_aux<CAttackHistoryCombo*>	std	__fastcall	void	4	CFlash *,CFlash *,allocator<NCreatureHitNotification::CFlash> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\DestroyrangestdallocatorNCreatureHitNotification_CFlash_004e41c0.cpp
 004e41dd	sort_heap	std	__fastcall	void	3	pair<long,CDefPointer<CContextSensitiveItemDef_const_>_> *,pair<long,CDefPointer<CContextSensitiveItemDef_const_>_> *,CContextSensitivePriorityCompare	1	yes	accepted									
 004e422f	`scalar_deleting_destructor'	CHeroMorphDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CLandscapeBackgroundPatch_vectordeletingdestructor_004e422f.cpp
-004e424b	~CPatchTesselationEdgeStrip	CPatchTesselationEdgeStrip	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
+004e424b	~CHeroMorphDef	CHeroMorphDef	__thiscall	void	1	CHeroMorphDef *	1	yes	accepted									
 004e4294	Copy	CQuestCardDef	__thiscall	void	2	CQuestCardDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CQuestCardDef_Copy_004e4294.cpp
 004e4299	operator=	CQuestCardDef	unknown	undefined	0		0	yes	accepted									
 004e4326	operator=	std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long> >, std::less<EQuestCardPrerequisite >, std::allocator<std::pair<EQuestCardPrerequisite const, long> > >	unknown	undefined	0		0	yes	accepted									

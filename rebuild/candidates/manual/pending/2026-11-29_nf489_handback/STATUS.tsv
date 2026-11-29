@@ -1,0 +1,53 @@
+caller	target	caller_spelling	status	note
+004e424b	004e424b	??1CPatchTesselationEdgeStrip@@UAE@XZ	done	u1 ACCEPT (R487-1): self -> ??1CHeroMorphDef@@UAE@XZ; catalog / label / self_symbols lines in CATALOG_CHANGES.tsv
+004e422f	004e424b	?CHeroMorphDef_Destruct@@YIXPAX@Z	ruling-needed	u1_hold: every gate passes except name_gate WORSE (FAIL LOCAL_CLASS of the r3 bodiless CHeroMorphDef, the replaced stand-in was DEBT): R489-2; lock released
+004e0d7e	004e0d7e	??1CPatchTesselationEdgeStrip@@UAE@XZ	done	u2 ACCEPT (R487-1): self -> ??1CBossDef@@UAE@XZ; catalog / label / self_symbols lines in CATALOG_CHANGES.tsv
+004e0d62	004e0d7e	?CBossDef_Destruct@@YIXPAX@Z	skipped-port	u2_hold: r449d strict PASS -> HEADER_POLICY (bodiless CBossDef, engine/CBossDef.h exists and declares no destructor) and name_gate WORSE (LOCAL_CLASS): header port, one T3 line; R489-1; lock released
+0048b3b0	00a0d3d0	?ScalarDtor@CInputProcessConsole@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b500	00a0d3d0	?dtor@CInputProcessInventory@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b580	00a0d3d0	?Destroy@CInputProcessInventoryMapScreen@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b6c0	00a0d3d0	?lbp_scalar_dtor@CInputProcessToggleViewHeroMode@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b400	00a0d3d0	?dtor@CInputProcessControlCreature@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b440	00a0d3d0	?dtor@CInputProcessControlCreatureActivateZTargetOnPress@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b4a0	00a0d3d0	?destroy@CInputProcessTargetLockCycleTargets@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b540	00a0d3d0	?destroy@CInputProcessInventoryWeapons@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+0048b660	00a0d3d0	?Destroy@CInputProcessClickPastText@@QAEXXZ	done	t1 table-only delete (R487-2): tightened census NONE over every candidate + the witness TU (owner 0x00488D10, thin 0x0048B3B0)
+00416268	009f4cf0	?Begin@CLoader@@QAEXABVCVersion@@H@Z	not-reached	EXT callee text not B->M: left for the next agent (the self-retype pilot was taken first)
+0041627f	009f5e10	?Begin_009f5e10@CLoader@@QAEXABVCVersion@@H@Z	not-reached	EXT callee text not B->M: left for the next agent (the self-retype pilot was taken first)
+004c7ca0	00487510	?GetDeviceNumber@CInputProvider@@QAEJXZ	not-reached	EXT overlapping edits: left for the next agent (the self-retype pilot was taken first)
+004c7ca0	00449910	?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z	not-reached	EXT overlapping edits: left for the next agent (the self-retype pilot was taken first)
+00546140	009ccdc0	?GetFont@CFontBank@NUISystem@@QAEPAUCFont@2@ABVCCharString@2@@Z	not-reached	EXT callee text not B->M: left for the next agent (the self-retype pilot was taken first)
+0079c640	004c9840	?m@That@@QAEXH@Z	not-reached	EXT row has no header comment block: left for the next agent (the self-retype pilot was taken first)
+0079e500	0079ddb0	_FableUninit_79e500@4	research	EXT _x@N / _x C stand-in for a __thiscall PDB member: every argument on the stack, no object in ecx (R481-3 convention mismatch; R489-4); no generator change
+007c3e90	004c9840	?Dtor@Sub@@QAEXH@Z	not-reached	EXT row has no header comment block: left for the next agent (the self-retype pilot was taken first)
+00875550	00874f80	?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z	not-reached	EXT non-call reference: left for the next agent (the self-retype pilot was taken first)
+00880200	006af630	_FableSpellWrap_880200@4	research	EXT _x@N / _x C stand-in for a __thiscall PDB member: every argument on the stack, no object in ecx (R481-3 convention mismatch; R489-4); no generator change
+008cb940	00692950	?GetWorld@CCombatActionBase@@QBEPAVCWorld@@XZ	not-reached	EXT callee text not B->M: left for the next agent (the self-retype pilot was taken first)
+008f2c60	008571c0	?gcf_helper@@YINPAUS@@@Z	not-reached	EXT stand-in declaration shares its line: left for the next agent (the self-retype pilot was taken first)
+008fda24	008fd288	_ForwardTarget_008fd288	research	EXT _x@N / _x C stand-in for a __thiscall PDB member: every argument on the stack, no object in ecx (R481-3 convention mismatch; R489-4); no generator change
+009a73b0	009f9020	_helper_9f9020	research	EXT _x@N / _x C stand-in for a __thiscall PDB member: every argument on the stack, no object in ecx (R481-3 convention mismatch; R489-4); no generator change
+009fc540	009fc170	_Helper_9fc540@4	research	EXT _x@N / _x C stand-in for a __thiscall PDB member: every argument on the stack, no object in ecx (R481-3 convention mismatch; R489-4); no generator change
+00a44740	00a446a0	?MicrothreadEntry@@YAXPAX@Z	not-reached	EXT non-call reference: left for the next agent (the self-retype pilot was taken first)
+00af4530	00af28c0	?CreateComponent@CPSCFactory@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@2@@Z	not-reached	EXT overlapping edits: left for the next agent (the self-retype pilot was taken first)
+00af4530	00aeab00	?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ	not-reached	EXT overlapping edits: left for the next agent (the self-retype pilot was taken first)
+00b86a10	009bf5e0	?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z	not-reached	EXT overlapping edits: left for the next agent (the self-retype pilot was taken first)
+00b86a10	01436e1c	?g_buyHost_b86a10@@3PAUCBuyHost@@A	not-reached	EXT overlapping edits: left for the next agent (the self-retype pilot was taken first)
+00e6aac0	00e6ad20	?WatchForAcolyteDeath@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	not-reached	EXT non-call reference: left for the next agent (the self-retype pilot was taken first)
+00edc720	00edc980	?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	not-reached	EXT non-call reference: left for the next agent (the self-retype pilot was taken first)
+00edc720	00edcb80	?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	not-reached	EXT non-call reference: left for the next agent (the self-retype pilot was taken first)
+00408900	00408900	?GetMaxResolution@CUserProfileManager@@QBEJXZ	done	p1 ACCEPT (self-retype pilot): ?GetMaxResolution@CUserProfileManager@@QBEJXZ -> ?GetMaxResolution@CUserProfileManager@@QBEKXZ
+00548790	00408900	?GetMaxResolution@CUserProfileManager@@QBEJXZ	done	p1 ACCEPT (self-retype pilot, unit 00408900): caller respelled ?GetMaxResolution@CUserProfileManager@@QBEJXZ -> ?GetMaxResolution@CUserProfileManager@@QBEKXZ
+00408f50	00408f50	?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJPAVCActionInputControl@@@Z	done	p1 ACCEPT (self-retype pilot): ?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJPAVCActionInputControl@@@Z -> ?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJAAVCActionInputControl@@@Z
+006473b9	006473b9	?RemoveElementsForThing@CDrawQuestInfo@NPlayerGui@@QAEXPBVCThing@@@Z	done	p1 ACCEPT (self-retype pilot): ?RemoveElementsForThing@CDrawQuestInfo@NPlayerGui@@QAEXPBVCThing@@@Z -> ?RemoveElementsForThing@CDrawQuestInfo@NPlayerGui@@QAEXABVCThing@@@Z
+00749e40	00749e40	?CloneFromCreator@CTCCreatureGenerator@@QAEXPBV1@@Z	done	p1 ACCEPT (self-retype pilot): ?CloneFromCreator@CTCCreatureGenerator@@QAEXPBV1@@Z -> ?CloneFromCreator@CTCCreatureGenerator@@QAEXABV1@@Z
+0080f210	0080f210	?CheckIfCanAttack@CTCNymph@@QAEXK@Z	done	p1 ACCEPT (self-retype pilot): ?CheckIfCanAttack@CTCNymph@@QAEXK@Z -> ?CheckIfCanAttack@CTCNymph@@QAEXJ@Z
+00852750	00852750	?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXPBVCThing@@@Z	done	p1 ACCEPT (self-retype pilot): ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXPBVCThing@@@Z -> ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z
+009896b0	009896b0	?SetShadowTextureTransform@CShaderRenderManager@@QAEXPBVCMatrix4x4@@@Z	done	p1 ACCEPT (self-retype pilot): ?SetShadowTextureTransform@CShaderRenderManager@@QAEXPBVCMatrix4x4@@@Z -> ?SetShadowTextureTransform@CShaderRenderManager@@QAEXABVCMatrix4x4@@@Z
+009f9fa0	009f9fa0	?UnswizzleAll@CTexture@@QAEXK@Z	done	p1 ACCEPT (self-retype pilot): ?UnswizzleAll@CTexture@@QAEXK@Z -> ?UnswizzleAll@CTexture@@QAEXJ@Z
+00a36010	00a36010	?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z	done	p1 ACCEPT (self-retype pilot): ?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z
+00a36e70	00a36010	?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z	done	p1 ACCEPT (self-retype pilot, unit 00a36010): caller respelled ?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z
+00a892a0	00a892a0	?UnlockPrimitive@C3DMesh2@@QAEXJ@Z	done	p1 ACCEPT (self-retype pilot): ?UnlockPrimitive@C3DMesh2@@QAEXJ@Z -> ?UnlockPrimitive@C3DMesh2@@QAEXK@Z
+00bf1030	00bf1030	?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPAVCEngineMeshEffect@@KW4ERenderPassType@@@Z	done	p1 ACCEPT (self-retype pilot): ?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPAVCEngineMeshEffect@@KW4ERenderPassType@@@Z -> ?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPBVCEngineMeshEffect@@KW4ERenderPassType@@@Z
+0063bbc0	0063bbc0	?ClipLinePointsToMapBox@CWorldMap@@QBEXABVC2DBoxI@@AAVC3DVector@@ABV3@@Z	done	p1 ACCEPT (self-retype pilot): ?ClipLinePointsToMapBox@CWorldMap@@QBEXABVC2DBoxI@@AAVC3DVector@@ABV3@@Z -> ?ClipLinePointsToMapBox@CWorldMap@@QBEXABVC2DBoxI@@AAVC3DVector@@1@Z
+00408c90	00408c90	?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NPAVCActionInputControl@@@Z	skipped-port	pilot unit declined: callers 0x00652FA4 / 0x00651B04 declare the old signature through a shared header (no header changes); census REFS 0064fb47,0049124e,00652fa4,00651b04
+004138d0	004138d0	?GFParseCommandLine@@YIXPAD@Z	residue	pilot unit declined: the locator does not apply the row's fastcall flag, so clang mangles YA and finds no declaration of the YI symbol (sr489 gap: pass the row CompilerFlags)

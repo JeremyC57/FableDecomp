@@ -207291,14 +207291,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e0d7e'
-        Module = 'CPatchTesselationEdgeStrip'
+        Module = 'CBossDef'
         Source = '00/4e/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004e0d7e.cpp'
         TestSource = '00/4e/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004e0d7e_test.cpp'
         PassPattern = '004e0d7e_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e424b'
-        Module = 'CPatchTesselationEdgeStrip'
+        Module = 'CHeroMorphDef'
         Source = '00/4e/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004e424b.cpp'
         TestSource = '00/4e/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004e424b_test.cpp'
         PassPattern = '004e424b_TEST PASS'

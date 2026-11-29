@@ -1,0 +1,7 @@
+address	old	new	field	batch	note
+004e424b	CPatchTesselationEdgeStrip	CHeroMorphDef	Module (build_candidates.ps1)	u1	R487-1; the file name CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004e424b.cpp (and its _test) may follow (coordinator)
+004e424b	CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip	CHeroMorphDef::~CHeroMorphDef	name (auto-re-candidates.tsv catalog label)	u1	R487-1; with it vland WARN STANDIN_LEAF goes (standin_leaf.standin returns None) and the RELOC_NAME label of the held caller 0x004E422F agrees
+004e424b	??1CPatchTesselationEdgeStrip@@UAE@XZ	??1CHeroMorphDef@@UAE@XZ	self_symbols.tsv symbol	u1	batches/u1/SELF_SYMBOLS.tsv
+004e0d7e	CPatchTesselationEdgeStrip	CBossDef	Module (build_candidates.ps1)	u2	R487-1; file name may follow (coordinator)
+004e0d7e	CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip	CBossDef::~CBossDef	name (auto-re-candidates.tsv catalog label)	u2	R487-1
+004e0d7e	??1CPatchTesselationEdgeStrip@@UAE@XZ	??1CBossDef@@UAE@XZ	self_symbols.tsv symbol	u2	batches/u2/SELF_SYMBOLS.tsv

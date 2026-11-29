@@ -1,0 +1,10 @@
+symbol	status	addresses	locked_not_compiled
+?ScalarDtor@CInputProcessConsole@@QAEXXZ	NONE		
+?dtor@CInputProcessInventory@@QAEXXZ	NONE		
+?Destroy@CInputProcessInventoryMapScreen@@QAEXXZ	NONE		
+?lbp_scalar_dtor@CInputProcessToggleViewHeroMode@@QAEXXZ	NONE		
+?dtor@CInputProcessControlCreature@@QAEXXZ	NONE		
+?dtor@CInputProcessControlCreatureActivateZTargetOnPress@@QAEXXZ	NONE		
+?destroy@CInputProcessTargetLockCycleTargets@@QAEXXZ	NONE		
+?destroy@CInputProcessInventoryWeapons@@QAEXXZ	NONE		
+?Destroy@CInputProcessClickPastText@@QAEXXZ	NONE		

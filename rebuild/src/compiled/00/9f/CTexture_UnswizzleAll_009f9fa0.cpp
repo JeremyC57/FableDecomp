@@ -10,6 +10,7 @@
 //        copy ctor, destroy the local), then the result runs the pass and is destroyed.
 // Layout: PDB CTexture: PD3DTexture +0x00, ByteLength:28 / AllocationSource:4 at +0x04; CSurface vptr +0, PD3DSurface +4,
 //         AllocationSource +8, PAllocatedMemory +0xC (models copied from the landed 0x009F9E00 source).
+// Naming (NF489 sr489): self ?UnswizzleAll@CTexture@@QAEXK@Z -> ?UnswizzleAll@CTexture@@QAEXJ@Z (int p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 struct IDirect3DSurface9;
 
 struct IDirect3DTexture9 {                         // IUnknown + IDirect3DResource9 + IDirect3DBaseTexture9 + texture slots
@@ -62,10 +63,10 @@ public:
         surface.InitialiseFromTextureMipmap(d3dSurface);
         return surface;
     }
-    void UnswizzleAll(unsigned long format);
+    void UnswizzleAll(long format);
 };
 
-void CTexture::UnswizzleAll(unsigned long format)
+void CTexture::UnswizzleAll(long format)
 {
     long levels = PD3DTexture->GetLevelCount();
     for (long i = 0; i < levels; ++i) {

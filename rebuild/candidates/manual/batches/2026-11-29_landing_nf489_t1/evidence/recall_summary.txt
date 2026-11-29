@@ -1,0 +1,1 @@
+rows 1664 pairs 20700 symbols 7438 MISS (new rule) 4850 LOST (old rule hit, new rule miss) 0

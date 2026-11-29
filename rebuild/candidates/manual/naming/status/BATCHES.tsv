@@ -483,7 +483,6 @@ T1	other	CMusicManager	2	1	engine/CMusicManager.h	006bdea0 006bdf40
 T1	other	COptimisedPrimitive	2	2	engine/COptimisedPrimitive.h	00ac7300 00acd0e0
 T1	other	CParticleEmitterList	2	2	engine/CParticleEmitterList.h	00aeb060 00aeb190
 T1	other	CParticleUpdateParameters	2	4	engine/CParticleUpdateParameters.h	006e2500 0125ffdc
-T1	other	CPatchTesselationEdgeStrip	2	2	engine/CPatchTesselationEdgeStrip.h	004e0d7e 004e424b
 T1	other	CPredicate_And	2	1	engine/CPredicate_And.h	00ef7b50 012f6818
 T1	other	CQuadTreeElement	2	2		00bddf30 012a7df0
 T1	other	CQuestInfoElementTick	2	2		00656c77 0125a518
@@ -546,7 +545,7 @@ T1	other	CAIStateGroup_MinionGossip	1	1	engine/CAIStateGroup_MinionGossip.h	0090
 T1	other	CAIStateGroup_ScriptingBase	1	1	engine/CAIStateGroup_ScriptingBase.h	009350c0
 T1	other	CAIStateGroup_WhisperPotionCombat	1	1	engine/CAIStateGroup_WhisperPotionCombat.h	0096a3c0
 T1	other	CAIStateGroup_WorkBase	1	1	engine/CAIStateGroup_WorkBase.h	00916790
-T1	other	CAInputProcess	1	12	engine/CAInputProcess.h	00a0d3d0
+T1	other	CAInputProcess	1	3	engine/CAInputProcess.h	00a0d3d0
 T1	other	CActionDropGenericBox	1	1		0128d7bc
 T1	other	CActionMoveTo	1	1		0127091c
 T1	other	CActionParam	1	1		0122f83c
@@ -565,6 +564,7 @@ T1	other	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d58d0
 T1	other	CBankFileAsyncData	1	1	engine/CBankFileAsyncData.h	009d5620
 T1	other	CBankStateBlock	1	1	engine/CBankStateBlock.h	0129c82c
 T1	other	CBoast	1	2		004b73a0
+T1	other	CBossDef	1	1	engine/CBossDef.h	004e0d7e
 T1	other	CBulletTimeManager	1	1	engine/CBulletTimeManager.h	004c5fa0
 T1	other	CCamera	1	1	engine/CCamera.h	00a0c380
 T1	other	CCameraManagerDef	1	1	engine/CCameraManagerDef.h	0045d505
@@ -649,6 +649,7 @@ T1	other	CGuiVarTransferStruct	1	1		00aeef40
 T1	other	CHeightMap	1	1	engine/CHeightMap.h	008f6050
 T1	other	CHeroAbilityStatPackage	1	1	engine/CHeroAbilityStatPackage.h	00851b50
 T1	other	CHeroMarriageDef	1	1	engine/CHeroMarriageDef.h	0044f81a
+T1	other	CHeroMorphDef	1	1		004e424b
 T1	other	CIDrawWorldMap	1	1	engine/CIDrawWorldMap.h	01244284
 T1	other	CIME	1	1		004051c0
 T1	other	CIPhysicsFacesSegmentBase	1	1	engine/CIPhysicsFacesSegmentBase.h	00a868c0
@@ -1110,26 +1111,26 @@ T3	signature	GFSerialiseVectorBinaryOut	8	9		0040fca0 00464ced 0057f109 005c12a1
 T3	signature	list	8	9		00479449 004ba550 004cc820 00617230 0067bcc0 00711a10 0075f660 007c5080
 T3	signature	CPersistContext	6	6	engine/CPersistContext.h	009ba9d0 009baa10 009badd0 009bae10 009bae30 009bae50
 T3	signature	CQuestManager	6	7	engine/CQuestManager.h	004afa60 004b1960 004b19f0 004b2510 004b3a20 004b4590
-T3	signature	CUserProfileManager	6	6	engine/CUserProfileManager.h	00408f50 00548590 005485b0 005485d0 005485f0 00548610
 T3	signature	CAnimateThing	5	5	engine/CAnimateThing.h	0070c590 0070d0a0 0070d390 0070e650 0070e6a0
 T3	signature	CThingManager	5	6	engine/CThingManager.h	0051ebd0 0051ecc0 00521ae0 00522600 00525cd0
+T3	signature	CUserProfileManager	5	5	engine/CUserProfileManager.h	00548590 005485b0 005485d0 005485f0 00548610
 T3	signature	GFSerialiseMapBinaryOut	5	5		00469309 004e910f 004ec85a 00756540 007ad270
-T3	signature	C3DMesh2	4	4	engine/C3DMesh2.h	00a89250 00a892a0 00a896a0 00a8b5f0
 T3	signature	C3DMeshStats	4	4	engine/C3DMeshStats.h	00a2e920 00a2ec40 00a2f190 00a2f2d0
 T3	signature	CAIStateGroupBase	4	7	engine/CAIStateGroupBase.h	0097d980 0097dcb0 009804a0 009812c0
 T3	signature	CCombatManager	4	5	engine/CCombatManager.h	006e8730 006e8c30 006eabb0 006ed9e0
-T3	signature	CDrawQuestInfo	4	4		00643eb2 006473b9 0064f659 0064f9a7
-T3	signature	CShaderRenderManager	4	5	engine/CShaderRenderManager.h	009896b0 009896d0 00989910 00989b50
 T3	signature	CTCGraphicAppearance	4	4		004bd420 004bf9e0 004c0000 004c0240
 T3	signature	CTCHeroStats	4	6	engine/CTCHeroStats.h	0057a6b8 0057ae53 0057bb8d 0057bc6e
 T3	signature	CTCTavernGame	4	4	engine/CTCTavernGame.h	005e9b70 005eadc0 005eaf30 005eb080
 T3	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	006619f0 00661ef0 00662620 00663ba0
+T3	signature	C3DMesh2	3	3	engine/C3DMesh2.h	00a89250 00a896a0 00a8b5f0
 T3	signature	CCreatureAction_PlayAnimation	3	6	engine/CCreatureAction_PlayAnimation.h	008424f0 00842570 008425e0
 T3	signature	CDefinitionManager	3	4	engine/CDefinitionManager.h	009b02e0 009b0470 009b05f0
+T3	signature	CDrawQuestInfo	3	3		00643eb2 0064f659 0064f9a7
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
 T3	signature	CHitParameters	3	3	engine/CHitParameters.h	00789238 00868640 0087ff60
 T3	signature	CMiniMapDisplay	3	3	engine/CMiniMapDisplay.h	00829d90 0082a390 0082ba00
 T3	signature	CPlayerGui	3	3	engine/CPlayerGui.h	004387f0 00438cb0 00438ff0
+T3	signature	CShaderRenderManager	3	4	engine/CShaderRenderManager.h	009896d0 00989910 00989b50
 T3	signature	CStringParser	3	3	engine/CStringParser.h	009b9530 009b9570 009ba110
 T3	signature	CSubtitleRenderer	3	3	engine/CSubtitleRenderer.h	0048dba6 0048f1f4 0049166e
 T3	signature	CTCInventory	3	4	engine/CTCInventory.h	00581ddb 00581e33 00584edc
@@ -1170,7 +1171,6 @@ T3	signature	CQ_HangingTreeEvilScript	2	2	engine/CQ_HangingTreeEvilScript.h	00d6
 T3	signature	CRegion	2	2	engine/CRegion.h	006bbfd0 006bc510
 T3	signature	CSkeletalMorphs	2	2		0081adc0 0081aed0
 T3	signature	CTCAssassinRush	2	2	engine/CTCAssassinRush.h	007aa840 007aa9e0
-T3	signature	CTCCreatureGenerator	2	2	engine/CTCCreatureGenerator.h	00749e40 0074a260
 T3	signature	CTCFollowed	2	2	engine/CTCFollowed.h	006d4db0 006d56e0
 T3	signature	CTCHeroAttachableAppearanceModifiers	2	3	engine/CTCHeroAttachableAppearanceModifiers.h	00706640 00706800
 T3	signature	CTCHeroMorph	2	2	engine/CTCHeroMorph.h	0071ba40 0071de20
@@ -1338,7 +1338,6 @@ T3	signature	CEnginePrimitiveManagerWeatherMask	1	1		00bb6a30
 T3	signature	CEnginePrimitiveMorphedAnimatingMesh	1	1		00709a50
 T3	signature	CEnginePrimitiveParticleLine	1	1	engine/CEnginePrimitiveParticleLine.h	00afe220
 T3	signature	CEnginePrimitiveParticleSprite	1	1	engine/CEnginePrimitiveParticleSprite.h	00afe2a0
-T3	signature	CEnginePrimitiveRenderUtil	1	1	engine/CEnginePrimitiveRenderUtil.h	00bf1030
 T3	signature	CEnginePrimitiveWeaponTrail	1	1	engine/CEnginePrimitiveWeaponTrail.h	007703b0
 T3	signature	CEngineResourceManager	1	1	engine/CEngineResourceManager.h	00b3b240
 T3	signature	CEngineSceneGrid	1	1		00b92250
@@ -1411,7 +1410,6 @@ T3	signature	CSBAgents	1	1	engine/CSBAgents.h	00a873c0
 T3	signature	CScreenEffectPriorityStack	1	1		00881820
 T3	signature	CScreenFilterSThingByPass	1	1	engine/CScreenFilterSThingByPass.h	00cd2757
 T3	signature	CScriptGameResourceObjectScriptedThing	1	1	engine/CScriptGameResourceObjectScriptedThing.h	00903710
-T3	signature	CScriptModuleBase	1	1		00852750
 T3	signature	CScriptModuleCameraOnAStick	1	1		007ab450
 T3	signature	CScriptModuleGoToLookAt	1	1		00852d10
 T3	signature	CScriptModuleTransitionBetweenPoints	1	1		00852d90
@@ -1430,6 +1428,7 @@ T3	signature	CTCBoastingPodium	1	1	engine/CTCBoastingPodium.h	00813c50
 T3	signature	CTCBoss	1	1	engine/CTCBoss.h	007af310
 T3	signature	CTCCarryable	1	1	engine/CTCCarryable.h	00705190
 T3	signature	CTCCrateStack	1	1	engine/CTCCrateStack.h	007b6750
+T3	signature	CTCCreatureGenerator	1	1	engine/CTCCreatureGenerator.h	0074a260
 T3	signature	CTCCreatureGroup	1	1	engine/CTCCreatureGroup.h	00812f20
 T3	signature	CTCCreatureModeManager	1	1	engine/CTCCreatureModeManager.h	0073acc0
 T3	signature	CTCCreatureNavigation	1	2	engine/CTCCreatureNavigation.h	006cba80
@@ -1444,7 +1443,6 @@ T3	signature	CTCHeroReceiveItems	1	1	engine/CTCHeroReceiveItems.h	007ca9e0
 T3	signature	CTCInventoryQuests	1	2	engine/CTCInventoryQuests.h	0061a8a0
 T3	signature	CTCInventoryStats	1	1	engine/CTCInventoryStats.h	005cd6b7
 T3	signature	CTCKraken	1	2	engine/CTCKraken.h	007fc820
-T3	signature	CTCNymph	1	1	engine/CTCNymph.h	0080f210
 T3	signature	CTCOnHeroPush	1	1	engine/CTCOnHeroPush.h	007bba50
 T3	signature	CTCPhysicsBase	1	1	engine/CTCPhysicsBase.h	008802b0
 T3	signature	CTCPreCalculatedNavigationRoute	1	1	engine/CTCPreCalculatedNavigationRoute.h	008006d0

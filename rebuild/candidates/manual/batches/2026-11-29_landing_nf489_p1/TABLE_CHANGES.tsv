@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?GetMaxResolution@CUserProfileManager@@QBEJXZ -> ?GetMaxResolution@CUserProfileManager@@QBEKXZ	00408900	00548790	NF489 p1 unit 00408900: the self and its one landed caller (compiled census REFS 00548790 only) move to the PDB spelling together; census of the old spelling outside the unit NONE
+replace	?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z	00a36010	00a36e70	NF489 p1 unit 00a36010: the self and its one landed caller (census REFS 00a36e70 only) move together; census of the old spelling outside the unit NONE

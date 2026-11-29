@@ -7,6 +7,7 @@
 //   CPlane::GetIntersectionWithLine(const C3DVector&, const C3DVector&, C3DVector*) const 0x00A422C0; fast inverse-sqrt
 //   table 0x013CE558 (3.0f 0x0122DED4, 0.5f 0x0122F59C).
 // Layout: C2DBoxI {TLX, TLY, BRX, BRY}; CPlane {Normal, Distance} (landed 0x00A422C0).
+// Naming (NF489 sr489): self ?ClipLinePointsToMapBox@CWorldMap@@QBEXABVC2DBoxI@@AAVC3DVector@@ABV3@@Z -> ?ClipLinePointsToMapBox@CWorldMap@@QBEXABVC2DBoxI@@AAVC3DVector@@1@Z (cv_drop p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 extern unsigned long GFastOneOverSqrtTable[128];   // 0x013CE558
 FABLE_FORCEINLINE float FastInvSqrt(float lengthSquared)
@@ -40,10 +41,10 @@ class CWorldMap
 {
 public:
     virtual ~CWorldMap();
-    void ClipLinePointsToMapBox(const C2DBoxI& box, C3DVector& point, const C3DVector& towards) const;
+    void ClipLinePointsToMapBox(const C2DBoxI& box, C3DVector& point, C3DVector& towards) const;
 };
 
-void CWorldMap::ClipLinePointsToMapBox(const C2DBoxI& box, C3DVector& point, const C3DVector& towards) const
+void CWorldMap::ClipLinePointsToMapBox(const C2DBoxI& box, C3DVector& point, C3DVector& towards) const
 {
     long x = (long)point.X;
     long y = (long)point.Y;

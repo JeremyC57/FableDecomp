@@ -6,6 +6,7 @@
 //   SetState(state, value, core), core LAST. States: +0x2b88, +0x2bd8, +0x2bc4, +0x2c14, +0x2bec.
 // Mesh effect: CEngineMeshEffectOutlineBase (Ego_r.pdb) keeps StencilBit at +0x18; the stencil reference lives in the dead `pass`
 //   argument slot, as retail.
+// Naming (NF489 sr489): self ?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPAVCEngineMeshEffect@@KW4ERenderPassType@@@Z -> ?SetupStencilMask@CEnginePrimitiveRenderUtil@@QAEXPBVCEngineMeshEffect@@KW4ERenderPassType@@@Z (cv_add p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
 //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h); the local CRenderManagerCoreView / SetState
@@ -26,10 +27,10 @@ enum ERenderPassType { RENDER_PASS_OPAQUE = 1, RENDER_PASS_ALPHA = 2 };
 
 class CEnginePrimitiveRenderUtil {
 public:
-    void SetupStencilMask(CEngineMeshEffect* effect, unsigned long flags, ERenderPassType pass);
+    void SetupStencilMask(const CEngineMeshEffect* effect, unsigned long flags, ERenderPassType pass);
 };
 
-void CEnginePrimitiveRenderUtil::SetupStencilMask(CEngineMeshEffect* effect, unsigned long flags, ERenderPassType pass)
+void CEnginePrimitiveRenderUtil::SetupStencilMask(const CEngineMeshEffect* effect, unsigned long flags, ERenderPassType pass)
 {
     if ((pass == RENDER_PASS_ALPHA && (flags & 4) == 0) || pass == RENDER_PASS_OPAQUE) {
         unsigned long writeMask = 0xe;

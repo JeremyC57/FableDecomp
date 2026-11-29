@@ -27,6 +27,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   destructor units (R487-1), the R487-2 census, 23 call-site extension lines.
 - **nf488 b1 / b2 (23 self flips) landed:** agree_pdb 31,255, T3 19,863. Rulings R488-1..5. Open: 23 access-only unit candidates (unit_fix
   wave when the lane is quiet), R488-1..4 pilots, 32 claimed-PDB-name rows (research).
+- **nf489 landed** (destructor name fixes 0x004E424B / 0x004E0D7E, self-retype pilot 14 rows, 9 table deletes): agree_pdb 31,267. R489-1..4.
+  Next: retype waves by family (pointer -> reference first), generator per-row clang flags, 18 unreached extension lines.
 
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units

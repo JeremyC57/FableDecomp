@@ -9,6 +9,7 @@
 // Shape: `Mesh = MeshInfo->GetMeshStats()`-style assignment through the landed CCountedPointer::operator=
 // (0x00754F10 shape, inlined: both source fields read before the block compare) followed by the temporary's
 // inline destructor (count decremented in place and re-read from the frame slot, block re-read for delete).
+// Naming (NF489 sr489): self ?SetMesh@C3DMeshObject@@QAEXPAVC3DMeshInfo@@@Z -> ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z (cv_add p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/CCountedPointer.h"
 void __cdecl operator delete(void* p);                   // 0x00BFE9BC
 
@@ -23,11 +24,11 @@ class C3DMeshObject { public:
     virtual void v00();
     C3DMeshInfo*                         MeshInfo;       // +0x04
     CCountedPointer<const C3DMeshStats>  Mesh;           // +0x08
-    void SetMesh(C3DMeshInfo* meshInfo);
+    void SetMesh(const C3DMeshInfo* meshInfo);
 };
 
-void C3DMeshObject::SetMesh(C3DMeshInfo* meshInfo)
+void C3DMeshObject::SetMesh(const C3DMeshInfo* meshInfo)
 {
-    MeshInfo = meshInfo;
+    MeshInfo = const_cast<C3DMeshInfo*>(meshInfo);   // NF489: the PDB parameter is const, the PDB member (struct_layouts_egor) is not
     Mesh = meshInfo->GetMeshStats();
 }

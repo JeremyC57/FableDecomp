@@ -1,0 +1,9 @@
+?ScalarDtor@CInputProcessConsole@@QAEXXZ
+?dtor@CInputProcessInventory@@QAEXXZ
+?Destroy@CInputProcessInventoryMapScreen@@QAEXXZ
+?lbp_scalar_dtor@CInputProcessToggleViewHeroMode@@QAEXXZ
+?dtor@CInputProcessControlCreature@@QAEXXZ
+?dtor@CInputProcessControlCreatureActivateZTargetOnPress@@QAEXXZ
+?destroy@CInputProcessTargetLockCycleTargets@@QAEXXZ
+?destroy@CInputProcessInventoryWeapons@@QAEXXZ
+?Destroy@CInputProcessClickPastText@@QAEXXZ
