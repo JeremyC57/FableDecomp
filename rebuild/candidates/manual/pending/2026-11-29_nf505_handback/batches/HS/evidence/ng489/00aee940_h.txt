@@ -1,0 +1,14 @@
+00aee940 CParticleEmitter::ClearAllPrimitives RELOCATION_MATCH
+FAIL 00aee940 self   split_fixable    ?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z   [landed: ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z]
+DEBT 00af4320 +24    agree_unverified ?ClearAllPrimitives@CParticleSystem@@QAEXPAVCEnginePrimitiveHandle@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleEmitter: #include "engine/CParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleSystem: #include "engine/CParticleSystem.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIEngine: #include "engine/CIEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngine: #include "engine/CEngine.h"
+FAIL LOCAL_CLASS CEnginePrimitiveBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIVCountedPointer_Primitive: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CParticleSystemPtr: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CParticleSystemPtrVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

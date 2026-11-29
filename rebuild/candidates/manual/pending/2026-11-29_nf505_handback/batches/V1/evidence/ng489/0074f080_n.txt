@@ -1,0 +1,2 @@
+0074f080 CTCContainerRewardHero::OnDie DIFFER(95v95)
+NAME_GATE FAIL (row does not match: DIFFER(95v95))

@@ -1,0 +1,36 @@
+00415cf0	ALL_EQ	
+0052ceb0	ALL_EQ	
+0054c480	ALL_EQ	
+005586a0	ALL_EQ	
+0061b3c0	ALL_EQ	
+006a0ff0	ALL_EQ	
+00730070	ALL_EQ	
+0074f080	NOT_EQ	DATA ('COMDAT', '??$PeekTC@$$CBUCTCRewardsHandled@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCRewardsHandled@@@Z', '.text'); RELOC ('COMDAT', '??$PeekTC@$$CBUCTCRewardsHandled@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCRewardsHandled@@@Z', '.text'); DATA ('COMDAT', '?GetType@CClass@@QBEKXZ', '.text')
+00750780	ALL_EQ	
+0075c670	ALL_EQ	
+0075d1c0	ALL_EQ	
+0075d8f0	NOT_EQ	DATA ('COMDAT', '??$PeekTC@$$CBUCTCCameraShape@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCCameraShape@@@Z', '.text'); RELOC ('COMDAT', '??$PeekTC@$$CBUCTCCameraShape@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCCameraShape@@@Z', '.text'); DATA ('COMDAT', '?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z', '
+00767200	ALL_EQ	
+007b2ab0	ALL_EQ	
+007c93b0	ALL_EQ	
+007e0750	NOT_EQ	DATA ('COMDAT', '?ClampLow@@YAXAAMM@Z', '.text'); DATA ('COMDAT', '?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ', '.text'); RELOC ('COMDAT', '?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ', '.text'); DATA ('COMDAT', '?GetConstantFPS@CMainGameComponent@@SIJXZ', '.text'); RELOC ('COMDAT', '?GetConstantFP
+007e0bf0	ALL_EQ	
+007f1930	ALL_EQ	
+007f7870	ALL_EQ	
+00815ce0	ALL_EQ	
+00852220	ALL_EQ	
+008522b0	ALL_EQ	
+00852350	ALL_EQ	
+00852400	ALL_EQ	
+008534f0	ALL_EQ	
+00880730	ALL_EQ	
+008d6780	ALL_EQ	
+008d6da0	ALL_EQ	
+008d6ff0	ALL_EQ	
+008d78e0	ALL_EQ	
+008d87c0	ALL_EQ	
+008da3b0	ALL_EQ	
+008e0780	ALL_EQ	
+008e7a00	ALL_EQ	
+008e9110	ALL_EQ	
+008ecc80	ALL_EQ	

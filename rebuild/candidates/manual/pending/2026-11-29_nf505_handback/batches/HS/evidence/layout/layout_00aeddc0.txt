@@ -1,0 +1,79 @@
+== HEAD CParticleEmitter
+         0 | struct CParticleEmitter
+         0 |   (CParticleEmitter vftable pointer)
+         4 |   unsigned char[60] _base4
+    64:0-2 |   unsigned short Priority
+    64:3-3 |   unsigned short IsScreenDisplacement
+    64:4-4 |   unsigned short ReadZBuffer
+    64:5-5 |   unsigned short Dead
+    64:6-6 |   unsigned short ParticleCreationDisabled
+    64:7-7 |   unsigned short ContinuousEmitter
+    65:0-0 |   unsigned short Initialised
+    65:1-1 |   unsigned short WaitingToSleep
+    65:2-2 |   unsigned short Sleeping
+    65:3-3 |   unsigned short Emitter2D
+        66 |   unsigned char[82] _body42
+       148 |   class C3DPositionInterpolator PositionInterpolator
+       148 |     (C3DPositionInterpolator vftable pointer)
+       152 |     class C3DVector StartPosition
+       152 |       float X
+       156 |       float Y
+       160 |       float Z
+       164 |     class C3DVector EndPosition
+       164 |       float X
+       168 |       float Y
+       172 |       float Z
+       176 |   class CMatrix3x4 Transform
+       176 |     class C3DVector Right
+       176 |       float X
+       180 |       float Y
+       184 |       float Z
+       188 |     class C3DVector Up
+       188 |       float X
+       192 |       float Y
+       196 |       float Z
+       200 |     class C3DVector Forward
+       200 |       float X
+       204 |       float Y
+       208 |       float Z
+       212 |     float PositionX
+       216 |     float PositionY
+       220 |     float PositionZ
+       224 |   class CMatrix3x4 InverseTransform
+       224 |     class C3DVector Right
+       224 |       float X
+       228 |       float Y
+       232 |       float Z
+       236 |     class C3DVector Up
+       236 |       float X
+       240 |       float Y
+       244 |       float Z
+       248 |     class C3DVector Forward
+       248 |       float X
+       252 |       float Y
+       256 |       float Z
+       260 |     float PositionX
+       264 |     float PositionY
+       268 |     float PositionZ
+       272 |   class CMatrix3x4 EndTransform
+       272 |     class C3DVector Right
+       272 |       float X
+       276 |       float Y
+       280 |       float Z
+       284 |     class C3DVector Up
+       284 |       float X
+       288 |       float Y
+       292 |       float Z
+       296 |     class C3DVector Forward
+       296 |       float X
+       300 |       float Y
+       304 |       float Z
+       308 |     float PositionX
+       312 |     float PositionY
+       316 |     float PositionZ
+           | [sizeof=320, align=4,
+           |  nvsize=320, nvalign=4]
+
+== NEW
+None
+

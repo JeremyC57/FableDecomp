@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0074f080	HOLD	?OnDie@CTCContainerRewardHero@@QAEXXZ	?OnDie@CTCContainerRewardHero@@UAEXXZ	vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(95v95)', 'PASS'); new grade DIFFER(95v95) PASS; objgate NOT_EQ; pk NEW_NEQ 3>0 COPIES 14->13
+0075d8f0	HOLD	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ	vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(70v70)', 'PASS'); new grade DIFFER(70v70) PASS; objgate NOT_EQ; pk NEW_NEQ 3>0 COPIES 13->12
+007e0750	HOLD	?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ	vland HEAD ('RELOCATION_MATCH', 'PASS') v new ('DIFFER(385v385)', 'PASS'); new grade DIFFER(385v385) PASS; objgate NOT_EQ; pk NEW_NEQ 1>0

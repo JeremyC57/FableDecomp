@@ -1,0 +1,8 @@
+# leaf ?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z
+# leaf ?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ

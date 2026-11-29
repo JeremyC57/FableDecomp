@@ -1,0 +1,37 @@
+## HEAD set (15 objects): 01228fd9/work 01228fe3/work 01228fed/work 01229001/work 0122900b/work 01229015/work 012293a0/work 012293b0/work 012293c0/work 012293d0/work 012299e0/work 012299f0/work 0122acd0/work 0122ace0/work 0122acf0/work
+duplicates 0
+DEFINED ?GlobalMethodTailThunk_01228fd9@@YIXXZ in 01228fd9.obj
+DEFINED ?GlobalMethodTailThunk_01228fe3@@YIXXZ in 01228fe3.obj
+DEFINED ?GlobalMethodTailThunk_01228fed@@YIXXZ in 01228fed.obj
+DEFINED ?GlobalMethodTailThunk_01229001@@YIXXZ in 01229001.obj
+DEFINED ?GlobalMethodTailThunk_0122900b@@YIXXZ in 0122900b.obj
+DEFINED ?GlobalMethodTailThunk_01229015@@YIXXZ in 01229015.obj
+DEFINED ?GlobalMethodTailThunk_012293a0@@YIXXZ in 012293a0.obj
+DEFINED ?GlobalMethodTailThunk_012293b0@@YIXXZ in 012293b0.obj
+DEFINED ?GlobalMethodTailThunk_012293c0@@YIXXZ in 012293c0.obj
+DEFINED ?GlobalMethodTailThunk_012293d0@@YIXXZ in 012293d0.obj
+DEFINED ?GlobalMethodTailThunk_012299e0@@YIXXZ in 012299e0.obj
+DEFINED ?GlobalMethodTailThunk_012299f0@@YIXXZ in 012299f0.obj
+DEFINED ?GlobalMethodTailThunk_0122acd0@@YIXXZ in 0122acd0.obj
+DEFINED ?GlobalMethodTailThunk_0122ace0@@YIXXZ in 0122ace0.obj
+DEFINED ?GlobalMethodTailThunk_0122acf0@@YIXXZ in 0122acf0.obj
+## new set (15 objects): 01228fd9/work 01228fe3/work 01228fed/work 01229001/work 0122900b/work 01229015/work 012293a0/work 012293b0/work 012293c0/work 012293d0/work 012299e0/work 012299f0/work 0122acd0/work 0122ace0/work 0122acf0/work
+duplicates 0
+DEFINED _$E2 in 0122acf0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_01228fd9@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_01228fe3@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_01228fed@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_01229001@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_0122900b@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_01229015@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_012293a0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_012293b0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_012293c0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_012293d0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_012299e0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_012299f0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_0122acd0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_0122ace0@@YIXXZ
+RESOLVED_TO_GONE ?GlobalMethodTailThunk_0122acf0@@YIXXZ
+LK_DONE

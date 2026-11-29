@@ -1,0 +1,37 @@
+conflicts=0 of 36; includers=0
+00415cf0	?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z	clean
+0052ceb0	?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z	clean
+0054c480	?InitialiseOffsets@CFrontEndList@NUISystem@@UAEXK@Z	clean
+005586a0	?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z	clean
+0061b3c0	?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	clean
+006a0ff0	?OnKill@CTCCarrying@@UAEXXZ	clean
+00730070	?OnInitialActivate@CTCDummyVillager@@UAEXXZ	clean
+0074f080	?OnDie@CTCContainerRewardHero@@UAEXXZ	clean
+00750780	?FrameUpdate@CTCChest@@UAEXXZ	clean
+0075c670	?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z	clean
+0075d1c0	?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z	clean
+0075d8f0	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ	clean
+00767200	?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z	clean
+007b2ab0	?OnDie@CTCGuard@@UAEXXZ	clean
+007c93b0	?FrameUpdate@CTCFireballSpell@@UAEXXZ	clean
+007e0750	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ	UND 007e0b20
+007e0bf0	?FrameUpdate@CTCEffectOnDie@@UAEXXZ	clean
+007f1930	?OnInitialActivate@CTCDRumble@@UAEXXZ	clean
+007f7870	?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ	clean
+00815ce0	?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z	clean
+00852220	?Update@CScriptModuleFullTransition@NCameraModes@@UAEXXZ	clean
+008522b0	?Update@CScriptModuleDolly@NCameraModes@@UAEXXZ	clean
+00852350	?Update@CScriptModuleDollyThing@NCameraModes@@UAEXXZ	clean
+00852400	?Update@CScriptModuleCameraOnAStick@NCameraModes@@UAEXXZ	clean
+008534f0	?Update@CScriptModuleGoToLookAt@NCameraModes@@UAEXXZ	clean
+00880730	?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	clean
+008d6780	?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	clean
+008d6da0	?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	clean
+008d6ff0	?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	clean
+008d78e0	?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ	clean
+008d87c0	?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@UAEXXZ	clean
+008da3b0	?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ	clean
+008e0780	?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ	UND 008e31a0
+008e7a00	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ	clean
+008e9110	?GetMovementSpeed@CModeStrafe@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z	clean
+008ecc80	?OnHit@CTCDegradableBase@@UAEXABVC3DVector@@0@Z	clean

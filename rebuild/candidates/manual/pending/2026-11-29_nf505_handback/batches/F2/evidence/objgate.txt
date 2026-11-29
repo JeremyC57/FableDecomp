@@ -1,0 +1,4 @@
+##### 00b7eec0 ALL_EQ sections=15 renames=?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ -> ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+
+##### 00b7f3b0 ALL_EQ sections=16 renames=?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ -> ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+

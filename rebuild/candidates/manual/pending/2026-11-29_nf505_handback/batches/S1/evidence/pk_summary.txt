@@ -1,0 +1,5 @@
+0052f5c0	H copies=11 neq=0 | N copies=11 neq=0	OK	leaf ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
+005363ea	H copies=6 neq=0 | N copies=6 neq=0	OK	leaf ?ScrollToFirstChild@CList@NUISystem@@UAEXXZ
+0056fad7	H copies=7 neq=2 | N copies=7 neq=2	OK	leaf ?OpenInventory@CTCInventoryExperience@@UAEXXZ
+005faf50	H copies=13 neq=0 | N copies=13 neq=0	OK	leaf ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+00b7f0f0	H copies=12 neq=0 | N copies=12 neq=0	OK	leaf ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ

@@ -1,0 +1,3 @@
+address	unit	vland	strict	objgate	namegate	census	newname
+00aeddc0	00aeddc0	PASS	PASS	FAIL NOT_EQ DROPPED ('COMDAT', '?IsEmitter2D@CParticleEmitter@@QBE_NXZ', '.text'); AD	PASS	PASS	PASS
+00aee940	00aee940	PASS	PASS	PASS	PASS	PASS	PASS

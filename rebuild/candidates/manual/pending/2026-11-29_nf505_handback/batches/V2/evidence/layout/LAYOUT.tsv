@@ -1,0 +1,9 @@
+00582944	SAME	CTCInventory	464	464	
+006e1620	SAME	CTCDParticleEmitter	72	72	
+00784500	SAME	CTCCreatureGroupBoastingCrowd	72	72	
+0078f4d0	SAME	CTCDivineWrath	200	200	
+007ce420	SAME	CTCElectrocutedEffect	52	52	
+007de030	SAME	CTCCreatureFlyInCircles	60	60	
+00816000	SAME	NHitLocations::CPhysicalPrimitiveSphere	12	12	
+008da610	SAME	NCreatureMode::CModeScreamerAggressive	132	132	
+008e8760	SAME	NCreatureMode::CModeBriarRoseConcentrate	144	144	

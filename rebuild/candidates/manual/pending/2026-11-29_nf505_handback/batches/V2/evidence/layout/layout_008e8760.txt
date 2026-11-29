@@ -1,0 +1,38 @@
+== HEAD NCreatureMode::CModeBriarRoseConcentrate
+         0 | class NCreatureMode::CModeBriarRoseConcentrate
+         0 |   struct CModeStandBase (primary base)
+         0 |     struct CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThingCreatureBase * ParentThing
+         8 |       unsigned char[20] _body
+        28 |     unsigned char[76] _stand
+       104 |   unsigned char[12] Filter
+       116 |   long Timer
+       120 |   class CIntelligentPointer<class CThingCreatureBase> PTarget
+       120 |     class CBaseIntelligentPointer (primary base)
+       120 |       (CBaseIntelligentPointer vftable pointer)
+       124 |       CBaseObjectPointer * PData
+       128 |   unsigned char[12] Imposters
+       140 |   _Bool Imposter
+           | [sizeof=144, align=4,
+           |  nvsize=144, nvalign=4]
+
+== NEW
+         0 | class NCreatureMode::CModeBriarRoseConcentrate
+         0 |   struct CModeStandBase (primary base)
+         0 |     struct CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThingCreatureBase * ParentThing
+         8 |       unsigned char[20] _body
+        28 |     unsigned char[76] _stand
+       104 |   unsigned char[12] Filter
+       116 |   long Timer
+       120 |   class CIntelligentPointer<class CThingCreatureBase> PTarget
+       120 |     class CBaseIntelligentPointer (primary base)
+       120 |       (CBaseIntelligentPointer vftable pointer)
+       124 |       CBaseObjectPointer * PData
+       128 |   unsigned char[12] Imposters
+       140 |   _Bool Imposter
+           | [sizeof=144, align=4,
+           |  nvsize=144, nvalign=4]
+

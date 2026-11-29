@@ -1,0 +1,9 @@
+# leaf ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
+# leaf ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?BoastsEmpty@CQuestManager@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?IsHeroAlive@CTCCreatureGroupBoastingCrowd@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

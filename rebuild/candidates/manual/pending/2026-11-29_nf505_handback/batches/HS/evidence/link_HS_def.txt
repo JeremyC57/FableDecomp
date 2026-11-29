@@ -1,0 +1,117 @@
+## HEAD set (10 objects): 00aeddc0/work 00aee940/work 006dffb0/rs_V1pre 006e0500/rs_C3 006e1620/rs_C3 00aeabe0/rs_C3 00aeb600/rs_C3 00aeb6d0/rs_C3 00aeb990/rs_C3 00aeeba0/rs_C3
+duplicates 3
+  DUP 00aeb6d0.obj : warning LNK4006: "public: __thiscall CEmitterPointer::CEmitterPointer(class NParticleEngine::CParticleEmitter *)" (??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z) already defined in 00aeb600.obj; second definition ignored
+  DUP 00aeb6d0.obj : warning LNK4006: "public: __thiscall CEmitterPointer::~CEmitterPointer(void)" (??1CEmitterPointer@@QAE@XZ) already defined in 00aeb600.obj; second definition ignored
+  DUP 00aeb6d0.obj : warning LNK4006: "public: bool __thiscall CParticleEmitterList::Insert(struct CEmitterPointer &)" (?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z) already defined in 00aeb600.obj; second definition ignored
+UNRESOLVED 2 ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+UNRESOLVED 3 ?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ
+UNRESOLVED 1 ?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
+UNRESOLVED 2 ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+UNRESOLVED 1 ?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
+UNRESOLVED 1 ?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ
+UNRESOLVED 2 ?InsertEmitter_CParticleEmitterList_0@@YA_NPAUCParticleEmitterList@@PAVCParticleEmitter@NParticleEngine@@PAUSCountBlock@@@Z
+UNRESOLVED 1 ?InterpolateTo@CParticleEmitter@NParticleEngine@@QAEXABV12@M@Z
+UNRESOLVED 1 ?IsEmitterVisible@NParticleEngine@@YA_NPAVCParticleEmitter@1@JABUCEnginePrimitivePrepareInfo@1@@Z
+UNRESOLVED 2 ?MakeBlock_CEmitterPointer_0@@YAPAUSCountBlock@@PAVCParticleEmitter@NParticleEngine@@@Z
+UNRESOLVED 2 ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A
+UNRESOLVED 1 ?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABUCEnginePrimitivePrepareInfo@2@@Z
+UNRESOLVED 2 ?ReleaseBlock_CEmitterPointer_0@@YAXPAVCParticleEmitter@NParticleEngine@@PAUSCountBlock@@@Z
+UNRESOLVED 5 ?SetOrientation@CParticleEmitter@NParticleEngine@@QAEXABVC3DOrientationInterpolator@@@Z
+UNRESOLVED 1 ?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+UNRESOLVED 6 ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
+UNRESOLVED 3 ?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z
+UNRESOLVED 1 ?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABUCEnginePrimitivePrepareInfo@2@@Z
+DEFINED ??0?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAE@XZ in 00aeb990.obj
+DEFINED ??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z in 00aeb600.obj
+DEFINED ??1?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAE@XZ in 00aeb990.obj
+DEFINED ??9iterator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBE_NABU012@@Z in 00aeb990.obj
+DEFINED ??C?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QBEPAVCParticleEmitter@1@XZ in 00aeb990.obj
+DEFINED ??C?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QBEPAVCParticleEmitterDatabase@NParticleEngine@@XZ in 00aeabe0.obj
+DEFINED ??CCEmitterPointer@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 00aeb600.obj
+DEFINED ??Citerator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@2@XZ in 00aeb990.obj
+DEFINED ??Diterator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEAAU?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@2@XZ in 00aeb990.obj
+DEFINED ??Eiterator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEAAU012@XZ in 00aeb990.obj
+DEFINED ?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z in 00aee940.obj
+DEFINED ?CreateDecalEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z in 00aeabe0.obj
+DEFINED ?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z in 00aeb6d0.obj
+DEFINED ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z in 00aeb600.obj
+DEFINED ?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAU?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@2@JABUCEnginePrimitivePrepareInfo@2@@Z in 00aeb990.obj
+DEFINED ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 006dffb0.obj
+DEFINED ?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z in 00aeb600.obj
+DEFINED ?Is2D@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aeabe0.obj
+DEFINED ?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aeeba0.obj
+DEFINED ?IsEmitter2D@CParticleEmitter@@QBE_NXZ in 00aeddc0.obj
+DEFINED ?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aeeba0.obj
+DEFINED ?IsWaitingToSleep@CParticleEmitter@NParticleEngine@@IBE_NXZ in 00aeeba0.obj
+DEFINED ?PeekEndOrientation@CParticleEmitter@NParticleEngine@@QBEABVCRightHandedSet@@XZ in 006dffb0.obj
+DEFINED ?PeekEndPos@CParticleEmitter@NParticleEngine@@QBEABVC3DVector@@XZ in 006dffb0.obj
+DEFINED ?PreparePrimitives@CParticleEmitterManager@NParticleEngine@@QAEXABUCEnginePrimitivePrepareInfo@2@@Z in 00aeb990.obj
+DEFINED ?Release@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QAEXXZ in 00aeb990.obj
+DEFINED ?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z in 00aeddc0.obj
+DEFINED ?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z in 00aeeba0.obj
+DEFINED ?begin@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBE?AUiterator@12@XZ in 00aeb990.obj
+DEFINED ?clear@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEXXZ in 00aeb990.obj
+DEFINED ?end@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBE?AUiterator@12@XZ in 00aeb990.obj
+DEFINED ?push_back@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEXABU?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@2@@Z in 00aeb990.obj
+DEFINED ?size@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEKXZ in 00aeb990.obj
+## new set (10 objects): 00aeddc0/work 00aee940/work 006dffb0/rs_V1pre 006e0500/rs_C3 006e1620/rs_C3 00aeabe0/rs_C3 00aeb600/rs_C3 00aeb6d0/rs_C3 00aeb990/rs_C3 00aeeba0/rs_C3
+duplicates 3
+  DUP 00aeb6d0.obj : warning LNK4006: "public: __thiscall CEmitterPointer::CEmitterPointer(class NParticleEngine::CParticleEmitter *)" (??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z) already defined in 00aeb600.obj; second definition ignored
+  DUP 00aeb6d0.obj : warning LNK4006: "public: __thiscall CEmitterPointer::~CEmitterPointer(void)" (??1CEmitterPointer@@QAE@XZ) already defined in 00aeb600.obj; second definition ignored
+  DUP 00aeb6d0.obj : warning LNK4006: "public: bool __thiscall CParticleEmitterList::Insert(struct CEmitterPointer &)" (?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z) already defined in 00aeb600.obj; second definition ignored
+UNRESOLVED 3 ?DatabaseClone@CParticleEmitter@NParticleEngine@@QBEPAV12@XZ
+UNRESOLVED 1 ?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
+UNRESOLVED 2 ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+UNRESOLVED 1 ?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ
+UNRESOLVED 1 ?GetNoParticles@CParticleEmitter@NParticleEngine@@QBEJXZ
+UNRESOLVED 2 ?InsertEmitter_CParticleEmitterList_0@@YA_NPAUCParticleEmitterList@@PAVCParticleEmitter@NParticleEngine@@PAUSCountBlock@@@Z
+UNRESOLVED 1 ?InterpolateTo@CParticleEmitter@NParticleEngine@@QAEXABV12@M@Z
+UNRESOLVED 1 ?IsEmitterVisible@NParticleEngine@@YA_NPAVCParticleEmitter@1@JABUCEnginePrimitivePrepareInfo@1@@Z
+UNRESOLVED 2 ?MakeBlock_CEmitterPointer_0@@YAPAUSCountBlock@@PAVCParticleEmitter@NParticleEngine@@@Z
+UNRESOLVED 2 ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A
+UNRESOLVED 1 ?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABUCEnginePrimitivePrepareInfo@2@@Z
+UNRESOLVED 2 ?ReleaseBlock_CEmitterPointer_0@@YAXPAVCParticleEmitter@NParticleEngine@@PAUSCountBlock@@@Z
+UNRESOLVED 5 ?SetOrientation@CParticleEmitter@NParticleEngine@@QAEXABVC3DOrientationInterpolator@@@Z
+UNRESOLVED 1 ?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+UNRESOLVED 3 ?ShouldSpawn@CParticleEmitter@NParticleEngine@@QBE_NABVC3DVector@@@Z
+UNRESOLVED 1 ?StartFrame@CParticleEmitterManager@NParticleEngine@@QAEXABUCEnginePrimitivePrepareInfo@2@@Z
+DEFINED ??0?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAE@XZ in 00aeb990.obj
+DEFINED ??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z in 00aeb600.obj
+DEFINED ??1?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAE@XZ in 00aeb990.obj
+DEFINED ??9iterator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBE_NABU012@@Z in 00aeb990.obj
+DEFINED ??C?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QBEPAVCParticleEmitter@1@XZ in 00aeb990.obj
+DEFINED ??C?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QBEPAVCParticleEmitterDatabase@NParticleEngine@@XZ in 00aeabe0.obj
+DEFINED ??CCEmitterPointer@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 00aeb600.obj
+DEFINED ??Citerator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@2@XZ in 00aeb990.obj
+DEFINED ??Diterator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEAAU?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@2@XZ in 00aeb990.obj
+DEFINED ??Eiterator@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEAAU012@XZ in 00aeb990.obj
+DEFINED ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aee940.obj
+DEFINED ?CreateDecalEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z in 00aeabe0.obj
+DEFINED ?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z in 00aeb6d0.obj
+DEFINED ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z in 00aeb600.obj
+DEFINED ?FindVisible@CParticleEmitterList@NParticleEngine@@QAEXAAU?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@2@JABUCEnginePrimitivePrepareInfo@2@@Z in 00aeb990.obj
+DEFINED ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 006dffb0.obj
+DEFINED ?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z in 00aeb600.obj
+DEFINED ?Is2D@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aeabe0.obj
+DEFINED ?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aeeba0.obj
+DEFINED ?IsEmitter2D@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aeddc0.obj
+DEFINED ?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aeeba0.obj
+DEFINED ?IsWaitingToSleep@CParticleEmitter@NParticleEngine@@IBE_NXZ in 00aeeba0.obj
+DEFINED ?PeekEndOrientation@CParticleEmitter@NParticleEngine@@QBEABVCRightHandedSet@@XZ in 006dffb0.obj
+DEFINED ?PeekEndPos@CParticleEmitter@NParticleEngine@@QBEABVC3DVector@@XZ in 006dffb0.obj
+DEFINED ?PreparePrimitives@CParticleEmitterManager@NParticleEngine@@QAEXABUCEnginePrimitivePrepareInfo@2@@Z in 00aeb990.obj
+DEFINED ?Release@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QAEXXZ in 00aeb990.obj
+DEFINED ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z in 00aeddc0.obj
+DEFINED ?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z in 00aeeba0.obj
+DEFINED ?begin@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBE?AUiterator@12@XZ in 00aeb990.obj
+DEFINED ?clear@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEXXZ in 00aeb990.obj
+DEFINED ?end@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBE?AUiterator@12@XZ in 00aeb990.obj
+DEFINED ?push_back@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEXABU?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@2@@Z in 00aeb990.obj
+DEFINED ?size@?$list@U?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEKXZ in 00aeb990.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z
+RESOLVED_TO_GONE ?IsEmitter2D@CParticleEmitter@@QBE_NXZ
+RESOLVED_TO_GONE ?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z
+NOW_RESOLVED ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z 00aee940.obj
+NOW_RESOLVED ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z 00aeddc0.obj
+LK_DONE

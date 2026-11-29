@@ -1,0 +1,1 @@
+NF502 scope route (R499-5, gen502 = gen499 + tools/scope502.py): the self's local model moves into the namespace / outer class its PDB spelling names (and takes the PDB access letter); every landed caller of the old spelling (compiled census) moves with it (unit rule)

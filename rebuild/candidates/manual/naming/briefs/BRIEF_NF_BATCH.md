@@ -830,3 +830,18 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       agree_pdb rows at the adjacent retail addresses. Otherwise the names are registered best guesses
       (`best-evidence:pdb-object-order`), promoted once the bracket lands (0x009F2E40 / 0x009F2E50: 0x009F2E70 is still a stand-in).
     - RHP10-9: a run dir without `head/payload.json` gets one from its `orig/` files at landing, after each is checked equal to HEAD.
+  - **R505 (NF505; coordinator, 2026-11-29):**
+    - R505-1: a T3 line on a unit row whose reason the unit does not touch is pulled for the run and restored, and the queue ends
+      byte-identical (nf340 on B2). The new spelling's census is unscoped (R504-5); a unit whose new-name census was scoped waits.
+    - R505-2: a derived rename (a function-local static, its guard, anything embedding the self's mangled name) is like for like when
+      swapping the old self substring for the new one in the HEAD symbol gives the new symbol exactly; storage class, section, size and
+      offset are unchanged; and its table line is a replace at the same target. Otherwise it is a new name.
+    - R505-3: a non-PDB inline COMDAT that HEAD already carries, re-scoped with bytes equal and not referenced by the leaf, is not
+      worse. That is not R504-4, which needs a PDB symbol. The accessor is debt by class (0x00AEDDC0 `IsEmitter2D`; FableWin, a Debug
+      build, has no out-of-line copy, so the name is probably made up).
+    - R505-4: a self whose PDB name a FORCEINLINE copy also defines goes as an Option S thin row on that definer (R496-1). It needs:
+      the thin row graded at its own Leaf under strict leaf, s_unit_check, and 0 definer-link duplicates. Until then it is held (F2).
+    - R505-5: a stray `.pyc` under a gitignored `__pycache__` needs no action.
+    - R505-6: an anchored initializer's thunk address comes from the owner's compiled `push offset _$E2` relocation and the retail push
+      operand (einitev505.py), never a body match. The coordinator reruns it on the landed tree before admission, and checks for a
+      duplicate key in einit_thunks.tsv.

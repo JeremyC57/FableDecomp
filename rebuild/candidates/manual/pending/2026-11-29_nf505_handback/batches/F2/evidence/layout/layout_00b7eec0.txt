@@ -1,0 +1,90 @@
+== HEAD CEngineWaterRenderer
+         0 | class CEngineWaterRenderer
+         0 |   unsigned char[640] _pad000
+       640 |   class CEngineWaterSettings Settings
+       640 |     unsigned char[13] _pad00
+       653 |     _Bool EnableBumpMap
+       654 |     _Bool EnableSwell
+       655 |     unsigned char[4] _pad0f
+       659 |     _Bool EnableFresnel
+       660 |     unsigned char[4] _pad14
+       664 |     float FresnelFactor
+       668 |     float SwellFactor
+       672 |     float ShoreSwellFactor
+       676 |     float SwellOscilationSpeed
+       680 |     class CRGBFloatColour Colour
+       680 |       float R
+       684 |       float G
+       688 |       float B
+       692 |       float A
+       696 |     unsigned char[36] _pad38
+       732 |     float BumpMatFactor
+       736 |     float SoftEdgeMultFactor
+       740 |     float SoftEdgeAddFactor
+       744 |     float SoftEdgeSpanFactor
+       748 |     unsigned char[24] _pad6c
+       772 |     float ColourToReflectionFactor
+       776 |     float RefOffset
+       780 |     unsigned char[264] _pad8c
+      1044 |     class CMatrix3x4 ShoreLookupMaskMatrix
+      1044 |       float[12] M
+      1092 |     class CMatrix3x4 ShoreLookupMaskMatrix2
+      1092 |       float[12] M
+      1140 |     class CMatrix3x4 ShoreLookupMaskMatrixForBounds
+      1140 |       float[12] M
+      1188 |     class CMatrix3x4 OtherShaderVars
+      1188 |       float[12] M
+      1236 |     class CMatrix3x4 OtherSeaShaderVars
+      1236 |       float[12] M
+      1284 |     class CMatrix3x4 OtherBackgroundShaderVars
+      1284 |       float[12] M
+      1332 |     class CMatrix3x4 OtherSeaBackgroundShaderVars
+      1332 |       float[12] M
+           | [sizeof=1380, align=4,
+           |  nvsize=1380, nvalign=4]
+
+== NEW
+         0 | class CEngineWaterRenderer
+         0 |   unsigned char[640] _pad000
+       640 |   class CEngineWaterSettings Settings
+       640 |     unsigned char[13] _pad00
+       653 |     _Bool EnableBumpMap
+       654 |     _Bool EnableSwell
+       655 |     unsigned char[4] _pad0f
+       659 |     _Bool EnableFresnel
+       660 |     unsigned char[4] _pad14
+       664 |     float FresnelFactor
+       668 |     float SwellFactor
+       672 |     float ShoreSwellFactor
+       676 |     float SwellOscilationSpeed
+       680 |     class CRGBFloatColour Colour
+       680 |       float R
+       684 |       float G
+       688 |       float B
+       692 |       float A
+       696 |     unsigned char[36] _pad38
+       732 |     float BumpMatFactor
+       736 |     float SoftEdgeMultFactor
+       740 |     float SoftEdgeAddFactor
+       744 |     float SoftEdgeSpanFactor
+       748 |     unsigned char[24] _pad6c
+       772 |     float ColourToReflectionFactor
+       776 |     float RefOffset
+       780 |     unsigned char[264] _pad8c
+      1044 |     class CMatrix3x4 ShoreLookupMaskMatrix
+      1044 |       float[12] M
+      1092 |     class CMatrix3x4 ShoreLookupMaskMatrix2
+      1092 |       float[12] M
+      1140 |     class CMatrix3x4 ShoreLookupMaskMatrixForBounds
+      1140 |       float[12] M
+      1188 |     class CMatrix3x4 OtherShaderVars
+      1188 |       float[12] M
+      1236 |     class CMatrix3x4 OtherSeaShaderVars
+      1236 |       float[12] M
+      1284 |     class CMatrix3x4 OtherBackgroundShaderVars
+      1284 |       float[12] M
+      1332 |     class CMatrix3x4 OtherSeaBackgroundShaderVars
+      1332 |       float[12] M
+           | [sizeof=1380, align=4,
+           |  nvsize=1380, nvalign=4]
+

@@ -1,0 +1,25 @@
+008e8760 NCreatureMode::CModeBriarRoseConcentrate::FrameUpdate RELOCATION_MATCH
+FAIL 0040f020 +a4    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   0062e900 +7c    agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   006644f0 +71    split_fixable    ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z   [landed: ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z]
+OK   0073aba0 +be    agree_pdb        ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+FAIL 0073ac50 +b     split_fixable    ?FrameUpdate@CModeBase@@QAEXXZ   [landed: ?BaseFrameUpdate@CModeBerserk@@QAEXXZ,?BaseFrameUpdate@ModeDrained@@QAEXXZ,?FrameUpdate@CModeBase@@UAEXXZ,?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ,]
+DEBT 008c2cb0 +69    agree_unverified ??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@PAVCThingCreatureBase@@0@Z
+OK   008e79a0 +12    agree_pdb        ?FindHitEvent@CModeBriarRoseConcentrate@NCreatureMode@@AAE_NXZ
+FAIL 008e8760 self   agree_unverified ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ
+OK   00a01b50 +3f    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CModeStandBase: #include "engine/CModeStandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL LOCAL_CLASS CCreatureAction_CastWillDrainLifeSpell: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureAction_BriarRoseConcentrateOutof: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBriarRoseConcentrate: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

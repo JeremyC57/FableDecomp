@@ -1,0 +1,9 @@
+006a0ff0 CTCCarrying::OnKill RELOCATION_MATCH
+OK   004c9b80 +42    split_fixable    ?Kill@CThing@@QAEX_N@Z   [landed: ?Kill@CThing@NCreatureMode@@QAEX_N@Z,?Kill@CThing@X_006e11f0@@QAEX_N@Z]
+FAIL 006a0ff0 self   agree_unverified ?OnKill@CTCCarrying@@QAEXXZ
+OK   00a01b50 +2e    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarrying: #include "engine/CTCCarrying.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL LOCAL_CLASS SCarrySlotEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCarrySlotMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

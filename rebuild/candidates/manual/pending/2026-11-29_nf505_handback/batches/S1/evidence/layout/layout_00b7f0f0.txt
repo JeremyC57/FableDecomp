@@ -1,0 +1,60 @@
+== HEAD CEngineWaterRenderer
+         0 | class CEngineWaterRenderer
+         0 |   unsigned char[628] _pad000
+       628 |   _Bool HighendWaterEnabled
+       629 |   unsigned char[11] _pad275
+       640 |   class CEngineWaterSettings Settings
+       640 |     unsigned char[13] _pad00
+       653 |     _Bool EnableBumpMap
+       654 |     unsigned char[78] _pad0e
+       732 |     float BumpMatFactor
+       736 |     unsigned char[308] _pad60
+      1044 |     class CMatrix3x4 ShoreLookupMaskMatrix
+      1044 |       float[12] M
+      1092 |     class CMatrix3x4 ShoreLookupMaskMatrix2
+      1092 |       float[12] M
+      1140 |     class CMatrix3x4 ShoreLookupMaskMatrixForBounds
+      1140 |       float[12] M
+      1188 |     class CMatrix3x4 OtherShaderVars
+      1188 |       float[12] M
+      1236 |     class CMatrix3x4 OtherSeaShaderVars
+      1236 |       float[12] M
+      1284 |     class CMatrix3x4 OtherBackgroundShaderVars
+      1284 |       float[12] M
+      1332 |     class CMatrix3x4 OtherSeaBackgroundShaderVars
+      1332 |       float[12] M
+      1380 |   unsigned char[92] _pad564
+      1472 |   float WaterBumpFactor
+           | [sizeof=1476, align=4,
+           |  nvsize=1476, nvalign=4]
+
+== NEW
+         0 | class CEngineWaterRenderer
+         0 |   unsigned char[628] _pad000
+       628 |   _Bool HighendWaterEnabled
+       629 |   unsigned char[11] _pad275
+       640 |   class CEngineWaterSettings Settings
+       640 |     unsigned char[13] _pad00
+       653 |     _Bool EnableBumpMap
+       654 |     unsigned char[78] _pad0e
+       732 |     float BumpMatFactor
+       736 |     unsigned char[308] _pad60
+      1044 |     class CMatrix3x4 ShoreLookupMaskMatrix
+      1044 |       float[12] M
+      1092 |     class CMatrix3x4 ShoreLookupMaskMatrix2
+      1092 |       float[12] M
+      1140 |     class CMatrix3x4 ShoreLookupMaskMatrixForBounds
+      1140 |       float[12] M
+      1188 |     class CMatrix3x4 OtherShaderVars
+      1188 |       float[12] M
+      1236 |     class CMatrix3x4 OtherSeaShaderVars
+      1236 |       float[12] M
+      1284 |     class CMatrix3x4 OtherBackgroundShaderVars
+      1284 |       float[12] M
+      1332 |     class CMatrix3x4 OtherSeaBackgroundShaderVars
+      1332 |       float[12] M
+      1380 |   unsigned char[92] _pad564
+      1472 |   float WaterBumpFactor
+           | [sizeof=1476, align=4,
+           |  nvsize=1476, nvalign=4]
+

@@ -1,0 +1,12 @@
+== HEAD NUISystem::CFrontEndList
+         0 | class NUISystem::CFrontEndList
+         0 |   (CFrontEndList vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CFrontEndList
+         0 |   (CFrontEndList vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

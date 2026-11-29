@@ -1,0 +1,2 @@
+00404440	OK	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A -> 013ca818	013ca818
+0042e3ce	OK	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A -> 013ca818	013ca818

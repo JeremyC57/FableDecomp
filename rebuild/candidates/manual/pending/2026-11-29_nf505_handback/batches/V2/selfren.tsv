@@ -1,0 +1,9 @@
+00582944	?OnCreate@CTCInventory@@QAEXXZ	?OnCreate@CTCInventory@@UAEXXZ
+006e1620	?FrameUpdate@CTCDParticleEmitter@@QAEXXZ	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ
+00784500	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
+0078f4d0	?OnCreate@CTCDivineWrath@@QAEXXZ	?OnCreate@CTCDivineWrath@@UAEXXZ
+007ce420	?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ	?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ
+007de030	?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ	?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ
+00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+008da610	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+008e8760	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ

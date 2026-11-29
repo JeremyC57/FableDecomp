@@ -1,0 +1,6 @@
+target	route	stage	verdict	reason	old	new
+0052f5c0	access	gates	ACCEPT		?UpdateZoom@CComponent@NUISystem@@QAEXM@Z	?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
+005363ea	access	gates	ACCEPT		?ScrollToFirstChild@CList@NUISystem@@QAEXXZ	?ScrollToFirstChild@CList@NUISystem@@UAEXXZ
+0056fad7	access	gates	ACCEPT		?OpenInventory@CTCInventoryExperience@@QAEXXZ	?OpenInventory@CTCInventoryExperience@@UAEXXZ
+005faf50	access	gates	ACCEPT		?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+00b7f0f0	access	gates	HOLD	gates: namegate FAIL 18 20; census FAIL BAD	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ

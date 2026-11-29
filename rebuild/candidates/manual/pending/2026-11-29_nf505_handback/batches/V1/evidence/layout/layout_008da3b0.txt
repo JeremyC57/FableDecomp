@@ -1,0 +1,20 @@
+== HEAD NCreatureMode::CModeScorpionKingExhausted
+         0 | struct NCreatureMode::CModeScorpionKingExhausted
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[16] _body
+        24 |     _Bool Active
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeScorpionKingExhausted
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[16] _body
+        24 |     _Bool Active
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

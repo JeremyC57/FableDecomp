@@ -1,0 +1,16 @@
+== HEAD NCreatureMode::CModeExplosiveForcePushed
+         0 | struct NCreatureMode::CModeExplosiveForcePushed
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     CThingCreatureBase * ParentThing
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeExplosiveForcePushed
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     CThingCreatureBase * ParentThing
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

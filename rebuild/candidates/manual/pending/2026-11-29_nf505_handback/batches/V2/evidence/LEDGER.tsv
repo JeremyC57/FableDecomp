@@ -1,0 +1,11 @@
+target	route	stage	verdict	reason	old	new
+00582944	access	gates	ACCEPT		?OnCreate@CTCInventory@@QAEXXZ	?OnCreate@CTCInventory@@UAEXXZ
+006e1620	access	gates	ACCEPT		?FrameUpdate@CTCDParticleEmitter@@QAEXXZ	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ
+00784500	access	gates	ACCEPT		?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
+0078f4d0	access	gates	ACCEPT		?OnCreate@CTCDivineWrath@@QAEXXZ	?OnCreate@CTCDivineWrath@@UAEXXZ
+007ce420	access	gates	ACCEPT		?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ	?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ
+007de030	access	gates	ACCEPT		?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ	?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ
+00816000	access	gates	ACCEPT		?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+00852160	access	gen	HOLD	access504 --pairs caller 00852fd0: Q->U: the difference is not an allowed access / const / virtual / return edit	?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ
+008da610	access	gates	ACCEPT		?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+008e8760	access	gates	ACCEPT		?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ

@@ -1,0 +1,37 @@
+target	route	stage	verdict	reason	old	new
+00415cf0	access	gates	ACCEPT		?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@QBE?AVC3DVector@@ABVCCharString@@@Z	?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z
+0052ceb0	access	gates	ACCEPT		?GetState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@K@Z	?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z
+0054c480	access	gates	ACCEPT		?InitialiseOffsets@CFrontEndList@NUISystem@@QAEXK@Z	?InitialiseOffsets@CFrontEndList@NUISystem@@UAEXK@Z
+005586a0	access	gates	ACCEPT		?SetAction@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@ABVCCharString@@@Z	?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z
+0061b3c0	access	gates	ACCEPT		?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+006a0ff0	access	gates	ACCEPT		?OnKill@CTCCarrying@@QAEXXZ	?OnKill@CTCCarrying@@UAEXXZ
+00730070	access	gates	ACCEPT		?OnInitialActivate@CTCDummyVillager@@QAEXXZ	?OnInitialActivate@CTCDummyVillager@@UAEXXZ
+0074f080	access	gates	HOLD	gates: vland FAIL RELOCATION_MATCH/PASS -> DIFFER(95v95)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '??$PeekTC@$$CBUCTCRewardsHandled@@@CThing@@QBE_NW4ETCInt	?OnDie@CTCContainerRewardHero@@QAEXXZ	?OnDie@CTCContainerRewardHero@@UAEXXZ
+00750780	access	gates	ACCEPT		?FrameUpdate@CTCChest@@QAEXXZ	?FrameUpdate@CTCChest@@UAEXXZ
+0075c670	access	gates	ACCEPT		?OnSerialise@CTCCameraPointDefinitionBase@@QAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z
+0075d1c0	access	gates	ACCEPT		?OnSerialseLeaf@CTCCameraPointGeneralCase@@QAEXAAVCPersistContext@@@Z	?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z
+0075d8f0	access	gates	HOLD	gates: vland FAIL RELOCATION_MATCH/PASS -> DIFFER(70v70)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '??$PeekTC@$$CBUCTCCameraShape@@@CThing@@QBE_NW4ETCInterf	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ
+00767200	access	gates	ACCEPT		?OnSerialise@CTCObjectAugmentations@@QAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z
+007b2ab0	access	gates	ACCEPT		?OnDie@CTCGuard@@QAEXXZ	?OnDie@CTCGuard@@UAEXXZ
+007c93b0	access	gates	ACCEPT		?FrameUpdate@CTCFireballSpell@@QAEXXZ	?FrameUpdate@CTCFireballSpell@@UAEXXZ
+007e0750	access	gates	HOLD	gates: vland FAIL RELOCATION_MATCH/PASS -> DIFFER(385v385)/PASS; objgate FAIL NOT_EQ DATA ('COMDAT', '?ClampLow@@YAXAAMM@Z', '.text'); DATA ('COMDAT', '?Frame	?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ
+007e0bf0	access	gates	ACCEPT		?FrameUpdate@CTCEffectOnDie@@QAEXXZ	?FrameUpdate@CTCEffectOnDie@@UAEXXZ
+007f1930	access	gates	ACCEPT		?OnInitialActivate@CTCDRumble@@QAEXXZ	?OnInitialActivate@CTCDRumble@@UAEXXZ
+007f7870	access	gates	ACCEPT		?FrameUpdate@CTCActivationReceptorBase@@QAEXXZ	?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ
+00815ce0	access	gates	ACCEPT		?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@QBE_NABVCThing@@ABVC3DVector@@@Z	?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
+00852220	access	gates	ACCEPT		?Update@CScriptModuleFullTransition@NCameraModes@@QAEXXZ	?Update@CScriptModuleFullTransition@NCameraModes@@UAEXXZ
+008522b0	access	gates	ACCEPT		?Update@CScriptModuleDolly@NCameraModes@@QAEXXZ	?Update@CScriptModuleDolly@NCameraModes@@UAEXXZ
+00852350	access	gates	ACCEPT		?Update@CScriptModuleDollyThing@NCameraModes@@QAEXXZ	?Update@CScriptModuleDollyThing@NCameraModes@@UAEXXZ
+00852400	access	gates	ACCEPT		?Update@CScriptModuleCameraOnAStick@NCameraModes@@QAEXXZ	?Update@CScriptModuleCameraOnAStick@NCameraModes@@UAEXXZ
+008534f0	access	gates	ACCEPT		?Update@CScriptModuleGoToLookAt@NCameraModes@@QAEXXZ	?Update@CScriptModuleGoToLookAt@NCameraModes@@UAEXXZ
+00880730	access	gates	ACCEPT		?HasCollidedWithThingFromTo@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+008d6780	access	gates	ACCEPT		?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@QAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d6da0	access	gates	ACCEPT		?AnimUpdate@CModeConversation@NCreatureMode@@QAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d6ff0	access	gates	ACCEPT		?AnimUpdate@CModeDragonHover@NCreatureMode@@QAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d78e0	access	gates	ACCEPT		?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@QAEXXZ	?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ
+008d87c0	access	gates	ACCEPT		?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@QAEXXZ	?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@UAEXXZ
+008da3b0	access	gates	ACCEPT		?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@QAEXXZ	?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ
+008e0780	access	gates	ACCEPT		?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+008e7a00	access	gates	ACCEPT		?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAEXXZ	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ
+008e9110	access	gates	ACCEPT		?GetMovementSpeed@CModeStrafe@NCreatureMode@@QBEMABVC3DVector@@0W4EMovementType@@@Z	?GetMovementSpeed@CModeStrafe@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z
+008ecc80	access	gates	ACCEPT		?OnHit@CTCDegradableBase@@QAEXABVC3DVector@@0@Z	?OnHit@CTCDegradableBase@@UAEXABVC3DVector@@0@Z

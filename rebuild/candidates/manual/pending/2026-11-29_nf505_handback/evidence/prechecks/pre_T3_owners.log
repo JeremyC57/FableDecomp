@@ -1,0 +1,16 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/StaticInitialization_DynamicInitializerNEWLINE_0121ab3f.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_WEAPONDESCRIPTIONSTRING_0121ab5a.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_AUGDESCRIPTIONSTRING_0121ab77.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGM_0121abb1.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGR_0121abce.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSMENUENTRYNAME_0121abeb.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_MAINSIGNPOSTDEFNAME_0121e0c0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_DRESSINGSIGNPOSTDEFNAME_0121e0e0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_MAINOWNEDSIGNPOSTDEFNAME_0121e100.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_MAINRENTSIGNPOSTDEFNAME_0121e120.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_SDoorOpenAnim_0121ed00.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/staticinit_SDoorCloseAnim_0121ed20.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/22/staticinit_WaterStaticMapBankFileName_012246a0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/22/staticinit_CommonStaticMapHeaderEntryName_012246c0.cpp
+PRE_DONE

@@ -1,0 +1,10 @@
+0052f5c0	BAD	?UpdateZoom@CComponent@NUISystem@@UAEXM@Z -> none	0052f5c0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+005363ea	BAD	?ScrollToFirstChild@CList@NUISystem@@UAEXXZ -> none	005363ea	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0056fad7	BAD	?OpenInventory@CTCInventoryExperience@@UAEXXZ -> none	0056fad7	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+005faf50	BAD	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z -> none	005faf50	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00b7f0f0	BAD	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -> none	00b7f0f0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00b7f0f0	OK	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA -> 014378a8	014378a8
+00b7f0f0	BAD	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -> none	00b7f0f0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00b7f0f0	OK	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A -> 01437888	01437888	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail; DIR32 addend +0x4,+0x8,+0xc subtracted)
+00b7f0f0	BAD	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -> none	00b7f0f0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00b7f0f0	OK	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A -> 01437898	01437898	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail; DIR32 addend +0x4,+0x8,+0xc subtracted)

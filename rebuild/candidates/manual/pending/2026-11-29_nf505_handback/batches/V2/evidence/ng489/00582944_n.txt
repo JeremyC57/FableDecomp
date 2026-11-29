@@ -1,0 +1,24 @@
+00582944 CTCInventory::OnCreate RELOCATION_MATCH
+OK   00437cd0 +1e    agree_pdb        ?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ
+OK   00485815 +41    agree_pdb        ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+OK   00581a14 +6e    agree_pdb        ?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z
+OK   00582944 self   agree_pdb        ?OnCreate@CTCInventory@@UAEXXZ
+FAIL 005bdb4d +5e    split_fixable    ?SetPDef@CTCInventoryBase@@QAEXJ@Z   [landed: ?SetPDef@CTCInventoryBase@NInventory@@IAEXJ@Z,?SetPDef@CTCInventoryBase_Abilities@@QAEXJ@Z,?SetPDef@CTCInventoryBase_Experience@@QAEXJ@Z,?SetPDef@CTCInventoryBa]
+FAIL 005c0121 +65    split_fixable    ?OnCreate@CTCInventoryBase@@QAEXXZ   [landed: ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ]
+OK   0066eb11 +25    agree_pdb        ?RegisterScreen@CManager@NHeroInformationScreens@@QAEXABVCBase@2@@Z
+OK   013b8790 +17    split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureDef: #include "engine/CCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventory: #include "engine/CTCInventory.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInventory: #include "engine/CTCInventory.h"
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (16)

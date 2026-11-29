@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+replace	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4IA -> ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	014378a8	00b7f0f0	NF505 E1: embeds the respelled self of 00b7f0f0 (R504-1 rename set)
+replace	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VCRGBFloatColour@@A -> ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	01437888	00b7f0f0	NF505 E1: embeds the respelled self of 00b7f0f0 (R504-1 rename set)
+replace	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VC4DVector@@A -> ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	01437898	00b7f0f0	NF505 E1: embeds the respelled self of 00b7f0f0 (R504-1 rename set)

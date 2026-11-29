@@ -1,0 +1,2 @@
+batch	address	catalog_now	catalog_new	note
+HS	00aee940	CParticleEmitter::ClearAllPrimitives	NParticleEngine::CParticleEmitter::ClearAllPrimitives	RHP6-7 relabel to the PDB proc name (Ego_r / FableWin particle_emitter.obj); NF505 item 4 (F504-6)

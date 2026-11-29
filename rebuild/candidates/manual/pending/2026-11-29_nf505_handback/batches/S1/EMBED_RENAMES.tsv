@@ -1,0 +1,4 @@
+address	old_symbol	new_symbol	unit
+00b7f0f0	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4IA	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	014378a8
+00b7f0f0	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VCRGBFloatColour@@A	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	01437888
+00b7f0f0	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VC4DVector@@A	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	01437898

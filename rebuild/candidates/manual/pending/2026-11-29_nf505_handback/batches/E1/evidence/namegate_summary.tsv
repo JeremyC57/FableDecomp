@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+00b7f0f0	18	20	FAIL X self   agree_unverified ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	FAIL X +106   split_unknown    ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A   [landed: ?lowEndColour | FAIL X +134   split_unknown    ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A   [landed: ?lowEndConstant@? | FAIL X +b6    split_unknown    ?$S1@?6??SetupBackgroundShaderConstantsAndF	WORSE

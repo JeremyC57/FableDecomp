@@ -1,0 +1,39 @@
+007c93b0 CTCFireballSpell::FrameUpdate RELOCATION_MATCH
+FAIL 0040f020 +128   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c73d0 +a2    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004c9840 +1a3   split_fixable    ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z   [landed: ?Dtor@Sub@@QAEXH@Z,?OnPropertyChanged@CBaseObject@@QAEXH@Z,?OnPropertyChanged@CThingCreature@@QAEXJ@Z,?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z,?m@That@@QAEXH@Z]
+OK   00669580 +48    split_fixable    ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z   [landed: ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z,?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffec]
+OK   00669d30 +79    agree_pdb        ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+OK   006e0be0 +154   split_fixable    ?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z   [landed: ?AttachToThing@CTCDParticleEmitter@NFoot008f7bd0@@QAEXPAUCThingCreatureBase@2@HABUCCharString@2@HH@Z]
+OK   0072ab70 +ad    agree_pdb        ?CreateParticleEffect@CTCSpecialAbilities@@SIPAVCThing@@JABVC3DVector@@@Z
+OK   007c8de0 +17c   agree_pdb        ?ProcessLevellingUpFX@CTCFireballSpell@@AAEXXZ
+OK   007c9180 +1b1   agree_pdb        ?FinishSpell@CTCFireballSpell@@QAEXXZ
+OK   007c93b0 self   agree_pdb        ?FrameUpdate@CTCFireballSpell@@UAEXXZ
+OK   008eddd0 +1c    agree_pdb        ?FrameUpdate@CWillButtonHelperTimer@@QAEXXZ
+OK   0099eae0 +93    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +60    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00a01b10 +b8    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +109   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +ca    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a01c10 +e7    split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   01238c6c +c5    split_fixable    ??_7?$CIntelligentPointer@VCThing@@@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSoundPlayer: #include "engine/CTCSoundPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWillButtonHelperTimer: #include "engine/CWillButtonHelperTimer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFireballSpell: #include "engine/CTCFireballSpell.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSpecialEffectsDef: #include "engine/CSpecialEffectsDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCSoundPlayer: #include "engine/CTCSoundPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWillButtonHelperTimer: #include "engine/CWillButtonHelperTimer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCFireballSpell: #include "engine/CTCFireballSpell.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (20)

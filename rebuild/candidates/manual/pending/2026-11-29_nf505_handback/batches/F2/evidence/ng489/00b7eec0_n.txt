@@ -1,0 +1,33 @@
+00b7eec0 CEngineWaterRenderer::SetupForegroundShaderConstantsAndFog RELOCATION_MATCH
+OK   00988290 +1e9   agree_pdb        ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+OK   00988a20 +189   agree_pdb        ?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+OK   00988a50 +1f5   agree_pdb        ?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+OK   00989640 +1af   agree_pdb        ?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ
+OK   00989700 +201   agree_pdb        ?UpdateCameraPos@CShaderRenderManager@@AAEXXZ
+OK   00989760 +1bb   agree_pdb        ?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+OK   009897c0 +1ca   agree_pdb        ?UpdateFogColour@CShaderRenderManager@@AAEXXZ
+OK   00989b00 +39    agree_pdb        ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z
+OK   00989bf0 +195   agree_pdb        ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+OK   0098a760 +1d8   agree_pdb        ?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ
+OK   0098a7f0 +7f    agree_pdb        ?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z
+OK   0098a8e0 +1a1   agree_pdb        ?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ
+OK   0098b930 +17b   agree_pdb        ?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z
+OK   00b7edf0 +6b    agree_std        ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z
+OK   00b7eec0 self   agree_pdb        ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+OK   01436e14 +130   agree_pdb        ?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+FAIL SHARED_HEADER_AVAILABLE (row) C4DVector: #include "engine/C4DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBFloatColour: #include "engine/CRGBFloatColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPreTransposedBoneMatrix: #include "engine/CPreTransposedBoneMatrix.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderConstantRange: #include "engine/CShaderConstantRange.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CVertexShaderConstantLayout: #include "engine/CVertexShaderConstantLayout.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineWaterSettings: #include "engine/CEngineWaterSettings.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineWaterRenderer: #include "engine/CEngineWaterRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C4DVector: #include "engine/C4DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRGBFloatColour: #include "engine/CRGBFloatColour.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineWaterSettings: #include "engine/CEngineWaterSettings.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineWaterRenderer: #include "engine/CEngineWaterRenderer.h"
+NAME_GATE FAIL (15)

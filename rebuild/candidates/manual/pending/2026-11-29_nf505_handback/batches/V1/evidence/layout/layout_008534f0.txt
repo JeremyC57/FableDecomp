@@ -1,0 +1,42 @@
+== HEAD NCameraModes::CScriptModuleGoToLookAt
+         0 | struct NCameraModes::CScriptModuleGoToLookAt
+         0 |   (CScriptModuleGoToLookAt vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   struct CIntelligentPointer_CThingConst PThing
+        76 |     class CBaseIntelligentPointer (primary base)
+        76 |       (CBaseIntelligentPointer vftable pointer)
+        80 |       CBaseObjectPointer * PData
+        84 |   class C3DVector GoTo
+        84 |     float X
+        88 |     float Y
+        92 |     float Z
+        96 |   class C3DVector LookAt
+        96 |     float X
+       100 |     float Y
+       104 |     float Z
+           | [sizeof=108, align=4,
+           |  nvsize=108, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CScriptModuleGoToLookAt
+         0 |   (CScriptModuleGoToLookAt vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   struct CIntelligentPointer_CThingConst PThing
+        76 |     class CBaseIntelligentPointer (primary base)
+        76 |       (CBaseIntelligentPointer vftable pointer)
+        80 |       CBaseObjectPointer * PData
+        84 |   class C3DVector GoTo
+        84 |     float X
+        88 |     float Y
+        92 |     float Z
+        96 |   class C3DVector LookAt
+        96 |     float X
+       100 |     float Y
+       104 |     float Z
+           | [sizeof=108, align=4,
+           |  nvsize=108, nvalign=4]
+

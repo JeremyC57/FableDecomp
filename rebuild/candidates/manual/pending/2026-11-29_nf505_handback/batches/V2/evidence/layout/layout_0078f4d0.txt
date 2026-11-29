@@ -1,0 +1,24 @@
+== HEAD CTCDivineWrath
+         0 | class CTCDivineWrath
+         0 |   (CTCDivineWrath vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[184] _pad08
+       192 |   struct CIntelligentPointer PObstruction
+       192 |     struct CBaseIntelligentPointer (primary base)
+       192 |       (CBaseIntelligentPointer vftable pointer)
+       196 |       CThing * m_pItem
+           | [sizeof=200, align=4,
+           |  nvsize=200, nvalign=4]
+
+== NEW
+         0 | class CTCDivineWrath
+         0 |   (CTCDivineWrath vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[184] _pad08
+       192 |   struct CIntelligentPointer PObstruction
+       192 |     struct CBaseIntelligentPointer (primary base)
+       192 |       (CBaseIntelligentPointer vftable pointer)
+       196 |       CThing * m_pItem
+           | [sizeof=200, align=4,
+           |  nvsize=200, nvalign=4]
+

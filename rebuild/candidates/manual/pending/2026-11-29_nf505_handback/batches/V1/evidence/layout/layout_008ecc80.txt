@@ -1,0 +1,24 @@
+== HEAD CTCDegradableBase
+         0 | class CTCDegradableBase
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |   unsigned char[8] _base
+        12 |   long LastWorldFrameHit
+        16 |   void * PDefinition
+        20 |   void * PCurrentDegradableInfo
+        24 |   void * PParentThingPhysical
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CTCDegradableBase
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |   unsigned char[8] _base
+        12 |   long LastWorldFrameHit
+        16 |   void * PDefinition
+        20 |   void * PCurrentDegradableInfo
+        24 |   void * PParentThingPhysical
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

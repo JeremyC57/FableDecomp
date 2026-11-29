@@ -1,0 +1,3 @@
+target	route	stage	verdict	reason	old	new
+00aeddc0	scope	gates	HOLD	gates: objgate FAIL NOT_EQ DROPPED ('COMDAT', '?IsEmitter2D@CParticleEmitter@@QBE_NXZ', '.text'); AD	?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z	?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
+00aee940	scope	gates	ACCEPT		?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z	?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z

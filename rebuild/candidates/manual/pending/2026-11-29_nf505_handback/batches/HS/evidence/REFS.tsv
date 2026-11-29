@@ -1,0 +1,5 @@
+symbol	status	addresses	locked_not_compiled
+?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z	NONE		
+?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z	REFS	006e0500,00aeabe0,00aeb6d0,006e1620,006dffb0,00aeb600	
+?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z	NONE		
+?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	REFS	00aeb990,00aeeba0	

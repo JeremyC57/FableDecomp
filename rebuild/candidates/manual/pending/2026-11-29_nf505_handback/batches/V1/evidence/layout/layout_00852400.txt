@@ -1,0 +1,36 @@
+== HEAD NCameraModes::CScriptModuleCameraOnAStick
+         0 | struct NCameraModes::CScriptModuleCameraOnAStick
+         0 |   (CScriptModuleCameraOnAStick vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   CThing * PThing
+        80 |   class C3DVector LocalRel
+        80 |     float X
+        84 |     float Y
+        88 |     float Z
+        92 |   class C3DVector RelVector
+        92 |     float X
+        96 |     float Y
+       100 |     float Z
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CScriptModuleCameraOnAStick
+         0 |   (CScriptModuleCameraOnAStick vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   CThing * PThing
+        80 |   class C3DVector LocalRel
+        80 |     float X
+        84 |     float Y
+        88 |     float Z
+        92 |   class C3DVector RelVector
+        92 |     float X
+        96 |     float Y
+       100 |     float Z
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+

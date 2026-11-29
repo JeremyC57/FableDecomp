@@ -1,0 +1,4 @@
+planted copy: 00582944.obj (row 00582944)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 2
+  ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+  ?OnCreate@CTCInventory@@UAEXXZ

@@ -1,0 +1,10 @@
+V2: old spellings 9, BAD 0
+OK	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ	NONE	
+OK	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ	NONE	
+OK	?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ	NONE	
+OK	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ	NONE	
+OK	?FrameUpdate@CTCDParticleEmitter@@QAEXXZ	NONE	
+OK	?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ	NONE	
+OK	?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	NONE	
+OK	?OnCreate@CTCDivineWrath@@QAEXXZ	NONE	
+OK	?OnCreate@CTCInventory@@QAEXXZ	NONE	

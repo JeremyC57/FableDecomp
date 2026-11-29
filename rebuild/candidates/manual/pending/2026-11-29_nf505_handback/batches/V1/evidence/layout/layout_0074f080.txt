@@ -1,0 +1,27 @@
+== HEAD CTCContainerRewardHero
+         0 | class CTCContainerRewardHero
+         0 |   class CTCBase (base)
+         0 |     void * __vftable
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        10 |     unsigned char[2] _pad_0x0a
+        12 |   unsigned char[12] _pad0c
+        24 |   _Bool Enabled
+           | [sizeof=25, align=1,
+           |  nvsize=25, nvalign=1]
+
+== NEW
+         0 | class CTCContainerRewardHero
+         0 |   (CTCContainerRewardHero vftable pointer)
+         4 |   class CTCBase (base)
+         4 |     void * __vftable
+         8 |     CThing * ParentThing
+        12 |     _Bool ToBeRemoved
+        13 |     _Bool IsInGlobalUpdateTCs
+        14 |     unsigned char[2] _pad_0x0a
+        16 |   unsigned char[12] _pad0c
+        28 |   _Bool Enabled
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

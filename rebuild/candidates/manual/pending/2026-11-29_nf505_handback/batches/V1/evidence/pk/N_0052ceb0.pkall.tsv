@@ -1,0 +1,6 @@
+# leaf ?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z
+# leaf ?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CStateMap@NUISystem@@QAE@PAUSStateNode@2@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CStateMap@NUISystem@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Citerator@CStateMap@NUISystem@@QBEPAUSStateNode@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CStateMap@NUISystem@@QAE?AUiterator@12@XZ

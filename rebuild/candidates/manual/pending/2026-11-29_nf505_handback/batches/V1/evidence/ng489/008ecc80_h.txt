@@ -1,0 +1,13 @@
+008ecc80 CTCDegradableBase::OnHit RELOCATION_MATCH
+OK   0049d870 +18    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   00686a70 +5     agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   00686a80 +13    agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   008ecac0 +2c    agree_pdb        ?OnParentHealthChanged@CTCDegradableBase@@AAEX_N@Z
+FAIL 008ecc80 self   agree_unverified ?OnHit@CTCDegradableBase@@QAEXABVC3DVector@@0@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDegradableBase: #include "engine/CTCDegradableBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCDegradableBase: #include "engine/CTCDegradableBase.h"
+NAME_GATE FAIL (7)

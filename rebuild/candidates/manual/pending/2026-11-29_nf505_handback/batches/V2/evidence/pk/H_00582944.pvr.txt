@@ -1,0 +1,1 @@
+NEQ 00485815 27 ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z LEAF-REFERENCED

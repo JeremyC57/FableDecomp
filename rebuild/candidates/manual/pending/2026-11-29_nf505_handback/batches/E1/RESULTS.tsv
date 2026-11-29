@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b7f0f0	HOLD	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	E1: NF505: HELD for ruling R505-2 (derived renames like for like); every other gate passes (evidence/)

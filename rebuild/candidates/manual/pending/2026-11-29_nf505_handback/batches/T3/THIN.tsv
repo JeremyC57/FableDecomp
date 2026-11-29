@@ -1,0 +1,16 @@
+owner	thunk	X	label	old_leaf
+0121ab3f	01228fd9	NEWLINE	`anonymous namespace'::`dynamic atexit destructor for 'NEWLINE''	?GlobalMethodTailThunk_01228fd9@@YIXXZ
+0121ab5a	01228fe3	WEAPON_DESCRIPTION_STRING	`anonymous namespace'::`dynamic atexit destructor for 'WEAPON_DESCRIPTION_STRING''	?GlobalMethodTailThunk_01228fe3@@YIXXZ
+0121ab77	01228fed	AUG_DESCRIPTION_STRING	`anonymous namespace'::`dynamic atexit destructor for 'AUG_DESCRIPTION_STRING''	?GlobalMethodTailThunk_01228fed@@YIXXZ
+0121abb1	01229001	AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M	`anonymous namespace'::`dynamic atexit destructor for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M''	?GlobalMethodTailThunk_01229001@@YIXXZ
+0121abce	0122900b	AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R	`anonymous namespace'::`dynamic atexit destructor for 'AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R''	?GlobalMethodTailThunk_0122900b@@YIXXZ
+0121abeb	01229015	AUGMENTATIONS_MENU_ENTRY_NAME	`anonymous namespace'::`dynamic atexit destructor for 'AUGMENTATIONS_MENU_ENTRY_NAME''	?GlobalMethodTailThunk_01229015@@YIXXZ
+0121e0c0	012293a0	MAIN_SIGN_POST_DEF_NAME	`anonymous namespace'::`dynamic atexit destructor for 'MAIN_SIGN_POST_DEF_NAME''	?GlobalMethodTailThunk_012293a0@@YIXXZ
+0121e0e0	012293b0	DRESSING_SIGN_POST_DEF_NAME	`anonymous namespace'::`dynamic atexit destructor for 'DRESSING_SIGN_POST_DEF_NAME''	?GlobalMethodTailThunk_012293b0@@YIXXZ
+0121e100	012293c0	MAIN_OWNED_SIGN_POST_DEF_NAME	`anonymous namespace'::`dynamic atexit destructor for 'MAIN_OWNED_SIGN_POST_DEF_NAME''	?GlobalMethodTailThunk_012293c0@@YIXXZ
+0121e120	012293d0	MAIN_RENT_SIGN_POST_DEF_NAME	`anonymous namespace'::`dynamic atexit destructor for 'MAIN_RENT_SIGN_POST_DEF_NAME''	?GlobalMethodTailThunk_012293d0@@YIXXZ
+0121ed00	012299e0	SDoorOpenAnim	`anonymous namespace'::`dynamic atexit destructor for 'SDoorOpenAnim''	?GlobalMethodTailThunk_012299e0@@YIXXZ
+0121ed20	012299f0	SDoorCloseAnim	`anonymous namespace'::`dynamic atexit destructor for 'SDoorCloseAnim''	?GlobalMethodTailThunk_012299f0@@YIXXZ
+01224680	0122acd0	SeaStaticMapBankFileName	`dynamic atexit destructor for 'SeaStaticMapBankFileName''	?GlobalMethodTailThunk_0122acd0@@YIXXZ
+012246a0	0122ace0	WaterStaticMapBankFileName	`dynamic atexit destructor for 'WaterStaticMapBankFileName''	?GlobalMethodTailThunk_0122ace0@@YIXXZ
+012246c0	0122acf0	CommonStaticMapHeaderEntryName	`dynamic atexit destructor for 'CommonStaticMapHeaderEntryName''	?GlobalMethodTailThunk_0122acf0@@YIXXZ

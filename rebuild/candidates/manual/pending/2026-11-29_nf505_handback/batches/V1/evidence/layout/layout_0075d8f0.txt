@@ -1,0 +1,23 @@
+== HEAD CTCCameraPointShapeActivationBase
+         0 | struct CTCCameraPointShapeActivationBase
+         0 |   class CTCBase (base)
+         0 |     void * __vftable
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        10 |     unsigned char[2] _pad_0x0a
+           | [sizeof=12, align=1,
+           |  nvsize=12, nvalign=1]
+
+== NEW
+         0 | struct CTCCameraPointShapeActivationBase
+         0 |   (CTCCameraPointShapeActivationBase vftable pointer)
+         4 |   class CTCBase (base)
+         4 |     void * __vftable
+         8 |     CThing * ParentThing
+        12 |     _Bool ToBeRemoved
+        13 |     _Bool IsInGlobalUpdateTCs
+        14 |     unsigned char[2] _pad_0x0a
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

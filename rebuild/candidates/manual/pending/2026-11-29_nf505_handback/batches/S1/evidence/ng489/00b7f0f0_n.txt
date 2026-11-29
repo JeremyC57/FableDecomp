@@ -1,0 +1,39 @@
+00b7f0f0 CEngineWaterRenderer::SetupBackgroundShaderConstantsAndFog RELOCATION_MATCH
+OK   00988290 +293   agree_pdb        ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+OK   00988a20 +233   agree_pdb        ?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+OK   00988a50 +29f   agree_pdb        ?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+OK   00989640 +259   agree_pdb        ?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ
+OK   00989700 +2ab   agree_pdb        ?UpdateCameraPos@CShaderRenderManager@@AAEXXZ
+OK   00989760 +265   agree_pdb        ?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+OK   009897c0 +274   agree_pdb        ?UpdateFogColour@CShaderRenderManager@@AAEXXZ
+OK   00989b00 +ac    agree_pdb        ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z
+OK   00989bf0 +23f   agree_pdb        ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+OK   0098a760 +282   agree_pdb        ?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ
+OK   0098a7f0 +2f    agree_pdb        ?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z
+OK   0098a8e0 +24b   agree_pdb        ?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ
+OK   0098b930 +226   agree_pdb        ?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z
+OK   00b7edf0 +1b    agree_std        ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z
+OK   00b7f0f0 self   agree_pdb        ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+OK   01436e14 +158   agree_pdb        ?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+OK   01436e9c +123   agree_pdb        ?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A
+FAIL 01437888 +106   split_unknown    ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A   [landed: ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VCRGBFloatColour@@A,?lowEndColour@?M@??RenderBackground@CEngineWaterRendere]
+FAIL 01437898 +134   split_unknown    ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A   [landed: ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VC4DVector@@A,?lowEndConstant@?M@??RenderBackground@CEngineWaterRenderer@]
+FAIL 014378a8 +b6    split_unknown    ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA   [landed: ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4IA,?$S1@?M@??RenderBackground@CEngineWaterRenderer@@AAEXM@Z@4IA]
+FAIL SHARED_HEADER_AVAILABLE (row) C4DVector: #include "engine/C4DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBFloatColour: #include "engine/CRGBFloatColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPreTransposedBoneMatrix: #include "engine/CPreTransposedBoneMatrix.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderConstantRange: #include "engine/CShaderConstantRange.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CVertexShaderConstantLayout: #include "engine/CVertexShaderConstantLayout.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineWaterSettings: #include "engine/CEngineWaterSettings.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineLightingManager: #include "engine/CEngineLightingManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineWaterRenderer: #include "engine/CEngineWaterRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C4DVector: #include "engine/C4DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRGBFloatColour: #include "engine/CRGBFloatColour.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineWaterSettings: #include "engine/CEngineWaterSettings.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineWaterRenderer: #include "engine/CEngineWaterRenderer.h"
+FAIL LOCAL_CLASS CThemeChannel: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (20)

@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+00404440	7	6	FAIL X +1     split_fixable    ?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCFi		NO_WORSE
+0042e3ce	6	5	FAIL X +2     split_fixable    ?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A   [landed: ?PClass@?$CTBaseSingleton@VCFi		NO_WORSE

@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	current_line
+0052f5c0	?UpdateZoom@CComponent@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?UpdateZoom@CComponent@NUISystem@@UAEXM@Z	0052f5c0 | ?UpdateZoom@CComponent@NUISystem@@QAEXM@Z | RELOCATION_MATCH | UpdateZoom
+005363ea	?ScrollToFirstChild@CList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?ScrollToFirstChild@CList@NUISystem@@UAEXXZ	005363ea | ?ScrollToFirstChild@CList@NUISystem@@QAEXXZ | RELOCATION_MATCH | ScrollToFirstChild
+0056fad7	?OpenInventory@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventoryExperience@@UAEXXZ	0056fad7 | ?OpenInventory@CTCInventoryExperience@@QAEXXZ | RELOCATION_MATCH | ?OpenInventory@CTCInventoryExperience@@QAEXXZ
+005faf50	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	005faf50 | ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z | RELOCATION_MATCH | DrawPreparePrimitivesForRendering

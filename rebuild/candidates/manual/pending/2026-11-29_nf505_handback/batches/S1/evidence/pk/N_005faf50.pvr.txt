@@ -1,0 +1,2 @@
+EQ  004159b0 27 ??0CGameEvent@@QAE@J@Z 
+EQ  004159e0 15 ?AddUBYTE@CGameEvent@@QAEXE@Z 

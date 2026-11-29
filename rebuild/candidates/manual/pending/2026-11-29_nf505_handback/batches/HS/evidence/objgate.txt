@@ -1,0 +1,6 @@
+##### 00aeddc0 NOT_EQ sections=5 renames=?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z -> ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
+  DROPPED ('COMDAT', '?IsEmitter2D@CParticleEmitter@@QBE_NXZ', '.text')
+  ADDED ('COMDAT', '?IsEmitter2D@CParticleEmitter@NParticleEngine@@QBE_NXZ', '.text')
+  DEF delta -['?IsEmitter2D@CParticleEmitter@@QBE_NXZ'] +['?IsEmitter2D@CParticleEmitter@NParticleEngine@@QBE_NXZ']
+##### 00aee940 ALL_EQ sections=7 renames=?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z -> ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+

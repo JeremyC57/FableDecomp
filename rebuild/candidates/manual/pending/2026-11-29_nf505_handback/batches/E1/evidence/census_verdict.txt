@@ -1,0 +1,5 @@
+E1: old spellings 1, BAD 0
+OK	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	NONE	
+TU_LOCAL	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4IA	derived rename of a function-local static (storage class static): no other object can bind it
+TU_LOCAL	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VCRGBFloatColour@@A	derived rename of a function-local static (storage class static): no other object can bind it
+TU_LOCAL	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VC4DVector@@A	derived rename of a function-local static (storage class static): no other object can bind it

@@ -1,0 +1,9 @@
+0075d1c0 CTCCameraPointGeneralCase::OnSerialseLeaf RELOCATION_MATCH
+OK   004045c0 +78    agree_pdb        ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z
+OK   00410620 +23    agree_pdb        ??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z
+FAIL 0075d1c0 self   agree_unverified ?OnSerialseLeaf@CTCCameraPointGeneralCase@@QAEXAAVCPersistContext@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCameraPointGeneralCase: #include "engine/CTCCameraPointGeneralCase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCCameraPointGeneralCase: #include "engine/CTCCameraPointGeneralCase.h"
+NAME_GATE FAIL (5)

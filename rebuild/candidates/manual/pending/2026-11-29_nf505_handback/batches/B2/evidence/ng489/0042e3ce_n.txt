@@ -1,0 +1,10 @@
+0042e3ce _global::InstallationComplete RELOCATION_MATCH
+OK   00404440 +a     agree_pdb        ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ
+FAIL 0042e3ce self   split_fixable    ?InstallationComplete@@YIHXZ   [landed: ?InstallationComplete@@YI_NXZ]
+OK   009c32b0 +11    agree_pdb        ?IsComplete@CFileInstaller@@QBE_NXZ
+OK   013ca818 +2     split_fixable    ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A   [landed: ?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CFileInstaller: #include "engine/CFileInstaller.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingleton: #include "engine/CTBaseSingleton.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CFileInstaller: #include "engine/CFileInstaller.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+NAME_GATE FAIL (5)

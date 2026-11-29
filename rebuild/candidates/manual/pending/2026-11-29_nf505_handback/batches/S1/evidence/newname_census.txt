@@ -1,0 +1,6 @@
+conflicts=0 of 5; includers=0
+0052f5c0	?UpdateZoom@CComponent@NUISystem@@UAEXM@Z	clean
+005363ea	?ScrollToFirstChild@CList@NUISystem@@UAEXXZ	clean
+0056fad7	?OpenInventory@CTCInventoryExperience@@UAEXXZ	clean
+005faf50	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	clean
+00b7f0f0	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	clean

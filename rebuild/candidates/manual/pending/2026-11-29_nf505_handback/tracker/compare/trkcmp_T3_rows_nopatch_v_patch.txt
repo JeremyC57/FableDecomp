@@ -1,0 +1,16 @@
+status changes: {('standin', 'agree_std'): 15}
+   01228fd9 standin -> agree_std
+   01228fe3 standin -> agree_std
+   01228fed standin -> agree_std
+   01229001 standin -> agree_std
+   0122900b standin -> agree_std
+   01229015 standin -> agree_std
+   012293a0 standin -> agree_std
+   012293b0 standin -> agree_std
+   012293c0 standin -> agree_std
+   012293d0 standin -> agree_std
+   012299e0 standin -> agree_std
+   012299f0 standin -> agree_std
+   0122acd0 standin -> agree_std
+   0122ace0 standin -> agree_std
+   0122acf0 standin -> agree_std

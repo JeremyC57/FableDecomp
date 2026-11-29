@@ -1,0 +1,2 @@
+00aeddc0	BAD	?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z -> none	00aeddc0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00aee940	BAD	?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z -> none	00aee940	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

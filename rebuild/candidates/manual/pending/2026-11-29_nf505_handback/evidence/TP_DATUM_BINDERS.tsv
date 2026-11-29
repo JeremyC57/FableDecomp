@@ -1,0 +1,34 @@
+datum	status_now	pdb_spelling	binder_witness	bound_spelling	verdict
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0048f230	?g_pGameUI@@3PAUCGameUI@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0064a515	?g_pPlayerGui@NPlayerGui@@3PAUCPlayerGui@1@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0077d3e0	?g_singleton_13b8790@@3PAUCSingletonTarget@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	008918c0	?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	00891c30	?g_gameObj@@3PAUGameObj@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	00892030	?g_obj@@3PAUCObj@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	00892050	?g_hud@@3PAUCHud@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	008922c0	?g_cutscene@@3PAUInner@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0089d600	?g_pPlayerGui@@3PAUCPlayerGuiCalls_Retail@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	008b7640	?g_pGameUI_013b8790@@3PAUCGameUI@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	004a0220	?g_pPlayerGui@@3PAVCPlayerGui@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	00717d40	?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	004b0b90	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	PDB
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	008a8440	?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0064f6dc	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	005eadc0	?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	004175e5	?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0089b110	?g_MovieTransitionState@@3PAUMovieTransitionState@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0047db73	?g_pGlobalGui@@3PAUGlobalGui@@A	STANDIN (blocks)
+013b8790	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	0048f1f4	?g_pGameUI@@3PAUCPlayerGui@@A	STANDIN (blocks)
+013ba854	split_fixable	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	00436fb0	?Instance@?$CTBaseSingleton@VCEngineManager@@@@2V?$CCountedPointer@VCEngineManager@@@@A	STANDIN (blocks)
+013ba854	split_fixable	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	00507650	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	PDB
+013caa28	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	00406e30	?g_pDriveManager@@3UCDriveManagerPointer@@A	STANDIN (blocks)
+013caa28	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	004a5a40	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	PDB
+013caa28	split_fixable	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	009a60d0	?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A	STANDIN (blocks)
+013caa40	split_fixable	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	00414c90	?Instance@?$CTBaseSingleton@VCConsole@@@@2V?$CCountedPointer@VCConsole@@@@A	STANDIN (blocks)
+013caa40	split_fixable	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	00687f80	?g_pConsole@@3UCCountedPointer_CConsole@@A	STANDIN (blocks)
+013caa40	split_fixable	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	00435530	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	PDB
+013caa68	split_fixable	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	00414ce0	?g_CodeSectionManagerSingleton@@3UCCountedCodeSectionManagerPointer@@A	STANDIN (blocks)
+013caa68	split_fixable	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	009bcf70	?Instance@?$CTBaseSingleton@VCCodeSectionManager@@@@2V?$CCountedPointer@VCCodeSectionManager@@@@A	STANDIN (blocks)
+013caa68	split_fixable	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	004b3a20	?g_pCodeSectionManager@@3UCCodeSectionManagerPointer@@A	STANDIN (blocks)
+013caa68	split_fixable	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	00cb5b90	?g_pParticleMorphManager@@3UCParticleMorphManagerPointer@@A	STANDIN (blocks)
+013caa68	split_fixable	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	004b3ce0	?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A	PDB

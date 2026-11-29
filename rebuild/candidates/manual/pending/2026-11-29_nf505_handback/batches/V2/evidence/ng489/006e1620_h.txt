@@ -1,0 +1,54 @@
+006e1620 CTCDParticleEmitter::FrameUpdate RELOCATION_MATCH
+FAIL 0040f020 +20f   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c73d0 +ae    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004c9b80 +16d   split_fixable    ?Kill@CThing@@QAEX_N@Z   [landed: ?Kill@CThing@NCreatureMode@@QAEX_N@Z,?Kill@CThing@X_006e11f0@@QAEX_N@Z]
+OK   00686d60 +32    agree_pdb        ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
+OK   006af570 +dc    agree_pdb        ??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z
+OK   006b0460 +98    agree_pdb        ?GetOrientationInterpolator@CTCPhysicsBase@@QBEXAAVC3DOrientationInterpolator@@@Z
+OK   006dfda0 +1ea   agree_pdb        ?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+OK   006dffb0 +235   agree_pdb        ?UpdateEmitterThingAttachment@CTCDParticleEmitter@@QAEX_NM@Z
+FAIL 006e0230 +24a   split_fixable    ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z   [landed: ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z]
+OK   006e0690 +1b3   agree_pdb        ?SetParticleCreationDisabled@CTCDParticleEmitter@@IAEX_N@Z
+OK   006e0df0 +197   agree_pdb        ?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ
+OK   006e14e0 +2b    agree_pdb        ?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ
+FAIL 006e1620 self   agree_unverified ?FrameUpdate@CTCDParticleEmitter@@QAEXXZ
+OK   0099a2d0 +80    split_fixable    ??0CBaseClass@@QAE@XZ   [landed: ??0CBase@N_0099a2d0@@QAE@XZ,??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ,??0CBaseClass@NFoot008f7bd0@@QAE@XZ,??0CBaseNative@@QAE@XZ]
+OK   0099a2e0 +109   split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   00a01b50 +159   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00aeddc0 +e4    agree_pdb        ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
+OK   00aede60 +100   agree_pdb        ?SetOrientation@CParticleEmitter@NParticleEngine@@QAEXABVC3DOrientationInterpolator@@@Z
+OK   01239824 +8f    agree_pdb        ??_7C3DOrientationInterpolator@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DOrientationInterpolator: #include "engine/C3DOrientationInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DPositionInterpolator: #include "engine/C3DPositionInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleEmitter: #include "engine/CParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseClass: #include "engine/CBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DOrientationInterpolator: #include "engine/C3DOrientationInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DPositionInterpolator: #include "engine/C3DPositionInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CParticleEmitter: #include "engine/CParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL LOCAL_CLASS CParticleCreationParameters: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInterface47: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCameraLocation: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCameraManager: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (36)

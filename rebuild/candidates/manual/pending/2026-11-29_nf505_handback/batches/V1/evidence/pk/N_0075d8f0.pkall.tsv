@@ -1,0 +1,14 @@
+# leaf ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ
+# leaf ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 242 bytes v retail 70; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NEQ	NEQ	004365b0	b	pickany	121	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NEQ	NEQ	00410de0	b,c	pickany	87	63	n	n	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+NEQ	NEQ	004118c0	b	pickany	88	-	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	192	-	n	n	??$PeekTC@$$CBUCTCCameraShape@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCCameraShape@@@Z

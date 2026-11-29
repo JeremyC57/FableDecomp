@@ -1,0 +1,14 @@
+00815ce0 NHitLocations::CPhysicalPrimitiveCylinder::IsPosInside RELOCATION_MATCH
+OK   00661f90 +44    agree_pdb        ?GetCombatRadius@CThingCreatureBase@@QBEMXZ
+OK   008158d0 +19    split_fixable    ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z   [landed: ?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z]
+FAIL 00815ce0 self   agree_unverified ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@QBE_NABVCThing@@ABVC3DVector@@@Z
+OK   0129ba3c +10c   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL LOCAL_CLASS CPhysicalPrimitiveCylinder: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

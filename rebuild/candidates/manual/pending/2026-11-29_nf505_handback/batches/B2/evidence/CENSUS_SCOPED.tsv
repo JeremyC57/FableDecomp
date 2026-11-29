@@ -1,0 +1,11 @@
+# NF505 B2 scoped census (tools/tcensus504.sh b2): the 22 landed sources naming 0x013CA818 / 0x013CA81C, both CTBaseSingleton and CFileInstaller, or CFileInstallerSingleton, compiled at HEAD; every symbol-table line naming the old Instance spelling, the PDB PClass spelling or CFileInstallerSingleton (sec=0: an UNDEF reference; sec>0: a definition).
+# compiled: 0x00404440, 0x00404490, 0x00414ce0, 0x0042e3ce, 0x0042ec7c, 0x00599e3f, 0x0059a238, 0x0098e320, 0x009c33a0, 0x009c3530, 0x009c3590, 0x009c3660, 0x009c37a0, 0x009c3820, 0x009c38c0, 0x009c3c20, 0x009c4420, 0x009c4440, 0x009c5690, 0x009c5870, 0x01224090, 0x0122a740
+00404440	sec=0	?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A
+00404490	sec=0	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+0042e3ce	sec=0	?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A
+00599e3f	sec=0	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+0059a238	sec=0	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+0098e320	sec=0	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+009c4440	sec=0	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+01224090	sec=8	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+0122a740	sec=8	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A

@@ -1,0 +1,13 @@
+class	identifier	header	virtual	line
+CTCDivineWrath	OnCreate	engine/CTCDivineWrath.h	virtual	virtual void OnCreate();
+CTCCreatureGroupBoastingCrowd	FrameUpdate	engine/CTCCreatureGroupBoastingCrowd.h	virtual	virtual void FrameUpdate();
+CTCInventory	OnCreate	engine/CTCInventory.h	virtual	virtual void OnCreate();
+CTCDParticleEmitter	FrameUpdate	engine/CTCDParticleEmitter.h	virtual	virtual void FrameUpdate();
+CPhysicalPrimitiveSphere	Init	engine/NHitLocations_CPhysicalPrimitiveSphere.h	virtual	virtual bool Init(CPersistContext&,const CCharString&);
+CTCCreatureFlyInCircles	FrameUpdate	engine/CTCCreatureFlyInCircles.h	virtual	virtual void FrameUpdate();
+CParticleEmitter	ClearAllPrimitives	engine/CParticleEmitter.h	NOT_VIRTUAL	void ClearAllPrimitives(CIEngine*);
+CParticleEmitter	SetPosition	engine/CParticleEmitter.h	NOT_VIRTUAL	void SetPosition(const C3DPositionInterpolator&);
+CModeScreamerAggressive	FrameUpdate	engine/NCreatureMode_CModeScreamerAggressive.h	virtual	virtual void FrameUpdate();
+CModeBriarRoseConcentrate	FrameUpdate	engine/NCreatureMode_CModeBriarRoseConcentrate.h	virtual	virtual void FrameUpdate();
+CScriptModuleFOVZoom	Update	engine/NCameraModes_CScriptModuleFOVZoom.h	virtual	virtual void Update();
+CTCElectrocutedEffect	FrameUpdate	engine/CTCElectrocutedEffect.h	virtual	virtual void FrameUpdate();

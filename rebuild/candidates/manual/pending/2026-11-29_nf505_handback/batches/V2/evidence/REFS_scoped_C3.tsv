@@ -1,0 +1,13 @@
+symbol	status	addresses	locked_not_compiled
+?OnCreate@CTCInventory@@QAEXXZ	REFS	00582944	
+?FrameUpdate@CTCDParticleEmitter@@QAEXXZ	REFS	006e1620	
+?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ	REFS	00784500	
+?OnCreate@CTCDivineWrath@@QAEXXZ	REFS	0078f4d0	
+?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ	REFS	007ce420	
+?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ	REFS	007de030	
+?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	REFS	00816000	
+?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ	REFS	00852160,00852fd0	
+?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ	REFS	008da610	
+?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ	REFS	008e8760	
+?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z	REFS	00aeddc0	
+?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z	REFS	00aee940	

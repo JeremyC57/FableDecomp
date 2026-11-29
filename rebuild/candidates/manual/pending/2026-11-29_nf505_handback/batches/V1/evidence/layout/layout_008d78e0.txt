@@ -1,0 +1,28 @@
+== HEAD NCreatureMode::CModeJackOfBladesScream
+         0 | class NCreatureMode::CModeJackOfBladesScream
+         0 |   struct CModeStandBase (primary base)
+         0 |     (CModeStandBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[96] _body
+       104 |   unsigned char[52] _pad68
+       156 |   class CIntelligentPointer<class CThing> PEmitter
+       156 |     class CBaseIntelligentPointer (primary base)
+       156 |       (CBaseIntelligentPointer vftable pointer)
+       160 |       CBaseObjectPointer * PData
+           | [sizeof=164, align=4,
+           |  nvsize=164, nvalign=4]
+
+== NEW
+         0 | class NCreatureMode::CModeJackOfBladesScream
+         0 |   struct CModeStandBase (primary base)
+         0 |     (CModeStandBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[96] _body
+       104 |   unsigned char[52] _pad68
+       156 |   class CIntelligentPointer<class CThing> PEmitter
+       156 |     class CBaseIntelligentPointer (primary base)
+       156 |       (CBaseIntelligentPointer vftable pointer)
+       160 |       CBaseObjectPointer * PData
+           | [sizeof=164, align=4,
+           |  nvsize=164, nvalign=4]
+

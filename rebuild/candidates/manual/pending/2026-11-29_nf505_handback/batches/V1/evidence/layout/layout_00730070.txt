@@ -1,0 +1,60 @@
+== HEAD CTCDummyVillager
+         0 | class CTCDummyVillager
+         0 |   class CTCDummyVillagerBase (primary base)
+         0 |     class CTCBase (primary base)
+         0 |       (CTCBase vftable pointer)
+         4 |       CThing * Thing
+         8 |       unsigned char[4] _pad08
+        12 |   long DefType
+        16 |   class CIntelligentPointer<class CThingBuilding> HomeBuilding
+        16 |     class CBaseIntelligentPointer (primary base)
+        16 |       (CBaseIntelligentPointer vftable pointer)
+        20 |       void * PData
+        24 |   unsigned long long HomeBuildingUID
+        32 |   class CIntelligentPointer<class CThingBuilding> WorkBuilding
+        32 |     class CBaseIntelligentPointer (primary base)
+        32 |       (CBaseIntelligentPointer vftable pointer)
+        36 |       void * PData
+        40 |   unsigned long long WorkBuildingUID
+        48 |   class CIntelligentPointer<class CThingAICreature> Creature
+        48 |     class CBaseIntelligentPointer (primary base)
+        48 |       (CBaseIntelligentPointer vftable pointer)
+        52 |       void * PData
+        56 |   unsigned long long CreatureUID
+        64 |   long DayToBeRecreated
+        68 |   long FrameToBeRecreated
+        72 |   _Bool Respawnable
+        73 |   _Bool Guard
+           | [sizeof=80, align=8,
+           |  nvsize=80, nvalign=8]
+
+== NEW
+         0 | class CTCDummyVillager
+         0 |   class CTCDummyVillagerBase (primary base)
+         0 |     class CTCBase (primary base)
+         0 |       (CTCBase vftable pointer)
+         4 |       CThing * Thing
+         8 |       unsigned char[4] _pad08
+        12 |   long DefType
+        16 |   class CIntelligentPointer<class CThingBuilding> HomeBuilding
+        16 |     class CBaseIntelligentPointer (primary base)
+        16 |       (CBaseIntelligentPointer vftable pointer)
+        20 |       void * PData
+        24 |   unsigned long long HomeBuildingUID
+        32 |   class CIntelligentPointer<class CThingBuilding> WorkBuilding
+        32 |     class CBaseIntelligentPointer (primary base)
+        32 |       (CBaseIntelligentPointer vftable pointer)
+        36 |       void * PData
+        40 |   unsigned long long WorkBuildingUID
+        48 |   class CIntelligentPointer<class CThingAICreature> Creature
+        48 |     class CBaseIntelligentPointer (primary base)
+        48 |       (CBaseIntelligentPointer vftable pointer)
+        52 |       void * PData
+        56 |   unsigned long long CreatureUID
+        64 |   long DayToBeRecreated
+        68 |   long FrameToBeRecreated
+        72 |   _Bool Respawnable
+        73 |   _Bool Guard
+           | [sizeof=80, align=8,
+           |  nvsize=80, nvalign=8]
+

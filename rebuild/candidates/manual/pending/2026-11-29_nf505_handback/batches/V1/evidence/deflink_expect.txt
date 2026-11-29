@@ -1,0 +1,3 @@
+planted copy: 00415cf0.obj (row 00415cf0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z

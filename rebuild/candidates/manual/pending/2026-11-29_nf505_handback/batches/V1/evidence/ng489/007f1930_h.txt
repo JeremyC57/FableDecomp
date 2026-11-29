@@ -1,0 +1,32 @@
+007f1930 CTCDRumble::OnInitialActivate RELOCATION_MATCH
+OK   00449970 +a1    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +a8    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   004c73d0 +6f    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004c7ca0 +fb    agree_pdb        ?GetJoystickDeviceNumber@CThing@@QBEJXZ
+OK   00686a70 +48    agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   00686d40 +9a    agree_pdb        ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+OK   00699560 +79    split_fixable    ?SetEarthquakeAt@CGameCameraManager@@QAEXABVC3DVector@@MM_N@Z   [landed: ?SetEarthquakeAt@CCamObj@@QAEXPAVC3DVector@@MM_N@Z]
+OK   007f1840 +ee    agree_pdb        ?GetRumbleDistanceAttenuationAtPos@NRumble@@YIMABVC3DVector@@0@Z
+FAIL 007f1930 self   agree_unverified ?OnInitialActivate@CTCDRumble@@QAEXXZ
+FAIL 007f1ee0 +1b    split_fixable    ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z   [landed: ??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z,?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z]
+OK   00bfea70 +149   agree_pdb        __ftol2
+OK   01375550 +141   split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+OK   013b8388 +105   split_fixable    ?GPInputManager@@3PAVCInputManager@@A   [landed: ?PInputManager@@3PAVCInputManager@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointeeBase: #include "engine/CDefPointeeBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingBaseDef: #include "engine/CThingBaseDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameCameraManager: #include "engine/CGameCameraManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIGameCameraBase: #include "engine/CAIGameCameraBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputManager: #include "engine/CInputManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDRumble: #include "engine/CTCDRumble.h"
+FAIL LOCAL_CLASS CRumbleDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInitRumble: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CJoystickDevice: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CJoystickEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (19)

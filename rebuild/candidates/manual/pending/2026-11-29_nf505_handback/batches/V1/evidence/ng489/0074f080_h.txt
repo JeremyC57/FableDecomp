@@ -1,0 +1,9 @@
+0074f080 CTCContainerRewardHero::OnDie RELOCATION_MATCH
+FAIL 004365b0 +22    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   0074ec50 +57    agree_pdb        ?CreateItemPickupContainer@CTCContainerRewardHero@@IAEXXZ
+FAIL 0074f080 self   agree_unverified ?OnDie@CTCContainerRewardHero@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCContainerRewardHero: #include "engine/CTCContainerRewardHero.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCContainerRewardHero: #include "engine/CTCContainerRewardHero.h"
+FAIL LOCAL_CLASS CTCRewardsHandled: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,12 @@
+# leaf ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+# leaf ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CPreTransposedBoneMatrix@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Clamp@@YAMMMM@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VC4DVector@@@@QAEAAVC4DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@VC4DVector@@@@AAEPAVC4DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEAAVC4DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?SetPixelShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@VC4DVector@@@@QAEPAVC4DVector@@XZ
+EQ	EQ	009e1280	c	pickany	411	411	n	n	?PrepareForRender@CShaderRenderManager@@QAEXK@Z

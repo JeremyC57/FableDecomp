@@ -1,0 +1,52 @@
+== HEAD CParticleEmitter
+         0 | struct CParticleEmitter
+         0 |   (CParticleEmitter vftable pointer)
+         4 |   unsigned char[4] _base4
+         8 |   struct CParticleSystemPtrVector ParticleSystems
+         8 |     CParticleSystemPtr * m_first
+        12 |     CParticleSystemPtr * m_last
+        16 |     CParticleSystemPtr * m_end
+        20 |   unsigned char[36] UpdateParameters
+        56 |   class CEnginePrimitiveHandle PrimitiveGroupHandle
+        56 |     struct CBase (primary base)
+        56 |       (CBase vftable pointer)
+        60 |     struct CIVCountedPointer_Primitive Data
+        60 |       CEnginePrimitiveBase * m_p
+    64:0-2 |   unsigned short Priority
+    64:3-3 |   unsigned short IsScreenDisplacement
+    64:4-4 |   unsigned short ReadZBuffer
+    64:5-5 |   unsigned short Dead
+    64:6-6 |   unsigned short ParticleCreationDisabled
+    64:7-7 |   unsigned short ContinuousEmitter
+    65:0-0 |   unsigned short Initialised
+    65:1-1 |   unsigned short WaitingToSleep
+    65:2-2 |   unsigned short Sleeping
+    65:3-3 |   unsigned short Emitter2D
+    66:0-6 |   unsigned short Emitter2DLayer
+    68:0-0 |   unsigned char PreWaterEffect
+    68:1-1 |   unsigned char WaterEffect
+    68:2-2 |   unsigned char ZBufferWriteable
+    68:3-3 |   unsigned char Visible
+    68:4-4 |   unsigned char AlwaysUpdate
+    68:5-5 |   unsigned char DieIfOffsceen
+    68:6-6 |   unsigned char OffscreenUpdate
+    68:7-7 |   unsigned char ClipEffectToWeatherMask
+    69:0-0 |   unsigned char EnableDithering
+    69:1-1 |   unsigned char CalcBoundingSphereOnceOnly
+    69:2-2 |   unsigned char BoundingSphereValid
+    69:3-3 |   unsigned char ClearedParticles
+    69:4-4 |   unsigned char ClearedDecals
+        70 |   class C3DVector OldPos
+        70 |     float X
+        74 |     float Y
+        78 |     float Z
+        82 |   class C3DVector Velocity
+        82 |     float X
+        86 |     float Y
+        90 |     float Z
+           | [sizeof=94, align=1,
+           |  nvsize=94, nvalign=1]
+
+== NEW
+None
+

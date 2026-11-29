@@ -1,0 +1,5 @@
+# leaf ?Update@CScriptModuleGoToLookAt@NCameraModes@@QAEXXZ
+# leaf ?Update@CScriptModuleGoToLookAt@NCameraModes@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QBEPBUCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??CCIntelligentPointer_CThingConst@@QBEPBVCThing@@XZ

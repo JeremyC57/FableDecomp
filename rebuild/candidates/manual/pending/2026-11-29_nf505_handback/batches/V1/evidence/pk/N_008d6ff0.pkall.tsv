@@ -1,0 +1,4 @@
+# leaf ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+# leaf ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CBlendPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??0CAnimInit@@QAE@JJJJ_NKJ@Z

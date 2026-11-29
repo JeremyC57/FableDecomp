@@ -1,0 +1,4 @@
+# leaf ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+# leaf ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCurrentAction@CThingCreatureBase@@QBEPAVCCombatActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_DragonFireBeamOutOf@@UAE@XZ

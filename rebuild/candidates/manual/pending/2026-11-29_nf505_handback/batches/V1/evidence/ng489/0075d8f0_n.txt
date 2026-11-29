@@ -1,0 +1,2 @@
+0075d8f0 CTCCameraPointShapeActivationBase::IsLeafCriteriaMet DIFFER(70v70)
+NAME_GATE FAIL (row does not match: DIFFER(70v70))

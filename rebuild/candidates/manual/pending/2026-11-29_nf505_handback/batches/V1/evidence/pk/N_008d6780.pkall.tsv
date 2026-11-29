@@ -1,0 +1,4 @@
+# leaf ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+# leaf ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimFrameInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??0CAnimInit@@QAE@EKJJ_NKJ@Z

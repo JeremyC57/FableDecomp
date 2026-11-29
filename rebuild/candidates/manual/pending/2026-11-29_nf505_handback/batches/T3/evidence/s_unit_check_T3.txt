@@ -1,0 +1,33 @@
+# NF505 T3 s_unit_check (repo coordinator/s_unit_check.py, --objdir = the owners' compiled objects), the 15 T3 units only; addresses 0x-prefixed
+## real (thin Leaf _$E2): all units OK 239 FAIL 0
+OK	owner 0x0121ab3f	thin 0x01228fd9	
+OK	owner 0x0121ab77	thin 0x01228fed	
+OK	owner 0x0121abb1	thin 0x01229001	
+OK	owner 0x0121abce	thin 0x0122900b	
+OK	owner 0x0121abeb	thin 0x01229015	
+OK	owner 0x0121e0e0	thin 0x012293b0	
+OK	owner 0x0121e100	thin 0x012293c0	
+OK	owner 0x0121e120	thin 0x012293d0	
+OK	owner 0x0121e0c0	thin 0x012293a0	
+OK	owner 0x0121ed20	thin 0x012299f0	
+OK	owner 0x0121ed00	thin 0x012299e0	
+OK	owner 0x0121ab5a	thin 0x01228fe3	
+OK	owner 0x012246c0	thin 0x0122acf0	
+OK	owner 0x01224680	thin 0x0122acd0	
+OK	owner 0x012246a0	thin 0x0122ace0	
+## plant (planted control: each thin Leaf changed to the absent _$E9): all units OK 224 FAIL 15
+FAIL	owner 0x0121ab3f	thin 0x01228fd9	0x01228fd9 leaf not defined in the unit object
+FAIL	owner 0x0121ab77	thin 0x01228fed	0x01228fed leaf not defined in the unit object
+FAIL	owner 0x0121abb1	thin 0x01229001	0x01229001 leaf not defined in the unit object
+FAIL	owner 0x0121abce	thin 0x0122900b	0x0122900b leaf not defined in the unit object
+FAIL	owner 0x0121abeb	thin 0x01229015	0x01229015 leaf not defined in the unit object
+FAIL	owner 0x0121e0e0	thin 0x012293b0	0x012293b0 leaf not defined in the unit object
+FAIL	owner 0x0121e100	thin 0x012293c0	0x012293c0 leaf not defined in the unit object
+FAIL	owner 0x0121e120	thin 0x012293d0	0x012293d0 leaf not defined in the unit object
+FAIL	owner 0x0121e0c0	thin 0x012293a0	0x012293a0 leaf not defined in the unit object
+FAIL	owner 0x0121ed20	thin 0x012299f0	0x012299f0 leaf not defined in the unit object
+FAIL	owner 0x0121ed00	thin 0x012299e0	0x012299e0 leaf not defined in the unit object
+FAIL	owner 0x0121ab5a	thin 0x01228fe3	0x01228fe3 leaf not defined in the unit object
+FAIL	owner 0x012246c0	thin 0x0122acf0	0x0122acf0 leaf not defined in the unit object
+FAIL	owner 0x01224680	thin 0x0122acd0	0x0122acd0 leaf not defined in the unit object
+FAIL	owner 0x012246a0	thin 0x0122ace0	0x0122ace0 leaf not defined in the unit object

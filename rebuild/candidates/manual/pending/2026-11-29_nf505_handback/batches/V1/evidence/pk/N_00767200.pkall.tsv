@@ -1,0 +1,27 @@
+# leaf ?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z
+# leaf ?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z  source_a=yes  
+EQ_AMBIG	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004509f8	c	pickany	30	28	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	004b75e0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	004b77e0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	006f8fa0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0073d7a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0077e0a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	009a9940	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a3f730	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a6e570	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	00cd22a4	c	pickany	30	28	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@K@Z
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CDefPointerVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CDefPointerVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACDefPointerVector@@QAEAAV?$CDefPointer@$$CBVCThingBaseDef@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@QBEPBVCObjectAugmentationsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Min@J@@YAABJABJ0@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?DestroyRange@@YAXPAVCCharString@@0@Z
+EQ	EQ	00414ea0	b	pickany	49	49	n	n	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ

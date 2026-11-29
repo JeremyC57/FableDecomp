@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00b7eec0	HOLD	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	F2: NF505: HELD for ruling R505-4 (definer link 0 -> 2 LNK4006 against the FABLE_FORCEINLINE pick-any copies, pk EQ; R496-1 route)
+00b7f3b0	HOLD	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	F2: NF505: HELD for ruling R505-4 (definer link 0 -> 2 LNK4006 against the FABLE_FORCEINLINE pick-any copies, pk EQ; R496-1 route)

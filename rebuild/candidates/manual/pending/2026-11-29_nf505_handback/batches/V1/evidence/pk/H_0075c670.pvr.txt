@@ -1,0 +1,1 @@
+EQ  004aef50 22 ?IsSaving@CPersistContext@@QBE_NXZ 

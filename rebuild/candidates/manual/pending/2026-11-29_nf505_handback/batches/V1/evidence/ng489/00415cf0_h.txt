@@ -1,0 +1,6 @@
+00415cf0 NParticleEngine::CAEnvironmentInteraction::GetVectorParam MATCH
+FAIL 00415cf0 self   agree_unverified ?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@QBE?AVC3DVector@@ABVCCharString@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CAEnvironmentInteraction: #include "engine/CAEnvironmentInteraction.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAEnvironmentInteraction: #include "engine/CAEnvironmentInteraction.h"
+NAME_GATE FAIL (4)

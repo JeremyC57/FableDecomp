@@ -1,0 +1,30 @@
+== HEAD CTCCameraPointGeneralCase
+         0 | class CTCCameraPointGeneralCase
+         0 |   (CTCCameraPointGeneralCase vftable pointer)
+         4 |   unsigned char[60] _base04
+        64 |   float CameraStringLength
+        68 |   float CameraCageRadius
+        72 |   float CameraHeightOffset
+        76 |   _Bool AllowRightStickZoom
+        77 |   _Bool AllowRightStickRotation
+        78 |   _Bool AllowZTarget
+        79 |   _Bool AutoGoBehind
+        80 |   float AutoGoBehindTime
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]
+
+== NEW
+         0 | class CTCCameraPointGeneralCase
+         0 |   (CTCCameraPointGeneralCase vftable pointer)
+         4 |   unsigned char[60] _base04
+        64 |   float CameraStringLength
+        68 |   float CameraCageRadius
+        72 |   float CameraHeightOffset
+        76 |   _Bool AllowRightStickZoom
+        77 |   _Bool AllowRightStickRotation
+        78 |   _Bool AllowZTarget
+        79 |   _Bool AutoGoBehind
+        80 |   float AutoGoBehindTime
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]
+

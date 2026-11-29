@@ -1,0 +1,86 @@
+## HEAD set (10 objects): 00582944/work 006e1620/work 00784500/work 0078f4d0/work 007ce420/work 007de030/work 00816000/work 008da610/work 008e8760/work 00741390/rs_C3
+duplicates 0
+UNRESOLVED 1 ?ChangeMode@CTCCreatureFlyInCircles@@IAEXXZ
+UNRESOLVED 1 ?CheckForHits@CTCCreatureFlyInCircles@@IAEXXZ
+UNRESOLVED 1 ?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ
+UNRESOLVED 1 ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z
+UNRESOLVED 1 ?FindHitEvent@CModeBriarRoseConcentrate@NCreatureMode@@AAE_NXZ
+UNRESOLVED 1 ?GetAnimFilter@CModeScreamerAggressive@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+UNRESOLVED 1 ?GetType@CModeScreamerAggressive@NCreatureMode@@UBEKXZ
+UNRESOLVED 1 ?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ
+UNRESOLVED 1 ?OnActivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?OnCreate@CTCInventoryBase@@QAEXXZ
+UNRESOLVED 1 ?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?PlayLoopAnim@CTCCreatureFlyInCircles@@IAEXXZ
+UNRESOLVED 1 ?SetPDef@CTCInventoryBase@@QAEXJ@Z
+UNRESOLVED 1 ?SetParticleCreationDisabled@CTCDParticleEmitter@@IAEX_N@Z
+UNRESOLVED 1 ?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z
+UNRESOLVED 1 ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z
+UNRESOLVED 1 ?UpdateEmitterThingAttachment@CTCDParticleEmitter@@QAEX_NM@Z
+UNRESOLVED 1 ?UpdateFlight@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z
+UNRESOLVED 1 ?UpdateSwoop@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z
+DEFINED ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z in 00741390.obj
+DEFINED ??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ in 00741390.obj
+DEFINED ??_7CModeScreamerAggressive@NCreatureMode@@6B@ in 00741390.obj
+DEFINED ??_ECModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z in 00741390.obj
+DEFINED ??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z in 00741390.obj
+DEFINED ?ApplyTint@CTCElectrocutedEffect@@QAEXPAVCThing@@M@Z in 007ce420.obj
+DEFINED ?Channel@CTCElectrocutedEffect@@SAEJMJ@Z in 007ce420.obj
+DEFINED ?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd@@QAE_NXZ in 00784500.obj
+DEFINED ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ in 008e8760.obj
+DEFINED ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ in 008da610.obj
+DEFINED ?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ in 007de030.obj
+DEFINED ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ in 00784500.obj
+DEFINED ?FrameUpdate@CTCDParticleEmitter@@UAEXXZ in 006e1620.obj
+DEFINED ?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ in 007ce420.obj
+DEFINED ?GetPhysics@CTCDivineWrath@@QBEPAVCTCPhysicsBase@@XZ in 0078f4d0.obj
+DEFINED ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z in 00816000.obj
+DEFINED ?IsHeroAlive@CTCCreatureGroupBoastingCrowd@@QBE_NXZ in 00784500.obj
+DEFINED ?OnCreate@CTCDivineWrath@@UAEXXZ in 0078f4d0.obj
+DEFINED ?OnCreate@CTCInventory@@UAEXXZ in 00582944.obj
+DEFINED ?SetPositionFrom@CTCDParticleEmitter@@QAEXVC3DVector@@@Z in 006e1620.obj
+## new set (11 objects): 00582944/work 006e1620/work 00784500/work 0078f4d0/work 007ce420/work 007de030/work 00816000/work 008da610/work 008e8760/work 00741390/rs_C3 d/plant_V2
+duplicates 2
+  DUP __thiscall CDefClassBase::GetSubDef<class CCreatureDef>(class CDefPointer<class CCreatureDef const> *)const " (??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z) already defined in 00582944.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall CTCInventory::OnCreate(void)" (?OnCreate@CTCInventory@@UAEXXZ) already defined in 00582944.obj; second definition ignored
+UNRESOLVED 1 ?ChangeMode@CTCCreatureFlyInCircles@@IAEXXZ
+UNRESOLVED 1 ?CheckForHits@CTCCreatureFlyInCircles@@IAEXXZ
+UNRESOLVED 1 ?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ
+UNRESOLVED 1 ?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z
+UNRESOLVED 1 ?FindHitEvent@CModeBriarRoseConcentrate@NCreatureMode@@AAE_NXZ
+UNRESOLVED 1 ?GetAnimFilter@CModeScreamerAggressive@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+UNRESOLVED 1 ?GetType@CModeScreamerAggressive@NCreatureMode@@UBEKXZ
+UNRESOLVED 1 ?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ
+UNRESOLVED 1 ?OnActivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+UNRESOLVED 2 ?OnCreate@CTCInventoryBase@@QAEXXZ
+UNRESOLVED 1 ?OnDeactivate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?PlayLoopAnim@CTCCreatureFlyInCircles@@IAEXXZ
+UNRESOLVED 2 ?SetPDef@CTCInventoryBase@@QAEXJ@Z
+UNRESOLVED 1 ?SetParticleCreationDisabled@CTCDParticleEmitter@@IAEX_N@Z
+UNRESOLVED 2 ?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z
+UNRESOLVED 1 ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z
+UNRESOLVED 1 ?UpdateEmitterThingAttachment@CTCDParticleEmitter@@QAEX_NM@Z
+UNRESOLVED 1 ?UpdateFlight@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z
+UNRESOLVED 1 ?UpdateSwoop@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z
+DEFINED ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z in 00741390.obj
+DEFINED ??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ in 00741390.obj
+DEFINED ??_7CModeScreamerAggressive@NCreatureMode@@6B@ in 00741390.obj
+DEFINED ??_ECModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z in 00741390.obj
+DEFINED ??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z in 00741390.obj
+DEFINED ?ApplyTint@CTCElectrocutedEffect@@QAEXPAVCThing@@M@Z in 007ce420.obj
+DEFINED ?Channel@CTCElectrocutedEffect@@SAEJMJ@Z in 007ce420.obj
+DEFINED ?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd@@QAE_NXZ in 00784500.obj
+DEFINED ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ in 008e8760.obj
+DEFINED ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ in 008da610.obj
+DEFINED ?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ in 007de030.obj
+DEFINED ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ in 00784500.obj
+DEFINED ?FrameUpdate@CTCDParticleEmitter@@UAEXXZ in 006e1620.obj
+DEFINED ?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ in 007ce420.obj
+DEFINED ?GetPhysics@CTCDivineWrath@@QBEPAVCTCPhysicsBase@@XZ in 0078f4d0.obj
+DEFINED ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z in 00816000.obj
+DEFINED ?IsHeroAlive@CTCCreatureGroupBoastingCrowd@@QBE_NXZ in 00784500.obj
+DEFINED ?OnCreate@CTCDivineWrath@@UAEXXZ in 0078f4d0.obj
+DEFINED ?OnCreate@CTCInventory@@UAEXXZ in 00582944.obj
+DEFINED ?SetPositionFrom@CTCDParticleEmitter@@QAEXVC3DVector@@@Z in 006e1620.obj
+## diff HEAD -> new
+LK_DONE

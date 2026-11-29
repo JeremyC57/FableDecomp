@@ -1,0 +1,80 @@
+== HEAD CTCFireballSpell
+         0 | class CTCFireballSpell
+         0 |   (CTCFireballSpell vftable pointer)
+         4 |   CThingCreatureBase * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   struct CWillButtonHelperTimer Timer
+        12 |     long ButtonHeldDownTimer
+        16 |     long WillAccumulatedLevel
+        20 |     unsigned char[8] PCreature
+        28 |     long MyAbility
+        32 |     long CurrentState
+        36 |     void *[3] WillPowerUpAccumulatedTimings
+        48 |     float MaxNumberLevels
+        52 |     float CurMaxLevels
+        56 |     _Bool WillIncrementedFlag
+        57 |     _Bool UpdateAccLevel
+        58 |     _Bool IsAICasting
+        59 |     _Bool IsAIHoldingDown
+        60 |     long LevelToCast
+        64 |   CDefClassBase * PDef
+        68 |   unsigned long InitLoopingSound
+        72 |   class CIntelligentPointer<class CThing> FireballBuildUpEffect
+        72 |     class CBaseIntelligentPointer (primary base)
+        72 |       (CBaseIntelligentPointer vftable pointer)
+        76 |       CBaseObjectPointer * PData
+        80 |   _Bool ImmediateCastMode
+        81 |   _Bool OneAnimCastMode
+        82 |   unsigned char[8] PTarget
+        90 |   unsigned char[8] PItemRemoved
+       100 |   long WeaponState
+       104 |   _Bool LeftHandAnim
+       108 |   class CCharString FireballAttachmentName
+       108 |     CCharStringData * PStringData
+       112 |   _Bool StartEffect
+       116 |   long MaxLevelAllowableByStamina
+       120 |   long ReleaseDelayFrameCount
+       124 |   _Bool SpellFinished
+           | [sizeof=128, align=4,
+           |  nvsize=128, nvalign=4]
+
+== NEW
+         0 | class CTCFireballSpell
+         0 |   (CTCFireballSpell vftable pointer)
+         4 |   CThingCreatureBase * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   struct CWillButtonHelperTimer Timer
+        12 |     long ButtonHeldDownTimer
+        16 |     long WillAccumulatedLevel
+        20 |     unsigned char[8] PCreature
+        28 |     long MyAbility
+        32 |     long CurrentState
+        36 |     void *[3] WillPowerUpAccumulatedTimings
+        48 |     float MaxNumberLevels
+        52 |     float CurMaxLevels
+        56 |     _Bool WillIncrementedFlag
+        57 |     _Bool UpdateAccLevel
+        58 |     _Bool IsAICasting
+        59 |     _Bool IsAIHoldingDown
+        60 |     long LevelToCast
+        64 |   CDefClassBase * PDef
+        68 |   unsigned long InitLoopingSound
+        72 |   class CIntelligentPointer<class CThing> FireballBuildUpEffect
+        72 |     class CBaseIntelligentPointer (primary base)
+        72 |       (CBaseIntelligentPointer vftable pointer)
+        76 |       CBaseObjectPointer * PData
+        80 |   _Bool ImmediateCastMode
+        81 |   _Bool OneAnimCastMode
+        82 |   unsigned char[8] PTarget
+        90 |   unsigned char[8] PItemRemoved
+       100 |   long WeaponState
+       104 |   _Bool LeftHandAnim
+       108 |   class CCharString FireballAttachmentName
+       108 |     CCharStringData * PStringData
+       112 |   _Bool StartEffect
+       116 |   long MaxLevelAllowableByStamina
+       120 |   long ReleaseDelayFrameCount
+       124 |   _Bool SpellFinished
+           | [sizeof=128, align=4,
+           |  nvsize=128, nvalign=4]
+

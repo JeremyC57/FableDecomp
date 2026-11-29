@@ -1,0 +1,7 @@
+# leaf ?SetAction@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@ABVCCharString@@@Z
+# leaf ?SetAction@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@ABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@CGameActionList@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?create_node@CGameActionList@NUISystem@@QAEPAUnode@12@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?insert@CGameActionList@NUISystem@@QAEXPAUnode@12@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@CGameActionList@NUISystem@@QAEXABJ@Z

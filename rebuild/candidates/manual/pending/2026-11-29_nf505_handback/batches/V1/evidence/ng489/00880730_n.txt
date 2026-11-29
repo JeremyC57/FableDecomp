@@ -1,0 +1,14 @@
+00880730 CTCPhysicsBase::HasCollidedWithThingFromTo RELOCATION_MATCH
+OK   006afd30 +c     agree_pdb        ?IsPhysicsMeshTypeMesh@CTCPhysicsBase@@QBE_NXZ
+OK   006b0170 +6b    split_fixable    ?IsPhysicsMeshTypeCylinder@CTCPhysicsBase@@QBE_NXZ   [landed: ?CTCPhysicsBase_IsPhysicsMeshTypeCylinder@@YI_NPAVCTCPhysicsBase@@@Z]
+OK   008802b0 +81    agree_pdb        ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+DEBT 008803e0 +99    split_unknown    ?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z   [landed: ?HasSphereSphereCollidedAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z]
+OK   00880640 +27    agree_pdb        ?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+OK   00880730 self   agree_pdb        ?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+OK   013b86ec +34    agree_pdb        ?GJossTestPhysics@NGlobalConsole@@3_NA
+FAIL SHARED_HEADER_AVAILABLE (row) CPhysicsCollideResponse: #include "engine/CPhysicsCollideResponse.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPhysicsCollideResponse: #include "engine/CPhysicsCollideResponse.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+NAME_GATE FAIL (5)

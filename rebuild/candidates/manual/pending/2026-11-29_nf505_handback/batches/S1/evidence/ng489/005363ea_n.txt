@@ -1,0 +1,16 @@
+005363ea NUISystem::CList::ScrollToFirstChild RELOCATION_MATCH
+OK   005363ea self   agree_pdb        ?ScrollToFirstChild@CList@NUISystem@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CList: #include "engine/CList.h"
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CUIIconsDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIconsDefPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CActionPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CStateHolder: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

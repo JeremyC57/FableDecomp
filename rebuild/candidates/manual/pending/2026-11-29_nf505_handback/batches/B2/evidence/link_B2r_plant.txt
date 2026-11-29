@@ -1,0 +1,131 @@
+## HEAD set (21 objects): 00404440/work 0042e3ce/work 00404490/tc_b2 00414ce0/tc_b2 0042ec7c/tc_b2 00599e3f/tc_b2 0059a238/tc_b2 0098e320/tc_b2 009c33a0/tc_b2 009c3530/tc_b2 009c3590/tc_b2 009c3660/tc_b2 009c37a0/tc_b2 009c3820/tc_b2 009c38c0/tc_b2 009c3c20/tc_b2 009c4420/tc_b2 009c4440/tc_b2 009c5690/tc_b2 009c5870/tc_b2 01224090/tc_b2
+duplicates 5
+  DUP EEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4FRONTEND_SCREEN@@@Z) already defined in 00599e3f.obj; second definition ignored
+  DUP 009c3530.obj : warning LNK4006: "protected: static void __fastcall CFileInstaller::SetDirtyDiscError(bool)" (?SetDirtyDiscError@CFileInstaller@@KIX_N@Z) already defined in 009c33a0.obj; second definition ignored
+  DUP 009c37a0.obj : warning LNK4006: "protected: static void __fastcall CFileInstaller::SetDirtyDiscError(bool)" (?SetDirtyDiscError@CFileInstaller@@KIX_N@Z) already defined in 009c33a0.obj; second definition ignored
+  DUP 009c3820.obj : warning LNK4006: "protected: static void __fastcall CFileInstaller::SetDirtyDiscError(bool)" (?SetDirtyDiscError@CFileInstaller@@KIX_N@Z) already defined in 009c33a0.obj; second definition ignored
+  DUP 009c38c0.obj : warning LNK4006: "public: void __thiscall CFileInstaller::CActiveFile::OnWriteFinished(void)" (?OnWriteFinished@CActiveFile@CFileInstaller@@QAEXXZ) already defined in 009c33a0.obj; second definition ignored
+UNRESOLVED 2 ??0CFileInstaller@@QAE@XZ
+UNRESOLVED 1 ?AllocateBuffer@CFileInstaller@@IAEPAVCBufferChunk@1@_N@Z
+UNRESOLVED 1 ?DecompressionThreadMain@CFileInstaller@@IAEXXZ
+UNRESOLVED 9 ?DirtyDisc@CFileInstaller@@1_NA
+UNRESOLVED 1 ?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+UNRESOLVED 1 ?IsComplete@CFileInstaller@@QBE_NXZ
+UNRESOLVED 1 ?Pause@CFileInstaller@@QAEXXZ
+UNRESOLVED 1 ?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z
+UNRESOLVED 1 ?ProcessActiveFileForWrite@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+UNRESOLVED 1 ?ProcessAlways@CFileInstaller@@IAEXXZ
+UNRESOLVED 1 ?ProcessReads@CFileInstaller@@IAEXXZ
+UNRESOLVED 3 ?Unpause@CFileInstaller@@QAEXXZ
+DEFINED ??$_Destroy@PAVCActiveRead@CFileInstaller@@@std@@YAXPAPAVCActiveRead@CFileInstaller@@@Z in 009c3c20.obj
+DEFINED ??0?$CCountedPointer@VCFileInstaller@@@@QAE@XZ in 01224090.obj
+DEFINED ??0?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@ABU01@@Z in 009c3c20.obj
+DEFINED ??0?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 009c3c20.obj
+DEFINED ??0?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ in 009c3c20.obj
+DEFINED ??0?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Nonconst_traits@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 009c3c20.obj
+DEFINED ??0CPendingWrite@CFileInstaller@@QAE@KKPAVCBufferChunk@1@@Z in 009c3c20.obj
+DEFINED ??1?$CCountedPointer@VCFileInstaller@@@@QAE@XZ in 01224090.obj
+DEFINED ??4?$CCountedPointer@VCFileInstaller@@@@QAEAAV0@PAVCFileInstaller@@@Z in 00404440.obj
+DEFINED ??C?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QBEPBVCFileInfo@CFileInstaller@@XZ in 009c33a0.obj
+DEFINED ??D?$CCountedPointer@VCFileInstaller@@@@QBEAAVCFileInstaller@@XZ in 009c4440.obj
+DEFINED ??D?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QBEAAPAVCActiveRead@CFileInstaller@@XZ in 009c3c20.obj
+DEFINED ??E?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEAAU01@XZ in 009c3c20.obj
+DEFINED ?BeginDecompressionThread@CFileInstaller@@KAXPAX@Z in 009c4420.obj
+DEFINED ?BeginThread@CFileInstaller@@KAXPAX@Z in 009c5870.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCFileInstaller@@@@SIXPAX@Z in 00404490.obj
+DEFINED ?Exists@?$CTBaseSingleton@VCFileInstaller@@@@SA_NXZ in 0042e3ce.obj
+DEFINED ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ in 00404440.obj
+DEFINED ?IsAllocated@?$CTBaseSingleton@VCFileInstaller@@@@SI_NXZ in 00599e3f.obj
+DEFINED ?IsFileCopyNecessary@CFileInstaller@@IBE_NAAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z in 009c4440.obj
+DEFINED ?IsNull@?$CCountedPointer@VCFileInstaller@@@@QBE_NXZ in 009c4440.obj
+DEFINED ?OnFileReadCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z in 009c37a0.obj
+DEFINED ?OnFileWriteCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z in 009c3820.obj
+DEFINED ?OnWriteFinished@CActiveFile@CFileInstaller@@QAEXXZ in 009c33a0.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A in 01224090.obj
+DEFINED ?ProcessActiveFileForDecompression@CFileInstaller@@IAEXAAVCActiveFile@1@@Z in 009c3c20.obj
+DEFINED ?Release@?$CTBaseSingleton@VCFileInstaller@@@@SIXXZ in 00404490.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCFileInstaller@@@@QAEXXZ in 00404490.obj
+DEFINED ?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z in 00404490.obj
+DEFINED ?SetDirtyDiscError@CFileInstaller@@KIX_N@Z in 009c33a0.obj
+DEFINED ?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z in 009c3590.obj
+DEFINED ?StartWritingFile@CFileInstaller@@IAEXAAVCActiveFile@1@K@Z in 009c3660.obj
+DEFINED ?ThreadMain@CFileInstaller@@IAEXXZ in 009c5690.obj
+DEFINED ?_M_create_node@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@IAEPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@ABVCPendingWrite@CFileInstaller@@@Z in 009c3c20.obj
+DEFINED ?allocate@?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@IPBX@Z in 009c3c20.obj
+DEFINED ?begin@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@2@XZ in 009c3c20.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@PAVCActiveRead@CFileInstaller@@@2@I@Z in 009c3c20.obj
+DEFINED ?empty@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QBE_NXZ in 009c5690.obj
+DEFINED ?empty@?$list@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QBE_NXZ in 009c5690.obj
+DEFINED ?empty@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QBE_NXZ in 009c5690.obj
+DEFINED ?end@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@2@XZ in 009c3c20.obj
+DEFINED ?end@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Nonconst_traits@VCPendingWrite@CFileInstaller@@@std@@@2@XZ in 009c3c20.obj
+DEFINED ?erase@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@2@U32@@Z in 009c3c20.obj
+DEFINED ?insert@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Nonconst_traits@VCPendingWrite@CFileInstaller@@@std@@@2@U32@ABVCPendingWrite@CFileInstaller@@@Z in 009c3c20.obj
+DEFINED ?push_back@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXABVCPendingWrite@CFileInstaller@@@Z in 009c3c20.obj
+## new set (22 objects): 00404440/work 0042e3ce/work 00404490/tc_b2 00414ce0/tc_b2 0042ec7c/tc_b2 00599e3f/tc_b2 0059a238/tc_b2 0098e320/tc_b2 009c33a0/tc_b2 009c3530/tc_b2 009c3590/tc_b2 009c3660/tc_b2 009c37a0/tc_b2 009c3820/tc_b2 009c38c0/tc_b2 009c3c20/tc_b2 009c4420/tc_b2 009c4440/tc_b2 009c5690/tc_b2 009c5870/tc_b2 01224090/tc_b2 d/plant_B2r
+duplicates 6
+  DUP EEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4FRONTEND_SCREEN@@@Z) already defined in 00599e3f.obj; second definition ignored
+  DUP 009c3530.obj : warning LNK4006: "protected: static void __fastcall CFileInstaller::SetDirtyDiscError(bool)" (?SetDirtyDiscError@CFileInstaller@@KIX_N@Z) already defined in 009c33a0.obj; second definition ignored
+  DUP 009c37a0.obj : warning LNK4006: "protected: static void __fastcall CFileInstaller::SetDirtyDiscError(bool)" (?SetDirtyDiscError@CFileInstaller@@KIX_N@Z) already defined in 009c33a0.obj; second definition ignored
+  DUP 009c3820.obj : warning LNK4006: "protected: static void __fastcall CFileInstaller::SetDirtyDiscError(bool)" (?SetDirtyDiscError@CFileInstaller@@KIX_N@Z) already defined in 009c33a0.obj; second definition ignored
+  DUP 009c38c0.obj : warning LNK4006: "public: void __thiscall CFileInstaller::CActiveFile::OnWriteFinished(void)" (?OnWriteFinished@CActiveFile@CFileInstaller@@QAEXXZ) already defined in 009c33a0.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "public: void __thiscall NUISystem::CFrontEndManager::Update(float)" (?Update@CFrontEndManager@NUISystem@@QAEXM@Z) already defined in 00599e3f.obj; second definition ignored
+UNRESOLVED 2 ??0CFileInstaller@@QAE@XZ
+UNRESOLVED 1 ?AllocateBuffer@CFileInstaller@@IAEPAVCBufferChunk@1@_N@Z
+UNRESOLVED 1 ?DecompressionThreadMain@CFileInstaller@@IAEXXZ
+UNRESOLVED 9 ?DirtyDisc@CFileInstaller@@1_NA
+UNRESOLVED 1 ?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+UNRESOLVED 1 ?IsComplete@CFileInstaller@@QBE_NXZ
+UNRESOLVED 1 ?Pause@CFileInstaller@@QAEXXZ
+UNRESOLVED 1 ?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z
+UNRESOLVED 1 ?ProcessActiveFileForWrite@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+UNRESOLVED 1 ?ProcessAlways@CFileInstaller@@IAEXXZ
+UNRESOLVED 1 ?ProcessReads@CFileInstaller@@IAEXXZ
+UNRESOLVED 4 ?Unpause@CFileInstaller@@QAEXXZ
+DEFINED ??$_Destroy@PAVCActiveRead@CFileInstaller@@@std@@YAXPAPAVCActiveRead@CFileInstaller@@@Z in 009c3c20.obj
+DEFINED ??0?$CCountedPointer@VCFileInstaller@@@@QAE@XZ in 01224090.obj
+DEFINED ??0?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@ABU01@@Z in 009c3c20.obj
+DEFINED ??0?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 009c3c20.obj
+DEFINED ??0?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ in 009c3c20.obj
+DEFINED ??0?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Nonconst_traits@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 009c3c20.obj
+DEFINED ??0CPendingWrite@CFileInstaller@@QAE@KKPAVCBufferChunk@1@@Z in 009c3c20.obj
+DEFINED ??1?$CCountedPointer@VCFileInstaller@@@@QAE@XZ in 01224090.obj
+DEFINED ??4?$CCountedPointer@VCFileInstaller@@@@QAEAAV0@PAVCFileInstaller@@@Z in 00404440.obj
+DEFINED ??C?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QBEPBVCFileInfo@CFileInstaller@@XZ in 009c33a0.obj
+DEFINED ??D?$CCountedPointer@VCFileInstaller@@@@QBEAAVCFileInstaller@@XZ in 009c4440.obj
+DEFINED ??D?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QBEAAPAVCActiveRead@CFileInstaller@@XZ in 009c3c20.obj
+DEFINED ??E?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEAAU01@XZ in 009c3c20.obj
+DEFINED ?BeginDecompressionThread@CFileInstaller@@KAXPAX@Z in 009c4420.obj
+DEFINED ?BeginThread@CFileInstaller@@KAXPAX@Z in 009c5870.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCFileInstaller@@@@SIXPAX@Z in 00404490.obj
+DEFINED ?Exists@?$CTBaseSingleton@VCFileInstaller@@@@SA_NXZ in 0042e3ce.obj
+DEFINED ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ in 00404440.obj
+DEFINED ?IsAllocated@?$CTBaseSingleton@VCFileInstaller@@@@SI_NXZ in 00599e3f.obj
+DEFINED ?IsFileCopyNecessary@CFileInstaller@@IBE_NAAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z in 009c4440.obj
+DEFINED ?IsNull@?$CCountedPointer@VCFileInstaller@@@@QBE_NXZ in 009c4440.obj
+DEFINED ?OnFileReadCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z in 009c37a0.obj
+DEFINED ?OnFileWriteCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z in 009c3820.obj
+DEFINED ?OnWriteFinished@CActiveFile@CFileInstaller@@QAEXXZ in 009c33a0.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A in 01224090.obj
+DEFINED ?ProcessActiveFileForDecompression@CFileInstaller@@IAEXAAVCActiveFile@1@@Z in 009c3c20.obj
+DEFINED ?Release@?$CTBaseSingleton@VCFileInstaller@@@@SIXXZ in 00404490.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCFileInstaller@@@@QAEXXZ in 00404490.obj
+DEFINED ?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z in 00404490.obj
+DEFINED ?SetDirtyDiscError@CFileInstaller@@KIX_N@Z in 009c33a0.obj
+DEFINED ?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z in 009c3590.obj
+DEFINED ?StartWritingFile@CFileInstaller@@IAEXAAVCActiveFile@1@K@Z in 009c3660.obj
+DEFINED ?ThreadMain@CFileInstaller@@IAEXXZ in 009c5690.obj
+DEFINED ?_M_create_node@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@IAEPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@ABVCPendingWrite@CFileInstaller@@@Z in 009c3c20.obj
+DEFINED ?allocate@?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@IPBX@Z in 009c3c20.obj
+DEFINED ?begin@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@2@XZ in 009c3c20.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@PAVCActiveRead@CFileInstaller@@@2@I@Z in 009c3c20.obj
+DEFINED ?empty@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QBE_NXZ in 009c5690.obj
+DEFINED ?empty@?$list@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@V?$allocator@V?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@std@@@std@@QBE_NXZ in 009c5690.obj
+DEFINED ?empty@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QBE_NXZ in 009c5690.obj
+DEFINED ?end@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@2@XZ in 009c3c20.obj
+DEFINED ?end@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Nonconst_traits@VCPendingWrite@CFileInstaller@@@std@@@2@XZ in 009c3c20.obj
+DEFINED ?erase@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@U?$_Nonconst_traits@PAVCActiveRead@CFileInstaller@@@std@@@2@U32@@Z in 009c3c20.obj
+DEFINED ?insert@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Nonconst_traits@VCPendingWrite@CFileInstaller@@@std@@@2@U32@ABVCPendingWrite@CFileInstaller@@@Z in 009c3c20.obj
+DEFINED ?push_back@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXABVCPendingWrite@CFileInstaller@@@Z in 009c3c20.obj
+## diff HEAD -> new
+LK_DONE

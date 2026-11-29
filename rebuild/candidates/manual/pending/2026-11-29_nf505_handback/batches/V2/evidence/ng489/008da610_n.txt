@@ -1,0 +1,16 @@
+008da610 NCreatureMode::CModeScreamerAggressive::FrameUpdate RELOCATION_MATCH
+FAIL 0040f020 +40    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c73d0 +61    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+FAIL 0073ac50 +71    split_fixable    ?FrameUpdate@CModeBase@@QAEXXZ   [landed: ?BaseFrameUpdate@CModeBerserk@@QAEXXZ,?BaseFrameUpdate@ModeDrained@@QAEXXZ,?FrameUpdate@CModeBase@@UAEXXZ,?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ,]
+OK   00753e90 +69    agree_pdb        ?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z
+OK   008da610 self   agree_pdb        ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+OK   00a01b50 +16    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCLook: #include "engine/CTCLook.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CModeStandBase: #include "engine/CModeStandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCLook: #include "engine/CTCLook.h"
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeScreamerAggressive: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

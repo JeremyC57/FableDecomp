@@ -1,0 +1,4 @@
+# leaf ?OnHit@CTCDegradableBase@@QAEXABVC3DVector@@0@Z
+# leaf ?OnHit@CTCDegradableBase@@QAEXABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetAvailabilityToHitFromFrame@CTCDegradableBase@@QAEXJ@Z
+NOADDR	NOADDR	-	-	strong	31	-	n	n	?IsAvailableToHit@CTCDegradableBase@@QBE_NXZ

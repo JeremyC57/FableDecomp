@@ -1,0 +1,24 @@
+== HEAD CTCGuard
+         0 | class CTCGuard
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   const CGuardDef * PDef
+        16 |   long BribePool
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+
+== NEW
+         0 | class CTCGuard
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   const CGuardDef * PDef
+        16 |   long BribePool
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

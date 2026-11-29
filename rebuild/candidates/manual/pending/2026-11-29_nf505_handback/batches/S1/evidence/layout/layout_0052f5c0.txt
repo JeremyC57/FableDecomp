@@ -1,0 +1,70 @@
+== HEAD NUISystem::CComponent
+         0 | class NUISystem::CComponent
+         0 |   (CComponent vftable pointer)
+         4 |   unsigned char[88] _pad04
+        92 |   class C2DVector Zoom
+        92 |     float X
+        96 |     float Y
+       100 |   class C2DVector TargetZoom
+       100 |     float X
+       104 |     float Y
+       108 |   class C2DVector InitialZoom
+       108 |     float X
+       112 |     float Y
+       116 |   class C2DVector ParentZoom
+       116 |     float X
+       120 |     float Y
+       124 |   class C2DVector RenderZoom
+       124 |     float X
+       128 |     float Y
+       132 |   unsigned char[28] _pad84
+       160 |   float ZoomTimeElapsed
+       164 |   float ZoomTime
+       168 |   unsigned char[32] _pada8
+       200 |   CComponent * PParent
+       204 |   unsigned char[60] _padcc
+       264 |   class C2DVector RelativeRenderZoom
+       264 |     float X
+       268 |     float Y
+       272 |   class C2DVector RelativeParentZoom
+       272 |     float X
+       276 |     float Y
+       280 |   unsigned char[28] _pad118
+           | [sizeof=308, align=4,
+           |  nvsize=308, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CComponent
+         0 |   (CComponent vftable pointer)
+         4 |   unsigned char[88] _pad04
+        92 |   class C2DVector Zoom
+        92 |     float X
+        96 |     float Y
+       100 |   class C2DVector TargetZoom
+       100 |     float X
+       104 |     float Y
+       108 |   class C2DVector InitialZoom
+       108 |     float X
+       112 |     float Y
+       116 |   class C2DVector ParentZoom
+       116 |     float X
+       120 |     float Y
+       124 |   class C2DVector RenderZoom
+       124 |     float X
+       128 |     float Y
+       132 |   unsigned char[28] _pad84
+       160 |   float ZoomTimeElapsed
+       164 |   float ZoomTime
+       168 |   unsigned char[32] _pada8
+       200 |   CComponent * PParent
+       204 |   unsigned char[60] _padcc
+       264 |   class C2DVector RelativeRenderZoom
+       264 |     float X
+       268 |     float Y
+       272 |   class C2DVector RelativeParentZoom
+       272 |     float X
+       276 |     float Y
+       280 |   unsigned char[28] _pad118
+           | [sizeof=308, align=4,
+           |  nvsize=308, nvalign=4]
+

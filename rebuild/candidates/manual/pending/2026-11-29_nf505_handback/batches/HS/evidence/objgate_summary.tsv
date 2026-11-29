@@ -1,0 +1,2 @@
+00aeddc0	NOT_EQ	DROPPED ('COMDAT', '?IsEmitter2D@CParticleEmitter@@QBE_NXZ', '.text'); ADDED ('COMDAT', '?IsEmitter2D@CParticleEmitter@NParticleEngine@@QBE_NXZ', '.text'); DEF delta -['?IsEmitter2D@CParticleEmitter@@QBE_NXZ'] +['?IsEmitter2D@CParticleEmitter@NParticleEngine@@QBE_NXZ']
+00aee940	ALL_EQ	

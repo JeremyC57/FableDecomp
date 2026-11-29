@@ -1,0 +1,33 @@
+## HEAD set (9 objects): 00582944/work 006e1620/work 00784500/work 0078f4d0/work 007ce420/work 007de030/work 00816000/work 008da610/work 008e8760/work
+duplicates 0
+DEFINED ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ in 008e8760.obj
+DEFINED ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ in 008da610.obj
+DEFINED ?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ in 007de030.obj
+DEFINED ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ in 00784500.obj
+DEFINED ?FrameUpdate@CTCDParticleEmitter@@QAEXXZ in 006e1620.obj
+DEFINED ?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ in 007ce420.obj
+DEFINED ?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z in 00816000.obj
+DEFINED ?OnCreate@CTCDivineWrath@@QAEXXZ in 0078f4d0.obj
+DEFINED ?OnCreate@CTCInventory@@QAEXXZ in 00582944.obj
+## new set (9 objects): 00582944/work 006e1620/work 00784500/work 0078f4d0/work 007ce420/work 007de030/work 00816000/work 008da610/work 008e8760/work
+duplicates 0
+DEFINED ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ in 008e8760.obj
+DEFINED ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ in 008da610.obj
+DEFINED ?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ in 007de030.obj
+DEFINED ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ in 00784500.obj
+DEFINED ?FrameUpdate@CTCDParticleEmitter@@UAEXXZ in 006e1620.obj
+DEFINED ?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ in 007ce420.obj
+DEFINED ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z in 00816000.obj
+DEFINED ?OnCreate@CTCDivineWrath@@UAEXXZ in 0078f4d0.obj
+DEFINED ?OnCreate@CTCInventory@@UAEXXZ in 00582944.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCDParticleEmitter@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ
+RESOLVED_TO_GONE ?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z
+RESOLVED_TO_GONE ?OnCreate@CTCDivineWrath@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCInventory@@QAEXXZ
+LK_DONE

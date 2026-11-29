@@ -1,0 +1,21 @@
+## HEAD set (5 objects): 0052f5c0/work 005363ea/work 0056fad7/work 005faf50/work 00b7f0f0/work
+duplicates 0
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 005faf50.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@QAEXXZ in 0056fad7.obj
+DEFINED ?ScrollToFirstChild@CList@NUISystem@@QAEXXZ in 005363ea.obj
+DEFINED ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ in 00b7f0f0.obj
+DEFINED ?UpdateZoom@CComponent@NUISystem@@QAEXM@Z in 0052f5c0.obj
+## new set (5 objects): 0052f5c0/work 005363ea/work 0056fad7/work 005faf50/work 00b7f0f0/work
+duplicates 0
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z in 005faf50.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@UAEXXZ in 0056fad7.obj
+DEFINED ?ScrollToFirstChild@CList@NUISystem@@UAEXXZ in 005363ea.obj
+DEFINED ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7f0f0.obj
+DEFINED ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z in 0052f5c0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+RESOLVED_TO_GONE ?OpenInventory@CTCInventoryExperience@@QAEXXZ
+RESOLVED_TO_GONE ?ScrollToFirstChild@CList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ
+RESOLVED_TO_GONE ?UpdateZoom@CComponent@NUISystem@@QAEXM@Z
+LK_DONE

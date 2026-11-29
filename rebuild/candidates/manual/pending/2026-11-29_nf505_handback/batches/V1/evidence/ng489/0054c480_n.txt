@@ -1,0 +1,7 @@
+0054c480 NUISystem::CFrontEndList::InitialiseOffsets MATCH
+OK   0054c480 self   agree_pdb        ?InitialiseOffsets@CFrontEndList@NUISystem@@UAEXK@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFrontEndList: #include "engine/CFrontEndList.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CFrontEndList: #include "engine/CFrontEndList.h"
+NAME_GATE FAIL (4)

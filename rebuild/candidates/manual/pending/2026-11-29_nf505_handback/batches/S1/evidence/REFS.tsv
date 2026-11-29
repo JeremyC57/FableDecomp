@@ -1,0 +1,11 @@
+symbol	status	addresses	locked_not_compiled
+?UpdateZoom@CComponent@NUISystem@@QAEXM@Z	NONE		
+?UpdateZoom@CComponent@NUISystem@@UAEXM@Z	NONE		
+?ScrollToFirstChild@CList@NUISystem@@QAEXXZ	NONE		
+?ScrollToFirstChild@CList@NUISystem@@UAEXXZ	NONE		
+?OpenInventory@CTCInventoryExperience@@QAEXXZ	NONE		
+?OpenInventory@CTCInventoryExperience@@UAEXXZ	NONE		
+?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	NONE		
+?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	NONE		
+?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	NONE		
+?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	NONE		

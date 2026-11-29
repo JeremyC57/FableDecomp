@@ -1,0 +1,9 @@
+S1: old spellings 8, BAD 3
+BAD	?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4IA	MISSING	
+OK	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	NONE	
+OK	?OpenInventory@CTCInventoryExperience@@QAEXXZ	NONE	
+OK	?ScrollToFirstChild@CList@NUISystem@@QAEXXZ	NONE	
+OK	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	NONE	
+OK	?UpdateZoom@CComponent@NUISystem@@QAEXM@Z	NONE	
+BAD	?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VCRGBFloatColour@@A	MISSING	
+BAD	?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VC4DVector@@A	MISSING	

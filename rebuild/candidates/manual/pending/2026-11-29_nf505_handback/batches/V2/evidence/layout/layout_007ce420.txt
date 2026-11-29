@@ -1,0 +1,42 @@
+== HEAD CTCElectrocutedEffect
+         0 | class CTCElectrocutedEffect
+         0 |   (CTCElectrocutedEffect vftable pointer)
+         4 |   CThing * Thing
+         8 |   unsigned char[4] _pad08
+        12 |   const CSpecialAbilitiesElectrocutedEffectDef * PDef
+        16 |   long CurTime
+        20 |   long FadeInTime
+        24 |   long FadeOutTimeStart
+        28 |   long FadeOutTime
+        32 |   class CIntelligentPointer<class CThing> PEffect
+        32 |     class CBaseIntelligentPointer (primary base)
+        32 |       (CBaseIntelligentPointer vftable pointer)
+        36 |       CBaseObjectPointer * PData
+        40 |   struct vector<class CIntelligentPointer<class CThing> > TintList
+        40 |     class CIntelligentPointer<class CThing> * _M_start
+        44 |     class CIntelligentPointer<class CThing> * _M_finish
+        48 |     class CIntelligentPointer<class CThing> * _M_end_of_storage
+           | [sizeof=52, align=4,
+           |  nvsize=52, nvalign=4]
+
+== NEW
+         0 | class CTCElectrocutedEffect
+         0 |   (CTCElectrocutedEffect vftable pointer)
+         4 |   CThing * Thing
+         8 |   unsigned char[4] _pad08
+        12 |   const CSpecialAbilitiesElectrocutedEffectDef * PDef
+        16 |   long CurTime
+        20 |   long FadeInTime
+        24 |   long FadeOutTimeStart
+        28 |   long FadeOutTime
+        32 |   class CIntelligentPointer<class CThing> PEffect
+        32 |     class CBaseIntelligentPointer (primary base)
+        32 |       (CBaseIntelligentPointer vftable pointer)
+        36 |       CBaseObjectPointer * PData
+        40 |   struct vector<class CIntelligentPointer<class CThing> > TintList
+        40 |     class CIntelligentPointer<class CThing> * _M_start
+        44 |     class CIntelligentPointer<class CThing> * _M_finish
+        48 |     class CIntelligentPointer<class CThing> * _M_end_of_storage
+           | [sizeof=52, align=4,
+           |  nvsize=52, nvalign=4]
+

@@ -1,0 +1,7 @@
+# leaf ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+# leaf ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer_Primitive@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@CIVCountedPointer_Primitive@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@CIVCountedPointer_Primitive@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??4CIVCountedPointer_Primitive@@QAEAAU0@ABU0@@Z
+EQ	EQ	0041be70	b	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ

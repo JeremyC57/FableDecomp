@@ -1,0 +1,10 @@
+conflicts=0 of 9; includers=0
+00582944	?OnCreate@CTCInventory@@UAEXXZ	clean
+006e1620	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ	clean
+00784500	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ	clean
+0078f4d0	?OnCreate@CTCDivineWrath@@UAEXXZ	clean
+007ce420	?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ	clean
+007de030	?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ	clean
+00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	clean
+008da610	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	UND 00741390
+008e8760	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ	clean

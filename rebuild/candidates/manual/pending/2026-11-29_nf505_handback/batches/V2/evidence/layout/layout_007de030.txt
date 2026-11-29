@@ -1,0 +1,28 @@
+== HEAD CTCCreatureFlyInCircles
+         0 | struct CTCCreatureFlyInCircles
+         0 |   (CTCCreatureFlyInCircles vftable pointer)
+         4 |   void * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   CThingCreatureBase * Creature
+        16 |   unsigned char[36] _pad10
+        52 |   long Mode
+        56 |   _Bool Transitioning
+        57 |   _Bool ModeChangeQueued
+        58 |   _Bool Active
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+
+== NEW
+         0 | struct CTCCreatureFlyInCircles
+         0 |   (CTCCreatureFlyInCircles vftable pointer)
+         4 |   void * ParentThing
+         8 |   unsigned char[4] _pad08
+        12 |   CThingCreatureBase * Creature
+        16 |   unsigned char[36] _pad10
+        52 |   long Mode
+        56 |   _Bool Transitioning
+        57 |   _Bool ModeChangeQueued
+        58 |   _Bool Active
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+

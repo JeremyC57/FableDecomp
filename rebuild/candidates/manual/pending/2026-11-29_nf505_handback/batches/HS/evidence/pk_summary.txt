@@ -1,0 +1,2 @@
+00aeddc0	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
+00aee940	H copies=5 neq=0 | N copies=5 neq=0	OK	leaf ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z

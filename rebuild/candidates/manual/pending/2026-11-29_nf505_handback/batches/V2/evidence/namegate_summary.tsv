@@ -1,0 +1,10 @@
+address	head_fail	new_fail	gone	added	verdict
+00582944	17	16	FAIL X self   agree_unverified ?OnCreate@CTCInventory@@QAEXXZ		NO_WORSE
+006e1620	36	35	FAIL X self   agree_unverified ?FrameUpdate@CTCDParticleEmitter@@QAEXXZ		NO_WORSE
+00784500	10	9	FAIL X self   agree_unverified ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ		NO_WORSE
+0078f4d0	16	15	FAIL X self   agree_unverified ?OnCreate@CTCDivineWrath@@QAEXXZ		NO_WORSE
+007ce420	8	7	FAIL X self   agree_unverified ?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ		NO_WORSE
+007de030	10	9	FAIL X self   agree_unverified ?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ		NO_WORSE
+00816000	15	14	FAIL X self   agree_unverified ?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z		NO_WORSE
+008da610	11	10	FAIL X self   agree_unverified ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ		NO_WORSE
+008e8760	17	16	FAIL X self   agree_unverified ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ		NO_WORSE

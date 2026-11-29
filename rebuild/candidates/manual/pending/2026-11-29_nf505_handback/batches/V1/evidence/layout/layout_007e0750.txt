@@ -1,0 +1,33 @@
+== HEAD CTCHeroSpecialMovement
+         0 | class CTCHeroSpecialMovement
+         0 |   class CTCBase (base)
+         0 |     void * __vftable
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        10 |     unsigned char[2] _pad_0x0a
+        12 |   _Bool Sprinting
+        13 |   _Bool Running
+        16 |   float SprintFramesRemaining
+        20 |   long RunTimer
+        24 |   const CHeroSpecialMovementDef * PHeroSpecialMovementDef
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CTCHeroSpecialMovement
+         0 |   (CTCHeroSpecialMovement vftable pointer)
+         4 |   class CTCBase (base)
+         4 |     void * __vftable
+         8 |     CThing * ParentThing
+        12 |     _Bool ToBeRemoved
+        13 |     _Bool IsInGlobalUpdateTCs
+        14 |     unsigned char[2] _pad_0x0a
+        16 |   _Bool Sprinting
+        17 |   _Bool Running
+        20 |   float SprintFramesRemaining
+        24 |   long RunTimer
+        28 |   const CHeroSpecialMovementDef * PHeroSpecialMovementDef
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

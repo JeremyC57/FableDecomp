@@ -1,0 +1,79 @@
+address	verdict	symbol	target	other_witnesses
+00582944	REPRODUCED	?OnCreate@CTCInventoryBase@@QAEXXZ	005c0121	
+00582944	REPRODUCED	?SetPDef@CTCInventoryBase@@QAEXJ@Z	005bdb4d	
+00582944	sidecar	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	00485815	008648a0
+00582944	sidecar	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	00437cd0	004a0220
+00582944	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	004b0b90
+00582944	sidecar	?RegisterScreen@CManager@NHeroInformationScreens@@QAEXABVCBase@2@@Z	0066eb11	0057713f
+00582944	sidecar	?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z	00581a14	00581a3b
+006e1620	REPRODUCED	?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ	006e14e0	
+006e1620	REPRODUCED	?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z	006dfda0	
+006e1620	sidecar	??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z	006af570	00aeabe0
+006e1620	sidecar	??0CBaseClass@@QAE@XZ	0099a2d0	0041b800
+006e1620	sidecar	??1CBaseClass@@UAE@XZ	0099a2e0	00a69590
+006e1620	sidecar	??_7C3DOrientationInterpolator@@6B@	01239824	004c2110
+006e1620	sidecar	?GetOrientationInterpolator@CTCPhysicsBase@@QBEXAAVC3DOrientationInterpolator@@@Z	006b0460	00703590
+006e1620	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+006e1620	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+006e1620	sidecar	?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ	006e0df0	006e0fc0
+006e1620	sidecar	?Kill@CThing@@QAEX_N@Z	004c9b80	00487bd0
+006e1620	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+006e1620	sidecar	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	00686d60	0071ab20
+006e1620	sidecar	?SetOrientation@CParticleEmitter@NParticleEngine@@QAEXABVC3DOrientationInterpolator@@@Z	00aede60	006e0480
+006e1620	sidecar	?SetParticleCreationDisabled@CTCDParticleEmitter@@IAEX_N@Z	006e0690	006e0fc0
+006e1620	sidecar	?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z	00aeddc0	006e0500
+006e1620	sidecar	?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z	006e0230	006e0db0
+006e1620	sidecar	?UpdateEmitterThingAttachment@CTCDParticleEmitter@@QAEX_NM@Z	006dffb0	0071a9c0
+00784500	sidecar	?ClearOpinionSource@COpinionReactionManager@@QAEXPAVCThing@@_N@Z	007008c0	00784bd0
+00784500	sidecar	?EnterCrowdState@CTCCreatureGroupBoastingCrowd@@QAEXJ@Z	00784260	00784920
+00784500	sidecar	?GetFrame@CWorld@@SIJXZ	0049d870	0057b783
+00784500	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+00784500	sidecar	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	0047d78b
+00784500	sidecar	?Kill@CThing@@QAEX_N@Z	004c9b80	00487bd0
+00784500	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	004c7e90
+0078f4d0	sidecar	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0044a5a0
+0078f4d0	sidecar	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00692f30,008fd2ca,008fd544,008fd769
+0078f4d0	sidecar	??_7CIntelligentPointer@@6B@	01238c6c	006f8560
+0078f4d0	sidecar	?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z	007fd4b0	00788229
+0078f4d0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+0078f4d0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+0078f4d0	sidecar	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	006ca4e0
+0078f4d0	sidecar	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	004ad520	0078839a
+007ce420	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+007ce420	sidecar	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z	004c9840	0079c660
+007ce420	sidecar	?SetAsFrameUpdated@CThing@@QAEXXZ	004c7c40	006b01d0
+007ce420	sidecar	?SetAsHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXMMABVCRGBColour@@_N1W4EAppearanceMeshEffectPriority@2@PAX@Z	004c04c0	007cc060
+007ce420	sidecar	?SetAsRenderedThisFrame@CThing@@QAEXK@Z	004c7590	00640bb0
+007ce420	sidecar	?SetTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCRGBColour@@PAX@Z	004c00b0	007cc060
+007ce420	sidecar	__ftol2	00bfea70	00405f40
+007de030	REPRODUCED	?ChangeMode@CTCCreatureFlyInCircles@@IAEXXZ	007ddcc0	
+007de030	REPRODUCED	?CheckForHits@CTCCreatureFlyInCircles@@IAEXXZ	007dd990	
+007de030	REPRODUCED	?PlayLoopAnim@CTCCreatureFlyInCircles@@IAEXXZ	007ddda0	
+007de030	REPRODUCED	?UpdateFlight@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z	007dd270	
+007de030	REPRODUCED	?UpdateSwoop@CTCCreatureFlyInCircles@@IAEXAAVC3DVector@@0@Z	007dd540	
+007de030	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+007de030	sidecar	?GetWorldMap@CTCBase@@IAEAAVCWorldMap@@XZ	00686d30	0057cdb5
+007de030	sidecar	?IsPosInMap@CWorldMap@@QBE_NABVC3DVector@@@Z	004fc600	0080c460
+007de030	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+00816000	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+00816000	sidecar	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720	004b3760
+00816000	sidecar	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	00998570
+00816000	sidecar	??1CBaseClass@@UAE@XZ	0099a2e0	00a69590
+00816000	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+00816000	sidecar	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	00870fc0
+00816000	sidecar	?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	00816150
+00816000	add	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z	0040f7e0	
+00816000	sidecar	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z	007e3820	007e37f0
+008da610	sidecar	?FrameUpdate@CModeBase@@QAEXXZ	0073ac50	008e0d20
+008da610	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+008da610	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+008da610	sidecar	?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z	00753e90	00787e12
+008da610	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+008e8760	REPRODUCED	?FindHitEvent@CModeBriarRoseConcentrate@NCreatureMode@@AAE_NXZ	008e79a0	
+008e8760	REPRODUCED	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@PAVCThingCreatureBase@@0@Z	008c2cb0	
+008e8760	sidecar	??1CCombatActionBase@@UAE@XZ	0062e900	006ebdd0
+008e8760	sidecar	?FrameUpdate@CModeBase@@QAEXXZ	0073ac50	008e0d20
+008e8760	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+008e8760	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+008e8760	sidecar	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	0073aba0	007338a0
+008e8760	sidecar	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	006644f0	007e80c0

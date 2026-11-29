@@ -1,0 +1,3 @@
+NEQ 004365b0 121 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z LEAF-REFERENCED
+NEQ 00410de0 87 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not referenced by the leaf
+NEQ 004118c0 88 ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z not referenced by the leaf

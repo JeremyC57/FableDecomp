@@ -1,0 +1,38 @@
+== HEAD CTCActivationReceptorBase
+         0 | class CTCActivationReceptorBase
+         0 |   (CTCActivationReceptorBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[2] _pad0a
+        12 |   _Bool Activated
+        16 |   struct CThingPtrVector Triggers
+        16 |     CThing ** m_first
+        20 |     CThing ** m_last
+        24 |     CThing ** m_end
+        28 |   long LogicType
+        32 |   _Bool DeactivateAfterSetTime
+        36 |   unsigned long FramesAfterActivationToDeactivate
+        40 |   unsigned long FrameAtLastActivation
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+
+== NEW
+         0 | class CTCActivationReceptorBase
+         0 |   (CTCActivationReceptorBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[2] _pad0a
+        12 |   _Bool Activated
+        16 |   struct CThingPtrVector Triggers
+        16 |     CThing ** m_first
+        20 |     CThing ** m_last
+        24 |     CThing ** m_end
+        28 |   long LogicType
+        32 |   _Bool DeactivateAfterSetTime
+        36 |   unsigned long FramesAfterActivationToDeactivate
+        40 |   unsigned long FrameAtLastActivation
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+

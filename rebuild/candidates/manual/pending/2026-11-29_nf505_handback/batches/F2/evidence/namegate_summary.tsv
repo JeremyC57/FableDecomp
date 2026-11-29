@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+00b7eec0	16	15	FAIL X self   agree_unverified ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ		NO_WORSE
+00b7f3b0	16	15	FAIL X self   agree_unverified ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ		NO_WORSE

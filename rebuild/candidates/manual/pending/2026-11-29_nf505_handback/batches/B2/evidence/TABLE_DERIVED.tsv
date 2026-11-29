@@ -1,0 +1,9 @@
+address	verdict	symbol	target	other_witnesses
+00404440	REPRODUCED	??0CFileInstaller@@QAE@XZ	009c5890	
+00404440	REPRODUCED	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z	00403db0	
+00404440	GONE	?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A	013ca818	
+00404440	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00404440	sidecar	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	013ca818	00599e3f
+0042e3ce	REPRODUCED	?IsComplete@CFileInstaller@@QBE_NXZ	009c32b0	
+0042e3ce	sidecar	?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ	00404440	0098e320
+0042e3ce	sidecar	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	013ca818	00599e3f

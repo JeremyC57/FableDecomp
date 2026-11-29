@@ -1,0 +1,48 @@
+== HEAD CTCInventoryMap
+         0 | class CTCInventoryMap
+         0 |   struct CTCInventoryBase (primary base)
+         0 |     struct CTCBase_Draw (primary base)
+         0 |       (CTCBase_Draw vftable pointer)
+         4 |       unsigned char[8] _pad04
+        12 |     struct CComponentVector Components
+        12 |       NUISystem::CComponent ** _M_start
+        16 |       NUISystem::CComponent ** _M_finish
+        20 |       NUISystem::CComponent ** _M_end_of_storage
+        24 |     _Bool FirstRenderFrame
+        25 |     unsigned char[55] _pad19
+        80 |     double LastRenderTime
+        88 |     _Bool InventoryOpen
+        89 |     unsigned char[215] _pad59
+       304 |   class NHeroInformationScreens::CBase (base)
+       304 |     (CBase vftable pointer)
+       308 |   unsigned char[12] _pad134
+       320 |   float AccumFadeTime
+       324 |   unsigned char[96] _pad144
+       420 |   long QuestToBeDropped
+           | [sizeof=424, align=8,
+           |  nvsize=424, nvalign=8]
+
+== NEW
+         0 | class CTCInventoryMap
+         0 |   struct CTCInventoryBase (primary base)
+         0 |     struct CTCBase_Draw (primary base)
+         0 |       (CTCBase_Draw vftable pointer)
+         4 |       unsigned char[8] _pad04
+        12 |     struct CComponentVector Components
+        12 |       NUISystem::CComponent ** _M_start
+        16 |       NUISystem::CComponent ** _M_finish
+        20 |       NUISystem::CComponent ** _M_end_of_storage
+        24 |     _Bool FirstRenderFrame
+        25 |     unsigned char[55] _pad19
+        80 |     double LastRenderTime
+        88 |     _Bool InventoryOpen
+        89 |     unsigned char[215] _pad59
+       304 |   class NHeroInformationScreens::CBase (base)
+       304 |     (CBase vftable pointer)
+       308 |   unsigned char[12] _pad134
+       320 |   float AccumFadeTime
+       324 |   unsigned char[96] _pad144
+       420 |   long QuestToBeDropped
+           | [sizeof=424, align=8,
+           |  nvsize=424, nvalign=8]
+

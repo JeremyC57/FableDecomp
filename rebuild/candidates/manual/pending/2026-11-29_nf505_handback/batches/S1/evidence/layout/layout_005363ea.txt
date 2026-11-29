@@ -1,0 +1,56 @@
+== HEAD NUISystem::CList
+         0 | class NUISystem::CList
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     struct NUISystem::CComponentBase (primary base)
+         0 |       (CComponentBase vftable pointer)
+         4 |     struct NUISystem::CStateHolder (base)
+         4 |       (CStateHolder vftable pointer)
+         8 |     unsigned char[40] _pad_0x08
+        48 |     float Time
+        52 |   unsigned char[296] _pad_0x34
+       348 |   long SelectedChild
+       352 |   float LastInputTime
+       356 |   struct NUISystem::Vector<class NUISystem::CComponent *> ScrollingChildren
+       356 |     class NUISystem::CComponent ** _M_start
+       360 |     class NUISystem::CComponent ** _M_finish
+       364 |     class NUISystem::CComponent ** _M_end_of_storage
+       368 |   struct NUISystem::Vector<class NUISystem::CComponent *> NonScrollingChildren
+       368 |     class NUISystem::CComponent ** _M_start
+       372 |     class NUISystem::CComponent ** _M_finish
+       376 |     class NUISystem::CComponent ** _M_end_of_storage
+       380 |   unsigned char[76] _pad_0x17c
+       456 |   struct NUISystem::Vector<unsigned char> ScrollingChildrenVisibility
+       456 |     unsigned char * _M_start
+       460 |     unsigned char * _M_finish
+       464 |     unsigned char * _M_end_of_storage
+           | [sizeof=468, align=4,
+           |  nvsize=468, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CList
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     struct NUISystem::CComponentBase (primary base)
+         0 |       (CComponentBase vftable pointer)
+         4 |     struct NUISystem::CStateHolder (base)
+         4 |       (CStateHolder vftable pointer)
+         8 |     unsigned char[40] _pad_0x08
+        48 |     float Time
+        52 |   unsigned char[296] _pad_0x34
+       348 |   long SelectedChild
+       352 |   float LastInputTime
+       356 |   struct NUISystem::Vector<class NUISystem::CComponent *> ScrollingChildren
+       356 |     class NUISystem::CComponent ** _M_start
+       360 |     class NUISystem::CComponent ** _M_finish
+       364 |     class NUISystem::CComponent ** _M_end_of_storage
+       368 |   struct NUISystem::Vector<class NUISystem::CComponent *> NonScrollingChildren
+       368 |     class NUISystem::CComponent ** _M_start
+       372 |     class NUISystem::CComponent ** _M_finish
+       376 |     class NUISystem::CComponent ** _M_end_of_storage
+       380 |   unsigned char[76] _pad_0x17c
+       456 |   struct NUISystem::Vector<unsigned char> ScrollingChildrenVisibility
+       456 |     unsigned char * _M_start
+       460 |     unsigned char * _M_finish
+       464 |     unsigned char * _M_end_of_storage
+           | [sizeof=468, align=4,
+           |  nvsize=468, nvalign=4]
+

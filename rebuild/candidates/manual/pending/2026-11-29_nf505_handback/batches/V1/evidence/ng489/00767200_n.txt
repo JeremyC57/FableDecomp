@@ -1,0 +1,26 @@
+00767200 CTCObjectAugmentations::OnSerialise RELOCATION_MATCH
+OK   004045c0 +36    agree_pdb        ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z
+OK   0044c6b0 +170   split_fixable    ?Get@CGameDefinitionManager@@SIAAV1@XZ   [landed: ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z,?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ]
+OK   0049b8d0 +11a   agree_pdb        ??$TransferVector@VCCharString@@@CPersistContext@@QAEXPBDAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+OK   00528760 +177   split_fixable    ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z   [landed: ?GetDef@CGameDefinitionManager@NFactory007f1b70@@QAEXABUCCharString@2@AAPAUCThingBaseDef@2@@Z]
+OK   0057fcdd +49    agree_pdb        ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@I@Z
+OK   00767200 self   agree_pdb        ?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z
+FAIL 0076bf80 +156   split_unknown    ?resize@CDefPointerVector@@QAEXKABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z   [landed: ?resize@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXIABV?$CDefPointer@$$CBVCThingBaseDef@@@@]
+OK   0099eae0 +193   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099efb0 +97    split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4CCharString@@QAEAAV0@ABV0@@Z,??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   009d49b0 +86    split_fixable    ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z   [landed: ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z]
+OK   00bfea14 +1a8   agree_std        _free
+OK   013ca828 +81    split_fixable    ?GDefStringTable@@3VCDefStringTable@@A   [landed: ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefString: #include "engine/CDefString.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefStringTable: #include "engine/CDefStringTable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingBaseDef: #include "engine/CThingBaseDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CObjectAugmentationsDef: #include "engine/CObjectAugmentationsDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCObjectAugmentations: #include "engine/CTCObjectAugmentations.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefPointerVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

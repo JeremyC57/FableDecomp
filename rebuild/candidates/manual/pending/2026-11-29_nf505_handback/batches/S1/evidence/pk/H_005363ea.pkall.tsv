@@ -1,0 +1,8 @@
+# leaf ?ScrollToFirstChild@CList@NUISystem@@QAEXXZ
+# leaf ?ScrollToFirstChild@CList@NUISystem@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DVector@NUISystem@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QAEAAPAVCComponent@1@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$Vector@E@NUISystem@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$Vector@E@NUISystem@@QAEAAEI@Z

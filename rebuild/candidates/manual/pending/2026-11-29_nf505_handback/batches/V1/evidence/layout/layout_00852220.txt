@@ -1,0 +1,52 @@
+== HEAD NCameraModes::CScriptModuleFullTransition
+         0 | struct NCameraModes::CScriptModuleFullTransition
+         0 |   (CScriptModuleFullTransition vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   class C3DVector IncrementForLookAtPoints
+        76 |     float X
+        80 |     float Y
+        84 |     float Z
+        88 |   class C3DVector Increment
+        88 |     float X
+        92 |     float Y
+        96 |     float Z
+       100 |   class C3DVector LookAtPos
+       100 |     float X
+       104 |     float Y
+       108 |     float Z
+       112 |   class C3DVector StartPos
+       112 |     float X
+       116 |     float Y
+       120 |     float Z
+       124 |   long EndFrame
+           | [sizeof=128, align=4,
+           |  nvsize=128, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CScriptModuleFullTransition
+         0 |   (CScriptModuleFullTransition vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   class C3DVector IncrementForLookAtPoints
+        76 |     float X
+        80 |     float Y
+        84 |     float Z
+        88 |   class C3DVector Increment
+        88 |     float X
+        92 |     float Y
+        96 |     float Z
+       100 |   class C3DVector LookAtPos
+       100 |     float X
+       104 |     float Y
+       108 |     float Z
+       112 |   class C3DVector StartPos
+       112 |     float X
+       116 |     float Y
+       120 |     float Z
+       124 |   long EndFrame
+           | [sizeof=128, align=4,
+           |  nvsize=128, nvalign=4]
+

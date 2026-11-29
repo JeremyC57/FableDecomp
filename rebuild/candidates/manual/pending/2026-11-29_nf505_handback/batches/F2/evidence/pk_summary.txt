@@ -1,0 +1,2 @@
+00b7eec0	H copies=10 neq=0 | N copies=10 neq=0	OK	leaf ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+00b7f3b0	H copies=10 neq=0 | N copies=10 neq=0	OK	leaf ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ

@@ -1,0 +1,22 @@
+008e0780 NCreatureMode::CModeDragonFireBeam::FrameUpdate RELOCATION_MATCH
+OK   0062e900 +64    agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   006644f0 +5b    split_fixable    ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z   [landed: ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z]
+FAIL 006925a0 +24    split_fixable    ?HasPerformedAction@CCombatActionBase@@QBE_NXZ   [landed: ?Check@CCreatureAction_SummonerLightningOrbInto@@QAE_NXZ,?CreatureForcePush_Check@@YI_NPAVCCreatureAction_ForcePushOutOf@@@Z,?HasPerformedAction@CCreatureAction]
+DEBT 008db460 +a     agree_unverified ?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ
+DEBT 008db620 +2f    agree_unverified ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@QAEXXZ
+OK   008db810 +3c    agree_pdb        ?UpdateBeam@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
+FAIL 008e0780 self   agree_unverified ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@QAEXXZ
+OK   008e4a60 +53    agree_pdb        ??0CCreatureAction_DragonFireBeamOutOf@@QAE@AAVCThingCreatureBase@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CModeStandBase: #include "engine/CModeStandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL LOCAL_CLASS CCreatureAction_DragonFireBeamOutOf: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeDragonHover: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeDragonFireBeam: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

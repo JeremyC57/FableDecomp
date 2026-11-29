@@ -1,0 +1,2 @@
+00b7eec0	BAD	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -> none	00b7eec0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00b7f3b0	BAD	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -> none	00b7f3b0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

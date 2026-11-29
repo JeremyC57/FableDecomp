@@ -1,0 +1,16 @@
+batch	row	thunk	E1_push_E2_reloc	retail_push_operand_is_thunk	vland_reloc_identity	masked_body_alike_thunks	verdict
+T3	0121ab3f	01228fd9	one dir32 _$E2 at E1+16 after a push opcode	yes	names 0x01228FD9 = thunk	40 thunks share this destructor and shape	OK
+T3	0121ab5a	01228fe3	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x01228FE3 = thunk	221 thunks share this destructor and shape	OK
+T3	0121ab77	01228fed	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x01228FED = thunk	221 thunks share this destructor and shape	OK
+T3	0121abb1	01229001	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x01229001 = thunk	221 thunks share this destructor and shape	OK
+T3	0121abce	0122900b	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x0122900B = thunk	221 thunks share this destructor and shape	OK
+T3	0121abeb	01229015	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x01229015 = thunk	221 thunks share this destructor and shape	OK
+T3	0121e0c0	012293a0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x012293A0 = thunk	221 thunks share this destructor and shape	OK
+T3	0121e0e0	012293b0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x012293B0 = thunk	221 thunks share this destructor and shape	OK
+T3	0121e100	012293c0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x012293C0 = thunk	221 thunks share this destructor and shape	OK
+T3	0121e120	012293d0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x012293D0 = thunk	221 thunks share this destructor and shape	OK
+T3	0121ed00	012299e0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x012299E0 = thunk	221 thunks share this destructor and shape	OK
+T3	0121ed20	012299f0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x012299F0 = thunk	221 thunks share this destructor and shape	OK
+T3	01224680	0122acd0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x0122ACD0 = thunk	221 thunks share this destructor and shape	OK
+T3	012246a0	0122ace0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x0122ACE0 = thunk	221 thunks share this destructor and shape	OK
+T3	012246c0	0122acf0	one dir32 _$E2 at E1+18 after a push opcode	yes	names 0x0122ACF0 = thunk	221 thunks share this destructor and shape	OK

@@ -1,0 +1,1 @@
+EQ  0041be70 57 ?Clear@CEnginePrimitiveHandle@@QAEXXZ 

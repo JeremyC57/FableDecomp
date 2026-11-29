@@ -1,0 +1,40 @@
+== HEAD NCreatureMode::CModeScreamerAggressive
+         0 | struct NCreatureMode::CModeScreamerAggressive
+         0 |   struct CModeStandBase (primary base)
+         0 |     struct CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThing * ParentThing
+         8 |       unsigned char[20] _body
+        28 |     unsigned char[76] _stand
+       104 |   unsigned char[12] Filter
+       116 |   class CIntelligentPointer<class CThing> PEffect
+       116 |     class CBaseIntelligentPointer (primary base)
+       116 |       (CBaseIntelligentPointer vftable pointer)
+       120 |       CBaseObjectPointer * PData
+       124 |   class CIntelligentPointer<class CThing> PTarget
+       124 |     class CBaseIntelligentPointer (primary base)
+       124 |       (CBaseIntelligentPointer vftable pointer)
+       128 |       CBaseObjectPointer * PData
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeScreamerAggressive
+         0 |   struct CModeStandBase (primary base)
+         0 |     struct CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThing * ParentThing
+         8 |       unsigned char[20] _body
+        28 |     unsigned char[76] _stand
+       104 |   unsigned char[12] Filter
+       116 |   class CIntelligentPointer<class CThing> PEffect
+       116 |     class CBaseIntelligentPointer (primary base)
+       116 |       (CBaseIntelligentPointer vftable pointer)
+       120 |       CBaseObjectPointer * PData
+       124 |   class CIntelligentPointer<class CThing> PTarget
+       124 |     class CBaseIntelligentPointer (primary base)
+       124 |       (CBaseIntelligentPointer vftable pointer)
+       128 |       CBaseObjectPointer * PData
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+

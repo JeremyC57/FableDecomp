@@ -1,0 +1,30 @@
+== HEAD NCameraModes::CScriptModuleDollyThing
+         0 | struct NCameraModes::CScriptModuleDollyThing
+         0 |   (CScriptModuleDollyThing vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   CThing * RotThing
+        80 |   class C3DVector DollyVector
+        80 |     float X
+        84 |     float Y
+        88 |     float Z
+        92 |   float TimeFor360Turn
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CScriptModuleDollyThing
+         0 |   (CScriptModuleDollyThing vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   CThing * RotThing
+        80 |   class C3DVector DollyVector
+        80 |     float X
+        84 |     float Y
+        88 |     float Z
+        92 |   float TimeFor360Turn
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+

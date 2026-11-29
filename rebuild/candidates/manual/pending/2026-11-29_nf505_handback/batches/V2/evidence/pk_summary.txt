@@ -1,0 +1,9 @@
+00582944	H copies=8 neq=1 | N copies=8 neq=1	OK	leaf ?OnCreate@CTCInventory@@UAEXXZ
+006e1620	H copies=16 neq=0 | N copies=16 neq=0	OK	leaf ?FrameUpdate@CTCDParticleEmitter@@UAEXXZ
+00784500	H copies=7 neq=0 | N copies=7 neq=0	OK	leaf ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
+0078f4d0	H copies=7 neq=0 | N copies=7 neq=0	OK	leaf ?OnCreate@CTCDivineWrath@@UAEXXZ
+007ce420	H copies=6 neq=0 | N copies=6 neq=0	OK	leaf ?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ
+007de030	H copies=10 neq=0 | N copies=10 neq=0	OK	leaf ?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ
+00816000	H copies=7 neq=1 | N copies=7 neq=1	OK	leaf ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+008da610	H copies=15 neq=0 | N copies=15 neq=0	OK	leaf ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+008e8760	H copies=17 neq=0 | N copies=17 neq=0	OK	leaf ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ

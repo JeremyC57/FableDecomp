@@ -1,0 +1,10 @@
+address	symbol	status	leaf_given	current_line
+00582944	?OnCreate@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCInventory@@UAEXXZ	
+006e1620	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ	006e1620 | ?FrameUpdate@CTCDParticleEmitter@@QAEXXZ | RELOCATION_MATCH | FrameUpdate
+00784500	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ	
+0078f4d0	?OnCreate@CTCDivineWrath@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCDivineWrath@@UAEXXZ	0078f4d0 | ?OnCreate@CTCDivineWrath@@QAEXXZ | RELOCATION_MATCH | OnCreate
+007ce420	?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ	
+007de030	?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ	007de030 | ?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ | RELOCATION_MATCH | FrameUpdate | 007de030 | ?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ | RELOCATION_MATCH | FrameUpdate
+00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	RELOCATION_MATCH	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	00816000 | ?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z | RELOCATION_MATCH | vfunc_4
+008da610	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	008da610 | ?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ | RELOCATION_MATCH | ?FrameUpdate@CModeScreamerAggressive
+008e8760	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ	008e8760 | ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ | RELOCATION_MATCH | ?FrameUpdate@CModeBriarRoseConcentrate

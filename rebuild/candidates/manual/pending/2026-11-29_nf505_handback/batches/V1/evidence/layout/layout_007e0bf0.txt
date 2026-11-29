@@ -1,0 +1,34 @@
+== HEAD CTCEffectOnDie
+         0 | class CTCEffectOnDie
+         0 |   (CTCEffectOnDie vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[2] _pad0a
+        12 |   _Bool StartedNonRecoverableFadeout
+        16 |   long Effect
+        20 |   long Timer
+        24 |   long FadeOutTimer
+        28 |   void * DeathSoundCriteria
+        32 |   _Bool Pausable
+        33 |   _Bool Paused
+           | [sizeof=36, align=4,
+           |  nvsize=36, nvalign=4]
+
+== NEW
+         0 | class CTCEffectOnDie
+         0 |   (CTCEffectOnDie vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[2] _pad0a
+        12 |   _Bool StartedNonRecoverableFadeout
+        16 |   long Effect
+        20 |   long Timer
+        24 |   long FadeOutTimer
+        28 |   void * DeathSoundCriteria
+        32 |   _Bool Pausable
+        33 |   _Bool Paused
+           | [sizeof=36, align=4,
+           |  nvsize=36, nvalign=4]
+

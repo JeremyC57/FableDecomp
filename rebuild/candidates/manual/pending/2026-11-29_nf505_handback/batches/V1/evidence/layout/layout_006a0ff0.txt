@@ -1,0 +1,26 @@
+== HEAD CTCCarrying
+         0 | class CTCCarrying
+         0 |   (CTCCarrying vftable pointer)
+         4 |   unsigned char[8] _pad_0x04
+        12 |   struct CCarrySlotMap CarrySlots
+        12 |     SCarrySlotEntry * m_pFirst
+        16 |     SCarrySlotEntry * m_pLast
+        20 |     SCarrySlotEntry * m_pEnd
+        24 |     _Bool m_compare
+        25 |     _Bool m_dirty
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CTCCarrying
+         0 |   (CTCCarrying vftable pointer)
+         4 |   unsigned char[8] _pad_0x04
+        12 |   struct CCarrySlotMap CarrySlots
+        12 |     SCarrySlotEntry * m_pFirst
+        16 |     SCarrySlotEntry * m_pLast
+        20 |     SCarrySlotEntry * m_pEnd
+        24 |     _Bool m_compare
+        25 |     _Bool m_dirty
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

@@ -1,0 +1,9 @@
+0075d8f0 CTCCameraPointShapeActivationBase::IsLeafCriteriaMet RELOCATION_MATCH
+FAIL 004365b0 +27    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+FAIL 0075d8f0 self   agree_unverified ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ
+DEBT 013bad7c +2     agree_unverified ?g_cameraPointsEnabled@@3_NA
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCBase: #include "engine/CTCBase.h"
+FAIL LOCAL_CLASS CTCCameraShape: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCCameraPointShapeActivationBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

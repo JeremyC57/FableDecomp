@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+00aeddc0	8	7	FAIL X self   split_fixable    ?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z   [landed: ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXA		NO_WORSE
+00aee940	11	10	FAIL X self   split_fixable    ?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z   [landed: ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPA		NO_WORSE

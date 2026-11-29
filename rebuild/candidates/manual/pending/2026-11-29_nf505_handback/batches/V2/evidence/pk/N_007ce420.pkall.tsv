@@ -1,0 +1,8 @@
+# leaf ?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ
+# leaf ?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Channel@CTCElectrocutedEffect@@SAEJMJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	339	-	n	n	?ApplyTint@CTCElectrocutedEffect@@QAEXPAVCThing@@M@Z

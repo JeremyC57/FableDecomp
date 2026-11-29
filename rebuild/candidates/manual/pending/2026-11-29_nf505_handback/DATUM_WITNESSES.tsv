@@ -1,0 +1,3 @@
+batch	row	datum_target	symbol	row_sha1	note
+B2	00404440	013ca818	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	db4e1ef4c1ae54035ec5db64b8d645001b7cf6fe	NF505 B2: the row's compiled leaf binds this datum (reloc_identity, evidence/PAIRS_NEW.tsv); a second witness of the table pair (R501-1)
+B2	0042e3ce	013ca818	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	1a93c780e5c2e2c39662978019ee8f91daa99f4f	NF505 B2: the row's compiled leaf binds this datum (reloc_identity, evidence/PAIRS_NEW.tsv); a second witness of the table pair (R501-1)

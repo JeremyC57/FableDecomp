@@ -1,0 +1,3 @@
+planted copy: 0052f5c0.obj (row 0052f5c0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z

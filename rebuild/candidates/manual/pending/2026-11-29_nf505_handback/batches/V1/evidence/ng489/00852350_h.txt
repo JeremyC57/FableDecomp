@@ -1,0 +1,11 @@
+00852350 NCameraModes::CScriptModuleDollyThing::Update RELOCATION_MATCH
+OK   004c73d0 +18    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+FAIL 00852350 self   agree_unverified ?Update@CScriptModuleDollyThing@NCameraModes@@QAEXXZ
+OK   00a13c60 +a1    split_fixable    ?Rotate@C3DVector@@QAEXABV1@M@Z   [landed: ?Rotate@CQuakeVector@@QAEXABU1@M@Z]
+OK   01375550 +4     split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL LOCAL_CLASS CCameraState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptModuleDollyThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

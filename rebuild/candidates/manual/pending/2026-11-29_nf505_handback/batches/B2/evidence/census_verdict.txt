@@ -1,0 +1,2 @@
+B2: old spellings 1, BAD 0
+OK	?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A	NONE	

@@ -1,0 +1,72 @@
+== HEAD NUISystem::CKeyRedefiner
+         0 | class NUISystem::CKeyRedefiner
+         0 |   class NUISystem::CClickable (primary base)
+         0 |     class NUISystem::CChangingStateComponent (primary base)
+         0 |       class NUISystem::CComponent (primary base)
+         0 |         (CComponent vftable pointer)
+         4 |       class NUISystem::CObserver (base)
+         4 |         (CObserver vftable pointer)
+         8 |         unsigned char[16] ObserverData
+        24 |     struct NUISystem::CHoverableBase (base)
+        24 |       (CHoverableBase vftable pointer)
+        28 |     unsigned char[296] _pad1c
+       324 |     unsigned long CurrentState
+       328 |     unsigned long TargetState
+       332 |     unsigned char[52] _pad14c
+       384 |     unsigned long StateBeforeRightClick
+       388 |     unsigned char[4] _pad184
+       392 |     CActionList * PActionsOnRightClicked
+       396 |     unsigned char[8] _pad18c
+       404 |   CText * PActionText
+       408 |   CText * PKeyText
+       412 |   struct NUISystem::CGameActionList Actions
+       412 |     node * head
+       416 |   long SubType
+       420 |   class CActionInputControl Definition
+       420 |     long GameAction
+       424 |     long ControllerType
+       428 |     long KeyboardKey
+       432 |     long XboxButton
+       436 |     long MouseButton
+       440 |     class C2DVector ControlDirection
+       440 |       float X
+       444 |       float Y
+           | [sizeof=448, align=4,
+           |  nvsize=448, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CKeyRedefiner
+         0 |   class NUISystem::CClickable (primary base)
+         0 |     class NUISystem::CChangingStateComponent (primary base)
+         0 |       class NUISystem::CComponent (primary base)
+         0 |         (CComponent vftable pointer)
+         4 |       class NUISystem::CObserver (base)
+         4 |         (CObserver vftable pointer)
+         8 |         unsigned char[16] ObserverData
+        24 |     struct NUISystem::CHoverableBase (base)
+        24 |       (CHoverableBase vftable pointer)
+        28 |     unsigned char[296] _pad1c
+       324 |     unsigned long CurrentState
+       328 |     unsigned long TargetState
+       332 |     unsigned char[52] _pad14c
+       384 |     unsigned long StateBeforeRightClick
+       388 |     unsigned char[4] _pad184
+       392 |     CActionList * PActionsOnRightClicked
+       396 |     unsigned char[8] _pad18c
+       404 |   CText * PActionText
+       408 |   CText * PKeyText
+       412 |   struct NUISystem::CGameActionList Actions
+       412 |     node * head
+       416 |   long SubType
+       420 |   class CActionInputControl Definition
+       420 |     long GameAction
+       424 |     long ControllerType
+       428 |     long KeyboardKey
+       432 |     long XboxButton
+       436 |     long MouseButton
+       440 |     class C2DVector ControlDirection
+       440 |       float X
+       444 |       float Y
+           | [sizeof=448, align=4,
+           |  nvsize=448, nvalign=4]
+

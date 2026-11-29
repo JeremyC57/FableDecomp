@@ -1,0 +1,15 @@
+# leaf ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+# leaf ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCount@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCount@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CFadeSettingsObject@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CFadeSettingsPtr@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCFadeSettingsPtr@@QBEPAUCFadeSettingsObject@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@QAE@P8CEnginePrimitiveHandle@@AEXXZ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$mem_fun_ref@XVCEnginePrimitiveHandle@@@std@@YA?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@P8CEnginePrimitiveHandle@@AEXXZ@Z

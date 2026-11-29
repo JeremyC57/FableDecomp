@@ -1,0 +1,32 @@
+== HEAD CTCDRumble
+         0 | class CTCDRumble
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class CDefPointer<const class CRumbleDef> PDef
+        12 |     const class CRumbleDef * Object
+        16 |   float Strength
+        20 |   float Length
+        24 |   _Bool GlobalRumble
+        28 |   long LifeTimer
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+== NEW
+         0 | class CTCDRumble
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class CDefPointer<const class CRumbleDef> PDef
+        12 |     const class CRumbleDef * Object
+        16 |   float Strength
+        20 |   float Length
+        24 |   _Bool GlobalRumble
+        28 |   long LifeTimer
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

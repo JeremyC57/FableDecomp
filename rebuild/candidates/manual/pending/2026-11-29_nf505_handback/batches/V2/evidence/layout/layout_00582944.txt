@@ -1,0 +1,26 @@
+== HEAD CTCInventory
+         0 | class CTCInventory
+         0 |   struct CTCInventoryBase (primary base)
+         0 |     (CTCInventoryBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[296] _pad_0x08
+       304 |   class NHeroInformationScreens::CBase (base)
+       304 |     (CBase vftable pointer)
+       308 |   unsigned char[154] _pad_0x134
+       462 |   _Bool QuickAccessAssignPending
+           | [sizeof=464, align=4,
+           |  nvsize=464, nvalign=4]
+
+== NEW
+         0 | class CTCInventory
+         0 |   struct CTCInventoryBase (primary base)
+         0 |     (CTCInventoryBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[296] _pad_0x08
+       304 |   class NHeroInformationScreens::CBase (base)
+       304 |     (CBase vftable pointer)
+       308 |   unsigned char[154] _pad_0x134
+       462 |   _Bool QuickAccessAssignPending
+           | [sizeof=464, align=4,
+           |  nvsize=464, nvalign=4]
+

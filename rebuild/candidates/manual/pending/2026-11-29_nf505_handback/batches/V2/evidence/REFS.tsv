@@ -1,0 +1,19 @@
+symbol	status	addresses	locked_not_compiled
+?OnCreate@CTCInventory@@QAEXXZ	NONE		
+?OnCreate@CTCInventory@@UAEXXZ	NONE		
+?FrameUpdate@CTCDParticleEmitter@@QAEXXZ	NONE		
+?FrameUpdate@CTCDParticleEmitter@@UAEXXZ	NONE		
+?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ	NONE		
+?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ	NONE		
+?OnCreate@CTCDivineWrath@@QAEXXZ	NONE		
+?OnCreate@CTCDivineWrath@@UAEXXZ	NONE		
+?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ	NONE		
+?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ	NONE		
+?FrameUpdate@CTCCreatureFlyInCircles@@QAEXXZ	NONE		
+?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ	NONE		
+?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	NONE		
+?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	NONE		
+?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@QAEXXZ	NONE		
+?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	REFS	00741390	
+?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@QAEXXZ	NONE		
+?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ	NONE		

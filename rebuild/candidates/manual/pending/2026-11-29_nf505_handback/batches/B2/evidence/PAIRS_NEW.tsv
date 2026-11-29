@@ -1,0 +1,8 @@
+address	symbol	target	class	target_self
+00404440	??0CFileInstaller@@QAE@XZ	009c5890	SELF	??0CFileInstaller@@QAE@XZ
+00404440	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00404440	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	013ca818	SELF	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+00404440	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z	00403db0	SELF	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z
+0042e3ce	?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ	00404440	SELF	?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ
+0042e3ce	?IsComplete@CFileInstaller@@QBE_NXZ	009c32b0	SELF	?IsComplete@CFileInstaller@@QBE_NXZ
+0042e3ce	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A	013ca818	SELF	?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A

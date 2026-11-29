@@ -1,0 +1,36 @@
+== HEAD CTCChest
+         0 | class CTCChest
+         0 |   class CTCContainerRewardHero (primary base)
+         0 |     class CTCContainer (primary base)
+         0 |       class CTCBase (primary base)
+         0 |         (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[20] _pad08
+        28 |   struct COpenCloseHelper ChestOpener
+        28 |     _Bool Opened
+        29 |     _Bool Closed
+        30 |     _Bool Opening
+        31 |     _Bool Closing
+        32 |     float OpenCloseTransitionAmount
+        36 |     float LastOpenCloseTransitionAmount
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+
+== NEW
+         0 | class CTCChest
+         0 |   class CTCContainerRewardHero (primary base)
+         0 |     class CTCContainer (primary base)
+         0 |       class CTCBase (primary base)
+         0 |         (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[20] _pad08
+        28 |   struct COpenCloseHelper ChestOpener
+        28 |     _Bool Opened
+        29 |     _Bool Closed
+        30 |     _Bool Opening
+        31 |     _Bool Closing
+        32 |     float OpenCloseTransitionAmount
+        36 |     float LastOpenCloseTransitionAmount
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+

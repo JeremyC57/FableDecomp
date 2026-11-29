@@ -1,0 +1,10 @@
+##### 0052f5c0 ALL_EQ sections=16 renames=?UpdateZoom@CComponent@NUISystem@@QAEXM@Z -> ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
+
+##### 005363ea ALL_EQ sections=11 renames=?ScrollToFirstChild@CList@NUISystem@@QAEXXZ -> ?ScrollToFirstChild@CList@NUISystem@@UAEXXZ
+
+##### 0056fad7 ALL_EQ sections=9 renames=?OpenInventory@CTCInventoryExperience@@QAEXXZ -> ?OpenInventory@CTCInventoryExperience@@UAEXXZ
+
+##### 005faf50 ALL_EQ sections=16 renames=?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z -> ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+
+##### 00b7f0f0 ALL_EQ sections=18 renames=?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ -> ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ | ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4IA -> ?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA | ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VCRGBFloatColour@@A -> ?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A | ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VC4DVector@@A -> ?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A
+

@@ -1,0 +1,37 @@
+address	head_fail	new_fail	gone	added	verdict
+00415cf0	4	3	FAIL X self   agree_unverified ?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@QBE?AVC3DVector@@ABVCCharString@@@Z		NO_WORSE
+0052ceb0	7	6	FAIL X self   agree_unverified ?GetState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@K@Z		NO_WORSE
+0054c480	5	4	FAIL X self   agree_unverified ?InitialiseOffsets@CFrontEndList@NUISystem@@QAEXK@Z		NO_WORSE
+005586a0	20	19	FAIL X self   agree_unverified ?SetAction@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@ABVCCharString@@@Z		NO_WORSE
+0061b3c0	19	18	FAIL X self   agree_unverified ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z		NO_WORSE
+006a0ff0	5	4	FAIL X self   agree_unverified ?OnKill@CTCCarrying@@QAEXXZ		NO_WORSE
+00730070	29	28	FAIL X self   agree_unverified ?OnInitialActivate@CTCDummyVillager@@QAEXXZ		NO_WORSE
+0074f080	6	1	FAIL X +22    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@ | FAIL X self   agree_unverified ?OnDie@CTCContainerRewardHero@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCContainerRewardHero: #include "engine/CTCContainerRewardHero.h" | FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/C	NAME_GATE FAIL (row does not match: DIFFER(95v95))	NO_WORSE
+00750780	10	9	FAIL X self   agree_unverified ?FrameUpdate@CTCChest@@QAEXXZ		NO_WORSE
+0075c670	8	7	FAIL X self   agree_unverified ?OnSerialise@CTCCameraPointDefinitionBase@@QAEXAAVCPersistContext@@_N@Z		NO_WORSE
+0075d1c0	5	4	FAIL X self   agree_unverified ?OnSerialseLeaf@CTCCameraPointGeneralCase@@QAEXAAVCPersistContext@@@Z		NO_WORSE
+0075d8f0	6	1	FAIL X +27    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@ | FAIL X self   agree_unverified ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ | FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h" | FAIL SHARED_HEADER_AVAILABLE (test) CTCBase: #include "engine/CTCBase	NAME_GATE FAIL (row does not match: DIFFER(70v70))	NO_WORSE
+00767200	14	13	FAIL X self   agree_unverified ?OnSerialise@CTCObjectAugmentations@@QAEXAAVCPersistContext@@_N@Z		NO_WORSE
+007b2ab0	17	16	FAIL X self   agree_unverified ?OnDie@CTCGuard@@QAEXXZ		NO_WORSE
+007c93b0	21	20	FAIL X self   agree_unverified ?FrameUpdate@CTCFireballSpell@@QAEXXZ		NO_WORSE
+007e0750	12	1	FAIL X self   agree_unverified ?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ | FAIL X +13d   split_fixable    ?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z   [landed: ?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z] | FAIL SHARED_HEADER_AVAILABLE (row) CGamePlayerInterface: #include "engine/CGamePlayerInterface.h" | FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h" | 	NAME_GATE FAIL (row does not match: DIFFER(385v385))	NO_WORSE
+007e0bf0	5	4	FAIL X self   agree_unverified ?FrameUpdate@CTCEffectOnDie@@QAEXXZ		NO_WORSE
+007f1930	19	18	FAIL X self   agree_unverified ?OnInitialActivate@CTCDRumble@@QAEXXZ		NO_WORSE
+007f7870	10	9	FAIL X self   agree_unverified ?FrameUpdate@CTCActivationReceptorBase@@QAEXXZ		NO_WORSE
+00815ce0	9	8	FAIL X self   agree_unverified ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@QBE_NABVCThing@@ABVC3DVector@@@Z		NO_WORSE
+00852220	5	4	FAIL X self   agree_unverified ?Update@CScriptModuleFullTransition@NCameraModes@@QAEXXZ		NO_WORSE
+008522b0	5	4	FAIL X self   agree_unverified ?Update@CScriptModuleDolly@NCameraModes@@QAEXXZ		NO_WORSE
+00852350	6	5	FAIL X self   agree_unverified ?Update@CScriptModuleDollyThing@NCameraModes@@QAEXXZ		NO_WORSE
+00852400	5	4	FAIL X self   agree_unverified ?Update@CScriptModuleCameraOnAStick@NCameraModes@@QAEXXZ		NO_WORSE
+008534f0	7	6	FAIL X self   agree_unverified ?Update@CScriptModuleGoToLookAt@NCameraModes@@QAEXXZ		NO_WORSE
+00880730	6	5	FAIL X self   agree_unverified ?HasCollidedWithThingFromTo@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z		NO_WORSE
+008d6780	15	14	FAIL X self   agree_unverified ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@QAEXAAVCAnimateThing@@@Z		NO_WORSE
+008d6da0	16	15	FAIL X self   agree_unverified ?AnimUpdate@CModeConversation@NCreatureMode@@QAEXAAVCAnimateThing@@@Z		NO_WORSE
+008d6ff0	14	13	FAIL X self   agree_unverified ?AnimUpdate@CModeDragonHover@NCreatureMode@@QAEXAAVCAnimateThing@@@Z		NO_WORSE
+008d78e0	7	6	FAIL X self   agree_unverified ?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@QAEXXZ		NO_WORSE
+008d87c0	19	18	FAIL X self   agree_unverified ?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@QAEXXZ		NO_WORSE
+008da3b0	9	8	FAIL X self   agree_unverified ?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@QAEXXZ		NO_WORSE
+008e0780	14	13	FAIL X self   agree_unverified ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@QAEXXZ		NO_WORSE
+008e7a00	29	28	FAIL X self   agree_unverified ?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAEXXZ		NO_WORSE
+008e9110	18	17	FAIL X self   agree_unverified ?GetMovementSpeed@CModeStrafe@NCreatureMode@@QBEMABVC3DVector@@0W4EMovementType@@@Z		NO_WORSE
+008ecc80	7	6	FAIL X self   agree_unverified ?OnHit@CTCDegradableBase@@QAEXABVC3DVector@@0@Z		NO_WORSE

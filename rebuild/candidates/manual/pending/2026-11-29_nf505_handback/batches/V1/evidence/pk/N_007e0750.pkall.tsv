@@ -1,0 +1,8 @@
+# leaf ?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ
+# leaf ?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 549 bytes v retail 385; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?ClampLow@@YAXAAMM@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?Raise@@YAXAAMM@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetThing@CTCHeroSpecialMovement@@QBEAAVCThing@@XZ
+NEQ	NEQ	007e0670	b	pickany	77	50	y	y	?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	77	-	y	y	?SetRunning@CTCHeroSpecialMovement@@QAEX_N@Z

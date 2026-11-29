@@ -1,0 +1,22 @@
+007e0750 CTCHeroSpecialMovement::FrameUpdate RELOCATION_MATCH
+OK   00446b10 +36    agree_pdb        ?IsGameActionEventInQueue@CGamePlayerInterface@@QBE_NW4EGameAction@@W4EInputButtonEventType@@J@Z
+OK   00487510 +2a    split_fixable    ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ   [landed: ?GetDeviceNumber@CInputProvider@@QAEJXZ]
+OK   004c7a10 +9     split_fixable    ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ   [landed: ?dv_h2_004c7a10@@YIXPAX@Z]
+OK   004c7a30 +23    agree_pdb        ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+FAIL 007e0750 self   agree_unverified ?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ
+FAIL 0085f470 +13d   split_fixable    ?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z   [landed: ?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z]
+OK   0085f560 +52    agree_pdb        ?IsAvailableForHeroRun@NCreatureMode@@YI_NABVCThing@@@Z
+OK   00bfea70 +9d    agree_pdb        __ftol2
+OK   01375550 +163   split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+DEBT 013756ea +11    agree_unverified ?g_bHeroRunOption@@3_NA
+FAIL SHARED_HEADER_AVAILABLE (row) CGamePlayerInterface: #include "engine/CGamePlayerInterface.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CHeroSpecialMovementDef: #include "engine/CHeroSpecialMovementDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroSpecialMovement: #include "engine/CTCHeroSpecialMovement.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CGamePlayerInterface: #include "engine/CGamePlayerInterface.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CHeroSpecialMovementDef: #include "engine/CHeroSpecialMovementDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCHeroSpecialMovement: #include "engine/CTCHeroSpecialMovement.h"
+NAME_GATE FAIL (12)

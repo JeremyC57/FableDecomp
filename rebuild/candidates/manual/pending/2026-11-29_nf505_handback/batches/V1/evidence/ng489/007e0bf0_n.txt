@@ -1,0 +1,12 @@
+007e0bf0 CTCEffectOnDie::FrameUpdate RELOCATION_MATCH
+FAIL 0040f020 +85    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004bfac0 +61    agree_pdb        ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z
+OK   004c9b80 +101   split_fixable    ?Kill@CThing@@QAEX_N@Z   [landed: ?Kill@CThing@NCreatureMode@@QAEX_N@Z,?Kill@CThing@X_006e11f0@@QAEX_N@Z]
+OK   006a2220 +ad    split_fixable    ?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z   [landed: ?GetAllCarriedThings@CTCCarrying@NRemap006a23e0@@QAEXAAUObjects@2@@Z]
+OK   007e0bf0 self   agree_pdb        ?FrameUpdate@CTCEffectOnDie@@UAEXXZ
+OK   00bfea14 +ed    agree_std        _free
+OK   00bfea70 +59    agree_pdb        __ftol2
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarrying: #include "engine/CTCCarrying.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCEffectOnDie: #include "engine/CTCEffectOnDie.h"
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

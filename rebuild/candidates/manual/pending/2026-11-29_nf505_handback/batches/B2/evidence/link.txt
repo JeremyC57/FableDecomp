@@ -1,0 +1,10 @@
+## HEAD set (2 objects): 00404440/work 0042e3ce/work
+duplicates 0
+UNRESOLVED 2 ?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A
+## new set (2 objects): 00404440/work 0042e3ce/work
+duplicates 0
+UNRESOLVED 2 ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+## diff HEAD -> new
+NEW_UNRESOLVED ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A (not at HEAD)
+GONE_UNRESOLVED ?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A 
+LK_DONE

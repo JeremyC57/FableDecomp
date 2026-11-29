@@ -1,0 +1,36 @@
+00415cf0	H copies=1 neq=0 | N copies=1 neq=0	OK	leaf ?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z
+0052ceb0	H copies=4 neq=0 | N copies=4 neq=0	OK	leaf ?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z
+0054c480	H copies=1 neq=0 | N copies=1 neq=0	OK	leaf ?InitialiseOffsets@CFrontEndList@NUISystem@@UAEXK@Z
+005586a0	H copies=5 neq=0 | N copies=5 neq=0	OK	leaf ?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z
+0061b3c0	H copies=13 neq=0 | N copies=13 neq=0	OK	leaf ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+006a0ff0	H copies=4 neq=0 | N copies=4 neq=0	OK	leaf ?OnKill@CTCCarrying@@UAEXXZ
+00730070	H copies=18 neq=0 | N copies=18 neq=0	OK	leaf ?OnInitialActivate@CTCDummyVillager@@UAEXXZ
+0074f080	H copies=14 neq=0 | N copies=13 neq=3	NEW_NEQ 3>0 COPIES 14->13	leaf ?OnDie@CTCContainerRewardHero@@UAEXXZ
+00750780	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?FrameUpdate@CTCChest@@UAEXXZ
+0075c670	H copies=6 neq=0 | N copies=6 neq=0	OK	leaf ?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z
+0075d1c0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z
+0075d8f0	H copies=13 neq=0 | N copies=12 neq=3	NEW_NEQ 3>0 COPIES 13->12	leaf ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ
+00767200	H copies=25 neq=0 | N copies=25 neq=0	OK	leaf ?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z
+007b2ab0	H copies=17 neq=0 | N copies=17 neq=0	OK	leaf ?OnDie@CTCGuard@@UAEXXZ
+007c93b0	H copies=41 neq=0 | N copies=41 neq=0	OK	leaf ?FrameUpdate@CTCFireballSpell@@UAEXXZ
+007e0750	H copies=6 neq=0 | N copies=6 neq=1	NEW_NEQ 1>0	leaf ?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ
+007e0bf0	H copies=31 neq=0 | N copies=31 neq=0	OK	leaf ?FrameUpdate@CTCEffectOnDie@@UAEXXZ
+007f1930	H copies=8 neq=1 | N copies=8 neq=1	OK	leaf ?OnInitialActivate@CTCDRumble@@UAEXXZ
+007f7870	H copies=7 neq=0 | N copies=7 neq=0	OK	leaf ?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ
+00815ce0	H copies=12 neq=0 | N copies=12 neq=0	OK	leaf ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
+00852220	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?Update@CScriptModuleFullTransition@NCameraModes@@UAEXXZ
+008522b0	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?Update@CScriptModuleDolly@NCameraModes@@UAEXXZ
+00852350	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?Update@CScriptModuleDollyThing@NCameraModes@@UAEXXZ
+00852400	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?Update@CScriptModuleCameraOnAStick@NCameraModes@@UAEXXZ
+008534f0	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?Update@CScriptModuleGoToLookAt@NCameraModes@@UAEXXZ
+00880730	H copies=1 neq=0 | N copies=1 neq=0	OK	leaf ?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+008d6780	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d6da0	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d6ff0	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d78e0	H copies=1 neq=0 | N copies=1 neq=0	OK	leaf ?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ
+008d87c0	H copies=9 neq=0 | N copies=9 neq=0	OK	leaf ?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@UAEXXZ
+008da3b0	H copies=7 neq=0 | N copies=7 neq=0	OK	leaf ?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ
+008e0780	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+008e7a00	H copies=21 neq=2 | N copies=21 neq=2	OK	leaf ?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ
+008e9110	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?GetMovementSpeed@CModeStrafe@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z
+008ecc80	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?OnHit@CTCDegradableBase@@UAEXABVC3DVector@@0@Z

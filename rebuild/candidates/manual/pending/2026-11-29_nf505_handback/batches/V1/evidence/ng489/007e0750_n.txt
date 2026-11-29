@@ -1,0 +1,2 @@
+007e0750 CTCHeroSpecialMovement::FrameUpdate DIFFER(385v385)
+NAME_GATE FAIL (row does not match: DIFFER(385v385))

@@ -1,0 +1,13 @@
+007f7870 CTCActivationReceptorBase::FrameUpdate RELOCATION_MATCH
+OK   0049d870 +25    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+FAIL 007f7870 self   agree_unverified ?FrameUpdate@CTCActivationReceptorBase@@QAEXXZ
+FAIL 007f7c10 +87    agree_unverified ?FindIfActivated@@YIPAPAVCThing@@PAPAV1@0VCIsTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z
+FAIL 007f7ef0 +65    agree_unverified ?FindIfNotActivated@@YIPAPAVCThing@@PAPAV1@0UCNotTriggerActivated@@ABUCRandomAccessIteratorTag@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCActivationReceptorBase: #include "engine/CTCActivationReceptorBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCActivationReceptorBase: #include "engine/CTCActivationReceptorBase.h"
+FAIL LOCAL_CLASS CIsTriggerActivated: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CNotTriggerActivated: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRandomAccessIteratorTag: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingPtrVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

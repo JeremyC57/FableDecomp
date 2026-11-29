@@ -1,0 +1,30 @@
+== HEAD NCreatureMode::CModeDragonFireBeam
+         0 | struct NCreatureMode::CModeDragonFireBeam
+         0 |   class NCreatureMode::CModeDragonHover (primary base)
+         0 |     struct CModeStandBase (primary base)
+         0 |       struct CModeBase (primary base)
+         0 |         (CModeBase vftable pointer)
+         4 |         CThingCreatureBase * ParentThing
+         8 |         unsigned char[20] _body
+        28 |       unsigned char[76] _stand
+       104 |     unsigned char[24] _hover
+       128 |   long Timer
+       132 |   unsigned char[8] PBeamWeaponEffect
+           | [sizeof=140, align=4,
+           |  nvsize=140, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeDragonFireBeam
+         0 |   class NCreatureMode::CModeDragonHover (primary base)
+         0 |     struct CModeStandBase (primary base)
+         0 |       struct CModeBase (primary base)
+         0 |         (CModeBase vftable pointer)
+         4 |         CThingCreatureBase * ParentThing
+         8 |         unsigned char[20] _body
+        28 |       unsigned char[76] _stand
+       104 |     unsigned char[24] _hover
+       128 |   long Timer
+       132 |   unsigned char[8] PBeamWeaponEffect
+           | [sizeof=140, align=4,
+           |  nvsize=140, nvalign=4]
+

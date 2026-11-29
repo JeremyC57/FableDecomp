@@ -1,0 +1,10 @@
+00aeddc0 CParticleEmitter::SetPosition MATCH
+OK   00aeddc0 self   agree_pdb        ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C3DPositionInterpolator: #include "engine/C3DPositionInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleEmitter: #include "engine/CParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DPositionInterpolator: #include "engine/C3DPositionInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CParticleEmitter: #include "engine/CParticleEmitter.h"
+NAME_GATE FAIL (7)

@@ -1,0 +1,15 @@
+# leaf ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+# leaf ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCount@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCount@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CFadeSettingsObject@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CFadeSettingsPtr@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCFadeSettingsPtr@@QBEPAUCFadeSettingsObject@@XZ
+EQ	EQ	004159b0	b	pickany	27	27	n	n	??0CGameEvent@@QAE@J@Z
+EQ	EQ	004159e0	b,c	pickany	15	15	n	n	?AddUBYTE@CGameEvent@@QAEXE@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

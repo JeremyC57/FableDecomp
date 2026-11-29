@@ -1,0 +1,33 @@
+address	verdict	symbol	target	other_witnesses
+01228fd9	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+01228fd9	sidecar	_NEWLINE	013b8ba8	0121ab3f
+01228fe3	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+01228fe3	sidecar	_WEAPON_DESCRIPTION_STRING	013b8bac	0121ab5a
+01228fed	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+01228fed	sidecar	_AUG_DESCRIPTION_STRING	013b8bb0	0121ab77
+01229001	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+01229001	sidecar	_AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M	013b8bb8	0121abb1
+0122900b	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+0122900b	sidecar	_AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R	013b8bbc	0121abce
+01229015	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+01229015	sidecar	_AUGMENTATIONS_MENU_ENTRY_NAME	013b8bc0	0121abeb
+012293a0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+012293a0	sidecar	_MAIN_SIGN_POST_DEF_NAME	013baaf8	0121e0c0
+012293b0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+012293b0	sidecar	_DRESSING_SIGN_POST_DEF_NAME	013baafc	0121e0e0
+012293c0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+012293c0	sidecar	_MAIN_OWNED_SIGN_POST_DEF_NAME	013bab00	0121e100
+012293d0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+012293d0	sidecar	_MAIN_RENT_SIGN_POST_DEF_NAME	013bab04	0121e120
+012299e0	GONE	?SDoorOpenAnim@?A0xf22b0a87@@3VCCharString@@B	013bad34	
+012299e0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+012299e0	sidecar	_SDoorOpenAnim	013bad34	0121ed00
+012299f0	GONE	?SDoorCloseAnim@?A0xea0ba4e8@@3VCCharString@@B	013bad38	
+012299f0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+012299f0	sidecar	_SDoorCloseAnim	013bad38	0121ed20
+0122acd0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+0122acd0	sidecar	_SeaStaticMapBankFileName	01436ec4	01224680
+0122ace0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+0122ace0	sidecar	_WaterStaticMapBankFileName	01436ec8	012246a0
+0122acf0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+0122acf0	sidecar	_CommonStaticMapHeaderEntryName	01436ecc	012246c0

@@ -1,0 +1,2 @@
+005faf50 CTCInventoryMap::DrawPreparePrimitivesForRendering DIFFER(401v439)
+NAME_GATE FAIL (row does not match: DIFFER(401v439))

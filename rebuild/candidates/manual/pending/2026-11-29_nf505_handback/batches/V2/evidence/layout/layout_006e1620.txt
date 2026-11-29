@@ -1,0 +1,80 @@
+== HEAD CTCDParticleEmitter
+         0 | class CTCDParticleEmitter
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |   unsigned char[4] _base08
+        12 |   void * EmitterName
+        16 |   long ParticleTypeID
+        20 |   class CIntelligentPointer<class NParticleEngine::CParticleEmitter> PEmitter
+        20 |     class CBaseIntelligentPointer (primary base)
+        20 |       (CBaseIntelligentPointer vftable pointer)
+        24 |       CBaseObjectPointer * PData
+        28 |   class CIntelligentPointer<class CThing> PAttachedToThing
+        28 |     class CBaseIntelligentPointer (primary base)
+        28 |       (CBaseIntelligentPointer vftable pointer)
+        32 |       CBaseObjectPointer * PData
+        36 |   unsigned long AttachmentFlags
+        40 |   class CCharString AttachmentPosName
+        40 |     void * PStringData
+        44 |   long AttachmentPosIndex
+        48 |   float FloatOffset
+        52 |   long DieOffTimer
+        56 |   long FramesLeftToWaitForParticleToCreate
+        60 |   class CCountedPointer<struct CParticleCreationParameters> PCreationParameters
+        60 |     struct CParticleCreationParameters * Data
+        64 |     CCPPointerInfo * Info
+    68:0-0 |   _Bool WaitingForParticleToLoad
+    68:1-1 |   _Bool ForceParticleToLoad
+    68:2-2 |   _Bool IndependantObject
+    68:3-3 |   _Bool ParticleCreationDisabled
+    68:4-4 |   _Bool ResetEmitterPosition
+    68:5-5 |   _Bool ResetEmitterOrientation
+    68:6-6 |   _Bool AttachedToCamera
+    68:7-7 |   _Bool Moving
+    69:0-0 |   _Bool AttachedToThing
+    69:1-1 |   _Bool AlwaysUpdate
+    69:2-2 |   _Bool Asleep
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+
+== NEW
+         0 | class CTCDParticleEmitter
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |   unsigned char[4] _base08
+        12 |   void * EmitterName
+        16 |   long ParticleTypeID
+        20 |   class CIntelligentPointer<class NParticleEngine::CParticleEmitter> PEmitter
+        20 |     class CBaseIntelligentPointer (primary base)
+        20 |       (CBaseIntelligentPointer vftable pointer)
+        24 |       CBaseObjectPointer * PData
+        28 |   class CIntelligentPointer<class CThing> PAttachedToThing
+        28 |     class CBaseIntelligentPointer (primary base)
+        28 |       (CBaseIntelligentPointer vftable pointer)
+        32 |       CBaseObjectPointer * PData
+        36 |   unsigned long AttachmentFlags
+        40 |   class CCharString AttachmentPosName
+        40 |     void * PStringData
+        44 |   long AttachmentPosIndex
+        48 |   float FloatOffset
+        52 |   long DieOffTimer
+        56 |   long FramesLeftToWaitForParticleToCreate
+        60 |   class CCountedPointer<struct CParticleCreationParameters> PCreationParameters
+        60 |     struct CParticleCreationParameters * Data
+        64 |     CCPPointerInfo * Info
+    68:0-0 |   _Bool WaitingForParticleToLoad
+    68:1-1 |   _Bool ForceParticleToLoad
+    68:2-2 |   _Bool IndependantObject
+    68:3-3 |   _Bool ParticleCreationDisabled
+    68:4-4 |   _Bool ResetEmitterPosition
+    68:5-5 |   _Bool ResetEmitterOrientation
+    68:6-6 |   _Bool AttachedToCamera
+    68:7-7 |   _Bool Moving
+    69:0-0 |   _Bool AttachedToThing
+    69:1-1 |   _Bool AlwaysUpdate
+    69:2-2 |   _Bool Asleep
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+

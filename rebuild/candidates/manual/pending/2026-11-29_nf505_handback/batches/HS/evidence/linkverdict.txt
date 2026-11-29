@@ -1,0 +1,1 @@
+HS: duplicates 0 -> 0; new unresolved 0 (all renames of HEAD-unresolved old names: yes); new names defined 2; PASS

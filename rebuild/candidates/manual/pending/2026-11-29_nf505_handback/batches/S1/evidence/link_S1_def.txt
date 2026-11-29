@@ -1,0 +1,32 @@
+## HEAD set (4 objects): 0052f5c0/work 005363ea/work 0056fad7/work 005faf50/work
+duplicates 0
+UNRESOLVED 1 ?PrepareScreen@CTCInventoryExperience@@QAEXXZ
+DEFINED ??A?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QAEAAPAVCComponent@1@I@Z in 005363ea.obj
+DEFINED ??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z in 005faf50.obj
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 005faf50.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@QAEXXZ in 0056fad7.obj
+DEFINED ?ScrollToFirstChild@CList@NUISystem@@QAEXXZ in 005363ea.obj
+DEFINED ?UpdateZoom@CComponent@NUISystem@@QAEXM@Z in 0052f5c0.obj
+DEFINED ?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ in 005faf50.obj
+DEFINED ?empty@?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QBE_NXZ in 005363ea.obj
+DEFINED ?size@?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QBEIXZ in 005363ea.obj
+DEFINED ?size@CComponentVector@@QBEKXZ in 005faf50.obj
+## new set (4 objects): 0052f5c0/work 005363ea/work 0056fad7/work 005faf50/work
+duplicates 0
+UNRESOLVED 1 ?PrepareScreen@CTCInventoryExperience@@QAEXXZ
+DEFINED ??A?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QAEAAPAVCComponent@1@I@Z in 005363ea.obj
+DEFINED ??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z in 005faf50.obj
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z in 005faf50.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@UAEXXZ in 0056fad7.obj
+DEFINED ?ScrollToFirstChild@CList@NUISystem@@UAEXXZ in 005363ea.obj
+DEFINED ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z in 0052f5c0.obj
+DEFINED ?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ in 005faf50.obj
+DEFINED ?empty@?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QBE_NXZ in 005363ea.obj
+DEFINED ?size@?$Vector@PAVCComponent@NUISystem@@@NUISystem@@QBEIXZ in 005363ea.obj
+DEFINED ?size@CComponentVector@@QBEKXZ in 005faf50.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+RESOLVED_TO_GONE ?OpenInventory@CTCInventoryExperience@@QAEXXZ
+RESOLVED_TO_GONE ?ScrollToFirstChild@CList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?UpdateZoom@CComponent@NUISystem@@QAEXM@Z
+LK_DONE

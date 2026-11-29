@@ -1,0 +1,1 @@
+NEQ 007f1ee0 29 ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z LEAF-REFERENCED

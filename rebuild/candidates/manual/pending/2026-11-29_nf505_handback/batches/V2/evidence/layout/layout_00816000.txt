@@ -1,0 +1,18 @@
+== HEAD NHitLocations::CPhysicalPrimitiveSphere
+         0 | struct NHitLocations::CPhysicalPrimitiveSphere
+         0 |   (CPhysicalPrimitiveSphere vftable pointer)
+         4 |   class CDefString BaseName
+         4 |     long Index
+         8 |   float Radius
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | struct NHitLocations::CPhysicalPrimitiveSphere
+         0 |   (CPhysicalPrimitiveSphere vftable pointer)
+         4 |   class CDefString BaseName
+         4 |     long Index
+         8 |   float Radius
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+

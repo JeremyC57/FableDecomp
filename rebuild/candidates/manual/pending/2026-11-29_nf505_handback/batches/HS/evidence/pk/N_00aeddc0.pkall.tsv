@@ -1,0 +1,5 @@
+# leaf ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
+# leaf ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?SetPosition@CMatrix3x4@@QAEXABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsEmitter2D@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??4C3DPositionInterpolator@@QAEAAV0@ABV0@@Z

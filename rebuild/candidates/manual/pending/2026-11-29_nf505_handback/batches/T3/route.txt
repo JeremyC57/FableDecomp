@@ -1,0 +1,1 @@
+NF505 item 3 (F504-5, R502-7): each anchored initializer's stand-in atexit thunk becomes an Option S thin row (`// Leaf: _$E2`) of its owner

@@ -1,0 +1,12 @@
+## HEAD set (2 objects): 00aeddc0/work 00aee940/work
+duplicates 0
+DEFINED ?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z in 00aee940.obj
+DEFINED ?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z in 00aeddc0.obj
+## new set (2 objects): 00aeddc0/work 00aee940/work
+duplicates 0
+DEFINED ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aee940.obj
+DEFINED ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z in 00aeddc0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z
+RESOLVED_TO_GONE ?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z
+LK_DONE

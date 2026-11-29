@@ -1,0 +1,1 @@
+B2: no self changes (a datum binder respell, selfren empty). New datum name ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A: its one definer is the owner 0x01224090 (its thin row 0x0122A740 includes it); every other census hit only references it (evidence/CENSUS_SCOPED.tsv, sec=0). No CONFLICT.

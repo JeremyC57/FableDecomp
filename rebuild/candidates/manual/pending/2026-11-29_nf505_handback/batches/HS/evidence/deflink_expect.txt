@@ -1,0 +1,3 @@
+planted copy: 00aeddc0.obj (row 00aeddc0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z

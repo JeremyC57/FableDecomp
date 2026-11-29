@@ -1,0 +1,66 @@
+== HEAD CTCCameraPointDefinitionBase
+         0 | class CTCCameraPointDefinitionBase
+         0 |   (CTCCameraPointDefinitionBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[2] _pad0a
+        12 |   _Bool CutInto
+        13 |   _Bool CutOutOf
+        14 |   _Bool TestAngleBeforeActivation
+        15 |   unsigned char _pad0f
+        16 |   float FOV
+        20 |   _Bool SelfTerminate
+        21 |   _Bool HeroIsSubject
+        22 |   class C3DVector CoordBase
+        22 |     float X
+        26 |     float Y
+        30 |     float Z
+        34 |   class CRightHandedSet CoordAxis
+        34 |     class C3DVector Up
+        34 |       float X
+        38 |       float Y
+        42 |       float Z
+        46 |     class C3DVector Forward
+        46 |       float X
+        50 |       float Y
+        54 |       float Z
+        58 |   _Bool UsingRelativeCoords
+        59 |   _Bool UsingRelativeOrientation
+        60 |   _Bool Activated
+           | [sizeof=61, align=1,
+           |  nvsize=61, nvalign=1]
+
+== NEW
+         0 | class CTCCameraPointDefinitionBase
+         0 |   (CTCCameraPointDefinitionBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[2] _pad0a
+        12 |   _Bool CutInto
+        13 |   _Bool CutOutOf
+        14 |   _Bool TestAngleBeforeActivation
+        15 |   unsigned char _pad0f
+        16 |   float FOV
+        20 |   _Bool SelfTerminate
+        21 |   _Bool HeroIsSubject
+        22 |   class C3DVector CoordBase
+        22 |     float X
+        26 |     float Y
+        30 |     float Z
+        34 |   class CRightHandedSet CoordAxis
+        34 |     class C3DVector Up
+        34 |       float X
+        38 |       float Y
+        42 |       float Z
+        46 |     class C3DVector Forward
+        46 |       float X
+        50 |       float Y
+        54 |       float Z
+        58 |   _Bool UsingRelativeCoords
+        59 |   _Bool UsingRelativeOrientation
+        60 |   _Bool Activated
+           | [sizeof=61, align=1,
+           |  nvsize=61, nvalign=1]
+

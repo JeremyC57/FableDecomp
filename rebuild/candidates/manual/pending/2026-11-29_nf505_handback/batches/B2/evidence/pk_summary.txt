@@ -1,0 +1,2 @@
+00404440	H copies=1 neq=0 | N copies=1 neq=0	OK	leaf ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ
+0042e3ce	H copies=1 neq=0 | N copies=1 neq=0	OK	leaf ?InstallationComplete@@YIHXZ

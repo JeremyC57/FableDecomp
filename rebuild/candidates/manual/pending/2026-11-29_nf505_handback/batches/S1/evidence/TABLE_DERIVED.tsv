@@ -1,0 +1,32 @@
+address	verdict	symbol	target	other_witnesses
+0052f5c0	sidecar	?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	013b8770	0054ef00
+0052f5c0	sidecar	?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	013b876c	0054ef00
+0052f5c0	sidecar	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	0052eec0
+0052f5c0	sidecar	?DefaultBackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	01375cd8	0054ef00
+0052f5c0	sidecar	?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	01375cd4	0054ef00
+0052f5c0	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+0052f5c0	sidecar	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47	0052ea30
+0052f5c0	sidecar	?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA	013b8768	0054ef00
+0056fad7	REPRODUCED	?PrepareScreen@CTCInventoryExperience@@QAEXXZ	005bc6ed	
+0056fad7	REPRODUCED	?clear@CTutorialSoundHandleMap@@QAEXXZ	005795c3	
+0056fad7	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+0056fad7	sidecar	?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	006d6510	00570161,0064a060
+0056fad7	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+0056fad7	sidecar	?OnOpenMenus@CManager@NUISystem@@SIXXZ	0041d122	004830a1
+0056fad7	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+0056fad7	sidecar	?PSoundManager@@3PAVCASoundManager@@A	013b8394	004022b0
+0056fad7	sidecar	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	005943a2
+005faf50	sidecar	?AddData@CGameEvent@@QAEXJPBX@Z	009f1760	0049f180
+005faf50	sidecar	?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z	0041649c	0055d770
+005faf50	sidecar	?Close@CManager@NHeroInformationScreens@@QAEXXZ	0066e73d	004a0220
+005faf50	sidecar	?GFGetTime@@YINXZ	009e1bc0	004162b5
+005faf50	sidecar	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	00633be0	00629b10
+005faf50	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+005faf50	sidecar	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	00437cd0	004a0220
+005faf50	sidecar	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	004498c0	00449b20
+005faf50	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	004b0b90
+005faf50	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+005faf50	sidecar	?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z	00634190	00789b30
+005faf50	sidecar	?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	005bc6d6	0061b3c0
+005faf50	sidecar	@__security_check_cookie@4	00bfe9f9	0055d770
+005faf50	sidecar	___security_cookie	0139c8a8	0055d770

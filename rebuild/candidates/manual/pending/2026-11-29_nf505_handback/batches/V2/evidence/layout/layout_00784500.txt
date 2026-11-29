@@ -1,0 +1,44 @@
+== HEAD CTCCreatureGroupBoastingCrowd
+         0 | class CTCCreatureGroupBoastingCrowd
+         0 |   class CTCCreatureGroup (primary base)
+         0 |     class CTCBase (primary base)
+         0 |       (CTCBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[28] _pad08
+        36 |   class CIntelligentPointer<class CThing> PHero
+        36 |     class CBaseIntelligentPointer (primary base)
+        36 |       (CBaseIntelligentPointer vftable pointer)
+        40 |       CBaseObjectPointer * PData
+        44 |   long CrowdState
+        48 |   long CurrentEncouragementState
+        52 |   _Bool HeroBoasted
+        53 |   _Bool HeroMadeGoodBoast
+        56 |   long CurrentOpinionDeedHandle
+        60 |   long HeroOpinionSourcesPushed
+        64 |   long FrameToClearRemainingOpinionSources
+        68 |   long FrameToLeavePostBoastState
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+
+== NEW
+         0 | class CTCCreatureGroupBoastingCrowd
+         0 |   class CTCCreatureGroup (primary base)
+         0 |     class CTCBase (primary base)
+         0 |       (CTCBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[28] _pad08
+        36 |   class CIntelligentPointer<class CThing> PHero
+        36 |     class CBaseIntelligentPointer (primary base)
+        36 |       (CBaseIntelligentPointer vftable pointer)
+        40 |       CBaseObjectPointer * PData
+        44 |   long CrowdState
+        48 |   long CurrentEncouragementState
+        52 |   _Bool HeroBoasted
+        53 |   _Bool HeroMadeGoodBoast
+        56 |   long CurrentOpinionDeedHandle
+        60 |   long HeroOpinionSourcesPushed
+        64 |   long FrameToClearRemainingOpinionSources
+        68 |   long FrameToLeavePostBoastState
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+

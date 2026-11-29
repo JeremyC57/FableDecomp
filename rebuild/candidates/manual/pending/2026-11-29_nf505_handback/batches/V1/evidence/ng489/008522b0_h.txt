@@ -1,0 +1,9 @@
+008522b0 NCameraModes::CScriptModuleDolly::Update RELOCATION_MATCH
+FAIL 008522b0 self   agree_unverified ?Update@CScriptModuleDolly@NCameraModes@@QAEXXZ
+OK   00a13c60 +90    split_fixable    ?Rotate@C3DVector@@QAEXABV1@M@Z   [landed: ?Rotate@CQuakeVector@@QAEXABU1@M@Z]
+OK   01375550 +7     split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL LOCAL_CLASS CCameraState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptModuleDolly: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

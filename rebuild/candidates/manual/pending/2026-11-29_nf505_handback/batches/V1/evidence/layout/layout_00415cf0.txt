@@ -1,0 +1,12 @@
+== HEAD NParticleEngine::CAEnvironmentInteraction
+         0 | class NParticleEngine::CAEnvironmentInteraction
+         0 |   (CAEnvironmentInteraction vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class NParticleEngine::CAEnvironmentInteraction
+         0 |   (CAEnvironmentInteraction vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

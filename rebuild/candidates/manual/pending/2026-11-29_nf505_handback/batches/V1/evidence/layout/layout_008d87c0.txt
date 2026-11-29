@@ -1,0 +1,34 @@
+== HEAD NCreatureMode::CModeCarryingWeaponStand
+         0 | struct NCreatureMode::CModeCarryingWeaponStand
+         0 |   struct NCreatureMode::CModeCarryingStandBase (primary base)
+         0 |     struct CModeStandBase (primary base)
+         0 |       struct CModeBase (primary base)
+         0 |         (CModeBase vftable pointer)
+         4 |         CThing * ParentThing
+         8 |         unsigned char[20] _body
+        28 |       unsigned char[76] _stand
+       104 |   class CAnimFilterOfGroup Filter
+       104 |     (CAnimFilterOfGroup vftable pointer)
+       108 |     class CCharString Group
+       108 |       CCharStringData * m_pData
+       112 |     unsigned long GroupCRC
+           | [sizeof=116, align=4,
+           |  nvsize=116, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeCarryingWeaponStand
+         0 |   struct NCreatureMode::CModeCarryingStandBase (primary base)
+         0 |     struct CModeStandBase (primary base)
+         0 |       struct CModeBase (primary base)
+         0 |         (CModeBase vftable pointer)
+         4 |         CThing * ParentThing
+         8 |         unsigned char[20] _body
+        28 |       unsigned char[76] _stand
+       104 |   class CAnimFilterOfGroup Filter
+       104 |     (CAnimFilterOfGroup vftable pointer)
+       108 |     class CCharString Group
+       108 |       CCharStringData * m_pData
+       112 |     unsigned long GroupCRC
+           | [sizeof=116, align=4,
+           |  nvsize=116, nvalign=4]
+

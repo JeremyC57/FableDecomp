@@ -1,0 +1,228 @@
+## HEAD set (38 objects): 00415cf0/work 0052ceb0/work 0054c480/work 005586a0/work 0061b3c0/work 006a0ff0/work 00730070/work 0074f080/work 00750780/work 0075c670/work 0075d1c0/work 0075d8f0/work 00767200/work 007b2ab0/work 007c93b0/work 007e0750/work 007e0bf0/work 007f1930/work 007f7870/work 00815ce0/work 00852220/work 008522b0/work 00852350/work 00852400/work 008534f0/work 00880730/work 008d6780/work 008d6da0/work 008d6ff0/work 008d78e0/work 008d87c0/work 008da3b0/work 008e0780/work 008e7a00/work 008e9110/work 008ecc80/work 007e0b20/rs_V1pre 008e31a0/rs_C2
+duplicates 1
+  DUP 00.obj : warning LNK4006: "public: bool __thiscall CSpecialEffectsDef::GetEffectFromString(class CCharString const &,long &)const " (?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z) already defined in 007c93b0.obj; second definition ignored
+UNRESOLVED 1 ??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z
+UNRESOLVED 1 ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+UNRESOLVED 1 ?CanBeRecreated@CTCDummyVillager@@QAE_NXZ
+UNRESOLVED 1 ?CreateItemPickupContainer@CTCContainerRewardHero@@IAEXXZ
+UNRESOLVED 1 ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z
+UNRESOLVED 1 ?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+UNRESOLVED 1 ?FinishSpell@CTCFireballSpell@@QAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ
+UNRESOLVED 1 ?GetActionText@CKeyRedefiner@NUISystem@@ABEXAAVCWideString@@ABVCCharString@@@Z
+UNRESOLVED 1 ?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+UNRESOLVED 1 ?GetAnimFilter@CModeDragonHover@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+UNRESOLVED 1 ?GetClassTypeName@CTCHeroSpecialMovement@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+UNRESOLVED 1 ?GetInterfaceType@CTCHeroSpecialMovement@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?GetSubTypeForAction@CKeyRedefiner@NUISystem@@QBEJABVCActionInputControl@@@Z
+UNRESOLVED 1 ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+UNRESOLVED 1 ?GetType@CModeDragonFireBeam@NCreatureMode@@UBEKXZ
+UNRESOLVED 1 ?HasFrameUpdate@CTCHeroSpecialMovement@@UBE_NXZ
+UNRESOLVED 1 ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+UNRESOLVED 1 ?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+UNRESOLVED 1 ?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+UNRESOLVED 1 ?InitClosed@CTCChest@@AAEXXZ
+UNRESOLVED 1 ?IsPhysicsMeshTypeCylinder@CTCPhysicsBase@@QBE_NXZ
+UNRESOLVED 1 ?IsPhysicsMeshTypeMesh@CTCPhysicsBase@@QBE_NXZ
+UNRESOLVED 1 ?OnActivate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?OnCreate@CTCHeroSpecialMovement@@UAEXXZ
+UNRESOLVED 1 ?OnDeactivate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?OnParentHealthChanged@CTCDegradableBase@@AAEX_N@Z
+UNRESOLVED 1 ?ProcessLevellingUpFX@CTCFireballSpell@@AAEXXZ
+UNRESOLVED 1 ?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ
+UNRESOLVED 1 ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z
+UNRESOLVED 1 ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@QAEXXZ
+UNRESOLVED 1 ?UpdateAnimation@CTCChest@@AAEXM@Z
+UNRESOLVED 1 ?UpdateBeam@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
+UNRESOLVED 1 ?UpdateKeyText@CKeyRedefiner@NUISystem@@AAEXXZ
+DEFINED ??$GetTC@VCTCCarrying@@@CThing@@QBEPAVCTCCarrying@@J@Z in 008d87c0.obj
+DEFINED ??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z in 008e31a0.obj
+DEFINED ??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z in 007e0b20.obj
+DEFINED ??1CModeDragonHover@NCreatureMode@@UAE@XZ in 008e31a0.obj
+DEFINED ??1CTCHeroSpecialMovement@@UAE@XZ in 007e0b20.obj
+DEFINED ??_7CModeDragonFireBeam@NCreatureMode@@6B@ in 008e31a0.obj
+DEFINED ??_7CTCHeroSpecialMovement@@6B@ in 007e0b20.obj
+DEFINED ??_ECModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z in 008e31a0.obj
+DEFINED ??_ECTCHeroSpecialMovement@@UAEPAXI@Z in 007e0b20.obj
+DEFINED ??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z in 008e31a0.obj
+DEFINED ??_GCTCHeroSpecialMovement@@UAEPAXI@Z in 007e0b20.obj
+DEFINED ?AnimUpdate@CModeConversation@NCreatureMode@@QAEXAAVCAnimateThing@@@Z in 008d6da0.obj
+DEFINED ?AnimUpdate@CModeDragonHover@NCreatureMode@@QAEXAAVCAnimateThing@@@Z in 008d6ff0.obj
+DEFINED ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@QAEXAAVCAnimateThing@@@Z in 008d6780.obj
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 0061b3c0.obj
+DEFINED ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@QAEXXZ in 008e0780.obj
+DEFINED ?FrameUpdate@CTCActivationReceptorBase@@QAEXXZ in 007f7870.obj
+DEFINED ?FrameUpdate@CTCChest@@QAEXXZ in 00750780.obj
+DEFINED ?FrameUpdate@CTCEffectOnDie@@QAEXXZ in 007e0bf0.obj
+DEFINED ?FrameUpdate@CTCFireballSpell@@QAEXXZ in 007c93b0.obj
+DEFINED ?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ in 007e0750.obj
+DEFINED ?GetCylinderRadius@CPhysicalPrimitiveCylinder@NHitLocations@@QBEMABVCThing@@@Z in 00815ce0.obj
+DEFINED ?GetMovementSpeed@CModeStrafe@NCreatureMode@@QBEMABVC3DVector@@0W4EMovementType@@@Z in 008e9110.obj
+DEFINED ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ in 007b2ab0.obj
+DEFINED ?GetPhysicsTC@CThing@@QBEPBUCTCPhysicsBase@@XZ in 00815ce0.obj
+DEFINED ?GetState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@K@Z in 0052ceb0.obj
+DEFINED ?GetThing@CTCHeroSpecialMovement@@QBEAAVCThing@@XZ in 007e0750.obj
+DEFINED ?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@QBE?AVC3DVector@@ABVCCharString@@@Z in 00415cf0.obj
+DEFINED ?HasCollidedWithThingFromTo@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z in 00880730.obj
+DEFINED ?InitialiseOffsets@CFrontEndList@NUISystem@@QAEXK@Z in 0054c480.obj
+DEFINED ?IsAvailableToHit@CTCDegradableBase@@QBE_NXZ in 008ecc80.obj
+DEFINED ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ in 0075d8f0.obj
+DEFINED ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@QBE_NABVCThing@@ABVC3DVector@@@Z in 00815ce0.obj
+DEFINED ?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAEXXZ in 008e7a00.obj
+DEFINED ?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@QAEXXZ in 008d87c0.obj
+DEFINED ?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@QAEXXZ in 008d78e0.obj
+DEFINED ?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@QAEXXZ in 008da3b0.obj
+DEFINED ?OnDie@CTCContainerRewardHero@@QAEXXZ in 0074f080.obj
+DEFINED ?OnDie@CTCGuard@@QAEXXZ in 007b2ab0.obj
+DEFINED ?OnHit@CTCDegradableBase@@QAEXABVC3DVector@@0@Z in 008ecc80.obj
+DEFINED ?OnInitialActivate@CTCDRumble@@QAEXXZ in 007f1930.obj
+DEFINED ?OnInitialActivate@CTCDummyVillager@@QAEXXZ in 00730070.obj
+DEFINED ?OnKill@CTCCarrying@@QAEXXZ in 006a0ff0.obj
+DEFINED ?OnSerialise@CTCCameraPointDefinitionBase@@QAEXAAVCPersistContext@@_N@Z in 0075c670.obj
+DEFINED ?OnSerialise@CTCObjectAugmentations@@QAEXAAVCPersistContext@@_N@Z in 00767200.obj
+DEFINED ?OnSerialseLeaf@CTCCameraPointGeneralCase@@QAEXAAVCPersistContext@@@Z in 0075d1c0.obj
+DEFINED ?SetAction@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@ABVCCharString@@@Z in 005586a0.obj
+DEFINED ?SetAvailabilityToHitFromFrame@CTCDegradableBase@@QAEXJ@Z in 008ecc80.obj
+DEFINED ?SetRunning@CTCHeroSpecialMovement@@QAEX_N@Z in 007e0750.obj
+DEFINED ?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z in 007e0750.obj
+DEFINED ?Update@CScriptModuleCameraOnAStick@NCameraModes@@QAEXXZ in 00852400.obj
+DEFINED ?Update@CScriptModuleDolly@NCameraModes@@QAEXXZ in 008522b0.obj
+DEFINED ?Update@CScriptModuleDollyThing@NCameraModes@@QAEXXZ in 00852350.obj
+DEFINED ?Update@CScriptModuleFullTransition@NCameraModes@@QAEXXZ in 00852220.obj
+DEFINED ?Update@CScriptModuleGoToLookAt@NCameraModes@@QAEXXZ in 008534f0.obj
+## new set (38 objects): 00415cf0/work 0052ceb0/work 0054c480/work 005586a0/work 0061b3c0/work 006a0ff0/work 00730070/work 0074f080/work 00750780/work 0075c670/work 0075d1c0/work 0075d8f0/work 00767200/work 007b2ab0/work 007c93b0/work 007e0750/work 007e0bf0/work 007f1930/work 007f7870/work 00815ce0/work 00852220/work 008522b0/work 00852350/work 00852400/work 008534f0/work 00880730/work 008d6780/work 008d6da0/work 008d6ff0/work 008d78e0/work 008d87c0/work 008da3b0/work 008e0780/work 008e7a00/work 008e9110/work 008ecc80/work 007e0b20/rs_V1pre 008e31a0/rs_C2
+duplicates 1
+  DUP 00.obj : warning LNK4006: "public: bool __thiscall CSpecialEffectsDef::GetEffectFromString(class CCharString const &,long &)const " (?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z) already defined in 007c93b0.obj; second definition ignored
+UNRESOLVED 1 ??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z
+UNRESOLVED 1 ?CanBeRecreated@CTCDummyVillager@@QAE_NXZ
+UNRESOLVED 1 ?CreateItemPickupContainer@CTCContainerRewardHero@@IAEXXZ
+UNRESOLVED 1 ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z
+UNRESOLVED 1 ?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+UNRESOLVED 1 ?FinishSpell@CTCFireballSpell@@QAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ
+UNRESOLVED 1 ?GetActionText@CKeyRedefiner@NUISystem@@ABEXAAVCWideString@@ABVCCharString@@@Z
+UNRESOLVED 1 ?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+UNRESOLVED 1 ?GetAnimFilter@CModeDragonHover@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+UNRESOLVED 1 ?GetClassTypeName@CTCHeroSpecialMovement@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+UNRESOLVED 1 ?GetInterfaceType@CTCHeroSpecialMovement@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?GetSubTypeForAction@CKeyRedefiner@NUISystem@@QBEJABVCActionInputControl@@@Z
+UNRESOLVED 1 ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+UNRESOLVED 1 ?GetType@CModeDragonFireBeam@NCreatureMode@@UBEKXZ
+UNRESOLVED 1 ?HasFrameUpdate@CTCHeroSpecialMovement@@UBE_NXZ
+UNRESOLVED 1 ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+UNRESOLVED 1 ?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+UNRESOLVED 1 ?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+UNRESOLVED 1 ?InitClosed@CTCChest@@AAEXXZ
+UNRESOLVED 1 ?IsPhysicsMeshTypeCylinder@CTCPhysicsBase@@QBE_NXZ
+UNRESOLVED 1 ?IsPhysicsMeshTypeMesh@CTCPhysicsBase@@QBE_NXZ
+UNRESOLVED 1 ?OnActivate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?OnCreate@CTCHeroSpecialMovement@@UAEXXZ
+UNRESOLVED 1 ?OnDeactivate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+UNRESOLVED 1 ?OnParentHealthChanged@CTCDegradableBase@@AAEX_N@Z
+UNRESOLVED 1 ?ProcessLevellingUpFX@CTCFireballSpell@@AAEXXZ
+UNRESOLVED 1 ?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ
+UNRESOLVED 1 ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z
+UNRESOLVED 1 ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@QAEXXZ
+UNRESOLVED 1 ?UpdateAnimation@CTCChest@@AAEXM@Z
+UNRESOLVED 1 ?UpdateBeam@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
+UNRESOLVED 1 ?UpdateKeyText@CKeyRedefiner@NUISystem@@AAEXXZ
+DEFINED ??$GetTC@VCTCCarrying@@@CThing@@QBEPAVCTCCarrying@@J@Z in 008d87c0.obj
+DEFINED ??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z in 008e31a0.obj
+DEFINED ??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z in 007e0b20.obj
+DEFINED ??1CModeDragonHover@NCreatureMode@@UAE@XZ in 008e31a0.obj
+DEFINED ??1CTCHeroSpecialMovement@@UAE@XZ in 007e0b20.obj
+DEFINED ??_7CModeDragonFireBeam@NCreatureMode@@6B@ in 008e31a0.obj
+DEFINED ??_7CTCHeroSpecialMovement@@6B@ in 007e0b20.obj
+DEFINED ??_ECModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z in 008e31a0.obj
+DEFINED ??_ECTCHeroSpecialMovement@@UAEPAXI@Z in 007e0b20.obj
+DEFINED ??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z in 008e31a0.obj
+DEFINED ??_GCTCHeroSpecialMovement@@UAEPAXI@Z in 007e0b20.obj
+DEFINED ?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z in 008d6da0.obj
+DEFINED ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z in 008d6ff0.obj
+DEFINED ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z in 008d6780.obj
+DEFINED ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z in 0061b3c0.obj
+DEFINED ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ in 008e0780.obj
+DEFINED ?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ in 007f7870.obj
+DEFINED ?FrameUpdate@CTCChest@@UAEXXZ in 00750780.obj
+DEFINED ?FrameUpdate@CTCEffectOnDie@@UAEXXZ in 007e0bf0.obj
+DEFINED ?FrameUpdate@CTCFireballSpell@@UAEXXZ in 007c93b0.obj
+DEFINED ?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ in 007e0750.obj
+DEFINED ?GetCylinderRadius@CPhysicalPrimitiveCylinder@NHitLocations@@QBEMABVCThing@@@Z in 00815ce0.obj
+DEFINED ?GetMovementSpeed@CModeStrafe@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z in 008e9110.obj
+DEFINED ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ in 007b2ab0.obj
+DEFINED ?GetPhysicsTC@CThing@@QBEPBUCTCPhysicsBase@@XZ in 00815ce0.obj
+DEFINED ?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z in 0052ceb0.obj
+DEFINED ?GetThing@CTCHeroSpecialMovement@@QBEAAVCThing@@XZ in 007e0750.obj
+DEFINED ?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@UBE?AVC3DVector@@ABVCCharString@@@Z in 00415cf0.obj
+DEFINED ?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z in 00880730.obj
+DEFINED ?InitialiseOffsets@CFrontEndList@NUISystem@@UAEXK@Z in 0054c480.obj
+DEFINED ?IsAvailableToHit@CTCDegradableBase@@QBE_NXZ in 008ecc80.obj
+DEFINED ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ in 0075d8f0.obj
+DEFINED ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z in 00815ce0.obj
+DEFINED ?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ in 008e7a00.obj
+DEFINED ?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@UAEXXZ in 008d87c0.obj
+DEFINED ?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ in 008d78e0.obj
+DEFINED ?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ in 008da3b0.obj
+DEFINED ?OnDie@CTCContainerRewardHero@@UAEXXZ in 0074f080.obj
+DEFINED ?OnDie@CTCGuard@@UAEXXZ in 007b2ab0.obj
+DEFINED ?OnHit@CTCDegradableBase@@UAEXABVC3DVector@@0@Z in 008ecc80.obj
+DEFINED ?OnInitialActivate@CTCDRumble@@UAEXXZ in 007f1930.obj
+DEFINED ?OnInitialActivate@CTCDummyVillager@@UAEXXZ in 00730070.obj
+DEFINED ?OnKill@CTCCarrying@@UAEXXZ in 006a0ff0.obj
+DEFINED ?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z in 0075c670.obj
+DEFINED ?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z in 00767200.obj
+DEFINED ?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z in 0075d1c0.obj
+DEFINED ?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z in 005586a0.obj
+DEFINED ?SetAvailabilityToHitFromFrame@CTCDegradableBase@@QAEXJ@Z in 008ecc80.obj
+DEFINED ?SetRunning@CTCHeroSpecialMovement@@QAEX_N@Z in 007e0750.obj
+DEFINED ?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z in 007e0750.obj
+DEFINED ?Update@CScriptModuleCameraOnAStick@NCameraModes@@UAEXXZ in 00852400.obj
+DEFINED ?Update@CScriptModuleDolly@NCameraModes@@UAEXXZ in 008522b0.obj
+DEFINED ?Update@CScriptModuleDollyThing@NCameraModes@@UAEXXZ in 00852350.obj
+DEFINED ?Update@CScriptModuleFullTransition@NCameraModes@@UAEXXZ in 00852220.obj
+DEFINED ?Update@CScriptModuleGoToLookAt@NCameraModes@@UAEXXZ in 008534f0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?AnimUpdate@CModeConversation@NCreatureMode@@QAEXAAVCAnimateThing@@@Z
+RESOLVED_TO_GONE ?AnimUpdate@CModeDragonHover@NCreatureMode@@QAEXAAVCAnimateThing@@@Z
+RESOLVED_TO_GONE ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@QAEXAAVCAnimateThing@@@Z
+RESOLVED_TO_GONE ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+RESOLVED_TO_GONE ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCActivationReceptorBase@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCChest@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCEffectOnDie@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCFireballSpell@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ
+RESOLVED_TO_GONE ?GetMovementSpeed@CModeStrafe@NCreatureMode@@QBEMABVC3DVector@@0W4EMovementType@@@Z
+RESOLVED_TO_GONE ?GetState@CChangingStateComponent@NUISystem@@QAEPAVCUIState@2@K@Z
+RESOLVED_TO_GONE ?GetVectorParam@CAEnvironmentInteraction@NParticleEngine@@QBE?AVC3DVector@@ABVCCharString@@@Z
+RESOLVED_TO_GONE ?HasCollidedWithThingFromTo@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+RESOLVED_TO_GONE ?InitialiseOffsets@CFrontEndList@NUISystem@@QAEXK@Z
+RESOLVED_TO_GONE ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ
+RESOLVED_TO_GONE ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@QBE_NABVCThing@@ABVC3DVector@@@Z
+RESOLVED_TO_GONE ?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?OnDie@CTCContainerRewardHero@@QAEXXZ
+RESOLVED_TO_GONE ?OnDie@CTCGuard@@QAEXXZ
+RESOLVED_TO_GONE ?OnHit@CTCDegradableBase@@QAEXABVC3DVector@@0@Z
+RESOLVED_TO_GONE ?OnInitialActivate@CTCDRumble@@QAEXXZ
+RESOLVED_TO_GONE ?OnInitialActivate@CTCDummyVillager@@QAEXXZ
+RESOLVED_TO_GONE ?OnKill@CTCCarrying@@QAEXXZ
+RESOLVED_TO_GONE ?OnSerialise@CTCCameraPointDefinitionBase@@QAEXAAVCPersistContext@@_N@Z
+RESOLVED_TO_GONE ?OnSerialise@CTCObjectAugmentations@@QAEXAAVCPersistContext@@_N@Z
+RESOLVED_TO_GONE ?OnSerialseLeaf@CTCCameraPointGeneralCase@@QAEXAAVCPersistContext@@@Z
+RESOLVED_TO_GONE ?SetAction@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@ABVCCharString@@@Z
+RESOLVED_TO_GONE ?Update@CScriptModuleCameraOnAStick@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CScriptModuleDolly@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CScriptModuleDollyThing@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CScriptModuleFullTransition@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CScriptModuleGoToLookAt@NCameraModes@@QAEXXZ
+NOW_RESOLVED ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z 008d6ff0.obj
+NOW_RESOLVED ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ 008e0780.obj
+NOW_RESOLVED ?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ 007e0750.obj
+LK_DONE

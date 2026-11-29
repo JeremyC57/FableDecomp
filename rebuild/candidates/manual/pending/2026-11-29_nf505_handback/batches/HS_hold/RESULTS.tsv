@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00aeddc0	HOLD	?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z	?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z	objgate NOT_EQ

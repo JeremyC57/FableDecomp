@@ -1,0 +1,9 @@
+# leaf ?OnCreate@CTCDivineWrath@@UAEXXZ
+# leaf ?OnCreate@CTCDivineWrath@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetObstructionDriver@CThing@@QAEPAVCTCDPhysicalObstruction@@XZ
+EQ	EQ	004a96f0	b	pickany	32	32	n	n	??0CIntelligentPointer@@QAE@PAVCThing@@@Z
+EQ	EQ	00c16950	b	pickany	26	26	n	n	??4CIntelligentPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetPhysics@CTCDivineWrath@@QBEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointer@@UAEPAXI@Z

@@ -1,0 +1,79 @@
+// CTCEffectOnDie::FrameUpdate() -- count the effect's life down (unless paused); inside the fade-out window fade the thing and everything it carries with alpha 255 * timer / fadeout; once the timer has run out kill the thing
+// Leaf: ?FrameUpdate@CTCEffectOnDie@@UAEXXZ
+// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0BF0, 267 bytes (+ int3 padding), plain `ret`.
+// Callees: __ftol2 @ 0x00BFEA70 (x2), CTCGraphicAppearance::SetAlpha(unsigned char) @ 0x004BFAC0 (on the thing's
+//   appearance TC at +0x64), CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined lookup of CTCCarrying,
+//   interface 0x46 = word 2 bit 6), the carrying TC's carried-things collector (vector<CThing*>&) @ 0x006A2220 (manifest
+//   "COptimisedPrimitive::RemapGroups" is propagated; named descriptively), free @ 0x00BFEA14, CThing::Kill(bool) @
+//   0x004C9B80. Constant: 255.0f @ 0x01230014.
+// Layout = Ego_r.pdb CTCEffectOnDie (0x24): Timer +0x14, FadeOutTimer +0x18, Pausable +0x20, Paused +0x21; CThing
+//   appearance TC +0x64.
+// Shape: `long timer = Timer - 1; Timer = timer;` stores the frame word before the member (`timer = --Timer` stores
+//   the member first); the decremented timer and the fade-out length are named long locals (their frame words feed fild/fidiv) and
+//   the alpha is a named float local reusing the fade-out word; each SetAlpha is behind a null test of the appearance
+//   TC; the carrying TC is a named local fetched before the local STLport vector<CThing*> is declared (its zero stores
+//   follow the lookup), the vector is filled by the collector, walked with cached begin/end pointers (esi/ebp) and freed
+//   by its inline destructor; one zero register (ebx) serves every zero compare and store.
+extern "C" void __cdecl free(void* block);      // 0x00BFEA14
+class CTCBase;
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+namespace NGraphicAppearance {
+class CTCGraphicAppearance { public:
+    void SetAlpha(unsigned char alpha);         // 0x004BFAC0
+};
+}
+using NGraphicAppearance::CTCGraphicAppearance;
+
+#include "stlport/fable_containers.h"           // std::vector<CThing*> (STLport 4.6, 12 bytes; NF125 q5137)
+class CTCCarrying { public:                            // interface 0x46
+    void GetAllCarriedThings(std::vector<CThing*>& things) const;   // 0x006A2220 (Ego_r.pdb)
+};
+class CTCEffectOnDie { public:
+    virtual void v00();
+    CThing* ParentThing;                        // +0x04 (CTCBase)
+    bool    ToBeRemoved;                        // +0x08
+    bool    IsInGlobalUpdateTCs;                // +0x09
+    unsigned char _pad0a[2];
+    bool    StartedNonRecoverableFadeout;       // +0x0c
+    long    Effect;                             // +0x10
+    long    Timer;                              // +0x14
+    long    FadeOutTimer;                       // +0x18
+    void*   DeathSoundCriteria;                 // +0x1c CCharString
+    bool    Pausable;                           // +0x20
+    bool    Paused;                             // +0x21
+    virtual void FrameUpdate();
+};
+
+void CTCEffectOnDie::FrameUpdate()
+{
+    if (Timer > 0) {
+        if (!Paused) {
+            long timer = Timer - 1;
+            Timer = timer;
+            long fadeOut = FadeOutTimer;
+            if (timer <= fadeOut) {
+                Pausable = false;
+                float alpha = (float)timer / fadeOut * 255.0f;
+                CTCGraphicAppearance* appearance = ParentThing->GetTCGraphicAppearance();
+                if (appearance)
+                    appearance->SetAlpha((unsigned char)(long)alpha);
+                CThing* thing = ParentThing;
+                if (thing->HasTC(TCI_CARRYING)) {
+                    CTCCarrying* carrying = ((CTCCarrying*)&thing->GetTC(TCI_CARRYING));
+                    std::vector<CThing*> things;
+                    carrying->GetAllCarriedThings(things);
+                    for (std::vector<CThing*>::iterator it = things.begin(), end = things.end(); it != end; ++it) {
+                        CTCGraphicAppearance* carried = (*it)->GetTCGraphicAppearance();
+                        if (carried)
+                            carried->SetAlpha((unsigned char)(long)alpha);
+                    }
+                }
+            }
+        }
+    } else
+        ParentThing->Kill(true);
+}

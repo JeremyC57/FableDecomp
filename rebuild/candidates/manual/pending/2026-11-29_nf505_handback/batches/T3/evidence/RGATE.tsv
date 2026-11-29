@@ -1,0 +1,31 @@
+address	callee_differential	callee_absolute	definers	detail	absolute_counts
+0121ab3f	FAIL	object missing			
+01228fd9	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _NEWLINE->013b8ba8	{'SELF': 1, 'NEW_BAD': 1}
+0121ab5a	FAIL	object missing			
+01228fe3	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _WEAPON_DESCRIPTION_STRING->013b8bac	{'SELF': 1, 'NEW_BAD': 1}
+0121ab77	FAIL	object missing			
+01228fed	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _AUG_DESCRIPTION_STRING->013b8bb0	{'SELF': 1, 'NEW_BAD': 1}
+0121abb1	FAIL	object missing			
+01229001	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M->013b8bb8	{'SELF': 1, 'NEW_BAD': 1}
+0121abce	FAIL	object missing			
+0122900b	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R->013b8bbc	{'SELF': 1, 'NEW_BAD': 1}
+0121abeb	FAIL	object missing			
+01229015	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _AUGMENTATIONS_MENU_ENTRY_NAME->013b8bc0	{'SELF': 1, 'NEW_BAD': 1}
+0121e0c0	FAIL	object missing			
+012293a0	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _MAIN_SIGN_POST_DEF_NAME->013baaf8	{'SELF': 1, 'NEW_BAD': 1}
+0121e0e0	FAIL	object missing			
+012293b0	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _DRESSING_SIGN_POST_DEF_NAME->013baafc	{'SELF': 1, 'NEW_BAD': 1}
+0121e100	FAIL	object missing			
+012293c0	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _MAIN_OWNED_SIGN_POST_DEF_NAME->013bab00	{'SELF': 1, 'NEW_BAD': 1}
+0121e120	FAIL	object missing			
+012293d0	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _MAIN_RENT_SIGN_POST_DEF_NAME->013bab04	{'SELF': 1, 'NEW_BAD': 1}
+0121ed00	FAIL	object missing			
+012299e0	FAIL	FAIL	FAIL/control FLAGS	pairs HEAD 2 new 2 added 1 _SDoorOpenAnim->013bad34	{'SELF': 1, 'NEW_BAD': 1}
+0121ed20	FAIL	object missing			
+012299f0	FAIL	FAIL	FAIL/control FLAGS	pairs HEAD 2 new 2 added 1 _SDoorCloseAnim->013bad38	{'SELF': 1, 'NEW_BAD': 1}
+01224680	FAIL	object missing			
+0122acd0	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _SeaStaticMapBankFileName->01436ec4	{'SELF': 1, 'NEW_BAD': 1}
+012246a0	FAIL	object missing			
+0122ace0	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _WaterStaticMapBankFileName->01436ec8	{'SELF': 1, 'NEW_BAD': 1}
+012246c0	FAIL	object missing			
+0122acf0	FAIL	FAIL	PASS/control FLAGS	pairs HEAD 2 new 2 added 2 _CommonStaticMapHeaderEntryName->01436ecc	{'SELF': 1, 'NEW_BAD': 1}

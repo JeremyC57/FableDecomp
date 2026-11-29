@@ -1,0 +1,32 @@
+address	symbol	target	class	target_self
+0052f5c0	?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	013b8770	SELF	?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA
+0052f5c0	?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	013b876c	SELF	?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA
+0052f5c0	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	SELF	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z
+0052f5c0	?DefaultBackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	01375cd8	SELF	?DefaultBackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA
+0052f5c0	?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	01375cd4	SELF	?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA
+0052f5c0	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	SELF	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+0052f5c0	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	0041cf47	SELF	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ
+0052f5c0	?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA	013b8768	SELF	?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA
+0056fad7	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	SELF	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+0056fad7	?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	006d6510	SELF	?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
+0056fad7	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	SELF	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+0056fad7	?OnOpenMenus@CManager@NUISystem@@SIXXZ	0041d122	SELF	?OnOpenMenus@CManager@NUISystem@@SIXXZ
+0056fad7	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	SELF	?PMainGameComponent@CMainGameComponent@@1PAV1@A
+0056fad7	?PSoundManager@@3PAVCASoundManager@@A	013b8394	DEBT	
+0056fad7	?PrepareScreen@CTCInventoryExperience@@QAEXXZ	005bc6ed	DEBT	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ
+0056fad7	?clear@CTutorialSoundHandleMap@@QAEXXZ	005795c3	DEBT	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z
+0056fad7	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	SELF	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+005faf50	?AddData@CGameEvent@@QAEXJPBX@Z	009f1760	SELF	?AddData@CGameEvent@@QAEXJPBX@Z
+005faf50	?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z	0041649c	SELF	?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z
+005faf50	?Close@CManager@NHeroInformationScreens@@QAEXXZ	0066e73d	SELF	?Close@CManager@NHeroInformationScreens@@QAEXXZ
+005faf50	?GFGetTime@@YINXZ	009e1bc0	SELF	?GFGetTime@@YINXZ
+005faf50	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	00633be0	SELF	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ
+005faf50	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	SELF	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+005faf50	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	00437cd0	SELF	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ
+005faf50	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	004498c0	SELF	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+005faf50	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	SELF	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A
+005faf50	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	SELF	?PMainGameComponent@CMainGameComponent@@1PAV1@A
+005faf50	?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z	00634190	SELF	?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z
+005faf50	?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	005bc6d6	DEBT	?RenderBackground@CUIBackgroundOwner_005bc6d6@@QAEXM@Z
+005faf50	@__security_check_cookie@4	00bfe9f9	SELF	@__security_check_cookie@4
+005faf50	___security_cookie	0139c8a8	DEBT	

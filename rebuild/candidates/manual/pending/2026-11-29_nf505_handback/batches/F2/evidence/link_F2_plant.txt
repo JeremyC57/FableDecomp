@@ -1,0 +1,31 @@
+## HEAD set (4 objects): 00b7eec0/work 00b7f3b0/work 00b751f0/rs_C2 00b761d0/rs_C2
+duplicates 2
+  DUP 00b751f0.obj : warning LNK4006: "private: void __thiscall CEngineWaterRenderer::SetupIceForegroundShaderConstantsAndFog(void)" (?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ) already defined in 00b7f3b0.obj; second definition ignored
+  DUP 00b761d0.obj : warning LNK4006: "private: void __thiscall CEngineWaterRenderer::SetupForegroundShaderConstantsAndFog(void)" (?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ) already defined in 00b7eec0.obj; second definition ignored
+UNRESOLVED 1 ?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+DEFINED ?RenderForeground@CEngineWaterRenderer@@AAEXM@Z in 00b761d0.obj
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b751f0.obj
+DEFINED ?SetForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_NXZ in 00b761d0.obj
+DEFINED ?SetIceForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_N_N@Z in 00b751f0.obj
+DEFINED ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7eec0.obj
+DEFINED ?SetupFresnelPixelShaderConstants@CEngineWaterRenderer@@AAEXXZ in 00b761d0.obj
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7f3b0.obj
+## new set (5 objects): 00b7eec0/work 00b7f3b0/work 00b751f0/rs_C2 00b761d0/rs_C2 d/plant_F2
+duplicates 3
+  DUP 00b751f0.obj : warning LNK4006: "private: void __thiscall CEngineWaterRenderer::SetupIceForegroundShaderConstantsAndFog(void)" (?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ) already defined in 00b7f3b0.obj; second definition ignored
+  DUP 00b761d0.obj : warning LNK4006: "private: void __thiscall CEngineWaterRenderer::SetupForegroundShaderConstantsAndFog(void)" (?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ) already defined in 00b7eec0.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "private: void __thiscall CEngineWaterRenderer::SetupForegroundShaderConstantsAndFog(void)" (?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ) already defined in 00b7eec0.obj; second definition ignored
+UNRESOLVED 1 ?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+UNRESOLVED 1 ?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+DEFINED ?RenderForeground@CEngineWaterRenderer@@AAEXM@Z in 00b761d0.obj
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b751f0.obj
+DEFINED ?SetForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_NXZ in 00b761d0.obj
+DEFINED ?SetIceForegroundTexturesAndUVModes@CEngineWaterRenderer@@AAE_N_N@Z in 00b751f0.obj
+DEFINED ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7eec0.obj
+DEFINED ?SetupFresnelPixelShaderConstants@CEngineWaterRenderer@@AAEXXZ in 00b761d0.obj
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7f3b0.obj
+## diff HEAD -> new
+LK_DONE

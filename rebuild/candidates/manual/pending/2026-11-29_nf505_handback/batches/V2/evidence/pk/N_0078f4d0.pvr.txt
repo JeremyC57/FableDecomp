@@ -1,0 +1,2 @@
+EQ  004a96f0 32 ??0CIntelligentPointer@@QAE@PAVCThing@@@Z 
+EQ  00c16950 26 ??4CIntelligentPointer@@QAEAAU0@ABU0@@Z 

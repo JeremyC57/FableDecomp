@@ -1,0 +1,36 @@
+== HEAD NCreatureMode::CModeBriarRoseTeleportInvulnerable
+         0 | struct NCreatureMode::CModeBriarRoseTeleportInvulnerable
+         0 |   struct CModeStandBase (primary base)
+         0 |     struct CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThing * ParentThing
+         8 |       unsigned char[20] _pad08
+        28 |     unsigned char[76] _body
+       104 |   unsigned char[12] _pad68
+       116 |   long FrameCount
+       120 |   unsigned char[8] _pad78
+       128 |   class CIntelligentPointer<class CThing> PEffect
+       128 |     class CBaseIntelligentPointer (primary base)
+       128 |       (CBaseIntelligentPointer vftable pointer)
+       132 |       CBaseObjectPointer * PData
+           | [sizeof=136, align=4,
+           |  nvsize=136, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeBriarRoseTeleportInvulnerable
+         0 |   struct CModeStandBase (primary base)
+         0 |     struct CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThing * ParentThing
+         8 |       unsigned char[20] _pad08
+        28 |     unsigned char[76] _body
+       104 |   unsigned char[12] _pad68
+       116 |   long FrameCount
+       120 |   unsigned char[8] _pad78
+       128 |   class CIntelligentPointer<class CThing> PEffect
+       128 |     class CBaseIntelligentPointer (primary base)
+       128 |       (CBaseIntelligentPointer vftable pointer)
+       132 |       CBaseObjectPointer * PData
+           | [sizeof=136, align=4,
+           |  nvsize=136, nvalign=4]
+
