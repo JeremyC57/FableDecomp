@@ -1275,7 +1275,7 @@ __stricmp	00bfeba8	004fb880
 ?g_redefinerMgr@@3PAURedefinerMgr@@A	013b8ac4	00556520
 ?g_obj@@3PAUObj@@A	013b8ac4	00556540
 ?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	00556580
-?UpdateUndefinedWarning@CRedefinerList@@QAEXM@Z	00556810	00556980
+?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	00556810	00556980
 ?OnActivate@CScrollableList@NUISystem@@QAEXXZ	00556200	005570f0
 ?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	005570f0
 ??1CScrollableList@NUISystem@@UAE@XZ	00555390	00557360
@@ -9247,7 +9247,7 @@ _ceil	00bfeb9c	0057a2d0
 __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?SetPAcceptButtonRecursive@@YIXPAVCComponent@NUISystem@@0@Z	0054e350	0054e350
 ?s_pActiveList@CRedefinerList@NUISystem@@2PAV12@A	013b8ac4	00556470
-?HideList@CRedefinerList@NUISystem@@QAEXM@Z	005559d0	005565c0
+?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	005565c0
 ?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ	00408820	005565c0
 ??1CHoverable@NUISystem@@UAE@XZ	0055bc30	00559040
 ??_7CDraggableInto@NUISystem@@6BCGuiControl@1@@	0124b2b0	00559040
@@ -10644,7 +10644,7 @@ __imp__ceil	014400f4	00c46900
 ?CLSID_DirectSound@@3UGUID@@B	012ac6d4	00c53260
 ?IID_IDirectSound@@3UGUID@@B	012ac644	00c53260
 __imp__CoInitializeEx@8	0144063c	00c53260
-?ResetDecoder@@YAXPAX@Z	00c6b5d0	00c546e0
+_salFrameIntToFloatInplace	00c6b5d0	00c546e0
 ?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z	00c6af50	00c546e0
 ?Write@CSampleSink@@QAEXPAM@Z	00c58520	00c546e0
 ?Ramp@CVolumeScaler@@QAEXPAXGJ@Z	00c6ac90	00c54ea0
@@ -13670,7 +13670,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Get@CIME@NUISystem@@SIAAV12@XZ	00404a80	005401b0
 ?insert@CActionList@@QAE?AUCActionListIterator@@U2@ABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	005355c0	00540d70
 ?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z	009e2c80	0054f4b0
-?ClearDuplicateDefinitions@CKeyRedefiner@@QAEXABVCActionInputControl@@@Z	005580b0	00556980
+?ClearDuplicateDefinitions@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@@Z	005580b0	00556980
 ?g_pSelectedKeyRedefiner@NUISystem@@3PAVCKeyRedefiner@1@A	013b8ac8	00557af0
 ?Redefine@CKeyRedefiner@NUISystem@@QAEXPAVCActionInputControl@@_N@Z	00557d20	005580b0
 ?GetSubTypeForAction@CKeyRedefiner@NUISystem@@QBEJABVCActionInputControl@@@Z	00557ca0	005586a0
@@ -38553,7 +38553,7 @@ _COS_45	013bad6c	0121ee10
 ?last_shoot_frame@@3JA	013bafd0	008d5aa0
 ?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@@Z	008d62b0	008d5aa0
 ?CanRedefineAction@CKeyRedefiner@NUISystem@@QAE_NJ@Z	00557960	00557eb0
-?g_AutoTinyThunkObject_013cb2f8@@3UAutoTinyThunkTarget@@A	013cb2f8	0122a9e0
+?GInkeyBuffer@@3VCInkeyBuffer@@A	013cb2f8	0122a9e0
 ??$GetAllThingsInRoughArea@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTC@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	00851490	00850a80
 ?PlayerIsCriminalAndCanApologise@CTCGuard@@QAE_NXZ	007b2bf0	00850a80
 ?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z	008508b0	00850a80
@@ -38567,3 +38567,5 @@ _COS_45	013bad6c	0121ee10
 ?SaveEventPackage@CInputManager@@IAEXXZ	009f53c0	009f57a0
 ?SetAsCharPressed@CInputEvent@@QAEXGN@Z	00a03cb0	009f57a0
 ?SetAsCharReleased@CInputEvent@@QAEXGN@Z	00a03ce0	009f57a0
+?Invoke_0099a410@AutoTinyThunkTarget@@QAEXXZ	0099a410	01228930
+?Invoke_0099a410@AutoTinyThunkTarget@@QAEXXZ	0099a410	0122a9f0

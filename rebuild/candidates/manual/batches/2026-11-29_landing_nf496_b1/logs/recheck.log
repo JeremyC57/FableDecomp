@@ -1,0 +1,14 @@
+addr       parity           behav  name
+005565c0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005565c0   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+005565c0   RELOCATION_MATCH PASS   ResetKeysToDefaults
+00556980   RELOCATION_MATCH PASS   NotifyOfRedefinition
+0122a9e0   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122a9e0@@YIXXZ (catalog _global::AtexitDtor_CInitBaseClass_at_013cb2f8_0122a9e0; address-only name)
+0122a9e0   RELOCATION_MATCH PASS   AtexitDtor_CInitBaseClass_at_013cb2f8_0122a9e0
+
+WINS: 3
+  005565c0 RELOCATION_MATCH NUISystem::CRedefinerList::?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z
+  00556980 RELOCATION_MATCH CRedefinerList::NotifyOfRedefinition
+  0122a9e0 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122a9e0@@YIXXZ

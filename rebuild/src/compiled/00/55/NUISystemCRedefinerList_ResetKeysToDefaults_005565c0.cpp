@@ -50,10 +50,16 @@ public:
 class CComponent : public CComponentRoot, public CObserver {
 };
 
-class CRedefinerList {
+class CScrollableList {                                 // the direct base at +0 (RTTI: CRedefinerList : CScrollableList)
 public:
     virtual void v00();
     unsigned char _body04[0x17c - 0x04];
+protected:
+    void HideList(float time);                          // 0x005559D0
+};
+
+class CRedefinerList : public CScrollableList {
+public:
     bool          IsActivated;                          // +0x17c
     bool          Selecting;                            // +0x17d
     float         FadeTime;                             // +0x180
@@ -61,7 +67,6 @@ public:
     CComponent*   PUndefinedWarning;                    // +0x188
     CComponent*   PAcceptButton;                        // +0x18c
     static CRedefinerList* s_pActiveList;               // 0x013B8AC4
-    void HideList(float time);                          // 0x005559D0 (CScrollableList)
     void FadeList(float time, bool selecting)
     {
         HideList(time);
@@ -95,3 +100,4 @@ void __fastcall CRedefinerList::ResetKeysToDefaults(bool wasd)
     }
 }
 }
+// Naming (NF496, 2026-11-29): callee ?HideList@CRedefinerList@NUISystem@@QAEXM@Z -> ?HideList@CScrollableList@NUISystem@@IAEXM@Z (Ego_r + FableWin; the landed self 0x005559D0): the local model gains its direct base CScrollableList (RTTI CRedefinerList : CScrollableList at +0), which takes the vptr, the +0x04 pad and the protected HideList; every CRedefinerList field keeps its offset.

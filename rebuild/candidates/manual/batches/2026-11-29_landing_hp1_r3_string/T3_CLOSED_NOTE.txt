@@ -1,0 +1,1 @@
+NOTE (coordinator, 2026-11-29): only the c31p / hp2p lines in this file stayed closed. The other lines (nf291 / nf294 / nf303 / nf326 / nf360) were released for this run only and were restored to T3_PORT_QUEUE.tsv afterwards; see batches/2026-11-29_landing_hp1/README.md and _hp2/README.md.

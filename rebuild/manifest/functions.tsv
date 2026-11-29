@@ -9917,7 +9917,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005567b0	ClearList	NUISystem::CRedefinerList	__thiscall	void	1	CRedefinerList *	1	yes	accepted									
 00556810	UpdateUndefinedWarning	NUISystem::CRedefinerList	__thiscall	void	2	CRedefinerList *,float	1	yes	accepted									
 00556930	FindScriptThingByUid_00556930	_global	__thiscall	bool	2	CGameScriptThingManager *,CThing *	1	yes	accepted									
-00556980	NotifyOfRedefinition	CRedefinerList	__thiscall	void	1	CManager *	1	yes	accepted									
+00556980	NotifyOfRedefinition	NUISystem::CRedefinerList	__thiscall	void	1	CManager *	1	yes	accepted									
 00556a40	GenerateListItems	NUISystem::CRedefinerList	unknown	undefined	0		0	yes	accepted									
 00557000	Refresh	NUISystem::CRedefinerList	unknown	undefined	0		0	yes	accepted									
 00557080	Update	NUISystem::CRedefinerList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -47506,9 +47506,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c6b050	CTCHeroStats::InitializeAudioEffects	CTCHeroStats	unknown	undefined	0		0	yes	accepted									
 00c6b240	FtoL	_global	__cdecl	long	1	float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c6\global_FtoL_00c6b240.cpp
 00c6b260	salFrameFloatToInt	_global	unknown	undefined	0		0	yes	accepted									
-00c6b3a0	ConvertInt128BlockToFloat	_global	unknown	undefined	0		0	yes	accepted									
+00c6b3a0	salFrameIntToFloat	_global	unknown	undefined	0		0	yes	accepted									
 00c6b490	salFrameFloatToIntInplace	_global	unknown	undefined	0		0	yes	accepted									
-00c6b5d0	ConvertInt128BlockToFloatInPlace_00c6b5d0	_global	unknown	undefined	0		0	yes	accepted									
+00c6b5d0	salFrameIntToFloatInplace	_global	unknown	undefined	0		0	yes	accepted									
 00c6b720	ClearHistory	CSalSwFilter	__thiscall	C3DVector	1	CTCPhysicsRigidBody *	1	yes	accepted									
 00c6b7c0	FilterRampedWithGain	CStateVariableFilter	unknown	undefined	0		0	yes	accepted									
 00c6b8c0	FilterRamped	CStateVariableFilter	unknown	undefined	0		0	yes	accepted									

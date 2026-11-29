@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?ResetDecoder@@YAXPAX@Z -> _salFrameIntToFloatInplace	00c6b5d0	00c546e0	NF496 b2: 0x00C546E0 respells its call onto the GameCODA SDK C name of 0x00C6B5D0 (same unit), objgate ALL_EQ; compiled census of the old spelling NONE outside the unit

@@ -4932,10 +4932,11 @@ address	symbol	status	leaf_given
 00556520	?IsRedefinerListActive@@YADXZ	RELOCATION_MATCH	IsRedefinerListActive
 00556540	?CanAcceptChanges@@YA_NXZ	RELOCATION_MATCH	CanAcceptChanges
 00556580	?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ	RELOCATION_MATCH	OnDeactivate
+005565c0	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z	RELOCATION_MATCH	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z
 005566a0	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
 00556810	?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	RELOCATION_MATCH	UpdateUndefinedWarning
 00556930	?FindScriptThingByUid_00556930@@YGPAUCThing_00556930@@JPAUCThingList_00556930@@J@Z	MATCH	FindScriptThingByUid_00556930
-00556980	?NotifyOfRedefinition@CRedefinerList@@QAEXABVCActionInputControl@@PBUCKeyRedefiner@@@Z	RELOCATION_MATCH	NotifyOfRedefinition
+00556980	?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABVCActionInputControl@@PBVCKeyRedefiner@2@@Z	RELOCATION_MATCH	NotifyOfRedefinition
 00557000	?Refresh@CRedefinerList@NUISystem@@QAEXXZ	RELOCATION_MATCH	?Refresh@CRedefinerList@NUISystem@@QAEXXZ
 00557080	?Update@CRedefinerList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 005570f0	?OnActivate@CRedefinerList@NUISystem@@QAEXXZ	RELOCATION_MATCH	OnActivate@CRedefinerList
@@ -24346,8 +24347,9 @@ address	symbol	status	leaf_given
 00c6afc0	??0CSoundOutput00c6afc0@@QAE@XZ	RELOCATION_MATCH	??0CSoundOutput00c6afc0
 00c6b240	_FtoL	MATCH	FtoL
 00c6b260	_salFrameFloatToInt	RELOCATION_MATCH	_salFrameFloatToInt
-00c6b3a0	?ConvertInt128BlockToFloat@@YAXPAMPBJ@Z	RELOCATION_MATCH	?ConvertInt128BlockToFloat@@
+00c6b3a0	_salFrameIntToFloat	RELOCATION_MATCH	?ConvertInt128BlockToFloat@@
 00c6b490	_salFrameFloatToIntInplace	RELOCATION_MATCH	_salFrameFloatToIntInplace
+00c6b5d0	_salFrameIntToFloatInplace	RELOCATION_MATCH	_salFrameIntToFloatInplace
 00c6b7c0	?FilterRampedWithGain@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterRampedWithGain@CStateVariableFilter
 00c6b8c0	?FilterRamped@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterRamped@CStateVariableFilter
 00c6b9d0	?FilterWithGain@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterWithGain@CStateVariableFilter
@@ -27634,6 +27636,7 @@ address	symbol	status	leaf_given
 0122a890	?Release_013caa38@@YAXXZ	RELOCATION_MATCH	Release_013caa38
 0122a900	?Release_013caa40@@YAXXZ	RELOCATION_MATCH	Release_013caa40
 0122a960	?Release_013caa68@@YAXXZ	RELOCATION_MATCH	Release_013caa68
+0122a9e0	?GlobalMethodTailThunk_0122a9e0@@YIXXZ	RELOCATION_MATCH	?GlobalMethodTailThunk_0122a9e0@@YIXXZ
 0122aa00	?Release_013cb4fc@@YAXXZ	RELOCATION_MATCH	Release_013cb4fc
 0122aa80	?DisplayProgress@@YIXXZ	RELOCATION_MATCH	DisplayProgress
 0122aab0	?DisplayProgress@@YIXXZ	RELOCATION_MATCH	DisplayProgress

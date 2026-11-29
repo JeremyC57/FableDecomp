@@ -227849,7 +227849,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00556980'
-        Module = 'CRedefinerList'
+        Module = 'NUISystem::CRedefinerList'
         Source = '00/55/CRedefinerList_NotifyOfRedefinition_00556980.cpp'
         TestSource = '00/55/CRedefinerList_NotifyOfRedefinition_00556980_test.cpp'
         PassPattern = '00556980_TEST PASS'

@@ -568,3 +568,14 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **RHP2-3:** Ego_d (demangling lines) + FableWin is two sources.
   - **Coordinator:** land_scripted releases only addresses named in column 2. An address named only in another line's unit column
     (0x004A3740) needs that line pulled for the run and restored after.
+  - **R496 (NF496):**
+    - R496-1: a respell that would turn a TU-mate's out-of-line copy into a second strong definition goes as an Option S unit owned by
+      that TU-mate.
+    - R496-2 / R495-W: no per-row `__wchar_t`; the flag goes as one gated wave.
+    - R496-3: a no-RTTI script vftable whose only code reference is the class's own ctor / Alloc names the slot's class, but only once
+      the storing row reads agree_pdb, the address sits in exactly one vftable, and the rule agrees on proven rows (pilot first).
+    - R496-4: an access letter is identity-neutral.
+    - R496-5: rows with no vftable pointer are identity research, recorded in the triage file, not as queue lines.
+    - R496-6: regenerate rtti-vtables.tsv from its generator before confirming any identity by hand.
+    - R496-7: name_gate counts after landing are accepted on 0 new splits per address.
+    - R496-8: a callee stand-in that only sibling rows still spell is a census exception, recorded as hand table lines.

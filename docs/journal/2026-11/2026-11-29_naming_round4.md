@@ -151,3 +151,24 @@ NF495 rulings:
 **HP2 landed:** CWorld.h (SetAsPaused out-of-line opt-in), 5 units / 13 rows (CSurface::Unlock, CVolume::Unlock, SetAsPaused IAE with
 its 4 copiers, the GetDef owners, the CInputEvent copy ctor), then Codex 0x00850A80 (retail_asm) and 0x009F57A0. agree_pdb 31,457,
 0 new splits. HP2 rulings are in batches/2026-11-29_landing_hp2/README.md.
+
+**NF496 landed** (b1: 0x0122A9E0, 0x005565C0, 0x00556980; b2: the SDK names salFrameIntToFloat / salFrameIntToFloatInplace with the
+caller 0x00C546E0): agree_pdb 31,461, 0 new splits, and five splits close (0x013CB2F8, 0x005580B0, 0x00556810, 0x005559D0,
+0x00C6B5D0). 0x00557960 is held for an Option S unit owned by 0x00557EB0. The SDK's SalFrame.obj names 0x00C6B240 `?sal_round@@YAHM@Z`
+(static), a lead for the `_FtoL` duplicate.
+
+**wchar_t ruling and plan** (advisor; NF496 pilot in pending/2026-11-29_nf496_handback/WCHAR_PILOT.md):
+- The pilot: `wchar_t` with `/Zc:wchar_t`, or `__wchar_t` without it, grades MATCH on 0x00A03CB0 and gives the PDB symbol.
+- The retail check: Fable.exe's 2,558 RTTI type strings and its MSVCP71 imports (char only) show no wchar_t type code in either
+  spelling. The bytes cannot tell the two apart, and nothing in retail says `G`, so the end state is the flag.
+- The plan:
+  - The flag lands as one wave, gated on a full-catalog run in which bytes stay equal and symbols differ only by `G` -> `_W`.
+  - Until then R495-W stands, and no per-row `__wchar_t` (it would split against binders like 0x009F57A0).
+
+NF496 rulings:
+- R496-1: Option S unit for 0x00557960.
+- R496-3: the no-RTTI script vftable route, piloted on the 3 measured owners with a control.
+- R496-4: access-only virtual rows by the b3 route.
+- R496-5: the 30 rows with no vftable pointer are research, recorded in the triage file, not as queue lines.
+- R496-6: regenerate rtti-vtables.tsv from its generator first.
+- R496-7 and R496-8: accepted.
