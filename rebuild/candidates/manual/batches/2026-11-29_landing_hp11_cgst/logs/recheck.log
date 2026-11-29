@@ -1,0 +1,105 @@
+addr       parity           behav  name
+008cfdf0   MATCH            PASS   GetName
+008cfe20   MATCH            PASS   GetPos
+008d0610   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+008d0610   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008d0610   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+008d0610   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d0610   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d0610   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d0610   RELOCATION_MATCH PASS   MsgWhoKilledMe
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008d0fb0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+008d0fb0   RELOCATION_MATCH PASS   MsgIsHitBy
+008d1130   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CFilter_Bind4 (engine/CFilter_Bind4.h)
+008d1130   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d1130   RELOCATION_MATCH PASS   MsgIsHitByWithWeapon
+008d1330   RELOCATION_MATCH PASS   MsgIsHitByWithFlourish
+008d15b0   WARN RELOC_NAME: ?GetBuildupTime@HitEventBase@@QBEMXZ -> 00810f30 labelled '_unattributed::GetFloatThrough_0x08_0x2c_00810f30'
+008d15b0   RELOCATION_MATCH PASS   MsgIsHitByWithProjectileWeapon
+008d16d0   WARN RELOC_NAME: ?GetFlourishEvent@EntityEventsMethods@@QAE_NPAPAUEventBase@@ABUBind2@@@Z -> 008d4d90 labelled 'CTCEntityEvents::GetEvent'
+008d16d0   RELOCATION_MATCH PASS   MsgPerformedFlourish
+008d17b0   WARN RELOC_NAME: ?GetSuccessfulFlourishEvent@EntityEventsMethods@@QAE_NPAPAUEventBase@@ABUBind3@@@Z -> 008d4e30 labelled 'CTCEntityEvents::GetEvent'
+008d17b0   RELOCATION_MATCH PASS   MsgPerformedSuccessfulFlourish
+008d19a0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d19a0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d19a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d19a0   RELOCATION_MATCH PASS   MsgIsTalkedToBy
+008d1ca0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008d1ca0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008d1ca0   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+008d1ca0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008d1ca0   RELOCATION_MATCH PASS   MsgExpressionPerformedTo
+008d1ef0   RELOCATION_MATCH PASS   MsgHowLongWasExpressionPerformed
+008d1fd0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d1fd0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d1fd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d1fd0   RELOCATION_MATCH PASS   MsgIsKnockedOutBy
+008d22d0   RELOCATION_MATCH PASS   MsgReceivedMoney
+008d2540   RELOCATION_MATCH PASS   MsgReceivedInventoryItem
+008d27e0   RELOCATION_MATCH PASS   MsgPerformedAnyAggressiveSpecialAbility
+008d28d0   RELOCATION_MATCH PASS   MsgPerformedAnyNonAggressiveSpecialAbility
+008d29c0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d29c0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d29c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d29c0   RELOCATION_MATCH PASS   MsgIsHitBySpecialAbilityFrom
+008d2bb0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d2bb0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d2bb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d2bb0   RELOCATION_MATCH PASS   MsgIsHitByAnySpecialAbilityFrom
+008d2d90   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d2d90   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d2d90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d2d90   RELOCATION_MATCH PASS   MsgIsHitByAnyAggressiveSpecialAbilityFrom
+008d2f80   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+008d2f80   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+008d2f80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d2f80   RELOCATION_MATCH PASS   MsgIsHitByAnyNonAggressiveSpecialAbilityFrom
+008d3250   RELOCATION_MATCH PASS   MsgHitEnemyWithMeleeWeapon
+008d3350   RELOCATION_MATCH PASS   MsgHitFriendWithMeleeWeapon
+008d3450   RELOCATION_MATCH PASS   MsgHitEnemyWithRangedWeapon
+008d3550   RELOCATION_MATCH PASS   MsgHitFriendWithRangedWeapon
+008d3650   RELOCATION_MATCH PASS   MsgHitEnemyWithBareHands
+008d3750   RELOCATION_MATCH PASS   MsgHitFriendWithBareHands
+008d3af0   RELOCATION_MATCH PASS   MsgOnMoralityChanged
+008d3bf0   RELOCATION_MATCH PASS   MsgOnCutSceneAnimEvent
+008d3cf0   RELOCATION_MATCH PASS   MsgIsKicked
+
+WINS: 30
+  008cfdf0 MATCH CGameScriptThing::?GetName@CGameScriptThing@@UBEABVCCharString@@XZ
+  008cfe20 MATCH CGameScriptThing::?GetPos@CGameScriptThing@@UBEABVC3DVector@@XZ
+  008d0610 RELOCATION_MATCH CGameScriptThing::?MsgWhoKilledMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+  008d0fb0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d1130 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+  008d1330 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithFlourish@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d15b0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithProjectileWeapon@CGameScriptThing@@UBE_NABVCCharString@@AAM@Z
+  008d16d0 RELOCATION_MATCH CGameScriptThing::?MsgPerformedFlourish@CGameScriptThing@@UBE_NXZ
+  008d17b0 RELOCATION_MATCH CGameScriptThing::?MsgPerformedSuccessfulFlourish@CGameScriptThing@@UBE_NXZ
+  008d19a0 RELOCATION_MATCH CGameScriptThing::?MsgIsTalkedToBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d1ca0 RELOCATION_MATCH CGameScriptThing::?MsgExpressionPerformedTo@CGameScriptThing@@UBE_NAAVCCharString@@@Z
+  008d1ef0 RELOCATION_MATCH CGameScriptThing::?MsgHowLongWasExpressionPerformed@CGameScriptThing@@UBEJXZ
+  008d1fd0 RELOCATION_MATCH CGameScriptThing::?MsgIsKnockedOutBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d22d0 RELOCATION_MATCH CGameScriptThing::?MsgReceivedMoney@CGameScriptThing@@UBE_NAAJ@Z
+  008d2540 RELOCATION_MATCH CGameScriptThing::?MsgReceivedInventoryItem@CGameScriptThing@@UBE_NXZ
+  008d27e0 RELOCATION_MATCH CGameScriptThing::?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ
+  008d28d0 RELOCATION_MATCH CGameScriptThing::?MsgPerformedAnyNonAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ
+  008d29c0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+  008d2bb0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByAnySpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d2d90 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d2f80 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+  008d3250 RELOCATION_MATCH CGameScriptThing::?MsgHitEnemyWithMeleeWeapon@CGameScriptThing@@UBE_NXZ
+  008d3350 RELOCATION_MATCH CGameScriptThing::?MsgHitFriendWithMeleeWeapon@CGameScriptThing@@UBE_NXZ
+  008d3450 RELOCATION_MATCH CGameScriptThing::?MsgHitEnemyWithRangedWeapon@CGameScriptThing@@UBE_NXZ
+  008d3550 RELOCATION_MATCH CGameScriptThing::?MsgHitFriendWithRangedWeapon@CGameScriptThing@@UBE_NXZ
+  008d3650 RELOCATION_MATCH CGameScriptThing::?MsgHitEnemyWithBareHands@CGameScriptThing@@UBE_NXZ
+  008d3750 RELOCATION_MATCH CGameScriptThing::?MsgHitFriendWithBareHands@CGameScriptThing@@UBE_NXZ
+  008d3af0 RELOCATION_MATCH CGameScriptThing::?MsgOnMoralityChanged@CGameScriptThing@@UBE_NAAJ@Z
+  008d3bf0 RELOCATION_MATCH CGameScriptThing::?MsgOnCutSceneAnimEvent@CGameScriptThing@@UBE_NAAVCCharString@@@Z
+  008d3cf0 RELOCATION_MATCH CGameScriptThing::?MsgIsKicked@CGameScriptThing@@UBE_NXZ

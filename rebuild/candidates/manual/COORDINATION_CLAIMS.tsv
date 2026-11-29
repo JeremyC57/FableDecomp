@@ -725,3 +725,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF505 virtual-letter respells, the 0x013CA818 binders, anchored initializers thunks, small items	naming	done	handed back 2026-11-29 (pending/2026-11-29_nf505_handback); landing by batch; agent NF505, no header changes
 2026-11-29	A	HP11 derived-class slot headers (CGameScriptThing pilot), CCombatSequenceBase consumers, the 0x00DA7830 / 0x004AAB30 unit, CPlayerGui padded fields	headers	claimed	agent HP11, the only agent editing rebuild/include
 2026-11-29	A	NF506 scale the virtual-letter respells, tp datum binders, F2 as Option S, witness-pass follow-ups	naming	claimed	agent NF506
+2026-11-29	A	HP12 CGameScriptThing holds, CCombatSequenceGeneric / CScriptGameResourceObjectScriptedThing rows, 0x009F2E70 Option S, CPlayerGui MiniMap rows	headers	claimed	agent HP12, the only agent editing rebuild/include

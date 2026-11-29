@@ -1,9 +1,8 @@
 // CGameScriptThing::MsgPerformedFlourish -- query entity events within current script frame interval
-// Leaf: MsgPerformedFlourish
+// Leaf: ?MsgPerformedFlourish@CGameScriptThing@@UBE_NXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
 #include "fable_compiler.h"
-#include "engine/CGameScriptThing.h"
 #include "engine/CTCEntityEvents.h"
 #include "engine/CQuestManager.h"
 #include "engine/CSpawnedFuncBase.h"
@@ -41,9 +40,18 @@ struct Bind2{const CreatedBeforeOrOn*First;const CreatedAfter*Second;Bind2(const
 struct Bind3{const HitWithFlourish*First;const CreatedBeforeOrOn*Second;const CreatedAfter*Third;Bind3(const HitWithFlourish&a,const CreatedBeforeOrOn&b,const CreatedAfter&c):First(&a),Second(&b),Third(&c){}};
 struct EventBase;
 struct EntityEventsMethods:CTCEntityEvents{bool GetFlourishEvent(EventBase**,const Bind2&);bool GetSuccessfulFlourishEvent(EventBase**,const Bind3&);}; //008D4D90/008D4E30
-struct CGameScriptThingMethods:CGameScriptThing{bool MsgPerformedFlourish()const;bool MsgPerformedSuccessfulFlourish()const;};
-bool CGameScriptThingMethods::MsgPerformedFlourish()const{
- const PointerView* p=reinterpret_cast<const PointerView*>(PThing);if(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())&&!(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags&1)){
+// HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
+bool CGameScriptThing::MsgPerformedFlourish()const{
+ const PointerView* p=reinterpret_cast<const PointerView*>(&PThing);if(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())&&!(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags&1)){
  long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
  CThingNative* thing=((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem());if(thing->UsingComponents[2]&4){EntityEventsMethods* events;{ETCInterfaceType key=(ETCInterfaceType)66;const ComponentMap* map=&thing->Components;const ComponentMap::value_type* it=map->LowerBound(key);const ComponentMap::value_type* end=map->end();events=(EntityEventsMethods*)(it==end||it->first>66?end:it)->second;}EventBase* event;if(events->GetFlourishEvent(&event,Bind2(CreatedBeforeOrOn(current),CreatedAfter(last))))return true;}}return false;
 }

@@ -1,0 +1,3 @@
+008d0fb0	R502-2 (coordinator pk after landing): strict-debt row whose object carries a leaf-referenced NEQ strong copy; reverted to HEAD
+008d1130	R502-2 (coordinator pk after landing): strict-debt row whose object carries a leaf-referenced NEQ strong copy; reverted to HEAD
+008d29c0	R502-2 (coordinator pk after landing): strict-debt row whose object carries a leaf-referenced NEQ strong copy; reverted to HEAD

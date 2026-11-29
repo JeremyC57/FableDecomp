@@ -1,6 +1,6 @@
 // CGameScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& name) const -- as MsgIsHitByAnySpecialAbilityFrom, but only aggressive abilities (event byte +0x14 set)
 // Levers: `EventNode* n = 0;` defined before `last`/`current` (loop written `for (n = ...)`), so the join after the conditionally destroyed CScriptThing temporary reloads esi (node) before edi (events): VC7.1 reload order follows variable definition order (as 0x008D19A0)
-// Leaf: MsgIsHitByAnyAggressiveSpecialAbilityFrom
+// Leaf: ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first); the local's flattened PImp_Data / PImp_Info reads are the header's by-value PImp (CCountedPointer<CScriptThing>) .Data / .Info (+0x04 / +0x08).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -21,7 +21,6 @@
 //   frame word, so the events pointer (spilled around the inline repe cmpsb) cannot reuse it and the frame grows by 4.
 #include "fable_compiler.h"
 #include <string.h>
-#include "engine/CGameScriptThing.h"
 #include "engine/CTCEntityEvents.h"
 #include "engine/CSpawnedFuncBase.h"
 
@@ -141,9 +140,11 @@ struct CSpecialAbilityEvent : EventBase {               // type 27
 struct EventNode { EventNode* Next; EventNode* Previous; EventBase* Data; void* Info; };
 struct EventList { EventNode* Head; };
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    bool MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& name) const;
-};
+// HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
@@ -153,9 +154,9 @@ class CThing { public: CScriptThing GetScriptThing() const; };
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x00810FC0 ?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ (was ?GetPPerformer@CSpecialAbilityEvent@@QBEPAUCThingNative@@XZ)
 namespace NEntityEvents { class CEventHitBase { public: CThing* GetPHitBy() const; }; }
-bool CGameScriptThingMethods::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& name) const
+bool CGameScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& name) const
 {
-    const PointerView* p = reinterpret_cast<const PointerView*>(PThing);
+    const PointerView* p = reinterpret_cast<const PointerView*>(&PThing);
     if (p->Get() && !(p->Get()->LifeFlags & 1)) {
         EventNode* n = 0;
         long last = LastFrame(CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().PQuestCurrentlyRunning);

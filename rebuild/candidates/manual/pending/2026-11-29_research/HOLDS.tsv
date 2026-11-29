@@ -26,3 +26,6 @@ address	item	reason	route	ruling
 0x0075D8F0	NF505 V1_hold	layout gate as 0x0074F080 (sizeof 12 -> 16)	as 0x0074F080 (F505-3)	R484-1
 0x007E0750	NF505 V1_hold	layout gate as 0x0074F080 (sizeof 28 -> 32)	as 0x0074F080 (F505-3)	R484-1
 0x00852160	NF505 V1	census caller 0x00852FD0 binds the old non-virtual spelling; the caller edit refuses Q -> U (a virtual declaration turns its direct call into a dispatch unless qualified)	read whether 0x00852FD0's call is qualified; then a two-row unit (F505-4)	R504-1
+0x008D0FB0	HP11 cgst	R502-2: strict-debt row whose object defines strong NEQ copies of CTCEntityEventsNative::GetEvent (Bind3 / Bind2 instantiations, 0x008D4840 / 0x008D47A0) that the leaf references, HEAD and new	port the row's local CTCEntityEventsNative / CFilter_Bind models onto their shared headers so the copies match retail (or drop them to declarations), then the CGST generator	R502-2 / RHP10-2
+0x008D1130	HP11 cgst	R502-2: as 0x008D0FB0, strong NEQ GetEvent copies (Bind4 instantiations, 0x008D48F0 / 0x008D49B0), leaf-referenced	as 0x008D0FB0	R502-2 / RHP10-2
+0x008D29C0	HP11 cgst	R502-2: strong NEQ copy of ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z (0x0040DCE0, 24 v 21 B), leaf-referenced	make the local IS_THING_ALIVE a declaration (it has a landed row) or its body EQ, then the CGST generator	R502-2 / RHP10-2

@@ -1,5 +1,5 @@
 // CGameScriptThing::MsgWhoKilledMe() const -- the script thing of whoever originated the most recent "killed" message (type 9) aimed at this thing, when that originator is still a live thing; otherwise the null script thing
-// Leaf: MsgWhoKilledMe
+// Leaf: ?MsgWhoKilledMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: the engine/CCountedPointer.h include moved up to the header include (the header needs it first).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -19,7 +19,6 @@
 //   bound to the const reference is stored into the dead filter slot; the live test re-fetches the item. The message
 //   manager is a local read before the filters are built; the quest manager's thing manager comes through an inline
 //   accessor (loaded straight into ecx).
-#include "engine/CGameScriptThing.h"
 #include "engine/CWorld.h"
 
 class CBaseObject;
@@ -79,15 +78,19 @@ class CQuestManager { public:
     CGameScriptThingManager* GetGameScriptThingManager() const { return PGameScriptThingManager; }
 };
 
-struct CGameScriptThingMethods : CGameScriptThing {
-    CScriptThing MsgWhoKilledMe() const;
-};
+// HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
+#define FABLE_RETAIL_CGAMESCRIPTTHING
+#define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptThing.h"
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?GetScriptThing@CThingRetail@@QBE?AVCScriptThing@@XZ)
 class CThing { public: CScriptThing GetScriptThing() const; };
-CScriptThing CGameScriptThingMethods::MsgWhoKilledMe() const
+CScriptThing CGameScriptThing::MsgWhoKilledMe() const
 {
     CMessageEventManager* messages = World->PMessageEventManager_Data;
     const CMessageEvent* message = messages->FindMostRecentMessage(
