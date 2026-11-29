@@ -34271,7 +34271,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c0e50	Init	CDisplayManager	__thiscall	void	3	CDisplayManager *,CDisplayManagerInit *,bool	1	yes	accepted									
 009c1050	SetClientWindow	CDisplayManager	__thiscall	bool	2	CDisplayManager *,HWND__ *	1	yes	accepted									
 009c11a0	CCreateDeviceParameters	CDisplayManager::CCreateDeviceParameters	__thiscall	undefined	2	CCreateDeviceParameters *,CCreateDeviceParameters *	0	yes	accepted									
-009c1220	sub_009c1220	_global	unknown	undefined	0		0			discovered	gapscan							
+009c1220	get	boost::scoped_ptr<CRenderManager>	unknown	undefined	0		0			discovered	gapscan							
 009c1810	`scalar deleting destructor'	CPairedNodeLists	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CLandscapeBackgroundPatch_vectordeletingdestructor_009c1810.cpp
 009c1860	operator()	std::less	unknown	undefined	0		0	yes	accepted									
 009c1970	_M_allocate_and_copy<ESurfaceMultisampleType *>	std::vector<ESurfaceMultisampleType, std::allocator<ESurfaceMultisampleType>>	unknown	undefined	0		0	yes	accepted									
@@ -35765,7 +35765,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a0aa80	SetAWindow	CRenderManagerCore	__thiscall	void	2	CRenderManagerCore *,C2DBoxF const &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CRenderManagerCore_SetAWindow_00a0aa80.cpp
 00a0aa90	SetAWindow	CRenderManagerCore	__thiscall	void	2	CTCInventoryBase *,C2DBoxI const &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CTCInventoryBase_SetViewport_00a0aa90.cpp
 00a0aaa0	GetCurrentAWindow	CRenderManagerCore	__thiscall	ulong	1	CVertexBufferWin32 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CVertexBufferWin32_DoSizeof_00a0aaa0.cpp
-00a0aac0	Nop_ret0_00a0aac0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\Global_FableViewportE2_00a0aac0.cpp
+00a0aac0	OnPostViewportChanged	CRenderManagerCore	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\Global_FableViewportE2_00a0aac0.cpp
 00a0ab50	DrawCurrentBuffersAsIndexedTris	CRenderManagerCore	__thiscall	void	7	CRenderManagerCore *,CTexture * *,ulong,ulong,ulong,ulong,ulong	1	yes	accepted									
 00a0abe0	DrawCurrentBuffersAsTris	CRenderManagerCore	__thiscall	void	5	CRenderManagerCore *,CTexture * *,ulong,ulong,ulong	1	yes	accepted									
 00a0ac60	DrawCurrentBuffersAsIndexedTris	CRenderManagerCore	__thiscall	void	5	CRenderManagerCore *,ulong,ulong,ulong,ulong	1	yes	accepted									

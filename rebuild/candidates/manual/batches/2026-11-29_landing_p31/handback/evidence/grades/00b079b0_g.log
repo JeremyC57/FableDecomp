@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00b079b0   RELOCATION_MATCH PASS   DatabaseSerialise
+WINS: 1
+  00b079b0 RELOCATION_MATCH NParticleEngine::CPSCSingleSprite::?DatabaseSerialise@CPSCSingleSprite@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z

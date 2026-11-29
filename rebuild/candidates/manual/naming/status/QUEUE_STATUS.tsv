@@ -471,7 +471,7 @@ line	tag	address	correct_symbol	status	other_spellings
 476	534	009fa280	?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z	closed	
 477	534	00a868c0	?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z	partial	?Calculate@CPhysicsFacesSegmentBranch@@SI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JPAVCPlane@@PAV4@4@Z
 478	534	00a86110	?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z	closed	
-479	534	009b4a20	?push_back@?$CArray@G@@QAEXABG@Z	open	?push_back@?$vector@G
+479	534	009b4a20	?push_back@?$CArray@G@@QAEXABG@Z	open	?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z
 480	534	00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	partial	?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CQ_HobbeCaveScript@NScript@@QAE_NXZ || ?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ || ?IsActiveThreadTerminating@CScriptBase_Retail@@QAE_NXZ || ?IsActiveThreadTerminating@CV_BordelloScript@NScript@@QAE_NXZ
 481	534	008ac9d0	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z	partial	?erase@?$vector@
 482	534	00cd3152	?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@@Z	partial	?erase@?$vector@VCScriptThing@@ || ?erase@CScriptThingVector@@QAEPAVCScriptThing@@PAV2@@Z
@@ -2095,7 +2095,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2430	c643	00b4f8e0	?InitialiseTextures@CEngineShadowRenderer@@AAE_NXZ	closed	
 2431	c643	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 2432	c643	009bf160	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z	closed	
-2433	c643	009bef80	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	partial	?SetViewport@CDisplayManager@@QAEXPAX@Z || ?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z || ?SetViewport@CDisplayManagerSetRenderTargetView@@QAEXABVC2DBoxI@@@Z
+2433	c643	009bef80	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	partial	?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z || ?SetViewport@CDisplayManagerSetRenderTargetView@@QAEXABVC2DBoxI@@@Z
 2434	c643	00a05840	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	partial	?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ || ?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z
 2435	c643	009a4ec0	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	closed	
 2436	c643	009f2e20	?Uninitialise@CSurface@@QAEXXZ	closed	
@@ -10856,7 +10856,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13742	nf436	00e0b020	?Init@CQ_UndeadRisingScript@NScript@@UAEXXZ	no_binding	
 13743	nf436	00ea2d20	?Init@CV_LostTraderScript@NScript@@UAEXXZ	no_binding	
 13744	nf437	0074ac80	?AddCreatureTriggerer@CTCCreatureGenerator@@QAEXAAVCThingCreatureBase@@@Z	closed	
-13745	nf438	009bef80	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	partial	?SetViewport@CDisplayManager@@QAEXPAX@Z || ?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z || ?SetViewport@CDisplayManagerSetRenderTargetView@@QAEXABVC2DBoxI@@@Z
+13745	nf438	009bef80	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	partial	?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z || ?SetViewport@CDisplayManagerSetRenderTargetView@@QAEXABVC2DBoxI@@@Z
 13746	nf441	00c55270	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	closed	
 13747	nf441	00c6ca20	??0CSalRenderPanDelay@@QAE@XZ	closed	
 13748	nf441	00c550b0	??0CSalRenderDisableSSE2@@QAE@XZ	closed	

@@ -13,6 +13,10 @@
 #include "stlport/fable_containers.h"
 class CTCAnimatingObject : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_MISSILE_COMPONENT_LIFETIMES_PASS31
+    // Matching CThing-reference constructors in Ego_r and FableWin.
+    CTCAnimatingObject(CThing&);
+#endif
 #ifdef FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION
     // Opt-in (chunk 2053, row 0x0087F3A0): Ego_r.pdb / FableWin.pdb ?PlayAnimation@CTCAnimatingObject@@QAEXJJ_N@Z (public, out of line at
     // 0x007F9010) and ?StatGetInterfaceType@CTCAnimatingObject@@SI?AW4ETCInterfaceType@@XZ (TCI_ANIMATING_OBJECT 0x83: the row's GetTC

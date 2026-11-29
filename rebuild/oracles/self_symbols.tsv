@@ -17695,7 +17695,7 @@ address	symbol	status	leaf_given
 009b3cf0	??$__make_heap@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@U12@H@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@
 009b4650	??$__linear_insert@PAU?$pair@KUSValue8@@@std@@U12@V?$CKeyPairCompareLess@KUSValue8@@@@@std@@YIXPAU?$pair@KUSValue8@@@0@0U10@V?$CKeyPairCompareLess@KUSValue8@@@@@Z	RELOCATION_MATCH	??$__linear_insert@
 009b46b0	??$__linear_insert@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0U10@V?$CKeyPairCompareLess@KJ@@@Z	RELOCATION_MATCH	??$__linear_insert@
-009b4a20	?push_back@?$vector@G@std@@QAEXABG@Z	RELOCATION_MATCH	?push_back@?$vector@G
+009b4a20	?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	RELOCATION_MATCH	?push_back@?$vector@G
 009b4b40	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
 009b4d20	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 009b4d80	?reserve@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@
@@ -17845,7 +17845,7 @@ address	symbol	status	leaf_given
 009bece0	?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	RELOCATION_MATCH	GetVVisibleTelevisionScreenArea
 009beeb0	?SwapScreens@CDisplayManager@@QAE_NXZ	RELOCATION_MATCH	?SwapScreens@CDisplayManager@@QAE_NXZ
 009bef50	?EndRender@CDisplayManagerEndRenderView@@QAEXXZ	RELOCATION_MATCH	EndRender
-009bef80		NOT_GENUINE	SetViewport
+009bef80	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	RELOCATION_MATCH	SetViewport
 009bf160	?SetRenderTarget@CDisplayManagerSetRenderTargetView@@QAE_NAAVCRenderTarget@@@Z	RELOCATION_MATCH	SetRenderTarget
 009bf220	?SetRenderTargetAsBackScreen@CDisplayManagerBackScreenView@@QAE_NXZ	RELOCATION_MATCH	SetRenderTargetAsBackScreen
 009bf2d0	?FlipToGDISurface@CDisplayManager@@QAEXXZ	RELOCATION_MATCH	FlipToGDISurface
@@ -17857,7 +17857,7 @@ address	symbol	status	leaf_given
 009c01c0	??1CDisplayManager@@UAE@XZ	RELOCATION_MATCH	??1CDisplayManager@@UAE@XZ
 009c0e50	?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z	RELOCATION_MATCH	Init
 009c1050	?SetClientWindow@CDisplayManager@@QAE_NPAUHWND__@@@Z	RELOCATION_MATCH	SetClientWindow
-009c1220	?Get@T@@QAEHXZ	MATCH	sub_009c1220
+009c1220	?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ	MATCH	sub_009c1220
 009c1860	??R?$less@VCDisplayModeDesc@@@std@@QBE_NABVCDisplayModeDesc@@0@Z	MATCH	??R?$less@VCDisplayModeDesc@@@std@@
 009c1ae0	??_GCVertexShader@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVertexShader
 009c1e70	@OnDie@4	RELOCATION_MATCH	OnDie
@@ -18611,7 +18611,7 @@ address	symbol	status	leaf_given
 00a0a920	?CSystemFont_scalar_deleting_destructor@@YIPAXPAUCSystemFont@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a0a940	?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z	RELOCATION_MATCH	Init@CRenderManagerCore
 00a0aa30	?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z	MATCH	SetVertexFormat
-00a0aac0	?OnViewportChanged@CRenderManager@@QAEXXZ	MATCH	OnViewportChanged
+00a0aac0	?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ	MATCH	OnViewportChanged
 00a0ab50	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z	RELOCATION_MATCH	DrawCurrentBuffersAsIndexedTris
 00a0abe0	?DrawCurrentBuffersAsTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKK@Z	RELOCATION_MATCH	DrawCurrentBuffersAsTris
 00a0ac60	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEJKKKK@Z	RELOCATION_MATCH	DrawCurrentBuffersAsIndexedTris
@@ -28486,3 +28486,12 @@ address	symbol	status	leaf_given
 00b684f0	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z	RELOCATION_MATCH	?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
 00d37530	?Main@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
 0121ee10	_$E1	RELOCATION_MATCH	_$E1
+009fdba0	?UploadToVolumeTexture@CGraphicInfoFrame@@ABE_NAAVCManagedTexture@@AAVCBankFileAsyncData@@K@Z	RELOCATION_MATCH	UploadToVolumeTexture
+00a475c0	?FindNearestNavigableNode@CNavigatorBase@@IBEPBVCANavQuadTreeNode@@PBV2@0ABVC3DVector@@MPBVCNavigatorManager@@@Z	RELOCATION_MATCH	FindNearestNavigableNode
+00b2fd60	?SetupGamut@CEngineCamera@@AAEXXZ	RELOCATION_MATCH	SetupGamut
+00bc9b30	?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z	MATCH	FindNode
+00be3970	?TesselateEdge@CLandscapePatchTesselator@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z	RELOCATION_MATCH	TesselateEdge
+00be4660	?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexWaterBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z	RELOCATION_MATCH	TesselateEdge
+00be4fe0	?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z	RELOCATION_MATCH	TesselateEdge
+00732d00	?OnInitialActivate@CTCWeatherVane@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCWeatherVane@@UAEXXZ
+00f3b970	?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z	RELOCATION_MATCH	?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z

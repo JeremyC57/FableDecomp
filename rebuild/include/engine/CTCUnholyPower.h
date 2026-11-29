@@ -1,5 +1,7 @@
 #ifndef FABLE_ENGINE_CTCUNHOLYPOWER_H
 #define FABLE_ENGINE_CTCUNHOLYPOWER_H
+// Retail opt-in FABLE_RETAIL_CTCUNHOLYPOWER_IMPLICIT_INFO_DTORS (row 0x00795300): PerCreatureInfo / PerEffectInfo destructors are the
+// implicit ones in retail (??_GPerEffectInfo 0x007939A0 runs only ~CIntelligentPointer; FrameUpdate expands both in place).
 // Complete original owner: Ego_r0x2ef4e/FableWin0x31a89; native retail size208.
 #include "engine/CTCBase.h"
 #include "engine/CIntelligentPointer.h"
@@ -20,17 +22,31 @@ public:
  CIntelligentPointer<CThing> Effect;
  CEnginePrimitiveThemeChannelDesc DefaultChannel;
  PerCreatureInfo(const PerCreatureInfo & p0);
+#ifdef FABLE_RETAIL_SPELL_CREATURE_INFO_DEFAULT_PASS31
+ // FableWin and retail initialise the two intelligent pointers and DefaultChannel.
+ PerCreatureInfo() { }
+#else
  PerCreatureInfo();
+#endif
+#ifndef FABLE_RETAIL_CTCUNHOLYPOWER_IMPLICIT_INFO_DTORS
  ~PerCreatureInfo();
+#endif
  PerCreatureInfo & operator=(const PerCreatureInfo & p0);
  };
  struct PerEffectInfo {
 public:
  C3DVector Position;
  CIntelligentPointer<CThing> Effect;
+#ifdef FABLE_RETAIL_SPELL_EFFECT_COPY_PASS31
+ // Both debug procedures copy Position first and Effect second.
+ PerEffectInfo(const PerEffectInfo& other) : Position(other.Position), Effect(other.Effect) { }
+#else
  PerEffectInfo(const PerEffectInfo & p0);
+#endif
  PerEffectInfo();
+#ifndef FABLE_RETAIL_CTCUNHOLYPOWER_IMPLICIT_INFO_DTORS
  ~PerEffectInfo();
+#endif
  PerEffectInfo & operator=(const PerEffectInfo & p0);
  };
  typedef std::map<CThingCreatureBase*,PerCreatureInfo> MapOfCreaturesToPerCreatureInfo;
@@ -52,11 +68,22 @@ public:
  void FinishMove();
  void CancelMove();
  void CancelForCutscene();
+#ifdef FABLE_RETAIL_CTCUNHOLYPOWER_INLINE_ACCESSORS
+ // Opt-in (row 0x00795300): FableWin.pdb header-inline accessors (debug copies 0x02A217E0 / 0x02211510 / 0x0280F2F0, far from the
+ // TU's own functions 0x0268E050..0x02694960; no Ego_r.pdb out-of-line copy).
+ void SetUnholyPowerActionInitialised(bool initialised){UnholyPowerActionInitialised=initialised;}
+ bool HasUnholyPowerActionInitialised() const{return UnholyPowerActionInitialised;}
+#else
  void SetUnholyPowerActionInitialised(bool p0);
  bool HasUnholyPowerActionInitialised() const;
+#endif
  void SetPItemRemoved(CIntelligentPointer<CThing> p0);
  float GetDamageMultiplier() const;
+#ifdef FABLE_RETAIL_CTCUNHOLYPOWER_INLINE_ACCESSORS
+ bool IsCharging() const{return CurFramesForEnvChange<NumFramesForEnvChange;}
+#else
  bool IsCharging() const;
+#endif
 private:
  void FinalCleanup();
  bool Attackable(CThingCreatureBase * p0);
@@ -96,5 +123,5 @@ private:
 public:
  CTCUnholyPower & operator=(const CTCUnholyPower & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCUnholyPower)==208);
+FABLE_STATIC_ASSERT_AT(99, sizeof(CTCUnholyPower)==208);
 #endif

@@ -1,0 +1,12 @@
+== 0047756c
+graded True ??0CEngineLocalDetailObjectDef@@QAE@ABV0@@Z
+leaf_raw_equal True leaf_masked_equal True 300 300
+== 00477964
+graded True ??4CEngineLocalDetailObjectDef@@QAEPAV0@AAV0@@Z
+leaf_raw_equal True leaf_masked_equal True 294 294
+== 0064ae80
+graded True ?DrawAbilityButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@JJJM@Z
+leaf_raw_equal True leaf_masked_equal True 812 812
+== 0064e978
+graded True ?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 910 910

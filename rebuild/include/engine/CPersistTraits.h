@@ -217,6 +217,22 @@ template<> class CPersistTraits<CCharString> {public:
     void TransferOut(CPersistContext&,CCharString&,const CCharString&);
 };
 #endif
+#ifdef FABLE_RETAIL_SPRITE_TRANSFER_OUT_PASS31
+// FableWin 018759A0 appends one of the two Boolean tokens. 01898B90
+// formats the promoted value with precision six before appending it.
+#include "engine/fable_script_text.h"
+inline void CPersistTraits<bool>::TransferOut(CPersistContext&, CCharString& out, const bool& value)
+{
+    if (value)
+        out += "TRUE";
+    else
+        out += "FALSE";
+}
+inline void CPersistTraits<float>::TransferOut(CPersistContext&, CCharString& out, const float& value)
+{
+    out += GFFloatToCharString(value, 6);
+}
+#endif
 #ifdef FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
 #include "engine/CMemoryDataInputStream.h"
 inline void CPersistTraits<bool>::TransferBinaryIn(CMemoryDataInputStream& is,bool& value) {value=is.ReadEBOOL();}

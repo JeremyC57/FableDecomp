@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00f3b970   RELOCATION_MATCH PASS   StripUnusedVerts
+
+WINS: 1
+  00f3b970 RELOCATION_MATCH CTriangleStripifier2::?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z

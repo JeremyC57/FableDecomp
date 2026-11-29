@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00be3970   RELOCATION_MATCH PASS   TesselateEdge
+WINS: 1
+  00be3970 RELOCATION_MATCH CLandscapePatchTesselator::?TesselateEdge@CLandscapePatchTesselator@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z

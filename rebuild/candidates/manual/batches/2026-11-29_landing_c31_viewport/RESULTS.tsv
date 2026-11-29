@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+009bef80	ACCEPT	(asm_bake oracle, no graded symbol)	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	Codex pass 31 replacement of the landed asm_bake oracle (asm-free C++, RELOCATION_MATCH + test PASS on the pass 31 headers); catalog Grade asm_bake line to drop
+009c1220	ACCEPT	?Get@T@@QAEHXZ	?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ	Codex pass 31 viewport caller companion (self respell to the FableWin PDB name; fixes the 009bef80 split)
+00a0aac0	ACCEPT	?OnViewportChanged@CRenderManager@@QAEXXZ	?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ	Codex pass 31 viewport caller companion (self respell to the PDB name; fixes the 009bef80 split)
+00b869a0	ACCEPT	?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	Codex pass 31 viewport caller companion (binder respell SetViewport(void*) -> SetViewport(C2DBoxI const&))

@@ -1,0 +1,4 @@
+addr       parity           behav  name
+  TIMEOUT /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71rtm/bin/cl.exe FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentC31L/work/g/00b4d370/wd/00/b4/00b4d370/00b4d370.cpp
+00b4d370   SRC_FAIL         PASS   UpdateShadowSpace
+WINS: 0

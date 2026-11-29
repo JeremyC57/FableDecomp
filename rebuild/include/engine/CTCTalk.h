@@ -103,6 +103,9 @@ public:
     // the talk update at 0x006E3C65 with a CLipSyncFrameData local). Needs FABLE_RETAIL_CTCBASE_PEEKSAMPLEBANK.
 private:
     const CASoundBank& GetSpeechBank() const { return PSpeechBank ? *PSpeechBank : PeekSampleBank(); }
+#ifdef FABLE_RETAIL_TALK_UPDATE_PASS29
+    unsigned long GetPhonemeAnim(const CCharString& name) const;
+#endif
     const class CLipSyncDataBank* GetPLipSyncBank() const;               // 0x006E2860
     bool GetCurrentLipSyncFrameData(class CLipSyncFrameData& frame_data);   // 0x006E2ED0
 public:

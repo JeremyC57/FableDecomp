@@ -1,0 +1,5 @@
+## set 0: 20 objects, duplicates 0 
+## set 1: 21 objects, duplicates 1 
+  DUP ?UploadToVolumeTexture@CGraphicInfoFrame@@ABE_NAAVCManagedTexture@@AAVCBankFileAsyncData@@K@Z dup.obj 009fdba0.obj;
+## added by set 1: 1
+  NEWDUP ?UploadToVolumeTexture@CGraphicInfoFrame@@ABE_NAAVCManagedTexture@@AAVCBankFileAsyncData@@K@Z dup.obj 009fdba0.obj;

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00932490   MATCH            PASS   __unguarded_partition
+
+WINS: 1
+  00932490 MATCH std::??$__unguarded_partition@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIPAPBVCThing@@PAPBV1@0PBV1@P6I_N11@Z@Z

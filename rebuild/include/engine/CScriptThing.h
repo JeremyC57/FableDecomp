@@ -167,6 +167,20 @@ FABLE_STATIC_ASSERT(offsetof(CScriptThing, PImp_Info) == 0x8);
 
 #endif // FABLE_RETAIL_NSCRIPT
 
+#ifdef FABLE_RETAIL_KRAKEN_THING_MEMBERS_PASS31
+// FableWin retains the original default constructor and assignment. PhaseOne expands all four assignments.
+inline CScriptThing::CScriptThing() {}
+FABLE_FORCEINLINE CScriptThing& CScriptThing::operator=(const CScriptThing& other)
+{
+    CBaseClass::operator=(other);
+    PImp = other.PImp;
+    return *this;
+}
+#endif
+
+#ifdef FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+inline CScriptThing::~CScriptThing() {}
+#endif
 #ifdef FABLE_RETAIL_AMBUSH_TRADERS_SPY_INLINES_PASS30
 
 inline CScriptThing::~CScriptThing() { }
@@ -292,4 +306,20 @@ template<> inline void vector<CScriptThing>::_M_clear()
 }
 #endif
 
+#ifdef FABLE_RETAIL_HAUNTED_THING_MEMBERS_PASS31
+// Donor original CScriptThing members and retail vtable entries 1, 75 and 76.
+inline CScriptThing::CScriptThing() { }
+inline CScriptThing::~CScriptThing() { }
+inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { CBaseClass::operator=(other); PImp=other.PImp; return *this; }
+inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
+inline bool CScriptThing::IsDead() const { return !IsAlive(); }
+inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return NullCoord; return PImp->GetPos(); }
+#endif
+
+#ifdef FABLE_RETAIL_SPEECH_THING_FUNCTIONS_PASS31
+// Inline-budget: the speech loop copies the handle and expands cleanup to the native calls.
+FABLE_FORCEINLINE CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+inline CScriptThing::~CScriptThing() { }
+inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
+#endif
 #endif // FABLE_ENGINE_CSCRIPTTHING_H

@@ -1515,3 +1515,8 @@ it first, as before.
 passes the repo's gates. Its common header patch changes 84 headers and adds 18 under rebuild/include (claimed in COORDINATION_CLAIMS.tsv
 today). If B has open overlays on headers under rebuild/include/engine, please say which before A's landing commit; A runs equivalence over
 every landed includer and pin_asserts at the merge, as section 3 asks.
+
+2026-11-29 A->B: Codex pass 31 landed (batches/2026-11-29_landing_p31/README.md): 8 of the 57 CODEX31 rows and 3 respell units, with 84
+changed and 17 new headers under rebuild/include (the header claim is closed). Equivalence over every landed includer: 4 rows change input,
+all byte-identical. 49 rows stay reserved CODEX31 (gates in pending/2026-11-28_codex_pass31/RESERVED.tsv). B: merge before editing any header
+under rebuild/include/engine that the patch touched (list in handback/evidence/header_apply.tsv).

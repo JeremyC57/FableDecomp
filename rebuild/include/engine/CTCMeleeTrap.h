@@ -17,6 +17,11 @@
 class CCharString;
 class CAnimationEntry;
 class CTCMeleeTrap : public CTCTrapBase {
+#ifdef FABLE_RETAIL_MELEE_STRIKE_DAMAGE_PASS31
+public:
+    CTCMeleeTrap(CThing& thing); // FableWin 0266B015.
+    virtual CCharString GetClassTypeName() const;
+#endif
 protected:
     virtual void TriggerTrap();                                          // 30 0x00788406
     virtual void ResetTrap();                                            // 31 0x007884F5
@@ -33,10 +38,13 @@ protected:
     virtual void UpdateTrap();                                           // 29 0x00788B0A ?UpdateTrap@CTCMeleeTrap@@MAEXXZ
 private:
     void UpdateAnimation();                                              // 0x00788555 ?UpdateAnimation@CTCMeleeTrap@@AAEXXZ (Ego_r donor 0x0078FA39)
+#ifdef FABLE_RETAIL_MELEE_STRIKE_DAMAGE_PASS31
+    void PerformPossibleTrapDamage(float attack_point_radius, float damage_caused);
+#endif
     void UpdateStrikeAction();                                           // 0x00788AEF ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ (Ego_r donor 0x0078FF16, 0x1B bytes before UpdateTrap in both)
 public:
 #endif // FABLE_RETAIL_CTCMELEETRAP_VSLOTS3
 };
-FABLE_STATIC_ASSERT(offsetof(CTCMeleeTrap, PlayingContinuous) == 0x60);
-FABLE_STATIC_ASSERT(offsetof(CTCMeleeTrap, StrikeAnimation) == 0x61);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CTCMeleeTrap, PlayingContinuous) == 0x60);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CTCMeleeTrap, StrikeAnimation) == 0x61);
 #endif // FABLE_ENGINE_CTCMELEETRAP_H

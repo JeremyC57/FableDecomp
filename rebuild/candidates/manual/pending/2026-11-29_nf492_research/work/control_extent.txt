@@ -1,0 +1,14 @@
+('A_extent', 'IN') 352
+('A_extent', 'NONE') 28
+('A_extent', 'OUT') 20
+('B5_bracket_pair', 'NONE') 83
+('B5_bracket_pair', 'RIGHT') 230
+('B5_extent_pair', 'BOTH_IN') 92
+('B5_extent_pair', 'NONE') 17
+('B5_extent_pair', 'RIGHT') 204
+('B5_vote', 'LEAN_CLAIMER') 4
+('B5_vote', 'LEAN_ROW') 226
+('B5_vote', 'UNRESOLVED') 83
+('B6plus_vote', 'LEAN_CLAIMER') 162
+('B6plus_vote', 'LEAN_ROW') 172
+('B6plus_vote', 'UNRESOLVED') 1260

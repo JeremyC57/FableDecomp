@@ -1,0 +1,13 @@
+{
+ "addr": "00a475c0",
+ "leaf": "?FindNearestNavigableNode@CNavigatorBase@@IBEPBVCANavQuadTreeNode@@PBV2@0ABVC3DVector@@MPBVCNavigatorManager@@@Z",
+ "graded_symbol": "?FindNearestNavigableNode@CNavigatorBase@@IBEPBVCANavQuadTreeNode@@PBV2@0ABVC3DVector@@MPBVCNavigatorManager@@@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_NAME: ?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z -> 00a77780 labelled 'NavigationGraph_BreadthFirstSearch'",
+  "RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'"
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

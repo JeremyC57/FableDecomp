@@ -42,6 +42,9 @@ class CAnimSet{friend class CAnimateThing;public:
  bool IsValid()const{unsigned int count=Anims.size();return (count==1||(count==2&&Anims[1]>0))&&Anims[0]>0&&count==InternalAlphas.size();}
  float GetChangeAlphaBy()const{return ChangeAlphaBy;}
  void SetChangeAlphaBy(float value){ChangeAlphaBy=value;}
+#ifdef FABLE_RETAIL_TALK_UPDATE_PASS29
+ float GetLastAlpha()const{return LastAlpha;}
+#endif
  float GetAlpha()const{return CurrentAlpha;}
 #ifdef FABLE_RETAIL_CANIMSET_ANIMINDICES
  // Retail opt-in (AUTH22 2026-11-22, row 0x0066B370 CTCSoundPlayer::PlayAllSoundEvents): FableWin.pdb

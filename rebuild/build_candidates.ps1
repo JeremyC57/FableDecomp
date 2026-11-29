@@ -28973,12 +28973,11 @@ $catalog = @(
         Module = 'CDisplayManager'
         Source = '00/9b/CDisplayManager_SetViewportInteger_009bef80.cpp'
         TestSource = '00/9b/CDisplayManager_SetViewportInteger_009bef80_test.cpp'
-        PassPattern = 'FABLETLC_DISPLAY_INTEGER_VIEWPORT_BEHAVIOR PASS'
-        Grade = 'asm_bake'
+        PassPattern = '009bef80_TEST PASS'
     },
     [pscustomobject]@{
         Address = '00a0aac0'
-        Module = '_global'
+        Module = 'CRenderManagerCore'
         Source = '00/a0/Global_FableViewportE2_00a0aac0.cpp'
         TestSource = '00/a0/Global_FableViewportE2_00a0aac0_test.cpp'
         PassPattern = 'FABLETLC_VIEWPORT_E2_BEHAVIOR PASS'
@@ -115692,7 +115691,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c1220'
-        Module = '_gapscan'
+        Module = 'boost::scoped_ptr<CRenderManager>'
         Source = '00/9c/gapscan_sub009c1220_009c1220.cpp'
         TestSource = '00/9c/gapscan_sub009c1220_009c1220_test.cpp'
         PassPattern = 'PASS_009c1220'
@@ -405596,6 +405595,55 @@ $catalog = @(
         Source = '00/af/NParticleEngineCPSCBase_GetCurrentPosition_00af2640.cpp'
         TestSource = '00/af/NParticleEngineCPSCBase_GetCurrentPosition_00af2640_test.cpp'
         PassPattern = '00af2640_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009fdba0'
+        Module = 'CGraphicInfoFrame'
+        Source = '00/9f/CGraphicInfoFrame_UploadToVolumeTexture_009fdba0.cpp'
+        TestSource = '00/9f/CGraphicInfoFrame_UploadToVolumeTexture_009fdba0_test.cpp'
+        PassPattern = '009fdba0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a475c0'
+        Module = 'CNavigatorBase'
+        Source = '00/a4/CNavigatorBase_FindNearestNavigableNode_00a475c0.cpp'
+        TestSource = '00/a4/CNavigatorBase_FindNearestNavigableNode_00a475c0_test.cpp'
+        PassPattern = '00a475c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b2fd60'
+        Module = 'CEngineCamera'
+        Source = '00/b2/CEngineCamera_SetupGamut_00b2fd60.cpp'
+        TestSource = '00/b2/CEngineCamera_SetupGamut_00b2fd60_test.cpp'
+        PassPattern = '00b2fd60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00bc9b30'
+        Module = 'CEngineTreeFilerBase'
+        Source = '00/bc/CEngineTreeFilerBase_FindNode_00bc9b30.cpp'
+        TestSource = '00/bc/CEngineTreeFilerBase_FindNode_00bc9b30_test.cpp'
+        PassPattern = '00bc9b30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00be3970'
+        Module = 'CLandscapePatchTesselator'
+        Source = '00/be/CLandscapePatchTesselator_TesselateEdge_00be3970.cpp'
+        TestSource = '00/be/CLandscapePatchTesselator_TesselateEdge_00be3970_test.cpp'
+        PassPattern = '00be3970_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00be4660'
+        Module = 'CWaterPatchTesselatorBase<CTVertexWaterBackground>'
+        Source = '00/be/CWaterPatchTesselatorBaseCTVertexWaterBackground_TesselateEdge_00be4660.cpp'
+        TestSource = '00/be/CWaterPatchTesselatorBaseCTVertexWaterBackground_TesselateEdge_00be4660_test.cpp'
+        PassPattern = '00be4660_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00be4fe0'
+        Module = 'CWaterPatchTesselatorBase<CTVertexSeaBackground>'
+        Source = '00/be/CWaterPatchTesselatorBaseCTVertexSeaBackground_TesselateEdge_00be4fe0.cpp'
+        TestSource = '00/be/CWaterPatchTesselatorBaseCTVertexSeaBackground_TesselateEdge_00be4fe0_test.cpp'
+        PassPattern = '00be4fe0_TEST PASS'
     }
 )
 

@@ -1,0 +1,12 @@
+{
+ "addr": "00f3d830",
+ "leaf": "?CalcSectionScore@CTriangleStripifier2@@AAEMABV?$CArray@G@@0ABV?$CArray@V?$CArray@J@@@@@Z",
+ "graded_symbol": "?CalcSectionScore@CTriangleStripifier2@@AAEMABV?$CArray@G@@0ABV?$CArray@V?$CArray@J@@@@@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_UNCHECKED: no object block of the retail length (multi-block TU)"
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

@@ -32,6 +32,12 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **nf490 landed** (75 self fixes): agree_pdb 31,336. R490-1..7. Open: 3 + 32 unit candidates (unit_fix wave), 71 no-label rows (`--inherited-slot`).
 - **nf491 landed** (87 self-retype rows): agree_pdb 31,396, T1 1,702. R491-1..7. **Codex pass 31** hand-back (57 rows, 84 + 18 headers) is being
   verified by agent C31L in a sandbox; land it before the next row-editing naming agent, then reset the symbol caches.
+- **Codex pass 31 landed** (`batches/2026-11-29_landing_p31/README.md`): 8 of 57 rows (incl. 0x009BEF80 off asm_bake), 3 units, 84 + 17
+  headers; agree_pdb 31,402, original catalog genuine 49,137 / 49,567. 49 stay CODEX31 with gates in RESERVED.tsv. Owner items: 4 catalog
+  additions for the bounds rows, 0x00C6B260 under ASM_RULES. 12 header-port lines (c31) booked in T3 for the LNK2005 definers.
+- **NF492 research** (`pending/2026-11-29_nf492_research/`): all 32 claimed-name rows decided, R491-5 / R491-7 owners proven, 37 PROVEN
+  NAME_FIXES (two sources each), R489-4: no line takes `self->Member` before its self retype. Next: land NF492's name fixes as a batch,
+  Codex wave 2 (companion units for 0x006E3B90 / 0x008D5AA0 / 0x009A2000 / 0x009F57A0 / 0x00A19430; 0x00B4D370 with owner 0x00B4B8B0).
 
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units

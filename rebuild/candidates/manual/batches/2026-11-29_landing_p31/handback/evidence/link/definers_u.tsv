@@ -1,0 +1,7 @@
+row	symbol	row_kind	definer	why
+009b4a20	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+009b4a20	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	pickany	005135d0	self_symbols
+00f3b970	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+00f3b970	?_M_insert_overflow@?$vector@GV?$allocator@G@std@@@std@@IAEXPAGABGABU__true_type@2@I_N@Z	pickany	005135d0	self_symbols
+00f3b970	??4?$vector@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z	pickany	00f3b640	pk_addr
+00f3b970	??4?$CArray@G@@QAEAAV0@ABV0@@Z	pickany	00f3b640	pk_addr

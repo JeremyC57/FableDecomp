@@ -10,7 +10,11 @@
 class CThing;
 class CThingFilter_IsInQuestOrNullQuest : public std::unary_function<CThing,bool> {
 public:
+#ifdef FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+    CThingFilter_IsInQuestOrNullQuest(const CCharString& name) : QuestSectionName(name) {}
+#else
     CThingFilter_IsInQuestOrNullQuest(const CCharString& quest_section_name);
+#endif
     bool operator()(const CThing& thing) const;                          // 0x006A7C60
 private:
     CCharString QuestSectionName;                                        // +0x00

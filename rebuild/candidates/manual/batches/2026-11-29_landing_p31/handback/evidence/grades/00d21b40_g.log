@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00d21b40   RELOCATION_MATCH PASS   Main
+WINS: 1
+  00d21b40 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditSiegeLeader::?Main@CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@EAEXXZ

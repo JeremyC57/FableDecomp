@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00ef5840   RELOCATION_MATCH PASS   Main
+WINS: 1
+  00ef5840 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CBanditWalker::?Main@CBanditWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ

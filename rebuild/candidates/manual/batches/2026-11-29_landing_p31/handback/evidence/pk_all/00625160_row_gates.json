@@ -1,0 +1,54 @@
+{
+ "addr": "00625160",
+ "leaf": "??_GCUIStateDef@NUISystem@@UAEPAXI@Z",
+ "graded_symbol": "??_GCUIStateDef@NUISystem@@UAEPAXI@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [
+  {
+   "symbol": "??_7CDefPointeeBase@@6B@",
+   "address": "01230ba0",
+   "how": "bound",
+   "obj_slots": 10,
+   "retail_run": 10,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 6,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CDefClassBase@@6B@",
+   "address": "01230bcc",
+   "how": "bound",
+   "obj_slots": 25,
+   "retail_run": 25,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 12,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CParentDefClassBase@@6B@",
+   "address": "01230cbc",
+   "how": "bound",
+   "obj_slots": 25,
+   "retail_run": 25,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 11,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CUIStateDef@NUISystem@@6B@",
+   "obj_slots": 25,
+   "retail": "-",
+   "how": "bound",
+   "verdict": "NOADDR"
+  }
+ ],
+ "strong_defs": []
+}

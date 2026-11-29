@@ -22,10 +22,17 @@
 class CThing;
 class CTCMultiArrow : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_MISSILE_COMPONENT_LIFETIMES_PASS31
+    // Matching CThing-reference constructors in Ego_r and FableWin.
+    CTCMultiArrow(CThing&);
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_MULTI_ARROW; }
     void ApplyEffectOnWeapon(CThing* weapon);                // 0x007CC060
     void RemoveEffectOnWeapon(CThing* weapon);               // 0x007CC120
     int GetShotsRemaining() const { return NumberOfShots; }
+#ifdef FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
+    int GetNumberInVolley() const { return NumberInVolley; }
+#endif
     // Public as the other partial retail models (CTCHero): the layout is asserted below.
     unsigned char PDef[4];                                   // +0x0C CDefPointer<const CSpecialAbilitiesMultiArrowDef>
     long NumberOfShots;                                      // +0x10
@@ -71,5 +78,5 @@ public:
     void ReleaseShot();                                      // 0x007CC710
 #endif // FABLE_RETAIL_CTCMULTIARROW_RELEASESHOT
 };
-FABLE_STATIC_ASSERT(offsetof(CTCMultiArrow, NumberOfShots) == 0x10);
+FABLE_STATIC_ASSERT_AT(74, offsetof(CTCMultiArrow, NumberOfShots) == 0x10);
 #endif // FABLE_ENGINE_CTCMULTIARROW_H

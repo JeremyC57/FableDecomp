@@ -17,6 +17,9 @@ public:
     // Retail opt-in (chunk 751, row 0x007E0D00 CTCEffectOnDie::OnDie): FableWin.pdb ?StatGetInterfaceType@CTCSoundPlayer@@SI?AW4ETCInterfaceType@@XZ
     // for CThing::GetTC<CTCSoundPlayer> (FableWin ??$GetTC@VCTCSoundPlayer@@@CThing@@QAE_NPAPAVCTCSoundPlayer@@@Z; retail looks up
     // interface 0x10 = TCI_SOUND_PLAYER inline). A declaration with its body only: no layout change.
+#ifdef FABLE_RETAIL_TALK_UPDATE_PASS29
+    bool IsAttachedSoundLoadedAndPlaying(unsigned long sample) const;
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_SOUND_PLAYER; }
 #endif
 #ifdef FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE

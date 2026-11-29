@@ -9,6 +9,12 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+class CThing;
+#endif
 class CScriptConversationManager;
 #ifdef FABLE_RETAIL_CSCRIPTCONVERSATION_ADDTOCONVERSATION
 class CThing;
@@ -28,8 +34,20 @@ public:
 #endif
     CScriptConversationManager* Manager;                     // +0x00
     long                        ConversationIndex;           // +0x04
+#ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+    class CConversationLine;
+    std::vector<CIntelligentPointer<CThing> > PeopleInConversation;
+    std::vector<CConversationLine> Conversation;
+    void FrameUpdate();
+private:
+    bool IsValid() const;
+    CThing* GetCurrentSpeaker();
+    CThing* GetCurrentListener();
+public:
+#else
     unsigned char               PeopleInConversation[0xc];   // +0x08 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
     unsigned char               Conversation[0xc];           // +0x14 vector<CScriptConversation::CConversationLine,std::allocator<CScriptConversation::CConversationLine>_>
+#endif
     long                        CurrentLine;                 // +0x20
     long                        FramesLeftBeforeNewLine;     // +0x24
     bool                        SoundIn2D;                   // +0x28
@@ -38,6 +56,29 @@ public:
     unsigned char               _pad_0x2b[0x1];              // +0x2b
 };
 #pragma pack(pop)
+#ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+class CScriptConversation::CConversationLine {
+public:
+    long PersonSpeaking;
+    long PersonSpokenTo;
+    CCharString LineToSay;
+    bool ShowSubtitle;
+};
+FABLE_STATIC_ASSERT_AT(31001,sizeof(CScriptConversation::CConversationLine)==16);
+#ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_PARTICIPANTS_INLINE_PASS31
+inline CThing* CScriptConversation::GetCurrentSpeaker() {
+    if (CurrentLine > -1) return PeopleInConversation[Conversation[CurrentLine].PersonSpeaking].Get();
+    return 0;
+}
+inline CThing* CScriptConversation::GetCurrentListener() {
+    if (CurrentLine > -1 && Conversation[CurrentLine].PersonSpokenTo > -1)
+        return PeopleInConversation[Conversation[CurrentLine].PersonSpokenTo].Get();
+    return 0;
+}
+#endif
+
+#endif
+
 
 FABLE_STATIC_ASSERT_AT(30, sizeof(CScriptConversation) == 0x2c);
 FABLE_STATIC_ASSERT_AT(31, offsetof(CScriptConversation, Manager) == 0x0);

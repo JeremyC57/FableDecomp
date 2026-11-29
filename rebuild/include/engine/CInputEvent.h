@@ -101,6 +101,10 @@ public:
 #ifdef FABLE_RETAIL_INPUT_EVENT_UNION_PASS29
     class UInputEventData {
     public:
+#ifdef FABLE_RETAIL_PASS31_INPUT_EVENT_DATA_DFLT
+        // FableWin publishes the default constructor; CInputEvent constructs this member.
+        UInputEventData() {}
+#endif
         union {
             EInputKey Key;
             struct { C3DVector HeldMouseMovement, MouseMovement; C2DVector MousePos; };
@@ -123,3 +127,8 @@ public:
 };
 FABLE_STATIC_ASSERT_AT(78, sizeof(CInputEvent) == 0x34);
 #endif // FABLE_ENGINE_CINPUTEVENT_H
+
+#if defined(FABLE_RETAIL_PASS31_CINPUTEVENT_COPY_BODY) && !defined(FABLE_RETAIL_PASS31_CINPUTEVENT_COPY_BODY_DEFINED)
+#define FABLE_RETAIL_PASS31_CINPUTEVENT_COPY_BODY_DEFINED
+inline CInputEvent::CInputEvent(const CInputEvent& e):Data(e.Data),DeviceType(e.DeviceType),DeviceNumber(e.DeviceNumber),Type(e.Type),CurrentTime(e.CurrentTime),StartTime(e.StartTime){}
+#endif

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+009b4a20	ACCEPT	?push_back@?$vector@G@std@@QAEXABG@Z	?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	Codex pass 31 stripifier companion (self respell to the full STLport spelling; closes the 005135d0 split with 00f3b970)
+00f3b970	ACCEPT	?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z	?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z	Codex pass 31 stripifier caller correction (binds the protected _M_insert_overflow owner 005135d0)

@@ -1,0 +1,3 @@
+nf309	0x00F3B970	port	binder 0x00f3d830: binder 0x00F3D830 DEFINES a __declspec(noinline) strong same-TU StripUnusedVerts (public QAE); the respell to AAE would duplicate the self 0x00F3B970's AAE definition (NF281 D2).
+nf313	0x009BEF80	port	ENTRIES line 23: 0x00B869A0 passes a `void*` viewport where the PDB takes `const C2DBoxI&` (a type its model lacks: port); the other two bind made-up view classes
+nf418	0x00732D00	port	CTCWeatherVane::OnInitialActivate: retail `fld [0x0122DEDC] ; fadd [0.5]` reads the merged 0.0f pool entry in an expression VC7.1 would fold if spelled `0.0f + 0.5f`; the row's g_zero stand-in hides a shape question (the row notes a single-expression ternary): re-port the expression, then drop ?g_zero@@3MB with 0054ecb0 / 00753ba0.

@@ -1,5 +1,7 @@
 #ifndef FABLE_ENGINE_CTCDIVINEWRATH_H
 #define FABLE_ENGINE_CTCDIVINEWRATH_H
+// Opt-ins FABLE_RETAIL_CTCDIVINEWRATH_IMPLICIT_INFO_DTORS / _INLINE_ACCESSORS (agent wfE10, row 0x0078FD60): the twins of the
+// CTCUnholyPower opt-ins of row 0x00795300 (identical FrameUpdate text, 11 constants apart).
 // Complete original owner: Ego0x2ed75/FableWin0x3189e; native size200.
 #include "engine/CTCBase.h"
 #include "engine/CIntelligentPointer.h"
@@ -19,17 +21,31 @@ public:
  CIntelligentPointer<CThing> Effect;
  CEnginePrimitiveThemeChannelDesc DefaultChannel;
  PerCreatureInfo(const PerCreatureInfo & p0);
+#ifdef FABLE_RETAIL_SPELL_CREATURE_INFO_DEFAULT_PASS31
+ // FableWin and retail initialise the two intelligent pointers and DefaultChannel.
+ PerCreatureInfo() { }
+#else
  PerCreatureInfo();
+#endif
+#ifndef FABLE_RETAIL_CTCDIVINEWRATH_IMPLICIT_INFO_DTORS
  ~PerCreatureInfo();
+#endif
  PerCreatureInfo & operator=(const PerCreatureInfo & p0);
  };
  struct PerEffectInfo{
 public:
  C3DVector Position;
  CIntelligentPointer<CThing> Effect;
+#ifdef FABLE_RETAIL_SPELL_EFFECT_COPY_PASS31
+ // Both debug procedures copy Position first and Effect second.
+ PerEffectInfo(const PerEffectInfo& other) : Position(other.Position), Effect(other.Effect) { }
+#else
  PerEffectInfo(const PerEffectInfo & p0);
+#endif
  PerEffectInfo();
+#ifndef FABLE_RETAIL_CTCDIVINEWRATH_IMPLICIT_INFO_DTORS
  ~PerEffectInfo();
+#endif
  PerEffectInfo & operator=(const PerEffectInfo & p0);
  };
  typedef std::map<CThingCreatureBase*,PerCreatureInfo> MapOfCreaturesToPerCreatureInfo;
@@ -51,11 +67,22 @@ public:
  void FinishMove();
  void CancelMove();
  void CancelForCutscene();
+#ifdef FABLE_RETAIL_CTCDIVINEWRATH_INLINE_ACCESSORS
+ // Opt-in (agent wfE10, row 0x0078FD60, the twin of CTCUnholyPower's _INLINE_ACCESSORS used by 0x00795300): FableWin.pdb header-inline
+ // accessors (no Ego_r.pdb out-of-line copy); retail reads / writes the flag in place.
+ void SetDivineWrathActionInitialised(bool initialised){DivineWrathActionInitialised=initialised;}
+ bool HasDivineWrathActionInitialised() const{return DivineWrathActionInitialised;}
+#else
  void SetDivineWrathActionInitialised(bool p0);
  bool HasDivineWrathActionInitialised() const;
+#endif
  void SetPItemRemoved(CIntelligentPointer<CThing> p0);
  float GetDamageMultiplier() const;
+#ifdef FABLE_RETAIL_CTCDIVINEWRATH_INLINE_ACCESSORS
+ bool IsCharging() const{return CurFramesForEnvChange<NumFramesForEnvChange;}
+#else
  bool IsCharging() const;
+#endif
 private:
  void FinalCleanup();
  bool Attackable(CThingCreatureBase * p0);
@@ -101,5 +128,5 @@ private:
 public:
  CTCDivineWrath & operator=(const CTCDivineWrath & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCDivineWrath)==200);
+FABLE_STATIC_ASSERT_AT(104, sizeof(CTCDivineWrath)==200);
 #endif

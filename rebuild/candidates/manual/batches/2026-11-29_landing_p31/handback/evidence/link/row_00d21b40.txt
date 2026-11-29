@@ -1,0 +1,11 @@
+## set 0: 12 objects, duplicates 1 
+  DUP ?MakeOne@@YAPAXXZ 006e70a0.obj 004ab170.obj;
+## set 1: 13 objects, duplicates 4 
+  DUP ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ 00d21b40.obj 007e72a0.obj;
+  DUP ?Alloc@CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d21b40.obj 00d1dcc0.obj;
+  DUP ?Compare@?$CBasicString@D@@KIJPBD0@Z 00d21b40.obj 00411570.obj;
+  DUP ?MakeOne@@YAPAXXZ 006e70a0.obj 004ab170.obj;
+## added by set 1: 3
+  NEWDUP ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ 00d21b40.obj 007e72a0.obj;
+  NEWDUP ?Alloc@CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d21b40.obj 00d1dcc0.obj;
+  NEWDUP ?Compare@?$CBasicString@D@@KIJPBD0@Z 00d21b40.obj 00411570.obj;

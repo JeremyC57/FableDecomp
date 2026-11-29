@@ -26,4 +26,13 @@ private:
     virtual void TransferOut(CPersistContext& context, CCharString& out);
     virtual void TransferIn(CPersistContext& context, CStringParser& parser);
 };
+#ifdef FABLE_RETAIL_SPRITE_TRANSFER_OUT_PASS31
+// FableWin 01875920 and 01898B10 construct the corresponding traits object,
+// call its three-argument text writer with the pointed-to value, then destroy it.
+template<class T> inline void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
+{
+    CPersistTraits<T> traits;
+    traits.TransferOut(context, out, *Object);
+}
+#endif
 #endif

@@ -1,0 +1,4 @@
+addr       parity           behav  name
+009a2000   RELOCATION_MATCH PASS   Preload
+WINS: 1
+  009a2000 RELOCATION_MATCH CStreamingFontBank::?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z

@@ -16,6 +16,9 @@ class CThingCreatureBase;
 class CTCNymph : public CTCBase {
 public:
     CTCNymph(CThing& thing);
+#ifdef FABLE_RETAIL_EPIC_SPELL_FRAME_PASS31
+    void StopFlyingAround(long frames);
+#endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_NYMPH; }
     CThingCreatureBase* GetTarget() const { return PTarget.Get(); }
     bool GetShouldSummon();

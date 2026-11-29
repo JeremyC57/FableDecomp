@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00f3d830   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00f3d830   WARN SHARED_HEADER_AVAILABLE CTriangleStripifier2 (engine/CTriangleStripifier2.h)
+00f3d830   WARN RELOC_NAME: ??0?$CArray@G@@QAE@ABV0@@Z -> 00a87090 labelled 'std::vector<unsigned short>::vector'
+00f3d830   RELOCATION_MATCH PASS   CalcSectionScore
+
+WINS: 1
+  00f3d830 RELOCATION_MATCH CTriangleStripifier2::?CalcSectionScore@CTriangleStripifier2@@AAEMABV?$CArray@G@@0ABV?$CArray@V?$CArray@J@@@@@Z

@@ -254,6 +254,20 @@ inline CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(lon
     return InstantiatedDefs[index]->PDef;
 }
 #endif
+#if defined(FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31) && !defined(FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY)
+// FableWin 01E80BA0 and native 0063F3A0. The minimap TU also expands the body.
+template <class T> inline bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
+{
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (def.Get()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 // Original FableWin01ccd240 and native00513160: genuine global-index lookup.
 #if defined(_MSC_VER)

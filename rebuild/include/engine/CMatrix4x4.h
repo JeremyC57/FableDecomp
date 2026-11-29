@@ -12,7 +12,11 @@
 #include "engine/CMatrix3x4.h"
 #endif
 #ifdef FABLE_RETAIL_CMATRIX4X4_SHADOWSPACE
+#ifdef FABLE_RETAIL_SHADOW_MATRIX_FULL_CTOR_PASS31
+#include "engine/EMatrix34Init.h"
+#else
 enum EMatrix34Init { MATRIX34_INIT_IDENTITY };
+#endif
 #endif
 #ifdef FABLE_RETAIL_CMATRIX4X4_INITIALISETRANSPOSED
 #include "engine/CMatrix3x4.h"
@@ -164,11 +168,26 @@ public:
     // (0x02D79310), ?Initialise@CMatrix4x4@@QAEXMMMMMMMMMMMMMMMM@Z (0x02D795F0), ?PerspectiveTransformPoint@CMatrix4x4@@QAEXAAVC3DVector@@@Z
     // (0x02D797F0), ?PostTranslate@CMatrix4x4@@QAEXABVC3DVector@@@Z (0x02D79920), ?PostScale@CMatrix4x4@@QAEXABVC3DVector@@@Z (0x02D79A10):
     // all expanded in place in retail (no out-of-line copies).
+#ifdef FABLE_RETAIL_SHADOW_MATRIX_FULL_CTOR_PASS31
+    // Inline-budget: retail expands the identity initialization in UpdateShadowSpace.
+    FABLE_FORCEINLINE CMatrix4x4(EMatrix34Init init) {
+        if (init == MATRIX34_INIT_ZERO) {
+            if (false) {} else for (long j = 0; j < 4; ++j)
+                if (false) {} else for (long i = 0; i < 4; ++i)
+                    Data[i][j] = 0.0f;
+        } else {
+            if (false) {} else for (long j = 0; j < 4; ++j)
+                if (false) {} else for (long i = 0; i < 4; ++i)
+                    Data[i][j] = (i == j) ? 1.0f : 0.0f;
+        }
+    }
+#else
     FABLE_FORCEINLINE CMatrix4x4(EMatrix34Init) {
         for (long j = 0; j < 4; ++j)
             for (long i = 0; i < 4; ++i)
                 Data[i][j] = (i == j) ? 1.0f : 0.0f;
     }
+#endif
     FABLE_FORCEINLINE void Initialise(float e11,float e12,float e13,float e14,float e21,float e22,float e23,float e24,
                                       float e31,float e32,float e33,float e34,float e41,float e42,float e43,float e44) {
         E11=e11; E12=e12; E13=e13; E14=e14; E21=e21; E22=e22; E23=e23; E24=e24;

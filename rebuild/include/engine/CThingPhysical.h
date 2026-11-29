@@ -58,6 +58,11 @@ protected:
     unsigned char Damageable:1, Killable:1, RespondToHits:1, EvadeAllHits:1,
         NegateAllHits:1, AbleToBeEngagedInCombat:1;
 public:
+#ifdef FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+    // Ego_r and FableWin, CThingPhysical const methods; called for each layer.
+    long GetNoNavCollisionLineLists() const;
+    void GetNavCollisionLineList(std::vector<C2DLineF>& lines, long layer) const;
+#endif
 #ifdef FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
     // Opt-in (NF111, row 0x005283C0 ~_List_base<CHealthOverTimeHelper>): Ego_r.pdb nested CThingPhysical::CHealthOverTimeHelper, sizeof 8
     // (FramesLeftForAddingHealth long +0, HealthLeftToAdd float +4; struct_layouts_egor.tsv), the element type of HealthOverTimeEffects

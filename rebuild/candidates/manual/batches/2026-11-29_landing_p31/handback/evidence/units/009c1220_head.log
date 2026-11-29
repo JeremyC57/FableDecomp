@@ -1,0 +1,7 @@
+addr       parity           behav  name
+  WARN leaf 'sub_009c1220' matches no symbol in 009c1220.obj; graded the largest function
+  WARN leaf 'sub_009c1220' matches no symbol in 009c1220.obj; graded the largest function
+009c1220   MATCH            PASS   sub_009c1220
+
+WINS: 1
+  009c1220 MATCH _gapscan::sub_009c1220

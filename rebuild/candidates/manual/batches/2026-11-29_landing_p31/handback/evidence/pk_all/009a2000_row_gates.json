@@ -1,0 +1,10 @@
+{
+ "addr": "009a2000",
+ "leaf": "?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z",
+ "graded_symbol": "?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [],
+ "strong_defs": []
+}

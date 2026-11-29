@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00502e90   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+00502e90   WARN SHARED_HEADER_AVAILABLE CBuyableHouseDef (engine/CBuyableHouseDef.h)
+00502e90   HEADER_POLICY    -      PopulateRegionWithVillagers
+WINS: 0

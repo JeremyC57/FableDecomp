@@ -1,0 +1,113 @@
+{
+ "addr": "00d21b40",
+ "leaf": "?Main@CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@EAEXXZ",
+ "graded_symbol": "?Main@CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@EAEXXZ",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [
+  {
+   "symbol": "??_7CScriptThing@@6B@",
+   "address": "01238c8c",
+   "how": "bound",
+   "obj_slots": 79,
+   "retail_run": 79,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 34,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CEntityScriptBase@@6B@",
+   "address": "012c3224",
+   "how": "bound",
+   "obj_slots": 7,
+   "retail_run": 7,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 4,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@6B@",
+   "address": "012caee4",
+   "how": "leaf_slot_search(slot 1)",
+   "obj_slots": 7,
+   "retail_run": 35,
+   "stop": "non_code_dword",
+   "next_slot_name": "NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::`scalar deleting destructor'",
+   "slots_checked": 3,
+   "slots_neq": [],
+   "verdict": "OK(next dword is another class: adjacent tables, no RTTI)"
+  },
+  {
+   "symbol": "??_7CScriptGameResourceObjectBase@@6B@",
+   "address": "0126008c",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CScriptGameResourceObjectMovieBase@@6B@",
+   "address": "01260ef4",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CScriptGameResourceObjectScriptedThingBase@@6B@",
+   "address": "0127094c",
+   "how": "bound",
+   "obj_slots": 30,
+   "retail_run": 30,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 21,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CIsThingAlive@NScript@@6B@",
+   "address": "012c32f0",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 10,
+   "stop": "non_code_dword",
+   "next_slot_name": "NScript::CPersonalScript_GlobalThingsScript::CKG_Gate::`scalar deleting destruct",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK(next dword is another class: adjacent tables, no RTTI)"
+  },
+  {
+   "symbol": "??_7CPredicateBase@NScript@@6B@",
+   "address": "012c2ff4",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 3,
+   "stop": "next_bound_vftable",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  }
+ ],
+ "strong_defs": [
+  {
+   "symbol": "?GetSiegeLeaderAllocator@?A0x46c988c7@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BreakSiegeScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ",
+   "code": true,
+   "hits": []
+  }
+ ]
+}

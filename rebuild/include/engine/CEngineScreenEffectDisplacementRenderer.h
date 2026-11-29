@@ -30,9 +30,15 @@ class CTexture;
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_OLDRENDERTARGET
 #include "engine/CRenderTarget.h"
 #endif
+#ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
+#include "engine/C2DBoxI.h"
+#endif
 class CEngineScreenEffectDisplacementRenderer : public CEngineComponent {
 public:
     CEngineScreenEffectDisplacementRenderer(const CEngineInit&); // 0x00B86C00 ??0CEngineScreenEffectDisplacementRenderer@@QAE@ABVCEngineInit@@@Z
+#ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
+    void FinishDisplacementRendering();
+#endif
     virtual unsigned long PeekSceneFilterFlags() const;
 #ifdef FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_SETEFFECTQUALITY
     // NF57 opt-in (row 0x00B86B00): Ego_r.pdb 0x00A2D680 / FableWin.pdb ?SetEffectQuality@CEngineScreenEffectDisplacementRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z;
@@ -79,10 +85,14 @@ private:
 #else
     unsigned char   OldRenderTarget[0x24];                   // +0xf0 CRenderTarget (no header)
 #endif
+#ifdef FABLE_RETAIL_PASS31_DISPLACEMENT_TYPED_VIEWPORT
+    C2DBoxI OldViewport; // Ego_r and the typed viewport argument in FableWin.
+#else
     long            OldViewport_TLX;                         // +0x114 C2DBoxI OldViewport
     long            OldViewport_TLY;                         // +0x118
     long            OldViewport_BRX;                         // +0x11c
     long            OldViewport_BRY;                         // +0x120
+#endif
     CVertexShader   ScreenCopyVertexShader;                  // +0x124
     CPixelShader    ScreenCopyPixelShader;                   // +0x12c
     CVertexShader   DisplacementVertexShader;                // +0x134

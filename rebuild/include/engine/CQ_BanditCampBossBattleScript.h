@@ -23,6 +23,9 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_BanditCampBossBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
+#ifdef FABLE_RETAIL_GATE2_GUARD_CTORS_PASS31
+    CQ_BanditCampBossBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&);
+#endif
     virtual void RegisterMain();                                         // 0x00D03820
     virtual void Main();
     virtual void Init();                                                 // 0x00D03610
@@ -79,15 +82,266 @@ public:
 #ifdef FABLE_RETAIL_CQ_BANDITCAMPBOSSBATTLESCRIPT_GATE2GUARD1
     // Retail opt-in (Codex pass 21): both original PDBs, size 0x20; native
     // Alloc 00D071F0 and vtable 012C8E80 prove Main slot 1, Init slot 2.
+#ifdef FABLE_RETAIL_BANDIT_CAMP_OPEN_GATE_PASS31
+    void OpenGate(float delay, CCharString gate)
+    {
+        Game.Pause(delay);
+        Game.OpenDoor(Game.GetThingWithScriptName(gate));
+    }
+#else
     void OpenGate(float, CCharString); // 00D0EBC0, both PDB signatures and thread target.
+#endif
     class CGate2Guard1 : public CEntityScriptBase {
     public:
         typedef CQ_BanditCampBossBattleScript TParentClass;
+#ifdef FABLE_RETAIL_GATE_ORIGINAL_FACTORY_PASS31
+        CGate2Guard1(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        { return CCountedPointer<CEntityScriptBase>(new CGate2Guard1(parent, data, me)); }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
         CQ_SunnyvaleMasterData* GetMasterData();
     private:
+#ifdef FABLE_RETAIL_GATE_ORIGINAL_BODY_PASS31
+        // Inferred: the FableWin CGate2Guard1 Main is marked inline in register_scripts.obj.
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            SetPredicate(CIsThingAlive(Me));
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            CScriptGameResourceObjectScriptedThingBase seh_me;
+            if (seh_me.IsValid())
+                seh_me.Release();
+            while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            Game.EntitySetAsKillable(Me, false, true);
+            CTimer MoanTimer;
+            MoanTimer = 0;
+            bool TalkedTo = false;
+            long HitNumber = 0;
+            for (;; Game.NewScriptFrame()) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (!ParentClass.Gate2Open) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        CScriptGameResourceObjectMovieBase speech_movie;
+                        Game.StartMovieSequence("", speech_movie);
+                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                        switch (HitNumber) {
+                        case 0:
+                            if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_HIT_FIRST", GROUP_SELECT_NONE, false, true, false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            Me.SetFriendsWithEverythingFlag(true);
+                            ++HitNumber;
+                            break;
+                        case 1:
+                            if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_HIT_SECOND", GROUP_SELECT_NONE, false, true, false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            Me.SetFriendsWithEverythingFlag(true);
+                            break;
+                        case 2:
+                            if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_HIT_THIRD", GROUP_SELECT_NONE, false, true, false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            Me.SetFriendsWithEverythingFlag(true);
+                            break;
+                        case 3:
+                            if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_HIT_FOURTH", GROUP_SELECT_NONE, false, true, false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            Me.SetFriendsWithEverythingFlag(false);
+                            Game.ModifyThingHealth(Me, 10000.0f, false);
+                            Game.EntitySetAsKillable(Me, true, true);
+                            Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+                            Game.ClearThingHasInformation(Me);
+                            break;
+                        }
+                    }
+                    if (MoanTimer.GetTime() <= 0 && IsDistanceBetweenThingsUnder(Game.GetHero(), Me, 8.0f)) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        long Conversation = Game.AddNewConversation(Me, false, false);
+                        Game.AddPersonToConversation(Conversation, Game.GetHero());
+                        if (!TalkedTo) {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            TalkedTo = true;
+                            Game.AddLineToConversation(Conversation, "TEXT_QST_009_BANDIT2_COMMENT_FIRST", false, Me, Game.GetHero());
+                        } else {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            Game.AddLineToConversation(Conversation, "TEXT_QST_009_BANDIT2_COMMENT_SECOND", false, Me, Game.GetHero());
+                        }
+                        MoanTimer = 10;
+                    }
+                    if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        ParentClass.SpokenToSecondGuard = true;
+                        if (seh_me.IsValid())
+                            seh_me.Release();
+                        while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        if (!Game.IsObjectInThingsPossession("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS", Game.GetHero())) {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            CScriptGameResourceObjectMovieBase speech_movie;
+                            Game.StartMovieSequence("", speech_movie);
+                            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                            if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_GATE_BLOCKED", GROUP_SELECT_NONE, false, true, false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                        } else {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            Game.GiveHeroExperience(pGlobalScriptDef->EXPERIENCE_GRANT_MEDIUM);
+                            {
+                                CScriptGameResourceObjectMovieBase speech_movie;
+                                Game.StartMovieSequence("", speech_movie);
+                                CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                    seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_GIVEN_CAMP_PASS", GROUP_SELECT_NONE, false, true, false);
+                                    while (seh_me.IsPerformingScriptTask()) {
+                                        Game.NewScriptFrame();
+                                        if (IsActiveThreadTerminating())
+                                            return _Fail_Val.Return();
+                                    }
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                            }
+                            ParentClass.Gate2Open = true;
+                            ParentClass.AddSpawnedFunction(new CSpawnedFunc2<CQ_BanditCampBossBattleScript, float, CCharString>(
+                                CCharString("ParentClass.", -1) + CCharString("OpenGate", -1), 0, &ParentClass,
+                                &CQ_BanditCampBossBattleScript::OpenGate, 2.0f, "Gate2Outer"), CCharString(""));
+                            long HLStyleConversationIndex = Game.AddNewConversation(Me, false, false);
+                            Game.AddPersonToConversation(HLStyleConversationIndex, Game.GetHero());
+                            Game.AddLineToConversation(HLStyleConversationIndex, "TEXT_QST_009_BANDIT2_PASS", false, Me, Game.GetHero());
+                            Game.ClearThingHasInformation(Me);
+                        }
+                        if (seh_me.IsValid())
+                            seh_me.Release();
+                        while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                } else {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        CScriptGameResourceObjectMovieBase speech_movie;
+                        Game.StartMovieSequence("", speech_movie);
+                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_ASIDE", GROUP_SELECT_NONE, false, true, false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                    }
+                    if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        {
+                            CScriptGameResourceObjectMovieBase speech_movie;
+                            Game.StartMovieSequence("", speech_movie);
+                            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                            if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT2_ATTACKED_NEW", GROUP_SELECT_NONE, false, true, false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                        }
+                        Me.SetFriendsWithEverythingFlag(false);
+                        Game.EntitySetAsKillable(Me, true, true);
+                        Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+                        Game.ClearThingHasInformation(Me);
+                        if (seh_me.IsValid())
+                            seh_me.Release();
+                        while (true) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                }
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+#else
         virtual void Main();
+#endif
         virtual void Init();
     protected:
         CQ_BanditCampBossBattleScript& ParentClass; // +0x14
@@ -98,10 +352,145 @@ public:
 #endif
     class CGate3Guard : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_BANDIT_GATE_THREE_FACTORY_PASS31
+        CGate3Guard(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+            : CEntityScriptBase(parent.Game, me), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        { return CCountedPointer<CEntityScriptBase>(new CGate3Guard(parent, data, me)); }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D07340
+#endif
         virtual CScriptBase* GetParentScript() const;                    // slot 3 0x00D073E0
     private:
+#ifdef FABLE_RETAIL_BANDIT_GATE_THREE_BODY_PASS31
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            SetPredicate(CIsThingAlive(Me));
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            CScriptGameResourceObjectScriptedThingBase seh_me;
+            if (seh_me.IsValid())
+                seh_me.Release();
+            while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            bool TalkedTo = false;
+            bool SpokenToMe = false;
+            CTimer MoanTimer;
+            MoanTimer = 0;
+            Game.SetQuestCardObjective("Q_BanditCamp", "TEXT_QUEST_BANDIT_CAMP_OBJECTIVE_06", "", "BanditCampMain");
+            // Inferred: the generated frame loop has an outer constant-true guard.
+            if (true) {
+                for (;; Game.NewScriptFrame()) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    if (Me.MsgIsHitBy("SCRIPT_NAME_HERO")
+                        || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO")
+                            && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+                        if (seh_me.IsValid())
+                            seh_me.Release();
+                        Game.ClearThingHasInformation(Me);
+                        while (true) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        }
+                        // Inferred: the debug script generator retains this termination check after the idle loop.
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    if (!ParentClass.Gate3Open) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (MoanTimer.GetTime() <= 0 && IsDistanceBetweenThingsUnder(Game.GetHero(), Me, 8.0f)) {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            long Conversation = Game.AddNewConversation(Me, false, false);
+                            Game.AddPersonToConversation(Conversation, Game.GetHero());
+                            if (!SpokenToMe) {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                SpokenToMe = true;
+                                Game.AddLineToConversation(Conversation, "TEXT_QST_009_BANDIT3_COMMENT_FIRST", false, Me, Game.GetHero());
+                            } else {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                Game.AddLineToConversation(Conversation, "TEXT_QST_009_BANDIT3_COMMENT_SECOND", false, Me, Game.GetHero());
+                            }
+                            MoanTimer = 10;
+                        }
+                        if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            if (!TalkedTo) {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                if (seh_me.IsValid())
+                                    seh_me.Release();
+                                while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                {
+                                    CScriptGameResourceObjectMovieBase speech_movie;
+                                    Game.StartMovieSequence("", speech_movie);
+                                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                                    if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                        seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT3_COMMENT_FIRST_CHAT", GROUP_SELECT_NONE, false, true, false);
+                                        while (seh_me.IsPerformingScriptTask()) {
+                                            Game.NewScriptFrame();
+                                            if (IsActiveThreadTerminating())
+                                                return _Fail_Val.Return();
+                                        }
+                                        if (IsActiveThreadTerminating())
+                                            return _Fail_Val.Return();
+                                    }
+                                    TalkedTo = true;
+                                }
+                            } else {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                if (seh_me.IsValid())
+                                    seh_me.Release();
+                                while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating())
+                                        return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                {
+                                    CScriptGameResourceObjectMovieBase speech_movie;
+                                    Game.StartMovieSequence("", speech_movie);
+                                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                                    if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                                        seh_me.Speak(Game.GetHero(), "TEXT_QST_009_BANDIT3_COMMENT_SECOND_CHAT", GROUP_SELECT_NONE, false, true, false);
+                                        while (seh_me.IsPerformingScriptTask()) {
+                                            Game.NewScriptFrame();
+                                            if (IsActiveThreadTerminating())
+                                                return _Fail_Val.Return();
+                                        }
+                                        if (IsActiveThreadTerminating())
+                                            return _Fail_Val.Return();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+#else
         virtual void Main();                                             // slot 1 0x00D07490
+#endif
         virtual void Init();                                             // slot 2 0x00D07410
     protected:
         NScript::CQ_BanditCampBossBattleScript & ParentClass;            // +0x14
@@ -269,11 +658,264 @@ public:
     //   private EAEXXZ). Declarations only; existing includers do not define the macro.
     class CBanditForger : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31
+        CBanditForger(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+          : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
+            return CCountedPointer<CEntityScriptBase>(new CBanditForger(parent,data,thing));
+        }   // 0x00D0C2C0
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D0C2C0
+#endif
         virtual CScriptBase* GetParentScript() const;                    // slot 3 0x00D0C360
         virtual void OnPersist(CPersistContext&);                        // slot 4 0x00D0EE40
     private:
+#ifdef FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            bool TalkedTo=false;
+            bool HasPass=true;
+            bool PsstAmount=false;
+            bool NotAttacked=true;
+            CScriptGameResourceObjectScriptedThingBase seh_me;
+            if (seh_me.IsValid()) seh_me.Release();
+            while (!Game.StartScriptingEntity(Me,seh_me,SCRIPT_AI_PRIORITY_HIGHEST)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            SetPredicate(CIsThingAlive(Me));
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            CTimer ForgeTimer;
+            ForgeTimer=0;
+            if (!GivenPass) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                Game.GiveThingHeroRewardItem(Me,"OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS","");
+                GivenPass=true;
+            }
+            while (!TalkedTo && NotAttacked) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL,"SCRIPT_NAME_HERO")) || Game.AreEntitiesEnemies(Me,Game.GetHero())) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    NotAttacked=false;
+                }
+                if (ForgeTimer<=0 && IsDistanceBetweenThingsUnder(Game.GetHero(),Me,10.0f) && !ParentClass.Gate2Open && !Game.IsObjectInThingsPossession("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS",Game.GetHero())) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    Game.EntitySetFacingAngleTowardsThing(Me,Game.GetHero(),false);
+                    seh_me.PlayAnimation("ST_WAVE_SPECIAL_02",false,false,false,true,NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations,false,false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    if (!PsstAmount) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        long Conversation=Game.AddNewConversation(Me,false,false);
+                        Game.AddPersonToConversation(Conversation,Game.GetHero());
+                        Game.AddLineToConversation(Conversation,"TEXT_QST_009_FORGER_ASIDE_FIRST",false,Me,Game.GetHero());
+                        PsstAmount=true;
+                    }
+                    else {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        long Conversation=Game.AddNewConversation(Me,false,false);
+                        Game.AddPersonToConversation(Conversation,Game.GetHero());
+                        Game.AddLineToConversation(Conversation,"TEXT_QST_009_FORGER_ASIDE_SECOND",false,Me,Game.GetHero());
+                        PsstAmount=false;
+                    }
+                    ForgeTimer=10;
+                }
+                if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    CScriptGameResourceObjectMovieBase speech_movie;
+                    Game.StartMovieSequence("",speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (ParentClass.Gate2Open) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                            seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_EARLY_NOT_NEED",GROUP_SELECT_NONE,false,true,false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        }
+                    }
+                    else if (Game.IsObjectInThingsPossession("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS",Game.GetHero())) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                            seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_EARLY_GOT_PASS",GROUP_SELECT_NONE,false,true,false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        }
+                    }
+                    else {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                            seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_CHAT",GROUP_SELECT_NONE,false,true,false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        }
+                        Game.GiveHeroYesNoQuestion("TEXT_QST_009_FORGER_CHAT_QUESTION","TEXT_OBJECT_HERO_ANSWER_YES","TEXT_OBJECT_HERO_ANSWER_NO","",true);
+                        long answer=Game.MsgIsQuestionAnsweredYesOrNo();
+                        while (answer<0) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            answer=Game.MsgIsQuestionAnsweredYesOrNo();
+                        }
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (answer==1) {
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            if (Game.GetHeroGold()<pGlobalScriptDef->BAC_ForgerGoldAmount) {
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                                    seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_FAILED",GROUP_SELECT_NONE,false,true,false);
+                                    while (seh_me.IsPerformingScriptTask()) {
+                                        Game.NewScriptFrame();
+                                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                    }
+                                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                }
+                            }
+                            else {
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                                    seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_SUCCESS",GROUP_SELECT_NONE,false,true,false);
+                                    while (seh_me.IsPerformingScriptTask()) {
+                                        Game.NewScriptFrame();
+                                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                    }
+                                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                }
+                                Game.GiveHeroObject("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS",-1,false);
+                                Game.GiveHeroGold(-pGlobalScriptDef->BAC_ForgerGoldAmount);
+                                Game.EntityGiveGold(Me,pGlobalScriptDef->BAC_ForgerGoldAmount);
+                                Game.RemoveItemFromContainer(Me,"OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS");
+                                HasPass=false;
+                                Game.GiveHeroExperience(pGlobalScriptDef->EXPERIENCE_GRANT_SMALL);
+                                Game.ClearThingHasInformation(Me);
+                            }
+                        }
+                        else {
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                                seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_TURNED_DOWN",GROUP_SELECT_NONE,false,true,false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            }
+                        }
+                    }
+                    TalkedTo=true;
+                }
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            while (HasPass && NotAttacked) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL,"SCRIPT_NAME_HERO")) || Game.AreEntitiesEnemies(Me,Game.GetHero())) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    NotAttacked=false;
+                }
+                if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    CScriptGameResourceObjectMovieBase speech_movie;
+                    Game.StartMovieSequence("",speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (ParentClass.Gate2Open || Game.IsObjectInThingsPossession("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS",Game.GetHero())) {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                            seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_LATE_NOT_NEED",GROUP_SELECT_NONE,false,true,false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        }
+                    }
+                    else {
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        Game.GiveHeroYesNoQuestion("TEXT_QST_009_FORGER_SECOND_QUESTION","TEXT_OBJECT_HERO_ANSWER_YES","TEXT_OBJECT_HERO_ANSWER_NO","",true);
+                        long answer=Game.MsgIsQuestionAnsweredYesOrNo();
+                        while (answer<0) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            answer=Game.MsgIsQuestionAnsweredYesOrNo();
+                        }
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                        if (answer==1) {
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            if (Game.GetHeroGold()<pGlobalScriptDef->BAC_ForgerGoldAmount) {
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                                    seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_SECOND_FAIL",GROUP_SELECT_NONE,false,true,false);
+                                    while (seh_me.IsPerformingScriptTask()) {
+                                        Game.NewScriptFrame();
+                                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                    }
+                                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                }
+                            }
+                            else {
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                                    seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_SUCCESS",GROUP_SELECT_NONE,false,true,false);
+                                    while (seh_me.IsPerformingScriptTask()) {
+                                        Game.NewScriptFrame();
+                                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                    }
+                                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                }
+                                Game.GiveHeroObject("OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS",-1,false);
+                                Game.GiveHeroGold(-pGlobalScriptDef->BAC_ForgerGoldAmount);
+                                Game.EntityGiveGold(Me,pGlobalScriptDef->BAC_ForgerGoldAmount);
+                                Game.RemoveItemFromContainer(Me,"OBJECT_RESIDENTIAL_BANDIT_CAMP_PASS");
+                                Game.GiveHeroExperience(pGlobalScriptDef->EXPERIENCE_GRANT_SMALL);
+                                Game.ClearThingHasInformation(Me);
+                                HasPass=false;
+                            }
+                        }
+                        else {
+                            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            if (Game.GetHealth(seh_me.GetScriptThing())>0.0f) {
+                                seh_me.Speak(Game.GetHero(),"TEXT_QST_009_FORGER_TURNED_DOWN",GROUP_SELECT_NONE,false,true,false);
+                                while (seh_me.IsPerformingScriptTask()) {
+                                    Game.NewScriptFrame();
+                                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                                }
+                                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                            }
+                        }
+                    }
+                }
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            if (!NotAttacked) {
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                Game.ClearThingHasInformation(Me);
+                Game.GiveThingBestEnemyTarget(Me,Game.GetHero());
+            }
+            if (seh_me.IsValid()) seh_me.Release();
+            for (;;) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+                                                     // slot 1 0x00D0C410
+#else
         virtual void Main();                                             // slot 1 0x00D0C410
+#endif
         virtual void Init();                                             // slot 2 0x00D0C390
     protected:
         NScript::CQ_BanditCampBossBattleScript & ParentClass;            // +0x14
@@ -291,10 +933,326 @@ public:
     //   CQ_BanditCampBossBattleScript@NScript@@EAEXXZ (private). Declarations only; existing includers do not define the macro.
     class CCampHostageGuard : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_HOSTAGE_GUARD_INLINE_PASS31
+        CCampHostageGuard(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+          : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
+            return CCountedPointer<CEntityScriptBase>(new CCampHostageGuard(parent,data,thing));
+        }   // 0x00D08E50
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D08E50
+#endif
         virtual CScriptBase* GetParentScript() const;                    // slot 3 0x00D08EF0
     private:
+#ifdef FABLE_RETAIL_HOSTAGE_GUARD_INLINE_PASS31
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            SetPredicate(CIsThingAlive(Me));
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            CScriptGameResourceObjectScriptedThingBase seh_me;
+            if (seh_me.IsValid())
+                seh_me.Release();
+            while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            CTimer GoadingTimer;
+            GoadingTimer = 0;
+            long GoadLevel = 0;
+            bool SpokenTo = false;
+            CScriptThing Hostage = Game.GetNearestWithScriptName(Me, "CampHostage");
+            Game.EntitySetFacingAngleTowardsThing(Me, Hostage, false);
+            long MarkerAt = 1;
+            bool Turning = false;
+            CTimer TurnTimer;
+            DropPass = true;
+            while (!ParentClass.HostagesRescued) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                if (Game.MsgOnHeroPickedPocket(Me)) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    DropPass = false;
+                }
+                if (IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 7.0f) && IsDistanceBetweenThingsUnder(Me, Hostage, 12.0f) && GoadingTimer.GetTime() <= 0) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    long Conversation = Game.AddNewConversation(Me, false, false);
+                    Game.AddPersonToConversation(Conversation, Hostage);
+                    switch (GoadLevel) {
+                    case 0:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_FIRST", false, Me, Hostage);
+                        GoadLevel++;
+                        break;
+                    case 1:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_SECOND", false, Me, Hostage);
+                        GoadLevel++;
+                        break;
+                    case 2:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_THIRD", false, Me, Hostage);
+                        GoadLevel++;
+                        break;
+                    case 3:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_FOURTH", false, Me, Hostage);
+                        GoadLevel++;
+                        break;
+                    case 4:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_FIFTH", false, Me, Hostage);
+                        GoadLevel++;
+                        break;
+                    case 5:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_SIXTH", false, Me, Hostage);
+                        GoadLevel = 6;
+                        break;
+                    case 6:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_SEVENTH", false, Me, Hostage);
+                        GoadLevel = 5;
+                        break;
+                    }
+                    GoadingTimer = 10;
+                }
+                if (MarkerAt == 1) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    if (IsDistanceBetweenThingsOver(Me, Game.GetThingWithScriptName("GuardFirstMarker"), 2.0f) && !seh_me.IsPerformingScriptTask()) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        seh_me.MoveToPosition(Game.GetThingWithScriptName("GuardFirstMarker").GetPos(), 1.0f, (EScriptEntityMoveType)0, false, true);
+                    } else {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        if (TurnTimer.GetTime() <= 0) {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            if (!Turning) {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                Turning = true;
+                                TurnTimer = 10;
+                            } else {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                Turning = false;
+                                MarkerAt = 2;
+                            }
+                        }
+                    }
+                } else {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    if (IsDistanceBetweenThingsOver(Me, Game.GetThingWithScriptName("GuardSecondMarker"), 2.0f) && !seh_me.IsPerformingScriptTask()) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        seh_me.MoveToPosition(Game.GetThingWithScriptName("GuardSecondMarker").GetPos(), 1.0f, (EScriptEntityMoveType)0, false, true);
+                    } else {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        if (TurnTimer.GetTime() <= 0) {
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                            if (!Turning) {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                Turning = true;
+                                TurnTimer = 10;
+                            } else {
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                                Turning = false;
+                                MarkerAt = 1;
+                            }
+                        }
+                    }
+                }
+                if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    seh_me.ClearCommands();
+                    if (!SpokenTo) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        CScriptGameResourceObjectMovieBase speech_movie;
+                        Game.StartMovieSequence("", speech_movie);
+                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_HOSTAGE_GUARD_FIRST_CHAT", GROUP_SELECT_NONE, false, true, false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        Game.EntitySetFacingAngleTowardsThing(Me, Hostage, false);
+                        SpokenTo = true;
+                    } else {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        CScriptGameResourceObjectMovieBase speech_movie;
+                        Game.StartMovieSequence("", speech_movie);
+                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_HOSTAGE_GUARD_SECOND_CHAT", GROUP_SELECT_NONE, false, true, false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        Game.EntitySetFacingAngleTowardsThing(Me, Hostage, false);
+                    }
+                }
+                if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO")) || ParentClass.HostageKilled) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    Game.ClearThingHasInformation(Me);
+                    Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+                    if (seh_me.IsValid())
+                        seh_me.Release();
+                    while (true) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            SpokenTo = false;
+            Game.ClearThingHasInformation(Me);
+            for (; !false; Game.NewScriptFrame()) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                if (IsDistanceBetweenThingsOver(Me, Game.GetThingWithScriptName("GuardFirstMarker"), 2.0f) && !seh_me.IsPerformingScriptTask()) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    seh_me.MoveToPosition(Game.GetThingWithScriptName("GuardFirstMarker").GetPos(), 1.0f, (EScriptEntityMoveType)0, false, true);
+                }
+                if (IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 7.0f) && IsDistanceBetweenThingsUnder(Me, Game.GetThingWithScriptName("GuardFirstMarker"), 12.0f) && GoadingTimer.GetTime() <= 0) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    long Conversation = Game.AddNewConversation(Me, false, false);
+                    Game.AddPersonToConversation(Conversation, Game.GetHero());
+                    switch (GoadLevel) {
+                    case 0:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_LATE_CONVO_FIRST", false, Me, Game.GetHero());
+                        GoadLevel++;
+                        break;
+                    case 1:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_LATE_CONVO_SECOND", false, Me, Game.GetHero());
+                        GoadLevel++;
+                        break;
+                    case 2:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_LATE_CONVO_THIRD", false, Me, Game.GetHero());
+                        GoadLevel++;
+                        break;
+                    case 3:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_LATE_CONVO_FOURTH", false, Me, Game.GetHero());
+                        GoadLevel++;
+                        break;
+                    case 4:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_LATE_CONVO_FIFTH", false, Me, Game.GetHero());
+                        GoadLevel++;
+                        break;
+                    case 5:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_GUARD_LATE_CONVO_SIXTH", false, Me, Game.GetHero());
+                        Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+                        if (seh_me.IsValid())
+                            seh_me.Release();
+                        while (true) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                    }
+                    GoadingTimer = 10;
+                }
+                if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    seh_me.ClearCommands();
+                    if (!SpokenTo) {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        CScriptGameResourceObjectMovieBase speech_movie;
+                        Game.StartMovieSequence("", speech_movie);
+                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_HOSTAGE_GUARD_LATE_SPEAK_FIRST", GROUP_SELECT_NONE, false, true, false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        SpokenTo = true;
+                    } else {
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                        CScriptGameResourceObjectMovieBase speech_movie;
+                        Game.StartMovieSequence("", speech_movie);
+                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_HOSTAGE_GUARD_LATE_SPEAK_SECOND", GROUP_SELECT_NONE, false, true, false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                    }
+                }
+                if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom((EHeroAbility)HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    seh_me.ClearCommands();
+                    {
+                        CScriptGameResourceObjectMovieBase speech_movie;
+                        Game.StartMovieSequence("", speech_movie);
+                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_HOSTAGE_GUARD_LATE_HIT", GROUP_SELECT_NONE, false, true, false);
+                            while (seh_me.IsPerformingScriptTask()) {
+                                Game.NewScriptFrame();
+                                if (IsActiveThreadTerminating())
+                                    return _Fail_Val.Return();
+                            }
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        Game.GiveThingBestEnemyTarget(Me, Game.GetHero());
+                        if (seh_me.IsValid())
+                            seh_me.Release();
+                    }
+                    while (true) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+                }
+            }
+            if (IsActiveThreadTerminating()) return _Fail_Val.Return();
+        }
+#else
         virtual void Main();                                             // slot 1 0x00D09010
+#endif
         virtual void Init();                                             // slot 2 0x00D08F00
         virtual void OnPredicateFail();                                  // slot 5 0x00D08FB0
     protected:

@@ -143,7 +143,11 @@ template<> inline _Rb_tree_node_base* __cdecl _Rb_global<bool>::_M_increment(_Rb
 // stdRbtreebase_Rbtreeincrement_004292c0.cpp. The block resets with
 // optimize("", on). Put the consuming TU's own pragmas after this include.
 #pragma optimize("s", on)
-template<> inline _Rb_tree_node_base* __cdecl _Rb_global<bool>::_M_increment(_Rb_tree_node_base* node) {
+template<>
+#if defined(FABLE_RETAIL_SPEECH_GLOBAL_NOINLINE26) && defined(_MSC_VER)
+__declspec(noinline)
+#endif
+inline _Rb_tree_node_base* __cdecl _Rb_global<bool>::_M_increment(_Rb_tree_node_base* node) {
         if(node->_M_right!=0) {
             node=node->_M_right;
             while(node->_M_left!=0) node=node->_M_left;
@@ -284,6 +288,9 @@ template<class V,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iter
     // _M_increment inlined).
     __declspec(noinline) _Rb_tree_iterator& operator++(){this->_M_node=_Rb_global_inst::_M_increment(this->_M_node);return *this;}
 #else
+#ifdef FABLE_RETAIL_SPEECH_EXPAND_INCREMENT26
+    FABLE_FORCEINLINE
+#endif
     _Rb_tree_iterator& operator++(){this->_M_node=_Rb_global_inst::_M_increment(this->_M_node);return *this;}
 #endif
 #ifdef FABLE_RETAIL_STLP_TREE_POSTINC
@@ -332,6 +339,8 @@ public:
     __declspec(noinline)
 #endif
     _Rb_tree(const Compare& c,const A& a):_Rb_tree_base<V,A>(a),_M_node_count(0),_M_key_compare(c){_M_empty_initialize();}
+#elif defined(FABLE_RETAIL_SPEECH_CTOR_DECL26)
+    _Rb_tree(const Compare& c,const A& a);
 #else
     _Rb_tree(const Compare& c,const A& a):_Rb_tree_base<V,A>(a),_M_node_count(0),_M_key_compare(c){_M_empty_initialize();}
 #endif
@@ -1151,6 +1160,9 @@ private:
 public:
     typedef typename _Rep_type::const_iterator iterator;
     set():_M_t(Compare(),A()){}
+#ifdef FABLE_RETAIL_SPEECH_SET_DTOR26
+    ~set() {}
+#endif
 #ifdef FABLE_RETAIL_STLP_SET_RANGE
     // Retail opt-in (chunk 1018, row 0x00465C54 CCombatAbilityBlockDefBase::Transfer): STLport 4.6 _set.h
     // `set(_InputIterator __first, _InputIterator __last) : _M_t(_Compare(), allocator_type()) { _M_t.insert_unique(__first, __last); }`
@@ -1662,4 +1674,19 @@ template<> inline map<CCharString, bool>::map()
 }
 #endif
 
+#ifdef FABLE_RETAIL_SPEECH_SET_CLEANUP_PASS31
+// Inline-budget: the speech loop copies the handle and expands cleanup to the native calls.
+#ifdef _MSC_VER
+#pragma inline_depth(2)
+#endif
+// Inline budget: retail expands set and tree destruction to clear and base destruction
+// at the loop interruption, while the standalone destructor bodies both expand clear.
+namespace std {
+template<> inline _Rb_tree<unsigned long,unsigned long,_Identity<unsigned long>,less<unsigned long>,allocator<unsigned long> >::~_Rb_tree() { clear(); }
+template<> FABLE_FORCEINLINE set<unsigned long>::~set() {}
+}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
 #endif

@@ -313,6 +313,10 @@ IDirect3DBaseTexture9* CurrentlySelectedTextures[8];
 #else
 class CRenderManagerCore : public CRenderStateManager {
 public:
+#ifdef FABLE_RETAIL_PASS31_RENDERCORE_VIEWPORT_NOTIFICATION
+    // Both donor publics and the editor SetViewport call identify this member.
+    void OnPostViewportChanged();
+#endif
     // The rest of the PDB interface (Ego_r.pdb / FableWin.pdb declarations, as Codex pass 13 cited them for 0x009DA9F0).
     CRenderManagerCore(CDisplayManager& displayManager, unsigned long initFlags);   // 0x00A0AFE0
     virtual ~CRenderManagerCore();

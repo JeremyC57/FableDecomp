@@ -27,7 +27,66 @@ public:
     virtual void Main();                                                 // 0x00E93EB0 (slot 2)
     virtual void Init();                                                 // 0x00E93D80 (slot 3)
     virtual void OnPersist(CPersistContext&);                            // 0x00E93E60 (slot 4)
+#ifdef FABLE_RETAIL_HAUNTED_FAMILY_PASS31
+    // Inline-budget: the two cancellation exits and normal door-scope exit call the original CScriptThing destructor.
+    void CheckRegionLeaving()
+{
+    while (!IsActiveThreadTerminating()) {
+        Game.SetCreatureGeneratorsEnabled("HauntedHouse", false);
+        while (!Game.IsRegionLoaded("HauntedHouse")) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+
+        }
+        if (IsActiveThreadTerminating())
+            return;
+        {
+            CScriptThing door = Game.GetThingWithScriptName("HH_CellarDoor");
+            Game.SetThingAsUsable(door, false);
+            while (!(!Game.IsRegionLoaded("HauntedHouse"))) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                    return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+
+            }
+            if (IsActiveThreadTerminating())
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+                return;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+
+            Game.RemoveQuestInfoElement(GuiCounter);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+
+        Game.NewScriptFrame();
+    }
+}
+#else
     void CheckRegionLeaving();                                           // 0x00E953E0
+#endif
 #ifdef FABLE_RETAIL_CV_HAUNTEDHOUSE_DECLS
     // Add-only opt-in (NF336, 2026-11-24; local-model debt named by acctB Gate 0): the PDB members the landed level-script rows
     // define or call. Declarations only. Ego_r.pdb + FableWin.pdb: ?Alloc@CV_HauntedHouseScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@
@@ -35,8 +94,16 @@ public:
     // ?SendBodyguardsToTheRightPlace@CV_HauntedHouseScript@NScript@@QAEXVCCharString@@0@Z (0x00E96C30); FableWin.pdb
     // ??0CV_HauntedHouseScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (0x00E93D50, stores the vtable 0x012ECB94).
     // Ego_r.pdb (release) has no ??1: the destructor is implicit (FABLE_RETAIL_CLEVELSCRIPTBASE, ??_G 0x00E96E10 calls ~CScriptBase).
+#ifdef FABLE_RETAIL_HAUNTED_FAMILY_PASS31
+    CV_HauntedHouseScript(CScriptDataBase* d,CGameScriptInterfaceBase& game):CLevelScriptBase<CQ_SunnyvaleMasterData>(d,game){}
+#else
     CV_HauntedHouseScript(CScriptDataBase*, CGameScriptInterfaceBase&);  // 0x00E93D50
+#endif
+#ifdef FABLE_RETAIL_HAUNTED_FAMILY_PASS31
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* d,CGameScriptInterfaceBase& game){return new CV_HauntedHouseScript(d,game);}
+#else
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&); // 0x00E96DD0
+#endif
     void SendBodyguardsToTheRightPlace(CCharString, CCharString);       // 0x00E96C30
 #endif
     float UndeadBar;                                                     // +0x48
@@ -153,10 +220,15 @@ FABLE_STATIC_ASSERT_AT(68, sizeof(NScript::CV_HauntedHouseScript) == 0x5C);
 FABLE_STATIC_ASSERT_AT(87, sizeof(NScript::CV_HauntedHouseScript::CM_UndeadHere) == 0x20);
 #endif
 #ifdef FABLE_RETAIL_CHHUNDEAD_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_HauntedHouseScript::CHHUndead) == 0x20);
+FABLE_STATIC_ASSERT_AT(156, sizeof(NScript::CV_HauntedHouseScript::CHHUndead) == 0x20);
 #endif
 #ifdef FABLE_RETAIL_CM_HEROINSIDEHOUSE_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_HauntedHouseScript::CM_HeroInsideHouse) == 0x1C);
+FABLE_STATIC_ASSERT_AT(159, sizeof(NScript::CV_HauntedHouseScript::CM_HeroInsideHouse) == 0x1C);
+#endif
+
+#ifdef FABLE_RETAIL_HAUNTED_SPECIALIZATIONS_PASS31
+template <> CSpawnedFunc<NScript::CV_HauntedHouseScript>::CSpawnedFunc(const CCharString&, unsigned long, NScript::CV_HauntedHouseScript*, void (NScript::CV_HauntedHouseScript::*)());   // 0x00E95F10
+template <> CEntityScriptBinding<NScript::CV_HauntedHouseScript>::CEntityScriptBinding(const CCharString&, NScript::CV_HauntedHouseScript*, TAllocFunc, unsigned long);   // 0x00E95390, with the haunted-house binding vtable.
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

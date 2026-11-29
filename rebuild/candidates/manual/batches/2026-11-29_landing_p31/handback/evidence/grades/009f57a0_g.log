@@ -1,0 +1,6 @@
+addr       parity           behav  name
+009f57a0   WARN RELOC_NAME: ?SetAsCharPressed@CInputEvent@@QAEXGN@Z -> 00a03cb0 labelled 'CInputEvent::SetAsKeyboardCharacter'
+009f57a0   WARN RELOC_NAME: ?SetAsCharReleased@CInputEvent@@QAEXGN@Z -> 00a03ce0 labelled 'CInputEvent::SetAsKeyboardCharacterRepeat'
+009f57a0   RELOCATION_MATCH PASS   Update
+WINS: 1
+  009f57a0 RELOCATION_MATCH CInputManager::?Update@CInputManager@@UAEXXZ

@@ -99,3 +99,25 @@ FABLE_STATIC_ASSERT_AT(60, sizeof(CInputManager) == 0x80);
 extern CInputManager* PInputManager;                                    // 0x013B8388 ?PInputManager@@3PAVCInputManager@@A
 #endif
 #endif // FABLE_ENGINE_CINPUTMANAGER_H
+
+#if defined(FABLE_RETAIL_PASS31_CINPUTMANAGER_UPDATE_HELPERS) && !defined(FABLE_RETAIL_PASS31_CINPUTMANAGER_UPDATE_HELPERS_DEFINED)
+#define FABLE_RETAIL_PASS31_CINPUTMANAGER_UPDATE_HELPERS_DEFINED
+inline void CInputManager::LoadEventPackage() {
+    const CInputEventPackage& package=LoadedEventPackages[CurrentFilePackageIndex];
+    if(package.TimeStamp==TimeStamp) {
+        SetEventsFromEventPackage(package);
+        Checksum.Checksum4=CalculateInternalChecksum();
+        ++CurrentFilePackageIndex;
+    }
+}
+inline void CInputManager::EmptyEventStore() {
+    ProcessedEvents.clear();
+    EventStore.clear();
+    NoStoredEvents=0;
+}
+inline bool CInputManager::AddEventToStore(const CInputEvent& event) {
+    EventStore.push_back(event);
+    ++NoStoredEvents;
+    return true;
+}
+#endif

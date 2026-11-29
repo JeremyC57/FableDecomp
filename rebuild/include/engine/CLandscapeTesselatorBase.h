@@ -43,5 +43,16 @@ public:
     CTesselationData*      Data;                                         // +0x10
 };
 FABLE_STATIC_ASSERT_AT(37, sizeof(CLandscapeTesselatorBase) == 0x14);
+#ifdef FABLE_RETAIL_PASS31_CLANDSCAPETESSELATORBASE_ADDPOLY
+// Retail opt-in (B24C2, rows 0x00BE4660 / 0x00BE4FE0): ?AddPoly@CLandscapeTesselatorBase@@IAEXJJJ@Z (FableWin.pdb 84 bytes / 28 instructions,
+// equal to this body's plain /Od build). Retail Fable.exe has no out-of-line copy (the tesselators expand the three
+// CArray<unsigned short>::push_back calls in place); needs FABLE_RETAIL_CARRAY_PUSHBACK.
+FABLE_FORCEINLINE void CLandscapeTesselatorBase::AddPoly(long a, long b, long c)
+{
+    BridgeIndexBuffer.push_back((unsigned short)a);
+    BridgeIndexBuffer.push_back((unsigned short)b);
+    BridgeIndexBuffer.push_back((unsigned short)c);
+}
+#endif
 
 #endif // FABLE_ENGINE_CLANDSCAPETESSELATORBASE_H

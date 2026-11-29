@@ -84,6 +84,9 @@ public:
  CCodaBufferQueue& Queue() { return m_Queue; }
  void QueueCallback();
 #endif
+#ifdef FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+ unsigned int GetSourcePlayCursor() const {return m_cbPlayCursor;}
+#endif
  bool IsBufferSet()const{return m_pBuffer!=0 || (m_Queue.IsCreated() && !m_Queue.IsEmpty());}
  // Native Play returns its voice-acquisition error or zero; SDK2.10 changed this return to void.
  int Play(bool bLooping);

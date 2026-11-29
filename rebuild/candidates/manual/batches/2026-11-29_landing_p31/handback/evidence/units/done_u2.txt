@@ -1,0 +1,7 @@
+00732d00 head rc=0 00732d00   RELOCATION_MATCH PASS   OnInitialActivate
+00a0aac0 head rc=0 00a0aac0   MATCH            PASS   Nop_ret0_00a0aac0
+00b869a0 head rc=0 00b869a0   RELOCATION_MATCH PASS   FinishDisplacementRendering
+00d071f0 head rc=0 00d071f0   RELOCATION_MATCH PASS   Alloc
+00f3b970 head rc=0 00f3b970   RELOCATION_MATCH PASS   StripUnusedVerts
+00f3d830 head rc=0 00f3d830   RELOCATION_MATCH PASS   CalcSectionScore
+ALLDONE

@@ -1,0 +1,13 @@
+{
+ "addr": "00c72200",
+ "leaf": "?CalcLevelEnvelope@CSalOpenALVoice@@AAE_NPBU_CLEVELENVELOPE@@_N_J@Z",
+ "graded_symbol": "?CalcLevelEnvelope@CSalOpenALVoice@@AAE_NPBU_CLEVELENVELOPE@@_N_J@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_NAME: ?CalcLevelEnvAttack@CSalOpenALVoice@@AAEX_JM@Z -> 00c72130 labelled 'CAudioSource::StartLinearFade'",
+  "RELOC_NAME: ?CalcLevelEnvDecay@CSalOpenALVoice@@AAEX_JM@Z -> 00c720c0 labelled 'CAudioSource::StartExponentialFade'"
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

@@ -1,0 +1,7 @@
+## set 0: 21 objects, duplicates 0 
+## set 1: 22 objects, duplicates 2 
+  DUP ?IsSaving@CPersistContext@@QBE_NXZ 00b079b0.obj 004aef50.obj;
+  DUP ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z 00b079b0.obj 00403eb0.obj;
+## added by set 1: 2
+  NEWDUP ?IsSaving@CPersistContext@@QBE_NXZ 00b079b0.obj 004aef50.obj;
+  NEWDUP ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z 00b079b0.obj 00403eb0.obj;

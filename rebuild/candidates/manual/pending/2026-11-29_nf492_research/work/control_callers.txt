@@ -1,0 +1,11 @@
+('A', 'MATCH') 76
+('A', 'MISMATCH') 2
+('A', 'NO_TRUSTED') 322
+('B5_decoy', 'MISMATCH') 85
+('B5_decoy', 'NO_TRUSTED') 489
+('B5_pair', 'NONE') 307
+('B5_pair', 'RIGHT') 6
+('B5_true', 'MATCH') 6
+('B5_true', 'NO_TRUSTED') 307
+A_MISMATCH	00800000	?FrameUpdate@CTCHaste@@UAEXXZ	trusted retail callers 27, in donor set 0, not: ??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z;??RCThingFilter_IsRelatedTo@@QBE_NABVCThing@@@Z;CAIStateGroup_GoToBed::FindFreeBed
+A_MISMATCH	004de7dc	??0CCreatureModeDef@@QAE@XZ	trusted retail callers 1, in donor set 0, not: CTCGatherPointRadialArea::GetClassTypeName

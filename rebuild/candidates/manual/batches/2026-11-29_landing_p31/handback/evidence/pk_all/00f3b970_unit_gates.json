@@ -1,0 +1,10 @@
+{
+ "addr": "00f3b970",
+ "leaf": "?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z",
+ "graded_symbol": "?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [],
+ "strong_defs": []
+}

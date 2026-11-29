@@ -13,7 +13,11 @@ class CGameScriptInterfaceBase;
 class CLevelScriptNoMasterBase : public CScriptBase {
 public:
     CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game);
-    CGameScriptInterfaceBase* Game;                                      // +0x40
+#ifdef FABLE_RETAIL_LEVEL_NOMASTER_ORIGINAL_REFERENCE_PASS29
+    CGameScriptInterfaceBase& Game;
+#else
+    CGameScriptInterfaceBase* Game;
+#endif                                      // +0x40
 };
-FABLE_STATIC_ASSERT(sizeof(CLevelScriptNoMasterBase) == 0x44);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CLevelScriptNoMasterBase) == 0x44);
 #endif

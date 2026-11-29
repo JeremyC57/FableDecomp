@@ -1,0 +1,10 @@
+{
+ "addr": "00be4fe0",
+ "leaf": "?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z",
+ "graded_symbol": "?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [],
+ "strong_defs": []
+}

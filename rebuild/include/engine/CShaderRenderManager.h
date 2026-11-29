@@ -799,4 +799,9 @@ inline void CShaderRenderManager::SetVertexShaderConstantsDirect(unsigned long i
     SetVSConstants(index, data, count);
 }
 #endif
+#ifdef FABLE_RETAIL_SHADER_DEVICE_GETTER_SPHERE_PASS31
+// The editor calls this accessor immediately before the sphere-constant upload.
+inline IDirect3DDevice9* CShaderRenderManager::GetD3DDevice() { return D3DDevice; }
+#endif
+
 #endif // FABLE_ENGINE_CSHADERRENDERMANAGER_H

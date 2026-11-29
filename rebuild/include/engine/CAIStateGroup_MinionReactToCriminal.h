@@ -21,6 +21,10 @@ class CThingPlayerCreature;
 class CThingBuilding;
 class CAIStateGroup_MinionReactToCriminal : public CAIStateGroupBase {
 public:
+#ifdef FABLE_RETAIL_MINION_CRIMINAL_NATIVE_CTOR_PASS31
+    // Both PDBs name the original public default constructor.
+    CAIStateGroup_MinionReactToCriminal();
+#endif
 #ifdef FABLE_RETAIL_MINION_CRIMINAL_UPDATE_PASS24
     virtual void Update();
 #endif

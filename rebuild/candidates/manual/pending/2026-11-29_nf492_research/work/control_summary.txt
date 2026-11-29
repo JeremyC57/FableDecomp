@@ -1,0 +1,24 @@
+stratum A candidates 6473, sampled 400
+A ('bracket', 'DISORDER') 43
+A ('bracket', 'IN') 266
+A ('bracket', 'NONE') 52
+A ('bracket', 'OUT') 39
+A ('single', 'large', 'hit') 298
+A ('single', 'large', 'zero') 11
+A ('single', 'small', 'hit') 88
+A ('single', 'small', 'zero') 3
+A ('size', 'DIFF') 281
+A ('size', 'EQ') 116
+A ('size', 'NONE') 3
+stratum B pairs 1907
+B ('bracket_pair', 'NONE') 1304
+B ('bracket_pair', 'RIGHT') 575
+B ('bracket_pair', 'WRONG') 28
+B ('inline', 'LEAN_ROW') 1
+B ('inline', 'UNRESOLVED') 6
+B ('single', 'LEAN_CLAIMER') 166
+B ('single', 'LEAN_ROW') 397
+B ('single', 'UNRESOLVED') 1337
+B ('size_pair', 'NONE') 1547
+B ('size_pair', 'RIGHT') 180
+B ('size_pair', 'WRONG') 180

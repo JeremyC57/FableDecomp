@@ -1,0 +1,41 @@
+{
+ "addr": "00d071f0",
+ "leaf": "?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z",
+ "graded_symbol": "?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [
+  {
+   "symbol": "??_7CEntityScriptBase@@6B@",
+   "address": "012c3224",
+   "how": "bound",
+   "obj_slots": 7,
+   "retail_run": 7,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 4,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@6B@",
+   "address": "012c8e80",
+   "how": "bound",
+   "obj_slots": 7,
+   "retail_run": 14,
+   "stop": "non_code_dword",
+   "next_slot_name": "NScript::CQ_BanditCampBossBattleScript::CGate3Guard::`scalar deleting destructor",
+   "slots_checked": 3,
+   "slots_neq": [],
+   "verdict": "OK(next dword is another class: adjacent tables, no RTTI)"
+  }
+ ],
+ "strong_defs": [
+  {
+   "symbol": "?GetGate2Guard1Allocator@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BanditCampBossBattleScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ",
+   "code": true,
+   "hits": []
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "addr": "00c461e0",
+ "leaf": "?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z",
+ "graded_symbol": "?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [],
+ "strong_defs": []
+}

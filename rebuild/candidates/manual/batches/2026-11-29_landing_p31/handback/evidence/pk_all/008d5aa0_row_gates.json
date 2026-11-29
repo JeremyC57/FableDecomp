@@ -1,0 +1,13 @@
+{
+ "addr": "008d5aa0",
+ "leaf": "?PerformAction@CCreatureAction_FireMissileWeapon@@UAEXXZ",
+ "graded_symbol": "?PerformAction@CCreatureAction_FireMissileWeapon@@UAEXXZ",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_NAME: ?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z -> 007bed50 labelled '_global::SetMember_byte0x68_007bed50'",
+  "RELOC_NAME: ?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z -> 007bed40 labelled '_global::SetMember_byte0x67_007bed40'"
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

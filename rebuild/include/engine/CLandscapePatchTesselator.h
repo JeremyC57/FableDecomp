@@ -29,6 +29,12 @@ class CTVertexLandscapeBackground { public: unsigned char Bytes[0x18]; };   // E
 class CLandscapePatchTesselator : public CLandscapeTesselatorBase {
 private:
     virtual void TesselateEdge(CPatchTesselationEdgeStrip* strip, long a, long b, bool c, bool d, LANDSCAPE_EDGE_STRIP_SIDE side, unsigned short* indices);   // slot 0
+#ifdef FABLE_RETAIL_PATCH_EDGE_LANDSCAPE_PASS31
+    // FableWin Engine_landscape_tesselator and its TesselateEdge calls.
+    unsigned short AddFanBaseVertex(CPatchTesselationEdgeStrip*, long);
+    unsigned short AddDuplicateEdgeVertex(CPatchTesselationEdgeStrip*, long);
+    unsigned short AddCompositeVertex(CPatchTesselationEdgeStrip*, long, CPatchTesselationEdgeStrip*, long);
+#endif
     virtual long GetBridgeVertexBufferSize();                            // slot 1
     virtual unsigned char* GetBridgeVertexBufferAsCArray();              // slot 2
     virtual long GetSizeOfVertex();                                      // slot 3
@@ -60,5 +66,67 @@ FABLE_STATIC_ASSERT_AT(41, sizeof(CLandscapePatchTesselator) == 0x20);
 FABLE_STATIC_ASSERT_AT(42, offsetof(CLandscapePatchTesselator, __vftable) == 0x0);
 FABLE_STATIC_ASSERT_AT(43, offsetof(CLandscapePatchTesselator, BridgeVertexBuffer) == 0x14);
 #endif // FABLE_RETAIL_CLANDSCAPEPATCHTESSELATOR
+
+#ifdef FABLE_RETAIL_LANDSCAPE_BRIDGE_BODIES_PASS31
+#include "engine/CLandscapeBackgroundPatch.h"
+#include "engine/GFFloatToLongNear.h"
+// The typed vertex vector calls its separately compiled storage release.
+namespace std {
+template<> void vector<CTVertexLandscapeBackground>::_M_clear();
+}
+FABLE_FORCEINLINE unsigned short CLandscapePatchTesselator::AddFanBaseVertex(CPatchTesselationEdgeStrip* strip, long index)
+{
+    long vert_index = BridgeVertexBuffer.size();
+    BridgeVertexBuffer.push_back();
+    CTVertexLandscapeBackground& new_vert = BridgeVertexBuffer[vert_index];
+    CPatchTesselationEdgeStrip::CVertex& vert = strip->GetVert(index);
+    CPatchTesselationEdgeStrip::CFanBaseVertex& fan_vert = strip->GetFanBaseVert(vert.FanBaseIndex);
+    new_vert.X = fan_vert.WorldX;
+    new_vert.Y = fan_vert.WorldY;
+    new_vert.Z = fan_vert.WorldZ;
+    CLandscapeBackgroundPatch::SetTargetVertexNormal(new_vert, fan_vert.Normal);
+    new_vert.U1 = fan_vert.U;
+    new_vert.V1 = fan_vert.V;
+    return (unsigned short)vert_index;
+}
+
+FABLE_FORCEINLINE unsigned short CLandscapePatchTesselator::AddDuplicateEdgeVertex(CPatchTesselationEdgeStrip* strip, long index)
+{
+    long vert_index = BridgeVertexBuffer.size();
+    BridgeVertexBuffer.push_back();
+    CTVertexLandscapeBackground& new_vert = BridgeVertexBuffer[vert_index];
+    CPatchTesselationEdgeStrip::CVertex& vert = strip->GetVert(index);
+    new_vert.X = vert.WorldX;
+    new_vert.Y = vert.WorldY;
+    new_vert.Z = vert.WorldZ;
+    CLandscapeBackgroundPatch::SetTargetVertexNormal(new_vert, vert.Normal);
+    new_vert.U1 = vert.U;
+    new_vert.V1 = vert.V;
+    return (unsigned short)vert_index;
+}
+
+FABLE_FORCEINLINE unsigned short CLandscapePatchTesselator::AddCompositeVertex(CPatchTesselationEdgeStrip* strip, long index, CPatchTesselationEdgeStrip* adj_strip, long adj_index)
+{
+    CPatchTesselationEdgeStrip::CVertex& avert = adj_strip->GetVert(adj_index);
+    CPatchTesselationEdgeStrip::CVertex& vert0 = strip->GetVert(index);
+    CPatchTesselationEdgeStrip::CVertex& vert1 = strip->GetVert(index + 1);
+    long vert_index = BridgeVertexBuffer.size();
+    BridgeVertexBuffer.push_back();
+    CTVertexLandscapeBackground& new_vert = BridgeVertexBuffer[vert_index];
+    new_vert.X = avert.WorldX;
+    new_vert.Y = avert.WorldY;
+    new_vert.Z = avert.WorldZ;
+    CLandscapeBackgroundPatch::SetTargetVertexNormal(new_vert, avert.Normal);
+    if (strip->PeekIsVertical()) {
+        new_vert.U1 = vert0.U;
+        new_vert.V1 = (unsigned char)GFFloatToLongNear(vert0.V + (float)(vert1.V - vert0.V) * (avert.WorldY - vert0.WorldY) / (vert1.WorldY - vert0.WorldY));
+    } else {
+        new_vert.U1 = (unsigned char)GFFloatToLongNear(vert0.U + (float)(vert1.U - vert0.U) * (avert.WorldX - vert0.WorldX) / (vert1.WorldX - vert0.WorldX));
+        new_vert.V1 = vert0.V;
+    }
+    return (unsigned short)vert_index;
+}
+
+#endif
 
 #endif // FABLE_ENGINE_CLANDSCAPEPATCHTESSELATOR_H

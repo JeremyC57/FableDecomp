@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00932540   RELOCATION_MATCH PASS   __make_heap
+
+WINS: 1
+  00932540 RELOCATION_MATCH std::??$__make_heap@PAPBVCThing@@P6I_NPBV1@0@ZPBV1@H@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z0PAH@Z

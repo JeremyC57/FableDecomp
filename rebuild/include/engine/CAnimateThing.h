@@ -20,6 +20,13 @@ class CAnimateThing {public:
 #endif
 #ifdef FABLE_RETAIL_LOOK_HEAD_ANIM
  CAnimSet* GetFirstCombinationAnimFromType(long);
+#ifdef FABLE_RETAIL_TALK_UPDATE_PASS29
+ CAnimSet* GetCombinationAnimFromTypeAndIndex(long type, long index);
+ void GetAllCombinationAnimsFromType(long type,std::vector<CAnimSet*>& results);
+#ifndef FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED
+ void RemoveCombinationAnimsOfType(long type);
+#endif
+#endif
  void AddCombinationAnim(const CAnimInit&,long,long,bool,bool);
 #endif
 #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY

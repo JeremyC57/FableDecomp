@@ -8,7 +8,19 @@
 #include <string.h>
 #include "engine/CCRC.h"
 #endif
+#ifdef FABLE_RETAIL_SPRITE_DATABASE_UPDATE_PARAM_PASS31
+#include "fable_string.h"
+#include "engine/CCRC.h"
+#endif
 namespace NParticleEngine {
+#ifdef FABLE_RETAIL_SPRITE_DATABASE_UPDATE_PARAM_PASS31
+// FableWin 02F18500 calls GetLength, GetAsCharArray and CCRC::Calc with the supplied seed.
+// The sprite editor caller passes zero and the loaded position parameter name.
+inline unsigned long FABLE_FASTCALL MAKE_UPDATE_PARAM_FROM_BASE(unsigned long base, const CCharString& update_param)
+{
+    return CCRC::Calc(base, update_param.GetAsCharArray(), update_param.GetLength());
+}
+#endif
 #ifdef FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30
 // FableWin 02F3ED00 calls strlen and then CCRC::Calc. Retail folds the three string lengths.
 inline unsigned long FABLE_FASTCALL MAKE_UPDATE_PARAM_FROM_BASE(unsigned long base, const char* update_param)

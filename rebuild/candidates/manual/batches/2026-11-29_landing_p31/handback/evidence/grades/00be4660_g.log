@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00be4660   RELOCATION_MATCH PASS   TesselateEdge
+WINS: 1
+  00be4660 RELOCATION_MATCH CWaterPatchTesselatorBase<CTVertexWaterBackground>::?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexWaterBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z

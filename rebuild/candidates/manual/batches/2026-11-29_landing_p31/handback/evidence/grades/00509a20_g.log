@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00509a20   WARN RELOC_NAME: ??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0051cae0 labelled 'std::__copy<CNavigationAreaUpdate::CNavigationLayerUpdate*,CNavigationAreaUpdate::CNavigationLayerUpdate*,int>'
+00509a20   WARN RELOC_NAME: ??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z -> 00517480 labelled 'std::__copy<C2DLineF*,std::back_insert_iterator<std::list<C2DLineF> >,int>'
+00509a20   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z -> 0051a810 labelled 'std::__uninitialized_copy<CNavigationAreaUpdate::CSwitchableBlockage *, CNavigationAreaUpdate::CSwitchableBlockage *>'
+00509a20   WARN RELOC_NAME: ??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z -> 00519ef0 labelled 'std::__destroy_aux<CNavigationAreaUpdate::CSwitchableBlockage*>'
+00509a20   RELOCATION_MATCH PASS   GetMapNavigationAreaUpdateInfo
+WINS: 1
+  00509a20 RELOCATION_MATCH CWorldMap::?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z

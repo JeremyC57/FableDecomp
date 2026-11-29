@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00a19430   RELOCATION_MATCH PASS   GetRandomNavigablePos
+WINS: 1
+  00a19430 RELOCATION_MATCH CNavigatorFlyer::?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z

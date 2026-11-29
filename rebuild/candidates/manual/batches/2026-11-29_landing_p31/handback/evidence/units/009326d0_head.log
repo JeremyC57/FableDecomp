@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009326d0   RELOCATION_MATCH PASS   sort_heap<CThing **, bool (__fastcall *)(CThing *, CThing *)>
+
+WINS: 1
+  009326d0 RELOCATION_MATCH std::??$sort_heap@PAPAVCThing@@P6I_NPAV1@0@Z@std@@YIXPAPAVCThing@@0P6I_NPAV1@1@Z@Z

@@ -1,0 +1,77 @@
+{
+ "addr": "00df5000",
+ "leaf": "?PhaseOne@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ",
+ "graded_symbol": "?PhaseOne@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [
+  {
+   "symbol": "??_7CScriptGameResourceObjectBase@@6B@",
+   "address": "0126008c",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CBaseClass@@6B@",
+   "address": "01231710",
+   "how": "bound",
+   "obj_slots": 1,
+   "retail_run": 1,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CScriptGameResourceObjectMovieBase@@6B@",
+   "address": "01260ef4",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CScriptThing@@6B@",
+   "address": "01238c8c",
+   "how": "bound",
+   "obj_slots": 79,
+   "retail_run": 79,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 34,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CScriptGameResourceObjectScriptedThingBase@@6B@",
+   "address": "0127094c",
+   "how": "bound",
+   "obj_slots": 30,
+   "retail_run": 30,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 21,
+   "slots_neq": [],
+   "verdict": "OK"
+  }
+ ],
+ "strong_defs": [
+  {
+   "symbol": "?GetPhaseOne@?A0x942e0186@@YAP8CQ_TentacleKrakenBossFightScript@NScript@@AEXXZXZ",
+   "code": true,
+   "hits": []
+  }
+ ]
+}

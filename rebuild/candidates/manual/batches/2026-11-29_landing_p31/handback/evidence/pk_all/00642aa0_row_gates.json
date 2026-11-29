@@ -1,0 +1,12 @@
+{
+ "addr": "00642aa0",
+ "leaf": "?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z",
+ "graded_symbol": "?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_NAME: ??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_OverlappingArea@@@CThingSearchTools@@QBEXABVCThingFilter_OverlappingArea@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z -> 006437d0 labelled 'CThingSearchTools::GetAllThings<CThingBuilding, std::vector<CThingBuilding *, std::allocator<CThingBuilding *>>, CThingFilter_OverlappingArea>'"
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

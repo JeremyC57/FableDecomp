@@ -380,13 +380,157 @@ protected:
     CPersonalScript_EmptyScript& ParentClass;
     CEmptyData* PMasterData;
 public:
+#ifdef FABLE_RETAIL_CINEMA_ORIGINAL_FACTORY_PASS31
+    // Inferred: native Alloc at 00EF1F90 writes the parent Game, Me, ParentClass and PMasterData.
+    CCinemaMan(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+        : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CEmptyData*>(data)) {}
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(
+        CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
+        return CCountedPointer<CEntityScriptBase>(new CCinemaMan(parent, data, thing));
+    }
+#else
     CCinemaMan(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+#endif
     virtual CScriptBase* GetParentScript() const;
     CEmptyData* GetMasterData();
 private:
     virtual void Init();
+#ifdef FABLE_RETAIL_CINEMA_ORIGINAL_BODY_PASS31
+    // Inferred: FableWin register_scripts.obj marks Main inline at jonathan_test_scripts.hpp lines 845-893.
+    virtual void Main()
+    {
+        TRetVoid _Fail_Val;
+        CScriptThing marker1 = Game.GetThingWithScriptName("CinemaMarker1");
+        CScriptThing marker2 = Game.GetThingWithScriptName("CinemaMarker2");
+        CScriptThing marker3 = Game.GetThingWithScriptName("CinemaMarker3");
+        CScriptThing look_at1 = Game.GetThingWithScriptName("LookAtMe1");
+        CScriptThing look_at2 = Game.GetThingWithScriptName("LookAtMe2");
+        SetPredicate(CIsThingAlive(Me) && CIsThingAlive(marker1) && CIsThingAlive(marker2) && CIsThingAlive(marker3)
+            && CIsThingAlive(look_at1) && CIsThingAlive(look_at2));
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return _Fail_Val.Return();
+        CScriptGameResourceObjectScriptedThingBase seh_me;
+        if (seh_me.IsValid())
+            seh_me.Release();
+        while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+        }
+        if (IsActiveThreadTerminating())
+            return _Fail_Val.Return();
+        for (;; Game.NewScriptFrame()) {
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            if (Me.MsgIsHitByAnyAggressiveSpecialAbilityFrom("SCRIPT_NAME_HERO")) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                Game.AddScreenMessage("How very mean!", GROUP_SELECT_NONE);
+            } else if (Me.MsgIsHitByAnyNonAggressiveSpecialAbilityFrom("SCRIPT_NAME_HERO")) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                Game.AddScreenMessage("How very nice!", GROUP_SELECT_NONE);
+            } else if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                CScriptGameResourceObjectMovieBase speech_movie;
+                Game.StartMovieSequence("", speech_movie);
+                CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_10", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_20", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_30", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_60", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_70", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_80", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_90", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                    seh_me.Speak(Game.GetHero(), "TEXT_QST_048_FATHER_INTRO_100", GROUP_SELECT_NONE, false, true, false);
+                    while (seh_me.IsPerformingScriptTask()) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                while (seh_me.IsPerformingScriptTask()) {
+                    Game.NewScriptFrame();
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                }
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+            }
+        }
+    }
+#else
     virtual void Main();
+#endif
 };
 class CPersonalScript_EmptyScript::CSwordChest : public CEntityScriptBase {
 public:
@@ -410,13 +554,53 @@ protected:
     CPersonalScript_EmptyScript& ParentClass;
     CEmptyData* PMasterData;
 public:
+#ifdef FABLE_RETAIL_BANDITWALKER_FACTORY_PASS31
+    CBanditWalker(CPersonalScript_EmptyScript& parent,CScriptDataBase* data,const CScriptThing& thing)
+        : CEntityScriptBase(parent.Game,thing),ParentClass(parent),PMasterData(static_cast<CEmptyData*>(data)) {}
+    // Inferred: the donor's marked-inline script factory and retail's 145-byte allocation path agree.
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript& parent,
+            CScriptDataBase* data, const CScriptThing& thing)
+    {
+        return CCountedPointer<CEntityScriptBase>(new CBanditWalker(parent, data, thing));
+    }
+#else
     CBanditWalker(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
+#endif
     virtual CScriptBase* GetParentScript() const;
     CEmptyData* GetMasterData();
 private:
     virtual void Init();
+#ifdef FABLE_RETAIL_BANDITWALKER_MAIN_PASS31
+    virtual void Main()
+{
+    TRetVoid _Fail_Val;
+    CScriptThing marker1 = Game.GetThingWithScriptName("BanditRoute1");
+    CScriptThing marker2 = Game.GetThingWithScriptName("BanditRoute2");
+    SetPredicate(CIsThingAlive(Me) && CIsThingAlive(marker1) && CIsThingAlive(marker2));
+    Game.NewScriptFrame();
+    if (IsActiveThreadTerminating())
+        return _Fail_Val.Return();
+    CScriptGameResourceObjectScriptedThingBase seh_me;
+    if (seh_me.IsValid())
+        seh_me.Release();
+    while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+        Game.NewScriptFrame();
+        if (IsActiveThreadTerminating())
+            return _Fail_Val.Return();
+    }
+    if (IsActiveThreadTerminating())
+        return _Fail_Val.Return();
+    seh_me.MoveToThing(marker1, 0.0f, ENTITY_MOVE_RUN, true, true, false, true);
+    while (!IsActiveThreadTerminating()) {
+        seh_me.FollowPreCalculatedRoute(marker1, ENTITY_MOVE_RUN, true, true);
+        seh_me.FollowPreCalculatedRoute(marker2, ENTITY_MOVE_RUN, true, true);
+        Game.NewScriptFrame();
+    }
+}
+#else
     virtual void Main();
+#endif
 };
 class CPersonalScript_EmptyScript::CLookAtMe1 : public CEntityScriptBase {
 public:
@@ -510,8 +694,8 @@ private:
 };
 #endif // FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CPersonalScript_EmptyScript)==0x4c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CPersonalScript_EmptyScript::CArcherMan)==0x1c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CPersonalScript_EmptyScript::CChatter2)==0x1c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CPersonalScript_EmptyScript::CChatter1)==0x1c);
+FABLE_STATIC_ASSERT_AT(513, sizeof(NScript::CPersonalScript_EmptyScript)==0x4c);
+FABLE_STATIC_ASSERT_AT(514, sizeof(NScript::CPersonalScript_EmptyScript::CArcherMan)==0x1c);
+FABLE_STATIC_ASSERT_AT(515, sizeof(NScript::CPersonalScript_EmptyScript::CChatter2)==0x1c);
+FABLE_STATIC_ASSERT_AT(516, sizeof(NScript::CPersonalScript_EmptyScript::CChatter1)==0x1c);
 #endif

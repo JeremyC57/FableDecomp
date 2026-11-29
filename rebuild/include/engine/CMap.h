@@ -171,6 +171,10 @@ public:
     long GetWorldSizeY() const { return WorldSizeY; }
     const C2DCoordI& GetWorldPosition() const { return WorldPos; }
 #endif
+#ifdef FABLE_RETAIL_MINIMAP_GRID_FIXTURE_PASS31
+    // Ego_r 0067DA90 and FableWin public: map construction from an existing file.
+    CMap(const CGameDefinitionManager&, CWorld&, unsigned long*, long, const C2DBoxI&, CAFile&, CASuspendableProcess*);
+#endif
     void LoadBrushesFromFile(CAFile&);
 #ifdef FABLE_RETAIL_CMAP_LOADFROMFILE
     // Nested opt-in (chunk 2055 scout, row 0x00821A80): Ego_r.pdb + FableWin.pdb ?LoadFromFile@CMap@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z

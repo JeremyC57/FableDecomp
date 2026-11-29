@@ -689,3 +689,5 @@ date	account	item	kind	status	note
 2026-11-29	A	NF490 self fixes round 5 (pilots, access-only rows)	naming	done	b1 b3 b4 b5 landed (75 rows)
 2026-11-29	A	Codex pass 31 landing (57 reserved rows, common header patch: 84 changed + 18 new headers under rebuild/include)	header	claimed	agent C31L verifies in a sandbox; coordinator lands what passes the repo gates (pass 30 route); header list in the landing README
 2026-11-29	A	NF491 self-retype waves	naming	done	b1 b2 b3 c1 landed (87 rows)
+2026-11-29	A	Codex pass 31 landing (57 reserved rows, common header patch: 84 changed + 18 new headers under rebuild/include)	header	done	8 rows + 3 units landed with 84 changed + 17 new headers (batches/2026-11-29_landing_p31); 49 rows stay reserved CODEX31
+2026-11-29	A	NF492 naming research (NF490 claimed-name rows, R491-5 / R491-7, R489-4)	naming	done	research only, no row edits (pending/2026-11-29_nf492_research)

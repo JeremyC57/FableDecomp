@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008d5aa0   WARN RELOC_NAME: ?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z -> 007bed50 labelled '_global::SetMember_byte0x68_007bed50'
+008d5aa0   WARN RELOC_NAME: ?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z -> 007bed40 labelled '_global::SetMember_byte0x67_007bed40'
+008d5aa0   RELOCATION_MATCH PASS   PerformAction
+WINS: 1
+  008d5aa0 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?PerformAction@CCreatureAction_FireMissileWeapon@@UAEXXZ

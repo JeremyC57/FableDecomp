@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00732d00	ACCEPT	?OnInitialActivate@CTCWeatherVane@@QAEXXZ	?OnInitialActivate@CTCWeatherVane@@UAEXXZ	Codex pass 31 NF418 weather-vane companion (self respell QAE -> UAE virtual, g_zero stand-in removed)

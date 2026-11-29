@@ -35,10 +35,77 @@ private:
     void FindFirstWaterAdjacentVertex(CPatchTesselationEdgeStrip*& strip, long& index, const CEngineMap* map, bool vertical, long x, long y, long length, LANDSCAPE_EDGE_STRIP_SIDE side);
     void IterateThroughAdjacentVerts(CPatchTesselationEdgeStrip*& strip, long& index, const CEngineMap* map, long x, long y, long length, LANDSCAPE_EDGE_STRIP_SIDE side);
     unsigned short AddDuplicateEdgeVertex(CPatchTesselationEdgeStrip* strip, long index);
+#ifdef FABLE_RETAIL_PASS31_CWATERPATCHTESSELATORBASE_COMPOSITE
+    // FableWin and Ego_r, Engine_landscape_tesselator.obj: private vertex builder.
+    unsigned short AddCompositeVertex(CPatchTesselationEdgeStrip*, long, CPatchTesselationEdgeStrip*, long, bool);
+#endif
     unsigned short AddFanBaseVertex(CPatchTesselationEdgeStrip* strip, long index);
 #endif
 public:
     CArray<T> BridgeVertexBuffer;                                        // +0x14
 };
+
+#ifdef FABLE_RETAIL_PASS31_CWATERPATCHTESSELATORBASE_HELPER_BODIES
+// Retail opt-in (B24C2, rows 0x00BE4660 / 0x00BE4FE0): the bodies of the two instantiation-independent private helpers, shared by both
+// TesselateEdge instantiations (needs FABLE_RETAIL_CWATERPATCHTESSELATORBASE_HELPERS, FABLE_RETAIL_CENGINEMAP,
+// FABLE_RETAIL_PASS31_CENGINELANDSCAPEMAP_GETEDGESTRIP and FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_ACCESSORS). FABLE_FORCEINLINE: retail Fable.exe
+// has no out-of-line copy of either (both TesselateEdge bodies expand them: two FindFirstWaterAdjacentVertex copies each, the second
+// inside IterateThroughAdjacentVerts), the Ego_r.pdb tesselator module stream (Engine_landscape_tesselator.obj) has no proc record for
+// them, and plain `inline` leaves both as calls under VC7.1's inline budget. Only the debug FableWin.pdb has out-of-line copies
+// (FindFirstWaterAdjacentVertex 0x02CC5650 250 bytes, IterateThroughAdjacentVerts 0x02CC5790 307 bytes, Sea instantiation).
+#include "engine/CEngineMap.h"
+#include "engine/_quarantine/CEngineLandscapeMap.h"
+#include "engine/CPatchTesselationEdgeStrip.h"
+template <class T>
+FABLE_FORCEINLINE void CWaterPatchTesselatorBase<T>::FindFirstWaterAdjacentVertex(CPatchTesselationEdgeStrip*& strip, long& index, const CEngineMap* map, bool vertical, long x, long y, long length, LANDSCAPE_EDGE_STRIP_SIDE side)
+{
+    strip = map->GetLandscapeMap()->GetEdgeStrip(x, y, length, side);
+    while (strip) {
+        index = strip->FindWaterVert(vertical ? y : x);
+        if (index < strip->PeekWaterVertexCount()) return;
+        long size = strip->PeekSize();
+        if (vertical) y += size;
+        else x += size;
+        length -= size;
+        if (length <= 0) {
+            strip = 0;
+            index = 0;
+            return;
+        }
+        strip = map->GetLandscapeMap()->GetEdgeStrip(x, y, length, side);
+    }
+}
+template <class T>
+FABLE_FORCEINLINE void CWaterPatchTesselatorBase<T>::IterateThroughAdjacentVerts(CPatchTesselationEdgeStrip*& strip, long& index, const CEngineMap* map, long x, long y, long length, LANDSCAPE_EDGE_STRIP_SIDE side)
+{
+    CPatchTesselationEdgeStrip::CVertex& vert = strip->GetVert(strip->GetWaterVertex(index).LandscapeVertexIndex);
+    if (index < strip->PeekWaterVertexCount() - 1) {
+        index++;
+        return;
+    }
+    bool vertical = strip->PeekIsVertical();
+    if (vertical) {
+        length = length - strip->PeekEndPos() + y;
+        y = strip->PeekEndPos();
+        if (y == vert.WorldY) {
+            y++;
+            length--;
+        }
+    } else {
+        length = length - strip->PeekEndPos() + x;
+        x = strip->PeekEndPos();
+        if (x == vert.WorldX) {
+            x++;
+            length--;
+        }
+    }
+    if (length > 0) {
+        FindFirstWaterAdjacentVertex(strip, index, map, vertical, x, y, length, side);
+    } else {
+        strip = 0;
+        index = 0;
+    }
+}
+#endif
 
 #endif // FABLE_ENGINE_CWATERPATCHTESSELATORBASE_H

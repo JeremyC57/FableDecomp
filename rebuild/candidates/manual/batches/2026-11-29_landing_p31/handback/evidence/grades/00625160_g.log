@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00625160   WARN STANDIN_LEAF ??_GCUIStateDef@NUISystem@@UAEPAXI@Z (catalog NUISystem::CUIStateDef::`scalar_deleting_destructor'; names another function)
+00625160   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+WINS: 1
+  00625160 RELOCATION_MATCH NUISystem::CUIStateDef::??_GCUIStateDef@NUISystem@@UAEPAXI@Z

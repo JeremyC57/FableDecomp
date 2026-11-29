@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c6b260   WARN RELOC_NAME: ?Initialize@CSalCpuInfo@@CAXXZ -> 00c52e40 labelled '_global::DetectCpu'
+00c6b260   WARN RELOC_NAME: ?sal_round@@YAHM@Z -> 00c6b240 labelled 'FtoL'
+00c6b260   RELOCATION_MATCH PASS   salFrameFloatToInt
+WINS: 1
+  00c6b260 RELOCATION_MATCH _global::_salFrameFloatToInt

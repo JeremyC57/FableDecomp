@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00df5000   RELOCATION_MATCH PASS   PhaseOne
+WINS: 1
+  00df5000 RELOCATION_MATCH NScript::CQ_TentacleKrakenBossFightScript::?PhaseOne@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ

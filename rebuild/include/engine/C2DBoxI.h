@@ -12,6 +12,12 @@ class C2DBoxI { public:
 #ifdef FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
  bool ContainsPoint(const C2DCoordI&)const;
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+    // FableWin 01C82100. Upper bounds are excluded on both axes.
+    bool ContainsPoint(const C2DCoordI& p) const {
+        return p.X >= TLX && p.X < BRX && p.Y >= TLY && p.Y < BRY;
+    }
+#endif
  long TLX,TLY,BRX,BRY; C2DBoxI() {}
 // Original Ego_r TPI0xb186; centre/radius arithmetic is native0074a685 onward.
 #if defined(FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS_FIRST)
@@ -44,6 +50,10 @@ long GetHeight()const{return BRY-TLY;}
 // FABLE_RETAIL_C2DBOXI_GETHEIGHT above, debug length 23), inline in retail (0x008784E1 `mov ecx,edx ; sub ecx,ebx`, the width kept as
 // the x-loop count). Body only: no layout change.
 long GetWidth()const{return BRX-TLX;}
+#endif
+#ifdef FABLE_RETAIL_PASS31_C2DBOXI_SETTL
+void SetTLX(long tlx) { TLX=tlx; }
+void SetTLY(long tly) { TLY=tly; }
 #endif
 #ifdef FABLE_RETAIL_C2DBOXI_SETBR
 // Opt-in (hand4a, row 0x00537776 NUISystem::CList::CanMove): FableWin.pdb ?SetBRX@C2DBoxI@@QAEXJ@Z / ?SetBRY@C2DBoxI@@QAEXJ@Z (debug

@@ -1,0 +1,61 @@
+# Landing p31 (2026-11-29): Codex pass 31, 8 of 57 reserved rows, the common header patch
+
+Codex's pass 31 hand-back (57 rows reserved CODEX31 in `pending/2026-11-28_codex_pass31/`) was verified by agent C31L in a sandbox
+and landed by the coordinator on the pass 30 route. Codex's stage column ordered the work; this repo's gates decided.
+
+## What landed
+- **Headers:** Codex's common patch (`hdr/PATCHES.json`, 175 records): 84 changed and 17 new headers under `rebuild/include`
+  (SalFrame.h, the 18th new header, stays out with 0x00C6B260). Every base matched its recorded SHA-256; the result equals Codex's
+  `final/` except 23 `FABLE_STATIC_ASSERT` pins in 6 headers that `lane_merge/pin_asserts.py` moved. All grades and the equivalence
+  run used the pinned tree. No `__asm` / `naked` / `_emit`. Record 85 (CQ_OpeningGraveyardSecretPassageScript.h) carried a
+  mojibake en dash; it was applied re-decoded and the file is clean UTF-8.
+- **Equivalence:** over the includer closure, exactly 4 landed rows change input (`logs/equivalence_coordinator.tsv`): 0x0047756C
+  and 0x00477964 (sources), and the tests of 0x0064E978 and 0x0064AE80. All 4 have byte-identical objects and equal symbols. The planted-token
+  control flagged 20 of 20 (`logs/equivalence_control.tsv`).
+- **7 rows by vland:** 0x00B2FD60 CEngineCamera::SetupGamut, 0x009FDBA0 CGraphicInfoFrame::UploadToVolumeTexture,
+  0x00BC9B30 CEngineTreeFilerBase::FindNode (MATCH), 0x00BE3970 CLandscapePatchTesselator::TesselateEdge,
+  0x00BE4660 / 0x00BE4FE0 CWaterPatchTesselatorBase<...>::TesselateEdge, 0x00A475C0 CNavigatorBase::FindNearestNavigableNode.
+  Oracles were cut again from Fable.exe; they matched C31L's and the hand-out lengths.
+- **3 units by land_scripted** (batches `2026-11-29_landing_c31_viewport`, `_weathervane` and `_stripifier`):
+  - **viewport:** 0x009BEF80 CDisplayManager::SetViewport, the eighth reserved row, replaces the landed asm_bake row. It is now plain C++; the catalog
+    `Grade = 'asm_bake'` is gone and PassPattern is `009bef80_TEST PASS`. Also in the unit: 0x009C1220 boost::scoped_ptr<CRenderManager>::get
+    (one-source FableWin, registered in descriptive_names.tsv), 0x00A0AAC0 CRenderManagerCore::OnPostViewportChanged (PDB name;
+    its old best-guess line `CRenderManager::OnViewportChanged` was removed from descriptive_names.tsv) and 0x00B869A0.
+  - **weather-vane:** 0x00732D00.
+  - **stripifier:** 0x009B4A20 and 0x00F3B970. The binder 0x00F3D830 was re-booked in T3_PORT_QUEUE (c31 line).
+- T3 lines closed by hand: nf313 (0x009BEF80, with 0x00B869A0 in the line), nf418 (0x00732D00) and nf309 (0x00F3B970) (`logs/t3_closed.tsv`).
+- Catalog relabels: 0x00A0AAC0 (`_global::Nop_ret0_00a0aac0`) and 0x009C1220 (`sub_009c1220`, module `_gapscan`) now carry
+  their names in auto-re-candidates.tsv, functions.tsv and build_candidates.ps1.
+
+## Checks
+- Regrade from the repo of the 18 changed rows (7 vland, 7 unit, 4 equivalence): all MATCH / RELOCATION_MATCH with tests passing
+  (`logs/recheck_from_repo.txt`).
+- Tracker: agree_pdb 31,396 to 31,402, 0 new splits, 0 catalog stand-ins. 0x009BEF80 stays split_fixable: 3 spellings, narrowed
+  as expected; its callers are T1 work.
+- Coordinator checks: bindings 1 known (NullCoord), funclets 0 broken, S units 0 failed, descriptive names 0 FAIL.
+
+## Held: 49 rows stay reserved CODEX31
+Each row's gate is in `pending/2026-11-28_codex_pass31/RESERVED.tsv` and `handback/VERDICTS.tsv`.
+
+| Gate | Rows | Detail |
+|---|---:|---|
+| primary differs | 17 | regraded once, still DIFFER |
+| strong duplicate (LNK2005) | 11 | against landed rows' strong definitions of header-inline functions. Port those definers onto headers first (RULINGS_NEEDED, R3 debt). |
+| tracker | 6 | new splits that only Codex's ungranted companions fix: 0x006E3B90, 0x008D5AA0, 0x00850A80, 0x009F57A0, 0x00A19430, 0x009A2000 |
+| pk_all | 5 | an NEQ copy. 0x00E93EB0's only NEQ is a table-bound copy that may be mis-bound: a ruling. |
+| purity | 3 | includes 0x00C6B260 |
+| bounds | 3 | 0x00931390, 0x00795300, 0x00C72200 |
+| unit / grade, tracker / name, reloc identity, overlay | 1 each | the camera's registered_camera overlay is not in the header set |
+
+## Owner items
+- **Bounds:** the catalog has nothing at 0x009322B0 (19 B), 0x00797740 (14 B), 0x00797750 (11 B) or 0x00C724F0 (18 B). Adding those
+  entries lets 0x00931390 drop to 3,863 B, 0x00795300 to 9,268 B and 0x00C72200 to 741 B. The three rows also have other holds.
+- **0x00C6B260** (Codex: "approved original SIMD"): held under ASM_RULES rule 3.2. The `// Retail-asm:` line cites addresses but no
+  instruction, so purity.py grades it naked_asm. It has no dual-path test, only 8 of 10 intrinsic attempts are recorded, and its
+  name is not registered.
+- **0x00B4D370** (verified) is an Option S thin row on Codex's rewrite of the landed owner 0x00B4B8B0. It lands with that owner unit
+  and the binders 0x00788AEF / 0x00C0B130, in a later pass.
+
+## Files
+`handback/` holds C31L's verdicts, notes, rulings, catalog and evidence (grades, link definers, pk_all, tracker and unit diffs; no
+retail or donor bytes). `logs/` holds the coordinator's regrade, equivalence and T3 records.

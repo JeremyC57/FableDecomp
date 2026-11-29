@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00e93eb0   RELOCATION_MATCH PASS   Main
+WINS: 1
+  00e93eb0 RELOCATION_MATCH NScript::CV_HauntedHouseScript::?Main@CV_HauntedHouseScript@NScript@@UAEXXZ

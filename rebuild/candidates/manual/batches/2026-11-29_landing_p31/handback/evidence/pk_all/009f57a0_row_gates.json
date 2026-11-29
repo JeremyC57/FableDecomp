@@ -1,0 +1,13 @@
+{
+ "addr": "009f57a0",
+ "leaf": "?Update@CInputManager@@UAEXXZ",
+ "graded_symbol": "?Update@CInputManager@@UAEXXZ",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_NAME: ?SetAsCharPressed@CInputEvent@@QAEXGN@Z -> 00a03cb0 labelled 'CInputEvent::SetAsKeyboardCharacter'",
+  "RELOC_NAME: ?SetAsCharReleased@CInputEvent@@QAEXGN@Z -> 00a03ce0 labelled 'CInputEvent::SetAsKeyboardCharacterRepeat'"
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

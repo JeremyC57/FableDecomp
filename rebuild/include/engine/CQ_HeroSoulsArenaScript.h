@@ -189,4 +189,11 @@ FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsArenaScript::CHOHGuard)==0x1c);
 FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsArenaScript::CArenaHeroGate)==0x1c);
 FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsArenaScript::CSummonerToKill)==0x1c);
 FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsArenaScript::CNotForODG)==0x1c);
+#ifdef FABLE_RETAIL_HERO_SOULS_ARENA_FACTORY_PASS31
+// Ego_r and FableWin own this quest constructor and Alloc. Retail stores Game at +40 and MasterScriptData at +44.
+inline NScript::CQ_HeroSoulsArenaScript::CQ_HeroSoulsArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) {}
+inline CScriptBase* FABLE_FASTCALL NScript::CQ_HeroSoulsArenaScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+{ return new CQ_HeroSoulsArenaScript(data, game); }
+#endif
 #endif

@@ -688,4 +688,14 @@ template<class T,class U> inline bool FABLE_FASTCALL operator==(const CCountedPo
     return first.Data==second.Data;
 }
 #endif
+#ifdef FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31
+class CScriptGameResourceObjectMovieBase;
+template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+#endif
+#ifdef FABLE_RETAIL_SIEGE_RESOURCE_SPECIALIZATIONS_PASS31
+class CScriptGameResourceObjectMovieBase;
+template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+class CScriptGameResourceObjectScriptedThingBase;
+template <> CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::operator=(const CCountedPointer<CScriptGameResourceObjectScriptedThingBase>&);
+#endif
 #endif // FABLE_ENGINE_CCOUNTEDPOINTER_H

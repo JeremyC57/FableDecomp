@@ -24,7 +24,12 @@ class C3DVector; class CRGBColour; class CTexture; class CFontManager;
 #ifdef _MSC_VER
 typedef __wchar_t FableFontWideChar; // Original PB_W public ABI, UTF16 storage.
 #else
+#ifdef FABLE_RETAIL_STREAMING_FONT_HOST_WIDE_PASS31
+// CWideString stores its font text in wchar_t elements on this host.
+typedef wchar_t FableFontWideChar;
+#else
 typedef unsigned short FableFontWideChar;
+#endif
 #endif
 #endif
 float __fastcall GFAXToVX(float x);                                      // 0x009E1DA0

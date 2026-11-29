@@ -1,0 +1,43 @@
+row	graded_is_leaf	reloc_hard	pk_counts	neq_copies	vftables_checked	vftables_not_ok	strong_external_defs
+00509a20(row)	True	0	{'NOADDR': 217, 'EQ': 31, 'EQ_AMBIG': 14, 'NEQ': 8}	8	0	-	0
+00625160(row)	True	0	{'EQ': 9, 'NOADDR': 49}	0	4	??_7CUIStateDef@NUISystem@@6B@:NOADDR	0
+00642aa0(row)	True	0	{'NOADDR': 57, 'EQ': 3}	0	0	-	0
+006e3b90(row)	True	0	{'EQ': 9, 'NOADDR': 88}	0	0	-	0
+0078fd60(row)	True	0	{'NOADDR': 290, 'EQ': 45, 'NEQ': 4}	4	2	-	0
+00795300(row)	True	0	{'NOADDR': 292, 'EQ': 46, 'NEQ': 4}	4	2	-	0
+00850a80(row)	True	0	{'EQ': 16, 'NOADDR': 149}	0	0	-	0
+008d5aa0(row)	True	0	{'NOADDR': 69, 'EQ': 10}	0	0	-	0
+00931390(row)	True	0	{'EQ': 34, 'NOADDR': 144}	0	2	-	1
+009a2000(row)	True	0	{'NOADDR': 16, 'EQ': 2}	0	0	-	0
+009bef80(row)	True	0	{'NOADDR': 12, 'EQ': 1}	0	0	-	0
+009f57a0(row)	True	0	{'NOADDR': 34, 'EQ': 6}	0	0	-	0
+009fdba0(row)	True	0	{'NOADDR': 2}	0	0	-	0
+00a19430(row)	True	0	{'NOADDR': 24}	0	0	-	0
+00a475c0(row)	True	0	{'NOADDR': 13}	0	0	-	0
+00b079b0(row)	True	0	{'NOADDR': 38, 'EQ': 21}	0	7	??_7CPersistContext_TransferableComponentGenericType@@6B@:NOADDR; ??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@:NOADDR	0
+00b2fd60(row)	True	0	{'NOADDR': 9, 'EQ': 1}	0	0	-	0
+00bc9b30(row)	True	0	{}	0	0	-	0
+00be3970(row)	True	0	{'EQ': 4, 'NOADDR': 46}	0	0	-	0
+00be4660(row)	True	0	{'EQ': 2, 'NOADDR': 45}	0	0	-	0
+00be4fe0(row)	True	0	{'EQ': 2, 'NOADDR': 45}	0	0	-	0
+00c461e0(row)	True	0	{'NOADDR': 1}	0	0	-	0
+00c72200(row)	True	0	{'EQ': 1, 'NOADDR': 2}	0	0	-	0
+00d01630(row)	True	0	{'NOADDR': 20, 'EQ': 15}	0	8	-	3
+00d07490(row)	True	0	{'NOADDR': 20, 'EQ': 15}	0	8	-	3
+00d09010(row)	True	0	{'NOADDR': 20, 'EQ': 15}	0	8	-	3
+00d0c410(row)	True	0	{'NOADDR': 20, 'EQ': 15}	0	8	-	3
+00d0d910(row)	True	0	{'NOADDR': 22, 'EQ': 18}	0	9	-	3
+00d21b40(row)	True	0	{'NOADDR': 38, 'EQ': 13}	0	8	-	1
+00dc93f0(row)	True	0	{'NOADDR': 44, 'EQ': 30, 'NEQ': 3}	3	8	-	2
+00df5000(row)	True	0	{'NOADDR': 49, 'EQ': 28, 'NEQ': 2}	2	5	-	1
+00e93eb0(row)	True	0	{'NOADDR': 25, 'NEQ': 1, 'EQ': 15}	1	3	-	5
+00ef5840(row)	True	0	{'NOADDR': 12, 'EQ': 9}	0	9	-	1
+00ef5ff0(row)	True	0	{'NOADDR': 15, 'EQ': 12}	0	12	-	1
+00732d00(unit)	True	0	{'NOADDR': 1}	0	0	-	0
+009b4a20(unit)	True	0	{'EQ': 2, 'NOADDR': 13}	0	0	-	0
+009c1220(unit)	True	0	{}	0	0	-	0
+00a0aac0(unit)	True	0	{}	0	0	-	0
+00b869a0(unit)	True	0	{'NOADDR': 2}	0	0	-	0
+00d071f0(unit)	True	0	{'NOADDR': 6, 'EQ': 3}	0	2	-	1
+00f3b970(unit)	True	0	{'EQ': 4, 'NOADDR': 43}	0	0	-	0
+00f3d830(unit)	True	0	{'NOADDR': 45, 'EQ': 3}	0	0	-	0

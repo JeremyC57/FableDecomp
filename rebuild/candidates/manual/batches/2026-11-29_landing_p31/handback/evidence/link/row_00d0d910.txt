@@ -1,0 +1,19 @@
+## set 0: 16 objects, duplicates 4 
+  DUP ??0CScriptGameResourceObjectBase@@QAE@XZ 006e7a60.obj 006e70a0.obj;
+  DUP ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ 00df06a0.obj 007e72a0.obj;
+  DUP ??0CTimer@@QAE@XZ 00ebf1e0.obj 00cd4450.obj;
+  DUP ?MakeOne@@YAPAXXZ 006e70a0.obj 004ab170.obj;
+## set 1: 17 objects, duplicates 9 
+  DUP ??0CScriptGameResourceObjectBase@@QAE@XZ 006e7a60.obj 006e70a0.obj;
+  DUP ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ 00d0d910.obj 007e72a0.obj;
+  DUP ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ 00df06a0.obj 007e72a0.obj;
+  DUP ??0CTimer@@QAE@XZ 00d0d910.obj 00cd4450.obj;
+  DUP ??0CTimer@@QAE@XZ 00ebf1e0.obj 00cd4450.obj;
+  DUP ?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d0d910.obj 00d071f0.obj;
+  DUP ?CheckForNecklaceAndQuit@CV_ParanoidWhispersScript@NScript@@QAEXXZ 00d0d910.obj 00ebf1e0.obj;
+  DUP ?MakeOne@@YAPAXXZ 006e70a0.obj 004ab170.obj;
+  DUP ?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ 00d0d910.obj 00df06a0.obj;
+## added by set 1: 3
+  NEWDUP ?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d0d910.obj 00d071f0.obj;
+  NEWDUP ?CheckForNecklaceAndQuit@CV_ParanoidWhispersScript@NScript@@QAEXXZ 00d0d910.obj 00ebf1e0.obj;
+  NEWDUP ?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ 00d0d910.obj 00df06a0.obj;

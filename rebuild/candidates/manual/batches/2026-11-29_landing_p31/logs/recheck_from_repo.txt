@@ -1,0 +1,50 @@
+addr       parity           behav  name
+00b2fd60   RELOCATION_MATCH PASS   SetupGamut
+009fdba0   RELOCATION_MATCH PASS   UploadToVolumeTexture
+00bc9b30   MATCH            PASS   FindNode
+00be3970   RELOCATION_MATCH PASS   TesselateEdge
+00be4660   RELOCATION_MATCH PASS   TesselateEdge
+00be4fe0   RELOCATION_MATCH PASS   TesselateEdge
+00a475c0   WARN RELOC_NAME: ?IsConnectedToRegion@CNavRegion@@QBE_NABV1@@Z -> 00a77780 labelled 'NavigationGraph_BreadthFirstSearch'
+00a475c0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00a475c0   RELOCATION_MATCH PASS   FindNearestNavigableNode
+009bef80   WARN RELOC_NAME: ?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ -> 009c1220 labelled 'sub_009c1220'
+009bef80   RELOCATION_MATCH PASS   SetViewport
+009c1220   MATCH            PASS   sub_009c1220
+00a0aac0   MATCH            PASS   OnPostViewportChanged
+00b869a0   RELOCATION_MATCH PASS   FinishDisplacementRendering
+00732d00   RELOCATION_MATCH PASS   OnInitialActivate
+009b4a20   RELOCATION_MATCH PASS   push_back
+00f3b970   RELOCATION_MATCH PASS   StripUnusedVerts
+0047756c   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+0047756c   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailObjectDef (engine/CEngineLocalDetailObjectDef.h)
+0047756c   RELOCATION_MATCH PASS   CEngineLocalDetailObjectDef
+00477964   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+00477964   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailObjectDef (engine/CEngineLocalDetailObjectDef.h)
+  WARN leaf 'operator=' matches no symbol in 00477964.obj; graded the largest function
+  WARN leaf 'operator=' matches no symbol in 00477964.obj; graded the largest function
+00477964   RELOCATION_MATCH PASS   operator=
+0064e978   WARN RELOC_CONFLICT: ??0C3DAnimationBlendState@@QAE@XZ -> 004c2dd0 here, 00c59ba0 in landed 00c72600
+0064e978   RELOCATION_MATCH PASS   Draw
+0064ae80   WARN RELOC_NAME: ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z -> 0072c430 labelled 'CTCSpecialAbilities::CTCSpecialAbilities::GetAbilityAvailability'
+0064ae80   RELOCATION_MATCH PASS   DrawAbilityButton
+
+WINS: 18
+  00b2fd60 RELOCATION_MATCH CEngineCamera::?SetupGamut@CEngineCamera@@AAEXXZ
+  009fdba0 RELOCATION_MATCH CGraphicInfoFrame::?UploadToVolumeTexture@CGraphicInfoFrame@@ABE_NAAVCManagedTexture@@AAVCBankFileAsyncData@@K@Z
+  00bc9b30 MATCH CEngineTreeFilerBase::?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z
+  00be3970 RELOCATION_MATCH CLandscapePatchTesselator::?TesselateEdge@CLandscapePatchTesselator@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z
+  00be4660 RELOCATION_MATCH CWaterPatchTesselatorBase<CTVertexWaterBackground>::?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexWaterBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z
+  00be4fe0 RELOCATION_MATCH CWaterPatchTesselatorBase<CTVertexSeaBackground>::?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z
+  00a475c0 RELOCATION_MATCH CNavigatorBase::?FindNearestNavigableNode@CNavigatorBase@@IBEPBVCANavQuadTreeNode@@PBV2@0ABVC3DVector@@MPBVCNavigatorManager@@@Z
+  009bef80 RELOCATION_MATCH CDisplayManager::?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z
+  009c1220 MATCH _gapscan::?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ
+  00a0aac0 MATCH CRenderManagerCore::?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ
+  00b869a0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ
+  00732d00 RELOCATION_MATCH CTCWeatherVane::?OnInitialActivate@CTCWeatherVane@@UAEXXZ
+  009b4a20 RELOCATION_MATCH std::vector<unsigned short>::?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z
+  00f3b970 RELOCATION_MATCH CTriangleStripifier2::?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z
+  0047756c RELOCATION_MATCH CEngineLocalDetailObjectDef::CEngineLocalDetailObjectDef
+  00477964 RELOCATION_MATCH CEngineLocalDetailObjectDef::operator=
+  0064e978 RELOCATION_MATCH NPlayerGui::CDrawReceivedItems::?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0064ae80 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtons::?DrawAbilityButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@JJJM@Z

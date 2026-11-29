@@ -1,0 +1,10 @@
+{
+ "addr": "00850a80",
+ "leaf": "?IsValidOverride@CContextSensitiveItemDef@@QBE_NABVCThing@@JPBVCTCInventory@@@Z",
+ "graded_symbol": "?IsValidOverride@CContextSensitiveItemDef@@QBE_NABVCThing@@JPBVCTCInventory@@@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [],
+ "strong_defs": []
+}

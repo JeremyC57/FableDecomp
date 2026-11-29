@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00932370   WARN STANDIN_LEAF ??$__push_heap@PAPBVCThing@@HPBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@HHPBV1@P6I_N11@Z@Z (catalog _global::_Push_heap; names another function)
+00932370   MATCH            PASS   _Push_heap
+
+WINS: 1
+  00932370 MATCH _global::??$__push_heap@PAPBVCThing@@HPBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@HHPBV1@P6I_N11@Z@Z

@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00850a80   RELOCATION_MATCH PASS   IsValidOverride
+WINS: 1
+  00850a80 RELOCATION_MATCH CContextSensitiveItemDef::?IsValidOverride@CContextSensitiveItemDef@@QBE_NABVCThing@@JPBVCTCInventory@@@Z

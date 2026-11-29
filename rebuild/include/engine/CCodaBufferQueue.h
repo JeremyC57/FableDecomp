@@ -13,6 +13,11 @@ public:
  CSalBuffer* GetPlayBuffer() const { return IsCreated() ? m_ppBuffer[m_nPlay] : 0; }
 #endif
 #endif
+#ifdef FABLE_RETAIL_CSALOPENALVOICE_QUEUE_CORE_PASS31
+ bool IsBufferValid(unsigned int index) const;
+ CSalBuffer& GetBuffer(unsigned int index) const;
+ CREFTIME GetBufferTime(unsigned int index) const;
+#endif
  unsigned int GetSize()const{return m_nBuffers;}
  bool IsCreated()const{return GetSize()!=0;}
  bool IsEmpty()const{return IsCreated() && m_Format.ffFormat==0;}
@@ -30,4 +35,13 @@ private:
  void * m_hLastBuffer;
  CQUEUEFORMAT m_Format;
 };
+#ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31
+inline bool CCodaBufferQueue::IsBufferValid(unsigned int index) const {
+ if (!IsCreated()) return false;
+ if (index >= m_nBuffers) return false;
+ return m_ppBuffer[index] != 0;
+}
+inline CSalBuffer& CCodaBufferQueue::GetBuffer(unsigned int index) const { return *m_ppBuffer[index]; }
+inline CREFTIME CCodaBufferQueue::GetBufferTime(unsigned int index) const { return m_pPlayTime[index]; }
+#endif
 #endif

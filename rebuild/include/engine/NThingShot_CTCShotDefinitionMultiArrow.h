@@ -18,6 +18,11 @@ protected:
 #endif
     virtual void InitMovement();                                         // 0x007BCF7F
 private:
+#ifdef FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
+public:
+    void SetStraightArrow(bool straight_arrow) { StraightArrow = straight_arrow; }
+private:
+#endif
     C3DVector Acceleration;                                              // +0x9c
     float MaxCosAngleToTurn;                                             // +0xa8
     float MaxAngleToTurn;                                                // +0xac

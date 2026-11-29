@@ -1,0 +1,7 @@
+## set 0: 11 objects, duplicates 1 
+  DUP ?MakeOne@@YAPAXXZ 006e70a0.obj 004ab170.obj;
+## set 1: 12 objects, duplicates 2 
+  DUP ?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00ef5ff0.obj 00ef1f90.obj;
+  DUP ?MakeOne@@YAPAXXZ 006e70a0.obj 004ab170.obj;
+## added by set 1: 1
+  NEWDUP ?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00ef5ff0.obj 00ef1f90.obj;

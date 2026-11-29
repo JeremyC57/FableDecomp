@@ -1,0 +1,7 @@
+## set 0: 3 objects, duplicates 0 
+## set 1: 4 objects, duplicates 2 
+  DUP ??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z 00642aa0.obj 00434740.obj;
+  DUP ?ClipTo@C2DBoxI@@QAEXABV1@@Z 00642aa0.obj 0049c810.obj;
+## added by set 1: 2
+  NEWDUP ??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z 00642aa0.obj 00434740.obj;
+  NEWDUP ?ClipTo@C2DBoxI@@QAEXABV1@@Z 00642aa0.obj 0049c810.obj;

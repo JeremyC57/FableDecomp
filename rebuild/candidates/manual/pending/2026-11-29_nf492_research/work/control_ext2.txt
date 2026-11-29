@@ -1,0 +1,14 @@
+('A_loose', 'MATCH') 141
+('A_loose', 'MISMATCH') 18
+('A_loose', 'NONE') 226
+('A_loose', 'PARTIAL') 15
+('B5_decoy_loose', 'MISMATCH') 134
+('B5_decoy_loose', 'NONE') 440
+('B5_true_loose', 'MATCH') 4
+('B5_true_loose', 'MISMATCH') 6
+('B5_true_loose', 'NONE') 299
+('B5_true_loose', 'PARTIAL') 4
+('sameobj_bracket', 'BOTH_IN') 17
+('sameobj_bracket', 'NONE') 13
+('sameobj_bracket', 'RIGHT') 62
+sameobj_bracket WRONG truths: 

@@ -1,0 +1,13 @@
+{
+ "addr": "009bef80",
+ "leaf": "?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z",
+ "graded_symbol": "?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_NAME: ?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ -> 009c1220 labelled 'sub_009c1220'",
+  "RELOC_NAME: ?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ -> 00a0aac0 labelled '_global::Nop_ret0_00a0aac0'"
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

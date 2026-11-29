@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?SetViewport@CDisplayManager@@QAEXPAX@Z	009bef80	00b869a0	C31L: binder respelled to SetViewport(C2DBoxI const&)
+add	?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ	009c1220	009bef80	C31L: 009BEF80 replacement binding (land_scripted does not record bindings)
+add	?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ	00a0aac0	009bef80	C31L: 009BEF80 replacement binding
+add	?OnPostViewportChanged@CShaderRenderManager@@QAEXXZ	009880d0	009bef80	C31L: 009BEF80 replacement binding

@@ -1,0 +1,4 @@
+0047756c	src	DIFF		rebuild/src/compiled/00/47/CEngineLocalDetailObjectDef_CEngineLocalDetailObjectDef_0047756c.cpp
+00477964	src	DIFF		rebuild/src/compiled/00/47/CEngineLocalDetailObjectDef_operator_00477964.cpp
+0064e978	test	DIFF		rebuild/tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+0064ae80	test	DIFF		rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp

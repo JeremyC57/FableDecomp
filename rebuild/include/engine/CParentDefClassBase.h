@@ -38,7 +38,9 @@
 #include "engine/CDefClassBase.h"
 class CDataInputStream;
 class CDataOutputStream;
+#if !defined(FABLE_RETAIL_UISTATE_ALIGNED_HOST_PASS31) || !defined(FABLE_RETAIL_PASS23_HOST_TEST_ABI)
 #pragma pack(push, 1)
+#endif
 class CParentDefClassBase : public CDefClassBase {
 public:
 #ifdef FABLE_RETAIL_DEF_CLASS_BASE_CTORS
@@ -94,8 +96,10 @@ public:
     unsigned char SubDefInfoMap[0x10];                                   // +0x29 CVectorMap<unsigned long,CSubDefInfo,CKeyPairCompareLess<..> >
 #endif
 };
+#if !defined(FABLE_RETAIL_UISTATE_ALIGNED_HOST_PASS31) || !defined(FABLE_RETAIL_PASS23_HOST_TEST_ABI)
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CParentDefClassBase) == 0x39);
+#endif
+FABLE_STATIC_ASSERT_AT(98, sizeof(CParentDefClassBase) == 0x39);
 #else // flattened layout (the landed default)
 #include <stddef.h>
 #include "rebuild_abi.h"
@@ -110,10 +114,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CParentDefClassBase) == 0x39);
-FABLE_STATIC_ASSERT(offsetof(CParentDefClassBase, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CParentDefClassBase, InstantiationName_TablePos) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CParentDefClassBase, SubDefInfoMap) == 0x29);
+FABLE_STATIC_ASSERT_AT(113, sizeof(CParentDefClassBase) == 0x39);
+FABLE_STATIC_ASSERT_AT(114, offsetof(CParentDefClassBase, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(115, offsetof(CParentDefClassBase, InstantiationName_TablePos) == 0x25);
+FABLE_STATIC_ASSERT_AT(116, offsetof(CParentDefClassBase, SubDefInfoMap) == 0x29);
 
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 

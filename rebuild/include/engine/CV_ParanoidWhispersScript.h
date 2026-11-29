@@ -23,7 +23,28 @@ public:
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
     virtual void Main();
+#ifdef FABLE_RETAIL_PARANOID_CHECK_NECKLACE_PASS31
+    void CheckForNecklaceAndQuit()
+    {
+        CTimer timer;
+        for (;;) {
+            if (IsActiveThreadTerminating())
+                break;
+            bool found = timer.GetTime() == 0
+                && Game.IsObjectInThingsPossession("OBJECT_LADY_GREY_STOLEN_NECKLACE", Game.GetHero());
+            if (found) {
+                if (IsActiveThreadTerminating())
+                    return;
+                timer = 3;
+                Game.SetQuestCardObjective("V_MayorsInvitation", "TEXT_QUEST_MAYORS_INVITATION_OBJECTIVE_06", "BowerstonePosh", "");
+                Game.DeactivateQuestLater(Game.GetActiveQuestName(), 0);
+            }
+            Game.NewScriptFrame();
+        }
+    }
+#else
     void CheckForNecklaceAndQuit();
+#endif
     void WatchForAngryTraders();
     class CSecretWhisperingMan : public CEntityScriptBase {
     public:
@@ -74,8 +95,8 @@ public:
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ParanoidWhispersScript)==0x50);
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan)==0x28);
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ParanoidWhispersScript::CPW_NecklaceDiggingSpot)==0x1c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ParanoidWhispersScript::CSecretWhisperingFriend)==0x28);
+FABLE_STATIC_ASSERT_AT(77, sizeof(NScript::CV_ParanoidWhispersScript)==0x50);
+FABLE_STATIC_ASSERT_AT(78, sizeof(NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan)==0x28);
+FABLE_STATIC_ASSERT_AT(79, sizeof(NScript::CV_ParanoidWhispersScript::CPW_NecklaceDiggingSpot)==0x1c);
+FABLE_STATIC_ASSERT_AT(80, sizeof(NScript::CV_ParanoidWhispersScript::CSecretWhisperingFriend)==0x28);
 #endif

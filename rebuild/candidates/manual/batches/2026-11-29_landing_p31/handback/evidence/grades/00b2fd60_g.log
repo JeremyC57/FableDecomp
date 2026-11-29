@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00b2fd60   RELOCATION_MATCH PASS   SetupGamut
+WINS: 1
+  00b2fd60 RELOCATION_MATCH CEngineCamera::?SetupGamut@CEngineCamera@@AAEXXZ

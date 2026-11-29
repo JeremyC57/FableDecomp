@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00bc9b30   MATCH            PASS   FindNode
+WINS: 1
+  00bc9b30 MATCH CEngineTreeFilerBase::?FindNode@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@PAK@Z

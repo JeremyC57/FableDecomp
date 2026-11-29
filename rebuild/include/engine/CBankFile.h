@@ -295,12 +295,16 @@ public:
             return CCharString("(Unknown)", -1);
         return CCharString(*(Symbols.begin() + index));
     }
+#ifdef FABLE_RETAIL_PASS31_CBANKFILE_ENTRY_TYPE_OWNER
+    unsigned long GetEntryDataType(unsigned long index) const;
+#else
     unsigned long GetEntryDataType(unsigned long index) const
     {
         if (PackedDataType.GetSize())
             return PackedDataType[index - 1];
         return RuntimeData[index].DataType;
     }
+#endif
     CArray<unsigned long> FindIndicesByFilename(const CCharString& path, long type, bool excludeUnassigned) const;   // 0x009CCEF0
 private:
     CCharString ConvertPathToFilename(const CCharString& path) const;    // 0x009CBE10

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00d071f0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d071f0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00d071f0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CGate2Guard1::?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

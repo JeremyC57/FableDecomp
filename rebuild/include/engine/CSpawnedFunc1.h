@@ -33,5 +33,16 @@ protected:
     T* PClass;                                                           // +0x38
     P1 Par1;                                                             // +0x3C
 };
+#ifdef FABLE_RETAIL_GRAVEYARD_SKELETON_SPAWN_PASS31
+// Inline-budget: the nested Par1 copy is called in retail, while the outgoing argument copy expands.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+template<> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_OpeningGraveyardSecretPassageScript,CScriptThing>::CSpawnedFunc1(const CCharString& name, unsigned long id, NScript::CQ_OpeningGraveyardSecretPassageScript* pclass, void (NScript::CQ_OpeningGraveyardSecretPassageScript::*func)(CScriptThing), CScriptThing par1)
+    : CSpawnedFuncBase(name,id), Func(func), PClass(pclass), Par1(par1) { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
 #endif // FABLE_RETAIL_SUSPENDABLE_PROCESS
 #endif // FABLE_ENGINE_CSPAWNEDFUNC1_H

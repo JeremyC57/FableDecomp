@@ -69,6 +69,9 @@ public:
     unsigned long Sizeof() const;
 #endif
 #ifdef FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+    const CCharString& GetSoundName() const { return SoundName; }
+#endif
     const CCharString& GetNarrator() const { return Narrator; }
     const CCharString& GetSpeechBank() const { return SpeechBank; }
     const CArray<CTextTag>& GetTags() const { return Tags; }

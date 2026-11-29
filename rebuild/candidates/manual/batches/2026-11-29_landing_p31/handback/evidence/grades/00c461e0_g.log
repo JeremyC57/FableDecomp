@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00c461e0   RELOCATION_MATCH PASS   InterpolateLevel
+WINS: 1
+  00c461e0 RELOCATION_MATCH CAmbientCube::?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c72200   WARN RELOC_NAME: ?CalcLevelEnvAttack@CSalOpenALVoice@@AAEX_JM@Z -> 00c72130 labelled 'CAudioSource::StartLinearFade'
+00c72200   WARN RELOC_NAME: ?CalcLevelEnvDecay@CSalOpenALVoice@@AAEX_JM@Z -> 00c720c0 labelled 'CAudioSource::StartExponentialFade'
+00c72200   RELOCATION_MATCH PASS   CalcLevelEnvelope
+WINS: 1
+  00c72200 RELOCATION_MATCH CSalOpenALVoice::?CalcLevelEnvelope@CSalOpenALVoice@@AAE_NPBU_CLEVELENVELOPE@@_N_J@Z

@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
-#ifdef FABLE_RETAIL_CCREATUREACTION_BUILDUPDIVINEWRATHSPELL_VIRTUAL_MODEL
+#if defined(FABLE_RETAIL_CCREATUREACTION_BUILDUPDIVINEWRATHSPELL_VIRTUAL_MODEL) || defined(FABLE_RETAIL_CCREATUREACTION_DIVINEWRATH)
 // Opt-in (NF329, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
 // 0x0127E8D4 (RTTI .?AVCCreatureAction_BuildUpDivineWrathSpell@@ : CCombatActionBase), 81 slots; the declared slots are this class's overrides (RTTI-port labels name CCreatureAction_BuildUpDivineWrathSpell); every other slot stays the base's.
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF329 NOTES).
@@ -21,6 +21,17 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BuildUpDivineWrathSpell : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_DIVINEWRATH
+#ifdef FABLE_RETAIL_BUILDUP_DIVINEWRATH_CTOR_BODY_PASS31
+    CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& creature, CCharString animation)
+        : CCombatActionBase(creature, 150, CSoundPair(0))
+    {
+        SetCombatAnimation(animation);
+    }
+#else
+    CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& creature, CCharString animation);
+#endif
+#endif
     virtual void PerformAction();                                         // slot 3 0x008BDB60 ?PerformAction@CCreatureAction_BuildUpDivineWrathSpell@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008B9480 ?FinishAction@CCreatureAction_BuildUpDivineWrathSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BEBA0 ?Clone@CCreatureAction_BuildUpDivineWrathSpell@@UBEPAVCCreatureActionBase@@XZ
@@ -28,7 +39,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BuildUpDivineWrathSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_BuildUpDivineWrathSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BuildUpDivineWrathSpell {

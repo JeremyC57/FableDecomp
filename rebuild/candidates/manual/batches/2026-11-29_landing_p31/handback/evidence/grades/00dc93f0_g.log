@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00dc93f0   RELOCATION_MATCH PASS   Main
+WINS: 1
+  00dc93f0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::?Main@CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ

@@ -1,0 +1,15 @@
+## set 0: 9 objects, duplicates 5 
+  DUP ??0CDefClassBase@@QAE@XZ 00430370.obj 0042d9e0.obj;
+  DUP ??0CDefClassBase@@QAE@XZ 00630350.obj 0042d9e0.obj;
+  DUP ??0CDefPointeeBase@@QAE@XZ 0042d9e0.obj 0042d910.obj;
+  DUP ??0CDefPointeeBase@@QAE@XZ 00430370.obj 0042d910.obj;
+  DUP ??0CParentDefClassBase@@QAE@XZ 00630350.obj 00430370.obj;
+## set 1: 10 objects, duplicates 7 
+  DUP ??0CDefClassBase@@QAE@XZ 00430370.obj 0042d9e0.obj;
+  DUP ??0CDefClassBase@@QAE@XZ 00630350.obj 0042d9e0.obj;
+  DUP ??0CDefPointeeBase@@QAE@XZ 0042d9e0.obj 0042d910.obj;
+  DUP ??0CDefPointeeBase@@QAE@XZ 00430370.obj 0042d910.obj;
+  DUP ??0CDefPointeeBase@@QAE@XZ 00625160.obj 0042d910.obj;
+  DUP ??0CParentDefClassBase@@QAE@XZ 00625160.obj 00430370.obj;
+  DUP ??0CParentDefClassBase@@QAE@XZ 00630350.obj 00430370.obj;
+## added by set 1: 0

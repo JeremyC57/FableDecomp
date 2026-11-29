@@ -48,6 +48,12 @@ public: CTCShotDefinitionBase(CThing&); virtual ~CTCShotDefinitionBase();
 public:
 static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_SHOT_DEFINITION;}
 #endif
+#ifdef FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
+public:
+    const CDefPointer<const CThingShotDef>& GetPShotDef() const { return PShotDef; }
+    void SetCanBeDeflected(bool);
+    void SetDecapitate(bool);
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_SHOT_DEFINITION;}

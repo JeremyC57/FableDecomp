@@ -1,0 +1,85 @@
+{
+ "addr": "00b079b0",
+ "leaf": "?DatabaseSerialise@CPSCSingleSprite@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z",
+ "graded_symbol": "?DatabaseSerialise@CPSCSingleSprite@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [
+  {
+   "symbol": "??_7CPersistContext_TransferableComponentGenericType@@6B@",
+   "obj_slots": 2,
+   "retail": "-",
+   "how": "bound",
+   "verdict": "NOADDR"
+  },
+  {
+   "symbol": "??_7?$CPersistContext_TransferableComponent@_N@@6B@",
+   "address": "0122d6c4",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 1,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPersistContext_TransferableComponent@VCRGBColour@@@@6B@",
+   "address": "0125a188",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 2,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPersistContext_TransferableComponent@J@@6B@",
+   "address": "0122df38",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPersistContext_TransferableComponent@VCCharString@@@@6B@",
+   "obj_slots": 2,
+   "retail": "-",
+   "how": "bound",
+   "verdict": "NOADDR"
+  },
+  {
+   "symbol": "??_7?$CPersistContext_TransferableComponent@K@@6B@",
+   "address": "0122e004",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPersistContext_TransferableComponent@M@@6B@",
+   "address": "0122dfe0",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  }
+ ],
+ "strong_defs": []
+}

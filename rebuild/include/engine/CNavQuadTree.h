@@ -38,6 +38,12 @@ class C2DBoxI;
 class CASuspendableProcess;
 class CNavigationTransitionPoint {                                       // Ego_r.pdb: Position +0, Layer1 +8, Layer2 +0xC
 public:
+#ifdef FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+    // FableWin public constructor and the 16-byte values appended in retail.
+    CNavigationTransitionPoint() {}
+    CNavigationTransitionPoint(const C2DVector& pos, long first, long second)
+        : Position(pos), Layer1(first), Layer2(second) {}
+#endif
     C2DVector Position;
     long      Layer1;
     long      Layer2;

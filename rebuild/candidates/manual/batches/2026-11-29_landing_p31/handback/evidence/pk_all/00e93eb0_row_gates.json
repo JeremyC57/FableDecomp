@@ -1,0 +1,73 @@
+{
+ "addr": "00e93eb0",
+ "leaf": "?Main@CV_HauntedHouseScript@NScript@@UAEXXZ",
+ "graded_symbol": "?Main@CV_HauntedHouseScript@NScript@@UAEXXZ",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [
+  {
+   "symbol": "??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@",
+   "address": "012c2eec",
+   "how": "bound",
+   "obj_slots": 5,
+   "retail_run": 5,
+   "stop": "next_bound_vftable",
+   "next_slot_name": "",
+   "slots_checked": 4,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CV_HauntedHouseScript@NScript@@6B@",
+   "address": "012ecb94",
+   "how": "bound",
+   "obj_slots": 5,
+   "retail_run": 5,
+   "stop": "next_bound_vftable",
+   "next_slot_name": "",
+   "slots_checked": 4,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CScriptThing@@6B@",
+   "address": "01238c8c",
+   "how": "bound",
+   "obj_slots": 79,
+   "retail_run": 79,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 34,
+   "slots_neq": [],
+   "verdict": "OK"
+  }
+ ],
+ "strong_defs": [
+  {
+   "symbol": "?GetScriptThingAlive@?A0xd4e276ef@@YAP8CScriptThing@@BE_NXZXZ",
+   "code": true,
+   "hits": []
+  },
+  {
+   "symbol": "?GetThingCountFunction@?A0xd4e276ef@@YAP8?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@BEIXZXZ",
+   "code": true,
+   "hits": []
+  },
+  {
+   "symbol": "?GetHauntedHouseAllocator@?A0xd4e276ef@@YAP6IPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@ZXZ",
+   "code": true,
+   "hits": []
+  },
+  {
+   "symbol": "?GetScriptAssignment@?A0xd4e276ef@@YAP8CScriptThing@@AEAAV2@ABV2@@ZXZ",
+   "code": true,
+   "hits": []
+  },
+  {
+   "symbol": "?RegionThread@?A0xd4e276ef@@YAP8CV_HauntedHouseScript@NScript@@AEXXZXZ",
+   "code": true,
+   "hits": []
+  }
+ ]
+}

@@ -37,6 +37,10 @@ public:
     inline CVertex& GetVert(unsigned long index);
     inline CFanBaseVertex& GetFanBaseVert(unsigned long index);
     inline CWaterFanBaseVertex& GetWaterFanBaseVert(unsigned long index);
+#ifdef FABLE_RETAIL_PATCH_EDGE_LANDSCAPE_PASS31
+    long PeekVertexCount() const { return Verts.Size(); }
+    inline unsigned long FindVert(unsigned long pos) const;
+#endif
     inline unsigned long FindWaterVert(unsigned long pos) const;
     inline long GetMainAxisVertexWorldPos(unsigned long index);
     bool PeekIsVertical() const { return Vertical; }
@@ -83,10 +87,45 @@ struct CPatchTesselationEdgeStrip::CWaterFanBaseVertex {
     float          ShoreLookUpArray[12];                        // +0x04
     unsigned short VertexBufferIndex;                           // +0x34
 };
+#ifdef FABLE_RETAIL_PATCH_EDGE_LANDSCAPE_PASS31
+// Inline-budget: Both calls expand in TesselateEdge. Plain inline left the first call in the object.
+FABLE_FORCEINLINE unsigned long CPatchTesselationEdgeStrip::FindVert(unsigned long pos) const {
+        unsigned long i = 0;
+        if (Vertical) {
+            while (i < static_cast<unsigned long>(Verts.Size()) && Verts[i].WorldY < pos) ++i;
+        } else {
+            while (i < static_cast<unsigned long>(Verts.Size()) && Verts[i].WorldX < pos) ++i;
+        }
+        return i;
+    }
+#endif
 inline CPatchTesselationEdgeStrip::CWaterVertex& CPatchTesselationEdgeStrip::GetWaterVertex(unsigned long index) { return WaterVerts[index]; }
 inline CPatchTesselationEdgeStrip::CVertex& CPatchTesselationEdgeStrip::GetVert(unsigned long index) { return Verts[index]; }
 inline CPatchTesselationEdgeStrip::CFanBaseVertex& CPatchTesselationEdgeStrip::GetFanBaseVert(unsigned long index) { return FanBaseVerts[index]; }
 inline CPatchTesselationEdgeStrip::CWaterFanBaseVertex& CPatchTesselationEdgeStrip::GetWaterFanBaseVert(unsigned long index) { return WaterFanBaseVerts[index]; }
+#ifdef FABLE_RETAIL_PASS31_CPATCHTESSELATIONEDGESTRIP_FINDWATERVERT_EARLYOUT
+// Retail opt-in (B24C2, rows 0x00BE4660 / 0x00BE4FE0): the text whose plain /Od build is FableWin.pdb's
+// ?FindWaterVert@CPatchTesselationEdgeStrip@@QBEKK@Z (65 instructions / 194 bytes, byte count and instruction count equal):
+// an early `return 0` on an empty water array, then one while loop per axis (the sibling FindVert, 48i / 140b, is the same
+// while loop without the empty test).
+FABLE_FORCEINLINE unsigned long CPatchTesselationEdgeStrip::FindWaterVert(unsigned long pos) const
+{
+#ifdef FABLE_RETAIL_WATER_SEARCH_COUNT_GUARD_PASS31
+    // FableWin FindWaterVert tests Size() before the cursor is initialized.
+    if (WaterVerts.Size() == 0) return 0;
+    unsigned long i = 0;
+#else
+    unsigned long i = 0;
+    if (WaterVerts.Size() == 0) return 0;
+#endif
+    if (Vertical) {
+        while (i < (unsigned long)WaterVerts.Size() && Verts[WaterVerts[i].LandscapeVertexIndex].WorldY < pos) i++;
+    } else {
+        while (i < (unsigned long)WaterVerts.Size() && Verts[WaterVerts[i].LandscapeVertexIndex].WorldX < pos) i++;
+    }
+    return i;
+}
+#else
 FABLE_FORCEINLINE unsigned long CPatchTesselationEdgeStrip::FindWaterVert(unsigned long pos) const
 {
     unsigned long i = 0;
@@ -101,6 +140,7 @@ FABLE_FORCEINLINE unsigned long CPatchTesselationEdgeStrip::FindWaterVert(unsign
     }
     return i;
 }
+#endif
 inline long CPatchTesselationEdgeStrip::GetMainAxisVertexWorldPos(unsigned long index)
 {
     return Vertical ? Verts[index].WorldY : Verts[index].WorldX;

@@ -3,6 +3,28 @@
 #include "fable_string.h"
 #include "stlport/fable_map.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#ifdef FABLE_RETAIL_CUTSCENE_ACTOR_CLEAR_SIZE_PASS31
+// STLport _tree.h clear. This cast map's retained 00CD3699 instantiation was built for size.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+namespace std {
+typedef pair<const CCharString, CScriptGameResourceObjectScriptedThingBase> FableCutsceneActorEntry;
+template<> inline void _Rb_tree<CCharString, FableCutsceneActorEntry,
+    _Select1st<FableCutsceneActorEntry>, less<CCharString>, allocator<FableCutsceneActorEntry> >::clear(){
+        if(_M_node_count!=0) {
+            _M_erase(static_cast<_Link_type>(this->_M_header._M_data->_M_parent));
+            this->_M_header._M_data->_M_left=this->_M_header._M_data;
+            this->_M_header._M_data->_M_parent=0;
+            this->_M_header._M_data->_M_right=this->_M_header._M_data;
+            _M_node_count=0;
+        }
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_CUTSCENE_SCRIPT_HELPERS_PASS30
 class CSymbolMap;
 class CScriptThing;

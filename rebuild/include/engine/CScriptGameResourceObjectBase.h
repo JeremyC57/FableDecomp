@@ -25,8 +25,12 @@ public:
     // (??0CScriptGameResourceObjectBase@@QAE@XZ) is called from the expanded MovieBase ctor (`call 0x006E7A60; mov [esi],0x01260EF4`).
     CScriptGameResourceObjectBase();
 #endif
+#ifdef FABLE_RETAIL_SCRIPT_RESOURCE_BASE_EXPAND_PASS31
+    // Inline-budget: 00EF5A21 constructs the scripted handle by calling CBaseObject directly.
+    FABLE_FORCEINLINE CScriptGameResourceObjectBase() {}
+#endif
     virtual ~CScriptGameResourceObjectBase() { }                         // slot 0  0x006E70A0 (scalar deleting)
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptGameResourceObjectBase) == 0x8);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CScriptGameResourceObjectBase) == 0x8);
 #endif // FABLE_RETAIL_BASE_OBJECT
 #endif // FABLE_ENGINE_CSCRIPTGAMERESOURCEOBJECTBASE_H

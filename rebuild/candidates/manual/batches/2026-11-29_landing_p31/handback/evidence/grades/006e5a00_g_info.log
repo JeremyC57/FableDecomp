@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006e5a00   WARN RELOC_NAME: ?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ -> 006e55d0 labelled '_unattributed::GetAttachedItem'
+006e5a00   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+006e5a00   WARN RELOC_NAME: ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z -> 00a42830 labelled 'CLipSyncDataBank::GetPEntry'
+006e5a00   RELOCATION_MATCH PASS   FrameUpdate
+WINS: 1
+  006e5a00 RELOCATION_MATCH CScriptConversation::?FrameUpdate@CScriptConversation@@QAEXXZ

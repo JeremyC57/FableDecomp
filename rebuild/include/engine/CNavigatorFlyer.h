@@ -7,6 +7,12 @@
 #include "engine/C3DVector.h"
 class CNavigatorFlyer:public CNavigatorBase {
 public:
+#ifdef FABLE_RETAIL_CNAVIGATORFLYER_CTOR_PASS31
+protected:
+ // Ego_r 00B84070 and FableWin 031A5480 agree on protected access and both references.
+ CNavigatorFlyer(CNavigatorManager&,const CNavigatorExternalInterface&);
+public:
+#endif
  virtual ENavigatorReturn MoveToPos(const C3DVector&,const C3DVector&,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
  virtual ENavigatorReturn MoveToPosProximity(const C3DVector&,const C3DVector&,float,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
  virtual ENavigatorReturn MoveToNavLineOfSightProximity(const C3DVector&,const C3DVector&,float,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
@@ -51,11 +57,11 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CNavigatorFlyer) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CNavigatorFlyer, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CNavigatorFlyer, DestinationPos_X) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CNavigatorFlyer, DestinationPos_Y) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CNavigatorFlyer, DestinationPos_Z) == 0x2c);
+FABLE_STATIC_ASSERT_AT(54, sizeof(CNavigatorFlyer) == 0x30);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CNavigatorFlyer, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CNavigatorFlyer, DestinationPos_X) == 0x24);
+FABLE_STATIC_ASSERT_AT(57, offsetof(CNavigatorFlyer, DestinationPos_Y) == 0x28);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CNavigatorFlyer, DestinationPos_Z) == 0x2c);
 
 #endif // original flyer opt-in
 #endif // FABLE_ENGINE_CNAVIGATORFLYER_H

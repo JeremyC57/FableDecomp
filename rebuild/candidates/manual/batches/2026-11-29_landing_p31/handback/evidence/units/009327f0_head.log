@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009327f0   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 1
+  009327f0 RELOCATION_MATCH std::??$__introsort_loop@

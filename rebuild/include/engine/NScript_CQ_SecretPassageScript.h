@@ -37,7 +37,22 @@ public:
  void SwitchDoorsOnAndOff();
  void BossBlockingPrisonPassage();
  void DoMission();
+#ifdef FABLE_RETAIL_SECRET_PASSAGE_PHASE_ONE_PASS31
+ void PhaseOne()
+ {
+     CScriptGameResourceObjectScriptedThingBase mother;
+     MotherTortureThread();
+     while (!MotherFound) {
+         Game.NewScriptFrame();
+         if (IsActiveThreadTerminating())
+             return;
+     }
+     if (IsActiveThreadTerminating())
+         return;
+ }
+#else
  void PhaseOne();
+#endif
  void PrisonEscape();
  void PrisonThread();
  void EndMission();
@@ -53,7 +68,7 @@ public:
  class CDoorToMothersTortureChamber;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_SecretPassageScript)==0x12c);
+FABLE_STATIC_ASSERT_AT(56, sizeof(NScript::CQ_SecretPassageScript)==0x12c);
 #ifdef FABLE_RETAIL_CQ_SECRETPASSAGESCRIPT_UNDEADTRIGGER
 // NF186 opt-in (q4874 / q4875, rows 0x00DEF700 GetParentScript / 0x00DEF720 OnPredicateFail): the undead-trigger entity script.
 //   Ego_r.pdb layout (struct_layouts_egor.tsv CSP_UndeadTrigger; entity offsets equal retail's, Dinkumware's 16-byte vector is STLport's
@@ -81,7 +96,7 @@ protected:
  CScriptThing TempCreature;                                            // +0x28
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_SecretPassageScript::CSP_UndeadTrigger)==0x34);
+FABLE_STATIC_ASSERT_AT(84, sizeof(NScript::CQ_SecretPassageScript::CSP_UndeadTrigger)==0x34);
 #endif
 #ifdef FABLE_RETAIL_CQ_SECRETPASSAGESCRIPT_CMOTHERTORTURE
 // Row opt-in (0x00DEE2E0 CMotherTorture::Main): the mother-torture entity script. Ego_r.pdb layout (struct_layouts_egor.tsv
@@ -105,6 +120,6 @@ protected:
  CQ_SunnyvaleMasterData* PMasterData;                                  // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_SecretPassageScript::CMotherTorture)==0x1c);
+FABLE_STATIC_ASSERT_AT(108, sizeof(NScript::CQ_SecretPassageScript::CMotherTorture)==0x1c);
 #endif
 #endif

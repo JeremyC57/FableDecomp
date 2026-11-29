@@ -10,6 +10,9 @@ class CTrapDef;
 class CThing;
 class CThingCreatureBase;
 class CTCParamsBase;
+#ifdef FABLE_RETAIL_MELEE_STRIKE_DAMAGE_PASS31
+#include "engine/ETrapType.h"
+#else
 #ifdef FABLE_RETAIL_ICICLE_ASSAULT_PASS30
 // The Ego_d ETrapType enumeration and retail trap-reset path agree on value four.
 enum ETrapType {
@@ -20,6 +23,7 @@ enum ETrapType {
 enum ETrapType;
 #else
 enum ETrapType{};
+#endif
 #endif
 // Layout: complete original Ego2e9da, native96 after three vector reductions.
 class CTCTrapBase:public CTCBase {
@@ -71,6 +75,10 @@ private: ETrapType TrapType;
 };
 #ifdef FABLE_RETAIL_ICICLE_ASSAULT_PASS30
 inline void CTCTrapBase::SetTrapType(ETrapType type) { TrapType = type; }
+#endif
+#ifdef FABLE_RETAIL_MELEE_STRIKE_DAMAGE_PASS31
+#include "engine/CTrapDef.h"
+inline const CTrapDef& CTCTrapBase::GetTrapDef() const { return *PTrapDef; }
 #endif
 inline ETCInterfaceType FABLE_FASTCALL CTCTrapBase::StatGetInterfaceType(){return TCI_TRAP;}
 FABLE_STATIC_ASSERT_AT(67,sizeof(CTCTrapBase)==96);

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00932370   MATCH            PASS   _Push_heap
+
+WINS: 1
+  00932370 MATCH _global::_Push_heap

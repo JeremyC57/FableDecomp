@@ -1,0 +1,44 @@
+{
+ "addr": "00931390",
+ "leaf": "?Update@CAIStateGroup_MinionReactToCriminal@@UAEXXZ",
+ "graded_symbol": "?Update@CAIStateGroup_MinionReactToCriminal@@UAEXXZ",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [
+  "RELOC_NAME: ?IsLocked@CThingBuilding@@QBE_NXZ -> 0082de20 labelled 'CThingBuilding::HasBusyOccupants'",
+  "RELOC_NAME: ?IsLockable@CThingBuilding@@QBE_NXZ -> 0082dd90 labelled 'CThingBuilding::HasOccupants'"
+ ],
+ "vftables": [
+  {
+   "symbol": "??_7?$CIntelligentPointer@VCThing@@@@6B@",
+   "address": "01238c6c",
+   "how": "bound",
+   "obj_slots": 1,
+   "retail_run": 1,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@",
+   "address": "01237f1c",
+   "how": "bound",
+   "obj_slots": 1,
+   "retail_run": 1,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  }
+ ],
+ "strong_defs": [
+  {
+   "symbol": "?OrderByHeight2@@YI_NPBVCThing@@0@Z",
+   "code": true,
+   "hits": []
+  }
+ ]
+}

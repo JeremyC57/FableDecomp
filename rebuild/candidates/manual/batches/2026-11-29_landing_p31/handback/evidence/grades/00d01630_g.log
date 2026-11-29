@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00d01630   RELOCATION_MATCH PASS   Main
+WINS: 1
+  00d01630 RELOCATION_MATCH NScript::CQ_BanditCampScript::CGate1GuardOuter::?Main@CGate1GuardOuter@CQ_BanditCampScript@NScript@@EAEXXZ

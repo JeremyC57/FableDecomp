@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00732d00   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00732d00   WARN SHARED_HEADER_AVAILABLE CTCWeatherVane (engine/CTCWeatherVane.h)
+00732d00   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 1
+  00732d00 RELOCATION_MATCH CTCWeatherVane::?OnInitialActivate@CTCWeatherVane@@QAEXXZ

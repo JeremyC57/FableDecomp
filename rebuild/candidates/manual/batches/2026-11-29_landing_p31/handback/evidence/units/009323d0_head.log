@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009323d0   MATCH            PASS   __unguarded_insertion_sort_aux
+
+WINS: 1
+  009323d0 MATCH std::??$__unguarded_insertion_sort_aux@

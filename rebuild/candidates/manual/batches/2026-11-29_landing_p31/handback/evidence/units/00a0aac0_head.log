@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00a0aac0   WARN SHARED_HEADER_AVAILABLE CRenderManager (engine/CRenderManager.h)
+00a0aac0   MATCH            PASS   Nop_ret0_00a0aac0
+
+WINS: 1
+  00a0aac0 MATCH _global::OnViewportChanged

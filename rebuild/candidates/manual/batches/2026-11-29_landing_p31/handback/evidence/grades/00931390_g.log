@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00931390   WARN RELOC_NAME: ?IsLocked@CThingBuilding@@QBE_NXZ -> 0082de20 labelled 'CThingBuilding::HasBusyOccupants'
+00931390   WARN RELOC_NAME: ?IsLockable@CThingBuilding@@QBE_NXZ -> 0082dd90 labelled 'CThingBuilding::HasOccupants'
+00931390   RELOCATION_MATCH PASS   Update
+WINS: 1
+  00931390 RELOCATION_MATCH CAIStateGroup_MinionReactToCriminal::?Update@CAIStateGroup_MinionReactToCriminal@@UAEXXZ

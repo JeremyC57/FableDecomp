@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00642aa0   WARN RELOC_NAME: ??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_OverlappingArea@@@CThingSearchTools@@QBEXABVCThingFilter_OverlappingArea@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z -> 006437d0 labelled 'CThingSearchTools::GetAllThings<CThingBuilding, std::vector<CThingBuilding *, std::allocator<CThingBuilding *>>, CThingFilter_OverlappingArea>'
+00642aa0   RELOCATION_MATCH PASS   PopulateMinimapThemeList
+WINS: 1
+  00642aa0 RELOCATION_MATCH CMinimapData::?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z

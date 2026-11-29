@@ -21,9 +21,19 @@ class CLandscapeBackgroundDynamicBuildTemplate;
 class CLandscapeBackgroundTreeNode;
 class CRGBColour;
 
+#ifdef FABLE_RETAIL_PASS31_CENGINELANDSCAPEMAP_GETEDGESTRIP
+class CPatchTesselationEdgeStrip;
+enum LANDSCAPE_EDGE_STRIP_SIDE;                                          // MS forward enum
+#endif
 #pragma pack(push, 1)
 class CEngineLandscapeMap {
 public:
+#ifdef FABLE_RETAIL_PASS31_CENGINELANDSCAPEMAP_GETEDGESTRIP
+    // Retail opt-in (B24C2, rows 0x00BE4660 / 0x00BE4FE0 CWaterPatchTesselatorBase<T>::TesselateEdge): out of line at 0x00BDC980
+    // (manifest functions.tsv; Ego_r.pdb 0x009B52B0 / FableWin.pdb 0x02CC93B0
+    // ?GetEdgeStrip@CEngineLandscapeMap@@QAEPAVCPatchTesselationEdgeStrip@@JJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z). Declaration only.
+    CPatchTesselationEdgeStrip* GetEdgeStrip(long x, long y, long length, LANDSCAPE_EDGE_STRIP_SIDE side);   // 0x00BDC980
+#endif
 #ifdef FABLE_RETAIL_BACKGROUND_VERTEX_HELPERS_PASS28
     C3DVector PeekWorldPosition() const;
 #endif

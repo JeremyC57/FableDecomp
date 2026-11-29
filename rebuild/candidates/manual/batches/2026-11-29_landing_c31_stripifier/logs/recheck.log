@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009b4a20   RELOCATION_MATCH PASS   push_back
+00f3b970   RELOCATION_MATCH PASS   StripUnusedVerts
+
+WINS: 2
+  009b4a20 RELOCATION_MATCH std::vector<unsigned short>::?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z
+  00f3b970 RELOCATION_MATCH CTriangleStripifier2::?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z

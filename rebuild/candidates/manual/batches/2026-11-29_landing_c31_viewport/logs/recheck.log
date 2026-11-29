@@ -1,0 +1,13 @@
+addr       parity           behav  name
+009bef80   WARN RELOC_NAME: ?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ -> 009c1220 labelled 'sub_009c1220'
+009bef80   WARN RELOC_NAME: ?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ -> 00a0aac0 labelled '_global::Nop_ret0_00a0aac0'
+009bef80   RELOCATION_MATCH PASS   SetViewport
+009c1220   MATCH            PASS   sub_009c1220
+00a0aac0   MATCH            PASS   Nop_ret0_00a0aac0
+00b869a0   RELOCATION_MATCH PASS   FinishDisplacementRendering
+
+WINS: 4
+  009bef80 RELOCATION_MATCH CDisplayManager::?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z
+  009c1220 MATCH _gapscan::?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ
+  00a0aac0 MATCH _global::?OnPostViewportChanged@CRenderManagerCore@@QAEXXZ
+  00b869a0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ

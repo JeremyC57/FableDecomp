@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_zero@@3MB	0122dedc	00732d00	C31L: the unit no longer binds the g_zero stand-in

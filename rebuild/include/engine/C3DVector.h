@@ -41,6 +41,30 @@ extern const float DELTA_NOTIONAL_ZERO;                                 // 0x012
 // exponent (0x17C - e) / 2, the 128-entry mantissa table 0x013CE558, one Newton step with 3.0f / 0.5f), the body the landed
 // 0x007AF0F0 / 0x006B3030 rows model locally.
 extern unsigned long GFastOneOverSqrtTable[128];                        // 0x013CE558
+#ifdef FABLE_RETAIL_EPIC_SPELL_ROOT_PASS31
+#include <string.h>
+namespace fable_detail {
+template<class To, class From>
+FABLE_FORCEINLINE To CopyRepresentation(const From& from)
+{
+    FABLE_STATIC_ASSERT(sizeof(To) == sizeof(From));
+    To to;
+    memcpy(&to, &from, sizeof(to));
+    return to;
+}
+}
+// Inline-budget: both FrameUpdate leaves expand all three reciprocal-root calls.
+// FableWin 01ACE0A0 uses the exponent, mantissa lookup, then one Newton step.
+FABLE_FORCEINLINE float FABLE_FASTCALL GFFastOneOverSqrt(float n)
+{
+    unsigned int bits = fable_detail::CopyRepresentation<unsigned int>(n);
+    unsigned int exponent = (0x17c - ((bits >> 23) & 0xff)) >> 1;
+    unsigned int fraction = GFastOneOverSqrtTable[(bits >> 17) & 0x7f];
+    unsigned int estimate = (exponent << 23) | (fraction << 15);
+    float r = fable_detail::CopyRepresentation<float>(estimate);
+    return (3.0f - ((r * r) * n)) * r * 0.5f;
+}
+#else
 #if (defined(FABLE_RETAIL_GFFASTONEOVERSQRT_HOST_BITS_PASS23) && !defined(_MSC_VER)) || \
     defined(FABLE_RETAIL_GFFASTONEOVERSQRT_PORTABLE_BITS_PASS26)
 // Host portability: the original unsigned-long bit word is32bits on VC7.1.
@@ -157,6 +181,7 @@ FABLE_FORCEINLINE float __fastcall GFFastOneOverSqrt(float value){unsigned long 
 #endif
 #endif
 #endif // FABLE_RETAIL_GFFASTONEOVERSQRT_HOST_BITS_PASS23
+#endif // FABLE_RETAIL_EPIC_SPELL_ROOT_PASS31
 #ifdef FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
 #if defined(FABLE_RETAIL_C3DVECTOR_SQUARE_GROUPED_PASS23)
 // Original GFSqr float helper; preserve its product as one arithmetic expression.
@@ -252,6 +277,10 @@ public:
 #ifndef FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #ifdef FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
     // Original donor018BFF40 and BPREL record p.
+#ifdef FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORCEINLINE_PASS25
+    // Both retail spell FrameUpdate leaves expand this copy at every site.
+    FABLE_FORCEINLINE
+#endif
     C3DVector(const C3DVector& p){X=p.X;Y=p.Y;Z=p.Z;}
 #else
     #ifdef FABLE_RETAIL_CTCTARGETINGAI_ATTACK
@@ -591,6 +620,11 @@ public:
 #endif
 #ifdef FABLE_RETAIL_C3DVECTOR_ACCURATE_MAGNITUDE
     // Original FableWin01d99fb0 and both PDB signatures; named squared sum.
+#ifdef FABLE_RETAIL_SHADOW_ACCURATE_MAGNITUDE_PASS31
+    // FableWin 01D99FB0 calls GFRoot and has no named local.
+    // Bracket: grouping the three square products restores the two final PostMultiply expansions at 00B4EDD0 and 00B4EEA4.
+    FABLE_VECTOR_INLINE float GetAccurateMagnitude() const { return GFRoot((X*X) + (Y*Y) + (Z*Z)); }
+#else
 #ifdef FABLE_RETAIL_FIREBALL_MAGNITUDE_HELPER_PASS30
     // FableWin GetAccurateMagnitude sums X, Y and Z before calling GFRoot.
     FABLE_VECTOR_INLINE float GetAccurateMagnitude() const {
@@ -616,6 +650,7 @@ public:
     FABLE_VECTOR_INLINE float GetAccurateMagnitude()const {float magnitude=X*X+Y*Y+Z*Z;return (float)sqrt(magnitude);}
 #endif
 #endif
+#endif // FABLE_RETAIL_SHADOW_ACCURATE_MAGNITUDE_PASS31
 #endif
 #if defined(FABLE_RETAIL_C3DVECTOR_MAGNITUDE_X_THEN_YZ)
     // Retail opt-in (egod e03, row 0x008E5D40 CTCPhysicsStandard::Move): the named squared sum as X plus the Y/Z pair. There retail loads

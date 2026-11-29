@@ -1,0 +1,161 @@
+{
+ "addr": "00ef5ff0",
+ "leaf": "?Main@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ",
+ "graded_symbol": "?Main@CCinemaMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ",
+ "graded_is_leaf": true,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "vftables": [
+  {
+   "symbol": "??_7CScriptThing@@6B@",
+   "address": "01238c8c",
+   "how": "bound",
+   "obj_slots": 79,
+   "retail_run": 79,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 34,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CEntityScriptBase@@6B@",
+   "address": "012c3224",
+   "how": "bound",
+   "obj_slots": 7,
+   "retail_run": 7,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 4,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CCinemaMan@CPersonalScript_EmptyScript@NScript@@6B@",
+   "address": "012f6188",
+   "how": "leaf_slot_search(slot 1)",
+   "obj_slots": 7,
+   "retail_run": 21,
+   "stop": "non_code_dword",
+   "next_slot_name": "NScript::CPersonalScript_EmptyScript::CKillMan::`scalar deleting destructor'",
+   "slots_checked": 4,
+   "slots_neq": [],
+   "verdict": "OK(next dword is another class: adjacent tables, no RTTI)"
+  },
+  {
+   "symbol": "??_7CScriptGameResourceObjectScriptedThingBase@@6B@",
+   "address": "0127094c",
+   "how": "bound",
+   "obj_slots": 30,
+   "retail_run": 30,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 21,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@",
+   "address": "012e1b70",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 3,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@",
+   "address": "012f6628",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 3,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@",
+   "address": "012f6780",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 3,
+   "stop": "next_bound_vftable",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@",
+   "address": "012f678c",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 3,
+   "stop": "next_bound_vftable",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CPredicateBase@NScript@@6B@",
+   "address": "012c2ff4",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 3,
+   "stop": "next_bound_vftable",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@",
+   "address": "012f6798",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 3,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  },
+  {
+   "symbol": "??_7CIsThingAlive@NScript@@6B@",
+   "address": "012c32f0",
+   "how": "bound",
+   "obj_slots": 3,
+   "retail_run": 10,
+   "stop": "non_code_dword",
+   "next_slot_name": "NScript::CPersonalScript_GlobalThingsScript::CKG_Gate::`scalar deleting destruct",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK(next dword is another class: adjacent tables, no RTTI)"
+  },
+  {
+   "symbol": "??_7CScriptGameResourceObjectBase@@6B@",
+   "address": "0126008c",
+   "how": "bound",
+   "obj_slots": 2,
+   "retail_run": 2,
+   "stop": "non_code_dword",
+   "next_slot_name": "",
+   "slots_checked": 0,
+   "slots_neq": [],
+   "verdict": "OK"
+  }
+ ],
+ "strong_defs": [
+  {
+   "symbol": "?GetCinemaManAllocator@?A0xb2b5f4ef@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCPersonalScript_EmptyScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ",
+   "code": true,
+   "hits": []
+  }
+ ]
+}

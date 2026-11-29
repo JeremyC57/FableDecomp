@@ -27,6 +27,11 @@ private: // Both complete original PDB types: Thing is private; see sol_cisthing
     CScriptThing Thing;                                                  // +0x04
 };
 }
+#ifdef FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31
+namespace NScript {
+inline CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) {}
+}
+#endif
 #ifdef FABLE_RETAIL_CISTHINGALIVE_BANDIT_OWNERS_PASS27
 namespace NScript {
 inline CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) {}

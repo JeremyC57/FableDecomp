@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00b869a0   WARN SHARED_HEADER_AVAILABLE CRenderTarget (engine/CRenderTarget.h)
+00b869a0   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00b869a0   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectDisplacementRenderer (engine/CEngineScreenEffectDisplacementRenderer.h)
+00b869a0   RELOCATION_MATCH PASS   FinishDisplacementRendering
+
+WINS: 1
+  00b869a0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::FinishDisplacementRendering

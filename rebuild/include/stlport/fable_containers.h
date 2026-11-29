@@ -1115,6 +1115,10 @@ public:
     // Inline-budget: retail expands this vector operation inside IsControlInputSharedBetweenGameActions.
     FABLE_FORCEINLINE
 #endif
+#ifdef FABLE_RETAIL_KRAKEN_PUSH_BACK_PASS31
+    // Retail 00DF5000 expands the original push_back and calls _M_insert_overflow at 008AD5F0.
+    FABLE_FORCEINLINE
+#endif
     void push_back(const _Tp& x) {
         if(this->_M_finish!=this->_M_end_of_storage._M_data) {
             _Construct(this->_M_finish,x); ++this->_M_finish;
@@ -1226,7 +1230,19 @@ public:
 #endif
 #endif
 #endif
-#if defined(FABLE_RETAIL_PALETTE_BUILD_PASS30)
+#if defined(FABLE_RETAIL_UISTATE_VECTOR_TRANSFER_PASS31)
+    // Inline-budget: TransferVectorOfSubComponents expands the one-argument wrapper,
+    // calls the value overload, and calls the ordinary CUIStateDef destructor at cleanup.
+    FABLE_FORCEINLINE void resize(size_type n) {
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+        resize(n,_Tp());
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    }
+#elif defined(FABLE_RETAIL_PALETTE_BUILD_PASS30)
     // Inline-budget: retail 00888A60 expands the original one-argument STLport wrapper.
     FABLE_FORCEINLINE void resize(size_type n) { resize(n,_Tp()); }
 #elif defined(FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL)
@@ -1465,7 +1481,12 @@ template<class _Tp,class _Alloc> __declspec(noinline) void vector<_Tp,_Alloc>::r
         const size_type old_size=size();
         _Tp* tmp;
         if(this->_M_start) {
+#ifdef FABLE_RETAIL_CTCTALK_ANIM_RESERVE_CONST_PASS31
+            // STLport copies the original CAnimInit range through const iterators.
+            tmp=_M_allocate_and_copy(n,static_cast<const _Tp*>(this->_M_start),static_cast<const _Tp*>(this->_M_finish));
+#else
             tmp=_M_allocate_and_copy(n,this->_M_start,this->_M_finish);
+#endif
             _M_clear();
         } else {
             tmp=this->_M_end_of_storage.allocate(n);
@@ -2525,6 +2546,12 @@ template<class _BI1,class _BI2> inline _BI2 copy_backward(_BI1 first,_BI1 last,_
     return __copy_backward(first,last,result,random_access_iterator_tag(),(ptrdiff_t*)0);
 }
 #endif
+#ifdef FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
+// STLport pointer copy_backward dispatch. The native pointer insertion sort shifts a trivial range with memmove.
+template<class T> inline T* copy_backward(T* first,T* last,T* result) {
+    return __copy_backward_ptrs(first,last,result,typename __type_traits<T>::has_trivial_assignment_operator());
+}
+#endif
 template<class _RandomAccessIter,class _Tp,class _Compare>
 _RandomAccessIter FABLE_STLP_FASTCALL __unguarded_partition(_RandomAccessIter first,_RandomAccessIter last,_Tp pivot,_Compare comp) {
     for(;;) {
@@ -2773,6 +2800,9 @@ inline void push_heap(_RandomAccessIterator first,_RandomAccessIterator last,_Co
 template <class _RandomAccessIterator, class _Distance,
           class _Tp, class _Compare>
 void
+#ifdef FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+FABLE_STLP_FASTCALL
+#endif
 __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex,
               _Distance __len, _Tp __val, _Compare __comp)
 {

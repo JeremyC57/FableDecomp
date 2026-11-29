@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00732d00   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 1
+  00732d00 RELOCATION_MATCH CTCWeatherVane::?OnInitialActivate@CTCWeatherVane@@UAEXXZ

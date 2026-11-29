@@ -52,3 +52,19 @@ integer ~40. Total since 2026-11-28: agree_pdb 31,023 -> 31,267 (+244).
 **NF490.** 75 rows, the best yield of the round: 68 access-only self fixes under R488-3 (own-class slot instead of an RTTI label), 5 empty-model rows, 2 inherited slots. Total since 2026-11-28: agree_pdb 31,023 -> 31,336 (+313).
 
 **NF491.** 87 rows of self retypes (85 selves, 8 units with callers), the largest batch set of the round; 9 rows need a shared-header edit (T3), the class-type family is a port (R491-4). Total since 2026-11-28: agree_pdb 31,023 -> 31,396 (+373). Codex pass 31 is being verified (agent C31L) and lands next; no new row-editing naming agent until its headers are in.
+
+**Codex pass 31 landing.** Agent C31L verified the 57 reserved rows in a sandbox; 8 land (7 by vland, 0x009BEF80 in the viewport unit, which
+takes the landed asm_bake row to plain C++), with the weather-vane and stripifier units and Codex's common header patch (84 changed, 17 new;
+SalFrame.h stays out). Coordinator checks: own equivalence run (4 rows change input, byte-identical; control 20 of 20), oracles re-cut
+from Fable.exe, a regrade from the repo of the 18 changed rows (all MATCH / RELOCATION_MATCH, tests PASS), tracker 0 new splits,
+bindings / funclets / S units / descriptive names clean. Catalog relabels 0x00A0AAC0 CRenderManagerCore::OnPostViewportChanged (its old
+best-guess line removed) and 0x009C1220 boost::scoped_ptr<CRenderManager>::get (one-source FableWin, registered). 49 rows stay CODEX31:
+17 differ, 11 LNK2005 against landed strong definers (12 c31 header-port lines booked in T3), 6 tracker splits needing Codex's ungranted
+companions, 5 pk_all NEQ, 3 purity (incl. 0x00C6B260 under ASM_RULES), 3 bounds (owner: catalog entries at 0x009322B0, 0x00797740,
+0x00797750, 0x00C724F0), 4 single holds. Total since 2026-11-28: agree_pdb 31,023 -> 31,402 (+379).
+
+**NF492 (research).** A control for NF490's vote: 98.3% precision with 1-5 decoys, a coin flip with 6+, blind inside one object. New
+discriminators under the same control (object extent, definition-order bracket, donor-caller match) gave 0 wrong. All 32 claimed-name rows
+are decided (11 the row owns the name, 19 another address, 2 neither); R491-5 (0x006BC4D0 owns SetMiniMapRegionExitTextOffsetX) and
+R491-7 (0x004C7580 owns CThing::SetCurrentMapNumber) proven; 37 PROVEN NAME_FIXES. R489-4: none of the 5 lines can take `self->Member`
+before its own self retype; 0x009A73B0 can take a delete expression now. The 0x0095A3B0..0x0095A420 gap needs a four-way catalog split.

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009c1220   MATCH            PASS   sub_009c1220
+
+WINS: 1
+  009c1220 MATCH _gapscan::?get@?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ

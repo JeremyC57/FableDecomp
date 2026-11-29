@@ -1,0 +1,4 @@
+addr       parity           behav  name
+00988e80   RELOCATION_MATCH PASS   UpdateLocalisedSphereMapping
+WINS: 1
+  00988e80 RELOCATION_MATCH CShaderRenderManager::?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ

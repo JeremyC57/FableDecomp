@@ -39,6 +39,11 @@ private:
     float Scale;
     float OO_Scale;
 public:
+#ifdef FABLE_RETAIL_MESH_OBJECT_POSITION_CTOR_PASS31
+    // Ego_r 00b80a30 and FableWin 031d1160 agree on the counted mesh and both const references.
+    CPhysicsMeshObject(const CIVCountedPointer<const CPhysicsMesh>& mesh, const C3DVector& position,
+                       const class CRightHandedSet& axes, float scale);
+#endif
     virtual ~CPhysicsMeshObject();
 #ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_NAVIGATIONLINELEVELS
     // NF394 opt-in (rows 0x00A127C0 / 0x006A4F10): Ego_r.pdb (0x00B80500, lib_physics_mesh_object_2.obj, 8 bytes) / FableWin.pdb
@@ -51,6 +56,15 @@ public:
 #ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_ZEDGE
     // wf18 (row 0x007EB6A0): Ego_r.pdb ?GetBoundingBoxZEdge@CPhysicsMeshObject@@QBE?AVC3DVector@@XZ, out of line at 0x00A11BA0 (landed).
     C3DVector GetBoundingBoxZEdge() const;  // 0x00A11BA0
+#endif
+#ifdef FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
+    // Both donor publics and both calls in the transition-point loop.
+    void GetAllHelperPointNames(std::vector<CCharString>& names) const;
+    C3DVector GetHelperPointPositionStatic(const CCharString& name, long index) const;
+#endif
+#ifdef FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
+    // Both donor PDBs declare this const reference and signed layer index.
+    void GetNavigationLineList(std::vector<C2DLineF>& lines, long layer) const;
 #endif
     bool HasContainmentVolume(const CCharString&) const;
     bool GetPointIntersectionFromTo(const C3DVector&,const C3DVector&,CMeshIntersectionData&) const;

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00932420   RELOCATION_MATCH PASS   __adjust_heap
+
+WINS: 1
+  00932420 RELOCATION_MATCH std::??$__adjust_heap@

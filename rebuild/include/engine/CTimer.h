@@ -63,7 +63,13 @@ FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) {
     pDSTGame->SetTimer(TimerIndex, time);
     return *this;
 }
+#ifdef FABLE_RETAIL_BANDIT_FORGER_TIMER_PASS31
+// Inline-budget: the timer comparison in CBanditForger::Main expands the virtual GetTimer call at 00D0C6EE.
+FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
+inline bool CTimer::operator<=(long seconds) const { return GetTime() <= seconds; }
+#else
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
+#endif
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT
@@ -83,5 +89,9 @@ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 inline bool CTimer::operator==(long seconds) const { return GetTime() == seconds; }
+#endif
+#ifdef FABLE_RETAIL_HERO_SOULS_ARENA_TIMER_CTOR_PASS31
+// The original timer uses interface slot 87 in this quest allocation; its destructor is a separate call.
+inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 #endif
 #endif // FABLE_ENGINE_CTIMER_H

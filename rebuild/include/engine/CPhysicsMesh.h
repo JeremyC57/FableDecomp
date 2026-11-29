@@ -39,8 +39,15 @@ class C3DMeshVolume;
 #include "engine/CSymbolMap.h"
 class C3DMeshFile;
 #endif
+#ifdef FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
+class CCharString;
+#include "stlport/fable_containers.h"
+#endif
 class CPhysicsMesh : public CIVCountedPointeeBase {
 public:
+#ifdef FABLE_RETAIL_NAVIGATION_MESH_HELPER_CALLERS_PASS31
+    void GetAllHelperPointNames(std::vector<CCharString>& names) const;
+#endif
     virtual ~CPhysicsMesh();
 #ifdef FABLE_RETAIL_CPHYSICSMESH_CAST_PASS29
     bool GetPointIntersectionFromTo(const C3DVector&, const C3DVector&, CMeshIntersectionData&) const;

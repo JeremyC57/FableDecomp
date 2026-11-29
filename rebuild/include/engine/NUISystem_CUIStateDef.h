@@ -53,3 +53,17 @@ FABLE_STATIC_ASSERT(offsetof(CUIStateDef,GraphicIndex)==0x3c);
 FABLE_STATIC_ASSERT(offsetof(CUIStateDef,ChildrenNotAffected)==0x6c);
 }
 #endif
+
+#if defined(FABLE_RETAIL_PASS31_CUISTATEDEF_CTOR_BODY) && !defined(FABLE_RETAIL_PASS31_CUISTATEDEF_CTOR_BODY_DEFINED)
+#define FABLE_RETAIL_PASS31_CUISTATEDEF_CTOR_BODY_DEFINED
+inline NUISystem::CUIStateDef::CUIStateDef() {
+    GraphicIndex=0;
+    Position.X=0;Position.Y=0;
+    Zoom.X=1;Zoom.Y=1;
+    Colour.R=1;Colour.G=1;Colour.B=1;Colour.A=1;
+    UpdateTime=-1;
+    StateChangeType=STATE_CHANGE_SIMULTANEOUS;
+    StateChangeFlag=7;
+    LinearChange=false;
+}
+#endif

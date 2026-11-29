@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
-#ifdef FABLE_RETAIL_CCREATUREACTION_RELEASEANDLOOPUNHOLYPOWERSPELL_VIRTUAL_MODEL
+#if defined(FABLE_RETAIL_CCREATUREACTION_RELEASEANDLOOPUNHOLYPOWERSPELL_VIRTUAL_MODEL) || defined(FABLE_RETAIL_CCREATUREACTION_UNHOLYPOWER)
 // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
 // 0x0127F0EC (RTTI .?AVCCreatureAction_ReleaseAndLoopUnholyPowerSpell@@ : CCreatureAction_BuildUpUnholyPowerSpell), 81 slots; the declared slots are this class's overrides (RTTI-port labels name CCreatureAction_ReleaseAndLoopUnholyPowerSpell); every other slot stays the base's.
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
@@ -21,6 +21,9 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseAndLoopUnholyPowerSpell : public CCreatureAction_BuildUpUnholyPowerSpell {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNHOLYPOWER
+    CCreatureAction_ReleaseAndLoopUnholyPowerSpell(CThingCreatureBase& creature);
+#endif
     virtual void PerformAction();                                         // slot 3 0x008BDCB0 ?PerformAction@CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BECC0 ?Clone@CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x008BDCC0 ?IsToEvadeAllHits@CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UBE_NXZ
@@ -30,7 +33,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ReleaseAndLoopUnholyPowerSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_ReleaseAndLoopUnholyPowerSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseAndLoopUnholyPowerSpell {

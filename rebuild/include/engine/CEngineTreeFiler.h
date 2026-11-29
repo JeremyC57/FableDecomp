@@ -39,6 +39,10 @@ class CEngineTreeFilerBase {
   CNodeHeader* Parent;
  };
 public:
+#ifdef FABLE_RETAIL_PASS31_TREEFILER_CONSTRUCTOR
+ // Both donor publics name the original public default constructor.
+ CEngineTreeFilerBase();
+#endif
  FABLE_FORCEINLINE unsigned long FindID(unsigned long* key)
  {
   CNodeHeader* node = FindNode(BaseNode, key);

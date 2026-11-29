@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00f3b970   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00f3b970   WARN SHARED_HEADER_AVAILABLE CTriangleStripifier2 (engine/CTriangleStripifier2.h)
+00f3b970   WARN RELOC_NAME: ?InsertGrow@?$CArray@G@@QAEXPAGABGABUSScalarTag@@K_N@Z -> 005135d0 labelled 'std::vector<unsigned short,std::allocator<unsigned short> >::_M_insert_overflow'
+00f3b970   RELOCATION_MATCH PASS   StripUnusedVerts
+
+WINS: 1
+  00f3b970 RELOCATION_MATCH CTriangleStripifier2::?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z
