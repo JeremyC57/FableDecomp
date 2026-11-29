@@ -46,3 +46,11 @@ and Codex's 30 plain-C++ spellings, which carry Codex's own grades (all DIFFER) 
 ## Lead
 The SDK names 0x00C6B490 `salFrameFloatToIntInplace`. It is currently descriptive (ConvertFloat128BlockToIntInPlace) and is a
 name-fix candidate for the naming queue.
+
+## Post-landing checks (2026-11-29, after the advisor review)
+- **Strict headers** (`LANDVERIFY_STRICT_HEADERS=1` + strict leaf, recheck on HEAD): 0x00C6B490 and 0x00C6B260 both RELOCATION_MATCH PASS.
+- **Portable build:** with `/DFABLE_PORTABLE`, the owner and the thin row both compile, and neither object holds a cvtps2dq / cvtps2pi /
+  emms / stmxcsr / ldmxcsr instruction.
+- **s_unit_check:** 208 units, 0 failed.
+- **Rule 4 per loop:** the SSE2 loop has 12 distinct intrinsic spellings, and the SSE loop 10, i09 being i03 under /arch:SSE2. Two
+  more SSE spellings, i13 and i14, were added to ATTEMPTS_00C6B260.tsv once graded.
