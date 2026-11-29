@@ -1,0 +1,2 @@
+address	kept	folded	evidence
+00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ	NF501 R498-5 pilot: both bodies compiled (VC7.1 /O2 /Oy, LANDVERIFY_STRICT_LEAF=1) grade RELOCATION_MATCH at 0x00A01C10 with the same object bytes (sha1 ef92c7637412) and the same relocations (??_7CBaseIntelligentPointer@@6B@ -> 0x0129C95C, ??3@YAXPAX@Z -> 0x00BFE9BC); retail ??_G of CIntelligentPointer<CParticleEmitter> (0x006548A5, vftable 0x0125A26C) calls 0x00A01C10; kept = Ego_r + FableWin, folded = FableWin (debug, unfolded) only

@@ -281,3 +281,4 @@ baseline at the same commit; 0 new splits each and combined.
   - HP6's 258 local models and 204 missing declarations.
 - **Change:** the header lane's standing order becomes scripted local-model ports. HP7 launched on that.
 - **New coordinator tool:** `coordinator/defcheck.py`, for `??_7` definers and the R499-2 callee check, with a planted control.
+- **R501-3 fold list landed:** `rebuild/oracles/fold_list.tsv` (0x00A01C10). The two PDB-named bodies compile to the same 52 bytes and relocations and both grade at 0x00A01C10. Exactly one move: split_pdb_multi -> split_fixable (T1); the control (patch with no list) moves nothing.
