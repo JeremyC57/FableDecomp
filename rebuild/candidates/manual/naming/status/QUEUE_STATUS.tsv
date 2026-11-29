@@ -10562,7 +10562,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13399	land1123nf304	009fc5c0	??1CResourceList@@UAE@XZ	partial	??1CResourceList || ??1CResourceList@@QAE@XZ
 13400	land1123nf304	009ba110	?ReadAsStringUntilString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z	closed	
 13401	land1123nf304	009f35d0	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	partial	CanDoProperSignedConversion
-13402	land1123nf304	009f36e0	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z	partial	CopyFromUnsignedDataToSignedSurface
+13402	land1123nf304	009f36e0	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z	closed	
 13403	land1123nf304	0082e780	??1CScriptedMapBrush@@UAE@XZ	closed	
 13405	land1123nf305	0048da30	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	partial	?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ
 13406	land1123nf305	00730c00	?Open@CTCDoor@@IAEX_N@Z	partial	?Open@CTCDoor_Methods@@QAEX_N@Z || Open
