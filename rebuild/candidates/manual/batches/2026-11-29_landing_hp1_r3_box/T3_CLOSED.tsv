@@ -1,0 +1,3 @@
+source	address	unit	reason
+c31p	0x00434740	header port	landed strong definition of the header-inline C2DBoxI ctor (C2DCoordI const&,long) blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00642AA0
+c31p	0x0049C810	header port	landed strong definition of the header-inline C2DBoxI::ClipTo blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00642AA0

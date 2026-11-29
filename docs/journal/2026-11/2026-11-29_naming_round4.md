@@ -124,3 +124,16 @@ HasPhysicsMesh / IsValid, IsDegenerate); agree_pdb 31,428, 0 new splits.
 **nf494 b2 + Codex 0x00A19430 landed.** The binder units 0x00A198C0 (the anonymous datum 0x01397130; the table and registry carry the
 landing hash) and 0x008508B0 (ABE self), then the Codex row GetRandomNavigablePos (RELOCATION_MATCH, genuine): agree_pdb 31,430,
 0 new splits. RESERVED.tsv of pass 31 now records 0x00A19430 and 0x00C6B260 as landed.
+
+**HP1 landed (header ports).** 2 headers (3 FACTORY opt-in lines), 8 units (26 landed rows: the 19 R3 definers now emit their shared
+header bodies pick-any, plus the missile unit, whose single ReleaseMissile owner is 0x008D5790), then 12 Codex pass 31 rows. The 12
+include the 11 LNK2005 rows and 0x008D5AA0, all RELOCATION_MATCH PASS and genuine. agree_pdb 31,430 -> 31,447, 0 new splits, and the
+0x007BED50 split closes.
+
+Rulings on HP1's questions (advisor, as the expert game RE):
+- The three scaffolding forms are accepted (0x008D5790 grades its own leaf under strict-leaf).
+- The FACTORY line edits are accepted.
+- The extra pick-any copies are accepted on pk_all 0 NEQ.
+- T3: the 19 port lines were retagged c31p and released alone; the nf294 / nf303 / nf326 binder lines were restored.
+- The 3 remaining duplicates go to HP2, and the 0x0042D9E0 AAE fix waits for a second source.
+- Items 3 and 4 go to HP2.

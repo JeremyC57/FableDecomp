@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00d014c0   RELOCATION_MATCH PASS   Alloc
+00d071f0   RELOCATION_MATCH PASS   Alloc
+00d07340   RELOCATION_MATCH PASS   Alloc
+00d08e50   RELOCATION_MATCH PASS   Alloc
+00d0c2c0   RELOCATION_MATCH PASS   Alloc
+00d1dcc0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 6
+  00d014c0 RELOCATION_MATCH NScript::CQ_BanditCampScript::CGate1GuardOuter::?Alloc@CGate1GuardOuter@CQ_BanditCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d071f0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CGate2Guard1::?Alloc@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d07340 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CGate3Guard::?Alloc@CGate3Guard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d08e50 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostageGuard::?Alloc@CCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d0c2c0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBanditForger::?Alloc@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1dcc0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditSiegeLeader::?Alloc@CBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

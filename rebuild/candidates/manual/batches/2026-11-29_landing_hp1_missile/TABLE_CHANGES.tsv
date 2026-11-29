@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?ReleaseMissile@CCreatureAction_FireMissileWeapon@@QAEXPAPAVCThing@@0PAJ@Z	008d5790	008d58d0	HP1: 008D58D0 respelled onto the PDB name (missile unit, Codex pass 31 companion)
+delete	?_M_insert_overflow@?$vector@VCUnprovenElement_008d61a0@@V?$allocator@VCUnprovenElement_008d61a0@@@std@@@std@@IAEXPAVCUnprovenElement_008d61a0@@ABV3@ABU__false_type@2@I_N@Z	008d61a0	008d62b0	HP1: 008D62B0 respelled onto the PDB name (missile unit, Codex pass 31 companion)
+add	?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z	008d5790	008d58d0	HP1: missile unit companion binding (land_scripted does not record bindings)
+add	?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ	008d58d0	008d5960	HP1: missile unit companion binding (land_scripted does not record bindings)
+add	?_M_insert_overflow@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@IAEXPAU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@ABU32@ABU__false_type@2@I_N@Z	008d61a0	008d62b0	HP1: missile unit companion binding (land_scripted does not record bindings)

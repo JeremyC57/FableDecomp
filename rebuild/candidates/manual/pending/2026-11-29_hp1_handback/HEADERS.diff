@@ -1,0 +1,33 @@
+diff -ru inc_head/engine/CQ_BanditCampBossBattleScript.h inc_new/engine/CQ_BanditCampBossBattleScript.h
+--- inc_head/engine/CQ_BanditCampBossBattleScript.h	2026-11-29 07:59:27.889925840 +0000
++++ inc_new/engine/CQ_BanditCampBossBattleScript.h	2026-11-29 08:08:12.424986296 +0000
+@@ -658,7 +658,7 @@
+     //   private EAEXXZ). Declarations only; existing includers do not define the macro.
+     class CBanditForger : public CEntityScriptBase {
+     public:
+-#ifdef FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31
++#if defined(FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31) || defined(FABLE_RETAIL_BANDIT_FORGER_FACTORY_PASS31)   // FACTORY: ctor + Alloc alone (HP1, row 0x00D0C2C0)
+         CBanditForger(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+           : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
+@@ -933,7 +933,7 @@
+     //   CQ_BanditCampBossBattleScript@NScript@@EAEXXZ (private). Declarations only; existing includers do not define the macro.
+     class CCampHostageGuard : public CEntityScriptBase {
+     public:
+-#ifdef FABLE_RETAIL_HOSTAGE_GUARD_INLINE_PASS31
++#if defined(FABLE_RETAIL_HOSTAGE_GUARD_INLINE_PASS31) || defined(FABLE_RETAIL_HOSTAGE_GUARD_FACTORY_PASS31)   // FACTORY: ctor + Alloc alone (HP1, row 0x00D08E50)
+         CCampHostageGuard(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+           : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
+diff -ru inc_head/engine/CQ_BreakSiegeScript.h inc_new/engine/CQ_BreakSiegeScript.h
+--- inc_head/engine/CQ_BreakSiegeScript.h	2026-11-29 07:59:27.890023866 +0000
++++ inc_new/engine/CQ_BreakSiegeScript.h	2026-11-29 08:08:12.425289151 +0000
+@@ -68,7 +68,7 @@
+     };
+     class CBanditSiegeLeader : public CEntityScriptBase {
+     public:
+-#ifdef FABLE_RETAIL_SIEGE_LEADER_MAIN_PASS31
++#if defined(FABLE_RETAIL_SIEGE_LEADER_MAIN_PASS31) || defined(FABLE_RETAIL_SIEGE_LEADER_FACTORY_PASS31)   // FACTORY: ctor + Alloc alone (HP1, row 0x00D1DCC0)
+         CBanditSiegeLeader(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me)
+             : CEntityScriptBase(parent.Game, me), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me) {

@@ -1,0 +1,3 @@
+source	address	unit	reason
+c31p	0x004AEF50	header port	landed strong definition of the header-inline CPersistContext::IsSaving blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00B079B0
+c31p	0x00403EB0	header port	landed strong definition of the header-inline CPersistTraits<bool>::TransferBinaryIn blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00B079B0

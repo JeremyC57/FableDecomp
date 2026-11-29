@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0042d910   RELOCATION_MATCH PASS   CDefPointeeBase
+00430370   RELOCATION_MATCH PASS   CParentDefClassBase
+
+WINS: 2
+  0042d910 RELOCATION_MATCH CDefPointeeBase::??0CDefPointeeBase@@QAE@XZ
+  00430370 RELOCATION_MATCH CParentDefClassBase::??0CParentDefClassBase@@QAE@XZ

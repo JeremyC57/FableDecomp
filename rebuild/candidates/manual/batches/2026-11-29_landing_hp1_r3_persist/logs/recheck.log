@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00403eb0   RELOCATION_MATCH PASS   TransferBinaryIn
+004aef50   MATCH            PASS   IsSaving
+
+WINS: 2
+  00403eb0 RELOCATION_MATCH CPersistTraits<bool>::?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z
+  004aef50 MATCH CPersistContext::?IsSaving@CPersistContext@@QBE_NXZ

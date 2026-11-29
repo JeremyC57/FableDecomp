@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+004aef50	ACCEPT	?IsSaving@CPersistContext@@QBE_NXZ	?IsSaving@CPersistContext@@QBE_NXZ	R3 header port (HP1): the landed strong definition of a header-inline body now emits the shared header body as a pick-any COMDAT (leaf raw-equal HEAD v new); unblocks 0x00B079B0
+00403eb0	ACCEPT	?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z	?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z	R3 header port (HP1): the landed strong definition of a header-inline body now emits the shared header body as a pick-any COMDAT (leaf raw-equal HEAD v new); unblocks 0x00B079B0

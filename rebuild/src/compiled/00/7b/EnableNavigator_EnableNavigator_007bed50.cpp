@@ -1,3 +1,17 @@
-struct C_007bed50 { char pad[0x68]; unsigned char f; void M(unsigned char v); };
-// Leaf: ?M@C_007bed50@@QAEXE@Z
-void C_007bed50::M(unsigned char v){ this->f = v; }
+// 007bed50 NThingShot::CTCShotDefinitionBase::SetCanBeDeflected
+// Flags: /Gr
+// Leaf: ?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+#define FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
+#include "rebuild_abi.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/NThingShot_CTCShotDefinitionBase.h"
+
+void NThingShot::CTCShotDefinitionBase::SetCanBeDeflected(bool value)
+{
+    CanBeDeflected = value;
+}

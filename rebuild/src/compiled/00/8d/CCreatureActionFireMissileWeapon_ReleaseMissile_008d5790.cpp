@@ -1,238 +1,67 @@
 // CCreatureAction_FireMissileWeapon::ReleaseMissile -- return held weapon, detach its loaded missile, play firing animation, select shot definition.
+// Leaf: ?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z
+// Flags: /Gr
 // Plan phase 5 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members Start/Finish are the header CArray base's begin() / end() (STLport vector start +0 / finish +4) re-padded by-value maps +4.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail008D5790,316bytes; parameters CThing** missile,CThing** weapon,long* shot preserve incoming outputs on skipped branches.
-#include "fable_compiler.h"
-#define CCreatureAction_FireMissileWeapon CCreatureAction_FireMissileWeaponPdb
-#include "engine/CCreatureAction_FireMissileWeapon.h"
-#undef CCreatureAction_FireMissileWeapon
-#define CMeleeCombatAbilityDef CMeleeCombatAbilityDefPdb
-#include "engine/_quarantine/CMeleeCombatAbilityDef.h"
-#undef CMeleeCombatAbilityDef
-#define CTCWeapon CTCWeaponPdb
-#include "engine/CTCWeapon.h"
-#undef CTCWeapon
-// Native combat action projection: base70 genuine slots; combat adds11 =81 slots.
-// BaseA8 and Combat114; PDB baseB4/Combat12C. See actual headers and raw vtable audit.
-#define CCreatureActionBase CCreatureActionBasePdb
-#include "engine/CCreatureActionBase.h"
-#undef CCreatureActionBase
-#define CThing CThingPdb
-#define CThingCreatureBase CThingCreatureBasePdb
-#include "engine/_quarantine/CThing.h"
-#include "engine/CThingCreatureBase.h"
-#undef CThingCreatureBase
-#undef CThing
-#include "engine/CBaseObject.h"
-#include "fable_string.h"
-class CThing;class CThingCreatureBase;class CCreatureActionBase;class CTCWeaponTrail;
-#include "engine/C3DVector.h"
-class CSoundPair { public:long first,last;CSoundPair():first(0),last(0){}};
-struct CBaseObjectPointer {CBaseObject* object;unsigned long refcount;};
+// Header port (HP1, 2026-11-29; item 2 of brief HP1, C31W hold of 0x008D5AA0): ReleaseMissile is the shared inline body of
+//   engine/CCreatureAction_FireMissileWeapon.h (opt-in FABLE_RETAIL_MISSILE_RELEASE_BODY_PASS31, the text Codex pass 31's companion
+//   008D5790 compiles; PerformAction 0x008D5AA0 needs it visible), so this object, the single registered owner of 0x008D5790, emits it as a
+//   pick-any COMDAT like 0x008D5AA0's copy instead of a strong definition (Codex SEPARATE_OWNER_LINK.tsv: LNK2005 in both link orders).
+//   The opt-in set is Codex's companion's (C31W work/units/008d5790/new_src.cpp) with the body opt-in added.
+#define FABLE_RETAIL_CTCWEAPON_GETMISSILELOADCARRYSLOT
+#define FABLE_RETAIL_CTCWEAPON_GETCREATEDSHOTDEFGLOBALINDEX
+#define FABLE_RETAIL_CTCCARRYING_REMOVETHING
+#define FABLE_RETAIL_CTCCARRYING_CARRYSLOT
+#define FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION
+#define FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION_NAME
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
+#define FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON
+#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_SETLOADED
+#define FABLE_RETAIL_CTCMULTIARROW_VSLOTS3
+#define FABLE_RETAIL_CTCMULTIARROW_RELEASESHOT
+#define FABLE_RETAIL_CTCSOLIDTOTHING
+#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_INIT
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISABLETOBEDEFLECTED
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
+#include "rebuild_abi.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CIntelligentPointer.h"
-// Retail DeadFlags91 vs donor ThingStateA1: actual PDB containers add16 bytes before this flag.
-// Creature view adds only the real native SetCurrentAction API; no additional fields touched here.
-class CTCPhysicsBase;struct CDefLookup;
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing:public CBaseObject { public:
-    unsigned char BaseState[0x18];
-    unsigned long UsingComponents[9];
-    CInterfaceMap Components;
-    unsigned char UpdateComponentsList[0x4];
-    void* SerialisationSectionName;
-    void* PTCDriver;
-    CTCPhysicsBase* PhysicsTC;
-    void* PTCGraphicAppearance;
-    long WorldFrameCreatedAt;
-    unsigned long ThingTypeFlags;
-    CDefLookup* PBaseDef;
-    unsigned char LaterState[0x1d];
-    unsigned char DeadFlags;
-    void SetInLimbo(bool); //004C8CF0
-    void Kill(bool); //004C9B80
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out,long key) {
-        if(UsingComponents[key>>5]&(1UL<<(key&31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(key);
-            CInterfaceMap* map=&Components;
-            CInterfaceMap::value_type* it=map->LowerBound(type);
-            if(it==map->end() || key<it->first) it=map->end();
-            *out=(T*)((void*)it->second);return true;
-        }
-        return false;
-    }
-};
-class CThingCreatureBase:public CThing { public:bool SetCurrentAction(const CCreatureActionBase&);}; //006644F0
-struct __declspec(novtable) CCreatureActionBase {
-    virtual ~CCreatureActionBase();
-    virtual void Validate() const;
-    virtual void EditUpdate(float elapsed);
-    virtual void PerformAction() = 0;
-    virtual void FinishAction();
-    virtual bool IsPlayingAnimation() const;
-    virtual long GetAnimDelayTime() const;
-    virtual long GetAnimationIndex() const;
-    virtual long GetAnimationTransitionInTime() const;
-    virtual long GetAnimationTransitionOutTime() const;
-    virtual unsigned long GetAnimExtraFlags() const;
-    virtual CCreatureActionBase* Clone() const = 0;
-    virtual void Initialise();
-    virtual bool IsStrikeEvent(long event) const;
-    virtual bool IsStrikeEventActive() const;
-    virtual bool IsStrikeAction() const;
-    virtual bool IsPartOfComboChain() const;
-    virtual bool IsStrikeEventFinishedBeingActive() const;
-    virtual bool IsVitalStrike() const;
-    virtual bool IsKnockdownStrike() const;
-    virtual bool IsBlockCounter() const;
-    virtual bool IsMeleeFlourish() const;
-    virtual bool IsActionWithStrikeEventHelperName() const;
-    virtual CCharString GetStrikeEventHelperName() const;
-    virtual bool IsOverrideableByActionOfSamePriority() const;
-    virtual void OnFrameUpdate(float elapsed);
-    virtual bool IsQueuable() const;
-    virtual bool IsActionReadyForInterruption() const;
-    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector& vector) const;
-    virtual bool IsBlockable() const;
-    virtual bool IsAffectedByHaste() const;
-    virtual bool IsAffectedByHeroStats() const;
-    virtual bool IsPhysicsPushableByHero() const;
-    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;
-    virtual bool IsAlwaysUseAnimationMovement() const;
-    virtual bool IsClearingMovementVector() const;
-    virtual bool IsToHaveEmptyHands() const;
-    virtual bool IsToReplaceItemIfRemoved() const;
-    virtual bool IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const;
-    virtual bool IsPreventingQuickAccessItemUsage() const;
-    virtual void SetHitter(const CThing& thing);
-    virtual void SetHitDirection(C3DVector direction);
-    virtual void SetHitPosition(C3DVector position);
-    virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long& id) const;
-    virtual float GetTotalTimeSeconds() const;
-    virtual bool IsToEvadeAllHits() const;
-    virtual bool IsToCauseRecoil() const;
-    virtual bool IsAbleToBeAttacked() const;
-    virtual bool IsPlayHitResponse() const;
-    virtual bool IsPreventingNormalMovement() const;
-    virtual bool IsPreventingLookTurning() const;
-    virtual void OnBlowBlocked(bool blocked);
-    virtual void OnFollowUpActionFailedToAdd();
-    virtual void UpdateActionRunningTime();
-    virtual bool IsDecapitatingAttack() const;
-    virtual bool PreventSneaking() const;
-    virtual void FrameUpdate();
-    virtual bool IsUsingAnimationMovement() const;
-    virtual bool IsUsingForcedMovement() const;
-    virtual bool IsMovementUsingPhysics() const;
-    virtual void UpdateActionMoveToPos();
-    virtual void InitialiseActionMovement();
-    virtual float GetFrameUpdateTime() const;
-    virtual float GetActionSpeedParameter() const;
-    virtual float GetActionStartRunningTimeSeconds() const;
-    virtual bool OverrideFaceWithDefault() const;
-    virtual bool AllowsCombinationAnims() const;
-    virtual bool CanAnimationTransitionOut() const;
-    virtual void OnAnimationLoaded();
-    virtual bool WaitForMeshToLoad() const;
-    unsigned char    _pad_0x04[0x4];
-    CIntelligentPointer<CThingCreatureBase> PCreature;
-    long             TotalTime;
-    long             ActionTime;
-    long             AnimDelayTime;
-    long             FramesRunning;
-    long             InterruptionGroupID;
-    long             InterruptionPriority;
-    long             ActionID;
-    unsigned char    PItemRemoved[0x8];
-    long             Sounds_FirstSound;
-    long             Sounds_LastSound;
-    unsigned long    PlayingSoundID;
-    float            RunningTimeSeconds;
-    float            LastRunningTimeSeconds;
-    long             StartFrame;
-    long             PauseFrame;
-    long             PauseTimer;
-    float            AnimMovementStep_X;
-    float            AnimMovementStep_Y;
-    float            AnimMovementStep_Z;
-    bool             AddedActionAnim;
-    bool             Finished;
-    bool             PerformedAction;
-    bool             Initialised;
-    long             NextMovementPosWorldFrame;
-    float            NextMovementPos_X;
-    float            NextMovementPos_Y;
-    float            NextMovementPos_Z;
-    CAnimationEntry* PAnimEntry_Data;
-    CCPPointerInfo*  PAnimEntry_Info;
-    CAnimationEntry* PPreceedingPAnimEntry_Data;
-    CCPPointerInfo*  PPreceedingPAnimEntry_Info;
-    unsigned char    ActionEvents[0xc];
-    unsigned char    CutSceneEvents[0xc];
-    unsigned char    DependentThings[0xc];
-    CCreatureActionBase(CThingCreatureBase*,float,float,const CAnimationEntry&,const CSoundPair&,long,long); //00693B30 ret1C; actual seven arguments
-    CCreatureActionBase(const CCreatureActionBase& other); // native copy ctor @0x0062EBC0
-    CCreatureActionBase(CThingCreatureBase* creature, const CSoundPair& sounds, long first, long second); // native @0x00693C70
-};
-// Real native counted base prefix with Delete slot1; complete host PMF representation.
-struct NativeCountedDef {
- struct VTable;const VTable* VPtr;unsigned long IVRefCount;
- void DeletingDestructor(unsigned long);void Delete()const;
- FABLE_FORCEINLINE void Release(){if(!--IVRefCount)(this->*GetDelete())();}
- typedef void(NativeCountedDef::*DeleteMethod)()const;
- DeleteMethod GetDelete()const;
-};
-struct NativeCountedDef::VTable {void(NativeCountedDef::*Destructor)(unsigned long);DeleteMethod Delete;};
-inline NativeCountedDef::DeleteMethod NativeCountedDef::GetDelete()const{return VPtr->Delete;}
-template<class T>struct DefPointer {
- T* Object;DefPointer():Object(0){} explicit DefPointer(T* p):Object(p){if(p)++p->IVRefCount;}
- DefPointer(const DefPointer& p):Object(p.Object){if(Object)++Object->IVRefCount;}
- FABLE_FORCEINLINE void Assign(const DefPointer& p){if(Object!=p.Object){if(Object){Object->Release();Object=0;}Object=p.Object;if(Object)++Object->IVRefCount;}}
- ~DefPointer(){T* p=Object;if(p)p->Release();}
- T* operator->()const{return Object;}
-};
+#include "engine/CTCCarrying.h"
+#include "engine/CTCWeapon.h"
+#include "engine/CTCMultiArrow.h"
+#include "engine/CTCSolidToThing.h"
+#include "engine/NThingShot_CTCShotDefinitionMultiArrow.h"
+#include "engine/NThingShotHelpers.h"
+#include "engine/CTCAnimatingObject.h"
+#define FABLE_RETAIL_MISSILE_RELEASE_BODY_PASS31
+#include "engine/CCreatureAction_FireMissileWeapon.h"
+#include "engine/CWorld.h"
 
-class CMeleeCombatAbilityDef:public NativeCountedDef { public:}; // borrowed native lifetime view, no definition fields accessed
-class CTCCarrying { public:
- void RemoveThing(CThing&); //006A19B0   // agentNF19: ?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z (Ego_r/FableWin: by reference)
-public:
-    CThing* GetThingInCarrySlot(long) const;   // 0x006A11F0
-    CThing* GetThingInPrimarySlot() const;   // 0x006A1440
-};
-class CTCWeapon:public CTCWeaponPdb { public:
- void SetProjectileWeaponLoaded(bool,CThing*); //005DAC50
- long GetMissileLoadCarrySlot()const; //005DA920 nativeWeaponDef94, donorA0
- long GetCreatedShotDefGlobalIndex() const; //005DA750 Ego_r.pdb + FableWin.pdb ?GetCreatedShotDefGlobalIndex@CTCWeapon@@QBEJXZ (const; NF94 q11271)
-};
-class CTCAnimatingObject { public:void PlayAnimation(const CCharString&,long,bool);}; //007F90B0; no donor header
-class CCreatureAction_FireMissileWeapon:public CCreatureActionBase { public:
-    virtual ~CCreatureAction_FireMissileWeapon();
-    virtual CCreatureActionBase* Clone()const;
-    virtual void PerformAction();
-    virtual void FinishAction();
-    virtual void Initialise();
-    virtual void FrameUpdate();
-    virtual long GetAnimationTransitionOutTime()const;
- CIntelligentPointer<const CThing> PTarget;
- float ShotAccuracyPercentage,ShotDamageMultiplier,ShotBuildupTime;bool Decapitate;long DelayTimer;DefPointer<CMeleeCombatAbilityDef> PSpecialShotDef;
- CCreatureAction_FireMissileWeapon(CThingCreatureBase*,CThing*,float,float,float,bool,DefPointer<CMeleeCombatAbilityDef>,long,long); //008D5020 native ret24
- void ReleaseMissile(CThing**,CThing**,long*);
-};
-void CCreatureAction_FireMissileWeapon::ReleaseMissile(CThing** missileOut,CThing** weaponOut,long* shotOut){
- CTCCarrying* carrying;PCreature->GetInterface(&carrying,70);
- CThing* held=carrying->GetThingInPrimarySlot();
- if(held&&!(held->DeadFlags&1)){
-  CTCWeapon* weapon;held->GetInterface(&weapon,72);
-  weapon->SetProjectileWeaponLoaded(false,0);
-  *weaponOut=held;
-  long slot=weapon->GetMissileLoadCarrySlot();
-  if(slot>=0){*missileOut=carrying->GetThingInCarrySlot(slot);if(*missileOut)carrying->RemoveThing(*(*missileOut));}
-  CTCAnimatingObject* animation;
-  if(held->GetInterface(&animation,131)){CCharString name("PROJECTILE_WEAPON_FIRE",-1);animation->PlayAnimation(name,5,false);}
-  long shot=weapon->GetCreatedShotDefGlobalIndex();if(shot>=0)*shotOut=shot;
- }
+namespace {
+// Fidelity: scaffolding, not retail: ReleaseMissile is private, so its address is the template argument of an explicit instantiation
+//   (names in an explicit instantiation are not access-checked); the instance's member returns it, so this object emits the header's inline
+//   body as a pick-any COMDAT. Internal to this TU (anonymous namespace); never called.
+typedef void (CCreatureAction_FireMissileWeapon::* TReleaseStep)(CThing**, CThing**, long&);
+template <TReleaseStep P> struct TReleaseStepRef { static TReleaseStep Get() { return P; } };
+template struct TReleaseStepRef<&CCreatureAction_FireMissileWeapon::ReleaseMissile>;
 }

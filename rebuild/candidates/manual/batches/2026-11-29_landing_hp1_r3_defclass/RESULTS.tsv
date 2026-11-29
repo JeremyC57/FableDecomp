@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0042d910	ACCEPT	??0CDefPointeeBase@@QAE@XZ	??0CDefPointeeBase@@QAE@XZ	R3 header port (HP1): the landed strong definition of a header-inline body now emits the shared header body as a pick-any COMDAT (leaf raw-equal HEAD v new); unblocks 0x00625160
+00430370	ACCEPT	??0CParentDefClassBase@@QAE@XZ	??0CParentDefClassBase@@QAE@XZ	R3 header port (HP1): the landed strong definition of a header-inline body now emits the shared header body as a pick-any COMDAT (leaf raw-equal HEAD v new); unblocks 0x00625160

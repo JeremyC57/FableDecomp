@@ -1,0 +1,11 @@
+addr       parity           behav  name
+007e72a0   RELOCATION_MATCH PASS   CScriptGameResourceObjectScriptedThingBase
+00cd4450   RELOCATION_MATCH PASS   CTimer
+00df06a0   RELOCATION_MATCH PASS   PhaseOne
+00ebf1e0   RELOCATION_MATCH PASS   CheckForNecklaceAndQuit
+
+WINS: 4
+  007e72a0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThingBase::??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+  00cd4450 RELOCATION_MATCH CTimer::??0CTimer@@QAE@XZ
+  00df06a0 RELOCATION_MATCH NScript::CQ_SecretPassageScript::?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ
+  00ebf1e0 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::?CheckForNecklaceAndQuit@CV_ParanoidWhispersScript@NScript@@QAEXXZ

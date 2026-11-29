@@ -68,7 +68,7 @@ public:
     };
     class CBanditSiegeLeader : public CEntityScriptBase {
     public:
-#ifdef FABLE_RETAIL_SIEGE_LEADER_MAIN_PASS31
+#if defined(FABLE_RETAIL_SIEGE_LEADER_MAIN_PASS31) || defined(FABLE_RETAIL_SIEGE_LEADER_FACTORY_PASS31)   // FACTORY: ctor + Alloc alone (HP1, row 0x00D1DCC0)
         CBanditSiegeLeader(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me)
             : CEntityScriptBase(parent.Game, me), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BreakSiegeScript& parent, CScriptDataBase* data, const CScriptThing& me) {

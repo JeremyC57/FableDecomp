@@ -1,0 +1,3 @@
+source	address	unit	reason
+nf294	0x00411570	entry 31: three free fastcall stand-ins (Compare_00411570, N006d41f0::Compare, ::Compare) for the protected static template member CBasicString<char>::Compare: each needs the CBasicString template model (KIJ): port	NF294 skipped-port
+c31p	0x00411570	header port	landed strong definition of the header-inline CBasicString<char>::Compare blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00D21B40

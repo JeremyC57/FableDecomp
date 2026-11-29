@@ -1,0 +1,17 @@
+addr       parity           behav  name
+007bed40   MATCH            PASS   SetDecapitate
+007bed50   MATCH            PASS   SetCanBeDeflected
+008d5790   RELOCATION_MATCH PASS   ReleaseMissile
+008d58d0   RELOCATION_MATCH PASS   ResetCreatureUseProjectileWeaponState
+008d5960   RELOCATION_MATCH PASS   FinishAction
+008d61a0   RELOCATION_MATCH PASS   _M_insert_overflow
+008d62b0   RELOCATION_MATCH PASS   push_back
+
+WINS: 7
+  007bed40 MATCH _global::?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
+  007bed50 MATCH _global::?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
+  008d5790 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z
+  008d58d0 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ
+  008d5960 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?FinishAction@CCreatureAction_FireMissileWeapon@@UAEXXZ
+  008d61a0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@IAEXPAU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@ABU32@ABU__false_type@2@I_N@Z
+  008d62b0 RELOCATION_MATCH std::vector::?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@@Z

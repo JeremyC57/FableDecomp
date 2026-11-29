@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00ef1b70   RELOCATION_MATCH PASS   Alloc
+00ef1f90   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00ef1b70 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CBanditWalker::?Alloc@CBanditWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ef1f90 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CCinemaMan::?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00411570	ACCEPT	?Compare@?$CBasicString@D@@KIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	R3 header port (HP1): the landed strong definition of a header-inline body now emits the shared header body as a pick-any COMDAT (leaf raw-equal HEAD v new) (explicit instantiation of the template member); unblocks 0x00D21B40

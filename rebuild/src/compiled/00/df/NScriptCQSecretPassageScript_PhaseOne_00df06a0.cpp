@@ -1,4 +1,5 @@
 // CQ_SecretPassageScript::PhaseOne() -- run the mother's torture sequence, then wait (one script frame at a time) until the mother has been found
+// Leaf: ?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DF06A0, length 162 bytes; called from DoMission (0x00DEFF60).
 // Callees: CBaseObject() 0x0099A380 / ~CBaseObject 0x0099A430 and the out-of-line ~CScriptGameResourceObjectScriptedThingBase
 // 0x007E74D0 (the handle local), operator delete 0x00BFE9BC, MotherTortureThread 0x00DF0750 (manifest label),
@@ -10,69 +11,60 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-class CCharString { public:                                     // 4 bytes: the shared string block pointer
-    void* PStringData;
-    CCharString();                                       // 0x0099E4B0
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-};
-void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
-
-#include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+// Header port (HP1, 2026-11-29; R3 debt, T3 c31 0x00DF06A0): the body is the shared in-class PhaseOne of engine/NScript_CQ_SecretPassageScript.h
+//   (opt-in FABLE_RETAIL_SECRET_PASSAGE_PHASE_ONE_PASS31, the text this row had on the header class: `Game.` is CLevelScriptBase's
+//   interface reference at +0x40), so this object emits it as a pick-any COMDAT like the Codex pass 31 includers (0x00D01630 and four more
+//   bandit-camp rows, EQ to this address), not a strong copy (the local CQuestScriptBase / class models are gone). The opt-in set is the
+//   one those includers compile it under.
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingConscious: CScriptThing Thing +0x04, 0x10).
-#include "engine/CIsThingConscious.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
-inline NScript::CIsThingConscious::~CIsThingConscious() { }
-using NScript::CIsThingConscious;
-
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-#include "engine/CScriptGameResourceObjectBase.h"
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#define for if(0) { } else for
+#endif
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CEntityScriptBase.h"
+#define FABLE_RETAIL_CISTHINGALIVE_BANDIT_OWNERS_PASS27
+#include "engine/CIsThingAlive.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#define FABLE_RETAIL_CQ_HOBBETOOTHCONTESTSCRIPT_ORCHARD_FARMER
+#include "engine/CTimer.h"
+#include "engine/CScriptDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_PHASE1_GUARD_PASS29
+#include "engine/EScriptAIPriority.h"
+#include "engine/EHeroAbility.h"
+#include "engine/fable_script_distance.h"
+extern CDefPointer<const CScriptDef> pGlobalScriptDef;                  // 0x0143E90C
+#include "engine/TRetVoid.h"
+#define FABLE_RETAIL_SECRET_PASSAGE_PHASE_ONE_PASS31
+#include "engine/NScript_CQ_SecretPassageScript.h"
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#undef for
+#endif
 
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-
-struct CQuestScriptBase : CScriptBase {                  // retail 0x48 bytes
-    CGameScriptInterface* GSI;                           // +0x40
-    void*                 Owner;                         // +0x44
-};
-
-namespace NScript {
-class CQ_SecretPassageScript : public CQuestScriptBase {
-public:
-    bool MissionSucceeded;                               // +0x48
-    bool MissionFailed;                                  // +0x49
-    bool MissionOver;                                    // +0x4a
-    bool MotherFound;                                    // +0x4b
-    void MotherTortureThread();                          // 0x00DF0750
-    void PhaseOne();
-};
-} // namespace NScript
-using NScript::CQ_SecretPassageScript;
-
-void NScript::CQ_SecretPassageScript::PhaseOne()
-{
-    CScriptGameResourceObjectScriptedThingBase mother;
-    MotherTortureThread();
-    while (!MotherFound) {
-        GSI->NewScriptFrame();
-        if (IsActiveThreadTerminating())
-            return;
-    }
-    if (IsActiveThreadTerminating())
-        return;
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf88): takes the address of the header's inline member so this object emits it as a pick-any
+//   COMDAT. Internal to this TU (hashed name), never called.
+typedef void (NScript::CQ_SecretPassageScript::* TPassageThread)();
+TPassageThread ReferenceMotherWait() { return &NScript::CQ_SecretPassageScript::PhaseOne; }
 }

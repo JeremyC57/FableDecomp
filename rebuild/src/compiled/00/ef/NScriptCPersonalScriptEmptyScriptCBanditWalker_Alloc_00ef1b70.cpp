@@ -14,51 +14,45 @@
 // Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body;
 //   STLport-free counted pointer ctor: Data first, the null test on the argument, the 12-byte {1, deleter, Data} block
 //   read back from Data, three exits (block, failed new, null object).
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
+// Header port (HP1, 2026-11-29; R3 debt, T3 c31 0x00EF1B70; EXTRA_RULES 2026-11-27 R2): Alloc and the ctor are the shared in-class bodies of
+//   engine/CPersonalScript_EmptyScript.h (opt-in FABLE_RETAIL_BANDITWALKER_FACTORY_PASS31, the body Codex pass 31 row 0x00EF5840 includes), so
+//   this object emits Alloc as a pick-any COMDAT like every includer, not a strong copy (the local CPersonalScript_EmptyScript model is gone).
+//   The opt-in set is the one 0x00EF5840 compiles Alloc under, without the Main body (FABLE_RETAIL_BANDITWALKER_MAIN_PASS31).
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31
+#define FABLE_RETAIL_SCRIPT_RESOURCE_BASE_EXPAND_PASS31
+#define FABLE_RETAIL_CSCRIPTTHING_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CBASEOBJECT_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CSCRIPTRESOURCE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_C3DVECTOR
+#include "engine/TRetVoid.h"
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS
+#include "engine/CIsThingAlive.h"
+#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
+#include "engine/CPredicate_And.h"
+#include "engine/CEmptyData.h"
+#define FABLE_RETAIL_BANDITWALKER_FACTORY_PASS31
+#include "engine/CPersonalScript_EmptyScript.h"
 
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CEmptyData;
-class CPersonalScript_EmptyScript : public CLevelScriptBase<CEmptyData> {
-public:
-    class CBanditWalker : public CEntityScriptBase {
-    public:
-        CPersonalScript_EmptyScript* ParentClass;       // +0x14
-        CEmptyData* PMasterData;                        // +0x18
-
-        CBanditWalker(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CEmptyData*)data;
-        }
-        virtual ~CBanditWalker();
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CPersonalScript_EmptyScript::CBanditWalker::Alloc(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CBanditWalker(parent, data, me));
-}
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf88): takes the address of the header's inline Alloc so this object emits it as a pick-any
+//   COMDAT. Internal to this TU (hashed name), never called.
+typedef NScript::CPersonalScript_EmptyScript TEmptyScript;
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL* TEntityFactory)(TEmptyScript&, CScriptDataBase*, const CScriptThing&);
+TEntityFactory ReferenceWalkerFactory() { return &TEmptyScript::CBanditWalker::Alloc; }
 }

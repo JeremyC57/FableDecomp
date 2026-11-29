@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00434740   MATCH            PASS   C2DBoxI
+0049c810   MATCH            PASS   ClipTo
+
+WINS: 2
+  00434740 MATCH C2DBoxI::??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+  0049c810 MATCH C2DBoxI::?ClipTo@C2DBoxI@@QAEXABV1@@Z

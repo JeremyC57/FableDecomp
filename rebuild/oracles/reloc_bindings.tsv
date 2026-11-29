@@ -14684,7 +14684,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitWithDecapitate@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z	008d4b50	008d1440
 ?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventKilledBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitWithDecapitate@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z	008d4c10	008d1440
 ??RCIsHitEventHasHitByThing@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z	00810f90	008d4ed0
-?ReleaseMissile@CCreatureAction_FireMissileWeapon@@QAEXPAPAVCThing@@0PAJ@Z	008d5790	008d58d0
 ?CreateShot@@YIPAVCThing@@JPAV1@0PBV1@MMMABU?$DefPointer@VCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z	007c0ad0	008d5970
 ??0CCreatureAction_FireMissileWeapon@@QAE@ABV0@@Z	008d6320	008d62f0
 ?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@PBVCAnimFilterBase@@J@Z	00662b10	008d6780
@@ -17377,7 +17376,6 @@ _s_NoGroupAnimFilter_01382438	01382438	01229a10
 ??$fill@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@V12@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABV12@@Z	008897d0	0088a180
 ??$uninitialized_fill_n@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@IV12@@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@IABV12@@Z	00889800	0088a180
 ?_M_insert_overflow@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@IAEXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z	0088a070	0088a180
-?_M_insert_overflow@?$vector@VCUnprovenElement_008d61a0@@V?$allocator@VCUnprovenElement_008d61a0@@@std@@@std@@IAEXPAVCUnprovenElement_008d61a0@@ABV3@ABU__false_type@2@I_N@Z	008d61a0	008d62b0
 ??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ	009c67d0	009c6de0
 ??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ	009c6730	009c6de0
 ?_M_insert_overflow@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@IAEXPAVCInputEvent@@ABV3@ABU__false_type@2@I_N@Z	009f6ac0	009f55c0
@@ -38538,3 +38536,19 @@ _COS_45	013bad6c	0121ee10
 ?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	00b4b8b0	00b4d370
 ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xbcd7d35d@@3VC3DVector@@A	01397130	00a19430
 ?GetSeed@CNavigatorBase@@IBEPAKXZ	00a47100	00a19430
+?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z	008d5790	008d58d0
+?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ	008d58d0	008d5960
+?_M_insert_overflow@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@IAEXPAU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@ABU32@ABU__false_type@2@I_N@Z	008d61a0	008d62b0
+??_7?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@6B@	012c9918	00d0d910
+?OpenGate@CQ_BanditCampBossBattleScript@NScript@@QAEXMVCCharString@@@Z	00d0ebc0	00d0d910
+?SendBodyguardsToTheRightPlace@CQ_BreakSiegeScript@NScript@@QAEXVCCharString@@0@Z	00d226e0	00d21b40
+??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z	00ef7020	00ef5ff0
+??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z	00ef6fa0	00ef5ff0
+??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	00ef6d90	00ef5ff0
+??1?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ	00ef6d50	00ef5ff0
+?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00b22670	00b079b0
+??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_OverlappingArea@@@CThingSearchTools@@QBEXABVCThingFilter_OverlappingArea@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z	006437d0	00642aa0
+?ReleaseShot@CTCMultiArrow@@QAEXXZ	007cc710	008d5aa0
+?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	007bed40	008d5aa0
+?last_shoot_frame@@3JA	013bafd0	008d5aa0
+?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@@Z	008d62b0	008d5aa0

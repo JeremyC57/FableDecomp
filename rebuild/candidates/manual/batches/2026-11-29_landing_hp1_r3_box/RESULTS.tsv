@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00434740	ACCEPT	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	R3 header port (HP1): the landed strong definition of a header-inline body now emits the shared header body as a pick-any COMDAT (leaf raw-equal HEAD v new); unblocks 0x00642AA0
+0049c810	ACCEPT	?ClipTo@C2DBoxI@@QAEXABV1@@Z	?ClipTo@C2DBoxI@@QAEXABV1@@Z	R3 header port (HP1): the landed strong definition of a header-inline body now emits the shared header body as a pick-any COMDAT (leaf raw-equal HEAD v new); unblocks 0x00642AA0

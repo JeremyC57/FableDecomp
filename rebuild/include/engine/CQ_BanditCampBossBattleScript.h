@@ -658,7 +658,7 @@ public:
     //   private EAEXXZ). Declarations only; existing includers do not define the macro.
     class CBanditForger : public CEntityScriptBase {
     public:
-#ifdef FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31
+#if defined(FABLE_RETAIL_BANDIT_FORGER_INLINE_PASS31) || defined(FABLE_RETAIL_BANDIT_FORGER_FACTORY_PASS31)   // FACTORY: ctor + Alloc alone (HP1, row 0x00D0C2C0)
         CBanditForger(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing)
           : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
@@ -933,7 +933,7 @@ public:
     //   CQ_BanditCampBossBattleScript@NScript@@EAEXXZ (private). Declarations only; existing includers do not define the macro.
     class CCampHostageGuard : public CEntityScriptBase {
     public:
-#ifdef FABLE_RETAIL_HOSTAGE_GUARD_INLINE_PASS31
+#if defined(FABLE_RETAIL_HOSTAGE_GUARD_INLINE_PASS31) || defined(FABLE_RETAIL_HOSTAGE_GUARD_FACTORY_PASS31)   // FACTORY: ctor + Alloc alone (HP1, row 0x00D08E50)
         CCampHostageGuard(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing)
           : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing) {

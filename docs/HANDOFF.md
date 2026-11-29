@@ -41,6 +41,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **p31d:** 0x00C6B260 `_salFrameFloatToInt` landed under ASM_RULES (`batches/2026-11-29_landing_p31d/README.md`): new libpk/SalFrameFloatToInt.h
   (two loop macros + portable twin, dual-path test), owner 0x00C6B490 + Option S thin row, retail_asm; purity.py grades a thin row by its owner's
   helper calls when it keeps its own Retail-asm line. NF494 + HP1 hand-backs are in to land next.
+- **hp1 landed** (`batches/2026-11-29_landing_hp1/README.md`): 2 headers, 8 units (26 rows: 19 R3 definers pick-any + missile unit), 12 Codex pass 31 rows (11 LNK2005 rows + 0x008D5AA0): agree_pdb 31,447. Next: HP2 (header items), NF495 running.
 - **nf494 b1 + b2 landed** (12 rows in 7 units + Codex 0x00A19430; `batches/2026-11-29_landing_nf494_b1/`, `_b2/`): agree_pdb 31,430. Next: HP1's ports (38 rows, rulings in the journal), NF495 (0x009F57A0, 0x00C6B490 SDK name, access-only wave), HP2 (header items).
 - **NF492 research** (`pending/2026-11-29_nf492_research/`): all 32 claimed-name rows decided, R491-5 / R491-7 owners proven, 37 PROVEN
   NAME_FIXES (two sources each), R489-4: no line takes `self->Member` before its self retype. Next: land NF492's name fixes as a batch,

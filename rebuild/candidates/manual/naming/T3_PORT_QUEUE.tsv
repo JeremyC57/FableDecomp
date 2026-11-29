@@ -3942,22 +3942,3 @@ nf491	0x0083FCE0	header edit	the self's OLD signature is declared in a shared he
 nf491	0x00BDD0E0	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
 nf491	0x00BEAA30	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
 nf491	0x00BEBED0	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
-c31	0x007E72A0	header port	landed strong definition of the header-inline CScriptGameResourceObjectScriptedThingBase ctor blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00D01630, 0x00D09010, 0x00D0C410, 0x00D0D910, 0x00D21B40, 0x00D07490
-c31	0x00CD4450	header port	landed strong definition of the header-inline CTimer ctor blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00D01630, 0x00D09010, 0x00D0C410, 0x00D0D910, 0x00D07490
-c31	0x00EBF1E0	header port	landed strong definition of the header-inline CV_ParanoidWhispersScript::CheckForNecklaceAndQuit blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00D01630, 0x00D09010, 0x00D0C410, 0x00D0D910, 0x00D07490
-c31	0x00DF06A0	header port	landed strong definition of the header-inline CQ_SecretPassageScript::PhaseOne blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00D01630, 0x00D09010, 0x00D0C410, 0x00D0D910, 0x00D07490
-c31	0x00411570	header port	landed strong definition of the header-inline CBasicString<char>::Compare blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00D21B40
-c31	0x0042D910	header port	landed strong definition of the header-inline CDefPointeeBase ctor blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00625160
-c31	0x00430370	header port	landed strong definition of the header-inline CParentDefClassBase ctor blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00625160
-c31	0x00434740	header port	landed strong definition of the header-inline C2DBoxI ctor (C2DCoordI const&,long) blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00642AA0
-c31	0x0049C810	header port	landed strong definition of the header-inline C2DBoxI::ClipTo blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00642AA0
-c31	0x004AEF50	header port	landed strong definition of the header-inline CPersistContext::IsSaving blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00B079B0
-c31	0x00403EB0	header port	landed strong definition of the header-inline CPersistTraits<bool>::TransferBinaryIn blocks Codex pass 31 rows by LNK2005 (R3 debt; batches/2026-11-29_landing_p31): 0x00B079B0
-c31	0x00D014C0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
-c31	0x00D07340	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
-c31	0x00D071F0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
-c31	0x00D08E50	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
-c31	0x00D0C2C0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
-c31	0x00D1DCC0	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
-c31	0x00EF1B70	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
-c31	0x00EF1F90	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)

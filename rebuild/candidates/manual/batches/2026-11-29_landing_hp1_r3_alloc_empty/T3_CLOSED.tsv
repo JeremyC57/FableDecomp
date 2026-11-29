@@ -1,0 +1,3 @@
+source	address	unit	reason
+c31p	0x00EF1B70	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)
+c31p	0x00EF1F90	header port	script Alloc row: needs the R2 header route; its landed strong definition blocks Codex pass 31 rows by LNK2005 (batches/2026-11-29_landing_p31)

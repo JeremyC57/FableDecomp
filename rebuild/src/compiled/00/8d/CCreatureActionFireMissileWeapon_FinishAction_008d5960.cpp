@@ -1,13 +1,65 @@
+// 008d5960 CCreatureAction_FireMissileWeapon::FinishAction
+// Flags: /Gr
 // Leaf: ?FinishAction@CCreatureAction_FireMissileWeapon@@UAEXXZ
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFPOINTER_RESET
+#define FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27
+#define FABLE_RETAIL_MULTISHOT_LIFETIMES_PASS23
+#define FABLE_RETAIL_CTCSOLIDTOTHING_CTOR_PASS23
+#define FABLE_RETAIL_MISSILE_COMPONENT_LIFETIMES_PASS31
+#define FABLE_RETAIL_STLP_BITSET_INDEX
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_CTCWEAPON_GETMISSILELOADCARRYSLOT
+#define FABLE_RETAIL_CTCWEAPON_GETCREATEDSHOTDEFGLOBALINDEX
+#define FABLE_RETAIL_CTCCARRYING_REMOVETHING
+#define FABLE_RETAIL_CTCCARRYING_CARRYSLOT
+#define FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION
+#define FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION_NAME
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
 #define FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON
+#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_SETLOADED
+#define FABLE_RETAIL_CTCMULTIARROW_VSLOTS3
+#define FABLE_RETAIL_CTCMULTIARROW_RELEASESHOT
+#define FABLE_RETAIL_CTCSOLIDTOTHING
+#define FABLE_RETAIL_ACTION_EVENT_SHOT_PASS30
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_INIT
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISABLETOBEDEFLECTED
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
+#include "rebuild_abi.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CTCCarrying.h"
+#include "engine/CTCWeapon.h"
+#include "engine/CTCMultiArrow.h"
+#include "engine/CTCSolidToThing.h"
+#include "engine/NThingShot_CTCShotDefinitionMultiArrow.h"
+#include "engine/NThingShotHelpers.h"
+#include "engine/CTCAnimatingObject.h"
 #include "engine/CCreatureAction_FireMissileWeapon.h"
-extern void __fastcall dv_h1_008d58d0(void*);
-extern void __fastcall dv_h2_00694430(void*);
+#include "engine/CWorld.h"
+
 void CCreatureAction_FireMissileWeapon::FinishAction()
 {
-    void* action = (void*)this; dv_h1_008d58d0(action); dv_h2_00694430(action); }
-// Flatten route (flatten_pilot v4, NF324): CCreatureAction_FireMissileWeapon_FinishAction -> CCreatureAction_FireMissileWeapon::FinishAction, the RTTI-placed PDB member; class model: engine/CCreatureAction_FireMissileWeapon.h under FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON (preamble of CCreatureActionFireMissileWeapon_FrameUpdate_008d5000.cpp).
+    ResetCreatureUseProjectileWeaponState();
+    CCreatureActionBase::FinishAction();
+}

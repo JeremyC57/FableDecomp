@@ -16,55 +16,60 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-class CScriptThing;
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Header port (HP1, 2026-11-29; R3 debt, T3 c31 0x00EBF1E0): the body is the shared in-class CheckForNecklaceAndQuit of
+//   engine/CV_ParanoidWhispersScript.h (opt-in FABLE_RETAIL_PARANOID_CHECK_NECKLACE_PASS31, the text this row had on the header class; the
+//   CTimer bodies are engine/CTimer.h's FABLE_RETAIL_CQ_HOBBETOOTHCONTESTSCRIPT_ORCHARD_FARMER inlines), so this object emits it as a pick-any
+//   COMDAT like the Codex pass 31 includers (0x00D01630 and four more bandit-camp rows, EQ to this address), not a strong copy (the local
+//   CQuestScriptBase / CCharString / CTimer bodies are gone). The opt-in set is the one those includers compile it under.
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_ASSIGNMENT
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#define for if(0) { } else for
+#endif
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CEntityScriptBase.h"
+#define FABLE_RETAIL_CISTHINGALIVE_BANDIT_OWNERS_PASS27
+#include "engine/CIsThingAlive.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#define FABLE_RETAIL_CQ_HOBBETOOTHCONTESTSCRIPT_ORCHARD_FARMER
 #include "engine/CTimer.h"
-inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
-inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
-inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
-inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-struct CQuestScriptBase : CScriptBase {
-    CGameScriptInterface* Game;                             // +0x40
-    void*                 Data;                             // +0x44
-};
-namespace NScript {
-class CV_ParanoidWhispersScript : public CQuestScriptBase {
-public:
-    void CheckForNecklaceAndQuit();
-};
-} // namespace NScript
-using NScript::CV_ParanoidWhispersScript;
+#include "engine/CScriptDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_PHASE1_GUARD_PASS29
+#include "engine/EScriptAIPriority.h"
+#include "engine/EHeroAbility.h"
+#include "engine/fable_script_distance.h"
+extern CDefPointer<const CScriptDef> pGlobalScriptDef;                  // 0x0143E90C
+#include "engine/TRetVoid.h"
+#define FABLE_RETAIL_PARANOID_CHECK_NECKLACE_PASS31
+#include "engine/CV_ParanoidWhispersScript.h"
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#undef for
+#endif
 
-void NScript::CV_ParanoidWhispersScript::CheckForNecklaceAndQuit()
-{
-    CTimer timer;
-    for (;;) {
-        if (IsActiveThreadTerminating())
-            break;
-        bool found = timer.GetTime() == 0
-            && Game->IsObjectInThingsPossession("OBJECT_LADY_GREY_STOLEN_NECKLACE", Game->GetHero());
-        if (found) {
-            if (IsActiveThreadTerminating())
-                return;
-            timer = 3;
-            Game->SetQuestCardObjective("V_MayorsInvitation", "TEXT_QUEST_MAYORS_INVITATION_OBJECTIVE_06", "BowerstonePosh", "");
-            Game->DeactivateQuestLater(Game->GetActiveQuestName(), 0);
-        }
-        Game->NewScriptFrame();
-    }
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf88): takes the address of the header's inline member so this object emits it as a pick-any
+//   COMDAT. Internal to this TU (hashed name), never called.
+typedef void (NScript::CV_ParanoidWhispersScript::* TWhisperThread)();
+TWhisperThread ReferenceStolenJewelWatch() { return &NScript::CV_ParanoidWhispersScript::CheckForNecklaceAndQuit; }
 }

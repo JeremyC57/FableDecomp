@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00411570   MATCH            PASS   Compare
+
+WINS: 1
+  00411570 MATCH CBasicString<char>::?Compare@?$CBasicString@D@@KIJPBD0@Z

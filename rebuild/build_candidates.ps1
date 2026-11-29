@@ -34833,6 +34833,7 @@ $catalog = @(
         Module = 'CCreatureAction_FireMissileWeapon'
         Source = '00/8d/CCreatureActionFireMissileWeapon_FinishAction_008d5960.cpp'
         TestSource = '00/8d/CCreatureActionFireMissileWeapon_FinishAction_008d5960_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008d5960_TEST PASS'
     }
     [pscustomobject]@{
@@ -66477,14 +66478,16 @@ $catalog = @(
         Module = '_global'
         Source = '00/7b/EnableNavigator_EnableNavigator_007bed40.cpp'
         TestSource = '00/7b/EnableNavigator_EnableNavigator_007bed40_test.cpp'
-        PassPattern = 'OK_007bed40'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '007bed40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007bed50'
         Module = '_global'
         Source = '00/7b/EnableNavigator_EnableNavigator_007bed50.cpp'
         TestSource = '00/7b/EnableNavigator_EnableNavigator_007bed50_test.cpp'
-        PassPattern = 'OK_007bed50'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '007bed50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007c3ea0'
@@ -223953,6 +223956,7 @@ $catalog = @(
         Module = 'CCreatureAction_FireMissileWeapon'
         Source = '00/8d/CCreatureActionFireMissileWeapon_ResetCreatureUseProjectileWeaponState_008d58d0.cpp'
         TestSource = '00/8d/CCreatureActionFireMissileWeapon_ResetCreatureUseProjectileWeaponState_008d58d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008d58d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -238393,6 +238397,7 @@ $catalog = @(
         Module = 'CCreatureAction_FireMissileWeapon'
         Source = '00/8d/CCreatureActionFireMissileWeapon_ReleaseMissile_008d5790.cpp'
         TestSource = '00/8d/CCreatureActionFireMissileWeapon_ReleaseMissile_008d5790_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008d5790_TEST PASS'
     }
     [pscustomobject]@{
@@ -316709,6 +316714,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/8d/stdvector_Minsertoverflow_008d61a0.cpp'
         TestSource = '00/8d/stdvector_Minsertoverflow_008d61a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008d61a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -345906,6 +345912,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/8d/stdvector_pushback_008d62b0.cpp'
         TestSource = '00/8d/stdvector_pushback_008d62b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008d62b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -405703,6 +405710,92 @@ $catalog = @(
         Source = '00/a1/CNavigatorFlyer_GetRandomNavigablePos_00a19430.cpp'
         TestSource = '00/a1/CNavigatorFlyer_GetRandomNavigablePos_00a19430_test.cpp'
         PassPattern = '00a19430_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d01630'
+        Module = 'NScript::CQ_BanditCampScript::CGate1GuardOuter'
+        Source = '00/d0/NScriptCQBanditCampScriptCGate1GuardOuter_Main_00d01630.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampScriptCGate1GuardOuter_Main_00d01630_test.cpp'
+        PassPattern = '00d01630_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d09010'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CCampHostageGuard'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCCampHostageGuard_Main_00d09010.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCCampHostageGuard_Main_00d09010_test.cpp'
+        PassPattern = '00d09010_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d0c410'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CBanditForger'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCBanditForger_Main_00d0c410.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCBanditForger_Main_00d0c410_test.cpp'
+        PassPattern = '00d0c410_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d0d910'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CGate2Guard1'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCGate2Guard1_Main_00d0d910.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCGate2Guard1_Main_00d0d910_test.cpp'
+        PassPattern = '00d0d910_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d21b40'
+        Module = 'NScript::CQ_BreakSiegeScript::CBanditSiegeLeader'
+        Source = '00/d2/NScriptCQBreakSiegeScriptCBanditSiegeLeader_Main_00d21b40.cpp'
+        TestSource = '00/d2/NScriptCQBreakSiegeScriptCBanditSiegeLeader_Main_00d21b40_test.cpp'
+        PassPattern = '00d21b40_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ef5ff0'
+        Module = 'NScript::CPersonalScript_EmptyScript::CCinemaMan'
+        Source = '00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp'
+        TestSource = '00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0_test.cpp'
+        PassPattern = '00ef5ff0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ef5840'
+        Module = 'NScript::CPersonalScript_EmptyScript::CBanditWalker'
+        Source = '00/ef/NScriptCPersonalScriptEmptyScriptCBanditWalker_Main_00ef5840.cpp'
+        TestSource = '00/ef/NScriptCPersonalScriptEmptyScriptCBanditWalker_Main_00ef5840_test.cpp'
+        PassPattern = '00ef5840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b079b0'
+        Module = 'NParticleEngine::CPSCSingleSprite'
+        Source = '00/b0/NParticleEngineCPSCSingleSprite_DatabaseSerialise_00b079b0.cpp'
+        TestSource = '00/b0/NParticleEngineCPSCSingleSprite_DatabaseSerialise_00b079b0_test.cpp'
+        PassPattern = '00b079b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d07490'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CGate3Guard'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_Main_00d07490.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCGate3Guard_Main_00d07490_test.cpp'
+        PassPattern = '00d07490_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00625160'
+        Module = 'NUISystem::CUIStateDef'
+        Source = '00/62/NUISystemCUIStateDef_scalardeletingdestructor_00625160.cpp'
+        TestSource = '00/62/NUISystemCUIStateDef_scalardeletingdestructor_00625160_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00625160_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00642aa0'
+        Module = 'CMinimapData'
+        Source = '00/64/CMinimapData_PopulateMinimapThemeList_00642aa0.cpp'
+        TestSource = '00/64/CMinimapData_PopulateMinimapThemeList_00642aa0_test.cpp'
+        PassPattern = '00642aa0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008d5aa0'
+        Module = 'CCreatureAction_FireMissileWeapon'
+        Source = '00/8d/CCreatureActionFireMissileWeapon_PerformAction_008d5aa0.cpp'
+        TestSource = '00/8d/CCreatureActionFireMissileWeapon_PerformAction_008d5aa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '008d5aa0_TEST PASS'
     }
 )
 

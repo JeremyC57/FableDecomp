@@ -6,34 +6,18 @@
 // SAVING modes (text and binary), so the test is "is saving", not "is binary".
 // Shape: `mov eax,[ecx+18h] ; cmp eax,1 ; je ; cmp eax,3 ; je ; xor eax,eax ; ret ; mov eax,1 ; ret` -- the `||` of two
 // compares returned as a long (a bool result would be `mov al,1` / `xor al,al`).
-// Layout: CPersistContext from the PDB (Ego_r.pdb, 0x2c bytes); no engine header exists, so a local model is used.
-class CDefinitionManager;
-class CSymbolMap;
-class CStringParser;
-class CCharString;
-class CMemoryDataInputStream;
-class CDataOutputStream;
+// Layout: CPersistContext from engine/CPersistContext.h (Ego_r.pdb, 0x2c bytes; Mode +0x18).
+// Header port (HP1, 2026-11-29; R3 debt, T3 c31 0x004AEF50): IsSaving is the shared in-class inline body of engine/CPersistContext.h
+//   (`Mode==MODE_SAVE_TEXT||Mode==MODE_SAVE_BINARY`, the body every includer, e.g. Codex pass 31 row 0x00B079B0, emits pick-any), so this
+//   object emits it as a pick-any COMDAT, not a strong copy (the local CPersistContext model is gone).
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#include "engine/CPersistContext.h"
 
-class CPersistContext { public:
-    CDefinitionManager*     PDefinitionManager;           // +0x00
-    CSymbolMap*             PSymbolMap;                   // +0x04
-    CStringParser*          PParser;                      // +0x08
-    void (__cdecl*          ErrorCallback)(CCharString*); // +0x0c
-    CCharString*            PStringToClean;               // +0x10
-    bool                    UseDefaults;                  // +0x14
-    bool                    UseCRCCheck;                  // +0x15
-    bool                    SingleTransfer;               // +0x16
-    bool                    Finished;                     // +0x17
-    long                    Mode;                         // +0x18 EMode: 0 text load, 1 text save, 2 binary load, 3 binary save
-    bool                    Binary;                       // +0x1c
-    CCharString*            PStringToSaveTo;              // +0x20
-    CMemoryDataInputStream* PLoadStream;                  // +0x24
-    CDataOutputStream*      PSaveStream;                  // +0x28
-
-    bool IsSaving() const;
-};
-
-bool CPersistContext::IsSaving() const
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf88): takes the address of the header's inline member so this object emits it as a pick-any
+//   COMDAT. Internal to this TU (hashed name), never called.
+bool (CPersistContext::* ReferenceSavingTest())() const
 {
-    return Mode == 1 || Mode == 3;
+    return &CPersistContext::IsSaving;
+}
 }
