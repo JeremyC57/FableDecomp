@@ -9,6 +9,12 @@
 //   CMeshDataBankEntry branch); was the stand-ins C3DMeshInfoMethods / CMeshDataBankMethods::GetMesh. The bank pointer is read before the
 //   index (retail `mov edx,[ebx+4]` first). Other stand-ins (CDefinitionManagerMethods, the local CDefPointer, CGameScriptInterfaceMethods)
 //   pre-existing.
+// Leaf: ?BeginLoadingMesh@CGameScriptInterface@@UBEXABVCCharString@@@Z
+// Header port (HP6, 2026-11-29; RHP5-7 package 3 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CGameScriptInterface.h (declaration line 593, virtual, opt-in FABLE_RETAIL_NSCRIPT), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?BeginLoadingMesh@CGameScriptInterfaceMethods@@QBEXABVCCharString@@@Z (the local stand-in `struct CGameScriptInterfaceMethods:CGameScriptInterface {voi...`).
+//   Body unchanged.
+#define FABLE_RETAIL_NSCRIPT
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CMESHDATABANK
 #define FABLE_RETAIL_CMESHDATABANK_PEEKINFO
@@ -37,11 +43,10 @@ class CGameDefinitionManager : public CDefinitionManagerMethods { public: static
 bool CDefinitionManagerMethods::GetObjectDef(const CCharString& meshName,CDefPointer<CThingObjectDefNative>& out){CDefPointer<CDefPointeeNative> p=GetPDefByName(meshName);if(p.Object){out.Reset(static_cast<CThingObjectDefNative*>(p.Object));return true;}return false;}
 bool CDefinitionManagerMethods::GetCreatureDef(const CCharString& meshName,CDefPointer<CThingCreatureDefNative>& out){CDefPointer<CDefPointeeNative> p=GetPDefByName(meshName);if(p.Object){out.Reset(static_cast<CThingCreatureDefNative*>(p.Object));return true;}return false;}
 #pragma auto_inline(on)
-struct CGameScriptInterfaceMethods:CGameScriptInterface {void BeginLoadingMesh(const CCharString&)const;};
 FABLE_STATIC_ASSERT(sizeof(DefReleaseSlot)==4);
 FABLE_STATIC_ASSERT(offsetof(CThingObjectDefNative,Graphic)==0x70);
 FABLE_STATIC_ASSERT(offsetof(CThingCreatureDefNative,Graphic)==0x100);
-void CGameScriptInterfaceMethods::BeginLoadingMesh(const CCharString& meshName)const{
+void CGameScriptInterface::BeginLoadingMesh(const CCharString& meshName)const{
  CDefPointer<CThingObjectDefNative> object;CDefPointer<CThingCreatureDefNative> creature;
  CEngineGraphic* graphic;
  if(CGameDefinitionManager::Get().GetObjectDef(meshName,object))graphic=&object.Object->Graphic;

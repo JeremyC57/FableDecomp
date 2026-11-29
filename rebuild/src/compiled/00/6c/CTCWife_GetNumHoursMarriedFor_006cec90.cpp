@@ -6,6 +6,12 @@
 // Shape: a zero-initialised float result local in the `push ecx` slot (its 0 stored as a dword); the frame is fetched
 // twice (once for the test, once for the difference); the difference reuses the same slot for `fild`, the divisor is
 // `fild [fps] ; fmul [3600.0f]`.
+// Leaf: ?GetNumHoursMarriedFor@CTCWife@@ABEMXZ
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CTCWife.h (declaration line 171, opt-in FABLE_RETAIL_CTCWIFE), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?GetNumHoursMarriedFor@CTCWife_Hours@@QBEMXZ (the local stand-in `struct CTCWife_Hours : CTCWife { float GetNumHoursMarriedFor...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CTCWIFE
 #include "engine/CTCWife.h"
 
 class CWorld {
@@ -17,11 +23,8 @@ public:
 //   ?GetConstantFPS@CMainGameComponent@@SIJXZ) as retail code outside the class does; was the row-local stand-in g_FramesPerSecond.
 #include "engine/CMainGameComponent.h"
 
-struct CTCWife_Hours : CTCWife {
-    float GetNumHoursMarriedFor() const;
-};
 
-float CTCWife_Hours::GetNumHoursMarriedFor() const
+float CTCWife::GetNumHoursMarriedFor() const
 {
     float hours = 0.0f;
     if (FrameGotMarriedToThePlayer <= CWorld::GetFrame())

@@ -78,3 +78,16 @@ CTCTargetingSpirit	0x004E1006	cast	R499-4	X::Alloc returns (CTCBase*) from a loc
 CTCNamedUserActionPoints	0x004E23FF	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
 CTCSearchableContainer	0x004E746D	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
 CTCCreatureHitNotification	0x004EA695	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+(several)	0x006CEC90	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x0099AC90	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x00B6DAF0	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x00BDE160	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x00BEACA0	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x00898940	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x00894AA0	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x00897630	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x008986D0	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+(several)	0x00898840	strict_header_policy	RHP6-1	HP6 generator row: strict HEADER_POLICY before and after (other local models in the row)
+CSurface	0x00415BD0	neq_inline_copy	RHP6-4	0x009F36E0 / 0x009F3B00 emit a NEQ pick-any GetWidth copy here (header inline); not leaf-reached; at HEAD
+CSurface	0x00415BF0	neq_inline_copy	RHP6-4	same, GetHeight
+CSurface	0x009F2F60	row_local_inline	RHP6-3	GetPixelFormat's plain inline body sits in 0x009F40A0's row text; move it into a CSurface.h opt-in when 0x009F2F60 is ported

@@ -1,0 +1,4 @@
+graded False ?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterfaceMethods@@QBE_NAAVCCharString@@@Z -> ?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 181 181
+DEF ?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z - -> strong/code
+DEF ?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterfaceMethods@@QBE_NAAVCCharString@@@Z strong/code -> -

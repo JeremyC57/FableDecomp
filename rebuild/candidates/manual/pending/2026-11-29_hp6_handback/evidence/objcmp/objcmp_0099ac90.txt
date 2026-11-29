@@ -1,0 +1,4 @@
+graded False ?MovePosition@CDiskFileMover@@QAEXJ@Z -> ?MovePosition@CDiskFileWin32@@UAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 227 227
+DEF ?MovePosition@CDiskFileMover@@QAEXJ@Z strong/code -> -
+DEF ?MovePosition@CDiskFileWin32@@UAEXJ@Z - -> strong/code

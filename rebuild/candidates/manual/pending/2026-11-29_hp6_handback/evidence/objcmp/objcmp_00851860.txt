@@ -1,0 +1,4 @@
+graded False ?Cancel@CVirtualKeyboard_Methods@@QAEXXZ -> ?Cancel@CVirtualKeyboard@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ?Cancel@CVirtualKeyboard@@QAEXXZ - -> strong/code
+DEF ?Cancel@CVirtualKeyboard_Methods@@QAEXXZ strong/code -> -

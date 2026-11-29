@@ -1,0 +1,4 @@
+address	field	old	new	note
+00898940	Module	CGameScriptInterfaceMethods	CGameScriptInterface	stand-in class label; the self is now CGameScriptInterface (madeup_gen)
+008986d0	Module	CGameScriptInterfaceMethods	CGameScriptInterface	same
+00898840	Module	CGameScriptInterfaceMethods	CGameScriptInterface	same

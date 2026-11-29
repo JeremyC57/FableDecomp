@@ -1,0 +1,4 @@
+graded False ?ReturnAllConfiscatedItemsToHero@CGameScriptInterfaceMethods@@QBEXXZ -> ?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ
+leaf_raw_equal True leaf_masked_equal True 271 271
+DEF ?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ - -> strong/code
+DEF ?ReturnAllConfiscatedItemsToHero@CGameScriptInterfaceMethods@@QBEXXZ strong/code -> -

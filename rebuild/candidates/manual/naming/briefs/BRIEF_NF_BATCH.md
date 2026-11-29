@@ -690,3 +690,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R500-5: an alloc row's constructor declaration is respelled to the constructor's own self. That is the R499-2 fix.
     - R500-6: the census of old constructor stand-in spellings elsewhere is a report, not a gate. The unit changes no constructor's
       self, so those bindings are HEAD debt it neither creates nor hides.
+  - **RHP6 (HP6):**
+    - RHP6-1: a row graded strict HEADER_POLICY both before and after is "not worse", and is listed as debt by class.
+    - RHP6-2: a text census settles a self respell only where the old self's scope is a made-up name that no other landed source or
+      header mentions together with the member. Where the grep has hits, compile exactly those sources and read what they bind at the
+      target (`coordinator/defcheck.py`).
+    - RHP6-3: a plain `inline` accessor body in a row's own text is accepted when its copy is EQ at the accessor's address and the
+      row's leaf is raw-equal. It moves into a header opt-in when the accessor's row is ported.
+    - RHP6-4: a NEQ pick-any copy that the row emitted at HEAD, that is not leaf-reached, and whose count falls is accepted as not
+      worse, and is booked as debt by class.
+    - RHP6-6: a unit carried through three briefs without running, and under the 25-address rule, goes to research holds with its
+      design. This covers the friend units 0x00A02140 and 0x009D52D0 / 0x009D5440.
+    - RHP6-7: a catalog Module relabel from a stand-in class to the real class goes through the catalog; source files keep their names.
+    - The plan re-rank (advisor, 2026-11-29): four generators passed under 5%, and their hold reasons point at rows' local class
+      models. The header lane's standing order is scripted local-model ports (HP7).

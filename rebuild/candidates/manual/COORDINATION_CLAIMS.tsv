@@ -715,3 +715,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF500 vftable units (deleting destructors in their owner TU), the held alloc rows, flatten order gate, measurements	naming	done	handed back: 4 vftable units (8 rows), the 30 alloc rows re-emitted, the norm() patch, measurements
 2026-11-29	A	HP6 made-up-class rows by generator, HP5 open rows (CScriptThing six, CSurface Lock row, GetPixelFormat), friend units	header	done	handed back 3 units (18 rows) and the CSurface guard; made-up-class generator exhausted at 15 of 855
 2026-11-29	A	NF501 table-witness pass (the tracker blind spot), the CBaseIntelligentPointer fold pilot, vtunit follow-ups	naming	claimed	agent NF501, no header changes
+2026-11-29	A	HP7 scripted local-model ports (CScriptThing wrappers, retype_landed pilot, add-only declarations from the PDB)	header	claimed	agent HP7 in a sandbox include tree; only HP7 may change rebuild/include

@@ -1,0 +1,51 @@
+address	verdict	reason	class	header	macros
+006e7270	HOLD	HEADER_NOT_INCLUDED	CGameScriptInterface	engine/CGameScriptInterface.h	-
+00894aa0	OK	virtual	CGameScriptInterface	engine/CGameScriptInterface.h	FABLE_RETAIL_NSCRIPT
+00895ed0	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=void(const ScriptMethods &,bool,bool)c hdr=void(const CScriptThing &,bool,bool)c
+00896a30	HOLD	T3_LINE	-	-	-
+00896d20	HOLD	STANDIN_USED	CGameScriptInterface	engine/CGameScriptInterface.h	-
+00897630	OK	virtual	CGameScriptInterface	engine/CGameScriptInterface.h	FABLE_RETAIL_NSCRIPT
+008986d0	OK	virtual	CGameScriptInterface	engine/CGameScriptInterface.h	FABLE_RETAIL_NSCRIPT
+00898840	OK	virtual	CGameScriptInterface	engine/CGameScriptInterface.h	FABLE_RETAIL_NSCRIPT
+00898940	OK	virtual	CGameScriptInterface	engine/CGameScriptInterface.h	FABLE_RETAIL_NSCRIPT
+0089b110	HOLD	STANDIN_HAS_DATA	CGameScriptInterface	engine/CGameScriptInterface.h	-
+0089c560	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=void(const ScriptMethods &,long)c hdr=void(const CScriptThing &,EOpinionDeedType)c
+0089cd70	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=bool(const ScriptMethods &,const ScriptMethods &)c hdr=bool(const CScriptThing &,const CScriptThing &)c
+0089f910	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=ScriptMethods(const CCharString &,const ScriptMethods &,const CCharString &,const CCharString &,bool,bool)c hdr=CScriptThing(const CCharString &,const CScriptThing &,const CCharString &,const CCharString &,bool,bool)c|CScriptThing(const CCharString &,const C3DVector &,const CCharString &,float,bool,bool)c
+0089f9e0	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=ScriptMethods(const CCharString &,const C3DVector &,const CCharString &,float,bool,bool)c hdr=CScriptThing(const CCharString &,const CScriptThing &,const CCharString &,const CCharString &,bool,bool)c|CScriptThing(const CCharString &,const C3DVector &,const CCharString &,float,bool,bool)c
+0089fbb0	HOLD	T3_LINE	-	-	-
+008a03f0	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=void(const ScriptMethods &)c hdr=void(const CScriptThing &)c
+008a08a0	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=void(const ScriptMethods &,const ScriptMethods &)c hdr=void(const CScriptThing &,const CScriptThing &)c
+008a0a20	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=unsigned long(const ScriptMethods &,const CCharString &)c hdr=unsigned long(const CScriptThing &,const CCharString &)c
+008a0b10	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=void(const ScriptMethods &,const ScriptMethods &,bool)c hdr=void(const CScriptThing &,const CScriptThing &,bool)c
+008a7f60	OK	virtual	CGameScriptInterface	engine/CGameScriptInterface.h	FABLE_RETAIL_NSCRIPT
+008a9020	HOLD	SIG_MISMATCH	CGameScriptInterface	engine/CGameScriptInterface.h	row=void(const ScriptMethods &,const CCharString &)c hdr=void(const CScriptThing &,const CCharString &)c
+00b1b4d0	HOLD	SPECIAL_SYMBOL	-	-	-
+00a635e0	HOLD	NOT_DECLARED	CFontDataBank	engine/CFontDataBank.h	-
+00453178	HOLD	NOT_DECLARED	CExplosiveTrailDef	engine/CExplosiveTrailDef.h	-
+00a5cb00	HOLD	HEADER_NOT_INCLUDED	CMatrix4x4	engine/CMatrix4x4.h	-
+00a8ca00	HOLD	NOT_DECLARED	C3DMesh2	engine/C3DMesh2.h	-
+006a92b0	HOLD	SPECIAL_SYMBOL	-	-	-
+009e41c0	HOLD	HEADER_NOT_INCLUDED	CJoystick	engine/CJoystick.h	-
+00aa6960	HOLD	STANDIN_HAS_DATA	C3DMeshFileXTriangleStripChunk	engine/C3DMeshFileXTriangleStripChunk.h	-
+00994a40	HOLD	STANDIN_NOT_SUBCLASS	CCompressedMemoryDataInputStream	engine/CCompressedMemoryDataInputStream.h	-
+00962b80	HOLD	NOT_DECLARED	CAIStateGroup_VersusEnemyBase	engine/CAIStateGroup_VersusEnemyBase.h	-
+00985420	HOLD	HEADER_NOT_INCLUDED	CAIStateGroup_OpinionReactionRoot	engine/CAIStateGroup_OpinionReactionRoot.h	-
+00b232d0	HOLD	HEADER_NOT_INCLUDED	CIEngine	engine/CIEngine.h	-
+0092bcb0	HOLD	STANDIN_NOT_SUBCLASS	CAIStateGroup_AvoidRegionExit	engine/CAIStateGroup_AvoidRegionExit.h	-
+007330f0	HOLD	NOT_DECLARED	CTCCombat	engine/CTCCombat.h	-
+00a632f0	HOLD	NOT_DECLARED	CFontBankStateBlock	engine/CFontBankStateBlock.h	-
+00907670	HOLD	HEADER_NOT_INCLUDED	CCombatSequence_TrollOpeningGroundPound	engine/CCombatSequence_TrollOpeningGroundPound.h	-
+009cbf10	HOLD	HEADER_NOT_INCLUDED	CBankFile	engine/CBankFile.h	-
+00aa4c30	HOLD	STANDIN_NOT_SUBCLASS	C3DMeshFileXMappingInfoChunk	engine/C3DMeshFileXMappingInfoChunk.h	-
+0050ee40	HOLD	NO_HEADER	CFileLargeThemePalette	-	-
+00d27c00	HOLD	NAMESPACED_CLASS	CQ_EndGameScript	-	-
+00afe2a0	HOLD	SPECIAL_SYMBOL	-	-	-
+00a5aca0	HOLD	HEADER_NOT_INCLUDED	CCachedVolumes	engine/CCachedVolumes.h	-
+00434a00	HOLD	NOT_DECLARED	CDisplayEngine	engine/CDisplayEngine.h	-
+005db240	HOLD	HEADER_NOT_INCLUDED	CAnimComponentDelayTime	engine/CAnimComponentDelayTime.h	-
+006d8ad0	HOLD	NOT_DECLARED	CTCHeroExperience	engine/CTCHeroExperience.h	-
+009a52b0	HOLD	NOT_DECLARED	CSystemManager	engine/CSystemManager.h	-
+00629060	HOLD	SPECIAL_SYMBOL	-	-	-
+009fa230	HOLD	HEADER_NOT_INCLUDED	CTexture	engine/CTexture.h	-
+00ba80e0	HOLD	HEADER_NOT_INCLUDED	CEngineInternalPrimitiveStaticMesh	engine/CEngineInternalPrimitiveStaticMesh.h	-

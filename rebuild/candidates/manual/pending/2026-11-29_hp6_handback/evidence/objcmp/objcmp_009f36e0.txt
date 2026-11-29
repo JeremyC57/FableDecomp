@@ -1,0 +1,13 @@
+graded False ?CopyFromUnsignedDataToSignedSurface@CSurface@@QAEXPBEABVCPixelFormat@@K@Z -> ?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z
+leaf_raw_equal True leaf_masked_equal True 253 253
+DEF ??0C2DExtentsI@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C2DExtentsI@@QAE@XZ - -> pickany/code
+DEF ??0CSurfaceLockedRect@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CSurfaceLockedRect@@QAE@XZ - -> pickany/code
+DEF ?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z - -> strong/code
+DEF ?CopyFromUnsignedDataToSignedSurface@CSurface@@QAEXPBEABVCPixelFormat@@K@Z strong/code -> -
+DEF ?Initialise@C2DExtentsI@@QAEXJJ@Z - -> pickany/code
+DEF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z strong/code -> pickany/code
+DEF ?Unlock@CSurface@@QAEXXZ pickany/code -> -
+DEF ?Unlock@CSurface@@QBEXXZ - -> pickany/code
+BODY_DIFF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 144 141

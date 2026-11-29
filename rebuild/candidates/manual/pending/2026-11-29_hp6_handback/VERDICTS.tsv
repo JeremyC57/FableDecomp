@@ -1,0 +1,102 @@
+address	set	verdict	old	new	unit	reason
+006e7270	pilot	HOLD	?Run@T@@QAEXXZ	-	-	generator shape: HEADER_NOT_INCLUDED
+00894aa0	pilot	ACCEPT	?BeginLoadingMesh@CGameScriptInterfaceMethods@@QBEXABVCCharString@@@Z	?BeginLoadingMesh@CGameScriptInterface@@UBEXABVCCharString@@@Z	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+00895ed0	pilot	HOLD	?SetHouseOwnedByPlayer@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@_N1@Z	-	-	generator shape: SIG_MISMATCH
+00896a30	pilot	HOLD	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z	-	-	generator shape: T3_LINE
+00896d20	pilot	HOLD	?KickOffDeathScreen@CGameScriptInterfaceMethods@@QBEXXZ	-	-	generator shape: STANDIN_USED
+00897630	pilot	ACCEPT	?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterfaceMethods@@QBE_NAAVCCharString@@@Z	?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+008986d0	pilot	ACCEPT	?ConfiscateAllHeroItems@CGameScriptInterfaceMethods@@QBEXXZ	?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+00898840	pilot	ACCEPT	?ConfiscateItemsOfTypeFromHero@CGameScriptInterfaceMethods@@QBEXABVCCharString@@@Z	?ConfiscateItemsOfTypeFromHero@CGameScriptInterface@@UBEXABVCCharString@@@Z	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+00898940	pilot	ACCEPT	?ReturnAllConfiscatedItemsToHero@CGameScriptInterfaceMethods@@QBEXXZ	?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+0089b110	pilot	HOLD	?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	-	-	generator shape: STANDIN_HAS_DATA
+0089c560	pilot	HOLD	?EntityPostOpinionDeedToAll@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@J@Z	-	-	generator shape: SIG_MISMATCH
+0089cd70	pilot	HOLD	?CanThingBe_Heard_ByOtherThing@CGameScriptInterfaceMethods@@QBE_NABUScriptMethods@@0@Z	-	-	generator shape: SIG_MISMATCH
+0089f910	pilot	HOLD	?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABU2@00_N2@Z	-	-	generator shape: SIG_MISMATCH
+0089f9e0	pilot	HOLD	?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABVC3DVector@@0M_N2@Z	-	-	generator shape: SIG_MISMATCH
+0089fbb0	pilot	HOLD	?CreateExperienceOrb@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVC3DVector@@J@Z	-	-	generator shape: T3_LINE
+008a03f0	pilot	HOLD	?ClearThingBestEnemyTarget@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@@Z	-	-	generator shape: SIG_MISMATCH
+008a08a0	pilot	HOLD	?EntityStartScreamerSuperAttackThing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0@Z	-	-	generator shape: SIG_MISMATCH
+008a0a20	pilot	HOLD	?PlaySoundOnThing@CGameScriptInterfaceMethods@@QBEKABUScriptMethods@@ABVCCharString@@@Z	-	-	generator shape: SIG_MISMATCH
+008a0b10	pilot	HOLD	?SetEntityAsRegionFollowing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0_N@Z	-	-	generator shape: SIG_MISMATCH
+008a7f60	pilot	HOLD	?ForceShipsVisible@CGameScriptInterfaceMethods@@QBEXXZ	-	-	compile: OTHER: implicit instantiation of undefined template 'CCountedPointe
+008a9020	pilot	HOLD	?CreatureGeneratorSetFamily@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@ABVCCharString@@@Z	-	-	generator shape: SIG_MISMATCH
+00b1b4d0	pilot	HOLD	??0SDecalRequest@@QAE@PAX_NJJMF@Z	-	-	generator shape: SPECIAL_SYMBOL
+00a635e0	pilot	HOLD	?GetAbilityLevel@S@@QAEJH@Z	-	-	generator shape: NOT_DECLARED
+00453178	pilot	HOLD	?Transfer@CExplosiveTrailDefPersist@@QAEXAAVCPersistContext@@@Z	-	-	generator shape: NOT_DECLARED
+00a5cb00	pilot	HOLD	?SetAllPolys@CLayer@@QAEXABU1@@Z	-	-	generator shape: HEADER_NOT_INCLUDED
+00a8ca00	pilot	HOLD	?CanRelocateData@C3DMesh2_Retail@@QAE_NJ@Z	-	-	generator shape: NOT_DECLARED
+006a92b0	pilot	HOLD	??0CRecord_006a92b0@@QAE@JJJJE@Z	-	-	generator shape: SPECIAL_SYMBOL
+009e41c0	pilot	HOLD	?EventScanEnd@S@@QAEXPAVCInputEvent@@@Z	-	-	generator shape: HEADER_NOT_INCLUDED
+00aa6960	pilot	HOLD	?ReadFromFile@C3DMeshFileXTriangleStripChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	-	-	generator shape: STANDIN_HAS_DATA
+00994a40	pilot	HOLD	?InternalReadUnbuffered@CCompressedMemoryDataInputStream_Retail@@QAEXPAEJ@Z	-	-	generator shape: STANDIN_NOT_SUBCLASS
+00962b80	pilot	HOLD	?OnReplace@CAIStateGroup_VersusEnemyBase_Methods@@QAEXXZ	-	-	generator shape: NOT_DECLARED
+00985420	pilot	HOLD	?CallWith2_00985420@CClass_00985420@@QAEXXZ	-	-	generator shape: HEADER_NOT_INCLUDED
+00b232d0	pilot	HOLD	?Initialise@CFrontendGameComponent_00495610@@QAEXJ@Z	-	-	generator shape: HEADER_NOT_INCLUDED
+0092bcb0	pilot	HOLD	?IsRunnable@CAvoidStateView@@QAE_NXZ	-	-	generator shape: STANDIN_NOT_SUBCLASS
+007330f0	pilot	HOLD	?M@C007330f0@@QAEXXZ	-	-	generator shape: NOT_DECLARED
+00a632f0	pilot	HOLD	?Set@C@@QAEXAAUP@@@Z	-	-	generator shape: NOT_DECLARED
+00907670	pilot	HOLD	?OnStart@CCombatSequence_TrollOpeningGroundPound_Retail@@UAEXXZ	-	-	generator shape: HEADER_NOT_INCLUDED
+009cbf10	pilot	HOLD	?GetBankPathname@CBankFile_Retail@@QAE?AVCWideString@@XZ	-	-	generator shape: HEADER_NOT_INCLUDED
+00aa4c30	pilot	HOLD	?CreateNewInstance@C3DMeshFileXMappingInfoChunkFactory@@QAEPAVCChunkedFileChunk@@XZ	-	-	generator shape: STANDIN_NOT_SUBCLASS
+0050ee40	pilot	HOLD	?SetAllPolys@CLayer@@QAEPAU1@XZ	-	-	generator shape: NO_HEADER
+00d27c00	pilot	HOLD	?EndMission@CV_ChapelOfEvilScript@@QAEXXZ	-	-	generator shape: NAMESPACED_CLASS
+00afe2a0	pilot	HOLD	??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@J@Z	-	-	generator shape: SPECIAL_SYMBOL
+00a5aca0	pilot	HOLD	?Copy@CBuyHouseDef@@QAEXPAVCDefClassBase@@@Z	-	-	generator shape: HEADER_NOT_INCLUDED
+00434a00	pilot	HOLD	?GetLetterBoxAlpha@CDisplayEngine_Methods@@QBEMXZ	-	-	generator shape: NOT_DECLARED
+005db240	pilot	HOLD	?TransferBinaryOut@S@@QAEXPAVCDataOutputStream@@@Z	-	-	generator shape: HEADER_NOT_INCLUDED
+006d8ad0	pilot	HOLD	?UpdateAbilitiesForAllStats@CTCHeroExperience_Methods@@QAEX_N@Z	-	-	generator shape: NOT_DECLARED
+009a52b0	pilot	HOLD	?Hook@T@@QAEXXZ	-	-	generator shape: NOT_DECLARED
+00629060	pilot	HOLD	??1CAggregate_00629060@@QAE@XZ	-	-	generator shape: SPECIAL_SYMBOL
+009fa230	pilot	HOLD	?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@@QAE_NPAUFableLifecycleTexture@@@Z	-	-	generator shape: HEADER_NOT_INCLUDED
+00ba80e0	pilot	HOLD	?M@C_00ba80e0@@QAEPAUSub_00ba80e0@@XZ	-	-	generator shape: HEADER_NOT_INCLUDED
+004379f0	scale	HOLD	?Hide@CPlayerGui_Methods@@QAEXXZ	-	-	compile: MEMBER_ABSENT_IN_REAL_BRANCH
+005dad10	scale	HOLD	?IsBlockBrokenOnBlock@CTCWeapon_Getters@@QBE_NABVCThing@@PBV2@1@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+00661600	scale	HOLD	?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+006b0130	scale	HOLD	?SetAsMoving@CTCPhysicsBase_Methods@@QAEX_N@Z	-	-	compile: ASSERT_FAILS_IN_REAL_BRANCH
+006cec90	scale	ACCEPT	?GetNumHoursMarriedFor@CTCWife_Hours@@QBEMXZ	?GetNumHoursMarriedFor@CTCWife@@ABEMXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+006d6470	scale	HOLD	?ForceSpendableExperienceTo@CTCHeroExperience_Methods@@QAEXJ@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+007899e0	scale	HOLD	?SetButtonPressure@CTCHeroRangedAttacks_Methods@@QAEXM@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+00789b00	scale	HOLD	?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks_Methods@@QAEXXZ	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+00789c90	scale	HOLD	?IncrementProjectileWeaponMode@CTCHeroRangedAttacks_Methods@@QAEXXZ	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+008023c0	scale	HOLD	?SetAsTargetNextThingInDirection@CTCTargetingPlayer_Methods@@QAEXJ@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+008389a0	scale	HOLD	?SetAddToComboMultiplierOnHit@CThingGameObject_Methods@@QAEX_N@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+00851860	scale	ACCEPT	?Cancel@CVirtualKeyboard_Methods@@QAEXXZ	?Cancel@CVirtualKeyboard@@QAEXXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+008fd1b0	scale	HOLD	?DestroyItem@CAIStateGroupBase_Methods@@QAEXABVCCharString@@@Z	-	-	compile: LOCAL_MODEL_CLASH (row model redefines a header type)
+00994570	scale	HOLD	?OpenMemorySource@CMemoryDataInputStream_Methods@@QAEXPBXK@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+0099ac90	scale	ACCEPT	?MovePosition@CDiskFileMover@@QAEXJ@Z	?MovePosition@CDiskFileWin32@@UAEXJ@Z	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+009e3940	scale	ACCEPT	?IsCompressed@CPixelFormat_Methods@@QBE_NXZ	?IsCompressed@CPixelFormat@@QBE_NXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+009e3970	scale	ACCEPT	?IsSigned@CPixelFormat_Methods@@QBE_NXZ	?IsSigned@CPixelFormat@@QBE_NXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+009fcef0	scale	HOLD	?GetDefault@CGraphicBankStateBlockMethods@@QAEXAAVCBankStateBlock@@@Z	-	-	compile: LOCAL_MODEL_CLASH (row model redefines a header type)
+00a01f80	scale	HOLD	?UpdateLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEXXZ	-	-	compile: MEMBER_ABSENT_IN_REAL_BRANCH
+00a0aa30	scale	HOLD	?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z	-	-	compile: LOCAL_MODEL_CLASH (row model redefines a header type)
+00a0b480	scale	HOLD	?BeginRender@CRenderManagerCore_Methods@@QAE_NXZ	-	-	compile: LOCAL_MODEL_CLASH (row model redefines a header type)
+00a0b520	scale	ACCEPT	?EndRender@CRenderManagerCore_Methods@@QAEXXZ	?EndRender@CRenderManagerCore@@QAEXXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+00a755c0	scale	HOLD	?Initialise@CContainmentVolume_Methods@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	-	-	compile: OTHER: no matching function for call to 'AllocateChecked'
+00aa4e40	scale	HOLD	?ReadFromFile@C3DMeshFileXBoundingSphereChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+00aa5030	scale	HOLD	?ReadFromFile@C3DMeshFileXBoundingBoxChunkMethods@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+00b5a160	scale	HOLD	?UpdateUVs@CEngineScreenEffectColourFilter_UpdateUVs@@QAEXXZ	-	-	compile: LOCAL_MODEL_CLASH (row model redefines a header type)
+00b6daf0	scale	ACCEPT	?LoadNonPatchData@CEngineWaterRendererLoader@@QAEXAAVCMemoryDataInputStream@@0@Z	?LoadNonPatchData@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@0@Z	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+00b871b0	scale	ACCEPT	?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer_Stencil@@QAEXXZ	?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+00b8fad0	scale	HOLD	?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEnginePrimitiveManager@@@Z	-	-	compile: ROW_NEEDS_STANDIN_NAME (row code uses a name the real branch lacks)
+00b99670	scale	HOLD	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	-	-	compile: HEADER_BRANCH_DEPENDENCY (real branch needs a type the row does not include)
+00bde160	scale	ACCEPT	?OnMapVisibilityChanged@CLocalDetailCacheMap_Methods@@QAEX_N@Z	?OnMapVisibilityChanged@CLocalDetailCacheMap@@QAEX_N@Z	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+00beaca0	scale	ACCEPT	?Render@CWaterPatchMesh_Methods@@QBEXJ@Z	?Render@CWaterPatchMesh@@QBEXJ@Z	madeup_gen	all gates (GATES_P1 / GATES_S1); tracker -> agree_pdb
+009f2f60	scale	HOLD	?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ	-	-	NEW_NAME_COPY: item 2 GetPixelFormat (answered by 0x009F40A0 in csurface_dups; the self row itself stays a stand-in)
+007e5d00	scale	HOLD	?OutputsFiring@CTCOracleMinigame_Methods@@QAE_NXZ	-	-	NEW_NAME_COPY: 0x007E6450 defines the PDB name inline (same-TU copy); RHP5-9 pk first
+009f9de0	scale	HOLD	?Unlock@CTexture_Methods@@QAEXK@Z	-	-	NEW_NAME_COPY: 0x009FB750 defines the PDB name (same TU); RHP5-9 / R496-1
+00a01f50	scale	HOLD	?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ	-	-	NEW_NAME_COPY: 0x00A02DF0 defines the PDB name strongly (same-TU body, retail TU-mate); R496-1 Option S
+00a0d2d0	scale	HOLD	?RemoveFromInterface@CAInputProcess_Methods@@QAEXXZ	-	-	NEW_NAME_COPY: 0x00A0D3D0 defines the PDB name; RHP5-9 pk first
+00b2af50	scale	HOLD	?CalcColourDifference@CEngineSurfaceCompositionManager_Methods@@QAEMABVCRGBColour@@0@Z	-	-	NEW_NAME_COPY: 0x00B2B9B0 defines the PDB name; RHP5-9 pk first
+006ff540	scale	HOLD	?TransferBinaryIn@CReactionMatch_AsymmetricPyramid_TransferBinaryIn@@QAEXAAVCMemoryDataInputStream@@@Z	-	-	OLD_BINDER: table witness 0x006FF810 binds the old spelling (unit needs the binder)
+009fc210	scale	HOLD	?ShrinkResources@CResourceList_Methods@@QAEXK@Z	-	-	OLD_BINDER: table witness 0x009FC4F0 binds the old spelling (unit needs the binder)
+004aabd0	item2	ACCEPT	?M@S@@QAEDH@Z	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	cscriptthing_talkedto	RHP5-9: the 1 census copy is EQ -> pick-any self; all gates
+009f36e0	item2	ACCEPT	?CopyFromUnsignedDataToSignedSurface@CSurface@@QAEXPBEABVCPixelFormat@@K@Z	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z	csurface_dups	RHP5-2: LOCK_BODY port + PDB self; strict HEADER_POLICY -> RELOCATION_MATCH; Lock NEQ strong -> EQ pick-any
+009f40a0	item2	ACCEPT	?Clear@CSurface@@QAEXXZ	?Clear@CSurface@@QAEXXZ	csurface_dups	RHP5-3: plain inline GetPixelFormat (pick-any EQ at 0x009F2F60); Clear leaf raw-equal; duplicate cleared, no link debt
+004aaaf0	item2	NOT_DONE	?M@S@@QAEDH@Z	-	-	RHP5-9: census copies 4 EQ / 17 NEQ (evidence/item2/pk_six.txt): port the NEQ NScript rows first (R491-6); not done, context
+004aab10	item2	NOT_DONE	?M@S@@QAEDH@Z	-	-	RHP5-9: census copies 1 EQ / 5 NEQ: port the NEQ rows first; not done, context
+004aab30	item2	NOT_DONE	?M@S@@QAEDH@Z	-	-	RHP5-9: census copies 1 EQ / 25 NEQ: port the NEQ rows first; not done, context
+004aabb0	item2	NOT_DONE	?M@S@@QAEDHH@Z	-	-	RHP5-9: census copy 0 EQ / 1 NEQ: port the NEQ row first; not done, context
+004aabf0	item2	NOT_DONE	?M@S@@QAEDH@Z	-	-	RHP5-9: census copies 0 EQ / 4 NEQ: port the NEQ rows first; not done, context
+00a02140	item3	NOT_STARTED	-	-	-	item 3 (RHP5-5): design in NOTES; stopped for context
+009d52d0	item3	NOT_STARTED	-	-	-	item 3 (RHP5-6): stopped for context
+009d5440	item3	NOT_STARTED	-	-	-	item 3 (RHP5-6): stopped for context

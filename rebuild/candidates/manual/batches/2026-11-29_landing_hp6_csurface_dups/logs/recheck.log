@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009f36e0   RELOCATION_MATCH PASS   CopyFromUnsignedDataToSignedSurface
+009f40a0   RELOCATION_MATCH PASS   Clear
+
+WINS: 2
+  009f36e0 RELOCATION_MATCH CSurface::?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z
+  009f40a0 RELOCATION_MATCH CSurface::?Clear@CSurface@@QAEXXZ

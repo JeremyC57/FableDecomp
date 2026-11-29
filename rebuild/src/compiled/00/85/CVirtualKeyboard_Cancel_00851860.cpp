@@ -9,6 +9,12 @@
 // (CIME::IsIMEActive @ 0x00404C50) the composition is finalised without committing
 // (CIME::FinaliseString(false) @ 0x00404B50). The IME singleton accessor is 0x00404A80 (__cdecl,
 // no arguments; its manifest label is a propagated name).
+// Leaf: ?Cancel@CVirtualKeyboard@@QAEXXZ
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CVirtualKeyboard.h (declaration line 27, opt-in FABLE_RETAIL_CVIRTUALKEYBOARD), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?Cancel@CVirtualKeyboard_Methods@@QAEXXZ (the local stand-in `struct CVirtualKeyboard_Methods : CVirtualKeyboard { void Ca...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CVIRTUALKEYBOARD
 #include "engine/CVirtualKeyboard.h"
 
 namespace NUISystem {
@@ -19,11 +25,8 @@ class CIME { public:
 };
 }
 
-struct CVirtualKeyboard_Methods : CVirtualKeyboard {
-    void Cancel();
-};
 
-void CVirtualKeyboard_Methods::Cancel()
+void CVirtualKeyboard::Cancel()
 {
     if (!this->Done) {
         this->Done     = true;

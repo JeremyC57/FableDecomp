@@ -1,0 +1,4 @@
+graded False ?IsCompressed@CPixelFormat_Methods@@QBE_NXZ -> ?IsCompressed@CPixelFormat@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 33 33
+DEF ?IsCompressed@CPixelFormat@@QBE_NXZ - -> strong/code
+DEF ?IsCompressed@CPixelFormat_Methods@@QBE_NXZ strong/code -> -

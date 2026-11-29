@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004aabd0	ACCEPT	?M@S@@QAEDH@Z	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	RHP5-9: the self as a pick-any COMDAT (NF326 CScriptThing pick-any form, 0x004AA8D0); the one landed census copy (0x00DEE2E0's inline wrapper) is EQ at 0x004AABD0 (fncmp); leaf raw-equal; strict HEADER_POLICY -> MATCH; whole-set link 0 added; tracker rtti_identified -> agree_pdb

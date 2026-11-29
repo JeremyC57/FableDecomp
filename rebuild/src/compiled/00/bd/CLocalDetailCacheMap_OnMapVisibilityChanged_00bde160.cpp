@@ -8,6 +8,12 @@
 // When the map goes invisible the quad tree drops its static contents back to the file-block
 // manager (0x00BDE020, argument = manager) and the manager, if present, releases finished blocks
 // (0x00BE04F0, __fastcall). Becoming visible needs no work here.
+// Leaf: ?OnMapVisibilityChanged@CLocalDetailCacheMap@@QAEX_N@Z
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CLocalDetailCacheMap.h (declaration line 25, opt-in FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONMAPVISIBILITYCHANGED), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?OnMapVisibilityChanged@CLocalDetailCacheMap_Methods@@QAEX_N@Z (the local stand-in `struct CLocalDetailCacheMap_Methods : CLocalDetailCacheMap {...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONMAPVISIBILITYCHANGED
 #include "engine/CLocalDetailCacheMap.h"
 
 struct CQuadTreeElementCalls {
@@ -17,15 +23,12 @@ struct CQuadTreeElementCalls {
 struct CFileBlockManagerCalls {
 };
 
-struct CLocalDetailCacheMap_Methods : CLocalDetailCacheMap {
-    void OnMapVisibilityChanged(bool visible);
-};
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x00BE04F0 ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (was ?RemoveFinishedBlocks@CFileBlockManagerCalls@@QAEXXZ)
 class CEngineStaticMapFileBlockManager { public: void DeleteUnusedBlocks(); };
-void CLocalDetailCacheMap_Methods::OnMapVisibilityChanged(bool visible)
+void CLocalDetailCacheMap::OnMapVisibilityChanged(bool visible)
 {
     if (!visible) {
         reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->UnloadStaticContents(this->FileBlockManager);

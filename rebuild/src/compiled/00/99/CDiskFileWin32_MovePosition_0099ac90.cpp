@@ -1,5 +1,5 @@
 // CDiskFileWin32::MovePosition(long delta) -- move the file position by `delta`, throwing a CBBBFileException (type 11) when the result would fall before the start or past the end, then flush and seek the Win32 handle there
-// Leaf: MovePosition
+// Leaf: ?MovePosition@CDiskFileWin32@@UAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099AC90, length 227 bytes (+ int3 padding), `ret 4`.
 // Callees: SetFilePointer (KERNEL32 import @ 0x0143FDE8, used twice: loaded once into ebx), FlushFileBuffers (KERNEL32
 // import @ 0x0143FDA8), CCharString::CCharString(const char*, long) @ 0x0099EBF0 (messages "Cannot move before
@@ -14,6 +14,11 @@
 // named `position` local gives `add eax,[arg] ; jns`); the new position is stored before the flush; the seek goes
 // through a LARGE_INTEGER local whose high half is stored (cdq) but not passed, its low half read through a pointer to
 // the local (keeps the dead high-half store).
+// Header port (HP6, 2026-11-29; RHP5-7 package 3 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CDiskFileWin32.h (declaration line 32, virtual, opt-in FABLE_RETAIL_CDISKFILEWIN32), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?MovePosition@CDiskFileMover@@QAEXJ@Z (the local stand-in `struct CDiskFileMover : CDiskFileWin32 { void MovePosition(l...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CDISKFILEWIN32
 #include "engine/CDiskFileWin32.h"
 #include "fable_string.h"
 
@@ -40,11 +45,8 @@ union LARGE_INTEGER {
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* file, long distance, long* distanceHigh, unsigned long method);
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 
-struct CDiskFileMover : CDiskFileWin32 {
-    void MovePosition(long delta);
-};
 
-void CDiskFileMover::MovePosition(long delta)
+void CDiskFileWin32::MovePosition(long delta)
 {
     SetFilePointer(WinFileHandle, 0, 0, 1);
     if (Position + delta < 0) {

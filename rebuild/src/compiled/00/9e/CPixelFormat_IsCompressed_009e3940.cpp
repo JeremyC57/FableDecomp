@@ -9,16 +9,20 @@
 //
 // Lane feedback: `switch` over the channel type with cases {4,5,7} reproduces the retail range-split compare
 // ladder; an if-chain or a `||` expression does not. RELOCATION_MATCH.
+// Leaf: ?IsCompressed@CPixelFormat@@QBE_NXZ
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CPixelFormat.h (declaration line 50, opt-in FABLE_RETAIL_CPIXELFORMAT + FABLE_RETAIL_CPIXELFORMAT_INIT), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?IsCompressed@CPixelFormat_Methods@@QBE_NXZ (the local stand-in `struct CPixelFormat_Methods : CPixelFormat { bool IsCompress...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_INIT
 #include "engine/CPixelFormat.h"
 
 #include "engine/CD3DFormatInfo.h"   // CD3DFormatInfo + GD3DFormats 0x0129BA40 (name-fix NF29, both PDBs ?GD3DFormats@@3QBVCD3DFormatInfo@@B: was the local CPixelFormatDescriptor table g_PixelFormatDescriptors)
 
 
-struct CPixelFormat_Methods : CPixelFormat {
-    bool IsCompressed() const;
-};
 
-bool CPixelFormat_Methods::IsCompressed() const
+bool CPixelFormat::IsCompressed() const
 {
     // Retail is a switch: `cmp 4 ; jl` / `cmp 5 ; jle` / `cmp 7 ; jne` is the compiler's
     // range split of the case set {4,5,7}; the equivalent if-chain emits 35 bytes.

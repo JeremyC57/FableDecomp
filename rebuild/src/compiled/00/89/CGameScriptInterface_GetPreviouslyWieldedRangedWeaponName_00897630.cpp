@@ -1,5 +1,11 @@
 // CGameScriptInterface::GetPreviouslyWieldedRangedWeaponName(CCharString&) -- resolve the previous weapon definition name
 // Retail 00897630; actual ROOT fable_string and native inventory offsets; ranged always true.
+// Leaf: ?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+// Header port (HP6, 2026-11-29; RHP5-7 package 3 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CGameScriptInterface.h (declaration line 253, virtual, opt-in FABLE_RETAIL_NSCRIPT), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterfaceMethods@@QBE_NAAVCCharString@@@Z (the local stand-in `struct CGameScriptInterfaceMethods:CGameScriptInterface {boo...`).
+//   Body unchanged.
+#define FABLE_RETAIL_NSCRIPT
 #include "fable_compiler.h"
 #include "engine/CGameScriptInterface.h"
 #include "engine/CPlayerManager.h"
@@ -30,8 +36,7 @@ FABLE_FORCEINLINE bool CThingNative::GetInventory(CTCInventoryWeaponsNative** ou
  if(UsingComponents[0]&0x80000){const ComponentMap* map=&Components;const ComponentMap::value_type* it=map->LowerBound((ETCInterfaceType)19);const ComponentMap::value_type* end=map->end();*out=(CTCInventoryWeaponsNative*)(it==end||it->first>19?end:it)->second;return true;}return false;
 }
 FABLE_FORCEINLINE long GetPrevious(CTCInventoryWeaponsNative* inventory){return inventory->PreviouslyWieldedRangedWeaponDefIndex;}
-struct CGameScriptInterfaceMethods:CGameScriptInterface {bool GetPreviouslyWieldedRangedWeaponName(CCharString&)const;};
-bool CGameScriptInterfaceMethods::GetPreviouslyWieldedRangedWeaponName(CCharString& result)const{
+bool CGameScriptInterface::GetPreviouslyWieldedRangedWeaponName(CCharString& result)const{
  CTCInventoryWeaponsNative* inventory;CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();
  if(hero && !(hero->LifeFlags&1) && hero->GetInventory(&inventory)) {
 

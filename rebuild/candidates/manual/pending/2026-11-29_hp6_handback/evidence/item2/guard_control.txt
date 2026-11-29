@@ -1,0 +1,4 @@
+plant inc_head errors=0
+plant inc_new errors=2
+ok inc_head errors=0
+ok inc_new errors=0

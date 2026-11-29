@@ -1,0 +1,4 @@
+graded False ?OnMapVisibilityChanged@CLocalDetailCacheMap_Methods@@QAEX_N@Z -> ?OnMapVisibilityChanged@CLocalDetailCacheMap@@QAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 39 39
+DEF ?OnMapVisibilityChanged@CLocalDetailCacheMap@@QAEX_N@Z - -> strong/code
+DEF ?OnMapVisibilityChanged@CLocalDetailCacheMap_Methods@@QAEX_N@Z strong/code -> -

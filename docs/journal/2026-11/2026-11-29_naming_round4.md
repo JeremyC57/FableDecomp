@@ -266,3 +266,18 @@ baseline at the same commit; 0 new splits each and combined.
 - **Debt file:** `naming/DEBT_BY_CLASS.tsv` now holds the recorded debt by class (R499-4 casts, R500-1 / R500-2 copies, strict
   HEADER_POLICY rows). It is the header lane's backlog.
 - **NF501** launched: the table-witness pass, the 0x00A01C10 fold pilot, and the vtunit follow-ups.
+
+**HP6 landed: 18 rows and the CSurface guard.** agree_pdb 31,646; 0 new splits. HP6's made-up-class generator is exhausted at 15 of 855
+(pilot 10%).
+
+**Plan re-rank** (advisor; overdue: six passes since the plan, and its rule says four).
+- **Four generators measured:** gen499 63 of 1,244; vtunit 4 of ~104; stream B 0 of 275; made-up-class 15 of 855. None passed 5%.
+- **Where today's yield came from:** the R498 tracker rules put about 150 addresses in done with no row edited, and the R500-4 alias 46
+  more.
+- **Naming pass rate:** two naming passes closed 42 + 34, about 38 a pass.
+- **The common blocker:** the hold reasons all point at rows' local class models:
+  - NF499's 226 "retype, no route";
+  - NF500's 144 base-clause / vptr declines;
+  - HP6's 258 local models and 204 missing declarations.
+- **Change:** the header lane's standing order becomes scripted local-model ports. HP7 launched on that.
+- **New coordinator tool:** `coordinator/defcheck.py`, for `??_7` definers and the R499-2 callee check, with a planted control.

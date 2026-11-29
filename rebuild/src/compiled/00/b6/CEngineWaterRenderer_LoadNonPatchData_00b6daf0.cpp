@@ -1,5 +1,5 @@
 // CEngineWaterRenderer::LoadNonPatchData(CMemoryDataInputStream&, CMemoryDataInputStream&) -- read the sea static-map info block size from the header stream and load the info block
-// Leaf: LoadNonPatchData
+// Leaf: ?LoadNonPatchData@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B6DAF0, 130 bytes (+14 int3 padding), `ret 8`.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0, CWaterSeaStaticMapInfoBlock::Load @ 0x00B6D6E0.
 // Identity: the only caller is CEngineWorldMap::LoadWaterData (landed 0x00B41FA0), which calls it on the global
@@ -12,6 +12,11 @@
 // block is modelled with its first two members). Both the fast path and the fall-through tail end in the Load call.
 // `this` uses engine/CEngineWaterRenderer.h; the stream uses engine/CMemoryDataInputStream.h with an inline Read
 // (the header's `position` is long; the sum is taken unsigned, matching retail's zero high dword).
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CEngineWaterRenderer.h (declaration line 664, opt-in FABLE_RETAIL_CENGINEWATERRENDERER_LOADNONPATCHDATA_DECL), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?LoadNonPatchData@CEngineWaterRendererLoader@@QAEXAAVCMemoryDataInputStream@@0@Z (the local stand-in `struct CEngineWaterRendererLoader : CEngineWaterRenderer { v...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CENGINEWATERRENDERER_LOADNONPATCHDATA_DECL
 #include "fable_compiler.h"
 #include "engine/CEngineWaterRenderer.h"
 #include "engine/CMemoryDataInputStream.h"
@@ -45,11 +50,8 @@ struct CWaterSeaStaticMapInfoBlock {
     bool Load(CMemoryDataInputStream& stream, long blockSize);   // 0x00B6D6E0
 };
 
-struct CEngineWaterRendererLoader : CEngineWaterRenderer {
-    void LoadNonPatchData(CMemoryDataInputStream& data, CMemoryDataInputStream& header);
-};
 
-void CEngineWaterRendererLoader::LoadNonPatchData(CMemoryDataInputStream& data, CMemoryDataInputStream& header)
+void CEngineWaterRenderer::LoadNonPatchData(CMemoryDataInputStream& data, CMemoryDataInputStream& header)
 {
     long blockSize;
     static_cast<CMemoryDataInputStreamReader&>(header).Read(&blockSize, sizeof(blockSize));

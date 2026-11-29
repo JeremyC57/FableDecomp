@@ -1,0 +1,7 @@
+# leaf ?CopyFromUnsignedDataToSignedSurface@CSurface@@QAEXPBEABVCPixelFormat@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?Unlock@CSurface@@QAEXXZ
+EQ	EQ	009f2f90	b	pickany	39	39	n	n	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+NEQ	NEQ	00415bd0	b	pickany	24	18	n	n	?GetWidth@CSurface@@QBEKXZ
+NEQ	NEQ	00415bf0	b	pickany	24	19	n	n	?GetHeight@CSurface@@QBEKXZ
+NEQ	NEQ	009f33e0	a,b,c	strong	144	141	y	y	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z

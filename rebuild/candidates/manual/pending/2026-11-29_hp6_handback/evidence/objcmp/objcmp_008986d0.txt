@@ -1,0 +1,4 @@
+graded False ?ConfiscateAllHeroItems@CGameScriptInterfaceMethods@@QBEXXZ -> ?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ
+leaf_raw_equal True leaf_masked_equal True 262 262
+DEF ?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ - -> strong/code
+DEF ?ConfiscateAllHeroItems@CGameScriptInterfaceMethods@@QBEXXZ strong/code -> -

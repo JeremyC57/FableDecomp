@@ -1,0 +1,446 @@
+ whole_0
+
+ Timestamp is 6b0c280c (Sun Nov 29 13:26:36 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 0000fb06H .text                   CODE
+ 0002:00000000 000012c7H .rdata                  DATA
+ 0002:000012c8 00000054H .xdata$x                DATA
+ 0002:0000131c 00000000H .edata                  DATA
+ 0003:00000000 00000040H .data                   DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0001:00000000       ?ReturnAll@InventoryMethods@@QAEXXZ 10001000 f i 00898940.obj
+ 0001:00000010       ??$GetComponent@$0BB@UInventoryMethods@@@@YAPAUInventoryMethods@@PAUCThingNative@@@Z 10001010 f i 00898940.obj
+ 0001:00000050       ??$GetComponent@$0BD@UInventoryMethods@@@@YAPAUInventoryMethods@@PAUCThingNative@@@Z 10001050 f i 00898940.obj
+ 0001:00000090       ??$GetComponent@$0BC@UInventoryMethods@@@@YAPAUInventoryMethods@@PAUCThingNative@@@Z 10001090 f i 00898940.obj
+ 0001:000000d0       ??$GetComponent@$03UHeroStatsMethods@@@@YAPAUHeroStatsMethods@@PAUCThingNative@@@Z 100010d0 f i 00898940.obj
+ 0001:00000110       ?ReturnAllConfiscatedItemsToHero@CGameScriptInterfaceMethods@@QBEXXZ 10001110 f   00898940.obj
+ 0001:00000220       ?ReleaseDef@@YAXPAUCDefPointeeNative@@@Z 10001220 f i 00894aa0.obj
+ 0001:00000230       ??1?$CDefPointer@UCDefPointeeNative@@@@QAE@XZ 10001230 f i 00894aa0.obj
+ 0001:00000250       ??0?$CDefPointer@UCThingObjectDefNative@@@@QAE@XZ 10001250 f i 00894aa0.obj
+ 0001:00000260       ??1?$CDefPointer@UCThingObjectDefNative@@@@QAE@XZ 10001260 f i 00894aa0.obj
+ 0001:00000280       ?Reset@?$CDefPointer@UCThingObjectDefNative@@@@QAEXPAUCThingObjectDefNative@@@Z 10001280 f i 00894aa0.obj
+ 0001:000002b0       ??0?$CDefPointer@UCThingCreatureDefNative@@@@QAE@XZ 100012b0 f i 00894aa0.obj
+ 0001:000002c0       ??1?$CDefPointer@UCThingCreatureDefNative@@@@QAE@XZ 100012c0 f i 00894aa0.obj
+ 0001:000002e0       ?Reset@?$CDefPointer@UCThingCreatureDefNative@@@@QAEXPAUCThingCreatureDefNative@@@Z 100012e0 f i 00894aa0.obj
+ 0001:00000310       ?GetObjectDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingObjectDefNative@@@@@Z 10001310 f   00894aa0.obj
+ 0001:00000380       ?GetCreatureDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingCreatureDefNative@@@@@Z 10001380 f   00894aa0.obj
+ 0001:000003f0       ?BeginLoadingMesh@CGameScriptInterfaceMethods@@QBEXABVCCharString@@@Z 100013f0 f   00894aa0.obj
+ 0001:000004e0       ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100014e0 f i 00897630.obj
+ 0001:000004f0       ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100014f0 f i 00897630.obj
+ 0001:00000500       ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 10001500 f i 00897630.obj
+ 0001:00000540       ?GetInventory@CThingNative@@QAE_NPAPAUCTCInventoryWeaponsNative@@@Z 10001540 f i 00897630.obj
+ 0001:00000590       ?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterfaceMethods@@QBE_NAAVCCharString@@@Z 10001590 f   00897630.obj
+ 0001:00000650       ?ConfiscateAllHeroItems@CGameScriptInterfaceMethods@@QBEXXZ 10001650 f   008986d0.obj
+ 0001:00000760       ?ConfiscateItemsOfTypeFromHero@CGameScriptInterfaceMethods@@QBEXABVCCharString@@@Z 10001760 f   00898840.obj
+ 0001:00000860       ?GetConstantFPS@CMainGameComponent@@SIJXZ 10001860 f i 006cec90.obj
+ 0001:00000870       ?GetNumHoursMarriedFor@CTCWife_Hours@@QBEMXZ 10001870 f   006cec90.obj
+ 0001:000008b0       ?Cancel@CVirtualKeyboard_Methods@@QAEXXZ 100018b0 f   00851860.obj
+ 0001:000008e0       ??0CStringFileArgument@@QAE@PBDJ@Z 100018e0 f i 0099ac90.obj
+ 0001:00000900       ??0CExceptionBase@@QAE@PBD@Z 10001900 f i 0099ac90.obj
+ 0001:00000910       ??1CStringFileArgument@@QAE@XZ 10001910 f i 0099ac90.obj
+ 0001:00000920       ??0CBBBFileException@@QAE@UCStringFileArgument@@W4EFileExceptionType@0@@Z 10001920 f i 0099ac90.obj
+ 0001:00000950       ?MovePosition@CDiskFileMover@@QAEXJ@Z 10001950 f   0099ac90.obj
+ 0001:00000a40       ?IsCompressed@CPixelFormat_Methods@@QBE_NXZ 10001a40 f   009e3940.obj
+ 0001:00000a70       ?IsSigned@CPixelFormat_Methods@@QBE_NXZ 10001a70 f   009e3970.obj
+ 0001:00000a90       ?EndRender@CRenderManagerCore_Methods@@QAEXXZ 10001a90 f   00a0b520.obj
+ 0001:00000ad0       ?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z 10001ad0 f i 00b6daf0.obj
+ 0001:00000b00       ?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z 10001b00 f i 00b6daf0.obj
+ 0001:00000b70       ?LoadNonPatchData@CEngineWaterRendererLoader@@QAEXAAVCMemoryDataInputStream@@0@Z 10001b70 f   00b6daf0.obj
+ 0001:00000c00       ?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z 10001c00 f i 00b871b0.obj
+ 0001:00000c30       ?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z 10001c30 f i 00b871b0.obj
+ 0001:00000c60       ?Capture@CRenderStateCaptureBlock@@QAEXXZ 10001c60 f i 00b871b0.obj
+ 0001:00000c90       ?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z 10001c90 f i 00b871b0.obj
+ 0001:00000d00       ?SetZBufferWriteEnable@CRenderStateManager@@QAEX_N@Z 10001d00 f i 00b871b0.obj
+ 0001:00000d80       ?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z 10001d80 f i 00b871b0.obj
+ 0001:00000e00       ?SetColourWriteEnable@CRenderStateManager@@QAEX_N@Z 10001e00 f i 00b871b0.obj
+ 0001:00000e70       ?SetStencilEnable@CRenderStateManager@@QAEX_N@Z 10001e70 f i 00b871b0.obj
+ 0001:00000ef0       ?SetStencilFunc@CRenderStateManager@@QAEXW4STENCIL_FUNC@@@Z 10001ef0 f i 00b871b0.obj
+ 0001:00000f70       ?SetStencilRef@CRenderStateManager@@QAEXK@Z 10001f70 f i 00b871b0.obj
+ 0001:00000fe0       ?SetStencilMask@CRenderStateManager@@QAEXK@Z 10001fe0 f i 00b871b0.obj
+ 0001:00001050       ?SetStencilOpFail@CRenderStateManager@@QAEXW4STENCIL_OP_MODE@@@Z 10002050 f i 00b871b0.obj
+ 0001:000010d0       ?SetStencilOpZFail@CRenderStateManager@@QAEXW4STENCIL_OP_MODE@@@Z 100020d0 f i 00b871b0.obj
+ 0001:00001150       ?SetStencilOpPass@CRenderStateManager@@QAEXW4STENCIL_OP_MODE@@@Z 10002150 f i 00b871b0.obj
+ 0001:000011d0       ?SetStencilWriteMask@CRenderStateManager@@QAEXK@Z 100021d0 f i 00b871b0.obj
+ 0001:00001240       ?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer_Stencil@@QAEXXZ 10002240 f   00b871b0.obj
+ 0001:00001710       ?OnMapVisibilityChanged@CLocalDetailCacheMap_Methods@@QAEX_N@Z 10002710 f   00bde160.obj
+ 0001:00001740       ?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z 10002740 f i 00beaca0.obj
+ 0001:00001790       ??0C3DVector@@QAE@XZ       10002790 f i 00beaca0.obj
+ 0001:000017a0       ?SetIdentity@CMatrix3x4@@QAEXXZ 100027a0 f i 00beaca0.obj
+ 0001:000017d0       ?Size@?$CArray@VC4DVector@@@@QBEKXZ 100027d0 f i 00beaca0.obj
+ 0001:000017e0       ?GetData@?$CArray@VC4DVector@@@@QBEPBVC4DVector@@XZ 100027e0 f i 00beaca0.obj
+ 0001:00001800       ??0CMatrix3x4@@QAE@XZ      10002800 f i 00beaca0.obj
+ 0001:00001830       ?PrepareForRender@CShaderRenderManager@@QAEXK@Z 10002830 f i 00beaca0.obj
+ 0001:000019d0       ?Render@CWaterPatchMesh_Methods@@QBEXJ@Z 100029d0 f   00beaca0.obj
+ 0001:00001b80       ?M@S@@QAEDH@Z              10002b80 f   004aabd0.obj
+ 0001:00001ba0       ??0C2DExtentsI@@QAE@JJ@Z   10002ba0 f i 009f36e0.obj
+ 0001:00001bc0       ?Unlock@CSurface@@QAEXXZ   10002bc0 f i 009f36e0.obj
+ 0001:00001bd0       ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 10002bd0 f i 009f36e0.obj
+ 0001:00001c00       ?GetWidth@CSurface@@QBEKXZ 10002c00 f i 009f36e0.obj
+ 0001:00001c20       ?GetHeight@CSurface@@QBEKXZ 10002c20 f i 009f36e0.obj
+ 0001:00001c40       ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 10002c40 f   009f36e0.obj
+ 0001:00001cd0       ?CopyFromUnsignedDataToSignedSurface@CSurface@@QAEXPBEABVCPixelFormat@@K@Z 10002cd0 f   009f36e0.obj
+ 0001:00001dd0       ??0C2DExtentsI@@QAE@XZ     10002dd0 f i 009f40a0.obj
+ 0001:00001de0       ??0C2DExtentsI@@QAE@ABV0@@Z 10002de0 f i 009f40a0.obj
+ 0001:00001e00       ?Initialise@C2DExtentsI@@QAEXJJ@Z 10002e00 f i 009f40a0.obj
+ 0001:00001e10       ??0CSurfaceLockedRect@@QAE@XZ 10002e10 f i 009f40a0.obj
+ 0001:00001e20       ??0CSurfaceLockedRect@@QAE@ABV0@@Z 10002e20 f i 009f40a0.obj
+ 0001:00001e40       ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z 10002e40 f i 009f40a0.obj
+ 0001:00001e60       ?Unlock@CSurface@@QBEXXZ   10002e60 f i 009f40a0.obj
+ 0001:00001e70       ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 10002e70 f   009f40a0.obj
+ 0001:00001ea0       ?GetByteLength@CSurface@@QBEKXZ 10002ea0 f i 009f40a0.obj
+ 0001:00001ef0       ?Clear@CSurface@@QAEXXZ    10002ef0 f   009f40a0.obj
+ 0001:00001f70       ?ReferenceLock@?A0x335f0bb0@@YAP8CSurface@@AE?AVCSurfaceLockedRect@@K@ZXZ 10002f70 f   009f33e0_head.obj
+ 0001:00001f80       ??0C2DBoxI@@QAE@XZ         10002f80 f i 009f3b00_head.obj
+ 0001:00001f90       ?Initialise@C2DBoxI@@QAEXJJJJ@Z 10002f90 f i 009f3b00_head.obj
+ 0001:00001fb0       ?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z 10002fb0 f   009f3b00_head.obj
+ 0001:00002250       ?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ 10003250 f   009f2f60_head.obj
+ 0001:00002280       ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z 10003280 f i 00d16570.obj
+ 0001:000022a0       ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z 100032a0 f i 00d16570.obj
+ 0001:000022c0       ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z 100032c0 f i 00d16570.obj
+ 0001:000022e0       ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ 100032e0 f i 00d16570.obj
+ 0001:00002320       ??1CScriptThing@@UAE@XZ    10003320 f i 00d16570.obj
+ 0001:00002370       ??_GCScriptThing@@UAEPAXI@Z 10003370 f i 00d16570.obj
+ 0001:00002370       ??_ECScriptThing@@UAEPAXI@Z 10003370 f i 00d16570.obj
+ 0001:000023d0       ?WatchForDeputy1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z 100033d0 f   00d16570.obj
+ 0001:000025e0       ?WatchForLeaderKilled@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z 100035e0 f   00d17090.obj
+ 0001:000026d0       ??0__false_type@std@@QAE@XZ 100036d0 f i 00d45060.obj
+ 0001:000026e0       ??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z 100036e0 f i 00d45060.obj
+ 0001:00002700       ??1CWideScreenMagicPauseEntities@@QAE@XZ 10003700 f i 00d45060.obj
+ 0001:00002710       ?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z 10003710 f i 00d45060.obj
+ 0001:00002730       ?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z 10003730 f i 00d45060.obj
+ 0001:00002750       ??4CScriptGameResourceObjectBase@@QAEAAV0@ABV0@@Z 10003750 f i 00d45060.obj
+ 0001:00002770       ?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ 10003770 f i 00d45060.obj
+ 0001:00002790       ??0?$allocator@VCScriptThing@@@std@@QAE@XZ 10003790 f i 00d45060.obj
+ 0001:000027a0       ??1?$allocator@VCScriptThing@@@std@@QAE@XZ 100037a0 f i 00d45060.obj
+ 0001:000027b0       ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ 100037b0 f i 00d45060.obj
+ 0001:000027c0       ??0?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ 100037c0 f i 00d45060.obj
+ 0001:000027d0       ??1?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAE@XZ 100037d0 f i 00d45060.obj
+ 0001:000027e0       ??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ 100037e0 f i 00d45060.obj
+ 0001:000027f0       ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ 100037f0 f i 00d45060.obj
+ 0001:00002830       ?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z 10003830 f i 00d45060.obj
+ 0001:00002850       ?_M_empty_initialize@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXXZ 10003850 f i 00d45060.obj
+ 0001:00002870       ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAE@XZ 10003870 f i 00d45060.obj
+ 0001:00002880       ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@I@Z 10003880 f i 00d45060.obj
+ 0001:000028a0       ??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z 100038a0 f i 00d45060.obj
+ 0001:000028b0       ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAE@XZ 100038b0 f i 00d45060.obj
+ 0001:000028c0       ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@IPBX@Z 100038c0 f i 00d45060.obj
+ 0001:000028e0       ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@std@@QAE@ABV01@@Z 100038e0 f i 00d45060.obj
+ 0001:000028f0       ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ 100038f0 f i 00d45060.obj
+ 0001:00002910       ??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z 10003910 f i 00d45060.obj
+ 0001:00002920       ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z 10003920 f i 00d45060.obj
+ 0001:00002930       ?ShareData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@PAVCCPPointerInfo@@@Z 10003930 f i 00d45060.obj
+ 0001:00002960       ??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ 10003960 f i 00d45060.obj
+ 0001:00002970       ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@2@@std@@QAE@XZ 10003970 f i 00d45060.obj
+ 0001:00002980       ??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@PAVCScriptThing@@@Z 10003980 f i 00d45060.obj
+ 0001:00002990       ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z 10003990 f i 00d45060.obj
+ 0001:000029a0       ??_G?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAEPAXI@Z 100039a0 f i 00d45060.obj
+ 0001:000029d0       ??$__destroy_aux@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0ABU__false_type@0@@Z 100039d0 f i 00d45060.obj
+ 0001:00002a00       ??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z 10003a00 f i 00d45060.obj
+ 0001:00002a30       ??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z 10003a30 f i 00d45060.obj
+ 0001:00002a40       ??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAE@XZ 10003a40 f i 00d45060.obj
+ 0001:00002a50       ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z 10003a50 f i 00d45060.obj
+ 0001:00002a70       ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@0@@Z 10003a70 f i 00d45060.obj
+ 0001:00002a90       ??$__destroy@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@00@Z 10003a90 f i 00d45060.obj
+ 0001:00002ac0       ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z 10003ac0 f i 00d45060.obj
+ 0001:00002b00       ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z 10003b00 f i 00d45060.obj
+ 0001:00002b10       ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z 10003b10 f i 00d45060.obj
+ 0001:00002b50       ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z 10003b50 f i 00d45060.obj
+ 0001:00002ba0       ??$_Destroy@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z 10003ba0 f i 00d45060.obj
+ 0001:00002bd0       ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ 10003bd0 f i 00d45060.obj
+ 0001:00002c10       ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ 10003c10 f i 00d45060.obj
+ 0001:00002c50       ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@XZ 10003c50 f i 00d45060.obj
+ 0001:00002ca0       ??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ 10003ca0 f i 00d45060.obj
+ 0001:00002cb0       ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ 10003cb0 f i 00d45060.obj
+ 0001:00002cf0       ?CheckFriendlyAttacks@CQ_GuildTrainingScript@NScript@@QAEXXZ 10003cf0 f   00d45060.obj
+ 0001:00003a60       ??0CBaseClass@@QAE@ABV0@@Z 10004a60 f i 00d4a270.obj
+ 0001:00003a70       ??_ECBaseClass@@UAEPAXI@Z  10004a70 f i 00d4a270.obj
+ 0001:00003a70       ??_GCBaseClass@@UAEPAXI@Z  10004a70 f i 00d4a270.obj
+ 0001:00003a90       ??1CScriptGameResourceObjectBase@@UAE@XZ 10004a90 f i 00d4a270.obj
+ 0001:00003aa0       ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z 10004aa0 f i 00d4a270.obj
+ 0001:00003aa0       ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z 10004aa0 f i 00d4a270.obj
+ 0001:00003ad0       ??0CRGBColour@@QAE@EEEE@Z  10004ad0 f i 00d4a270.obj
+ 0001:00003af0       ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ 10004af0 f i 00d4a270.obj
+ 0001:00003b10       ?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z 10004b10 f i 00d4a270.obj
+ 0001:00003b30       ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z 10004b30 f i 00d4a270.obj
+ 0001:00003b50       ??0CTimer@@QAE@XZ          10004b50 f i 00d4a270.obj
+ 0001:00003b70       ??1CTimer@@QAE@XZ          10004b70 f i 00d4a270.obj
+ 0001:00003b90       ??4CTimer@@QAEAAV0@J@Z     10004b90 f i 00d4a270.obj
+ 0001:00003bb0       ?GetTime@CTimer@@QBEJXZ    10004bb0 f i 00d4a270.obj
+ 0001:00003bd0       ??0CScriptGameResourceObjectBase@@QAE@XZ 10004bd0 f i 00d4a270.obj
+ 0001:00003bf0       ??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z 10004bf0 f i 00d4a270.obj
+ 0001:00003c10       ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ 10004c10 f i 00d4a270.obj
+ 0001:00003c20       ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ 10004c20 f i 00d4a270.obj
+ 0001:00003c60       ?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ 10004c60 f i 00d4a270.obj
+ 0001:00003c70       ?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ 10004c70 f i 00d4a270.obj
+ 0001:00003c80       ??0CScriptThing@@QAE@ABV0@@Z 10004c80 f i 00d4a270.obj
+ 0001:00003cb0       ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ 10004cb0 f i 00d4a270.obj
+ 0001:00003cd0       ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ 10004cd0 f i 00d4a270.obj
+ 0001:00003d20       ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 10004d20 f i 00d4a270.obj
+ 0001:00003d20       ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 10004d20 f i 00d4a270.obj
+ 0001:00003d80       ??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z 10004d80 f i 00d4a270.obj
+ 0001:00003d90       ??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ 10004d90 f i 00d4a270.obj
+ 0001:00003da0       ?Main@CCombatApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ 10004da0 f   00d4a270.obj
+ 0001:00006250       ?TeleportOutHero@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ 10007250 f   00d64080.obj
+ 0001:000063e0       ?TeleportOutHero@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ 100073e0 f   00d66f50.obj
+ 0001:00006570       ??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ 10007570 f i 00d8f040.obj
+ 0001:00006580       ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ 10007580 f i 00d8f040.obj
+ 0001:000065c0       ??0CScriptThing@@QAE@XZ    100075c0 f i 00d8f040.obj
+ 0001:000065e0       ?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z 100075e0 f i 00d8f040.obj
+ 0001:00006630       ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z 10007630 f i 00d8f040.obj
+ 0001:00006680       ??4CScriptThing@@QAEAAV0@ABV0@@Z 10007680 f i 00d8f040.obj
+ 0001:000066d0       ?WatchForGrannysRegion@CQ_HobbeCaveScript@NScript@@QAEXXZ 100076d0 f   00d8f040.obj
+ 0001:000069a0       ?IsAlive@CScriptThing@@UBE_NXZ 100079a0 f i 00d97170.obj
+ 0001:000069c0       ?CheckJamesKilled@CQ_HobbeCaveScript@NScript@@QAEXVCScriptThing@@@Z 100079c0 f   00d97170.obj
+ 0001:00006bb0       ?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z 10007bb0 f i 00d99a30.obj
+ 0001:00006bd0       ?CheckIfGotTreasure@CQ_HobbeCaveScript@NScript@@QAEXXZ 10007bd0 f   00d99a30.obj
+ 0001:00006f60       ?CheckBriarHit@CQ_MinionCampScript@NScript@@QAEXVCScriptThing@@@Z 10007f60 f   00da2860.obj
+ 0001:000070b0       ??0CPredicateBase@NScript@@QAE@XZ 100080b0 f i 00dd4ad0.obj
+ 0001:000070c0       ??1CPredicateBase@NScript@@UAE@XZ 100080c0 f i 00dd4ad0.obj
+ 0001:000070d0       ?Return@TRetVoid@@QAEXXZ   100080d0 f i 00dd4ad0.obj
+ 0001:000070e0       ??8CTimer@@QBE_NJ@Z        100080e0 f i 00dd4ad0.obj
+ 0001:00007100       ??1CScriptGameResourceObjectMovieBase@@UAE@XZ 10008100 f i 00dd4ad0.obj
+ 0001:00007120       ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ 10008120 f i 00dd4ad0.obj
+ 0001:00007130       ??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z 10008130 f i 00dd4ad0.obj
+ 0001:00007150       ??1CIsThingAlive@NScript@@UAE@XZ 10008150 f i 00dd4ad0.obj
+ 0001:00007160       ??0CScriptGameResourceObjectMovieBase@@QAE@XZ 10008160 f i 00dd4ad0.obj
+ 0001:00007180       ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z 10008180 f i 00dd4ad0.obj
+ 0001:00007180       ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 10008180 f i 00dd4ad0.obj
+ 0001:000071b0       ??_GCIsThingAlive@NScript@@UAEPAXI@Z 100081b0 f i 00dd4ad0.obj
+ 0001:000071b0       ??_ECIsThingAlive@NScript@@UAEPAXI@Z 100081b0 f i 00dd4ad0.obj
+ 0001:000071d0       ?Main@CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ 100081d0 f   00dd4ad0.obj
+ 0001:00007f60       ?Main@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ 10008f60 f   00dd5a60.obj
+ 0001:00008830       ?Main@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ 10009830 f   00dd6a60.obj
+ 0001:0000a190       ?WardenKeyMiniGame@CQ_PrisonWardenGameScript@NScript@@QAEXXZ 1000b190 f   00dde230.obj
+ 0001:0000a590       ?CheckVictimHit@CQ_RansomVictimScript@NScript@@QAEXVCScriptThing@@@Z 1000b590 f   00de81b0.obj
+ 0001:0000a6e0       ?Main@CMotherTorture@CQ_SecretPassageScript@NScript@@EAEXXZ 1000b6e0 f   00dee2e0.obj
+ 0001:0000b300       ?Main@CUndeadRisingBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ 1000c300 f   00e0d210.obj
+ 0001:0000b680       ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ 1000c680 f i 00e13310.obj
+ 0001:0000b690       ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ 1000c690 f i 00e13310.obj
+ 0001:0000b6a0       ?EndMission@CQ_WaspBossScript@NScript@@QAEXXZ 1000c6a0 f   00e13310.obj
+ 0001:0000bb40       ?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z 1000cb40 f i 00e1fcf0.obj
+ 0001:0000bb60       ??8?$CBasicString@D@@QBE_NPBD@Z 1000cb60 f i 00e1fcf0.obj
+ 0001:0000bb80       ??8CCharString@@QBE_NPBD@Z 1000cb80 f i 00e1fcf0.obj
+ 0001:0000bbc0       ?WatchForExpressionFollow@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z 1000cbc0 f   00e1fcf0.obj
+ 0001:0000bd80       ?WatchForExpressionWait@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z 1000cd80 f   00e1fef0.obj
+ 0001:0000bf40       ?WatchForTraderHit@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z 1000cf40 f   00e20210.obj
+ 0001:0000c300       ?Compare_00411570@@YIJPBD0@Z 1000d300 f   00e32080.obj
+ 0001:0000c330       ??8CBasicStringChar@@QBE_NPBD@Z 1000d330 f i 00e32080.obj
+ 0001:0000c350       ?WatchForExpressions@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z 1000d350 f   00e32080.obj
+ 0001:0000c4d0       ?WatchForOwnerKilled@CV_ArcheryCompetitionScript@NScript@@QAEXXZ 1000d4d0 f   00e331f0.obj
+ 0001:0000c7a0       ?WatchForAttack@CV_ArcheryCompetitionScript@NScript@@QAEXVCScriptThing@@@Z 1000d7a0 f   00e36390.obj
+ 0001:0000c9a0       ?WatchForBarberLadyDeath@CV_BeardyBaldyScript@NScript@@QAEXXZ 1000d9a0 f   00e504c0.obj
+ 0001:0000cb30       ?ResetHairWatch@CV_BeardyBaldyScript@NScript@@QAEXXZ 1000db30 f i 00e50910.obj
+ 0001:0000cb40       ?Compare@?$CBasicString@D@@KIJPBD0@Z 1000db40 f i 00e50910.obj
+ 0001:0000cb70       ?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z 1000db70 f i 00e50910.obj
+ 0001:0000cb90       ?WatchForQuestCardConditions@CV_BeardyBaldyScript@NScript@@QAEXXZ 1000db90 f   00e50910.obj
+ 0001:0000d0c0       ?WatchForAttack@CV_BeardyBaldyScript@NScript@@QAEXVCScriptThing@@@Z 1000e0c0 f   00e53d90.obj
+ 0001:0000d290       ??_GCPredicateBase@NScript@@UAEPAXI@Z 1000e290 f i 00e6ad20.obj
+ 0001:0000d290       ??_ECPredicateBase@NScript@@UAEPAXI@Z 1000e290 f i 00e6ad20.obj
+ 0001:0000d2b0       ?WatchForAcolyteDeath@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z 1000e2b0 f   00e6ad20.obj
+ 0001:0000d4b0       ?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z 1000e4b0 f   00e6af20.obj
+ 0001:0000d790       ?WatchForRegionEntry@CV_ChapelOfEvilScript@NScript@@QAEXXZ 1000e790 f   00e6b750.obj
+ 0001:0000d940       ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ 1000e940 f i 00e7c010.obj
+ 0001:0000d980       ?NPCAttitudeProcess@CV_FishermanScript@NScript@@QAEXVCScriptThing@@@Z 1000e980 f   00e7c010.obj
+ 0001:0000dfe0       ?CheckBanditDead@CV_GhostGrannyNecklaceScript@NScript@@QAEXVCScriptThing@@@Z 1000efe0 f   00e8cf40.obj
+ 0001:0000e140       ??0CMovieImpPointer@@QAE@XZ 1000f140 f i 00e9aeb0.obj
+ 0001:0000e150       ??0CHeldMovie@@QAE@XZ      1000f150 f i 00e9aeb0.obj
+ 0001:0000e170       ??1CHeldMovie@@QAE@XZ      1000f170 f i 00e9aeb0.obj
+ 0001:0000e190       ??0?$CCountedPointer@UCScriptThingImp@@@@QAE@XZ 1000f190 f i 00e9aeb0.obj
+ 0001:0000e1a0       ??1?$CCountedPointer@UCScriptThingImp@@@@QAE@XZ 1000f1a0 f i 00e9aeb0.obj
+ 0001:0000e1e0       ?SecondFleeCutscene@CV_HeroDuelScript@NScript@@QAEXXZ 1000f1e0 f   00e9aeb0.obj
+ 0001:0000e570       ?WatchForAttack@CV_IntroductionToTrophiesScript@NScript@@QAEXVCScriptThing@@@Z 1000f570 f   00e9dc80.obj
+ 0001:0000e7e0       ?WatchForRockTrollKilled@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z 1000f7e0 f   00ec5010.obj
+ 0001:0000e910       ?WatchForRockTrollHit@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z 1000f910 f   00ec5140.obj
+ 0001:0000eac0       ?WatchForDeathDuringSwordPull@CV_SwordInTheStoneScript@NScript@@QAEXVCScriptThing@@@Z 1000fac0 f   00ed7320.obj
+ 0001:0000ed20       ?WatchForAttack@CV_TalentlessBardScript@NScript@@QAEXVCScriptThing@@@Z 1000fd20 f   00ed9790.obj
+ 0001:0000eef0       ?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z 1000fef0 f   00edc980.obj
+ 0001:0000f0f0       ?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z 100100f0 f   00edcb80.obj
+ 0001:0000f3d0       ?WatchForGuideKilled@CV_TourGuideScript@NScript@@QAEXXZ 100103d0 f   00ee4a70.obj
+ 0001:0000f510       ?WatchForHeroAttackOnBandit@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z 10010510 f   00f061e0.obj
+ 0001:0000f6a0       ?WatchForHeroAttackOnSentry@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z 100106a0 f   00f09260.obj
+ 0001:0000f860       ?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z 10010860 f   00f09950.obj
+ 0001:0000fa20       ?WatchForSpyDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z 10010a20 f   00f0eda0.obj
+ 0002:00000000       ??_C@_00CNPNBAHC@?$AA@     10011000     00897630.obj
+ 0002:00000004       __real@45610000            10011004     006cec90.obj
+ 0002:00000008       ??_C@_0BN@BOIGJIHO@Cannot?5seek?5past?5end?5of?5file?$AA@ 10011008     0099ac90.obj
+ 0002:00000028       ??_C@_0CF@ENJLLKFE@Cannot?5move?5before?5beginning?5of?5@ 10011028     0099ac90.obj
+ 0002:00000050       ??_7CScriptThing@@6B@      10011050     00d16570.obj
+ 0002:0000018c       __real@38d1b717            1001118c     00d16570.obj
+ 0002:00000190       ??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@ 10011190     00d16570.obj
+ 0002:000001a4       ??_C@_0BB@LJCCHMNI@CS_GUILD_BADHERO?$AA@ 100111a4     00d45060.obj
+ 0002:000001b8       ??_C@_0CH@EOKIGICJ@TEXT_QST_028_GUILD_SEAL_FOURTH_W@ 100111b8     00d45060.obj
+ 0002:000001e0       ??_C@_04FGDDLLGE@MAZE?$AA@ 100111e0     00d45060.obj
+ 0002:000001e8       ??_C@_04OFENBKHB@HERO?$AA@ 100111e8     00d45060.obj
+ 0002:000001f0       ??_C@_0CG@CHOCECHJ@TEXT_QST_028_GUILD_SEAL_FIRST_WA@ 100111f0     00d45060.obj
+ 0002:00000218       ??_C@_0CH@DLEKHKKC@TEXT_QST_028_GUILD_SEAL_SECOND_W@ 10011218     00d45060.obj
+ 0002:00000240       ??_C@_0CG@OGACHEOH@TEXT_QST_028_GUILD_SEAL_THIRD_WA@ 10011240     00d45060.obj
+ 0002:00000268       ??_C@_0BB@GIEJGOGA@HeroGuildComplex?$AA@ 10011268     00d45060.obj
+ 0002:0000027c       ??_C@_0BJ@EMDIGMLP@CREATURE_RIVAL_HERO_MAZE?$AA@ 1001127c     00d45060.obj
+ 0002:00000298       ??_C@_0CM@CNODPFEA@CREATURE_RIVAL_HERO_WHISPER_TEEN@ 10011298     00d45060.obj
+ 0002:000002c4       ??_C@_0CH@BDCDBCCD@CREATURE_RIVAL_HERO_WHISPER_APPR@ 100112c4     00d45060.obj
+ 0002:000002ec       ??_C@_0BM@DLJPGHBK@CREATURE_BIRD_GUILD_SPARROW?$AA@ 100112ec     00d45060.obj
+ 0002:00000308       ??_C@_0N@JKFNFED@PreMeleeMaze?$AA@ 10011308     00d45060.obj
+ 0002:00000318       ??_7CBaseClass@@6B@        10011318     00d4a270.obj
+ 0002:0000031c       ??_7CScriptGameResourceObjectBase@@6B@ 1001131c     00d4a270.obj
+ 0002:00000328       ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 10011328     00d4a270.obj
+ 0002:000003a0       ??_C@_0CD@MNEFKADD@CS_GUILD_DEPARTURE_MELEE_TEST_OV@ 100113a0     00d4a270.obj
+ 0002:000003c4       ??_C@_0CA@MMHGELEO@CS_GUILD_DEPARTURE_MELEE_TEST_F?$AA@ 100113c4     00d4a270.obj
+ 0002:000003e4       ??_C@_0CA@OHFLBIIN@CS_GUILD_DEPARTURE_MELEE_TEST_E?$AA@ 100113e4     00d4a270.obj
+ 0002:00000404       ??_C@_0CA@POEACJMM@CS_GUILD_DEPARTURE_MELEE_TEST_D?$AA@ 10011404     00d4a270.obj
+ 0002:00000424       ??_C@_0CA@LBABLPAL@CS_GUILD_DEPARTURE_MELEE_TEST_C?$AA@ 10011424     00d4a270.obj
+ 0002:00000444       ??_C@_0CA@KIBKIOEK@CS_GUILD_DEPARTURE_MELEE_TEST_B?$AA@ 10011444     00d4a270.obj
+ 0002:00000464       ??_C@_0CA@IDDHNNIJ@CS_GUILD_DEPARTURE_MELEE_TEST_A?$AA@ 10011464     00d4a270.obj
+ 0002:00000484       ??_C@_0CE@ODIGOHPO@CS_GUILD_DEPARTURE_MELEE_TEST_AP@ 10011484     00d4a270.obj
+ 0002:000004a8       ??_C@_0CK@EHADOOCL@CS_GUILD_DEPARTURE_MELEE_TEST_AP@ 100114a8     00d4a270.obj
+ 0002:000004d4       ??_C@_0CC@HDFALDMA@CS_GUILD_DEPARTURE_MELEE_TEST_EN@ 100114d4     00d4a270.obj
+ 0002:000004f8       ??_C@_07NAOPHALH@WHISPER?$AA@ 100114f8     00d4a270.obj
+ 0002:00000500       ??_C@_02PFPCIDDO@ME?$AA@   10011500     00d4a270.obj
+ 0002:00000504       ??_C@_0BF@OOANENGL@M_MeleeOpponentStand?$AA@ 10011504     00d4a270.obj
+ 0002:0000051c       ??_C@_0BB@EKPDAAOP@M_MeleeHeroStand?$AA@ 1001151c     00d4a270.obj
+ 0002:00000530       ??_C@_0CH@GIGJDLOO@TEXT_QST_028_WHISPER_BATTLE_HIT_@ 10011530     00d4a270.obj
+ 0002:00000558       ??_C@_0CG@IOGHPLLN@TEXT_QST_028_WHISPER_BLOCK_HIT_I@ 10011558     00d4a270.obj
+ 0002:00000580       ??_C@_0O@GLJPBIDP@MeleeOpponent?$AA@ 10011580     00d4a270.obj
+ 0002:00000590       ??_C@_0CG@IGMHOLMJ@TEXT_QST_028_WHISPER_MELEE_HIT_I@ 10011590     00d4a270.obj
+ 0002:000005b8       ??_C@_0CL@IHNEONLE@TEXT_QST_028_APPRENTICE_MELEE_NO@ 100115b8     00d4a270.obj
+ 0002:000005e4       ??_C@_0CF@PCPCHEBJ@TEXT_QST_028_APPRENTICE_MELEE_NO@ 100115e4     00d4a270.obj
+ 0002:0000060c       ??_C@_0BB@CACNBAPH@HUD_WHISPER_ICON?$AA@ 1001160c     00d4a270.obj
+ 0002:00000620       ??_C@_0BA@CBHIGMJE@FACTION_BANDITS?$AA@ 10011620     00d4a270.obj
+ 0002:00000630       ??_C@_0CD@LBHJPFGF@HERO_WHISPER_TUTORIAL_ATTACK_STY@ 10011630     00d4a270.obj
+ 0002:00000654       ??_C@_0BC@HCPMHANM@WhisperMeleeStart?$AA@ 10011654     00d4a270.obj
+ 0002:00000668       ??_C@_0P@GNHKBIBN@HeroMeleeStart?$AA@ 10011668     00d4a270.obj
+ 0002:00000678       ??_C@_0CK@FHKKMKFP@TEXT_QST_028_APPRENTICE_MELEE_ST@ 10011678     00d4a270.obj
+ 0002:000006a4       ??_C@_0CE@MINFGMJE@TEXT_QST_028_APPRENTICE_MELEE_ST@ 100116a4     00d4a270.obj
+ 0002:000006c8       ??_C@_0CF@MGPHGGMJ@TEXT_QST_028_APPRENTICE_MELEE_RE@ 100116c8     00d4a270.obj
+ 0002:000006f0       ??_C@_0DB@MGLEKGKD@TEXT_QST_028_APPRENTICE_MELEE_DE@ 100116f0     00d4a270.obj
+ 0002:00000724       ??_C@_0BM@PDLFOFOK@TEXT_OBJECT_HERO_ANSWER_YES?$AA@ 10011724     00d4a270.obj
+ 0002:00000740       ??_C@_0BL@BNHAPPCD@TEXT_OBJECT_HERO_ANSWER_NO?$AA@ 10011740     00d4a270.obj
+ 0002:0000075c       ??_C@_0CO@OLLHIDEL@TEXT_QST_028_APPRENTICE_MELEE_DE@ 1001175c     00d4a270.obj
+ 0002:0000078c       ??_C@_0CJ@IJJCGAPI@TEXT_QST_028_APPRENTICE_MELEE_NO@ 1001178c     00d4a270.obj
+ 0002:000007b8       ??_C@_0BA@EMICJIMK@MeleeApprentice?$AA@ 100117b8     00d4a270.obj
+ 0002:000007c8       ??_C@_0DA@ENEBLKND@TEXT_QST_028_APPRENTICE_MELEE_OT@ 100117c8     00d4a270.obj
+ 0002:000007f8       ??_C@_0CP@LPAMHDJI@TEXT_QST_028_APPRENTICE_MELEE_AP@ 100117f8     00d4a270.obj
+ 0002:00000828       __real@00000000            10011828     00d4a270.obj
+ 0002:0000082c       ??_C@_0CM@MNGBHELJ@TEXT_QST_028_APPRENTICE_MELEE_AP@ 1001182c     00d4a270.obj
+ 0002:00000858       ??_C@_0DA@LGKNFPBL@TEXT_QST_028_APPRENTICE_MELEE_NO@ 10011858     00d4a270.obj
+ 0002:00000888       ??_C@_0DB@JHDIKEAB@TEXT_QST_028_APPRENTICE_MELEE_AP@ 10011888     00d4a270.obj
+ 0002:000008bc       ??_C@_0BJ@DNHNJHPP@Q_GuildTrainingDeparture?$AA@ 100118bc     00d4a270.obj
+ 0002:000008d8       ??_C@_0BN@MINFAKKJ@CombatApprenticeTargetMarker?$AA@ 100118d8     00d4a270.obj
+ 0002:000008f8       ??_C@_0N@OIAJGMA@FACTION_HERO?$AA@ 100118f8     00d4a270.obj
+ 0002:00000908       ??_C@_0DM@NEONCENJ@TEXT_QST_028_GUILDMASTER_WOODS_D@ 10011908     00d64080.obj
+ 0002:00000944       ??_C@_0BK@NCJFPJJA@GuildWoodsTeleportExitHSP?$AA@ 10011944     00d64080.obj
+ 0002:00000960       __real@40c00000            10011960     00d64080.obj
+ 0002:00000964       ??_C@_0BB@HKLNNAGD@GrannysHouseDoor?$AA@ 10011964     00d8f040.obj
+ 0002:00000978       ??_C@_0N@LGPLCHDN@GrannysHouse?$AA@ 10011978     00d8f040.obj
+ 0002:00000988       ??_C@_0CF@CDDENMIP@TEXT_QST_036_BANDIT_GOT_TREASURE@ 10011988     00d99a30.obj
+ 0002:000009b0       ??_C@_0CF@ENDEHMGE@TEXT_QST_036_BANDIT_GOT_TREASURE@ 100119b0     00d99a30.obj
+ 0002:000009d8       ??_C@_0BA@CCEHKECK@BanditSacrifice?$AA@ 100119d8     00d99a30.obj
+ 0002:000009e8       ??_C@_0N@LOAALGML@HC_Treasure2?$AA@ 100119e8     00d99a30.obj
+ 0002:000009f8       ??_C@_0N@JFCNOFAI@HC_Treasure1?$AA@ 100119f8     00d99a30.obj
+ 0002:00000a08       ??_C@_0BF@ECKDDIDM@HobbeCaveMainChamber?$AA@ 10011a08     00d99a30.obj
+ 0002:00000a20       ??_7CIsThingAlive@NScript@@6B@ 10011a20     00dd4ad0.obj
+ 0002:00000a2c       ??_7CScriptGameResourceObjectMovieBase@@6B@ 10011a2c     00dd4ad0.obj
+ 0002:00000a34       ??_C@_06FNOOGPGJ@GUARDS?$AA@ 10011a34     00dd4ad0.obj
+ 0002:00000a3c       ??_C@_0CE@CICMIEDO@TEXT_QST_055_PRISON_PRISONER_ON_@ 10011a3c     00dd4ad0.obj
+ 0002:00000a60       ??_C@_0CG@GPFBFHLM@TEXT_QST_055_PRISON_PRISONER_HIN@ 10011a60     00dd4ad0.obj
+ 0002:00000a88       ??_C@_0CG@EEHMAEHP@TEXT_QST_055_PRISON_PRISONER_HIN@ 10011a88     00dd4ad0.obj
+ 0002:00000ab0       ??_C@_0CD@MFFGCCOP@TEXT_QST_055_PRISON_PRISONER_HIN@ 10011ab0     00dd4ad0.obj
+ 0002:00000ad4       ??_C@_0CD@NMENBDKO@TEXT_QST_055_PRISON_PRISONER_HIN@ 10011ad4     00dd4ad0.obj
+ 0002:00000af8       ??_C@_0CB@IIJNJAD@TEXT_QST_055_PRISON_PRISONER_KEY@ 10011af8     00dd4ad0.obj
+ 0002:00000b1c       ??_C@_09LLMGEKBM@COURTYARD?$AA@ 10011b1c     00dd4ad0.obj
+ 0002:00000b28       ??_C@_0BA@NAAJNKCF@PrisonCourtyard?$AA@ 10011b28     00dd4ad0.obj
+ 0002:00000b38       ??_C@_0BB@HMPHNNOM@FACTION_PRISONER?$AA@ 10011b38     00dd4ad0.obj
+ 0002:00000b4c       ??_C@_08MFHGBNEJ@CellDoor?$AA@ 10011b4c     00dd4ad0.obj
+ 0002:00000b58       ??_C@_0CC@DEGNJCKA@TEXT_QST_055_PRISON_PRISONER_FRE@ 10011b58     00dd5a60.obj
+ 0002:00000b7c       ??_C@_04IMMGDCFE@IDLE?$AA@ 10011b7c     00dd5a60.obj
+ 0002:00000b84       ??_C@_07LDDIIHCM@RELEASE?$AA@ 10011b84     00dd5a60.obj
+ 0002:00000b8c       ??_C@_0CC@PEAMIMDJ@GraveyardFromPrisonRegionEntranc@ 10011b8c     00dd6a60.obj
+ 0002:00000bb0       ??_C@_09FEDKLLJL@Graveyard?$AA@ 10011bb0     00dd6a60.obj
+ 0002:00000bbc       ??_C@_0CD@FMNPNEFB@TEXT_QST_055_MOTHER_FLEEING_KRAK@ 10011bbc     00dd6a60.obj
+ 0002:00000be0       ??_C@_0BL@JECCGBBH@TKBF_MotherRunBetweenPoint?$AA@ 10011be0     00dd6a60.obj
+ 0002:00000bfc       ??_C@_0CA@LBFKDLAH@TEXT_QST_055_MOTHER_NOT_FAR_NOW?$AA@ 10011bfc     00dd6a60.obj
+ 0002:00000c1c       ??_C@_0CB@CIDEOOKA@TEXT_QST_055_MOTHER_USE_FLOURISH@ 10011c1c     00dd6a60.obj
+ 0002:00000c40       ??_C@_0CI@PBMOJPP@TEXT_QST_055_MOTHER_FIGHTING_COM@ 10011c40     00dd6a60.obj
+ 0002:00000c68       ??_C@_0CB@PFFAKONF@TEXT_QST_055_MOTHER_HIT_BY_ENEMY@ 10011c68     00dd6a60.obj
+ 0002:00000c8c       ??_C@_0CA@EJBDPPMA@TEXT_QST_055_MOTHER_HIT_BY_HERO?$AA@ 10011c8c     00dd6a60.obj
+ 0002:00000cac       ??_C@_0CG@FNHGHNIB@TEXT_QUEST_PRISON_ESCAPE_OBJECTI@ 10011cac     00dd6a60.obj
+ 0002:00000cd4       ??_C@_0P@GHGNFEMF@PrisonBarracks?$AA@ 10011cd4     00dd6a60.obj
+ 0002:00000ce4       ??_C@_0CG@DKFEIMMI@TEXT_QST_055_PRISON_MOTHER_NOSTU@ 10011ce4     00dd6a60.obj
+ 0002:00000d0c       ??_C@_0CG@BBHJNPAL@TEXT_QST_055_PRISON_MOTHER_NOSTU@ 10011d0c     00dd6a60.obj
+ 0002:00000d34       ??_C@_0BO@ODFEMOKC@TEXT_QST_055_MOTHER_USE_LEVER?$AA@ 10011d34     00dd6a60.obj
+ 0002:00000d54       ??_C@_0CA@FAACGDAG@TEXT_QST_055_MOTHER_GET_WEAPONS?$AA@ 10011d54     00dd6a60.obj
+ 0002:00000d74       ??_C@_0BO@BGCGAIKO@TEXT_QST_055_MOTHER_CANT_HELP?$AA@ 10011d74     00dd6a60.obj
+ 0002:00000d94       ??_C@_0BM@GINDOBON@HUD_QUEST_ICON_SCARLET_ROBE?$AA@ 10011d94     00dd6a60.obj
+ 0002:00000db0       ??_C@_0BK@KPCEMPOJ@TEXT_QST_055_MOTHER_HURRY?$AA@ 10011db0     00dd6a60.obj
+ 0002:00000dcc       ??_C@_0BB@FDCOIDKI@PrisonTortureHSP?$AA@ 10011dcc     00dd6a60.obj
+ 0002:00000de0       ??_C@_0CG@CAABIJME@TEXT_QUEST_PRISON_ESCAPE_OBJECTI@ 10011de0     00dd6a60.obj
+ 0002:00000e08       ??_C@_0BA@ENELDGLO@GraveyardCircle?$AA@ 10011e08     00dd6a60.obj
+ 0002:00000e18       ??_C@_0BE@EAHHGBOM@HUD_ORB_GREEN_SMALL?$AA@ 10011e18     00dd6a60.obj
+ 0002:00000e2c       ??_C@_0BK@KJIKOIBD@Q_TentacleKrakenBossFight?$AA@ 10011e2c     00dd6a60.obj
+ 0002:00000e48       ??_C@_0CA@LCKNDLIC@TEXT_QST_055_MOTHER_GOT_WEAPONS?$AA@ 10011e48     00dd6a60.obj
+ 0002:00000e68       ??_C@_0BF@JHJDKGM@PrisonTortureChamber?$AA@ 10011e68     00dd6a60.obj
+ 0002:00000e80       ??_C@_0P@JPDMFLJF@MotherCellDoor?$AA@ 10011e80     00dd6a60.obj
+ 0002:00000e90       ??_C@_0BA@PGIHHMI@MotherCellLever?$AA@ 10011e90     00dd6a60.obj
+ 0002:00000ea0       ??_C@_0CI@KLMDNBGH@TEXT_QST_055_DIARY_CODE_NUMBER_Y@ 10011ea0     00dde230.obj
+ 0002:00000ec8       ??_C@_0CI@MFMDHBIM@TEXT_QST_055_DIARY_CODE_NUMBER_Y@ 10011ec8     00dde230.obj
+ 0002:00000ef0       ??_C@_0P@OHNLMKJB@SPARKLES_SMALL?$AA@ 10011ef0     00dde230.obj
+ 0002:00000f00       ??_C@_0BC@PKHCHPNP@PrisonCellKeyRack?$AA@ 10011f00     00dde230.obj
+ 0002:00000f14       ??_C@_0BL@HAAKPKKP@TEXT_QST_055_MOTHER_ON_HIT?$AA@ 10011f14     00dee2e0.obj
+ 0002:00000f30       ??_C@_0BM@KLJFPHGK@TEXT_QST_055_MOTHER_LETS_GO?$AA@ 10011f30     00dee2e0.obj
+ 0002:00000f4c       ??_C@_0N@KFDMGKKK@SCARLET_ROBE?$AA@ 10011f4c     00dee2e0.obj
+ 0002:00000f5c       ??_C@_0BD@PKOJAOF@HUD_ORB_QUEST_CORE?$AA@ 10011f5c     00dee2e0.obj
+ 0002:00000f70       ??_C@_0BN@LLOHBBHG@GRAVEYARD_CIRCLE_LIGHT_LARGE?$AA@ 10011f70     00e0d210.obj
+ 0002:00000f90       ??_C@_0BO@JGEPNPPI@CREATURE_OK_UNDEAD_LIEUTENANT?$AA@ 10011f90     00e0d210.obj
+ 0002:00000fb0       ??_C@_0BP@CIONPMBE@UndeadRisingZombieAttackerBoss?$AA@ 10011fb0     00e0d210.obj
+ 0002:00000fd0       ??_C@_0L@GHKKINGE@PicnicArea?$AA@ 10011fd0     00e13310.obj
+ 0002:00000fdc       ??_C@_0BD@OGEOCLNJ@HUD_ICON_WASP_HEAD?$AA@ 10011fdc     00e13310.obj
+ 0002:00000ff0       ??_C@_0CE@OBBILOBE@TEXT_QUEST_WASP_MENACE_OBJECTIVE@ 10011ff0     00e13310.obj
+ 0002:00001014       ??_C@_0BH@MCELMLFB@HeroGuildComplexInside?$AA@ 10012014     00e13310.obj
+ 0002:0000102c       ??_C@_0M@JLDIGICD@QueenHornet?$AA@ 1001202c     00e13310.obj
+ 0002:00001038       ??_C@_0BC@PNKHKMNL@EXPRESSION_FOLLOW?$AA@ 10012038     00e1fcf0.obj
+ 0002:0000104c       ??_C@_0BA@DAHGGLFN@EXPRESSION_WAIT?$AA@ 1001204c     00e1fef0.obj
+ 0002:0000105c       ??_C@_0BG@DGEOLFIA@TEXT_QST_053_COMPLAIN?$AA@ 1001205c     00e20210.obj
+ 0002:00001074       ??_C@_08JPIALGKM@AC_Owner?$AA@ 10012074     00e331f0.obj
+ 0002:00001080       ??_C@_0DB@MHCJPJCH@CREATURE_BOWERSTONE_SLUMS_VILLAG@ 10012080     00e504c0.obj
+ 0002:000010b4       ??_C@_0BC@GPLDAINF@BB_BeardyBaldyMan?$AA@ 100120b4     00e50910.obj
+ 0002:000010c8       ??_C@_0BK@NMLIGIDM@BowerstoneSlumsWarehouses?$AA@ 100120c8     00e50910.obj
+ 0002:000010e4       ??_C@_0CF@JMAFNHFL@TEXT_QUEST_BEARDY_BALDY_OBJECTIV@ 100120e4     00e50910.obj
+ 0002:0000110c       ??_C@_0CF@IFBOOGBK@TEXT_QUEST_BEARDY_BALDY_OBJECTIV@ 1001210c     00e50910.obj
+ 0002:00001134       ??_C@_0BP@NPBBMFHA@OBJECT_QUEST_CARD_BEARDY_BALDY?$AA@ 10012134     00e50910.obj
+ 0002:00001154       ??_7CPredicateBase@NScript@@6B@ 10012154     00e6ad20.obj
+ 0002:00001160       ??_C@_0BH@OJGNANDG@TEXT_QST_019_WEAPON_02?$AA@ 10012160     00e6af20.obj
+ 0002:00001178       ??_C@_0N@KNFOPLMF@M_SoundAltar?$AA@ 10012178     00e6af20.obj
+ 0002:00001188       ??_C@_0P@DOCEEPL@DarkwoodChapel?$AA@ 10012188     00e6b750.obj
+ 0002:00001198       ??_C@_0L@FNDMDLHK@MK_FI_HERO?$AA@ 10012198     00e7c010.obj
+ 0002:000011a4       ??_C@_0BK@OBAEHCPO@TEXT_QST_023_IDLE_03_HATE?$AA@ 100121a4     00e7c010.obj
+ 0002:000011c0       ??_C@_0L@DCMJMFBE@NPC_Camera?$AA@ 100121c0     00e7c010.obj
+ 0002:000011cc       ??_C@_0O@EPEPJCDN@NPC_HeroStand?$AA@ 100121cc     00e7c010.obj
+ 0002:000011dc       ??_C@_0N@PMLBHMEP@NPC_NPCStand?$AA@ 100121dc     00e7c010.obj
+ 0002:000011ec       __real@3f800000            100121ec     00e7c010.obj
+ 0002:000011f0       ??_C@_0CO@GBIIOILB@TEXT_QUEST_GHOST_GRANNY_NECKLACE@ 100121f0     00e8cf40.obj
+ 0002:00001220       ??_C@_0M@JKCENONM@OrchardFarm?$AA@ 10012220     00e8cf40.obj
+ 0002:0000122c       ??_C@_0BM@MFOHEBPB@CS_GIBBETHILL_HERODUEL_FLEE?$AA@ 1001222c     00e9aeb0.obj
+ 0002:00001248       ??_C@_07GNHPCGEP@THUNDER?$AA@ 10012248     00e9aeb0.obj
+ 0002:00001250       ??_C@_07GJFEPIJN@Thunder?$AA@ 10012250     00e9aeb0.obj
+ 0002:00001258       ??_C@_0BJ@LDNFINIK@VILLAGE_BOWERSTONE_SLUMS?$AA@ 10012258     00e9dc80.obj
+ 0002:00001274       ??_C@_0BK@PLIPNFNC@HUD_QUEST_ICON_ROCK_TROLL?$AA@ 10012274     00ec5140.obj
+ 0002:00001290       ??_C@_0BA@ODFALLHE@SwordOfStrength?$AA@ 10012290     00ed7320.obj
+ 0002:000012a0       ??_C@_0BH@KLBAKIA@TEXT_QST_064_WEAPON_02?$AA@ 100122a0     00edcb80.obj
+ 0002:000012b8       ??_C@_0P@DJMDDPNK@TourGuideGuide?$AA@ 100122b8     00ee4a70.obj
+ 0002:000012c8       __CT??_R0?AVCExceptionBase@@@81 100122c8     0099ac90.obj
+ 0002:000012e4       __CT??_R0?AVCBBBFileException@@@84 100122e4     0099ac90.obj
+ 0002:00001300       __CTA2?AVCBBBFileException@@ 10012300     0099ac90.obj
+ 0002:0000130c       __TI2?AVCBBBFileException@@ 1001230c     0099ac90.obj
+ 0003:00000000       ??_R0?AVCExceptionBase@@@8 10013000     0099ac90.obj
+ 0003:00000020       ??_R0?AVCBBBFileException@@@8 10013020     0099ac90.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

@@ -132,10 +132,20 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 - **Generators:** if a generator is still under 200 addresses per pass by its second pass, its family drops to state 2 (by unifying).
 - **Research:** one research pass per address. With no second source, the name is registered.
 - **Hand units:** only when one unblocks 25 or more addresses, or a Codex row.
-- **Budget (measured, NF499):** the generator lands about 63 of the 1,244 member renames (5%). Measured throughput is about 70 addresses
-  a pass (NF499: 42 landed + 30 re-emitting; nf490 / nf491: 75-87), so the open queue is near **280 passes**. Nothing measured supports
-  the earlier 200. The levers that could change this are the deleting-destructor units (917 addresses, R499-6) and the identity
-  generators for packages 4-8 and 12; the budget is re-measured after NF500.
+- **Budget (measured, re-ranked 2026-11-29 after HP6):**
+  - **Generators:** four are measured, and none passed 5%: gen499 63 of 1,244, vtunit 4 of ~104, stream B 0 of 275, made-up-class
+    15 of 855.
+  - **Naming passes:** two closed 42 + 34, about 38 a pass.
+  - **Where most of today's yield came from:** tracker rules that needed no row edit (R498: about 150; R500-4: 46) and HP5's
+    regeneration onto a header that already declared the slot (22).
+  - **Pass count:** not published. Nothing measured supports a pass count for the open queue until the local-model ports are
+    measured (HP7).
+- **The common blocker:** the generators' hold reasons point at rows that model a class locally instead of including its shared header:
+  - NF499: retype, no route, 226;
+  - NF500: base-clause / vptr declines, 144;
+  - HP6: 258 local models, 204 missing declarations.
+  So the header lane's standing order is now **scripted local-model ports** (retype_landed.py onto the class header; add-only
+  declarations generated from the PDB with gen_class_headers.py). The naming generators are rerun after each port wave.
 - **The stop rule never sends a split_fixable or rtti_identified family to state 2:** a best guess never goes over a known PDB name.
   A failing generator there splits its family by sub-shape (NF499's `SUBSHAPE.tsv`), each with a route or a header-lane item.
 - **Burn-down:** at every landing, record each package's burn-down from `naming/status/HISTORY.tsv` in the table below. Re-rank the
@@ -154,6 +164,9 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 | 2026-11-29 | HP4 | header lane | 2 | 12 rows; 0 link duplicates |
 | 2026-11-29 | NF499 | 9 / 1 | 42 | 9 T1 + 33 alloc rows; 30 held (R499-2) |
 | 2026-11-29 | HP5 | header lane / 3 | 24 | 34 rows; 22 CScriptThing slots by generator |
+| 2026-11-29 | tracker | 3 | 46 | R500-4: PDB `??_E` counts as `??_G` |
+| 2026-11-29 | NF500 | 3 / 9 | 34 | 4 vtunit classes, 30 alloc rows |
+| 2026-11-29 | HP6 | 3 / 9 | 17 | 15 generator rows, CSurface duplicates; generator exhausted at 15 of 855 |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

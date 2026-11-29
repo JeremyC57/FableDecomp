@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004aabd0   MATCH            PASS   MsgIsTalkedToBy
+
+WINS: 1
+  004aabd0 MATCH CScriptThing::?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z

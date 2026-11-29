@@ -1,5 +1,11 @@
 // CGameScriptInterface::ReturnAllConfiscatedItemsToHero -- restore present hero inventories
 // Retail00898940,271 bytes.
+// Leaf: ?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ
+// Header port (HP6, 2026-11-29; RHP5-7 package 3 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CGameScriptInterface.h (declaration line 193, virtual, opt-in FABLE_RETAIL_NSCRIPT), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?ReturnAllConfiscatedItemsToHero@CGameScriptInterfaceMethods@@QBEXXZ (the local stand-in `struct CGameScriptInterfaceMethods:CGameScriptInterface{void...`).
+//   Body unchanged.
+#define FABLE_RETAIL_NSCRIPT
 #include "fable_compiler.h"
 #include "engine/CGameScriptInterface.h"
 #include "engine/CPlayerManager.h"
@@ -32,8 +38,7 @@ FABLE_STATIC_ASSERT(sizeof(InventoryMethods::ReturnMethod)==4);
 struct HeroStatsMethods:CTCHeroStats{void SetMoneyAsConfiscated(bool);}; //0057C999
 class CGameDefinitionManager{ public:static CGameDefinitionManager& __fastcall Get();long GetDefGlobalIndexFromName(const CCharString&);}; //0044C6B0,009AD410
 template<int Key,class T> FABLE_FORCEINLINE T* GetComponent(CThingNative* thing){T* result;if(thing->UsingComponents[0]&(1u<<Key)){ComponentMap* map=&thing->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)Key);ComponentEntry* end=map->_M_finish;result=(T*)((it==end||it->first>Key?end:it)->second);}return result;}
-struct CGameScriptInterfaceMethods:CGameScriptInterface{void ReturnAllConfiscatedItemsToHero()const;};
-void CGameScriptInterfaceMethods::ReturnAllConfiscatedItemsToHero()const{
+void CGameScriptInterface::ReturnAllConfiscatedItemsToHero()const{
  CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)){
 if(hero->UsingComponents[0]&0x20000){GetComponent<17,InventoryMethods>(hero)->ReturnAll();}
 if(hero->UsingComponents[0]&0x80000){GetComponent<19,InventoryMethods>(hero)->ReturnAll();}

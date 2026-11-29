@@ -1,0 +1,9 @@
+## set 0: 66 objects, duplicates 1 
+  DUP ??1CScriptThing@@UAE@XZ 00e50910.obj 00d16570.obj;
+## set 1: 68 objects, duplicates 3 
+  DUP ??1CScriptThing@@UAE@XZ 00e50910.obj 00d16570.obj;
+  DUP ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 009f36e0_head.obj 009f36e0.obj;
+  DUP ?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ 00898940_dup.obj 00898940.obj;
+## added by set 1: 2
+  NEWDUP ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 009f36e0_head.obj 009f36e0.obj;
+  NEWDUP ?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ 00898940_dup.obj 00898940.obj;

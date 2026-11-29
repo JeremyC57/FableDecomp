@@ -1,0 +1,4 @@
+graded False ?EndRender@CRenderManagerCore_Methods@@QAEXXZ -> ?EndRender@CRenderManagerCore@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 63 63
+DEF ?EndRender@CRenderManagerCore@@QAEXXZ - -> strong/code
+DEF ?EndRender@CRenderManagerCore_Methods@@QAEXXZ strong/code -> -

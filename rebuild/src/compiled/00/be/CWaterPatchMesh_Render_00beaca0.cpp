@@ -1,5 +1,5 @@
 // CWaterPatchMesh::Render(long triangleCount) const -- put the camera-centred world transform, bind the patch vertex buffer as stream 0, flush the dirty shader state and draw the shared water index list
-// Leaf: Render
+// Leaf: ?Render@CWaterPatchMesh@@QBEXJ@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEACA0, 427 bytes + int3 padding, `ret 4`.
 // Signature from Ego_r.pdb: ?Render@CWaterPatchMesh@@QBEXJ@Z.
@@ -13,6 +13,11 @@
 // C3DPrimitive2::SetupVertexBuffer (PVertexBuffer +4, Stride unsigned char +0x10). CRenderManagerCore keeps its
 // device at +0x3cf0; the camera world position is at +0x54 (landed decal RenderPrimitive model). The
 // CShaderRenderManager view is the landed RenderRainBox model (retail layout, UpdateFlags +0x3d8).
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CWaterPatchMesh.h (declaration line 62, opt-in FABLE_RETAIL_CWATERPATCHMESH), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?Render@CWaterPatchMesh_Methods@@QBEXJ@Z (the local stand-in `struct CWaterPatchMesh_Methods : CWaterPatchMesh { void Rend...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CWATERPATCHMESH
 #include "fable_compiler.h"
 // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
 //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore at offset 0): the stream bind is
@@ -143,11 +148,8 @@ class CEngineCamera { public:
 };
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                  // 0x01436EA0
 
-struct CWaterPatchMesh_Methods : CWaterPatchMesh {
-    void Render(long triangleCount) const;
-};
 
-void CWaterPatchMesh_Methods::Render(long triangleCount) const
+void CWaterPatchMesh::Render(long triangleCount) const
 {
     if (!VertexBuffer)
         return;

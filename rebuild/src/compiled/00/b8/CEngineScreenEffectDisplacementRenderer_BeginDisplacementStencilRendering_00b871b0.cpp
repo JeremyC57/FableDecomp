@@ -1,5 +1,5 @@
 // CEngineScreenEffectDisplacementRenderer::BeginDisplacementStencilRendering() -- open the stencil-rendering capture block and set the eleven stencil/z render states the displacement mask pass needs
-// Leaf: BeginDisplacementStencilRendering
+// Leaf: ?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B871B0, length 1232 bytes (body 0x4c8 + int3 padding), plain `ret`, no calls.
 // Shape: StencilRenderingCaptureBlock (+0x144, engine header) open byte = 1, then the render-state manager @ 0x013CB508
 //   capture push (stack of 8-byte entries at +8, count +0x2808, capture mask +0x2814 shifted left, capture block +0x3a24;
@@ -14,6 +14,11 @@
 #define FABLE_RETAIL_CRENDERSTATEMANAGER_STENCIL_INLINE
 #define FABLE_RETAIL_CRENDERSTATEMANAGER_DISPLACEMENT_INLINE
 #define FABLE_RETAIL_CRENDERSTATEMANAGER_OUTLINE_INLINE
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CEngineScreenEffectDisplacementRenderer.h (declaration line 159, opt-in FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_DISPLACEMENTPASSES), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer_Stencil@@QAEXXZ (the local stand-in `struct CEngineScreenEffectDisplacementRenderer_Stencil : CEn...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_DISPLACEMENTPASSES
 #include "fable_compiler.h"
 #include "engine/CEngineScreenEffectDisplacementRenderer.h"
 
@@ -30,11 +35,8 @@
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
 extern unsigned char g_skipStencilState_0143b8cc;      // 0x0143B8CC
 
-struct CEngineScreenEffectDisplacementRenderer_Stencil : CEngineScreenEffectDisplacementRenderer {
-    void BeginDisplacementStencilRendering();
-};
 
-void CEngineScreenEffectDisplacementRenderer_Stencil::BeginDisplacementStencilRendering()
+void CEngineScreenEffectDisplacementRenderer::BeginDisplacementStencilRendering()
 {
     StencilRenderingCaptureBlock.Capture();
     NEngineInternal::GPRenderManager->SetZBufferEnable(true);

@@ -1,0 +1,2 @@
+address	current_landed_spelling	proven_spelling	sources	note
+0x009F2F60	?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ (stand-in self)	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	Ego_r.pdb + FableWin.pdb (HP4 line)	NOT applied: generator NEW_NAME_COPY hold (0x009F40A0 / 0x009F3B00 emit the PDB name pick-any, now both EQ at 0x009F2F60: the self can follow as a pick-any row, RHP5-9)

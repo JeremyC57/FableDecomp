@@ -196,6 +196,10 @@ private:
  void* PAllocatedMemory;
 };
 #ifdef FABLE_RETAIL_CSURFACE_LOCK_BODY
+#ifndef FABLE_RETAIL_C2DEXTENTSI_INITIALISE
+// Guard (HP6, 2026-11-29): without the owner's C2DExtentsI spelling the copy below is 135 B, not the owner's 141 B body (HP5).
+#error engine/CSurface.h: FABLE_RETAIL_CSURFACE_LOCK_BODY needs FABLE_RETAIL_C2DEXTENTSI_INITIALISE defined before the include
+#endif
 // Add-only opt-in (HP5, 2026-11-29; RHP4-5, the CSurface pair 0x009F40A0 / 0x009F3B00): the landed owner 0x009F33E0's Lock body,
 // verbatim, as a noinline inline (one pick-any COMDAT per TU, never expanded: retail calls 0x009F33E0). Ego_r.pdb / FableWin.pdb
 // ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z. Needs: Lock declared (_CLEAR or _LOCK), GetDimensions inline (_DIMENSIONS_INLINE),

@@ -1,0 +1,68 @@
+addr       parity           behav  name
+006cec90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006cec90   RELOCATION_MATCH PASS   GetNumHoursMarriedFor
+00851860   RELOCATION_MATCH PASS   Cancel
+00894aa0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00894aa0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00894aa0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00894aa0   WARN RELOC_NAME: ?GetObjectDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingObjectDefNative@@@@@Z -> 008abf80 labelled 'CDefinitionManager::GetDef_008abf80'
+00894aa0   WARN RELOC_NAME: ?GetCreatureDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingCreatureDefNative@@@@@Z -> 008abff0 labelled 'CDefinitionManager::GetDef_008abff0'
+00894aa0   RELOCATION_MATCH PASS   BeginLoadingMesh
+00897630   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00897630   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00897630   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00897630   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00897630   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00897630   RELOCATION_MATCH PASS   GetPreviouslyWieldedRangedWeaponName
+008986d0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008986d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008986d0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008986d0   RELOCATION_MATCH PASS   ConfiscateAllHeroItems
+00898840   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00898840   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00898840   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00898840   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00898840   RELOCATION_MATCH PASS   ConfiscateItemsOfTypeFromHero
+00898940   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00898940   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00898940   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00898940   RELOCATION_MATCH PASS   ReturnAllConfiscatedItemsToHero
+0099ac90   WARN SHARED_HEADER_AVAILABLE CExceptionBase (engine/CExceptionBase.h)
+0099ac90   WARN SHARED_HEADER_AVAILABLE CBBBFileException (engine/CBBBFileException.h)
+0099ac90   WARN RELOC_NAME: ??0CStringFileArgument@@QAE@ABU0@@Z -> 0099ec30 labelled 'CCharString::CCharString'
+0099ac90   WARN RELOC_ALIAS: __CxxThrowException@8 -> 00bfeb84 is the import thunk 'MSVCR71.DLL::_CxxThrowException'
+0099ac90   RELOCATION_MATCH PASS   MovePosition
+009e3940   RELOCATION_MATCH PASS   IsCompressed
+009e3970   RELOCATION_MATCH PASS   IsSigned
+00a0b520   RELOCATION_MATCH PASS   EndRender
+00b6daf0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00b6daf0   RELOCATION_MATCH PASS   LoadNonPatchData
+00b871b0   RELOCATION_MATCH PASS   BeginDisplacementStencilRendering
+00bde160   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bde160   RELOCATION_MATCH PASS   OnMapVisibilityChanged
+00beaca0   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00beaca0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00beaca0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00beaca0   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00beaca0   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00beaca0   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00beaca0   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00beaca0   WARN RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+00beaca0   RELOCATION_MATCH PASS   Render
+
+WINS: 15
+  006cec90 RELOCATION_MATCH CTCWife::?GetNumHoursMarriedFor@CTCWife@@ABEMXZ
+  00851860 RELOCATION_MATCH CVirtualKeyboard::?Cancel@CVirtualKeyboard@@QAEXXZ
+  00894aa0 RELOCATION_MATCH CGameScriptInterface::?BeginLoadingMesh@CGameScriptInterface@@UBEXABVCCharString@@@Z
+  00897630 RELOCATION_MATCH CGameScriptInterface::?GetPreviouslyWieldedRangedWeaponName@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+  008986d0 RELOCATION_MATCH CGameScriptInterfaceMethods::?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ
+  00898840 RELOCATION_MATCH CGameScriptInterfaceMethods::?ConfiscateItemsOfTypeFromHero@CGameScriptInterface@@UBEXABVCCharString@@@Z
+  00898940 RELOCATION_MATCH CGameScriptInterfaceMethods::?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ
+  0099ac90 RELOCATION_MATCH CDiskFileWin32::?MovePosition@CDiskFileWin32@@UAEXJ@Z
+  009e3940 RELOCATION_MATCH CPixelFormat::?IsCompressed@CPixelFormat@@QBE_NXZ
+  009e3970 RELOCATION_MATCH CPixelFormat::?IsSigned@CPixelFormat@@QBE_NXZ
+  00a0b520 RELOCATION_MATCH CRenderManagerCore::?EndRender@CRenderManagerCore@@QAEXXZ
+  00b6daf0 RELOCATION_MATCH CEngineWaterRenderer::?LoadNonPatchData@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@0@Z
+  00b871b0 RELOCATION_MATCH CEngineScreenEffectDisplacementRenderer::?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ
+  00bde160 RELOCATION_MATCH CLocalDetailCacheMap::?OnMapVisibilityChanged@CLocalDetailCacheMap@@QAEX_N@Z
+  00beaca0 RELOCATION_MATCH CWaterPatchMesh::?Render@CWaterPatchMesh@@QBEXJ@Z

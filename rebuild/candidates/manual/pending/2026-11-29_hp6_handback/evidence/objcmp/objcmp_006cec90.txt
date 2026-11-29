@@ -1,0 +1,4 @@
+graded False ?GetNumHoursMarriedFor@CTCWife_Hours@@QBEMXZ -> ?GetNumHoursMarriedFor@CTCWife@@ABEMXZ
+leaf_raw_equal True leaf_masked_equal True 62 62
+DEF ?GetNumHoursMarriedFor@CTCWife@@ABEMXZ - -> strong/code
+DEF ?GetNumHoursMarriedFor@CTCWife_Hours@@QBEMXZ strong/code -> -

@@ -1,0 +1,4 @@
+graded False ?LoadNonPatchData@CEngineWaterRendererLoader@@QAEXAAVCMemoryDataInputStream@@0@Z -> ?LoadNonPatchData@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@0@Z
+leaf_raw_equal True leaf_masked_equal True 130 130
+DEF ?LoadNonPatchData@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@0@Z - -> strong/code
+DEF ?LoadNonPatchData@CEngineWaterRendererLoader@@QAEXAAVCMemoryDataInputStream@@0@Z strong/code -> -

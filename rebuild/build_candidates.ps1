@@ -237855,21 +237855,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008986d0'
-        Module = 'CGameScriptInterfaceMethods'
+        Module = 'CGameScriptInterface'
         Source = '00/89/CGameScriptInterfaceMethods_ConfiscateAllHeroItems_008986d0.cpp'
         TestSource = '00/89/CGameScriptInterfaceMethods_ConfiscateAllHeroItems_008986d0_test.cpp'
         PassPattern = '008986d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00898840'
-        Module = 'CGameScriptInterfaceMethods'
+        Module = 'CGameScriptInterface'
         Source = '00/89/CGameScriptInterfaceMethods_ConfiscateItemsOfTypeFromHero_00898840.cpp'
         TestSource = '00/89/CGameScriptInterfaceMethods_ConfiscateItemsOfTypeFromHero_00898840_test.cpp'
         PassPattern = '00898840_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00898940'
-        Module = 'CGameScriptInterfaceMethods'
+        Module = 'CGameScriptInterface'
         Source = '00/89/CGameScriptInterfaceMethods_ReturnAllConfiscatedItemsToHero_00898940.cpp'
         TestSource = '00/89/CGameScriptInterfaceMethods_ReturnAllConfiscatedItemsToHero_00898940_test.cpp'
         PassPattern = '00898940_TEST PASS'

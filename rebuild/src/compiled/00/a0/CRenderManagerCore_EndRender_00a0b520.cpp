@@ -8,15 +8,18 @@
 // __ftol2 @ 0x00BFEA70 (the float->long conversion helper the compiler emits).
 // Shape: the elapsed time stays on the x87 stack under the division (fdiv st,st(1)) and is popped after the
 // conversion, i.e. it is a named local the quotient reads.
+// Leaf: ?EndRender@CRenderManagerCore@@QAEXXZ
+// Header port (HP6, 2026-11-29; RHP5-7 package 9 self_madeup, gen_madeup.py): defined on the real class of
+//   engine/CRenderManagerCore.h (declaration line 329, opt-in FABLE_RETAIL_CRENDERMANAGERCORE), the Ego_r.pdb / FableWin.pdb spelling.
+//   Was ?EndRender@CRenderManagerCore_Methods@@QAEXXZ (the local stand-in `struct CRenderManagerCore_Methods : CRenderManagerCore { voi...`).
+//   Body unchanged.
+#define FABLE_RETAIL_CRENDERMANAGERCORE
 #include "engine/CRenderManagerCore.h"
 
 double __fastcall GFGetTime();     // 0x009E1BC0
 
-struct CRenderManagerCore_Methods : CRenderManagerCore {
-    void EndRender();
-};
 
-void CRenderManagerCore_Methods::EndRender()
+void CRenderManagerCore::EndRender()
 {
     if (Rendering == true)
     {

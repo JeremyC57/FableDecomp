@@ -1,0 +1,4 @@
+graded False ?BeginLoadingMesh@CGameScriptInterfaceMethods@@QBEXABVCCharString@@@Z -> ?BeginLoadingMesh@CGameScriptInterface@@UBEXABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 232 232
+DEF ?BeginLoadingMesh@CGameScriptInterface@@UBEXABVCCharString@@@Z - -> strong/code
+DEF ?BeginLoadingMesh@CGameScriptInterfaceMethods@@QBEXABVCCharString@@@Z strong/code -> -

@@ -1,0 +1,9 @@
+## set 0: 66 objects, duplicates 5 
+  DUP ??1CScriptThing@@UAE@XZ 00e50910.obj 00d16570.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f3b00_head.obj 009f40a0.obj;
+  DUP ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 009f33e0_head.obj 009f36e0.obj;
+  DUP ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 009f3b00_head.obj 009f36e0.obj;
+  DUP ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 009f40a0.obj 009f36e0.obj;
+## set 1: 66 objects, duplicates 1 
+  DUP ??1CScriptThing@@UAE@XZ 00e50910.obj 00d16570.obj;
+## added by set 1: 0

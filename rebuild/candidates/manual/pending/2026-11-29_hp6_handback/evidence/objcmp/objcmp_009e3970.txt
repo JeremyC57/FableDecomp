@@ -1,0 +1,4 @@
+graded False ?IsSigned@CPixelFormat_Methods@@QBE_NXZ -> ?IsSigned@CPixelFormat@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?IsSigned@CPixelFormat@@QBE_NXZ - -> strong/code
+DEF ?IsSigned@CPixelFormat_Methods@@QBE_NXZ strong/code -> -
