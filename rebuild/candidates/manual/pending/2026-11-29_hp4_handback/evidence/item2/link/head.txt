@@ -1,0 +1,4 @@
+## set 0: 5 objects, duplicates 3 
+  DUP ??0CDefClassBase@@QAE@XZ 00630350.obj 0042d9e0.obj;
+  DUP ??0CScriptGameResourceObjectBase@@QAE@XZ 006e70a0.obj 006e7a60.obj;
+  DUP ?MakeOne@@YAPAXXZ 004ab170.obj 006e70a0.obj;

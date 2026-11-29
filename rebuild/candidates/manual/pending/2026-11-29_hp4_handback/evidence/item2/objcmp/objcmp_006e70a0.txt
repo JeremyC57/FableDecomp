@@ -1,0 +1,11 @@
+graded True ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ??0CBaseObject@@QAE@XZ pickany/code -> -
+DEF ??_7CBaseObject@@6B@ pickany/data -> -
+DEF ??_GCBaseObject@@MAEPAXI@Z pickany/code -> -
+DEF ?MakeOne@?A0xd85286a2@@YAPAXXZ - -> strong/code
+DEF ?MakeOne@@YAPAXXZ strong/code -> -
+UND ??0CBaseObject@@IAE@XZ - new
+UND ??_GCBaseObject@@MAEPAXI@Z head -
+UND ?Validate@CBaseObject@@UBEXXZ - new
+BODY_DIFF ??0CScriptGameResourceObjectBase@@QAE@XZ 9 18

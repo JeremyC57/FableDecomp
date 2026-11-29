@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0042d9e0	split_fixable	agree_pdb	2	1	unit:0042d9e0	??0CDefClassBase@@AAE@XZ (00f336f0,self)
+CHANGED	004fe2a0	agree_unverified	agree_pdb	1	1	unit:004fe2a0,unit:00507c30	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z (00507c30,self)
+CHANGED	00540320	agree_unverified	agree_descriptive	1	1	-	?KeyPressed@CEditBox@NUISystem@@UAEXG@Z (self)

@@ -1,0 +1,3 @@
+graded True ?CopyFromMemoryAutoSwizzle@CVolume@@QAEXPAXJJ@Z
+leaf_raw_equal True leaf_masked_equal True 237 237
+DEF ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z strong/code -> pickany/code

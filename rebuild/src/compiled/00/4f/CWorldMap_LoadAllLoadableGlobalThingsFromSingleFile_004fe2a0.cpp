@@ -1,5 +1,7 @@
 // CWorldMap::LoadAllLoadableGlobalThingsFromSingleFile(const CWideString& filename) -- read the compiled global-things script and, for every "NEWMAP <n>" ... "ENDMAP" block, hand the block's text as an in-memory file to the thing manager for map n
-// Leaf: ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@QAEXABVCWideString@@@Z
+// Leaf: ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
+// Access (HP4, 2026-11-29; HP3 NAME_FIXES): protected in Ego_r.pdb + FableWin.pdb (IAE); the header declaration takes it through the
+//   add-only CWorldMap.h opt-in FABLE_RETAIL_CWORLDMAP_LOADALL_PROTECTED, with the binder 0x00507C30. Was QAE.
 // (Ego_r.pdb / FableWin.pdb spell it protected, IAE; engine/CWorldMap.h FABLE_RETAIL_CWORLDMAP_LOADFROMFILE declares it public, so the self
 //  symbol stays QAE until that header block is corrected -- coordinator header change, NOTES.md.)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004FE2A0, 614 bytes, `ret 4`.
@@ -22,6 +24,7 @@
 #define FABLE_RETAIL_CMEMORYFILE_OPENMEMORY
 #define FABLE_RETAIL_CWORLDMAP
 #define FABLE_RETAIL_CWORLDMAP_LOADFROMFILE
+#define FABLE_RETAIL_CWORLDMAP_LOADALL_PROTECTED          // HP4: Ego_r + FableWin ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_SCOPED_PTR

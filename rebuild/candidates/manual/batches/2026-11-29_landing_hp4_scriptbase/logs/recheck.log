@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004ab170   WARN STANDIN_LEAF ??_GCScriptThing@@UAEPAXI@Z (catalog CScriptThing::ScalarDeletingDestructor; names another function)
+004ab170   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+006e70a0   WARN STANDIN_LEAF ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z (catalog CScriptGameResourceObjectBase::ScalarDeletingDestructor; names another function)
+006e70a0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+006e7a60   RELOCATION_MATCH PASS   CScriptGameResourceObjectBase
+
+WINS: 3
+  004ab170 RELOCATION_MATCH CScriptThing::??_GCScriptThing@@UAEPAXI@Z
+  006e70a0 RELOCATION_MATCH CScriptGameResourceObjectBase::??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+  006e7a60 RELOCATION_MATCH CScriptGameResourceObjectBase::??0CScriptGameResourceObjectBase@@QAE@XZ

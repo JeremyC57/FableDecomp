@@ -1,0 +1,8 @@
+gN 004fe2a0 rc=0 004fe2a0   RELOCATION_MATCH PASS   LoadAllLoadableGlobalThingsFromSingleFile
+gN 00507c30 rc=0 00507c30   RELOCATION_MATCH PASS   LoadFromFile
+gNns 004fe2a0 rc=0 004fe2a0   RELOCATION_MATCH PASS   LoadAllLoadableGlobalThingsFromSingleFile
+gNns 00507c30 rc=0 00507c30   RELOCATION_MATCH PASS   LoadFromFile
+gH 004fe2a0 rc=0 004fe2a0   RELOCATION_MATCH PASS   LoadAllLoadableGlobalThingsFromSingleFile
+gH 00507c30 rc=0 00507c30   RELOCATION_MATCH PASS   LoadFromFile
+gHs 004fe2a0 rc=0 004fe2a0   RELOCATION_MATCH PASS   LoadAllLoadableGlobalThingsFromSingleFile
+gHs 00507c30 rc=0 00507c30   RELOCATION_MATCH PASS   LoadFromFile

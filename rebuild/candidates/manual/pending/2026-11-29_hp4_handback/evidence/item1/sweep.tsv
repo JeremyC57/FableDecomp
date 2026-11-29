@@ -1,0 +1,28 @@
+a2 vA1- NEQ 894 retail_len 912 first_diff 24 strong
+a2 vA2p NEQ 749 retail_len 912 first_diff 11 strong
+a2 vA2q NEQ 749 retail_len 912 first_diff 11 strong
+a2 vA2r NEQ 749 retail_len 912 first_diff 11 strong
+a2 vB1- NEQ 888 retail_len 912 first_diff 24 strong
+a2 vB2p NEQ 741 retail_len 912 first_diff 11 strong
+a2 vB2q NEQ 741 retail_len 912 first_diff 11 strong
+a2 vB2r NEQ 741 retail_len 912 first_diff 11 strong
+a2 vC1- NEQ 888 retail_len 912 first_diff 24 strong
+a2 vC2p NEQ 739 retail_len 912 first_diff 11 strong
+a2 vC2q NEQ 739 retail_len 912 first_diff 11 strong
+a2 vC2r NEQ 739 retail_len 912 first_diff 11 strong
+a3 vfp NEQ 890 retail_len 912 first_diff 24 strong
+a3 vfr NEQ 890 retail_len 912 first_diff 24 strong
+a3 vhp NEQ 892 retail_len 912 first_diff 24 strong
+a3 vhr NEQ 892 retail_len 912 first_diff 24 strong
+a3 vip NEQ 894 retail_len 912 first_diff 24 strong
+a3 vir NEQ 894 retail_len 912 first_diff 24 strong
+a4 vP NEQ 912 retail_len 912 first_diff 849 strong
+a4 vQ NEQ 864 retail_len 912 first_diff 24 strong
+a4 vR NEQ 892 retail_len 912 first_diff 24 strong
+a5 v1 NEQ 928 retail_len 912 first_diff 191 strong
+a5 v3 NEQ 912 retail_len 912 first_diff 849 strong
+a5 v5 NEQ 912 retail_len 912 first_diff 849 strong
+a5 v8 NEQ 912 retail_len 912 first_diff 849 strong
+a5 v9 NEQ 912 retail_len 912 first_diff 300 strong
+a1 r NEQ 894 (attempt 1)
+head NEQ 794 (HEAD row)

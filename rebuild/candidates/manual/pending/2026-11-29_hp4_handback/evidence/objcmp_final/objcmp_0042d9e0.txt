@@ -1,0 +1,74 @@
+graded False ??0CDefClassBase@@QAE@XZ -> ??0CDefClassBase@@AAE@XZ
+leaf_raw_equal True leaf_masked_equal True 29 29
+DEF ??$_Destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@@Z - -> pickany/code
+DEF ??$__destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ - -> pickany/code
+DEF ??0?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@1@@Z - -> pickany/code
+DEF ??0?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z - -> pickany/code
+DEF ??0CDefClassBase@@AAE@XZ - -> pickany/code
+DEF ??0CDefClassBase@@QAE@XZ strong/code -> -
+DEF ??0CDefString@@QAE@XZ - -> pickany/code
+DEF ??0CParentDefClassBase@@QAE@XZ - -> pickany/code
+DEF ??0TDefClassBaseUse@?A0x9746a502@@QAE@XZ - -> strong/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1CDefClassBase@@UAE@XZ - -> pickany/code
+DEF ??1CDefPointeeBase@@UAE@XZ - -> pickany/code
+DEF ??1CParentDefClassBase@@UAE@XZ - -> pickany/code
+DEF ??_7CParentDefClassBase@@6B@ - -> pickany/data
+DEF ??_GCDefClassBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCDefPointeeBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCParentDefClassBase@@UAEPAXI@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@I@Z - -> pickany/code
+UND ??1CResource@@UAE@XZ - new
+UND ??3@YAXPAX@Z - new
+UND ??_GCDefClassBase@@UAEPAXI@Z - new
+UND ??_GCDefPointeeBase@@UAEPAXI@Z - new
+UND ??_GCParentDefClassBase@@UAEPAXI@Z - new
+UND ?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CDefClassBase@@UBE_NXZ - new
+UND ?IsParentDef@CParentDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?UnloadResource@CResource@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new
+UND ?v00@CDefClassBase@@UAEXXZ head -
+UND ?v00@CDefPointeeBase@@UAEXXZ head -
+UND __purecall - new
+UND _free - new

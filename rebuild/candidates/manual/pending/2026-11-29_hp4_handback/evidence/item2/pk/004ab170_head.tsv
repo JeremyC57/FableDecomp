@@ -1,0 +1,5 @@
+# leaf ??_GCScriptThing@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@@YAPAXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?ReferenceScriptThingDestructor@?A0xdf75357c@@YAXAAVCScriptThing@@@Z

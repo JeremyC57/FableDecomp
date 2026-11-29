@@ -1,0 +1,14 @@
+# leaf ?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@C2DBoxI@@QAEXJJJJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSurfaceLockedRect@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CSurfaceLockedRect@@QAE@ABV0@@Z
+EQ	EQ	009f2f90	b	pickany	39	39	n	n	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+NEQ	NEQ	00415bd0	a,b	pickany	24	18	y	y	?GetWidth@CSurface@@QBEKXZ
+NEQ	NEQ	00415bf0	a,b	pickany	24	19	y	y	?GetHeight@CSurface@@QBEKXZ
+EQ	EQ	009f2f60	b	pickany	43	43	n	n	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
+EQ	EQ	009f2dc0	b,c	pickany	10	10	n	n	?Unlock@CSurface@@QBEXXZ
+NEQ	NEQ	009f33e0	a,b	strong	135	141	y	y	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z

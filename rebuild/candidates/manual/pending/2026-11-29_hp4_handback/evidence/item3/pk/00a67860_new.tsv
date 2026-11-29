@@ -1,0 +1,12 @@
+# leaf ?CopyFromMemoryAutoSwizzle@CVolume@@QAEXPAXJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DExtentsI@@QAE@JJJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DExtentsI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CVolumeLockedBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0CVolumeLockedBox@@QAE@ABV0@@Z
+EQ	EQ	00a674b0	b	pickany	46	46	n	n	?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ
+EQ	EQ	00a67410	b,c	pickany	10	10	n	n	?Unlock@CVolume@@QBEXXZ
+EQ	EQ	00a677d0	a,b	pickany	138	138	y	y	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z

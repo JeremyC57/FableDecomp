@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@QAEXABVCWideString@@@Z -> ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	004fe2a0	00507c30	unit worldmap_loadall: the binder now binds IAE (objcmp UND QAE -> IAE, same target). land_scripted does not record new pairs (HP3 landing): apply by hand, as HP3s three CWorldMap lines were

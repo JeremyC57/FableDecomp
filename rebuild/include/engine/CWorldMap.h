@@ -369,7 +369,15 @@ protected:
 #ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
 public:
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADALL_PROTECTED
+    // Add-only nested opt-in (HP4, 2026-11-29; HP3 NAME_FIXES, the self 0x004FE2A0 with its binder 0x00507C30): Ego_r.pdb + FableWin.pdb
+    // ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z (protected). Access only.
+protected:
+#endif
     void LoadAllLoadableGlobalThingsFromSingleFile(const CWideString& filename);
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADALL_PROTECTED
+public:
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
 protected:
 #endif

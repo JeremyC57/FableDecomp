@@ -1,0 +1,5 @@
+## set 0: 20 objects, duplicates 0 
+## set 1: 22 objects, duplicates 1 
+  DUP ??0CDefClassBase@@QAE@XZ 0042d9e0.obj 00630350.obj;
+## added by set 1: 1
+  NEWDUP ??0CDefClassBase@@QAE@XZ 0042d9e0.obj 00630350.obj;

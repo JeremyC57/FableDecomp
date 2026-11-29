@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0042d9e0   RELOCATION_MATCH PASS   CDefClassBase
+
+WINS: 1
+  0042d9e0 RELOCATION_MATCH CDefClassBase::??0CDefClassBase@@AAE@XZ

@@ -1,0 +1,9 @@
+row	symbol	row_kind	definer	why
+0042d9e0	??0CDefString@@QAE@XZ	pickany	0042d9d0	pk_addr
+0042d9e0	??0CDefPointeeBase@@QAE@XZ	pickany	0042d910	self_symbols
+0042d9e0	??1CParentDefClassBase@@UAE@XZ	pickany	00430300	pk_addr
+0042d9e0	??0CParentDefClassBase@@QAE@XZ	pickany	00430370	self_symbols
+004ab170	??1CScriptThing@@UAE@XZ	pickany	004aa840	self_symbols
+006e70a0	??0CScriptGameResourceObjectBase@@QAE@XZ	pickany	006e7a60	pk_addr
+006e7a60	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+006e7a60	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	pickany	006e70a0	self_symbols

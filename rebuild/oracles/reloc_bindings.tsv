@@ -29670,7 +29670,7 @@ _mip	0139a838	00b70230
 ?GetLevelDimensions@CWorldMap@@QBE?AVC2DBoxI@@ABVCCharString@@@Z	00506e30	00507c30
 ?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z	00638540	00507c30
 ?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z	004fca50	00507c30
-?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@QAEXABVCWideString@@@Z	004fe2a0	00507c30
+?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	004fe2a0	00507c30
 ?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ	004fdbc0	00507c30
 ?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z	00506d40	00507c30
 ?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	00507650	00507c30

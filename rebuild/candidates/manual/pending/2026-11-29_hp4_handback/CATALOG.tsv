@@ -1,0 +1,3 @@
+address	symbol	change	source_catalog_note
+00a67a20	?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z	relabel manifest Name ClearArea -> DrawBox (Module CVolume unchanged)	the source file and Leaf already say DrawBox (audit h3c2b: Ego_r 0x00BE8FB0 / FableWin 0x033302A0); rebuild/manifest/functions.tsv still carries the propagated CSurface ClearArea label
+-	-	no CompilerFlags / PassPattern / TestSource changes	all 12 changed rows keep their landed tests (self-contained mirrors; none links the row object); land_scripted copies rows/ only, and tests/ holds the landed tests unchanged

@@ -414,7 +414,7 @@ address	symbol	status	leaf_given
 0042d980	?OnResourceLoadAborted@CResource@@UAEXXZ	MATCH	?OnResourceLoadAborted@CResource@@UAEXXZ
 0042d9a0	?ScalarDeletingDestructor@CDefPointeeBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0042d9d0	?SetToMinusOne@C@@QAEPAU1@XZ	MATCH	Field_SetToMinusOne
-0042d9e0	??0CDefClassBase@@QAE@XZ	RELOCATION_MATCH	??0CDefClassBase
+0042d9e0	??0CDefClassBase@@AAE@XZ	RELOCATION_MATCH	??0CDefClassBase@@AAE@XZ
 0042da20	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z	MATCH	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z
 0042da30	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z	MATCH	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z
 0042da40	?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z	MATCH	?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z
@@ -2379,7 +2379,7 @@ address	symbol	status	leaf_given
 004ab100	?DecrementScriptCounter@CScriptThing@@UAEXXZ	MATCH	DecrementScriptCounter
 004ab110	?M@S@@QAEHXZ	MATCH	GetScriptCounter
 004ab150	?IsNull@CScriptThing@@UBE_NXZ	MATCH	?IsNull@CScriptThing@@UBE_NXZ
-004ab170	??_GCScriptThing@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+004ab170	??_GCScriptThing@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScriptThing@@UAEPAXI@Z
 004ab210	?Clone@CGameNavigatorManagerExternalInterface@@UBEPAV1@XZ	RELOCATION_MATCH	Clone
 004ab270	?AssignTarget_004ab270@CClass_004ab270@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	SetTeleportParticle
 004ab300	?Reset@CCountedPointer_004a9b50@@QAEXPAX@Z	RELOCATION_MATCH	Reset
@@ -4185,6 +4185,7 @@ address	symbol	status	leaf_given
 004fde50	??0CMapInfo@@QAE@XZ	RELOCATION_MATCH	??0CMapInfo@
 004fde80	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	SaveGameState
 004fe030	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	RELOCATION_MATCH	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@
+004fe2a0	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	RELOCATION_MATCH	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
 004fe510	?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z	RELOCATION_MATCH	ApplyScriptedMapBrushByName
 004fe550	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@_N@Z	RELOCATION_MATCH	?ApplyScriptedMapBrush@CWorldMap@@
 004fe630	?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	RELOCATION_MATCH	GetNavigationSectionOffsetInFile
@@ -8783,7 +8784,7 @@ address	symbol	status	leaf_given
 006e6d30	?push_back@?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@QAEXABVCConversationLine@CScriptConversation@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCConversationLine@CScriptConversation@@
 006e6e50	?Erase_CRetailTree_006e6e50@CRetailTree_006e6e50@@QAEKPAUSNode@1@@Z	RELOCATION_MATCH	Erase_CRetailTree_006e6e50
 006e6f70	?InsertUnique_CRetailTree_006e6f70@CRetailTree_006e6f70@@QAE?AUSPairIB@@ABUSValue@@@Z	RELOCATION_MATCH	InsertUnique_CRetailTree_006e6f70
-006e70a0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+006e70a0	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
 006e7180	??_GCGameScriptInterfaceBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006e71b0	?IsActiveThreadTerminating@CGameScriptInterface@@UBE_NXZ	RELOCATION_MATCH	?IsActiveThreadTerminating@CGameScriptInterface@@UBE_NXZ
 006e71f0	?Rest@CGameScriptInterface@@IBEXM@Z	RELOCATION_MATCH	?Rest@CGameScriptInterface@@IBEXM@Z
@@ -8798,6 +8799,7 @@ address	symbol	status	leaf_given
 006e7710	?GetTimer@CGameScriptInterface@@UBEJJ@Z	RELOCATION_MATCH	?GetTimer@CGameScriptInterface@@UBEJJ@Z
 006e7740	??0CGameScriptInterface@@QAE@AAVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCDisplayEngine@@@Z	RELOCATION_MATCH	??0CGameScriptInterface
 006e79e0	?RegisterTimer@CGameScriptInterface@@UAIJXZ	RELOCATION_MATCH	RegisterTimer
+006e7a60	??0CScriptGameResourceObjectBase@@QAE@XZ	RELOCATION_MATCH	??0CScriptGameResourceObjectBase@@QAE@XZ
 006e7bd0	??_GCScriptGameResourceObjectMovieBase@@QAEPAXI@Z	RELOCATION_MATCH	??_GCScriptGameResourceObjectMovieBase
 006e7d20	?TraceMessage@CGameScriptInterface@@UBEXABVCCharString@@@Z	MATCH	?TraceMessage@CGameScriptInterface@@UBEXABVCCharString@@@Z
 006e7d30	?SetCreatureCreationDelayFrames@CGameScriptInterface@@UAEXJ@Z	MATCH	?SetCreatureCreationDelayFrames@CGameScriptInterface@@UAEXJ@Z

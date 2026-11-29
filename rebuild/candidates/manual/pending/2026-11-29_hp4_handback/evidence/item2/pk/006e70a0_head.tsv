@@ -1,0 +1,5 @@
+# leaf ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBaseObject@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCBaseObject@@MAEPAXI@Z
+NEQ	NEQ	006e7a60	b	pickany	9	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@@YAPAXXZ

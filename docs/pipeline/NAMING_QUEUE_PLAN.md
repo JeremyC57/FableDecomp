@@ -153,6 +153,14 @@ They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its
 0x00EF9280, 0x00F1EED0, 0x0078FD60, 0x00795300, 0x00C0B570, 0x00723E50, 0x00EE91E0, 0x005AC10E, 0x00502E90, 0x0087CFE0, 0x005F59C7,
 0x00879900, 0x00A2F740, 0x00BAA870, 0x009A2000, 0x00C461E0, 0x00C72200.
 
+**Also outside naming (byte-matching or link work):**
+- **0x00BF8810** CLandscapeBackgroundTreeNode::UpdateStaticLOD: a landed row that has never matched. HP4 found four retail blocks the
+  row lacks; its best source reaches equal length (912 B) but differs in register choice (`pending/2026-11-29_hp4_handback/`). It holds
+  the 4-row bgtree_private unit.
+- **The MakeOne scaffolding family:** 539 landed rows define a strong `?MakeOne@@YAPAXXZ` helper (test scaffolding, not a retail
+  function), so any two in one link set duplicate. HP4 moved three into an anonymous namespace. The rest is a scripted Phase 6
+  link-hygiene pass, not naming yield, and gets no T3 lines (a T3 line would reserve 539 rows).
+
 ## 8. Coordinator rules this plan relies on
 - **Claim lines** are written without `0x` addresses, because land_scripted holds every address an open claim names.
 - **Table lines:** land_scripted applies only TABLE_CHANGES.

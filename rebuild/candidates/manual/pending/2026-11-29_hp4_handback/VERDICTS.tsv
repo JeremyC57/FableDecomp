@@ -1,0 +1,20 @@
+address	verdict	old	new	reason
+0042d9e0	ACCEPT	??0CDefClassBase@@QAE@XZ	??0CDefClassBase@@AAE@XZ	unit defclass_ctor: private inline header ctor, pick-any (0x00430370 form); strict HEADER_POLICY -> RELOCATION_MATCH; leaf raw-equal; whole-set dup v 0x00630350 gone
+006e7a60	ACCEPT	??0CScriptGameResourceObjectBase@@QAE@XZ	??0CScriptGameResourceObjectBase@@QAE@XZ	unit scriptbase_makeone: engine header implicit ctor, strong -> pick-any; strict HEADER_POLICY -> RELOCATION_MATCH; NEQ local ??_G copy gone
+006e70a0	ACCEPT	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	unit scriptbase_makeone: engine header; MakeOne TU-local; Leaf line added; strict HEADER_POLICY -> RELOCATION_MATCH; NEQ local ctor copy gone
+004ab170	ACCEPT	??_GCScriptThing@@UAEPAXI@Z	??_GCScriptThing@@UAEPAXI@Z	unit scriptbase_makeone: MakeOne TU-local; Leaf line added (answers T3 2833 nf328); RELOCATION_MATCH both
+00a67410	ACCEPT	?Unlock@CVolume@@QBEXXZ	?Unlock@CVolume@@QBEXXZ	unit cvolume_header (HOLD on Q4): engine/CVolume.h; MATCH both; leaf raw-equal
+00a677d0	ACCEPT	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z	unit cvolume_header (HOLD on Q4): Lock strong -> pick-any header body; strict HEADER_POLICY -> MATCH
+00a67860	ACCEPT	?CopyFromMemoryAutoSwizzle@CVolume@@QAEXPAXJJ@Z	same	unit cvolume_header (HOLD on Q4): same-TU strong Lock -> pick-any; strict HEADER_POLICY -> RELOCATION_MATCH
+00a67950	ACCEPT	?Clear@CVolume@@QAEXABVCRGBColour@@@Z	same	unit cvolume_header (HOLD on Q4): same-TU strong Lock -> pick-any; strict HEADER_POLICY -> RELOCATION_MATCH
+00a67a20	ACCEPT	?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z	same	unit cvolume_header (HOLD on Q4): same-TU strong Lock -> pick-any; strict HEADER_POLICY -> RELOCATION_MATCH; manifest relabel ClearArea -> DrawBox
+00a67480	ACCEPT	?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ	same	unit cvolume_header (HOLD on Q4): strong local -> pick-any header body (whole-set dup v 0x00A67A20 gone); strict HEADER_POLICY -> RELOCATION_MATCH
+004fe2a0	ACCEPT	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@QAEXABVCWideString@@@Z	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	unit worldmap_loadall: CWorldMap.h LOADALL_PROTECTED; RELOCATION_MATCH strict both
+00507c30	ACCEPT	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	same	unit worldmap_loadall: binder defines LOADALL_PROTECTED; UND QAE -> IAE (table rewitness)
+00bf8810	HELD	?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z	-	item 1 capped: best 912 B on the engine header, equal length, NEQ in the last block's registers (Q1); bgtree_private held (RHP3-3)
+00bf6530	HELD	-	-	bgtree_private: tied to 0x00BF8810 (it calls the old QAE spellings)
+00bf65b0	HELD	-	-	bgtree_private: tied to 0x00BF8810
+00bf8030	HELD	-	-	bgtree_private: tied to 0x00BF8810
+009f40a0	HELD	-	-	CSurface pair: the pick-any Lock copy would be NEQ at 0x009F33E0 (135 v 141 B); Option S / header body (Q5)
+009f3b00	HELD	-	-	CSurface pair: as 0x009F40A0 (Q5)
+00a02140	NOT_STARTED	-	-	item 4: friend conditions verified (AAE both sets; caller named in both); port not reached

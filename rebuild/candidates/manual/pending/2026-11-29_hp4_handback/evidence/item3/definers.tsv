@@ -1,0 +1,12 @@
+row	symbol	row_kind	definer	why
+00a677d0	?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ	pickany	00a674b0	pk_addr
+00a67860	?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ	pickany	00a674b0	pk_addr
+00a67860	?Unlock@CVolume@@QBEXXZ	pickany	00a67410	self_symbols
+00a67860	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z	pickany	00a677d0	pk_addr
+00a67950	?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ	pickany	00a674b0	pk_addr
+00a67950	?Unlock@CVolume@@QBEXXZ	pickany	00a67410	self_symbols
+00a67950	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z	pickany	00a677d0	pk_addr
+00a67a20	?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ	pickany	00a674b0	pk_addr
+00a67a20	?Unlock@CVolume@@QBEXXZ	pickany	00a67410	self_symbols
+00a67a20	?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ	pickany	00a67480	pk_addr
+00a67a20	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z	pickany	00a677d0	pk_addr

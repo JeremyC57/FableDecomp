@@ -1,0 +1,5 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 8 objects, duplicates 1 
+  DUP ?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ 00a67480.obj 00a67a20.obj;
+## added by set 1: 1
+  NEWDUP ?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ 00a67480.obj 00a67a20.obj;

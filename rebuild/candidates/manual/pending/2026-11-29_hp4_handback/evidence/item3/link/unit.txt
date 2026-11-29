@@ -1,0 +1,6 @@
+## set 0: 5 objects, duplicates 3 
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67860.obj 00a677d0.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67950.obj 00a677d0.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67a20.obj 00a677d0.obj;
+## set 1: 5 objects, duplicates 0 
+## added by set 1: 0

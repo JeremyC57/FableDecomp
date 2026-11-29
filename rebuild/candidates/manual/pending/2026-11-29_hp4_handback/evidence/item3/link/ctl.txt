@@ -1,0 +1,7 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 2 
+  DUP ?Clear@CVolume@@QAEXABVCRGBColour@@@Z p00a67950.obj 00a67950.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z p00a67950.obj 00a677d0.obj;
+## added by set 1: 2
+  NEWDUP ?Clear@CVolume@@QAEXABVCRGBColour@@@Z p00a67950.obj 00a67950.obj;
+  NEWDUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z p00a67950.obj 00a677d0.obj;

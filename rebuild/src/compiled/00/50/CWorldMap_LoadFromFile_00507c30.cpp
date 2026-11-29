@@ -22,6 +22,7 @@
 #define FABLE_RETAIL_CWORLDMAP_LOADFROMFILE
 #define FABLE_RETAIL_CWORLDMAP_ALLOCATEMAPUID_PROTECTED   // NF293: Ego_r + FableWin ?AllocateMapUID@CWorldMap@@IAEKJ@Z
 #define FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED     // HP3: IsMapPlacementPositionFree / CompileLoadableGlobalThingsToSingleFile / LoadLoadableGlobalThings IAE
+#define FABLE_RETAIL_CWORLDMAP_LOADALL_PROTECTED          // HP4: Ego_r + FableWin ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
 #define FABLE_RETAIL_CREGION
 #define FABLE_RETAIL_CREGION_LOADBINARY
 #define FABLE_RETAIL_CREGION_LOADFROMFILE

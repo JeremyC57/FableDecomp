@@ -1,0 +1,8 @@
+## set 0: 7 objects, duplicates 4 
+  DUP ?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ 00a67480.obj 00a67a20.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67860.obj 00a677d0.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67950.obj 00a677d0.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67a20.obj 00a677d0.obj;
+## set 1: 7 objects, duplicates 1 
+  DUP ?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ 00a67480.obj 00a67a20.obj;
+## added by set 1: 0

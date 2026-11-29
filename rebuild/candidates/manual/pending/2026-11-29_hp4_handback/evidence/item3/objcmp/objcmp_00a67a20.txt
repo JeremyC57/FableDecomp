@@ -1,0 +1,3 @@
+graded True ?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z
+leaf_raw_equal True leaf_masked_equal True 599 599
+DEF ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z strong/code -> pickany/code

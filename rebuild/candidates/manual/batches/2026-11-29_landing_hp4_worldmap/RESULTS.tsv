@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+004fe2a0	ACCEPT	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@QAEXABVCWideString@@@Z	?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	HP4 item 5: ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap QAE -> IAE (Ego_r + FableWin) through the add-only CWorldMap.h opt-in LOADALL_PROTECTED; self 0x004FE2A0 and binder 0x00507C30 define it; leaves raw-equal
+00507c30	ACCEPT	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	HP4 item 5: ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap QAE -> IAE (Ego_r + FableWin) through the add-only CWorldMap.h opt-in LOADALL_PROTECTED; self 0x004FE2A0 and binder 0x00507C30 define it; leaves raw-equal

@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf491	0x00540320	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)

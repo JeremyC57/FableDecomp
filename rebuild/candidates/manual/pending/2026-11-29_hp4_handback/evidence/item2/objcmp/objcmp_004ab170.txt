@@ -1,0 +1,6 @@
+graded True ??_GCScriptThing@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 87 87
+DEF ?MakeOne@?A0x5cb26928@@YAPAXXZ - -> strong/code
+DEF ?MakeOne@@YAPAXXZ strong/code -> -
+DEF ?ReferenceScriptThingDestructor@?A0x5cb26928@@YAXAAVCScriptThing@@@Z - -> strong/code
+DEF ?ReferenceScriptThingDestructor@?A0xdf75357c@@YAXAAVCScriptThing@@@Z strong/code -> -

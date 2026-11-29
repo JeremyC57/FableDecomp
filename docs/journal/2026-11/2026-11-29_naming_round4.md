@@ -215,3 +215,17 @@ baseline at the same commit; 0 new splits each and combined.
 - **Combined:** agree_pdb 31,481, agree_std 5,223, agree_unverified 3,993, standin 8,557, unmeasured 17.
 - **Done:** 57.17% (was 56.93%).
 - **R498-8:** the 304 stale binder T3 lines are closed. Every address they name is absent from OPEN.tsv; the lines are kept in `naming/T3_CLOSED_R498.tsv`. The queue is now 3,636 lines. Tracker: 0 new splits.
+
+**HP4 landed: 3 units, 6 rows.** The batch README is `batches/2026-11-29_landing_hp4/README.md`.
+- **The units:**
+  - 0x0042D9E0 is the private CDefClassBase ctor.
+  - The CScriptGameResourceObjectBase trio moves MakeOne into an anonymous namespace.
+  - 0x004FE2A0 goes protected via a new CWorldMap.h opt-in, and its binder table line was rewitnessed.
+- **Tracker:** 0 new splits; agree_pdb 31,483.
+- **NF491's header-edit lines:** 0x00540320 is closed by its R495-W registry line. The other 8 carry HP3's blockers.
+- **Held:**
+  - 0x00BF8810 (RHP4-1): a DIFFER row never replaces a landed row; it is byte-matching work, outside naming.
+  - The CSurface pair and the friend units go to HP5.
+- **CVolume.h** is landed separately, after the nine-row check (RHP4-4).
+- **Correction to R498-10** (advisor): some landed rows genuinely lack retail code, so the README's landed total includes rows the lane
+  has never matched (FINDINGS_LOG).

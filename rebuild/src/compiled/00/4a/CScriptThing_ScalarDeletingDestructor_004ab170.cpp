@@ -1,6 +1,7 @@
 // CScriptThing::`scalar deleting destructor'(unsigned int) -- release the PImp counted pointer, CBaseClass::~CBaseClass, free on bit 0
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB170, oracle length 87 bytes.
+// Leaf: ??_GCScriptThing@@UAEPAXI@Z
 // Callees: CBaseClass::~CBaseClass @ 0x0099A2E0, operator delete @ 0x00BFE9BC (both landed-trusted).
 // Vtable 0x01238C8C = CScriptThing (rtti-vtables.tsv); the manifest label "C3DMeshObject::`scalar_deleting_destructor'"
 // is propagated from the byte-identical body at 0x004C3250 (which releases a pointer at +8/+0xC) and is rejected.
@@ -50,7 +51,11 @@ void ReferenceScriptThingDestructor(CScriptThing& thing)
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
+// Fidelity: scaffolding, not retail (HP4, 2026-11-29): TU-local, so it no longer defines a strong external ?MakeOne@@YAPAXXZ (the
+// whole-set LNK2005 v 0x006E70A0 and every other row with the same helper). Internal to this TU; never called.
+namespace {
 void* MakeOne()
 {
     return new CScriptThing;
+}
 }

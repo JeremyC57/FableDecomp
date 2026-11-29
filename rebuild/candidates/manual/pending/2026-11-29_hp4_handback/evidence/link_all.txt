@@ -1,0 +1,10 @@
+## set 0: 20 objects, duplicates 7 
+  DUP ??0CDefClassBase@@QAE@XZ 00630350.obj 0042d9e0.obj;
+  DUP ??0CScriptGameResourceObjectBase@@QAE@XZ 006e70a0.obj 006e7a60.obj;
+  DUP ?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ 00a67480.obj 00a67a20.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67860.obj 00a677d0.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67950.obj 00a677d0.obj;
+  DUP ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z 00a67a20.obj 00a677d0.obj;
+  DUP ?MakeOne@@YAPAXXZ 004ab170.obj 006e70a0.obj;
+## set 1: 20 objects, duplicates 0 
+## added by set 1: 0

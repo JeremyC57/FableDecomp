@@ -1,0 +1,7 @@
+graded True ??0CScriptGameResourceObjectBase@@QAE@XZ
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ??0CScriptGameResourceObjectBase@@QAE@XZ strong/code -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ?ReferenceScriptGameResourceObjectBaseCtor@?A0x92e93990@@YAXPAX@Z - -> strong/code
+UND ?v00@CScriptGameResourceObjectBase@@UAEXXZ head -
+BODY_DIFF ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z 30 36

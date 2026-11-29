@@ -1,0 +1,4 @@
+graded True ?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
+leaf_raw_equal True leaf_masked_equal True 7661 7661
+UND ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z - new
+UND ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@QAEXABVCWideString@@@Z head -

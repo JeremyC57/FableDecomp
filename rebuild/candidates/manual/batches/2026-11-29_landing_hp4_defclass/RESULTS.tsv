@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0042d9e0	ACCEPT	??0CDefClassBase@@QAE@XZ	??0CDefClassBase@@AAE@XZ	HP4 item 2: 0x0042D9E0 ported onto engine/CDefClassBase.h's private inline ctor (DEF_CLASS_BASE_CTORS, the 0x00430370 form), pick-any; self QAE -> AAE (FableWin + Ego_d, RHP2-3); clears the whole-set ??0CDefClassBase LNK2005 v 0x00630350
