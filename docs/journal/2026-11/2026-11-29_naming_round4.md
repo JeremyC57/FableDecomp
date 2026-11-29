@@ -563,3 +563,21 @@ the retry. Per batch, each compared with the one before:
   1. 0x00724010's BaseOnCreate, which closes 0x006B0780;
   2. MiniMap 0x00437800 / 0x00437930;
   3. a GetSubDef route-2 pilot.
+
+**NF509 landed** (`batches/2026-11-29_landing_nf509_os1/`, `_nf509_d8s/` points there; rulings R509-1..3): 4 rows in 2 Option S units, 0 held;
+agree_pdb 31,900.
+- **OS1:** 0x00B751F0's `vector<CPreTransposedBoneMatrix>::resize` copy goes NEQ -> EQ through the STLport out-of-line opt-in, and
+  0x00B7F3B0 lands as its thin row.
+- **D8S:** the CLoadingMemoryFailureHandler destructor unit (owner 0x009D5EE0, `??_G` thin row 0x009D8140), with the slot-1 completion.
+  The ctor 0x009D5EB0 still emits a 1-slot stand-in `??_7` (R509-3; NF510 item 2).
+- **Letters:** none are left. The four CTCPhysicsBase-derived held letters were already landed by HP14.
+- **vorbis_ftoi:** the lsp.c side stays external. NF510 takes the vorbisfile half (R509-1).
+- **0x00B7EEC0** (NF506's F2 thin row, which landed without `kind` S): regraded under strict leaf at HEAD, RELOCATION_MATCH, and
+  s_unit_check now reads 243 / 0 failed / 0 unchecked. No other S member from 2026-11-28/29 lacks a strict grade.
+- **One-set audit** (`audits/2026-11-29_oneset_agree_pdb/`): 9,514 agree_pdb selves have a spelling in one PDB set only, about 4,830 of
+  them without a binding another row witnesses. Whether those need descriptive lines is the owner's call. Until then the per-landing rule
+  (RHP15-1 / R509-2) is suspended and no lines are added in bulk.
+- **NF510 launched** (beside HP16):
+  1. 0x013CAA28's last three binders;
+  2. the 0x009D5EB0 ctor port and a destructor prescreen;
+  3. the vorbisfile half of vorbis_ftoi.

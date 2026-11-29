@@ -44,3 +44,14 @@ The hand-back is in `pending/2026-11-29_nf509_handback/`, and rulings R509-1..3 
 - **New:** a line for the lsp.c side (0x00CA3B10, R509-1).
 - **0x008B0B60's line** gains O1's STLport out-of-line opt-in route.
 - **Debt:** 0x009D5EB0 `vtable_definers_not_switched` (R509-3, NF510 item 2).
+
+## Follow-up: 0x00B7EEC0's strict regrade (coordinator, after landing)
+- NF506's F2 thin row 0x00B7EEC0 landed without `kind` S, so it was never graded under strict leaf, and `s_unit_check.log` above had 1
+  unchecked unit (owner 0x00B761D0, member 0x00B7EEC0: no object).
+- At HEAD, 0x00B761D0 graded normally and 0x00B7EEC0 under `LANDVERIFY_STRICT_LEAF=1`. Both are RELOCATION_MATCH. The self is
+  `?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ`.
+- s_unit_check `--objdir`, with those two objects added: 243 checked, 0 failed, 0 unchecked (`s_unit_check_regrade.log`).
+- Every S member that landed in a 2026-11-28/29 batch was checked against its run's strict log. 32 were graded strict, and 0x00B7EEC0 was
+  the only one that was not.
+- The one-set descriptive lines above stay. They follow the owner's 2026-11-25 rule as written, and the per-landing rule is suspended
+  pending the owner (`audits/2026-11-29_oneset_agree_pdb/`).
