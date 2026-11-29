@@ -1,0 +1,3 @@
+00a24f30	BAD	??1CPhysicsMeshInfo@@UAE@XZ -> none	00a24f30	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00a752f0	BAD	??1CContainmentVolume@@UAE@XZ -> none	00a752f0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+009d5ee0	BAD	??1CLoadingMemoryFailureHandler@@UAE@XZ -> none	009d5ee0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

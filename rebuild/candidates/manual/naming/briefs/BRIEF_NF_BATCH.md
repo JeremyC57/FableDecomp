@@ -891,3 +891,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       only the self renamed, and no NEQ copy. The member name must be the PDB's (RenderLayer).
     - RHP12-5: a planted copy that adds less than stated is accepted only when the HEAD link output shows the missing duplicate already
       at HEAD.
+  - **R507 (NF507; coordinator, 2026-11-29):**
+    - R507-1: a unit may carry two selves (a caller whose own self flips with the base edit) when each grades at its own address under
+      its own new symbol and both are in both PDB sets. lint499's "self unit is" objection is not a gate.
+    - R507-2: a destructor letter (virtual `~X`) is a class unit, not a row unit. The unit is the class's rows, every derived `??_7`
+      emitter, and every row naming the old `??1`. In place of ALL_EQ:
+      - the probe table all-retail with slot 0 flipped;
+      - each added `??_G` copy pk EQ at its slot-0 address;
+      - 0 definer-link duplicates.
+      
+      A class a shared header declares is a header-lane unit. Pilot the class with the fewest namers; brief the rest only after it lands.
+    - R507-3 (replaces R506-3's closure clause): the new-spelling census compiles every row or test whose own text names the class. The
+      rows that reach the class only through a header are grouped by the class's declaration as each row preprocesses it (equiv_check's
+      cpp pass), and one row per group is compiled. State the group count before compiling. Control: on a class with a full census, the
+      grouped census returns the same hits. Censuses already run in full stand.
+    - R507-4: self_symbols.tsv is a fallback and can lag the tree. Take a row's self from its `// Leaf:` line, or from the tracker's rec
+      dump, never from self_symbols.tsv alone.

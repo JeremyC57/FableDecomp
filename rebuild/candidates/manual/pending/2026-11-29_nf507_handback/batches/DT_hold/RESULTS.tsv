@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00a24f30	HOLD	??1CPhysicsMeshInfo@@QAE@XZ	??1CPhysicsMeshInfo@@UAE@XZ	DT pilot (F506-5): objgate NOT_EQ (D-a base dtor letter, D-b vtable slot-0 reloc, D-c ??_G pick-any copies, both EQ); rgate definers FAIL; the old ??1 spelling is named by 9 objects outside the unit (ref_scan census, work/rs_DT) and the new one by 0x00A2AE80 (DEF or UND not read): R487-1 / R507-2
+00a752f0	HOLD	??1CContainmentVolume@@QAE@XZ	??1CContainmentVolume@@UAE@XZ	DT pilot: as 00a24f30; ??_GCContainmentVolume NOADDR, ??_GCMovableResource EQ_AMBIG; the new ??1 spelling is named by 0x00A752D0 (not read): F507-4 / F507-5
+009d5ee0	HOLD	??1CLoadingMemoryFailureHandler@@QAE@XZ	??1CLoadingMemoryFailureHandler@@UAE@XZ	DT pilot: as 00a24f30; ??_GCLoadingMemoryFailureHandler NOADDR; the new ??1 spelling is named by 0x009D8140 (the ??_G row; not read): F507-4

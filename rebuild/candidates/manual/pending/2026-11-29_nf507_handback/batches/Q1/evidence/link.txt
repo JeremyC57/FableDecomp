@@ -1,0 +1,15 @@
+## HEAD set (4 objects): 00556200/work 005570f0/work 00852160/work 00852fd0/work
+duplicates 0
+DEFINED ?OnActivate@CScrollableList@NUISystem@@QAEXXZ in 00556200.obj
+DEFINED ?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ in 00852160.obj
+DEFINED ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ in 00852fd0.obj
+## new set (4 objects): 00556200/work 005570f0/work 00852160/work 00852fd0/work
+duplicates 0
+DEFINED ?OnActivate@CScrollableList@NUISystem@@UAEXXZ in 00556200.obj
+DEFINED ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ in 00852160.obj
+DEFINED ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ in 00852fd0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?OnActivate@CScrollableList@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ
+LK_DONE

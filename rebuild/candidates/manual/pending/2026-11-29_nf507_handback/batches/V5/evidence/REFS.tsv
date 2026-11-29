@@ -1,0 +1,9 @@
+symbol	status	addresses	locked_not_compiled
+?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	NOT_COMPILED		
+?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	NOT_COMPILED		
+?FrameUpdate@CTCTrapBase@@QAEXXZ	NONE		
+?FrameUpdate@CTCTrapBase@@UAEXXZ	NONE		
+?OnCreate@CTCNoise@@QAEXXZ	NOT_COMPILED		
+?OnCreate@CTCNoise@@UAEXXZ	NOT_COMPILED		
+?Update@CStringAndCageBase@NCameraModes@@QAEXXZ	NONE		
+?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	REFS	0069e2e0	

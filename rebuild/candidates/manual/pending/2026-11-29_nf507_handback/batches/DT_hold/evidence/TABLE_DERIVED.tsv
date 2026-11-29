@@ -1,0 +1,12 @@
+address	verdict	symbol	target	other_witnesses
+00a24f30	REPRODUCED	??_7CPhysicsMeshInfo@@6B@	0129cd50	
+00a24f30	sidecar	??_7CMeshDataBankEntry@@6B@	0129cd28	00a23910
+00a752f0	REPRODUCED	??_7CContainmentVolume@@6B@	0129dc94	
+00a752f0	REPRODUCED	?GetHandleFromPointer@CHandleBasedMemoryPool@@QAEJPAX@Z	00a01d40	
+00a752f0	sidecar	??_7CMovableResource@@6B@	0129b860	009d5110
+00a752f0	sidecar	??_V@YAXPAX@Z	00bfeb1c	006b3350
+00a752f0	sidecar	?FreeResource@CMovableResourceMemoryPool@@QAEXJ@Z	00a62ed0	00ae3360
+009d5ee0	sidecar	??_7CFailedAllocationHandler@@6B@	0129b874	009d5140
+009d5ee0	sidecar	??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	009d5eb0
+009d5ee0	sidecar	__imp__DeleteCriticalSection@4	0143fde4	0098e0d0,00a3b380
+009d5ee0	sidecar	_free	00bfea14	00408900

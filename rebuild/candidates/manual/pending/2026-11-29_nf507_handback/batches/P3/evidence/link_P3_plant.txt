@@ -1,0 +1,33 @@
+## HEAD set (12 objects): 00687f80/work 00413520/tc_dl 00413c50/tc_dl 00414c90/tc_dl 00419d90/tc_dl 0042e3ee/tc_dl 0042f75e/tc_dl 00435530/tc_dl 00634510/tc_dl 00687fd0/tc_dl 009ecf30/tc_dl 012241c0/tc_dl
+duplicates 0
+DEFINED ??0?$CCountedPointer@VCConsole@@@@QAE@XZ in 012241c0.obj
+DEFINED ??1?$CCountedPointer@VCConsole@@@@QAE@XZ in 012241c0.obj
+DEFINED ??1?$CTBaseSingleton@VCConsole@@@@UAE@XZ in 009ecf30.obj
+DEFINED ??D?$CCountedPointer@VCConsole@@@@QBEAAVCConsole@@XZ in 00687f80.obj
+DEFINED ??_7?$CTBaseSingleton@VCConsole@@@@6B@ in 009ecf30.obj
+DEFINED ??_E?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z in 009ecf30.obj
+DEFINED ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z in 009ecf30.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z in 00413c50.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00687f80.obj
+DEFINED ?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ in 00687f80.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A in 012241c0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCConsole@@@@QAEXXZ in 00413520.obj
+DEFINED ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z in 00413520.obj
+## new set (13 objects): 00687f80/work 00413520/tc_dl 00413c50/tc_dl 00414c90/tc_dl 00419d90/tc_dl 0042e3ee/tc_dl 0042f75e/tc_dl 00435530/tc_dl 00634510/tc_dl 00687fd0/tc_dl 009ecf30/tc_dl 012241c0/tc_dl d/plant_P3
+duplicates 1
+  DUP  "public: virtual void __thiscall CInputProcessConsole::ProcessInput(class CInputEvent const &,class CProcessedInput &)" (?ProcessInput@CInputProcessConsole@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z) already defined in 00687f80.obj; second definition ignored
+DEFINED ??0?$CCountedPointer@VCConsole@@@@QAE@XZ in 012241c0.obj
+DEFINED ??1?$CCountedPointer@VCConsole@@@@QAE@XZ in 012241c0.obj
+DEFINED ??1?$CTBaseSingleton@VCConsole@@@@UAE@XZ in 009ecf30.obj
+DEFINED ??D?$CCountedPointer@VCConsole@@@@QBEAAVCConsole@@XZ in 00687f80.obj
+DEFINED ??_7?$CTBaseSingleton@VCConsole@@@@6B@ in 009ecf30.obj
+DEFINED ??_E?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z in 009ecf30.obj
+DEFINED ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z in 009ecf30.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCConsole@@@@SIXPAX@Z in 00413c50.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00687f80.obj
+DEFINED ?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ in 00687f80.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A in 012241c0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCConsole@@@@QAEXXZ in 00413520.obj
+DEFINED ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z in 00413520.obj
+## diff HEAD -> new
+LK_DONE

@@ -1,0 +1,37 @@
+## HEAD set (5 objects): 00556200/work 005570f0/work 00852160/work 00852fd0/work 00852e10/tc_dl
+duplicates 0
+UNRESOLVED 1 ??0CScriptModuleFOVZoom@NCameraModes@@QAE@ABVC3DVector@@00MJ_N@Z
+UNRESOLVED 1 ?CalculateIncrementVector@CScriptModuleFOVZoom@NCameraModes@@IAEXABVC3DVector@@0J@Z
+UNRESOLVED 1 ?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z
+UNRESOLVED 1 ?IsShortenOnOcclusion@CScriptModuleFOVZoom@NCameraModes@@UBE_NXZ
+UNRESOLVED 1 ?OnInitLeaf@CScriptModuleFOVZoom@NCameraModes@@MAEXXZ
+UNRESOLVED 1 ?ResetCameraOnEnd@CScriptModuleFOVZoom@NCameraModes@@UBE_NXZ
+UNRESOLVED 1 ?UpdateVisibleList@CScrollableList@NUISystem@@IAEXMM@Z
+DEFINED ??0CScriptModuleFOVZoomStayRelative@NCameraModes@@QAE@V?$CIntelligentPointer@VCThing@@@@ABVC3DVector@@11MJ_N@Z in 00852e10.obj
+DEFINED ??1CScriptModuleFOVZoom@NCameraModes@@UAE@XZ in 00852e10.obj
+DEFINED ??_7CScriptModuleFOVZoomStayRelative@NCameraModes@@6B@ in 00852e10.obj
+DEFINED ??_ECScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z in 00852e10.obj
+DEFINED ??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z in 00852e10.obj
+DEFINED ?OnActivate@CScrollableList@NUISystem@@UAEXXZ in 00556200.obj
+DEFINED ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ in 00852160.obj
+DEFINED ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ in 00852fd0.obj
+## new set (6 objects): 00556200/work 005570f0/work 00852160/work 00852fd0/work 00852e10/tc_dl d/plant_Q1
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall NUISystem::CScrollableList::OnActivate(void)" (?OnActivate@CScrollableList@NUISystem@@UAEXXZ) already defined in 00556200.obj; second definition ignored
+UNRESOLVED 1 ??0CScriptModuleFOVZoom@NCameraModes@@QAE@ABVC3DVector@@00MJ_N@Z
+UNRESOLVED 1 ?CalculateIncrementVector@CScriptModuleFOVZoom@NCameraModes@@IAEXABVC3DVector@@0J@Z
+UNRESOLVED 1 ?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z
+UNRESOLVED 1 ?IsShortenOnOcclusion@CScriptModuleFOVZoom@NCameraModes@@UBE_NXZ
+UNRESOLVED 1 ?OnInitLeaf@CScriptModuleFOVZoom@NCameraModes@@MAEXXZ
+UNRESOLVED 1 ?ResetCameraOnEnd@CScriptModuleFOVZoom@NCameraModes@@UBE_NXZ
+UNRESOLVED 2 ?UpdateVisibleList@CScrollableList@NUISystem@@IAEXMM@Z
+DEFINED ??0CScriptModuleFOVZoomStayRelative@NCameraModes@@QAE@V?$CIntelligentPointer@VCThing@@@@ABVC3DVector@@11MJ_N@Z in 00852e10.obj
+DEFINED ??1CScriptModuleFOVZoom@NCameraModes@@UAE@XZ in 00852e10.obj
+DEFINED ??_7CScriptModuleFOVZoomStayRelative@NCameraModes@@6B@ in 00852e10.obj
+DEFINED ??_ECScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z in 00852e10.obj
+DEFINED ??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z in 00852e10.obj
+DEFINED ?OnActivate@CScrollableList@NUISystem@@UAEXXZ in 00556200.obj
+DEFINED ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ in 00852160.obj
+DEFINED ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ in 00852fd0.obj
+## diff HEAD -> new
+LK_DONE

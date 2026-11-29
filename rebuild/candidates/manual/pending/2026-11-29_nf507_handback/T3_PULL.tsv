@@ -1,0 +1,2 @@
+tag	address	batch	action	note
+(none)	-	Q1 / V5 / P3 / DT	none	No T3_PORT_QUEUE line names any batch row or the datum 0x013CAA40 in its address or unit column (grep at hand-back); nf367 (0x01268A74, ??_7CTCNoise pick-any debt of 0x00749A70) names no V5 row in those columns. Research HOLDS.tsv lines on 0x00852160 (route: this Q1 unit) and 0x007498E0 / 0x007888B4 / 0x008728C0 (route: "NF507 item 1", R506-3) are what the batches answer.

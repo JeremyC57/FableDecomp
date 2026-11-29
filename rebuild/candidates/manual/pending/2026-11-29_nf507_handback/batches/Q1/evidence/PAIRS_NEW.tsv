@@ -1,0 +1,12 @@
+address	symbol	target	class	target_self
+00556200	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	SELF	?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+00556200	?UpdateVisibleList@CScrollableList@NUISystem@@IAEXMM@Z	00555a90	SELF	?UpdateVisibleList@CScrollableList@NUISystem@@IAEXMM@Z
+005570f0	?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z	00555440	SELF	?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z
+005570f0	?OnActivate@CScrollableList@NUISystem@@UAEXXZ	00556200	SELF	?OnActivate@CScrollableList@NUISystem@@UAEXXZ
+005570f0	?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	SELF	?Refresh@CRedefinerList@NUISystem@@QAEXXZ
+00852160	?GetFrame@CWorld@@SIJXZ	0049d870	SELF	?GetFrame@CWorld@@SIJXZ
+00852fd0	?CalculateIncrementVector@CScriptModuleFOVZoom@NCameraModes@@IAEXABVC3DVector@@0J@Z	008520f0	SELF	?CalculateIncrementVector@CScriptModuleFOVZoom@NCameraModes@@IAEXABVC3DVector@@0J@Z
+00852fd0	?GetFrame@CWorld@@SIJXZ	0049d870	SELF	?GetFrame@CWorld@@SIJXZ
+00852fd0	?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ	00a01b50	DEBT	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00852fd0	?Rotate@C3DVector@@QAEXABV1@M@Z	00a13c60	SELF	?Rotate@C3DVector@@QAEXABV1@M@Z
+00852fd0	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	00852160	SELF	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ

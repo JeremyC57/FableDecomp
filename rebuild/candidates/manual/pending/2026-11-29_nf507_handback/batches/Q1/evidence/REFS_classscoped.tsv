@@ -1,0 +1,7 @@
+symbol	status	DEF_outside	UND_outside	unit_hits	census_rows	not_compiled
+?OnActivate@CScrollableList@NUISystem@@QAEXXZ	NONE			00556200:DEF,005570f0:UND	79	0
+?OnActivate@CScrollableList@NUISystem@@UAEXXZ	NONE				79	0
+?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ	NONE			00852160:DEF,00852fd0:UND	79	0
+?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	NONE				79	0
+?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ	NONE			00852fd0:DEF	79	0
+?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	REFS		00852e10		79	0

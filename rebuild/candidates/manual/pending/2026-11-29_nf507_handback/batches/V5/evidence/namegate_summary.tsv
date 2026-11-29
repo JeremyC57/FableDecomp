@@ -1,0 +1,5 @@
+address	head_fail	new_fail	gone	added	verdict
+007498e0	19	18	FAIL X self   agree_unverified ?OnCreate@CTCNoise@@QAEXXZ		NO_WORSE
+007888b4	7	6	FAIL X self   agree_unverified ?FrameUpdate@CTCTrapBase@@QAEXXZ		NO_WORSE
+008728c0	8	7	FAIL X self   agree_unverified ?Update@CStringAndCageBase@NCameraModes@@QAEXXZ		NO_WORSE
+008ea220	11	10	FAIL X self   agree_unverified ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ		NO_WORSE

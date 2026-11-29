@@ -1,0 +1,3 @@
+00a24f30	H copies=2 neq=0 | N copies=4 neq=0	COPIES 2->4	leaf ??1CPhysicsMeshInfo@@UAE@XZ
+00a752f0	H copies=1 neq=0 | N copies=5 neq=0	COPIES 1->5	leaf ??1CContainmentVolume@@UAE@XZ
+009d5ee0	H copies=2 neq=0 | N copies=4 neq=0	COPIES 2->4	leaf ??1CLoadingMemoryFailureHandler@@UAE@XZ

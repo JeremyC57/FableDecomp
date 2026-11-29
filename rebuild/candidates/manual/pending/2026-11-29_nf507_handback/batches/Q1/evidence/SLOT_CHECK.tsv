@@ -1,0 +1,4 @@
+address	self_class	holders	slot_indexes	holders_not_self_or_derived	verdict
+00556200	NUISystem::CScrollableList	1	140	-	OK
+00852160	NCameraModes::CScriptModuleFOVZoom	1	1	-	OK
+00852fd0	NCameraModes::CScriptModuleFOVZoomStayRelative	1	1	-	OK

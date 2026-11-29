@@ -1,0 +1,17 @@
+00a752f0 CContainmentVolume::~CContainmentVolume RELOCATION_MATCH
+OK   00a01d40 +19    agree_pdb        ?GetHandleFromPointer@CHandleBasedMemoryPool@@QAEJPAX@Z
+OK   00a62ed0 +22    agree_pdb        ?FreeResource@CMovableResourceMemoryPool@@QAEXJ@Z
+FAIL 00a752f0 self   agree_unverified ??1CContainmentVolume@@QAE@XZ
+OK   00bfeb1c +30    agree_pdb        ??_V@YAXPAX@Z
+OK   0129b860 +47    split_fixable    ??_7CMovableResource@@6B@   [landed: ??_7CThreadedFileRequest@@6B@,??_7Movable@Native@@6B@]
+OK   0129dc94 +a     agree_pdb        ??_7CContainmentVolume@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CPlane: #include "engine/CPlane.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMovableResourceMemoryPool: #include "engine/CMovableResourceMemoryPool.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMovableResource: #include "engine/CMovableResource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CContainmentVolume: #include "engine/CContainmentVolume.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CHandleBasedMemoryPool: #include "engine/CHandleBasedMemoryPool.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlane: #include "engine/CPlane.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMovableResource: #include "engine/CMovableResource.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CContainmentVolume: #include "engine/CContainmentVolume.h"
+FAIL LOCAL_CLASS CMovableResourceMemoryPool_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

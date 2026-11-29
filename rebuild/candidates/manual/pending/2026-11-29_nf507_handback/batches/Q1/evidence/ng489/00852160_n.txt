@@ -1,0 +1,8 @@
+00852160 NCameraModes::CScriptModuleFOVZoom::Update RELOCATION_MATCH
+OK   0049d870 +7     agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   00852160 self   split_fixable    ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ   [landed: ?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL LOCAL_CLASS CCameraState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptModuleFOVZoom: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

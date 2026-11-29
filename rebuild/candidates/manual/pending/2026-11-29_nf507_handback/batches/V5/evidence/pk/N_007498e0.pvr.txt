@@ -1,0 +1,2 @@
+NEQ 00749ac0 25 ?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z LEAF-REFERENCED
+NEQ 004537e9 39 ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z not referenced by the leaf

@@ -1,0 +1,46 @@
+== HEAD CTCNoise
+         0 | class CTCNoise
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class CTCNoiseDef Definition
+        12 |     class CDefClassBase (primary base)
+        12 |       (CDefClassBase vftable pointer)
+        16 |       long RefCount
+        20 |       unsigned char[32] _pad08
+        52 |     long Type
+        56 |     float LifeTime
+        60 |     float DistanceCanBeHeardFrom
+        64 |   long LifeTimer
+        68 |   float DistanceCanBeHeardFrom
+        72 |   struct CIntelligentPointerConstThing Creator
+        72 |     (CIntelligentPointerConstThing vftable pointer)
+        76 |     const CThing * m_pItem
+           | [sizeof=80, align=4,
+           |  nvsize=80, nvalign=4]
+
+== NEW
+         0 | class CTCNoise
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class CTCNoiseDef Definition
+        12 |     class CDefClassBase (primary base)
+        12 |       (CDefClassBase vftable pointer)
+        16 |       long RefCount
+        20 |       unsigned char[32] _pad08
+        52 |     long Type
+        56 |     float LifeTime
+        60 |     float DistanceCanBeHeardFrom
+        64 |   long LifeTimer
+        68 |   float DistanceCanBeHeardFrom
+        72 |   struct CIntelligentPointerConstThing Creator
+        72 |     (CIntelligentPointerConstThing vftable pointer)
+        76 |     const CThing * m_pItem
+           | [sizeof=80, align=4,
+           |  nvsize=80, nvalign=4]
+

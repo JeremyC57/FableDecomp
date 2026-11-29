@@ -1,0 +1,7 @@
+V5: old spellings 4, BAD 4
+BAD	?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	NOT_COMPILED	
+OK	?FrameUpdate@CTCTrapBase@@QAEXXZ	NONE	
+BAD	?OnCreate@CTCNoise@@QAEXXZ	NOT_COMPILED	
+OK	?Update@CStringAndCageBase@NCameraModes@@QAEXXZ	NONE	
+BAD	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	NOT_COMPILED (new spelling line)	
+BAD	?OnCreate@CTCNoise@@UAEXXZ	NOT_COMPILED (new spelling line)	

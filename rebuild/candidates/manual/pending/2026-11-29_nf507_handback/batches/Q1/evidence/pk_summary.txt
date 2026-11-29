@@ -1,0 +1,4 @@
+00556200	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?OnActivate@CScrollableList@NUISystem@@UAEXXZ
+005570f0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
+00852160	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ
+00852fd0	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ

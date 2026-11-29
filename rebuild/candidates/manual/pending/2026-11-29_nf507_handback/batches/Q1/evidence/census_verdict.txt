@@ -1,0 +1,4 @@
+Q1: old spellings 3, BAD 0
+OK	?OnActivate@CScrollableList@NUISystem@@QAEXXZ	NONE	
+OK	?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ	NONE	
+OK	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ	NONE	

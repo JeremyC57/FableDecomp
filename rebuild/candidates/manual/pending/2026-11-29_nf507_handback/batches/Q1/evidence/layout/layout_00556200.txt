@@ -1,0 +1,28 @@
+== HEAD NUISystem::CScrollableList
+         0 | class NUISystem::CScrollableList
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     struct NUISystem::CComponentBase (primary base)
+         0 |       (CComponentBase vftable pointer)
+         4 |     struct NUISystem::CInputClient (base)
+         4 |       (CInputClient vftable pointer)
+         8 |     unsigned char[356] _pad08
+       364 |   float ScrollTimer
+       368 |   CComponent * PUpArrow
+       372 |   CComponent * PDownArrow
+           | [sizeof=376, align=4,
+           |  nvsize=376, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CScrollableList
+         0 |   class NUISystem::CComponent (primary base)
+         0 |     struct NUISystem::CComponentBase (primary base)
+         0 |       (CComponentBase vftable pointer)
+         4 |     struct NUISystem::CInputClient (base)
+         4 |       (CInputClient vftable pointer)
+         8 |     unsigned char[356] _pad08
+       364 |   float ScrollTimer
+       368 |   CComponent * PUpArrow
+       372 |   CComponent * PDownArrow
+           | [sizeof=376, align=4,
+           |  nvsize=376, nvalign=4]
+

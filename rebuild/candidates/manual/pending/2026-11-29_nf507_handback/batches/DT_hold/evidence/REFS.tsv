@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+??1CPhysicsMeshInfo@@QAE@XZ	REFS	0062da90,0078af00,007ed830,0084aae0,0084b270,0084b2b0,0084b3e0,008abaa0,0092e3e0	
+??1CPhysicsMeshInfo@@UAE@XZ	REFS	00a2ae80	
+??1CContainmentVolume@@QAE@XZ	NONE		
+??1CContainmentVolume@@UAE@XZ	REFS	00a752d0	
+??1CLoadingMemoryFailureHandler@@QAE@XZ	NONE		
+??1CLoadingMemoryFailureHandler@@UAE@XZ	REFS	009d8140	

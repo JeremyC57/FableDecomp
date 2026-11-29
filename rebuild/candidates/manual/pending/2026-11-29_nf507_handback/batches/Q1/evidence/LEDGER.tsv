@@ -1,0 +1,3 @@
+target	route	stage	verdict	reason	old	new
+00556200	access	gates	ACCEPT		?OnActivate@CScrollableList@NUISystem@@QAEXXZ	?OnActivate@CScrollableList@NUISystem@@UAEXXZ
+00852160	access	gates	ACCEPT		?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	UNREAD 12

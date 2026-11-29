@@ -1,0 +1,27 @@
+##### 00a24f30 NOT_EQ sections=8 renames=??1CPhysicsMeshInfo@@QAE@XZ -> ??1CPhysicsMeshInfo@@UAE@XZ
+  DROPPED ('COMDAT', '??1CMeshDataBankEntry@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CMeshDataBankEntry@@UAE@XZ', '.text')
+  RELOC ('COMDAT', '??_7CMeshDataBankEntry@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CPhysicsMeshInfo@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_GCMeshDataBankEntry@@UAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '??_GCPhysicsMeshInfo@@UAEPAXI@Z', '.text')
+  DEF delta -['??1CMeshDataBankEntry@@QAE@XZ'] +['??1CMeshDataBankEntry@@UAE@XZ', '??_GCMeshDataBankEntry@@UAEPAXI@Z', '??_GCPhysicsMeshInfo@@UAEPAXI@Z']
+  UND delta -['?v00@CMeshDataBankEntry@@UAEXXZ', '?v00@CPhysicsMeshInfo@@UAEXXZ'] +['??3@YAXPAX@Z', '??_GCMeshDataBankEntry@@UAEPAXI@Z', '??_GCPhysicsMeshInfo@@UAEPAXI@Z'] (expected -[] +[])
+##### 00a752f0 NOT_EQ sections=7 renames=??1CContainmentVolume@@QAE@XZ -> ??1CContainmentVolume@@UAE@XZ
+  DROPPED ('COMDAT', '??1CMovableResource@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CMovableResource@@UAE@XZ', '.text')
+  RELOC ('COMDAT', '??_7CContainmentVolume@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CMovableResource@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_GCContainmentVolume@@UAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '??_GCMovableResource@@UAEPAXI@Z', '.text')
+  DEF delta -['??1CMovableResource@@QAE@XZ'] +['??1CMovableResource@@UAE@XZ', '??_GCContainmentVolume@@UAEPAXI@Z', '??_GCMovableResource@@UAEPAXI@Z']
+  UND delta -['?v00@CContainmentVolume@@UAEXXZ', '?v00@CMovableResource@@UAEXXZ'] +['??3@YAXPAX@Z', '??_GCContainmentVolume@@UAEPAXI@Z', '??_GCMovableResource@@UAEPAXI@Z'] (expected -[] +[])
+##### 009d5ee0 NOT_EQ sections=8 renames=??1CLoadingMemoryFailureHandler@@QAE@XZ -> ??1CLoadingMemoryFailureHandler@@UAE@XZ
+  DROPPED ('COMDAT', '??1CFailedAllocationHandler@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CFailedAllocationHandler@@UAE@XZ', '.text')
+  RELOC ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z', '.text')
+  DEF delta -['??1CFailedAllocationHandler@@QAE@XZ'] +['??1CFailedAllocationHandler@@UAE@XZ', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z']
+  UND delta -['?v00@CFailedAllocationHandler@@UAEXXZ', '?v00@CLoadingMemoryFailureHandler@@UAEXXZ'] +['??3@YAXPAX@Z', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z'] (expected -[] +[])

@@ -1,0 +1,3 @@
+00556200	SAME	NUISystem::CScrollableList	376	376	
+00852160	SAME	NCameraModes::CScriptModuleFOVZoom	132	132	
+00852fd0	DIFF	NCameraModes::CScriptModuleFOVZoomStayRelative	160	160	

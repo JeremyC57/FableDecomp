@@ -1,0 +1,14 @@
+address	verdict	symbol	target	other_witnesses
+00556200	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+00556200	sidecar	?UpdateVisibleList@CScrollableList@NUISystem@@IAEXMM@Z	00555a90	00555cf0
+005570f0	GONE	?OnActivate@CScrollableList@NUISystem@@QAEXXZ	00556200	
+005570f0	REPRODUCED	?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	
+005570f0	sidecar	?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z	00555440	00555a90
+005570f0	add	?OnActivate@CScrollableList@NUISystem@@UAEXXZ	00556200	
+00852160	sidecar	?GetFrame@CWorld@@SIJXZ	0049d870	0057b783
+00852fd0	GONE	?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ	00852160	
+00852fd0	sidecar	?CalculateIncrementVector@CScriptModuleFOVZoom@NCameraModes@@IAEXABVC3DVector@@0J@Z	008520f0	00852560
+00852fd0	sidecar	?GetFrame@CWorld@@SIJXZ	0049d870	0057b783
+00852fd0	add	?GetPItem@CIntelligentPointerThing@@QAEPAVCThing@@XZ	00a01b50	
+00852fd0	sidecar	?Rotate@C3DVector@@QAEXABV1@M@Z	00a13c60	00a0c830
+00852fd0	add	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	00852160	

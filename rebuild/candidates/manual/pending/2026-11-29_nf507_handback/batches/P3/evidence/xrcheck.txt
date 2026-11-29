@@ -1,0 +1,2 @@
+00687f80	BAD	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A -> 013caa40	00687f80	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00687f80	BAD	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z -> 00413520	00687f80	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

@@ -1,0 +1,15 @@
+## HEAD set (3 objects): 00a24f30/work 00a752f0/work 009d5ee0/work
+duplicates 0
+DEFINED ??1CContainmentVolume@@QAE@XZ in 00a752f0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@QAE@XZ in 009d5ee0.obj
+DEFINED ??1CPhysicsMeshInfo@@QAE@XZ in 00a24f30.obj
+## new set (3 objects): 00a24f30/work 00a752f0/work 009d5ee0/work
+duplicates 0
+DEFINED ??1CContainmentVolume@@UAE@XZ in 00a752f0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@UAE@XZ in 009d5ee0.obj
+DEFINED ??1CPhysicsMeshInfo@@UAE@XZ in 00a24f30.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??1CContainmentVolume@@QAE@XZ
+RESOLVED_TO_GONE ??1CLoadingMemoryFailureHandler@@QAE@XZ
+RESOLVED_TO_GONE ??1CPhysicsMeshInfo@@QAE@XZ
+LK_DONE

@@ -1,0 +1,6 @@
+# leaf ??1CPhysicsMeshInfo@@UAE@XZ
+# leaf ??1CPhysicsMeshInfo@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMeshDataBankEntry@@UAE@XZ
+EQ	EQ	00a23910	c	pickany	31	31	n	n	??_GCMeshDataBankEntry@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@UCMeshData_a24f30@@@@QAE@XZ
+EQ	EQ	00a2b740	c	pickany	61	61	n	n	??_GCPhysicsMeshInfo@@UAEPAXI@Z

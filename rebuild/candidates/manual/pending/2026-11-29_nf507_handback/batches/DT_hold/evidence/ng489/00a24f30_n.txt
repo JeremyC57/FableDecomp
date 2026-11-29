@@ -1,0 +1,11 @@
+00a24f30 CPhysicsMeshInfo::~CPhysicsMeshInfo RELOCATION_MATCH
+OK   00a24f30 self   agree_pdb        ??1CPhysicsMeshInfo@@UAE@XZ
+OK   0129cd28 +23    agree_pdb        ??_7CMeshDataBankEntry@@6B@
+OK   0129cd50 +5     agree_pdb        ??_7CPhysicsMeshInfo@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMeshDataBankEntry: #include "engine/CMeshDataBankEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMeshDataBankEntry: #include "engine/CMeshDataBankEntry.h"
+FAIL LOCAL_CLASS CMeshData_a24f30: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicsMeshInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,4 @@
+address	head_fail	new_fail	gone	added	verdict
+00a24f30	7	6	FAIL X self   agree_unverified ??1CPhysicsMeshInfo@@QAE@XZ		NO_WORSE
+00a752f0	10	9	FAIL X self   agree_unverified ??1CContainmentVolume@@QAE@XZ		NO_WORSE
+009d5ee0	6	5	FAIL X self   agree_unverified ??1CLoadingMemoryFailureHandler@@QAE@XZ		NO_WORSE

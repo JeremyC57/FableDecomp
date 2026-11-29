@@ -1,0 +1,14 @@
+## HEAD set (1 objects): 00687f80/work
+duplicates 0
+UNRESOLVED 1 ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z
+UNRESOLVED 1 ?g_pConsole@@3UCCountedPointer_CConsole@@A
+## new set (1 objects): 00687f80/work
+duplicates 0
+UNRESOLVED 1 ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+UNRESOLVED 1 ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+## diff HEAD -> new
+NEW_UNRESOLVED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A (not at HEAD)
+NEW_UNRESOLVED ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z (not at HEAD)
+GONE_UNRESOLVED ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z 
+GONE_UNRESOLVED ?g_pConsole@@3UCCountedPointer_CConsole@@A 
+LK_DONE

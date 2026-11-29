@@ -1,0 +1,50 @@
+== HEAD NCameraModes::CScriptModuleFOVZoomStayRelative
+         0 | class NCameraModes::CScriptModuleFOVZoomStayRelative
+         0 |   class NCameraModes::CScriptModuleFOVZoom (base)
+         0 |     void * __vftable
+         4 |     unsigned char[52] _pad04
+        56 |     CCameraState * POwner
+        60 |     unsigned char[16] _pad3c
+        76 |     class C3DVector LookAtPos
+        76 |       float X
+        80 |       float Y
+        84 |       float Z
+        88 |     long EndFrame
+        92 |     unsigned char[40] _pad5c
+       132 |   struct CIntelligentPointerThing Thing
+       132 |     void * __vftable
+       136 |     void * m_pItem
+       140 |   class C3DVector Axis
+       140 |     float X
+       144 |     float Y
+       148 |     float Z
+       152 |   float Angle
+       156 |   float Mag
+           | [sizeof=160, align=4,
+           |  nvsize=160, nvalign=4]
+
+== NEW
+         0 | class NCameraModes::CScriptModuleFOVZoomStayRelative
+         0 |   class NCameraModes::CScriptModuleFOVZoom (primary base)
+         0 |     (CScriptModuleFOVZoom vftable pointer)
+         4 |     unsigned char[52] _pad04
+        56 |     CCameraState * POwner
+        60 |     unsigned char[16] _pad3c
+        76 |     class C3DVector LookAtPos
+        76 |       float X
+        80 |       float Y
+        84 |       float Z
+        88 |     long EndFrame
+        92 |     unsigned char[40] _pad5c
+       132 |   struct CIntelligentPointerThing Thing
+       132 |     void * __vftable
+       136 |     void * m_pItem
+       140 |   class C3DVector Axis
+       140 |     float X
+       144 |     float Y
+       148 |     float Z
+       152 |   float Angle
+       156 |   float Mag
+           | [sizeof=160, align=4,
+           |  nvsize=160, nvalign=4]
+

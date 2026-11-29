@@ -1,0 +1,34 @@
+## HEAD set (4 objects): 007498e0/work 007888b4/work 008728c0/work 008ea220/work
+duplicates 0
+UNRESOLVED 1 ?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateTrigger@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateTriggerThings@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+UNRESOLVED 1 ?UpdateXYVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+UNRESOLVED 1 ?UpdateZVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+DEFINED ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z in 007498e0.obj
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+DEFINED ?FrameUpdate@CTCTrapBase@@UAEXXZ in 007888b4.obj
+DEFINED ?OnCreate@CTCNoise@@UAEXXZ in 007498e0.obj
+DEFINED ?Update@CStringAndCageBase@NCameraModes@@UAEXXZ in 008728c0.obj
+## new set (5 objects): 007498e0/work 007888b4/work 008728c0/work 008ea220/work d/plant_V5
+duplicates 2
+  DUP  : warning LNK4006: "public: bool __thiscall CDefinitionManager::GetDef(long,class CDefPointer<class CThingNoiseDef> *)const " (?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z) already defined in 007498e0.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall CTCNoise::OnCreate(void)" (?OnCreate@CTCNoise@@UAEXXZ) already defined in 007498e0.obj; second definition ignored
+UNRESOLVED 1 ?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateTrigger@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateTriggerThings@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+UNRESOLVED 1 ?UpdateXYVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+UNRESOLVED 1 ?UpdateZVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+DEFINED ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z in 007498e0.obj
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+DEFINED ?FrameUpdate@CTCTrapBase@@UAEXXZ in 007888b4.obj
+DEFINED ?OnCreate@CTCNoise@@UAEXXZ in 007498e0.obj
+DEFINED ?Update@CStringAndCageBase@NCameraModes@@UAEXXZ in 008728c0.obj
+## diff HEAD -> new
+LK_DONE

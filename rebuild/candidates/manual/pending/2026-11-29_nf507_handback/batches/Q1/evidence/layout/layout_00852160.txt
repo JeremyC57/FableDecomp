@@ -1,0 +1,54 @@
+== HEAD NCameraModes::CScriptModuleFOVZoom
+         0 | struct NCameraModes::CScriptModuleFOVZoom
+         0 |   (CScriptModuleFOVZoom vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   class C3DVector LookAtPos
+        76 |     float X
+        80 |     float Y
+        84 |     float Z
+        88 |   long EndFrame
+        92 |   long WorldFrames
+        96 |   float FOVIncrement
+       100 |   float FOVFraction
+       104 |   class C3DVector Increment
+       104 |     float X
+       108 |     float Y
+       112 |     float Z
+       116 |   class C3DVector StartPos
+       116 |     float X
+       120 |     float Y
+       124 |     float Z
+       128 |   _Bool ShortenOnOcclusion
+       129 |   _Bool ResetCamera
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CScriptModuleFOVZoom
+         0 |   (CScriptModuleFOVZoom vftable pointer)
+         4 |   unsigned char[52] _pad04
+        56 |   CCameraState * POwner
+        60 |   unsigned char[16] _pad3c
+        76 |   class C3DVector LookAtPos
+        76 |     float X
+        80 |     float Y
+        84 |     float Z
+        88 |   long EndFrame
+        92 |   long WorldFrames
+        96 |   float FOVIncrement
+       100 |   float FOVFraction
+       104 |   class C3DVector Increment
+       104 |     float X
+       108 |     float Y
+       112 |     float Z
+       116 |   class C3DVector StartPos
+       116 |     float X
+       120 |     float Y
+       124 |     float Z
+       128 |   _Bool ShortenOnOcclusion
+       129 |   _Bool ResetCamera
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+

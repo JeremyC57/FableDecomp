@@ -1,0 +1,3 @@
+planted copy: 00687f80.obj (row 00687f80)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?ProcessInput@CInputProcessConsole@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z

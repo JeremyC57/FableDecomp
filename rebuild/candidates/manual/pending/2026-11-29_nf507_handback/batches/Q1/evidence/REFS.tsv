@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+?OnActivate@CScrollableList@NUISystem@@QAEXXZ	NONE		
+?OnActivate@CScrollableList@NUISystem@@UAEXXZ	NONE		
+?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ	NONE		
+?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	NONE		
+?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ	NONE		
+?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	REFS	00852e10	

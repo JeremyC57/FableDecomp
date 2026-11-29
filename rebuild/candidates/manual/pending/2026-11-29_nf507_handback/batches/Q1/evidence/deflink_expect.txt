@@ -1,0 +1,3 @@
+planted copy: 00556200.obj (row 00556200)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?OnActivate@CScrollableList@NUISystem@@UAEXXZ

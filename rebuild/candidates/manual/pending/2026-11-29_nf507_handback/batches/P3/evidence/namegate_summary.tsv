@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+00687f80	9	6	FAIL X +2c    split_fixable    ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z   [landed: ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z] | FAIL X +1     split_fixable    ?g_pConsole@@3UCCountedPointer_CConsole@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A] | FAIL LOCAL_CLASS CCountedPointer_CConsole: a local model; put the class in a heade		NO_WORSE

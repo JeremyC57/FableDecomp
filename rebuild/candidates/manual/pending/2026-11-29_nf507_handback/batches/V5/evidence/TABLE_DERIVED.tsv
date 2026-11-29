@@ -1,0 +1,30 @@
+address	verdict	symbol	target	other_witnesses
+007498e0	REPRODUCED	?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z	00749ac0	
+007498e0	sidecar	??4CDefClassBase@@QAEAAV0@ABV0@@Z	00431f10	00431ed0
+007498e0	sidecar	?ConstantFPS@CMainGameComponent@@1JA	01375550	008e72d0
+007498e0	sidecar	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0	0056fdc3
+007498e0	sidecar	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	00686d60	0071ab20
+007498e0	sidecar	__ftol2	00bfea70	00405f40
+007888b4	REPRODUCED	?Update@CFadeInFadeOutBase@@QAEXM@Z	00434870	
+007888b4	REPRODUCED	?UpdateTrigger@CTCTrapBase@@IAEXXZ	0078888a	
+007888b4	REPRODUCED	?UpdateTriggerThings@CTCTrapBase@@IAEXXZ	007881ad	
+007888b4	REPRODUCED	?erase@CHitThingVector@@QAEPAUSHitThing@@PAU2@@Z	00789085	
+007888b4	sidecar	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	004cc340	005c44fa
+007888b4	sidecar	?GetUpdateTimeForThing@@YIMPAVCThing@@PAVCWorld@@@Z	00787c62	00788555
+007888b4	sidecar	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	0047d78b
+008728c0	REPRODUCED	?GetNoControlMovementTime@CGameCameraManager@@QBEMXZ	00697710	
+008728c0	REPRODUCED	?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	00871d50	
+008728c0	REPRODUCED	?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z	008722d0	
+008728c0	REPRODUCED	?UpdateXYVars@CStringAndCageBase@NCameraModes@@AAEXXZ	00871fd0	
+008728c0	REPRODUCED	?UpdateZVars@CStringAndCageBase@NCameraModes@@AAEXXZ	00872050	
+008728c0	sidecar	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	0084d080	00872110
+008728c0	sidecar	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	004c12d0	0075daa0
+008728c0	sidecar	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	0084f1b0	00872050
+008728c0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+008728c0	add	?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z	00872110	
+008ea220	REPRODUCED	?GetPullBackAmount@CTCHeroRangedAttacks@@QBEMXZ	00789a70	
+008ea220	REPRODUCED	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	008e9950	
+008ea220	sidecar	?GPInputManager@@3PAVCInputManager@@A	013b8388	004022b0
+008ea220	sidecar	?GetJoystickDeviceNumber@CThing@@QBEJXZ	004c7ca0	007b0cd0
+008ea220	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
+008ea220	sidecar	__CIpow	00bfeb40	00c40e50

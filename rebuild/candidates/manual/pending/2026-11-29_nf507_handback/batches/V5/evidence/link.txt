@@ -1,0 +1,18 @@
+## HEAD set (4 objects): 007498e0/work 007888b4/work 008728c0/work 008ea220/work
+duplicates 0
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ in 008ea220.obj
+DEFINED ?FrameUpdate@CTCTrapBase@@QAEXXZ in 007888b4.obj
+DEFINED ?OnCreate@CTCNoise@@QAEXXZ in 007498e0.obj
+DEFINED ?Update@CStringAndCageBase@NCameraModes@@QAEXXZ in 008728c0.obj
+## new set (4 objects): 007498e0/work 007888b4/work 008728c0/work 008ea220/work
+duplicates 0
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+DEFINED ?FrameUpdate@CTCTrapBase@@UAEXXZ in 007888b4.obj
+DEFINED ?OnCreate@CTCNoise@@UAEXXZ in 007498e0.obj
+DEFINED ?Update@CStringAndCageBase@NCameraModes@@UAEXXZ in 008728c0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCTrapBase@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCNoise@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CStringAndCageBase@NCameraModes@@QAEXXZ
+LK_DONE

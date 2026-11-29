@@ -1,0 +1,5 @@
+conflicts=0 of 4; includers=0
+007498e0	?OnCreate@CTCNoise@@UAEXXZ	clean
+007888b4	?FrameUpdate@CTCTrapBase@@UAEXXZ	clean
+008728c0	?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	UND 0069e2e0 (class-scoped census)
+008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	clean

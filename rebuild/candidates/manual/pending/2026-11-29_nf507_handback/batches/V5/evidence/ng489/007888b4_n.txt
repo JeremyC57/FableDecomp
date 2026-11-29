@@ -1,0 +1,15 @@
+007888b4 CTCTrapBase::FrameUpdate RELOCATION_MATCH
+OK   00434870 +1e    agree_pdb        ?Update@CFadeInFadeOutBase@@QAEXM@Z
+OK   004cc340 +32    split_fixable    ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z   [landed: ?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z,?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThing@@@@@Z]
+OK   00686a70 +9     agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+DEBT 00787c62 +12    agree_unverified ?GetUpdateTimeForThing@@YIMPAVCThing@@PAVCWorld@@@Z
+OK   007881ad +54    agree_pdb        ?UpdateTriggerThings@CTCTrapBase@@IAEXXZ
+OK   0078888a +5b    agree_pdb        ?UpdateTrigger@CTCTrapBase@@IAEXXZ
+OK   007888b4 self   agree_pdb        ?FrameUpdate@CTCTrapBase@@UAEXXZ
+FAIL 00789085 +46    split_unknown    ?erase@CHitThingVector@@QAEPAUSHitThing@@PAU2@@Z   [landed: ?erase@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEPAU?$pair@V?$CIntelli]
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTrapBase: #include "engine/CTCTrapBase.h"
+FAIL LOCAL_CLASS SHitThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CHitThingVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,9 @@
+symbol	status	DEF_outside	UND_outside	unit_hits	census_rows	not_compiled
+?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	NOT_COMPILED				246	class census not run (CTCNoise 4,233 / CModeStrafe 3,264 rows, F507-6)
+?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	NOT_COMPILED				246	class census not run (CTCNoise 4,233 / CModeStrafe 3,264 rows, F507-6)
+?FrameUpdate@CTCTrapBase@@QAEXXZ	NONE			007888b4:DEF	246	0
+?FrameUpdate@CTCTrapBase@@UAEXXZ	NONE				246	0
+?OnCreate@CTCNoise@@QAEXXZ	NOT_COMPILED				246	class census not run (CTCNoise 4,233 / CModeStrafe 3,264 rows, F507-6)
+?OnCreate@CTCNoise@@UAEXXZ	NOT_COMPILED				246	class census not run (CTCNoise 4,233 / CModeStrafe 3,264 rows, F507-6)
+?Update@CStringAndCageBase@NCameraModes@@QAEXXZ	NONE			008728c0:DEF	246	0
+?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	REFS		0069e2e0		246	0

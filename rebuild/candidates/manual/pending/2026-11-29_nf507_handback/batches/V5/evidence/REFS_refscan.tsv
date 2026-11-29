@@ -1,0 +1,9 @@
+symbol	status	addresses	locked_not_compiled
+?OnCreate@CTCNoise@@QAEXXZ	NONE		
+?OnCreate@CTCNoise@@UAEXXZ	NONE		
+?FrameUpdate@CTCTrapBase@@QAEXXZ	NONE		
+?FrameUpdate@CTCTrapBase@@UAEXXZ	NONE		
+?Update@CStringAndCageBase@NCameraModes@@QAEXXZ	NONE		
+?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	NONE		
+?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	NONE		
+?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	NONE		

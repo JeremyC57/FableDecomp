@@ -1,0 +1,5 @@
+00556200	BAD	?OnActivate@CScrollableList@NUISystem@@UAEXXZ -> none	00556200	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+005570f0	OK	?OnActivate@CScrollableList@NUISystem@@UAEXXZ -> 00556200	00556200
+00852160	BAD	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ -> none	00852160	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00852fd0	OK	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ -> 00852160	00852160
+00852fd0	BAD	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ -> none	00852160	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

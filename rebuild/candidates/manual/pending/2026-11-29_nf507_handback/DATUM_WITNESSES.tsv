@@ -1,0 +1,2 @@
+row	datum_target	symbol	row_sha1	note
+00687f80	013caa40	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	6e3ff4d79cf711d8b8820e37d445f0740e467163	NF507 P3 (F506-4 pilot): the row reads CTBaseSingleton<CConsole>::PClass through the header inline Get (reloc_identity, evidence/PAIRS_NEW.tsv); a second witness of an existing (symbol, target) pair (R501-1)

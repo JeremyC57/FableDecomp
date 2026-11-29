@@ -1,0 +1,5 @@
+address	head_fail	new_fail	gone	added	verdict
+00556200	7	6	FAIL X self   agree_unverified ?OnActivate@CScrollableList@NUISystem@@QAEXXZ		NO_WORSE
+005570f0	1	1			NO_WORSE
+00852160	5	4	FAIL X self   agree_unverified ?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ		NO_WORSE
+00852fd0	12	11	FAIL X self   agree_unverified ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ		NO_WORSE

@@ -1,0 +1,8 @@
+##### 00556200 ALL_EQ sections=2 renames=?OnActivate@CScrollableList@NUISystem@@QAEXXZ -> ?OnActivate@CScrollableList@NUISystem@@UAEXXZ
+
+##### 005570f0 ALL_EQ sections=2 renames=?OnActivate@CScrollableList@NUISystem@@QAEXXZ -> ?OnActivate@CScrollableList@NUISystem@@UAEXXZ
+
+##### 00852160 ALL_EQ sections=4 renames=?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ -> ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ
+
+##### 00852fd0 ALL_EQ sections=5 renames=?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ -> ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ | ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ -> ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ
+

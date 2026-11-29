@@ -1,0 +1,5 @@
+class	identifier	header	virtual	line
+CModeStrafe	FrameUpdate	engine/NCreatureMode_CModeStrafe.h	virtual	virtual void FrameUpdate();
+CTCNoise	OnCreate	engine/CTCNoise.h	virtual	virtual void OnCreate();
+CStringAndCageBase	Update	engine/NCameraModes_CStringAndCageBase.h	virtual	virtual void Update();
+CTCTrapBase	FrameUpdate	engine/CTCTrapBase.h	virtual	public: virtual void FrameUpdate();

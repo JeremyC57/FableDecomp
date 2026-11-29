@@ -1,0 +1,12 @@
+address	symbol	target	class	target_self
+00a24f30	??_7CMeshDataBankEntry@@6B@	0129cd28	SELF	??_7CMeshDataBankEntry@@6B@
+00a24f30	??_7CPhysicsMeshInfo@@6B@	0129cd50	SELF	??_7CPhysicsMeshInfo@@6B@
+00a752f0	??_7CContainmentVolume@@6B@	0129dc94	SELF	??_7CContainmentVolume@@6B@
+00a752f0	??_7CMovableResource@@6B@	0129b860	SELF	??_7CMovableResource@@6B@
+00a752f0	??_V@YAXPAX@Z	00bfeb1c	SELF	??_V@YAXPAX@Z
+00a752f0	?FreeResource@CMovableResourceMemoryPool@@QAEXJ@Z	00a62ed0	SELF	?FreeResource@CMovableResourceMemoryPool@@QAEXJ@Z
+00a752f0	?GetHandleFromPointer@CHandleBasedMemoryPool@@QAEJPAX@Z	00a01d40	SELF	?GetHandleFromPointer@CHandleBasedMemoryPool@@QAEJPAX@Z
+009d5ee0	??_7CFailedAllocationHandler@@6B@	0129b874	SELF	??_7CFailedAllocationHandler@@6B@
+009d5ee0	??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	SELF	??_7CLoadingMemoryFailureHandler@@6B@
+009d5ee0	__imp__DeleteCriticalSection@4	0143fde4	DEBT	
+009d5ee0	_free	00bfea14	SELF	_free

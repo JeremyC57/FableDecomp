@@ -1,0 +1,16 @@
+00687f80 CInputProcessConsole::ProcessInput RELOCATION_MATCH
+FAIL 00413520 +2c    split_fixable    ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z   [landed: ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z]
+OK   00687f80 self   agree_pdb        ?ProcessInput@CInputProcessConsole@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+OK   009ea530 +3c    split_fixable    ?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z   [landed: ?ProcessInput@CConsole@@QAEXABVCInputEvent@@@Z,?fn_operator@@YI_NPAXHH@Z]
+OK   009ecd80 +1d    agree_pdb        ??0CConsole@@QAE@XZ
+OK   00a0d390 +49    agree_pdb        ?SetAsPerformedEvent@CProcessedInput@@QAEXXZ
+OK   00bfea1a +f     agree_pdb        ??2@YAPAXI@Z
+FAIL 013caa40 +1     split_fixable    ?g_pConsole@@3UCCountedPointer_CConsole@@A   [landed: ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CProcessedInput: #include "engine/CProcessedInput.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CConsole: #include "engine/CConsole.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CInputEvent: #include "engine/CInputEvent.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CProcessedInput: #include "engine/CProcessedInput.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CConsole: #include "engine/CConsole.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CInputProcessConsole: #include "engine/CInputProcessConsole.h"
+FAIL LOCAL_CLASS CCountedPointer_CConsole: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

@@ -1,0 +1,1 @@
+EQ  00414c90 69 ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ 

@@ -1,0 +1,42 @@
+== 00/55/NUISystemCRedefinerList_OnActivate_005570f0.cpp
+ROW PASS [(62, 'CScrollableList::OnActivate')] []
+PLANT bare REFUSE [(62, 'OnActivate')]
+PLANT this-> REFUSE [(62, 'OnActivate  [after this->]')]
+PLANT p-> REFUSE [(62, 'OnActivate  [after his)->]')]
+SELFTEST OK
+== 00/85/NCameraModesCScriptModuleFOVZoomStayRelative_Update_00852fd0.cpp
+ROW PASS [(85, 'CScriptModuleFOVZoom::Update')] []
+PLANT bare REFUSE [(85, 'Update')]
+PLANT this-> REFUSE [(85, 'Update  [after this->]')]
+PLANT p-> REFUSE [(85, 'Update  [after his)->]')]
+SELFTEST OK
+== 00/7d/CTCTavernGameShoveHaPenny_UpdateValues_007d0850.cpp
+ROW PASS [(118, 'CTCTavernGame::UpdateValues')] []
+PLANT bare REFUSE [(118, 'UpdateValues')]
+PLANT this-> REFUSE [(118, 'UpdateValues  [after this->]')]
+PLANT p-> REFUSE [(118, 'UpdateValues  [after his)->]')]
+SELFTEST OK
+== 00/7d/CTCTavernGameCoinGolf_UpdateValues_007d4410.cpp
+ROW PASS [(120, 'CTCTavernGame::UpdateValues')] []
+PLANT bare REFUSE [(120, 'UpdateValues')]
+PLANT this-> REFUSE [(120, 'UpdateValues  [after this->]')]
+PLANT p-> REFUSE [(120, 'UpdateValues  [after his)->]')]
+SELFTEST OK
+== 00/7d/CTCTavernGameCardSorting_UpdateValues_007d5730.cpp
+ROW PASS [(113, 'CTCTavernGame::UpdateValues')] []
+PLANT bare REFUSE [(113, 'UpdateValues')]
+PLANT this-> REFUSE [(113, 'UpdateValues  [after this->]')]
+PLANT p-> REFUSE [(113, 'UpdateValues  [after his)->]')]
+SELFTEST OK
+== 00/7d/CTCTavernGameCardPairs_UpdateValues_007d6f70.cpp
+ROW PASS [(120, 'CTCTavernGame::UpdateValues')] []
+PLANT bare REFUSE [(120, 'UpdateValues')]
+PLANT this-> REFUSE [(120, 'UpdateValues  [after this->]')]
+PLANT p-> REFUSE [(120, 'UpdateValues  [after his)->]')]
+SELFTEST OK
+== 00/7d/CTCTavernGameSpotTheAddition_UpdateValues_007d8ab0.cpp
+ROW PASS [(118, 'CTCTavernGame::UpdateValues')] []
+PLANT bare REFUSE [(118, 'UpdateValues')]
+PLANT this-> REFUSE [(118, 'UpdateValues  [after this->]')]
+PLANT p-> REFUSE [(118, 'UpdateValues  [after his)->]')]
+SELFTEST OK

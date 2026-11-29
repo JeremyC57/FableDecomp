@@ -1,0 +1,36 @@
+## HEAD set (4 objects): 007498e0/work 007888b4/work 008728c0/work 008ea220/work
+duplicates 0
+UNRESOLVED 1 ?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateTrigger@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateTriggerThings@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+UNRESOLVED 1 ?UpdateXYVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+UNRESOLVED 1 ?UpdateZVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+DEFINED ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z in 007498e0.obj
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ in 008ea220.obj
+DEFINED ?FrameUpdate@CTCTrapBase@@QAEXXZ in 007888b4.obj
+DEFINED ?OnCreate@CTCNoise@@QAEXXZ in 007498e0.obj
+DEFINED ?Update@CStringAndCageBase@NCameraModes@@QAEXXZ in 008728c0.obj
+## new set (4 objects): 007498e0/work 007888b4/work 008728c0/work 008ea220/work
+duplicates 0
+UNRESOLVED 1 ?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateCageRadius@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z
+UNRESOLVED 1 ?UpdateTrigger@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateTriggerThings@CTCTrapBase@@IAEXXZ
+UNRESOLVED 1 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+UNRESOLVED 1 ?UpdateXYVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+UNRESOLVED 1 ?UpdateZVars@CStringAndCageBase@NCameraModes@@AAEXXZ
+DEFINED ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z in 007498e0.obj
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+DEFINED ?FrameUpdate@CTCTrapBase@@UAEXXZ in 007888b4.obj
+DEFINED ?OnCreate@CTCNoise@@UAEXXZ in 007498e0.obj
+DEFINED ?Update@CStringAndCageBase@NCameraModes@@UAEXXZ in 008728c0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?FrameUpdate@CTCTrapBase@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCNoise@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CStringAndCageBase@NCameraModes@@QAEXXZ
+LK_DONE

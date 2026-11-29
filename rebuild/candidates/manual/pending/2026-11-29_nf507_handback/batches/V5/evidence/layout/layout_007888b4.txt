@@ -1,0 +1,30 @@
+== HEAD CTCTrapBase
+         0 | class CTCTrapBase
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad_0x08
+        12 |   struct CHitThingVector HitThings
+        12 |     SHitThing * _M_start
+        16 |     SHitThing * _M_finish
+        20 |     SHitThing * _M_end_of_storage
+        24 |   unsigned char[32] _pad_0x18
+        56 |   class CFadeInFadeOutBase TrapOpener (empty)
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+
+== NEW
+         0 | class CTCTrapBase
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[4] _pad_0x08
+        12 |   struct CHitThingVector HitThings
+        12 |     SHitThing * _M_start
+        16 |     SHitThing * _M_finish
+        20 |     SHitThing * _M_end_of_storage
+        24 |   unsigned char[32] _pad_0x18
+        56 |   class CFadeInFadeOutBase TrapOpener (empty)
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+

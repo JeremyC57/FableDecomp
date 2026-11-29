@@ -1,0 +1,1 @@
+00687f80	NOT_EQ	ADDED ('COMDAT', '??D?$CCountedPointer@VCConsole@@@@QBEAAVCConsole@@XZ', '.text'); ADDED ('COMDAT', '?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ', '.text'); ADDED ('COMDAT', '?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ', '.text'); DEF delta -[] +['??D?$CCountedPointer@VCConsole@@@@QBEAA

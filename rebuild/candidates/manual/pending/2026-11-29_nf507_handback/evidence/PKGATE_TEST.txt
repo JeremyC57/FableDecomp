@@ -1,0 +1,6 @@
+== /home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/agent_tools/nf491/pkgate438.py
+HEAD leaf: ?GetInterface@CThing@@QAE_NJPAPAVCTCBase@@@Z | want: ?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ
+FAIL
+== /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF506/tools/pkgate438.py
+HEAD leaf: ?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ | want: ?OnCreate@CTCRandomAppearanceMorph@@QAEXXZ
+PASS

@@ -1,0 +1,5 @@
+##### 00687f80 NOT_EQ sections=5 renames=?g_pConsole@@3UCCountedPointer_CConsole@@A -> ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A | ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z -> ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+  ADDED ('COMDAT', '??D?$CCountedPointer@VCConsole@@@@QBEAAVCConsole@@XZ', '.text')
+  ADDED ('COMDAT', '?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ', '.text')
+  ADDED ('COMDAT', '?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ', '.text')
+  DEF delta -[] +['??D?$CCountedPointer@VCConsole@@@@QBEAAVCConsole@@XZ', '?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ', '?IsNull@?$CCountedPointer@VCConsole@@@@QBE_NXZ']

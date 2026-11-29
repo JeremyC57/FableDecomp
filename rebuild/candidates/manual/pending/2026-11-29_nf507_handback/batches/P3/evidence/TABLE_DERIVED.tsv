@@ -1,0 +1,9 @@
+address	verdict	symbol	target	other_witnesses
+00687f80	REPRODUCED	??0CConsole@@QAE@XZ	009ecd80	
+00687f80	REPRODUCED	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z	009ea530	
+00687f80	GONE	?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z	00413520	
+00687f80	GONE	?g_pConsole@@3UCCountedPointer_CConsole@@A	013caa40	
+00687f80	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00687f80	sidecar	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	00435530
+00687f80	sidecar	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	00414c90
+00687f80	sidecar	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	00a0d390	006896c0

@@ -1,0 +1,4 @@
+== NF505
+FAIL
+== NF506
+PASS

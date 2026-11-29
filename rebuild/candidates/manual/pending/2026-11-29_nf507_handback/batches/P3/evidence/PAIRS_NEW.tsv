@@ -1,0 +1,7 @@
+address	symbol	target	class	target_self
+00687f80	??0CConsole@@QAE@XZ	009ecd80	SELF	??0CConsole@@QAE@XZ
+00687f80	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00687f80	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A	013caa40	SELF	?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+00687f80	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z	009ea530	SELF	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z
+00687f80	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	00413520	SELF	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+00687f80	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ	00a0d390	SELF	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ

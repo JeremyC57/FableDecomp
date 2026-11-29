@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+007498e0	HOLD	?OnCreate@CTCNoise@@QAEXXZ	?OnCreate@CTCNoise@@UAEXXZ	NF499 census FAIL BAD
+008ea220	HOLD	?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	NF499 census FAIL BAD

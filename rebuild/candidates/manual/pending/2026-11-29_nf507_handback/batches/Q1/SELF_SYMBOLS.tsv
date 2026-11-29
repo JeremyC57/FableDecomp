@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	current_line
+00556200	?OnActivate@CScrollableList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CScrollableList@NUISystem@@UAEXXZ	
+005570f0	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ	005570f0 | ?OnActivate@CRedefinerList@NUISystem@@QAEXXZ | RELOCATION_MATCH | OnActivate@CRedefinerList
+00852160	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	00852160 | ?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ | RELOCATION_MATCH | Update
+00852fd0	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ	00852fd0 | ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@QAEXXZ | RELOCATION_MATCH | ?Update@CScriptModuleFOVZoomStayRelative
