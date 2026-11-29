@@ -586,3 +586,14 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - RHP3-2: a local-model respell that swaps a different-function copy for a mode-only one is accepted under RHP3-1.
     - RHP3-3: a landed row that grades DIFFER on HEAD holds every unit it is in (FINDINGS_LOG).
     - RHP3-4: an extra pick-any NOADDR copy that is not leaf-reached is accepted (RHP1-3).
+  - **R497 (NF497):**
+    - R497-1: a binder's own spelling is never a name source. Where two PDB sets give the real name at the address (object, size and
+      order agreeing), take it: 0x00557960 is IsRedefinableKey.
+    - R497-2: R496-3 needs the storing row agree_pdb. Class-scope agreement alone is not enough, so retype the owner ctors first. Control
+      rows count only when their names have a source other than vftable placement. An owner known from FableWin alone makes its slot
+      names registered best guesses.
+    - R497-3: pull a multi-address T3 line for the run, then restore it without the answered address, naming what is left.
+    - R497-4: a scoped census (`--no-hdr-waive`) is proof when a planted old spelling outside the unit flags.
+    - SAL_ROUND: an S member may grade a static leaf, once s_unit_check's DEF test is changed under a planted control. A TU-local
+      callee keeps one table line in the object's spelling. The unit goes through the SalMath.h opt-in and covers the whole SalFrame
+      object (0x00C6B240 / 260 / 3A0 / 490 / 5D0). Test first that every table witness of 0x00C6B240 lies inside that object.

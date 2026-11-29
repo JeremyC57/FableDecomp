@@ -1,21 +1,12 @@
-// CKeyRedefiner::CanRedefineAction(long) -- classify category IDs through retail's dense switch table (0x00557960, 175 bytes).
-// Grade: RELOCATION_MATCH -- q.py verified the exact 175-byte body with embedded switch table.
-// Owner established by the CKeyRedefiner::ProcessEvent caller at 0x00557f51; method name is descriptive.
-// No shared CKeyRedefiner header exists; this helper does not access instance fields.
-struct CKeyRedefiner { bool CanRedefineAction(long category); };
-#ifndef KEY_REDEFINER_FLAG_ADDRESS
-#define KEY_REDEFINER_FLAG_ADDRESS 0x013B864F
-#endif
-bool CKeyRedefiner::CanRedefineAction(long category)
-{
-    switch (category) {
-    case 1: case 89: case 90: case 91: case 98: case 118: case 119:
-        return false;
-    case 58:
-        if (*(unsigned char*)KEY_REDEFINER_FLAG_ADDRESS == 0) break;
-        return false;
-    default:
-        break;
-    }
-    return true;
-}
+// Leaf: ?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z
+// NUISystem::CKeyRedefiner::IsRedefinableKey(EInputKey) const -- false for the keys a player may not bind (1, 89, 90, 91, 98, 118, 119),
+//   and for key 58 while the flag 0x013B864F is set; true for every other key
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00557960, 175 bytes with its embedded switch table, thiscall, `ret 4`.
+// Option S unit (owner ruling 2026-11-24; R496-1): this function's one body lives in its retail TU-mate's row 0x00557EB0
+//   (Ego_r.pdb / FableWin.pdb ui_key_redefiner.obj), included below (no code of its own), as the EH funclet rows include their parent;
+//   that object's ?IsRedefinableKey copy grades against this address. Before the unit this row carried a second strong copy of the
+//   body (with the flag as a baked .data address), which the namespace respell would have made a duplicate definition.
+// Naming (NF497, 2026-11-29): ?CanRedefineAction@CKeyRedefiner@@QAE_NJ@Z (descriptive) -> Ego_r.pdb / FableWin.pdb
+//   ?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z (both sets, character for character; Ego_r lists it in
+//   ui_key_redefiner.obj with code size 175, between IsUndefined and UpdateKeyText).
+#include "../src/compiled/00/55/NUISystemCKeyRedefiner_ProcessEvent_00557eb0.cpp"

@@ -9937,7 +9937,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00557880	OnUnhovered	NUISystem::CKeyRedefiner	__thiscall	void	1	NUISystem::CKeyRedefiner *	1	yes	accepted									
 005578a0	AreAllowedToCoexist	_global	__fastcall	bool	2	EGameAction,EGameAction	1	yes	accepted									
 00557940	HaveAllTentaclesBeenHit	CTCKraken	__thiscall	bool	1	CTCKraken *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CTCKraken_HaveAllTentaclesBeenHit_00557940.cpp
-00557960	CanRedefineAction	CKeyRedefiner	__thiscall	EUISpellCategory	2	CTCInventoryAbilities *,EHeroAbility	1	yes	accepted									
+00557960	IsRedefinableKey	NUISystem::CKeyRedefiner	__thiscall	EUISpellCategory	2	CTCInventoryAbilities *,EHeroAbility	1	yes	accepted									
 00557a10	UpdateKeyText	NUISystem::CKeyRedefiner	__thiscall	void	1	CKeyRedefiner *	1	yes	accepted									
 00557af0	OnLeftUnclicked	NUISystem::CKeyRedefiner	__thiscall	void	1	NUISystem::CKeyRedefiner *	1	unmeasured	accepted									
 00557bd0	CancelSelection	NUISystem::CKeyRedefiner	__thiscall	void	1	CKeyRedefiner *	1	yes	accepted									

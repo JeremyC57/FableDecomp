@@ -1,19 +1,25 @@
 // NUISystem::CKeyRedefiner::ProcessEvent(EEvent event) -- while this redefiner is the selected one, turn a key press (event 0x21: Escape-code 1 cancels, a redefinable key becomes a keyboard control) or a mouse event (0x1a/0x1b/0x23/0x26..0x2a -> mouse buttons 1/2/3/8..12) into a control for the first action, redefine it and drop the selection; anything else goes to CClickable::ProcessEvent
-// Leaf: ProcessEvent
+// Leaf: ?ProcessEvent@CKeyRedefiner@NUISystem@@UAEXW4EEvent@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00557EB0, length 440 bytes + a 9-entry jump table and 17-byte index table
 //   (`ret 4`). Vtable slot 1 of the event-receiver base at +4: `this` is the full object + 4 (`lea ecx,[esi-4]` for the
 //   primary-base calls), as the CMenuEntry::ProcessEvent row of this chunk (0x0053D200).
 // Callees: CManager::GetInstance 0x0041E5F2 (slot 13 +0x34: the last key code, unsigned short; slot 4 +0x10: focus
-//   control), CKeyRedefiner::CancelSelection 0x00557BD0 / CanRedefineAction(long) 0x00557960 / Redefine(const
+//   control), CKeyRedefiner::CancelSelection 0x00557BD0 / IsRedefinableKey(EInputKey) const 0x00557960 / Redefine(const
 //   CActionInputControl&, bool) 0x00557D20 / UpdateKeyText 0x00557A10 (all landed), CClickable::ProcessEvent 0x0055AD60;
 //   the control base's slots 3 (mode) and 4 (state) as the landed CancelSelection.
 // Layout: CActionInputControl (28 bytes) and the retail CKeyRedefiner offsets (Actions list sentinel +0x19c, Definition
 //   +0x1a4) as the landed CKeyRedefiner::Redefine 0x00557D20; the selected-redefiner global 0x013B8AC8 as the landed
-//   CancelSelection. Flag 0x013B864F (CanRedefineAction's key-58 gate).
-// Shape: the key code stays in edx across CanRedefineAction because its body (landed 0x00557960) is defined above under
+//   CancelSelection. Flag 0x013B864F (IsRedefinableKey's key-58 gate).
+// Shape: the key code stays in edx across IsRedefinableKey because its body (landed 0x00557960) is defined above under
 //   `#pragma auto_inline(off)`, so VC7.1 knows it leaves edx alone; CancelSelection is called out of line for key 1 and
 //   its body is inlined after Redefine (the forceinline EndSelection twin).
+// Option S owner (NF497, 2026-11-29): the retail TU ui_key_redefiner.obj (Ego_r.pdb / FableWin.pdb) holds IsRedefinableKey 0x00557960
+//   and ProcessEvent 0x00557EB0; this file holds both bodies in retail address order, and the thin row 0x00557960 includes it.
+// Naming (NF497): the 0x00557960 helper is Ego_r.pdb / FableWin.pdb ?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z
+//   (private, const; Ego_r ui_key_redefiner.obj, 175 bytes, the landed body's size), not the descriptive CanRedefineAction;
+//   EInputKey is engine/CInputEvent.h's Ego_r.pdb enum (the call casts the key code; the object is unchanged).
 #include "fable_compiler.h"
+#include "engine/CInputEvent.h"                    // enum EInputKey (Ego_r.pdb)
 namespace NUISystem {
 enum EEvent { EVENT_KEY = 0x21 };
 struct C2DVector {
@@ -67,7 +73,9 @@ public:
     void CancelSelection();
     public:
                         // 0x00557BD0
-    bool CanRedefineAction(long key);              // 0x00557960
+    private:
+    bool IsRedefinableKey(EInputKey key) const;    // 0x00557960
+    public:
     void Redefine(const CActionInputControl& control, bool notify);   // 0x00557D20
     private:
     void UpdateKeyText();
@@ -88,9 +96,9 @@ public:
 
 extern unsigned char g_KeyRedefinerFlag;           // 0x013B864F
 #pragma auto_inline(off)
-bool CKeyRedefiner::CanRedefineAction(long category)   // 0x00557960 (the landed body)
+bool CKeyRedefiner::IsRedefinableKey(EInputKey key) const   // 0x00557960 (the landed body)
 {
-    switch (category) {
+    switch (key) {
     case 1: case 89: case 90: case 91: case 98: case 118: case 119:
         return false;
     case 58:
@@ -119,7 +127,7 @@ void CKeyRedefiner::ProcessEvent(EEvent event)
                     CancelSelection();
                     return;
                 }
-                if (CanRedefineAction(key)) {
+                if (IsRedefinableKey((EInputKey)key)) {
                     control.ControllerType = 2;
                     control.KeyboardKey = key;
                 }

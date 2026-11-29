@@ -1,4 +1,5 @@
 // NScript::CPersonalScript_EmptyScript::CVillager::Init() -- looks up the "ScrumpyCrate" thing into the villager entity script's Crate handle
+// Leaf: ?Init@CVillager@CPersonalScript_EmptyScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EF49A0, 191 bytes (padded to 192), plain `ret`. Slot 3 of vtable 0x012F6514.
 //   PDB: ?Init@CVillager@CPersonalScript_EmptyScript@NScript@@EAEXXZ is the only CVillager::Init in Ego_r.pdb; its layout
 //   (Crate CScriptThing at +0x1c) matches the stores. The owning quest is not proven (several scripts nest a CVillager).
@@ -38,7 +39,9 @@ class CPersonalScript_EmptyScript { public:
         void* ParentClass;                         // +0x14
         void* PMasterData;                         // +0x18
         CScriptThing Crate;                        // +0x1c
+    private:
         virtual void Init();
+    public:
     };
 };
 void CPersonalScript_EmptyScript::CVillager::Init()
@@ -46,3 +49,5 @@ void CPersonalScript_EmptyScript::CVillager::Init()
     Crate = Game->GetThingWithScriptName("ScrumpyCrate");
 }
 }
+// Naming (NF497, 2026-11-29): self UAE -> EAE (private virtual), the Ego_r.pdb / FableWin.pdb spelling ?Init@CVillager@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+//   (both sets, one address each; R496-4: an access letter is identity-neutral); the access label moves no member and no slot.

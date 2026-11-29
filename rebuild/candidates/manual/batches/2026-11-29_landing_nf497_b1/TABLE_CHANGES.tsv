@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?CanRedefineAction@CKeyRedefiner@NUISystem@@QAE_NJ@Z -> ?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z	00557960	00557eb0	NF497 b1: the Option S owner 0x00557EB0 defines and calls the PDB name; compiled census of both old spellings NONE outside the unit

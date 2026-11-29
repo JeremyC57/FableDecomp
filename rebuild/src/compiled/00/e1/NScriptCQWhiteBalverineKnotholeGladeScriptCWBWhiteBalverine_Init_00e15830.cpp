@@ -1,4 +1,5 @@
 // NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_WhiteBalverine::Init() -- finds the Knothole Glade gate, plays the KNG_HORN criteria sound on it and overrides the music with set 0x17
+// Leaf: ?Init@CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E15830, 182 bytes (padded to 192), plain `ret`. Slot 3 of vtable 0x012E0A4C.
 //   PDB name ?Init@CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ.
 // Callees: through the entity script's interface pointer (+4): CGameScriptInterface slot 72 GetThingWithScriptName
@@ -31,7 +32,9 @@ class CQ_WhiteBalverineKnotholeGladeScript { public:
     struct CWB_WhiteBalverine {
         virtual void v00();
         CGameScriptInterface* Game;                // +0x04
+    private:
         virtual void Init();
+    public:
     };
 };
 void CQ_WhiteBalverineKnotholeGladeScript::CWB_WhiteBalverine::Init()
@@ -41,3 +44,5 @@ void CQ_WhiteBalverineKnotholeGladeScript::CWB_WhiteBalverine::Init()
     Game->OverrideMusic((EMusicSetType)0x17, false, false);
 }
 }
+// Naming (NF497, 2026-11-29): self UAE -> EAE (private virtual), the Ego_r.pdb / FableWin.pdb spelling ?Init@CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+//   (both sets, one address each; R496-4: an access letter is identity-neutral); the access label moves no member and no slot.

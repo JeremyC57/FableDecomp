@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00e15830   WARN SHARED_HEADER_AVAILABLE CQ_WhiteBalverineKnotholeGladeScript (engine/CQ_WhiteBalverineKnotholeGladeScript.h)
+00e15830   RELOCATION_MATCH PASS   Init
+00ecd390   WARN SHARED_HEADER_AVAILABLE CV_SickChildScript (engine/CV_SickChildScript.h)
+00ecd390   RELOCATION_MATCH PASS   OnPredicateFail
+00ef49a0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef49a0   RELOCATION_MATCH PASS   Init
+00ef5cb0   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00ef5cb0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ef5cb0   WARN SHARED_HEADER_AVAILABLE CPredicate_And (engine/CPredicate_And.h)
+00ef5cb0   WARN SHARED_HEADER_AVAILABLE CPersonalScript_EmptyScript (engine/CPersonalScript_EmptyScript.h)
+00ef5cb0   RELOCATION_MATCH PASS   Main
+
+WINS: 4
+  00e15830 RELOCATION_MATCH NScript::CQ_WhiteBalverineKnotholeGladeScript::CWB_WhiteBalverine::?Init@CWB_WhiteBalverine@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+  00ecd390 RELOCATION_MATCH NScript::CV_SickChildScript::CWomanToAttract::?OnPredicateFail@CWomanToAttract@CV_SickChildScript@NScript@@EAEXXZ
+  00ef49a0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CVillager::?Init@CVillager@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef5cb0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CLookAtMe1::?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ

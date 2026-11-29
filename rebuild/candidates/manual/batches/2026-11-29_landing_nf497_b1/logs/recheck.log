@@ -1,0 +1,14 @@
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00557960   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+00557960   WARN STANDIN_LEAF ?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z (catalog CKeyRedefiner::CanRedefineAction; names another function)
+00557960   RELOCATION_MATCH PASS   CanRedefineAction
+00557eb0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00557eb0   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+00557eb0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00557eb0   WARN RELOC_NAME: ?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z -> 00557960 labelled 'CKeyRedefiner::CanRedefineAction'
+00557eb0   RELOCATION_MATCH PASS   ProcessEvent
+
+WINS: 2
+  00557960 RELOCATION_MATCH CKeyRedefiner::?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z
+  00557eb0 RELOCATION_MATCH NUISystem::CKeyRedefiner::?ProcessEvent@CKeyRedefiner@NUISystem@@UAEXW4EEvent@2@@Z

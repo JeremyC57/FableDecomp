@@ -1,5 +1,5 @@
 // NScript::CV_SickChildScript::CWomanToAttract::OnPredicateFail() -- if the woman was killed (by anyone) before she handed over her object, gives the hero the ingredient object and the KilledSomeoneForMushroom morality and records LaughingWomanKilled on the quest
-// Leaf: ?OnPredicateFail@CWomanToAttract@CV_SickChildScript@NScript@@
+// Leaf: ?OnPredicateFail@CWomanToAttract@CV_SickChildScript@NScript@@EAEXXZ
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ECD390, 177 bytes (padded to 192), plain `ret`.
 //   PDB name ?OnPredicateFail@CWomanToAttract@CV_SickChildScript@NScript@@EAEXXZ.
@@ -44,7 +44,9 @@ class CV_SickChildScript { public:
         void*                 PMasterData;         // +0x18
         bool                  GivenObject;         // +0x1c
         long                  TimesMadeLaugh;      // +0x20
+    private:
         virtual void OnPredicateFail();
+    public:
     };
 };
 void CV_SickChildScript::CWomanToAttract::OnPredicateFail()
@@ -57,3 +59,5 @@ void CV_SickChildScript::CWomanToAttract::OnPredicateFail()
     }
 }
 }
+// Naming (NF497, 2026-11-29): self UAE -> EAE (private virtual), the Ego_r.pdb / FableWin.pdb spelling ?OnPredicateFail@CWomanToAttract@CV_SickChildScript@NScript@@EAEXXZ
+//   (both sets, one address each; R496-4: an access letter is identity-neutral); the access label moves no member and no slot.

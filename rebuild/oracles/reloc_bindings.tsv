@@ -38552,7 +38552,7 @@ _COS_45	013bad6c	0121ee10
 ?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	007bed40	008d5aa0
 ?last_shoot_frame@@3JA	013bafd0	008d5aa0
 ?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@@Z	008d62b0	008d5aa0
-?CanRedefineAction@CKeyRedefiner@NUISystem@@QAE_NJ@Z	00557960	00557eb0
+?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z	00557960	00557eb0
 ?GInkeyBuffer@@3VCInkeyBuffer@@A	013cb2f8	0122a9e0
 ??$GetAllThingsInRoughArea@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTC@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	00851490	00850a80
 ?PlayerIsCriminalAndCanApologise@CTCGuard@@QAE_NXZ	007b2bf0	00850a80
@@ -38567,5 +38567,5 @@ _COS_45	013bad6c	0121ee10
 ?SaveEventPackage@CInputManager@@IAEXXZ	009f53c0	009f57a0
 ?SetAsCharPressed@CInputEvent@@QAEXGN@Z	00a03cb0	009f57a0
 ?SetAsCharReleased@CInputEvent@@QAEXGN@Z	00a03ce0	009f57a0
-?Invoke_0099a410@AutoTinyThunkTarget@@QAEXXZ	0099a410	01228930
-?Invoke_0099a410@AutoTinyThunkTarget@@QAEXXZ	0099a410	0122a9f0
+?GScratchBuffer@@3VCScratchBuffer@@A	013cb498	0122a9f0
+?g_KeyRedefinerFlag@@3EA	013b864f	00557eb0

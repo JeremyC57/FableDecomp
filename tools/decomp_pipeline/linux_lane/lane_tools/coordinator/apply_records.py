@@ -57,7 +57,7 @@ for l in rd(A + "/DESCRIPTIVE.tsv")[1:]:
     c = l.split("\t")
     if len(c) < 3 or c[0] not in rows or c[0] in skip: continue
     idx = [i for i, x in enumerate(L) if x.split("\t")[0] == c[0]]
-    if c[2] == "REMOVE":
+    if c[2] in ("REMOVE", "DELETE"):
         for i in reversed(idx): print("descr remove", L[i][:90]); del L[i]
     elif idx:
         print("descr replace", c[0], L[idx[0]].split("\t")[1][:50], "->", c[1][:50]); L[idx[0]] = l

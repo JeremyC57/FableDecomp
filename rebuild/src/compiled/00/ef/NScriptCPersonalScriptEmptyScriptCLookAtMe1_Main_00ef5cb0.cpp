@@ -1,6 +1,6 @@
 // NScript::CPersonalScript_EmptyScript::CLookAtMe1::Main() -- under "Me and WalkToHere are alive": fetch the
 //   TriggerCrate, then repeatedly wait until the hero uses Me and make the hero wear OBJECT_HERO_NO_HAT
-// Leaf: ?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript
+// Leaf: ?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe @ 0x00EF5CB0, 817 bytes (+ int3 padding), plain `ret`.
 // Callees: CPredicate_And<CIsThingAlive, CIsThingAlive> ctor 0x00E24760, ~CIsThingAlive 0x00E241B0, CScriptThing copy
@@ -60,7 +60,9 @@ template <class A, class B> inline CPredicate_And<A, B> operator&&(const A& firs
 }
 class CPersonalScript_EmptyScript { public:
 struct CLookAtMe1 : CEntityScriptBase {
+private:
     void Main();
+public:
 };
 };
 
@@ -90,3 +92,5 @@ void CPersonalScript_EmptyScript::CLookAtMe1::Main()
 }
 
 }
+// Naming (NF497, 2026-11-29): self UAE -> EAE (private virtual), the Ego_r.pdb / FableWin.pdb spelling ?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+//   (both sets, one address each; R496-4: an access letter is identity-neutral); the access label moves no member and no slot.

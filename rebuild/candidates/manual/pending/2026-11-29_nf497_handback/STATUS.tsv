@@ -1,0 +1,13 @@
+address	status	batch	reason
+00557960	ACCEPT (subject to R497-1, R497-3)	b1	Option S thin row of 0x00557EB0; self -> ?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z (both PDB sets); see batches/b1/RESULTS.tsv
+00557eb0	ACCEPT (subject to R497-1)	b1	Option S owner; its copy and call take the PDB name; see batches/b1/RESULTS.tsv
+01228930	ACCEPT	b2 (unit 01228930)	GGame atexit thunk: datum GGame, callee ??1CInitBaseClass@@UAE@XZ; see batches/b2/RESULTS.tsv
+0122a9f0	ACCEPT	b2 (unit 01228930)	GScratchBuffer atexit thunk: datum GScratchBuffer (local CScratchBuffer model, RHP2-2), callee ??1CInitBaseClass@@UAE@XZ; see batches/b2/RESULTS.tsv
+00e15830	ACCEPT	b3	access-only UAE -> EAE (R496-4); see batches/b3/RESULTS.tsv
+00ecd390	ACCEPT	b3	access-only UAE -> EAE (R496-4)
+00ef49a0	ACCEPT	b3	access-only UAE -> EAE (R496-4)
+00ef5cb0	ACCEPT	b3	access-only UAE -> EAE (R496-4)
+00d80cc0	HOLD (R497-2)	b4	R496-3 pilot: every gate passes, but the owner 0x00D80C30's measured ??0 self is not the PDB constructor spelling (R496-3 asks agree_pdb); lock released
+00d83470	HOLD (R497-2)	b4	as 0x00D80CC0 (owner 0x00D83400); lock released
+00e5d1f0	HOLD (R497-2)	b4	as 0x00D80CC0 (owner 0x00E5D140); lock released
+00c6b240	research	-	SAL_ROUND.md (task 5); nothing compiled, no lock

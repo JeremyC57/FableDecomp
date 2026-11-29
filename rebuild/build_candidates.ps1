@@ -237173,7 +237173,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00557960'
-        Module = 'CKeyRedefiner'
+        Module = 'NUISystem::CKeyRedefiner'
         Source = '00/55/CKeyRedefiner_CanRedefineAction_00557960.cpp'
         TestSource = '00/55/CKeyRedefiner_CanRedefineAction_00557960_test.cpp'
         PassPattern = '00557960_TEST PASS'
