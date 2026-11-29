@@ -168,6 +168,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | tracker | 8 | 15 + 2 | initializer anchor (R502-4), chain rule (R502-5) |
 | 2026-11-29 | records | unverified | 120 to agree_descriptive | GameCODA SDK (74) and wchar_t `G` (46) best guesses |
 | 2026-11-29 | HP8 | header lane / 3 | 14 + 3 narrowed | 41 headers compile alone with contract defaults; probe rows 0 -> 50 of 69; 16 rows |
+| 2026-11-29 | NF503 | 8 / 9 | 9 + 20 | 5 thunk units (3 thunks, 3 initializers, 3 datums); scope route 20 of 34; fold tool 0 of 44 (spent) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

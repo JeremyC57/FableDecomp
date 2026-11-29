@@ -340,3 +340,19 @@ baseline at the same commit; 0 new splits each and combined.
 - **Item 4:** 0x004AAAF0 / 0x004AAB30 stay held until the three rows with NEQ copies are ported.
 - **NF503 told:** the chain list landed with 2 lines, and each new line needs its re-derivation; the R502-2 hold rule.
 - **HP9 launched:** re-measure gen_port over the whole local-model pool first. That number decides whether header health continues.
+
+**NF503 landed** (rulings R503-1..7; hand-back in `pending/2026-11-29_nf503_handback/`).
+- **R503-6 first, in its own commit:** the three hash-keyed lists hash a thin row together with the files it includes
+  (`naming_status.row_sha1`). At HEAD nothing moved.
+- **t1 + t2:** 5 initializer / thunk pairs as Option S units.
+  - 3 thunks, 3 initializers and 3 datums close, and 2 datums narrow. That is NF503's dry run, address for address.
+  - With NF503's thin-only sidecar hashes (the control), the 6 rows stay open.
+  - The datum census, compiled over 39 rows, found 0x00AEB6D0 and 0x00AEB8C0 binding the stand-in `g_ParticleEmitterDatabase` beside the
+    0x00AEB850 NF503 named. They went to NF504.
+- **s1:** 20 scope rows, exactly 20 to agree_pdb; 19 strict and 3 RHP6-4 lines booked as debt.
+- **Fold tool:** 0 of 44, spent. The landed 0x00A01C10 line passes R503-4: neither name is claimed elsewhere.
+- **Anchor read:** 0x0122A740 is GAP_IN_RUN (order-only), so the 15 landed anchors stand.
+- **Witness pass started:** NF503's predictor group (restart-era source, 1-2 witness lines, stand-in text) is 4,092 of 57,422 landed
+  rows (sample hit rate 39%). It runs in 9 chunks under COORD locks (`$S/r29/wpass/drive.sh`); the lines land by NF501's procedure.
+- **Agents:** NF504 launched (letters pilot, 0x00E81A60 / 0x00AF0710, thunk follow-ups, the anchored file-static thunks). HP9 was sent
+  the virtual-letter counts and the CParticleEmitter branch.
