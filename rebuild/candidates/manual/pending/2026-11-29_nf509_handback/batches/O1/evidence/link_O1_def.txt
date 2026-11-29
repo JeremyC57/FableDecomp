@@ -1,0 +1,12 @@
+## HEAD set (3 objects): 00b751f0/work 00b7c120/work 00b7edf0/work
+duplicates 0
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b751f0.obj
+DEFINED ?erase@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEPAUCPreTransposedBoneMatrix@@PAU3@0@Z in 00b751f0.obj
+DEFINED ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z in 00b751f0.obj
+## new set (3 objects): 00b751f0/work 00b7c120/work 00b7edf0/work
+duplicates 0
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b751f0.obj
+DEFINED ?erase@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEPAUCPreTransposedBoneMatrix@@PAU3@0@Z in 00b7c120.obj
+DEFINED ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z in 00b751f0.obj
+## diff HEAD -> new
+LK_DONE

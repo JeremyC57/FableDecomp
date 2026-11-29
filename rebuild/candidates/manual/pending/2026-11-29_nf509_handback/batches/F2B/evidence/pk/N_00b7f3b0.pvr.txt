@@ -1,0 +1,7 @@
+EQ  004038c0 48 ??_H@YGXPAXIHP6EPAX0@Z@Z 
+EQ  0041bc90 53 ??1?$CCountedPointer@VCTexture@@@@QAE@XZ 
+EQ  0048dae0 40 ??$GFLimit@MMM@@YIXAAMABM1@Z 
+EQ  0041bdf0 85 ??_GCGraphicFrameData@@QAEPAXI@Z 
+EQ  009a0cf0 79 ?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z 
+EQ  00b7edf0 102 ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z 
+EQ  00b751f0 2722 ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z 

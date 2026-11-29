@@ -950,3 +950,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - RHP15-5: a row may forward-declare an enum that no header defines for the VC7.1 build (`_MSC_VER` branches count).
     - RHP15-6 (brief rule): new declarations go in a new opt-in, never in one that landed rows define. HP15's HP13_DECLS additions land
       on proof: equiv gives exactly the two defining rows differing, and both are object-identical HEAD v new.
+  - **R509 (NF509; coordinator, 2026-11-29):**
+    - R509-1 (corrects R507-2's vorbis note): `_vorbis_ftoi@8` stays external on the lsp.c side, because three landed lookup rows bind it
+      from their own TUs. Only the vorbisfile half goes static:
+      - 0x00C8BB20 owns a static `vorbis_ftoi`, and 0x00C89BE0 becomes F3's thin row;
+      - 0x00C8BEE0's definition goes static with them;
+      - the admitted list holds 0x00C89BE0 alone.
+      
+      Gate: the lookup rows linked with 0x00CA3B10 and 0x00CA4570 still resolve `_vorbis_ftoi@8`, with no more duplicates than HEAD.
+    - R509-2: a one-set self gets its descriptive_names line keyed on its address (RHP15-1), and so does a landed twin with the same
+      shape. Grep the three name files for each spelling first.
+    - R509-3: a destructor class unit may land while the class's ctor row still emits its own stand-in `??_7`, when that object is
+      unchanged and in the link set, the unresolved list is no longer than HEAD's, and slot 1's named target is a landed row in the link
+      set. The ctor row is `vtable_definers_not_switched` debt (RHP8-4), ported next.

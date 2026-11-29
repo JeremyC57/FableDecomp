@@ -1,0 +1,27 @@
+##### 009d5ee0 NOT_EQ sections=8 renames=??1CLoadingMemoryFailureHandler@@QAE@XZ -> ??1CLoadingMemoryFailureHandler@@UAE@XZ | ??1CFailedAllocationHandler@@QAE@XZ -> ??1CFailedAllocationHandler@@UAE@XZ
+  DATA ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  DATA ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z', '.text')
+  DEF delta -[] +['??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z']
+  UND delta -['?v00@CFailedAllocationHandler@@UAEXXZ', '?v00@CLoadingMemoryFailureHandler@@UAEXXZ'] +['??3@YAXPAX@Z', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z', '?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z', '__purecall'] (expected -[] +[])
+##### 009d8140 NOT_EQ sections=8 renames=
+  DROPPED ('COMDAT', '??$_Destroy@PAPAVCBankFileAsync@@@std@@YAXPAPAVCBankFileAsync@@0@Z', '.text')
+  DROPPED ('COMDAT', '??$__destroy@PAPAVCBankFileAsync@@PAV1@@std@@YAXPAPAVCBankFileAsync@@00@Z', '.text')
+  DROPPED ('COMDAT', '??$__destroy_aux@PAPAVCBankFileAsync@@@std@@YAXPAPAVCBankFileAsync@@0ABU__true_type@0@@Z', '.text')
+  DROPPED ('COMDAT', '??0__true_type@std@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??1?$CArray@PAVCBankFileAsync@@@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??1?$_STLP_alloc_proxy@PAPAVCBankFileAsync@@PAV1@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??1?$_Vector_base@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??1?$allocator@PAVCBankFileAsync@@@std@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??1?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAE@XZ', '.text')
+  DATA ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  DATA ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  DROPPED ('COMDAT', '?deallocate@?$allocator@PAVCBankFileAsync@@@std@@QAEXPAPAVCBankFileAsync@@I@Z', '.text')
+  DEF delta -['??$_Destroy@PAPAVCBankFileAsync@@@std@@YAXPAPAVCBankFileAsync@@0@Z', '??$__destroy@PAPAVCBankFileAsync@@PAV1@@std@@YAXPAPAVCBankFileAsync@@00@Z', '??$__destroy_aux@PAPAVCBankFileAsync@@@std@@YAXPAPAVCBankFileAsync@@0ABU__true_type@0@@Z', '??0__true_type@std@@QAE@XZ', '??1?$CArray@PAVCBankFileAsync@@@@QAE@XZ', '??1?$_STLP_alloc_proxy@PAPAVCBankFileAsync@@PAV1@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAE@XZ', '??1?$_Vector_base@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAE@XZ', '??1?$allocator@PAVCBankFileAsync@@@std@@QAE@XZ', '??1?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAE@XZ', '?deallocate@?$allocator@PAVCBankFileAsync@@@std@@QAEXPAPAVCBankFileAsync@@I@Z'] +['??1?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ']
+  UND delta -[] +['?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z', '__purecall'] (expected -[] +[])

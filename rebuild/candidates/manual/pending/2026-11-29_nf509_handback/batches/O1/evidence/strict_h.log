@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00b751f0   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b751f0   RELOCATION_MATCH PASS   RenderIceForeground
+
+WINS: 1
+  00b751f0 RELOCATION_MATCH CEngineWaterRenderer::?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z

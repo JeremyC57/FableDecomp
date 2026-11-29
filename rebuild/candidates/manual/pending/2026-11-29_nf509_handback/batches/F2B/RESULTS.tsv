@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b7f3b0	ACCEPT	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	F2B: NF509: Option S thin row of 0x00B751F0 (R505-4 / R496-1); Leaf ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ

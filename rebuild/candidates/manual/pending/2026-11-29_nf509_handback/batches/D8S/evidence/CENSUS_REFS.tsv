@@ -1,0 +1,5 @@
+symbol	status	addresses	locked_not_compiled
+??1CLoadingMemoryFailureHandler@@QAE@XZ	REFS	009d5ee0	
+??1CLoadingMemoryFailureHandler@@UAE@XZ	REFS	009d8140	
+??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	REFS	009d8140	
+??_7CLoadingMemoryFailureHandler@@6B@	REFS	009d5eb0,009d5ee0,009d8140	

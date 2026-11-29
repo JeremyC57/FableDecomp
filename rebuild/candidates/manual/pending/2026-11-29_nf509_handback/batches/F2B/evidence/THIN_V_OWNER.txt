@@ -1,0 +1,5 @@
+LEAF A ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 2722}
+LEAF B ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 2722}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0

@@ -1,0 +1,7 @@
+Expected tracker moves, written before the dry runs (NF507):
+Q1: 0x00556200 agree_unverified -> agree_pdb (?OnActivate@CScrollableList@NUISystem@@UAEXXZ); 0x00852160 -> agree_pdb (?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ);
+    0x00852FD0 -> agree_pdb (?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ; 0x00852E10's binding is not in the table);
+    0x005570F0: no move if the tracker reads its (already UAE) Leaf; if it reads the stale self_symbols.tsv QAE line, the SELF_SYMBOLS overlay line moves it to agree_pdb.
+V5: 0x007888B4 and 0x008728C0 agree_unverified -> agree_pdb; nothing else.
+P3: 0x013CAA40 loses the stand-in spelling ?g_pConsole@@3UCCountedPointer_CConsole@@A (2 -> 1 spellings: PClass); 0x00413520 loses
+    ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z (to its PDB spelling only); 0 new splits.

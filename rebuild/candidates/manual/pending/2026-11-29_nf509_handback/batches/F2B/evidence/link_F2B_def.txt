@@ -1,0 +1,16 @@
+## HEAD set (4 objects): 00b7f3b0/work 00b751f0/work 00b7c120/work 00b7edf0/work
+duplicates 0
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b751f0.obj
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b751f0.obj
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ in 00b7f3b0.obj
+DEFINED ?erase@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEPAUCPreTransposedBoneMatrix@@PAU3@0@Z in 00b751f0.obj
+DEFINED ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z in 00b751f0.obj
+## new set (3 objects): 00b7f3b0/work 00b7c120/work 00b7edf0/work
+duplicates 0
+DEFINED ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z in 00b7f3b0.obj
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7f3b0.obj
+DEFINED ?erase@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEPAUCPreTransposedBoneMatrix@@PAU3@0@Z in 00b7c120.obj
+DEFINED ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z in 00b7f3b0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ
+LK_DONE

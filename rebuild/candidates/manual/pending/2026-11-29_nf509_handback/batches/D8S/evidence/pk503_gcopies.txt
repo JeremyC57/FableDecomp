@@ -1,0 +1,3 @@
+EQ [(9, '??_7CLoadingMemoryFailureHandler@@6B@', '0129b8c4'), (15, '__imp__DeleteCriticalSection@4', '0143fde4'), (28, '_free', '00bfea14'), (42, '??_7CFailedAllocationHandler@@6B@', '0129b874'), (50, '??3@YAXPAX@Z', '00bfe9bc')]
+EQ [(10, '??_7CFailedAllocationHandler@@6B@', '0129b874'), (18, '??3@YAXPAX@Z', '00bfe9bc')]
+EQ [(9, '??_7CLoadingMemoryFailureHandler@@6B@', '0129b8c4'), (15, '__imp__DeleteCriticalSection@4', '0143fde4'), (28, '_free', '00bfea14'), (37, '??_7CFailedAllocationHandler@@6B@', '0129b874')]

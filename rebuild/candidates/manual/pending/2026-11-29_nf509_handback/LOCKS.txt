@@ -1,0 +1,6 @@
+# NF509 locks (owner NF509): all released at hand-back.
+# address	state
+00b751f0	released
+00b7f3b0	released
+009d5ee0	released
+009d8140	released

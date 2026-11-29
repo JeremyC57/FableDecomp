@@ -1,0 +1,1 @@
+D8S: NF509 item 2 (R508-4 sub-shape D-e, F508-3): the CLoadingMemoryFailureHandler destructor letter as an Option S unit owned by the dtor row 0x009D5EE0 (R507-2 class unit + R508-3 slot-1 completion), with the ??_G row 0x009D8140 as its thin row

@@ -1,0 +1,10 @@
+address	verdict	symbol	target	other_witnesses
+009d5ee0	sidecar	??_7CFailedAllocationHandler@@6B@	0129b874	009d5140
+009d5ee0	sidecar	??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	009d5eb0
+009d5ee0	sidecar	__imp__DeleteCriticalSection@4	0143fde4	0098e0d0,00a3b380
+009d5ee0	sidecar	_free	00bfea14	00408900
+009d8140	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+009d8140	sidecar	??_7CFailedAllocationHandler@@6B@	0129b874	009d5140
+009d8140	sidecar	??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	009d5eb0
+009d8140	sidecar	__imp__DeleteCriticalSection@4	0143fde4	0098e0d0,00a3b380
+009d8140	sidecar	_free	00bfea14	00408900

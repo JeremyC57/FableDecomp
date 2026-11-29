@@ -1,0 +1,29 @@
+LEAF A ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 2722}
+LEAF B ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 2722}
+DROPPED ('COMDAT', '??$_Destroy@PAUCPreTransposedBoneMatrix@@@std@@YAXPAUCPreTransposedBoneMatrix@@0@Z', '.text') size=1
+DROPPED ('COMDAT', '??$_Destroy@UCPreTransposedBoneMatrix@@@std@@YAXPAUCPreTransposedBoneMatrix@@@Z', '.text') size=1
+DROPPED ('COMDAT', '??$__copy@PAUCPreTransposedBoneMatrix@@PAU1@H@std@@YIPAUCPreTransposedBoneMatrix@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z', '.text') size=68
+DROPPED ('COMDAT', '??$__copy_ptrs@PAUCPreTransposedBoneMatrix@@PAU1@@std@@YAPAUCPreTransposedBoneMatrix@@PAU1@00ABU__false_type@0@@Z', '.text') size=72
+DROPPED ('COMDAT', '??$__destroy@PAUCPreTransposedBoneMatrix@@U1@@std@@YAXPAUCPreTransposedBoneMatrix@@00@Z', '.text') size=1
+DROPPED ('COMDAT', '??$__destroy_aux@PAUCPreTransposedBoneMatrix@@@std@@YAXPAUCPreTransposedBoneMatrix@@0ABU__false_type@0@@Z', '.text') size=1
+DROPPED ('COMDAT', '??0__false_type@std@@QAE@XZ', '.text') size=3
+DROPPED ('COMDAT', '??0bidirectional_iterator_tag@std@@QAE@XZ', '.text') size=3
+DROPPED ('COMDAT', '??0forward_iterator_tag@std@@QAE@XZ', '.text') size=3
+DROPPED ('COMDAT', '??0random_access_iterator_tag@std@@QAE@XZ', '.text') size=3
+DROPPED ('COMDAT', '?erase@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEPAUCPreTransposedBoneMatrix@@PAU3@0@Z', '.text') size=41
+CHANGED ('COMDAT', '?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z', '.text') size 94 -> 102 data_eq=False relocs_eq=False flags_eq=True
+DRECTVE - [] + []
+SYM- DEF ??$_Destroy@PAUCPreTransposedBoneMatrix@@@std@@YAXPAUCPreTransposedBoneMatrix@@0@Z
+SYM- DEF ??$_Destroy@UCPreTransposedBoneMatrix@@@std@@YAXPAUCPreTransposedBoneMatrix@@@Z
+SYM- DEF ??$__copy@PAUCPreTransposedBoneMatrix@@PAU1@H@std@@YIPAUCPreTransposedBoneMatrix@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+SYM- DEF ??$__copy_ptrs@PAUCPreTransposedBoneMatrix@@PAU1@@std@@YAPAUCPreTransposedBoneMatrix@@PAU1@00ABU__false_type@0@@Z
+SYM- DEF ??$__destroy@PAUCPreTransposedBoneMatrix@@U1@@std@@YAXPAUCPreTransposedBoneMatrix@@00@Z
+SYM- DEF ??$__destroy_aux@PAUCPreTransposedBoneMatrix@@@std@@YAXPAUCPreTransposedBoneMatrix@@0ABU__false_type@0@@Z
+SYM- DEF ??0__false_type@std@@QAE@XZ
+SYM- DEF ??0bidirectional_iterator_tag@std@@QAE@XZ
+SYM- DEF ??0forward_iterator_tag@std@@QAE@XZ
+SYM- DEF ??0random_access_iterator_tag@std@@QAE@XZ
+SYM- DEF ?erase@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEPAUCPreTransposedBoneMatrix@@PAU3@0@Z
+SYM+ UND ?erase@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEPAUCPreTransposedBoneMatrix@@PAU3@0@Z
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_DIFF n=12 symdelta=12

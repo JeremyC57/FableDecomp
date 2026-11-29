@@ -1,0 +1,15 @@
+## HEAD set (2 objects): 009d5ee0/work 009d8140/work
+duplicates 0
+DEFINED ??1CFailedAllocationHandler@@QAE@XZ in 009d5ee0.obj
+DEFINED ??1CFailedAllocationHandler@@UAE@XZ in 009d8140.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@QAE@XZ in 009d5ee0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@UAE@XZ in 009d8140.obj
+## new set (2 objects): 009d5ee0/work 009d8140/work
+duplicates 1
+  DUP 009d8140.obj : warning LNK4006: "public: virtual __thiscall CLoadingMemoryFailureHandler::~CLoadingMemoryFailureHandler(void)" (??1CLoadingMemoryFailureHandler@@UAE@XZ) already defined in 009d5ee0.obj; second definition ignored
+DEFINED ??1CFailedAllocationHandler@@UAE@XZ in 009d5ee0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@UAE@XZ in 009d5ee0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??1CFailedAllocationHandler@@QAE@XZ
+RESOLVED_TO_GONE ??1CLoadingMemoryFailureHandler@@QAE@XZ
+LK_DONE

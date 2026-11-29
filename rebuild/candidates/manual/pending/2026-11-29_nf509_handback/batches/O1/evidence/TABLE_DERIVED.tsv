@@ -1,0 +1,43 @@
+address	verdict	symbol	target	other_witnesses
+00b751f0	REPRODUCED	?DisablePointLights@CEngineLightingManager@@QAEXXZ	00b44d50	
+00b751f0	REPRODUCED	?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	00b6dfd0	
+00b751f0	REPRODUCED	?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	00b6df90	
+00b751f0	REPRODUCED	?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z	00b6df50	
+00b751f0	REPRODUCED	?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABUCColorBufferDepthPackParameters@1@@Z	00b50510	
+00b751f0	sidecar	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	009fe380	00b66c10
+00b751f0	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00b751f0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00b751f0	sidecar	?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z	00988140	00b8d420
+00b751f0	sidecar	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	00988020	00b5fab0
+00b751f0	sidecar	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	009fde80	00b66c10
+00b751f0	sidecar	?D3DTextureUVModeTable@CRenderStateManager@@0PAKA	01396dc8	009da9f0
+00b751f0	sidecar	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	01436e9c	00b23ea0
+00b751f0	sidecar	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	01436e18	00bc9800
+00b751f0	sidecar	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	00badb40
+00b751f0	sidecar	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	00b8d420
+00b751f0	sidecar	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	01436e60	00bb3e80
+00b751f0	sidecar	?GetLightsInArea@CEngineLightingManager@@QAEPAVCEngineLocalLightArray@@ABVC3DBoundingBox@@JABVCEnginePrimitiveThemeChannelDesc@@@Z	00b46280	00b46a30
+00b751f0	sidecar	?ListInsert@CResource@@AAEXPAV1@0@Z	009fbf90	00b66c10
+00b751f0	sidecar	?ListRemove@CResource@@AAEXXZ	009fbfb0	00b66c10
+00b751f0	sidecar	?Render@CWaterPatchMesh@@QBEXJ@Z	00beaca0	00b77e20
+00b751f0	sidecar	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	009e1280
+00b751f0	sidecar	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00a05840	00b25c00
+00b751f0	sidecar	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	00b761d0
+00b751f0	sidecar	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	00b52160
+00b751f0	sidecar	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0098b930	00b54100
+00b751f0	sidecar	?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z	00b44f20	00bbac60
+00b751f0	sidecar	?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A	013cb508	00bc9800
+00b751f0	sidecar	?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	0041c0e0
+00b751f0	sidecar	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	00989760	00b54100
+00b751f0	sidecar	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	0098a8e0	009e1280
+00b751f0	sidecar	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	00989700	00b54100
+00b751f0	sidecar	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	00988a50	00b54100
+00b751f0	sidecar	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	009897c0	00b54100
+00b751f0	sidecar	?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ	00b46c80	00b32300
+00b751f0	sidecar	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0098a760	00b54100
+00b751f0	sidecar	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	00988a20	00b54100
+00b751f0	sidecar	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	00b54100
+00b751f0	sidecar	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	00989640	009e1280
+00b751f0	sidecar	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	0098a540	009e1280
+00b751f0	sidecar	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b54890
+00b751f0	sidecar	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	00b7edf0	00b761d0

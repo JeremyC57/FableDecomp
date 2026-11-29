@@ -1,0 +1,46 @@
+00b751f0 CEngineWaterRenderer::RenderIceForeground RELOCATION_MATCH
+OK   00988020 +989   agree_pdb        ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z
+OK   00988140 +931   agree_pdb        ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z
+OK   00988290 +7ba   agree_pdb        ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+OK   00988a20 +74c   agree_pdb        ?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+OK   00988a50 +7c6   agree_pdb        ?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+OK   00989640 +772   agree_pdb        ?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ
+OK   00989700 +7d2   agree_pdb        ?UpdateCameraPos@CShaderRenderManager@@AAEXXZ
+OK   00989760 +77e   agree_pdb        ?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+OK   009897c0 +78d   agree_pdb        ?UpdateFogColour@CShaderRenderManager@@AAEXXZ
+OK   00989b00 +5cf   agree_pdb        ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z
+OK   00989bf0 +758   agree_pdb        ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+OK   0098a540 +7a9   agree_pdb        ?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ
+OK   0098a760 +79b   agree_pdb        ?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ
+OK   0098a7f0 +648   agree_pdb        ?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z
+OK   0098a8e0 +764   agree_pdb        ?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ
+OK   0098b930 +740   agree_pdb        ?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z
+OK   009fbf90 +109   agree_pdb        ?ListInsert@CResource@@AAEXPAV1@0@Z
+OK   009fbfb0 +12b   agree_pdb        ?ListRemove@CResource@@AAEXXZ
+OK   009fcba0 +58e   agree_pdb        ?Uninitialise@CGraphicFrameData@@QAEXXZ
+OK   009fde80 +167   agree_pdb        ?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+OK   009fe380 +1b1   agree_pdb        ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+OK   00a05840 +a94   split_fixable    ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ   [landed: ?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ,?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z]
+OK   00b44d50 +a89   agree_pdb        ?DisablePointLights@CEngineLightingManager@@QAEXXZ
+OK   00b44f20 +910   agree_pdb        ?SetupShaderPointLights@CEngineLightingManager@@QAEXABVCEngineLocalLightArray@@@Z
+OK   00b46280 +902   agree_pdb        ?GetLightsInArea@CEngineLightingManager@@QAEPAVCEngineLocalLightArray@@ABVC3DBoundingBox@@JABVCEnginePrimitiveThemeChannelDesc@@@Z
+OK   00b46c80 +7dd   agree_pdb        ?UpdateGlobalLightingStates@CEngineLightingManager@@QAEXXZ
+OK   00b50510 +57d   agree_pdb        ?SetupShadowFuncRenderStates@CEngineShadowRenderer@@QAEXJABUCColorBufferDepthPackParameters@1@@Z
+OK   00b6df50 +97d   agree_pdb        ?GetIceForegroundVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+OK   00b6df90 +95d   agree_pdb        ?GetIceForegroundShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+OK   00b6dfd0 +93d   agree_pdb        ?GetIceForegroundColbuffShadowedVertexShader@CEngineWaterRenderer@@AAEAAVCVertexShader@@J@Z
+OK   00b751f0 self   agree_pdb        ?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z
+OK   00b7edf0 +635   agree_std        ?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z
+OK   00beaca0 +a66   agree_pdb        ?Render@CWaterPatchMesh@@QBEXJ@Z
+OK   00bfe9bc +5ad   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +1a2   agree_pdb        ??2@YAPAXI@Z
+OK   01396dc8 +2c6   split_fixable    ?D3DTextureUVModeTable@CRenderStateManager@@0PAKA   [landed: ?g_renderStateValue_01396dc8@@3KA]
+OK   013cb508 +a8f   split_fixable    ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A   [landed: ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A,?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A,?g_pRenderStateManager@@3PAVCRenderStateManager]
+OK   01436e14 +5c5   agree_pdb        ?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+OK   01436e18 +180   split_fixable    ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A   [landed: ?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A,?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A,?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A]
+FAIL 01436e24 +46    split_fixable    ?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B   [landed: ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B]
+OK   01436e60 +35    split_fixable    ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A   [landed: ?g_pOcclusionRenderer@@3PAUCEngineOcclusionRenderer@@A]
+OK   01436e98 +40    split_fixable    ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A   [landed: ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A]
+OK   01436e9c +7d8   agree_pdb        ?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A
+FAIL RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+NAME_GATE FAIL (2)

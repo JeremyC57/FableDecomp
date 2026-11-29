@@ -1,0 +1,9 @@
+## HEAD set (1 objects): 00b7f3b0/work
+duplicates 0
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ in 00b7f3b0.obj
+## new set (1 objects): 00b7f3b0/work
+duplicates 0
+DEFINED ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ in 00b7f3b0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ
+LK_DONE

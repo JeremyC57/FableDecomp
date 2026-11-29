@@ -1,0 +1,17 @@
+address	verdict	symbol	target	other_witnesses
+00b7f3b0	sidecar	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	00b8d420
+00b7f3b0	sidecar	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	009e1280
+00b7f3b0	sidecar	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	00b761d0
+00b7f3b0	sidecar	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	00b52160
+00b7f3b0	sidecar	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0098b930	00b54100
+00b7f3b0	sidecar	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	00989760	00b54100
+00b7f3b0	sidecar	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	0098a8e0	009e1280
+00b7f3b0	sidecar	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	00989700	00b54100
+00b7f3b0	sidecar	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	00988a50	00b54100
+00b7f3b0	sidecar	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	009897c0	00b54100
+00b7f3b0	sidecar	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0098a760	00b54100
+00b7f3b0	sidecar	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	00988a20	00b54100
+00b7f3b0	sidecar	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	00b54100
+00b7f3b0	sidecar	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	00989640	009e1280
+00b7f3b0	sidecar	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	0098a540	009e1280
+00b7f3b0	sidecar	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	00b7edf0	00b761d0

@@ -1,0 +1,7 @@
+# ??_7CLoadingMemoryFailureHandler@@6B@ retail 0129b8c4 slots 2 HEAD 1 new 1
+slot 0	retail 009d8140	expected ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	HEAD ?v00@CLoadingMemoryFailureHandler@@UAEXXZ DIFF	new ?v00@CLoadingMemoryFailureHandler@@UAEXXZ DIFF	
+slot 1	retail 009d5f10	expected ?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z	HEAD - MISSING	new - MISSING	
+# ??_7CFailedAllocationHandler@@6B@ retail 0129b874 slots 2 HEAD absent new absent
+slot 0	retail 009d5140	expected ??_GCFailedAllocationHandler@@UAEPAXI@Z	HEAD - MISSING	new - MISSING	
+slot 1	retail 00bfea08	expected __purecall	HEAD - MISSING	new - MISSING	
+NOT_RETAIL

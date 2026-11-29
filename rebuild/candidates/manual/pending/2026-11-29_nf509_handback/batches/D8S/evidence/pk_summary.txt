@@ -1,0 +1,2 @@
+009d5ee0	H copies=2 neq=0 | N copies=4 neq=0	COPIES 2->4	leaf ??1CLoadingMemoryFailureHandler@@UAE@XZ
+009d8140	H copies=13 neq=0 | N copies=4 neq=0	COPIES 13->4	leaf ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z

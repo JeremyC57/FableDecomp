@@ -1,0 +1,23 @@
+Type: class CFailedAllocationHandler
+Layout: <ASTRecordLayout
+  Size:32
+  Alignment:32
+  BaseOffsets: []>
+  VBaseOffsets: []>
+  FieldOffsets: []>
+*** Dumping AST Record Layout
+Type: struct CRetailArray<class CBankFileAsync *>
+Layout: <ASTRecordLayout
+  Size:96
+  Alignment:32
+  BaseOffsets: []>
+  VBaseOffsets: []>
+  FieldOffsets: [0, 32, 64]>
+*** Dumping AST Record Layout
+Type: class CLoadingMemoryFailureHandler
+Layout: <ASTRecordLayout
+  Size:320
+  Alignment:32
+  BaseOffsets: [0]>
+  VBaseOffsets: []>
+  FieldOffsets: [32, 128]>

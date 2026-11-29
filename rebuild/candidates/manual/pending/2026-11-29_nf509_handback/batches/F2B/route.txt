@@ -1,0 +1,1 @@
+NF506 item 3 (R505-4 / R496-1): each self whose PDB name its definer's FORCEINLINE copy defines becomes an Option S thin row of that definer

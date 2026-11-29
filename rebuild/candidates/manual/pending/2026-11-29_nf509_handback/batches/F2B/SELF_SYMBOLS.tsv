@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+00b7f3b0	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	RELOCATION_MATCH	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	00b7f3b0 | ?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ | RELOCATION_MATCH | SetupIceForegroundShaderConstantsAndFog

@@ -1,0 +1,25 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/agent_tools/nf491/pkgate438.py	2026-11-29 20:00:01.145322740 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/agent_tools/nf491/pkgate438.py	2026-11-29 20:00:01.147022494 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""pkgate438.py <batch> <tag>: pk_all + pickany_vs_retail on HEAD and new objects of every row (leaf = the row's // Leaf symbol when it
++"""pkgate438.py (NF506: HEAD leaf through selfren.tsv) <batch> <tag>: pk_all + pickany_vs_retail on HEAD and new objects of every row (leaf = the row's // Leaf symbol when it
+ resolves, else the object's only / largest defined .text function). Writes batches/<b>/evidence/pk/{H,N}_<a>.{pkall.tsv,pvr.txt} and
+ evidence/pk_summary.txt: copies, NEQ count, EQ count per side; flags new NEQ and reach flips (copy set or verdict HEAD != new)."""
+ import sys, os, glob, re, subprocess
+@@ -10,8 +10,15 @@
+ b, tag = sys.argv[1:3]; B = W + '/batches/' + b; E = B + '/evidence/pk'; os.makedirs(E, exist_ok=True)
+ rows = [a for a in open(B + '/rows.txt').read().split() if glob.glob('%s/work/wd_%sh/*/*/%s/%s.obj' % (W, b, a, a)) and glob.glob('%s/work/wd_%sn/*/*/%s/%s.obj' % (W, b, a, a))]  # NF481: rows whose compile failed are left out (held by finalize481)
+ def obj(k, a): return glob.glob('%s/work/wd_%s%s/*/*/%s/%s.obj' % (W, tag, k, a, a))[0]
++SREN = {}   # NF506: the HEAD object carries the OLD self spelling; map the new Leaf back through selfren.tsv on the HEAD side
++if os.path.exists(B + '/selfren.tsv'):
++    for _l in open(B + '/selfren.tsv').read().splitlines():
++        _f = _l.split('\t')
++        if len(_f) > 2: SREN[(_f[0], _f[2])] = _f[1]
+ def leaf(p, a):
+     src = open(B + '/rows/%s.cpp' % a).read(); m = re.search(r'^// Leaf:\s*(\S+)', src, re.M)
++    if m and '/wd_%sh/' % tag in p and (a, m.group(1)) in SREN:
++        _o = SREN[(a, m.group(1))]; m = re.match(r'(\S+)', _o)
+     secs, sl = nf.coff(p)
+     fn = [(len(secs[sec - 1]['data']), nm) for i, nm, v, sec, t, scl in sl if scl == 2 and sec > 0 and secs[sec - 1]['name'].startswith('.text') and t == 0x20]
+     if m:

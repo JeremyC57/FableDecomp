@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b751f0	ACCEPT	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z	O1: NF509 item 1 (R506-1b): owner body edit, landed opt-in FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE; the leaf-referenced resize copy NEQ -> EQ (pk_all --leaf), leaf RAW_EQUAL, self unchanged

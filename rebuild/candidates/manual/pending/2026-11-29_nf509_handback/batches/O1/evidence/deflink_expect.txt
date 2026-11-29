@@ -1,0 +1,1 @@
+O1 planted copy = the new owner object 00b751f0.obj: strong external definitions 1 (?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z) -> expected planted duplicates = new + 1 (stated before the run, R504-8)

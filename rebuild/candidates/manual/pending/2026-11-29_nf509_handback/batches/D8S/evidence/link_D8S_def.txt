@@ -1,0 +1,68 @@
+## HEAD set (54 objects): 009d5ee0/work 009d8140/work 0044c6c2/tc_dlD8S 00702d10/tc_dlD8S 007327f0/tc_dlD8S 00746860/tc_dlD8S 00772490/tc_dlD8S 00772510/tc_dlD8S 00772590/tc_dlD8S 0082d0d0/tc_dlD8S 00830150/tc_dlD8S 0083b3e0/tc_dlD8S 0083d710/tc_dlD8S 009d5140/tc_dlD8S 009d5a30/tc_dlD8S 009d5eb0/tc_dlD8S 009d5f10/tc_dlD8S 009d5f80/tc_dlD8S 009d6420/tc_dlD8S 009d6490/tc_dlD8S 009d66a0/tc_dlD8S 009d7fc0/tc_dlD8S 009fc170/tc_dlD8S 009fc5c0/tc_dlD8S 009fc690/tc_dlD8S 009fc700/tc_dlD8S 00a02020/tc_dlD8S 00a02220/tc_dlD8S 00a02730/tc_dlD8S 00a02d20/tc_dlD8S 00a02db0/tc_dlD8S 00a03180/tc_dlD8S 00a69c20/tc_dlD8S 00b2d1b0/tc_dlD8S 00b2f5d0/tc_dlD8S 00b3b8e0/tc_dlD8S 00b3e080/tc_dlD8S 00b3e510/tc_dlD8S 00b66c10/tc_dlD8S 00b67920/tc_dlD8S 00bd9ce0/tc_dlD8S 00bd9ed0/tc_dlD8S 00bd9fd0/tc_dlD8S 00bda090/tc_dlD8S 00bda0d0/tc_dlD8S 00bda110/tc_dlD8S 00bda150/tc_dlD8S 00be8e60/tc_dlD8S 00bfbd80/tc_dlD8S 00c22080/tc_dlD8S 00c22100/tc_dlD8S 00c286f0/tc_dlD8S 00c28ae0/tc_dlD8S 00c28c20/tc_dlD8S
+duplicates 3
+  DUP 009fc700.obj : warning LNK4006: "public: virtual __thiscall CResource::~CResource(void)" (??1CResource@@UAE@XZ) already defined in 009fc690.obj; second definition ignored
+  DUP 009fc700.obj : warning LNK4006: "public: virtual __thiscall CResourceList::~CResourceList(void)" (??1CResourceList@@UAE@XZ) already defined in 009fc690.obj; second definition ignored
+  DUP 00b2f5d0.obj : warning LNK4006: "public: virtual __thiscall CEngineSurfaceCompositionManager::~CEngineSurfaceCompositionManager(void)" (??1CEngineSurfaceCompositionManager@@UAE@XZ) already defined in 00b2d1b0.obj; second definition ignored
+UNRESOLVED 3 ?v00@CFailedAllocationHandler@@UAEXXZ
+UNRESOLVED 2 ?v00@CLoadingMemoryFailureHandler@@UAEXXZ
+DEFINED ??0?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAE@XZ in 009d5f80.obj
+DEFINED ??0CFailedAllocationHandler@@QAE@XZ in 009d5140.obj
+DEFINED ??0CLoadingMemoryFailureHandler@@QAE@XZ in 009d5eb0.obj
+DEFINED ??1?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAE@XZ in 009d5f80.obj
+DEFINED ??1CFailedAllocationHandler@@QAE@XZ in 009d5ee0.obj
+DEFINED ??1CFailedAllocationHandler@@UAE@XZ in 009d8140.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@QAE@XZ in 009d5ee0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@UAE@XZ in 009d8140.obj
+DEFINED ??4?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEAAV0@ABV0@@Z in 009d66a0.obj
+DEFINED ??C?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QBEPAVCLoadingMemoryFailureHandler@@XZ in 009d66a0.obj
+DEFINED ??_7CEngineLandscapeMemoryManager@@6BCFailedAllocationHandler@@@ in 00bd9ed0.obj
+DEFINED ??_7CFailedAllocationHandler@@6B@ in 009d5ee0.obj
+DEFINED ??_7CLoadingMemoryFailureHandler@@6B@ in 009d5ee0.obj
+DEFINED ??_ECFailedAllocationHandler@@UAEPAXI@Z in 009d8140.obj
+DEFINED ??_ECLoadingMemoryFailureHandler@@UAEPAXI@Z in 009d8140.obj
+DEFINED ??_GCFailedAllocationHandler@@UAEPAXI@Z in 009d8140.obj
+DEFINED ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z in 009d8140.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@SIXPAX@Z in 00b3e080.obj
+DEFINED ?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z in 009d5f10.obj
+DEFINED ?RegisterBank@CLoadingMemoryFailureHandler@@QAEXPAVCBankFileAsync@@@Z in 009d6420.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEXXZ in 009d66a0.obj
+DEFINED ?Reset@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEXPAVCLoadingMemoryFailureHandler@@@Z in 00b3e510.obj
+DEFINED ?SetFailureHandler@CHandleBasedMemoryPool_012b4098@@QAEXPAVCFailedAllocationHandler@@@Z in 00c22100.obj
+DEFINED ?SetLoadingMemoryFailureHandler@CBankFileAsync@@QAEXV?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@@Z in 009d66a0.obj
+DEFINED ?ShareData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEXPAVCLoadingMemoryFailureHandler@@PAVCCPPointerInfo@@@Z in 009d66a0.obj
+DEFINED ?UnregisterBank@CLoadingMemoryFailureHandler@@QAEXPAVCBankFileAsync@@@Z in 009d5a30.obj
+## new set (53 objects): 009d5ee0/work 0044c6c2/tc_dlD8S 00702d10/tc_dlD8S 007327f0/tc_dlD8S 00746860/tc_dlD8S 00772490/tc_dlD8S 00772510/tc_dlD8S 00772590/tc_dlD8S 0082d0d0/tc_dlD8S 00830150/tc_dlD8S 0083b3e0/tc_dlD8S 0083d710/tc_dlD8S 009d5140/tc_dlD8S 009d5a30/tc_dlD8S 009d5eb0/tc_dlD8S 009d5f10/tc_dlD8S 009d5f80/tc_dlD8S 009d6420/tc_dlD8S 009d6490/tc_dlD8S 009d66a0/tc_dlD8S 009d7fc0/tc_dlD8S 009fc170/tc_dlD8S 009fc5c0/tc_dlD8S 009fc690/tc_dlD8S 009fc700/tc_dlD8S 00a02020/tc_dlD8S 00a02220/tc_dlD8S 00a02730/tc_dlD8S 00a02d20/tc_dlD8S 00a02db0/tc_dlD8S 00a03180/tc_dlD8S 00a69c20/tc_dlD8S 00b2d1b0/tc_dlD8S 00b2f5d0/tc_dlD8S 00b3b8e0/tc_dlD8S 00b3e080/tc_dlD8S 00b3e510/tc_dlD8S 00b66c10/tc_dlD8S 00b67920/tc_dlD8S 00bd9ce0/tc_dlD8S 00bd9ed0/tc_dlD8S 00bd9fd0/tc_dlD8S 00bda090/tc_dlD8S 00bda0d0/tc_dlD8S 00bda110/tc_dlD8S 00bda150/tc_dlD8S 00be8e60/tc_dlD8S 00bfbd80/tc_dlD8S 00c22080/tc_dlD8S 00c22100/tc_dlD8S 00c286f0/tc_dlD8S 00c28ae0/tc_dlD8S 00c28c20/tc_dlD8S
+duplicates 3
+  DUP 009fc700.obj : warning LNK4006: "public: virtual __thiscall CResource::~CResource(void)" (??1CResource@@UAE@XZ) already defined in 009fc690.obj; second definition ignored
+  DUP 009fc700.obj : warning LNK4006: "public: virtual __thiscall CResourceList::~CResourceList(void)" (??1CResourceList@@UAE@XZ) already defined in 009fc690.obj; second definition ignored
+  DUP 00b2f5d0.obj : warning LNK4006: "public: virtual __thiscall CEngineSurfaceCompositionManager::~CEngineSurfaceCompositionManager(void)" (??1CEngineSurfaceCompositionManager@@UAE@XZ) already defined in 00b2d1b0.obj; second definition ignored
+UNRESOLVED 2 ?v00@CFailedAllocationHandler@@UAEXXZ
+UNRESOLVED 1 ?v00@CLoadingMemoryFailureHandler@@UAEXXZ
+DEFINED ??0?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAE@XZ in 009d5f80.obj
+DEFINED ??0CFailedAllocationHandler@@QAE@XZ in 009d5140.obj
+DEFINED ??0CLoadingMemoryFailureHandler@@QAE@XZ in 009d5eb0.obj
+DEFINED ??1?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAE@XZ in 009d5f80.obj
+DEFINED ??1CFailedAllocationHandler@@QAE@XZ in 009fc5c0.obj
+DEFINED ??1CFailedAllocationHandler@@UAE@XZ in 009d5ee0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@UAE@XZ in 009d5ee0.obj
+DEFINED ??4?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEAAV0@ABV0@@Z in 009d66a0.obj
+DEFINED ??C?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QBEPAVCLoadingMemoryFailureHandler@@XZ in 009d66a0.obj
+DEFINED ??_7CEngineLandscapeMemoryManager@@6BCFailedAllocationHandler@@@ in 00bd9ed0.obj
+DEFINED ??_7CFailedAllocationHandler@@6B@ in 009d5ee0.obj
+DEFINED ??_7CLoadingMemoryFailureHandler@@6B@ in 009d5ee0.obj
+DEFINED ??_ECFailedAllocationHandler@@UAEPAXI@Z in 009d5ee0.obj
+DEFINED ??_ECLoadingMemoryFailureHandler@@UAEPAXI@Z in 009d5ee0.obj
+DEFINED ??_GCFailedAllocationHandler@@UAEPAXI@Z in 009d5ee0.obj
+DEFINED ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z in 009d5ee0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@SIXPAX@Z in 00b3e080.obj
+DEFINED ?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z in 009d5f10.obj
+DEFINED ?RegisterBank@CLoadingMemoryFailureHandler@@QAEXPAVCBankFileAsync@@@Z in 009d6420.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEXXZ in 009d66a0.obj
+DEFINED ?Reset@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEXPAVCLoadingMemoryFailureHandler@@@Z in 00b3e510.obj
+DEFINED ?SetFailureHandler@CHandleBasedMemoryPool_012b4098@@QAEXPAVCFailedAllocationHandler@@@Z in 00c22100.obj
+DEFINED ?SetLoadingMemoryFailureHandler@CBankFileAsync@@QAEXV?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@@Z in 009d66a0.obj
+DEFINED ?ShareData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QAEXPAVCLoadingMemoryFailureHandler@@PAVCCPPointerInfo@@@Z in 009d66a0.obj
+DEFINED ?UnregisterBank@CLoadingMemoryFailureHandler@@QAEXPAVCBankFileAsync@@@Z in 009d5a30.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??1CLoadingMemoryFailureHandler@@QAE@XZ
+LK_DONE

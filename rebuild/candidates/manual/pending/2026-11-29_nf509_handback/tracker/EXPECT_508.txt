@@ -1,0 +1,6 @@
+NF508 expected tracker moves (same tree, catalog lines first; tracker/compare/trkcmp_<batch>.txt):
+TAV: exactly 0x005EA010 agree_unverified -> agree_pdb; the five callers stay agree_pdb; 0 new splits.  RESULT: as expected.
+V6:  exactly 0x008EA220 agree_unverified -> agree_pdb; 0 new splits.                                    RESULT: as expected.
+P4:  0 status moves, 0 new splits; 0x013CAA28 stays split_fixable on 3 spellings (the stand-in rewitnessed to 0x00407040, F508-9;
+     0x009A60D0's g_DriveManager, F508-5). 0x00406E30 stays agree_descriptive (self unchanged).              RESULT: as expected.
+V6_hold (0x007498E0) and D8_hold (0x009D5EE0): held, not run.

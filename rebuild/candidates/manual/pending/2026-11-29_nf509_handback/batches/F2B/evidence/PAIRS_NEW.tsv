@@ -1,0 +1,17 @@
+address	symbol	target	class	target_self
+00b7f3b0	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A	01436e14	SELF	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+00b7f3b0	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	SELF	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+00b7f3b0	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z	0098a7f0	SELF	?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z
+00b7f3b0	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z	00989b00	SELF	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKMMMM@Z
+00b7f3b0	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	0098b930	SELF	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z
+00b7f3b0	?UpdateAmbient@CShaderRenderManager@@AAEXXZ	00989760	SELF	?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ	0098a8e0	SELF	?UpdateBoneTransform@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ	00989700	SELF	?UpdateCameraPos@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ	00988a50	SELF	?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	009897c0	SELF	?UpdateFogColour@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ	0098a760	SELF	?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	00988a20	SELF	?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	SELF	?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ	00989640	SELF	?UpdateWorldSpaceFogTransform@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ	0098a540	SELF	?UpdateWorldSpaceLighting@CShaderRenderManager@@AAEXXZ
+00b7f3b0	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z	00b7edf0	SELF	?resize@?$vector@UCPreTransposedBoneMatrix@@V?$allocator@UCPreTransposedBoneMatrix@@@std@@@std@@QAEXIABUCPreTransposedBoneMatrix@@@Z

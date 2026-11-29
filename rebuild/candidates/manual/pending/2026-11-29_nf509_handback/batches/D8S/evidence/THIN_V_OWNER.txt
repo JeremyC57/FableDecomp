@@ -1,0 +1,5 @@
+LEAF A ??1CLoadingMemoryFailureHandler@@UAE@XZ {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 43}
+LEAF B ??1CLoadingMemoryFailureHandler@@UAE@XZ {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 43}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0

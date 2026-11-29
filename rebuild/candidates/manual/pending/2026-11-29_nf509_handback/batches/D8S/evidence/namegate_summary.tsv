@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+009d5ee0	6	5	FAIL X self   agree_unverified ??1CLoadingMemoryFailureHandler@@QAE@XZ		NO_WORSE
+009d8140	5	2	FAIL SHARED_HEADER_AVAILABLE (row) CFailedAllocationHandler: #include "engine/CFailedAllocationHandler.h" | FAIL LOCAL_CLASS _RTL_CRITICAL_SECTION: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CLoadingMemoryFailureHandler: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE
