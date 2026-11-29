@@ -370,3 +370,17 @@ baseline at the same commit; 0 new splits each and combined.
 - **Locks:** HP9 held 512, all released. None of the witness pass's finished chunks had skipped a row; the 10 group rows HP9 held fall in
   later chunks. New rule: a compile-only census takes no lock.
 - **HP10 launched:** slot lists base first (0x00B6CA20, then five bases), the two RHP9-2 headers, one bounded gen_port item, small items.
+
+**NF504 landed** (rulings R504-1..10; hand-back in `pending/2026-11-29_nf504_handback/`). The advisor timed out once and answered on
+the retry. Per batch, each compared with the one before:
+- **c1:** catalog only. 0x01224070 also gets a comment-only `// Leaf: _$E1` line, because recheck reads the leaf after the last `::`.
+  Its einit_thunks hash is renewed. 0 moves.
+- **tp:** 6 template-static thunk units; exactly -1, 0x013CA818, surfaced by the R504-10 hand line after its two binders were compiled.
+  Each datum still has stand-in binders, so none of the units closes yet (NF505 item 2).
+- **d1:** 0x009BD910 needed its edited test copied by hand, because land_scripted copies rows only. Exactly +6. nf298's conditional
+  delete is answered (compiled), so that line closes.
+- **hs:** gen502's scope route (the rows never include CParticleEmitter.h); +4.
+- **i1:** identity CheckForRod / CheckForFish on object order plus body content; +2.
+- **i2:** a registered best guess; 0 moves, because another instantiation folds at that address.
+- **Letters:** the access route lands 0 of 64; 261 of the 305 virtual-only rows are respells (NF505 item 1).
+- **Not landed:** NF504's tracker rule `anchor_thunk504.py` waits for its first rows (R504-7, NF505 item 3).

@@ -170,6 +170,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | HP8 | header lane / 3 | 14 + 3 narrowed | 41 headers compile alone with contract defaults; probe rows 0 -> 50 of 69; 16 rows |
 | 2026-11-29 | NF503 | 8 / 9 | 9 + 20 | 5 thunk units (3 thunks, 3 initializers, 3 datums); scope route 20 of 34; fold tool 0 of 44 (spent) |
 | 2026-11-29 | HP9 | header lane / 3 | 9 | pool ceiling 30 -> 53 of 252 with HP8's headers; header-alone work stops as a stream (RHP9-1) |
+| 2026-11-29 | NF504 | 8 / 9 / 12 | 12 - 1 | thunk binders (d1 +6), CParticleEmitter scope (+4), CheckForRod identity (+2); 0x013CA818 surfaced (-1); access route spent (0 of 64) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:
