@@ -1,0 +1,98 @@
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0121ab3f   WARN RELOC_CONFLICT: _$E2 -> 01228fd9 here, 01228930 in landed 01219f00
+0121ab3f   WARN RELOC_NAME: _$E2 -> 01228fd9 labelled '`anonymous namespace'::`dynamic atexit destructor for 'NEWLINE'`'
+0121ab3f   RELOCATION_MATCH PASS   `dynamic initializer for 'NEWLINE'`
+0121ab5a   WARN RELOC_CONFLICT: _$E2 -> 01228fe3 here, 01228930 in landed 01219f00
+0121ab5a   WARN RELOC_NAME: _$E2 -> 01228fe3 labelled '_global::AtexitDtor_CCharString_at_013b8bac_01228fe3'
+0121ab5a   RELOCATION_MATCH PASS   WEAPON_DESCRIPTION_STRING
+0121ab77   WARN RELOC_CONFLICT: _$E2 -> 01228fed here, 01228930 in landed 01219f00
+0121ab77   WARN RELOC_NAME: _$E2 -> 01228fed labelled '_global::AtexitDtor_CCharString_at_013b8bb0_01228fed'
+0121ab77   RELOCATION_MATCH PASS   AUG_DESCRIPTION_STRING
+0121abb1   WARN RELOC_CONFLICT: _$E2 -> 01229001 here, 01228930 in landed 01219f00
+0121abb1   WARN RELOC_NAME: _$E2 -> 01229001 labelled '_global::AtexitDtor_CCharString_at_013b8bb8_01229001'
+0121abb1   RELOCATION_MATCH PASS   AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M
+0121abce   WARN RELOC_CONFLICT: _$E2 -> 0122900b here, 01228930 in landed 01219f00
+0121abce   WARN RELOC_NAME: _$E2 -> 0122900b labelled '_global::AtexitDtor_CCharString_at_013b8bbc_0122900b'
+0121abce   RELOCATION_MATCH PASS   AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R
+0121abeb   WARN RELOC_CONFLICT: _$E2 -> 01229015 here, 01228930 in landed 01219f00
+0121abeb   WARN RELOC_NAME: _$E2 -> 01229015 labelled '_global::AtexitDtor_CCharString_at_013b8bc0_01229015'
+0121abeb   RELOCATION_MATCH PASS   AUGMENTATIONS_MENU_ENTRY_NAME
+0121e0c0   WARN RELOC_CONFLICT: _$E2 -> 012293a0 here, 01228930 in landed 01219f00
+0121e0c0   WARN RELOC_NAME: _$E2 -> 012293a0 labelled '_global::AtexitDtor_CCharString_at_013baaf8_012293a0'
+0121e0c0   RELOCATION_MATCH PASS   MAIN_SIGN_POST_DEF_NAME
+0121e0e0   WARN RELOC_CONFLICT: _$E2 -> 012293b0 here, 01228930 in landed 01219f00
+0121e0e0   WARN RELOC_NAME: _$E2 -> 012293b0 labelled '_global::AtexitDtor_CCharString_at_013baafc_012293b0'
+0121e0e0   RELOCATION_MATCH PASS   DRESSING_SIGN_POST_DEF_NAME
+0121e100   WARN RELOC_CONFLICT: _$E2 -> 012293c0 here, 01228930 in landed 01219f00
+0121e100   WARN RELOC_NAME: _$E2 -> 012293c0 labelled '_global::AtexitDtor_CCharString_at_013bab00_012293c0'
+0121e100   RELOCATION_MATCH PASS   MAIN_OWNED_SIGN_POST_DEF_NAME
+0121e120   WARN RELOC_CONFLICT: _$E2 -> 012293d0 here, 01228930 in landed 01219f00
+0121e120   WARN RELOC_NAME: _$E2 -> 012293d0 labelled '_global::AtexitDtor_CCharString_at_013bab04_012293d0'
+0121e120   RELOCATION_MATCH PASS   MAIN_RENT_SIGN_POST_DEF_NAME
+0121ed00   WARN RELOC_NAME: _SDoorOpenAnim -> 013bad34 labelled 'g_DoorOpenAnimName'
+0121ed00   WARN RELOC_CONFLICT: _$E2 -> 012299e0 here, 01228930 in landed 01219f00
+0121ed00   WARN RELOC_NAME: _$E2 -> 012299e0 labelled '_global::AtexitDtor_CCharString_at_013bad34_012299e0'
+0121ed00   RELOCATION_MATCH PASS   SDoorOpenAnim
+0121ed20   WARN RELOC_NAME: _SDoorCloseAnim -> 013bad38 labelled 'g_DoorCloseAnimName'
+0121ed20   WARN RELOC_CONFLICT: _$E2 -> 012299f0 here, 01228930 in landed 01219f00
+0121ed20   WARN RELOC_NAME: _$E2 -> 012299f0 labelled '_global::AtexitDtor_CCharString_at_013bad38_012299f0'
+0121ed20   RELOCATION_MATCH PASS   SDoorCloseAnim
+01224680   WARN RELOC_CONFLICT: _$E2 -> 0122acd0 here, 01228930 in landed 01219f00
+01224680   WARN RELOC_NAME: _$E2 -> 0122acd0 labelled '_global::AtexitDtor_CCharString_at_01436ec4_0122acd0'
+01224680   RELOCATION_MATCH PASS   SeaStaticMapBankFileName
+012246a0   WARN RELOC_CONFLICT: _$E2 -> 0122ace0 here, 01228930 in landed 01219f00
+012246a0   WARN RELOC_NAME: _$E2 -> 0122ace0 labelled '_global::AtexitDtor_CCharString_at_01436ec8_0122ace0'
+012246a0   RELOCATION_MATCH PASS   WaterStaticMapBankFileName
+012246c0   WARN RELOC_CONFLICT: _$E2 -> 0122acf0 here, 01228930 in landed 01219f00
+012246c0   WARN RELOC_NAME: _$E2 -> 0122acf0 labelled '_global::AtexitDtor_CCharString_at_01436ecc_0122acf0'
+012246c0   RELOCATION_MATCH PASS   CommonStaticMapHeaderEntryName
+01228fd9   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'NEWLINE'`
+01228fe3   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8bac_01228fe3
+01228fed   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8bb0_01228fed
+01229001   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8bb8_01229001
+0122900b   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8bbc_0122900b
+01229015   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8bc0_01229015
+012293a0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baaf8_012293a0
+012293b0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013baafc_012293b0
+012293c0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bab00_012293c0
+012293d0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bab04_012293d0
+012299e0   WARN RELOC_NAME: _SDoorOpenAnim -> 013bad34 labelled 'g_DoorOpenAnimName'
+012299e0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad34_012299e0
+012299f0   WARN RELOC_NAME: _SDoorCloseAnim -> 013bad38 labelled 'g_DoorCloseAnimName'
+012299f0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bad38_012299f0
+0122acd0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_01436ec4_0122acd0
+0122ace0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_01436ec8_0122ace0
+0122acf0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_01436ecc_0122acf0
+
+WINS: 30
+  0121ab3f RELOCATION_MATCH StaticInitialization::_$E1
+  0121ab5a RELOCATION_MATCH _static_init::_$E1
+  0121ab77 RELOCATION_MATCH _static_init::_$E1
+  0121abb1 RELOCATION_MATCH _static_init::_$E1
+  0121abce RELOCATION_MATCH _static_init::_$E1
+  0121abeb RELOCATION_MATCH _static_init::_$E1
+  0121e0c0 RELOCATION_MATCH _static_init::_$E1
+  0121e0e0 RELOCATION_MATCH _static_init::_$E1
+  0121e100 RELOCATION_MATCH _static_init::_$E1
+  0121e120 RELOCATION_MATCH _static_init::_$E1
+  0121ed00 RELOCATION_MATCH _static_init::_$E1
+  0121ed20 RELOCATION_MATCH _static_init::_$E1
+  01224680 RELOCATION_MATCH _static_init::_$E1
+  012246a0 RELOCATION_MATCH _static_init::_$E1
+  012246c0 RELOCATION_MATCH _static_init::_$E1
+  01228fd9 RELOCATION_MATCH _global::_$E2
+  01228fe3 RELOCATION_MATCH _global::_$E2
+  01228fed RELOCATION_MATCH _global::_$E2
+  01229001 RELOCATION_MATCH _global::_$E2
+  0122900b RELOCATION_MATCH _global::_$E2
+  01229015 RELOCATION_MATCH _global::_$E2
+  012293a0 RELOCATION_MATCH _global::_$E2
+  012293b0 RELOCATION_MATCH _global::_$E2
+  012293c0 RELOCATION_MATCH _global::_$E2
+  012293d0 RELOCATION_MATCH _global::_$E2
+  012299e0 RELOCATION_MATCH _global::_$E2
+  012299f0 RELOCATION_MATCH _global::_$E2
+  0122acd0 RELOCATION_MATCH _global::_$E2
+  0122ace0 RELOCATION_MATCH _global::_$E2
+  0122acf0 RELOCATION_MATCH _global::_$E2

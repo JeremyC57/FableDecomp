@@ -592,6 +592,23 @@ def main():
                 if (_hh == _x[6].strip() and _ds == "_" + _X and _procs["egor"].get(_X) == {_o} and _procs["fablewin"].get(_X) == {_fo}
                         and _o.replace("\\", "/").split("/")[-1].lower() == _fo.replace("\\", "/").split("/")[-1].lower()):
                     anch[_r] = _X
+        # NF505 (R505-6, R504-7): the thunks of anchored file-static initializers. thunk -> owner, from einit_thunks.tsv lines whose owner is
+        # anchored, whose hash matches the owner now, and whose thunk row is an Option S thin row of that owner (it #includes the owner's file).
+        # The thunk address on each line comes from the owner's compiled `push offset _$E2` relocation (einitev505.py), never a body match.
+        anch_th = {}
+        _cp4 = P("rebuild", "oracles", "einit_thunks.tsv")
+        if anch and os.path.exists(_cp4):
+            for _l in open(_cp4, encoding="utf-8").read().splitlines()[1:]:
+                _x = _l.split("\t")
+                if len(_x) < 3: continue
+                _r4 = _x[0].strip().lower().replace("0x", "").zfill(8); _t4 = _x[1].strip().lower().replace("0x", "").zfill(8)
+                if _r4 not in anch or _r4 not in ent or _t4 not in ent: continue
+                if row_sha1(ent[_r4]["Source"]) != _x[2].strip(): continue
+                try:
+                    _tt = open(P("rebuild", "src", "compiled", ent[_t4]["Source"]), encoding="utf-8", errors="replace").read()
+                except OSError:
+                    continue
+                if ent[_r4]["Source"] in _COMPILED_INC.findall(re.sub(r"//[^\n]*", "", _tt)): anch_th[_t4] = _r4
         def _agrees(d, s=None):
             r = rec.get(d, {})
             return r.get("status") == "agree_pdb" and (s is None or r.get("pdb_spelling") == s)
@@ -604,6 +621,8 @@ def main():
                     continue
                 ds = datums.get(t2, set())
                 if not ds and t2 in anch:   # R502-4: the anchor list's admission check certified one file-static datum, X (anchor_witness.py)
+                    e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"; continue
+                if not ds and t2 in anch_th:   # R505-6: the thunk of an anchored file-static initializer (Option S thin row on its owner)
                     e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"; continue
                 if ds and all(rec.get(d, {}).get("status") == "agree_pdb" for d in ds):
                     e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"

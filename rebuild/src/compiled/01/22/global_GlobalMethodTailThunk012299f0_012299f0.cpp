@@ -1,12 +1,9 @@
-// Leaf: ?GlobalMethodTailThunk_012299f0@@YIXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x012299F0, `mov ecx,offset 0x013BAD38 ; jmp ??1CCharString@@QAE@XZ`: the atexit destructor of the
-//   `anonymous namespace'::SDoorCloseAnim (agentFAM09; was g_DoorCloseAnimName) (its dynamic initializer is landed at the matching 0x0121EDxx row). agentNF13: the object and the
-//   destructor now bind their real spellings (was g_AutoTinyThunkObject_013bad38 / AutoTinyThunkTarget::Invoke); the thunk's own
-//   name is the family's (a compiler-generated `??__F` function: no source name).
-#include "fable_string.h"      // CCharString: ~CCharString @ 0x0099EAE0
-
-namespace { extern const CCharString SDoorCloseAnim; }      // 0x013BAD38
-void __fastcall GlobalMethodTailThunk_012299f0()
-{
-    SDoorCloseAnim.~CCharString();
-}
+// `anonymous namespace'::`dynamic atexit destructor for 'SDoorCloseAnim'' -- run the owner TU's datum destructor at exit (`mov ecx,offset SDoorCloseAnim ; jmp` the class destructor)
+// Leaf: _$E2
+// Retail: Fable.exe (TLC, VC7.1) @ 0x012299F0; registered with atexit by the dynamic initializer 0x0121ED20 (its compiled `_$E1` relocates
+//   `push offset _$E2` to this address: NF505 einitev505, the retail push operand).
+// Identity (NF505 item 3, R502-7 / F504-5): Ego_r.pdb release\tc_door.obj and FableWin.pdb debug\tc_door.obj list this proc string; the owner is anchored
+//   (rebuild/oracles/einit_anchors.tsv, X = SDoorCloseAnim). Was the stand-in ?GlobalMethodTailThunk_012299f0@@YIXXZ.
+// TU (Option S, owner 0x0121ED20): the compiler emits this function as _$E2 from the datum's definition in its initializer's
+//   translation unit, included below with no code of its own.
+#include "../src/compiled/01/21/staticinit_SDoorCloseAnim_0121ed20.cpp"

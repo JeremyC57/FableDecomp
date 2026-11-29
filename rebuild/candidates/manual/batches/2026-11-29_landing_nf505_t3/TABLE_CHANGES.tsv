@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SDoorOpenAnim@?A0xf22b0a87@@3VCCharString@@B	013bad34	012299e0	NF505 T3: the thin row's _$E2 binds the owner's file-static datum (TU-local, not a table binding: R501-4); the stand-in spelling is gone
+delete	?SDoorCloseAnim@?A0xea0ba4e8@@3VCCharString@@B	013bad38	012299f0	NF505 T3: the thin row's _$E2 binds the owner's file-static datum (TU-local, not a table binding: R501-4); the stand-in spelling is gone
