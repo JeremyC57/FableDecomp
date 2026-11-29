@@ -1,32 +1,19 @@
+// Test for the row at 0x0047CFC2: CUserProfileManager::GetSoundVolume() const on the shared header class (HP3 header port), driven on a
+// zeroed 0x140-byte profile image (the retail sizeof) with UseNewProfileValues (+0x0C) clear and set.
 #include <cstdio>
-
-class CUserProfileManager { public:
-    char pad0[0xc];
-    char flag;
-    char pad1[0x24 - 0xd];
-    float sensA;
-    char pad2[0xe4 - 0x28];
-    float sensB;
-};
-
-float __fastcall GetCameraSensitivity(CUserProfileManager *self)
-{
-    if (self->flag != 0)
-        return self->sensB;
-    return self->sensA;
-}
-
+#include <cstring>
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_VOLUME
+#include "engine/CUserProfileManager.h"
 int main()
 {
-    CUserProfileManager m;
-    m.sensA = 1.5f;
-    m.sensB = 9.25f;
-
-    m.flag = 0;
-    float r0 = GetCameraSensitivity(&m);
-    m.flag = 1;
-    float r1 = GetCameraSensitivity(&m);
-
+    static unsigned char image[0x140];
+    std::memset(image, 0, sizeof(image));
+    *(float*)(image + 0x24) = 1.5f;
+    *(float*)(image + 0xe4) = 9.25f;
+    const CUserProfileManager* profile = (const CUserProfileManager*)image;
+    float r0 = profile->GetSoundVolume();
+    image[0x0c] = 1;
+    float r1 = profile->GetSoundVolume();
     if (r0 == 1.5f && r1 == 9.25f) {
         printf("OK_0x0047cfc2\n");
         return 0;

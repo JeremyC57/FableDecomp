@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0079dcb0   WARN STANDIN_LEAF ?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ (catalog C3DMeshInfo::HasPhysicsMesh; names another function)
+0079dcb0   MATCH            PASS   HasPhysicsMesh
+
+WINS: 1
+  0079dcb0 MATCH C3DMeshInfo::?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ

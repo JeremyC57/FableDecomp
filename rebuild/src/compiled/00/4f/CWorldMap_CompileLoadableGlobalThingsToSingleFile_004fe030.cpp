@@ -124,7 +124,6 @@ class CWorldMap { public:
     CMapInfoArray Maps;                                // +0x20
     protected:
     void LoadLoadableGlobalThingsForLevel(long map);
-    public:
    // 0x004FBF60
     void CompileLoadableGlobalThingsToSingleFile(const CWideString& filename);
 };
@@ -165,3 +164,6 @@ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filen
     CDiskFileWin32 file(filename, FILE_ACCESS_WRITE, 2);
     script.SaveToFile((CAFile&)file);
 }
+// Naming (HP3, 2026-11-29; R491-1 header unit with the binder 0x00507C30): the self is protected in Ego_r.pdb + FableWin.pdb
+//   (?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z); the local model now declares it protected (was QAE). engine/CWorldMap.h takes the matching add-only
+//   opt-in FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED, which 0x00507C30 defines.

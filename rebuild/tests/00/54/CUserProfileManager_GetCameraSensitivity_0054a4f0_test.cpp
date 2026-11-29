@@ -1,6 +1,23 @@
+// Test for the row at 0x0054A4F0: CUserProfileManager::GetMusicVolume() const on the shared header class (HP3 header port), driven on a
+// zeroed 0x140-byte profile image (the retail sizeof) with UseNewProfileValues (+0x0C) clear and set.
 #include <cstdio>
-float __fastcall fn_0054a4f0(char* self){ if(self[0xc]) return *(float*)(self+0xe8); return *(float*)(self+0x28); }
-int main(){ char b[0x200]={0}; b[0xc]=1; *(float*)(b+0xe8)=2.5f; *(float*)(b+0x28)=1.5f;
- if(fn_0054a4f0(b)!=2.5f){ printf("0054a4f0_TEST FAIL\n"); return 1; }
- b[0xc]=0; if(fn_0054a4f0(b)!=1.5f){ printf("0054a4f0_TEST FAIL\n"); return 1; }
- printf("0054a4f0_TEST PASS\n"); return 0; }
+#include <cstring>
+#define FABLE_RETAIL_CUSERPROFILEMANAGER
+#include "fable_user_profile.h"
+int main()
+{
+    static unsigned char image[0x140];
+    std::memset(image, 0, sizeof(image));
+    *(float*)(image + 0x28) = 1.5f;
+    *(float*)(image + 0xe8) = 9.25f;
+    const CUserProfileManager* profile = (const CUserProfileManager*)image;
+    float r0 = profile->GetMusicVolume();
+    image[0x0c] = 1;
+    float r1 = profile->GetMusicVolume();
+    if (r0 == 1.5f && r1 == 9.25f) {
+        printf("0054a4f0_TEST PASS\n");
+        return 0;
+    }
+    printf("FAIL r0=%f r1=%f\n", r0, r1);
+    return 1;
+}

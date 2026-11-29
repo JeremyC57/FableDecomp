@@ -4,8 +4,9 @@
 // Leaf: ?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D5BF0, length 314 bytes, plain `ret`.
 // Callees: CCriticalSectionLock ctor 0x00A62920 / dtor 0x00A629A0, CMovableResourceMemoryPool::FreeResource 0x00A62ED0 (through the
-// expanded CBankFileAsyncData::FreeBuffer, whose out-of-line copy is the landed 0x009D5410; its real body is repeated here as the
-// inline it is in retail), the STLport _Rb_tree<CBankFileAsyncData*>::insert_unique(const V&) 0x009D7CF0 (out of line).
+// expanded CBankFileAsyncData::FreeBuffer, whose out-of-line copy is the landed 0x009D5410; its inline body is
+// engine/CBankFileAsyncData.h's FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER_BODY, HP3 2026-11-29: it was repeated here as a row-local
+// inline before), the STLport _Rb_tree<CBankFileAsyncData*>::insert_unique(const V&) 0x009D7CF0 (out of line).
 // Layout: engine/CBankFileAsync.h (AsyncDataInstances +0x128, ReadsToRestart +0x134, LastRestartingData +0x140, CriticalSection
 // +0x14C) and engine/CBankFileAsyncData.h (Finished +0x44 / AllowRestart +0x46, declared there as retail has them).
 // Shape: set::upper_bound and the iterator's ++ (_Rb_global::_M_increment) are expanded; end() is hoisted into edi. The STLport
@@ -29,19 +30,11 @@
 #define FABLE_RETAIL_STLP_SET_UPPER_BOUND
 #define FABLE_RETAIL_CBANKFILEASYNC_HANDLEFAILEDALLOCATION
 #define FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER_BODY
 #include "engine/CBankFileAsyncData.h"
 #include "engine/CBankFileAsync.h"
 #include "engine/CCriticalSectionLock.h"
 #include "engine/CMovableResourceMemoryPool.h"
-inline void CBankFileAsyncData::FreeBuffer()       // 0x009D5410 (landed; expanded here)
-{
-    if (MemoryPool && MemoryHandle != -1) {
-        MemoryPool->FreeResource(MemoryHandle);
-        MemoryHandle = -1;
-        Buffer = 0;
-        Data = 0;
-    }
-}
 bool CBankFileAsync::HandleFailedAllocation()
 {
     CCriticalSectionLock lock(CriticalSection, false);

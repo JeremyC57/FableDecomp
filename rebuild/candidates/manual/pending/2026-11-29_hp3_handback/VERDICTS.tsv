@@ -1,0 +1,33 @@
+address	unit	verdict	grade_head_strict -> new_strict (non-strict where strict stops)	objcmp HEAD v new	note
+0047cfc2	profile_volume	LAND pending Q1	HEADER_POLICY -> MATCH PASS (strict-leaf MATCH)	leaf raw-equal; strong free self -> pick-any ?GetSoundVolume + TU-local helper	size pragma above the VOLUME include
+0047cfd3	profile_volume	LAND pending Q1	HEADER_POLICY -> MATCH PASS (strict-leaf MATCH)	leaf raw-equal; strong -> pick-any ?GetDialogueVolume + helper	
+0054a510	profile_volume	LAND pending Q1	HEADER_POLICY -> MATCH PASS (strict-leaf MATCH)	leaf raw-equal; strong free self -> pick-any ?GetCameraSensitivity@CUserProfileManager@@QBEMXZ + helper	CYLINDER_INPUT block
+0054a4f0	profile_volume	LAND pending Q1	MATCH -> MATCH PASS (strict-leaf MATCH)	leaf raw-equal; strong ?fn_0054a4f0 -> pick-any ?GetMusicVolume + helper	fable_user_profile.h, no header edit
+00621720	profile_volume	LAND pending Q1/Q2	HEADER_POLICY -> HEADER_POLICY (non-strict RELOCATION_MATCH PASS)	leaf raw-equal; graded symbol same; pick-any copies GetSFXVolume / GetMusicVolume -> GetSoundVolume / GetDialogueVolume	local-model respell (NAME_FIXES)
+00621c80	profile_volume	LAND pending Q1/Q2	HEADER_POLICY -> HEADER_POLICY (non-strict RELOCATION_MATCH PASS)	as 0x00621720	
+00437470	profile_gamma	LAND	HEADER_POLICY -> MATCH PASS (strict-leaf MATCH)	leaf raw-equal; strong ?Get@T@@QAEMXZ -> pick-any ?GetGamma + helper	the 0x00439070 copy is EQ (NF493's NEQ was an unoptimised census object)
+00437490	profile_gamma	LAND	HEADER_POLICY -> MATCH PASS (strict-leaf MATCH)	leaf raw-equal; strong ?Get@T@@QAEMXZ -> pick-any ?GetHUDAlpha + helper	
+009d5410	freebuffer	LAND	HEADER_POLICY -> RELOCATION_MATCH PASS (strict-leaf RELOCATION_MATCH)	leaf raw-equal; strong QAE -> pick-any ?FreeBuffer@CBankFileAsyncData@@AAEXXZ + access-device helper (pick-any)	needs HEADERS/engine/CBankFileAsyncData.h
+009d5bf0	freebuffer	LAND	RELOCATION_MATCH -> RELOCATION_MATCH PASS	leaf raw-equal; symbol table identical (DEF 0, UND 0)	body moved into the header opt-in
+009897c0	fogcolour	LAND	MATCH (stand-in view class) -> MATCH PASS on the header class	leaf raw-equal; stand-in self -> strong ?UpdateFogColour@CShaderRenderManager@@AAEXXZ; + pick-any ??0CRGBFloatColour@@QAE@MMMM@Z (NOADDR, header inline)	test changed (it links the row object)
+0079dcb0	shieldactive	LAND	HEADER_POLICY -> MATCH PASS	leaf raw-equal; ?IsSet@T@@QAE_NXZ -> ?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ	needs HEADERS/engine/CTCPhysicalShieldSpell.h; closes T3 line 412 (nf296)
+004fca50	worldmap_protected	LAND	HEADER_POLICY -> HEADER_POLICY (non-strict MATCH PASS)	leaf raw-equal; QAE -> IAE	local-model access flip
+004fdbc0	worldmap_protected	LAND	HEADER_POLICY -> HEADER_POLICY (non-strict RELOCATION_MATCH PASS)	leaf raw-equal; QAE -> IAE	local-model access flip
+004fe030	worldmap_protected	LAND	HEADER_POLICY -> HEADER_POLICY (non-strict RELOCATION_MATCH PASS)	leaf raw-equal; QAE -> IAE	local-model access flip
+00507c30	worldmap_protected	LAND	RELOCATION_MATCH -> RELOCATION_MATCH PASS	leaf raw-equal; UND: the 3 QAE spellings -> IAE	needs HEADERS/engine/CWorldMap.h
+00bf6530	bgtree_private	LAND	HEADER_POLICY -> HEADER_POLICY (non-strict RELOCATION_MATCH PASS)	leaf raw-equal; QAE -> AAE	local-model access flip
+00bf65b0	bgtree_private	LAND	HEADER_POLICY -> HEADER_POLICY (non-strict RELOCATION_MATCH PASS)	leaf raw-equal; QAE -> AAE	local-model access flip
+00bf8030	bgtree_private	LAND	HEADER_POLICY -> HEADER_POLICY (non-strict RELOCATION_MATCH PASS)	leaf raw-equal; UND QAE -> AAE (both)	local-model access flip
+00bf8810	bgtree_private	LAND pending Q3	DIFFER(794v912) PASS -> DIFFER(794v912) PASS	leaf raw-equal; UND QAE_NK -> AAE_NJ (both)	landed DIFFER (behaviour) row, no worse; test changed; needs HEADERS/candidates/background_tree_static_lod_compiled.h
+00919a30	-	HELD	-	-	Q6: the three ICF losers wearing BoughtSomething need identities first
+00a02140	-	HELD	-	-	Q5: unit also needs 0x00A62E40 / 0x00A02170 / 0x00A028B0 and a friend line
+00408c90	-	HELD (Q7)	-	-	pointer -> reference retype (CUserProfileManager.h:184); callers T3 / RESERVED
+00540320	-	HELD (Q7)	-	-	R495-W: already the PDB name in G spelling; close the line (Q7a)
+0054f4b0	-	HELD (Q7)	-	-	R495-W: already the PDB name in G spelling; close the line (Q7a)
+00560bb0	-	HELD (Q7)	-	-	std::char_traits class key U v V (STL family, Q7b)
+005dc020	-	HELD (Q7)	-	-	PDB return is a Dinkumware iterator (STL family, Q7b)
+0083fce0	-	HELD (Q7)	-	-	std::char_traits class key U v V (STL family, Q7b)
+00bdd0e0	-	HELD (Q7)	-	-	class-type stand-in in a candidates header stub (R491-4 family)
+00beaa30	-	HELD (Q7)	-	-	identity research (self claims 0x009D5630's member)
+00bebed0	-	HELD (Q7)	-	-	SI -> CI plus a class-key change in a template argument: not examined further
+note	-	-	-	-	Independence: 0x0054A510 does not depend on Q1 (its only other copy, in 0x0085C470, is EQ). 0x00BF6530 / 0x00BF65B0 / 0x00BF8030 are local-model flips that need neither the header nor Q3; only 0x00BF8810 needs them. profile_gamma, freebuffer, fogcolour, shieldactive and worldmap_protected need no ruling.

@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+004fca50	ACCEPT	?IsMapPlacementPositionFree@CWorldMap@@QAE_NABVC2DBoxI@@@Z	?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z	HP3 item 3 (R491-1): CWorldMap.h LOADFROMFILE_PROTECTED; selves protected (IAE), binder 0x00507C30 defines the opt-in
+004fdbc0	ACCEPT	?LoadLoadableGlobalThings@CWorldMap@@QAEXXZ	?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ	HP3 item 3 (R491-1): CWorldMap.h LOADFROMFILE_PROTECTED; selves protected (IAE), binder 0x00507C30 defines the opt-in
+004fe030	ACCEPT	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@QAEXABVCWideString@@@Z	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	HP3 item 3 (R491-1): CWorldMap.h LOADFROMFILE_PROTECTED; selves protected (IAE), binder 0x00507C30 defines the opt-in
+00507c30	ACCEPT	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	HP3 item 3 (R491-1): CWorldMap.h LOADFROMFILE_PROTECTED; selves protected (IAE), binder 0x00507C30 defines the opt-in

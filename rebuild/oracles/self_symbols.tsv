@@ -527,8 +527,8 @@ address	symbol	status	leaf_given
 004372a0	?GetWidth@CTexture@@QBEKK@Z	RELOCATION_MATCH	GetWidth@CTexture
 004372c0	?GetHeight@CTexture@@QBEKK@Z	RELOCATION_MATCH	GetHeight@CTexture
 00437460	?Get@T@@QAEHXZ	MATCH	sub_00437460
-00437470	?Get@T@@QAEMXZ	MATCH	GetCameraSensitivity
-00437490	?Get@T@@QAEMXZ	MATCH	GetCameraSensitivity
+00437470	?GetGamma@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
+00437490	?GetHUDAlpha@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 004374b0	?Open@CPlayerGui@@QAEXXZ	MATCH	Open@CPlayerGui
 004374d0	?ForceOpen@CPlayerGui@@QAEXXZ	MATCH	ForceOpen@CPlayerGui
 004374f0	?HasPhysicsMesh@T@@QAE_NXZ	MATCH	IsOpen
@@ -1921,8 +1921,8 @@ address	symbol	status	leaf_given
 0047cebd	??_GCActionParam@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0047cef3	??_GCActionParam@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0047cf3f	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXPAVCMemoryDataInputStream@@PAVC3DVector@@@Z	RELOCATION_MATCH	TransferBinaryIn
-0047cfc2	?GetCameraSensitivity@@YIMPAVCUserProfileManager@@@Z	MATCH	GetCameraSensitivity
-0047cfd3	?GetCameraSensitivity@CUserProfileManager@@QAEMXZ	MATCH	GetCameraSensitivity
+0047cfc2	?GetSoundVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
+0047cfd3	?GetDialogueVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 0047cfee	?BoughtSomething@CAIStateGroup_BuyFromSeller@@QAEXXZ	RELOCATION_MATCH	BoughtSomething
 0047d012	?ConfirmedVideoOptionsChanged@CTCInGameMenu@@QAEXXZ	RELOCATION_MATCH	ConfirmedVideoOptionsChanged
 0047d1ac	?DrawPreparePrimitivesForRendering@CTCInGameMenu@@QAEXABUCDrawPrepareContext@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
@@ -4167,7 +4167,7 @@ address	symbol	status	leaf_given
 004fc690	?GetMapPos@CWorldMap@@QAE?AVC2DCoordI@@J@Z	MATCH	GetMapPos
 004fc8a0	?SetRegionAsLoaded@CWorldMap@@QAEXJABVCCharString@@@Z	RELOCATION_MATCH	SetRegionAsLoaded
 004fc9c0	?SetMapPlacement@CWorldMap@@IAEXABVC2DBoxI@@J@Z	MATCH	?SetMapPlacement@CWorldMap@@IAEXABVC2DBoxI@@J@Z
-004fca50	?IsMapPlacementPositionFree@CWorldMap@@QAE_NABVC2DBoxI@@@Z	MATCH	IsMapPlacementPositionFree
+004fca50	?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z	MATCH	IsMapPlacementPositionFree
 004fcac0	?ChangeMapPlacementValuesTo@CWorldMap@@IAEXJJ@Z	MATCH	?ChangeMapPlacementValuesTo@CWorldMap@@IAEXJJ@Z
 004fcb30	?GetMinPlayerDistanceFromMap@CWorldMap@@IBEJJ@Z	RELOCATION_MATCH	?GetMinPlayerDistanceFromMap@CWorldMap@@IBEJJ@Z
 004fcbb0	?M@S@@QAEXH@Z	MATCH	ActivateTopology
@@ -4180,11 +4180,11 @@ address	symbol	status	leaf_given
 004fd000	?IsMapLoadedOnPlayerProximity@S@@QAEDH@Z	MATCH	IsMapLoadedOnPlayerProximity
 004fd020	?ConsVal_ParticleMorphs@@YIXPAUObj@@HH@Z	RELOCATION_MATCH	CEntry>_const&>
 004fdab0	?SetAsUsingWAD@CWorldMap@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	SetAsUsingWAD
-004fdbc0	?LoadLoadableGlobalThings@CWorldMap@@QAEXXZ	RELOCATION_MATCH	LoadLoadableGlobalThings
+004fdbc0	?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ	RELOCATION_MATCH	LoadLoadableGlobalThings
 004fdde0	?Clear@CMapInfo@@QAEXXZ	RELOCATION_MATCH	Clear
 004fde50	??0CMapInfo@@QAE@XZ	RELOCATION_MATCH	??0CMapInfo@
 004fde80	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	SaveGameState
-004fe030	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@
+004fe030	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	RELOCATION_MATCH	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@
 004fe510	?ApplyScriptedMapBrushByName@CMapBrushOwner004fe510@@QAEXABVCCharString@@J@Z	RELOCATION_MATCH	ApplyScriptedMapBrushByName
 004fe550	?ApplyScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@_N@Z	RELOCATION_MATCH	?ApplyScriptedMapBrush@CWorldMap@@
 004fe630	?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	RELOCATION_MATCH	GetNavigationSectionOffsetInFile
@@ -4210,6 +4210,7 @@ address	symbol	status	leaf_given
 00506c40	?GetLevelStaticMapChecksum@CWorldMap@@QBEKABVCCharString@@@Z	RELOCATION_MATCH	GetLevelStaticMapChecksum
 00506d40	?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	LoadRegionGraph
 00506f30	?AddLevelFromFile@CWorldMap@@IAEJABVC2DCoordI@@ABVCCharString@@@Z	RELOCATION_MATCH	?AddLevelFromFile@CWorldMap@@IAEJABVC2DCoordI@@ABVCCharString@@@Z
+00507c30	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z	RELOCATION_MATCH	?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
 0050af10	?ActivateNavMap@CWorldMap@@QAEXJ@Z	RELOCATION_MATCH	ActivateNavMap
 0050b420	??0CWADBank@@QAE@XZ	RELOCATION_MATCH	??0CWADBank@
 0050b440	?NotifyPostEntriesLoaded@CBankFile@@MAEXXZ	MATCH	?NotifyPostEntriesLoaded@CBankFile@@MAEXXZ
@@ -4827,8 +4828,8 @@ address	symbol	status	leaf_given
 0054a2a0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@
 0054a440	?ScalarDeletingDestructor@CTextSlider@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0054a480	??_GCActionParam@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-0054a4f0	?fn_0054a4f0@@YIMPAD@Z	MATCH	GetCameraSensitivity
-0054a510	?GetCameraSensitivity@@YIMPAVCUserProfileManager@@@Z	MATCH	GetCameraSensitivity
+0054a4f0	?GetMusicVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
+0054a510	?GetCameraSensitivity@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 0054a530	?GetTextureDetail@CUserProfileManager@@QBEMXZ	MATCH	?GetTextureDetail@CUserProfileManager@@QBEMXZ
 0054a570	?fn_0054a570@@YIMPAD@Z	MATCH	GetCameraSensitivity
 0054a590	?GetMeshDetail@CUserProfileManager@@QBEMXZ	MATCH	?GetMeshDetail@CUserProfileManager@@QBEMXZ
@@ -6525,6 +6526,8 @@ address	symbol	status	leaf_given
 0061b530	?ProcessInventoryInputUp@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	ProcessInventoryInputUp
 0061b560	?ProcessInventoryInputDown@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	ProcessInventoryInputDown
 0061b5f0	?CTCInventoryQuests_ProcessButtonBReleased@@YIXPAVCTCInventoryQuests@@@Z	RELOCATION_MATCH	ProcessButtonBReleased
+00621720	?CloseInventoryPC@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	?CloseInventoryPC@CTCInventoryQuests@@QAEXXZ
+00621c80	?CloseInventory@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventoryQuests@@QAEXXZ
 00623110	??$fill@PAU?$pair@MVCWideString@@@std@@U12@@std@@YIXPAU?$pair@MVCWideString@@@0@0ABU10@@Z	RELOCATION_MATCH	??$fill@PAU?$pair@MVCWideString@@@std@@
 006231b0	??$__uninitialized_fill_n@PAVCQuestCardItem@@IV1@@std@@YIPAVCQuestCardItem@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCQuestCardItem@@IV1@@std@@
 006232f0	??$swap@VCTestQuest@@@std@@YIXAAVCTestQuest@@0@Z	RELOCATION_MATCH	??$swap@
@@ -10948,7 +10951,7 @@ address	symbol	status	leaf_given
 0079dc20	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@YI_NABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z	RELOCATION_MATCH	IS_THING_ALIVE
 0079dc60	?GetClassTypeName@CTCBulletTime@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBulletTime@@UBE?AVCCharString@@XZ
 0079dc90	?CTCBulletTime_scalar_deleting_destructor@@YIPAXPAVCTCBulletTime@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0079dcb0	?IsSet@T@@QAE_NXZ	MATCH	HasPhysicsMesh
+0079dcb0	?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ	MATCH	HasPhysicsMesh
 0079dd80	?Contains@CTreeOwner_0079dd80@@QAEJJ@Z	RELOCATION_MATCH	Contains
 0079e250	?TakeDamage@CTCPhysicalShieldSpell@@QAEXM@Z	RELOCATION_MATCH	TakeDamage
 0079e300	?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	CancelMove
@@ -17296,7 +17299,7 @@ address	symbol	status	leaf_given
 009896b0	?SetShadowTextureTransform@CShaderRenderManager@@QAEXABVCMatrix4x4@@@Z	RELOCATION_MATCH	SetShadowTextureTransform
 009896d0	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z	MATCH	SetUserVertexShaderConstants
 00989760	?UpdateAmbient@CShaderRenderManagerUpdateAmbientView@@QAEXXZ	DIFFER(85v85)	UpdateAmbient
-009897c0	?UpdateFogColour@CShaderRenderManagerUpdateFogColourView@@QAEXXZ	MATCH	UpdateFogColour
+009897c0	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	MATCH	UpdateFogColour
 00989910	?SetShadowFadeTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	MATCH	SetShadowFadeTransform
 00989960	?SetShadowFadeFactors@CShaderRenderManager@@QAEXMMM@Z	MATCH	SetShadowFadeFactors
 009899b0	?SetShadowSpotLightFallloffParameters@CShaderRenderManager@@QAEXABVCMatrix3x4@@MMABVCRGBFloatColour@@@Z	RELOCATION_MATCH	SetShadowSpotLightFallloffParameters
@@ -18057,7 +18060,7 @@ address	symbol	status	leaf_given
 009d5200	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z	RELOCATION_MATCH	OpenFileReadWrite
 009d5240	?SetEnableFailureHandling@CBankFileAsync@@SIX_N@Z	RELOCATION_MATCH	SetEnableFailureHandling
 009d52d0	?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	RELOCATION_MATCH	SetupBuffer
-009d5410	?FreeBuffer@CBankFileAsyncData@@QAEXXZ	RELOCATION_MATCH	FreeBuffer
+009d5410	?FreeBuffer@CBankFileAsyncData@@AAEXXZ	RELOCATION_MATCH	FreeBuffer
 009d5440	?OnFileReadBegin@CBankFileAsyncData@@QAE_NPAPAXK@Z	RELOCATION_MATCH	OnFileReadBegin
 009d54a0	?OnFileReadCompletion@CBankFileAsyncData@@UAEX_N@Z	RELOCATION_MATCH	?OnFileReadCompletion@CBankFileAsyncData@@UAEX_N@Z
 009d54e0	?IsFinished@CBankFileAsyncData@@QAE_NXZ	RELOCATION_MATCH	IsFinished
@@ -18068,6 +18071,7 @@ address	symbol	status	leaf_given
 009d5670	?RelocateData@CBankFileAsyncData@@UAEXJPAX0J@Z	RELOCATION_MATCH	?RelocateData@CBankFileAsyncData@@UAEXJPAX0J@Z
 009d5970	?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z	RELOCATION_MATCH	SetupRead
 009d5b60	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	RELOCATION_MATCH	WaitUntilFinished
+009d5bf0	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ	RELOCATION_MATCH	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ
 009d5eb0	??0CLoadingMemoryFailureHandler@@QAE@XZ	RELOCATION_MATCH	??0CLoadingMemoryFailureHandler@
 009d5ee0	??1CLoadingMemoryFailureHandler@@QAE@XZ	RELOCATION_MATCH	??1CLoadingMemoryFailureHandler
 009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	RELOCATION_MATCH	BeginReadDataAutoAlloc

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00437470   WARN STANDIN_LEAF ?GetGamma@CUserProfileManager@@QBEMXZ (catalog CUserProfileManager::GetCameraSensitivity; names another function)
+00437470   MATCH            PASS   GetCameraSensitivity
+00437490   WARN STANDIN_LEAF ?GetHUDAlpha@CUserProfileManager@@QBEMXZ (catalog CUserProfileManager::GetCameraSensitivity; names another function)
+00437490   MATCH            PASS   GetCameraSensitivity
+
+WINS: 2
+  00437470 MATCH CUserProfileManager::?GetGamma@CUserProfileManager@@QBEMXZ
+  00437490 MATCH CUserProfileManager::?GetHUDAlpha@CUserProfileManager@@QBEMXZ

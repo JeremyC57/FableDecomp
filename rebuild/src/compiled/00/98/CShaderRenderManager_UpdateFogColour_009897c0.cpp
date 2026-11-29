@@ -1,64 +1,22 @@
-#include "rebuild_abi.h"
-
-struct FableFogShaderDevice;
-typedef long (__stdcall *FableSetFogConstantsCall)(
-    FableFogShaderDevice* device,
-    fable_i32 startRegister,
-    const void* data,
-    fable_u32 vectorCount);
-
-struct FableFogShaderDevice
+// CShaderRenderManager::UpdateFogColour() -- uploads the fog colour (+0x1BC) as one vector to the current layout's fog-colour range
+// (when it has registers) and clears dirty bit 0x20000
+// Leaf: ?UpdateFogColour@CShaderRenderManager@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009897C0, oracle length 99 bytes.
+// Callees: IDirect3DDevice9::SetVertexShaderConstantF (COM slot 94, vtable +0x178, `__stdcall`, `this` pushed).
+// Name (NF493, PROVEN): Ego_r.pdb + FableWin.pdb ?UpdateFogColour@CShaderRenderManager@@AAEXXZ (private; PrepareForRender 0x00B54100
+//   already binds it here). Was ?UpdateFogColour@CShaderRenderManagerUpdateFogColourView@@QAEXXZ on a stand-in view class.
+// Header port (HP3, 2026-11-29): the member is defined on engine/CShaderRenderManager.h's class (CurrentVSConstantLayout +0x004,
+//   FogColour +0x1BC, D3DDevice +0x1D4, UpdateFlags +0x3D8), and the range is engine/CVertexShaderConstantLayout.h's FogColour
+//   (+0x34: Offset +0x38, Count +0x3C; CShaderRenderManager is its friend).
+// Shape: the colour goes to the device through a frame copy built component by component (the four-float constructor; a class
+//   copy of FogColour gives 92 bytes, retail is 99).
+#include "engine/CShaderRenderManager.h"
+void CShaderRenderManager::UpdateFogColour()
 {
-    void** vtable;
-};
-
-struct CFogConstantLayoutView
-{
-    fable_u8 unknown00[0x38];
-    fable_i32 startRegister38;
-    fable_u32 vectorCount3C;
-};
-
-struct CFogFloatColour
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
-
-struct CShaderRenderManagerUpdateFogColourView
-{
-    fable_u8 unknown000[4];
-    CFogConstantLayoutView* constantLayout04;
-    fable_u8 unknown008[0x1B4];
-    CFogFloatColour fogColour1BC;
-    fable_u8 unknown1CC[8];
-    FableFogShaderDevice* displayDevice1D4;
-    fable_u8 unknown1D8[0x200];
-    fable_u32 shaderStateMask3D8;
-
-    void UpdateFogColour();
-};
-
-void CShaderRenderManagerUpdateFogColourView::UpdateFogColour()
-{
-    CFogConstantLayoutView* layout = constantLayout04;
-    if (layout->vectorCount3C != 0)
-    {
-        CFogFloatColour fogColour;
-        const fable_i32 startRegister =
-            layout->startRegister38;
-        fogColour.red = fogColour1BC.red;
-        fogColour.green = fogColour1BC.green;
-        fogColour.blue = fogColour1BC.blue;
-        fogColour.alpha = fogColour1BC.alpha;
-        reinterpret_cast<FableSetFogConstantsCall>(
-            displayDevice1D4->vtable[0x5E])(
-                displayDevice1D4,
-                startRegister,
-                &fogColour,
-                1);
+    CVertexShaderConstantLayout* layout = CurrentVSConstantLayout;
+    if (layout->FogColour.Count != 0) {
+        CRGBFloatColour colour(FogColour.R, FogColour.G, FogColour.B, FogColour.A);
+        D3DDevice->SetVertexShaderConstantF(layout->FogColour.Offset, &colour.R, 1);
     }
-    shaderStateMask3D8 &= ~0x20000u;
+    UpdateFlags &= ~0x20000u;
 }

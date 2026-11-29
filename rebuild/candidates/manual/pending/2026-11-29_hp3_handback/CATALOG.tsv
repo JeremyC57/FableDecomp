@@ -1,0 +1,24 @@
+address	field	old	new	note
+0047cfc2	label (auto-re-candidates name)	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetSoundVolume	tracker relabel (in the dry-run spec)
+0047cfc2	Source	00/47/CUserProfileManager_GetCameraSensitivity_0047cfc2.cpp	00/47/CUserProfileManager_GetSoundVolume_0047cfc2.cpp	file rename with the relabel (test file likewise, _test.cpp)
+0047cfd3	label (auto-re-candidates name)	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetDialogueVolume	tracker relabel (in the dry-run spec)
+0047cfd3	Source	00/47/CUserProfileManager_GetCameraSensitivity_0047cfd3.cpp	00/47/CUserProfileManager_GetDialogueVolume_0047cfd3.cpp	file rename with the relabel (test file likewise, _test.cpp)
+00437470	label (auto-re-candidates name)	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetGamma	tracker relabel (in the dry-run spec)
+00437470	Source	00/43/CUserProfileManager_GetCameraSensitivity_00437470.cpp	00/43/CUserProfileManager_GetGamma_00437470.cpp	file rename with the relabel (test file likewise, _test.cpp)
+00437490	label (auto-re-candidates name)	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetHUDAlpha	tracker relabel (in the dry-run spec)
+00437490	Source	00/43/CUserProfileManager_GetCameraSensitivity_00437490.cpp	00/43/CUserProfileManager_GetHUDAlpha_00437490.cpp	file rename with the relabel (test file likewise, _test.cpp)
+0054a4f0	label (auto-re-candidates name)	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetMusicVolume	tracker relabel (in the dry-run spec)
+0054a4f0	Source	00/54/CUserProfileManager_GetCameraSensitivity_0054a4f0.cpp	00/54/CUserProfileManager_GetMusicVolume_0054a4f0.cpp	file rename with the relabel (test file likewise, _test.cpp)
+0079dcb0	label (auto-re-candidates name)	C3DMeshInfo::HasPhysicsMesh	CTCPhysicalShieldSpell::IsShieldActive	tracker relabel (in the dry-run spec)
+0079dcb0	Module	C3DMeshInfo	CTCPhysicalShieldSpell	
+0079dcb0	Source	00/79/C3DMeshInfo_HasPhysicsMesh_0079dcb0.cpp	00/79/CTCPhysicalShieldSpell_IsShieldActive_0079dcb0.cpp	file rename with the relabel (test file likewise, _test.cpp)
+0047cfc2	TestSource content	HEAD test	UNITS/<unit>/tests/0047cfc2_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+0047cfd3	TestSource content	HEAD test	UNITS/<unit>/tests/0047cfd3_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+0054a510	TestSource content	HEAD test	UNITS/<unit>/tests/0054a510_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+00437470	TestSource content	HEAD test	UNITS/<unit>/tests/00437470_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+00437490	TestSource content	HEAD test	UNITS/<unit>/tests/00437490_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+0054a4f0	TestSource content	HEAD test	UNITS/<unit>/tests/0054a4f0_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+009897c0	TestSource content	HEAD test	UNITS/<unit>/tests/009897c0_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+00bf8810	TestSource content	HEAD test	UNITS/<unit>/tests/00bf8810_test.cpp	changed test (land_scripted copies rows only); PassPattern unchanged
+-	self_symbols	-	UNITS/<unit>/SELF_SYMBOLS.tsv	14 selves change: 0047cfc2, 0047cfd3, 0054a510, 0054a4f0, 00437470, 00437490, 009d5410, 009897c0, 0079dcb0, 004fca50, 004fdbc0, 004fe030, 00bf6530, 00bf65b0
+-	reloc_bindings	-	-	no table edit: the table already binds every new self name at its self (witnesses 0x0054BBB0, 0x00B54100, 0x0072ACF0, 0x00507C30, 0x00BF8030), except: 0x00507C30 / 0x00BF8030 rewitness their 5 lines QAE -> IAE / AAE (land_scripted records the new pairs; the tracker dry run includes them)

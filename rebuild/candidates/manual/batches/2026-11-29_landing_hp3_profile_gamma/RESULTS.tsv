@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00437470	ACCEPT	?Get@T@@QAEMXZ	?GetGamma@CUserProfileManager@@QBEMXZ	HP3 item 1: GetGamma / GetHUDAlpha onto engine/CUserProfileManager.h GAMMA, pick-any (nf88)
+00437490	ACCEPT	?Get@T@@QAEMXZ	?GetHUDAlpha@CUserProfileManager@@QBEMXZ	HP3 item 1: GetGamma / GetHUDAlpha onto engine/CUserProfileManager.h GAMMA, pick-any (nf88)

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+009d5410	ACCEPT	?FreeBuffer@CBankFileAsyncData@@QAEXXZ	?FreeBuffer@CBankFileAsyncData@@AAEXXZ	HP3 item 2: FreeBuffer body moved into CBankFileAsyncData.h (FREEBUFFER_BODY); 0x009D5410 private pick-any (HP1 access device)
+009d5bf0	ACCEPT	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ	HP3 item 2: FreeBuffer body moved into CBankFileAsyncData.h (FREEBUFFER_BODY); 0x009D5410 private pick-any (HP1 access device)

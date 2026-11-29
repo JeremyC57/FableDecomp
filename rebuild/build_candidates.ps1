@@ -122737,7 +122737,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0079dcb0'
-        Module = 'C3DMeshInfo'
+        Module = 'CTCPhysicalShieldSpell'
         Source = '00/79/C3DMeshInfo_HasPhysicsMesh_0079dcb0.cpp'
         TestSource = '00/79/C3DMeshInfo_HasPhysicsMesh_0079dcb0_test.cpp'
         PassPattern = 'PASS_0079dcb0'

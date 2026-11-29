@@ -1,3 +1,5 @@
+// Test for 0x009897C0 (HP3 header port): the row defines the private CShaderRenderManager::UpdateFogColour on the shared header class;
+// this test drives it through a layout-equal model of the members it touches (main is a friend, as the member is private).
 #include <stdio.h>
 #include <string.h>
 
@@ -30,7 +32,7 @@ struct CFogFloatColour
     float alpha;
 };
 
-struct CShaderRenderManagerUpdateFogColourView
+struct CShaderRenderManager
 {
     fable_u8 unknown000[4];
     CFogConstantLayoutView* constantLayout04;
@@ -41,7 +43,9 @@ struct CShaderRenderManagerUpdateFogColourView
     fable_u8 unknown1D8[0x200];
     fable_u32 shaderStateMask3D8;
 
-    void UpdateFogColour();
+private:
+    void UpdateFogColour();                 // ?UpdateFogColour@CShaderRenderManager@@AAEXXZ (private in both PDB sets)
+    friend int main();
 };
 
 static fable_i32 g_Calls;
@@ -72,7 +76,7 @@ int main()
         reinterpret_cast<void*>(&ObserveFogConstants);
     FableFogShaderDevice device = {vtable};
     CFogConstantLayoutView layout;
-    CShaderRenderManagerUpdateFogColourView manager;
+    CShaderRenderManager manager;
     memset(&layout, 0, sizeof(layout));
     memset(&manager, 0, sizeof(manager));
 

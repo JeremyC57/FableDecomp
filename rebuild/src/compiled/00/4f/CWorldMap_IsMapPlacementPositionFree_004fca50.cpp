@@ -21,6 +21,7 @@ class CWorldMap { public:
     unsigned short* MapPlacement;               // +0x6C vector<unsigned short> start (PDB +0x7C)
     unsigned short* MapPlacementFinish;         // +0x70
     unsigned short* MapPlacementEnd;            // +0x74
+protected:
     bool IsMapPlacementPositionFree(const C2DBoxI& box);
 };
 
@@ -35,3 +36,6 @@ bool CWorldMap::IsMapPlacementPositionFree(const C2DBoxI& box)
     }
     return true;
 }
+// Naming (HP3, 2026-11-29; R491-1 header unit with the binder 0x00507C30): the self is protected in Ego_r.pdb + FableWin.pdb
+//   (?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z); the local model now declares it protected (was QAE). engine/CWorldMap.h takes the matching add-only
+//   opt-in FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED, which 0x00507C30 defines.

@@ -144,3 +144,6 @@ Census of all old / new spellings before batching: work/rs_pre1, work/rs_pre2 (n
   was running. PIDs all mine; nothing killed.
 - Locks: ACCEPT rows of b1..b4 (15) stay locked as NF493 for the landing; every HOLD row's lock was released by finalize491.
 - Tools added: tools/facts493.py, edit493.py, catalog493.py, chain2_493.sh; tools/nf492/ holds copies of NF492's alt492 / lib492 / ev492.
+
+## Correction (coordinator, 2026-11-29, HP3 ruling Q1)
+The "18-byte /O2 v 17-byte retail" reading of the CUserProfileManager copies was wrong. The shared header body is right: under `#pragma optimize("s",on)` it is EQ at 0x0047CFC2 (17 B), and at /O2 it is EQ at 0x0054A510 (18 B). 0x0047CFC2 / 0x0047CFD3 come from a size-optimised TU (unaligned and back to back). The /O2 NEQ copies are mode-only, unreferenced emissions, exempt from R491-6. The GetGamma BYTES_DIFF came from an unoptimised census object; fresh builds with the catalog flags are EQ. Other R491-6 holds from this census may clear the same way (rebuild each copy with its row's catalog flags). Landed: batches/2026-11-29_landing_hp3_profile_*.

@@ -1,2 +1,23 @@
-#include <stdio.h>
-int main(void){ printf("PASS_00437470\n"); return 0; }
+// Test for the row at 0x00437470: CUserProfileManager::GetGamma() const on the shared header class (HP3 header port), driven on a
+// zeroed 0x140-byte profile image (the retail sizeof) with UseNewProfileValues (+0x0C) clear and set.
+#include <cstdio>
+#include <cstring>
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_GAMMA
+#include "engine/CUserProfileManager.h"
+int main()
+{
+    static unsigned char image[0x140];
+    std::memset(image, 0, sizeof(image));
+    *(float*)(image + 0x1c) = 1.5f;
+    *(float*)(image + 0xdc) = 9.25f;
+    const CUserProfileManager* profile = (const CUserProfileManager*)image;
+    float r0 = profile->GetGamma();
+    image[0x0c] = 1;
+    float r1 = profile->GetGamma();
+    if (r0 == 1.5f && r1 == 9.25f) {
+        printf("PASS_00437470\n");
+        return 0;
+    }
+    printf("FAIL r0=%f r1=%f\n", r0, r1);
+    return 1;
+}

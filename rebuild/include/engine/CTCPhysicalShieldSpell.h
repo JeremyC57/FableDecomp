@@ -94,6 +94,11 @@ class CTCPhysicalShieldSpell:public CTCBase {public:
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_PHYSICAL_SHIELD_SPELL;}
  void AllowReactionsOnHitFromAttacker(CThing* attacker, bool allow);   // 0x0079E580
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICALSHIELDSPELL_ISSHIELDACTIVE
+ // HP3 opt-in (2026-11-29, row 0x0079DCB0): Ego_r.pdb + FableWin.pdb ?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ (public, not
+ // const; the callers 0x0072ACF0 / 0x0072AC90 / 0x0072B0D0 bind it). Out of line in retail (DurationTimer != 0). Declaration only.
+ bool IsShieldActive();                                               // 0x0079DCB0
+#endif
 
 protected:
  CDefPointer<const CSpecialAbilitiesPhysicalShieldDef> PDef;

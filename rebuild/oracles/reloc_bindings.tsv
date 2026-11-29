@@ -29664,14 +29664,14 @@ _mip	0139a838	00b70230
 ??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	006c26b0	00507c30
 ?AddMap@CRegion@@QAEXJ@Z	006bc4a0	00507c30
 ?Cleanup@CEngineManager@@QAEXXZ	00640490	00507c30
-?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@QAEXABVCWideString@@@Z	004fe030	00507c30
+?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	004fe030	00507c30
 ?DeallocateUnusedMemory@?$CArray@VCMapInfo@@@@QAEXXZ	0051b560	00507c30
 ?DeleteData@?$CCountedPointer@VCAFile@@@@SIXPAX@Z	0050be40	00507c30
 ?GetLevelDimensions@CWorldMap@@QBE?AVC2DBoxI@@ABVCCharString@@@Z	00506e30	00507c30
 ?Init@CThingMapManager@NThingMap@@QAEXPAVCWorld@@J@Z	00638540	00507c30
-?IsMapPlacementPositionFree@CWorldMap@@QAE_NABVC2DBoxI@@@Z	004fca50	00507c30
+?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z	004fca50	00507c30
 ?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@QAEXABVCWideString@@@Z	004fe2a0	00507c30
-?LoadLoadableGlobalThings@CWorldMap@@QAEXXZ	004fdbc0	00507c30
+?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ	004fdbc0	00507c30
 ?LoadRegionGraph@CWorldMap@@QAEXABVCWideString@@@Z	00506d40	00507c30
 ?LoadWorldFromBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	00507650	00507c30
 ?Reset@?$CCountedPointer@VCLevelLoader@@@@QAEXPAVCLevelLoader@@@Z	0050fb90	00507c30

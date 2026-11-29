@@ -1,0 +1,130 @@
+--- a/rebuild/include/engine/CBankFileAsyncData.h
++++ b/rebuild/include/engine/CBankFileAsyncData.h
+@@ -88,4 +88,20 @@
+     bool Aborted;
+ };
+ FABLE_STATIC_ASSERT_AT(71, sizeof(CBankFileAsyncData)==0x48);
++#if defined(FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER) && defined(FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER_BODY)
++// HP3 opt-in (2026-11-29): the inline body of the private ?FreeBuffer@CBankFileAsyncData@@AAEXXZ declared in the FREEBUFFER block.
++// With a pool and a live handle, the handle goes back to the movable pool, then the handle, the read buffer and the data pointer are
++// reset. Retail expands it in CBankFileAsync::HandleFailedAllocation (row 0x009D5BF0), and its out-of-line copy is 0x009D5410.
++// Needs the pool's FreeResource declaration (FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL + _FREERESOURCE, defined by the includer).
++#include "engine/CMovableResourceMemoryPool.h"
++inline void CBankFileAsyncData::FreeBuffer()                         // 0x009D5410
++{
++    if (MemoryPool && MemoryHandle != -1) {
++        MemoryPool->FreeResource(MemoryHandle);
++        MemoryHandle = -1;
++        Buffer = 0;
++        Data = 0;
++    }
++}
++#endif
+ #endif
+--- a/rebuild/include/engine/CTCPhysicalShieldSpell.h
++++ b/rebuild/include/engine/CTCPhysicalShieldSpell.h
+@@ -94,6 +94,11 @@
+  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_PHYSICAL_SHIELD_SPELL;}
+  void AllowReactionsOnHitFromAttacker(CThing* attacker, bool allow);   // 0x0079E580
+ #endif
++#ifdef FABLE_RETAIL_CTCPHYSICALSHIELDSPELL_ISSHIELDACTIVE
++ // HP3 opt-in (2026-11-29, row 0x0079DCB0): Ego_r.pdb + FableWin.pdb ?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ (public, not
++ // const; the callers 0x0072ACF0 / 0x0072AC90 / 0x0072B0D0 bind it). Out of line in retail (DurationTimer != 0). Declaration only.
++ bool IsShieldActive();                                               // 0x0079DCB0
++#endif
+ 
+ protected:
+  CDefPointer<const CSpecialAbilitiesPhysicalShieldDef> PDef;
+--- a/rebuild/include/engine/CWorldMap.h
++++ b/rebuild/include/engine/CWorldMap.h
+@@ -350,12 +350,33 @@
+ #ifdef FABLE_RETAIL_CWORLDMAP_ALLOCATEMAPUID_PROTECTED
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
++    // Add-only nested opt-in (HP3, 2026-11-29; R491-1 unit 0x004FCA50 / 0x004FDBC0 / 0x004FE030 with the binder 0x00507C30): Ego_r.pdb +
++    // FableWin.pdb make these three protected (?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z,
++    // ?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z, ?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ). Access only.
++protected:
++#endif
+     bool IsMapPlacementPositionFree(const C2DBoxI& area);
++#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
++public:
++#endif
+     C2DBoxI GetLevelDimensions(const CCharString& levelName) const;
+     void SaveWorldToBinaryFile(CWideString& filename);
++#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
++protected:
++#endif
+     void CompileLoadableGlobalThingsToSingleFile(const CWideString& filename);
++#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
++public:
++#endif
+     void LoadAllLoadableGlobalThingsFromSingleFile(const CWideString& filename);
++#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
++protected:
++#endif
+     void LoadLoadableGlobalThings();
++#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
++public:
++#endif
+     void LoadRegionGraph(const CWideString& filename);
+ #endif
+ #ifdef FABLE_RETAIL_CWORLDMAP_GROUNDFACENORMAL
+--- a/rebuild/include/candidates/background_tree_static_lod_compiled.h
++++ b/rebuild/include/candidates/background_tree_static_lod_compiled.h
+@@ -78,11 +78,20 @@
+         double distanceToCamera,
+         bool forceUpdate,
+         CEngineStaticMapFileBlockManager* manager);
++#ifdef FABLE_RETAIL_BACKGROUND_TREE_LOADTASKS_PRIVATE
++    // Add-only opt-in (HP3, 2026-11-29; R491-1 unit 0x00BF6530 / 0x00BF65B0 with the binders 0x00BF8810 / 0x00BF8030): Ego_r.pdb +
++    // FableWin.pdb ?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@AAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z and
++    // ?StartTreeLoadTask@CLandscapeBackgroundTreeNode@@AAE_NPAVCEngineStaticMapFileBlockManager@@_N@Z: private, and the LOD argument is a long.
++private:
++    bool StartPatchLoadTask(long detailLevel, CEngineStaticMapFileBlockManager* manager, bool immediate);   // 0x00BF65B0
++    bool StartTreeLoadTask(CEngineStaticMapFileBlockManager* manager, bool immediate);                      // 0x00BF6530
++#else
+     bool StartPatchLoadTask(
+         unsigned long detailLevel,
+         CEngineStaticMapFileBlockManager* manager,
+         bool immediate);
+     bool StartTreeLoadTask(CEngineStaticMapFileBlockManager* manager, bool immediate);
++#endif
+ };
+ 
+ class CLoadedStaticLODTree : public CLoadedStaticLODBase
+@@ -97,19 +106,19 @@
+ extern fable_u8* DAT_01436ea0;
+ extern float DAT_0122dedc;
+ 
+-FABLE_STATIC_ASSERT(sizeof(CStaticLODEntry) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CStaticLODEntry, PatchDetailLevel) == 0x08);
+-FABLE_STATIC_ASSERT(offsetof(CLoadedStaticLODPatch, DetailLevel) == 0x118);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, StaticLODEntries) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, PendingLoadTask) == 0x98);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, LoadedStaticLOD) == 0xA0);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, BoundsMinX) == 0xA8);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, LoadStateC0) == 0xC0);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, CurrentLODLevel) == 0xE1);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, RequestedLODEntryIndex) == 0xE2);
+-FABLE_STATIC_ASSERT(offsetof(CLandscapeBackgroundTreeNode, HasStaticLODData) == 0xE6);
+-FABLE_STATIC_ASSERT(sizeof(CLandscapeBackgroundTreeNode) == 0xE8);
+-FABLE_STATIC_ASSERT(offsetof(CLoadedStaticLODTree, FirstChild) == 0x04);
+-FABLE_STATIC_ASSERT(offsetof(CLoadedStaticLODTree, SecondChild) == 0xEC);
++FABLE_STATIC_ASSERT_AT(100, sizeof(CStaticLODEntry) == 0x10);
++FABLE_STATIC_ASSERT_AT(101, offsetof(CStaticLODEntry, PatchDetailLevel) == 0x08);
++FABLE_STATIC_ASSERT_AT(102, offsetof(CLoadedStaticLODPatch, DetailLevel) == 0x118);
++FABLE_STATIC_ASSERT_AT(103, offsetof(CLandscapeBackgroundTreeNode, StaticLODEntries) == 0x10);
++FABLE_STATIC_ASSERT_AT(104, offsetof(CLandscapeBackgroundTreeNode, PendingLoadTask) == 0x98);
++FABLE_STATIC_ASSERT_AT(105, offsetof(CLandscapeBackgroundTreeNode, LoadedStaticLOD) == 0xA0);
++FABLE_STATIC_ASSERT_AT(106, offsetof(CLandscapeBackgroundTreeNode, BoundsMinX) == 0xA8);
++FABLE_STATIC_ASSERT_AT(107, offsetof(CLandscapeBackgroundTreeNode, LoadStateC0) == 0xC0);
++FABLE_STATIC_ASSERT_AT(108, offsetof(CLandscapeBackgroundTreeNode, CurrentLODLevel) == 0xE1);
++FABLE_STATIC_ASSERT_AT(109, offsetof(CLandscapeBackgroundTreeNode, RequestedLODEntryIndex) == 0xE2);
++FABLE_STATIC_ASSERT_AT(110, offsetof(CLandscapeBackgroundTreeNode, HasStaticLODData) == 0xE6);
++FABLE_STATIC_ASSERT_AT(111, sizeof(CLandscapeBackgroundTreeNode) == 0xE8);
++FABLE_STATIC_ASSERT_AT(112, offsetof(CLoadedStaticLODTree, FirstChild) == 0x04);
++FABLE_STATIC_ASSERT_AT(113, offsetof(CLoadedStaticLODTree, SecondChild) == 0xEC);
+ 
+ #endif

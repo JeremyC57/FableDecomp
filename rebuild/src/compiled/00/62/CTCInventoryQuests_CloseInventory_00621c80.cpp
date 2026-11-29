@@ -166,17 +166,17 @@ private: public:
 #include "engine/CASoundManager.h"
 class CUserProfileManager { public:
     unsigned char _pad00[0x0c];
-    bool  UseCustomVolumes;                          // +0x0c
+    bool  UseNewProfileValues;                          // +0x0c
     unsigned char _pad0d[0x24 - 0x0d];
-    float SFXVolume;                                 // +0x24
+    float SoundVolume;                                 // +0x24
     unsigned char _pad28[0x2c - 0x28];
-    float MusicVolume;                               // +0x2c
+    float DialogueVolume;                               // +0x2c
     unsigned char _pad30[0xe4 - 0x30];
-    float CustomSFXVolume;                           // +0xe4
+    float SoundVolumeNewProfile;                           // +0xe4
     unsigned char _pade8[0xec - 0xe8];
-    float CustomMusicVolume;                         // +0xec
-    float GetSFXVolume() const { return UseCustomVolumes ? CustomSFXVolume : SFXVolume; }
-    float GetMusicVolume() const { return UseCustomVolumes ? CustomMusicVolume : MusicVolume; }
+    float DialogueVolumeNewProfile;                         // +0xec
+    float GetSoundVolume() const { return UseNewProfileValues ? SoundVolumeNewProfile : SoundVolume; }
+    float GetDialogueVolume() const { return UseNewProfileValues ? DialogueVolumeNewProfile : DialogueVolume; }
     static CUserProfileManager& __fastcall Get();    // 0x0040D2A0
 };
 class CWorld { public:
@@ -229,9 +229,9 @@ void CTCInventoryQuests::CloseInventory()
 {
     if (!Screen.IsInventoryScreen()) {
         if (PSoundManager) {
-            PSoundManager->SetGainFader(0x10, CUserProfileManager::Get().GetSFXVolume(), 0.0f);
-            PSoundManager->SetGainFader(0x40, CUserProfileManager::Get().GetMusicVolume(), 0.0f);
-            PSoundManager->SetGainFader(0x80, CUserProfileManager::Get().GetSFXVolume(), 0.0f);
+            PSoundManager->SetGainFader(0x10, CUserProfileManager::Get().GetSoundVolume(), 0.0f);
+            PSoundManager->SetGainFader(0x40, CUserProfileManager::Get().GetDialogueVolume(), 0.0f);
+            PSoundManager->SetGainFader(0x80, CUserProfileManager::Get().GetSoundVolume(), 0.0f);
         }
         NUISystem::CManager* a = NUISystem::CManager::GetInstance();
         NUISystem::CManager* b = NUISystem::CManager::GetInstance();
@@ -258,4 +258,7 @@ void CTCInventoryQuests::CloseInventory()
     PrimitiveHandles.clear();
     QuestCards.clear();
     QuestCards.clear();
-}
+}// Naming (HP3, 2026-11-29): the local CUserProfileManager model's volume accessors and members take their Ego_r.pdb names: +0x24 / +0xE4 are
+//   SoundVolume / SoundVolumeNewProfile and +0x2C / +0xEC are DialogueVolume / DialogueVolumeNewProfile (the VOLUME block of
+//   engine/CUserProfileManager.h; group 0x40 is the dialogue fader, as in 0x005FCE60). The unreferenced pick-any copies were spelled
+//   ?GetSFXVolume / ?GetMusicVolume, and the second carried the name of the different function 0x0054A4F0 (MusicVolume +0x28).

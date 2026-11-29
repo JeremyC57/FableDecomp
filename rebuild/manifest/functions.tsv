@@ -1336,8 +1336,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004372c0	operator[]	std::vector<bool,std::allocator<bool>_>	__thiscall	_Vb_reference<std::allocator<bool>_>	2	vector<bool,std::allocator<bool>_> *,uint	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\vectorbool_operator_004372c0.cpp
 00437300	CIVCountedPointer_Release_00437300	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00437300.cpp
 00437460	sub_00437460	_global	unknown	undefined	0		0			discovered	gapscan							
-00437470	GetCameraSensitivity	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CUserProfileManager_GetCameraSensitivity_00437470.cpp
-00437490	GetCameraSensitivity	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CUserProfileManager_GetCameraSensitivity_00437490.cpp
+00437470	GetGamma	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CUserProfileManager_GetCameraSensitivity_00437470.cpp
+00437490	GetHUDAlpha	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CUserProfileManager_GetCameraSensitivity_00437490.cpp
 004374b0	Open	CPlayerGui	__thiscall	void	1	CPlayerGui *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CPlayerGui_Open_004374b0.cpp
 004374d0	ForceOpen	CPlayerGui	__thiscall	void	1	CPlayerGui *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CPlayerGui_ForceOpen_004374d0.cpp
 004374f0	IsOpen	CPlayerGui	__thiscall	bool	1	C3DMeshInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\C3DMeshInfo_HasPhysicsMesh_004374f0.cpp
@@ -3778,8 +3778,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0047cebd	`scalar deleting destructor'	NUISystem::CActionParamSLONG	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0047cef3	`scalar deleting destructor'	NUISystem::CActionParamEBOOL	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0047cf3f	TransferBinaryIn	CPersistTraits	__thiscall	C3DVector	1	CPhysicsForceModelGotoOutsideSimple *	1	yes	accepted									
-0047cfc2	GetCameraSensitivity	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CUserProfileManager_GetCameraSensitivity_0047cfc2.cpp
-0047cfd3	GetCameraSensitivity	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CUserProfileManager_GetCameraSensitivity_0047cfd3.cpp
+0047cfc2	GetSoundVolume	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CUserProfileManager_GetCameraSensitivity_0047cfc2.cpp
+0047cfd3	GetDialogueVolume	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CUserProfileManager_GetCameraSensitivity_0047cfd3.cpp
 0047cfee	BoughtSomething	CAIStateGroup_BuyFromSeller	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CAIStateGroupBuyFromSeller_BoughtSomething_0047cfee.cpp
 0047d008	LoadGame	CTCInGameMenu	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CObservable_AddExclusiveObserver_0047d008.cpp
 0047d012	ConfirmedVideoOptionsChanged	CTCInGameMenu	__thiscall	void	1	CTCInGameMenu *	1	yes	accepted									
@@ -9699,7 +9699,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0054a3f0	AddAction	NUISystem::CTextSlider	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0054a440	`scalar_deleting_destructor'	NUISystem::CTextSlider	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CLandscapeBackgroundPatch_vectordeletingdestructor_0054a440.cpp
 0054a480	`scalar deleting destructor'	NUISystem::CActionParamFloat	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0054a4f0	GetCameraSensitivity	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CUserProfileManager_GetCameraSensitivity_0054a4f0.cpp
+0054a4f0	GetMusicVolume	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CUserProfileManager_GetCameraSensitivity_0054a4f0.cpp
 0054a510	GetCameraSensitivity	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CUserProfileManager_GetCameraSensitivity_0054a510.cpp
 0054a530	GetTextureDetail	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted									
 0054a570	GetCameraSensitivity	CUserProfileManager	__thiscall	float	1	CUserProfileManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\54\CUserProfileManager_GetCameraSensitivity_0054a570.cpp
@@ -21791,7 +21791,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0079dc60	GetClassTypeName	CTCBulletTime	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0079dc80	HasFrameUpdate	CTCBulletTime	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0079dc90	`scalar_deleting_destructor'	CTCBulletTime	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CLandscapeBackgroundPatch_vectordeletingdestructor_0079dc90.cpp
-0079dcb0	HasPhysicsMesh	C3DMeshInfo	__thiscall	bool	1	C3DMeshInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\C3DMeshInfo_HasPhysicsMesh_0079dcb0.cpp
+0079dcb0	IsShieldActive	CTCPhysicalShieldSpell	__thiscall	bool	1	C3DMeshInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\C3DMeshInfo_HasPhysicsMesh_0079dcb0.cpp
 0079dcc0	OnHitAtPos	CTCPhysicalShieldSpell	__thiscall	void	2	CTCPhysicalShieldSpell *,C3DVector *	1	yes	accepted									
 0079dd80	Contains	CTreeOwner_0079dd80	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted									
 0079ddb0	StopSound	CTCPhysicalShieldSpell	__thiscall	void	1	CCombatSequence_WillEnflame *	1	yes	accepted									

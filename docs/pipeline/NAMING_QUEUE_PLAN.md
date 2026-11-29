@@ -73,6 +73,7 @@ drops to research.
 | 2026-11-29 | NF495 | binders / access | 6 | 23 rows |
 | 2026-11-29 | NF496 | surfaced splits / SDK | 5 | 6 rows |
 | 2026-11-29 | HP1 / HP2 | header ports | 4 / 3 | 26 + 13 rows, 14 Codex rows |
+| 2026-11-29 | HP3 | header ports | 8 | 16 rows |
 
 ## Coordinator changes (these cap throughput more than the agents do)
 - Commit the coordinator scripts (apply_records.py, trkcmp.py, cut_oracle.py) under

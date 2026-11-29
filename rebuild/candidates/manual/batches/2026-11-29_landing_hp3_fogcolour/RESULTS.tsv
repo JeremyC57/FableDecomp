@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009897c0	ACCEPT	?UpdateFogColour@CShaderRenderManagerUpdateFogColourView@@QAEXXZ	?UpdateFogColour@CShaderRenderManager@@AAEXXZ	HP3 item 3: UpdateFogColour defined on engine/CShaderRenderManager.h (stand-in view class retired)

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009d5410   RELOCATION_MATCH PASS   FreeBuffer
+009d5bf0   RELOCATION_MATCH PASS   HandleFailedAllocation
+
+WINS: 2
+  009d5410 RELOCATION_MATCH CBankFileAsyncData::?FreeBuffer@CBankFileAsyncData@@AAEXXZ
+  009d5bf0 RELOCATION_MATCH CBankFileAsync::?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ

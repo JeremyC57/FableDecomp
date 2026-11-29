@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009897c0   MATCH            PASS   UpdateFogColour
+
+WINS: 1
+  009897c0 MATCH CShaderRenderManager::?UpdateFogColour@CShaderRenderManager@@AAEXXZ

@@ -172,3 +172,11 @@ NF496 rulings:
 - R496-5: the 30 rows with no vftable pointer are research, recorded in the triage file, not as queue lines.
 - R496-6: regenerate rtti-vtables.tsv from its generator first.
 - R496-7 and R496-8: accepted.
+
+**Naming-queue plan** (owner request; advisor): `docs/pipeline/NAMING_QUEUE_PLAN.md`. Phase 0 is NF498 (measure the queue); then
+streams A-G in yield order, two agents at a time, with a re-plan after four passes. The coordinator scripts (apply_records, trkcmp,
+cut_oracle) are now committed.
+
+**HP3 landed:** 3 headers, 6 units, 16 rows. CUserProfileManager's header body was right all along (RHP3-1: a mode-only copy).
+FreeBuffer moved into its header, plus IsShieldActive, the CWorldMap protected trio and UpdateFogColour. agree_pdb 31,473, 0 new
+splits once 0x00507C30's three table lines were rewitnessed. bgtree_private is held: 0x00BF8810 has never matched (FINDINGS_LOG).

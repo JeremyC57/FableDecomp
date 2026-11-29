@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0079dcb0	ACCEPT	?IsSet@T@@QAE_NXZ	?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ	HP3 item 3: IsShieldActive declared in CTCPhysicalShieldSpell.h retail branch (add-only opt-in), defined on the header class

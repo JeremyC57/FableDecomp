@@ -1,55 +1,21 @@
+// Test for the row at 0x0054A510: CUserProfileManager::GetCameraSensitivity() const on the shared header class (HP3 header port), driven on a
+// zeroed 0x140-byte profile image (the retail sizeof) with UseNewProfileValues (+0x0C) clear and set.
 #include <cstdio>
-
-class CUserProfileManager { public:
-    char pad0[0xc];
-    char useAlternate;   // +0xc
-    char pad1[0x7c - 0xd];
-    float sensA;         // +0x7c
-    char pad2[0x130 - 0x80];
-    float sensB;         // +0x130
-};
-
-float __fastcall GetCameraSensitivity(CUserProfileManager* self)
-{
-    if (self->useAlternate)
-        return self->sensB;
-    return self->sensA;
-}
-
-// call helper: this=ecx, float return in st(0)
-static float call_it(CUserProfileManager* obj)
-{
-    float result;
-    void* fn = (void*)&GetCameraSensitivity;
-    __asm {
-        mov ecx, obj
-        call fn
-        fstp result
-    }
-    return result;
-}
-
+#include <cstring>
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_CYLINDER_INPUT
+#include "engine/CUserProfileManager.h"
 int main()
 {
-    CUserProfileManager o;
-    o.sensA = 1.5f;
-    o.sensB = 9.25f;
-
-    o.useAlternate = 0;
-    float r0 = call_it(&o);
-
-    o.useAlternate = 1;
-    float r1 = call_it(&o);
-
-    bool ok = (r0 == 1.5f) && (r1 == 9.25f);
-
-    // also confirm offsets are what we expect
-    if ((char*)&o.useAlternate - (char*)&o != 0xc) ok = false;
-    if ((char*)&o.sensA - (char*)&o != 0x7c) ok = false;
-    if ((char*)&o.sensB - (char*)&o != 0x130) ok = false;
-
-    if (ok) {
-        printf("OK_0x0054a510 r0=%f r1=%f\n", r0, r1);
+    static unsigned char image[0x140];
+    std::memset(image, 0, sizeof(image));
+    *(float*)(image + 0x7c) = 1.5f;
+    *(float*)(image + 0x130) = 9.25f;
+    const CUserProfileManager* profile = (const CUserProfileManager*)image;
+    float r0 = profile->GetCameraSensitivity();
+    image[0x0c] = 1;
+    float r1 = profile->GetCameraSensitivity();
+    if (r0 == 1.5f && r1 == 9.25f) {
+        printf("OK_0x0054a510\n");
         return 0;
     }
     printf("FAIL r0=%f r1=%f\n", r0, r1);

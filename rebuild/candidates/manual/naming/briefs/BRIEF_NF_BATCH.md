@@ -579,3 +579,10 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R496-6: regenerate rtti-vtables.tsv from its generator before confirming any identity by hand.
     - R496-7: name_gate counts after landing are accepted on 0 new splits per address.
     - R496-8: a callee stand-in that only sibling rows still spell is a census exception, recorded as hand table lines.
+  - **RHP3 (HP3):**
+    - RHP3-1: a copy that differs only by its TU's optimisation mode is not "a different function" (R491-6). It is exempt when its body,
+      built in the owner's mode, is EQ at the owner and pk shows it unreachable from its row's leaf. Build census copies with each row's
+      catalog flags: an unoptimised census object gives false BYTES_DIFF.
+    - RHP3-2: a local-model respell that swaps a different-function copy for a mode-only one is accepted under RHP3-1.
+    - RHP3-3: a landed row that grades DIFFER on HEAD holds every unit it is in (FINDINGS_LOG).
+    - RHP3-4: an extra pick-any NOADDR copy that is not leaf-reached is accepted (RHP1-3).

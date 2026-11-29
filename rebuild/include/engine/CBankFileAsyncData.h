@@ -88,4 +88,20 @@ private:
     bool Aborted;
 };
 FABLE_STATIC_ASSERT_AT(71, sizeof(CBankFileAsyncData)==0x48);
+#if defined(FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER) && defined(FABLE_RETAIL_CBANKFILEASYNCDATA_FREEBUFFER_BODY)
+// HP3 opt-in (2026-11-29): the inline body of the private ?FreeBuffer@CBankFileAsyncData@@AAEXXZ declared in the FREEBUFFER block.
+// With a pool and a live handle, the handle goes back to the movable pool, then the handle, the read buffer and the data pointer are
+// reset. Retail expands it in CBankFileAsync::HandleFailedAllocation (row 0x009D5BF0), and its out-of-line copy is 0x009D5410.
+// Needs the pool's FreeResource declaration (FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL + _FREERESOURCE, defined by the includer).
+#include "engine/CMovableResourceMemoryPool.h"
+inline void CBankFileAsyncData::FreeBuffer()                         // 0x009D5410
+{
+    if (MemoryPool && MemoryHandle != -1) {
+        MemoryPool->FreeResource(MemoryHandle);
+        MemoryHandle = -1;
+        Buffer = 0;
+        Data = 0;
+    }
+}
+#endif
 #endif

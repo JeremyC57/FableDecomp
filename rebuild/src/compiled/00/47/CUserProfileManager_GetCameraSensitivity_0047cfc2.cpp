@@ -1,16 +1,22 @@
+// CUserProfileManager::GetSoundVolume() const -- the sound volume of the profile in use (the new-profile value while
+// UseNewProfileValues is set)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0047CFC2, oracle length 17 bytes, plain `ret` (size TU: this COMDAT and 0x0047CFD3
+//   sit contiguous at odd addresses).
+// Leaf: ?GetSoundVolume@CUserProfileManager@@QBEMXZ
+// Name (NF493 / NF492, PROVEN): Ego_r.pdb + FableWin.pdb ?GetSoundVolume@CUserProfileManager@@QBEMXZ (SoundVolume +0x24 /
+//   SoundVolumeNewProfile +0xE4; the slider binder 0x0054BBB0 already binds it here). Was the stand-in free fastcall
+//   ?GetCameraSensitivity@@YIMPAVCUserProfileManager@@@Z.
+// Model (header port HP3, 2026-11-29): the shared header's FABLE_RETAIL_CUSERPROFILEMANAGER_VOLUME body, emitted as a pick-any COMDAT
+//   like every includer's copy (GOTCHAS nf86 / nf88). Under this TU's size mode the body gives the retail 17-byte form; /O2 includers
+//   emit an 18-byte copy of the same body, which retail's linker also discarded (HP3 NOTES, item 1).
 #pragma optimize("s",on)
-class CUserProfileManager { public:
-    char pad0[0xc];
-    char flag;          // +0xc
-    char pad1[0x24 - 0xd];
-    float sensA;        // +0x24
-    char pad2[0xe4 - 0x28];
-    float sensB;        // +0xe4
-};
-
-float __fastcall GetCameraSensitivity(CUserProfileManager *self)
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_VOLUME
+#include "engine/CUserProfileManager.h"
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the inline CUserProfileManager::GetSoundVolume so this object emits it out
+// of line as a pick-any COMDAT (retail 0x0047CFC2 is that out-of-line copy). Internal to this TU; never called.
+float (CUserProfileManager::* ReferenceGetSoundVolume())() const
 {
-    if (self->flag != 0)
-        return self->sensB;
-    return self->sensA;
+    return &CUserProfileManager::GetSoundVolume;
+}
 }

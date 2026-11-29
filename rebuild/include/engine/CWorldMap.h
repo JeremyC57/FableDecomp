@@ -350,12 +350,33 @@ protected:
 #ifdef FABLE_RETAIL_CWORLDMAP_ALLOCATEMAPUID_PROTECTED
 public:
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
+    // Add-only nested opt-in (HP3, 2026-11-29; R491-1 unit 0x004FCA50 / 0x004FDBC0 / 0x004FE030 with the binder 0x00507C30): Ego_r.pdb +
+    // FableWin.pdb make these three protected (?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z,
+    // ?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z, ?LoadLoadableGlobalThings@CWorldMap@@IAEXXZ). Access only.
+protected:
+#endif
     bool IsMapPlacementPositionFree(const C2DBoxI& area);
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
+public:
+#endif
     C2DBoxI GetLevelDimensions(const CCharString& levelName) const;
     void SaveWorldToBinaryFile(CWideString& filename);
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
+protected:
+#endif
     void CompileLoadableGlobalThingsToSingleFile(const CWideString& filename);
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
+public:
+#endif
     void LoadAllLoadableGlobalThingsFromSingleFile(const CWideString& filename);
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
+protected:
+#endif
     void LoadLoadableGlobalThings();
+#ifdef FABLE_RETAIL_CWORLDMAP_LOADFROMFILE_PROTECTED
+public:
+#endif
     void LoadRegionGraph(const CWideString& filename);
 #endif
 #ifdef FABLE_RETAIL_CWORLDMAP_GROUNDFACENORMAL

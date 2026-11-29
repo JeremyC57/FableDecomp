@@ -1,0 +1,25 @@
+addr       parity           behav  name
+004fca50   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004fca50   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fca50   MATCH            PASS   IsMapPlacementPositionFree
+004fdbc0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004fdbc0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004fdbc0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fdbc0   RELOCATION_MATCH PASS   LoadLoadableGlobalThings
+004fe030   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fe030   RELOCATION_MATCH PASS   CompileLoadableGlobalThingsToSingleFile
+00507c30   WARN RELOC_NAME: ??0?$CArray@D@@QAE@I@Z -> 00410f30 labelled 'std::vector<signed char, std::allocator<signed char>>::vector'
+00507c30   WARN RELOC_ALIAS: __CxxThrowException@8 -> 00bfeb84 is the import thunk 'MSVCR71.DLL::_CxxThrowException'
+00507c30   WARN RELOC_ALIAS: __stricmp -> 00bfeba8 is the import thunk 'MSVCR71.DLL::_stricmp'
+00507c30   RELOCATION_MATCH PASS   LoadFromFile
+
+WINS: 4
+  004fca50 MATCH CWorldMap::IsMapPlacementPositionFree
+  004fdbc0 RELOCATION_MATCH CWorldMap::LoadLoadableGlobalThings
+  004fe030 RELOCATION_MATCH CWorldMap::?CompileLoadableGlobalThingsToSingleFile@CWorldMap@
+  00507c30 RELOCATION_MATCH CWorldMap::?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
