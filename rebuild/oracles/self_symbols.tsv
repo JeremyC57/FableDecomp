@@ -18087,7 +18087,7 @@ address	symbol	status	leaf_given
 009d5b60	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	RELOCATION_MATCH	WaitUntilFinished
 009d5bf0	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ	RELOCATION_MATCH	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ
 009d5eb0	??0CLoadingMemoryFailureHandler@@QAE@XZ	RELOCATION_MATCH	??0CLoadingMemoryFailureHandler@
-009d5ee0	??1CLoadingMemoryFailureHandler@@QAE@XZ	RELOCATION_MATCH	??1CLoadingMemoryFailureHandler
+009d5ee0	??1CLoadingMemoryFailureHandler@@UAE@XZ	RELOCATION_MATCH	??1CLoadingMemoryFailureHandler@@UAE@XZ
 009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	RELOCATION_MATCH	BeginReadDataAutoAlloc
 009d66a0	?SetLoadingMemoryFailureHandler@CBankFileAsync@@QAEXV?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@@Z	RELOCATION_MATCH	SetLoadingMemoryFailureHandler
 009d6730	?ProcessDisposalList@CBankFileAsync@@QAEXXZ	RELOCATION_MATCH	ProcessDisposalList
@@ -21549,7 +21549,7 @@ address	symbol	status	leaf_given
 00b7ee60	?ScalarDeletingDestructor@CEngineWaterRenderer@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b7eec0	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	RELOCATION_MATCH	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
 00b7f0f0	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	RELOCATION_MATCH	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
-00b7f3b0	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	RELOCATION_MATCH	SetupIceForegroundShaderConstantsAndFog
+00b7f3b0	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	RELOCATION_MATCH	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
 00b7f600	?SetupBackgroundShaderConstants@CEngineWaterRenderer@@QAEXXZ	RELOCATION_MATCH	SetupBackgroundShaderConstants
 00b7fd70	?erase@?$vector@VCTVertexWaterBackground@@V?$allocator@VCTVertexWaterBackground@@@std@@@std@@QAEPAVCTVertexWaterBackground@@PAV3@0@Z	MATCH	?erase@
 00b80190	?erase@?$vector@VCTVertexSeaBackground@@V?$allocator@VCTVertexSeaBackground@@@std@@@std@@QAEPAVCTVertexSeaBackground@@PAV3@0@Z	MATCH	?erase@
@@ -28627,3 +28627,5 @@ address	symbol	status	leaf_given
 00437660	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00437a00	?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ	RELOCATION_MATCH	?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ
 00437d00	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00b751f0	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z	RELOCATION_MATCH	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z
+009d8140	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z

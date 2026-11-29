@@ -4,6 +4,10 @@
 // Fidelity: five unused `CGraphicFrame` locals (unused_frame0..4) declared right after the capture block -- owner device (c), smallest k. They emit no byte (an empty frame's constructor and release are folded away) but their inline constructor / destructor IL re-keys c2's second operand sort of the seven bookmark tests: the `test esi,eax ; or eax,esi` operand order of the six SetTextureUVModeU/V SetRenderState expansions (0x00B754D5 .. 0x00B756F6) and the SetSpecularEnable load order (0x00B759EB). Measured: k=0..4 leave 1..6 sites wrong, k=5..7 match; the same locals inside the helper need k=6; scalar locals, dead asserts, TU order, /Zi and 132 header opt-ins cannot reach it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B751F0, length 2722 bytes, `ret 4` (time unused).
 #include "fable_compiler.h"
+// NF509 (R506-1b): FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE (landed opt-in, as the sibling pass 0x00B761D0): the inlined
+//   SetBoneMatrixCount emits the pick-any vector<CPreTransposedBoneMatrix>::resize COMDAT (retail 0x00B7EDF0), which retail compiles
+//   with erase(first, last) out of line (0x00B7C120); with erase visible the copy was 94 B against retail's 102 B.
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CSHADERRENDERMANAGER_PSCONST_INDEX
 #define FABLE_RETAIL_CENGINEWATERRENDERER
 #define FABLE_RETAIL_CENGINEWATERRENDERER_FOREGROUNDHELPERS

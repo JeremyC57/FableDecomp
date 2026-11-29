@@ -1,0 +1,13 @@
+rows by grade: {'RELOCATION_MATCH': 4}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'data')	26
+  ('other_witness', 'other_spelling', 'func')	10
+  ('other_witness', 'self', 'c')	4
+  ('other_witness', 'self', 'data')	29
+  ('other_witness', 'self', 'func')	62
+  ('other_witness', 'self', 'vftable')	4
+  ('same_witness', 'self', 'func')	5
+R499-2 other-spelling pairs by (table, target status):
+  ('other_witness', 'split_fixable')	10
+rows with >= 1 missing pair: 0 of 4
+add lines: 0 in 0 files

@@ -1,41 +1,10 @@
 // CLoadingMemoryFailureHandler::`scalar deleting destructor'(unsigned int) -- delete the critical section, free the bank list, the inlined CFailedAllocationHandler destructor stores its vtable, flag-tested delete
 // Leaf: ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x009D8140, 63 bytes (+1 int3 padding), thiscall, `ret 4`.
-// Identity: slot 0 of the CLoadingMemoryFailureHandler vtable 0x0129B8C4 (rtti-vtables.tsv); the second vptr store
-//   0x0129B874 is CFailedAllocationHandler's. The catalog label CWaterPatchMesh::`scalar_deleting_destructor' is propagated.
-// Callees: DeleteCriticalSection (kernel32 import through 0x0143FDE4), free 0x00BFEA14 (Banks is a CArray over the malloc
-//   allocator), operator delete 0x00BFE9BC.
-// Layout: Ego_r.pdb CLoadingMemoryFailureHandler (vptr, Banks +0x04, CriticalSection) with the 12-byte retail CArray
-//   (PDB 16), so CriticalSection sits at +0x10 (retail size 0x28). No engine/ headers.
-// Shape: the destructor body is the DeleteCriticalSection call (its vtable store scheduled after the argument push); the
-//   Banks member destructor follows; CFailedAllocationHandler's inline `virtual ~CFailedAllocationHandler() {}` stores its
-//   vtable (scheduled between the flag test and its branch). The out-of-line destructor defined in the TU emits the vtable,
-//   and VC7.1 inlines it into the deleting destructor.
-#include <stdlib.h>
-struct _RTL_CRITICAL_SECTION {                           // 24 bytes (winnt.h)
-    void*         DebugInfo;
-    long          LockCount;
-    long          RecursionCount;
-    void*         OwningThread;
-    void*         LockSemaphore;
-    unsigned long SpinCount;
-};
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION* section);   // [0x0143FDE4]
-
-class CBankFileAsync;
-#include "engine/CArray.h"
-class CFailedAllocationHandler {                         // vtable 0x0129B874
-public:
-    virtual ~CFailedAllocationHandler() {}
-};
-class CLoadingMemoryFailureHandler : public CFailedAllocationHandler {   // vtable 0x0129B8C4
-public:
-    virtual ~CLoadingMemoryFailureHandler();
-    CArray<CBankFileAsync*> Banks;                       // +0x04
-    _RTL_CRITICAL_SECTION   CriticalSection;             // +0x10
-};
-CLoadingMemoryFailureHandler::~CLoadingMemoryFailureHandler()
-{
-    DeleteCriticalSection(&CriticalSection);
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009D8140, 63 bytes (+1 int3 padding), thiscall, `ret 4`; slot 0 of the CLoadingMemoryFailureHandler
+//   vtable 0x0129B8C4 (rtti-vtables.tsv); same retail object as 0x009D5EE0 (Ego_r / FableWin object lists: lib_bank_file_async.obj).
+// TU (Option S, owner 0x009D5EE0; NF509 item 2, R508-4 sub-shape D-e / R496-1): the owner row's translation unit defines
+//   ~CLoadingMemoryFailureHandler (??1CLoadingMemoryFailureHandler@@UAE@XZ, strong) and VC7.1 emits this scalar deleting destructor
+//   there with the destructor inlined (pick-any COMDAT, pk EQ at 0x009D8140, NF508 D8); this row's former standalone copy of the same
+//   retail TU defined the destructor strongly a second time (LNK4006 once the owner self is respelled), so this row is a thin member
+//   that includes the owner below with no code of its own.
+#include "../src/compiled/00/9d/CLoadingMemoryFailureHandler_CLoadingMemoryFailureHandler_009d5ee0.cpp"
