@@ -1,0 +1,21 @@
+## HEAD set (4 objects): 009bd910/work 00aeb6d0/work 00aeb850/work 00aeb8c0/work
+duplicates 0
+UNRESOLVED 3 ?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@J_N@Z
+UNRESOLVED 3 ?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A
+UNRESOLVED 1 ?g_pSubtitleFont@@3PAVCFontBank@@A
+DEFINED ??CCEmitterDatabasePointer@@QBEPAUCParticleEmitterDatabase@@XZ in 00aeb6d0.obj
+## new set (4 objects): 009bd910/work 00aeb6d0/work 00aeb850/work 00aeb8c0/work
+duplicates 0
+UNRESOLVED 3 ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+UNRESOLVED 3 ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A
+UNRESOLVED 1 ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A
+DEFINED ??C?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QBEPAVCParticleEmitterDatabase@NParticleEngine@@XZ in 00aeb6d0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??CCEmitterDatabasePointer@@QBEPAUCParticleEmitterDatabase@@XZ
+NEW_UNRESOLVED ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z (not at HEAD)
+NEW_UNRESOLVED ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A (not at HEAD)
+NEW_UNRESOLVED ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A (not at HEAD)
+GONE_UNRESOLVED ?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@J_N@Z 
+GONE_UNRESOLVED ?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A 
+GONE_UNRESOLVED ?g_pSubtitleFont@@3PAVCFontBank@@A 
+LK_DONE

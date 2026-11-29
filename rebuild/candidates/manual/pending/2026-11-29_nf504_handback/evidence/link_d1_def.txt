@@ -1,0 +1,38 @@
+## HEAD set (15 objects): 009bd910/work 00aeb6d0/work 00aeb850/work 00aeb8c0/work 012244b0/tc_defl 01224080/tc_defl 00aeb790/tc_defl 00aebe20/tc_defl 009bcef0/tc_defl 00aeb600/tc_defl 004174f1/tc_defl2 006e0730/tc_defl2 00aeaae0/tc_defl2 00aeabe0/tc_defl2 00aebea0/tc_defl2
+duplicates 3
+  DUP 00aeb600.obj : warning LNK4006: "public: __thiscall CEmitterPointer::CEmitterPointer(class NParticleEngine::CParticleEmitter *)" (??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z) already defined in 00aeb6d0.obj; second definition ignored
+  DUP 00aeb600.obj : warning LNK4006: "public: __thiscall CEmitterPointer::~CEmitterPointer(void)" (??1CEmitterPointer@@QAE@XZ) already defined in 00aeb6d0.obj; second definition ignored
+  DUP 00aeb600.obj : warning LNK4006: "public: bool __thiscall CParticleEmitterList::Insert(struct CEmitterPointer &)" (?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z) already defined in 00aeb6d0.obj; second definition ignored
+UNRESOLVED 3 ?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@J_N@Z
+UNRESOLVED 2 ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+UNRESOLVED 2 ?MakeBlock_CEmitterPointer_0@@YAPAUSCountBlock@@PAVCParticleEmitter@NParticleEngine@@@Z
+UNRESOLVED 2 ?ReleaseBlock_CEmitterPointer_0@@YAXPAVCParticleEmitter@NParticleEngine@@PAUSCountBlock@@@Z
+UNRESOLVED 3 ?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A
+UNRESOLVED 1 ?g_pSubtitleFont@@3PAVCFontBank@@A
+DEFINED ??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z in 00aeb6d0.obj
+DEFINED ??1CEmitterPointer@@QAE@XZ in 00aeb6d0.obj
+DEFINED ??CCEmitterPointer@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 00aeb6d0.obj
+DEFINED ?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z in 00aeb6d0.obj
+DEFINED ?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z in 00aeb790.obj
+DEFINED ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A in 012244b0.obj
+DEFINED ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A in 01224080.obj
+## new set (15 objects): 009bd910/work 00aeb6d0/work 00aeb850/work 00aeb8c0/work 012244b0/tc_defl 01224080/tc_defl 00aeb790/tc_defl 00aebe20/tc_defl 009bcef0/tc_defl 00aeb600/tc_defl 004174f1/tc_defl2 006e0730/tc_defl2 00aeaae0/tc_defl2 00aeabe0/tc_defl2 00aebea0/tc_defl2
+duplicates 3
+  DUP 00aeb600.obj : warning LNK4006: "public: __thiscall CEmitterPointer::CEmitterPointer(class NParticleEngine::CParticleEmitter *)" (??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z) already defined in 00aeb6d0.obj; second definition ignored
+  DUP 00aeb600.obj : warning LNK4006: "public: __thiscall CEmitterPointer::~CEmitterPointer(void)" (??1CEmitterPointer@@QAE@XZ) already defined in 00aeb6d0.obj; second definition ignored
+  DUP 00aeb600.obj : warning LNK4006: "public: bool __thiscall CParticleEmitterList::Insert(struct CEmitterPointer &)" (?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z) already defined in 00aeb6d0.obj; second definition ignored
+UNRESOLVED 5 ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+UNRESOLVED 2 ?MakeBlock_CEmitterPointer_0@@YAPAUSCountBlock@@PAVCParticleEmitter@NParticleEngine@@@Z
+UNRESOLVED 2 ?ReleaseBlock_CEmitterPointer_0@@YAXPAVCParticleEmitter@NParticleEngine@@PAUSCountBlock@@@Z
+DEFINED ??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z in 00aeb6d0.obj
+DEFINED ??1CEmitterPointer@@QAE@XZ in 00aeb6d0.obj
+DEFINED ??CCEmitterPointer@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 00aeb6d0.obj
+DEFINED ?Insert@CParticleEmitterList@@QAE_NAAUCEmitterPointer@@@Z in 00aeb6d0.obj
+DEFINED ?Insert@CParticleEmitterList@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z in 00aeb790.obj
+DEFINED ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A in 012244b0.obj
+DEFINED ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A in 01224080.obj
+## diff HEAD -> new
+GONE_UNRESOLVED ?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@J_N@Z 
+GONE_UNRESOLVED ?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A 
+GONE_UNRESOLVED ?g_pSubtitleFont@@3PAVCFontBank@@A 
+LK_DONE

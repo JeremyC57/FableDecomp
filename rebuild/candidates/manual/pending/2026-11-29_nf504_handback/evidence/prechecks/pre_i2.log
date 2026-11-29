@@ -1,0 +1,4 @@
+PASS batches/i2/orig/rows/00af0710.cpp
+PASS batches/i2/rows/00af0710.cpp
+PASS batches/i2/orig/tests/00af0710_test.cpp
+PRE_DONE

@@ -1,0 +1,65 @@
+target	verdict	stage	reason	callers	hidden	old	new
+004069e0	HOLD	prescreen	CLAIMED_ELSEWHERE:00406c20			?GetAutoSaveDisplayName@CUserProfileManager@@QAE?AVCWideString@@XZ	?GetAutoSaveDisplayName@CUserProfileManager@@QBE?AVCWideString@@XZ
+004175e5	HOLD	prescreen	T3:nf293			?Shutdown@CMainGameComponent@@QAEXXZ	?Shutdown@CMainGameComponent@@IAEXXZ
+0041c260	HOLD	census	census TOO_MANY 005e41e0			?GetFrame@CGraphicInfoFrame@@QAE_NAAVCGraphicFrame@@KK@Z	?GetFrame@CGraphicInfoFrame@@QBE_NAAVCGraphicFrame@@KK@Z
+004b1340	HOLD	caller_screen	004b4aa0 LOCK:COORD	004b4aa0		?IsActiveQuestBetweenQuestStartAndFinishScreensInRegion@CQuestManager@@QAE_NABVCCharString@@@Z	?IsActiveQuestBetweenQuestStartAndFinishScreensInRegion@CQuestManager@@QBE_NABVCCharString@@@Z
+004c78f0	READY	plan		004c7bf0,0051eab0	004c7bf0	?IsRenderedThisFrame@CThing@@QAE_NXZ	?IsRenderedThisFrame@CThing@@QBE_NXZ
+00581d8e	HOLD	prescreen	T3:access2			?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QAE_NXZ	?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ
+005be62c	READY	plan				?GetPrerequisitesString@CTCInventoryBase@NInventory@@QAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z	?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z
+005c99be	HOLD	prescreen	T3:access2			?GetTimeWieldedWeapon@CTCInventoryWeapons@@QAEJJ@Z	?GetTimeWieldedWeapon@CTCInventoryWeapons@@QBEJJ@Z
+00641260	HOLD	caller_screen	006412b0 T3:nf302	006412b0		?AttachParticles@CTCLight@@QAEXXZ	?AttachParticles@CTCLight@@IAEXXZ
+00644179	READY	plan				?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QAE_NXZ	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+006643c0	HOLD	caller_screen	006644f0 T3:nf310	006644f0,006ad9d0,0082fd90,00834760		?UpdateAction@CThingCreatureBase@@QAEXXZ	?UpdateAction@CThingCreatureBase@@IAEXXZ
+00683650	HOLD	caller_screen	006c5e90 T3:nf291	006c5e90		?KnowsOfDeed@CTCCreatureOpinionOfHero@@QAE_NJ_N@Z	?KnowsOfDeed@CTCCreatureOpinionOfHero@@QBE_NJ_N@Z
+006a11b0	HOLD	prescreen	T3:access2			?HasCarrySlot@CTCCarrying@@QAE_NJ@Z	?HasCarrySlot@CTCCarrying@@QBE_NJ@Z
+006a4ba0	READY	plan		0083bf90,0083d800	0083d800	?Save@CThingPhysical@@UAEXAAVCCharString@@@Z	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z
+006b13d0	READY	plan				?GetOffsetVector@CTCPhysicsBase@@UBE?AVC2DVector@@XZ	?GetOffsetVector@CTCPhysicsBase@@MBE?AVC2DVector@@XZ
+006d73d0	HOLD	caller_screen	006d7f20 T3:nf303	006d7de0,006d7e10,006d7f20,006d80e0,006d86d0		?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@ABEJJ@Z
+006e0af0	HOLD	caller_screen	006e0be0 T3:nf308	006e0be0,006e0db0,006e13e0		?ClearAttachments@CTCDParticleEmitter@@QAEXXZ	?ClearAttachments@CTCDParticleEmitter@@IAEXXZ
+006ed270	HOLD	prescreen	T3:nf293			?RegisterAttackedCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0@Z	?RegisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0@Z
+006eda80	HOLD	caller_screen	006edc50 T3:nf293	006edc50		?RegisterAttackingCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z	?RegisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0_N@Z
+0070e680	HOLD	prescreen	T3:access2			?GetPMeshAnims@CAnimateThing@@QAEXPAPAVC3DAnimationBlendState@@0@Z	?GetPMeshAnims@CAnimateThing@@QBEXPAPAVC3DAnimationBlendState@@0@Z
+00714f60	READY	plan				?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ
+00736ad0	HOLD	prescreen	CLAIM			?OnInitialActivate@CTCCombat@@UAEXXZ	?OnInitialActivate@CTCCombat@@EAEXXZ
+00757440	READY	plan		00757570		?UpdateDecal@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@AAJJJM@Z	?UpdateDecal@CWound@CTCWound@@IAEXAAVCTCTextureDecal@@AAJJJM@Z
+00778d60	READY	plan				?Construct@CTCDCameraPoint@@QAEXABVC3DVector@@@Z	?Construct@CTCDCameraPoint@@AAEXABVC3DVector@@@Z
+007a74a0	HOLD	caller_screen	007a7bf0 T3:nf297	007a7bf0		?CleanUpEffects@CTCBattleCharge@@QAEXXZ	?CleanUpEffects@CTCBattleCharge@@AAEXXZ
+007abb30	READY	plan				??0CAIScratchpadDef@@QAE@XZ	??0CAIScratchpadDef@@AAE@XZ
+007bc8fc	READY	plan				?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@UAEXXZ	?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ
+007bdb66	READY	plan				?OnCollision@CTCShotDefinitionNymphFun@NThingShot@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	?OnCollision@CTCShotDefinitionNymphFun@NThingShot@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+007ca670	HOLD	caller_screen	007cab30 T3:nf303	007ca9e0,007cab30		?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z
+007f8540	READY	plan				?LeafUpdate@CTCCreatureItemLevitationHero@@UAEXXZ	?LeafUpdate@CTCCreatureItemLevitationHero@@MAEXXZ
+0081e7b0	READY	plan		00c1d7f0,00c1ea80	00c1d7f0,00c1ea80	?GetMemoryFootprint@CMap@@QAEJXZ	?GetMemoryFootprint@CMap@@QBEJXZ
+0081e7e0	HOLD	prescreen	T3:nf298			?Clear@CMap@@QAEXXZ	?Clear@CMap@@IAEXXZ
+0083ba20	READY	plan				?OnCreate@CThingHolySite@@UAE_NXZ	?OnCreate@CThingHolySite@@MAE_NXZ
+008527f0	READY	plan		008529d0	008529d0	?IsThingsOk@CScriptModuleConversationBase@NCameraModes@@QBE_NXZ	?IsThingsOk@CScriptModuleConversationBase@NCameraModes@@IBE_NXZ
+00856ac0	HOLD	prescreen	T3:nf295			?SetupCombatAnimation@CCombatActionBase@@QAEXXZ	?SetupCombatAnimation@CCombatActionBase@@IAEXXZ
+008e5f00	HOLD	prescreen	CLAIMED_ELSEWHERE:008e5670			?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ	?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ
+008f5fa0	READY	plan		0081e810		?AreaChanged@CHeightMap@@QAEXABVC2DBoxI@@@Z	?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z
+0093d140	HOLD	caller_screen	0093e5e0 T3:nf296; 0096ee90 T3:nf296	0093e5e0,0096ee90		?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
+0093d580	HOLD	caller_screen	0093d720 T3:nf290	0093d720		?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	?RequestMoney@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
+009444e0	READY	plan		00944470	00944470	??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UAE_NXZ	??RCAIFilter_ShouldStillBeWorkingInWarehouse@@UBE_NXZ
+00948d40	READY	plan		0094a190		?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z	?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00J@Z
+00948ef0	READY	plan		0094a0e0,0094a200,0094a2b0	0094a200,0094a2b0	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z	?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00M@Z
+0095d310	HOLD	caller_screen	0095d590 T3:nf290	0095d590		?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE_NXZ	?CanUseRangedCombat@CAIStateGroup_RangedCombatUsePreferredFirePoint@@IAE_NXZ
+00993af0	HOLD	caller_screen	00993b20 T3:nf287 CLAIM; 00995dc0 T3:nf378; 00996ed0 T3:route4-identity	00993b20,00995dc0,00996be0,00996ea0,00996ed0,00996f00,00996f30,009971a0		??0CDataStream@@QAE@XZ	??0CDataStream@@IAE@XZ
+009c32c0	HOLD	prescreen	T3:access2			?GetPercentComplete@CFileInstaller@@QAEMXZ	?GetPercentComplete@CFileInstaller@@QBEMXZ
+009ccdf0	READY	plan		00abf100,00abf840	00abf100	?FindIndexByFilename@CBankFile@@QAEKABVCCharString@@J@Z	?FindIndexByFilename@CBankFile@@QBEKABVCCharString@@J@Z
+009d52d0	HOLD	caller_screen	009d5b60 T3:nf287	009d5440,009d5970,009d5b60		?SetupBuffer@CBankFileAsyncData@@QAE_N_N@Z	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+009e27e0	HOLD	prescreen	IDENTITY:pdb sets fwin 			??0CVertexBufferBase@@QAE@XZ	??0CVertexBufferBase@@IAE@XZ
+009ff440	READY	plan				?InitFrames@CGraphicDataBank@@QAEXXZ	?InitFrames@CGraphicDataBank@@AAEXXZ
+00a02140	READY	plan		00a02220,00a02730,00a03180,00a62e40	00a02220,00a02730,00a03180	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z
+00a5d870	HOLD	prescreen	INCLUDED_BY:00a5ebe0			??0CShaderResource@@QAE@XZ	??0CShaderResource@@AAE@XZ
+00a63c00	HOLD	prescreen	T3:nf423			?PrintToString@CGenericVarRef@@QBEXAAVCCharString@@@Z	?PrintToString@CGenericVarRef@@QAEXAAVCCharString@@@Z
+00a63db0	READY	plan		00a63fc0	00a63fc0	?ReadFromParserAsBool@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+00a64230	READY	plan		00a64360	00a64360	?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z
+00a85ff0	READY	plan		00a86f60	00a86f60	??1CPhysicsFacesSegmentBranch@@UAE@XZ	??1CPhysicsFacesSegmentBranch@@MAE@XZ
+00b7eec0	READY	plan				?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+00b7f0f0	READY	plan				?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+00b7f3b0	READY	plan				?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+00b80900	HOLD	prescreen	INCLUDED_BY:00b829d0			??0CEngineSimulationBase@@QAE@XZ	??0CEngineSimulationBase@@IAE@XZ
+00b90700	HOLD	prescreen	T3:nf297			?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCMatrix3x4@@K@Z	?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z
+00bf6530	READY	plan		00bf8030,00bf8810	00bf8810	?StartTreeLoadTask@CLandscapeBackgroundTreeNode@@QAE_NPAVCEngineStaticMapFileBlockManager@@_N@Z	?StartTreeLoadTask@CLandscapeBackgroundTreeNode@@AAE_NPAVCEngineStaticMapFileBlockManager@@_N@Z
+00bf65b0	READY	plan		00bf8030		?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@QAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z	?StartPatchLoadTask@CLandscapeBackgroundTreeNode@@AAE_NJPAVCEngineStaticMapFileBlockManager@@_N@Z
+00c23df0	HOLD	caller_screen	0095ad20 CLAIM	0095ad20,00c242a0		?GetNextCirclePoint@CAIStateGroup_HoverHornetQueen@@QAEJXZ	?GetNextCirclePoint@CAIStateGroup_HoverHornetQueen@@IAEJXZ
+01212487	HOLD	prescreen	THIN:self includes a compiled file; CLAIMED_ELSEWHERE:0049d8f0			?SetAsPaused@CWorld@@QAEX_N@Z	?SetAsPaused@CWorld@@IAEX_N@Z

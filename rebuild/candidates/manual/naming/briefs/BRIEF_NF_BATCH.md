@@ -794,3 +794,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - RHP9-6: vftable slot lists go base first; one base's list serves every class under it.
     - RHP9-7: a hand edit to a generated header under an opt-in is accepted; equiv over its closure is the gate.
     - Locks: a compile-only census, link set or pk read takes no lock. Agents lock only what they edit.
+  - **R504 (NF504):**
+    - R504-1: the access route is spent on the letter-only pool (0 of 64). The 261 virtual-only rows with a vptr are respells; the
+      other 40 are debt by class.
+    - R504-2: an identity swap between two rows lands on two sources: object order and size in both PDB object lists, plus one content
+      source (the def name or string each body tests, or Aeon's Lua port). If they disagree, both rows hold.
+    - R504-3: a unit-column T3 line on a unit's rows is read. If its reason is what the unit answers, it closes into the batch's
+      T3_CLOSED.tsv; otherwise pull and restore (RHP9-5).
+    - R504-4: an added NOADDR pick-any copy is accepted when its symbol is character-for-character in a PDB set and the test diff
+      changes only the datum's declaration.
+    - R504-5: a census scoped by type is accepted for the old spelling. The new name's census is not scoped.
+    - R504-6: a one-PDB-set member name is one source: a registered best guess, proven later by an agree_pdb member of the same
+      instantiation that binds the address.
+    - R504-7: a tracker rule that moves nothing at HEAD lands with its first rows.
+    - R504-8: the expected count for a planted link copy is its strong external definitions, stated before the run.
+    - R504-9: gen502's scope route stands in for a header opt-in the rows never include; strict debt by class, with the R502-2 test.
+    - R504-10: a hand table add that surfaces a hidden binder is landed after the binders are compiled with reloc_identity.

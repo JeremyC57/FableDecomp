@@ -144558,7 +144558,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a350'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic01228b3001228b30_0121a350.cpp'
         TestSource = '01/21/staticinit_gCStatic01228b3001228b30_0121a350_test.cpp'
         PassPattern = '0121a350_TEST PASS'
@@ -144712,7 +144712,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01224070'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic0122a6c00122a6c0_01224070.cpp'
         TestSource = '01/22/staticinit_gCStatic0122a6c00122a6c0_01224070_test.cpp'
         PassPattern = '01224070_TEST PASS'
@@ -144726,14 +144726,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01224090'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic0122a7400122a740_01224090.cpp'
         TestSource = '01/22/staticinit_gCStatic0122a7400122a740_01224090_test.cpp'
         PassPattern = '01224090_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01224160'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic0122a8300122a830_01224160.cpp'
         TestSource = '01/22/staticinit_gCStatic0122a8300122a830_01224160_test.cpp'
         PassPattern = '01224160_TEST PASS'
@@ -144747,14 +144747,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012241c0'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic0122a9000122a900_012241c0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122a9000122a900_012241c0_test.cpp'
         PassPattern = '012241c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01224230'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic0122a9600122a960_01224230.cpp'
         TestSource = '01/22/staticinit_gCStatic0122a9600122a960_01224230_test.cpp'
         PassPattern = '01224230_TEST PASS'
@@ -148772,7 +148772,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121df10'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic0122919001229190_0121df10.cpp'
         TestSource = '01/21/staticinit_gCStatic0122919001229190_0121df10_test.cpp'
         PassPattern = '0121df10_TEST PASS'
@@ -154170,7 +154170,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122a6c0'
-        Module = 'CXMVPlayer'
+        Module = '_global'
         Source = '01/22/CXMVPlayer_dynamicatexitdestructorforPlayerFont_0122a6c0.cpp'
         TestSource = '01/22/CXMVPlayer_dynamicatexitdestructorforPlayerFont_0122a6c0_test.cpp'
         PassPattern = '0122a6c0_TEST PASS'

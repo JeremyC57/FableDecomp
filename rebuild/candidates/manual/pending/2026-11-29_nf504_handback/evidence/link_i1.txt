@@ -1,0 +1,11 @@
+## HEAD set (2 objects): 00e81a60/work 00e81ad0/work
+duplicates 1
+  DUP 00e81ad0.obj : warning LNK4006: "public: bool __thiscall CFishCompOrganiser::CheckForFish(void)" (?CheckForFish@CFishCompOrganiser@@QAE_NXZ) already defined in 00e81a60.obj; second definition ignored
+DEFINED ?CheckForFish@CFishCompOrganiser@@QAE_NXZ in 00e81a60.obj
+## new set (2 objects): 00e81a60/work 00e81ad0/work
+duplicates 0
+DEFINED ?CheckForFish@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ in 00e81ad0.obj
+DEFINED ?CheckForRod@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ in 00e81a60.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CheckForFish@CFishCompOrganiser@@QAE_NXZ
+LK_DONE

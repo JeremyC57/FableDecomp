@@ -1,0 +1,4 @@
+address	unit	vland	strict	objgate	namegate	census	newname
+00b7eec0	00b7eec0	PASS	PASS	PASS	PASS	PASS	FAIL 00b7eec0	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	CONF
+00b7f0f0	00b7f0f0	PASS	PASS	FAIL NOT_EQ RELOC ('COMDAT', '?SetupBackgroundShaderConstantsAndFog@CEngineWaterRende	FAIL 18 20	PASS	PASS
+00b7f3b0	00b7f3b0	PASS	PASS	PASS	PASS	PASS	FAIL 00b7f3b0	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	C

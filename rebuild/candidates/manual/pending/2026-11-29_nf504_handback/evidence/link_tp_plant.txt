@@ -1,0 +1,26 @@
+## HEAD set (38 objects): 0121a350/pn 0121df10/pn 01224090/pn 01224160/pn 012241c0/pn 01224230/pn 00436fb0/tc_defl2 00507650/tc_defl2 00404440/tc_defl2 00404490/tc_defl2 0042e3ce/tc_defl2 0059a238/tc_defl2 0098e320/tc_defl2 00407040/tc_defl2 0049e740/tc_defl2 004a05c0/tc_defl2 004a2d70/tc_defl2 004a5a40/tc_defl2 009a60d0/tc_defl2 009a6610/tc_defl2 009a6c20/tc_defl2 00413c50/tc_defl2 00414c90/tc_defl2 00419d90/tc_defl2 00634510/tc_defl2 00687f80/tc_defl2 00687fd0/tc_defl2 006bbc30/tc_defl2 00413590/tc_defl2 00414ce0/tc_defl2 004b3a20/tc_defl2 004b3ce0/tc_defl2 004b4260/tc_defl2 009bcf70/tc_defl2 009bcfc0/tc_defl2 009bd020/tc_defl2 009f0570/tc_defl2 00cb5b90/tc_defl2
+duplicates 2
+  DUP  : warning LNK4006: "private: void __thiscall CQuestManager::LoadResourcesForQuests(class CArray<class CCharString> const &)" (?LoadResourcesForQuests@CQuestManager@@AAEXABV?$CArray@VCCharString@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+  DUP e: void __thiscall CQuestManager::ActivateQuests(class CArray<class CQuestManager::CActivateQuestInfo> const &)" (?ActivateQuests@CQuestManager@@AAEXABV?$CArray@VCActivateQuestInfo@CQuestManager@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+UNRESOLVED 1 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A
+DEFINED ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A in 01224230.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A in 012241c0.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A in 0121df10.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A in 01224090.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A in 01224160.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A in 0121a350.obj
+## new set (39 objects): 0121a350/pn 0121df10/pn 01224090/pn 01224160/pn 012241c0/pn 01224230/pn 00436fb0/tc_defl2 00507650/tc_defl2 00404440/tc_defl2 00404490/tc_defl2 0042e3ce/tc_defl2 0059a238/tc_defl2 0098e320/tc_defl2 00407040/tc_defl2 0049e740/tc_defl2 004a05c0/tc_defl2 004a2d70/tc_defl2 004a5a40/tc_defl2 009a60d0/tc_defl2 009a6610/tc_defl2 009a6c20/tc_defl2 00413c50/tc_defl2 00414c90/tc_defl2 00419d90/tc_defl2 00634510/tc_defl2 00687f80/tc_defl2 00687fd0/tc_defl2 006bbc30/tc_defl2 00413590/tc_defl2 00414ce0/tc_defl2 004b3a20/tc_defl2 004b3ce0/tc_defl2 004b4260/tc_defl2 009bcf70/tc_defl2 009bcfc0/tc_defl2 009bd020/tc_defl2 009f0570/tc_defl2 00cb5b90/tc_defl2 d/plant_tp
+duplicates 4
+  DUP  : warning LNK4006: "private: void __thiscall CQuestManager::LoadResourcesForQuests(class CArray<class CCharString> const &)" (?LoadResourcesForQuests@CQuestManager@@AAEXABV?$CArray@VCCharString@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+  DUP e: void __thiscall CQuestManager::ActivateQuests(class CArray<class CQuestManager::CActivateQuestInfo> const &)" (?ActivateQuests@CQuestManager@@AAEXABV?$CArray@VCActivateQuestInfo@CQuestManager@@@@@Z) already defined in 004b3ce0.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "public: static void __fastcall CXMVPlayer::StaticLoadXMVCode(void)" (?StaticLoadXMVCode@CXMVPlayer@@SIXXZ) already defined in 009bcf70.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "public: static long CXMVPlayer::XMVCodeLoadCount" (?XMVCodeLoadCount@CXMVPlayer@@2JA) already defined in 009bcf70.obj; second definition ignored
+UNRESOLVED 1 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A
+DEFINED ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A in 01224230.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A in 012241c0.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A in 0121df10.obj
+DEFINED ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A in 01224090.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A in 01224160.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A in 0121a350.obj
+## diff HEAD -> new
+LK_DONE

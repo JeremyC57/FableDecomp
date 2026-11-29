@@ -1,0 +1,14 @@
+status changes: {('split_fixable', 'agree_pdb'): 8, ('standin', 'agree_std'): 4, ('agree_pdb', 'split_fixable'): 1}
+   00aed010 split_fixable -> agree_pdb
+   00aed140 split_fixable -> agree_pdb
+   00aed1e0 split_fixable -> agree_pdb
+   00aed250 split_fixable -> agree_pdb
+   00e81a60 split_fixable -> agree_pdb
+   00e81ad0 split_fixable -> agree_pdb
+   01224080 standin -> agree_std
+   012244b0 standin -> agree_std
+   0122a700 standin -> agree_std
+   0122ab70 standin -> agree_std
+   013ca7f8 split_fixable -> agree_pdb
+   013ca818 agree_pdb -> split_fixable
+   013d2e14 split_fixable -> agree_pdb

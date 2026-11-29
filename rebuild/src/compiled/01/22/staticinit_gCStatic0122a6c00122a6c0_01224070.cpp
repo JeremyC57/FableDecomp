@@ -1,4 +1,5 @@
 // dynamic initializer for CStatic_0122a6c0 g_CStatic_0122a6c0_0122a6c0 @ 0x0122A6C0 -- has nothing to run for the constructor, then registers its destructor with atexit
+// Leaf: _$E1
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01224070, oracle length 12 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

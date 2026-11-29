@@ -1,0 +1,21 @@
+batch	address	catalog_now	catalog_new	note
+i1	00e81a60	CFishCompOrganiser::CheckForFish	NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CheckForRod	RHP6-7 relabel to the PDB proc name (Ego_r register_scripts.obj proc 4517, FableWin 4843); NF504 item 2a
+i1	00e81ad0	CFishCompOrganiser::CheckForFish	NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CheckForFish	RHP6-7 relabel to the PDB proc name (Ego_r register_scripts.obj proc 4519, FableWin 4846)
+i2	00af0710	_global::DeleteViaVtable0_00af0710	CCountedPointer<NParticleEngine::CParticleSystem>::DeleteData	RHP6-7 relabel to the PDB proc name (FableWin particle_emitter.obj proc 96, Ego_r proc 40); NF504 item 2b
+c1	01224070	_static_init::g_CStatic_0122a6c0_0122a6c0	`dynamic initializer for 'CXMVPlayer::PlayerFont''	NF504 item 3c: catalog-only respell of the stand-in label to the PDB proc name (Ego_r / FableWin lib_xmv_player.obj `dynamic initializer for 'CXMVPlayer::PlayerFont''); its thunk 0x0122A6C0 is already CXMVPlayer::`dynamic atexit destructor for 'PlayerFont''
+tp	0121a350	_static_init::g_CStatic_01228b30_01228b30	`dynamic initializer for 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	01228b30	_global::Release_013b8790	`dynamic atexit destructor for 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	0121df10	_static_init::g_CStatic_01229190_01229190	`dynamic initializer for 'CTBaseSingleton<CEngineManager>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	01229190	_global::Release_013ba854	`dynamic atexit destructor for 'CTBaseSingleton<CEngineManager>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	01224090	_static_init::g_CStatic_0122a740_0122a740	`dynamic initializer for 'CTBaseSingleton<CFileInstaller>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	0122a740	_global::Release_013ca818	`dynamic atexit destructor for 'CTBaseSingleton<CFileInstaller>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	01224160	_static_init::g_CStatic_0122a830_0122a830	`dynamic initializer for 'CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	0122a830	_global::Release_013caa28	`dynamic atexit destructor for 'CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	012241c0	_static_init::g_CStatic_0122a900_0122a900	`dynamic initializer for 'CTBaseSingleton<CConsole>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	0122a900	_global::Release_013caa40	`dynamic atexit destructor for 'CTBaseSingleton<CConsole>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	01224230	_static_init::g_CStatic_0122a960_0122a960	`dynamic initializer for 'CTBaseSingleton<CCodeSectionManager>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+tp	0122a960	_global::Release_013caa68	`dynamic atexit destructor for 'CTBaseSingleton<CCodeSectionManager>::PClass''	RHP6-7 relabel to the PDB proc name, character for character (Ego_r / FableWin object lists)
+c1	0122a6c0	CXMVPlayer::`dynamic atexit destructor for 'PlayerFont''	`dynamic atexit destructor for 'CXMVPlayer::PlayerFont''	NF504 item 3c: the landed thunk label is not the PDB proc string; relabel character for character (Ego_r / FableWin lib_xmv_player.obj)
+hs	00aed140	CParticleEmitter::ClearAllParticles	NParticleEngine::CParticleEmitter::ClearAllParticles	RHP6-7 relabel to the PDB proc name (scope route)
+hs	00aed1e0	CParticleEmitter::ClearAllDecals	NParticleEngine::CParticleEmitter::ClearAllDecals	RHP6-7 relabel to the PDB proc name (scope route)
+hs	00aed250	CParticleEmitter::EnterTimelineEnd	NParticleEngine::CParticleEmitter::EnterTimelineEnd	RHP6-7 relabel to the PDB proc name (scope route)

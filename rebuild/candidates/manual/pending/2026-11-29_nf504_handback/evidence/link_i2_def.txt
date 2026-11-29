@@ -1,0 +1,10 @@
+## HEAD set (3 objects): 00af0710/work 00aef1f0/tc_i2n 00aefaa0/tc_i2n
+duplicates 0
+DEFINED ?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z in 00aef1f0.obj
+DEFINED ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z in 00af0710.obj
+## new set (3 objects): 00af0710/work 00aef1f0/tc_i2n 00aefaa0/tc_i2n
+duplicates 0
+DEFINED ?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z in 00af0710.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z
+LK_DONE

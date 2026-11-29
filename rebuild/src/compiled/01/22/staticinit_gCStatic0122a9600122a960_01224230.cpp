@@ -1,18 +1,16 @@
-// dynamic initializer for CStatic_0122a960 g_CStatic_0122a960_0122a960 @ 0x0122A960 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224230, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x122a960 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122a960
-// living at 0x0122A960: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x0122A960 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_0122a960 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_0122a960();                // 0x00000000, reached through the atexit thunk
-};
+// CTBaseSingleton<CCodeSectionManager>::`dynamic initializer for 'PClass'' -- the static's dynamic initializer: the inline default constructor's zero stores fold away (the static is
+//   zero-initialised), so it only registers the atexit destructor 0x0122A960 with _atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) @ 0x01224230, 12 bytes (push of the atexit destructor, call _atexit 0x004012BC, pop, ret).
+// Option S owner (NF504, R502-7 (b)): VC7.1 emits a static's dynamic initializer (_$E1) and its atexit destructor (_$E2) only in
+//   the TU that defines it, so this one definition produces both: 0x0122A960 (CTBaseSingleton<CCodeSectionManager>::`dynamic atexit destructor for 'PClass'') is graded as the thin row
+//   01/22/global_Release013caa68_0122a960.cpp (it includes this file), and the datum is defined once.
+// Identity: the retail atexit destructor names the static at 0x013CAA68; its spelling there is ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A (tracker PDB spelling at
+//   that address; name sets: Ego_d carved). Ego_r.pdb: `dynamic initializer for` / `dynamic atexit destructor for`
+//   'CTBaseSingleton<CCodeSectionManager>::PClass' in lib_code_section_manager.obj.
+//   Was the stand-in CStatic_0122a960 / g_CStatic_0122a960_0122a960 (a descriptive static whose destructor was left undefined).
+#include "engine/CTBaseSingleton.h"
+class CCodeSectionManager;
 
-CStatic_0122a960 g_CStatic_0122a960_0122a960;
+template<class T> CCountedPointer<T> CTBaseSingleton<T>::PClass;
+template CCountedPointer<CCodeSectionManager> CTBaseSingleton<CCodeSectionManager>::PClass;   // 0x013CAA68

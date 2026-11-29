@@ -1,0 +1,9 @@
+## HEAD set (1 objects): 00af0710/work
+duplicates 0
+DEFINED ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z in 00af0710.obj
+## new set (1 objects): 00af0710/work
+duplicates 0
+DEFINED ?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z in 00af0710.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z
+LK_DONE

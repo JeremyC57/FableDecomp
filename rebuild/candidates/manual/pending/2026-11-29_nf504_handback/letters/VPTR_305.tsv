@@ -1,0 +1,306 @@
+target	class	verdict	how	callers
+00415cf0	CAEnvironmentInteraction	VPTR_VIRTUAL	CAEnvironmentInteraction (row)	0
+00446be0	CGamePlayerInterface	VPTR_VIRTUAL	CGamePlayerInterface (row)	0
+0047d60d	CTCInGameMenu	NO_VPTR_NO_ROOM	CTCInGameMenu (row)	0
+004c77d0	CThing	NO_VPTR_ROOM_AT_0	CThing (row): leading vptr stand-in field / pad at +0	1
+004e108c	CAIStateGroup_HoverWanderAroundThing	NO_VPTR_NO_ROOM	CAIStateGroup_HoverWanderAroundThing (row) bases : public CMemoryBlock	1
+0052ceb0	CChangingStateComponent	VPTR_VIRTUAL	CChangingStateComponent (row)	0
+0052cee0	CChangingStateComponent	VPTR_VIRTUAL	CChangingStateComponent (row)	0
+0052cf10	CChangingStateComponent	VPTR_VIRTUAL	CChangingStateComponent (row)	0
+0052e750	CComponent	NO_VPTR_ROOM_AT_0	CComponent (row): leading vptr stand-in field / pad at +0	0
+0052e7a0	CComponent	NO_VPTR_ROOM_AT_0	CComponent (row): leading vptr stand-in field / pad at +0	0
+0052e860	CComponent	NO_VPTR_ROOM_AT_0	CComponent (row): leading vptr stand-in field / pad at +0	0
+0052e990	CComponent	NO_VPTR_ROOM_AT_0	CComponent (row): leading vptr stand-in field / pad at +0	0
+0052eec0	CComponent	NO_VPTR_ROOM_AT_0	CComponent (row): leading vptr stand-in field / pad at +0	0
+0052f5c0	CComponent	VPTR_VIRTUAL	CComponent (row)	0
+0052ffd0	CComponent	VPTR_VIRTUAL	CComponent (row)	0
+00531ba0	CComponent	VPTR_VIRTUAL	CComponent (row)	0
+005360b1	CList	VPTR_VIRTUAL	CList (row)	0
+005362f2	CList	NO_VPTR_ROOM_AT_0	CList (row): leading vptr stand-in field / pad at +0	0
+0053633e	CList	NO_VPTR_ROOM_AT_0	CList (row): leading vptr stand-in field / pad at +0	0
+005363ea	CList	VPTR_VIRTUAL	CList <- CComponent <- CComponentBase (row)	0
+00536dd9	CList	VPTR_VIRTUAL	CList <- CComponent <- CComponentBase (row)	0
+0053706f	CList	VPTR_VIRTUAL	CList <- CComponent <- CComponentBase (row)	0
+00537956	CList	VPTR_VIRTUAL	CList <- CComponent (row)	0
+0053d3b0	CMenuEntry	NO_VPTR_NO_ROOM	CMenuEntry (row) bases :public CComponent	0
+0053fc90	CViewport	VPTR_VIRTUAL	CViewport (row)	0
+0053fcd0	CViewport	VPTR_VIRTUAL	CViewport <- CComponent (row)	0
+005401b0	CEditBox	VPTR_VIRTUAL	CEditBox <- Component (row)	0
+005402c0	CEditBox	NO_VPTR_ROOM_AT_0	CEditBox (row): leading vptr stand-in field / pad at +0	0
+00541120	CDynamicList	NO_VPTR_NO_ROOM	CDynamicList (row)	0
+00541230	CDynamicList	NO_VPTR_NO_ROOM	CDynamicList (row)	0
+00542140	CIconText	VPTR_VIRTUAL	CIconText (row)	0
+00544110	CSpellContainerList	VPTR_VIRTUAL	CSpellContainerList (row)	0
+00544190	CSpellContainerList	VPTR_VIRTUAL	CSpellContainerList (row)	0
+00544210	CSpellContainerList	VPTR_VIRTUAL	CSpellContainerList (row)	0
+00545670	CSpellContainer	VPTR_VIRTUAL	CSpellContainer <- CComponent (row)	0
+00545df0	CSpellContainer	VPTR_VIRTUAL	CSpellContainer <- CComponent (row)	0
+005491a0	CTextSlider	VPTR_VIRTUAL	CTextSlider (row)	0
+00549a00	CTextSlider	VPTR_VIRTUAL	CTextSlider (row)	0
+0054a990	CSlider	VPTR_VIRTUAL	CSlider (row)	0
+0054abe0	CSlider	VPTR_VIRTUAL	CSlider (row)	0
+0054c480	CFrontEndList	VPTR_VIRTUAL	CFrontEndList (row)	0
+0054fb10	CText	VPTR_VIRTUAL	CText (row)	0
+00550be0	CMesh	NO_VPTR_ROOM_AT_0	CMesh (row): leading vptr stand-in field / pad at +0	0
+00556200	CScrollableList	VPTR_VIRTUAL	CScrollableList <- CComponent <- CComponentBase (row)	1
+005562a0	CScrollableList	VPTR_VIRTUAL	CScrollableList <- CComponentRoot (row)	0
+00556580	CRedefinerList	VPTR_VIRTUAL	CRedefinerList <- CScrollableList <- CListRoot_00556580 (row)	0
+005570f0	CRedefinerList	VPTR_VIRTUAL	CRedefinerList <- CScrollableList <- CListRoot_005570f0 (row)	0
+005586a0	CKeyRedefiner	VPTR_VIRTUAL	CKeyRedefiner <- CClickable <- CChangingStateComponent <- CComponent (row)	0
+0055b9f0	CDraggable	VPTR_VIRTUAL	CDraggable (row)	0
+0055bbf0	CHoverable	NO_VPTR_NO_ROOM	CHoverable (row)	0
+0055c560	CMouseCursor	VPTR_VIRTUAL	CMouseCursor <- CSprite (row)	0
+0055c5b0	CMouseCursor	VPTR_VIRTUAL	CMouseCursor <- CSprite (row)	0
+0056fad7	CTCInventoryExperience	VPTR_VIRTUAL	CTCInventoryExperience (row)	0
+0056fc5d	CTCInventoryExperience	VPTR_VIRTUAL	CTCInventoryExperience <- CTCInventoryBase (row)	0
+00574647	CTCInventoryExperience	NO_VPTR_NO_ROOM	CTCInventoryExperience (row) bases : public CTCInventoryBase	0
+0057469f	CTCInventoryExperience	NO_VPTR_NO_ROOM	CTCInventoryExperience (row) bases : public CTCInventoryBase	0
+00581ab3	CTCInventory	VPTR_VIRTUAL	CTCInventory (row)	0
+00582944	CTCInventory	VPTR_VIRTUAL	CTCInventory <- CTCInventoryBase (row)	0
+00591e8c	CTCInventory	VPTR_FIELD_NOT_AT_0	CTCInventory (row): public: void* __vftable_130;	0
+005ae86b	CTCInventoryTrade	NO_VPTR_ROOM_AT_0	CTCInventoryTrade (row): leading vptr stand-in field / pad at +0	0
+005b6a2d	CTCInventoryClothing	NO_VPTR_ROOM_AT_0	CTCInventoryClothing (row): leading vptr stand-in field / pad at +0	0
+005c2f27	CTCInventoryWeapons	NO_VPTR_NO_ROOM	CTCInventoryWeapons (row) bases : public CTCInventoryBase_Weapons	0
+005c2fe1	CTCInventoryWeapons	VPTR_VIRTUAL	CTCInventoryWeapons <- CTCBase_Draw (row)	0
+005c311a	CTCInventoryWeapons	VPTR_VIRTUAL	CTCInventoryWeapons <- CTCInventoryBase_Retail (row)	0
+005cac8d	CTCInventoryWeapons	VPTR_VIRTUAL	CTCInventoryWeapons <- CTCInventoryBase_Retail (row)	0
+005cb742	CTCInventoryWeapons	VPTR_VIRTUAL	CTCInventoryWeapons <- CTCInventoryBase_Retail (row)	0
+005cc6f3	CTCInventoryStats	VPTR_VIRTUAL	CTCInventoryStats <- CTCInventoryBase_Retail (row)	0
+005ccf86	CTCInventoryStats	NO_VPTR_NO_ROOM	CTCInventoryStats (row) bases : public CTCInventoryBase_Stats	0
+005ea010	CTCTavernGame	VPTR_VIRTUAL	CTCTavernGame <- CTCBase (row)	1
+005ea1a0	CTCTavernGame	VPTR_VIRTUAL	CTCTavernGame (row)	0
+005ea250	CTCTavernGame	VPTR_VIRTUAL	CTCTavernGame (row)	0
+005eda20	CTCTavernGame	NO_VPTR_NO_ROOM	CTCTavernGame (row)	0
+005ee418	CTCInventoryAbilities	VPTR_FIELD_NOT_AT_0	CTCInventoryAbilities (row): public: void* __vftable;	0
+005faf50	CTCInventoryMap	VPTR_VIRTUAL	CTCInventoryMap <- CTCInventoryBase <- CTCBase_Draw (row)	0
+005fd0b0	CTCInventoryMap	VPTR_VIRTUAL	CTCInventoryMap <- CTCInventoryBase_Retail (row)	0
+00602f30	CTCInventoryMap	VPTR_VIRTUAL	CTCInventoryMap <- CTCInventoryBase_Map (row)	0
+006116e0	CTCInventoryMap	VPTR_VIRTUAL	CTCInventoryMap <- CTCInventoryBase (row)	0
+0061b3c0	CTCInventoryQuests	VPTR_VIRTUAL	CTCInventoryQuests <- CTCInventoryBase <- CTCBase_Draw (row)	0
+0061b530	CTCInventoryQuests	VPTR_VIRTUAL	CTCInventoryQuests <- CTCInventoryBase_Calls (row)	0
+0061b560	CTCInventoryQuests	VPTR_VIRTUAL	CTCInventoryQuests <- CTCInventoryBase_Calls (row)	0
+00621720	CTCInventoryQuests	VPTR_FIELD_NOT_AT_0	CTCInventoryQuests (row): public: void* __vftable;	0
+00621c80	CTCInventoryQuests	VPTR_FIELD_NOT_AT_0	CTCInventoryQuests (row): public: void* __vftable;	0
+00625ed0	CTCQuickAccessMenu	VPTR_FIELD_NOT_AT_0	CTCQuickAccessMenu (row): public: void* __vftable;	0
+00646010	CCrimeStatBar	VPTR_VIRTUAL	CCrimeStatBar (row)	0
+00646c44	CMultiStatBar	VPTR_FIELD_NOT_AT_0	CMultiStatBar (row): void* __vftable;	0
+00661fc0	CThingCreatureBase	UNRESOLVED	CThingCreatureBaseDonor: no model found	0
+0066b040	CTCSoundPlayer	NO_VPTR_ROOM_AT_0	CTCSoundPlayer (row): leading vptr stand-in field / pad at +0	0
+0066bbf0	CTCSoundPlayer	NO_VPTR_ROOM_AT_0	CTCSoundPlayer (row): leading vptr stand-in field / pad at +0	0
+0069e3d0	CCombatSequence_WillLightning	NO_VPTR_ROOM_AT_0	CCombatSequence_WillLightning (row): leading vptr stand-in field / pad at +0	0
+0069e980	CView3DBase	VPTR_VIRTUAL	CView3DBase (row)	0
+006a0ff0	CTCCarrying	VPTR_VIRTUAL	CTCCarrying (row)	0
+006a2540	CTCCarrying	VPTR_VIRTUAL	CTCCarrying (row)	0
+006ad580	CThingPlayerCreature	NO_VPTR_NO_ROOM	CThingPlayerCreature (row) bases : public CThingCreatureBase	0
+006b12e0	CTCPhysicsBase	NO_VPTR_NO_ROOM	CTCPhysicsBase (row)	0
+006b1360	CTCPhysicsBase	NO_VPTR_NO_ROOM	CTCPhysicsBase (row)	0
+006b5870	CTCMapwho	NO_VPTR_ROOM_AT_0	CTCMapwho (row): leading vptr stand-in field / pad at +0	0
+006c1be0	CTCBuyableHouse	VPTR_FIELD_NOT_AT_0	CTCBuyableHouse <- CTCBase (row): public: void* __vftable;	0
+006cefe0	CTCWife	VPTR_FIELD_NOT_AT_0	CTCWife (row): public: void* __vftable;	0
+006e0fa0	CTCDParticleEmitter	NO_VPTR_NO_ROOM	CTCDParticleEmitter (row)	0
+006e1620	CTCDParticleEmitter	VPTR_VIRTUAL	CTCDParticleEmitter <- CTCBase (row)	0
+007040e0	CThingObject	NO_VPTR_NO_ROOM	CThingObject (row) bases : public CThing	0
+007232e0	CTCPhysicsLight	VPTR_VIRTUAL	CTCPhysicsLight <- CTCPhysicsBase (rebuild/include/engine/CTCPhysicsBase.h)	0
+00723320	CTCPhysicsLight	VPTR_VIRTUAL	CTCPhysicsLight <- CTCPhysicsBase (rebuild/include/engine/CTCPhysicsBase.h)	0
+00723360	CTCPhysicsLight	VPTR_VIRTUAL	CTCPhysicsLight <- CTCPhysicsBase (rebuild/include/engine/CTCPhysicsBase.h)	0
+00723c80	CTCPhysicsStandard	NO_VPTR_ROOM_AT_0	CTCPhysicsStandard (row): leading vptr stand-in field / pad at +0	0
+00724f80	CTCPhysicsControlled	VPTR_VIRTUAL	CTCPhysicsControlled <- CTCPhysicsStandard <- CTCPhysicsBase (rebuild/include/engine/CTCPhysicsBase.h)	0
+00725060	CTCPhysicsControlled	VPTR_FIELD_NOT_AT_0	CTCPhysicsControlled <- CTCPhysicsBase (row): public: void* __vftable;	0
+00725a30	CTCPhysicsControlled	VPTR_VIRTUAL	CTCPhysicsControlled (row)	0
+00726920	CTCPhysicsNavigator	VPTR_VIRTUAL	CTCPhysicsNavigator <- CTCPhysicsStandard <- CTCPhysicsBase (row)	0
+007275c0	CTCSimpleAppearanceMorph	VPTR_VIRTUAL	CTCSimpleAppearanceMorph (row)	0
+00728470	CTCRandomAppearanceMorph	VPTR_VIRTUAL	CTCRandomAppearanceMorph (row)	0
+00729cf0	CTCActionUseScriptedHook	UNRESOLVED	CTCBaseLayout: no model found	0
+0072a570	CTCRotate	VPTR_VIRTUAL	CTCRotate (row)	0
+0072c370	CTCSpecialAbilities	NO_VPTR_ROOM_AT_0	CTCSpecialAbilities (row): leading vptr stand-in field / pad at +0	0
+00730070	CTCDummyVillager	VPTR_VIRTUAL	CTCDummyVillager <- CTCDummyVillagerBase <- CTCBase (row)	0
+00731e20	CTCSpotLight	VPTR_VIRTUAL	CTCSpotLight (row)	0
+00747110	CTCStealth	VPTR_VIRTUAL	CTCStealth <- CTCBase (row)	0
+007498e0	CTCNoise	VPTR_VIRTUAL	CTCNoise <- CTCBase (row)	0
+0074f080	CTCContainerRewardHero	VPTR_VIRTUAL	CTCContainerRewardHero <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+00750730	CTCChest	NO_VPTR_ROOM_AT_0	CTCChest (row): leading vptr stand-in field / pad at +0	0
+00750780	CTCChest	VPTR_VIRTUAL	CTCChest <- CTCContainerRewardHero <- CTCContainer <- CTCBase (row)	0
+00757760	CTCWound	VPTR_VIRTUAL	CTCWound (row)	0
+00757c90	CTCWound	VPTR_VIRTUAL	CTCWound (row)	0
+00759b40	CTCPhysicsRigidBody	NO_VPTR_ROOM_AT_0	CTCPhysicsRigidBody (row): leading vptr stand-in field / pad at +0	0
+0075c670	CTCCameraPointDefinitionBase	VPTR_VIRTUAL	CTCCameraPointDefinitionBase (row)	0
+0075d1c0	CTCCameraPointGeneralCase	VPTR_VIRTUAL	CTCCameraPointGeneralCase (row)	0
+0075d320	CTCCameraPointScripted	UNRESOLVED	CTCBaseLayout: no model found	0
+0075d8f0	CTCCameraPointShapeActivationBase	VPTR_VIRTUAL	CTCCameraPointShapeActivationBase <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+00760990	CTCShapeManager	VPTR_VIRTUAL	CTCShapeManager <- CTCBase (row)	0
+00762480	CBasicShape	VPTR_VIRTUAL	CBasicShape (row)	0
+00767200	CTCObjectAugmentations	VPTR_VIRTUAL	CTCObjectAugmentations (row)	0
+00775b20	CTCShop	NO_VPTR_ROOM_AT_0	CTCShop (row): leading vptr stand-in field / pad at +0	0
+0077cb60	CTCHighlightItem	VPTR_FIELD_NOT_AT_0	CTCHighlightItem <- CTCBase (row): public: void* __vftable;	0
+0077d3d0	CTCHeroCentre	NO_VPTR_ROOM_AT_0	CTCHeroCentre (row): leading vptr stand-in field / pad at +0	0
+0077ee70	CTCHeroCentre	VPTR_FIELD_NOT_AT_0	CTCHeroCentre <- CTCBase (row): public: void* m_vtable;	0
+007828e0	CTCBoastingArea	VPTR_FIELD_NOT_AT_0	CTCBoastingArea (row): void* __vftable;	0
+00782a90	CTCBoastingArea	VPTR_FIELD_NOT_AT_0	CTCBoastingArea (row): void* __vftable;	0
+00784500	CTCCreatureGroupBoastingCrowd	VPTR_VIRTUAL	CTCCreatureGroupBoastingCrowd <- CTCCreatureGroup <- CTCBase (row)	0
+00785150	CTCVolumeContainmentTracker	NO_VPTR_ROOM_AT_0	CTCVolumeContainmentTracker (row): leading vptr stand-in field / pad at +0	0
+00787780	CTCBob	NO_VPTR_ROOM_AT_0	CTCBob (row): leading vptr stand-in field / pad at +0	0
+00787d4f	CTCTrapBase	VPTR_VIRTUAL	CTCTrapBase (row)	0
+007888b4	CTCTrapBase	VPTR_VIRTUAL	CTCTrapBase <- CTCBase (row)	0
+0078f4d0	CTCDivineWrath	VPTR_VIRTUAL	CTCDivineWrath (row)	0
+00799320	CTCShopKeeper	VPTR_FIELD_NOT_AT_0	CTCShopKeeper (row): public: void* m_vtable;	0
+0079b9d0	CTCSummonSpell	VPTR_VIRTUAL	CTCSummonSpell (row)	0
+0079c290	CTCSummonableCreature	VPTR_VIRTUAL	CTCSummonableCreature (row)	0
+0079eb30	CTCPhysicalShieldSpell	NO_VPTR_ROOM_AT_0	CTCPhysicalShieldSpell (row): leading vptr stand-in field / pad at +0	0
+007a6740	CTCGraphicAppearanceReplaceableMesh	VPTR_VIRTUAL	CTCGraphicAppearanceReplaceableMesh <- CTCBase (row)	0
+007b2ab0	CTCGuard	VPTR_VIRTUAL	CTCGuard <- CTCBase (row)	0
+007ba550	CTCTavernBar	VPTR_FIELD_NOT_AT_0	CTCTavernBar (row): public: void* __vftable;	0
+007baf00	CTCTrespasser	VPTR_FIELD_NOT_AT_0	CTCTrespasser (row): public: void* __vftable;	0
+007c7840	CTCTurncoat	NO_VPTR_ROOM_AT_0	CTCTurncoat (row): leading vptr stand-in field / pad at +0	0
+007c93b0	CTCFireballSpell	VPTR_VIRTUAL	CTCFireballSpell (row)	0
+007ce420	CTCElectrocutedEffect	VPTR_VIRTUAL	CTCElectrocutedEffect (row)	0
+007cf5b0	CTCTavernGameShoveHaPenny	VPTR_VIRTUAL	CTCTavernGameShoveHaPenny <- CTCTavernGame (row)	0
+007cf690	CTCTavernGameShoveHaPenny	VPTR_VIRTUAL	CTCTavernGameShoveHaPenny <- CTCTavernGame (row)	0
+007cf740	CTCTavernGameShoveHaPenny	VPTR_VIRTUAL	CTCTavernGameShoveHaPenny <- CTCTavernGame (row)	0
+007cff40	CTCTavernGameShoveHaPenny	VPTR_VIRTUAL	CTCTavernGameShoveHaPenny <- CTCTavernGame (row)	0
+007d0850	CTCTavernGameShoveHaPenny	VPTR_VIRTUAL	CTCTavernGameShoveHaPenny <- CTCTavernGame (row)	0
+007d2a00	CTCTavernGameCoinGolf	VPTR_VIRTUAL	CTCTavernGameCoinGolf <- CTCTavernGame (row)	0
+007d2b70	CTCTavernGameCoinGolf	VPTR_VIRTUAL	CTCTavernGameCoinGolf <- CTCTavernGame (row)	0
+007d2c20	CTCTavernGameCoinGolf	VPTR_VIRTUAL	CTCTavernGameCoinGolf <- CTCTavernGame (row)	0
+007d3700	CTCTavernGameCoinGolf	VPTR_VIRTUAL	CTCTavernGameCoinGolf <- CTCTavernGame (row)	0
+007d4410	CTCTavernGameCoinGolf	VPTR_VIRTUAL	CTCTavernGameCoinGolf <- CTCTavernGame (row)	0
+007d5290	CTCTavernGameCardSorting	VPTR_VIRTUAL	CTCTavernGameCardSorting <- CTCTavernGame (row)	0
+007d5450	CTCTavernGameCardSorting	VPTR_VIRTUAL	CTCTavernGameCardSorting <- CTCTavernGame (row)	0
+007d5730	CTCTavernGameCardSorting	VPTR_VIRTUAL	CTCTavernGameCardSorting <- CTCTavernGame (row)	0
+007d6560	CTCTavernGameCardPairs	VPTR_VIRTUAL	CTCTavernGameCardPairs <- CTCTavernGame (row)	0
+007d6720	CTCTavernGameCardPairs	VPTR_VIRTUAL	CTCTavernGameCardPairs <- CTCTavernGame (row)	0
+007d6f70	CTCTavernGameCardPairs	VPTR_VIRTUAL	CTCTavernGameCardPairs <- CTCTavernGame (row)	0
+007d7ba0	CTCTavernGameSpotTheAddition	NO_VPTR_NO_ROOM	CTCTavernGameSpotTheAddition (row) bases : CTCTavernGame	0
+007d7c80	CTCTavernGameSpotTheAddition	VPTR_VIRTUAL	CTCTavernGameSpotTheAddition <- CTCTavernGame (row)	0
+007d7fd0	CTCTavernGameSpotTheAddition	VPTR_VIRTUAL	CTCTavernGameSpotTheAddition <- CTCTavernGame (row)	0
+007d8140	CTCTavernGameSpotTheAddition	UNRESOLVED	CTCTavernGameDonor: no model found	0
+007d8160	CTCTavernGameSpotTheAddition	VPTR_VIRTUAL	CTCTavernGameSpotTheAddition <- CTCTavernGame (row)	0
+007d83c0	CTCTavernGameSpotTheAddition	VPTR_VIRTUAL	CTCTavernGameSpotTheAddition <- CTCBase (row)	0
+007d8ab0	CTCTavernGameSpotTheAddition	VPTR_VIRTUAL	CTCTavernGameSpotTheAddition <- CTCTavernGame (row)	0
+007da090	CTCTavernGameCardBlackjack	NO_VPTR_NO_ROOM	CTCTavernGameCardBlackjack (row)	0
+007da360	CTCTavernGameCardBlackjack	VPTR_VIRTUAL	CTCTavernGameCardBlackjack <- CTCTavernGameCardBase (row)	0
+007de030	CTCCreatureFlyInCircles	VPTR_VIRTUAL	CTCCreatureFlyInCircles (row)	0
+007e00d0	CTCTeleporter	VPTR_VIRTUAL	CTCTeleporter <- CTCBase (row)	0
+007e0750	CTCHeroSpecialMovement	VPTR_VIRTUAL	CTCHeroSpecialMovement <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+007e0bf0	CTCEffectOnDie	VPTR_VIRTUAL	CTCEffectOnDie (row)	0
+007e1570	CTCGraphicAppearanceMultipleStaticMeshes	VPTR_VIRTUAL	CTCGraphicAppearanceMultipleStaticMeshes <- CTCBase (row)	0
+007e1df0	CTCCarriedActionUseRead	NO_VPTR_ROOM_AT_0	CTCCarriedActionUseRead (row): leading vptr stand-in field / pad at +0	0
+007e2f00	CTCWobble	VPTR_VIRTUAL	CTCWobble (row)	0
+007e5680	CTCBetting	NO_VPTR_ROOM_AT_0	CTCBetting (row): leading vptr stand-in field / pad at +0	0
+007e9360	CTCAvoidRegionExit	VPTR_FIELD_NOT_AT_0	CTCAvoidRegionExit <- CTCBase_Calls (row): void* __vftable;	0
+007e9410	CTCAvoidRegionExit	VPTR_FIELD_NOT_AT_0	CTCAvoidRegionExit <- CTCBase_Calls (row): void* __vftable;	0
+007ea510	CTCTargeted	NO_VPTR_ROOM_AT_0	CTCTargeted (row): leading vptr stand-in field / pad at +0	0
+007eec50	CTCSmashableBase	VPTR_VIRTUAL	CTCSmashableBase <- CTCBase (row)	0
+007ef700	CTCDecapitation	NO_VPTR_ROOM_AT_0	CTCDecapitation (row): leading vptr stand-in field / pad at +0	0
+007f04b0	CTCResurrectionItem	NO_VPTR_ROOM_AT_0	CTCResurrectionItem (row): leading vptr stand-in field / pad at +0	0
+007f1930	CTCDRumble	VPTR_VIRTUAL	CTCDRumble <- CTCBase (row)	0
+007f2410	CTCLightningOrb	NO_VPTR_ROOM_AT_0	CTCLightningOrb (row): leading vptr stand-in field / pad at +0	0
+007f4c80	CTCHasName	NO_VPTR_ROOM_AT_0	CTCHasName (row): leading vptr stand-in field / pad at +0	0
+007f5950	CTCTargetingBase	VPTR_FIELD_NOT_AT_0	CTCTargetingBase (row): public: void* __vfptr;	0
+007f7870	CTCActivationReceptorBase	VPTR_VIRTUAL	CTCActivationReceptorBase (row)	0
+007f8390	CTCCreatureItemLevitationBase	NO_VPTR_ROOM_AT_0	CTCCreatureItemLevitationBase (row): leading vptr stand-in field / pad at +0	0
+007f98e0	CTCTargetingSpirit	VPTR_FIELD_NOT_AT_0	CTCTargetingSpirit <- CTCTargetingBase (row): public: void* __vfptr;	0
+007fc8e0	CTCKraken	VPTR_FIELD_NOT_AT_0	CTCKraken (row): public: void* __vfptr;	0
+008026a0	CTCTargetingPlayer	VPTR_FIELD_NOT_AT_0	CTCTargetingPlayer <- CTCTargetingAI (row): public: void* __vftable;	0
+0080c3c0	CTCDExplosion	NO_VPTR_ROOM_AT_0	CTCDExplosion (row): leading vptr stand-in field / pad at +0	0
+00810fe0	CEventReceivedItem	VPTR_VIRTUAL	CEventReceivedItem (row)	0
+00811040	CEventSoldItem	VPTR_VIRTUAL	CEventSoldItem (row)	0
+00811be0	CEventHitBase	VPTR_VIRTUAL	CEventHitBase <- CEventBase (row)	0
+00813b70	CTCBoastingPodium	NO_VPTR_ROOM_AT_0	CTCBoastingPodium (row): leading vptr stand-in field / pad at +0	0
+00815ce0	CPhysicalPrimitiveCylinder	VPTR_VIRTUAL	CPhysicalPrimitiveCylinder (row)	0
+00816000	CPhysicalPrimitiveSphere	VPTR_VIRTUAL	CPhysicalPrimitiveSphere (row)	0
+00816150	CPhysicalPrimitiveCylinder	VPTR_VIRTUAL	CPhysicalPrimitiveCylinder (row)	0
+00833ba0	CThingAICreature	VPTR_VIRTUAL	CThingAICreature <- CThing (row)	0
+00834760	CThingAICreature	VPTR_VIRTUAL	CThingAICreature <- CThingCreatureBase <- CThingPhysical (row)	0
+008384f0	CThingTrackNode	NO_VPTR_NO_ROOM	CThingTrackNode (row)	0
+00851e70	CScriptModuleGoToLookInDirection	VPTR_VIRTUAL	CScriptModuleGoToLookInDirection (row)	0
+00852090	CScriptModuleTransitionBetweenPoints	VPTR_VIRTUAL	CScriptModuleTransitionBetweenPoints <- CScriptModuleBase (row)	0
+00852160	CScriptModuleFOVZoom	VPTR_VIRTUAL	CScriptModuleFOVZoom (row)	1
+00852220	CScriptModuleFullTransition	VPTR_VIRTUAL	CScriptModuleFullTransition (row)	0
+008522b0	CScriptModuleDolly	VPTR_VIRTUAL	CScriptModuleDolly (row)	0
+00852350	CScriptModuleDollyThing	VPTR_VIRTUAL	CScriptModuleDollyThing (row)	0
+00852400	CScriptModuleCameraOnAStick	VPTR_VIRTUAL	CScriptModuleCameraOnAStick (row)	0
+008529d0	CScriptModuleConversationOverShoulderOfSpokenTo	VPTR_VIRTUAL	CScriptModuleConversationOverShoulderOfSpokenTo <- CScriptModuleConversationBase <- CScriptModuleBase (row)	0
+00852b70	CScriptModuleThingLookAtFace	NO_VPTR_ROOM_AT_0	CScriptModuleThingLookAtFace (row): leading vptr stand-in field / pad at +0	0
+00852c40	CScriptModuleThingLookAtUpperBody	NO_VPTR_ROOM_AT_0	CScriptModuleThingLookAtUpperBody (row): leading vptr stand-in field / pad at +0	0
+00852fd0	CScriptModuleFOVZoomStayRelative	VPTR_FIELD_NOT_AT_0	CScriptModuleFOVZoomStayRelative <- CScriptModuleFOVZoom (row): public: void* __vftable;	0
+008531e0	CScriptModuleOpenGate	VPTR_VIRTUAL	CScriptModuleOpenGate (row)	0
+008534f0	CScriptModuleGoToLookAt	VPTR_VIRTUAL	CScriptModuleGoToLookAt (row)	0
+00853580	CScriptModuleTransitionBetweenPoints	NO_VPTR_ROOM_AT_0	CScriptModuleTransitionBetweenPoints (row): leading vptr stand-in field / pad at +0	0
+00853830	CScriptModuleOpenChest	NO_VPTR_ROOM_AT_0	CScriptModuleOpenChest (row): leading vptr stand-in field / pad at +0	0
+00853ba0	CScriptModuleUseLamp	NO_VPTR_ROOM_AT_0	CScriptModuleUseLamp (row): leading vptr stand-in field / pad at +0	0
+00871ec0	CStringAndCageBase	VPTR_VIRTUAL	CStringAndCageBase <- CBase (row)	0
+00872630	CStringAndCageBase	VPTR_VIRTUAL	CStringAndCageBase <- CBase (row)	0
+008728c0	CStringAndCageBase	VPTR_VIRTUAL	CStringAndCageBase <- CBase (row)	0
+00873030	CZTargetNew	VPTR_VIRTUAL	CZTargetNew <- CBase (row)	0
+0087b910	CTrack	NO_VPTR_NO_ROOM	CTrack (row)	0
+0087bbf0	CScriptedControl	VPTR_VIRTUAL	CScriptedControl <- CBase (row)	0
+00880730	CTCPhysicsBase	VPTR_VIRTUAL	CTCPhysicsBase (row)	0
+008d6780	CModeExplosiveForcePushed	VPTR_VIRTUAL	CModeExplosiveForcePushed <- CModeBase (row)	0
+008d6da0	CModeConversation	VPTR_VIRTUAL	CModeConversation <- CModeBase (row)	0
+008d6ff0	CModeDragonHover	VPTR_VIRTUAL	CModeDragonHover <- CModeBase (row)	0
+008d78e0	CModeJackOfBladesScream	VPTR_VIRTUAL	CModeJackOfBladesScream <- CModeStandBase (row)	0
+008d87c0	CModeCarryingWeaponStand	VPTR_VIRTUAL	CModeCarryingWeaponStand <- CModeCarryingStandBase <- CModeStandBase <- CModeBase (row)	0
+008da3b0	CModeScorpionKingExhausted	VPTR_VIRTUAL	CModeScorpionKingExhausted <- CModeBase (row)	0
+008da610	CModeScreamerAggressive	VPTR_VIRTUAL	CModeScreamerAggressive <- CModeStandBase <- CModeBase (row)	0
+008db240	CModeDragonLanded	NO_VPTR_NO_ROOM	CModeDragonLanded (row) bases : public CModeBase	0
+008db460	CModeDragonHover	NO_VPTR_NO_ROOM	CModeDragonHover (row) bases : public CModeBase	1
+008e0780	CModeDragonFireBeam	VPTR_VIRTUAL	CModeDragonFireBeam <- CModeDragonHover <- CModeStandBase <- CModeBase (row)	0
+008e7a00	CModeBriarRoseTeleportInvulnerable	VPTR_VIRTUAL	CModeBriarRoseTeleportInvulnerable <- CModeStandBase <- CModeBase (row)	0
+008e8760	CModeBriarRoseConcentrate	VPTR_VIRTUAL	CModeBriarRoseConcentrate <- CModeStandBase <- CModeBase (row)	0
+008e9110	CModeStrafe	VPTR_VIRTUAL	CModeStrafe <- CModeBase (row)	0
+008ea220	CModeStrafe	VPTR_VIRTUAL	CModeStrafe <- CModeBase (row)	0
+008ecc80	CTCDegradableBase	VPTR_VIRTUAL	CTCDegradableBase <- CTCBase (row)	0
+008faa80	CPhysicsForceModelBase	VPTR_VIRTUAL	CPhysicsForceModelBase (row)	0
+008fadb0	CPhysicsForceModelBase	VPTR_VIRTUAL	CPhysicsForceModelBase (row)	0
+008faf70	CPhysicsForceModelBase	VPTR_VIRTUAL	CPhysicsForceModelBase (row)	0
+00987e20	CPixelShader	VPTR_VIRTUAL	CPixelShader (row)	0
+009be1e0	CVertexShader	VPTR_VIRTUAL	CVertexShader (row)	0
+009c7d90	CTextEntry	VPTR_VIRTUAL	CTextEntry (row)	1
+009d5ee0	CLoadingMemoryFailureHandler	VPTR_VIRTUAL	CLoadingMemoryFailureHandler (row)	0
+00a24930	C3DMeshInfo	VPTR_VIRTUAL	C3DMeshInfo (row)	1
+00a24f30	CPhysicsMeshInfo	VPTR_VIRTUAL	CPhysicsMeshInfo (row)	0
+00a39cc0	CWADFile	VPTR_FIELD_NOT_AT_0	CWADFile (row): public: void* m_vtable;	1
+00a3b970	CTextureRenderer	VPTR_VIRTUAL	CTextureRenderer <- CBaseVideoRenderer (row)	0
+00a5c6e0	CMemoryBlock	VPTR_VIRTUAL	CMemoryBlock <- CIVCountedPointeeBase (row)	0
+00a65690	CMemoryAllocatorVariableSize	VPTR_VIRTUAL	CMemoryAllocatorVariableSize (row)	0
+00a752f0	CContainmentVolume	VPTR_VIRTUAL	CContainmentVolume (row)	0
+00af15b0	CParticleDataBank	NO_VPTR_NO_ROOM	CParticleDataBank (row) bases : public CBankFile	0
+00af5900	CParticleSystem	VPTR_VIRTUAL	CParticleSystem (row)	0
+00b17910	CPSCOrbit	NO_VPTR_NO_ROOM	CPSCOrbit (row)	0
+00b18720	CPSCAttractor	NO_VPTR_NO_ROOM	CPSCAttractor (row)	0
+00b1b710	CPSCDecalRenderer	VPTR_VIRTUAL	CPSCDecalRenderer <- CPSCBase (row)	0
+00c3cb30	CTCFishingSpot	VPTR_VIRTUAL	CTCFishingSpot <- CTCFishingSpotBase_00c3cb30 (row)	0
+00c3f380	CScriptDefinitionManager	VPTR_VIRTUAL	CScriptDefinitionManager <- CScriptDefinitionManagerBase (row)	0
+00c4f220	CBankFile	VPTR_VIRTUAL	CBankFile <- CBankFileBase_00c4f220 (row)	0
+00c5d790	CCreatureAction_SummonerFlameSlice	VPTR_VIRTUAL	CCreatureAction_SummonerFlameSlice (row)	0
+00cdba10	CQ_SunnyvaleMasterData	VPTR_FIELD_NOT_AT_0	CQ_SunnyvaleMasterData (row): public: void* _vfptr;	0
+00d006d0	CQ_BanditCampScript	NO_VPTR_ROOM_AT_0	CQ_BanditCampScript (row): leading vptr stand-in field / pad at +0	0
+00d03610	CQ_BanditCampBossBattleScript	NO_VPTR_ROOM_AT_0	CQ_BanditCampBossBattleScript (row): leading vptr stand-in field / pad at +0	0
+00d12d00	CQ_BountyHuntScript	NO_VPTR_ROOM_AT_0	CQ_BountyHuntScript (row): leading vptr stand-in field / pad at +0	0
+00d1cc40	CQ_BreakSiegeScript	NO_VPTR_ROOM_AT_0	CQ_BreakSiegeScript (row): leading vptr stand-in field / pad at +0	0
+00d80cc0	CQ_HeroSoulsBriarScript	NO_VPTR_ROOM_AT_0	CQ_HeroSoulsBriarScript (row): leading vptr stand-in field / pad at +0	0
+00d83470	CQ_HeroSoulsMotherScript	NO_VPTR_ROOM_AT_0	CQ_HeroSoulsMotherScript (row): leading vptr stand-in field / pad at +0	0
+00d87b20	CQ_HeroSoulsNostroScript	NO_VPTR_ROOM_AT_0	CQ_HeroSoulsNostroScript (row): leading vptr stand-in field / pad at +0	0
+00df1230	CQ_SummoningTheShipScript	NO_VPTR_ROOM_AT_0	CQ_SummoningTheShipScript (row): leading vptr stand-in field / pad at +0	0
+00e0b020	CQ_UndeadRisingScript	NO_VPTR_ROOM_AT_0	CQ_UndeadRisingScript (row): leading vptr stand-in field / pad at +0	0
+00e1a870	CQ_WizardBattleScript	NO_VPTR_ROOM_AT_0	CQ_WizardBattleScript (row): leading vptr stand-in field / pad at +0	0
+00e399d0	CV_BordelloScript	NO_VPTR_ROOM_AT_0	CV_BordelloScript (row): leading vptr stand-in field / pad at +0	0
+00e54990	CV_BookCollectingScript	NO_VPTR_ROOM_AT_0	CV_BookCollectingScript (row): leading vptr stand-in field / pad at +0	0
+00e5d1f0	CV_BodyGuardScript	NO_VPTR_ROOM_AT_0	CV_BodyGuardScript (row): leading vptr stand-in field / pad at +0	0
+00ea2d20	CV_LostTraderScript	NO_VPTR_ROOM_AT_0	CV_LostTraderScript (row): leading vptr stand-in field / pad at +0	0
+00eb6bd0	CV_MayorsInvitationScript	NO_VPTR_ROOM_AT_0	CV_MayorsInvitationScript (row): leading vptr stand-in field / pad at +0	0
+00efc500	CPersonalScript_AardvarkScript	NO_VPTR_NO_ROOM	CPersonalScript_AardvarkScript (row) bases : public CScriptBase	0
+012142f0	CScriptDefinitionManager	VPTR_VIRTUAL@HEADER_MODEL	CScriptDefinitionManager (rebuild/include/engine/CScriptDefinitionManager.h)	0
+01214f00	CTCFishingSpot	VPTR_VIRTUAL@HEADER_MODEL	CTCFishingSpot <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+01214f08	CTCFishingSpot	VPTR_VIRTUAL@HEADER_MODEL	CTCFishingSpot <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+01214f13	CTCFishingSpot	VPTR_VIRTUAL@HEADER_MODEL	CTCFishingSpot <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+01214f1e	CTCFishingSpot	VPTR_VIRTUAL@HEADER_MODEL	CTCFishingSpot <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+01214f29	CTCFishingSpot	VPTR_VIRTUAL@HEADER_MODEL	CTCFishingSpot <- CTCBase (rebuild/include/engine/CTCBase.h)	0
+01214f60	CScriptDefinitionManager	VPTR_VIRTUAL@HEADER_MODEL	CScriptDefinitionManager (rebuild/include/engine/CScriptDefinitionManager.h)	0
+012151c0	CScriptDefinitionManager	VPTR_VIRTUAL@HEADER_MODEL	CScriptDefinitionManager (rebuild/include/engine/CScriptDefinitionManager.h)	0
+012160e0	CBankFile	VPTR_VIRTUAL@HEADER_MODEL	CBankFile (rebuild/include/engine/CBankFile.h)	0
+01216160	CLandscapeBackgroundTreeNode	VPTR_VIRTUAL@HEADER_MODEL	CLandscapeBackgroundTreeNode (rebuild/include/engine/CLandscapeBackgroundTreeNode.h)	0
+01216168	CLandscapeBackgroundTreeNode	VPTR_VIRTUAL@HEADER_MODEL	CLandscapeBackgroundTreeNode (rebuild/include/engine/CLandscapeBackgroundTreeNode.h)	0
+012162b0	CDisplayManager	VPTR_VIRTUAL@HEADER_MODEL	CDisplayManager (rebuild/include/engine/CDisplayManager.h)	0
+01216310	CCreatureAction_SummonerFlameSlice	VPTR_VIRTUAL@HEADER_MODEL	CCreatureAction_SummonerFlameSlice <- CCombatActionBase (rebuild/include/engine/CCombatActionBase.h)	0
+01216318	CCreatureAction_SummonerFlameSlice	VPTR_VIRTUAL@HEADER_MODEL	CCreatureAction_SummonerFlameSlice <- CCombatActionBase (rebuild/include/engine/CCombatActionBase.h)	0

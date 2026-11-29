@@ -1,0 +1,13 @@
+address	verdict	old	new	reason
+0121a350	ACCEPT	_$E1	_$E1	tp: NF504 R502-7 (b) Option S owner: defines ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (shape tpl) in place of the stand-in static; leaf _$E1 unchanged
+01228b30	ACCEPT	?Release_013b8790@@YAXXZ	_$E2	tp: NF504 R502-7 (b) Option S thin member of 0121a350: the compiler's atexit destructor _$E2 of ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A
+0121df10	ACCEPT	_$E1	_$E1	tp: NF504 R502-7 (b) Option S owner: defines ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A (shape tpl) in place of the stand-in static; leaf _$E1 unchanged
+01229190	ACCEPT	?Release_013ba854@@YAXXZ	_$E2	tp: NF504 R502-7 (b) Option S thin member of 0121df10: the compiler's atexit destructor _$E2 of ?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A
+01224090	ACCEPT	_$E1	_$E1	tp: NF504 R502-7 (b) Option S owner: defines ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A (shape tpl) in place of the stand-in static; leaf _$E1 unchanged
+0122a740	ACCEPT	?Release_013ca818@@YAXXZ	_$E2	tp: NF504 R502-7 (b) Option S thin member of 01224090: the compiler's atexit destructor _$E2 of ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+01224160	ACCEPT	_$E1	_$E1	tp: NF504 R502-7 (b) Option S owner: defines ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A (shape tpl) in place of the stand-in static; leaf _$E1 unchanged
+0122a830	ACCEPT	?Release_013caa28@@YAXXZ	_$E2	tp: NF504 R502-7 (b) Option S thin member of 01224160: the compiler's atexit destructor _$E2 of ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+012241c0	ACCEPT	_$E1	_$E1	tp: NF504 R502-7 (b) Option S owner: defines ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A (shape tpl) in place of the stand-in static; leaf _$E1 unchanged
+0122a900	ACCEPT	?Release_013caa40@@YAXXZ	_$E2	tp: NF504 R502-7 (b) Option S thin member of 012241c0: the compiler's atexit destructor _$E2 of ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A
+01224230	ACCEPT	_$E1	_$E1	tp: NF504 R502-7 (b) Option S owner: defines ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A (shape tpl) in place of the stand-in static; leaf _$E1 unchanged
+0122a960	ACCEPT	?Release_013caa68@@YAXXZ	_$E2	tp: NF504 R502-7 (b) Option S thin member of 01224230: the compiler's atexit destructor _$E2 of ?PClass@?$CTBaseSingleton@VCCodeSectionManager@@@@0V?$CCountedPointer@VCCodeSectionManager@@@@A

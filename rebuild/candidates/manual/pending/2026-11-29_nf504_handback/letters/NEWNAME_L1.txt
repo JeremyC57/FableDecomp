@@ -1,0 +1,4 @@
+conflicts=2 of 3; includers=0
+00b7eec0	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	CONFLICT DEF 00b761d0
+00b7f0f0	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	clean
+00b7f3b0	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	CONFLICT DEF 00b751f0

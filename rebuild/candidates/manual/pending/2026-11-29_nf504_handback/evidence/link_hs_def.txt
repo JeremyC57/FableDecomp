@@ -1,0 +1,34 @@
+## HEAD set (7 objects): 00aed010/work 00aed140/work 00aed1e0/work 00aed250/work 00aebc90/tc_hsd 006e0fc0/tc_hsd 006e05f0/tc_hsd
+duplicates 0
+UNRESOLVED 1 ?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+UNRESOLVED 1 ?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+UNRESOLVED 1 ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ
+UNRESOLVED 1 ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ
+DEFINED ??DCEmitterListIterator@@QBEAAPAVCParticleEmitter@NParticleEngine@@XZ in 00aebc90.obj
+DEFINED ?ClearAllDecals@CParticleEmitter@@QAEXPAVCIEngine@@@Z in 00aed1e0.obj
+DEFINED ?ClearAllParticles@CParticleEmitter@@QAEXPAVCIEngine@@@Z in 00aed140.obj
+DEFINED ?EnterTimelineEnd@CParticleEmitter@@QAEXXZ in 00aed250.obj
+DEFINED ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 006e0fc0.obj
+DEFINED ?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z in 00aebc90.obj
+DEFINED ?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aebc90.obj
+DEFINED ?IsVisible@CParticleEmitter@@QAE_NXZ in 00aed010.obj
+## new set (7 objects): 00aed010/work 00aed140/work 00aed1e0/work 00aed250/work 00aebc90/tc_hsd 006e0fc0/tc_hsd 006e05f0/tc_hsd
+duplicates 0
+DEFINED ??DCEmitterListIterator@@QBEAAPAVCParticleEmitter@NParticleEngine@@XZ in 00aebc90.obj
+DEFINED ?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed1e0.obj
+DEFINED ?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed140.obj
+DEFINED ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ in 00aed250.obj
+DEFINED ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 006e0fc0.obj
+DEFINED ?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z in 00aebc90.obj
+DEFINED ?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aebc90.obj
+DEFINED ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ in 00aed010.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?ClearAllDecals@CParticleEmitter@@QAEXPAVCIEngine@@@Z
+RESOLVED_TO_GONE ?ClearAllParticles@CParticleEmitter@@QAEXPAVCIEngine@@@Z
+RESOLVED_TO_GONE ?EnterTimelineEnd@CParticleEmitter@@QAEXXZ
+RESOLVED_TO_GONE ?IsVisible@CParticleEmitter@@QAE_NXZ
+NOW_RESOLVED ?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z 00aed1e0.obj
+NOW_RESOLVED ?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z 00aed140.obj
+NOW_RESOLVED ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ 00aed250.obj
+NOW_RESOLVED ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ 00aed010.obj
+LK_DONE

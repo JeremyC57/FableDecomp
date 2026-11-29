@@ -1,0 +1,18 @@
+## HEAD set (4 objects): 00aed010/work 00aed140/work 00aed1e0/work 00aed250/work
+duplicates 0
+DEFINED ?ClearAllDecals@CParticleEmitter@@QAEXPAVCIEngine@@@Z in 00aed1e0.obj
+DEFINED ?ClearAllParticles@CParticleEmitter@@QAEXPAVCIEngine@@@Z in 00aed140.obj
+DEFINED ?EnterTimelineEnd@CParticleEmitter@@QAEXXZ in 00aed250.obj
+DEFINED ?IsVisible@CParticleEmitter@@QAE_NXZ in 00aed010.obj
+## new set (4 objects): 00aed010/work 00aed140/work 00aed1e0/work 00aed250/work
+duplicates 0
+DEFINED ?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed1e0.obj
+DEFINED ?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed140.obj
+DEFINED ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ in 00aed250.obj
+DEFINED ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ in 00aed010.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?ClearAllDecals@CParticleEmitter@@QAEXPAVCIEngine@@@Z
+RESOLVED_TO_GONE ?ClearAllParticles@CParticleEmitter@@QAEXPAVCIEngine@@@Z
+RESOLVED_TO_GONE ?EnterTimelineEnd@CParticleEmitter@@QAEXXZ
+RESOLVED_TO_GONE ?IsVisible@CParticleEmitter@@QAE_NXZ
+LK_DONE

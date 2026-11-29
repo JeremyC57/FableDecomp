@@ -1,0 +1,11 @@
+address	reason
+006a4ba0	virtual without RTTI agreement
+006b13d0	virtual without RTTI agreement
+00714f60	virtual without RTTI agreement
+007abb30	self symbol not ?name@scope@@ (special member / operator / nested)
+007bc8fc	virtual without RTTI agreement
+007bdb66	virtual without RTTI agreement
+007f8540	virtual without RTTI agreement
+0083ba20	virtual without RTTI agreement
+009444e0	self symbol not ?name@scope@@ (special member / operator / nested)
+00a85ff0	self symbol not ?name@scope@@ (special member / operator / nested)

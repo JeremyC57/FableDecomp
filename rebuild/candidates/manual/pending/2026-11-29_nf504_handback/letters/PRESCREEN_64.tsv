@@ -1,0 +1,65 @@
+target	kind	callers	status	basis	verdict	reason
+004069e0	const	1	agree_unverified	pdb2	HOLD	CLAIMED_ELSEWHERE:00406c20
+004175e5	access	1	agree_unverified	pdb2	HOLD	T3:nf293
+0041c260	const	0	agree_unverified	one-set:fablewin	READY	
+004b1340	const	1	agree_unverified	pdb2	READY	
+004c78f0	const	1	agree_unverified	pdb2	READY	
+00581d8e	const	0	agree_unverified	pdb2	HOLD	T3:access2
+005be62c	access	0	agree_unverified	pdb2	READY	
+005c99be	const	0	agree_unverified	pdb2	HOLD	T3:access2
+00641260	access	1	agree_unverified	pdb2	READY	
+00644179	const	0	agree_unverified	pdb2	READY	
+006643c0	access	1	agree_unverified	pdb2	READY	
+00683650	const	1	agree_unverified	pdb2	READY	
+006a11b0	const	0	agree_unverified	pdb2	HOLD	T3:access2
+006a4ba0	access	1	agree_unverified	pdb2	READY	
+006b13d0	access	0	agree_unverified	pdb2	READY	
+006d73d0	access	1	agree_unverified	pdb2	READY	
+006e0af0	access	1	agree_unverified	pdb2	READY	
+006ed270	access	1	agree_unverified	pdb2	HOLD	T3:nf293
+006eda80	access	1	agree_unverified	pdb2	READY	
+0070e680	const	0	agree_unverified	pdb2	HOLD	T3:access2
+00714f60	access	0	agree_unverified	pdb2	READY	
+00736ad0	access	0	agree_unverified	pdb2	HOLD	CLAIM
+00757440	access	1	agree_unverified	pdb2	READY	
+00778d60	access	0	agree_unverified	pdb2	READY	
+007a74a0	access	1	agree_unverified	pdb2	READY	
+007abb30	access	0	agree_unverified	pdb2	READY	
+007bc8fc	access	0	agree_unverified	pdb2	READY	
+007bdb66	access	0	agree_unverified	pdb2	READY	
+007ca670	access	1	agree_unverified	pdb2	READY	
+007f8540	access	0	agree_unverified	pdb2	READY	
+0081e7b0	const	0	agree_unverified	pdb2	READY	
+0081e7e0	access	0	agree_unverified	pdb2	HOLD	T3:nf298
+0083ba20	access	0	agree_unverified	pdb2	READY	
+008527f0	access	0	agree_unverified	pdb2	READY	
+00856ac0	access	0	agree_unverified	pdb2	HOLD	T3:nf295
+008e5f00	access	0	agree_unverified	pdb2	HOLD	CLAIMED_ELSEWHERE:008e5670
+008f5fa0	access	1	agree_unverified	pdb2	READY	
+0093d140	access	1	agree_unverified	pdb2	READY	
+0093d580	access	1	agree_unverified	pdb2	READY	
+009444e0	const	0	agree_unverified	pdb2	READY	
+00948d40	access	1	agree_unverified	pdb2	READY	
+00948ef0	access	1	agree_unverified	pdb2	READY	
+0095d310	access	1	agree_unverified	pdb2	READY	
+00993af0	access	0	agree_unverified	pdb2	READY	
+009c32c0	const	0	agree_unverified	pdb2	HOLD	T3:access2
+009ccdf0	const	1	agree_unverified	pdb2	READY	
+009d52d0	access	1	agree_unverified	pdb2	READY	
+009e27e0	access	0	agree_unverified	-	HOLD	IDENTITY:pdb sets fwin 
+009ff440	access	0	agree_unverified	pdb2	READY	
+00a02140	access	1	agree_unverified	pdb2	READY	
+00a5d870	access	1	agree_unverified	pdb2	HOLD	INCLUDED_BY:00a5ebe0
+00a63c00	const	1	agree_unverified	pdb2	HOLD	T3:nf423
+00a63db0	access	0	agree_unverified	pdb2	READY	
+00a64230	access	0	agree_unverified	pdb2	READY	
+00a85ff0	access	0	agree_unverified	pdb2	READY	
+00b7eec0	access	0	agree_unverified	one-set:fablewin	READY	
+00b7f0f0	access	0	agree_unverified	one-set:fablewin	READY	
+00b7f3b0	access	0	agree_unverified	one-set:fablewin	READY	
+00b80900	access	0	agree_unverified	pdb2	HOLD	INCLUDED_BY:00b829d0
+00b90700	access	1	agree_unverified	pdb2	HOLD	T3:nf297
+00bf6530	access	1	agree_unverified	pdb2	READY	
+00bf65b0	access	1	agree_unverified	pdb2	READY	
+00c23df0	access	0	agree_unverified	pdb2	READY	
+01212487	access	0	agree_unverified	pdb2	HOLD	THIN:self includes a compiled file; CLAIMED_ELSEWHERE:0049d8f0

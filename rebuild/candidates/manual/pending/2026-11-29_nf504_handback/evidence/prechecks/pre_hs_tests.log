@@ -1,0 +1,5 @@
+PASS batches/hs/orig/tests/00aed010_test.cpp
+PASS batches/hs/orig/tests/00aed140_test.cpp
+PASS batches/hs/orig/tests/00aed1e0_test.cpp
+PASS batches/hs/orig/tests/00aed250_test.cpp
+PRE_DONE

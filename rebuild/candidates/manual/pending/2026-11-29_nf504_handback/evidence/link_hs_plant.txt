@@ -1,0 +1,23 @@
+## HEAD set (7 objects): 00aed010/work 00aed140/work 00aed1e0/work 00aed250/work 00aebc90/tc_hsd 006e0fc0/tc_hsd 006e05f0/tc_hsd
+duplicates 0
+DEFINED ??DCEmitterListIterator@@QBEAAPAVCParticleEmitter@NParticleEngine@@XZ in 00aebc90.obj
+DEFINED ?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed1e0.obj
+DEFINED ?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed140.obj
+DEFINED ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ in 00aed250.obj
+DEFINED ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 006e0fc0.obj
+DEFINED ?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z in 00aebc90.obj
+DEFINED ?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aebc90.obj
+DEFINED ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ in 00aed010.obj
+## new set (8 objects): 00aed010/work 00aed140/work 00aed1e0/work 00aed250/work 00aebc90/tc_hsd 006e0fc0/tc_hsd 006e05f0/tc_hsd d/plant_hs
+duplicates 1
+  DUP ss std::vector<class CCharString,class std::allocator<class CCharString> > &)" (?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z) already defined in 00aebc90.obj; second definition ignored
+DEFINED ??DCEmitterListIterator@@QBEAAPAVCParticleEmitter@NParticleEngine@@XZ in 00aebc90.obj
+DEFINED ?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed1e0.obj
+DEFINED ?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z in 00aed140.obj
+DEFINED ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ in 00aed250.obj
+DEFINED ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ in 006e0fc0.obj
+DEFINED ?GetVisibleEmitterNames@CParticleEmitterManager@@QAEJAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z in 00aebc90.obj
+DEFINED ?IsDead@CParticleEmitter@NParticleEngine@@QBE_NXZ in 00aebc90.obj
+DEFINED ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ in 00aed010.obj
+## diff HEAD -> new
+LK_DONE

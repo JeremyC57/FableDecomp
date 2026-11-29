@@ -1,0 +1,11 @@
+## HEAD set (3 objects): 00e81a60/work 00e81ad0/work 00e80f10/tc_defl
+duplicates 0
+DEFINED ?CheckForFish@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ in 00e81ad0.obj
+DEFINED ?CheckForRod@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ in 00e81a60.obj
+## new set (4 objects): 00e81a60/work 00e81ad0/work 00e80f10/tc_defl d/plant_i1
+duplicates 1
+  DUP obj : warning LNK4006: "private: void __thiscall NScript::CV_FishingCompetitionScript::CFishCompOrganiser::AskForFish(void)" (?AskForFish@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ) already defined in 00e80f10.obj; second definition ignored
+DEFINED ?CheckForFish@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ in 00e81ad0.obj
+DEFINED ?CheckForRod@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ in 00e81a60.obj
+## diff HEAD -> new
+LK_DONE

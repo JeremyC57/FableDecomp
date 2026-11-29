@@ -1,0 +1,9 @@
+## HEAD set (3 objects): 00af0710/work 00aef1f0/tc_i2n 00aefaa0/tc_i2n
+duplicates 0
+DEFINED ?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z in 00af0710.obj
+## new set (4 objects): 00af0710/work 00aef1f0/tc_i2n 00aefaa0/tc_i2n d/plant_i2
+duplicates 1
+  DUP ass CPersistContext &,class NParticleEngine::CEmitterDatabaseSerialiseInfo const &)" (?DatabaseSerialise@CParticleEmitter@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z) already defined in 00aef1f0.obj; second definition ignored
+DEFINED ?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z in 00af0710.obj
+## diff HEAD -> new
+LK_DONE
