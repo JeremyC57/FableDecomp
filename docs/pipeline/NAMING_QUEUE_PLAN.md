@@ -177,6 +177,8 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | HP11 | header lane / 3 | 28 | derived-class override lists by script (3 headers, all slots retail); CGST pilot 27 of 38 (3 held R502-2, 8 out of shape); MsgIsHitBy unit closes 0x004AAB30 |
 | 2026-11-29 | NF506 | 8 / 9 / 12 | 76 (84 letters - 12 pk holds + 3 datum unit + 1 thin - 3 table splits + 3 table) | letter route 94% at scale; R502-2 retro-check held 12 of 133 letter rows; tp datum binders by unit |
 | 2026-11-29 | HP12 | header lane / 3 | 6 + 1 narrowed | 5 CGST out-of-shape rows, CSurface operator= Option S unit, CEngineLandscapeRenderer::Render; MiniMap and CCombatSequenceDef blocked on headers (HP13) |
+| 2026-11-29 | NF507 | 8 / 9 / 12 | 9 (Q1 3, V5 2, P3 4) | Q -> U caller units incl. a two-self unit (R507-1); class census too slow (9,429 rows), grouped census R507-3; destructor letters are class units (R507-2) |
+| 2026-11-29 | HP13 | header lane / 3 | 14 (+0 header commit) | engine/CCombatSequenceDef.h generated + 7 local-model rows; CCSG 7, MiniMap 4, 0x0082CD00 closes 0x009F2E70 + Swizzle twins, celr definers; items 3-4 to HP14 |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

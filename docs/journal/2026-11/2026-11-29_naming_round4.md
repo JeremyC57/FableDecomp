@@ -477,3 +477,42 @@ the retry. Per batch, each compared with the one before:
 - **Held:** 3 CGST return-retype rows, which need the GetScriptThing unit (HP13 item 3).
 - HP13 runs CCombatSequenceDef (its Ego_r layout exists, so the header is generated, RHP12-2), the MiniMap route, the GetScriptThing
   unit, CTCPhysicsBase's slot list and small items.
+
+**HP13 landed** (`batches/2026-11-29_landing_hp13_{csd,b60,ccsg,minimap,small}/`, rulings RHP13-1 / RHP13-2): 21 rows, 14 moves.
+- **Header commit:**
+  - the new engine/CCombatSequenceDef.h, generated in a sandbox with a retail branch;
+  - two add-only declaration blocks (CDrawMiniMap.h, CPlayerGui.h);
+  - the 7 rows that modelled the class locally, whose objects are identical to HEAD.
+  
+  equiv_check: 0 of 200 rows differ, and the tokens flag 200 of 200. The strict scan shows 0 flips; 4 HEADER_POLICY rows gain one
+  warning and go to debt (RHP13-1). 0x008B0B60 lands with its object identical (RHP13-2). 0 moves.
+- **Units:** the 7 CCombatSequenceGeneric rows, two MiniMap units (CATALOG lines first), 0x0082CD00, and the celr `??_7` definers.
+  With 0x0082CD00, the Swizzle twins' descriptive lines are removed and T3 nf303 closes. Exactly the 14 moves HP13's dump stated.
+- **A sandbox symlink wrote into the repo** (`.github/.github`, HP14 building its root). It was removed and HP14 was told; nothing
+  else was found.
+
+**NF507 landed** (`batches/2026-11-29_landing_nf507_{q1,v5,p3,rewitness}/`, rulings R507-1..4): 7 rows, 9 moves.
+- **Q1:** two Q -> U caller units, one of them carrying two selves (R507-1).
+- **V5:** two letters, with their class census.
+- **P3:** the CConsole PClass reader. 0x00414C90 is in its definer link.
+- **Re-witness:** 1 table line added (F507-7). The GetPItem stand-in line is not added.
+- agree_pdb is 31,868.
+
+**self_symbols.tsv (F507-3):**
+- land_scripted now writes each landed row's line from its own grade.
+- The 28 batches since NF504 were backfilled from their recheck logs: 193 lines. Skipped: rows reverted after landing, and WINS lines
+  that name a short Leaf (the first pass wrote those and moved 0x00664CB0 until fixed).
+- Tracker with the backfill: 0 moves.
+
+**pk_all leaf finding:**
+- Without `--leaf`, pk_all grades the largest function in the object. 0x009BCF70 / 0x009BCFC0 read `Reset` and showed a false
+  leaf-referenced copy.
+- With each row's own leaf, the 18-row pass is clean. The 12 R506-4 reverts, HP11's 3 CGST holds and 0x008B0B60 were rechecked and
+  all still hold.
+- Both agents were told; GOTCHAS has the line.
+
+**Agents:**
+- NF508 runs the grouped census (R507-3), the tavern unit, V5_hold, P3-shape datums, a destructor pilot, `vorbis_ftoi` and 0x00B7F3B0.
+- HP14 runs CTCPhysicsBase's slot list, the engine/CThing.h route for 0x004C7E50, the MiniMap rest and the 4 CCombatSequenceDef debt
+  rows.
+- agree_pdb is 31,882.
