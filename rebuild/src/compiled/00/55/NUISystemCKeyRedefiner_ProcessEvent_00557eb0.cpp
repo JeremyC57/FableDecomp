@@ -69,7 +69,10 @@ public:
                         // 0x00557BD0
     bool CanRedefineAction(long key);              // 0x00557960
     void Redefine(const CActionInputControl& control, bool notify);   // 0x00557D20
-    void UpdateKeyText();                          // 0x00557A10
+    private:
+    void UpdateKeyText();
+    public:
+                          // 0x00557A10
     virtual void ProcessEvent(EEvent event);
     FABLE_FORCEINLINE void EndSelection()              // the body of CancelSelection, inlined at the end of a redefinition
     {

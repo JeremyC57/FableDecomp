@@ -58,7 +58,7 @@ address	symbol	status	leaf_given
 004048e0	?M@C004048e0@@QAEPAU1@XZ	MATCH	Identity_ReturnArg
 00404940	?Set@T@@QAEXH@Z	MATCH	vfunc_0
 00404950	?SetPosition@CIMEFont@NUISystem@@UAEXHH@Z	MATCH	SetPosition
-00404970	?GetFontNameAndScale@CIMEFont@NUISystem@@QBEXAAVCCharString@@AAM@Z	RELOCATION_MATCH	GetFontNameAndScale
+00404970	?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z	RELOCATION_MATCH	GetFontNameAndScale
 00404f40	?CIME_Enable@@YIXPAUCIME@@HD@Z	RELOCATION_MATCH	Enable
 00404f60	?GetTextExtent@CIMEFont@NUISystem@@UAEXPBGPAK1@Z	RELOCATION_MATCH	GetTextExtent
 00405020	?DrawTextW@CIMEFont@NUISystem@@UAEXPBG@Z	RELOCATION_MATCH	DrawTextW
@@ -4919,7 +4919,7 @@ address	symbol	status	leaf_given
 00555180	??0CScrollableList@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CScrollableList
 00555220	?Update@CScrollableList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CScrollableList@NUISystem@@UAEXM@Z
 00555390	??1CScrollableList@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CScrollableList
-005559d0	?HideList@CScrollableList@NUISystem@@QAEXM@Z	RELOCATION_MATCH	HideList
+005559d0	?HideList@CScrollableList@NUISystem@@IAEXM@Z	RELOCATION_MATCH	HideList
 005562a0	?OnDeactivate@CScrollableList@NUISystem@@QAEXXZ	RELOCATION_MATCH	OnDeactivate
 005562f0	?ScalarDeletingDestructor@CScrollableList@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00556330	?Get@T@@QAEDXZ	MATCH	sub_00556330
@@ -4929,9 +4929,10 @@ address	symbol	status	leaf_given
 00556540	?CanAcceptChanges@@YA_NXZ	RELOCATION_MATCH	CanAcceptChanges
 00556580	?OnDeactivate@CRedefinerList@NUISystem@@QAEXXZ	RELOCATION_MATCH	OnDeactivate
 005566a0	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
-00556810	?UpdateUndefinedWarning@CRedefinerList@NUISystem@@QAEXM@Z	RELOCATION_MATCH	UpdateUndefinedWarning
+00556810	?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	RELOCATION_MATCH	UpdateUndefinedWarning
 00556930	?FindScriptThingByUid_00556930@@YGPAUCThing_00556930@@JPAUCThingList_00556930@@J@Z	MATCH	FindScriptThingByUid_00556930
 00556980	?NotifyOfRedefinition@CRedefinerList@@QAEXABVCActionInputControl@@PBUCKeyRedefiner@@@Z	RELOCATION_MATCH	NotifyOfRedefinition
+00557000	?Refresh@CRedefinerList@NUISystem@@QAEXXZ	RELOCATION_MATCH	?Refresh@CRedefinerList@NUISystem@@QAEXXZ
 00557080	?Update@CRedefinerList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 005570f0	?OnActivate@CRedefinerList@NUISystem@@QAEXXZ	RELOCATION_MATCH	OnActivate@CRedefinerList
 00557330	?ReturnArg_00557330@CClass_00557330@@QAEJJ@Z	MATCH	ReturnArg_00557330
@@ -4944,7 +4945,7 @@ address	symbol	status	leaf_given
 00557860	?OnHovered@CKeyRedefiner@NUISystem@@MAEXXZ	RELOCATION_MATCH	OnHovered
 00557880	?OnUnhovered@CKeyRedefiner@NUISystem@@MAEXXZ	RELOCATION_MATCH	OnUnhovered
 00557960	?CanRedefineAction@CKeyRedefiner@@QAE_NJ@Z	RELOCATION_MATCH	CanRedefineAction
-00557a10	?UpdateKeyText@CKeyRedefiner@NUISystem@@QAEXXZ	RELOCATION_MATCH	UpdateKeyText
+00557a10	?UpdateKeyText@CKeyRedefiner@NUISystem@@AAEXXZ	RELOCATION_MATCH	UpdateKeyText
 00557af0	?OnLeftUnclicked@CKeyRedefiner@NUISystem@@MAEXXZ	RELOCATION_MATCH	OnLeftUnclicked
 00557c10	?ChangeState@CKeyRedefiner@NUISystem@@UAEXK@Z	RELOCATION_MATCH	ChangeState
 00557ca0	?GetSubTypeForAction@CKeyRedefiner@@QAEJABVCActionInputControl@@@Z	RELOCATION_MATCH	GetSubTypeForAction
@@ -12381,7 +12382,7 @@ address	symbol	status	leaf_given
 00830100	?CanCollide@T@@QAEEXZ	MATCH	CanCollideWithLandscape
 00830260	?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z	RELOCATION_MATCH	RandomiseMovementSpeed
 00830320	?IsAvailableForInteractionType@CThingAICreature@@QAE_NJ@Z	MATCH	IsAvailableForInteractionType
-00830360	?ConstructFromParams@CThingAICreature@@QAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	RELOCATION_MATCH	?ConstructFromParams@CThingAICreature
+00830360	?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	RELOCATION_MATCH	?ConstructFromParams@CThingAICreature
 00830dd0	?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ	RELOCATION_MATCH	InitialiseMovementSpeeds
 00830eb0	?SetHasInformation@CThingAICreature@@QAEX_N000@Z	RELOCATION_MATCH	SetHasInformation
 00831f80	??0CThingAICreature@@QAE@XZ	RELOCATION_MATCH	??0CThingAICreature
@@ -12394,6 +12395,7 @@ address	symbol	status	leaf_given
 00833390	?GetSleepTimes@CThingAICreature@@QBEXAAJ0@Z	RELOCATION_MATCH	?GetSleepTimes@CThingAICreature@@QBEXAAJ0@Z
 00833710	?RequiresAutoPlacement@CThingAICreature@@QAE_NXZ	RELOCATION_MATCH	RequiresAutoPlacement
 008337b0	?vfunc_14@CThingAICreature@@QAEX_N@Z	RELOCATION_MATCH	vfunc_14
+00833800	?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z	RELOCATION_MATCH	?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z
 008338d0	?InitialiseFromDef@CThingAICreature@@IAEXXZ	RELOCATION_MATCH	?InitialiseFromDef@CThingAICreature@@IAEXXZ
 00833a70	?OnCreate@CThingAICreature@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingAICreature@@MAE_NXZ
 00833ba0	?OnLevelUnload@CThingAICreature@@QAEXXZ	RELOCATION_MATCH	OnLevelUnload

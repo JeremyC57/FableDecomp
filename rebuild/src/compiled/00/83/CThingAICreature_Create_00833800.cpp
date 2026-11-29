@@ -75,7 +75,10 @@ class CThingAICreature : public CThingCreatureBase {
 public:
     unsigned char _padf4[0x1d8 - 0xf4];
     CThingAICreature();                                 // 0x00831F80
-    bool ConstructFromParams(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);   // 0x00830360
+    protected:
+    bool ConstructFromParams(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);
+    public:
+   // 0x00830360
     static CThingAICreature* __fastcall Create(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);
 };
 

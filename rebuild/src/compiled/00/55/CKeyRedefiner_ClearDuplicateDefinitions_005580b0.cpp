@@ -36,7 +36,10 @@ class CKeyRedefiner { public:
     long SubType;                               // +0x1a0
     CActionInputControl Definition;             // +0x1a4
     void Redefine(CActionInputControl* control, bool notify);   // 0x00557D20
-    void UpdateKeyText();                                       // 0x00557A10
+    private:
+    void UpdateKeyText();
+    public:
+                                       // 0x00557A10
     void ClearDuplicateDefinitions(const CActionInputControl& other);
 };
 

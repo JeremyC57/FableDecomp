@@ -81,7 +81,10 @@ public:
     CRGBColour    Colour;                               // +0x04
     float         Position[2];                          // +0x08
     unsigned long Height;                               // +0x10
-    void GetFontNameAndScale(CCharString& name, float& scale) const;   // 0x00404970
+    private:
+    void GetFontNameAndScale(CCharString& name, float& scale) const;
+    public:
+   // 0x00404970
 };
 
 #pragma auto_inline(off)

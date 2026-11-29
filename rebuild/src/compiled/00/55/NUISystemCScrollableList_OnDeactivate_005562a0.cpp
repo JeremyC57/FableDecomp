@@ -33,7 +33,10 @@ public:
 };
 class CScrollableList : public CComponentRoot, public CObserver {
 public:
-    void HideList(float time);                     // 0x005559D0
+    protected:
+    void HideList(float time);
+    public:
+                     // 0x005559D0
     void OnDeactivate();
 };
 

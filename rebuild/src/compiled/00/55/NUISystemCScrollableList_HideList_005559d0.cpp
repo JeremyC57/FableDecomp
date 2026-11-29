@@ -1,5 +1,5 @@
 // NUISystem::CScrollableList::HideList(float) -- fade list children and both arrows at their current positions and reset scrolling state
-// Leaf: HideList
+// Leaf: ?HideList@CScrollableList@NUISystem@@IAEXM@Z
 // Retail005559D0,184 bytes through ret00555A85; eight trailing int3 bytes excluded.
 // No generated CScrollableList header. Retail list entries +b0 are8-byte records;
 // PUpArrow+170/PDownArrow+174 and timer+16c agree canonical OnActivate00556200.
@@ -41,7 +41,9 @@ class CScrollableList { public:
     bool ScrollUp,ScrollDown;
     unsigned long size() const { return EntriesFinish-EntriesStart; }
     protected: void HideComponent(CComponent*,float,float,C2DVector,unsigned char); public: //00555440
+    protected:
     void HideList(float duration);
+    public:
 };
 void CScrollableList::HideList(float duration) {
     for(unsigned long i=0;i<size();++i) {

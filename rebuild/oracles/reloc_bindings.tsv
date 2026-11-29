@@ -1274,7 +1274,7 @@ __stricmp	00bfeba8	004fb880
 ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseB@1@@	0124a968	00556350
 ?g_redefinerMgr@@3PAURedefinerMgr@@A	013b8ac4	00556520
 ?g_obj@@3PAUObj@@A	013b8ac4	00556540
-?HideList@CScrollableList@NUISystem@@QAEXM@Z	005559d0	00556580
+?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	00556580
 ?UpdateUndefinedWarning@CRedefinerList@@QAEXM@Z	00556810	00556980
 ?OnActivate@CScrollableList@NUISystem@@QAEXXZ	00556200	005570f0
 ?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	005570f0
@@ -6546,7 +6546,7 @@ __wcsupr	00f3fb8a	00557a10
 ?_Rotate_left@?$_Rb_global@_N@@SAXPAU_Rb_tree_node_base@@AAPAU2@@Z	0042951b	0042971d
 ?_Rotate_right@?$_Rb_global@_N@@SAXPAU_Rb_tree_node_base@@AAPAU2@@Z	0042955b	0042971d
 ?AreAllowedToCoexist@@YI_NJJ@Z	005578a0	005580b0
-?UpdateKeyText@CKeyRedefiner@NUISystem@@QAEXXZ	00557a10	005580b0
+?UpdateKeyText@CKeyRedefiner@NUISystem@@AAEXXZ	00557a10	005580b0
 ?IsIdentity@CMatrix3x4@@QBE_NXZ	00a560a0	00a56180
 ?insert@CMaintainedEventList@@QAE?AUiterator@1@U21@@Z	009e4a20	00a669e0
 ??0CPatchTesselationEdgeStrip@@QAE@XZ	00bfc370	00be5fa0
@@ -7619,7 +7619,7 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?sort@@YIXPAUCEntityScriptEntry@@0UCEntityScriptCompare@@@Z	00cbdef0	00cb8960
 ?GetStatueAngle@CV_StatueMasterScript@@QAEMXZ	00ed43d0	00ed41d0
 ?g_metaLayerBase@@3PAJA	01230118	0041e1cd
-?GetFontNameAndScale@CIMEFont@NUISystem@@QBEXAAVCCharString@@AAM@Z	00404970	00405020
+?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z	00404970	00405020
 ?OnHeroBoast@CTCBoastingPodium@@QAEXJAAVCThingCreatureBase@@@Z	00813c50	00782390
 ??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z	009913d0	0098f0f0
 ??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	00991350	0098f0f0
@@ -9627,7 +9627,7 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?GetSightRadius@CTCPerceiveThing@@QBEMXZ	007448f0	00833230
 ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	00744440	008332e0
 ??0CThingAICreature@@QAE@XZ	00831f80	00833800
-?ConstructFromParams@CThingAICreature@@QAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	00830360	00833800
+?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	00830360	00833800
 ?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z	0073a8a0	007e4430
 ?BestDist@CTCAvoidRegionExit@@2MA	013bae28	007e9250
 ?DistMap@CTCAvoidRegionExit@@2UCDistMap@@A	013baf00	007e9250
@@ -26106,7 +26106,7 @@ __aullrem	00bfebb0	00770e80
 ?ClearList@CRedefinerList@NUISystem@@IAEXXZ	005567b0	00557000
 ?GetAssignedInputsPassive@CUserProfileManager@@QAEABUCActionInputVector@@XZ	004088e0	00557000
 ?RefreshScriptThings@CRedefinerList@NUISystem@@QAEXABUCActionInputVector@@@Z	00556a40	00557000
-?UpdateUndefinedWarning@CRedefinerList@NUISystem@@QAEXM@Z	00556810	00557000
+?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	00556810	00557000
 ?IsCurfewTime@CTCVillage@@QBE_NXZ	00658db3	00658e73
 ?OnCollision@CThingGameObject@@QAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00839080	007037d0
 ??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z	007eb030	007eb110
@@ -38552,3 +38552,5 @@ _COS_45	013bad6c	0121ee10
 ?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	007bed40	008d5aa0
 ?last_shoot_frame@@3JA	013bafd0	008d5aa0
 ?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@@Z	008d62b0	008d5aa0
+?CanRedefineAction@CKeyRedefiner@NUISystem@@QAE_NJ@Z	00557960	00557eb0
+?g_AutoTinyThunkObject_013cb2f8@@3UAutoTinyThunkTarget@@A	013cb2f8	0122a9e0

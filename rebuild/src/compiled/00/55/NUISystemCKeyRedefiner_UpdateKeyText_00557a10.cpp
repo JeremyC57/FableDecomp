@@ -1,5 +1,5 @@
 // NUISystem::CKeyRedefiner::UpdateKeyText() -- show the bound key: when the action has a controller binding and it has a name, the upper-cased key name in white, otherwise the text tag TEXT_GUI_KEY_UNDEFINED in red
-// Leaf: UpdateKeyText
+// Leaf: ?UpdateKeyText@CKeyRedefiner@NUISystem@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00557A10, 219 bytes; called from CancelSelection (0x00557BD0, landed).
 // Callees: CWideString::CWideString(const wchar_t*) @ 0x0099B6B0, CWideString() @ 0x0099AED0, GetActionName(const
 //   CActionInputControl&, CWideString&, bool) @ 0x00446720 (`__fastcall`), CWideString::GetAsCharArray @
@@ -71,7 +71,9 @@ class CKeyRedefiner { public:
     void*               Actions;                   // +0x19c list<EGameAction> (sentinel)
     long                SubType;                   // +0x1a0
     CActionInputControl Definition;                // +0x1a4
+    private:
     void UpdateKeyText();
+    public:
 };
 
 void CKeyRedefiner::UpdateKeyText()

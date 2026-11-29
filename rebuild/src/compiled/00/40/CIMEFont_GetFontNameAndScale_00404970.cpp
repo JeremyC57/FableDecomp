@@ -1,3 +1,4 @@
+// Leaf: ?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z
 // CIMEFont::GetFontNameAndScale(CCharString&,float&) const -- select Arial atlas and scale by unsigned pixel height
 // Retail 00404970, 226 bytes. Native PDB Height +16; true const method (fablewin PDB018bcc20).
 // Calls CCharString::operator=(const char*) 0099EFE0; narrow append 0099F100.
@@ -31,7 +32,9 @@ public:
     fable_u32 Colour;
     float Position[2];
     fable_u32 Height;
+    private:
     void GetFontNameAndScale(CCharString&,float&) const;
+    public:
 };
 void CIMEFont::GetFontNameAndScale(CCharString& name,float& scale) const {
     float height = (float)Height;

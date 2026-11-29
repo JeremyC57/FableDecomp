@@ -34,7 +34,10 @@ struct CKeyRedefinerRoot_00557bd0 {               // the first base (vptr at +0)
     virtual void v00();
 };
 class CKeyRedefiner : public CKeyRedefinerRoot_00557bd0, public CClickableBase_00557bd0 { public:
-    void UpdateKeyText();                          // 0x00557A10
+    private:
+    void UpdateKeyText();
+    public:
+                          // 0x00557A10
     protected:
     void CancelSelection();
     public:

@@ -179,7 +179,10 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  CGameActionList Actions;             // +0x19c
  long SubType;                        // +0x1a0
  CActionInputControl Definition;      // +0x1a4
- void UpdateKeyText();                // 0x00557A10
+ private:
+ void UpdateKeyText();
+ public:
+                // 0x00557A10
  void CancelSelection();              // 0x00557BD0
  long GetSubTypeForAction(const CActionInputControl&) const;     // 0x00557CA0
  private:

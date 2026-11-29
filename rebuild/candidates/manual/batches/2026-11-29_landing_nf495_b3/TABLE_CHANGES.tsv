@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+replace	?GetFontNameAndScale@CIMEFont@NUISystem@@QBEXAAVCCharString@@AAM@Z -> ?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z	00404970	00405020	NF495 b3: access-only unit 00404970 (witness in the unit)
+replace	?HideList@CScrollableList@NUISystem@@QAEXM@Z -> ?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	00556580	NF495 b3: access-only unit 005559d0 (witness in the unit)
+replace	?UpdateUndefinedWarning@CRedefinerList@NUISystem@@QAEXM@Z -> ?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	00556810	00557000	NF495 b3: access-only unit 00556810 (witness in the unit)
+replace	?UpdateKeyText@CKeyRedefiner@NUISystem@@QAEXXZ -> ?UpdateKeyText@CKeyRedefiner@NUISystem@@AAEXXZ	00557a10	005580b0	NF495 b3: access-only unit 00557a10 (witness in the unit)
+replace	?ConstructFromParams@CThingAICreature@@QAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z -> ?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	00830360	00833800	NF495 b3: access-only unit 00830360 (witness in the unit)

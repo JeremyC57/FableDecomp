@@ -22,7 +22,10 @@ struct CGuiControl_00556580 {                           // the control base (vpt
 
 class CScrollableList : public CListRoot_00556580, public CGuiControl_00556580 { public:
     unsigned char _body[0x174];                         // +0x008 .. +0x17b
-    void HideList(float time);                          // 0x005559D0
+    protected:
+    void HideList(float time);
+    public:
+                          // 0x005559D0
 };
 
 class CRedefinerList : public CScrollableList { public:
