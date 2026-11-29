@@ -22949,7 +22949,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007df3a0	OnInitialActivate	CTCWallMountEffects	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007df3b0	HasFrameUpdate	CTCWallMountEffects	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007df3c0	IsComponentSerialisable	CTCWallMountEffects	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007df3d0	HasCameraPhysicsMeshObject	CTCCameraCollision	__thiscall	bool	1	CTCCameraCollision *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7d\CTCCameraCollision_CTCCameraCollisionHasCameraPhysicsMeshObject_007df3d0.cpp
+007df3d0	HasEffect	CTCWallMountEffects	__thiscall	bool	1	CTCCameraCollision *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7d\CTCCameraCollision_CTCCameraCollisionHasCameraPhysicsMeshObject_007df3d0.cpp
 007df3e0	OnPutOnMount	CTCWallMountEffects	__thiscall	void	1	CTCWallMountEffects *	1	yes	accepted									
 007df440	OnTakenOffMount	CTCWallMountEffects	__thiscall	void	1	CTCWallMountEffects *	1	yes	accepted									
 007df4b0	OnWallMountUseAction	CTCWallMountEffects	__thiscall	bool	2	CTCWallMountEffects *,CThingCreatureBase *	1	yes	accepted									
@@ -29810,7 +29810,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008f5c20	ModifyHeroStats	NHeroStatModifierEvent::CKilledThing	__thiscall	void	2	CKilledThing *,CTCHeroStats *	1	yes	accepted									
 008f5c50	ModifyHeroStats	NHeroStatModifierEvent::CHitThing	__thiscall	void	2	CHitThing *,CTCHeroStats *	1	yes	accepted									
 008f5cf0	HLCAutoKill	NHitLocationCodelets	unknown	undefined	0		0			discovered	gapscan							
-008f5ee0	GetMemoryFootprint	CGameMap	__thiscall	long	1	CGameMap *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CGameMap_GetMemoryFootprint_008f5ee0.cpp
+008f5ee0	GetMemoryFootprint	CHeightMap	__thiscall	long	1	CGameMap *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CGameMap_GetMemoryFootprint_008f5ee0.cpp
 008f5f00	Update	CHeightMap	__thiscall	void	1	CHeightMap *	1	yes	accepted									
 008f5fa0	AreaChanged	CHeightMap	__thiscall	void	2	CHeightMap *,C2DBoxI *	1	yes	accepted									
 008f6050	Clear	CHeightMap	__thiscall	void	1	CHeightMap *	1	yes	accepted									
@@ -33445,7 +33445,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00997b30	ReturnConst_2048_00997b30	_global	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\global_AddChildPrimitive_00997b30.cpp
 00997bb0	GetCopyFilename	CAFile	__fastcall	CCharString	1	CCharString *	1	yes	accepted									
 00997da0	ParserIsSeparatorNext	CAFile	__fastcall	bool	1	CStringParser *	1	yes	accepted									
-00997e90	ParserIsSeparatorNext	CAFile	__fastcall	bool	1	CStringParser *	1	yes	accepted									
+00997e90	ParserReadPastSeparator	CAFile	__fastcall	bool	1	CStringParser *	1	yes	accepted									
 00997f80	GetCurrentPath	CAFile	unknown	undefined	0		0	yes	accepted									
 00998010	ParserReadPastComponent	CAFile	__fastcall	bool	2	CStringParser *,CCharString *	1	yes	accepted									
 00998170	ParserReadPastDriveLabel	CAFile	__fastcall	bool	2	CStringParser *,CParsedItem *	1	yes	accepted									
@@ -35062,7 +35062,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009ea540	ReturnFalse_ret4_009ea540	_global	__thiscall	bool	2	CThingFilter_IsUnconscious *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CThingFilterIsUnconscious_operator_009ea540.cpp
 009ea550	Nop_ret4_009ea550	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\E2_E2_009ea550.cpp
 009ea5a0	ResetCommandLineBuffers	CConsole	__thiscall	void	1	CConsole *	1	yes	accepted									
-009ea620	CopyBackBufferToFrontBuffer	CConsole	__thiscall	void	1	CConsole *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CConsole_CopyBackBufferToFrontBuffer_009ea620.cpp
+009ea620	CopyFrontBufferToBackBuffer	CConsole	__thiscall	void	1	CConsole *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CConsole_CopyBackBufferToFrontBuffer_009ea620.cpp
 009ea640	CopyBackBufferToFrontBuffer	CConsole	__thiscall	void	1	CConsole *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\CConsole_CopyBackBufferToFrontBuffer_009ea640.cpp
 009ea660	RevertToUserEntry	CConsole	__thiscall	void	1	CConsole *	1	yes	accepted									
 009ea6c0	GetCorrectlyTypedParameter	CConsoleCommandParameters	unknown	undefined	0		0	yes	accepted									
@@ -37718,7 +37718,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a66bc0	EventScanNext	CMouse	__thiscall	bool	3	CJoystick *,CInputEventScanInfo *,CInputEvent *	1	yes	accepted									
 00a66c00	Clear	CMemoryDataOutputStream	__thiscall	void	1	CMemoryDataOutputStream *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CMemoryDataOutputStream_Clear_00a66c00.cpp
 00a66c20	UpdateMaintainedEvents	CMouse	__thiscall	void	1	CMouse *	1	yes	accepted									
-00a66ed0	AddMaintainedEventsToEventStore	CKeyboard	__thiscall	void	1	CJoystick *	1	yes	accepted									
+00a66ed0	AddMaintainedEventsToEventStore	CMouse	__thiscall	void	1	CJoystick *	1	yes	accepted									
 00a66f20	CMouse	CMouse	unknown	undefined	0		0	yes	accepted									
 00a66f80	~CMouse	CMouse	unknown	undefined	0		0	yes	accepted									
 00a66fd0	ProcessMaintainedEventsFromEvent	CMouse	__thiscall	void	2	CMouse *,CInputEvent *	1	yes	accepted									
@@ -37729,7 +37729,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a67420	ReleaseVolume	CVolume	__thiscall	void	1	CVolume *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CVolume_ReleaseVolume_00a67420.cpp
 00a67440	Nop_ret4_00a67440	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\E2_E2_00a67440.cpp
 00a67450	Nop_ret4_00a67450	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\E2_E2_00a67450.cpp
-00a67460	ReleaseVolume	CVolume	__thiscall	void	1	CVolume *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CVolume_ReleaseVolume_00a67460.cpp
+00a67460	Uninitialise	CVolume	__thiscall	void	1	CVolume *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CVolume_ReleaseVolume_00a67460.cpp
 00a67480	GetPixelFormat	CVolume	__thiscall	CPixelFormat	1	CSurface *	1	yes	accepted									
 00a674b0	GetDimensions	CVolume	__thiscall	C3DExtentsI	1	CVolume *	1	yes	accepted									
 00a674e0	GetByteLength	CVolume	__thiscall	ulong	1	CVolume *	1	yes	accepted									
@@ -39048,7 +39048,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aacf70	`scalar_deleting_destructor'	CASoundReceiver	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CLandscapeBackgroundPatch_vectordeletingdestructor_00aacf70.cpp
 00aacf90	vfunc_2	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00aacfa0	vfunc_4	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan		rtti-vtables.tsv					
-00aacfb0	UpdateFogColour	CShaderRenderManager	__thiscall	void	1	CShaderRenderManager *	1	yes	accepted									
+00aacfb0	Commit	CSoundReceiverLH	__thiscall	void	1	CShaderRenderManager *	1	yes	accepted									
 00aad020	CSoundReceiverLH	CSoundReceiverLH	__thiscall	undefined	3	CACompressor *,void *,long	0	yes	accepted									
 00aad060	vfunc_1	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00aad090	vfunc_3	CSoundReceiverLH	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -46529,7 +46529,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c44760	SetTriple	CUnprovenCurveAudioObject_00C3D8B0	unknown	undefined	0		0			discovered	gapscan							
 00c447a0	SetLoopPointPair	CLibpkObject1D8	unknown	undefined	0		0			discovered	gapscan							
 00c44800	SetVolumeParamPair	CLibpkObject1D8	unknown	undefined	0		0			discovered	gapscan							
-00c44860	SetHeadTurnState	CTCLook	__thiscall	void	2	CTCLook *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCLook_SetHeadTurnState_00c44860.cpp
+00c44860	SetDirect	C2DAudioObject	__thiscall	void	2	CTCLook *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CTCLook_SetHeadTurnState_00c44860.cpp
 00c44880	SetValue	CRenderSetting_00c44880	__thiscall	void	2	CTCLook *,long	1	yes	accepted									
 00c448a0	AttachBackend	CUnprovenCurveAudioObject_00C3D8B0	unknown	undefined	0		0			discovered	gapscan							
 00c448d0	InitSpeakerMaps	C2DAudioObject	unknown	undefined	0		0	yes	accepted									

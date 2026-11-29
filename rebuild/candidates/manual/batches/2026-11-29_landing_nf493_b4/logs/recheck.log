@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008f5ee0   WARN SHARED_HEADER_AVAILABLE CHeightMap (engine/CHeightMap.h)
+008f5ee0   WARN STANDIN_LEAF ?GetMemoryFootprint@CHeightMap@@ABEJXZ (catalog CGameMap::GetMemoryFootprint; names another function)
+008f5ee0   MATCH            PASS   GetMemoryFootprint
+
+WINS: 1
+  008f5ee0 MATCH CGameMap::GetMemoryFootprint

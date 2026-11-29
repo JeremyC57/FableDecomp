@@ -1,5 +1,5 @@
-// CVolume::ReleaseVolume  0x00a67460
-// void __fastcall CVolume::ReleaseVolume(CVolume* this, <4-byte stack arg>)
+// CVolume::Uninitialise(bool)  0x00a67460
+// void CVolume::Uninitialise(bool) (thiscall, one unused 4-byte stack argument)
 //
 // Disasm:
 //   push esi; mov esi,ecx                     ; this -> esi
@@ -31,10 +31,10 @@ class CVolume
     IRefObject* m_pObject;  // +4
 
     // one trailing 4-byte stack param (ignored) => callee epilogue emits ret 4
-    void ReleaseVolume(int /*unused*/);
+    void Uninitialise(bool /*unused*/);
 };
 
-void CVolume::ReleaseVolume(int)
+void CVolume::Uninitialise(bool)
 {
     IRefObject* p = m_pObject;
     if (p != 0)
@@ -43,3 +43,4 @@ void CVolume::ReleaseVolume(int)
         m_pObject = 0;
     }
 }
+// Naming (NF493, 2026-11-29): self ?ReleaseVolume@CVolume@@QAEXH@Z -> ?Uninitialise@CVolume@@QAEX_N@Z (both PDB sets; NF492: trusted callers CVolumeTexture::CalcByteLength / CopyFromVolumeTexture are its donor callers; the unused stack argument is the PDB bool, R489-3 integer -> bool).

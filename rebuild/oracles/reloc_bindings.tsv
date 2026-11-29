@@ -2797,8 +2797,8 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 @Sub81E090@12	0081e090	0081e1d0
 ??_7CIDrawMap@@6B@	01272494	0081e250
 __snprintf	00bfeb96	0081e4f0
-?GetMemoryFootprint@CGameMapGrid@@QAEJXZ	008f5ee0	0081e7b0
-?GetMemoryFootprint@CQuarterGrid@@QAEJXZ	006b74b0	0081e7b0
+?GetMemoryFootprint@CHeightMap@@ABEJXZ	008f5ee0	0081e7b0
+?GetMemoryFootprint@CGameMap@@QBEJXZ	006b74b0	0081e7b0
 ?Clear@CGameMapGrid@@QAEXXZ	008f6050	0081e7e0
 __CxxThrowException@8	00bfeb84	0081e960
 ?GetThingsToAdd@CScriptedMapBrush@@QBEXAAUUIDList@@@Z	0082e9c0	00820790
@@ -35464,7 +35464,7 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z	0040f020	007e5230
 ?OracleSymbolPushBack@CDrawQuestInfo@NPlayerGui@@QAEXABVCCharString@@@Z	0064a3a1	007e5f70
 ?GetObjectAttached@CTCWallMount@@QAEPAVCThing@@XZ	007de4e0	007efe70
-?IsUsable@CTCWallMountEffects@@QAE_NXZ	007df3d0	007efe70
+?HasEffect@CTCWallMountEffects@@QBE_NXZ	007df3d0	007efe70
 ?OnWallMountUseAction@CTCWallMountEffects@@QAE_NAAVCThingCreatureBase@@@Z	007df4b0	007efe70
 ?GetSoundRadius@PerceiveMethods@@QBEMXZ	00744440	0089cd70
 ?SetAICasting@CTCWillLightning@@QAEXJ@Z	0079f960	008b9c90
@@ -36265,7 +36265,7 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z	00996cc0	00aad150
 ?WriteString@CDataOutputStream@@QAEXABVCCharString@@@Z	009959f0	00aad150
 ?IsApplicationInputFocus@CSystemManager@@QAE_NXZ	009a4fb0	00ab4910
-?AddMaintainedEventsToEventStore@CKeyboardDX@@QAEXXZ	00a668e0	00ab6240
+?AddMaintainedEventsToEventStore@CKeyboard@@IAEXXZ	00a668e0	00ab6240
 ?EmptyEventStore@CKeyboardDX@@QAEXXZ	00a66760	00ab6240
 ?ProcessMaintainedEventsFromEvent@CKeyboardDX@@QAEXPBVCInputEvent@@@Z	00a669e0	00ab6240
 ?UpdateKeyStates@CKeyboardDX@@IAE_NXZ	00ab5ff0	00ab69f0

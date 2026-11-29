@@ -1,0 +1,39 @@
+address	old	new	field	batch	note
+00997e90	CAFile::ParserIsSeparatorNext	CAFile::ParserReadPastSeparator	name (auto-re-candidates.tsv catalog label)	b1	new self ?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z
+00997e90	ParserIsSeparatorNext / CAFile	ParserReadPastSeparator / CAFile	name / module (rebuild/manifest/functions.tsv)	b1	new self ?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z
+009ea620	CConsole::CopyBackBufferToFrontBuffer	CConsole::CopyFrontBufferToBackBuffer	name (auto-re-candidates.tsv catalog label)	b1	new self ?CopyFrontBufferToBackBuffer@CConsole@@AAEXXZ
+009ea620	CopyBackBufferToFrontBuffer / CConsole	CopyFrontBufferToBackBuffer / CConsole	name / module (rebuild/manifest/functions.tsv)	b1	new self ?CopyFrontBufferToBackBuffer@CConsole@@AAEXXZ
+00a66ed0	CKeyboard::AddMaintainedEventsToEventStore	CMouse::AddMaintainedEventsToEventStore	name (auto-re-candidates.tsv catalog label)	b1	new self ?AddMaintainedEventsToEventStore@CMouse@@IAEXXZ
+00a66ed0	AddMaintainedEventsToEventStore / CKeyboard	AddMaintainedEventsToEventStore / CMouse	name / module (rebuild/manifest/functions.tsv)	b1	new self ?AddMaintainedEventsToEventStore@CMouse@@IAEXXZ
+00a66ed0	CKeyboard	CMouse	Module (build_candidates.ps1)	b1	the source file name may follow (coordinator)
+00a67460	CVolume::ReleaseVolume	CVolume::Uninitialise	name (auto-re-candidates.tsv catalog label)	b1	new self ?Uninitialise@CVolume@@QAEX_N@Z
+00a67460	ReleaseVolume / CVolume	Uninitialise / CVolume	name / module (rebuild/manifest/functions.tsv)	b1	new self ?Uninitialise@CVolume@@QAEX_N@Z
+007df3d0	CTCCameraCollision::HasCameraPhysicsMeshObject	CTCWallMountEffects::HasEffect	name (auto-re-candidates.tsv catalog label)	b2	new self ?HasEffect@CTCWallMountEffects@@QBE_NXZ
+007df3d0	HasCameraPhysicsMeshObject / CTCCameraCollision	HasEffect / CTCWallMountEffects	name / module (rebuild/manifest/functions.tsv)	b2	new self ?HasEffect@CTCWallMountEffects@@QBE_NXZ
+007df3d0	CTCCameraCollision	CTCWallMountEffects	Module (build_candidates.ps1)	b2	the source file name may follow (coordinator)
+00aacfb0	CShaderRenderManager::UpdateFogColour	CSoundReceiverLH::Commit	name (auto-re-candidates.tsv catalog label)	b3	new self ?Commit@CSoundReceiverLH@@QAEXXZ
+00aacfb0	UpdateFogColour / CShaderRenderManager	Commit / CSoundReceiverLH	name / module (rebuild/manifest/functions.tsv)	b3	new self ?Commit@CSoundReceiverLH@@QAEXXZ
+00aacfb0	CShaderRenderManager	CSoundReceiverLH	Module (build_candidates.ps1)	b3	the source file name may follow (coordinator)
+00c44860	CTCLook::SetHeadTurnState	C2DAudioObject::SetDirect	name (auto-re-candidates.tsv catalog label)	b3	new self ?SetDirect@C2DAudioObject@@QAEXJ@Z
+00c44860	SetHeadTurnState / CTCLook	SetDirect / C2DAudioObject	name / module (rebuild/manifest/functions.tsv)	b3	new self ?SetDirect@C2DAudioObject@@QAEXJ@Z
+00c44860	CTCLook	C2DAudioObject	Module (build_candidates.ps1)	b3	the source file name may follow (coordinator)
+008f5ee0	CGameMap::GetMemoryFootprint	CHeightMap::GetMemoryFootprint	name (auto-re-candidates.tsv catalog label)	b4	new self ?GetMemoryFootprint@CHeightMap@@ABEJXZ
+008f5ee0	GetMemoryFootprint / CGameMap	GetMemoryFootprint / CHeightMap	name / module (rebuild/manifest/functions.tsv)	b4	new self ?GetMemoryFootprint@CHeightMap@@ABEJXZ
+008f5ee0	CGameMap	CHeightMap	Module (build_candidates.ps1)	b4	the source file name may follow (coordinator)
+00437470	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetGamma	name (auto-re-candidates.tsv catalog label)	held	row held (NF493 STATUS.tsv); proven identity ?GetGamma@CUserProfileManager@@QBEMXZ
+00437470	GetCameraSensitivity / CUserProfileManager	GetGamma / CUserProfileManager	name / module (rebuild/manifest/functions.tsv)	held	row held (NF493 STATUS.tsv); proven identity ?GetGamma@CUserProfileManager@@QBEMXZ
+00437490	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetHUDAlpha	name (auto-re-candidates.tsv catalog label)	held	row held (NF493 STATUS.tsv); proven identity ?GetHUDAlpha@CUserProfileManager@@QBEMXZ
+00437490	GetCameraSensitivity / CUserProfileManager	GetHUDAlpha / CUserProfileManager	name / module (rebuild/manifest/functions.tsv)	held	row held (NF493 STATUS.tsv); proven identity ?GetHUDAlpha@CUserProfileManager@@QBEMXZ
+0047cfc2	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetSoundVolume	name (auto-re-candidates.tsv catalog label)	held	row held (NF493 STATUS.tsv); proven identity ?GetSoundVolume@CUserProfileManager@@QBEMXZ
+0047cfc2	GetCameraSensitivity / CUserProfileManager	GetSoundVolume / CUserProfileManager	name / module (rebuild/manifest/functions.tsv)	held	row held (NF493 STATUS.tsv); proven identity ?GetSoundVolume@CUserProfileManager@@QBEMXZ
+0047cfd3	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetDialogueVolume	name (auto-re-candidates.tsv catalog label)	held	row held (NF493 STATUS.tsv); proven identity ?GetDialogueVolume@CUserProfileManager@@QBEMXZ
+0047cfd3	GetCameraSensitivity / CUserProfileManager	GetDialogueVolume / CUserProfileManager	name / module (rebuild/manifest/functions.tsv)	held	row held (NF493 STATUS.tsv); proven identity ?GetDialogueVolume@CUserProfileManager@@QBEMXZ
+0054a4f0	CUserProfileManager::GetCameraSensitivity	CUserProfileManager::GetMusicVolume	name (auto-re-candidates.tsv catalog label)	held	row held (NF493 STATUS.tsv); proven identity ?GetMusicVolume@CUserProfileManager@@QBEMXZ
+0054a4f0	GetCameraSensitivity / CUserProfileManager	GetMusicVolume / CUserProfileManager	name / module (rebuild/manifest/functions.tsv)	held	row held (NF493 STATUS.tsv); proven identity ?GetMusicVolume@CUserProfileManager@@QBEMXZ
+0079dcb0	C3DMeshInfo::HasPhysicsMesh	CTCPhysicalShieldSpell::IsShieldActive	name (auto-re-candidates.tsv catalog label)	held	row held (NF493 STATUS.tsv); proven identity ?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ
+0079dcb0	HasPhysicsMesh / C3DMeshInfo	IsShieldActive / CTCPhysicalShieldSpell	name / module (rebuild/manifest/functions.tsv)	held	row held (NF493 STATUS.tsv); proven identity ?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ
+0079dcb0	C3DMeshInfo	CTCPhysicalShieldSpell	Module (build_candidates.ps1)	held	row held (NF493 STATUS.tsv); proven identity ?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ
+00919a30	CCombatSequence	CAIStateGroup_BuyFromSeller	Module (build_candidates.ps1)	held	row held (NF493 STATUS.tsv); proven identity ?BoughtSomething@CAIStateGroup_BuyFromSeller@@AAEXXZ
+00b50c60	CShaderBankStateBlock::Set	CEngineWeatherRenderer::SetEffectQuality	name (auto-re-candidates.tsv catalog label)	held	row held (NF493 STATUS.tsv); proven identity ?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z
+00b50c60	Set / CShaderBankStateBlock	SetEffectQuality / CEngineWeatherRenderer	name / module (rebuild/manifest/functions.tsv)	held	row held (NF493 STATUS.tsv); proven identity ?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z
+00b50c60	CShaderBankStateBlock	CEngineWeatherRenderer	Module (build_candidates.ps1)	held	row held (NF493 STATUS.tsv); proven identity ?SetEffectQuality@CEngineWeatherRenderer@@QAEXABVCEngineVideoOptionsDef@@@Z

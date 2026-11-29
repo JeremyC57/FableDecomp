@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0081e7b0	ACCEPT	?GetMemoryFootprint@CMap@@QAEJXZ	?GetMemoryFootprint@CMap@@QAEJXZ	coordinator caller fix after nf493 b4: the 0x008F5EE0 call respelled to its PDB name CHeightMap::GetMemoryFootprint (ABE) and the 0x006B74B0 call to CGameMap::GetMemoryFootprint (QBE); text byte-identical, strict HEADER_POLICY on HEAD and new

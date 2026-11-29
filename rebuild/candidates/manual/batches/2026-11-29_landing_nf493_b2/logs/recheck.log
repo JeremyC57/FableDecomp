@@ -1,0 +1,22 @@
+addr       parity           behav  name
+007df3d0   WARN SHARED_HEADER_AVAILABLE CTCWallMountEffects (engine/CTCWallMountEffects.h)
+  WARN leaf 'HasCameraPhysicsMeshObject' matches no symbol in 007df3d0.obj; graded the largest function
+  WARN leaf 'HasCameraPhysicsMeshObject' matches no symbol in 007df3d0.obj; graded the largest function
+007df3d0   WARN STANDIN_LEAF ?HasEffect@CTCWallMountEffects@@QBE_NXZ (catalog CTCCameraCollision::HasCameraPhysicsMeshObject; names another function)
+007df3d0   MATCH            PASS   HasCameraPhysicsMeshObject
+007e3010   WARN SHARED_HEADER_AVAILABLE CTCCameraCollision (engine/CTCCameraCollision.h)
+007e3010   WARN GENERIC_STRUCT module=CTCCameraCollision (use engine/CTCCameraCollision.h)
+007e3010   MATCH            PASS   HasCameraPhysicsMeshObject
+007efe70   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007efe70   WARN SHARED_HEADER_AVAILABLE CTCWallMount (engine/CTCWallMount.h)
+007efe70   WARN SHARED_HEADER_AVAILABLE CTCWallMountEffects (engine/CTCWallMountEffects.h)
+007efe70   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+007efe70   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UseWallMount (engine/CCreatureAction_UseWallMount.h)
+007efe70   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+007efe70   WARN RELOC_NAME: ?HasEffect@CTCWallMountEffects@@QBE_NXZ -> 007df3d0 labelled 'CTCCameraCollision::HasCameraPhysicsMeshObject'
+007efe70   RELOCATION_MATCH PASS   OnActionUse
+
+WINS: 3
+  007df3d0 MATCH CTCCameraCollision::HasCameraPhysicsMeshObject
+  007e3010 MATCH CTCCameraCollision::HasCameraPhysicsMeshObject
+  007efe70 RELOCATION_MATCH CTCActionUseWallMount::?OnActionUse@CTCActionUseWallMount

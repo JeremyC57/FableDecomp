@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?IsUsable@CTCWallMountEffects@@QAE_NXZ -> ?HasEffect@CTCWallMountEffects@@QBE_NXZ	007df3d0	007efe70	NF493 b2: unit 007e3010, the caller 007efe70 respelled to 0x007DF3D0's PDB name (the old name is in no PDB set; census NONE after)

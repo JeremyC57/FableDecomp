@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?AddMaintainedEventsToEventStore@CKeyboardDX@@QAEXXZ -> ?AddMaintainedEventsToEventStore@CKeyboard@@IAEXXZ	00a668e0	00ab6240	NF493 b1: unit 00a668e0, the caller 00ab6240 respelled to the self's PDB spelling (the old name is in no PDB set; census NONE after)

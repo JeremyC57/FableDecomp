@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?GetMemoryFootprint@CGameMapGrid@@QAEJXZ -> ?GetMemoryFootprint@CHeightMap@@ABEJXZ	008f5ee0	0081e7b0	coordinator: caller respelled to the PDB name (nf493 b4 self)
+replace	?GetMemoryFootprint@CQuarterGrid@@QAEJXZ -> ?GetMemoryFootprint@CGameMap@@QBEJXZ	006b74b0	0081e7b0	coordinator: caller respelled to the PDB name

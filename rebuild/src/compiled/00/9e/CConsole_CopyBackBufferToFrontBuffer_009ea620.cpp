@@ -1,4 +1,4 @@
-// CConsole::CopyBackBufferToFrontBuffer  retail 0x009ea620
+// CConsole::CopyFrontBufferToBackBuffer  retail 0x009ea620
 
 class CCharString { public:
     void* Data;
@@ -14,16 +14,18 @@ struct ConBuffer {
 
 class CConsole { public:
     char      pad0[0x20];  // +0x00
-    ConBuffer back;        // +0x20
-    ConBuffer front;       // +0x30
-    void CopyBackBufferToFrontBuffer();
+    ConBuffer front;       // +0x20 (FrontCommandLine)
+    ConBuffer back;        // +0x30 (BackCommandLine)
+private:
+    void CopyFrontBufferToBackBuffer();
 };
 
-void CConsole::CopyBackBufferToFrontBuffer()
+void CConsole::CopyFrontBufferToBackBuffer()
 {
-    this->front.data = this->back.data;
-    this->front.flag = this->back.flag;
-    int* pd = &this->front.extra;
-    int* ps = &this->back.extra;
+    this->back.data = this->front.data;
+    this->back.flag = this->front.flag;
+    int* pd = &this->back.extra;
+    int* ps = &this->front.extra;
     *pd = *ps;
 }
+// Naming (NF493, 2026-11-29): self ?CopyBackBufferToFrontBuffer@CConsole@@QAEXXZ -> ?CopyFrontBufferToBackBuffer@CConsole@@AAEXXZ (both PDB sets; NF492: this body copies the lower command line (+0x20, Front) into the higher (+0x30, Back), as Ego_r CopyFrontBufferToBackBuffer; the field names were swapped to match).

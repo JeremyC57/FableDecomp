@@ -21,14 +21,14 @@ struct ScratchTemp {
 class CAIGameCameraBase { public:
     // vtable with at least 2 slots; slot 1 (index 1) = [eax+4]
     virtual SomeObj *vf0();
-    virtual SomeObj *GetSomeObj(ScratchTemp *out, float t);
-
-    float GetControlAngleXY();
+    virtual SomeObj *GetSomeObj(ScratchTemp *out, float t) const;   /* slot 1: PDB GetRenderCamera(float) const = 0 */
+    virtual float GetControlAngleXY() const;                         /* slot 7 of ??_7CAIGameCameraBase@@6B@ */
 };
 
-float CAIGameCameraBase::GetControlAngleXY()
+float CAIGameCameraBase::GetControlAngleXY() const
 {
     ScratchTemp tmp;
     SomeObj *o = this->GetSomeObj(&tmp, 1.0f);
     return reinterpret_cast<const CCamera*>(o)->GetAngleXY();
 }
+// Naming (NF493, 2026-11-29): self -> ?GetControlAngleXY@CAIGameCameraBase@@UBEMXZ (virtual const, both PDB sets; vftable 0x0125C1F4 slot 7 = this row, R484-1). The slot-1 stand-in takes const as its PDB slot (GetRenderCamera(float) const); the call is virtual (no symbol).

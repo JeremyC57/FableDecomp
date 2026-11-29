@@ -32511,7 +32511,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007df3d0'
-        Module = 'CTCCameraCollision'
+        Module = 'CTCWallMountEffects'
         Source = '00/7d/CTCCameraCollision_CTCCameraCollisionHasCameraPhysicsMeshObject_007df3d0.cpp'
         TestSource = '00/7d/CTCCameraCollision_CTCCameraCollisionHasCameraPhysicsMeshObject_007df3d0_test.cpp'
         PassPattern = 'TESTOK_HASCAMPHYSMESH'
@@ -40599,7 +40599,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f5ee0'
-        Module = 'CGameMap'
+        Module = 'CHeightMap'
         Source = '00/8f/CGameMap_GetMemoryFootprint_008f5ee0.cpp'
         TestSource = '00/8f/CGameMap_GetMemoryFootprint_008f5ee0_test.cpp'
         PassPattern = 'FOOTPRINT_OK'
@@ -48879,7 +48879,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c44860'
-        Module = 'CTCLook'
+        Module = 'C2DAudioObject'
         Source = '00/c4/CTCLook_SetHeadTurnState_00c44860.cpp'
         TestSource = '00/c4/CTCLook_SetHeadTurnState_00c44860_test.cpp'
         PassPattern = 'HEADTURN_OK'
@@ -204956,7 +204956,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a66ed0'
-        Module = 'CKeyboard'
+        Module = 'CMouse'
         Source = '00/a6/CKeyboard_AddMaintainedEventsToEventStore_00a66ed0.cpp'
         TestSource = '00/a6/CKeyboard_AddMaintainedEventsToEventStore_00a66ed0_test.cpp'
         PassPattern = '00a66ed0_TEST PASS'
@@ -254849,7 +254849,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aacfb0'
-        Module = 'CShaderRenderManager'
+        Module = 'CSoundReceiverLH'
         Source = '00/aa/CShaderRenderManager_UpdateFogColour_00aacfb0.cpp'
         TestSource = '00/aa/CShaderRenderManager_UpdateFogColour_00aacfb0_test.cpp'
         PassPattern = '00aacfb0_TEST PASS'

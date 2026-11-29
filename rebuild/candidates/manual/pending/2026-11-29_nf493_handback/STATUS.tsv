@@ -1,0 +1,44 @@
+address	status	batch	reason
+004167cd	held	-	R491-2: the const self calls the stand-in callee 0x00416219 ?GetHelperTimeValue@CMainGameComponent@@QAENXZ, which has no proven name (a 12-byte forwarder, catalog Forward_DrawGetSeaLevel_member0x16178); research the callee first
+0054a510	held	-	R491-6: the unit (0x0054A510 + 0x0047CFC2 sharing the old free spelling + loser 0x0047CFD3) gives new names with other rows' inline pick-any copies from engine/CUserProfileManager.h: GetCameraSensitivity 1 copy EQ (0x0085C470), but GetDialogueVolume / GetSoundVolume copies at 0x005FCE60, 0x004A2F10, 0x006286F0, 0x005E78F0 are BYTES_DIFF (18 bytes /O2 expansion v the 17-byte out-of-line retail body): NEQ is research by R491-6; ruling asked (ready_held/evidence/r491_6_pk_copies_userprofile.txt); edits ready in ready_held/rows/
+0047cfd3	held	-	unit 0x0054A510 (R491-6 NEQ copies of GetDialogueVolume); edit ready
+0047cfc2	held	-	unit 0x0054A510 (R491-6 NEQ copies of GetSoundVolume); edit ready
+00437470	held	-	R491-6: 0x00439070 (CPlayerGui::DrawPreparePrimitivesForEngine) emits pick-any copies of GetGamma / GetHUDAlpha from the header opt-in, BYTES_DIFF v retail; and the T -> CUserProfileManager rename is the shape r449d would likely hold (as 0x009897C0 did); edit ready
+00437490	held	-	as 0x00437470 (GetHUDAlpha)
+0054a4f0	held	-	GetMusicVolume: the row is a free fastcall on `char *` with no class model; the member needs a new local model of CUserProfileManager (a class with a header: r450b) or the header's own retail-layout block (each opt-in carries its own pads): T3 / header route
+00919a30	held	-	BoughtSomething AAE: `struct S` stand-in -> a new model of a header class (r450b), and its 3 losers (0x0047CFEE, 0x006BF7B0, 0x00B86A10) have no proven name and no named caller (alt492: 0 named callers each): loser names need research or a ruling
+0049e350	held	-	ruling: the slot is in ??_7CWorld@@6BCIDrawWorld@@@, CIDrawWorld at +4 (rtti_bases.tsv): a secondary-vftable override (R488-5's hold reason)
+005826fa	held	-	ruling: its PDB spelling is exactly 0x005836D2's current self; 0x005836D2's own name (IsLoadMenuReceivingInput) is LEAN and may not land, so 005826fa alone would add a duplicate definer
+00a23c40	held	-	HasPhysicsMesh QBE (fastcall member -> thiscall, shape b): its loser 0x0066C610 (?HasPhysicsMesh@C3DMeshInfo@@QAE_NXZ) has no proven name; the table binds ?IsLoaded@CRegionMinimap@@QBE_NXZ there (in no PDB set; CRegionMinimap has PDB methods, e.g. IsValid() const): identity research for the loser
+0079dcb0	held	-	IsShieldActive: the address is in T3_PORT_QUEUE.tsv (nf296 "identity research"), which NF492 has now answered; edit ready in ready_held/rows/ (T -> CTCPhysicalShieldSpell); the coordinator may release nf296 for it
+00697080	ACCEPT	b1	GetControlAngleXY UBE (R484-1)
+006bb2c0	nothing	-	already the PDB spelling (Leaf); its loser 0x006BB1E0 is LEAN IsDaySounds (listed, not landed)
+007e3010	ACCEPT	b2	HasCameraPhysicsMeshObject QBE: fastcall member -> thiscall (pilot, shape b)
+007df3d0	ACCEPT	b2	loser of HasCameraPhysicsMeshObject -> its own proven name CTCWallMountEffects::HasEffect (unit 007e3010)
+0081e7b0	held	-	CMap::GetMemoryFootprint QBE: its loser 0x00C1D7F0 (libpk) has no evidenced name (the table binds a placeholder class CVtable_012b32a0; its caller 0x00C1D850 is bound as CScriptModuleTimer::GetTotalTimeSeconds, so CScriptModuleTimer::GetTotalFrames is the likely guess, with that caller respelled): ruling / libpk wave; 0x00C1EA80 goes in b3
+006b74b0	nothing	-	already the PDB spelling; its table line ?GetMemoryFootprint@CQuarterGrid@@QAEJXZ (witness 0x0081E7B0) is replaced when the 0x0081E7B0 unit lands
+008f5ee0	ACCEPT	b4	loser of CGameMap::GetMemoryFootprint -> its own proven name ?GetMemoryFootprint@CHeightMap@@ABEJXZ (local model CGameMap -> CHeightMap, R487-1); its caller 0x0081E7B0 still binds the stand-in ?GetMemoryFootprint@CGameMapGrid@@QAEJXZ (table line kept, R489-1; it moves with the held 0x0081E7B0 unit)
+00997da0	nothing	-	already the PDB spelling (Leaf)
+00997e90	ACCEPT	b1	-> ParserReadPastSeparator CI
+009d5410	held	b1_hold	FreeBuffer AAE: gates pass, but R491-6: 0x009D5BF0 defines a pick-any inline copy of the new spelling (BYTES_EQUAL to retail) and the /FORCE link with that object as definer shows a NEW duplicate (LNK4006); ruling 1
+009ea640	ACCEPT	b1	CopyBackBufferToFrontBuffer AAE
+009ea620	ACCEPT	b1	loser -> CopyFrontBufferToBackBuffer AAE
+00a61f40	ACCEPT	b1	Set MAE (R484-1, +0 vftable field -> vfptr)
+00b50c60	held	-	SetEffectQuality: the row is a free fastcall on a stand-in struct; the member needs a new model of CEngineWeatherRenderer (header class, r450b) and a by-reference CEngineVideoOptionsDef parameter whose members the row code reads (R489-3 class-type family: hold); caller 0x00B24690's table line ?Set@CShaderBankStateBlock@@QAEXPAVCEngineVideoOptionsDef@@@Z moves with it
+00a63120	held	-	DoUnlock EAE: the virtual needs the vfptr in place of an unused `_pad[4]` field (R488-2, piloted on 2 rows only: ruling to extend); the old spelling is also DEFINED by 0x009F2DC0 / 0x00A67410 (different functions; table / PDB give them ?Unlock@CSurface@@QBEXXZ / ?Unlock@CVolume@@QBEXXZ, both PDB sets): follow-up unit
+00a668e0	ACCEPT	b1	AddMaintainedEventsToEventStore IAE (+ caller 0x00AB6240)
+00a66ed0	ACCEPT	b1	loser -> CMouse::AddMaintainedEventsToEventStore IAE
+00a67420	held	-	ReleaseVolume IAE: its census caller 0x00A67770 (an inline COMDAT copy) is in T3_PORT_QUEUE.tsv (nf296, address column); edits ready in ready_held/rows/
+00a67460	ACCEPT	b1	-> Uninitialise(bool)
+009897c0	held	b3_hold	r449d: strict PASS -> HEADER_POLICY (stand-in view class renamed to CShaderRenderManager, a class with a header): header port; its test also links the old spelling
+007ea290	held	-	IsZTargetable QBE: free fastcall -> member of the row's CTCTargeted model (shape a) is ready to pilot, but its loser 0x00AC7030 (?IsZTargetable@CTCTargeted@@QAE_NXZ) has no proven name and no named caller: loser research / ruling
+0049d8f0	held	-	SetAsPaused IAEX_N: its loser 0x00C1C620 (+ the EH funclet includer 0x01212487) is libpk with only placeholder bindings (?SetHidden@CTarget_00c10d40@@QAEX_N@Z); its callee Refresh 0x00C1C460 is bound as ?Update@CSoundTicker@@QAEXXZ by 0x00C271F0, so a CSoundTicker name is the likely guess: libpk wave / ruling
+0095a3d0	owner	-	not a manifest row: the 0x0095A3B0..0x0095A420 boundary split is an owner item
+0095a3f0	owner	-	not a manifest row (same boundary split)
+007517b0	nothing	-	already the PDB spelling (Leaf); its loser 0x00C44860 goes in b3
+00aacfb0	ACCEPT	b3	loser of UpdateFogColour -> best guess ?Commit@CSoundReceiverLH@@QAEXXZ (caller binding + RTTI class), DESCRIPTIVE.tsv
+00c44860	ACCEPT	b3	loser of SetHeadTurnState (libpk) -> best guess ?SetDirect@C2DAudioObject@@QAEXJ@Z (caller binding + neighbour class), DESCRIPTIVE.tsv
+00c1ea80	held	b3_hold	loser of CMap::GetMemoryFootprint (libpk) -> best guess CSoundSample::GetSize: renaming the local class remangles its two stand-in callees (objgate NOT_EQ, name_gate WORSE); needs the callees named in the libpk wave or a ruling on keeping them on a bodiless CMap
+00a67770	held	-	T3_PORT_QUEUE nf296 (address column): the census caller of 0x00A67420; edit ready in ready_held/rows/
+007efe70	ACCEPT	b2	caller of ?IsUsable@CTCWallMountEffects@@QAE_NXZ (no PDB set) respelled to HasEffect QBE (unit 007e3010)
+00ab6240	ACCEPT	b1	caller of ?AddMaintainedEventsToEventStore@CKeyboardDX@@QAEXXZ (no PDB set) respelled to CKeyboard IAE (unit 00a668e0)

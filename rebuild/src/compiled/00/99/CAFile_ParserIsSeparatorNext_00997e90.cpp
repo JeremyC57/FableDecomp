@@ -1,5 +1,5 @@
-// CAFile::ParserIsSeparatorNext(CStringParser& parser) -- read the next item; true when it is the symbol '\' or '/'
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00997E90, 236 bytes. FableWin.pdb ?ParserIsSeparatorNext@CAFile@@CI_NAAVCStringParser@@@Z:
+// CAFile::ParserReadPastSeparator(CStringParser& parser) -- read the next item; true when it is the symbol '\' or '/'
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00997E90, 236 bytes. FableWin.pdb / Ego_r.pdb ?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z (NF492):
 // a private static `__fastcall` (parser in ecx), plain `ret`.
 // Callees: CCharString() @ 0x0099E4B0 (the item's string), CStringParser::ReadNextItem(CParsedItem&) @ 0x009BA080,
 // CParsedItem::GetSymbol() const @ 0x009B9870 (out of line, `lea eax,[ecx+8]`, called once per compare),
@@ -11,7 +11,7 @@
 // Layout: CParsedItem {Type +0, union +4, CCharString String +8}; item type 1 is a symbol.
 // Fix (sweep 3): the callee 0x009B9870 is CParsedItem::GetSymbol (retail body order = the PDB's GetSymbol, GetString,
 // GetInteger, GetFloat run 0x009B9870..0x009B98A0; FINDINGS chunk 482); it was declared as GetString.
-// Leaf: ?ParserIsSeparatorNext@CAFile
+// Leaf: ?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z
 #include "fable_compiler.h"
 #include <string.h>
 
@@ -63,10 +63,11 @@ public:
 class CAFile
 {
 public:
-    static bool __fastcall ParserIsSeparatorNext(CStringParser& parser);
+private:
+    static bool __fastcall ParserReadPastSeparator(CStringParser& parser);
 };
 
-bool __fastcall CAFile::ParserIsSeparatorNext(CStringParser& parser)
+bool __fastcall CAFile::ParserReadPastSeparator(CStringParser& parser)
 {
     bool result = false;
     CParsedItem item;
@@ -76,3 +77,4 @@ bool __fastcall CAFile::ParserIsSeparatorNext(CStringParser& parser)
     }
     return result;
 }
+// Naming (NF493, 2026-11-29): self ?ParserIsSeparatorNext@CAFile@@SI_NAAVCStringParser@@@Z -> ?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z (both PDB sets; NF492: Ego_r order IsSeparatorNext 0x00997DA0, ReadPastSeparator, ReadPastComponent 0x00998010; caller IsFilePathSyntaxValid is its donor caller; this body reads (consumes) the item).

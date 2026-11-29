@@ -80,3 +80,8 @@ shared helper that already passes). 0x006E5A00 came with its 3 Codex companions.
 0x00B4D370 (shadow unit: owner rewrite + 2 binders) land, 8 held. agree_pdb 31,402 -> 31,411 since the p31 commit; 0 new splits throughout.
 Lane gotcha from C31W: the first wine call after a fresh wineserver starts winedevice.exe, which holds vland's output pipe (that grade
 times out as SRC_FAIL); warm wine first or regrade the first row.
+
+**NF493.** 15 rows of NF492's 37 proven name fixes landed in 4 batches: the CConsole buffer pair, the CKeyboard / CMouse event-store pair,
+ParserReadPastSeparator, HasCameraPhysicsMeshObject with HasEffect, GetMemoryFootprint, 2 best-guess losers. The coordinator then fixed
+the caller 0x0081E7B0, which still bound the old spelling and which the census had missed. 22 lines are held (R491-6 header copies, T3,
+class models, units waiting on a loser's name); rulings R493-1..6. agree_pdb 31,411 -> 31,423. Total since 2026-11-28: 31,023 -> 31,423 (+400).

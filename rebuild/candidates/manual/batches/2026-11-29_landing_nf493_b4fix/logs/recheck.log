@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0081e7b0   WARN SHARED_HEADER_AVAILABLE CHeightMap (engine/CHeightMap.h)
+0081e7b0   WARN SHARED_HEADER_AVAILABLE CGameMap (engine/CGameMap.h)
+0081e7b0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+0081e7b0   RELOCATION_MATCH PASS   GetMemoryFootprint
+
+WINS: 1
+  0081e7b0 RELOCATION_MATCH CMap::GetMemoryFootprint

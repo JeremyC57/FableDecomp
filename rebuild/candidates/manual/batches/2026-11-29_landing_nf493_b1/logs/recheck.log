@@ -1,0 +1,52 @@
+addr       parity           behav  name
+00697080   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00697080   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+00697080   RELOCATION_MATCH PASS   GetControlAngleXY
+00997e90   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+00997e90   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00997e90   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00997e90   WARN STANDIN_LEAF ?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z (catalog CAFile::ParserIsSeparatorNext; names another function)
+00997e90   RELOCATION_MATCH PASS   ParserIsSeparatorNext
+009ea620   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+  WARN leaf 'CopyBackBufferToFrontBuffer' matches no symbol in 009ea620.obj; graded the largest function
+  WARN leaf 'CopyBackBufferToFrontBuffer' matches no symbol in 009ea620.obj; graded the largest function
+009ea620   WARN STANDIN_LEAF ?CopyFrontBufferToBackBuffer@CConsole@@AAEXXZ (catalog CConsole::CopyBackBufferToFrontBuffer; names another function)
+009ea620   RELOCATION_MATCH PASS   CopyBackBufferToFrontBuffer
+009ea640   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ea640   RELOCATION_MATCH PASS   CopyBackBufferToFrontBuffer
+00a61f40   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+00a61f40   MATCH            PASS   Set
+00a668e0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a668e0   WARN SHARED_HEADER_AVAILABLE CInputEventScanInfo (engine/CInputEventScanInfo.h)
+00a668e0   WARN SHARED_HEADER_AVAILABLE CMaintainedEvent (engine/CMaintainedEvent.h)
+00a668e0   WARN SHARED_HEADER_AVAILABLE CKeyboard (engine/CKeyboard.h)
+00a668e0   MATCH            PASS   AddMaintainedEventsToEventStore
+00a66ed0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a66ed0   WARN SHARED_HEADER_AVAILABLE CInputEventScanInfo (engine/CInputEventScanInfo.h)
+00a66ed0   WARN SHARED_HEADER_AVAILABLE CMaintainedEvent (engine/CMaintainedEvent.h)
+00a66ed0   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+00a66ed0   WARN STANDIN_LEAF ?AddMaintainedEventsToEventStore@CMouse@@IAEXXZ (catalog CKeyboard::AddMaintainedEventsToEventStore; names another function)
+00a66ed0   MATCH            PASS   AddMaintainedEventsToEventStore
+  WARN leaf 'ReleaseVolume' matches no symbol in 00a67460.obj; graded the largest function
+  WARN leaf 'ReleaseVolume' matches no symbol in 00a67460.obj; graded the largest function
+00a67460   WARN STANDIN_LEAF ?Uninitialise@CVolume@@QAEX_N@Z (catalog CVolume::ReleaseVolume; names another function)
+00a67460   MATCH            PASS   ReleaseVolume
+00ab6240   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00ab6240   WARN SHARED_HEADER_AVAILABLE CMaintainedEvent (engine/CMaintainedEvent.h)
+00ab6240   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00ab6240   WARN SHARED_HEADER_AVAILABLE CKeyboard (engine/CKeyboard.h)
+00ab6240   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+00ab6240   WARN RELOC_NAME: ?EmptyEventStore@CKeyboardDX@@QAEXXZ -> 00a66760 labelled '_global::SetMemberConst_00a66760'
+00ab6240   WARN RELOC_NAME: ?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z -> 00a03bf0 labelled 'CInputEvent::SetAsKeyboardKeyHeld'
+00ab6240   RELOCATION_MATCH PASS   UpdateKeyEvents
+
+WINS: 9
+  00697080 RELOCATION_MATCH CAIGameCameraBase::GetControlAngleXY
+  00997e90 RELOCATION_MATCH CAFile::?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z
+  009ea620 RELOCATION_MATCH CConsole::CopyBackBufferToFrontBuffer
+  009ea640 RELOCATION_MATCH CConsole::CopyBackBufferToFrontBuffer
+  00a61f40 MATCH CShaderBankStateBlock::Set
+  00a668e0 MATCH CKeyboard::AddMaintainedEventsToEventStore
+  00a66ed0 MATCH CKeyboard::AddMaintainedEventsToEventStore
+  00a67460 MATCH CVolume::ReleaseVolume
+  00ab6240 RELOCATION_MATCH CKeyboardDX::?UpdateKeyEvents@CKeyboardDX@@IAE_NXZ

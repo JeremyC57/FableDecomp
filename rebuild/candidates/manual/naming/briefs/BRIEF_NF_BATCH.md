@@ -529,3 +529,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R491-6:** another row's inline COMDAT copy under the new name: pk the copy against the row's bytes; NEQ is a different function
     (research); EQ lands only if the /FORCE link shows no new duplicate (NF382 p1).
   - **Census rule fix:** ref_scan489's scope-token rule missed every template-class member (`?$` scopes); use ref_scan491.
+- NF493 (2026-11-29, advisor decision, owner delegated):
+  - **R493-1: hold both:** a self landing over a shared header's pick-any copy of its own new name is the LNK2005 / LNK4006 debt that
+    held 11 Codex rows. A byte-equal copy that makes a new duplicate (0x009D5410), and copies that differ in bytes (the CUserProfileManager
+    rows: the header body is wrong), both go to the header-port agent.
+  - **R493-2: yes:** 0x005836D2's current name is proven wrong, so it takes its LEAN name (IsLoadMenuReceivingInput) as a registered best
+    guess, in one unit with 0x005826FA, when the new-name census is clean.
+  - **R493-3: hold under R488-5** (a secondary-vftable slot, 0x0049E350).
+  - **R493-4: accept:** b2's fastcall-with-unused-edx -> PDB thiscall respell (`? true : false`), and R487-1 by analogy for plain loser class
+    renames (0x00A66ED0, 0x007DF3D0, 0x008F5EE0): bytes equal and names PROVEN.
+  - **R493-5:** a libpk loser takes a PDB symbol only if it passes NF492's controlled discriminators; otherwise it takes a registered
+    descriptive name. Any name that does not collide frees the proven owners' units.
+  - **R493-6: release nf296** for 0x00A67420 + 0x00A67770 and 0x0079DCB0 (`--release-t3 nf296`; hand-edit a multi-address line).
+  - **T3 reason text:** an address named only in a T3 line's reason text (0x00AB6240 in nf374) is not reserved; land_scripted reads the
+    address and unit columns.
+  - **Coordinator fix after landing:** nf493 b4's census missed the caller 0x0081E7B0 (a stand-in struct CGameMapGrid). The call is now
+    respelled to CHeightMap / CGameMap (batch `2026-11-29_landing_nf493_b4fix`). Census old spellings from reloc_bindings.tsv witnesses
+    too, not only from sources.

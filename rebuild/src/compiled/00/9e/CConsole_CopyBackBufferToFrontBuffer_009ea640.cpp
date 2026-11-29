@@ -12,6 +12,7 @@ class CConsole { public:
     CConBuf front;                                       // +0x20
     char pad2c[4];
     CConBuf back;                                        // +0x30
+private:
     void CopyBackBufferToFrontBuffer();
 };
 void CConsole::CopyBackBufferToFrontBuffer()
@@ -21,3 +22,4 @@ void CConsole::CopyBackBufferToFrontBuffer()
     self->front.b = self->back.b;
     self->front.d = self->back.d;
 }
+// Naming (NF493, 2026-11-29): self -> ?CopyBackBufferToFrontBuffer@CConsole@@AAEXXZ (private, both PDB sets; NF492: Back into Front copy direction, definition order CopyFront 0x009EA620, CopyBack 0x009EA640).

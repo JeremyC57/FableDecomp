@@ -19,9 +19,9 @@ class CBankStateBlock { public:
 };
 
 struct CShaderBankStateBlock {
-    void*       __vftable;    // +0x00
-    CStateBlock State;        // +0x04 (PDB)
-    void Set(const CBankStateBlock* source);
+    CStateBlock State;        // +0x04 (PDB), after the vfptr
+protected:
+    virtual void Set(const CBankStateBlock* source);   // slot 3 of ??_7CShaderBankStateBlock@@6B@
 };
 
 void CShaderBankStateBlock::Set(const CBankStateBlock* source)
@@ -29,3 +29,4 @@ void CShaderBankStateBlock::Set(const CBankStateBlock* source)
     this->State.Flag  = source->State.Flag;
     this->State.Value = source->State.Value;
 }
+// Naming (NF493, 2026-11-29): self -> ?Set@CShaderBankStateBlock@@MAEXPBVCBankStateBlock@@@Z (protected virtual, both PDB sets; RTTI vftable 0x0129D630 slot 3 = this row). The unused +0 vftable pointer field became the vfptr (R484-1 / R484-4); State stays at +0x04.

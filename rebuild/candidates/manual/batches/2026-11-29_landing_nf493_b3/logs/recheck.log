@@ -1,0 +1,13 @@
+addr       parity           behav  name
+  WARN leaf 'UpdateFogColour' matches no symbol in 00aacfb0.obj; graded the largest function
+  WARN leaf 'UpdateFogColour' matches no symbol in 00aacfb0.obj; graded the largest function
+00aacfb0   WARN STANDIN_LEAF ?Commit@CSoundReceiverLH@@QAEXXZ (catalog CShaderRenderManager::UpdateFogColour; names another function)
+00aacfb0   MATCH            PASS   UpdateFogColour
+  WARN leaf 'SetHeadTurnState' matches no symbol in 00c44860.obj; graded the largest function
+  WARN leaf 'SetHeadTurnState' matches no symbol in 00c44860.obj; graded the largest function
+00c44860   WARN STANDIN_LEAF ?SetDirect@C2DAudioObject@@QAEXJ@Z (catalog CTCLook::SetHeadTurnState; names another function)
+00c44860   MATCH            PASS   SetHeadTurnState
+
+WINS: 2
+  00aacfb0 MATCH CShaderRenderManager::UpdateFogColour
+  00c44860 MATCH CTCLook::SetHeadTurnState

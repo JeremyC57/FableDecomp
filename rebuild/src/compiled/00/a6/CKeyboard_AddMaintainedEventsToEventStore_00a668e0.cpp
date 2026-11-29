@@ -29,7 +29,9 @@ class CKeyboard { public:                                 // retail layout: 256 
     long                  NoEventScansRunning;     // +0x3408
     SMaintainedEventNode* m_pMaintainedEvents;     // +0x340c list<CMaintainedEvent> head
     bool EventScanStart(CInputEventScanInfo& scan, CInputEvent& event);
+protected:
     void AddMaintainedEventsToEventStore();
+public:
     void UpdateMaintainedEvents();
 };
 
@@ -42,3 +44,4 @@ void CKeyboard::AddMaintainedEventsToEventStore()
         }
     }
 }
+// Naming (NF493, 2026-11-29): self ?AddMaintainedEventsToEventStore@CKeyboard@@QAEXXZ -> ...@CKeyboard@@IAEXXZ (protected, both PDB sets; NF492: only donor caller CKeyboardDX::UpdateKeyEvents, extent IN lib_keyboard).

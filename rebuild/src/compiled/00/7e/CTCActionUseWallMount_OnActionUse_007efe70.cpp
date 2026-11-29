@@ -38,7 +38,7 @@ class CTCWallMount { public:                           // interface 0xDA
     CThing* GetObjectAttached();                // 0x007DE4E0 ?GetObjectAttached@CTCWallMount@@QAEPAVCThing@@XZ (Ego_r.pdb; NF168 respelled in place)
 };
 class CTCWallMountEffects { public:                    // interface 0xDB
-    bool IsUsable();                            // 0x007DF3D0
+    bool HasEffect() const;                     // 0x007DF3D0 ?HasEffect@CTCWallMountEffects@@QBE_NXZ (both PDB sets; NF492)
     bool OnWallMountUseAction(CThingCreatureBase& user);   // 0x007DF4B0
 };
 class CBaseObject;
@@ -77,7 +77,7 @@ void CTCActionUseWallMount::OnActionUse(CThing& thing)
                 CThing* mounted = mount->GetObjectAttached();
                 if (IsThingAlive(mounted) && mounted->HasTC(TCI_WALL_MOUNT_EFFECTS)) {
                     CTCWallMountEffects* effects = ((CTCWallMountEffects*)&mounted->GetTC(TCI_WALL_MOUNT_EFFECTS));
-                    if (effects->IsUsable() && effects->OnWallMountUseAction(*user))
+                    if (effects->HasEffect() && effects->OnWallMountUseAction(*user))
                         return;
                 }
             }
@@ -85,3 +85,4 @@ void CTCActionUseWallMount::OnActionUse(CThing& thing)
         user->SetCurrentAction(CCreatureAction_UseWallMount(*user, *reinterpret_cast<CThing*>((CThingPlayerCreature*)ParentThing)));
     }
 }
+// Naming (NF493, 2026-11-29): callee 0x007DF3D0 ?IsUsable@CTCWallMountEffects@@QAE_NXZ (in no PDB set) -> ?HasEffect@CTCWallMountEffects@@QBE_NXZ in the row's own model, unit of 0x007E3010.
