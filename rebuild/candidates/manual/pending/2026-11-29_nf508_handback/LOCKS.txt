@@ -1,0 +1,12 @@
+# NF508 locks (owner NF508): all released at hand-back.
+# address	state
+005ea010	released
+007d0850	released
+007d4410	released
+007d5730	released
+007d6f70	released
+007d8ab0	released
+007498e0	released
+008ea220	released
+00406e30	released
+009d5ee0	released

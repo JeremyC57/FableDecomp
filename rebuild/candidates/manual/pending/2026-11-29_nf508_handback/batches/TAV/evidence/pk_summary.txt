@@ -1,0 +1,6 @@
+005ea010	H copies=19 neq=0 | N copies=19 neq=0	OK	leaf ?UpdateValues@CTCTavernGame@@UAE_NXZ
+007d0850	H copies=11 neq=0 | N copies=11 neq=0	OK	leaf ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ
+007d4410	H copies=11 neq=0 | N copies=11 neq=0	OK	leaf ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ
+007d5730	H copies=11 neq=0 | N copies=11 neq=0	OK	leaf ?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ
+007d6f70	H copies=11 neq=0 | N copies=11 neq=0	OK	leaf ?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ
+007d8ab0	H copies=11 neq=0 | N copies=11 neq=0	OK	leaf ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ

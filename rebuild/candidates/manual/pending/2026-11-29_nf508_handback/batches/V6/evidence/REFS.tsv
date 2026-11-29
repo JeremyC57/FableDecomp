@@ -1,0 +1,5 @@
+symbol	status	addresses	locked_not_compiled
+?OnCreate@CTCNoise@@QAEXXZ	TOO_MANY	330 sources	007232e0,00724f80
+?OnCreate@CTCNoise@@UAEXXZ	TOO_MANY	331 sources	007232e0,00724f80
+?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	TOO_MANY	545 sources	
+?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	TOO_MANY	546 sources	

@@ -1,0 +1,14 @@
+address	verdict	symbol	target	other_witnesses
+00406e30	REPRODUCED	??BCWideString@@QBEPBGXZ	0099af00	
+00406e30	REPRODUCED	??0CWideString@@QAE@PBG@Z	0099b6b0	
+00406e30	REPRODUCED	??1CWideString@@QAE@XZ	0099b510	
+00406e30	GONE	?g_pDriveManager@@3UCDriveManagerPointer@@A	013caa28	
+00406e30	REPRODUCED	?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z	009e4da0	
+00406e30	REPRODUCED	?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z	00406350	
+00406e30	sidecar	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	005ea1a0
+00406e30	sidecar	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
+00406e30	sidecar	?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a540	00406780
+00406e30	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	013caa28	004a5a40
+00406e30	sidecar	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	0049d4e0
+00406e30	sidecar	__wchdir	00bfeafe	009e4ae0
+00406e30	sidecar	_wcsncpy	00bfeb04	009a5340

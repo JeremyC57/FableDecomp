@@ -1,0 +1,3 @@
+rows 293 compiled 293 not compiled 0 hits 8058
+changed_after_stamp 7
+census valid: 7 changed rows, none in the three class sets, none naming the classes, no header or catalog change

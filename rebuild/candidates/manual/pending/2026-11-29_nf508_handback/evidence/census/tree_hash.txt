@@ -1,0 +1,3 @@
+1267cd36e60c2457836903f9dcf808b23a6bba49  rebuild/include (all files)
+5cd337198ead0768975610a135e26257153198c7  the full set's 246 sources
+684b5c8dbc377e9b9bfa067f6e49f979597bfc56  rebuild/build_candidates.ps1

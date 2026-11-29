@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007498e0	HOLD	?OnCreate@CTCNoise@@QAEXXZ	?OnCreate@CTCNoise@@UAEXXZ	R502-2 hold (NF508): pk_all on the new object finds a LEAF-REFERENCED NEQ strong copy ?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z (25 B v retail 108 B at 0x00749AC0, the row's own stand-in body; at HEAD too); route F508-1

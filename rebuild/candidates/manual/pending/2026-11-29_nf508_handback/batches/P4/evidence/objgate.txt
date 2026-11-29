@@ -1,0 +1,5 @@
+##### 00406e30 NOT_EQ sections=6 renames=?g_pDriveManager@@3UCDriveManagerPointer@@A -> ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+  DROPPED ('COMDAT', '??CCDriveManagerPointer@@QBEPAVCDriveManager@@XZ', '.text')
+  ADDED ('COMDAT', '??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ', '.text')
+  ADDED ('COMDAT', '?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ', '.text')
+  DEF delta -['??CCDriveManagerPointer@@QBEPAVCDriveManager@@XZ'] +['??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ', '?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ']

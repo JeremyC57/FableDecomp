@@ -1,0 +1,18 @@
+008ea220 NCreatureMode::CModeStrafe::FrameUpdate RELOCATION_MATCH
+FAIL 004365b0 +2c    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004c7ca0 +9b    agree_pdb        ?GetJoystickDeviceNumber@CThing@@QBEJXZ
+OK   00789a70 +45    agree_pdb        ?GetPullBackAmount@CTCHeroRangedAttacks@@QBEMXZ
+OK   008e9950 +7     agree_pdb        ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+FAIL 008ea220 self   agree_unverified ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ
+OK   00bfeb40 +90    agree_std        __CIpow
+OK   013b8388 +a1    split_fixable    ?GPInputManager@@3PAVCInputManager@@A   [landed: ?PInputManager@@3PAVCInputManager@@A]
+FAIL RELOC_ALIAS: __CIpow -> 00bfeb40 is the import thunk 'MSVCR71.DLL::_CIpow'
+FAIL SHARED_HEADER_AVAILABLE (row) CInputManager: #include "engine/CInputManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CInputManager: #include "engine/CInputManager.h"
+FAIL LOCAL_CLASS CRumbleParams: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CJoystickDevice: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CJoystickEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeStrafe: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

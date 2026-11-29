@@ -1,0 +1,2 @@
+address	class	member	header	header_declaration	verdict
+008ea220	NCreatureMode::CModeStrafe	FrameUpdate	engine/NCreatureMode_CModeStrafe.h:21	virtual void FrameUpdate(); (slot 3 0x008EA220)	HEADER_ALREADY_NEW (R491-1)

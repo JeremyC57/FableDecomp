@@ -1,0 +1,11 @@
+## HEAD set (1 objects): 008ea220/work
+duplicates 0
+UNRESOLVED 1 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+## new set (2 objects): 008ea220/work d/plant_V6
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall NCreatureMode::CModeStrafe::FrameUpdate(void)" (?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ) already defined in 008ea220.obj; second definition ignored
+UNRESOLVED 2 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+## diff HEAD -> new
+LK_DONE

@@ -1,0 +1,30 @@
+## HEAD set (13 objects): 00406e30/work 00407040/tc_dlP4 0049e740/tc_dlP4 004a21f0/tc_dlP4 004a2d70/tc_dlP4 004a34f0/tc_dlP4 004a5a40/tc_dlP4 009a60d0/tc_dlP4 009a6610/tc_dlP4 009a6c20/tc_dlP4 009a73d0/tc_dlP4 01224160/tc_dlP4 01224190/tc_dlP4
+duplicates 0
+UNRESOLVED 2 ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A
+DEFINED ??0?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??1?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??C?$CCountedPointer@VCDriveManager@@@@QBEPAVCDriveManager@@XZ in 0049e740.obj
+DEFINED ??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ in 004a21f0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDriveManager@@@@SIXPAX@Z in 009a6c20.obj
+DEFINED ?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ in 004a21f0.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A in 01224160.obj
+DEFINED ?Release@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a60d0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a73d0.obj
+DEFINED ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z in 009a73d0.obj
+DEFINED ?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z in 009a6610.obj
+## new set (13 objects): 00406e30/work 00407040/tc_dlP4 0049e740/tc_dlP4 004a21f0/tc_dlP4 004a2d70/tc_dlP4 004a34f0/tc_dlP4 004a5a40/tc_dlP4 009a60d0/tc_dlP4 009a6610/tc_dlP4 009a6c20/tc_dlP4 009a73d0/tc_dlP4 01224160/tc_dlP4 01224190/tc_dlP4
+duplicates 0
+UNRESOLVED 2 ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A
+DEFINED ??0?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??1?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??C?$CCountedPointer@VCDriveManager@@@@QBEPAVCDriveManager@@XZ in 0049e740.obj
+DEFINED ??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ in 00406e30.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDriveManager@@@@SIXPAX@Z in 009a6c20.obj
+DEFINED ?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ in 00406e30.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A in 01224160.obj
+DEFINED ?Release@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a60d0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a73d0.obj
+DEFINED ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z in 009a73d0.obj
+DEFINED ?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z in 009a6610.obj
+## diff HEAD -> new
+LK_DONE

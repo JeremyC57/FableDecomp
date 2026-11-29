@@ -1,0 +1,2 @@
+009d5ee0	BAD	??1CLoadingMemoryFailureHandler@@UAE@XZ -> none	009d5ee0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+009d5ee0	BAD	??1CFailedAllocationHandler@@UAE@XZ -> none	009d5ee0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

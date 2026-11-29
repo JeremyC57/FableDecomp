@@ -1,0 +1,2 @@
+TAV: old spellings 1, BAD 0
+OK	?UpdateValues@CTCTavernGame@@QAE_NXZ	NONE	

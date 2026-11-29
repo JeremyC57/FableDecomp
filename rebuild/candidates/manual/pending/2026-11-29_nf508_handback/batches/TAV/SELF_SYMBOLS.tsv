@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given	current_line
+005ea010	?UpdateValues@CTCTavernGame@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGame@@UAE_NXZ	005ea010 | ?UpdateValues@CTCTavernGame@@QAE_NXZ | RELOCATION_MATCH | UpdateValues
+007d0850	?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ	007d0850 | ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ | RELOCATION_MATCH | ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ
+007d4410	?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ	007d4410 | ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ | RELOCATION_MATCH | ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ
+007d5730	?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ	007d5730 | ?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ | RELOCATION_MATCH | ?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ
+007d6f70	?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ	007d6f70 | ?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ | RELOCATION_MATCH | ?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ
+007d8ab0	?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ	007d8ab0 | ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ | RELOCATION_MATCH | ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ

@@ -1,0 +1,2 @@
+address	class	member	header	header_declaration	verdict
+005ea010	CTCTavernGame	UpdateValues	engine/CTCTavernGame.h:83	virtual bool UpdateValues(); (slot 40 0x005EA010)	HEADER_ALREADY_NEW (no header declares the old non-virtual signature; R491-1)

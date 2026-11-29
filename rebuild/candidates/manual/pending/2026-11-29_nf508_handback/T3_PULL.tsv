@@ -1,0 +1,2 @@
+action	source	address	unit	reason
+pull_and_restore_unchanged (P4 0x00406E30: the unit column names it; the reason, CreateDirectoryW returning EDriveReturn, is not touched by the datum respell; R505-1)	nf297	0x009E4DA0	T3: binder 0x00406E30 declares `long CreateDirectoryW(const CWideString&)` and compares the result with 1; the PDB returns EDriveReturn, which the row does not declare	NF297 entry 29 (skipped-port)

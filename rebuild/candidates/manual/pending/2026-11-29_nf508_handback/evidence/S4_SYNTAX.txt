@@ -1,0 +1,4 @@
+S4 scratch check (work/s4/009a60d0_s4.cpp: the row with `#define FABLE_RETAIL_SINGLETON_SET` + `#include "engine/CTBaseSingletonNoDefaultAlloc.h"` in place of the stand-in extern, and `CTBaseSingletonNoDefaultAlloc<CDriveManager>::Set(0);` in place of `g_DriveManager.Release();`), clang -fsyntax-only (pre481 flags):
+  engine/CCountedPointer.h:98:26: error: redefinition of 'CCountedPointer'
+  engine/CTBaseSingletonNoDefaultAlloc.h:21:50: error: no member named 'Reset' in 'CCountedPointer<CDriveManager>'
+PRECHECK FAIL outside the toolchain headers: the S4 stop is a gate failure (no compile possible without porting the row's local CCountedPointer).

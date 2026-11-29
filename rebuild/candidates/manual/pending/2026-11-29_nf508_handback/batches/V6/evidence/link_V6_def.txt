@@ -1,0 +1,11 @@
+## HEAD set (1 objects): 008ea220/work
+duplicates 0
+UNRESOLVED 1 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ in 008ea220.obj
+## new set (1 objects): 008ea220/work
+duplicates 0
+UNRESOLVED 1 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ
+LK_DONE

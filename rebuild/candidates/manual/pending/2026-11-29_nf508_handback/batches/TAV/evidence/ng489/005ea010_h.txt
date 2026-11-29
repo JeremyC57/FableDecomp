@@ -1,0 +1,16 @@
+005ea010 CTCTavernGame::UpdateValues RELOCATION_MATCH
+FAIL 005ea010 self   agree_unverified ?UpdateValues@CTCTavernGame@@QAE_NXZ
+OK   005ed4a0 +19    agree_pdb        ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z
+OK   006869d0 +73    agree_pdb        ?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CHeroStatsDef: #include "engine/CHeroStatsDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPrizeScoreDef: #include "engine/CPrizeScoreDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CHeroStatsDef: #include "engine/CHeroStatsDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCTavernGame: #include "engine/CTCTavernGame.h"
+NAME_GATE FAIL (12)

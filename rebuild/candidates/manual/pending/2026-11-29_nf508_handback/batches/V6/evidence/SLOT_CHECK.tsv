@@ -1,0 +1,2 @@
+address	self_class	holders	slot_indexes	holders_not_self_or_derived	verdict
+008ea220	NCreatureMode::CModeStrafe	1	3	-	OK

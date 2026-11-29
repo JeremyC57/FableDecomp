@@ -1,0 +1,12 @@
+## HEAD set (2 objects): 007498e0/work 008ea220/work
+duplicates 0
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ in 008ea220.obj
+DEFINED ?OnCreate@CTCNoise@@QAEXXZ in 007498e0.obj
+## new set (2 objects): 007498e0/work 008ea220/work
+duplicates 0
+DEFINED ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ in 008ea220.obj
+DEFINED ?OnCreate@CTCNoise@@UAEXXZ in 007498e0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ
+RESOLVED_TO_GONE ?OnCreate@CTCNoise@@QAEXXZ
+LK_DONE

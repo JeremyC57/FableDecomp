@@ -1,0 +1,3 @@
+symbol	status	DEF_outside	UND_outside	unit_hits	census_rows	not_compiled
+?UpdateValues@CTCTavernGame@@QAE_NXZ	NONE			005ea010:DEF,007d0850:UND,007d4410:UND,007d5730:UND,007d6f70:UND,007d8ab0:UND	293	0
+?UpdateValues@CTCTavernGame@@UAE_NXZ	NONE				293	0

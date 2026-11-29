@@ -1,0 +1,23 @@
+00406e30 _global::CreateSaveGame RELOCATION_MATCH
+OK   00406350 +b     agree_pdb        ?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z
+FAIL 00406e30 self   agree_unverified ?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
+OK   0041a540 +1e    agree_pdb        ?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ
+OK   00999230 +88    agree_pdb        ?PathExists@CAFile@@SI_NABVCWideString@@@Z
+DEBT 0099af00 +57    agree_unverified ??BCWideString@@QBEPBGXZ
+OK   0099b510 +11b   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +7f    agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099be70 +29    agree_pdb        ??H@YI?AVCWideString@@ABV0@0@Z
+DEBT 0099bf30 +34    agree_unverified ??H@YI?AVCWideString@@ABV0@PBG@Z
+FAIL 009e4da0 +d2    split_fixable    ?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z   [landed: ?CreateDirectoryW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z]
+OK   00bfeafe +10f   agree_std        __wchdir
+OK   00bfeb04 +62    agree_std        _wcsncpy
+FAIL 013caa28 +c8    split_fixable    ?g_pDriveManager@@3UCDriveManagerPointer@@A   [landed: ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A,?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A]
+FAIL RELOC_ALIAS: _wcsncpy -> 00bfeb04 is the import thunk 'MSVCR71.DLL::wcsncpy'
+FAIL RELOC_ALIAS: __wchdir -> 00bfeafe is the import thunk 'MSVCR71.DLL::_wchdir'
+FAIL SHARED_HEADER_AVAILABLE (row) CAFile: #include "engine/CAFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDriveManager: #include "engine/CDriveManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAFile: #include "engine/CAFile.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDriveManager: #include "engine/CDriveManager.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDriveManagerPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

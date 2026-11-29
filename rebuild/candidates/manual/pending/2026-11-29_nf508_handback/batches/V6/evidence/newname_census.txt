@@ -1,0 +1,3 @@
+conflicts=0 of 2; includers=0
+007498e0	?OnCreate@CTCNoise@@UAEXXZ	UND 00749810 (class-scoped census)
+008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	clean

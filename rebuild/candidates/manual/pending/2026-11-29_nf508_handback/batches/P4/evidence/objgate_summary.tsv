@@ -1,0 +1,1 @@
+00406e30	NOT_EQ	DROPPED ('COMDAT', '??CCDriveManagerPointer@@QBEPAVCDriveManager@@XZ', '.text'); ADDED ('COMDAT', '??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ', '.text'); ADDED ('COMDAT', '?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ', '.text'); DEF delta -['??CCD

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009d5ee0	HOLD	??1CLoadingMemoryFailureHandler@@QAE@XZ	??1CLoadingMemoryFailureHandler@@UAE@XZ	R507-2 pilot (NF508): probe tables ALL_RETAIL with slot 0 flipped (control flags), both added ??_G copies pk EQ at their RTTI slot-0 addresses, leaf RAW_EQUAL; FAILS 0 definer-link duplicates: HEAD 3 -> new 4, the ??_G row 0x009D8140 defines ??1CLoadingMemoryFailureHandler@@UAE@XZ strongly (one retail TU in two rows); sub-shape D-e, route Option S (LETTERS.md)

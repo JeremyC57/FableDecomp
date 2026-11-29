@@ -1,0 +1,1 @@
+00406e30	BAD	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A -> 013caa28	00406e30	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

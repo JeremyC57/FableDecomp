@@ -1,0 +1,1 @@
+D8: NF508 destructor pilot (R507-2): CLoadingMemoryFailureHandler, the class with 0 compiled namers of its old ??1 outside its row (NF507 ref_scan, rechecked by NF508's sound census), slot-0 stand-ins of the class and its inline-dtor base turned into virtual destructors

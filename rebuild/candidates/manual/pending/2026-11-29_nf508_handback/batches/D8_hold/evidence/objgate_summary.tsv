@@ -1,0 +1,1 @@
+009d5ee0	NOT_EQ	DATA ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata'); RELOC ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata'); DATA ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata'); RELOC ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata'); ADDED ('COMDAT', '??_GCFailedAlloc

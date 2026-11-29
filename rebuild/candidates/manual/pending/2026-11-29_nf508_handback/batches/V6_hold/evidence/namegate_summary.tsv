@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+007498e0	19	18	FAIL X self   agree_unverified ?OnCreate@CTCNoise@@QAEXXZ		NO_WORSE
+008ea220	11	10	FAIL X self   agree_unverified ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ		NO_WORSE

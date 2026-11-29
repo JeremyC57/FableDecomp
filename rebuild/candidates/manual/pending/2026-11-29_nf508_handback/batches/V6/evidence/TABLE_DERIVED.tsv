@@ -1,0 +1,13 @@
+address	verdict	symbol	target	other_witnesses
+007498e0	REPRODUCED	?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z	00749ac0	
+007498e0	sidecar	??4CDefClassBase@@QAEAAV0@ABV0@@Z	00431f10	00431ed0
+007498e0	sidecar	?ConstantFPS@CMainGameComponent@@1JA	01375550	008e72d0
+007498e0	sidecar	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0	0056fdc3
+007498e0	sidecar	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	00686d60	0071ab20
+007498e0	sidecar	__ftol2	00bfea70	00405f40
+008ea220	REPRODUCED	?GetPullBackAmount@CTCHeroRangedAttacks@@QBEMXZ	00789a70	
+008ea220	REPRODUCED	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	008e9950	
+008ea220	sidecar	?GPInputManager@@3PAVCInputManager@@A	013b8388	004022b0
+008ea220	sidecar	?GetJoystickDeviceNumber@CThing@@QBEJXZ	004c7ca0	007b0cd0
+008ea220	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
+008ea220	sidecar	__CIpow	00bfeb40	00c40e50

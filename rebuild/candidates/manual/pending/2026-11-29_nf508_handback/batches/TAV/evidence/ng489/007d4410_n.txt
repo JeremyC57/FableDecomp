@@ -1,0 +1,26 @@
+007d4410 CTCTavernGameCoinGolf::UpdateValues RELOCATION_MATCH
+FAIL 0040f020 +1f3   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00449960 +1cd   split_fixable    ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ   [landed: ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ]
+OK   00487dc0 +1d4   agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   004c7cc0 +172   agree_pdb        ?GetDefName@CThing@@QBE?AVCDefString@@XZ
+OK   0055f3b0 +104   agree_pdb        ?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z
+OK   005b3440 +179   agree_pdb        ??8CDefString@@QBE_NPBD@Z
+OK   005ea000 +34    split_fixable    ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z   [landed: ?GetTavernGameDef@CTCTavernGameCardBase@@QAEXPAUCDefPointer@@@Z]
+OK   005ea010 +8     split_fixable    ?UpdateValues@CTCTavernGame@@UAE_NXZ   [landed: ?UpdateValues@CTCTavernGame@@QAE_NXZ]
+OK   005eb4b0 +20    split_fixable    ?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z   [landed: ?GetHeroStats@CTCTavernGame@@QAEXPAPAUCHeroStats@@@Z]
+OK   005eb590 +1bf   agree_pdb        ?GivePrize@CTCTavernGame@@QAEXXZ
+OK   007d4410 self   agree_pdb        ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ
+OK   013b86a0 +1c5   split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefString: #include "engine/CDefString.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroOnlineScoreboard: #include "engine/CTCHeroOnlineScoreboard.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPrizeScoreDef: #include "engine/CPrizeScoreDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTavernGameDef: #include "engine/CTavernGameDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroStats: #include "engine/CTCHeroStats.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGame: #include "engine/CTCTavernGame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTavernGameCoinGolf: #include "engine/CTCTavernGameCoinGolf.h"
+FAIL LOCAL_CLASS CDefVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

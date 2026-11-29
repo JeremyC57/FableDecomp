@@ -1,0 +1,25 @@
+## HEAD set (6 objects): 005ea010/work 007d0850/work 007d4410/work 007d5730/work 007d6f70/work 007d8ab0/work
+duplicates 0
+UNRESOLVED 5 ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z
+UNRESOLVED 5 ?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z
+UNRESOLVED 5 ?GivePrize@CTCTavernGame@@QAEXXZ
+DEFINED ?UpdateValues@CTCTavernGame@@QAE_NXZ in 005ea010.obj
+DEFINED ?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ in 007d6f70.obj
+DEFINED ?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ in 007d5730.obj
+DEFINED ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ in 007d4410.obj
+DEFINED ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ in 007d0850.obj
+DEFINED ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ in 007d8ab0.obj
+## new set (6 objects): 005ea010/work 007d0850/work 007d4410/work 007d5730/work 007d6f70/work 007d8ab0/work
+duplicates 0
+UNRESOLVED 5 ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z
+UNRESOLVED 5 ?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z
+UNRESOLVED 5 ?GivePrize@CTCTavernGame@@QAEXXZ
+DEFINED ?UpdateValues@CTCTavernGame@@UAE_NXZ in 005ea010.obj
+DEFINED ?UpdateValues@CTCTavernGameCardPairs@@UAE_NXZ in 007d6f70.obj
+DEFINED ?UpdateValues@CTCTavernGameCardSorting@@UAE_NXZ in 007d5730.obj
+DEFINED ?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ in 007d4410.obj
+DEFINED ?UpdateValues@CTCTavernGameShoveHaPenny@@UAE_NXZ in 007d0850.obj
+DEFINED ?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ in 007d8ab0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?UpdateValues@CTCTavernGame@@QAE_NXZ
+LK_DONE

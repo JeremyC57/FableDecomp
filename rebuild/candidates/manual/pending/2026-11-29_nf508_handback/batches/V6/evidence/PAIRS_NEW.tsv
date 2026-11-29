@@ -1,0 +1,13 @@
+address	symbol	target	class	target_self
+007498e0	??4CDefClassBase@@QAEAAV0@ABV0@@Z	00431f10	SELF	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+007498e0	?ConstantFPS@CMainGameComponent@@1JA	01375550	SELF	?ConstantFPS@CMainGameComponent@@1JA
+007498e0	?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z	00749ac0	DEBT	?GetDef_00749ac0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+007498e0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0	SELF	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ
+007498e0	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	00686d60	SELF	?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ
+007498e0	__ftol2	00bfea70	SELF	__ftol2
+008ea220	?GPInputManager@@3PAVCInputManager@@A	013b8388	SELF	?GPInputManager@@3PAVCInputManager@@A
+008ea220	?GetJoystickDeviceNumber@CThing@@QBEJXZ	004c7ca0	SELF	?GetJoystickDeviceNumber@CThing@@QBEJXZ
+008ea220	?GetPullBackAmount@CTCHeroRangedAttacks@@QBEMXZ	00789a70	SELF	?GetPullBackAmount@CTCHeroRangedAttacks@@QBEMXZ
+008ea220	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	SELF	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+008ea220	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	008e9950	SELF	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ
+008ea220	__CIpow	00bfeb40	SELF	__CIpow

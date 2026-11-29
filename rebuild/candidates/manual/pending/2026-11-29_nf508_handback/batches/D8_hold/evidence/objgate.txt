@@ -1,0 +1,9 @@
+##### 009d5ee0 NOT_EQ sections=8 renames=??1CLoadingMemoryFailureHandler@@QAE@XZ -> ??1CLoadingMemoryFailureHandler@@UAE@XZ | ??1CFailedAllocationHandler@@QAE@XZ -> ??1CFailedAllocationHandler@@UAE@XZ
+  DATA ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  DATA ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z', '.text')
+  DEF delta -[] +['??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z']
+  UND delta -['?v00@CFailedAllocationHandler@@UAEXXZ', '?v00@CLoadingMemoryFailureHandler@@UAEXXZ'] +['??3@YAXPAX@Z', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z', '?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z', '__purecall'] (expected -[] +[])

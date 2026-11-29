@@ -1,0 +1,3 @@
+planted copy: 008ea220.obj (row 008ea220)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ

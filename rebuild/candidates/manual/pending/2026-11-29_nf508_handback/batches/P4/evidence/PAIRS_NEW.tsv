@@ -1,0 +1,13 @@
+address	symbol	target	class	target_self
+00406e30	??0CWideString@@QAE@PBG@Z	0099b6b0	SELF	??0CWideString@@QAE@PBG@Z
+00406e30	??1CWideString@@QAE@XZ	0099b510	SELF	??1CWideString@@QAE@XZ
+00406e30	??BCWideString@@QBEPBGXZ	0099af00	SELF	??BCWideString@@QBEPBGXZ
+00406e30	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	SELF	??H@YI?AVCWideString@@ABV0@0@Z
+00406e30	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	SELF	??H@YI?AVCWideString@@ABV0@PBG@Z
+00406e30	?CreateDirectoryW@CDriveManager@@QAEJABVCWideString@@@Z	009e4da0	DEBT	?CreateDirectoryW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+00406e30	?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a540	SELF	?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ
+00406e30	?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z	00406350	SELF	?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z
+00406e30	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	013caa28	SELF	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+00406e30	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	SELF	?PathExists@CAFile@@SI_NABVCWideString@@@Z
+00406e30	__wchdir	00bfeafe	SELF	__wchdir
+00406e30	_wcsncpy	00bfeb04	SELF	_wcsncpy

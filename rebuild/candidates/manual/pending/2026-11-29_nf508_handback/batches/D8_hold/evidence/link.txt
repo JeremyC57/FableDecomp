@@ -1,0 +1,12 @@
+## HEAD set (1 objects): 009d5ee0/work
+duplicates 0
+DEFINED ??1CFailedAllocationHandler@@QAE@XZ in 009d5ee0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@QAE@XZ in 009d5ee0.obj
+## new set (1 objects): 009d5ee0/work
+duplicates 0
+DEFINED ??1CFailedAllocationHandler@@UAE@XZ in 009d5ee0.obj
+DEFINED ??1CLoadingMemoryFailureHandler@@UAE@XZ in 009d5ee0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??1CFailedAllocationHandler@@QAE@XZ
+RESOLVED_TO_GONE ??1CLoadingMemoryFailureHandler@@QAE@XZ
+LK_DONE

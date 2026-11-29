@@ -1,0 +1,24 @@
+== HEAD NCreatureMode::CModeStrafe
+         0 | struct NCreatureMode::CModeStrafe
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[20] _body
+        28 |   unsigned char[40] _members
+        68 |   float RumbleParam
+        72 |   float PullBackAmount
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeStrafe
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     unsigned char[20] _body
+        28 |   unsigned char[40] _members
+        68 |   float RumbleParam
+        72 |   float PullBackAmount
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+

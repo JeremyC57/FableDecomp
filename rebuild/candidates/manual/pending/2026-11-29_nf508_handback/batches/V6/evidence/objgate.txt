@@ -1,0 +1,4 @@
+##### 007498e0 ALL_EQ sections=7 renames=?OnCreate@CTCNoise@@QAEXXZ -> ?OnCreate@CTCNoise@@UAEXXZ
+
+##### 008ea220 ALL_EQ sections=20 renames=?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ -> ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ
+

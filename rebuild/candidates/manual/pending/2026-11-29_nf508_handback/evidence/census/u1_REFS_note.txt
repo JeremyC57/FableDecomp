@@ -1,0 +1,7 @@
+U1 sound census (work/cen508_u1, 293 rows, 0 not compiled; tree valid: the 7 files changed during the run are outside the three class sets and name none of the classes):
+ ?UpdateValues@CTCTavernGame@@QAE_NXZ  DEF 005ea010  UND 007d0850 007d4410 007d5730 007d6f70 007d8ab0
+ ?UpdateValues@CTCTavernGame@@UAE_NXZ  none
+ ?OnCreate@CTCNoise@@QAEXXZ            DEF 007498e0
+ ?OnCreate@CTCNoise@@UAEXXZ            UND 00749810 (outside the unit: the new spelling's existing binder)
+ ?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ  DEF 008ea220
+ ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ  none

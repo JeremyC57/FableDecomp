@@ -1,0 +1,2 @@
+007498e0	H copies=4 neq=2 | N copies=4 neq=2	OK	leaf ?OnCreate@CTCNoise@@UAEXXZ
+008ea220	H copies=14 neq=0 | N copies=14 neq=0	OK	leaf ?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ

@@ -1,0 +1,5 @@
+address	symbol	target	class	target_self
+009d5ee0	??_7CFailedAllocationHandler@@6B@	0129b874	SELF	??_7CFailedAllocationHandler@@6B@
+009d5ee0	??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	SELF	??_7CLoadingMemoryFailureHandler@@6B@
+009d5ee0	__imp__DeleteCriticalSection@4	0143fde4	DEBT	
+009d5ee0	_free	00bfea14	SELF	_free

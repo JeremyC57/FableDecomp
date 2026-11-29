@@ -1,0 +1,53 @@
+address	verdict	symbol	target	other_witnesses
+005ea010	sidecar	??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ed4a0	005ea3c0
+005ea010	sidecar	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0	0056fdc3
+007d0850	REPRODUCED	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	
+007d0850	REPRODUCED	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	
+007d0850	GONE	?UpdateValues@CTCTavernGame@@QAE_NXZ	005ea010	
+007d0850	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d0850	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d0850	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d0850	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d0850	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d0850	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d0850	add	?UpdateValues@CTCTavernGame@@UAE_NXZ	005ea010	
+007d4410	sidecar	??8CDefString@@QBE_NPBD@Z	005b3440	0075c4f0
+007d4410	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d4410	sidecar	?GetDefName@CThing@@QBE?AVCDefString@@XZ	004c7cc0	004ad3d0
+007d4410	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d4410	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d4410	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d4410	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d4410	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d4410	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d4410	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d4410	add	?UpdateValues@CTCTavernGame@@UAE_NXZ	005ea010	
+007d5730	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d5730	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d5730	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d5730	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d5730	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d5730	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d5730	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d5730	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d5730	add	?UpdateValues@CTCTavernGame@@UAE_NXZ	005ea010	
+007d6f70	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d6f70	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d6f70	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d6f70	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d6f70	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d6f70	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d6f70	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d6f70	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d6f70	add	?UpdateValues@CTCTavernGame@@UAE_NXZ	005ea010	
+007d8ab0	REPRODUCED	?g_bTavernPrizesEnabled@@3_NA	013833d0	
+007d8ab0	REPRODUCED	?g_bTavernScoreReported@@3_NA	013bae25	
+007d8ab0	sidecar	?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z	005ea000	007d0850
+007d8ab0	sidecar	?GetHeroStats@CTCTavernGame@@QAEXPAPAVCTCHeroStats@@@Z	005eb4b0	007cf5b0
+007d8ab0	sidecar	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
+007d8ab0	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+007d8ab0	sidecar	?GivePrize@CTCTavernGame@@QAEXXZ	005eb590	007d0850
+007d8ab0	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+007d8ab0	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+007d8ab0	sidecar	?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z	0055f3b0	008a1040
+007d8ab0	add	?UpdateValues@CTCTavernGame@@UAE_NXZ	005ea010	

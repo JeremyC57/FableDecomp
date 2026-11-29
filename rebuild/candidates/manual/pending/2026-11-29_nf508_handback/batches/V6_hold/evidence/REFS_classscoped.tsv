@@ -1,0 +1,5 @@
+symbol	status	DEF_outside	UND_outside	unit_hits	census_rows	not_compiled
+?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	NONE			008ea220:DEF	293	0
+?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	NONE				293	0
+?OnCreate@CTCNoise@@QAEXXZ	NONE			007498e0:DEF	293	0
+?OnCreate@CTCNoise@@UAEXXZ	REFS		00749810		293	0

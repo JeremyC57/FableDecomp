@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+?UpdateValues@CTCTavernGame@@QAE_NXZ	REFS	005ea010,007d0850,007d4410,007d5730,007d6f70,007d8ab0	
+?UpdateValues@CTCTavernGame@@UAE_NXZ	NONE		
+?OnCreate@CTCNoise@@QAEXXZ	REFS	007498e0	
+?OnCreate@CTCNoise@@UAEXXZ	REFS	00749810	
+?FrameUpdate@CModeStrafe@NCreatureMode@@QAEXXZ	REFS	008ea220	
+?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	NONE		

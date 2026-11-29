@@ -1,0 +1,8 @@
+m A IDENTICAL 3 lines
+m B IDENTICAL 3 lines
+m sound IDENTICAL 3 lines
+c A IDENTICAL 114 lines
+c B IDENTICAL 114 lines
+c sound IDENTICAL 114 lines
+NOT_COMPILED_total 0 changed_after_stamp 0
+SAME_TREE_OK

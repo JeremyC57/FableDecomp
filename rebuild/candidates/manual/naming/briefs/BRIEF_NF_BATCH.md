@@ -926,3 +926,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       the layout and object proof. A generator writes both defines together, above the first include.
     - RHP14-5: a new-spelling census scoped to the text namers is enough when no inline body in `rebuild/include` names the members
       (grep). A hit means running R507-3's grouping.
+  - **R508 (NF508; coordinator, 2026-11-29):**
+    - R508-1: the new-spelling census compiles row sources only; R507-3's "or test" is dropped. Table witnesses and definer links are row
+      objects. A test outside the unit that includes a unit row's file makes that row regrade.
+    - R508-2 (replaces R507-3's grouping): compile every row whose preprocessed text (with its own defines) names the class. The rows
+      whose preprocessed text has no token of the class need one control row. The match must not count string literals.
+    - R508-3: a destructor letter may complete the class's local slot list with retail slots it lacks, named in both PDB sets, as part of
+      the class unit. Each added slot's retail target needs a landed row whose Leaf is that name, and that row goes in the definer link.
+    - R508-4 (sub-shape D-e): a destructor letter whose `??_G` row defines the same destructor strongly (one retail TU in two rows)
+      becomes an Option S unit. The dtor row owns it and the `??_G` row is its thin row, with the Option S gates. The definer link must
+      not exceed HEAD's named duplicates.
+    - R508-5: a pk_all verdict whose `# leaf` line does not name the row's self is void. Rerun it with `--leaf`; a leaf-referenced NEQ
+      copy that this finds in a landed row is an R506-4 revert.

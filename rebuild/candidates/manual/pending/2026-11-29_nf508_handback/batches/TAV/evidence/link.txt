@@ -1,0 +1,9 @@
+## HEAD set (6 objects): 005ea010/work 007d0850/work 007d4410/work 007d5730/work 007d6f70/work 007d8ab0/work
+duplicates 0
+DEFINED ?UpdateValues@CTCTavernGame@@QAE_NXZ in 005ea010.obj
+## new set (6 objects): 005ea010/work 007d0850/work 007d4410/work 007d5730/work 007d6f70/work 007d8ab0/work
+duplicates 0
+DEFINED ?UpdateValues@CTCTavernGame@@UAE_NXZ in 005ea010.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?UpdateValues@CTCTavernGame@@QAE_NXZ
+LK_DONE
