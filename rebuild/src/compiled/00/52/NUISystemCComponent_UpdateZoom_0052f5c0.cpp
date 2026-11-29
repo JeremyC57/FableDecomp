@@ -1,7 +1,7 @@
 // NUISystem::CComponent::UpdateZoom(float deltaTime) -- advance the zoom transition (eased from the initial to the target zoom over ZoomTime, snapping to the target at the end), then rebuild the render zoom and relative render zoom (own zoom, scaled by the parent zooms unless parent zoom is ignored, screen-converted for a screen-zoomed component) and apply the UI scale on a root or zoom-ignoring component
 // NF114 (2026-11-20, q11634..q11638): CUIScreenUnitConverter's five statics are private (`@@0`: Ego_d.pdb PUB32 + FableWin.pdb
 //   LF_STMEMBER attrs = private; DefaultBackBufferWidth / Height are the original names of the 640 / 480 words 0x01375CD4 / 0x01375CD8).
-// Leaf: UpdateZoom
+// Leaf: ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0052F5C0, 826 bytes (832 with padding), `ret 4`.
 // Callees: the component's virtual slots 103 (+0x19c, zoom ignored) and 116 (+0x1d0, zoom screen-converted; slot names
 //   are descriptive), CUIScreenUnitConverter::ConvertVector 0x0052E580 (`__fastcall`, C2DVector by value, hidden result),
@@ -199,7 +199,7 @@ public:
     C2DVector   RelativeRenderZoom;                         // +0x108
     C2DVector   RelativeParentZoom;                         // +0x110
     unsigned char _pad118[0x134 - 0x118];
-    void UpdateZoom(float deltaTime);
+    virtual void UpdateZoom(float deltaTime);
 };
 
 void CComponent::UpdateZoom(float deltaTime)

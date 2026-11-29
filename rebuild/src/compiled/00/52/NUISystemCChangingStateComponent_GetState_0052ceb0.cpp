@@ -1,5 +1,5 @@
 // NUISystem::CChangingStateComponent::GetState(unsigned long index) -- the component's state record with this index, or null
-// Leaf: GetState
+// Leaf: ?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0052CEB0, 44 bytes (`ret 4`).
 // Callee: map<unsigned long, CUIState>::find(const unsigned long&) @ 0x0042B402 (manifest
 // "CRegion::SetMiniMapRegionExitTextOffsetX" is propagated; the body is the thiscall find front end returning the iterator
@@ -51,7 +51,7 @@ public:
     virtual void v000();
     unsigned char _pad04[0x24 - 4];
     CStateMap States;                             // +0x24
-    CUIState* GetState(unsigned long index);
+    virtual CUIState* GetState(unsigned long index);
 };
 
 CUIState* CChangingStateComponent::GetState(unsigned long index)

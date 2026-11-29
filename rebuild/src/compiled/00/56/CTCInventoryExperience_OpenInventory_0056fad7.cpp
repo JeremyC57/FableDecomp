@@ -1,5 +1,5 @@
 // CTCInventoryExperience::OpenInventory() -- opens the experience screen: menu bookkeeping, front-end notification, fade reset, HUD hook, sound category refresh, then snapshots the hero's experience values and opens the base inventory view
-// Leaf: ?OpenInventory@CTCInventoryExperience@@QAEXXZ
+// Leaf: ?OpenInventory@CTCInventoryExperience@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -266,7 +266,7 @@ class CTCInventoryExperience { public:
     unsigned char _pad_0x1bc[0x254 - 0x1bc];
     float AccumFadeTime;                             // +0x254
     void PrepareScreen();                            // 0x005BC6ED (CTCInventoryBase)
-    void OpenInventory();
+    virtual void OpenInventory();
 };
 
 void CTCInventoryExperience::OpenInventory()

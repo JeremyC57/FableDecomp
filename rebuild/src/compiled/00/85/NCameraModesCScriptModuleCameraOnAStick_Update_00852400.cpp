@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleCameraOnAStick::Update() -- look at the thing's position plus LocalRel and put the owning camera RelVector away from that point
-// Leaf: Update
+// Leaf: ?Update@CScriptModuleCameraOnAStick@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00852400, length 144 bytes (133 + int3 padding).
 // Callees: CThing::GetPos @ 0x004C73D0 (out of line here; returns `[this+60h]+0Ch`).
@@ -31,7 +31,7 @@ struct CScriptModuleCameraOnAStick {
     CThing*       PThing;                            // +0x4c
     C3DVector     LocalRel;                          // +0x50
     C3DVector     RelVector;                         // +0x5c
-    void Update();
+    virtual void Update();
 };
 
 void CScriptModuleCameraOnAStick::Update()

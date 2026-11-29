@@ -1,5 +1,5 @@
 // CTCElectrocutedEffect::FrameUpdate() -- fades the electrocution tint and highlight in and out on the thing and its tint list, then removes the effect when the fade-out ends
-// Leaf: ?FrameUpdate@CTCElectrocutedEffect@@QAEXXZ
+// Leaf: ?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ
 // Naming wave 31 (family srtf): 0x004C7590 is ?SetAsRenderedThisFrame@CThing@@QAEXK@Z (Ego_r.pdb block order at 0x004C9150 + FableWin.pdb; was the
 //   invented ?SetActive@CThing@@QAEX_N@Z)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CE420, 784 bytes, `ret`.
@@ -109,7 +109,7 @@ public:
             }
         }
     }
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCElectrocutedEffect::FrameUpdate()

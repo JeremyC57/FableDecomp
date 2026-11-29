@@ -1,5 +1,5 @@
 // NCreatureMode::CModeScorpionKingExhausted::OnDeactivate() -- switch the type-9 component on, wake the scorpion's physics, set creature flag 1 and mark the mode inactive
-// Leaf: ?OnDeactivate@CModeScorpionKingExhausted
+// Leaf: ?OnDeactivate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008DA3B0, 94 bytes (+ int3 padding), `ret`; vtable 0x012858A0 slot 6.
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined HasTC + GetTC, type 9 = bit 9 of the +0x20 dword), the physics
@@ -62,7 +62,7 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 
 namespace NCreatureMode {
 struct CModeScorpionKingExhausted : CModeBase {   // vtable 0x012858A0
-    void OnDeactivate();
+    virtual void OnDeactivate();
 };
 }
 

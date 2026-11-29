@@ -1,0 +1,73 @@
+addr       parity           behav  name
+00582944   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00582944   RELOCATION_MATCH PASS   OnCreate
+006e1620   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e1620   RELOCATION_MATCH PASS   FrameUpdate
+00784500   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00784500   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00784500   RELOCATION_MATCH PASS   FrameUpdate
+0078f4d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0078f4d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0078f4d0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0078f4d0   WARN SHARED_HEADER_AVAILABLE CTCDPhysicalObstruction (engine/CTCDPhysicalObstruction.h)
+0078f4d0   WARN SHARED_HEADER_AVAILABLE CTCDivineWrath (engine/CTCDivineWrath.h)
+0078f4d0   RELOCATION_MATCH PASS   OnCreate
+007ce420   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007ce420   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007ce420   WARN SHARED_HEADER_AVAILABLE CTCElectrocutedEffect (engine/CTCElectrocutedEffect.h)
+007ce420   RELOCATION_MATCH PASS   FrameUpdate
+007de030   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007de030   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007de030   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007de030   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007de030   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+007de030   WARN SHARED_HEADER_AVAILABLE CTCCreatureFlyInCircles (engine/CTCCreatureFlyInCircles.h)
+007de030   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007de030   RELOCATION_MATCH PASS   FrameUpdate
+00816000   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00816000   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00816000   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00816000   RELOCATION_MATCH PASS   vfunc_4
+008da610   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+008da610   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008da610   RELOCATION_MATCH PASS   FrameUpdate
+008e8760   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e8760   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008e8760   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e8760   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e8760   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e8760   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 9
+  00582944 RELOCATION_MATCH CTCInventory::?OnCreate@CTCInventory@@UAEXXZ
+  006e1620 RELOCATION_MATCH CTCDParticleEmitter::?FrameUpdate@CTCDParticleEmitter@@UAEXXZ
+  00784500 RELOCATION_MATCH CTCCreatureGroupBoastingCrowd::?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
+  0078f4d0 RELOCATION_MATCH CTCDivineWrath::?OnCreate@CTCDivineWrath@@UAEXXZ
+  007ce420 RELOCATION_MATCH CTCElectrocutedEffect::?FrameUpdate@CTCElectrocutedEffect@@UAEXXZ
+  007de030 RELOCATION_MATCH CTCCreatureFlyInCircles::?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ
+  00816000 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+  008da610 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ
+  008e8760 RELOCATION_MATCH NCreatureMode::CModeBriarRoseConcentrate::?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ

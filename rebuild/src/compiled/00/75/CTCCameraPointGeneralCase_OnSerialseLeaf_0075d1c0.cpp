@@ -1,5 +1,5 @@
 // CTCCameraPointGeneralCase::OnSerialseLeaf(CPersistContext& context) -- transfer the general-case camera point's string length, cage radius, height offset, right-stick and Z-target permissions and the auto-go-behind settings
-// Leaf: OnSerialseLeaf
+// Leaf: ?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075D1C0, length 235 bytes (+ int3 padding), `ret 4`. Vtable slot 33 ("vfunc_33"
 // in the catalog; PDB ?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z, sic).
 // Callees: CPersistContext::Transfer(const char*, float&, const float&) @ 0x00410620 and Transfer(const char*, bool&, const bool&)
@@ -24,7 +24,7 @@ public:
     bool  AllowZTarget;                         // +0x4e
     bool  AutoGoBehind;                         // +0x4f
     float AutoGoBehindTime;                     // +0x50
-    void OnSerialseLeaf(CPersistContext& context);
+    virtual void OnSerialseLeaf(CPersistContext& context);
 };
 
 void CTCCameraPointGeneralCase::OnSerialseLeaf(CPersistContext& context)

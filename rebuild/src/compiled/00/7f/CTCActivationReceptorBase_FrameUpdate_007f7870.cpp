@@ -1,5 +1,5 @@
 // CTCActivationReceptorBase::FrameUpdate() -- with triggers: an activated receptor deactivates once its set time has elapsed; otherwise combine the triggers by the logic type (1 AND, 2 OR, 3 NOR, 4 NAND) and activate on true
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007F7870, 192 bytes incl. the four-entry jump table 0x007F7920 (plain `ret`). Slot 9 of the
 // CTCActivationReceptor* vtables (CTCActivationReceptorCreatureGenerator 0x012413EC and four more: the inherited base method).
 // Callees: CWorld::GetWorldFrame() @ 0x0049D870 (static), STLport __find_if over CThing** with unary_negate<CIsTriggerActivated>
@@ -68,7 +68,7 @@ public:
     bool            DeactivateAfterSetTime;              // +0x20
     unsigned long   FramesAfterActivationToDeactivate;   // +0x24
     unsigned long   FrameAtLastActivation;               // +0x28
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCActivationReceptorBase::FrameUpdate()

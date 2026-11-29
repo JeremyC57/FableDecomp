@@ -1,5 +1,5 @@
 // CTCCarrying::OnKill() -- kill every thing still held in a carry slot (without immediate removal)
-// Leaf: ?OnKill@CTCCarrying@@QAEXXZ
+// Leaf: ?OnKill@CTCCarrying@@UAEXXZ
 //
 // Retail 0x006A0FF0, 107 bytes (plain `ret`). Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50
 // (twice per slot: the null test, then the call target), CThing::Kill(bool) @ 0x004C9B80.
@@ -37,7 +37,7 @@ class CTCCarrying { public:
     virtual void v00();
     unsigned char _pad_0x04[0x0c - 0x04];           // +0x04 .. +0x0c: CTCBase state
     CCarrySlotMap CarrySlots;                       // +0x0c
-    void OnKill();
+    virtual void OnKill();
 };
 
 void CTCCarrying::OnKill()

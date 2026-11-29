@@ -1,6 +1,6 @@
 // NCreatureMode::CModeExplosiveForcePushed::AnimUpdate(CAnimateThing&) -- unless the current main animation is type 1 still running, or the force-pushed type 0x1d, start "ST_IDLE_SUBTLE" through the mode's animation filter as the main animation (type 0x1d, looping, priority 100)
 // Retry 10: RELOCATION_MATCH -- GetAnimFilter() takes no argument and GetAnimFromName(name, filter, 0) has a third long; the CAnimInit is a temporary passed straight to SetMainAnim (a named local colours BankIndex into esi).
-// Leaf: AnimUpdate
+// Leaf: ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6780 (`ret 4`).
 // Callees: CCharString(const char*, long) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0, the mode's virtual filter getter (slot 4,
 // `call [eax+10h]`), CThingCreatureBase::GetAnimFromName(const CCharString&, const CAnimFilterBase*, long) @ 0x00662B10,
@@ -78,7 +78,7 @@ struct CModeBase {
 namespace NCreatureMode {
 
 struct CModeExplosiveForcePushed : CModeBase {
-    void AnimUpdate(CAnimateThing& anim);
+    virtual void AnimUpdate(CAnimateThing& anim);
 };
 
 void CModeExplosiveForcePushed::AnimUpdate(CAnimateThing& anim)

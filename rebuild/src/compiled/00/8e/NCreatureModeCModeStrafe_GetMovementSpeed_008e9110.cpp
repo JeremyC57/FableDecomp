@@ -1,5 +1,5 @@
 // NCreatureMode::CModeStrafe::GetMovementSpeed(const C3DVector&, const C3DVector&, EMovementType) const -- the per-frame speed of the strafe animation chosen for this direction: its movement distance over its duration, divided by the frame rate
-// Leaf: ?GetMovementSpeed@CModeStrafe
+// Leaf: ?GetMovementSpeed@CModeStrafe@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z
 // Name fix (NF380): 0x00A23CE0 reads +0x14 = C3DAnimationInfo::NonLoopingDuration (Ego_r layout: Duration +0x10); Ego_r GetMovementSpeed calls GetNonLoopingDuration (was GetDuration).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -74,7 +74,7 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 
 namespace NCreatureMode {
 struct CModeStrafe : CModeBase {
-    float GetMovementSpeed(const C3DVector& a, const C3DVector& b, EMovementType type) const;
+    virtual float GetMovementSpeed(const C3DVector& a, const C3DVector& b, EMovementType type) const;
 };
 }
 

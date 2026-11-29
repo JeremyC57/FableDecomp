@@ -1,5 +1,5 @@
 // NHitLocations::CPhysicalPrimitiveCylinder::IsPosInside(const CThing& thing, const C3DVector& pos) -- true when the position lies within the thing's cylinder: its projection on the base-to-top axis is inside the length and its distance from the axis is below the radius (each widened by the epsilon)
-// Leaf: ?IsPosInside@CPhysicalPrimitiveCylinder@
+// Leaf: ?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 #pragma intrinsic(sqrt)
 extern "C" double __cdecl sqrt(double);
@@ -43,7 +43,7 @@ struct CPhysicalPrimitiveCylinder {
         }
         return radius;
     }
-    bool IsPosInside(const CThing& thing, const C3DVector& pos) const;
+    virtual bool IsPosInside(const CThing& thing, const C3DVector& pos) const;
 };
 
 bool CPhysicalPrimitiveCylinder::IsPosInside(const CThing& thing, const C3DVector& pos) const

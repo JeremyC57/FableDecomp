@@ -1,3 +1,4 @@
+// Leaf: ?OnHit@CTCDegradableBase@@UAEXABVC3DVector@@0@Z
 // CTCDegradableBase::OnHit(const C3DVector& position, const C3DVector& direction) -- stamp the hit frame and, when the component was available to hit, re-evaluate the parent's health
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008ECC80, length 53 bytes.
 // Callees: CTCBase::GetWorld() const @ 0x00686A70 and PeekWorld() const @ 0x00686A80 (both return g->+0x24; manifest label
@@ -35,7 +36,7 @@ class CTCDegradableBase : public CTCBase { public:
     void OnParentHealthChanged(bool fromHit);
     public:
                // 0x008ECAC0
-    void OnHit(const C3DVector& position, const C3DVector& direction);
+    virtual void OnHit(const C3DVector& position, const C3DVector& direction);
 };
 
 bool CTCDegradableBase::IsAvailableToHit() const

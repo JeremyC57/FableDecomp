@@ -1,5 +1,5 @@
 // CTCChest::FrameUpdate() -- advance the lid's open/close transition by one frame; on the frame the chest becomes open the hero gets its reward items, on the frame it becomes closed the chest is reset; the lid animation follows; an idle chest stops forcing frame updates
-// Leaf: ?FrameUpdate@CTCChest@@QAEXXZ
+// Leaf: ?FrameUpdate@CTCChest@@UAEXXZ
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00750780, 205 bytes (plain `ret`).
@@ -65,7 +65,7 @@ class CTCChest : public CTCContainerRewardHero { public:
 private:
     void InitClosed();                                  // 0x007502D0 ?InitClosed@CTCChest@@AAEXXZ (Ego_r/FableWin: private)
 public:
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCChest::FrameUpdate()

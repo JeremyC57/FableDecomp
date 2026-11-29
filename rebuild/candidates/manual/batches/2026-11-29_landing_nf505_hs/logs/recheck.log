@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00aee940   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aee940   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee940   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee940   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00aee940   RELOCATION_MATCH PASS   ClearAllPrimitives
+
+WINS: 1
+  00aee940 RELOCATION_MATCH CParticleEmitter::?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z

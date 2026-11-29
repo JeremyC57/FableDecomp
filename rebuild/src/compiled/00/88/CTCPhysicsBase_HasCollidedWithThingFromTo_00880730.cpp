@@ -1,5 +1,5 @@
 // CTCPhysicsBase::HasCollidedWithThingFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const -- dispatch a moving-sphere collision test on the other body's physics-mesh type: swept sphere v mesh (normal optionally flipped by a global switch), sphere v cylinder, or sphere v sphere at the end point (reporting the start point)
-// Leaf: HasCollidedWithThingFromTo
+// Leaf: ?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00880730, 195 bytes (`ret 10h`). CTCPhysicsBase vtable 0x0125D2C4 slot 90 (catalog
 //   "vfunc_90"; PDB ?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z).
@@ -34,7 +34,7 @@ class CTCPhysicsBase { public:
                     // 0x008802B0
     bool HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos,
                                    CPhysicsCollideResponse& response) const;                      // 0x008803E0
-    bool HasCollidedWithThingFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to,
+    virtual bool HasCollidedWithThingFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to,
                                     CPhysicsCollideResponse& response) const;
 };
 

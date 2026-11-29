@@ -1,5 +1,5 @@
 // CTCInventoryMap::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- with a quest waiting to be dropped, leave the player's current mode, close the hero-information screens and queue game event 9 (one zero byte); otherwise, while the inventory is open and the information screen is not active, advance and draw every UI component, accumulate the fade time and draw the backdrop at the fade fraction (clamped to 1)
-// Leaf: DrawPreparePrimitivesForRendering
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -162,7 +162,7 @@ class CTCInventoryMap : public CTCInventoryBase, public NHeroInformationScreens:
     float            AccumFadeTime;                            // +0x140
     unsigned char    _pad144[0x1a4 - 0x144];
     long             QuestToBeDropped;                         // +0x1A4
-    void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
 };
 
 void CTCInventoryMap::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)

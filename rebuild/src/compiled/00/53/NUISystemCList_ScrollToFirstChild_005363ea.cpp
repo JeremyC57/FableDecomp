@@ -1,3 +1,4 @@
+// Leaf: ?ScrollToFirstChild@CList@NUISystem@@UAEXXZ
 // NUISystem::CList::ScrollToFirstChild() -- scroll a non-empty list back to its first child: shift the list up by 25 per hidden child above the selection, step the selected child out (states 2-5 removed, state 4, ten 0.2 s updates), select child 0 and step it in (state 3, ten updates, states 2-5 added), then sync the non-scrolling children's selection states
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005363EA, 610 bytes; frame-pointer size TU (as ScrollDownProcess 0x00537302).
 #include "fable_compiler.h"
@@ -134,7 +135,7 @@ class CList : public CComponent { public:
     Vector<CComponent*>   NonScrollingChildren;      // +0x170
     unsigned char         _pad_0x17c[0x4C];
     Vector<unsigned char> ScrollingChildrenVisibility;   // +0x1C8
-    void ScrollToFirstChild();
+    virtual void ScrollToFirstChild();
 };
 
 void CList::ScrollToFirstChild()

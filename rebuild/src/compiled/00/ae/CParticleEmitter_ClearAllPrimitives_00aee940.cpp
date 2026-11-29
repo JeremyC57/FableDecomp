@@ -1,6 +1,6 @@
 // CParticleEmitter::ClearAllPrimitives(CIEngine*) -- when the primitive group exists: every particle system clears its primitives from the group, the engine (if given) removes the group, then the group handle is cleared
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEE940, length 128 bytes.
-// Leaf: ClearAllPrimitives
+// Leaf: ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Callees: CParticleSystem::ClearAllPrimitives(CEnginePrimitiveHandle*) @ 0x00AF4320, the engine's virtual slot 31 (+0x7c,
 // remove primitive), the primitive's slot 3 (last-handle notification) and slot 1 (Destroy).
@@ -62,6 +62,9 @@ struct CParticleSystemPtrVector {           // retail vector<CCountedPointer<CPa
     CParticleSystemPtr* m_end;
 };
 #pragma pack(push, 1)
+// NF502 scope route: CParticleEmitter lives in NParticleEngine (the PDB spelling's scope)
+class CIEngine;   // NF505: global forward declaration (the moved model's elaborated `class CIEngine` names the global type)
+namespace NParticleEngine { 
 struct CParticleEmitter {
     virtual void v00();
     unsigned char            _base4[4];                     // +0x04
@@ -96,6 +99,9 @@ struct CParticleEmitter {
     C3DVector                Velocity;                      // +0x52
     void ClearAllPrimitives(class CIEngine* engine);
 };
+}
+using NParticleEngine::CParticleEmitter;
+
 #pragma pack(pop)
 struct CParticleSystem {
     void ClearAllPrimitives(CEnginePrimitiveHandle* group);    // 0x00AF4320
@@ -107,7 +113,7 @@ class CIEngine { public:
 #undef V
     virtual void RemovePrimitive(CEnginePrimitiveHandle* handle);   // slot 31 (+0x7c)
 };
-void CParticleEmitter::ClearAllPrimitives(CIEngine* engine)
+void NParticleEngine::CParticleEmitter::ClearAllPrimitives(CIEngine* engine)
 {
     if (PrimitiveGroupHandle.Data.m_p) {
         for (CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it)
@@ -117,3 +123,4 @@ void CParticleEmitter::ClearAllPrimitives(CIEngine* engine)
         PrimitiveGroupHandle.Clear();
     }
 }
+// Naming (NF502 scope route, R499-5): CParticleEmitter moved into NParticleEngine from the PDB spelling (was ?ClearAllPrimitives@CParticleEmitter@@QAEXPAVCIEngine@@@Z); body unchanged

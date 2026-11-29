@@ -1,5 +1,5 @@
 // CTCEffectOnDie::FrameUpdate() -- count the effect's life down (unless paused); inside the fade-out window fade the thing and everything it carries with alpha 255 * timer / fadeout; once the timer has run out kill the thing
-// Leaf: ?FrameUpdate@CTCEffectOnDie@@QAEXXZ
+// Leaf: ?FrameUpdate@CTCEffectOnDie@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0BF0, 267 bytes (+ int3 padding), plain `ret`.
 // Callees: __ftol2 @ 0x00BFEA70 (x2), CTCGraphicAppearance::SetAlpha(unsigned char) @ 0x004BFAC0 (on the thing's
@@ -45,7 +45,7 @@ class CTCEffectOnDie { public:
     void*   DeathSoundCriteria;                 // +0x1c CCharString
     bool    Pausable;                           // +0x20
     bool    Paused;                             // +0x21
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCEffectOnDie::FrameUpdate()

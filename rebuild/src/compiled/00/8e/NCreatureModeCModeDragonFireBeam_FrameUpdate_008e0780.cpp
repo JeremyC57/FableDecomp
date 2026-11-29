@@ -1,5 +1,5 @@
 // NCreatureMode::CModeDragonFireBeam::FrameUpdate() -- hover update; start the beam once a player-type dragon's current action has performed, count the beam timer down, update the beam, and at zero set the "fire beam out of" action
-// Leaf: ?FrameUpdate@CModeDragonFireBeam
+// Leaf: ?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E0780, 112 bytes, `ret`; vtable 0x01285900 slot 3.
 // Callees: CModeDragonHover::FrameUpdate @ 0x008DB460 (qualified base call), CCombatActionBase::HasPerformedAction @ 0x006925A0
 //   (manifest "CTCInventoryBase::GetCanItemBeQuickAssigned" is propagated), CModeDragonFireBeam::StartBeamEffect @ 0x008DB620,
@@ -55,7 +55,7 @@ struct CModeDragonFireBeam : CModeDragonHover {   // vtable 0x01285900
     unsigned char PBeamWeaponEffect[8];    // +0x84 CIntelligentPointer<CThing>
     void StartBeamEffect();                // 0x008DB620
     private: void UpdateBeam(); public:                     // 0x008DB810
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

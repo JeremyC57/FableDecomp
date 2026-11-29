@@ -1,6 +1,6 @@
 // CTCGuard::OnDie() -- a guard holding bribe money drops it: create a small gold bag at his position, put the bribe pool in its money component and throw the bag off in a random direction
 // Retry 10b (accessor sweep, FIXES B-4/B-5): the parent thing is read through an inline accessor; the plain member read gives the parked register difference.
-// Leaf: OnDie
+// Leaf: ?OnDie@CTCGuard@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 //
 // Retail 0x007B2AB0, 320 bytes incl. padding (plain `ret`). Ego_r.pdb `?OnDie@CTCGuard@@UAEXXZ`.
@@ -76,7 +76,7 @@ class CTCGuard : public CTCBase {
 public:
     const CGuardDef* PDef;                                  // +0x0c CDefPointer<CGuardDef const>
     long BribePool;                                         // +0x10
-    void OnDie();
+    virtual void OnDie();
 };
 
 void CTCGuard::OnDie()

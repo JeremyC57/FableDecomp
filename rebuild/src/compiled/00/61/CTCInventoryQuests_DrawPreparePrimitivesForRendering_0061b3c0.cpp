@@ -1,5 +1,5 @@
 // CTCInventoryQuests::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- while the inventory is open: on the information screen, clear the quest-card select primitives and draw the inventory frame and the active test quests; otherwise advance every UI component by the time since the last render and draw it (skipping the first render frame), accumulate the fade time and draw the backdrop at the fade fraction of the front end's fade time (clamped to 1)
-// Leaf: DrawPreparePrimitivesForRendering
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0061B3C0, 368 bytes (+ int3 padding), `ret 4`, esp frame (speed TU).
 //   Vtable slot 11 (manifest "vfunc_11"); Ego_r.pdb `?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEX...`.
 // Callees: GFGetTime() @ 0x009E1BC0 (`__fastcall`, double) twice, component slots 1 Update(float) / 2 Render(viewport,
@@ -122,7 +122,7 @@ class CTCInventoryQuests : public CTCInventoryBase, public NHeroInformationScree
     unsigned char    _pad140[0x184 - 0x140];
     float            AccumFadeTime;                            // +0x184
     void DrawActiveTestQuests(const CEnginePrimitivePrepareInfo& info);   // 0x0061AD60
-    void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
 };
 
 void CTCInventoryQuests::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)

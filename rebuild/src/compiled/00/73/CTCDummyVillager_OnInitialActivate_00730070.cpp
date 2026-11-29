@@ -1,3 +1,4 @@
+// Leaf: ?OnInitialActivate@CTCDummyVillager@@UAEXXZ
 // CTCDummyVillager::OnInitialActivate() -- relinks the home/work buildings and the creature from their saved UIDs, re-attaches the creature to its buildings and village, and recreates a dead villager when its day has come
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
@@ -133,7 +134,7 @@ public:
     bool Guard;                                     // +0x49
     bool CanBeRecreated();                          // 0x0072F9E0
     CThingAICreature* CreateVillager(CTCVillage* village, const C3DVector& position, bool autoPlace);   // 0x0072F750
-    void OnInitialActivate();
+    virtual void OnInitialActivate();
 };
 
 void CTCDummyVillager::OnInitialActivate()

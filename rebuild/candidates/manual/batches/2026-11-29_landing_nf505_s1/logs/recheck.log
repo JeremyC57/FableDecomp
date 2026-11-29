@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0052f5c0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0052f5c0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0052f5c0   RELOCATION_MATCH PASS   UpdateZoom
+005363ea   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005363ea   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005363ea   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+005363ea   RELOCATION_MATCH PASS   ScrollToFirstChild
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056fad7   WARN RELOC_NAME: ?PrepareScreen@CTCInventoryExperience@@QAEXXZ -> 005bc6ed labelled 'CTCInventoryBase::ScreenHook_5bc6ed'
+0056fad7   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+0056fad7   RELOCATION_MATCH PASS   OpenInventory
+005faf50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+005faf50   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005faf50   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005faf50   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005faf50   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005faf50   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005faf50   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005faf50   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005faf50   WARN RELOC_NAME: ?Close@CManager@NHeroInformationScreens@@QAEXXZ -> 0066e73d labelled '_global::SetMemberConst_0066e73d'
+005faf50   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+
+WINS: 4
+  0052f5c0 RELOCATION_MATCH NUISystem::CComponent::?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
+  005363ea RELOCATION_MATCH NUISystem::CList::?ScrollToFirstChild@CList@NUISystem@@UAEXXZ
+  0056fad7 RELOCATION_MATCH CTCInventoryExperience::?OpenInventory@CTCInventoryExperience@@UAEXXZ
+  005faf50 RELOCATION_MATCH CTCInventoryMap::?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z

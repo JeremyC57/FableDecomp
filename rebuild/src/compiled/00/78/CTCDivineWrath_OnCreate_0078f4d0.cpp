@@ -1,3 +1,4 @@
+// Leaf: ?OnCreate@CTCDivineWrath@@UAEXXZ
 // CTCDivineWrath::OnCreate() -- raise a physical barrier around the caster (its physics radius, at its position); a live barrier ignores the caster and is kept as the spell's obstruction
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0078F4D0, 193 bytes (plain `ret`).
@@ -71,7 +72,7 @@ class CTCDivineWrath { public:
     unsigned char _pad08[0xc0 - 0x08];
     CIntelligentPointer PObstruction;                   // +0xc0 (PDB +0xcc)
     CTCPhysicsBase* GetPhysics() const { return ParentThing->PhysicsTC; }
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCDivineWrath::OnCreate()

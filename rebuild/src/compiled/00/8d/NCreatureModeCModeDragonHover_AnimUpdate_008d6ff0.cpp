@@ -1,5 +1,5 @@
 // NCreatureMode::CModeDragonHover::AnimUpdate(CAnimateThing&) -- while the dragon is idle (no action) and its animation list is empty or the current one may be replaced, start a random loaded "ST_IDLE_SUBTLE" animation
-// Leaf: ?AnimUpdate@CModeDragonHover
+// Leaf: ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6FF0, 176 bytes, `ret 4`; vtable 0x0126845C slot 2.
 // Callees: CThingCreatureBase::IsPerformingAnyAction @ 0x006622A0, CCharString(const char*, long) @ 0x0099EBF0
 //   ("ST_IDLE_SUBTLE" @ 0x01276DBC), CThingCreatureBase::GetRandomLoadedAnimFromName(const CCharString&, bool) @ 0x00662FA0,
@@ -74,7 +74,7 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 
 namespace NCreatureMode {
 class CModeDragonHover : public CModeBase { public:      // vtable 0x0126845C
-    void AnimUpdate(CAnimateThing& animate);
+    virtual void AnimUpdate(CAnimateThing& animate);
 };
 }
 

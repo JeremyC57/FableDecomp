@@ -1,7 +1,7 @@
 // CTCFireballSpell::FrameUpdate() -- per frame: count down the release delay, tick the will-button timer, spawn the build-up effect
 // once (attached to the fireball helper), run the level-up effects, drive the held state and remove the spell when finished
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007C93B0, 444 bytes (+ int3 padding), `ret` (vtable 0x0126E964 slot 9).
-// Leaf: ?FrameUpdate@CTCFireballSpell
+// Leaf: ?FrameUpdate@CTCFireballSpell@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Callees: CWillButtonHelperTimer::FrameUpdate 0x008EDDD0, GetSubDef<CSpecialEffectsDef> 0x00669580, GetEffectFromString 0x00669D30,
@@ -158,7 +158,7 @@ public:
     public:
                 // 0x007C8DE0
     void FinishSpell();                         // 0x007C9180 (Ego_r.pdb / FableWin.pdb ?FinishSpell@CTCFireballSpell@@QAEXXZ; non-virtual, called only from here)
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCFireballSpell::FrameUpdate()

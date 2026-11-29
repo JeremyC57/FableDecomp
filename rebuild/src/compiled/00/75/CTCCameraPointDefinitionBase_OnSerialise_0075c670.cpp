@@ -1,6 +1,6 @@
 // CTCCameraPointDefinitionBase::OnSerialise(CPersistContext& context, bool transfer) -- persist the camera point's flags, FOV, base position (relative to the parent thing) and axes, then the leaf class's own data
 //   `mov eax,ebp` for Up then `add ebp,0xc` for Forward) while the reads stay folded on this; C3DVector has a user copy ctor.
-// Leaf: OnSerialise
+// Leaf: ?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 //
 // Retail 0x0075C670, 714 bytes (`ret 8`).
@@ -81,7 +81,7 @@ public:
     bool    UsingRelativeCoords;                // +0x3a
     bool    UsingRelativeOrientation;           // +0x3b
     bool    Activated;                          // +0x3c
-    void OnSerialise(CPersistContext& context, bool transfer);
+    virtual void OnSerialise(CPersistContext& context, bool transfer);
 };
 #pragma pack(pop)
 

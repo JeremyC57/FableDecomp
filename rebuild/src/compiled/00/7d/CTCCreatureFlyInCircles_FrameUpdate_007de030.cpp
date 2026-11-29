@@ -1,5 +1,5 @@
 // CTCCreatureFlyInCircles::FrameUpdate() -- while active: keep the creature at full health (100), run a queued mode change, keep the loop anim playing, check for hits, advance the swoop (mode 2) or the circling flight from the creature's position and facing, record in the flagged component whether the position is on the map, then write the new position back and orient the creature along its facing (up = (facing.Y, -facing.X, 0) x facing)
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Grade: RELOCATION_MATCH -- the CrossProduct is the landed 0x007A1870 shape ((float)(double) per component through component pointers), which puts retail's Up.X fstp before the Forward.Y copy
@@ -97,7 +97,7 @@ struct CTCCreatureFlyInCircles {
     public:
     // 0x007DD540
     protected: void UpdateFlight(C3DVector& pos, C3DVector& facing); public:   // 0x007DD270
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target

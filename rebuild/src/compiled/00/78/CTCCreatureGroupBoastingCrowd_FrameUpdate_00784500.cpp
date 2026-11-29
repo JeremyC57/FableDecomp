@@ -1,5 +1,5 @@
 // CTCCreatureGroupBoastingCrowd::FrameUpdate() -- kill the crowd once the hero is gone or dead; when an off-podium state's clear frame has passed, clear every opinion source pushed for the hero and return to state 0; when the post-boast state's leave frame has passed, go back to the encouragement state (boasts left) or to 7/8 (good/bad boast)
-// Leaf: ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@QAEXXZ
+// Leaf: ?FrameUpdate@CTCCreatureGroupBoastingCrowd@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pQuestManager (0x013B89FC) is the private static CCountedPointer<CQuestManager>
 //   CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -76,7 +76,7 @@ class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:
         return state == 0 || state == 1 || state == 7 || state == 8 || state == 9 || state == 10;
     }
     bool IsHeroAlive() const { return PHero.Get() && !PHero.Get()->IsDead(); }
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCCreatureGroupBoastingCrowd::FrameUpdate()

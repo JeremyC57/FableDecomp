@@ -1,5 +1,5 @@
 // NUISystem::CFrontEndList::InitialiseOffsets(unsigned long count) -- next scrolling child fully opaque at the origin
-// Leaf: ?InitialiseOffsets@CFrontEndList@NUISystem@@QAEXK@Z
+// Leaf: ?InitialiseOffsets@CFrontEndList@NUISystem@@UAEXK@Z
 // Retail: Fable.exe @ 0x0054C480, 55 bytes, `ret 4` (the count is unused); slot 156 of the primary CFrontEndList vtable
 // 0x01249224 (reference at 0x01249494); Ego_r.pdb ?InitialiseOffsets@CFrontEndList@NUISystem@@UAEXK@Z. Body: the
 // virtual SetNextScrollingChildAlpha(1.0f) (slot 150, NUISystem::CList 0x0053CDF2: +0x1a0) then
@@ -56,7 +56,7 @@ public:
     virtual void _slot148(); virtual void _slot149();
     virtual void SetNextScrollingChildAlpha(float alpha);           // slot 150 (+0x258)
     virtual void SetNextScrollingChildPosition(C2DVector& position);  // slot 151 (+0x25c)
-    void InitialiseOffsets(unsigned long count);
+    virtual void InitialiseOffsets(unsigned long count);
 };
 void CFrontEndList::InitialiseOffsets(unsigned long)
 {

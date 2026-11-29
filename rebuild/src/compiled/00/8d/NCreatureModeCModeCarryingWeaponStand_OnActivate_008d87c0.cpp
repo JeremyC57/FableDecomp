@@ -1,5 +1,5 @@
 // NCreatureMode::CModeCarryingWeaponStand::OnActivate() -- reset the holding filter's group to "", take the animation group of the weapon in the creature's primary carry slot, then the stand-mode activation
-// Leaf: ?OnActivate@CModeCarryingWeaponStand
+// Leaf: ?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D87C0, 211 bytes (+ int3 padding), `ret`; vtable 0x012856E4 slot 5.
 // Callees: CCharString(const char*, long) @ 0x0099EBF0 ("" @ 0x0122D70E), CCharString::operator= @ 0x0099EFB0, CCRC::Calc
@@ -93,7 +93,7 @@ struct CModeCarryingStandBase : CModeStandBase {
 };
 struct CModeCarryingWeaponStand : CModeCarryingStandBase {   // vtable 0x012856E4
     CAnimFilterOfGroup Filter;                 // +0x68
-    void OnActivate();
+    virtual void OnActivate();
 };
 }
 

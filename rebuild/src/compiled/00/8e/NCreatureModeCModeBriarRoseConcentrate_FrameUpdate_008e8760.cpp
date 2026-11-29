@@ -1,5 +1,5 @@
 // NCreatureMode::CModeBriarRoseConcentrate::FrameUpdate() -- base update; unless she was hit, count the concentration timer down and, at zero, start the drain-life "concentrate out of" action on a live target; when hit (or the action is refused) remove creature mode 0x3f
-// Leaf: ?FrameUpdate@CModeBriarRoseConcentrate
+// Leaf: ?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E8760, 203 bytes (+ int3 padding), `ret`; vtable 0x01268548 slot 3.
 // Callees: CModeBase::FrameUpdate @ 0x0073AC50 (qualified), CModeBriarRoseConcentrate::FindHitEvent @ 0x008E79A0 (landed),
@@ -73,7 +73,7 @@ class CModeBriarRoseConcentrate : public CModeStandBase { public:   // vtable 0x
     bool FindHitEvent();
     public:
                    // 0x008E79A0
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

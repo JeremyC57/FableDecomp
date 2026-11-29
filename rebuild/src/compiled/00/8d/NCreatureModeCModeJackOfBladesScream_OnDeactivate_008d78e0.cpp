@@ -1,5 +1,5 @@
 // NCreatureMode::CModeJackOfBladesScream::OnDeactivate() -- give a type-flag-2 creature back creature flags 1 and 4 (cleared by OnActivate), and kill the scream emitter if it is still alive
-// Leaf: ?OnDeactivate@CModeJackOfBladesScream
+// Leaf: ?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D78E0, 68 bytes (+ int3 padding), `ret`; vtable 0x01267D5C slot 6.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three times), CThing::Kill(bool) @ 0x004C9B80.
 // Name: FableWin.pdb `?OnDeactivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ` (slot 6).
@@ -44,7 +44,7 @@ namespace NCreatureMode {
 class CModeJackOfBladesScream : public CModeStandBase { public:   // vtable 0x01267D5C
     unsigned char           _pad68[0x9c - 0x68];
     CIntelligentPointer<CThing> PEmitter;           // +0x9C
-    void OnDeactivate();
+    virtual void OnDeactivate();
 };
 }
 

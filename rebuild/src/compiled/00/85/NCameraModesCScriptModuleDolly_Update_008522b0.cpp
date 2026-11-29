@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleDolly::Update() -- put the owning camera at PosAround + DollyVector looking at PosAround, then turn DollyVector about Z by one frame's share of a full turn
-// Leaf: Update
+// Leaf: ?Update@CScriptModuleDolly@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -37,7 +37,7 @@ struct CScriptModuleDolly {
     C3DVector     PosAround;                         // +0x4c
     C3DVector     DollyVector;                       // +0x58
     float         TimeFor360Turn;                    // +0x64
-    void Update();
+    virtual void Update();
 };
 
 void CScriptModuleDolly::Update()

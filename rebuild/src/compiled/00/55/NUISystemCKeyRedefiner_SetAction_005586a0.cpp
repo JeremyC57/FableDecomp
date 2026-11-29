@@ -1,3 +1,4 @@
+// Leaf: ?SetAction@CKeyRedefiner@NUISystem@@UAEXABVCActionInputControl@@ABVCCharString@@@Z
 // NUISystem::CKeyRedefiner::SetAction(const CActionInputControl&, const CCharString&) -- bind the redefiner to one action: reset the alias list to that action, cache sub type and definition, show the action text, refresh the key text
 // Retail 0x005586A0, 201 bytes (vtable 0x0124ADBC slot 150, `ret 8`). Callees: free 0x00BFEA14 / malloc 0x00BFEA0E (STLport
 // list<EGameAction> clear + push_back inlined), GetSubTypeForAction 0x00557CA0, CWideString() 0x0099AED0, GetActionText
@@ -193,7 +194,7 @@ class CKeyRedefiner : public CClickable { public:   // vtables 0x0124ADBC / 0x01
  void OnUnhovered();
  void OnLeftUnclicked();
  void ChangeState(unsigned long);
- void SetAction(const CActionInputControl&, const CCharString&);
+ virtual void SetAction(const CActionInputControl&, const CCharString&);
 };
 extern CKeyRedefiner* g_pSelectedKeyRedefiner;   // 0x013B8AC8
 void CKeyRedefiner::SetAction(const CActionInputControl& control, const CCharString& name)

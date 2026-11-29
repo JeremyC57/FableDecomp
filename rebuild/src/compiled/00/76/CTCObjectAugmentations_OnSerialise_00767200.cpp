@@ -14,7 +14,7 @@
 // VC shares one `i*4` between the two element addresses of the GetDef call.
 // Layout: Ego_r.pdb CTCObjectAugmentations (PDef +0x0c, LoadedFromSaveGame +0x10, Augmentations +0x14); CObjectAugmentationsDef
 // MaximumNumberOfSlots +0x2c.
-// Leaf: OnSerialise
+// Leaf: ?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
 class CCharStringData;
 class CCharString { public:
@@ -105,7 +105,7 @@ class CTCObjectAugmentations { public:
     CDefPointer<const CObjectAugmentationsDef> PDef;    // +0x0c
     bool          LoadedFromSaveGame;                   // +0x10
     CDefPointerVector Augmentations;                    // +0x14
-    void OnSerialise(CPersistContext& context, bool savedInGame);
+    virtual void OnSerialise(CPersistContext& context, bool savedInGame);
 };
 
 void CTCObjectAugmentations::OnSerialise(CPersistContext& context, bool savedInGame)

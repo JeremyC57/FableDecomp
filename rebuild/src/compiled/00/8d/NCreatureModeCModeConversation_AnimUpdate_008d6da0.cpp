@@ -1,5 +1,5 @@
 // NCreatureMode::CModeConversation::AnimUpdate(CAnimateThing&) -- while the creature is idle (no action), keep a conversation idle playing: unless the idle animation (type 0x1c) is already looping and no reset was asked for, start a random loaded "ST_IDLE" animation (blend-in at least 7 frames when switching from another type)
-// Leaf: AnimUpdate
+// Leaf: ?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 // Retry 10: RELOCATION_MATCH -- `CThing* thing = ParentThing;` local for GetTimeToBlendIn plus the CAnimInit as a temporary argument of SetMainAnim.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6DA0, 220 bytes (`ret 4`).
 // Callees: CThingCreatureBase::IsPerformingAnyAction 0x006622A0, GetRandomLoadedAnimFromName(const CCharString&, bool) 0x00662FA0;
@@ -89,7 +89,7 @@ struct CModeConversation : CModeBase {
     EConversationAttitude InitialAttitude; // +0x20
     CAnimFilterOfGroup    Filter;          // +0x24
     bool                  ResetIdleAnim;   // +0x30
-    void AnimUpdate(CAnimateThing& animate);
+    virtual void AnimUpdate(CAnimateThing& animate);
 };
 
 void CModeConversation::AnimUpdate(CAnimateThing& animate)

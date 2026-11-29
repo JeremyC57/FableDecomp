@@ -1,3 +1,4 @@
+// Leaf: ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
 // PDB-recovered CPhysicalPrimitiveSphere::Init. It reads a base-name and a
 // radius from the persisted text; an empty string resets both fields.
 #include <string.h>
@@ -68,7 +69,7 @@ struct CPhysicalPrimitiveSphere {
     virtual ~CPhysicalPrimitiveSphere();
     CDefString BaseName; // +0x04
     float Radius;        // +0x08
-    bool Init(CPersistContext&, const CCharString&);
+    virtual bool Init(CPersistContext&, const CCharString&);
 };
 bool CPhysicalPrimitiveSphere::Init(CPersistContext& context,
                                     const CCharString& text)

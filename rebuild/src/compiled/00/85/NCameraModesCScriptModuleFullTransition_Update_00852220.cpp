@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleFullTransition::Update() -- until EndFrame, step the owning camera's position by Increment and its look-at by IncrementForLookAtPoints
-// Leaf: Update
+// Leaf: ?Update@CScriptModuleFullTransition@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00852220, length 144 bytes (133 + int3 padding).
 // Callees: GFGetCurrentFrame @ 0x0049D870 (`__fastcall`, no arguments).
@@ -36,7 +36,7 @@ struct CScriptModuleFullTransition {
     C3DVector     LookAtPos;                         // +0x64
     C3DVector     StartPos;                          // +0x70
     long          EndFrame;                          // +0x7c
-    void Update();
+    virtual void Update();
 };
 
 void CScriptModuleFullTransition::Update()
