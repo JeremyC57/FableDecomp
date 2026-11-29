@@ -20,80 +20,36 @@
 //   FableWin.pdb ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z; the reloc_bindings line
 //   witnessed by the landed caller 0x007CBDC0 binds that symbol at 0x0042AF3C (FableWin UI-TU COMDAT order GetDef<CThingBaseDef> then
 //   GetSubDef<CObjectAugmentationsDef> = 0x0042AF3C / 0x0042AF9E). Respelled in place on the local model in the strong explicit-specialization
-//   form 0x0042B040 uses (no shared-header port: NF356). The out pointer is the PDB's CDefPointer<const CThingBaseDef>*; the local model's
+//   form 0x0042B040 uses (then no shared-header port: NF356). The out pointer is the PDB's CDefPointer<const CThingBaseDef>*; the local model's
 //   CDefPointer<T> holds the same CDefBase* for every T, so the inlined assignment is the model's CDefPointer<const CDefClassBase> one,
 //   reached through the out pointer (the model has no converting assignment; the emitted inline set stays the landed one).
-#include "fable_compiler.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 
-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-};
-
-struct CDefBase : CDefVirtual, CRefCounted {
-    void Release()                         // inlined into CDefPointer::operator=
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-    void ReleaseTemporary()                // inlined into ~CDefPointer
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CDefClassBase;
-template <class T> class CDefPointer { public:
-    CDefBase* m_p;
-    CDefPointer() { }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    FABLE_FORCEINLINE CDefPointer& operator=(const CDefPointer& other)   // forced: the size TU would call it out of line
-    {
-        if (m_p != other.m_p) {
-            if (m_p) {
-                m_p->Release();
-                m_p = 0;
-            }
-            m_p = other.m_p;
-            if (m_p)
-                ++m_p->m_count;
-        }
-        return *this;
-    }
-};
-
-class CDefinitionManager { public:
-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (hidden result pointer)
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;
-};
-
-class CThingBaseDef;
-
-template <>
-bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
+// Header port (HP2, 2026-11-29; T3 nf349 0x0042AF3C, R3 debt of Codex row 0x00850A80): the strong explicit specialization this row
+//   defined from its local model clashed (LNK4006 / LNK2005) with the pick-any COMDAT every includer of the shared size body emits for
+//   the same instance (Codex 0x00850A80's copy is EQ here). The row now takes the shared engine/CDefinitionManager.h body under
+//   FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY (the same statements; that opt-in sets this row's two size pragmas
+//   around the `inline` specialization) and takes its address in an anonymous-namespace helper, so it emits the one pick-any COMDAT
+//   too (GOTCHAS nf86 / nf88 / nf135; the R3 form HP1 landed). The header copies replace the local model's inline COMDATs (NF356).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CThingBaseDef.h"
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the shared GetDef<CThingBaseDef> so this object emits it out of line as a
+// pick-any COMDAT (retail 0x0042AF3C is that out-of-line copy). Internal to this TU; never called.
+bool (CDefinitionManager::* ReferenceGetDefCThingBaseDef())(long, CDefPointer<const CThingBaseDef>*) const
 {
-    if (index <= 0)
-        return false;
-    CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-    if (def.m_p) {
-        reinterpret_cast<CDefPointer<const CDefClassBase>&>(*out) = def;   // Fidelity: scaffolding, not retail
-        // (retail assigns CDefPointer<const CThingBaseDef>; the cast reaches the local model's one assignment, the only measured text that
-        // keeps every COMDAT name (NF360 b1, ruling R2); it goes with the nf349 header port of 0x0042AF3C, T3 line nf349 0x0042AF3C)
-        return true;
-    }
-    return false;
+    return &CDefinitionManager::GetDef<CThingBaseDef>;
+}
 }

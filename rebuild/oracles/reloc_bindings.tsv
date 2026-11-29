@@ -38554,3 +38554,16 @@ _COS_45	013bad6c	0121ee10
 ?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@@Z	008d62b0	008d5aa0
 ?CanRedefineAction@CKeyRedefiner@NUISystem@@QAE_NJ@Z	00557960	00557eb0
 ?g_AutoTinyThunkObject_013cb2f8@@3UAutoTinyThunkTarget@@A	013cb2f8	0122a9e0
+??$GetAllThingsInRoughArea@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTC@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z	00851490	00850a80
+?PlayerIsCriminalAndCanApologise@CTCGuard@@QAE_NXZ	007b2bf0	00850a80
+?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z	008508b0	00850a80
+?EventScanEnd@CKeyboard@@QBEXAAVCInputEventScanInfo@@@Z	00a66850	009f57a0
+?EventScanEnd@CMouse@@QBEXAAVCInputEventScanInfo@@@Z	00a66b00	009f57a0
+?EventScanNext@CKeyboard@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	00a66810	009f57a0
+?EventScanNext@CMouse@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	00a66bc0	009f57a0
+?EventScanStart@CKeyboard@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	00a667c0	009f57a0
+?EventScanStart@CMouse@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	00a66b70	009f57a0
+?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z	00a5fac0	009f57a0
+?SaveEventPackage@CInputManager@@IAEXXZ	009f53c0	009f57a0
+?SetAsCharPressed@CInputEvent@@QAEXGN@Z	00a03cb0	009f57a0
+?SetAsCharReleased@CInputEvent@@QAEXGN@Z	00a03ce0	009f57a0

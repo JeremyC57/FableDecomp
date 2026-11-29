@@ -1,0 +1,2 @@
+address	current_landed_spelling	proven_spelling	sources	note
+0x0042D9E0	??0CDefClassBase@@QAE@XZ	??0CDefClassBase@@AAE@XZ	FableWin.pdb ??0CDefClassBase@@AAE@XZ (HP1) + Ego_d.pdb: the decorated name ??0CDefClassBase@@AAE@XZ is in the donor PDB, with no QAE / IAE default-ctor spelling (string search; egod_carved_names.tsv omits names FableWin already has); Ego_r.pdb silent (inline)	second source found by HP2; the respell goes with the item-4 header port of 0x0042D9E0 (the ??0CDefClassBase LNK2005 v 0x00630350), not done this round

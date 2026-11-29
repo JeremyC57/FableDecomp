@@ -183537,7 +183537,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f2dc0'
-        Module = 'CVertexBufferWin32'
+        Module = 'CSurface'
         Source = '00/9f/CVertexBufferWin32_DoUnlock_009f2dc0.cpp'
         TestSource = '00/9f/CVertexBufferWin32_DoUnlock_009f2dc0_test.cpp'
         PassPattern = '009f2dc0_TEST PASS'
@@ -183551,7 +183551,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a67410'
-        Module = 'CVertexBufferWin32'
+        Module = 'CVolume'
         Source = '00/a6/CVertexBufferWin32_DoUnlock_00a67410.cpp'
         TestSource = '00/a6/CVertexBufferWin32_DoUnlock_00a67410_test.cpp'
         PassPattern = '00a67410_TEST PASS'
@@ -405796,6 +405796,21 @@ $catalog = @(
         TestSource = '00/8d/CCreatureActionFireMissileWeapon_PerformAction_008d5aa0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008d5aa0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00850a80'
+        Module = 'CContextSensitiveItemDef'
+        Source = '00/85/CContextSensitiveItemDef_IsValidOverride_00850a80.cpp'
+        TestSource = '00/85/CContextSensitiveItemDef_IsValidOverride_00850a80_test.cpp'
+        PassPattern = '00850a80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009f57a0'
+        Module = 'CInputManager'
+        Source = '00/9f/CInputManager_Update_009f57a0.cpp'
+        TestSource = '00/9f/CInputManager_Update_009f57a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT70'
+        PassPattern = '009f57a0_TEST PASS'
     }
 )
 

@@ -24,6 +24,7 @@
 // Shape: the bullet-time reference is scoped to the else arm of the full-update choice (declared before the || chain VC7.1
 //   hoists the PBulletTimeManager load and keeps a zero in edi); SetAsPaused is the inline FableWin body.
 #define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_SETASPAUSED_OUTOFLINE   // HP2: SetAsPaused in the retail operand order of 0x0049D8F0 (its unreferenced pick-any copy is EQ there)
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CINITBASECLASS
 #define FABLE_RETAIL_CPLAYERMANAGER

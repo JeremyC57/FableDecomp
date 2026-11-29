@@ -2246,7 +2246,7 @@ address	symbol	status	leaf_given
 0049d6b0	?ConvertWorldToISMThingyPath@CWorld@@QBE?AVCWideString@@ABV2@_N1@Z	RELOCATION_MATCH	ConvertWorldToISMThingyPath
 0049d770	?ConvertWorldToQuestPath@CWorld@@SI?AVCWideString@@ABV2@@Z	RELOCATION_MATCH	ConvertWorldToQuestPath
 0049d810	?GetWorldSeed@CWorld@@QBEPAKXZ	MATCH	GetWorldSeed
-0049d8f0	?SetAsPaused@CWorld@@QAEXD@Z	MATCH	SetAsPaused
+0049d8f0	?SetAsPaused@CWorld@@IAEX_N@Z	MATCH	SetAsPaused
 0049d910	?M@S@@QAEHI@Z	MATCH	IsCreatureGenerationEnabledForGroup
 0049d970	?PostLoadInit@CWorld@@MAEXXZ	MATCH	?PostLoadInit@CWorld@@MAEXXZ
 0049d9b0	?CountReferences@@YIKPAVCPixelShader@@@Z	MATCH	GetSampleBank
@@ -2272,6 +2272,7 @@ address	symbol	status	leaf_given
 0049ed30	?ConsoleSetFreeCameraPos@CWorld_Methods@@SIXAAVCWorld@@ABUCGenericVarVector@@@Z	RELOCATION_MATCH	ConsoleSetFreeCameraPos
 0049f180	?ActivateWorld@CWorld@@QAEX_N@Z	RELOCATION_MATCH	ActivateWorld
 0049f2d0	?GetEnvironmentFishWeightMult@CWorld@@QAEMABVC3DVector@@@Z	RELOCATION_MATCH	GetEnvironmentFishWeightMult
+0049f3f0	?OpenHeroInformationScreen@CWorld@@QAEXW4EPlayerMode@@@Z	RELOCATION_MATCH	?OpenHeroInformationScreen@CWorld@@QAEXW4EPlayerMode@@@Z
 004a00e0	?SaveHeroStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	RELOCATION_MATCH	SaveHeroStateInternal
 004a0180	?AutoSaveRegionLeaving@CWorld@@QAE_NXZ	RELOCATION_MATCH	AutoSaveRegionLeaving
 004a0370	?DisplayCollectableRentInformation@CWorld@@QBEXXZ	RELOCATION_MATCH	?DisplayCollectableRentInformation@CWorld@@QBEXXZ
@@ -2280,6 +2281,9 @@ address	symbol	status	leaf_given
 004a0ae0	?AutoSave@CWorld@@QAE_N_N@Z	RELOCATION_MATCH	AutoSave
 004a0bb0	?AutoSaveCheckPoint@CWorld@@QAE_NXZ	RELOCATION_MATCH	AutoSaveCheckPoint
 004a0cd0	?AutoSaveQuestStart@CWorld@@QAE_NXZ	RELOCATION_MATCH	AutoSaveQuestStart
+004a2f10	?UpdateSaveGameLoad@CWorld@@IAEXXZ	RELOCATION_MATCH	?UpdateSaveGameLoad@CWorld@@IAEXXZ
+004a3740	?UpdateRegionLoad@CWorld@@IAEXXZ	RELOCATION_MATCH	?UpdateRegionLoad@CWorld@@IAEXXZ
+004a5a40	?UpdateFrame@CWorld@@IAEXXZ	RELOCATION_MATCH	?UpdateFrame@CWorld@@IAEXXZ
 004a67d0	??0CWorld@@QAE@ABVCWorldInit@@@Z	RELOCATION_MATCH	??0CWorld@
 004a7710	??0CTestQuest@@QAE@XZ	RELOCATION_MATCH	??0CTestQuest
 004a78f0	?Assign@T@@QAEAAU1@H@Z	MATCH	sub_004a78f0
@@ -6015,6 +6019,7 @@ address	symbol	status	leaf_given
 005d9bf0	?Persist@CTCInventoryItem_Persist@@QAEXPAVCPersistContext@@_N@Z	RELOCATION_MATCH	Persist
 005d9c90	?OnInitialActivate@CTCInventoryItem@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 005d9f50	?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+005da300	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z
 005da4d0	?SetAiming@CTCWeapon@@QAIXXZ	MATCH	SetAiming
 005da510	?IsMeleeWeaponClass@CTCWeapon@@SI_NW4EWeaponClass@@@Z	MATCH	IsMeleeWeaponClass@CTCWeapon
 005da680	?IncrementNumThingsKilled@CTCWeapon_Methods@@QAEXPAUThing@@@Z	MATCH	IncrementNumThingsKilled
@@ -8573,6 +8578,7 @@ address	symbol	status	leaf_given
 006d3a30	??$GFSerialiseVectorBinaryOut@U?$pair@VCCharString@@J@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut
 006d3b90	?TransferBinaryIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QBEXPAVCMemoryDataInputStream@@PAU?$pair@VCCharString@@J@std@@@Z	RELOCATION_MATCH	TransferBinaryIn
 006d3ca0	?Remove_006d3ca0@CRemovalTable_006d3ca0@@QAEXPAX@Z	RELOCATION_MATCH	Remove_006d3ca0
+006d3ef0	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z
 006d3fb0	??$GetPFirstThing@VCThingFilter_HasTC@@VCThing@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z	RELOCATION_MATCH	GetPFirstThing
 006d4110	?Remove_006d4110@CRemovalTable_006d4110@@QAEXPAX@Z	RELOCATION_MATCH	Remove_006d4110
 006d41f0	?TransferIn@?$CPersistTraits@UElement@N006d41f0@@@N006d41f0@@QAEXPAUCPersistContext@2@PAUParser@2@PAUElement@2@@Z	RELOCATION_MATCH	TransferIn
@@ -12706,6 +12712,7 @@ address	symbol	status	leaf_given
 00850780	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	MATCH	GetPointType
 00850800	?GetItemAt_00850800@CClass_00850800@@QAEPAXJ@Z	MATCH	GetItemAt_00850800
 008508b0	?TargetCreatureLikelyToReactToDeed@CContextSensitiveItemDef@@ABE_NPBVCThingPlayerCreature@@PBVCThingAICreature@@W4EOpinionDeedType@@@Z	RELOCATION_MATCH	TargetCreatureLikelyToReactToDeed
+00850a80	?IsValidOverride@CContextSensitiveItemDef@@QBE_NABVCThing@@JPBVCTCInventory@@@Z	RELOCATION_MATCH	?IsValidOverride@CContextSensitiveItemDef@@QBE_NABVCThing@@JPBVCTCInventory@@@Z
 00851700	??0CVirtualKeyboard@@QAE@PAUCComponent@@@Z	RELOCATION_MATCH	??0CVirtualKeyboard
 00851770	?Initialize@CVirtualKeyboard@@QAEJXZ	RELOCATION_MATCH	Initialize
 00851860	?Cancel@CVirtualKeyboard_Methods@@QAEXXZ	RELOCATION_MATCH	Cancel
@@ -18327,7 +18334,7 @@ address	symbol	status	leaf_given
 009f2920	?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z	RELOCATION_MATCH	?InternalDeallocate@CMemoryAllocator@@IAEXPAX@Z
 009f2a40	?InternalAllocate@CMemoryAllocator@@IAEPAXJK_N@Z	RELOCATION_MATCH	?InternalAllocate@CMemoryAllocator@@IAEPAXJK_N@Z
 009f2d60	??0CSurface@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CSurface
-009f2dc0	?DoUnlock@CVertexBufferWin32@@QAEXXZ	MATCH	DoUnlock
+009f2dc0	?Unlock@CSurface@@QBEXXZ	MATCH	DoUnlock
 009f2e20	?Uninitialise@CSurface@@QAEXXZ	MATCH	Uninitialise
 009f2e70	??4CSurface_Methods@@QAEAAU0@ABVCSurface@@@Z	MATCH	??4CSurface_Methods
 009f2ec0	?InitialiseFromPreallocatedSurface@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@_N@Z	MATCH	InitialiseFromPreallocatedSurface
@@ -18367,6 +18374,7 @@ address	symbol	status	leaf_given
 009f52a0	?Save@CInputEventPackage@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	Save
 009f53c0	?SaveEventPackage@CInputManager@@IAEXXZ	RELOCATION_MATCH	?SaveEventPackage@CInputManager@@IAEXXZ
 009f5540	?ClearEvents@CInputManager@@QAEXXZ	RELOCATION_MATCH	ClearEvents
+009f57a0	?Update@CInputManager@@UAEXXZ	RELOCATION_MATCH	?Update@CInputManager@@UAEXXZ
 009f5bd0	??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z	RELOCATION_MATCH	??0CInputManager
 009f5c80	??1CInputManager@@UAE@XZ	RELOCATION_MATCH	??1CInputManager
 009f5d70	?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z	RELOCATION_MATCH	?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z
@@ -19622,7 +19630,7 @@ address	symbol	status	leaf_given
 00a673a0	?CMouse_SetHasInputFocus@@YGXH@Z	MATCH	SetHasInputFocus
 00a673b0	??_GCMouse@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00a673e0	??0CVolume@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CVolume
-00a67410	?DoUnlock@CVertexBufferWin32@@QAEXXZ	MATCH	DoUnlock
+00a67410	?Unlock@CVolume@@QBEXXZ	MATCH	DoUnlock
 00a67420	?ReleaseVolume@CVolume@@IAEXXZ	MATCH	
 00a67460	?Uninitialise@CVolume@@QAEX_N@Z	MATCH	?Uninitialise@CVolume@@QAEX_N@Z
 00a674b0	?GetDimensions@CVolume@@QBE?AUC3DVectorI@@XZ	MATCH	GetDimensions

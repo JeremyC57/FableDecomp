@@ -1,0 +1,51 @@
+addr       parity           behav  name
+0049d8f0   MATCH            PASS   SetAsPaused
+0049f3f0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0049f3f0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0049f3f0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0049f3f0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0049f3f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0049f3f0   RELOCATION_MATCH PASS   OpenHeroInformationScreen
+004a2f10   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CTCRegionDisplay (engine/CTCRegionDisplay.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004a2f10   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a2f10   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+004a2f10   RELOCATION_MATCH PASS   UpdateSaveGameLoad
+004a3740   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+004a3740   WARN RELOC_ALIAS: _strncmp -> 00bfeaf8 is the import thunk 'MSVCR71.DLL::strncmp'
+004a3740   WARN RELOC_NAME: ?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z -> 0049c9b0 labelled 'CTCCoopSpirit::ApplyMovementVector'
+004a3740   WARN RELOC_NAME: ?SetMiniMapRegion@CPlayerGui@@QAEXABVCRegion@@@Z -> 004378b0 labelled '_global::Forward_SetRegion_via0x160_004378b0'
+004a3740   WARN RELOC_NAME: ?IsMiniMapFinishedOpening@CPlayerGui@@QBE_NXZ -> 00437830 labelled '_global::Forward_IsFinishedOpening_via0x160_00437830'
+004a3740   WARN RELOC_NAME: ?Close@CManager@NHeroInformationScreens@@QAEXXZ -> 0066e73d labelled '_global::SetMemberConst_0066e73d'
+004a3740   WARN RELOC_NAME: ?OnHeroReturnToRegion@CTCWife@@QAEXXZ -> 006ced30 labelled '_global::SetMemberConst_006ced30'
+004a3740   WARN RELOC_NAME: ?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ -> 00437840 labelled '_global::Forward_IsFinishedClosing_via0x160_00437840'
+004a3740   WARN RELOC_NAME: ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ -> 00419650 labelled 'CThing::GetPBaseDef'
+004a3740   RELOCATION_MATCH PASS   UpdateRegionLoad
+004a5a40   WARN SHARED_HEADER_AVAILABLE CAtmosProcess (engine/CAtmosProcess.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CScriptConversationManager (engine/CScriptConversationManager.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+004a5a40   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+004a5a40   RELOCATION_MATCH PASS   UpdateFrame
+
+WINS: 5
+  0049d8f0 MATCH CWorld::?SetAsPaused@CWorld@@IAEX_N@Z
+  0049f3f0 RELOCATION_MATCH CWorld::?OpenHeroInformationScreen@CWorld@@QAEXW4EPlayerMode@@@Z
+  004a2f10 RELOCATION_MATCH CWorld::?UpdateSaveGameLoad@CWorld@@IAEXXZ
+  004a3740 RELOCATION_MATCH CWorld::?UpdateRegionLoad@CWorld@@IAEXXZ
+  004a5a40 RELOCATION_MATCH CWorld::?UpdateFrame@CWorld@@IAEXXZ

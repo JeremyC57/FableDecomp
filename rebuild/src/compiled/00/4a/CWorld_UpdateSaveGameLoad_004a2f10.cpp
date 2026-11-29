@@ -33,6 +33,8 @@
 //   engine/CDisplayEngine.h (Engine3D +0x2C), engine/CRegion.h, engine/CWorldMap.h, engine/CPlayer.h and
 //   engine/CPlayerManager.h are used through the rename trick (callee classes: methods only). engine/CIEngine.h also
 //   flattens its vptr, so the interface with its slot-55 virtual is declared here (header debt).
+// HP2 (2026-11-29, unit 0x0049D8F0): the local SetAsPaused compares in the retail operand order of its out-of-line copy 0x0049D8F0
+//   (`cmp al,[ecx+0A4h]`), so the unreferenced pick-any copy this TU emits is EQ there; the leaf's expansions are unchanged.
 #define CDisplayEngine CDisplayEngineLayout
 #include "engine/CDisplayEngine.h"
 #undef CDisplayEngine
@@ -184,7 +186,7 @@ protected:
     bool LoadHeroStateInternal(const CWideString& name);               // 0x004A2D70
     void SetAsPaused(bool paused)
     {
-        if (Paused != paused)
+        if (paused != Paused)                                          // the retail operand order of 0x0049D8F0 (HP2)
             Paused = paused;
     }
     void UpdateSaveGameLoad();

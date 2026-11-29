@@ -18,33 +18,30 @@
 //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
 //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
 
-#include "fable_string.h"
+// Header port (HP2, 2026-11-29; R3 debt of Codex row 0x00850A80, GOTCHAS nf135): the explicit specialization this row defined strongly
+//   clashed (LNK4006 / LNK2005) with the pick-any COMDAT every includer of engine/CDefClassBase_GetSubDef.h emits for the same template
+//   instance (Codex 0x00850A80's copy is EQ here). The row now instantiates that shared body (the same statements) and takes its address
+//   in an anonymous-namespace helper, so it emits the one pick-any COMDAT too (GOTCHAS nf86 / nf88; the landed 0x008C7A70 form).
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CTROPHYDEF
+#include "fable_string.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefPointer.h"
-
-class CTrophyDef : public CSubDefClassBase {                    // RTTI .?AVCTrophyDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CTrophyDef", -1); }   // ?StatGetTypeName@CTrophyDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CTrophyDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CTrophyDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CTrophyDef@@UAEKXZ
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-template <>
-bool CDefClassBase::GetSubDef<CTrophyDef>(CDefPointer<const CTrophyDef>* out) const
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CTrophyDef.h"
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the shared GetSubDef<CTrophyDef> so this object emits it out of line as a
+// pick-any COMDAT (retail 0x005DA300 is that out-of-line copy). Internal to this TU; never called.
+bool (CDefClassBase::* ReferenceGetSubDefCTrophyDef())(CDefPointer<const CTrophyDef>*) const
 {
-    const CSubDefInfo* info = GetPSubDefInfo(CTrophyDef::StatGetTypeName());
-    if (info) {
-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-        out->SetDynamicCast(def);
-        return true;
-    }
-    return false;
+    return &CDefClassBase::GetSubDef<CTrophyDef>;
+}
 }

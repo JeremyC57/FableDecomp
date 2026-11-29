@@ -137,3 +137,17 @@ Rulings on HP1's questions (advisor, as the expert game RE):
 - T3: the 19 port lines were retagged c31p and released alone; the nf294 / nf303 / nf326 binder lines were restored.
 - The 3 remaining duplicates go to HP2, and the 0x0042D9E0 AAE fix waits for a second source.
 - Items 3 and 4 go to HP2.
+
+**NF495 landed** (b2 0x00C6B490 salFrameFloatToIntInplace; b1 the 7 binder units of CInputManager::Update; b3 5 access-only units,
+15 rows, plus two table repairs that surface hidden splits at 0x00557960 / 0x013CB2F8). The wchar_t family ruling (advisor): the PDBs
+spell native wchar_t `_W` and the lane builds `G`. Such rows land the PDB name in the `G` spelling, registered
+best-evidence:pdb-name-wchar-mangling; the exact spelling is one flag decision, not a T3 line per row.
+
+NF495 rulings:
+- Q1: hold 0x009F57A0 until 0x009E4850 is ported (HP2 did).
+- Q2 / Q4: a binding a landed object already has, but the table never recorded, is a table repair.
+- Q3: a friend line in a shared header is a header edit.
+
+**HP2 landed:** CWorld.h (SetAsPaused out-of-line opt-in), 5 units / 13 rows (CSurface::Unlock, CVolume::Unlock, SetAsPaused IAE with
+its 4 copiers, the GetDef owners, the CInputEvent copy ctor), then Codex 0x00850A80 (retail_asm) and 0x009F57A0. agree_pdb 31,457,
+0 new splits. HP2 rulings are in batches/2026-11-29_landing_hp2/README.md.

@@ -626,7 +626,14 @@ protected:
 #endif
     // Chunk 734: protected members (IAE in both PDBs). SetAsPaused is out of line at 0x0049D8F0 (`cmp al,[ecx+0A4h]; je; mov`) and
     // expanded in UpdateFrame (0x004A5E64: `cmp byte ptr [esi+0A4h],1 ; je ; mov byte ptr [esi+0A4h],1`), so it is defined inline.
+#ifdef FABLE_RETAIL_CWORLD_SETASPAUSED_OUTOFLINE
+    // HP2 opt-in (2026-11-29, row 0x0049D8F0 itself): the operand order of the out-of-line retail copy (`cmp al,[ecx+0A4h]`: the
+    // argument compared with the flag). The default body below emits `cmp [ecx+0A4h],al` out of line (DIFFER 21v21 at 0x0049D8F0);
+    // the in-place expansion against a constant (`cmp byte ptr [esi+0A4h],1`) is the same either way.
+    void SetAsPaused(bool paused) { if (paused != Paused) Paused = paused; }   // ?SetAsPaused@CWorld@@IAEX_N@Z 0x0049D8F0
+#else
     void SetAsPaused(bool paused) { if (Paused != paused) Paused = paused; }   // ?SetAsPaused@CWorld@@IAEX_N@Z
+#endif
     void UpdateFrame();                                          // 0x004A5A40 ?UpdateFrame@CWorld@@IAEXXZ
     void UpdateSaveGameLoad();                                   // 0x004A2F10 ?UpdateSaveGameLoad@CWorld@@IAEXXZ
     void UpdateRegionLoad();                                     // 0x004A3740 ?UpdateRegionLoad@CWorld@@IAEXXZ
@@ -1071,7 +1078,7 @@ FABLE_STATIC_ASSERT_AT(700, offsetof(CWorld, PFactionManager_ptr) == 0x54);
 FABLE_STATIC_ASSERT_AT(701, offsetof(CWorld, PScriptInfoManager_Data) == 0x58);
 FABLE_STATIC_ASSERT_AT(702, offsetof(CWorld, PScriptInfoManager_Info) == 0x5c);
 #ifdef FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
-FABLE_STATIC_ASSERT(offsetof(CWorld,PMessageEventManager)==0x60);
+FABLE_STATIC_ASSERT_AT(1074, offsetof(CWorld,PMessageEventManager)==0x60);
 #else
 FABLE_STATIC_ASSERT_AT(703, offsetof(CWorld, PMessageEventManager_Data) == 0x60);
 FABLE_STATIC_ASSERT_AT(704, offsetof(CWorld, PMessageEventManager_Info) == 0x64);

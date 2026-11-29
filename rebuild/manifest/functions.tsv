@@ -35247,7 +35247,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f2be0	AllocateAligned	CMemoryAllocator	__fastcall	void *	2	ulong,long	1	yes	accepted									
 009f2d60	CSurface	CSurface	__thiscall	undefined	2	CSurface *,CSurface *	0	yes	accepted									
 009f2da0	GetRefCount	CSurface	__thiscall	long	1	CSurface *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CSurface_GetRefCount_009f2da0.cpp
-009f2dc0	DoUnlock	CVertexBufferWin32	__thiscall	void	1	CVertexBufferWin32 *	1	yes	accepted									
+009f2dc0	Unlock	CSurface	__thiscall	void	1	CVertexBufferWin32 *	1	yes	accepted									
 009f2dd0	LoadFromBitmapFileToPreallocatedSurface	CSurface	__thiscall	bool	3	CSurface *,CWideString *,ulong	1	yes	accepted									
 009f2e20	Uninitialise	CSurface	__thiscall	void	1	CSurface *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CSurface_Uninitialise_009f2e20.cpp
 009f2e40	Nop_ret4_009f2e40	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\E2_E2_009f2e40.cpp
@@ -37727,7 +37727,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a673a0	SetHasInputFocus	CMouse	__thiscall	void	2	CMouse *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CMouse_SetHasInputFocus_00a673a0.cpp
 00a673b0	`scalar deleting destructor'	CMouse	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CLandscapeBackgroundPatch_vectordeletingdestructor_00a673b0.cpp
 00a673e0	CVolume	CVolume	__thiscall	undefined	2	CVolumeTexture *,CVolumeTexture *	0	yes	accepted									
-00a67410	DoUnlock	CVertexBufferWin32	__thiscall	void	1	CVertexBufferWin32 *	1	yes	accepted									
+00a67410	Unlock	CVolume	__thiscall	void	1	CVertexBufferWin32 *	1	yes	accepted									
 00a67420	ReleaseVolume	CVolume	__thiscall	void	1	CVolume *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\CVolume_ReleaseVolume_00a67420.cpp
 00a67440	Nop_ret4_00a67440	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\E2_E2_00a67440.cpp
 00a67450	Nop_ret4_00a67450	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a6\E2_E2_00a67450.cpp

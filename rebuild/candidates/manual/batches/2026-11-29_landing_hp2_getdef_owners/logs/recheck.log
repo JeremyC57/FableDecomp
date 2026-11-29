@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0042af3c   RELOCATION_MATCH PASS   GetDef<CThingBaseDef>
+005da300   RELOCATION_MATCH PASS   GetSubDef<CTrophyDef>
+006d3ef0   RELOCATION_MATCH PASS   GetSubDef<CGiftDef>
+
+WINS: 3
+  0042af3c RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+  005da300 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z
+  006d3ef0 RELOCATION_MATCH CDefClassBase::??$GetSubDef@VCGiftDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGiftDef@@@@@Z

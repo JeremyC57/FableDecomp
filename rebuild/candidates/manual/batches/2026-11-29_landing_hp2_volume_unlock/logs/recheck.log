@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00a67410   WARN STANDIN_LEAF ?Unlock@CVolume@@QBEXXZ (catalog CVertexBufferWin32::DoUnlock; names another function)
+00a67410   MATCH            PASS   DoUnlock
+
+WINS: 1
+  00a67410 MATCH CVertexBufferWin32::?Unlock@CVolume@@QBEXXZ

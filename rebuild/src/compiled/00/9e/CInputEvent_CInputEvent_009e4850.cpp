@@ -1,5 +1,5 @@
 // CInputEvent::CInputEvent(const CInputEvent& other) -- copy constructor of the 0x34-byte input event
-// Leaf: ??0CInputEvent
+// Leaf: ??0CInputEvent@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E4850, length 117 bytes. No callees.
 // Layout (PDB): UInputEventData Data +0x00 (0x20-byte union: raw words, a key word, the joystick
 // position + button, the mouse block at +0xc), DeviceType +0x20, DeviceNumber +0x24, Type +0x28,
@@ -8,48 +8,28 @@
 // (the 16-bit key, the joystick C2DVector + button byte, the mouse word at +0xc) and finally the
 // scalars: a user-written copy constructor whose statements copy every union view in turn. The
 // destination and source may alias, so VC7.1 keeps every redundant load/store.
-union UInputEventData {
-    unsigned long  Raw[8];                         // the whole union as words
-    unsigned short Key;                            // keyboard view: the 16-bit key code
-    struct {
-        unsigned long JoystickPosX;                // C2DVector JoystickPos (moved as words)
-        unsigned long JoystickPosY;
-        unsigned char JoystickButton;              // +0x08
-    } Joystick;
-    struct {
-        unsigned long _pad[3];
-        unsigned long MouseMovementX;              // +0x0c (first word of the mouse view)
-    } Mouse;
-};
-class CInputEvent { public:
-    UInputEventData Data;                          // +0x00
-    long            DeviceType;                    // +0x20
-    long            DeviceNumber;                  // +0x24
-    long            Type;                          // +0x28
-    unsigned long   CurrentTime;                   // +0x2c (float, moved as a word)
-    unsigned long   StartTime;                     // +0x30 (float, moved as a word)
-    CInputEvent(const CInputEvent& other);
-};
-
-CInputEvent::CInputEvent(const CInputEvent& other)
+// Header port (HP2, 2026-11-29; R3 debt of Codex row 0x009F57A0): this row defined the copy constructor strongly from a local model,
+//   which clashed (LNK4006) with the pick-any COMDAT that engine/CInputEvent.h's FABLE_RETAIL_PASS31_CINPUTEVENT_COPY_BODY body gives every
+//   includer (Codex 0x009F57A0's copy). The row now takes that shared body (Ego_r.pdb / FableWin.pdb ??0CInputEvent@@QAE@ABV0@@Z; the
+//   UInputEventData copy of FABLE_RETAIL_INPUT_EVENT_UNION_PASS29 copies every union view in turn) and emits it pick-any (GOTCHAS nf86 /
+//   nf88; the 0x004371A0 / 0x0041C780 / 0x00434740 placement form).
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_INPUT_EVENT_UNION_PASS29
+#define FABLE_RETAIL_CINPUTEVENT_COPY
+#define FABLE_RETAIL_PASS31_CINPUTEVENT_COPY_BODY
+#include <new>
+#include "engine/C3DVector.h"
+#include "engine/C2DVector.h"
+#include "engine/CInputEvent.h"
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf86 / nf88): a placement copy through the header's inline copy constructor with inline
+//   expansion switched off for this one helper, so this object emits the constructor out of line as a pick-any COMDAT (retail
+//   0x009E4850 is that out-of-line copy). Internal to this TU (hashed name); never called.
+#pragma inline_depth(0)
+void ReferenceInputEventCopyCtor(void* where, const CInputEvent& other)
 {
-    Data.Raw[0] = other.Data.Raw[0];
-    Data.Raw[0] = other.Data.Raw[0];
-    Data.Raw[1] = other.Data.Raw[1];
-    Data.Raw[2] = other.Data.Raw[2];
-    Data.Raw[3] = other.Data.Raw[3];
-    Data.Raw[4] = other.Data.Raw[4];
-    Data.Raw[5] = other.Data.Raw[5];
-    Data.Raw[6] = other.Data.Raw[6];
-    Data.Raw[7] = other.Data.Raw[7];
-    Data.Key = other.Data.Key;
-    Data.Joystick.JoystickPosX = other.Data.Joystick.JoystickPosX;
-    Data.Joystick.JoystickPosY = other.Data.Joystick.JoystickPosY;
-    Data.Joystick.JoystickButton = other.Data.Joystick.JoystickButton;
-    Data.Mouse.MouseMovementX = other.Data.Mouse.MouseMovementX;
-    DeviceType = other.DeviceType;
-    DeviceNumber = other.DeviceNumber;
-    Type = other.Type;
-    CurrentTime = other.CurrentTime;
-    StartTime = other.StartTime;
+    new (where) CInputEvent(other);
+}
+#pragma inline_depth()
 }

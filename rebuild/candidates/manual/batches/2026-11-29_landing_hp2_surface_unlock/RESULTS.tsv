@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009f2dc0	ACCEPT	?DoUnlock@CVertexBufferWin32@@QAEXXZ	?Unlock@CSurface@@QBEXXZ	HP2 header port (R493-1): self -> the PDB ?Unlock@CSurface@@QBEXXZ (NF494 PROVEN), emitted as the pick-any COMDAT of engine/CSurface.h's inline body (opt-in _LOCK; nf86 / nf88 helper), like its 4 copiers 0x009F3B00 / 0x009F4330 / 0x009F40A0 / 0x009F4360 (all EQ here); leaf raw-equal HEAD v new; strict HEADER_POLICY -> MATCH; strict-leaf graded == leaf; no caller of the old spelling; catalog relabel CSurface::Unlock

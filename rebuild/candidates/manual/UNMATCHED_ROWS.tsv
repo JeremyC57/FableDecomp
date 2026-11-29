@@ -240,7 +240,7 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 0084dc10	NCameraModes::CBase	FrameUpdate	976	parked	DIFFER(950v966)	3	rebuild/candidates/manual/pending/2026-11-11_linux_handQ11/differ/0084dc10.cpp	original
 0084e420	NCameraModes::CBase	CBase	368	parked		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/0084e420.cpp	original
 0084e810	NCameraModes::CBase	AddSubComponent	240	parked		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/hdr/0084e810.cpp	original
-00850a80	CContextSensitiveItemDef	IsValidOverride	2576	reserved (Codex pass 31, 2026-11-28; was: reserved (Codex pass 28, 2026-11-22; Account B agents off it))	DIFFER(2652v2576)	13	rebuild/candidates/manual/pending/2026-11-07_linux_hand826/differ/00850a80.test.cpp	original
+00850a80	CContextSensitiveItemDef	IsValidOverride	2576	landed (2026-11-29, landing hp2; was: reserved (Codex pass 31))	RELOCATION_MATCH	13	rebuild/candidates/manual/pending/2026-11-07_linux_hand826/differ/00850a80.test.cpp	original
 00854180	NCameraModes::CScriptModuleSpline	NCameraModes::CScriptModuleSpline::vfunc_1	400	parked		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/00854180.cpp	gapscan/boundary
 00856310	_global	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	608	parked		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand480/differ/00856310.cpp	original
 00858e00	`anonymousnamespace'	GetHelperPointNamesFromStrikeEventName	576	parked		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand480/differ/00858e00.cpp	original
@@ -395,7 +395,7 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 009f39a0	_global	CSurface_CopySurfaceData	352	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand527/differ/009f39a0.cpp	original
 009f3da0	CSurface	CopyToMemoryB8G8R8A8	592	matched at HEAD, held by A for landing (2026-11-28; was: parked (Codex pass 26 HELD_PICKANY, 2026-11-22; pending/2026-11-22_codex_pass26_open/009f3da0))	DIFFER(589v582)	3	rebuild/candidates/manual/pending/2026-11-11_linux_handQ10/differ/009f3da0.cpp	original
 009f4590	CSurface	SaveAsTGA	896	matched at HEAD, held by A for landing (2026-11-28; was: parked)	DIFFER(916v864)	2	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/009f4590.cpp	original
-009f57a0	CInputManager	?Update@CInputManager@@UAEXXZ	1072	reserved (Codex pass 31, 2026-11-28; was: parked)	DIFFER(813v1072)	4	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5b/differ/009f57a0.cpp	original
+009f57a0	CInputManager	?Update@CInputManager@@UAEXXZ	1072	landed (2026-11-29, landing hp2; was: reserved (Codex pass 31))	RELOCATION_MATCH	4	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5b/differ/009f57a0.cpp	original
 009f73c0	CVsyncCallbackTimer	OnPostSwapScreens	736	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand533/differ/009f73c0.cpp	original
 009fb110	CTexture	SaveToDataStream	736	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand692/differ/009fb110.cpp	gapscan/boundary
 009fb3f0	CTexture	LoadFromDataStream	864	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand692/differ/009fb3f0.cpp	gapscan/boundary

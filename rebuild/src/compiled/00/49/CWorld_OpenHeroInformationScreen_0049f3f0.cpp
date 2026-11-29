@@ -13,6 +13,9 @@
 //   push), its size re-read every pass (its address escaped); the pause is the inline SetAsPaused(true)
 //   (`if (Paused != paused) Paused = paused;`); the vector's inline destructor frees the storage.
 // Layout (engine/CWorld.h, below +0xac retail = PDB): PlayerManager +0x0c, Paused +0xa4.
+// Name fix (HP2, 2026-11-29; unit 0x0049D8F0): the local SetAsPaused is protected, as both PDB sets spell it (?SetAsPaused@CWorld@@IAEX_N@Z),
+//   so any copy this TU emits carries the self's name, not ?SetAsPaused@CWorld@@QAEX_N@Z (the landed libpk row 0x00C1C620's placeholder),
+//   and compares in the retail operand order, so that unreferenced copy is EQ to 0x0049D8F0 (the leaf expands it against a constant).
 extern "C" void __cdecl free(void* p);             // 0x00BFEA14
 enum EPlayerMode { PLAYER_MODE_DUMMY = 0 };
 namespace NHeroInformationScreens {
@@ -65,11 +68,13 @@ class CWorld { public:
     CPlayerManager* PlayerManager;                 // +0x0c
     unsigned char   _pad10[0xa4 - 0x10];
     bool            Paused;                        // +0xa4
+protected:                                         // Ego_r.pdb / FableWin.pdb ?SetAsPaused@CWorld@@IAEX_N@Z (protected; 0x0049D8F0)
     void SetAsPaused(bool paused)
     {
-        if (Paused != paused)
+        if (paused != Paused)                      // the retail operand order of 0x0049D8F0 (`cmp al,[ecx+0A4h]`)
             Paused = paused;
     }
+public:
     void OpenHeroInformationScreen(EPlayerMode mode);
 };
 void CWorld::OpenHeroInformationScreen(EPlayerMode mode)

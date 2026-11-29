@@ -1,0 +1,6 @@
+addr       parity           behav  name
+009f2dc0   WARN STANDIN_LEAF ?Unlock@CSurface@@QBEXXZ (catalog CVertexBufferWin32::DoUnlock; names another function)
+009f2dc0   MATCH            PASS   DoUnlock
+
+WINS: 1
+  009f2dc0 MATCH CVertexBufferWin32::?Unlock@CSurface@@QBEXXZ

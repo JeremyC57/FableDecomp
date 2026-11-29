@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a67410	ACCEPT	?DoUnlock@CVertexBufferWin32@@QAEXXZ	?Unlock@CVolume@@QBEXXZ	HP2 header port (R493-1): self -> the PDB ?Unlock@CVolume@@QBEXXZ (NF494 PROVEN), emitted as the pick-any COMDAT of the local CVolume model's inline body (CVolume has no shared header; the same model as its 3 copiers 0x00A67860 / 0x00A67950 / 0x00A67A20, all EQ here); leaf raw-equal HEAD v new; strict HEADER_POLICY -> MATCH; strict-leaf graded == leaf; no caller of the old spelling; catalog relabel CVolume::Unlock
