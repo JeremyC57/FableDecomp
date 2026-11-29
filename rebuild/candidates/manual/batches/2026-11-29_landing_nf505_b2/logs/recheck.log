@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00404440   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+00404440   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00404440   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00404440   RELOCATION_MATCH PASS   Get
+0042e3ce   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+0042e3ce   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0042e3ce   RELOCATION_MATCH PASS   InstallationComplete
+
+WINS: 2
+  00404440 RELOCATION_MATCH CTBaseSingleton<CFileInstaller>::?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ
+  0042e3ce RELOCATION_MATCH _global::?InstallationComplete@@YIHXZ

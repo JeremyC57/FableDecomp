@@ -30,14 +30,18 @@ template <class T> class CCountedPointer { public:
 
 template <class T> class CTBaseSingleton { public:
     static T& __fastcall Get();
-    static CCountedPointer<T> Instance;           // 0x013CA818 for CFileInstaller
+private:
+    static CCountedPointer<T> PClass;             // 0x013CA818 for CFileInstaller (private static, Ego_d ?PClass@...0V...A)
 };
 
 template <class T> T& __fastcall CTBaseSingleton<T>::Get()
 {
-    if (Instance.Data == 0)
-        Instance = new T;
-    return *Instance.Data;
+    if (PClass.Data == 0)
+        PClass = new T;
+    return *PClass.Data;
 }
 
 template CFileInstaller& __fastcall CTBaseSingleton<CFileInstaller>::Get();
+// Naming (NF505 item 2, F504-9 / R504-10): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V...A)
+// respelled onto the datum 0x013CA818's PDB name, the private static ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+// (Ego_d carved name; engine/CTBaseSingleton.h's member; the landed 0x00599E3F / 0x0098E320 / 0x0059A238 / 0x00404490 bind it). Bytes unchanged.

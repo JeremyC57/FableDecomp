@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A	013ca818	00404440	NF505 B2 (F504-9 / R504-10): 0x00404440 and 0x0042E3CE now bind the PDB datum ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A (pair witnessed by 00599e3f; both witnesses go to DATUM_WITNESSES, R501-1). 0x0042E3CE had no line (hidden binder, R495-2 note only)

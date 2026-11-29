@@ -24,8 +24,9 @@ public:
 template <class T> class CTBaseSingleton {
 public:
     static T& __fastcall Get();                          // 0x00404440 for CFileInstaller (Ego_r / FableWin ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ)
-    static bool Exists() { return Instance.Data != 0; }
-    static CCountedPointer<T> Instance;                  // 0x013CA818 (spelt as the landed 0x0098E320 / 0x00404440)
+    static bool Exists() { return PClass.Data != 0; }
+private:
+    static CCountedPointer<T> PClass;                    // 0x013CA818 (private static, Ego_d ?PClass@...0V...A; as 0x0098E320 / 0x00599E3F)
 };
 
 int __fastcall InstallationComplete()
@@ -34,3 +35,6 @@ int __fastcall InstallationComplete()
         return 0;
     return 1;
 }
+// Naming (NF505 item 2, F504-9 / R504-10): the stand-in public static `Instance` (?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V...A)
+// respelled onto the datum 0x013CA818's PDB name, the private static ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A
+// (Ego_d carved name; engine/CTBaseSingleton.h's member; the landed 0x00599E3F / 0x0098E320 / 0x0059A238 / 0x00404490 bind it). Bytes unchanged.

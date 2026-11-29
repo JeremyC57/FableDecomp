@@ -38633,7 +38633,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?g_AutoTinyThunkObject_013bace8@@3UAutoTinyThunkTarget@@A	013bace8	01229930
 ?g_AutoTinyThunkObject_013bacfc@@3UAutoTinyThunkTarget@@A	013bacfc	01229980
 ?g_AutoTinyThunkObject_013bca28@@3UAutoTinyThunkTarget@@A	013bca28	0122a5a0
-?Instance@?$CTBaseSingleton@VCFileInstaller@@@@2V?$CCountedPointer@VCFileInstaller@@@@A	013ca818	00404440
 _Unlink_0042a34e	0042a34e	00519560
 ??0CPSCBase@@QAE@XZ	0042d9e0	00f344c0
 ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	006a22d0
