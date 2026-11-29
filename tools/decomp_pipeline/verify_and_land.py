@@ -17,7 +17,9 @@ import csv, json, re, subprocess, os, sys
 csv.field_size_limit(10**8)   # a 74 KB function (0x00CBFB7D) is a 150K-character oracle field, over csv's 128K default
 from pathlib import Path
 
-ROOT = Path(os.environ.get("FABLE_ROOT", r"D:\Documents\FableTLC"))
+# Off Windows, an unset FABLE_ROOT means this checkout: the Windows default made `D:\Documents\FableTLC/rebuild/build/landverify`
+# at the repo root of the Linux lane (WORK_ROOT is created at import).
+ROOT = Path(os.environ.get("FABLE_ROOT", r"D:\Documents\FableTLC" if os.name == "nt" else str(Path(__file__).resolve().parents[2])))
 VC = Path(os.environ.get("FABLE_VC71", r"D:\Tools\vc71"))
 # FABLE_WINE=wine runs cl.exe/link.exe and the behaviour executables through Wine (the Linux
 # lane); paths handed to the Windows tools are then spelled Z:\... (see wpath/tool_args).
