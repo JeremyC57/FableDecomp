@@ -781,3 +781,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R503-6: a thin row's hash in the hash-keyed lists covers the thin file and every `../src/compiled/` file it includes
       (`naming_status.row_sha1`).
     - R503-7: the hold on 0x00B21C90 and the RHP6-4 debt for the other three strict rows are confirmed.
+  - **RHP9 (HP9, header health measured):**
+    - RHP9-1: header health paid once (the pool's ceiling went from about 30 to 53 of 252). Header-alone work stops as a stream, the
+      remaining headers stay in debt, and gen_port gets one bounded item.
+    - RHP9-2: a header's own guard may narrow a contract-default gate; as the whole gate it acts on the default branch. Test a bare
+      include HEAD v new: accept if it failed at HEAD or preprocesses the same; otherwise use an explicit per-header opt-in that
+      gen_port defines.
+    - RHP9-3: an extra STL copy is gated by pk against retail at the address the leaf's relocation names. EQ or NOADDR, with a std or
+      PDB symbol, passes; NEQ and leaf-referenced stays a hold.
+    - RHP9-4: no shared-header declaration that no PDB set names. A pick-any self needs its copies EQ: respell only the in-class body.
+    - RHP9-5: T3 lines on a unit's census rows are saved, pulled for the run and restored, each read against the new rows (R499-8).
+    - RHP9-6: vftable slot lists go base first; one base's list serves every class under it.
+    - RHP9-7: a hand edit to a generated header under an opt-in is accepted; equiv over its closure is the gate.
+    - Locks: a compile-only census, link set or pk read takes no lock. Agents lock only what they edit.

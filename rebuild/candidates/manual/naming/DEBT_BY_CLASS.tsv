@@ -298,7 +298,7 @@ NParticleEngine::CPSCEmitterGeneric	00b102c0	strict_header_policy	R502-2	NF503 s
 NScript::CGameflowAssistanceScript	00cf02a0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
 NScript::CQ_BountyHuntScript	00d150f0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
 NScript::CQ_BountyHuntScript	00d151d0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
-NScript::CQ_BountyHuntScript	00d151d0	neq_inline_copy	RHP6-4 / R503-7	NF503 s1: H copies=11 neq=2 | N copies=11 neq=2; the NEQ copy (CScriptThing::IsAlive at 0x004AB130) is not referenced by the leaf
+NScript::CQ_BountyHuntScript	00d151d0	neq_inline_copy	RHP6-4 / R503-7	NF503 s1: H copies=11 neq=2 | N copies=11 neq=2; the NEQ copies (CScriptThing::IsAlive at 0x004AB130, ??8?$CBasicString@D@@QBE_NPBD@Z at 0x004115A0) are not referenced by the leaf
 NScript::CQ_BountyHuntScript	00d17340	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
 NScript::CQ_FireHeartScript::CPuzzleBlockMoon	00d38000	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
 NScript::CQ_FireHeartScript::CPuzzleBlockSun	00d387a0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
@@ -312,3 +312,13 @@ NScript::CV_BordelloScript	00e44a40	strict_header_policy	R502-2	NF503 s1 scope r
 NScript::CV_BordelloScript	00e44cc0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
 NScript::CQ_CinemaTestScript	00f02100	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
 NFractal::CPerlinNoise	00f35ed0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+CCoinGameObstacleDef	0x004DEC1C	strict_header_policy_both	RHP6-1	unit hp9_port_004dec1c: strict HEADER_POLICY HEAD and new; pk: the object defines no other function, so no NEQ copy (R502-2)
+CWifeDef	0x004DDB66	strict_header_policy_both	RHP6-1	unit hp9_port_004ddb66: as 0x004DEC1C
+CTCFlashOnHit	0x007E33A0	strict_header_policy_both	RHP6-1	unit hp9_port_007e33a0: as 0x004DEC1C
+NScript::CQ_TraderEscortScript	0x00E04F10	strict_header_policy_both	RHP6-1	unit hp9_cst_killedby: strict HEADER_POLICY HEAD and new; pk: the only NEQ copy (??8CScriptThing 0x008AAE20) is NEQ at HEAD too and not leaf-reached
+NScript::CQ_NewOakValeIntroScript	0x00DBE4E0	strict_header_policy_both	RHP6-1	unit hp9_cst_killedby: as 0x00E04F10 (no NEQ copy)
+CScriptThing	0x00E04F10	neq_pickany_copy_at_head	RHP6-4	??8CScriptThing@@QBE_NABV0@@Z copy NEQ at 0x008AAE20 HEAD and new, not leaf-reached (operator== inlined in the leaf)
+CCountedPointer<CScriptThing>	0x00E04F10	pickany_hash_families	RHP7-3	??0 / ??1 / ??C copies of CCountedPointer<CScriptThing> exist in landed objects under 2-3 hashes each (HEAD debt); the new copies take the majority hash
+CSpecialEffectsDef	0x0045C8C3	standin_callee	R495-2	binds ?Xfer_0045c8d3@CPersistContext (stand-in) at 0x0045C8D3 HEAD and new; held (HOLDS.tsv)
+CScriptThing	0x00EDCB80	neq_pickany_copy_at_head	RHP6-4	unit hp9_cst_killedby: strict HEADER_POLICY both sides; its only NEQ copy ?IsAlive@CScriptThing@@UBE_NXZ (0x004AB130) is NEQ at HEAD too and not leaf-referenced (R502-2 met)
+CScriptThing	0x00E9DC80	neq_pickany_copy_at_head	RHP6-4	unit hp9_cst_killedby: as 0x00EDCB80

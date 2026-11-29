@@ -1,0 +1,4 @@
+# leaf ?AddRecord@CRecordOwner_00aaf800@@QAEXABUSRecord_00aaf800@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@CRetailVector_00aaf800@@QAEXABUSRecord_00aaf800@@@Z

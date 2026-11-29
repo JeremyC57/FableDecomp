@@ -1,0 +1,2 @@
+control 00e04f10 n0: ??_7CScriptThing@@6B@
+item-1 unit objects (8 rows x HEAD/new = 16): ??_7 / ??_R defined in 0 of 16

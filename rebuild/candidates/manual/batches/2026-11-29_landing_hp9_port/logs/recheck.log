@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0049d910   MATCH            PASS   IsCreatureGenerationEnabledForGroup
+004ddb66   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddb66   RELOCATION_MATCH PASS   Transfer
+004dec1c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dec1c   RELOCATION_MATCH PASS   Transfer
+00633400   MATCH            PASS   InitModeLookThroughWindow
+007e33a0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+007e33a0   WARN STANDIN_LEAF ?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z (catalog OnPostParentRelocation; names another function)
+007e33a0   MATCH            PASS   OnPostParentRelocation
+00929e80   MATCH            PASS   InitStateGroup
+009f8b10   WARN STANDIN_LEAF ??0CRoughFrameCounter@@QAE@XZ (catalog CBaseIntelligentPointer::CBaseIntelligentPointer; names another function)
+009f8b10   MATCH            PASS   CBaseIntelligentPointer
+00aaf590   MATCH            PASS   SetMember_dword0x30_00aaf590
+
+WINS: 8
+  0049d910 MATCH CWorld::?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z
+  004ddb66 RELOCATION_MATCH CWifeDef::?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z
+  004dec1c RELOCATION_MATCH CCoinGameObstacleDef::?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z
+  00633400 MATCH CPlayer::?InitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  007e33a0 MATCH CLandscapeBackgroundSubNodeSplitBranch::?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z
+  00929e80 MATCH CAIStateGroup_ApprenticeHero::?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  009f8b10 MATCH CBaseIntelligentPointer::??0CRoughFrameCounter@@QAE@XZ
+  00aaf590 MATCH _global::?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z

@@ -1,0 +1,3 @@
+00e04f10 ?WatchForPickpocketing@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z -> ?WatchForPickpocketing@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z pairs_same
+00dbe4e0 ?ManageQuestCoreMarkers@CQ_NewOakValeIntroScript@NScript@@QAEXXZ -> ?ManageQuestCoreMarkers@CQ_NewOakValeIntroScript@NScript@@QAEXXZ pairs_same
+004aaaf0 ?M@S@@QAEDH@Z -> ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z pairs_same

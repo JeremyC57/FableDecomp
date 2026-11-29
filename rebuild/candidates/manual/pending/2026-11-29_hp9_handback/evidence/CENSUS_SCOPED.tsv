@@ -1,0 +1,16 @@
+target	kind	row	detail
+0045c8c3	text_K_M_only	-	20 rows name S and Transfer but neither the target nor a table line of it
+004dec1c	text_K_M_only	-	20 rows name S and Transfer but neither the target nor a table line of it
+004ddb66	text_K_M_only	-	20 rows name S and Transfer but neither the target nor a table line of it
+00aaf590	table	00ab2160	?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z
+00aaf590	text_K_M_only	-	49 rows name CObservable and AddExclusiveObserver but neither the target nor a table line of it
+0049d910	table	0074af50	?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z
+0049d910	text_K_M_only	-	73 rows name S and M but neither the target nor a table line of it
+00633400	table	0121af20	?InitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+00633400	text_K_M_only	-	322 rows name T and Hook but neither the target nor a table line of it
+007e33a0	table	00667d30	?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z
+007e33a0	text_K_M_only	-	11 rows name CLandscapeBackgroundSubNodeSplitBranch and OnPostParentRelocation but neither the target nor a table line of it
+00929e80	text_K_M_only	-	73 rows name S and M but neither the target nor a table line of it
+009f8b10	table	00418dca	??0CRoughFrameCounter@@QAE@XZ
+009f8b10	candidate	00418dca	names K, M and the target
+009f8b10	text_K_M_only	-	1086 rows name T and Init but neither the target nor a table line of it

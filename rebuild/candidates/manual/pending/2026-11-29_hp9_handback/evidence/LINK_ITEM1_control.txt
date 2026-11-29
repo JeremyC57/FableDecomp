@@ -1,0 +1,13 @@
+## set 0: 26 objects, duplicates 4 
+  DUP ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z 0074af50.obj 00667d30.obj;
+  DUP ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z 0074b2b0.obj 00667d30.obj;
+  DUP ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ 005f6bd6.obj 005ee146.obj;
+  DUP ?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ 0074af50.obj 0074b2b0.obj;
+## set 1: 27 objects, duplicates 5 
+  DUP ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z 0074af50.obj 00667d30.obj;
+  DUP ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z 0074b2b0.obj 00667d30.obj;
+  DUP ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ 005f6bd6.obj 005ee146.obj;
+  DUP ?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ 0074af50.obj 0074b2b0.obj;
+  DUP ?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z planted_00aaf590_copy.obj 00aaf590.obj;
+## added by set 1: 1
+  NEWDUP ?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z planted_00aaf590_copy.obj 00aaf590.obj;

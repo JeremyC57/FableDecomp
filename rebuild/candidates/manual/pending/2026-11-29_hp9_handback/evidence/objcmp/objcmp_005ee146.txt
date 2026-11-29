@@ -1,0 +1,9 @@
+graded False ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ -> ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ
+leaf_raw_equal True leaf_masked_equal True 61 61
+DEF ??A?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEABW4EHeroAbility@@I@Z - -> pickany/code
+DEF ??ACAbilityVector@@QBEABJK@Z pickany/code -> -
+DEF ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ - -> strong/code
+DEF ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities_Retail@@QBEJXZ strong/code -> -
+DEF ?begin@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEPBW4EHeroAbility@@XZ - -> pickany/code
+DEF ?size@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@CAbilityVector@@QBEKXZ pickany/code -> -

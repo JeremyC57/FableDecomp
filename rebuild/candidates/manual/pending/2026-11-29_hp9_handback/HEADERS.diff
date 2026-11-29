@@ -1,0 +1,74 @@
+--- a/rebuild/include/engine/C3DAnimFileSequenceChunk.h
++++ b/rebuild/include/engine/C3DAnimFileSequenceChunk.h
+@@ -1,7 +1,9 @@
+ // Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_BUILDER_INTERSECTION_PASS29 needs FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22 + FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+ // 1 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+ // (gen_port probe rows 0x00AAF590).
+-#if defined(FABLE_RETAIL_BUILDER_INTERSECTION_PASS29)
++// HP9 (RHP8-2 control): engine/CArray.h included first without FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22 compiled through this
++// block, so the block applies only while CArray.h is not yet configured.
++#if defined(FABLE_RETAIL_BUILDER_INTERSECTION_PASS29) && !defined(FABLE_ENGINE_CARRAY_H)
+ #ifndef FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+ #define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+ #endif
+--- a/rebuild/include/engine/CParticleEmitter.h
++++ b/rebuild/include/engine/CParticleEmitter.h
+@@ -191,7 +191,16 @@
+ class CCharStringData;
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE
++// HP9 opt-in (R503-5, NF503 HEADER_SCOPE.tsv rows 0x00AED010 / 0x00AED140 / 0x00AED1E0 / 0x00AED250 / 0x00AEDDC0 / 0x00AEE940): both PDB
++// sets spell the class NParticleEngine::CParticleEmitter (`class`, as the FABLE_RETAIL_CPARTICLEEMITTER branch above), so this
++// flattened layout is declared there with the same members and offsets; the using-declaration keeps the unqualified name. Default
++// includers are unchanged.
++namespace NParticleEngine {
++class CParticleEmitter { public:
++#else
+ struct CParticleEmitter {
++#endif
+     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char    _base_0x04[0x4];                        // +0x04 flattened base-class subobject(s)
+     unsigned char    ParticleSystems[0xc];                   // +0x08 vector<CCountedPointer<NParticleEngine::CParticleSystem>,std::allocator<CCountedPointer<NParticleEngine::CParticleSystem>_>_>
+@@ -220,6 +229,10 @@
+     float            FadeInStart;                            // +0x164
+     float            FadeInEnd;                              // +0x168
+ };
++#ifdef FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE
++}   // namespace NParticleEngine
++using NParticleEngine::CParticleEmitter;
++#endif
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(175, sizeof(CParticleEmitter) == 0x16c);
+--- a/rebuild/include/engine/CTCStealth.h
++++ b/rebuild/include/engine/CTCStealth.h
+@@ -1,3 +1,12 @@
++// Contract default (HP9, RHP8-3 form): every one of the 35 landed includers defines FABLE_RETAIL_CTCBASE before this header (the
++// CTCBase.h branch the class body needs). Gated on CTCBase.h's own guard, so the default applies only while CTCBase.h is not yet
++// configured (RHP8-2 control: an includer that configures CTCBase.h first without the macro is left as it was); no includer's
++// preprocessed text changes (equiv_check). Lets the header compile alone (gen_port probe row 0x00747020).
++#if !defined(FABLE_ENGINE_CTCBASE_H)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCSTEALTH_H
+ #define FABLE_ENGINE_CTCSTEALTH_H
+ #include "engine/CTCBase.h"
+--- a/rebuild/include/engine/CTCTavernGameCardBase.h
++++ b/rebuild/include/engine/CTCTavernGameCardBase.h
+@@ -1,3 +1,13 @@
++// Contract default (HP9, RHP8-3 form): the class body needs C3DVector.h's packed branch and CTCTavernGame.h's retail branch; the 15
++// landed source includers define FABLE_RETAIL_C3DVECTOR_PACKED and FABLE_RETAIL_CTCTAVERNGAME first. Each default is gated on the
++// configured header's own guard, so it applies only while that header is not yet configured (RHP8-2 control); no includer's
++// preprocessed text changes (equiv_check). Lets the header compile alone (gen_port probe row 0x008F09C0).
++#if !defined(FABLE_ENGINE_C3DVECTOR_H) && !defined(FABLE_RETAIL_C3DVECTOR_PACKED)
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#endif
++#if !defined(FABLE_ENGINE_CTCTAVERNGAME_H) && !defined(FABLE_RETAIL_CTCTAVERNGAME)
++#define FABLE_RETAIL_CTCTAVERNGAME
++#endif
+ #ifndef FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
+ #define FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
+ // CTCTavernGameCardBase (chunk 2016, row 0x007D6870 CTCTavernGameCardPairs::ProcessInput): the base of the tavern card games (RTTI

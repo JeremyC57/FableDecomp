@@ -1,0 +1,30 @@
+address	item	verdict	reason	unit_or_route
+004dec1c	1	ACCEPT	gen_port OK; compiled census clean (evidence/CENSUS_COMPILED.tsv); all object gates PASS; strict HEADER_POLICY both sides (RHP6-1 debt; pk: no other copy)	hp9_port_004dec1c
+004ddb66	1	ACCEPT	as 004dec1c	hp9_port_004ddb66
+00aaf590	1	ACCEPT	gen_port OK; compiled census clean; gates PASS; tracker catalog_standin until CATALOG.tsv is applied	hp9_port_00aaf590
+0049d910	1	ACCEPT	gen_port OK; census clean; gates PASS; strict HEADER_POLICY -> MATCH	hp9_port_0049d910
+00929e80	1	ACCEPT	as 0049d910	hp9_port_00929e80
+00633400	1	ACCEPT	as 0049d910	hp9_port_00633400
+007e33a0	1	ACCEPT	gen_port OK; census clean; gates PASS; strict HEADER_POLICY both sides (RHP6-1 debt; pk: no other copy)	hp9_port_007e33a0
+009f8b10	1	ACCEPT	gen_port OK; census clean; gates PASS (UND delta: __fltused added, the CRT float marker)	hp9_port_009f8b10
+0045c8c3	1	HOLD	all object gates PASS, census clean, but the tracker dry run shows a NEW_SPLIT at 0x0045C8D3: the row binds the stand-in ?Xfer_0045c8d3@CPersistContext where the self is ??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@ (HEAD binding the table never recorded)	respell the callee to CPersistContext::Transfer<CSpecialEffectsStringMap>(CSpecialEffectsStringMap&) (needs a template member declaration in engine/CPersistContext.h)
+005ee146	1	HOLD	whole-set link: the new strong self ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ duplicates landed row 0x005F6BD6's FABLE_FORCEINLINE copy (NEWDUP)	RHP5-9: pk 0x005F6BD6's copy; EQ -> land the self pick-any, NEQ -> port 0x005F6BD6 first
+005ee24b	1	HOLD	gates PASS except def_delta: 2 NOADDR STLport vector<long> pick-any copies (size, begin) not leaf-reached; one has a landed copy of the same hash (0x0074AF50), one has none in the 328 objects compiled	ruling Q3 (RHP7-3 when no landed copy exists)
+00aaf800	1	HOLD	new object carries a NEQ, leaf-referenced STLport copy (vector<CMatrix3x4>::_M_insert_overflow, 305 B)	port: the header's vector<CMatrix3x4> body must equal retail's
+00669390	1	HOLD	still DIFFER(49v58) on the new tree (RHP4-1)	byte-matching work
+00a63140	1	HOLD	name conflict: landed row 0x00662160 already defines the PDB name (HP7)	identity (object order and size)
+0042d9d0	1	HOLD	landed rows write in-class CDefString() bodies (pick-any copies of the new name; RHP5-9 / R493-1, HP7)	pk those rows' copies
+009f1750	1	HOLD	old self ?Get@T@@QAEHXZ is declared by 163 landed rows (evidence/SIGSCAN.tsv); the compiled census was not run	compile and census_binds the 163, then land
+00ac41d0	1	HOLD	HP7's STL-chain hold (declaration population); not regraded	as HP7
+00e04f10	3	ACCEPT	ported onto engine/CScriptThing.h: MsgIsKilledBy copy NEQ -> EQ at 0x004AAAF0, leaf raw-equal, RELOCATION_MATCH PASS HEAD and new, strict HEADER_POLICY both sides	hp9_cst_killedby
+00dbe4e0	3	ACCEPT	as 00e04f10	hp9_cst_killedby
+004aaaf0	3	ACCEPT	HP7's pick-any self: MATCH HEAD and new, strict HEADER_POLICY -> MATCH, strict-leaf MATCH PASS; every landed copy of its name now EQ (0x00D16D00, 0x00D16920, 0x00E04F10, 0x00DBE4E0)	hp9_cst_killedby
+00da7830	3	HOLD	not ported: its local model has no CBaseClass base and a FABLE_FORCEINLINE non-const copy ctor overload next to the out-of-line const copy (0x004ABE90); the header class has one copy ctor (FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY makes every copy inline)	ruling Q4
+004aab30	3	HOLD	waits on 0x00DA7830 (its MsgIsHitBy copy is still NEQ)	cst_wrap_t3 with 0x00DA7830
+00747020	4	OBJECT_GATES_PASS	gen_port OK on the HP9 tree (CTCStealth.h block gated on CTCBase.h's guard); vland HEAD / new MATCH PASS, strict MATCH both, object gates PASS (evidence/GATES_ITEM4.tsv); needs the HP9 CTCStealth.h	owed: definer link (namer 0x006AB5D0), tracker dry run; the table's rival binder spelling at 0x00747020 (witness 0x00664CB0) will leave it narrowed
+008f09c0	4	OBJECT_GATES_PASS	as 0x00747020 (CTCTavernGameCardBase.h); needs the HP9 header	owed: definer link (namers 0x007D5890 / 0x007D5FB0 / 0x007D6870), tracker dry run
+00edc980	3	ACCEPT	HP7's cst_wrap_t3 respell (unchanged): RELOCATION_MATCH PASS both sides, strict RELOCATION_MATCH both, leaf raw-equal, MsgIsKilledBy / MsgIsHitBy copies NEQ -> EQ	hp9_cst_killedby
+00edcb80	3	ACCEPT	as 00edc980; strict HEADER_POLICY both sides (IsAlive copy NEQ at HEAD too, not leaf-referenced: DEBT)	hp9_cst_killedby
+00e6ad20	3	ACCEPT	as 00edc980	hp9_cst_killedby
+00e9dc80	3	ACCEPT	as 00edcb80	hp9_cst_killedby
+-	4	HEADER_ONLY	engine/CParticleEmitter.h FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE (R503-5): no compiled user yet; NF503's 6 rows (0x00AED010 0x00AED140 0x00AED1E0 0x00AED250 0x00AEDDC0 0x00AEE940) not regenerated	owed: gen502 over the 6 with the opt-in

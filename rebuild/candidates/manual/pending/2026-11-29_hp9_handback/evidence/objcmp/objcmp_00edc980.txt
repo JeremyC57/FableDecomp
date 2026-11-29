@@ -1,0 +1,5 @@
+graded True ?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 505 505
+DEF ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ - -> pickany/code
+BODY_DIFF ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z 20 17
+BODY_DIFF ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z 20 17

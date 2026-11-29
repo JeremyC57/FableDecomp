@@ -1,0 +1,18 @@
+# leaf ?AddMatrix@C3DAnimFileSequenceChunk@@QAEXABVCMatrix3x4@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@VCMatrix3x4@@V1@@std@@YAXPAVCMatrix3x4@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@IAEXPAVCMatrix3x4@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCMatrix3x4@@@std@@QAEPAVCMatrix3x4@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCMatrix3x4@@@std@@QAEXPAVCMatrix3x4@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	y	??$__uninitialized_copy@PAVCMatrix3x4@@PAV1@@std@@YAPAVCMatrix3x4@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$__uninitialized_fill_n@PAVCMatrix3x4@@IV1@@std@@YAPAVCMatrix3x4@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCMatrix3x4@@@std@@YAXPAVCMatrix3x4@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCMatrix3x4@@@std@@YAXPAVCMatrix3x4@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCMatrix3x4@@V1@@std@@YAXPAVCMatrix3x4@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCMatrix3x4@@@std@@YAXPAVCMatrix3x4@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@IAEXXZ
+NEQ	NEQ	00aafe50	a	pickany	297	305	y	y	?_M_insert_overflow@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@IAEXPAVCMatrix3x4@@ABV3@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$vector@VCMatrix3x4@@V?$allocator@VCMatrix3x4@@@std@@@std@@QAEXABVCMatrix3x4@@@Z

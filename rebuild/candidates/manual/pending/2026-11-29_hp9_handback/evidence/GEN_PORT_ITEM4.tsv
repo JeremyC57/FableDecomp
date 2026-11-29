@@ -1,0 +1,3 @@
+address	verdict	reason	class	header	macros
+00747020	OK	-	CTCStealth	engine/CTCStealth.h	-
+008f09c0	OK	-	CTCTavernGameCardBase	engine/CTCTavernGameCardBase.h	-

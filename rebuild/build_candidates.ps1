@@ -47374,7 +47374,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aaf590'
-        Module = '_global'
+        Module = 'C3DAnimFileSequenceChunk'
         Source = '00/aa/CObservable_AddExclusiveObserver_00aaf590.cpp'
         TestSource = '00/aa/CObservable_AddExclusiveObserver_00aaf590_test.cpp'
         PassPattern = 'EXCLUSIVE_OBS_OK'
@@ -121015,7 +121015,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f8b10'
-        Module = 'CBaseIntelligentPointer'
+        Module = 'CRoughFrameCounter'
         Source = '00/9f/CBaseIntelligentPointer_CBaseIntelligentPointer_009f8b10.cpp'
         TestSource = '00/9f/CBaseIntelligentPointer_CBaseIntelligentPointer_009f8b10_test.cpp'
         PassPattern = 'PASS_009f8b10'
@@ -126778,7 +126778,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007e33a0'
-        Module = 'CLandscapeBackgroundSubNodeSplitBranch'
+        Module = 'CTCFlashOnHit'
         Source = '00/7e/CLandscapeBackgroundSubNodeSplitBranch_OnPostParentRelocation_007e33a0.cpp'
         TestSource = '00/7e/CLandscapeBackgroundSubNodeSplitBranch_OnPostParentRelocation_007e33a0_test.cpp'
         PassPattern = 'POST_PARENT_RELOCATION PASS'

@@ -1,0 +1,9 @@
+# leaf ?WatchForPickpocketing@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+EQ	EQ	006e7b40	b	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004aaaf0	o	pickany	17	17	n	n	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+NEQ	NEQ	008aae20	b	pickany	22	22	n	n	??8CScriptThing@@QBE_NABV0@@Z
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z

@@ -1,0 +1,11 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_WatchForPickpocketing_00e04f10.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/e0/NScriptCQTraderEscortScript_WatchForPickpocketing_00e04f10_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_ManageQuestCoreMarkers_00dbe4e0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/db/NScriptCQNewOakValeIntroScript_ManageQuestCoreMarkers_00dbe4e0_test.cpp
+FAIL /home/user/FableDecomp/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp /home/user/FableDecomp/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp:160:37: error: deleted function '~CCorneredGuard' cannot override a non-deleted function
+TOOLCHAIN_ONLY /home/user/FableDecomp/rebuild/tests/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830_test.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71/include/ostream:51:16: error: invalid operands to binary expression ('fmtflags' (aka 'int') and 'ios_base
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CScriptThing_MsgIsKilledBy_004aaaf0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/4a/CScriptThing_MsgIsKilledBy_004aaaf0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CScriptThing_MsgIsHitBy_004aab30.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/4a/CScriptThing_MsgIsHitBy_004aab30_test.cpp
+PRE_DONE

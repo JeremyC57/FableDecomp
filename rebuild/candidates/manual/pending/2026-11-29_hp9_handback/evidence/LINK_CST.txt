@@ -1,0 +1,5 @@
+## set 0: 123 objects, duplicates 1 
+  DUP ?Compare_00411570@@YIJPBD0@Z 00e2e520.obj 008d04e0.obj;
+## set 1: 123 objects, duplicates 1 
+  DUP ?Compare_00411570@@YIJPBD0@Z 00e2e520.obj 008d04e0.obj;
+## added by set 1: 0

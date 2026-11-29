@@ -1,0 +1,4 @@
+# leaf ?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEPBW4EHeroAbility@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEABW4EHeroAbility@@I@Z

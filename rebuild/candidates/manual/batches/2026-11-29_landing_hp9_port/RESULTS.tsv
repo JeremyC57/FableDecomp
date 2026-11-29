@@ -1,0 +1,9 @@
+address	verdict	old	new	reason
+004dec1c	ACCEPT	?Transfer@S@@QAEXPAVCPersistContext@@@Z	?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)
+004ddb66	ACCEPT	?Transfer@S@@QAEXPAVCPersistContext@@@Z	?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)
+00aaf590	ACCEPT	?AddExclusiveObserver@CObservable@@QAEXPAVCObserver@@@Z	?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)
+0049d910	ACCEPT	?M@S@@QAEHI@Z	?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)
+00929e80	ACCEPT	?M@S@@QAEXHH@Z	?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)
+00633400	ACCEPT	?Hook@T@@QAEXHH@Z	?InitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)
+007e33a0	ACCEPT	?OnPostParentRelocation@CLandscapeBackgroundSubNodeSplitBranch@@QAEXPAVCLandscapeBackgroundTreeNode@@@Z	?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)
+009f8b10	ACCEPT	?Init@T@@QAEPAU1@XZ	??0CRoughFrameCounter@@QAE@XZ	HP9 item 1: gen_port local-model port (a census hold of HP7 / HP8, now cleared by a compiled old-spelling census)

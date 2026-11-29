@@ -1,0 +1,4 @@
+graded False ?Transfer@S@@QAEXPAVCPersistContext@@@Z -> ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z - -> strong/code
+DEF ?Transfer@S@@QAEXPAVCPersistContext@@@Z strong/code -> -

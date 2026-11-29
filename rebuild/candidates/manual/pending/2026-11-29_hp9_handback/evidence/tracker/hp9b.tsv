@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0049d910	split_fixable	agree_pdb	2	1	unit:0049d910	?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z (0074af50,self)
+CHANGED	004ddb66	rtti_identified	agree_pdb	1	1	unit:004ddb66	?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z (self)
+CHANGED	004dec1c	rtti_identified	agree_pdb	1	1	unit:004dec1c	?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z (self)
+SPLIT_CLOSED	00633400	split_fixable	agree_pdb	2	1	unit:00633400	?InitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	007e33a0	split_fixable	agree_pdb	2	1	unit:007e33a0	?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z (00667d30,self)
+CHANGED	00929e80	rtti_identified	agree_pdb	1	1	unit:00929e80	?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature@@@Z (self)
+SPLIT_CLOSED	009f8b10	split_fixable	agree_pdb	2	1	unit:009f8b10	??0CRoughFrameCounter@@QAE@XZ (00418dca,self)
+SPLIT_CLOSED	00aaf590	split_fixable	catalog_standin	2	1	unit:00aaf590	?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z (00ab2160,self)

@@ -1,0 +1,4 @@
+graded False ?OnPostParentRelocation@CLandscapeBackgroundSubNodeSplitBranch@@QAEXPAVCLandscapeBackgroundTreeNode@@@Z -> ?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 13 13
+DEF ?OnPostParentRelocation@CLandscapeBackgroundSubNodeSplitBranch@@QAEXPAVCLandscapeBackgroundTreeNode@@@Z strong/code -> -
+DEF ?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z - -> strong/code

@@ -1,0 +1,9 @@
+address	item	reason	route	ruling
+0x0045C8C3	HP9 item 1 (gen_port census row)	object gates and compiled census clean, but the tracker dry run shows a NEW_SPLIT at 0x0045C8D3: the row binds ?Xfer_0045c8d3@CPersistContext@@QAEXPAX@Z where 0x0045C8D3's self is ??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z (a HEAD binding the table never recorded)	respell the call to the template member (declare template<class T> void Transfer(T&) in engine/CPersistContext.h under an opt-in), then regrade	R495-2 / R502-2
+0x005EE146	HP9 item 1	the new strong self duplicates landed row 0x005F6BD6's FABLE_FORCEINLINE copy (whole-set link NEWDUP)	RHP5-9: pk 0x005F6BD6's copy; EQ -> land the self pick-any; NEQ -> port 0x005F6BD6 first	R493-1 / RHP5-9
+0x005EE24B	HP9 item 1	2 NOADDR STLport pick-any copies (vector<long>::size / begin), not leaf-reached; begin has a landed copy of the same hash (0x0074AF50), size has none in 328 compiled objects	ruling RQ3	RHP7-3
+0x00AAF800	HP9 item 1	the new object carries a NEQ leaf-referenced STLport copy (vector<CMatrix3x4>::_M_insert_overflow, 305 B)	the header's vector body for CMatrix3x4 must equal retail's, or keep the local model	R491-6
+0x00669390	HP9 item 1	still grades DIFFER(49v58) on the new tree	byte-matching work, not naming	RHP4-1
+0x009F1750	HP9 item 1	old self ?Get@T@@QAEHXZ is declared without a body by 163 landed rows (evidence/SIGSCAN.tsv); compiled census not run	compile + census_binds the 163 (one background batch), then land	RHP6-2
+0x00DA7830	HP9 item 3	not ported: the local model has no CBaseClass base and a FABLE_FORCEINLINE non-const copy ctor next to the out-of-line const copy 0x004ABE90; engine/CScriptThing.h has one copy ctor (FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY makes every copy inline)	ruling RQ4	RHP8-5
+0x004AAB30	HP9 item 3 (cst_wrap_t3 self)	its copy in 0x00DA7830 is still NEQ	lands with cst_wrap_t3 once 0x00DA7830 is ported	RHP8-5

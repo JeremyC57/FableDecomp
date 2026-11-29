@@ -1,0 +1,5 @@
+# leaf ?ManageQuestCoreMarkers@CQ_NewOakValeIntroScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	004aaaf0	o	pickany	17	17	n	n	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z

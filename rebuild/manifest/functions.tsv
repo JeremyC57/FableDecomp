@@ -23087,7 +23087,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e3290	GetSubDef<CCameraCollisionDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 007e3350	`scalar_deleting_destructor'	CTCCameraCollision	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CLandscapeBackgroundPatch_vectordeletingdestructor_007e3350.cpp
 007e3370	~CTCCameraCollision	CTCCameraCollision	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
-007e33a0	OnPostParentRelocation	_global	__thiscall	void	2	CLandscapeBackgroundSubNodeSplitBranch *,CLandscapeBackgroundTreeNode *	1	yes	accepted									
+007e33a0	SetLifeTime	CTCFlashOnHit	__thiscall	void	2	CLandscapeBackgroundSubNodeSplitBranch *,CLandscapeBackgroundTreeNode *	1	yes	accepted									
 007e33b0	FrameUpdate	CTCFlashOnHit	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e3420	~CTCFlashOnHit	CTCFlashOnHit	__thiscall	void	1	CTCFlashOnHit *	1	yes	accepted									
 007e3450	CTCDeadShotInThingTracker	CTCDeadShotInThingTracker	__thiscall	undefined	2	CTCDeadShotInThingTracker *,CThing *	0	yes	accepted									
@@ -35411,7 +35411,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f8ab0	list	std::list<T_0x38_009f8ab0>	unknown	undefined	0		0	yes	accepted									
 009f8ad0	~list	std::list<T_009f8ad0>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CActiveFile_OnReadFinished_009f8ad0.cpp
 009f8af0	`scalar_deleting_destructor'	CGraphicBankManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CLandscapeBackgroundPatch_vectordeletingdestructor_009f8af0.cpp
-009f8b10	CBaseIntelligentPointer	CBaseIntelligentPointer	__thiscall	undefined	1	CBaseIntelligentPointer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CBaseIntelligentPointer_CBaseIntelligentPointer_009f8b10.cpp
+009f8b10	CRoughFrameCounter	CRoughFrameCounter	__thiscall	undefined	1	CBaseIntelligentPointer *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CBaseIntelligentPointer_CBaseIntelligentPointer_009f8b10.cpp
 009f8ba0	NewFrame	CRoughFrameCounter	__thiscall	void	1	CRoughFrameCounter *	1	yes	accepted									
 009f8c10	Nop_ret0_009f8c10	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\E2_E2_009f8c10.cpp
 009f8c60	CProfile	CProfile	__thiscall	undefined	1	CProfile *	0	yes	accepted									
@@ -39105,7 +39105,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aaef40	CCountedPointer_Release_00aaef40	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00aaef40.cpp
 00aaef80	CCountedPointer_Release_00aaef80	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00aaef80.cpp
 00aaf1e0	InitialiseFromMatrix	C3DKeyframe	__thiscall	bool	2	C3DKeyframe *,CMatrix3x4 *	1	yes	accepted									
-00aaf590	SetMember_dword0x30_00aaf590	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CObservable_AddExclusiveObserver_00aaf590.cpp
+00aaf590	SetParentIndex	C3DAnimFileSequenceChunk	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CObservable_AddExclusiveObserver_00aaf590.cpp
 00aaf5b0	GetChunkInfo	C3DAnimFileSequenceChunk	__thiscall	CCharString const	1	C3DAnimFileSequenceChunk *	1	yes	accepted									
 00aaf650	WriteToFile	C3DAnimFileSequenceChunk	__thiscall	void	3	C3DAnimFileSequenceChunk *,CDataOutputStream *,CChunkedFileSaver *	1	yes	accepted									
 00aaf730	C3DAnimFileSequenceChunk	C3DAnimFileSequenceChunk	__thiscall	undefined	1	C3DAnimFileSequenceChunk *	0	yes	accepted									

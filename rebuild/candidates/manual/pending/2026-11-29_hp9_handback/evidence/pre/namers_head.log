@@ -1,0 +1,27 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/66/CDefClassBase_GetSubDefCSpecialEffectsDef_00669580.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/66/CDefClassBase_GetSubDefCSpecialEffectsDef_00669580_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/8f/CDefClassBase_GetSubDefCCoinGameObstacleDef_008f01b0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/8f/CDefClassBase_GetSubDefCCoinGameObstacleDef_008f01b0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/6d/CDefClassBase_GetSubDefCWifeDef_006d3dc0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/6d/CDefClassBase_GetSubDefCWifeDef_006d3dc0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/74/CTCCreatureGenerator_CreateCreatures_0074b2b0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/74/CTCCreatureGenerator_CreateCreatures_0074b2b0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/01/21/CPlayer_dynamicinitializerforPlayerModeInfo_0121af20.cpp
+FAIL /home/user/FableDecomp/rebuild/tests/01/21/CPlayer_dynamicinitializerforPlayerModeInfo_0121af20_test.cpp /home/user/FableDecomp/rebuild/tests/01/21/CPlayer_dynamicinitializerforPlayerModeInfo_0121af20_test.cpp:162:2: error: no matching function for call to '_assert'
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/66/CThingCreatureBase_OnHit_00667d30.cpp
+FAIL /home/user/FableDecomp/rebuild/tests/00/66/CThingCreatureBase_OnHit_00667d30_test.cpp /home/user/FableDecomp/rebuild/tests/00/66/CThingCreatureBase_OnHit_00667d30_test.cpp:6725:53: error: no matching function for call to '_assert'
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/7e/CTCFlashOnHit_CTCFlashOnHit_007e3420.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/7e/CTCFlashOnHit_CTCFlashOnHit_007e3420_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/41/CMainGameComponent_ForceRender_004164e0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/41/CMainGameComponent_ForceRender_004164e0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/41/CMainGameComponent_Render_00417001.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/41/CMainGameComponent_Render_00417001_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/41/CMainGameComponent_Run_004189c2.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/41/CMainGameComponent_Run_004189c2_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CRoughFrameCounter_NewFrame_009f8ba0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/9f/CRoughFrameCounter_NewFrame_009f8ba0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/5f/CTCInventoryAbilities_SetAbilityAsAvailable_005f6bd6.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/5f/CTCInventoryAbilities_SetAbilityAsAvailable_005f6bd6_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/65/NPlayerGuiCDrawAbilityButtons_Draw_00651b04_test.cpp
+PRE_DONE

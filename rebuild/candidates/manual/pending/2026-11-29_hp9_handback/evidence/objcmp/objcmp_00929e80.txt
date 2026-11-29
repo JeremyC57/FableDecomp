@@ -1,0 +1,4 @@
+graded False ?M@S@@QAEXHH@Z -> ?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature@@@Z - -> strong/code
+DEF ?M@S@@QAEXHH@Z strong/code -> -

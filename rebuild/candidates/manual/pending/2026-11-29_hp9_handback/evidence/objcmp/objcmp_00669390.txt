@@ -1,0 +1,14 @@
+graded False ?ClearHandle@CViewport@@QAEXXZ -> ?ClearPrimitives@CTCEmoteIcon@@QAEXXZ
+leaf_raw_equal False leaf_masked_equal False 58 49
+DEF ??4CCountedPointer@@QAEAAU0@PAUCCountedObject@@@Z pickany/code -> -
+DEF ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ - -> pickany/code
+DEF ?Clear@CEnginePrimitiveHandle@@QAEXXZ - -> pickany/code
+DEF ?Clear@CHandle@@QAEXXZ pickany/code -> -
+DEF ?ClearHandle@CViewport@@QAEXXZ strong/code -> -
+DEF ?ClearPrimitives@CTCEmoteIcon@@QAEXXZ - -> strong/code
+DEF ?GetRefCount@CCountedPointer@@QBEJXZ pickany/code -> -
+DEF ?GetRefCount@CIVCountedPointeeBase@@QBEJXZ - -> pickany/code
+DEF ?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ - -> pickany/code
+DEF ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ - -> pickany/code
+DEF ?Release@CCountedPointer@@QAEXXZ pickany/code -> -
+DEF ?Release@CIVCountedPointeeBase@@QBEJXZ - -> pickany/code

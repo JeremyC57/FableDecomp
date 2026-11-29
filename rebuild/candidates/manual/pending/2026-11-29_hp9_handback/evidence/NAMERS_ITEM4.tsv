@@ -1,0 +1,3 @@
+self	member	n	rows
+00747020	CTCStealth::GetSneakingSpeed	1	006ab5d0
+008f09c0	CTCTavernGameCardBase::SelectCard	3	007d5890,007d5fb0,007d6870

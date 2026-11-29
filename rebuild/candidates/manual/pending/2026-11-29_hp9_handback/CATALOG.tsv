@@ -1,0 +1,7 @@
+address	field	old	new	note
+00aaf590	Module	_global	C3DAnimFileSequenceChunk	the self is now C3DAnimFileSequenceChunk::SetParentIndex (HP9 unit hp9_port_00aaf590); tracker reads catalog_standin until applied (RHP8-7)
+00aaf590	auto-re-candidates name	_global::SetMember_dword0x30_00aaf590	C3DAnimFileSequenceChunk::SetParentIndex	same
+007e33a0	Module	CLandscapeBackgroundSubNodeSplitBranch	CTCFlashOnHit	the self is now CTCFlashOnHit::SetLifeTime (HP9 unit hp9_port_007e33a0); RHP6-7
+007e33a0	auto-re-candidates name	OnPostParentRelocation	CTCFlashOnHit::SetLifeTime	same
+009f8b10	Module	CBaseIntelligentPointer	CRoughFrameCounter	the self is now CRoughFrameCounter::CRoughFrameCounter (HP9 unit hp9_port_009f8b10); RHP6-7
+009f8b10	auto-re-candidates name	CBaseIntelligentPointer::CBaseIntelligentPointer	CRoughFrameCounter::CRoughFrameCounter	same

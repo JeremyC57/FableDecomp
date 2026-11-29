@@ -6728,7 +6728,7 @@ address	name	length	bytes
 00a76500	CNavNavigableLeafNode::GetMemoryUsage	26	8b442404ff008b44240cff000fbe41188d048520000000c21000
 00a7dad0	CThingComponentSet::~CThingComponentSet	26	568bf18b0650e84110180083c404c70600000000c64604005ec3
 00a7daf0	CThingComponentSet::~CThingComponentSet	26	568bf18b0650e82110180083c404c70600000000c64604005ec3
-00aaf590	_global::SetMember_dword0x30_00aaf590	10	8b442404894130c20400
+00aaf590	C3DAnimFileSequenceChunk::SetParentIndex	10	8b442404894130c20400
 00abfdc0	C3DMeshFileMaterialExtChunk::GetSelfIllumination	4	8b4110c3
 00ac7030	QuadricOptimiserInternals::COptimisedFace::IsDegenerate	26	8b41048b113bd0740e8b49083bc174073bca740332c0c3b001c3
 00ae0050	CParticleProgram::SetupSimulation	26	8b44240883c10850518b4c240ce8aef5ffff84c00f95c0c20800
@@ -13686,7 +13686,7 @@ address	name	length	bytes
 009e4d90	CDriveManager::~CDriveManager	7	c701ecaf2901c3
 009f1720	CGameEventPackageSet::Clear	7	c70100000000c3
 009f5de9	Catch@009f5de9	6	b8ef5d9f00c3
-009f8b10	CBaseIntelligentPointer::CBaseIntelligentPointer	16	8bc1c70000000000c7400400000000c3
+009f8b10	CRoughFrameCounter::CRoughFrameCounter	16	8bc1c70000000000c7400400000000c3
 00a44610	CASuspendableProcess::~CASuspendableProcess	5	e9eb5cf5ff
 00aa7540	CChunkedFileLoader::~CChunkedFileLoader	7	c70164e42901c3
 00aa7580	_global::Dtor_SharedBaseOf2_00aa7580	7	c7016ce42901c3
@@ -18097,7 +18097,7 @@ address	name	length	bytes
 00a5f6a0	CStreamingFontBankStateBlock::CreateCRC	12	6a108d410450e8a512faffc3
 00a62580	CShaderBankStateBlock::CreateCRC	12	6a088d410450e8c5e3f9ffc3
 00a63890	CFontBankStateBlock::CreateCRC	12	6a0c8d410450e8b5d0f9ffc3
-007e33a0	OnPostParentRelocation	13	8b442404894118894114c20400
+007e33a0	CTCFlashOnHit::SetLifeTime	13	8b442404894118894114c20400
 00416231	CMainGameComponent::GetCurrentGameTime	13	568bf1e887b95c00dc66605ec3
 006bf7b0	BoughtSomething	13	568bf1e8b8e0ddff8946345ec3
 00749dd0	SetAsActive	14	8a44240488414cc6415c00c20400

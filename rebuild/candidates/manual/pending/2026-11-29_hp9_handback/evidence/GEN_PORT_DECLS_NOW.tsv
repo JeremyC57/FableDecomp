@@ -1,0 +1,105 @@
+address	verdict	reason	class	header	macros
+0042d437	HOLD	HEADER_ALONE_FAILS	CTCInventoryTrade	engine/CTCInventoryTrade.h	-
+0042d44a	HOLD	HEADER_ALONE_FAILS	CTCInventoryTrade	engine/CTCInventoryTrade.h	-
+0043368c	HOLD	HEADER_ALREADY_INCLUDED	CStartupDefinitionManager	engine/CStartupDefinitionManager.h	-
+00437660	HOLD	FIELD_NO_EXACT_MAP(sub@0x198)	CPlayerGui	engine/CPlayerGui.h	-
+00437860	HOLD	FIELD_NO_EXACT_MAP(sub@0x160)	CPlayerGui	engine/CPlayerGui.h	-
+00437880	HOLD	FIELD_NO_EXACT_MAP(sub@0x160)	CPlayerGui	engine/CPlayerGui.h	-
+00437930	HOLD	FIELD_NO_EXACT_MAP(sub@0x1a8)	CPlayerGui	engine/CPlayerGui.h	-
+004379b0	HOLD	FIELD_NO_EXACT_MAP(sub@0x1e8)	CPlayerGui	engine/CPlayerGui.h	-
+00437a10	HOLD	FIELD_NO_EXACT_MAP(sub@0x1d8)	CPlayerGui	engine/CPlayerGui.h	-
+00437d00	HOLD	FIELD_NO_EXACT_MAP(sub@0x210)	CPlayerGui	engine/CPlayerGui.h	-
+00449b40	HOLD	ROW_CLANG_FAIL:no matching function for call to 'FableSpellWrap_6a4dd0'	CPlayerManager	engine/CPlayerManager.h	-
+0046fe8a	HOLD	STANDIN_OTHER_MEMBER_USED	CAppearanceModifierGraphics	engine/CAppearanceModifierGraphics.h	-
+0046fee9	HOLD	STANDIN_OTHER_MEMBER_USED	CAppearanceModifierGraphics	engine/CAppearanceModifierGraphics.h	-
+00494380	HOLD	HEADER_ALONE_FAILS	CFrontendGameComponent	engine/CFrontendGameComponent.h	-
+0049d830	HOLD	HEADER_ALREADY_INCLUDED	CWorld	engine/CWorld.h	-
+0049e200	HOLD	HEADER_ALREADY_INCLUDED	CWorld	engine/CWorld.h	-
+004af6d0	HOLD	STANDIN_OTHER_MEMBER_USED	CQuestManager	engine/CQuestManager.h	-
+004afdd0	HOLD	FIELD_NO_EXACT_MAP(m_groups@0x38)	CQuestManager	engine/CQuestManager.h	-
+004b14f0	HOLD	FIELD_NO_EXACT_MAP(m_params@0x58)	CQuestManager	engine/CQuestManager.h	-
+004fb330	HOLD	HEADER_ALREADY_INCLUDED	CWorldMap	engine/CWorldMap.h	-
+004fcfc0	HOLD	ROW_CLANG_FAIL:'_M_start' is a protected member of 'std::_Vector_base<CMapInfo, std::allocator<	CWorldMap	engine/CWorldMap.h	-
+004ff390	HOLD	STANDIN_OTHER_MEMBER_USED	CWorldMap	engine/CWorldMap.h	-
+0051df60	HOLD	HEADER_ALONE_FAILS	CThingManager	engine/CThingManager.h	-
+0051df70	HOLD	HEADER_ALONE_FAILS	CThingManager	engine/CThingManager.h	-
+0051dff0	HOLD	HEADER_ALONE_FAILS	CThingManager	engine/CThingManager.h	-
+0057a730	HOLD	FIELD_NO_EXACT_MAP(Stamina@0x58)	CTCHeroStats	engine/CTCHeroStats.h	-
+0057a774	HOLD	FIELD_NO_EXACT_MAP(Money@0x3c)	CTCHeroStats	engine/CTCHeroStats.h	-
+0057ab6a	HOLD	FIELD_NO_EXACT_MAP(RenownLevel@0x70)	CTCHeroStats	engine/CTCHeroStats.h	-
+0057ac4b	HOLD	STANDIN_OTHER_MEMBER_USED	CTCHeroStats	engine/CTCHeroStats.h	-
+0057adb8	HOLD	FIELD_NO_EXACT_MAP(TrainingStatus@0x114)	CTCHeroStats	engine/CTCHeroStats.h	-
+0057adf7	HOLD	SIG_CV_OR_VIRTUAL	CTCHeroStats	engine/CTCHeroStats.h	-
+0057cb4b	HOLD	SIG_CV_OR_VIRTUAL	CTCHeroStats	engine/CTCHeroStats.h	-
+005da540	HOLD	HEADER_ALREADY_INCLUDED	CTCWeapon	engine/CTCWeapon.h	-
+005da5a0	HOLD	HEADER_ALREADY_INCLUDED	CTCWeapon	engine/CTCWeapon.h	-
+005fa900	HOLD	HEADER_ALONE_FAILS	CTCInventoryMap	engine/CTCInventoryMap.h	-
+00661f20	HOLD	K_LAYOUT	CThingCreatureBase	engine/CThingCreatureBase.h	-
+00662030	HOLD	ROW_CLANG_FAIL:no member named 'm_value' in 'CDefPointeeBase'	CThingCreatureBase	engine/CThingCreatureBase.h	-
+0066f060	HOLD	HEADER_ALREADY_INCLUDED	CInputTypeMouseButtonEvent	engine/CInputTypeMouseButtonEvent.h	-
+006a4d10	HOLD	ROW_CLANG_FAIL:reference to type 'const C3DVector' could not bind to an rvalue of type 'CTCPhys	CThingPhysical	engine/CThingPhysical.h	-
+006b8370	HOLD	SIG_CV_OR_VIRTUAL	CEnvironmentSpellEffectInterpolator	engine/CEnvironmentSpellEffectInterpolator.h	-
+006cba00	HOLD	HEADER_ALREADY_INCLUDED	CTCCreatureNavigation	engine/CTCCreatureNavigation.h	-
+006d5ac0	HOLD	FIELD_NO_EXACT_MAP(sub@0x1a8)	CThingAICreature	engine/CThingAICreature.h	-
+006d8ad0	HOLD	HEADER_ALREADY_INCLUDED	CTCHeroExperience	engine/CTCHeroExperience.h	-
+006e5690	HOLD	K_LAYOUT	CScriptConversation	engine/CScriptConversation.h	-
+00702560	HOLD	HEADER_ALREADY_INCLUDED	CTCQuestCard	engine/CTCQuestCard.h	-
+0070d900	HOLD	ROW_CLANG_FAIL:no member named 'Push' in 'std::list<CAnimSet>'	CAnimateThing	engine/CAnimateThing.h	-
+007330f0	HOLD	HEADER_ALREADY_INCLUDED	CTCCombat	engine/CTCCombat.h	-
+00733230	HOLD	HEADER_ALREADY_INCLUDED	CTCCombat	engine/CTCCombat.h	-
+00749d60	HOLD	HEADER_ALONE_FAILS	CTCCreatureGenerator	engine/CTCCreatureGenerator.h	-
+0078be70	HOLD	ROW_CLANG_FAIL:no member named 'SuperRumbleLevel' in 'CDefPointeeBase'	CTCBerserk	engine/CTCBerserk.h	-
+0078bef0	HOLD	ROW_CLANG_FAIL:no member named 'm_value' in 'CDefPointeeBase'	CTCBerserk	engine/CTCBerserk.h	-
+0079c660	HOLD	HEADER_ALREADY_INCLUDED	CTCBulletTime	engine/CTCBulletTime.h	-
+0079f680	HOLD	HEADER_ALONE_FAILS	CTCWillLightning	engine/CTCWillLightning.h	-
+007c5440	HOLD	FIELD_NO_EXACT_MAP(f@0x3c)	CTCGhostSword	engine/CTCGhostSword.h	-
+007cbee0	HOLD	ROW_CLANG_FAIL:redefinition of 'CBaseObject'	CTCMultiArrow	engine/CTCMultiArrow.h	-
+007e0670	HOLD	HEADER_ALONE_FAILS	CTCHeroSpecialMovement	engine/CTCHeroSpecialMovement.h	-
+007e0700	HOLD	HEADER_ALONE_FAILS	CTCHeroSpecialMovement	engine/CTCHeroSpecialMovement.h	-
+007fde60	HOLD	HEADER_ALONE_FAILS	CTCAISummon	engine/CTCAISummon.h	-
+007fec10	HOLD	FIELD_NO_EXACT_MAP(f0c@0xc)	CTCUserActionPointBase	engine/CTCUserActionPointBase.h	-
+0082e250	HOLD	HEADER_ALONE_FAILS	CScriptedMapBrush	engine/CScriptedMapBrush.h	-
+0082e280	HOLD	HEADER_ALONE_FAILS	CScriptedMapBrush	engine/CScriptedMapBrush.h	-
+008300f0	HOLD	FIELD_BITFIELD	CThingAICreature	engine/CThingAICreature.h	-
+008abbf0	HOLD	HEADER_ALREADY_INCLUDED	CTCStockItem	engine/CTCStockItem.h	-
+008b0640	HOLD	STANDIN_OTHER_MEMBER_USED	CCombatSequenceBase	engine/CCombatSequenceBase.h	-
+008b0750	HOLD	ROW_CLANG_FAIL:no member named 'first' in 'std::vector<CCombatAction>'	CCombatSequenceBase	engine/CCombatSequenceBase.h	-
+008b0780	HOLD	STANDIN_OTHER_MEMBER_USED	CCombatSequenceBase	engine/CCombatSequenceBase.h	-
+009428a0	HOLD	HEADER_ALREADY_INCLUDED	CAIStateGroup_WorkAtSchool	engine/CAIStateGroup_WorkAtSchool.h	-
+00957a20	HOLD	HEADER_ALREADY_INCLUDED	CAIStateGroupBehaviourBase	engine/CAIStateGroupBehaviourBase.h	-
+009a52b0	HOLD	COMPLEX_CONDITION	CSystemManager	engine/CSystemManager.h	-
+009ea550	HOLD	HEADER_ALREADY_INCLUDED	CConsole	engine/CConsole.h	-
+009eac80	HOLD	K_LAYOUT	CConsole	engine/CConsole.h	-
+009ec710	HOLD	STANDIN_USED	CConsole	engine/CConsole.h	-
+009f1870	HOLD	HEADER_ALREADY_INCLUDED	CGameEvent	engine/CGameEvent.h	-
+009fbf50	HOLD	ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CResourceList	CResource	engine/CResource.h	-
+009fc450	HOLD	HEADER_ALREADY_INCLUDED	CResource	engine/CResource.h	-
+009fc520	HOLD	STANDIN_OTHER_MEMBER_USED	CResourceList	engine/CResourceList.h	-
+00a03ba0	HOLD	FIELD_NO_EXACT_MAP(f@0xc)	CInputEvent	engine/CInputEvent.h	-
+00a03bb0	HOLD	FIELD_NO_EXACT_MAP(f@0x14)	CInputEvent	engine/CInputEvent.h	-
+00a14eb0	HOLD	FIELD_NO_EXACT_MAP(QuadTrees_Head@0x24)	CNavigatorManager	engine/CNavigatorManager.h	-
+00a2e700	HOLD	PRAGMA_PACK	C3DMeshVolume	engine/C3DMeshVolume.h	-
+00a2e730	HOLD	PRAGMA_PACK	C3DMeshVolume	engine/C3DMeshVolume.h	-
+00a4c1c0	HOLD	HEADER_ALONE_FAILS	C3DAnimation2	engine/C3DAnimation2.h	-
+00a4cd70	HOLD	ROW_CLANG_FAIL:arithmetic on a pointer to an incomplete type 'C3DVectorWord'	C3DAnimationSequenceData	engine/C3DAnimationSequenceData.h	-
+00a5cab0	HOLD	STANDIN_NOT_FOUND	CMatrix4x4	engine/CMatrix4x4.h	-
+00a5f090	HOLD	FIELD_NO_EXACT_MAP(arr@0x178)	CStreamingFontDataBank	engine/CStreamingFontDataBank.h	-
+00a61a80	HOLD	K_LAYOUT	CBusyResourceManager	engine/CBusyResourceManager.h	-
+00a61fa0	HOLD	HEADER_ALONE_FAILS	CShaderDataBank	engine/CShaderDataBank.h	-
+00a635e0	HOLD	FIELD_NO_EXACT_MAP(arr@0x120)	CFontDataBank	engine/CFontDataBank.h	-
+00a67440	HOLD	HEADER_ALREADY_INCLUDED	CVolume	engine/CVolume.h	-
+00a67450	HOLD	HEADER_ALREADY_INCLUDED	CVolume	engine/CVolume.h	-
+00a73ce0	HOLD	HEADER_ALONE_FAILS	CPhysicsMesh	engine/CPhysicsMesh.h	-
+00a9d740	HOLD	HEADER_ALREADY_INCLUDED	C3DAnimationManager	engine/C3DAnimationManager.h	-
+00ac4080	HOLD	FIELD_NO_EXACT_MAP(v@0x4)	C3DGroup2	engine/C3DGroup2.h	-
+00ac40a0	HOLD	FIELD_NO_EXACT_MAP(v@0x4)	C3DGroup2	engine/C3DGroup2.h	-
+00ac41d0	OK	-	C3DGroup2	engine/C3DGroup2.h	-
+00ae3330	HOLD	FIELD_NO_EXACT_MAP(m_first@0xfc)	CParticleProgram	engine/CParticleProgram.h	-
+00b2ad90	HOLD	FIELD_NO_EXACT_MAP(m_bankAt4FC@0x4fc)	CEngineSurfaceCompositionManager	engine/CEngineSurfaceCompositionManager.h	-
+00b32230	HOLD	HEADER_ALREADY_INCLUDED	CEnginePrimitiveRenderer	engine/CEnginePrimitiveRenderer.h	-
+00b3b0c0	HOLD	HEADER_ALREADY_INCLUDED	CEngineResourceManager	engine/CEngineResourceManager.h	-
+00b3edf0	HOLD	HEADER_ALREADY_INCLUDED	CEngineWorldMap	engine/CEngineWorldMap.h	-
+00b3ee80	HOLD	HEADER_ALREADY_INCLUDED	CEngineWorldMap	engine/CEngineWorldMap.h	-
+00b59750	HOLD	HEADER_ALREADY_INCLUDED	CEngineComponent	engine/CEngineComponent.h	-
+00b61690	HOLD	HEADER_ALREADY_INCLUDED	CEngineScreenEffectGlowRenderer	engine/CEngineScreenEffectGlowRenderer.h	-
+00bf7370	HOLD	STANDIN_USED	CLandscapeBackgroundTreeNode	engine/CLandscapeBackgroundTreeNode.h	-

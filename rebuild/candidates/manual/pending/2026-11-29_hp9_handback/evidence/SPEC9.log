@@ -1,0 +1,9 @@
+0045c8c3 ?Transfer@S@@QAEXPAVCPersistContext@@@Z -> ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z pairs_same
+004dec1c ?Transfer@S@@QAEXPAVCPersistContext@@@Z -> ?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z pairs_same
+004ddb66 ?Transfer@S@@QAEXPAVCPersistContext@@@Z -> ?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z pairs_same
+00aaf590 ?AddExclusiveObserver@CObservable@@QAEXPAVCObserver@@@Z -> ?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z pairs_same
+0049d910 ?M@S@@QAEHI@Z -> ?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z pairs_same
+00929e80 ?M@S@@QAEXHH@Z -> ?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature@@@Z pairs_same
+00633400 ?Hook@T@@QAEXHH@Z -> ?InitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z pairs_same
+007e33a0 ?OnPostParentRelocation@CLandscapeBackgroundSubNodeSplitBranch@@QAEXPAVCLandscapeBackgroundTreeNode@@@Z -> ?SetLifeTime@CTCFlashOnHit@@QAEXJ@Z pairs_same
+009f8b10 ?Init@T@@QAEPAU1@XZ -> ??0CRoughFrameCounter@@QAE@XZ pairs_same

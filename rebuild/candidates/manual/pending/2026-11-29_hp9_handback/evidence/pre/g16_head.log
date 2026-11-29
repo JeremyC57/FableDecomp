@@ -1,0 +1,27 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/45/CSpecialEffectsDef_Transfer_0045c8c3.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/45/CSpecialEffectsDef_Transfer_0045c8c3_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4d/CCoinGameObstacleDef_Transfer_004dec1c.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/4d/CCoinGameObstacleDef_Transfer_004dec1c_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4d/CWifeDef_Transfer_004ddb66.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/4d/CWifeDef_Transfer_004ddb66_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/aa/CObservable_AddExclusiveObserver_00aaf590.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/aa/CObservable_AddExclusiveObserver_00aaf590_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_IsCreatureGenerationEnabledForGroup_0049d910.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/49/CWorld_IsCreatureGenerationEnabledForGroup_0049d910_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_InitStateGroup_00929e80.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/92/CAIStateGroupApprenticeHero_InitStateGroup_00929e80_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/63/CPlayer_InitModeLookThroughWindow_00633400.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/63/CPlayer_InitModeLookThroughWindow_00633400_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/7e/CLandscapeBackgroundSubNodeSplitBranch_OnPostParentRelocation_007e33a0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/7e/CLandscapeBackgroundSubNodeSplitBranch_OnPostParentRelocation_007e33a0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CBaseIntelligentPointer_CBaseIntelligentPointer_009f8b10.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/9f/CBaseIntelligentPointer_CBaseIntelligentPointer_009f8b10_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedAbilities_005ee146.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedAbilities_005ee146_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedExpressions_005ee24b.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/5e/CTCInventoryAbilities_GetNumAssignedReceivedExpressions_005ee24b_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/aa/C3DAnimFileSequenceChunk_AddMatrix_00aaf800.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/aa/C3DAnimFileSequenceChunk_AddMatrix_00aaf800_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/66/CViewport_ClearHandle_00669390.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/66/CViewport_ClearHandle_00669390_test.cpp
+PRE_DONE

@@ -1,0 +1,23 @@
+addr       parity           behav  name
+004aaaf0   MATCH            PASS   MsgIsKilledBy
+00dbe4e0   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dbe4e0   RELOCATION_MATCH PASS   ManageQuestCoreMarkers
+00e04f10   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00e04f10   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e04f10   RELOCATION_MATCH PASS   WatchForPickpocketing
+00e6ad20   RELOCATION_MATCH PASS   WatchForAcolyteDeath
+00e9dc80   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9dc80   RELOCATION_MATCH PASS   WatchForAttack
+00edc980   RELOCATION_MATCH PASS   WatchForAcolyteDeath
+00edcb80   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00edcb80   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edcb80   RELOCATION_MATCH PASS   WatchForAcolyteHit
+
+WINS: 7
+  004aaaf0 MATCH CScriptThing::?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  00dbe4e0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::ManageQuestCoreMarkers
+  00e04f10 RELOCATION_MATCH NScript::CQ_TraderEscortScript::WatchForPickpocketing
+  00e6ad20 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?WatchForAcolyteDeath@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z
+  00e9dc80 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::WatchForAttack
+  00edc980 RELOCATION_MATCH NScript::CV_TempleOfLightScript::?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+  00edcb80 RELOCATION_MATCH NScript::CV_TempleOfLightScript::?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z

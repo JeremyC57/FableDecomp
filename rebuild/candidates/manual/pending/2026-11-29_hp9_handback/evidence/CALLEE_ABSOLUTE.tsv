@@ -1,0 +1,4 @@
+row	symbol	target	self_at_target	verdict
+0045c8c3	?Xfer_0045c8d3@CPersistContext@@QAEXPAX@Z	0045c8d3	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	DIFF_AT_CLOSED
+004dec1c	??$Transfer@M@CPersistContext@@QAEXAAM@Z	00431061	-	TARGET_OPEN:split_unknown
+004ddb66	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00431102	-	NO_SELF

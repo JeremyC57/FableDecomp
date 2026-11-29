@@ -1,0 +1,7 @@
+## set 0: 123 objects, duplicates 1 
+  DUP ?Compare_00411570@@YIJPBD0@Z 00e2e520.obj 008d04e0.obj;
+## set 1: 124 objects, duplicates 2 
+  DUP ?Compare_00411570@@YIJPBD0@Z 00e2e520.obj 008d04e0.obj;
+  DUP ?WatchForPickpocketing@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z planted_00e04f10_copy.obj 00e04f10.obj;
+## added by set 1: 1
+  NEWDUP ?WatchForPickpocketing@CQ_TraderEscortScript@NScript@@QAEXVCScriptThing@@@Z planted_00e04f10_copy.obj 00e04f10.obj;
