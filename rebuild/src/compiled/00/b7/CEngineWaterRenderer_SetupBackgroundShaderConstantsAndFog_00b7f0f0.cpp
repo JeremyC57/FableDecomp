@@ -1,6 +1,6 @@
 // CEngineWaterRenderer::SetupBackgroundShaderConstantsAndFog() -- set up the background water shader state: the four background bone matrices, then (high-end water) user constant 3 from the bump factor or (low-end) pixel constants 5/6 from two static colours, the second modulated by the lighting theme colour; finally the inlined CShaderRenderManager::PrepareForRender(0x604)
 // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?SetBoneTransform@CShaderRenderManager@@QAEXKABVCMatrix3x4@@@Z (0x0098A7F0; Ego_r.pdb 0x00AE5F80 + FableWin.pdb 0x03032D30: matrix by const reference).
-// Leaf: SetupBackgroundShaderConstantsAndFog
+// Leaf: ?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B7F0F0, length 704 bytes (+ int3 padding), plain `ret`.
 // Label correction: catalogued "CEngineWaterRenderer::RenderBackground", but the PDB RenderBackground takes a float (`ret 4`);
 //   this body has no argument and no direct caller. Named after the PDB's SetupBackgroundShaderConstantsAndFog (inferred from the
@@ -176,7 +176,9 @@ class CEngineWaterRenderer { public:
     CEngineWaterSettings Settings;                      // +0x280
     unsigned char        _pad564[0x5c0 - 0x564];
     float                WaterBumpFactor;               // +0x5c0
+    private:
     void SetupBackgroundShaderConstantsAndFog();
+    public:
 };
 
 void CEngineWaterRenderer::SetupBackgroundShaderConstantsAndFog()

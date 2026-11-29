@@ -36199,9 +36199,9 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?RegisterAttackingCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z	006eda80	006edc50
 ?Render@CWaterPatchMesh@@QBEXJ@Z	00beaca0	00b77e20
 ?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A	01436e8c	00b77e20
-?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4IA	014378a8	00b7f0f0
-?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VCRGBFloatColour@@A	01437888	00b7f0f0
-?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ@4VC4DVector@@A	01437898	00b7f0f0
+?$S1@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4IA	014378a8	00b7f0f0
+?lowEndColour@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	01437888	00b7f0f0
+?lowEndConstant@?6??SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VC4DVector@@A	01437898	00b7f0f0
 ?GetHealthToAddThisFrame@CTCObjectAugmentations@@QBEJXZ	00766260	0057d5a0
 ?GetStaminaToAddThisFrame@CTCObjectAugmentations@@QBEJXZ	00766330	0057d5a0
 ?ProcessDrunkenness@CTCHeroStats@@QAEXXZ	0057cb7e	0057d5a0
