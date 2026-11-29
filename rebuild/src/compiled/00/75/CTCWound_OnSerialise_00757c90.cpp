@@ -1,5 +1,5 @@
 // CTCWound::OnSerialise(CPersistContext&, bool) -- save or load the wound list: the count, then each wound's duration and morph index under numbered names; a loaded wound is rebuilt from the creature def's wound morph table and appended, then the list is trimmed to 15
-// Leaf: ?OnSerialise@CTCWound@@UAEXAAVCPersistContext@@_N@Z
+// Leaf: ?OnSerialise@CTCWound
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Count->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00757C90, 765 bytes (+ int3 padding), `ret 8`.
 // Callees: CPersistContext::Transfer(const char*, long&, const long&) 0x00410BE0 / Transfer(const char*, unsigned long&,
@@ -200,7 +200,7 @@ class CTCWound { public:
     unsigned long         LastFrameChanged;                  // +0x0c
     CRetailList<CWound>   Wounds;                            // +0x10
     const CWorld& PeekWorld() const;                         // 0x00686A80 (CTCBase)
-    virtual void OnSerialise(CPersistContext& context, bool transfer);
+    void OnSerialise(CPersistContext& context, bool transfer);
 };
 
 void CTCWound::OnSerialise(CPersistContext& context, bool)

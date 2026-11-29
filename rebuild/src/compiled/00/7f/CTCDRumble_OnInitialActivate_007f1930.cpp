@@ -1,5 +1,5 @@
 // CTCDRumble::OnInitialActivate() -- take the rumble def from the thing's def, start a camera earthquake at the thing, then rumble the hero's controller (scaled by distance unless the rumble is global) and time the rumble's life from its length
-// Leaf: ?OnInitialActivate@CTCDRumble@@UAEXXZ
+// Leaf: OnInitialActivate
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -146,7 +146,7 @@ public:
     float Length;                                       // +0x14
     bool  GlobalRumble;                                 // +0x18
     long  LifeTimer;                                    // +0x1c
-    virtual void OnInitialActivate();
+    void OnInitialActivate();
 };
 
 void CTCDRumble::OnInitialActivate()

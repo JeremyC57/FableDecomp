@@ -1,5 +1,5 @@
 // CTCTeleporter::FrameUpdate() -- finish a teleport held back for a tutorial; otherwise, while the hero is in the teleporter's region, activate the teleporter for named guild markers, start teleporting (or a tutorial) when the hero steps inside the radius, keep the active particle effect alive, and kill it when teleporting is disabled
-// Leaf: ?FrameUpdate@CTCTeleporter@@UAEXXZ
+// Leaf: ?FrameUpdate@CTCTeleporter
 // NF179 (PRIORITY q12048): CTCBase::GetWorldMap 0x00686D30 declared in place on the row's existing local CTCBase model under the
 //   Ego_r.pdb 0x006B2120 / FableWin.pdb 0x02191500 spelling ?GetWorldMap@CTCBase@@IAEAAVCWorldMap@@XZ (protected, returns CWorldMap&; the
 //   other 32 landed referencers bind it); was the derived stand-in ?GetWorldMap@CTCTeleporter@@QAEPAVCWorldMap@@XZ.
@@ -174,7 +174,7 @@ class CTCTeleporter : public CTCBase { public:
     CIntelligentPointer<CThing> PParticle;                      // +0x13
     bool WaitingForTutorialToFinish;                    // +0x1b
     void StartTeleporting(CThingPlayerCreature* hero);  // 0x007DFF90
-    virtual void FrameUpdate();
+    void FrameUpdate();
 };
 #pragma pack(pop)
 

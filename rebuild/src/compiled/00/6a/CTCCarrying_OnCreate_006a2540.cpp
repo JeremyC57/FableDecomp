@@ -1,4 +1,3 @@
-// Leaf: ?OnCreate@CTCCarrying@@UAEXXZ
 // CTCCarrying::OnCreate() -- create one empty carry slot per slot type the thing's CCarryingDef makes available, then re-sort the slot map
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2540, 312 bytes, plain `ret` (VC7.1 aligns the frame itself, `and esp,-8`,
 //   for the 8-byte intelligent-pointer temporaries).
@@ -136,7 +135,7 @@ class CTCCarrying { public:
     bool    ToBeRemoved;                                // +0x08
     bool    IsInGlobalUpdateTCs;                        // +0x09
     CCarrySlotMap CarrySlots;                           // +0x0c
-    virtual void OnCreate();
+    void OnCreate();
 };
 
 void CTCCarrying::OnCreate()

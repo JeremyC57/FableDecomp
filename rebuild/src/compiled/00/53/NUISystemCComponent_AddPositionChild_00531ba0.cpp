@@ -1,5 +1,5 @@
 // NUISystem::CComponent::AddPositionChild(CComponent* child) -- add the child to the position-children set, make this its position parent, hand it the render zooms, then its parent position and relative parent position (each either this component's own position or the position scaled by the parent zoom, converted to screen space for a screen-converted component, and offset by this component's own parent positions unless it is the relative root)
-// Leaf: ?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
+// Leaf: AddPositionChild
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00531BA0, 682 bytes (688 with padding), virtual, `ret 4`, 8-byte aligned frame.
 // Callees: the position-children set's insert_unique 0x00535240 (pair result by hidden pointer), the screen conversion
 //   `__fastcall` C2DVector ConvertToScreen(C2DVector) 0x0052E580, and the component's virtual slots 18 SetParentPosition
@@ -197,7 +197,7 @@ public:
     CComponent* PPositionParent;                            // +0x118
     CComponentSet PositionChildren;                         // +0x11c
     unsigned char _pad128[0x134 - 0x128];
-    virtual void AddPositionChild(CComponent* child);
+    void AddPositionChild(CComponent* child);
 };
 
 void CComponent::AddPositionChild(CComponent* child)

@@ -1,5 +1,5 @@
 // CTCWobble::FrameUpdate() -- while frames of wobble remain, rotate a copy of the parent's right-handed set (Up about Forward by -(direction * angle)), hand it to the physics component and flip the direction; when none remain restore the stored set and remove the component (interface 0xf7)
-// Leaf: ?FrameUpdate@CTCWobble@@UAEXXZ
+// Leaf: ?FrameUpdate@CTCWobble@@QAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007E2F00, 199 bytes. __fastcall, `ret`. CTCWobble vtable 0x0123DF34.
 // Callees: C3DVector::Rotate(const C3DVector& axis, float angle) 0x00A13C60 (in place); CTCPhysicsBase virtual slot 75
@@ -55,7 +55,7 @@ class CTCWobble { public:
     long            FramesOfWobbleRemaining;       // +0x24
     float           DirectionLastRotated;          // +0x28
     float           AngleOfWobble;                 // +0x2c
-    virtual void FrameUpdate();
+    void FrameUpdate();
 };
 void CTCWobble::FrameUpdate()
 {
