@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00aeddc0   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00aeddc0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aeddc0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aeddc0   MATCH            PASS   SetPosition
+
+WINS: 1
+  00aeddc0 MATCH CParticleEmitter::?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z

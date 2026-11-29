@@ -1,6 +1,6 @@
 // CParticleEmitter::SetPosition(const C3DPositionInterpolator&) -- unless the emitter is 2D, take the interpolator's start/end positions and write them into the translation rows of Transform and EndTransform
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEDDC0, length 150 bytes (padded to 160).
-// Leaf: SetPosition
+// Leaf: ?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Callees: none.
 // Layout (retail): bit-field word +0x40 (Emitter2D = bit 11), PositionInterpolator +0x94 (C3DPositionInterpolator: vptr,
@@ -25,6 +25,8 @@ class CMatrix3x4 { public:
     float     PositionZ;                    // +0x2c
     void SetPosition(const C3DVector& v) { PositionX = v.X; PositionY = v.Y; PositionZ = v.Z; }
 };
+// NF502 scope route: CParticleEmitter lives in NParticleEngine (the PDB spelling's scope)
+namespace NParticleEngine { 
 struct CParticleEmitter {
     virtual void v00();
     unsigned char  _base4[0x3c];            // +0x04 .. +0x3f
@@ -46,7 +48,10 @@ struct CParticleEmitter {
     bool IsEmitter2D() const { return Emitter2D; }
     void SetPosition(const C3DPositionInterpolator& position);
 };
-void CParticleEmitter::SetPosition(const C3DPositionInterpolator& position)
+}
+using NParticleEngine::CParticleEmitter;
+
+void NParticleEngine::CParticleEmitter::SetPosition(const C3DPositionInterpolator& position)
 {
     if (!IsEmitter2D()) {
         PositionInterpolator = position;
@@ -54,3 +59,4 @@ void CParticleEmitter::SetPosition(const C3DPositionInterpolator& position)
         EndTransform.SetPosition(PositionInterpolator.EndPosition);
     }
 }
+// Naming (NF502 scope route, R499-5): CParticleEmitter moved into NParticleEngine from the PDB spelling (was ?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z); body unchanged

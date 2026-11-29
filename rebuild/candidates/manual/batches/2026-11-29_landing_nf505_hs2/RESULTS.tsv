@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00aeddc0	ACCEPT	?SetPosition@CParticleEmitter@@QAEXABVC3DPositionInterpolator@@@Z	?SetPosition@CParticleEmitter@NParticleEngine@@QAEXABVC3DPositionInterpolator@@@Z	R505-3 accepted (coordinator, 2026-11-29): the re-scoped IsEmitter2D COMDAT is not worse; unscoped census clean; strict PASS, pk 0 NEQ; was: objgate NOT_EQ

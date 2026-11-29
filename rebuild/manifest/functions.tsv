@@ -40253,7 +40253,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aedaf0	WriteBinary	NParticleEngine::CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CDataOutputStream *	1	yes	accepted									
 00aedca0	GetNoParticles	CParticleEmitter	__thiscall	long	1	CParticleEmitter *	1	yes	accepted									
 00aedcd0	GetNoDecals	CParticleEmitter	__thiscall	long	1	CParticleEmitter *	1	yes	accepted									
-00aeddc0	SetPosition	CParticleEmitter	__thiscall	void	2	CParticleEmitter *,C3DPositionInterpolator *	1	yes	accepted									
+00aeddc0	SetPosition	NParticleEngine::CParticleEmitter	__thiscall	void	2	CParticleEmitter *,C3DPositionInterpolator *	1	yes	accepted									
 00aede60	SetOrientation	NParticleEngine::CParticleEmitter	__thiscall	void	2	CParticleEmitter *,C3DOrientationInterpolator *	1	yes	accepted									
 00aee180	GetPParticleSystemFromName	CParticleEmitter	__thiscall	CParticleSystem *	2	CParticleEmitter *,CCharString *	1	yes	accepted									
 00aee1e0	GetPParticleSystemFromName	CParticleEmitter	__thiscall	CParticleSystem *	2	CParticleEmitter *,CCharString *	1	yes	accepted									
