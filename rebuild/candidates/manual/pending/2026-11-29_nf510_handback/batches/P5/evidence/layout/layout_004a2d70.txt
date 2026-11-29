@@ -1,0 +1,238 @@
+== HEAD CWorld
+         0 | class CWorld
+         0 |   class CWorldDonor (base)
+         0 |     void * __vftable
+         4 |     unsigned char[4] _base_0x04
+         8 |     CMainGameComponent * Component
+        12 |     CPlayerManager * PlayerManager
+        16 |     CGameDefinitionManager * DefinitionManager
+        20 |     CWorldMap * PWorldMap_ptr
+        24 |     CEnvironment * PEnvironment_ptr
+        28 |     CGameTimeManager * PGameTimeManager_ptr
+        32 |     CThingSearchTools * PThingSearchTools_ptr
+        36 |     CAtmosProcess * PAtmosProcessor_Data
+        40 |     CCPPointerInfo * PAtmosProcessor_Info
+        44 |     CAIGameCameraBase * PGameCamera_ptr
+        48 |     CAIGameCameraBase * PGameCameraManager_ptr
+        52 |     CAIGameCameraBase * PCurrentGameCamera
+        56 |     CGameScriptInterface * PGameScriptInterface_ptr
+        60 |     CMeshDataBank * PMainMeshBank_Data
+        64 |     CCPPointerInfo * PMainMeshBank_Info
+        68 |     C3DAnimationManager * PAnimationManager
+        72 |     CNavigatorManager * PNavigationManager_ptr
+        76 |     CCombatManager * PThingCombatManager_ptr
+        80 |     CThingManager * PThingManager_ptr
+        84 |     CFactionManager * PFactionManager_ptr
+        88 |     CScriptInfoManager * PScriptInfoManager_Data
+        92 |     CCPPointerInfo * PScriptInfoManager_Info
+        96 |     CMessageEventManager * PMessageEventManager_Data
+       100 |     CCPPointerInfo * PMessageEventManager_Info
+       104 |     CBulletTimeManager * PBulletTimeManager_ptr
+       108 |     CMusicManager * PMusicManager_Data
+       112 |     CCPPointerInfo * PMusicManager_Info
+       116 |     COpinionReactionManager * POpinionReactionManager_Data
+       120 |     CCPPointerInfo * POpinionReactionManager_Info
+       124 |     CScriptConversationManager * PScriptConversationManager_ptr
+       128 |     _Bool JustLoaded
+       129 |     unsigned char[3] _pad_0x81
+       132 |     CCharStringData * CurrentWorldName_PStringData
+       136 |     long ConsolePauseAtFrameNumber
+       140 |     long FrameStarted3DRendering
+       144 |     double LastUpdateTimeLength
+       152 |     double LastUpdateTime
+       160 |     long CountdownTimer
+       164 |     _Bool Paused
+       165 |     _Bool SlowMotion
+       166 |     _Bool ShowDebugText
+       167 |     _Bool ShowFPSText
+       168 |     _Bool ShowProfileText
+       169 |     unsigned char[3] _pad_0xa9
+       172 |     unsigned char[12] InitialActiveQuests
+       184 |     unsigned char[12] RegisteredQuests
+       196 |     unsigned char[12] ActiveTestQuests
+       208 |     unsigned long CreatureGenerationDisabledGroups
+       212 |     _Bool CreatureGenerationEnabled
+       213 |     _Bool TeleportingEnabled
+       214 |     _Bool ExperienceSpendingEnabled
+       215 |     _Bool SavingEnabled
+       216 |     _Bool DontPopulateNextLoadedRegion
+       217 |     _Bool HeroSleepingEnabled
+       218 |     _Bool MapTableShowQuestCardsOnUsed
+       219 |     _Bool ScreenToFadeInOnNextRegionChange
+       220 |     _Bool DoneExtraFrameUpdateBeforeRegionLoadScreenFadeIn
+       221 |     _Bool MiniMapEnabled
+       222 |     _Bool MiniMapActiveBeforeDisabled
+       223 |     _Bool RegionLoadDisplayRegionName
+       224 |     _Bool GuildMasterMessagesEnabled
+       225 |     _Bool SummonerDeathExplosionAffectsHero
+       226 |     _Bool WaitingForInventoryTutorialToFinish
+       227 |     unsigned char[1] _pad_0xe3
+       228 |     unsigned char[4] HeroInformationScreenModeAfterTutorial
+       232 |     long FrameCachedLODCentre
+       236 |     float CachedLODCentre_X
+       240 |     float CachedLODCentre_Y
+       244 |     float CachedLODCentre_Z
+       248 |     unsigned char[4] SaveGameLoadStatus
+       252 |     CWideStringData * SaveGamePathName_PStringData
+       256 |     _Bool AutoSaveLocked
+       257 |     _Bool SerialisingAboutToLoadHeroState
+       258 |     _Bool SerialisingHeroState
+       259 |     _Bool SerialisingNonPersistentQuestItems
+       260 |     unsigned char[4] RegionLoadStatus
+       264 |     float RegionLoadStartPos_X
+       268 |     float RegionLoadStartPos_Y
+       272 |     float RegionLoadStartPos_Z
+       276 |     float RegionLoadStartAngleXY
+       280 |     unsigned char[12] RegionLoadFollowers
+       292 |     long PreviousRegion
+       296 |     long NumberOfTimesFreezeControlsModeAddedDuringRegionLoad
+       300 |     _Bool RegionLoadViaTeleporter
+       301 |     _Bool RegionLoadViaDoor
+       302 |     _Bool PutIntoPauseModeOnRegionChange
+       303 |     _Bool DisplayMiniMapOnRegionLoad
+       304 |     _Bool RegionLoadWaitingForConfirmation
+       305 |     _Bool RegionLoadScreenFullyFaded
+       306 |     _Bool RegionLoadScreenWasFadedOut
+       307 |     _Bool WaitingForResetToFrontEndConfirmation
+       308 |     unsigned char[4] MostRecentSaveType
+       312 |     unsigned char[4] MostRecentSaveTypeBeforeManualSave
+       316 |     CWideStringData * MostRecentManualSaveName_PStringData
+       320 |     _Bool AutoSaveCheckPointExists
+       321 |     unsigned char[15] SaveGameMarkerPos
+       336 |     float SaveGameMarkerAngleXY
+       340 |     float GuildSealRecallPos_X
+       344 |     float GuildSealRecallPos_Y
+       348 |     float GuildSealRecallPos_Z
+       352 |     float GuildSealRecallAngleXY
+       356 |     _Bool WeatherMaskingPrimitivesSent
+       357 |     unsigned char[3] _pad_0x165
+       360 |     unsigned char[12] WeatherMaskingPrimitiveHandles
+       372 |     unsigned char[4] AtmosBanksWaitingToCopy
+       376 |     unsigned char[4] PlayerSpawnStatus
+       380 |     long VillagerReactionDebug
+       384 |     double StartTime
+       392 |     double TimePlayed
+       400 |     _Bool HasInitialisedStartTime
+       401 |     unsigned char[7] _pad_0x191
+           | [sizeof=408, align=1,
+           |  nvsize=408, nvalign=1]
+
+== NEW
+         0 | class CWorld
+         0 |   class CWorldDonor (base)
+         0 |     void * __vftable
+         4 |     unsigned char[4] _base_0x04
+         8 |     CMainGameComponent * Component
+        12 |     CPlayerManager * PlayerManager
+        16 |     CGameDefinitionManager * DefinitionManager
+        20 |     CWorldMap * PWorldMap_ptr
+        24 |     CEnvironment * PEnvironment_ptr
+        28 |     CGameTimeManager * PGameTimeManager_ptr
+        32 |     CThingSearchTools * PThingSearchTools_ptr
+        36 |     CAtmosProcess * PAtmosProcessor_Data
+        40 |     CCPPointerInfo * PAtmosProcessor_Info
+        44 |     CAIGameCameraBase * PGameCamera_ptr
+        48 |     CAIGameCameraBase * PGameCameraManager_ptr
+        52 |     CAIGameCameraBase * PCurrentGameCamera
+        56 |     CGameScriptInterface * PGameScriptInterface_ptr
+        60 |     CMeshDataBank * PMainMeshBank_Data
+        64 |     CCPPointerInfo * PMainMeshBank_Info
+        68 |     C3DAnimationManager * PAnimationManager
+        72 |     CNavigatorManager * PNavigationManager_ptr
+        76 |     CCombatManager * PThingCombatManager_ptr
+        80 |     CThingManager * PThingManager_ptr
+        84 |     CFactionManager * PFactionManager_ptr
+        88 |     CScriptInfoManager * PScriptInfoManager_Data
+        92 |     CCPPointerInfo * PScriptInfoManager_Info
+        96 |     CMessageEventManager * PMessageEventManager_Data
+       100 |     CCPPointerInfo * PMessageEventManager_Info
+       104 |     CBulletTimeManager * PBulletTimeManager_ptr
+       108 |     CMusicManager * PMusicManager_Data
+       112 |     CCPPointerInfo * PMusicManager_Info
+       116 |     COpinionReactionManager * POpinionReactionManager_Data
+       120 |     CCPPointerInfo * POpinionReactionManager_Info
+       124 |     CScriptConversationManager * PScriptConversationManager_ptr
+       128 |     _Bool JustLoaded
+       129 |     unsigned char[3] _pad_0x81
+       132 |     CCharStringData * CurrentWorldName_PStringData
+       136 |     long ConsolePauseAtFrameNumber
+       140 |     long FrameStarted3DRendering
+       144 |     double LastUpdateTimeLength
+       152 |     double LastUpdateTime
+       160 |     long CountdownTimer
+       164 |     _Bool Paused
+       165 |     _Bool SlowMotion
+       166 |     _Bool ShowDebugText
+       167 |     _Bool ShowFPSText
+       168 |     _Bool ShowProfileText
+       169 |     unsigned char[3] _pad_0xa9
+       172 |     unsigned char[12] InitialActiveQuests
+       184 |     unsigned char[12] RegisteredQuests
+       196 |     unsigned char[12] ActiveTestQuests
+       208 |     unsigned long CreatureGenerationDisabledGroups
+       212 |     _Bool CreatureGenerationEnabled
+       213 |     _Bool TeleportingEnabled
+       214 |     _Bool ExperienceSpendingEnabled
+       215 |     _Bool SavingEnabled
+       216 |     _Bool DontPopulateNextLoadedRegion
+       217 |     _Bool HeroSleepingEnabled
+       218 |     _Bool MapTableShowQuestCardsOnUsed
+       219 |     _Bool ScreenToFadeInOnNextRegionChange
+       220 |     _Bool DoneExtraFrameUpdateBeforeRegionLoadScreenFadeIn
+       221 |     _Bool MiniMapEnabled
+       222 |     _Bool MiniMapActiveBeforeDisabled
+       223 |     _Bool RegionLoadDisplayRegionName
+       224 |     _Bool GuildMasterMessagesEnabled
+       225 |     _Bool SummonerDeathExplosionAffectsHero
+       226 |     _Bool WaitingForInventoryTutorialToFinish
+       227 |     unsigned char[1] _pad_0xe3
+       228 |     unsigned char[4] HeroInformationScreenModeAfterTutorial
+       232 |     long FrameCachedLODCentre
+       236 |     float CachedLODCentre_X
+       240 |     float CachedLODCentre_Y
+       244 |     float CachedLODCentre_Z
+       248 |     unsigned char[4] SaveGameLoadStatus
+       252 |     CWideStringData * SaveGamePathName_PStringData
+       256 |     _Bool AutoSaveLocked
+       257 |     _Bool SerialisingAboutToLoadHeroState
+       258 |     _Bool SerialisingHeroState
+       259 |     _Bool SerialisingNonPersistentQuestItems
+       260 |     unsigned char[4] RegionLoadStatus
+       264 |     float RegionLoadStartPos_X
+       268 |     float RegionLoadStartPos_Y
+       272 |     float RegionLoadStartPos_Z
+       276 |     float RegionLoadStartAngleXY
+       280 |     unsigned char[12] RegionLoadFollowers
+       292 |     long PreviousRegion
+       296 |     long NumberOfTimesFreezeControlsModeAddedDuringRegionLoad
+       300 |     _Bool RegionLoadViaTeleporter
+       301 |     _Bool RegionLoadViaDoor
+       302 |     _Bool PutIntoPauseModeOnRegionChange
+       303 |     _Bool DisplayMiniMapOnRegionLoad
+       304 |     _Bool RegionLoadWaitingForConfirmation
+       305 |     _Bool RegionLoadScreenFullyFaded
+       306 |     _Bool RegionLoadScreenWasFadedOut
+       307 |     _Bool WaitingForResetToFrontEndConfirmation
+       308 |     unsigned char[4] MostRecentSaveType
+       312 |     unsigned char[4] MostRecentSaveTypeBeforeManualSave
+       316 |     CWideStringData * MostRecentManualSaveName_PStringData
+       320 |     _Bool AutoSaveCheckPointExists
+       321 |     unsigned char[15] SaveGameMarkerPos
+       336 |     float SaveGameMarkerAngleXY
+       340 |     float GuildSealRecallPos_X
+       344 |     float GuildSealRecallPos_Y
+       348 |     float GuildSealRecallPos_Z
+       352 |     float GuildSealRecallAngleXY
+       356 |     _Bool WeatherMaskingPrimitivesSent
+       357 |     unsigned char[3] _pad_0x165
+       360 |     unsigned char[12] WeatherMaskingPrimitiveHandles
+       372 |     unsigned char[4] AtmosBanksWaitingToCopy
+       376 |     unsigned char[4] PlayerSpawnStatus
+       380 |     long VillagerReactionDebug
+       384 |     double StartTime
+       392 |     double TimePlayed
+       400 |     _Bool HasInitialisedStartTime
+       401 |     unsigned char[7] _pad_0x191
+           | [sizeof=408, align=1,
+           |  nvsize=408, nvalign=1]
+

@@ -1,0 +1,16 @@
+== HEAD CWorld
+         0 | class CWorld
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad04
+         8 |   CMainGameComponent * Component
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CWorld
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad04
+         8 |   CMainGameComponent * Component
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+

@@ -1,0 +1,22 @@
+##### 009d5eb0 NOT_EQ sections=11 renames=
+  ADDED ('COMDAT', '??0?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??0CFailedAllocationHandler@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??0SFailureState_009d5eb0@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CFailedAllocationHandler@@UAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CLoadingMemoryFailureHandler@@UAE@XZ', '.text')
+  ADDED ('COMDAT', '??_7CFailedAllocationHandler@@6B@', '.rdata')
+  DATA ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_7CLoadingMemoryFailureHandler@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z', '.text')
+  DEF delta -['??0SFailureState_009d5eb0@@QAE@XZ'] +['??0?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '??0CFailedAllocationHandler@@QAE@XZ', '??1?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '??1CFailedAllocationHandler@@UAE@XZ', '??1CLoadingMemoryFailureHandler@@UAE@XZ', '??_7CFailedAllocationHandler@@6B@', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z']
+  UND delta -['?v00@CLoadingMemoryFailureHandler@@UAEXXZ'] +['??3@YAXPAX@Z', '??_GCFailedAllocationHandler@@UAEPAXI@Z', '??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z', '?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z', '__imp__DeleteCriticalSection@4', '__purecall', '_free'] (expected -[] +[])
+##### 009d5ee0 NOT_EQ sections=11 renames=
+  ADDED ('COMDAT', '??0?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??0CFailedAllocationHandler@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??0CLoadingMemoryFailureHandler@@QAE@XZ', '.text')
+  DEF delta -[] +['??0?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '??0CFailedAllocationHandler@@QAE@XZ', '??0CLoadingMemoryFailureHandler@@QAE@XZ']
+  UND delta -[] +['__imp__InitializeCriticalSection@4'] (expected -[] +[])
+##### 009d8140 ALL_EQ sections=11 renames=
+

@@ -1302,7 +1302,7 @@ int __fastcall ov_pcm_seek(OggVorbis_File* vf, ogg_int64_t pos)                 
 /* ---- vorbisfile.c decode entry points (ov_read 0x00C8BB20, ov_read_float 0x00C8BEE0) ---- */
 vorbis_info* __fastcall ov_info(OggVorbis_File* vf, int link);                          // 0x00C8BAB0
 int __fastcall host_is_big_endian(void);                                                 // 0x00C8BB10 (landed)
-extern "C" __declspec(noinline) int __stdcall vorbis_ftoi(double f){  /* 0x00C89BE0: os.h's vorbis_ftoi, same TU, through the shared ASM_RULES header */
+static __declspec(noinline) int __stdcall vorbis_ftoi(double f){  /* 0x00C89BE0: os.h's static vorbis_ftoi, same TU, through the shared ASM_RULES header (NF510, R509-1: file-static like os.h's `static __inline`, C name _vorbis_ftoi@8 inside this extern "C" block) */
 	int i;
 	VORBIS_FTOI(i, f);
 	return i;

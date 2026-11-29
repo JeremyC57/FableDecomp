@@ -977,3 +977,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     spelling, no new header.
   - **RHP16-4:** a `??_7` gate is met when both objects have no `??_7` / `??_R` / `??_G` by symbol-table read, the object diff is
     explained relocation by relocation, the leaf is raw-equal, and a new-side plant shows the reader is not blind.
+- **NF510 (2026-11-29; coordinator via the advisor):**
+  - **R510-1:** a ctor whose class's dtor and `??_G` already form an Option S unit joins that unit as a second thin row. A standalone ctor
+    that emits a pick-any `??_G` NEQ copy is worse. This follows the Ego_r object grouping (one object for ctor, dtor and `??_G`).
+  - **R510-2:** a row driver under `rebuild/tests/portable/rows/` may be retired when its row becomes a thin member. Conditions:
+    portable_twins_check gives the same result less that one step; another driver or test covers the helper; purity grades the rows as at
+    HEAD.
+  - **R510-3:** a datum unit that leaves another binder lands as a narrowing. The brief's expected move was wrong.
+  - **R510-4:** lint499's "self unit is" objection is not a gate for a shared multi-binder unit, provided the lander reports held 0. If
+    any row is held, the unit's table delete is restored.
+  - **R510-5:** a tracker rule that moves nothing at landing is filed in the batch dir with a HOLDS line saying when to apply it, not
+    landed.
+  - **R510-6:** a non-PDB NOADDR inline copy from a row-local container model, not leaf-referenced, is class debt (DEBT_BY_CLASS).
+    The reloc_bindings count of the name must not change.
+  - **Overlay:** set `FABLE_HDR_OVERLAY` for the new-side compile only (GOTCHAS).

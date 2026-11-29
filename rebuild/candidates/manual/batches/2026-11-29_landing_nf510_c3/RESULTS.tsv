@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+009d5eb0	ACCEPT	??0CLoadingMemoryFailureHandler@@QAE@XZ	??0CLoadingMemoryFailureHandler@@QAE@XZ	C3 NF510 (F509-4 / R509-3): the ctor joins the D8S Option S unit as its second thin row (Ego_r: ??0 / ??1 / ??_G in lib_bank_file_async.obj); its ??_7 is now the retail 2-slot table (probe ALL_RETAIL, control NOT_RETAIL); self unchanged
+009d5ee0	ACCEPT	??1CLoadingMemoryFailureHandler@@UAE@XZ	??1CLoadingMemoryFailureHandler@@UAE@XZ	C3 owner: the ctor body written before the dtor (retail order), CRetailArray inline zeroing ctor, InitializeCriticalSection import; leaf raw-equal; self unchanged
+009d8140	ACCEPT	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	C3: text unchanged, regraded (its object / row_sha1 follow the owner); ??_G leaf raw-equal v the true HEAD object

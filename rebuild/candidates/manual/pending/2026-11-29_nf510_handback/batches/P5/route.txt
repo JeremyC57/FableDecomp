@@ -1,0 +1,1 @@
+P5: NF510 F508-9 (P4 form): the last three stand-in binders of 0x013CAA28 (g_pDriveManager) read CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass through the shared header's inline Get

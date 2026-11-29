@@ -1,0 +1,1 @@
+C3: NF510 item 2 (F509-4 / R509-3): the CLoadingMemoryFailureHandler ctor 0x009D5EB0 as a second Option S thin row of the D8S owner 0x009D5EE0 (one retail TU: Ego_r lib_bank_file_async.obj), so the class's only emitted tables are retail

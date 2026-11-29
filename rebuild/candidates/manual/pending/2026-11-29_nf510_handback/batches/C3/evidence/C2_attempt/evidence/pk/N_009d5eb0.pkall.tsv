@@ -1,0 +1,8 @@
+# leaf ??0CLoadingMemoryFailureHandler@@QAE@XZ
+# leaf ??0CLoadingMemoryFailureHandler@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFailedAllocationHandler@@UAE@XZ
+EQ	EQ	009d5140	c	pickany	31	31	n	n	??_GCFailedAllocationHandler@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFailedAllocationHandler@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ
+NEQ	NEQ	009d8140	c	pickany	30	63	n	n	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z

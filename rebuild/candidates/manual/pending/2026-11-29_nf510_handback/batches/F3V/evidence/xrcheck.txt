@@ -1,0 +1,1 @@
+00c89be0	BAD	_vorbis_ftoi@8 -> none	00c89be0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

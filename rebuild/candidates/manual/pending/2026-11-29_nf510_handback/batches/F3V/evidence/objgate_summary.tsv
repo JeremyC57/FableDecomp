@@ -1,0 +1,3 @@
+00c89be0	NOT_EQ	ADDED ('ASSOC', '@ov_halfrate@8', '.text'); ADDED ('ASSOC', '@ov_pcm_seek@12', '.text'); ADDED ('ASSOC', '@ov_read_float@16', '.text'); ADDED ('ASSOC', '@ov_read_float@16', '.text', 'dup'); ADDED ('ASSOC', '__real@0000000000000000', '.text'); ADDED ('ASSOC', '__real@0000000000000000', '.text', 'dup'
+00c8bb20	NOT_EQ	ADDED ('ASSOC', '@ov_pcm_seek@12', '.text'); DROPPED ('COMDAT', '_vorbis_ftoi@8', '.text'); DEF delta -['_vorbis_ftoi@8'] +[]
+00c8bee0	NOT_EQ	ADDED ('ASSOC', '@ov_pcm_seek@12', '.text'); DROPPED ('COMDAT', '_vorbis_ftoi@8', '.text'); DEF delta -['_vorbis_ftoi@8'] +[]

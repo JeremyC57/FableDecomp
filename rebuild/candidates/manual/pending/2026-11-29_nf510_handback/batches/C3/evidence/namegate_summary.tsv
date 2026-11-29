@@ -1,0 +1,4 @@
+address	head_fail	new_fail	gone	added	verdict
+009d5eb0	2	0	FAIL LOCAL_CLASS SFailureState_009d5eb0: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CLoadingMemoryFailureHandler: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE
+009d5ee0	5	5			NO_WORSE
+009d8140	2	2			NO_WORSE

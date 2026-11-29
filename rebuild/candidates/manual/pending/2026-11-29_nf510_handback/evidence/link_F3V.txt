@@ -1,0 +1,35 @@
+## HEAD set (3 objects): 00c89be0/work 00c8bb20/work 00c8bee0/work
+duplicates 9
+  DUP 00c8bee0.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read@28 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read_float@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+DEFINED _FtoL@8 in 00c89be0.obj
+DEFINED _vorbis_ftoi@8 in 00c8bb20.obj
+## new set (3 objects): 00c89be0/work 00c8bb20/work 00c8bee0/work
+duplicates 16
+  DUP 00c8bb20.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bb20.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bb20.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bb20.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bb20.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bb20.obj : warning LNK4006: @ov_read@28 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bb20.obj : warning LNK4006: @ov_read_float@16 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bb20.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read@28 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read_float@16 already defined in 00c89be0.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c89be0.obj; second definition ignored
+DEFINED _vorbis_ftoi@8 in 00c8bee0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE _FtoL@8
+LK_DONE

@@ -47855,7 +47855,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c89aa0	ProcessCrossfeed	CFloatShortReverbModule	unknown	undefined	0		0	yes	accepted									
 00c89b40	ProcessInput_GetFeedbackData_SseOptimisation	CFloatShortReverbModule	__thiscall	void	2	CTCActivationReceptorBase *,CTCActivationTrigger *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c8\CTCActivationReceptorBase_AddTrigger_00c89b40.cpp
 00c89b60	ProcessInput_MixInputs_SseOptimisation	CFloatShortReverbModule	unknown	undefined	0		0	yes	accepted									
-00c89be0	FtoL	_global	__cdecl	long	1	float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c8\global_FtoL_00c89be0.cpp
+00c89be0	vorbis_ftoi	libvorbis	__cdecl	long	1	float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c8\global_FtoL_00c89be0.cpp
 00c89c10	_get_data	libvorbis	unknown	undefined	0		0	yes	accepted									
 00c89c80	_seek_helper	libvorbis	__fastcall	void	1	CCountedPointer<CBankFileAsyncData> *	1	yes	accepted									
 00c89cb0	_get_next_page	libvorbis	unknown	undefined	0		0	yes	accepted									

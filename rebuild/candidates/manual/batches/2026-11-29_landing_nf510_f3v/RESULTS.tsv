@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c89be0	ACCEPT	_FtoL@8	_vorbis_ftoi@8	F3V NF510 (R509-1 / F509-1): Option S thin row of 0x00C8BB20 (R505-4 / R496-1; F3 form); the owner TU defines os.h static vorbis_ftoi (storage class 3); lands with the admitted-list tracker rule (tools/PATCHES/naming_status_file_statics.patch + FILE_STATICS.tsv) and the s_unit_check extern "C" block read fix
+00c8bb20	ACCEPT	@ov_read@28	@ov_read@28	F3V owner: vorbis_ftoi definition extern -> static (inside the TU extern "C" block); self unchanged
+00c8bee0	ACCEPT	@ov_read_float@16	@ov_read_float@16	F3V: the same vorbis_ftoi definition goes static in this second vorbisfile slice TU; self unchanged

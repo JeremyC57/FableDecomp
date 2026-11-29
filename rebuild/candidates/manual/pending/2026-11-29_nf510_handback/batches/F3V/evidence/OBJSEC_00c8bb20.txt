@@ -1,0 +1,6 @@
+LEAF A _vorbis_ftoi@8 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 15}
+LEAF B _vorbis_ftoi@8 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 15}
+DRECTVE - [] + []
+SYM- DEF _vorbis_ftoi@8
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=1

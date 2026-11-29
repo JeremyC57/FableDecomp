@@ -46,12 +46,10 @@ class CDriveManager {
 public:
     EDriveReturn DeleteFileW(const CWideString& path);
 };
-struct CDriveManagerPointer {
-    CDriveManager* Object;
-    void*          Info;
-    CDriveManager* operator->() const { return Object; }
-};
-extern CDriveManagerPointer g_pDriveManager;
+// NF510 (P5, R490-3): the row now reads CTBaseSingletonNoDefaultAlloc<CDriveManager>'s private static PClass (0x013CAA28) through the
+// header's inline Get; the test supplies that datum under the same mangled name (a local stand-in of the two templates, test only).
+template <class T> class CCountedPointer { public: T* Data; void* Info; };
+template <class T> class CTBaseSingletonNoDefaultAlloc { private: static CCountedPointer<T> PClass; };
 class CHandleBasedMemoryPool {
 public:
     bool BeginShutdown(float timeout);
@@ -167,7 +165,7 @@ CWideString CUserProfileManager::GetPathNameFromFileName(const CWideString& file
 }
 EDriveReturn CDriveManager::DeleteFileW(const CWideString& path) { ++g_deleted; ToAscii(path, g_deletedPath); return (EDriveReturn)0; }
 static CDriveManager g_drives;
-CDriveManagerPointer g_pDriveManager = { &g_drives, 0 };
+template <> CCountedPointer<CDriveManager> CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass = { &g_drives, 0 };
 static int g_beginCalls, g_endCalls; static bool g_beginResult = true;
 bool CHandleBasedMemoryPool::BeginShutdown(float timeout) { ++g_beginCalls; return timeout == 2.0f && g_beginResult; }
 void CHandleBasedMemoryPool::EndShutdown() { ++g_endCalls; }

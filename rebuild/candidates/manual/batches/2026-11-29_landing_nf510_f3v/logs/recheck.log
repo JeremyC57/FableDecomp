@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c8bb20   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c8bb20   WARN RELOC_CONFLICT: _vorbis_ftoi@8 -> 00c89be0 here, 00ca3b10 in landed 00ca3e50
+00c8bb20   RELOCATION_MATCH PASS   ov_read
+00c8bee0   WARN SHARED_HEADER_AVAILABLE PKCBufferedReader (libpk/PKCBufferedReader.h)
+00c8bee0   RELOCATION_MATCH PASS   ov_read_float
+
+WINS: 2
+  00c8bb20 RELOCATION_MATCH libvorbis::@ov_read@28
+  00c8bee0 RELOCATION_MATCH libvorbis::@ov_read_float@16
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00c89be0   MATCH            PASS   vorbis_ftoi
+
+WINS: 1
+  00c89be0 MATCH libvorbis::_vorbis_ftoi@8

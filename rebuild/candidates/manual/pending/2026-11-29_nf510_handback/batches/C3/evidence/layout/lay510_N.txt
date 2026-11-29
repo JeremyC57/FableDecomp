@@ -1,0 +1,16 @@
+         0 | class CFailedAllocationHandler
+         0 |   (CFailedAllocationHandler vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+         0 | class CLoadingMemoryFailureHandler
+         0 |   class CFailedAllocationHandler (primary base)
+         0 |     (CFailedAllocationHandler vftable pointer)
+         4 |   struct CRetailArray<class CBankFileAsync *> Banks
+         4 |     class CBankFileAsync ** first
+         8 |     class CBankFileAsync ** last
+        12 |     class CBankFileAsync ** end_of_storage
+        16 |   struct SCriticalSection CriticalSection
+        16 |     unsigned char[24] _body
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]

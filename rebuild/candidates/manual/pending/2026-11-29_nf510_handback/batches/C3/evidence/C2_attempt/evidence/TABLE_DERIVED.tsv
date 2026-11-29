@@ -1,0 +1,3 @@
+address	verdict	symbol	target	other_witnesses
+009d5eb0	REPRODUCED	??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	
+009d5eb0	REPRODUCED	__imp__InitializeCriticalSection@4	0143fee4	

@@ -1,0 +1,3 @@
+00407040	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
+004a05c0	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z
+004a2d70	H copies=3 neq=0 | N copies=4 neq=0	COPIES 3->4	leaf ?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z

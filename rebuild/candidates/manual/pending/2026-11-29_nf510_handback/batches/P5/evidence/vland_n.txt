@@ -1,0 +1,6 @@
+00407040   RELOCATION_MATCH PASS   DeleteProfile
+004a05c0   RELOCATION_MATCH PASS   SaveGameState
+004a2d70   RELOCATION_MATCH PASS   LoadHeroStateInternal
+  00407040 RELOCATION_MATCH CUserProfileManager::?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
+  004a05c0 RELOCATION_MATCH CWorld::?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z
+  004a2d70 RELOCATION_MATCH CWorld::?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z

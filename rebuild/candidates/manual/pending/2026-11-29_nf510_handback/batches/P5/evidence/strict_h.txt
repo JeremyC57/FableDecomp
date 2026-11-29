@@ -1,0 +1,3 @@
+00407040   HEADER_POLICY    -      DeleteProfile
+004a05c0   HEADER_POLICY    -      SaveGameState
+004a2d70   HEADER_POLICY    -      LoadHeroStateInternal

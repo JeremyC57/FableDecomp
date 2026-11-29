@@ -1,0 +1,2 @@
+C3: duplicates 2 -> 4; new unresolved 0 (all renames of HEAD-unresolved old names: yes); new names defined 0; FAIL
+  duplicates 2 -> 4

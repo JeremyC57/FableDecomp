@@ -1,0 +1,40 @@
+## HEAD set (7 objects): 00ca3b10/rs_F3V 00ca3e50/rs_F3V 00ca3ea0/rs_F3V 00ca3f00/rs_F3V 00ca4570/rs_F3V 00c8bb20/work 00c8bee0/work
+duplicates 12
+  DUP 00ca4570.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca3b10.obj; second definition ignored
+  DUP 00ca4570.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca3e50.obj; second definition ignored
+  DUP 00ca4570.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca3ea0.obj; second definition ignored
+  DUP 00ca4570.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca3f00.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read@28 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read_float@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+DEFINED _vorbis_ftoi@8 in 00c8bee0.obj
+## new set (8 objects): 00ca3b10/rs_F3V 00ca3e50/rs_F3V 00ca3ea0/rs_F3V 00ca3f00/rs_F3V 00ca4570/rs_F3V 00c8bb20/work 00c8bee0/work d/plant_F3V
+duplicates 20
+  DUP 00ca4570.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca3b10.obj; second definition ignored
+  DUP 00ca4570.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca3e50.obj; second definition ignored
+  DUP 00ca4570.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca3ea0.obj; second definition ignored
+  DUP 00ca4570.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca3f00.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read@28 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read_float@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_read@28 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_read_float@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+DEFINED _vorbis_ftoi@8 in planted_copy.obj
+## diff HEAD -> new
+LK_DONE

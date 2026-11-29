@@ -1,0 +1,4 @@
+address	head_fail	new_fail	gone	added	verdict
+00407040	1	1	NAME_GATE FAIL (row does not match: DIFFER(365v382))	NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z))	NO_WORSE
+004a05c0	1	1			NO_WORSE
+004a2d70	1	1			NO_WORSE

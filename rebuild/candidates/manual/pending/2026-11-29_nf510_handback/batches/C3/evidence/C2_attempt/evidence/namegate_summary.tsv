@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+009d5eb0	2	4	FAIL LOCAL_CLASS SFailureState_009d5eb0: a local model; put the class in a header in the overlay (or --local-ok with evidence)	FAIL SHARED_HEADER_AVAILABLE (row) CFailedAllocationHandler: #include "engine/CFailedAllocationHandler.h" | FAIL LOCAL_CLASS SCriticalSection: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CRetailArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)	WORSE

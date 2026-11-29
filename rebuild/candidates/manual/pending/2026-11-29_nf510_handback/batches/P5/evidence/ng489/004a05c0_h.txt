@@ -1,0 +1,3 @@
+004a05c0 CWorld::SaveGameState LEAF_MISMATCH(?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z))
+  WARN leaf '?g_pDriveManager@@3UCDriveManagerPointer@@A' matches no symbol in 004a05c0.obj; graded the largest function

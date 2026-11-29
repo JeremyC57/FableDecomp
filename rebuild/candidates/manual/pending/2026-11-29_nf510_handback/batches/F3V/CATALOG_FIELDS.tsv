@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+F3V	00c89be0	CompilerFlags	-	/O2 /Oy /W3 /GS	Option S thin member: one object, one flag set (the owner 0x00C8BB20 flags; s_unit_check)
+F3V	00c89be0	Module	_global	libvorbis	the vorbisfile.c TU (owner 0x00C8BB20 Module libvorbis); source file keeps its name (RHP6-7)

@@ -1,0 +1,47 @@
+address	symbol	target	class	target_self
+00407040	??0CWideString@@QAE@PBG@Z	0099b6b0	SELF	??0CWideString@@QAE@PBG@Z
+00407040	??1CWideString@@QAE@XZ	0099b510	SELF	??1CWideString@@QAE@XZ
+00407040	??H@YI?AVCWideString@@ABV0@0@Z	0099be70	SELF	??H@YI?AVCWideString@@ABV0@0@Z
+00407040	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	SELF	??H@YI?AVCWideString@@ABV0@PBG@Z
+00407040	?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z	009e4b70	SELF	?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z
+00407040	?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z	009e4bc0	DEBT	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+00407040	?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a540	SELF	?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ
+00407040	?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z	00406350	SELF	?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z
+00407040	?IsPathFile@CAFile@@SI_NABVCWideString@@@Z	00999a30	SELF	?IsPathFile@CAFile@@SI_NABVCWideString@@@Z
+00407040	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	013caa28	SELF	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+00407040	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	SELF	?PathExists@CAFile@@SI_NABVCWideString@@@Z
+00407040	?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z	00999850	SELF	?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z
+00407040	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z	00999760	SELF	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z
+00407040	@__security_check_cookie@4	00bfe9f9	SELF	@__security_check_cookie@4
+00407040	___security_cookie	0139c8a8	DEBT	
+004a05c0	??0CWideString@@QAE@ABV0@@Z	0099b720	SELF	??0CWideString@@QAE@ABV0@@Z
+004a05c0	??0CWideString@@QAE@XZ	0099aed0	SELF	??0CWideString@@QAE@XZ
+004a05c0	??1CWideString@@QAE@XZ	0099b510	SELF	??1CWideString@@QAE@XZ
+004a05c0	??4CWideString@@QAEABV0@ABV0@@Z	0099b7d0	SELF	??4CWideString@@QAEABV0@ABV0@@Z
+004a05c0	??9CWideString@@QBE_NPBG@Z	0099b150	SELF	??9CWideString@@QBE_NPBG@Z
+004a05c0	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	SELF	??H@YI?AVCWideString@@ABV0@PBG@Z
+004a05c0	?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z	00a02220	SELF	?BeginShutdown@CHandleBasedMemoryPool@@QAE_NM@Z
+004a05c0	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4bc0	SELF	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+004a05c0	?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ	00a02370	SELF	?EndShutdown@CHandleBasedMemoryPool@@QAEXXZ
+004a05c0	?GFGetTime@@YINXZ	009e1bc0	SELF	?GFGetTime@@YINXZ
+004a05c0	?Get@CUserProfileManager@@SIAAV1@XZ	0040d2a0	SELF	?Get@CUserProfileManager@@SIAAV1@XZ
+004a05c0	?GetPathNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@_N@Z	00408120	SELF	?GetPathNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@_N@Z
+004a05c0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	013caa28	SELF	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+004a05c0	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	SELF	?PathExists@CAFile@@SI_NABVCWideString@@@Z
+004a05c0	?SaveGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	0049f4c0	SELF	?SaveGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z
+004a05c0	?SaveHeroStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	004a00e0	SELF	?SaveHeroStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z
+004a05c0	?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z	00997620	SELF	?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z
+004a05c0	?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z	00403c60	SELF	?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z
+004a05c0	?g_SavingHeroState@@3_NA	013b89d1	DEBT	
+004a05c0	?g_SavingQuestScreenState@@3_NA	013b89d0	DEBT	
+004a05c0	_wcscmp	00bfe94c	SELF	_wcscmp
+004a2d70	??1CWideString@@QAE@XZ	0099b510	SELF	??1CWideString@@QAE@XZ
+004a2d70	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	SELF	??H@YI?AVCWideString@@ABV0@PBG@Z
+004a2d70	?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z	009e4bc0	DEBT	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+004a2d70	?Get@CUserProfileManager@@SIAAV1@XZ	0040d2a0	SELF	?Get@CUserProfileManager@@SIAAV1@XZ
+004a2d70	?GetAutoSaveRegionLeavingPathName@CUserProfileManager@@QBE?AVCWideString@@XZ	004080b0	SELF	?GetAutoSaveRegionLeavingPathName@CUserProfileManager@@QBE?AVCWideString@@XZ
+004a2d70	?GetPathNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@_N@Z	00408120	SELF	?GetPathNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@_N@Z
+004a2d70	?LoadGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	004a21f0	SELF	?LoadGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z
+004a2d70	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	013caa28	SELF	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+004a2d70	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	SELF	?PathExists@CAFile@@SI_NABVCWideString@@@Z
+004a2d70	?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z	00403c60	SELF	?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z

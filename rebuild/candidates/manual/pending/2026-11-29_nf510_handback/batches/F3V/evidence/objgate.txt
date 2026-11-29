@@ -1,0 +1,37 @@
+##### 00c89be0 NOT_EQ sections=26 renames=_FtoL@8 -> _vorbis_ftoi@8
+  ADDED ('ASSOC', '@ov_halfrate@8', '.text')
+  ADDED ('ASSOC', '@ov_pcm_seek@12', '.text')
+  ADDED ('ASSOC', '@ov_read_float@16', '.text')
+  ADDED ('ASSOC', '@ov_read_float@16', '.text', 'dup')
+  ADDED ('ASSOC', '__real@0000000000000000', '.text')
+  ADDED ('ASSOC', '__real@0000000000000000', '.text', 'dup')
+  ADDED ('COMDAT', '@ov_halfrate@8', '.text')
+  ADDED ('COMDAT', '@ov_open_callbacks@16', '.text')
+  ADDED ('COMDAT', '@ov_pcm_seek@12', '.text')
+  ADDED ('COMDAT', '@ov_pcm_seek_page@12', '.text')
+  ADDED ('COMDAT', '@ov_raw_seek@12', '.text')
+  ADDED ('COMDAT', '@ov_read@28', '.text')
+  ADDED ('COMDAT', '@ov_read_float@16', '.text')
+  ADDED ('COMDAT', '@ov_test_callbacks@16', '.text')
+  ADDED ('COMDAT', '__real@0000000000000000', '.rdata')
+  ADDED ('COMDAT', '__real@43000000', '.rdata')
+  ADDED ('COMDAT', '__real@47000000', '.rdata')
+  DROPPED ('COMDAT', '_vorbis_ftoi@8', '.text')
+  ADDED ('SEC', '.text', 1)
+  ADDED ('SEC', '.text', 2)
+  ADDED ('SEC', '.text', 3)
+  ADDED ('SEC', '.text', 4)
+  ADDED ('SEC', '.text', 5)
+  ADDED ('SEC', '.text', 6)
+  ADDED ('SEC', '.text', 7)
+  ADDED ('SEC', '.text', 8)
+  DEF delta -['_vorbis_ftoi@8'] +['@ov_halfrate@8', '@ov_open_callbacks@16', '@ov_pcm_seek@12', '@ov_pcm_seek_page@12', '@ov_raw_seek@12', '@ov_read@28', '@ov_read_float@16', '@ov_test_callbacks@16', '__real@0000000000000000', '__real@43000000', '__real@47000000']
+  UND delta -[] +['?GetSize@PKCBufferedReader@@QAEKXZ', '?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z', '?Seek@PKCBufferedReader@@QAE_NJW4ESeekOrigin@@@Z', '?Tell@PKCBufferedReader@@QAEKXZ', '@__security_check_cookie@4', '@host_is_big_endian@0', '@ogg_page_continued@4', '@ogg_page_eos@4', '@ogg_page_granulepos@4', '@ogg_page_serialno@4', '@ogg_stream_clear@4', '@ogg_stream_init@8', '@ogg_stream_packetout@8', '@ogg_stream_packetpeek@8', '@ogg_stream_pagein@8', '@ogg_stream_reset@4', '@ogg_stream_reset_serialno@8', '@ogg_sync_buffer@8', '@ogg_sync_init@4', '@ogg_sync_pageseek@8', '@ogg_sync_reset@4', '@ogg_sync_wrote@8', '@ov_clear@4', '@ov_info@8', '@ov_pcm_total@8', '@vorbis_block_clear@4', '@vorbis_block_init@8', '@vorbis_comment_clear@4', '@vorbis_comment_init@4', '@vorbis_dsp_clear@4', '@vorbis_info_blocksize@8', '@vorbis_info_clear@4', '@vorbis_info_init@4', '@vorbis_packet_blocksize@8', '@vorbis_synthesis@8', '@vorbis_synthesis_blockin@8', '@vorbis_synthesis_halfrate@8', '@vorbis_synthesis_headerin@12', '@vorbis_synthesis_init@8', '@vorbis_synthesis_pcmout@8', '@vorbis_synthesis_read@8', '@vorbis_synthesis_restart@4', '@vorbis_synthesis_trackonly@8', '___security_cookie', '__alldiv', '__allmul', '__fltused', '__imp___errno', '__imp__calloc', '__imp__malloc', '__imp__realloc'] (expected -[] +[])
+##### 00c8bb20 NOT_EQ sections=26 renames=
+  ADDED ('ASSOC', '@ov_pcm_seek@12', '.text')
+  DROPPED ('COMDAT', '_vorbis_ftoi@8', '.text')
+  DEF delta -['_vorbis_ftoi@8'] +[]
+##### 00c8bee0 NOT_EQ sections=26 renames=
+  ADDED ('ASSOC', '@ov_pcm_seek@12', '.text')
+  DROPPED ('COMDAT', '_vorbis_ftoi@8', '.text')
+  DEF delta -['_vorbis_ftoi@8'] +[]

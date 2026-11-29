@@ -1,0 +1,2 @@
+FAIL owner 00c8bb20 00/c8/libvorbis_ovread_00c8bb20.cpp members 00c89be0 (objects: DEF checked) :: 00c8bb20 leaf '@ov_read@28' is not a full symbol; 00c89be0 leaf '_vorbis_ftoi@8' is not a full symbol
+s units: 244 checked, 1 failed, 2 unchecked (inline members, no --objdir), 394 implicit members (0 verified)

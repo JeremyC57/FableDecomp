@@ -1,0 +1,4 @@
+# ??_7CLoadingMemoryFailureHandler@@6B@ retail 0129b8c4 slots 2 HEAD 2 new 2
+slot 0	retail 009d8140	expected ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	HEAD ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z RETAIL	new ??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z RETAIL	
+slot 1	retail 009d5f10	expected ?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z	HEAD ?HandleFailedAllocation@CLoadingMemoryFailureHandler@@UAE_NK@Z RETAIL	new __purecall DIFF	CHANGED
+NOT_RETAIL

@@ -6,7 +6,7 @@
 // Else SerialisingHeroState = true; loaded = LoadGameStateInternal(path, false) (0x004A21F0); latch false; if loaded:
 // autosave = Get().GetAutoSaveRegionLeavingPathName() (0x004080B0, builds "AutoSave" + ".rl") + L".hs"; inline
 // CWideString == (same block, null tests, STLport size compare, __char_traits_base<wchar_t, wint_t>::compare 0x00403C60); equal ->
-// g_pDriveManager->DeleteFile(autosave) (0x009E4BC0, static counted pointer 0x013CAA28). ~CWideString 0x0099B510.
+// CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFile(autosave) (0x009E4BC0, static counted pointer 0x013CAA28). ~CWideString 0x0099B510.
 // Layout: CWorld SerialisingHeroState +0x102 (PDB +0x10E), as the landed SaveHeroStateInternal 0x004A00E0.
 // Names: 0x004080B0 is GetAutoSaveRegionLeavingPathName (".rl" literal 0x0122DEC0); the landed 0x004A00E0 header calls it
 // GetAutoSaveCheckPointPathName (wrong).
@@ -61,12 +61,9 @@ class CUserProfileManager { public:
 class CDriveManager { public:
     long DeleteFile(const CWideString& path);           // 0x009E4BC0
 };
-struct CDriveManagerPointer {                           // static CCountedPointer<CDriveManager>
-    CDriveManager* Object;
-    void*          Info;
-    CDriveManager* operator->() const { return Object; }
-};
-extern CDriveManagerPointer g_pDriveManager;            // 0x013CAA28
+// NF510 (F508-9, P4 form): the drive manager is CTBaseSingletonNoDefaultAlloc<CDriveManager>'s private static PClass (0x013CAA28;
+// datum_witnesses: the initializer row 0x0122A830 binds it), read through the header's public inline Get (`return *PClass;`), which this TU expands.
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
 
 class CWorld : public CWorldDonor {
  public:
@@ -88,7 +85,7 @@ bool CWorld::LoadHeroStateInternal(const CWideString& name)
         {
             CWideString autosave = CUserProfileManager::Get().GetAutoSaveRegionLeavingPathName() + L".hs";
             if (path == autosave)
-                g_pDriveManager->DeleteFile(autosave);
+                CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFile(autosave);
         }
         return loaded;
     }

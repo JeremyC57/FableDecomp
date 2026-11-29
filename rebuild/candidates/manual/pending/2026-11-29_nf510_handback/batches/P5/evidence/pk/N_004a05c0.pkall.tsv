@@ -1,0 +1,4 @@
+# leaf ?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z
+# leaf ?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ

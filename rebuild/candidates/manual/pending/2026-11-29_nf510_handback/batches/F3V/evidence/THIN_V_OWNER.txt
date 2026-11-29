@@ -1,0 +1,5 @@
+LEAF A @ov_read@28 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 950}
+LEAF B @ov_read@28 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 950}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0

@@ -1,0 +1,12 @@
+LEAF A ??1CLoadingMemoryFailureHandler@@UAE@XZ {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 43}
+LEAF B ??1CLoadingMemoryFailureHandler@@UAE@XZ {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 43}
+ADDED   ('COMDAT', '??0?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ', '.text') size=13
+ADDED   ('COMDAT', '??0CFailedAllocationHandler@@QAE@XZ', '.text') size=9
+ADDED   ('COMDAT', '??0CLoadingMemoryFailureHandler@@QAE@XZ', '.text') size=34
+DRECTVE - [] + []
+SYM+ DEF ??0?$CRetailArray@PAVCBankFileAsync@@@@QAE@XZ
+SYM+ DEF ??0CFailedAllocationHandler@@QAE@XZ
+SYM+ DEF ??0CLoadingMemoryFailureHandler@@QAE@XZ
+SYM+ UND __imp__InitializeCriticalSection@4
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_DIFF n=3 symdelta=4

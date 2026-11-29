@@ -1,0 +1,24 @@
+# leaf @ov_read_float@16
+# leaf @ov_read_float@16  source_a=yes  
+EQ	EQ	00c89c10	a2	static	112	112	n	y	__get_data
+EQ	EQ	00c89c80	a2	static	41	41	n	n	__seek_helper@12
+EQ	EQ	00c89cb0	a2	static	187	187	n	y	__get_next_page@16
+EQ	EQ	00c89d70	a2	static	269	269	n	n	__get_prev_page@8
+EQ	EQ	00c89e80	a2	static	535	535	n	n	@_bisect_forward_serialno@36
+EQ	EQ	00c8a0a0	a2	static	295	295	n	y	__fetch_headers@20
+EQ	EQ	00c8a1d0	a2	static	728	728	n	n	__prefetch_all_headers@12
+EQ	EQ	00c8a4b0	a2	static	109	109	n	y	__make_decode_ready
+EQ	EQ	00c8a520	a2	static	30	30	n	y	__decode_clear
+EQ	EQ	00c8a540	a,a2	static	670	670	y	y	__fetch_and_process_packet@16
+EQ	EQ	00c8a8b0	a2,b	strong	105	105	n	n	@ov_halfrate@8
+EQ	EQ	00c8c9a0	a2	static	233	233	n	n	__ov_open1@16
+NOADDR	NOADDR	-	-	strong	22	-	n	n	@ov_test_callbacks@16
+EQ	EQ	00c8ab70	a2,b	strong	800	800	n	n	@ov_raw_seek@12
+EQ	EQ	00c8ae90	a2,b	strong	1530	1530	n	n	@ov_pcm_seek_page@12
+EQ	EQ	00c8b490	b	strong	736	736	n	n	@ov_pcm_seek@12
+EQ	EQ	00c89be0	a2,b	strong	15	15	n	n	_vorbis_ftoi@8
+EQ	ADDR_CONFLICT(EQ)	00ca3b10	b,c	strong	15	15	n	n	_vorbis_ftoi@8
+EQ	EQ	00c8bb20	b	strong	950	950	n	n	@ov_read@28
+EQ	EQ	00c8c8c0	a2	static	217	217	n	n	__open_seekable2
+EQ	EQ	00c8ca90	a2	static	71	71	n	n	__ov_open2
+EQ	EQ	00c8cae0	c	strong	33	33	n	n	@ov_open_callbacks@16

@@ -1,0 +1,3 @@
+004a2d70 CWorld::LoadHeroStateInternal LEAF_MISMATCH(?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z))
+  WARN leaf '?g_pDriveManager@@3UCDriveManagerPointer@@A' matches no symbol in 004a2d70.obj; graded the largest function

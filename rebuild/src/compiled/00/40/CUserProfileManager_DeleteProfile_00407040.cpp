@@ -1,5 +1,5 @@
 // CUserProfileManager::DeleteProfile(const CWideString& profileName) -- delete every entry of the profile's save directory that exists and is a file, then delete the directory itself
-// Leaf: DeleteProfile
+// Leaf: ?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00407040, 384 bytes, /GS cookie frame (0x230), `ret 4`.
 // Callees: GetValidProfileName(const CWideString&) @ 0x00406350 and NResourceDirectoryNames::GetSaveDir() @ 0x0041A540
@@ -51,12 +51,9 @@ class CDriveManager { public:
     long DeleteFile(const CWideString& path);       // 0x009E4BC0
     long DeleteDirectory(const CWideString& path);  // 0x009E4B70
 };
-struct CDriveManagerPointer {                   // static CCountedPointer<CDriveManager>: object, count block
-    CDriveManager* Object;
-    long*          Count;
-    CDriveManager* operator->() const { return Object; }
-};
-extern CDriveManagerPointer g_pDriveManager;    // 0x013CAA28
+// NF510 (F508-9, P4 form): the drive manager is CTBaseSingletonNoDefaultAlloc<CDriveManager>'s private static PClass (0x013CAA28;
+// datum_witnesses: the initializer row 0x0122A830 binds it), read through the header's public inline Get (`return *PClass;`), which this TU expands.
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
 
 class CUserProfileManager {
 public:
@@ -73,8 +70,8 @@ void CUserProfileManager::DeleteProfile(const CWideString& profileName)
         do {
             bool isFile = CAFile::PathExists(data.FileName) && CAFile::IsPathFile(data.FileName);
             if (isFile)
-                g_pDriveManager->DeleteFile(data.FileName);
+                CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFile(data.FileName);
         } while (CAFile::ScanNextFile(pattern, handle, data.FileName));
     }
-    g_pDriveManager->DeleteDirectory(directory);
+    CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteDirectory(directory);
 }

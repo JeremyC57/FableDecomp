@@ -1,0 +1,10 @@
+PASS batches/P5/rows/00407040.cpp
+PASS batches/P5/rows/004a05c0.cpp
+PASS batches/P5/rows/004a2d70.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/40/CUserProfileManager_DeleteProfile_00407040_test.cpp
+FAIL /home/user/FableDecomp/rebuild/tests/00/4a/CWorld_LoadHeroStateInternal_004a2d70_test.cpp /home/user/FableDecomp/rebuild/tests/00/4a/CWorld_LoadHeroStateInternal_004a2d70_test.cpp:111:82: error: explicit specialization of 'compare' after instantiation
+PASS /home/user/FableDecomp/rebuild/tests/00/4a/CWorld_SaveGameState_004a05c0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/40/CUserProfileManager_DeleteProfile_00407040.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CWorld_LoadHeroStateInternal_004a2d70.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CWorld_SaveGameState_004a05c0.cpp
+PRE_DONE

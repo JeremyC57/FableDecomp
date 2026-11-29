@@ -1,0 +1,12 @@
+## HEAD set (3 objects): 009d5eb0/work 009d5ee0/work 009d8140/work
+duplicates 2
+  DUP 009d8140.obj : warning LNK4006: "public: __thiscall CLoadingMemoryFailureHandler::CLoadingMemoryFailureHandler(void)" (??0CLoadingMemoryFailureHandler@@QAE@XZ) already defined in 009d5eb0.obj; second definition ignored
+  DUP 009d8140.obj : warning LNK4006: "public: virtual __thiscall CLoadingMemoryFailureHandler::~CLoadingMemoryFailureHandler(void)" (??1CLoadingMemoryFailureHandler@@UAE@XZ) already defined in 009d5ee0.obj; second definition ignored
+## new set (3 objects): 009d5eb0/work 009d5ee0/work 009d8140/work
+duplicates 4
+  DUP 009d5ee0.obj : warning LNK4006: "public: __thiscall CLoadingMemoryFailureHandler::CLoadingMemoryFailureHandler(void)" (??0CLoadingMemoryFailureHandler@@QAE@XZ) already defined in 009d5eb0.obj; second definition ignored
+  DUP 009d5ee0.obj : warning LNK4006: "public: virtual __thiscall CLoadingMemoryFailureHandler::~CLoadingMemoryFailureHandler(void)" (??1CLoadingMemoryFailureHandler@@UAE@XZ) already defined in 009d5eb0.obj; second definition ignored
+  DUP 009d8140.obj : warning LNK4006: "public: __thiscall CLoadingMemoryFailureHandler::CLoadingMemoryFailureHandler(void)" (??0CLoadingMemoryFailureHandler@@QAE@XZ) already defined in 009d5eb0.obj; second definition ignored
+  DUP 009d8140.obj : warning LNK4006: "public: virtual __thiscall CLoadingMemoryFailureHandler::~CLoadingMemoryFailureHandler(void)" (??1CLoadingMemoryFailureHandler@@UAE@XZ) already defined in 009d5eb0.obj; second definition ignored
+## diff HEAD -> new
+LK_DONE

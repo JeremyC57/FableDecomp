@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00407040   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00407040   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+00407040   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00407040   RELOCATION_MATCH PASS   DeleteProfile
+004a05c0   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+004a05c0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004a05c0   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+004a05c0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+004a05c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004a05c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a05c0   WARN RELOC_ALIAS: _wcscmp -> 00bfe94c is the import thunk 'MSVCR71.DLL::wcscmp'
+004a05c0   WARN RELOC_NAME: ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z -> 00403c60 labelled 'MemCmp_Unsigned16'
+004a05c0   RELOCATION_MATCH PASS   SaveGameState
+004a2d70   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+004a2d70   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004a2d70   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+004a2d70   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a2d70   WARN RELOC_NAME: ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z -> 00403c60 labelled 'MemCmp_Unsigned16'
+004a2d70   RELOCATION_MATCH PASS   LoadHeroStateInternal
+
+WINS: 3
+  00407040 RELOCATION_MATCH CUserProfileManager::?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
+  004a05c0 RELOCATION_MATCH CWorld::?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z
+  004a2d70 RELOCATION_MATCH CWorld::?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z

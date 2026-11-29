@@ -1,0 +1,3 @@
+00c89be0	H copies=0 neq=0 | N copies=21 neq=0	COPIES 0->21	leaf _vorbis_ftoi@8
+00c8bb20	H copies=22 neq=0 | N copies=21 neq=0	COPIES 22->21	leaf @ov_read@28
+00c8bee0	H copies=22 neq=0 | N copies=21 neq=0	COPIES 22->21	leaf @ov_read_float@16

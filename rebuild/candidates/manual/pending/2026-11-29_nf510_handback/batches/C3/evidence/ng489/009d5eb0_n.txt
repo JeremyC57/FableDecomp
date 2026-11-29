@@ -1,0 +1,5 @@
+009d5eb0 CLoadingMemoryFailureHandler::CLoadingMemoryFailureHandler RELOCATION_MATCH
+OK   009d5eb0 self   split_fixable    ??0CLoadingMemoryFailureHandler@@QAE@XZ   [landed: ??0CPoolAllocator@@QAE@XZ]
+OK   0129b8c4 +7     agree_pdb        ??_7CLoadingMemoryFailureHandler@@6B@
+OK   0143fee4 +1a    agree_std        __imp__InitializeCriticalSection@4
+NAME_GATE PASS

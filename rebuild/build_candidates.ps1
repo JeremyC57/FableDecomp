@@ -92625,9 +92625,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c89be0'
-        Module = '_global'
+        Module = 'libvorbis'
         Source = '00/c8/global_FtoL_00c89be0.cpp'
         TestSource = '00/c8/global_FtoL_00c89be0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c89be0_TEST PASS'
     }
     [pscustomobject]@{

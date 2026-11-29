@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_pDriveManager@@3UCDriveManagerPointer@@A	013caa28	00407040	NF510 P5: the last three stand-in binders of the g_pDriveManager spelling (0x00407040, 0x004A05C0, 0x004A2D70) now bind the PDB spelling ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A (datum_witnesses lines; rgate: table GONE); no row text or compiled census object (16 namers) names it any more

@@ -1,0 +1,1 @@
+F3V: NF510 item 3 (R509-1 / F509-1): the vorbisfile.c TU's vorbis_ftoi goes file-static (os.h's static __inline) in 0x00C8BB20 ov_read and 0x00C8BEE0 ov_read_float; 0x00C89BE0 becomes F3's Option S thin row of 0x00C8BB20 (Leaf _vorbis_ftoi@8, was the made-up _FtoL@8); the lsp.c external stays

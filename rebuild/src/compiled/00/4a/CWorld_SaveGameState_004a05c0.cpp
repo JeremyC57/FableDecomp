@@ -53,12 +53,9 @@ class CDriveManager {
 public:
     EDriveReturn DeleteFileW(const CWideString& path);   // 0x009E4BC0 ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z (Ego_r + FableWin)
 };
-struct CDriveManagerPointer {
-    CDriveManager* Object;
-    void*          Info;
-    CDriveManager* operator->() const { return Object; }
-};
-extern CDriveManagerPointer g_pDriveManager;            // 0x013CAA28
+// NF510 (F508-9, P4 form): the drive manager is CTBaseSingletonNoDefaultAlloc<CDriveManager>'s private static PClass (0x013CAA28;
+// datum_witnesses: the initializer row 0x0122A830 binds it), read through the header's public inline Get (`return *PClass;`), which this TU expands.
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
 
 class CHandleBasedMemoryPool {
 public:
@@ -137,7 +134,7 @@ resolved:
     else {
         CWideString heroState = path + L".hs";
         if (CAFile::PathExists(heroState))
-            g_pDriveManager->DeleteFileW(heroState);
+            CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFileW(heroState);
     }
     g_SavingHeroState = false;
     GFGetTime();

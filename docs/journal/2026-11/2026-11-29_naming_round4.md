@@ -596,3 +596,22 @@ agree_pdb 31,900.
   1. the pilot retry;
   2. `CPersistTraits<float>::TransferIn`;
   3. the CDrawStatUpdates header.
+
+**NF510 landed** (`batches/2026-11-29_landing_nf510_{p5,c3,f3v}/`, rulings R510-1..6): 9 rows, 0 held; agree_pdb stays 31,902.
+- **P5:** 0x013CAA28's three g_pDriveManager binders read `PClass`, and the stand-in table line is deleted. The datum narrows 3 -> 2
+  and does not close: 0x009A60D0 and the unrecorded binder 0x0049E740 still bind `g_DriveManager`.
+- **C3:** the CLoadingMemoryFailureHandler ctor 0x009D5EB0 joins the D8S destructor unit as a second thin row. Its `??_7` is now retail.
+  The owner's NOADDR CRetailArray ctor copy is booked as class debt.
+- **F3V:** vorbisfile's vorbis_ftoi is static in ov_read / ov_read_float, and 0x00C89BE0 is ov_read's thin row (`_FtoL@8` is gone).
+  The lsp.c copy stays external.
+  - The coordinator restored the thin row's `// Retail-asm:` line, which purity needs.
+  - The 00c89be0 row driver is retired (R510-2). portable_twins_check is otherwise unchanged; its one failure, 00b98e10, is the known
+    one in FINDINGS_LOG.
+- **Tools:** s_unit_check reads `extern "C" { }` blocks (0e4ec501ec). The file-statics tracker rule is filed in the F3V batch, not
+  applied (R510-5).
+- **F510-2:** NF509's chains set the header overlay on the HEAD compile too. A fresh HEAD compile of OS1's objects is equal, so no
+  revert is needed (GOTCHAS).
+- **NF511 launched** (beside HP17):
+  1. 0x0049E740;
+  2. one destructor class as a C3-shaped unit, with an object census first;
+  3. the lsp.c vorbis_ftoi Option S unit.

@@ -1,0 +1,10 @@
+address	verdict	symbol	target	other_witnesses
+00c8bb20	REPRODUCED	@host_is_big_endian@0	00c8bb10	
+00c8bb20	REPRODUCED	_vorbis_ftoi@8	00c89be0	
+00c8bb20	sidecar	@ov_info@8	00c8bab0	00c88740
+00c8bb20	sidecar	@vorbis_synthesis_pcmout@8	00c908e0	00c8a540
+00c8bb20	sidecar	@vorbis_synthesis_read@8	00c90930	00c8c240
+00c8bb20	sidecar	__fetch_and_process_packet@16	00c8a540	00c8c1d0
+00c8bee0	sidecar	@vorbis_synthesis_pcmout@8	00c908e0	00c8a540
+00c8bee0	sidecar	@vorbis_synthesis_read@8	00c90930	00c8c240
+00c8bee0	sidecar	__fetch_and_process_packet@16	00c8a540	00c8c1d0

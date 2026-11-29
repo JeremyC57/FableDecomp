@@ -1,0 +1,9 @@
+009d5eb0 CLoadingMemoryFailureHandler::CLoadingMemoryFailureHandler RELOCATION_MATCH
+OK   009d5eb0 self   split_fixable    ??0CLoadingMemoryFailureHandler@@QAE@XZ   [landed: ??0CPoolAllocator@@QAE@XZ]
+OK   0129b8c4 +7     agree_pdb        ??_7CLoadingMemoryFailureHandler@@6B@
+OK   0143fee4 +1a    agree_std        __imp__InitializeCriticalSection@4
+FAIL SHARED_HEADER_AVAILABLE (row) CFailedAllocationHandler: #include "engine/CFailedAllocationHandler.h"
+FAIL LOCAL_CLASS SCriticalSection: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CLoadingMemoryFailureHandler: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

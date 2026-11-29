@@ -1,0 +1,7 @@
+EQ  00c8a8b0 105 @ov_halfrate@8 
+EQ  00c8ab70 800 @ov_raw_seek@12 
+EQ  00c8ae90 1530 @ov_pcm_seek_page@12 
+EQ  00c8b490 736 @ov_pcm_seek@12 
+EQ  00c89be0 15 _vorbis_ftoi@8 
+EQ  00ca3b10 15 _vorbis_ftoi@8 
+EQ  00c8bb20 950 @ov_read@28 

@@ -1,0 +1,3 @@
+00407040 CUserProfileManager::DeleteProfile LEAF_MISMATCH(?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z))
+  WARN leaf '?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A' matches no symbol in 00407040.obj; graded the largest function

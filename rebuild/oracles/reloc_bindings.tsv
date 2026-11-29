@@ -8270,7 +8270,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??_7CScriptDef@@6B@	012fb5c8	00f28f90
 ??0CWideString@@QAE@PBG@Z	0099b6b0	00406e30
 ??1CWideString@@QAE@XZ	0099b510	00406e30
-?g_pDriveManager@@3UCDriveManagerPointer@@A	013caa28	00407040
 ?_M_insert_overflow@?$vector@DV?$allocator@D@std@@@std@@QAEXPADABDABU__true_type@2@I_N@Z	0040f6b0	004110d0
 ??$__introsort_loop@UElement@N004d2330@@UCompare@2@@std@@YIXPAUElement@N004d2330@@0PAHHUCompare@2@@Z	004d2330	004d2330
 ??$__partial_sort@UElement@N004d2330@@UCompare@2@@std@@YIXPAUElement@N004d2330@@00PAHUCompare@2@@Z	004d1c80	004d2330

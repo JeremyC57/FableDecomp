@@ -1,0 +1,4 @@
+status changes: {('agree_unverified', 'standin'): 2, ('split_unknown', 'agree_unverified'): 1}
+   00c89be0 split_unknown -> agree_unverified
+   00c8bb20 agree_unverified -> standin
+   00c8bee0 agree_unverified -> standin

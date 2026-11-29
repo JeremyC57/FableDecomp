@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c89be0	_vorbis_ftoi@8	best-evidence:vendor-source-libvorbis-1.0.1	libvorbis 1.0.1 lib/os.h static vorbis_ftoi (the vorbisfile.c TU copy before _get_data 0x00C89C10); the retail caller ov_read 0x00C8BB20 binds it (table line); file statics are in no PDB name set; same basis as 0x00CA3B10 (NF506 F3); replaces the _FtoL@8 style line

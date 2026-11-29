@@ -1,0 +1,2 @@
+target	symbol	row	row_sha1	note
+00c89be0	_vorbis_ftoi@8	00c89be0	74308e41f6c2847a78224f8f25aa298b1ba0ebd9	NF510 F3V (R506-2 / R509-1): libvorbis os.h static vorbis_ftoi, the vorbisfile.c TU copy (owner 0x00C8BB20, storage class 3 in the compiled object); the external _vorbis_ftoi@8 is lsp.c 0x00CA3B10

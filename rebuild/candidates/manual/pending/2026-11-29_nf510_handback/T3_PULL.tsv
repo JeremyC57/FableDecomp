@@ -1,0 +1,2 @@
+batch	action	line	note
+C3	pull+restore	nf334|0x009D5EB0|identity research|009d5eb0 binder calls a different function or a free stand-in at the target: fold, propagated self label or wrong binder (NF334 D3; label_trust.py first)	R499-8 / R505-1: names 0x009D5EB0 in its address column; its reason (identity of the binder 0x00B3B240 that binds ??0CPoolAllocator at 0x009D5EB0) is untouched by C3 (self unchanged): pulled for the run, restored byte-identical

@@ -87,7 +87,7 @@ address	symbol	status	leaf_given
 00406df0	?Release_013b7d4c@@YAXXZ	RELOCATION_MATCH	Release_013b7d4c
 00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	RELOCATION_MATCH	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z
 00406f70	?GetAutoSavePathName@CUserProfileManager@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	GetAutoSavePathName
-00407040	?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	DeleteProfile
+00407040	?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
 004071c0	?GetDirectoryNameFromProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetDirectoryNameFromProfileName
 00407360	?CTCInventoryBase_GetCategoryWithIndex@@YIPAUCCategory@@PAUCTCInventoryBase@@PAXH@Z	MATCH	GetCategoryWithIndex
 004075b0	?CUserProfileManager_CaptureBackBufferForUIBackgroundIfNonExistant@@YIXPAVCUserProfileManager@@@Z	RELOCATION_MATCH	CaptureBackBufferForUIBackgroundIfNonExistant
@@ -18086,7 +18086,7 @@ address	symbol	status	leaf_given
 009d5970	?SetupRead@CBankFileAsyncEntry@@QAEXKPAVCBankFileAsyncData@@KKKW4EThreadedFilePriority@@@Z	RELOCATION_MATCH	SetupRead
 009d5b60	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	RELOCATION_MATCH	WaitUntilFinished
 009d5bf0	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ	RELOCATION_MATCH	?HandleFailedAllocation@CBankFileAsync@@QAE_NXZ
-009d5eb0	??0CLoadingMemoryFailureHandler@@QAE@XZ	RELOCATION_MATCH	??0CLoadingMemoryFailureHandler@
+009d5eb0	??0CLoadingMemoryFailureHandler@@QAE@XZ	RELOCATION_MATCH	??0CLoadingMemoryFailureHandler@@QAE@XZ
 009d5ee0	??1CLoadingMemoryFailureHandler@@UAE@XZ	RELOCATION_MATCH	??1CLoadingMemoryFailureHandler@@UAE@XZ
 009d6100	?BeginReadDataAutoAlloc@CBankFileAsyncEntry@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@KKW4EThreadedFilePriority@@@Z	RELOCATION_MATCH	BeginReadDataAutoAlloc
 009d66a0	?SetLoadingMemoryFailureHandler@CBankFileAsync@@QAEXV?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@@Z	RELOCATION_MATCH	SetLoadingMemoryFailureHandler
@@ -24527,7 +24527,7 @@ address	symbol	status	leaf_given
 00c88d10	?Mix@CMixKernelsSSE@@UAEXPAMPBMMK@Z	MATCH	?Mix@CMixKernelsSSE@@
 00c88d80	?MixRamped@CMixKernelsSSE@@UAEXPAMPBMMMK@Z	RELOCATION_MATCH	?MixRamped@CMixKernelsSSE@@
 00c88e60		LIBRARY_MISMATCH	ApplyFilterOrder2_quad
-00c89be0	_FtoL@8	MATCH	FtoL
+00c89be0	_vorbis_ftoi@8	MATCH	_vorbis_ftoi@8
 00c8a7e0	@ov_clear@4	RELOCATION_MATCH	@ov_clear@
 00c8a950	@ov_seekable@4	MATCH	@ov_seekable@4
 00c8aa80	@ov_pcm_total@8	RELOCATION_MATCH	@ov_pcm_total@
@@ -28630,3 +28630,7 @@ address	symbol	status	leaf_given
 00b751f0	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z	RELOCATION_MATCH	?RenderIceForeground@CEngineWaterRenderer@@AAEXM@Z
 009d8140	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLoadingMemoryFailureHandler@@UAEPAXI@Z
 00437800	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z	RELOCATION_MATCH	?AddGuildSealMessage@CPlayerGui@@QAEXABVCCharString@@J_N@Z
+004a05c0	?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z	RELOCATION_MATCH	?SaveGameState@CWorld@@QAEXABVCWideString@@_N1@Z
+004a2d70	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	RELOCATION_MATCH	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z
+00c8bb20	@ov_read@28	RELOCATION_MATCH	@ov_read@28
+00c8bee0	@ov_read_float@16	RELOCATION_MATCH	@ov_read_float@16

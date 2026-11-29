@@ -1,0 +1,3 @@
+00407040	OK	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A -> 013caa28	013caa28
+004a05c0	OK	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A -> 013caa28	013caa28
+004a2d70	OK	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A -> 013caa28	013caa28

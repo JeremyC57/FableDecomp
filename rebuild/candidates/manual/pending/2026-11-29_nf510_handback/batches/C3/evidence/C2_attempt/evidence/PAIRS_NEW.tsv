@@ -1,0 +1,3 @@
+address	symbol	target	class	target_self
+009d5eb0	??_7CLoadingMemoryFailureHandler@@6B@	0129b8c4	SELF	??_7CLoadingMemoryFailureHandler@@6B@
+009d5eb0	__imp__InitializeCriticalSection@4	0143fee4	DEBT	

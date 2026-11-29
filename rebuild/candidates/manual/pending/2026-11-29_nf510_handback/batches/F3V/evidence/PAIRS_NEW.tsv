@@ -1,0 +1,10 @@
+address	symbol	target	class	target_self
+00c8bb20	@host_is_big_endian@0	00c8bb10	SELF	@host_is_big_endian@0
+00c8bb20	@ov_info@8	00c8bab0	SELF	@ov_info@8
+00c8bb20	@vorbis_synthesis_pcmout@8	00c908e0	SELF	@vorbis_synthesis_pcmout@8
+00c8bb20	@vorbis_synthesis_read@8	00c90930	SELF	@vorbis_synthesis_read@8
+00c8bb20	__fetch_and_process_packet@16	00c8a540	SELF	__fetch_and_process_packet@16
+00c8bb20	_vorbis_ftoi@8	00c89be0	DEBT	_FtoL@8
+00c8bee0	@vorbis_synthesis_pcmout@8	00c908e0	SELF	@vorbis_synthesis_pcmout@8
+00c8bee0	@vorbis_synthesis_read@8	00c90930	SELF	@vorbis_synthesis_read@8
+00c8bee0	__fetch_and_process_packet@16	00c8a540	SELF	__fetch_and_process_packet@16
