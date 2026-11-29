@@ -9107,9 +9107,9 @@ line	tag	address	correct_symbol	status	other_spellings
 11301	land1118eg	006d63f0	?GetExperiencePickupMultiplierCurrentLevelFractionComplete@CTCHeroExperience@@QBEMXZ	closed	
 11302	land1118eg	009bce70	?GetCharWidthW@CXMVPlayer@@SIIG@Z	closed	
 11303	land1118eg	009bcef0	?GetCharWidthW@CMovieSubtitles@@SIIG@Z	closed	
-11304	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	partial	?g_pSubtitleFont@@3PAVCFontBank@@A || ?g_pointer_013ca7f8@@3UCCountedPointerStatic@@A
+11304	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	partial	?g_pSubtitleFont@@3PAVCFontBank@@A
 11305	land1118eg	013ca7f0	?PlayerFont@CXMVPlayer@@0V?$CCountedPointer@VCFontBank@@@@A	closed	
-11306	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	partial	?g_pSubtitleFont@@3PAVCFontBank@@A || ?g_pointer_013ca7f8@@3UCCountedPointerStatic@@A
+11306	land1118eg	013ca7f8	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A	partial	?g_pSubtitleFont@@3PAVCFontBank@@A
 11307	land1118eg	009c37a0	?OnFileReadCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z	closed	
 11308	land1118eg	009c3820	?OnFileWriteCompletion@CFileInstaller@@KGXKKPAU_OVERLAPPED@@@Z	closed	
 11309	land1118eg	00c62370	?GetRandomPointInSphere@@YG?AVC3DVector@@M@Z	closed	
