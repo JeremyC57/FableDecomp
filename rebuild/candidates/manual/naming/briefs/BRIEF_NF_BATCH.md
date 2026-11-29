@@ -448,3 +448,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     header change.
   - **R484-6:** namegate438 graded the new row against the old self, so its NO_WORSE was vacuous for flipped selves; use namegate484.py
     (new row against its new self). The coordinator re-runs it over nf482 c1 and nf483 b1 / b2.
+- NF486 (2026-11-29, advisor decision, owner delegated):
+  - **R484-1 condition added:** adding `virtual` to the self must leave the clang record layout of the self's class unchanged (a stand-in
+    base with no vfptr would gain one at +0 and shift the model); check HEAD v new at landing.
+  - **R486-1: yes, where the class is modelled in the row itself:** R484-1 may cover the (c) rows, census first, with the layout check. A
+    row that takes its class from a shared header needs a guarded model (NF322 Q1), a later route.
+  - **R486-2: yes:** a `cl /Zs` pass counts as the precheck for an unchanged test that fails clang in its own file, when it grades PASS at
+    HEAD under VC7.1 (as R485-1).
+  - **R486-3: hold pending a lookup:** if rtti_bases.tsv shows the slot's class derives from the self's class, the slot is inherited and
+    R482-2 holds; if they are true siblings, the name's class is in doubt (label_trust.py, no flip). Retail has no ICF (NF379): "folded"
+    needs evidence.
+  - **R486-5: allowed** (NF309 Q2 access opt-in, NF281 D1 on the friend), carried in a header batch that has other content.
+  - **R486-6: accept** (empty model + header-chain drop; both forms ruled, objgate is the proof).
+  - **R486-4 (next route):** header member additions are never the sole blocker (5 rows, 0 unblocked); the blocker is row code written
+    against stand-ins (82 rows, plus 29 for stand-in members). Next: the R486-1 census, a split of the 66 generator / layout-limit rows by
+    cause, and a stand-in-member respell pilot on 5 rows (each respelled member is the header's PDB-named member at the same offset, as p1's
+    `ParentThing`). vslot opt-ins and own-class header ports wait until measured.

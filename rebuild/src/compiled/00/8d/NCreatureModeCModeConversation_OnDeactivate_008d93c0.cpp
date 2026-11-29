@@ -45,7 +45,7 @@ struct CModeConversation : CModeBase {       // vtable 0x01285990
     EConversationAttitude InitialAttitude;   // +0x20
     CAnimFilterOfGroup Filter;               // +0x24
     bool ResetIdleAnim;                      // +0x30
-    void OnDeactivate();
+    virtual void OnDeactivate();
 };
 }
 

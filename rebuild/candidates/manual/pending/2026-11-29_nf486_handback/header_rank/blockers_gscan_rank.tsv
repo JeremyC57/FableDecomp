@@ -1,0 +1,12 @@
+class	header	rows_sole	rows_any	members_wanted
+CThing	CThing.h	5	9	GetInterface:5,GetDefName:2,slot70:1,PDef:1,CreatureFlags:1
+C3DVector	C3DVector.h	2	3	Normalise:2,MagSquared:1,Length:1
+CAnimComponentBase	CAnimComponentBase.h	1	2	f9:1,fd:1,f8:1,CreateInstance:1,sub:1
+CDefClassBase	CDefClassBase.h	0	2	field28:1,member:1
+CTCActionUseBuyHouse	NO_HEADER	0	1	member0c:1
+CBoastingPodiumDef	NO_HEADER	0	1	field28:1
+CAnimatingObjectDef	CAnimatingObjectDef.h	0	1	member:1
+CAnimComponentCombatFlourishTargetOffset	CAnimComponentCombatFlourishTargetOffset.h	0	1	f8:1,v4:1,fd:1,f9:1
+C2DBoxI	C2DBoxI.h	0	1	ValidateOrientationAndFlip:1,TopLeft:1,BottomRight:1
+CTCTavernGame	CTCTavernGame.h	0	1	PositionMesh:1
+CIVCountedPointeeBase	CIVCountedPointeeBase.h	0	1	IsUnique:1,OnLastHandleReleased:1

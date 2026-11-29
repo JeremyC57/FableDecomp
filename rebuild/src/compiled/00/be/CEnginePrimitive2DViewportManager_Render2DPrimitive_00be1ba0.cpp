@@ -16,11 +16,12 @@
 //   CEngineSubPrimitiveBase.h declares it), so the declaration moved from the local derived model to the local base model: binds 0x00BEB540
 //   as ??2CEngineSubPrimitiveBase@@SIPAXI@Z (was ??2CEngineSubPrimitive2DViewport). The local CBaseClassNonCopyable / CEngineSubPrimitiveBase
 //   models stay (pre-existing; the shared base is not novtable, which the retail vptr stores need).
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-};
+// NF486 class port (2026-11-29, route B-nobase / R483-1, R484-5): the base is the shared CEnginePrimitiveManager (its engine header under the landed
+// define block below, copied from the landed includer 00/ba/CEnginePrimitiveManager_AddEnableConsoleVariable_00bacd80.cpp). CEnginePrimitive2DViewportManager stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#include "engine/CEnginePrimitiveManager.h"
+// NF486 (header chain): the row's local class CBaseClassNonCopyable is dropped; the base header's chain defines it
 
 enum EEngine2DLayer { ENGINE_2D_LAYER_DEFAULT = 0 };
 enum ESubPrimitiveType { SUB_PRIMITIVE_DEFAULT = 0 };
@@ -58,7 +59,8 @@ class CEngineSubPrimitiveRenderer { public:
 };
 namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74 (Ego_d.pdb PUB32; NF83 respelt from g_pPrimitiveRenderer_01436e74)
 
-class CEnginePrimitive2DViewportManager { public:
+
+class CEnginePrimitive2DViewportManager : public CEnginePrimitiveManager  { public:
     void Render2DPrimitive(CEngineInternalPrimitiveBase& primitive, CEngineSubPrimitiveChain& chain, ESubPrimitiveType type);
 };
 

@@ -1,0 +1,79 @@
+unit_kind	header_or_class	rows	addresses
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	CCombatActionBase.h	28	00860290,00866d80,0087cd50,0087ebd0,008b95a0,008bac40,008c0fb0,008c52c0,008c55b0,008c6b20,008c7f40,008c8180,008c8f70,008c91e0,008c9f40,008ca310,008cabe0,008cafa0,008cb500,008cd820,008cda30,008cf610,008cf700,008ec470,008ec700,008f2e00,008f47e0,008f5220
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	CCombatSequenceBase.h	12	008b35b0,008b3d00,008b4180,008b45b0,008b47a0,008b4a20,008b4e90,00906380,009064b0,00908a20,009092c0,00909ba0
+own-class header port (R483-2)	NUISystem_CComponent.h	7	0052e750,0052e7a0,0052e860,0052e990,0052eec0,0052f5c0,00531ba0
+own-class header port (R483-2)	NUISystem_CList.h	5	005362f2,0053633e,005363ea,00536dd9,0053706f
+own-class header port (R483-2)	CTCTavernGame.h	5	005ea010,005ea1a0,005ea250,005ec0f0,005eda20
+own-class header port (R483-2)	CGameScriptInterface.h	5	0088fc60,0088fe90,008954a0,008985a0,0089df10
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NUISystem::CDynamicList	4	00540e50,00540ec0,00540f50,00541230
+own-class header port (R483-2)	NUISystem_CSpellContainerList.h	3	00544110,00544190,00544210
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NUISystem::CMouseCursor	3	0055c5b0,0055c810,0055c860
+own-class header port (R483-2)	CTCPhysicsBase.h	3	006b12e0,006b1360,00880730
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	CEngineInternalPrimitiveBase.h	3	00bc5c50,00bc65d0,00be23f0
+base-header vslot model gap (slot check MISMATCH retail=6 base=4 )	CTCActionUseBase.h	2	004dc83e,007b2a90
+own-class header port (R483-2)	NUISystem_CChangingStateComponent.h	2	0052ceb0,0052cee0
+own-class header port (R483-2)	NUISystem_CEditBox.h	2	005401b0,005402c0
+own-class header port (R483-2)	NUISystem_CSpellContainer.h	2	00545670,00545df0
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	NPlayerGui_CStatBar.h	2	00646010,00646c44
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CTCCameraPointScripted	2	0075d320,0075ee00
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	CTCTargetingBase.h	2	007f98e0,008026a0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeDragonStrafe	2	008dc660,008e07f0
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	CBankFileAsync.h	2	00a42da0,00af15b0
+own-class header port (R483-2)	CAEnvironmentInteraction.h	1	00415cf0
+own-class header port (R483-2)	CThing.h	1	004c77d0
+own-class header port (R483-2)	NUISystem_CViewport.h	1	0053fcd0
+own-class header port (R483-2)	NUISystem_CTextSlider.h	1	005491a0
+own-class header port (R483-2)	NUISystem_CSlider.h	1	0054abe0
+own-class header port (R483-2)	NUISystem_CText.h	1	0054fb10
+own-class header port (R483-2)	NUISystem_CMesh.h	1	00550be0
+own-class header port (R483-2)	NUISystem_CKeyRedefiner.h	1	005586a0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CTCInventoryTrade	1	005ae86b
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CInputTypeMouseButtonEvent	1	0066eee0
+own-class header port (R483-2)	CTCBase.h	1	00686900
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CTCCameraPointDefinitionBase	1	0075c940
+own-class header port (R483-2)	CTCCameraPointGeneralCase.h	1	0075d1c0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CTCCameraPointShapeActivationBase	1	0075d8f0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CTCCameraPointScriptedSpline	1	0075fc10
+own-class header port (R483-2)	CTCTrespasser.h	1	007baf00
+own-class header port (R483-2)	CTCTargetingBase.h	1	007f5950
+base-header vslot model gap (slot check MISMATCH retail=19 base=3 )	CThingCreatureBase.h	1	00834760
+base-header vslot model gap (slot check MISMATCH retail=19 base=3 )	CThingGameObject.h	1	008384f0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CThingCreatureBase	1	00838ba0
+own-class header port (R483-2)	NCreatureMode_CModeExplosiveForcePushed.h	1	008d6780
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	CModeStandBase.h	1	008d6ff0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeJackOfBladesDeath	1	008d99b0
+own-class header port (R483-2)	NCreatureMode_CModeScreamerAggressive.h	1	008da610
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeDragonLanded	1	008db240
+own-class header port (R483-2)	NCreatureMode_CModeDragonHover.h	1	008db460
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeChargeForcePush	1	008dff50
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeGuildmasterPowerUpHeal	1	008dffd0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeDragonGetHit	1	008e06e0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeDragonRearUp	1	008e0730
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeScorpionKingTailPlunge	1	008e0d20
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeScorpionKingExhausted	1	008e10e0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeIntangible	1	008e7600
+own-class header port (R483-2)	NCreatureMode_CModeBriarRoseConcentrate.h	1	008e8760
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NCreatureMode::CModeBriarRoseTeleportIntangible	1	008e8940
+own-class header port (R483-2)	NCreatureMode_CModeStrafe.h	1	008ea220
+own-class header port (R483-2)	CTCDegradableBase.h	1	008ecc80
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	NTCScriptedControl::CActionStopScripting	1	00903680
+own-class header port (R483-2)	CGenericVar.h	1	009ea210
+slot unverified: triage clang vftable dump failed under the guard-only block (NO_TABLE); with the landed define set the rows fail on stand-in row code (blockers in ROW_BLOCKERS.tsv)	CMemoryAllocatorBase.h	1	00a65260
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	C3DMeshFilePrimitiveChunk	1	00abcf40
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CEngineLocalDetailGenerator	1	00b599c0
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CLandscapeBackgroundPatch	1	00be5d80
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CLocalDetailPrimitiveRepeatedMesh	1	00bf9b40
+virtual declarations missing from the class header ((c): new vslot opt-in, ??_7 probe)	CLocalDetailPrimitiveMeshZSpriteBatch	1	00bf9b90
+access change on an existing header line (hold)	NCameraModes::CBase	1	0087bbf0
+access change on an existing header line (hold)	CThing	1	008d78e0
+NOT MEASURED this round: route B-otherbase	-	17	00461b98,00463923,004e299b,0053d3b0,00556580,005570f0,0055b9f0,00730070,008026a0,008c7f40,008cabe0,008d6ff0,008d87c0,008da3b0,00906380,00a25470,00bacbd0
+NOT MEASURED: (d) stay-off: NF481 batch row	-	13	0052ffd0,005c311a,005cb742,00602f30,0061b530,0061b560,007e9410,007f1930,0087b910,008c4810,008e9110,008f5060,00960760
+NOT MEASURED: (d) model of CMouseDX lives in shared include candidat	-	11	00ab5390,00ab5f00,00ab5f10,00ab5f20,00ab5f30,00ab5f40,00ab5f50,00ab5f60,00ab5f70,00ab5f80,00ab5f90
+NOT MEASURED: (d) model of CMemoryAllocatorFixedSize lives in shared	-	10	00a65d30,00a65d40,00a65d50,00a65d70,00a65da0,00a65de0,00a65df0,00a65e20,00a65e50,00a66550
+NOT MEASURED this round: route dtor	-	8	004549b2,004c3cd0,006e7bd0,00743780,0074fde0,0084b620,00982550,00a009a0
+NOT MEASURED this round: route B-MI	-	7	005562a0,005cac8d,005faf50,006116e0,0061b3c0,007a6740,007e1570
+no engine header for the direct base (NF322 Q2 new base header unit): NCameraModes::CScriptModuleSelfTerminateBase	-	3	008531e0,00853830,00853ba0
+NOT MEASURED: (d) model of CProgressDisplay lives in shared include 	-	1	0049b460
+NOT MEASURED: (d) no model of CIconText located in the row or its in	-	1	00542140
+NOT MEASURED: (d) model of CEngineLandscapeRenderer lives in shared 	-	1	00b6ca10
+NOTE	-	-	The (c), A-own-header, B-otherbase, B-MI, dtor and non-slot (d) groups are COUNTED here, not measured: the step-3 scan generated and classified only the 180 open route-B rows (B-stub-same / B-stub-renamed / B-nobase direct).

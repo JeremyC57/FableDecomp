@@ -1,5 +1,5 @@
 // CTCDExplosion::FrameUpdate() -- run the dynamic explosion (or trigger the static one once), update the additional impulse, drop the emitters whose thing has gone, then kill the explosion thing when the dynamic explosion has finished / the emitters are gone / the life timer runs out
-// Leaf: ?FrameUpdate@CTCDExplosion@@QAEXXZ
+// Leaf: ?FrameUpdate@CTCDExplosion@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080D750, 243 bytes, plain `ret`.
 // Callees: UpdateDynamicExplosion @ 0x0080D300, CreateStaticExplosion @ 0x0080D0B0, UpdateHitThings(const C3DVector&, const
@@ -53,10 +53,14 @@ class CExplosionDef { public:
     CRingVector DynamicRings;                   // +0x58
     bool IsDynamic() const { return DynamicRings._M_start != DynamicRings._M_finish; }
 };
-class CTCDExplosion { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    unsigned char _pad08[0x0c - 0x08];
+// NF486 class port (2026-11-29, R484-5 via the direct base / R483-1): the base is the shared CTCDriverBase (its engine header under the landed
+// define block below, copied from the landed includer 00/77/CTCDExperienceOrb_CTCDExperienceOrb_00779cd0.cpp). CTCDExplosion stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+
+class CTCDExplosion : public CTCDriverBase  { public:
     float DamageRadius;                         // +0x0c
     float PhysicsRadius;                        // +0x10
     float MaxDamage;                            // +0x14

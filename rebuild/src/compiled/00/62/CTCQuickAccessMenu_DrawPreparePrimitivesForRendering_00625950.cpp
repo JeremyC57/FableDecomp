@@ -31,10 +31,12 @@ struct CComponentVector {                                      // STLport vector
     unsigned long size() const { return _M_finish - _M_start; }
     NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
 };
-struct CTCBase_Draw {                                          // polymorphic root (vptr +0x00, ParentThing +0x04, flags +0x08)
-    unsigned char _pad00[0x0c];
-};
-class CTCQuickAccessMenu : public CTCBase_Draw { public:                     // vtable 0x01258B74
+// NF486 class port (2026-11-29, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase_Draw`; CTCQuickAccessMenu stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+class CTCQuickAccessMenu : public CTCBase { public:                     // vtable 0x01258B74
     bool             Active;                                   // +0x0c
     CComponentVector Components;                               // +0x10
     bool             Quitting;                                 // +0x1c

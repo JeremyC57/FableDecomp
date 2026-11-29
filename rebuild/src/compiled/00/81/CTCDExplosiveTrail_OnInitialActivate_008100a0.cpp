@@ -46,12 +46,15 @@ class CThing
     CDefPointer<CThingDef> PDef;                    // +0x70
 };
 
-class CTCDExplosiveTrail
+// NF486 class port (2026-11-29, R484-5 via the direct base / R483-1): the base is the shared CTCDriverBase (its engine header under the landed
+// define block below, copied from the landed includer 00/77/CTCDExperienceOrb_CTCDExperienceOrb_00779cd0.cpp). CTCDExplosiveTrail stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+
+class CTCDExplosiveTrail : public CTCDriverBase 
 { public:
-    void*   __vftable;                              // +0x00 (CTCBase)
-    CThing* ParentThing;                            // +0x04
-    bool    ToBeRemoved;                            // +0x08
-    bool    IsInGlobalUpdateTCs;                    // +0x09
     void*   PTarget[2];                             // +0x0c CIntelligentPointer<CThing const>
     long    Timer;                                  // +0x14
     bool    Terminated;                             // +0x18

@@ -20,17 +20,13 @@ class CWorldMap { public:
 
 #include "engine/CThing.h"
 
-class CTCBase
-{
-protected:
-    CWorldMap& GetWorldMap();   // 0x00686D30
-};
+// NF486 class port (2026-11-29, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCSwitchableNavigation stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 
 class CTCSwitchableNavigation : public CTCBase { public:
-    void*   __vftable;                                      // +0x00
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
     long    MapIndex;                                       // +0x0c
     void OnCreate();
 };

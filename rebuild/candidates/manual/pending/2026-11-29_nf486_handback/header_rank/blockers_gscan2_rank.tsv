@@ -1,0 +1,8 @@
+class	header	rows_sole	rows_any	members_wanted
+CEngineInternalPrimitiveBase	CEngineInternalPrimitiveBase.h	2	2	Update:2,RefCount:2,Release:2,OnLastHandleReleased:2,Enable:2
+CBankFileAsync	CBankFileAsync.h	1	1	Close_009ce360:1
+CBaseObject	CBaseObject.h	0	8	GetInterface:3,SetCurrentAction:3,GetPos:3,m_flags91:2,AddTC:1,LifeFlags:1,PeekPlayer:1,Kill:1,RemoveTC:1,GetPhysics:1
+CDefPointeeBase	CDefPointeeBase.h	0	2	ObstructionRadius:1,ObjectDefIndex:1,ObstructionValue:1,TrapDefIndex:1,GetEffectFromString:1
+CCombatSequenceBase	CCombatSequenceBase.h	0	2	PushAction:2
+CDefPointer<CSpecialEffectsDef>	NO_HEADER	0	1	m_p:1
+CCreatureActionBase	CCreatureActionBase.h	0	1	PeekDefinitionManager:1

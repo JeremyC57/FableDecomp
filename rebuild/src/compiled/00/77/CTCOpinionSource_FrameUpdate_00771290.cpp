@@ -9,12 +9,13 @@ class CWorld { public:
     static long __fastcall GetFrame();                    // 0x0049D870
 };
 
-struct CTCBase_00771290 {
-    virtual void v00();
-    unsigned char _pad04[8];
-};
+// NF486 class port (2026-11-29, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase_00771290`; CTCOpinionSource stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 
-class CTCOpinionSource : public CTCBase_00771290 { public:
+class CTCOpinionSource : public CTCBase { public:
     unsigned char _pad0c[0x80 - 0x0c];
     long          VirtualDeed;                      // +0x80 EOpinionDeedType
     long          VirtualDeedID;                    // +0x84

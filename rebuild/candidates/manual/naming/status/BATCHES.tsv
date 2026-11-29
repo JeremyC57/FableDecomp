@@ -7937,7 +7937,6 @@ T3	emit ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	CEn
 T3	emit ??_ECEngineManager@@UAEPAXI@Z	CEngineManager	1	1	engine/CEngineManager.h	00437020
 T3	emit ?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z	CEngineOcclusionManager_FrameStart	1	1		00b8dbe0
 T3	emit ?IsBusy@CEngineParticleSimulationRenderData@@UBE_NXZ	CEngineParticleSimulationRenderData	1	1	engine/CEngineParticleSimulationRenderData.h	00bb6420
-T3	emit ?Render2DPrimitive@CEnginePrimitive2DViewportManager@@UAEXAAVCEngineInternalPrim	CEnginePrimitive2DViewportManager	1	1	engine/CEnginePrimitive2DViewportManager.h	00be1ba0
 T3	emit ?RenderPrimitive@CEnginePrimitiveChangerManager@@UAE?AW4ERendered@@AAVCEngineInt	CEnginePrimitiveChangerManager	1	1		00bc5970
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveChangerManager@@UAEPAVCEngineInternalPr	CEnginePrimitiveChangerManager	1	1		00bc5b70
 T3	emit ??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z	CEnginePrimitiveChangerManager	1	1		00bc5e10

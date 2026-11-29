@@ -31,7 +31,7 @@ struct CViewBase {
 namespace NDisplayView {
 
 struct CView3DThirdPerson : CViewBase {
-    CCamera GetCamera(const CInterpolationInfo& info);
+    virtual CCamera GetCamera(const CInterpolationInfo& info);
 };
 
 CCamera CView3DThirdPerson::GetCamera(const CInterpolationInfo& info)

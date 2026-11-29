@@ -1,0 +1,62 @@
+addr       parity           behav  name
+0069e8f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069e8f0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069e8f0   RELOCATION_MATCH PASS   GetCamera
+0069edc0   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0069edc0   MATCH            PASS   SetVWindow
+008d6cb0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d6cb0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d6cb0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008d6cb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d6cb0   RELOCATION_MATCH PASS   AnimUpdate
+008d6d70   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008d6d70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d6d70   RELOCATION_MATCH PASS   OnDeactivate
+008d6e80   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d6e80   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d6e80   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008d6e80   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d6e80   RELOCATION_MATCH PASS   AnimUpdate
+008d6f20   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d6f20   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d6f20   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008d6f20   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d6f20   RELOCATION_MATCH PASS   AnimUpdate
+008d8ab0   RELOCATION_MATCH PASS   OnDeactivate
+008d8b00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d8b00   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d8b00   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d8b00   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d8b00   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+008d8b00   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008d8b00   RELOCATION_MATCH PASS   AnimUpdate
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008d8dd0   RELOCATION_MATCH PASS   AnimUpdate
+008d9350   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008d9350   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d9350   RELOCATION_MATCH PASS   FrameUpdate
+008d93c0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008d93c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d93c0   RELOCATION_MATCH PASS   OnDeactivate
+008e0990   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e0990   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008e0990   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+008e0990   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 12
+  0069e8f0 RELOCATION_MATCH NDisplayView::CView3DThirdPerson::?GetCamera@CView3DThirdPerson@
+  0069edc0 MATCH NDisplayView::CView3DBase::?SetVWindow@CView3DBase@
+  008d6cb0 RELOCATION_MATCH NCreatureMode::CModeSleepBed::AnimUpdate
+  008d6d70 RELOCATION_MATCH NCreatureMode::CModeBlock::?OnDeactivate@CModeBlock
+  008d6e80 RELOCATION_MATCH NCreatureMode::CModeForcePushed::AnimUpdate
+  008d6f20 RELOCATION_MATCH NCreatureMode::CModeRockTrollVulnerable::AnimUpdate
+  008d8ab0 RELOCATION_MATCH NCreatureMode::CModeCrouch::?OnDeactivate@CModeCrouch
+  008d8b00 RELOCATION_MATCH NCreatureMode::CModeCrouch::?AnimUpdate@CModeCrouch
+  008d8dd0 RELOCATION_MATCH NCreatureMode::CModeBlock::AnimUpdate
+  008d9350 RELOCATION_MATCH NCreatureMode::CModeConversation::?FrameUpdate@CModeConversation
+  008d93c0 RELOCATION_MATCH NCreatureMode::CModeConversation::?OnDeactivate@CModeConversation
+  008e0990 RELOCATION_MATCH NCreatureMode::CModeRockTrollVulnerable::?FrameUpdate@CModeRockTrollVulnerable

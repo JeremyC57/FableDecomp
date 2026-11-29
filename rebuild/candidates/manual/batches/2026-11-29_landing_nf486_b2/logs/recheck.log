@@ -1,0 +1,29 @@
+addr       parity           behav  name
+006e0fc0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+006e0fc0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006e0fc0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e0fc0   RELOCATION_MATCH PASS   OnSetInLimbo
+006e13e0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e13e0   RELOCATION_MATCH PASS   OnCreate
+00778ef0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00778ef0   RELOCATION_MATCH PASS   OnSerialise
+007f1890   RELOCATION_MATCH PASS   FrameUpdate
+0080d750   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+0080d750   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+0080d750   RELOCATION_MATCH PASS   FrameUpdate
+008100a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008100a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008100a0   WARN SHARED_HEADER_AVAILABLE CTCDExplosiveTrail (engine/CTCDExplosiveTrail.h)
+008100a0   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 6
+  006e0fc0 RELOCATION_MATCH CTCDParticleEmitter::OnSetInLimbo
+  006e13e0 RELOCATION_MATCH CTCDParticleEmitter::OnCreate
+  00778ef0 RELOCATION_MATCH CTCDRegionEntrance::OnSerialise
+  007f1890 RELOCATION_MATCH CTCDRumble::FrameUpdate
+  0080d750 RELOCATION_MATCH CTCDExplosion::?FrameUpdate@CTCDExplosion@@UAEXXZ
+  008100a0 RELOCATION_MATCH CTCDExplosiveTrail::OnInitialActivate

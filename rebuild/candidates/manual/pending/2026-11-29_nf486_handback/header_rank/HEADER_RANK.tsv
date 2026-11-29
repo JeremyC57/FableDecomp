@@ -1,0 +1,18 @@
+addition	kind	pdb_evidence	rows_sole	rows_any	rows	verdict
+C3DVector::Normalise	add-only member declaration	fn:fwin	2	2	00723c80,00759b40	NOT ELIGIBLE: ?Normalise@C3DVector@@ is in FableWin only (one PDB set); C3DVector.h already has 14 inline Normalise lines under opt-ins: the rows name a stand-in Normalise (row code)
+CCombatSequenceBase::PushAction	add-only member declaration	fn:egor+fwin	0	2	009064b0,00909ba0	ELIGIBLE (both PDB sets, not declared in CCombatSequenceBase.h) but unblocks 0 rows alone: both rows also need stand-in row code
+C2DBoxI::ValidateOrientationAndFlip	add-only member declaration	fn:egor+fwin	0	1	00725a30	ELIGIBLE (both PDB sets, not declared) but unblocks 0 rows alone: 00725a30 also needs access to CThing::UsingComponents (existing line) and stand-in members
+CTCTavernGame::PositionMesh	add-only member declaration	fn:egor+fwin	0	1	007d7fd0	DECLARED at CTCTavernGame.h:117 (static __fastcall) yet still unresolved after the landed CAMERAPOINT opt-in (gen gsx): guard or overload research; 007d7fd0 also needs the stand-in CThing::PDef
+CCreatureActionBase::PeekDefinitionManager	add-only member declaration	fn:egor+fwin	0	1	008c8180	DECLARED at CCreatureActionBase.h:235 under a guard the landed set does not reach; 008c8180 also needs stand-in members
+NCameraModes::CScriptModuleBase::POwner	access change (existing line: HOLD)	-	0	7	00851e70,00852160,00852220,008522b0,00852350,00852400,00853580	HOLD: an existing header line (access) must change
+NCameraModes::CBase::CameraManager	access change (existing line: HOLD)	-	0	3	00872630,008728c0,0087bbf0	HOLD: an existing header line (access) must change
+CEngineInternalPrimitiveBase::Enable	access change (existing line: HOLD)	field:egor_layout	0	3	00bc5c50,00be2310,00be23f0	HOLD: an existing header line (access) must change
+CThing::UsingComponents	access change (existing line: HOLD)	field:egor_layout	0	1	00725a30	HOLD: an existing header line (access) must change
+NCameraModes::CScriptModuleBase::SelfTerminate	access change (existing line: HOLD)	-	1	1	00852090	HOLD: an existing header line (access) must change
+NCameraModes::CBase::CameraFOV	access change (existing line: HOLD)	-	0	1	0087bbf0	HOLD: an existing header line (access) must change
+NCameraModes::CBase::GoTo	access change (existing line: HOLD)	-	0	1	0087bbf0	HOLD: an existing header line (access) must change
+CThing::Dead	access change (existing line: HOLD)	field:egor_layout	0	1	008d78e0	HOLD: an existing header line (access) must change
+CThing::ThingTypeFlags	access change (existing line: HOLD)	field:egor_layout	0	1	008d78e0	HOLD: an existing header line (access) must change
+CEngineInternalPrimitiveBase::RenderLayerMask	access change (existing line: HOLD)	field:egor_layout	0	1	00bc5c50	HOLD: an existing header line (access) must change
+CThing::GetDefName	(resolved)	fn:egor+fwin	0	0	007d2a00,007d4410	ALREADY DECLARED under the landed opt-in FABLE_RETAIL_CTHING_STATEACCESS (CThing.h:657); re-run with it (gsx): 007d2a00 fails the layout check (empty local CThing, sizeof 1 -> 152), 007d4410 needs the stand-in CThing::GetInterface
+CEngineInternalPrimitiveBase::Update	(resolved)	fn:egor+fwin	0	0	00bc5c50,00be23f0	ALREADY DECLARED (CEngineInternalPrimitiveBase.h:50) under FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED; re-run with the landed ATTACHED set (gscan3): both rows then need the stand-in CIVCountedPointer type

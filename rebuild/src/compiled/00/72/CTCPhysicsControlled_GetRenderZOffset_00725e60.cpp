@@ -5,6 +5,14 @@
 //   RenderZOffset +0xa4, LastRenderZOffset +0xa8 (PDB names). No callees.
 // Shape: `fld [a4] ; fsub [a8] ; fmul t ; fadd [a8]` -- the plain lerp written left to right.
 // Leaf: GetRenderZOffset
+// NF486 class port (2026-11-29, route B / R482-1): the base is the shared CTCPhysicsStandard (its engine header under the landed define
+// block: the opt-in defines below, copied from the landed includer 00/72/CTCPhysicsStandard_IsPhysicsMeshImpassable_00724ce0.cpp), replacing this row's stand-in `CTCPhysicsStandard`; CTCPhysicsControlled stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAGS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_OVERRIDES
 #include "engine/CTCPhysicsStandard.h"
 
 struct CTCPhysicsControlled : CTCPhysicsStandard {

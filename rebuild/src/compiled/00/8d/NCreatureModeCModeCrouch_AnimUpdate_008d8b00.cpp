@@ -135,7 +135,7 @@ namespace NCreatureMode {
 struct CModeCrouch : CModeBase {           // vtable 0x01267B34
     CCharString   SneakAnimName;           // +0x1c
     unsigned char Filter[0x14];            // +0x20 CAnimFilterOf2Groups
-    void AnimUpdate(CAnimateThing& animate);
+    virtual void AnimUpdate(CAnimateThing& animate);
 };
 
 void CModeCrouch::AnimUpdate(CAnimateThing& animate)

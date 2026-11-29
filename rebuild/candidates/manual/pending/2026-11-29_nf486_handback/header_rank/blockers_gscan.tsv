@@ -1,0 +1,160 @@
+address	verdict	needs
+00477288	LAYOUT_FAIL	MISSING_TYPE CDefClassBase::Copy_00431ed0
+0047d60d	LAYOUT_FAIL	INCOMPLETE CThing
+004dc83e	GEN_FAIL	MISSING_MEMBER CTCActionUseBuyHouse::member0c; MISSING_MEMBER CThing::slot70
+004e0a4e	LAYOUT_FAIL	MISSING_MEMBER CBoastingPodiumDef::field28; MISSING_MEMBER CDefClassBase::field28
+004ebbf2	LAYOUT_FAIL	MISSING_MEMBER CAnimatingObjectDef::member; MISSING_MEMBER CDefClassBase::member
+0052cf10	LAYOUT_FAIL	OTHER member reference base type '_' is not a structure or union
+00537956	LAYOUT_FAIL	UNDECL GetOwner; UNDECL RefreshChildren; UNDECL RefreshLayout; UNDECL RefreshScrollBars; UNDECL TransformPosition
+0055c560	GEN_FAIL	UNDECL m_positionX; UNDECL m_positionY
+0056fad7	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v000 is used by the row code
+00581ab3	R483_FAIL	NO_ERROR_R483_FAIL size 464->464 drop ['_pad_0x04', 'm_menuMode', '_pad_0x20']; unused-pad-straddle
+00581ae1	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CTCInventoryBase (dropped so far [])
+00587749	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CTCInventoryBase (dropped so far [])
+005db3b0	LAYOUT_FAIL	MISSING_MEMBER CAnimComponentBase::f8; MISSING_MEMBER CAnimComponentBase::f9; MISSING_MEMBER CAnimComponentBase::fd; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::f8; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::f9; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::fd; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::v4
+005db4a0	LAYOUT_FAIL	MISSING_MEMBER CAnimComponentBase::CreateInstance; MISSING_MEMBER CAnimComponentBase::sub
+005ee418	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CTCBase (dropped so far [])
+005fd0b0	LAYOUT_FAIL	UNDECL Close
+00625ed0	LAYOUT_FAIL	INCOMPLETE CThing
+0066bbf0	LAYOUT_FAIL	NO_ERROR_LAYOUT_FAIL size 8->12 drop ['__vftable', 'ParentThing']; 
+0068b2e0	LAYOUT_FAIL	ASSERT -; OTHER unknown type name '_'; did you mean '_'?; UNDECL NInventory
+0068b7c0	LAYOUT_FAIL	UNDECL IsEventButtonHeld; UNDECL IsEventButtonPressed; UNDECL IsEventButtonReleased; UNDECL IsEventGameAction; UNDECL Refresh
+00691130	LAYOUT_FAIL	UNDECL IsEventButtonHeld; UNDECL IsEventButtonPressed; UNDECL IsEventButtonReleased; UNDECL IsEventGameAction; UNDECL MyPlayer
+0069b790	GEN_FAIL	UNDECL CamTools; UNDECL Camera; UNDECL OldCamera
+006ad580	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CThing (dropped so far ['ETCInterfaceType'])
+006cefe0	LAYOUT_FAIL	UNDECL GetPWorldSeed
+007040e0	LAYOUT_FAIL	UNDECL GetInterface
+007232e0	LAYOUT_FAIL	NO_ERROR_LAYOUT_FAIL size 65->68 drop []; 
+00723320	LAYOUT_FAIL	UNDECL OldPosition_X; UNDECL Position_X
+00723360	LAYOUT_FAIL	OTHER no viable overloaded '_'; UNDECL Position_X; UNDECL Velocity_X; UNDECL Velocity_Z
+00723c80	LAYOUT_FAIL	MISSING_MEMBER C3DVector::Normalise
+00725060	LAYOUT_FAIL	UNDECL ApplyAcceleration
+00725a30	LAYOUT_FAIL	ACCESS CThing::UsingComponents; MISSING_MEMBER C2DBoxI::BottomRight; MISSING_MEMBER C2DBoxI::TopLeft; MISSING_MEMBER C2DBoxI::ValidateOrientationAndFlip; OTHER type '_' does not provide a subscript operator
+00726920	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CTCPhysicsBase (dropped so far [])
+0072a570	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+0072c370	LAYOUT_FAIL	NO_ERROR_LAYOUT_FAIL size 8->12 drop ['__vftable', 'ParentThing']; 
+0072e7f0	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CTCActionUseBase (dropped so far [])
+0074f080	LAYOUT_FAIL	NO_ERROR_LAYOUT_FAIL size 25->28 drop []; 
+00750780	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CTCBase (dropped so far [])
+00757c90	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+00759b40	LAYOUT_FAIL	MISSING_MEMBER C3DVector::Normalise
+0075c670	R483_FAIL	NO_ERROR_R483_FAIL size 61->61 drop ['ParentThing', 'ToBeRemoved', 'IsInGlobalUpdateTCs', '_pad0a']
+00767200	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+00775b20	LAYOUT_FAIL	NO_ERROR_LAYOUT_FAIL size 81->84 drop ['_pad_0x00']; 
+0077cb60	LAYOUT_FAIL	UNDECL PeekComponent
+0077d3d0	LAYOUT_FAIL	INCOMPLETE CThing
+00785150	LAYOUT_FAIL	INCOMPLETE CThing
+00787d4f	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+007888b4	LAYOUT_FAIL	UNDECL UpdateTrap
+0078f4d0	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+0079b9d0	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+0079c290	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+007b2a90	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CTCActionUseBase (dropped so far [])
+007b2ab0	LAYOUT_FAIL	OTHER member reference type '_' is not a pointer; did you mean to use '_'?; UNDECL GetPWorldSeed
+007ba550	LAYOUT_FAIL	UNDECL PeekPlayerManager
+007c7840	LAYOUT_FAIL	INCOMPLETE CThing
+007c93b0	LAYOUT_FAIL	OTHER cannot initialize a variable of type '_' with an lvalue of type '_'
+007cf5b0	R483_FAIL	NO_ERROR_R483_FAIL size 4->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved [
+007cf690	R483_FAIL	NO_ERROR_R483_FAIL size 48->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved 
+007cf740	R483_FAIL	NO_ERROR_R483_FAIL size 160->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved
+007cff40	LAYOUT_FAIL	UNDECL Owner; UNDECL RoundsPlayed
+007d0850	LAYOUT_FAIL	MISSING_MEMBER CThing::GetInterface
+007d2a00	LAYOUT_FAIL	MISSING_MEMBER CThing::GetDefName
+007d2b70	R483_FAIL	NO_ERROR_R483_FAIL size 48->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved 
+007d2c20	R483_FAIL	NO_ERROR_R483_FAIL size 160->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved
+007d3700	LAYOUT_FAIL	UNDECL CurrentCourse; UNDECL Owner
+007d4410	LAYOUT_FAIL	MISSING_MEMBER CThing::GetDefName; MISSING_MEMBER CThing::GetInterface
+007d5290	LAYOUT_FAIL	UNDECL GameType
+007d5450	LAYOUT_FAIL	UNDECL GameType
+007d5730	LAYOUT_FAIL	MISSING_MEMBER CThing::GetInterface
+007d6560	LAYOUT_FAIL	UNDECL GameType
+007d6720	LAYOUT_FAIL	UNDECL GameType
+007d6f70	LAYOUT_FAIL	MISSING_MEMBER CThing::GetInterface; UNDECL Counter
+007d7c80	R483_FAIL	NO_ERROR_R483_FAIL size 4->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved [
+007d7fd0	LAYOUT_FAIL	MISSING_MEMBER CTCTavernGame::PositionMesh; MISSING_MEMBER CThing::PDef; UNDECL CameraUseCameraPoint
+007d8160	LAYOUT_FAIL	UNDECL CurrentRound; UNDECL Owner
+007d8ab0	LAYOUT_FAIL	MISSING_MEMBER CThing::GetInterface
+007e00d0	LAYOUT_FAIL	UNDECL PeekPlayerManager
+007eec50	LAYOUT_FAIL	UNDECL Smash
+007ef700	LAYOUT_FAIL	INCOMPLETE CThing
+007f04b0	LAYOUT_FAIL	INCOMPLETE CThing
+007f2410	GEN_FAIL	NO_ERROR_GEN_FAIL RENAME: dropped field _pad00@0x0 is used and the base has no field at that offse
+007f4c80	LAYOUT_FAIL	INCOMPLETE CThing
+007f7870	R483_FAIL	NO_ERROR_R483_FAIL size 44->44 drop ['ParentThing', 'ToBeRemoved', 'IsInGlobalUpdateTCs', '_pad0a']
+00813b70	LAYOUT_FAIL	INCOMPLETE CThing
+00815ce0	LAYOUT_FAIL	MISSING_MEMBER C3DVector::Length; MISSING_MEMBER C3DVector::MagSquared; OTHER invalid operands to binary expression ('_' and '_'); OTHER no viable overloaded '_'
+00816000	LAYOUT_FAIL	INCOMPLETE CStringParserCommentBoundaries; OTHER incompatible pointer types assigning to '_' from '_'
+00816150	LAYOUT_FAIL	INCOMPLETE CStringParserCommentBoundaries; OTHER incompatible pointer types assigning to '_' from '_'
+00833ba0	LAYOUT_FAIL	NO_ERROR_LAYOUT_FAIL size 468->472 drop ['_pad04']; 
+008384f0	R483_FAIL	NO_ERROR_R483_FAIL size 1->208 drop []; no-straddle-except-split-pads(0 dropped, max end of non-pad
+00839080	LAYOUT_FAIL	OTHER cannot initialize a parameter of type '_' with an rvalue of type '_'; OTHER no matching member function for call to '_'; UNDECL RemoveTC
+00842bc0	LAYOUT_FAIL	UNDECL GetWorld
+00845900	LAYOUT_FAIL	UNDECL GetWorld; UNDECL PCreature
+00851e70	LAYOUT_FAIL	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852090	LAYOUT_FAIL	ACCESS NCameraModes::CScriptModuleBase::SelfTerminate
+00852160	LAYOUT_FAIL	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852220	LAYOUT_FAIL	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+008522b0	LAYOUT_FAIL	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852350	LAYOUT_FAIL	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase; OTHER cannot initialize a variable of type '_' with an lvalue of type '_'
+00852400	LAYOUT_FAIL	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852fd0	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CScriptModuleFOVZoomStayRelative (dropped so far ['CTCPhysicsBase'])
+008534f0	GEN_FAIL	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+00853580	GEN_FAIL	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00866d80	GEN_FAIL	NO_PROBE list index out of range
+00871ec0	LAYOUT_FAIL	OTHER no viable overloaded '_'; UNDECL Position
+00872630	LAYOUT_FAIL	ACCESS NCameraModes::CBase::CameraManager; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; OTHER no viable overloaded '_'; UNDECL GetAutoGoBehindTime; UNDECL Position; UNDECL ResetBase
+008728c0	LAYOUT_FAIL	ACCESS NCameraModes::CBase::CameraManager; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; UNDECL GetAutoGoBehindTime; UNDECL GoToPosition; UNDECL IsAutoGoBehindEnabled; UNDECL LookAtPosition; UNDECL SetGoToPosition
+00873030	GEN_FAIL	NO_PROBE CHAIN: redefinition of pair: no local definition found to drop (dropped so far [])
+0087bbf0	LAYOUT_FAIL	ACCESS NCameraModes::CBase::CameraFOV; ACCESS NCameraModes::CBase::CameraManager; ACCESS NCameraModes::CBase::GoTo; OTHER member reference type '_' is not a pointer; did you mean to use '_'?
+0087c8b0	LAYOUT_FAIL	UNDECL GetPMeleeAbilityDef
+0087cd50	GEN_FAIL	NO_PROBE list index out of range
+0087ebd0	GEN_FAIL	NO_PROBE list index out of range
+008b35b0	GEN_FAIL	NO_PROBE list index out of range
+008b3d00	GEN_FAIL	NO_PROBE list index out of range
+008b4180	GEN_FAIL	NO_PROBE list index out of range
+008b45b0	GEN_FAIL	NO_PROBE list index out of range
+008b47a0	GEN_FAIL	NO_PROBE list index out of range
+008b4a20	GEN_FAIL	NO_PROBE list index out of range
+008b4e90	GEN_FAIL	NO_PROBE list index out of range
+008b95a0	GEN_FAIL	NO_PROBE list index out of range
+008bac40	GEN_FAIL	NO_PROBE list index out of range
+008c0fb0	GEN_FAIL	NO_PROBE list index out of range
+008c55b0	GEN_FAIL	NO_PROBE list index out of range
+008c6b20	GEN_FAIL	NO_PROBE list index out of range
+008c8180	GEN_FAIL	NO_PROBE list index out of range
+008c8f70	GEN_FAIL	NO_PROBE list index out of range
+008c91e0	GEN_FAIL	NO_PROBE list index out of range
+008c9f40	GEN_FAIL	NO_PROBE list index out of range
+008ca310	GEN_FAIL	NO_PROBE list index out of range
+008cafa0	GEN_FAIL	NO_PROBE list index out of range
+008cb500	GEN_FAIL	NO_PROBE list index out of range
+008cd820	GEN_FAIL	NO_PROBE list index out of range
+008cda30	GEN_FAIL	NO_PROBE list index out of range
+008cf610	GEN_FAIL	NO_PROBE list index out of range
+008d78e0	LAYOUT_FAIL	ACCESS CThing::Dead; ACCESS CThing::ThingTypeFlags; MISSING_MEMBER CThing::CreatureFlags; OTHER no viable conversion from '_' to '_'
+008e0780	LAYOUT_FAIL	OTHER incomplete definition of type '_'; OTHER no viable conversion from '_' to '_'
+008ec470	GEN_FAIL	NO_PROBE list index out of range
+008ec700	GEN_FAIL	NO_PROBE list index out of range
+008f2e00	GEN_FAIL	NO_PROBE list index out of range
+008f47e0	GEN_FAIL	NO_PROBE list index out of range
+008f5220	GEN_FAIL	NO_PROBE list index out of range
+009064b0	GEN_FAIL	NO_PROBE list index out of range
+00909ba0	GEN_FAIL	NO_PROBE list index out of range
+00911f80	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CAIStateGroupBase (dropped so far [])
+00931010	LAYOUT_FAIL	UNDECL GetPlayerManager
+00932990	LAYOUT_FAIL	UNDECL GetPlayerManager
+009357f0	LAYOUT_FAIL	UNDECL AIAction_LookAtThing; UNDECL GetCreature
+0093d030	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CAIStateGroupBase (dropped so far ['CCharString'])
+00954470	LAYOUT_FAIL	UNDECL GetPlayerManager
+00956ce0	LAYOUT_FAIL	UNDECL GetWorld
+00958000	LAYOUT_FAIL	UNDECL AIAction_LookAtThing; UNDECL AIAction_PerformAction; UNDECL GetCreature
+00977770	LAYOUT_FAIL	UNDECL GetWorld
+00a42da0	GEN_FAIL	NO_PROBE list index out of range
+00a5b0a0	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CAFile (dropped so far ['CCharString'])
+00a5b260	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CAFile (dropped so far ['CBaseClassNonCopyable', 'CWideString', 'CCharString', 'FileAccessType'])
+00a65260	R483_FAIL	NO_ERROR_R483_FAIL size 3128->3128 drop []; no-straddle-except-split-pads(0 dropped, max end of non
+00bc5970	GEN_FAIL	NO_PROBE CHAIN: redefinition of the derived / base class CEnginePrimitiveManager (dropped so far [])
+00bc5c50	GEN_FAIL	NO_PROBE list index out of range
+00bc65d0	GEN_FAIL	NO_PROBE list index out of range
+00be2310	LAYOUT_FAIL	ACCESS CEngineInternalPrimitiveBase::Enable; MISSING_MEMBER CIVCountedPointeeBase::IsUnique; MISSING_MEMBER CIVCountedPointeeBase::OnLastHandleReleased; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; OTHER no viable overloaded '_'; OTHER unknown type name '_'; did you mean '_'?
+00be23f0	GEN_FAIL	NO_PROBE list index out of range

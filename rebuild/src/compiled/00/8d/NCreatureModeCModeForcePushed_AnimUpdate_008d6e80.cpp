@@ -77,7 +77,7 @@ struct CModeBase {
 namespace NCreatureMode {
 
 struct CModeForcePushed : CModeBase {
-    void AnimUpdate(CAnimateThing& anim);
+    virtual void AnimUpdate(CAnimateThing& anim);
 };
 
 void CModeForcePushed::AnimUpdate(CAnimateThing& anim)

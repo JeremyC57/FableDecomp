@@ -80,7 +80,7 @@ namespace NCreatureMode {
 class CModeSleepBed : public CModeBase { public:
     unsigned char _filter[0xc];            // +0x1c CAnimFilterOfGroup Filter
     CCharString   SleepAnimName;           // +0x28
-    void AnimUpdate(CAnimateThing& anim);
+    virtual void AnimUpdate(CAnimateThing& anim);
 };
 
 void CModeSleepBed::AnimUpdate(CAnimateThing& anim)

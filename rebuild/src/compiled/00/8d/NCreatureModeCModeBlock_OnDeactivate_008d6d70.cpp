@@ -30,7 +30,7 @@ struct CModeBase {                         // CTCCreatureModeManager::CModeBase,
 namespace NCreatureMode {
 struct CModeBlock : CModeBase {            // vtable 0x01267C3C
     CThing* PCreature;                     // +0x1c
-    void OnDeactivate();
+    virtual void OnDeactivate();
 };
 }
 

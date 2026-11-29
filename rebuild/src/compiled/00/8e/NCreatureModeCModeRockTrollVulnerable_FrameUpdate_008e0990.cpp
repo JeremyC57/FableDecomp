@@ -69,7 +69,7 @@ struct CModeRockTrollVulnerable : CModeBase {   // vtable 0x01285774
     void*         PCreature;               // +0x2c
     bool          bRecovering;             private: // +0x30
     void Recover(); public:                        // 0x008DE700
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 }
 

@@ -62,10 +62,16 @@ struct CCreationParametersPointer {             // CCountedPointer<CTCDParticleE
     void* Info;
     void Reset(CParticleCreationParameters* object);   // 0x006E2710
 };
-class CTCDParticleEmitter { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    unsigned char _pad08[0x10 - 0x08];          // CTCBase tail, EmitterName
+// NF486 class port (2026-11-29, R484-5 via the direct base / R483-1): the base is the shared CTCDriverBase (its engine header under the landed
+// define block below, copied from the landed includer 00/77/CTCDExperienceOrb_CTCDExperienceOrb_00779cd0.cpp). CTCDParticleEmitter stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+
+class CTCDParticleEmitter : public CTCDriverBase  {
+    unsigned char _pad_0xc[0x10 - 0xc];   // NF486: the derived model's bytes from the end of its bases
+ public:
     long ParticleTypeID;                        // +0x10
     unsigned char _pad14[0x38 - 0x14];          // PEmitter .. DieOffTimer
     long FramesLeftToWaitForParticleToCreate;   // +0x38

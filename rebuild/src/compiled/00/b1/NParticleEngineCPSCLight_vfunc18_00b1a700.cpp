@@ -21,16 +21,14 @@ public:
     void resize(unsigned int newSize, const T& value = T());    // 0x0075C040 ?resize@?$vector@VC3DVector@@...@std@@QAEXIABVC3DVector@@@Z
 };
 }
+// NF486 class port (2026-11-29, route B / R482-1): the base is the shared NParticleEngine::CPSCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/b1/NParticleEngineCPSCAttractor_DatabaseClone_00b18740.cpp), replacing this row's stand-in `CPSCBase`; CPSCLight stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#include "engine/CPSCBase.h"
 namespace NParticleEngine {
 class CParticleSystem;
-class CPSCBase { public:
-    virtual void v000() {}
-    CParticleSystem* ParticleSystem;
-    bool UpdateStarted : 1;
-    bool Initialised : 1;
-};
 struct CRGBColour { unsigned int Colour; };
-class CPSCLight : public CPSCBase { public:
+class CPSCLight : public NParticleEngine::CPSCBase { public:
     long LightLifeTimer;
     long LightRespawnDelayTimer;
     bool LightIsAlive;

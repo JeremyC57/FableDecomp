@@ -18,7 +18,7 @@ struct CView3DBase {
     virtual void v00();
     CIEngine* PEngine;   // +0x04
     C2DBoxF   Window;    // +0x08
-    void SetVWindow(const C2DBoxF& window);
+    virtual void SetVWindow(const C2DBoxF& window);
 };
 
 void CView3DBase::SetVWindow(const C2DBoxF& window)

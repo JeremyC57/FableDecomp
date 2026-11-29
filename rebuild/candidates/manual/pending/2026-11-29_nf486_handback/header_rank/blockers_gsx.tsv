@@ -1,0 +1,8 @@
+address	verdict	needs
+008f47e0	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::GetInterface; MISSING_MEMBER CBaseObject::GetPhysics; MISSING_MEMBER CBaseObject::GetPos; MISSING_MEMBER CBaseObject::RemoveTC; OTHER unknown type name '_'; did you mean '_'?; UNDECL GetCreature
+0077cb60	LAYOUT_FAIL	UNDECL PeekComponent
+007ba550	LAYOUT_FAIL	UNDECL PeekPlayerManager
+007d2a00	R483_FAIL	NO_ERROR_R483_FAIL size 8->240 drop []; FAIL chain CWideString sizeof 4->4 same-offset 0 moved []; 
+007d4410	LAYOUT_FAIL	MISSING_MEMBER CThing::GetInterface
+007d7fd0	LAYOUT_FAIL	MISSING_MEMBER CTCTavernGame::PositionMesh; MISSING_MEMBER CThing::PDef
+007e00d0	LAYOUT_FAIL	UNDECL PeekPlayerManager

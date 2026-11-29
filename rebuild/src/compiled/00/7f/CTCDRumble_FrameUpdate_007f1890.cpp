@@ -10,11 +10,14 @@
 // the call stays `call ; ret` (no sibling jump).
 #include "engine/CThing.h"
 
-class CTCDRumble { public:
-    virtual void v00();
-    CThing*       ParentThing;                              // +0x04 (CTCBase)
-    bool          ToBeRemoved;                              // +0x08
-    bool          IsInGlobalUpdateTCs;                      // +0x09
+// NF486 class port (2026-11-29, R484-5 via the direct base / R483-1): the base is the shared CTCDriverBase (its engine header under the landed
+// define block below, copied from the landed includer 00/77/CTCDExperienceOrb_CTCDExperienceOrb_00779cd0.cpp). CTCDRumble stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+
+class CTCDRumble : public CTCDriverBase  { public:
     void*         PDef;                                     // +0x0c CDefPointer<const CRumbleDef>
     float         Strength;                                 // +0x10
     float         Length;                                   // +0x14

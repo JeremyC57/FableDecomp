@@ -1,0 +1,16 @@
+addition	kind	pdb_evidence	rows_sole	rows_any	rows
+C3DVector::Normalise	add-only member declaration	fn:fwin	2	2	00723c80,00759b40
+CCombatSequenceBase::PushAction	add-only member declaration	fn:egor+fwin	0	2	009064b0,00909ba0
+C2DBoxI::ValidateOrientationAndFlip	add-only member declaration	fn:egor+fwin	0	1	00725a30
+CTCTavernGame::PositionMesh	add-only member declaration	fn:egor+fwin	0	1	007d7fd0
+CCreatureActionBase::PeekDefinitionManager	add-only member declaration	fn:egor+fwin	0	1	008c8180
+NCameraModes::CScriptModuleBase::POwner	access change (existing line: HOLD)	-	0	7	00851e70,00852160,00852220,008522b0,00852350,00852400,00853580
+NCameraModes::CBase::CameraManager	access change (existing line: HOLD)	-	0	3	00872630,008728c0,0087bbf0
+CEngineInternalPrimitiveBase::Enable	access change (existing line: HOLD)	field:egor_layout	0	3	00bc5c50,00be2310,00be23f0
+CThing::UsingComponents	access change (existing line: HOLD)	field:egor_layout	0	1	00725a30
+NCameraModes::CScriptModuleBase::SelfTerminate	access change (existing line: HOLD)	-	1	1	00852090
+NCameraModes::CBase::CameraFOV	access change (existing line: HOLD)	-	0	1	0087bbf0
+NCameraModes::CBase::GoTo	access change (existing line: HOLD)	-	0	1	0087bbf0
+CThing::Dead	access change (existing line: HOLD)	field:egor_layout	0	1	008d78e0
+CThing::ThingTypeFlags	access change (existing line: HOLD)	field:egor_layout	0	1	008d78e0
+CEngineInternalPrimitiveBase::RenderLayerMask	access change (existing line: HOLD)	field:egor_layout	0	1	00bc5c50

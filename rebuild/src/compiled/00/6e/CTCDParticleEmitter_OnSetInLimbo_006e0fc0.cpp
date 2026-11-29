@@ -37,9 +37,14 @@ public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
-class CTCDParticleEmitter { public:
-    virtual void v00();
-    unsigned char           _base[0x8];                     // CTCBase: ParentThing +4, flags +8/+9
+// NF486 class port (2026-11-29, R484-5 via the direct base / R483-1): the base is the shared CTCDriverBase (its engine header under the landed
+// define block below, copied from the landed includer 00/77/CTCDExperienceOrb_CTCDExperienceOrb_00779cd0.cpp). CTCDParticleEmitter stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+
+class CTCDParticleEmitter : public CTCDriverBase  { public:
     void*                   EmitterName;                    // +0x0c CCharString
     long                    ParticleTypeID;                 // +0x10
     CIntelligentPointer<NParticleEngine::CParticleEmitter> PEmitter;                       // +0x14

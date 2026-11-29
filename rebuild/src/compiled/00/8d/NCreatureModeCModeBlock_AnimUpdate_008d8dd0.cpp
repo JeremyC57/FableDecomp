@@ -82,7 +82,7 @@ namespace NCreatureMode {
 
 struct CModeBlock : CModeBase {            // vtable 0x01267C3C
     CThingCreatureBase* PCreature;         // +0x1c
-    void AnimUpdate(CAnimateThing& animate);
+    virtual void AnimUpdate(CAnimateThing& animate);
 };
 
 void CModeBlock::AnimUpdate(CAnimateThing& animate)

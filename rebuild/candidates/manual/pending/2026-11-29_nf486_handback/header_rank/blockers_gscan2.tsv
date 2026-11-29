@@ -1,0 +1,34 @@
+address	verdict	needs
+00866d80	GEN_FAIL	OTHER member reference base type '_' is not a structure or union; OTHER unknown class name '_'; did you mean '_'?; UNDECL CCombatActionBase; UNDECL FinishAction; UNDECL FramesRunning; UNDECL PCreature; UNDECL TotalTime
+0087cd50	LAYOUT_FAIL	UNDECL PAnimEntry_Data
+0087ebd0	GEN_FAIL	NO_PROBE CHAIN: redefinition of vector: no local definition found to drop (dropped so far ['allocator'])
+008b35b0	LAYOUT_FAIL	OTHER a type specifier is required for all declarations
+008b3d00	LAYOUT_FAIL	OTHER a type specifier is required for all declarations
+008b4180	LAYOUT_FAIL	OTHER a type specifier is required for all declarations
+008b45b0	LAYOUT_FAIL	OTHER a type specifier is required for all declarations
+008b47a0	LAYOUT_FAIL	OTHER a type specifier is required for all declarations
+008b4a20	LAYOUT_FAIL	OTHER a type specifier is required for all declarations
+008b4e90	LAYOUT_FAIL	OTHER a type specifier is required for all declarations
+008b95a0	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::AddTC; MISSING_MEMBER CBaseObject::LifeFlags; OTHER cannot initialize a variable of type '_' with an rvalue of type '_'; OTHER unknown type name '_'; did you mean '_'?; UNDECL POptionalItem
+008bac40	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::GetInterface; MISSING_MEMBER CBaseObject::PeekPlayer; MISSING_MEMBER CBaseObject::m_flags91; OTHER no matching constructor for initialization of '_'; UNDECL GetCreature
+008c0fb0	LAYOUT_FAIL	MISSING_MEMBER CDefPointer<CSpecialEffectsDef>::m_p; OTHER static_cast from '_' to '_', which are not related by inheritance, is ; OTHER use of class template '_' requires template arguments; UNDECL GetCreature
+008c55b0	LAYOUT_FAIL	UNDECL GetCreature; UNDECL IsTargetAlive
+008c6b20	LAYOUT_FAIL	MISSING_MEMBER CDefPointeeBase::ObjectDefIndex; MISSING_MEMBER CDefPointeeBase::ObstructionRadius; MISSING_MEMBER CDefPointeeBase::ObstructionValue; MISSING_MEMBER CDefPointeeBase::TrapDefIndex; OTHER use of class template '_' requires template arguments; UNDECL GetCreature
+008c8180	LAYOUT_FAIL	MISSING_MEMBER CCreatureActionBase::PeekDefinitionManager; MISSING_MEMBER CDefPointeeBase::GetEffectFromString; OTHER cannot initialize a parameter of type '_' with an lvalue of type '_'; OTHER use of class template '_' requires template arguments; UNDECL GetCreature
+008c8f70	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::SetCurrentAction; OTHER cannot initialize a variable of type '_' with an rvalue of type '_'; OTHER no matching conversion for functional-style cast from '_' to '_'; OTHER unknown type name '_'; did you mean '_'?; UNDECL GetCreature
+008c91e0	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::SetCurrentAction; OTHER no matching conversion for functional-style cast from '_' to '_'; OTHER unknown type name '_'; did you mean '_'?
+008cafa0	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::GetPos; MISSING_MEMBER CBaseObject::Kill; MISSING_MEMBER CBaseObject::m_flags91; OTHER non-const lvalue reference to type '_' cannot bind to a value of unrel; OTHER unknown type name '_'; did you mean '_'?
+008cb500	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::GetInterface; MISSING_MEMBER CBaseObject::GetPos; OTHER non-const lvalue reference to type '_' cannot bind to a value of unrel; OTHER unknown type name '_'; did you mean '_'?
+008cd820	LAYOUT_FAIL	OTHER indirection requires pointer operand ('_' invalid)
+008cda30	LAYOUT_FAIL	OTHER indirection requires pointer operand ('_' invalid)
+008cf610	LAYOUT_FAIL	UNDECL GetInterface9
+008ec700	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::SetCurrentAction; OTHER no matching conversion for functional-style cast from '_' to '_'
+008f2e00	GEN_FAIL	OTHER unknown class name '_'; did you mean '_'?; UNDECL CCombatActionBase; UNDECL PCreature
+008f47e0	LAYOUT_FAIL	MISSING_MEMBER CBaseObject::GetInterface; MISSING_MEMBER CBaseObject::GetPhysics; MISSING_MEMBER CBaseObject::GetPos; MISSING_MEMBER CBaseObject::RemoveTC; OTHER unknown type name '_'; did you mean '_'?; UNDECL GetCreature
+008f5220	LAYOUT_FAIL	UNDECL GetCreature
+009064b0	LAYOUT_FAIL	MISSING_MEMBER CCombatSequenceBase::PushAction; OTHER a type specifier is required for all declarations; UNDECL GetCreature; UNDECL GetTarget
+00909ba0	LAYOUT_FAIL	MISSING_MEMBER CCombatSequenceBase::PushAction; OTHER a type specifier is required for all declarations; UNDECL GetCreature; UNDECL GetTarget
+00a42da0	LAYOUT_FAIL	MISSING_MEMBER CBankFileAsync::Close_009ce360
+00a65260	R483_FAIL	NO_ERROR_R483_FAIL size 3128->3128 drop []; no-straddle-except-split-pads(0 dropped, max end of non
+00bc5c50	LAYOUT_FAIL	MISSING_MEMBER CEngineInternalPrimitiveBase::Enable; MISSING_MEMBER CEngineInternalPrimitiveBase::OnLastHandleReleased; MISSING_MEMBER CEngineInternalPrimitiveBase::RefCount; MISSING_MEMBER CEngineInternalPrimitiveBase::Release; MISSING_MEMBER CEngineInternalPrimitiveBase::Update
+00be23f0	LAYOUT_FAIL	MISSING_MEMBER CEngineInternalPrimitiveBase::Enable; MISSING_MEMBER CEngineInternalPrimitiveBase::OnLastHandleReleased; MISSING_MEMBER CEngineInternalPrimitiveBase::RefCount; MISSING_MEMBER CEngineInternalPrimitiveBase::Release; MISSING_MEMBER CEngineInternalPrimitiveBase::Update

@@ -1,0 +1,18 @@
+rows scanned (route-B, not clean, after the scan2 / scan3 / gsx reruns): 177
+rows per blocker class (a row can have several):
+  STANDIN_CODE(row code)	82
+  GENERATOR/LAYOUT	66
+  STANDIN_MEMBER(row code)	29
+  INCOMPLETE(row include)	18
+  ACCESS(header line change)	16
+  HEADER_ADD	5
+  HEADER_ADD_ONE_PDB_SET(not eligible)	2
+  ASSERT	1
+  FAIL	1
+rows with a single blocker class:
+  GENERATOR/LAYOUT	65
+  STANDIN_CODE(row code)	55
+  STANDIN_MEMBER(row code)	10
+  INCOMPLETE(row include)	9
+  HEADER_ADD_ONE_PDB_SET(not eligible)	2
+  ACCESS(header line change)	1

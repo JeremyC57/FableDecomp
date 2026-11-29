@@ -21,6 +21,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **2026-11-29: nf485 c1 / c2 (14 rows) and nf484 p1 / r1 (47 self flips) landed:** agree_pdb 31,186, T1 1,696, T3 19,866
   (`docs/journal/2026-11/2026-11-29_naming_round4.md`). Rulings R484-1..6, R485-1..4. The no-header routes are nearly spent; the next
   yield needs add-only header opt-ins with equiv_check (ranked by which missing / private member blocks most rows).
+- **nf486 b1-b3 (29 self flips) landed:** agree_pdb 31,215. Header additions unblocked nothing (blocker = stand-in row code). Next inventory:
+  `pending/2026-11-29_self_edit_classes/` (693 access-only and 1,540 signature-only self fixes against a unique PDB name).
 
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units

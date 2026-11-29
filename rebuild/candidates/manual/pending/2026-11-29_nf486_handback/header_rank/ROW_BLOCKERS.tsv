@@ -1,0 +1,178 @@
+address	blocker_classes	needs
+00477288	STANDIN_CODE(row code)	MISSING_TYPE CDefClassBase::Copy_00431ed0
+0047d60d	INCOMPLETE(row include)	INCOMPLETE CThing
+004dc83e	STANDIN_MEMBER(row code)	MISSING_MEMBER CTCActionUseBuyHouse::member0c; MISSING_MEMBER CThing::slot70
+004e0a4e	STANDIN_MEMBER(row code)	MISSING_MEMBER CBoastingPodiumDef::field28; MISSING_MEMBER CDefClassBase::field28
+004ebbf2	STANDIN_MEMBER(row code)	MISSING_MEMBER CAnimatingObjectDef::member; MISSING_MEMBER CDefClassBase::member
+0052cf10	STANDIN_CODE(row code)	OTHER member reference base type '_' is not a structure or union
+00537956	STANDIN_CODE(row code)	UNDECL GetOwner; UNDECL RefreshChildren; UNDECL RefreshLayout; UNDECL RefreshScrollBars; UNDECL TransformPosition
+0055c560	STANDIN_CODE(row code)	UNDECL m_positionX; UNDECL m_positionY
+0056fad7	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v000 is used by the row code
+00581ab3	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 464->464 drop ['_pad_0x04', 'm_menuMode', '_pad_0x20']; unused-pad-straddle
+00581ae1	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CTCInventoryBase (dropped so far [])
+00587749	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CTCInventoryBase (dropped so far [])
+005db3b0	STANDIN_MEMBER(row code)	MISSING_MEMBER CAnimComponentBase::f8; MISSING_MEMBER CAnimComponentBase::f9; MISSING_MEMBER CAnimComponentBase::fd; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::f8; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::f9; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::fd; MISSING_MEMBER CAnimComponentCombatFlourishTargetOffset::v4
+005db4a0	STANDIN_MEMBER(row code)	MISSING_MEMBER CAnimComponentBase::CreateInstance; MISSING_MEMBER CAnimComponentBase::sub
+005ee418	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CTCBase (dropped so far [])
+005fd0b0	STANDIN_CODE(row code)	UNDECL Close
+00625ed0	INCOMPLETE(row include)	INCOMPLETE CThing
+0066bbf0	GENERATOR/LAYOUT	NO_ERROR_LAYOUT_FAIL size 8->12 drop ['__vftable', 'ParentThing']
+0068b2e0	ASSERT,STANDIN_CODE(row code)	ASSERT -; OTHER unknown type name '_'; did you mean '_'?; UNDECL NInventory
+0068b7c0	STANDIN_CODE(row code)	UNDECL IsEventButtonHeld; UNDECL IsEventButtonPressed; UNDECL IsEventButtonReleased; UNDECL IsEventGameAction; UNDECL Refresh
+00691130	STANDIN_CODE(row code)	UNDECL IsEventButtonHeld; UNDECL IsEventButtonPressed; UNDECL IsEventButtonReleased; UNDECL IsEventGameAction; UNDECL MyPlayer
+0069b790	STANDIN_CODE(row code)	UNDECL CamTools; UNDECL Camera; UNDECL OldCamera
+006ad580	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CThing (dropped so far ['ETCInterfaceType'])
+006cefe0	STANDIN_CODE(row code)	UNDECL GetPWorldSeed
+007040e0	STANDIN_CODE(row code)	UNDECL GetInterface
+007232e0	GENERATOR/LAYOUT	NO_ERROR_LAYOUT_FAIL size 65->68 drop []
+00723320	STANDIN_CODE(row code)	UNDECL OldPosition_X; UNDECL Position_X
+00723360	STANDIN_CODE(row code)	OTHER no viable overloaded '_'; UNDECL Position_X; UNDECL Velocity_X; UNDECL Velocity_Z
+00723c80	HEADER_ADD_ONE_PDB_SET(not eligible)	MISSING_MEMBER C3DVector::Normalise
+00725060	STANDIN_CODE(row code)	UNDECL ApplyAcceleration
+00725a30	ACCESS(header line change),HEADER_ADD,STANDIN_CODE(row code),STANDIN_MEMBER(row code)	ACCESS CThing::UsingComponents; MISSING_MEMBER C2DBoxI::BottomRight; MISSING_MEMBER C2DBoxI::TopLeft; MISSING_MEMBER C2DBoxI::ValidateOrientationAndFlip; OTHER type '_' does not provide a subscript operator
+00726920	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CTCPhysicsBase (dropped so far [])
+0072a570	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+0072c370	GENERATOR/LAYOUT	NO_ERROR_LAYOUT_FAIL size 8->12 drop ['__vftable', 'ParentThing']
+0072e7f0	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CTCActionUseBase (dropped so far [])
+0074f080	GENERATOR/LAYOUT	NO_ERROR_LAYOUT_FAIL size 25->28 drop []
+00750780	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CTCBase (dropped so far [])
+00757c90	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+00759b40	HEADER_ADD_ONE_PDB_SET(not eligible)	MISSING_MEMBER C3DVector::Normalise
+0075c670	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 61->61 drop ['ParentThing', 'ToBeRemoved', 'IsInGlobalUpdateTCs', '_pad0a']
+00767200	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+00775b20	GENERATOR/LAYOUT	NO_ERROR_LAYOUT_FAIL size 81->84 drop ['_pad_0x00']
+0077cb60	STANDIN_CODE(row code)	UNDECL PeekComponent
+0077d3d0	INCOMPLETE(row include)	INCOMPLETE CThing
+00785150	INCOMPLETE(row include)	INCOMPLETE CThing
+00787d4f	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+007888b4	STANDIN_CODE(row code)	UNDECL UpdateTrap
+0078f4d0	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+0079b9d0	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+0079c290	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+007b2a90	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CTCActionUseBase (dropped so far [])
+007b2ab0	STANDIN_CODE(row code)	OTHER member reference type '_' is not a pointer; did you mean to use '_'?; UNDECL GetPWorldSeed
+007ba550	STANDIN_CODE(row code)	UNDECL PeekPlayerManager
+007c7840	INCOMPLETE(row include)	INCOMPLETE CThing
+007c93b0	STANDIN_CODE(row code)	OTHER cannot initialize a variable of type '_' with an lvalue of type '_'
+007cf5b0	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 4->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved [
+007cf690	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 48->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved 
+007cf740	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 160->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved
+007cff40	STANDIN_CODE(row code)	UNDECL Owner; UNDECL RoundsPlayed
+007d0850	STANDIN_MEMBER(row code)	MISSING_MEMBER CThing::GetInterface
+007d2a00	FAIL,GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 8->240 drop []; FAIL chain CWideString sizeof 4->4 same-offset 0 moved []
+007d2b70	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 48->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved 
+007d2c20	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 160->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved
+007d3700	STANDIN_CODE(row code)	UNDECL CurrentCourse; UNDECL Owner
+007d4410	STANDIN_MEMBER(row code)	MISSING_MEMBER CThing::GetInterface
+007d5290	STANDIN_CODE(row code)	UNDECL GameType
+007d5450	STANDIN_CODE(row code)	UNDECL GameType
+007d5730	STANDIN_MEMBER(row code)	MISSING_MEMBER CThing::GetInterface
+007d6560	STANDIN_CODE(row code)	UNDECL GameType
+007d6720	STANDIN_CODE(row code)	UNDECL GameType
+007d6f70	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CThing::GetInterface; UNDECL Counter
+007d7c80	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 4->240 drop []; chain-dropped CWideString sizeof 4->4 same-offset 0 moved [
+007d7fd0	HEADER_ADD,STANDIN_MEMBER(row code)	MISSING_MEMBER CTCTavernGame::PositionMesh; MISSING_MEMBER CThing::PDef
+007d8160	STANDIN_CODE(row code)	UNDECL CurrentRound; UNDECL Owner
+007d8ab0	STANDIN_MEMBER(row code)	MISSING_MEMBER CThing::GetInterface
+007e00d0	STANDIN_CODE(row code)	UNDECL PeekPlayerManager
+007eec50	STANDIN_CODE(row code)	UNDECL Smash
+007ef700	INCOMPLETE(row include)	INCOMPLETE CThing
+007f04b0	INCOMPLETE(row include)	INCOMPLETE CThing
+007f2410	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL RENAME: dropped field _pad00@0x0 is used and the base has no field at that offse
+007f4c80	INCOMPLETE(row include)	INCOMPLETE CThing
+007f7870	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 44->44 drop ['ParentThing', 'ToBeRemoved', 'IsInGlobalUpdateTCs', '_pad0a']
+00813b70	INCOMPLETE(row include)	INCOMPLETE CThing
+00815ce0	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER C3DVector::Length; MISSING_MEMBER C3DVector::MagSquared; OTHER invalid operands to binary expression ('_' and '_'); OTHER no viable overloaded '_'
+00816000	INCOMPLETE(row include),STANDIN_CODE(row code)	INCOMPLETE CStringParserCommentBoundaries; OTHER incompatible pointer types assigning to '_' from '_'
+00816150	INCOMPLETE(row include),STANDIN_CODE(row code)	INCOMPLETE CStringParserCommentBoundaries; OTHER incompatible pointer types assigning to '_' from '_'
+00833ba0	GENERATOR/LAYOUT	NO_ERROR_LAYOUT_FAIL size 468->472 drop ['_pad04']
+008384f0	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 1->208 drop []; no-straddle-except-split-pads(0 dropped, max end of non-pad
+00839080	STANDIN_CODE(row code)	OTHER cannot initialize a parameter of type '_' with an rvalue of type '_'; OTHER no matching member function for call to '_'; UNDECL RemoveTC
+00842bc0	STANDIN_CODE(row code)	UNDECL GetWorld
+00845900	STANDIN_CODE(row code)	UNDECL GetWorld; UNDECL PCreature
+00851e70	ACCESS(header line change),INCOMPLETE(row include)	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852090	ACCESS(header line change)	ACCESS NCameraModes::CScriptModuleBase::SelfTerminate
+00852160	ACCESS(header line change),INCOMPLETE(row include)	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852220	ACCESS(header line change),INCOMPLETE(row include)	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+008522b0	ACCESS(header line change),INCOMPLETE(row include)	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852350	ACCESS(header line change),INCOMPLETE(row include),STANDIN_CODE(row code)	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase; OTHER cannot initialize a variable of type '_' with an lvalue of type '_'
+00852400	ACCESS(header line change),INCOMPLETE(row include)	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00852fd0	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CScriptModuleFOVZoomStayRelative (dropped so far ['CTCPhysicsBase'])
+008534f0	GENERATOR/LAYOUT	NO_ERROR_GEN_FAIL PLACEHOLDER: v00 is used by the row code
+00853580	ACCESS(header line change),INCOMPLETE(row include)	ACCESS NCameraModes::CScriptModuleBase::POwner; INCOMPLETE CBase
+00866d80	STANDIN_CODE(row code)	OTHER member reference base type '_' is not a structure or union; OTHER unknown class name '_'; did you mean '_'?; UNDECL CCombatActionBase; UNDECL FinishAction; UNDECL FramesRunning; UNDECL PCreature; UNDECL TotalTime
+00871ec0	STANDIN_CODE(row code)	OTHER no viable overloaded '_'; UNDECL Position
+00872630	ACCESS(header line change),STANDIN_CODE(row code)	ACCESS NCameraModes::CBase::CameraManager; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; OTHER no viable overloaded '_'; UNDECL GetAutoGoBehindTime; UNDECL Position; UNDECL ResetBase
+008728c0	ACCESS(header line change),STANDIN_CODE(row code)	ACCESS NCameraModes::CBase::CameraManager; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; UNDECL GetAutoGoBehindTime; UNDECL GoToPosition; UNDECL IsAutoGoBehindEnabled; UNDECL LookAtPosition; UNDECL SetGoToPosition
+00873030	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of pair: no local definition found to drop (dropped so far [])
+0087bbf0	ACCESS(header line change),STANDIN_CODE(row code)	ACCESS NCameraModes::CBase::CameraFOV; ACCESS NCameraModes::CBase::CameraManager; ACCESS NCameraModes::CBase::GoTo; OTHER member reference type '_' is not a pointer; did you mean to use '_'?
+0087c8b0	STANDIN_CODE(row code)	UNDECL GetPMeleeAbilityDef
+0087cd50	STANDIN_CODE(row code)	UNDECL PAnimEntry_Data
+0087ebd0	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of vector: no local definition found to drop (dropped so far ['allocator'])
+008b35b0	STANDIN_CODE(row code)	OTHER a type specifier is required for all declarations
+008b3d00	STANDIN_CODE(row code)	OTHER a type specifier is required for all declarations
+008b4180	STANDIN_CODE(row code)	OTHER a type specifier is required for all declarations
+008b45b0	STANDIN_CODE(row code)	OTHER a type specifier is required for all declarations
+008b47a0	STANDIN_CODE(row code)	OTHER a type specifier is required for all declarations
+008b4a20	STANDIN_CODE(row code)	OTHER a type specifier is required for all declarations
+008b4e90	STANDIN_CODE(row code)	OTHER a type specifier is required for all declarations
+008b95a0	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::AddTC; MISSING_MEMBER CBaseObject::LifeFlags; OTHER cannot initialize a variable of type '_' with an rvalue of type '_'; OTHER unknown type name '_'; did you mean '_'?; UNDECL POptionalItem
+008bac40	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::GetInterface; MISSING_MEMBER CBaseObject::PeekPlayer; MISSING_MEMBER CBaseObject::m_flags91; OTHER no matching constructor for initialization of '_'; UNDECL GetCreature
+008c0fb0	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CDefPointer<CSpecialEffectsDef>::m_p; OTHER static_cast from '_' to '_', which are not related by inheritance, is ; OTHER use of class template '_' requires template arguments; UNDECL GetCreature
+008c55b0	STANDIN_CODE(row code)	UNDECL GetCreature; UNDECL IsTargetAlive
+008c6b20	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CDefPointeeBase::ObjectDefIndex; MISSING_MEMBER CDefPointeeBase::ObstructionRadius; MISSING_MEMBER CDefPointeeBase::ObstructionValue; MISSING_MEMBER CDefPointeeBase::TrapDefIndex; OTHER use of class template '_' requires template arguments; UNDECL GetCreature
+008c8180	HEADER_ADD,STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CCreatureActionBase::PeekDefinitionManager; MISSING_MEMBER CDefPointeeBase::GetEffectFromString; OTHER cannot initialize a parameter of type '_' with an lvalue of type '_'; OTHER use of class template '_' requires template arguments; UNDECL GetCreature
+008c8f70	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::SetCurrentAction; OTHER cannot initialize a variable of type '_' with an rvalue of type '_'; OTHER no matching conversion for functional-style cast from '_' to '_'; OTHER unknown type name '_'; did you mean '_'?; UNDECL GetCreature
+008c91e0	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::SetCurrentAction; OTHER no matching conversion for functional-style cast from '_' to '_'; OTHER unknown type name '_'; did you mean '_'?
+008c9f40	GENERATOR/LAYOUT	NO_PROBE list index out of range
+008ca310	GENERATOR/LAYOUT	NO_PROBE list index out of range
+008cafa0	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::GetPos; MISSING_MEMBER CBaseObject::Kill; MISSING_MEMBER CBaseObject::m_flags91; OTHER non-const lvalue reference to type '_' cannot bind to a value of unrel; OTHER unknown type name '_'; did you mean '_'?
+008cb500	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::GetInterface; MISSING_MEMBER CBaseObject::GetPos; OTHER non-const lvalue reference to type '_' cannot bind to a value of unrel; OTHER unknown type name '_'; did you mean '_'?
+008cd820	STANDIN_CODE(row code)	OTHER indirection requires pointer operand ('_' invalid)
+008cda30	STANDIN_CODE(row code)	OTHER indirection requires pointer operand ('_' invalid)
+008cf610	STANDIN_CODE(row code)	UNDECL GetInterface9
+008d78e0	ACCESS(header line change),STANDIN_CODE(row code),STANDIN_MEMBER(row code)	ACCESS CThing::Dead; ACCESS CThing::ThingTypeFlags; MISSING_MEMBER CThing::CreatureFlags; OTHER no viable conversion from '_' to '_'
+008e0780	STANDIN_CODE(row code)	OTHER incomplete definition of type '_'; OTHER no viable conversion from '_' to '_'
+008ec470	GENERATOR/LAYOUT	NO_PROBE list index out of range
+008ec700	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::SetCurrentAction; OTHER no matching conversion for functional-style cast from '_' to '_'
+008f2e00	STANDIN_CODE(row code)	OTHER unknown class name '_'; did you mean '_'?; UNDECL CCombatActionBase; UNDECL PCreature
+008f47e0	STANDIN_CODE(row code),STANDIN_MEMBER(row code)	MISSING_MEMBER CBaseObject::GetInterface; MISSING_MEMBER CBaseObject::GetPhysics; MISSING_MEMBER CBaseObject::GetPos; MISSING_MEMBER CBaseObject::RemoveTC; OTHER unknown type name '_'; did you mean '_'?; UNDECL GetCreature
+008f5220	STANDIN_CODE(row code)	UNDECL GetCreature
+009064b0	HEADER_ADD,STANDIN_CODE(row code)	MISSING_MEMBER CCombatSequenceBase::PushAction; OTHER a type specifier is required for all declarations; UNDECL GetCreature; UNDECL GetTarget
+00909ba0	HEADER_ADD,STANDIN_CODE(row code)	MISSING_MEMBER CCombatSequenceBase::PushAction; OTHER a type specifier is required for all declarations; UNDECL GetCreature; UNDECL GetTarget
+00911f80	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CAIStateGroupBase (dropped so far [])
+00931010	STANDIN_CODE(row code)	UNDECL GetPlayerManager
+00932990	STANDIN_CODE(row code)	UNDECL GetPlayerManager
+009357f0	STANDIN_CODE(row code)	UNDECL AIAction_LookAtThing; UNDECL GetCreature
+0093d030	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CAIStateGroupBase (dropped so far ['CCharString'])
+00954470	STANDIN_CODE(row code)	UNDECL GetPlayerManager
+00956ce0	STANDIN_CODE(row code)	UNDECL GetWorld
+00958000	STANDIN_CODE(row code)	UNDECL AIAction_LookAtThing; UNDECL AIAction_PerformAction; UNDECL GetCreature
+00977770	STANDIN_CODE(row code)	UNDECL GetWorld
+00a42da0	STANDIN_MEMBER(row code)	MISSING_MEMBER CBankFileAsync::Close_009ce360
+00a5b0a0	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CAFile (dropped so far ['CCharString'])
+00a5b260	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CAFile (dropped so far ['CBaseClassNonCopyable', 'CWideString', 'CCharString', 'FileAccessType'])
+00a65260	GENERATOR/LAYOUT	NO_ERROR_R483_FAIL size 3128->3128 drop []; no-straddle-except-split-pads(0 dropped, max end of non
+00bc5970	GENERATOR/LAYOUT	NO_PROBE CHAIN: redefinition of the derived / base class CEnginePrimitiveManager (dropped so far [])
+00bc5c50	ACCESS(header line change),STANDIN_CODE(row code),STANDIN_MEMBER(row code)	ACCESS CEngineInternalPrimitiveBase::Enable; ACCESS CEngineInternalPrimitiveBase::RenderLayerMask; MISSING_MEMBER CIVCountedPointeeBase::Attach; MISSING_MEMBER CIVCountedPointeeBase::IsUnique; MISSING_MEMBER CIVCountedPointeeBase::Object; MISSING_MEMBER CIVCountedPointeeBase::OnLastHandleReleased; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; OTHER no viable overloade
+00bc65d0	GENERATOR/LAYOUT	NO_PROBE list index out of range
+00be2310	ACCESS(header line change),STANDIN_CODE(row code),STANDIN_MEMBER(row code)	ACCESS CEngineInternalPrimitiveBase::Enable; MISSING_MEMBER CIVCountedPointeeBase::IsUnique; MISSING_MEMBER CIVCountedPointeeBase::OnLastHandleReleased; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; OTHER no viable overloaded '_'; OTHER unknown type name '_'; did you mean '_'?
+00be23f0	ACCESS(header line change),STANDIN_CODE(row code),STANDIN_MEMBER(row code)	ACCESS CEngineInternalPrimitiveBase::Enable; MISSING_MEMBER CIVCountedPointeeBase::IsUnique; MISSING_MEMBER CIVCountedPointeeBase::OnLastHandleReleased; OTHER member reference type '_' is not a pointer; did you mean to use '_'?; OTHER no viable overloaded '_'; OTHER unknown type name '_'; did you mean '_'?
+CEngineInternalPrimitiveBase	GENERATOR/LAYOUT	2	2	Update:2,RefCount:2,Release:2,OnLastHandleReleased:2,Enable:2
+CBankFileAsync	GENERATOR/LAYOUT	1	1	Close_009ce360:1
+CBaseObject	GENERATOR/LAYOUT	0	8	GetInterface:3,SetCurrentAction:3,GetPos:3,m_flags91:2,AddTC:1,LifeFlags:1,PeekPlayer:1,Kill:1,RemoveTC:1,GetPhysics:1
+CDefPointeeBase	GENERATOR/LAYOUT	0	2	ObstructionRadius:1,ObjectDefIndex:1,ObstructionValue:1,TrapDefIndex:1,GetEffectFromString:1
+CCombatSequenceBase	GENERATOR/LAYOUT	0	2	PushAction:2
+CDefPointer<CSpecialEffectsDef>	GENERATOR/LAYOUT	0	1	m_p:1
+CCreatureActionBase	GENERATOR/LAYOUT	0	1	PeekDefinitionManager:1
+CIVCountedPointeeBase	GENERATOR/LAYOUT	0	1	IsUnique:1,OnLastHandleReleased:1
+CThing	GENERATOR/LAYOUT	5	9	GetInterface:5,GetDefName:2,slot70:1,PDef:1,CreatureFlags:1
+C3DVector	GENERATOR/LAYOUT	2	3	Normalise:2,MagSquared:1,Length:1
+CAnimComponentBase	GENERATOR/LAYOUT	1	2	f9:1,fd:1,f8:1,CreateInstance:1,sub:1
+CDefClassBase	GENERATOR/LAYOUT	0	2	field28:1,member:1
+CTCActionUseBuyHouse	GENERATOR/LAYOUT	0	1	member0c:1
+CBoastingPodiumDef	GENERATOR/LAYOUT	0	1	field28:1
+CAnimatingObjectDef	GENERATOR/LAYOUT	0	1	member:1
+CAnimComponentCombatFlourishTargetOffset	GENERATOR/LAYOUT	0	1	f8:1,v4:1,fd:1,f9:1
+C2DBoxI	GENERATOR/LAYOUT	0	1	ValidateOrientationAndFlip:1,TopLeft:1,BottomRight:1
+CTCTavernGame	GENERATOR/LAYOUT	0	1	PositionMesh:1

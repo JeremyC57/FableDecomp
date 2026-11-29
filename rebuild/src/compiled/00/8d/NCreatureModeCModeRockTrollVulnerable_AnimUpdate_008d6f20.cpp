@@ -82,7 +82,7 @@ struct CModeRockTrollVulnerable : CModeBase {
     unsigned char       _filter[0xc];      // +0x20 CAnimFilterOfGroup Filter
     CThingCreatureBase* PCreature;         // +0x2c
     bool                bRecovering;       // +0x30
-    void AnimUpdate(CAnimateThing& anim);
+    virtual void AnimUpdate(CAnimateThing& anim);
 };
 
 void CModeRockTrollVulnerable::AnimUpdate(CAnimateThing& anim)
