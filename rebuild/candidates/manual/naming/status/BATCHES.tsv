@@ -870,7 +870,7 @@ T2	other	CThingGameObject	1	5	engine/CThingGameObject.h	00838a40
 T2	other	CThingPlayerCreature	1	3	engine/CThingPlayerCreature.h	006a9640
 T3	standin_alias	CCountedPointer	83	83	engine/CCountedPointer.h	00403db0 0041956c 00443540 004440c0 00444590 00444600 00444670 00444750 004447c0 00444910 00444980 004449f0 00444bb0 00444c20 00444c90 00445120 00445270 004452e0 00445400 00445470 00445520 0048524c 004ab300 004ab370 004bb9d0 0050cdd0 0050cde0 0050ceb0 0050cec0 0050cf90 0050cfa0 0050d030 0050d040 0050d0a0 0050d120 0050d180 0050d230 00618660 006570bc 00657138 0065e198 0065e1db 0065e25a 0065e29d 0065e2e0 0065e33b 00676840 00695a00 006c3ac0 006d6260 00704430 00718a00 007374f0 0073d180 00822bf0 00822c00 00822ca0 00822cb0 00822d10 00822d90 00822e60 00822ea0 00834d30 0085a840 0085b250 00863090 008ab230 008c5980 008ebdd0 00a47060 00a52ce0 00a52d90 00a5fc30 00a6e9a0 00a7c0a0 00a8cb70 00a9a420 00a9ced0 00aecc30 00aeccc0 00b23170 00b23240 00b95a30
 T3	standin_alias	GetDef	42	43		00415890 0042aeda 0042b144 004ab920 004ab990 004d0910 00513160 0057ff30 005f89f2 005f8a57 005f8ab9 005f8b1b 00637650 006697e0 00685d90 00685e70 006b2660 006f0e80 00737f80 00737ff0 0074f760 0078da50 00792350 007923c0 00798c10 0079bd10 0079dbb0 0079f0e0 007a5080 007a90f0 007ab530 007c4f80 007c6600 007cc8e0 007ce100 007cec90 007cf2e0 0082e1e0 0083b000 0083b970 0083bd10 0083d630
-T3	standin_alias	CPlayer	24	24	engine/CPlayer.h	00487180 00487b80 00487c20 00487cf0 00487fb0 004884d0 004887c0 00488a80 00488ab0 0048a070 0048a1a0 00633400 00633420 006335e0 00633670 00633700 006337c0 006338d0 006339b0 00633b10 00633b40 006359c0 00636e50 00636e90
+T3	standin_alias	CPlayer	23	23	engine/CPlayer.h	00487180 00487b80 00487c20 00487cf0 00487fb0 004884d0 004887c0 00488a80 00488ab0 0048a070 0048a1a0 00633420 006335e0 00633670 00633700 006337c0 006338d0 006339b0 00633b10 00633b40 006359c0 00636e50 00636e90
 T3	standin_alias	vector	23	24		004121d0 0041971e 00429a79 0045cfde 004942c3 004dcfbb 005156d0 0051d200 00543c90 0056d490 0056dce0 005bc237 005e1eb0 0066c4d0 0074d120 0074fae0 00841a70 00a44c20 00cd2d0b 00cd3a79 00cdb960 00dfde30 00f26e60
 T3	standin_alias	GFSerialiseMapBinaryOut	19	19		00431277 0045da9a 0045f31f 00461695 004618c9 00463cdb 004645e0 00466848 0046fa57 004e507f 004e52b3 004e5636 004e5a39 004e628d 004e67c0 004e6a5b 004e7a62 004e9356 004ec62f
 T3	standin_alias	CTCHeroStats	17	17	engine/CTCHeroStats.h	0057a730 0057a774 0057a82a 0057a8af 0057a90b 0057a962 0057aa5b 0057aaa8 0057aad9 0057ab6a 0057ac4b 0057acc4 0057ad1d 0057adb8 0057adf7 0057b3e2 0057cb4b
@@ -887,7 +887,6 @@ T3	standin_alias	CWorldMap	7	7	engine/CWorldMap.h	004fb310 004fb330 004fb4d0 004
 T3	standin_alias	fill	7	7		00526d70 00819280 008192b0 0086a3f0 0086a4f0 0086ef60 009fff90
 T3	standin_alias	CSurface	6	6	engine/CSurface.h	009f2ec0 009f2f10 009f2f60 009f3470 009f35d0 009f3ff0
 T3	standin_alias	CTCPhysicsBase	6	6	engine/CTCPhysicsBase.h	006af790 006afcb0 006afe20 006aff00 006b0130 006b0210
-T3	standin_alias	CWorld	6	6	engine/CWorld.h	0049d4b0 0049d910 0049ddd0 0049dec0 0049e200 0049e740
 T3	standin_alias	GetAllLeafThings	6	6		00516830 00617970 006186f0 00618790 006d4600 00947780
 T3	standin_alias	GetEvent	6	6		006c7f30 0094f890 00953000 00953090 0095d920 0096bb70
 T3	standin_alias	CCategory	5	7	engine/CCategory.h	005bc934 005bcf61 005bdec1 005bf2c6 005bfcd9
@@ -896,6 +895,7 @@ T3	standin_alias	CGamePlayerInterface	5	5	engine/CGamePlayerInterface.h	00445920
 T3	standin_alias	CManager	5	5	engine/CManager.h	0041cd89 0041cf1f 0041cf33 0041cf40 006f9b20
 T3	standin_alias	CTCPerceiveThing	5	5	engine/CTCPerceiveThing.h	00643b3b 00744500 00744540 007448b0 00744950
 T3	standin_alias	CUserProfileManager	5	5	engine/CUserProfileManager.h	00548630 00548650 00548690 00548740 0054a570
+T3	standin_alias	CWorld	5	5	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200 0049e740
 T3	standin_alias	GetPBestLeafThing	5	5		0048cb50 0048cbd0 007461c0 00939af0 00982450
 T3	standin_alias	pair	5	8		004d6902 005bc277 00a7faf0 00cb9c20 00cd27b4
 T3	standin_alias	sort_heap	5	5		004cd130 00680e00 0088cea0 009b5bb0 009b5c10
@@ -1064,7 +1064,6 @@ T3	standin_alias	CPlayerManager	1	1	engine/CPlayerManager.h	00449b60
 T3	standin_alias	CRedefinerList	1	1		00556930
 T3	standin_alias	CRegionMinimap	1	1	engine/CRegionMinimap.h	0066cb00
 T3	standin_alias	CResourceList	1	1	engine/CResourceList.h	009fc4f0
-T3	standin_alias	CRoughFrameCounter	1	1	engine/CRoughFrameCounter.h	009f8b10
 T3	standin_alias	CSTS_BriarRose	1	1		00df2090
 T3	standin_alias	CScriptModuleBase	1	1		0072a4a0
 T3	standin_alias	CScriptedMapBrush	1	1	engine/CScriptedMapBrush.h	0082e280
@@ -1695,7 +1694,6 @@ T3	other	?8VCThingTrackNode	1	1		0065d6db
 T3	other	AIAction_WaitForMessageCallback	1	2		0091a670
 T3	other	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aae4d0
 T3	other	C3DAnimFileMovementVectorChunk	1	1	engine/C3DAnimFileMovementVectorChunk.h	00aae920
-T3	other	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf590
 T3	other	C3DAnimationBlendState	1	2	engine/C3DAnimationBlendState.h	00c59ba0
 T3	other	C3DMeshFileVerticesChunk	1	1	engine/C3DMeshFileVerticesChunk.h	00abc420
 T3	other	CAIBrain	1	1	engine/CAIBrain.h	0088b6e0
@@ -1958,7 +1956,6 @@ T3	other	CTCDoor	1	1	engine/CTCDoor.h	00730610
 T3	other	CTCDrainLife	1	1	engine/CTCDrainLife.h	007c3070
 T3	other	CTCDummyVillager	1	1	engine/CTCDummyVillager.h	0072f0e0
 T3	other	CTCFineDialogue	1	1		004d60a2
-T3	other	CTCFlashOnHit	1	1	engine/CTCFlashOnHit.h	007e33a0
 T3	other	CTCFollowed	1	2	engine/CTCFollowed.h	006d5850
 T3	other	CTCForcePushed	1	1	engine/CTCForcePushed.h	004d4b12
 T3	other	CTCGift	1	1	engine/CTCGift.h	008fa2e0
@@ -8326,11 +8323,8 @@ T3	emit ?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z	FixedSizeAllocator	1	1		0
 T3	emit ?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	LightningMethods	1	1		00954e30
 T3	emit ?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@	OuterAlloc	1	1		005dbe30
 T3	emit ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z	S	1	1		0045c8c3
-T3	emit ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	S	1	1		004aaaf0
 T3	emit ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	S	1	1		004aab30
-T3	emit ?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004ddb66
 T3	emit ?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004de772
-T3	emit ?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004dec1c
 T3	emit ?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004e39a2
 T3	emit ?TransferBinaryOut@CAnimComponentTransitionInTime@@UBEXAAVCDataOutputStream@@@Z	S	1	1		005db210
 T3	emit ?TransferBinaryOut@CAnimComponentDelayTime@@UBEXAAVCDataOutputStream@@@Z	S	1	1		005db240
@@ -8347,7 +8341,6 @@ T3	emit ?IsToPreferSequenceWhenValid@CCombatSequenceGeneric@@UBE_NXZ	S	1	1		008b
 T3	emit ?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ	S	1	1		00917ad0
 T3	emit ?GetOwner@CAIStateGroup_GazeAtHome@@MAEPAVCThingBuilding@@XZ	S	1	1		00919000
 T3	emit ?GetOwner@CAIStateGroup_GazeAtWork@@MAEPAVCThingBuilding@@XZ	S	1	1		00919020
-T3	emit ?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature	S	1	1		00929e80
 T3	emit ?GetBuilding@CAIStateGroup_LightHomeCandle@@MAEPAVCThingBuilding@@XZ	S	1	1		00946650
 T3	emit ?GetBuilding@CAIStateGroup_LightWorkCandle@@MAEPAVCThingBuilding@@XZ	S	1	1		00946670
 T3	emit ?GetBuilding@CAIStateGroup_EatAtHome@@MBEPAVCThingBuilding@@XZ	S	1	1		0096cb20
