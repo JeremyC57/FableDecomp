@@ -698,3 +698,8 @@ date	account	item	kind	status	note
 2026-11-29	A	NF493 apply NF492 name fixes (37 PROVEN lines)	naming	done	b1-b4 landed (15 rows) + coordinator caller fix 0x0081E7B0; holds in pending/2026-11-29_nf493_handback
 2026-11-29	A	HP1 header ports (c31 strong definers, 0x008D5AA0 ReleaseMissile, NF493 header items, nf491 header-edit selves)	header	claimed	agent HP1 in a sandbox include tree; only HP1 may change rebuild/include this round
 2026-11-29	A	NF494 NF493 follow-up units, Codex binder rows 0x00A19430 0x00850A80 0x009F57A0, access-only unit wave	naming	claimed	agent NF494, no header changes
+2026-11-29	A	HP1 header ports (c31 strong definers, 0x008D5AA0 ReleaseMissile, NF493 header items, nf491 header-edit selves)	header	done	landed: 2 headers, 8 units (26 rows), 12 Codex rows (batches/2026-11-29_landing_hp1*); items 3-4 moved to HP3
+2026-11-29	A	NF494 NF493 follow-up units, Codex binder rows 0x00A19430 0x00850A80 0x009F57A0, access-only unit wave	naming	done	landed b1 + b2 (12 rows) + Codex 0x00A19430 (batches/2026-11-29_landing_nf494_b*); 0x00850A80 / 0x009F57A0 landed via HP2
+2026-11-29	A	NF495 Codex 0x009F57A0 binders, 0x00C6B490 SDK name, access-only wave	naming	done	landed b1-b3 (23 rows) (batches/2026-11-29_landing_nf495_b*); holds in pending/2026-11-29_nf495_handback
+2026-11-29	A	HP2 header items (R493-1 pick-any copies, 0x00850A80 and 0x009E4850 owners, items 3-4)	header	done	landed CWorld.h + 5 units (13 rows) + Codex 0x00850A80 / 0x009F57A0 (batches/2026-11-29_landing_hp2*); items 3-4 moved to HP3
+2026-11-29	A	NF496 surfaced splits 0x00557960 / 0x013CB2F8, SDK siblings 0x00C6B3A0 / 0x00C6B5D0, wchar_t pilot, virtual no-RTTI rows	naming	claimed	agent NF496, no header changes

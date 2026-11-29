@@ -49,3 +49,9 @@ with the flag. The old body stays under `#else` (add-only), and one assert is pi
 - **Q5:** T3 as above.
 - **Q6:** `??0CDefClassBase@@AAE@XZ` at 0x0042D9E0 is proven (Ego_d + FableWin). It lands later as a unit with its callers, and should
   clear the 0x00630350 duplicate.
+
+## Whole-set link (coordinator, after landing)
+- The 37 objects (the units, the Codex rows and their definers as HP2 listed them) were regraded on HEAD: 37 PASS.
+- The /FORCE link shows 4 duplicates, all existing same-TU pairs HP2 reported: `?Lock@CSurface`, `?GetPixelFormat@CSurface`
+  (0x009F40A0 v 0x009F3B00), and `?Lock@CVolume` (0x00A67950 / 0x00A67A20 v 0x00A67860). They are booked for HP3 with `engine/CVolume.h`.
+- A planted second copy of 0x009F57A0 adds 1, so the control works.

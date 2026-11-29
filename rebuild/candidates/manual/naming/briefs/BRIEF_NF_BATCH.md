@@ -546,3 +546,25 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Coordinator fix after landing:** nf493 b4's census missed the caller 0x0081E7B0 (a stand-in struct CGameMapGrid). The call is now
     respelled to CHeightMap / CGameMap (batch `2026-11-29_landing_nf493_b4fix`). Census old spellings from reloc_bindings.tsv witnesses
     too, not only from sources.
+- NF494 / HP1 / NF495 / HP2 (2026-11-29, advisor as the expert game reverse engineer; journal 2026-11-29_naming_round4.md):
+  - **R494-1:** a libpk loser whose callees are stand-ins under the wrong class waits for the libpk wave.
+  - **R494-2:** a row may land without co-definers of its new name that are not callers of the old spelling.
+  - **R494-3:** a one-source PDB name with a failed bracket test is a registered best guess.
+  - **R494-4:** a const-accessor remangle of an unreferenced local COMDAT is accepted on 0 new splits.
+  - **RHP1-1:** a "Fidelity: scaffolding" anonymous-namespace helper whose only effect is a pick-any COMDAT is an accepted nf86 / nf88
+    form when every leaf is raw-equal to HEAD and the row grades its own leaf under LANDVERIFY_STRICT_LEAF=1.
+  - **RHP1-2:** a line edit `#ifdef X` -> `#if defined(X) || defined(X_FACTORY)` counts as add-only when equiv_check finds 0 rows
+    differing.
+  - **RHP1-3:** extra pick-any copies from a header class are accepted on pk_all 0 NEQ.
+  - **R495-1:** a pick-any copy against a strong landed owner (LNK4006) holds the row until the owner is ported.
+  - **R495-2:** a binding a landed object already has but reloc_bindings.tsv never recorded is a table repair: add it as a hand line
+    and let the split show.
+  - **R495-3:** a `friend` line in a shared header is a header edit (HP pass).
+  - **R495-W (wchar_t family):** the PDBs spell native wchar_t `_W`; the lane's VC7.1 default builds `unsigned short` `G`. Land the PDB
+    name in the `G` spelling, registered `best-evidence:pdb-name-wchar-mangling`. The exact spelling is one flag decision, not a T3
+    line per row.
+  - **RHP2-1:** an out-of-line operand-order opt-in plus local copier edits that turn NEQ copies EQ are accepted.
+  - **RHP2-2:** a local class model is accepted where no shared header exists; book the header.
+  - **RHP2-3:** Ego_d (demangling lines) + FableWin is two sources.
+  - **Coordinator:** land_scripted releases only addresses named in column 2. An address named only in another line's unit column
+    (0x004A3740) needs that line pulled for the run and restored after.
