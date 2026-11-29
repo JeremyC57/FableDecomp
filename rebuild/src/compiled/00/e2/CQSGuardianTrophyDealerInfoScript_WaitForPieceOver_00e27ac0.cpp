@@ -9,6 +9,7 @@
 // Layout: PieceOver +0x48 (Ego_r.pdb +0x5c - 0x14).
 // Shape: two rotated wait loops; the maze handle is a named local destroyed out of line on both exits, and the
 // quest-name temporary of DeactivateQuestLater reuses the frame word of the dead "GTDI_Maze" string.
+// Leaf: ?WaitForPieceOver@CQS_GuardianTrophyDealerInfoScript@NScript@@QAEXXZ
 class CCharString { public:                                     // 4 bytes: the shared string block pointer
     void* PStringData;
     CCharString(const char* text, long length = -1);     // 0x0099EBF0
@@ -40,12 +41,17 @@ struct CQuestScriptBase : CScriptBase {                  // retail 0x48 bytes
     void*                 Owner;                         // +0x44
 };
 
+// NF502 scope route: CQS_GuardianTrophyDealerInfoScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CQS_GuardianTrophyDealerInfoScript : CQuestScriptBase {
     bool PieceOver;                                      // +0x48
     void WaitForPieceOver();
 };
+}
+using NScript::CQS_GuardianTrophyDealerInfoScript;
 
-void CQS_GuardianTrophyDealerInfoScript::WaitForPieceOver()
+
+void NScript::CQS_GuardianTrophyDealerInfoScript::WaitForPieceOver()
 {
     while (!PieceOver) {
         GSI->NewScriptFrame();
@@ -64,3 +70,4 @@ void CQS_GuardianTrophyDealerInfoScript::WaitForPieceOver()
         return;
     GSI->DeactivateQuestLater(GSI->GetActiveQuestName(), 0);
 }
+// Naming (NF502 scope route, R499-5): CQS_GuardianTrophyDealerInfoScript moved into NScript from the PDB spelling (was ?WaitForPieceOver@CQS_GuardianTrophyDealerInfoScript@@QAEXXZ); body unchanged

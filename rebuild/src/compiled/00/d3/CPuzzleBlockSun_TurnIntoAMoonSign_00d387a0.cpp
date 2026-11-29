@@ -12,6 +12,7 @@
 // SetupPuzzleBlocks 0x00D36140): NumberOfPads +0x7c, NumberOfSuns +0x80, PuzzleRound +0x88, RoundEnded +0x94,
 // RoundBeginning +0x95, PreventRoundEnd +0x96, EvilRounds +0x9c, Effect +0xa8, PadMoonFX +0xb8, ProphetsKilled +0xc8.
 // Shape: the sibling of CPuzzleBlockMoon::TurnIntoASunSign 0x00D38000 with the moon strings and the evil-round counters.
+// Leaf: ?TurnIntoAMoonSign@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@AAEX_N@Z
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);     // 0x0099EBF0
@@ -32,7 +33,8 @@ inline void CScriptThing::SetDataString(const CCharString& data) { CScriptThing*
 #include "engine/CGameScriptInterface.h"
 
 namespace NScript {
-class CQ_FireHeartScript { public:                              // retail-offset view (see Layout)
+class CQ_FireHeartScript { public: struct CPuzzleBlockSun; private:   // NF502 scope route: the nested class (PDB scope)
+ public:                              // retail-offset view (see Layout)
     unsigned char  _pad00[0x7c];
     long           NumberOfPads;                         // +0x7c
     long           NumberOfSuns;                         // +0x80
@@ -56,14 +58,17 @@ class CQ_FireHeartScript { public:                              // retail-offset
 }
 // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
 #include "engine/CEntityScriptBase.h"
-struct CPuzzleBlockSun : CEntityScriptBase {
+struct NScript::CQ_FireHeartScript::CPuzzleBlockSun : CEntityScriptBase {
     NScript::CQ_FireHeartScript* ParentClass;            // +0x14
     void*                        PMasterData;            // +0x18
     long                         PadNumber;              // +0x1c
+    private:   // NF502: the PDB access letter A
     void TurnIntoAMoonSign(bool createEffect);
+    public:
 };
+typedef NScript::CQ_FireHeartScript::CPuzzleBlockSun CPuzzleBlockSun;
 
-void CPuzzleBlockSun::TurnIntoAMoonSign(bool createEffect)
+void NScript::CQ_FireHeartScript::CPuzzleBlockSun::TurnIntoAMoonSign(bool createEffect)
 {
     ParentClass->PreventRoundEnd = true;
     if (ParentClass->RoundEnded) {
@@ -98,3 +103,4 @@ void CPuzzleBlockSun::TurnIntoAMoonSign(bool createEffect)
     Game->RemoveThing(Me, false, true);
     ParentClass->PreventRoundEnd = false;
 }
+// Naming (NF502 scope route, R499-5): CPuzzleBlockSun moved into NScript::CQ_FireHeartScript from the PDB spelling (was ?TurnIntoAMoonSign@CPuzzleBlockSun@@QAEX_N@Z); body unchanged

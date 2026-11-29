@@ -9,6 +9,7 @@
 // loop's `ret`, whose last terminate test (result unused) becomes `jmp IsActiveThreadTerminating`.
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Leaf: ?WatchForQuestFinished@CV_AmbushScamScript@NScript@@QAEXXZ
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 
@@ -21,6 +22,8 @@ struct CQuestScriptBase : CScriptBase {                  // retail 0x48 bytes
     void* Owner;                                         // +0x44
 };
 
+// NF502 scope route: CV_AmbushScamScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CV_AmbushScamScript : CQuestScriptBase {
     bool QuestFinished;                                  // +0x48
     unsigned char _flags49[0x55 - 0x49];
@@ -32,8 +35,11 @@ struct CV_AmbushScamScript : CQuestScriptBase {
     bool AllAmbushersDead;                               // +0x61
     void WatchForQuestFinished();
 };
+}
+using NScript::CV_AmbushScamScript;
 
-void CV_AmbushScamScript::WatchForQuestFinished()
+
+void NScript::CV_AmbushScamScript::WatchForQuestFinished()
 {
     while (!IsActiveThreadTerminating()) {
         if ((AllAmbushersDead && TricksterDeadOrLeft) || TricksterKilledBeforeAmbush || TricksterKilledAfterAmbush
@@ -48,3 +54,4 @@ void CV_AmbushScamScript::WatchForQuestFinished()
         Game->NewScriptFrame();
     }
 }
+// Naming (NF502 scope route, R499-5): CV_AmbushScamScript moved into NScript from the PDB spelling (was ?WatchForQuestFinished@CV_AmbushScamScript@@QAEXXZ); body unchanged

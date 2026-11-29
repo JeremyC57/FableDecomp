@@ -7,6 +7,7 @@
 // landed GetParticleStats 0x00AEB000). Node: next +0, prev +4, emitter +8, count block +0xc.
 // Shape: erase() is inline -- unlink, the counted pointer's destructor (release, then both words nulled), free;
 // the emitter pointer read for the Dead test stays in ecx for the Initialise call, later tests re-read it.
+// Leaf: ?Update@CParticleEmitterManager@NParticleEngine@@QAEX_N@Z
 extern "C" void __cdecl free(void* block);           // 0x00BFEA14 (the list node allocator's deallocate)
 void __cdecl operator delete(void* block);           // 0x00BFE9BC (count blocks)
 
@@ -104,12 +105,17 @@ struct CParticleEmitterList {
     long                         MaxActiveEmitters;  // +0x04
 };
 
+// NF502 scope route: CParticleEmitterManager lives in NParticleEngine (the PDB spelling's scope)
+namespace NParticleEngine { 
 struct CParticleEmitterManager {
     CParticleEmitterList ActiveEmitters;             // +0x0000
     void Update(bool updateAll);
 };
+}
+using NParticleEngine::CParticleEmitterManager;
 
-void CParticleEmitterManager::Update(bool updateAll)
+
+void NParticleEngine::CParticleEmitterManager::Update(bool updateAll)
 {
     CRetailList<CEmitterPointer>::iterator it = ActiveEmitters.Active.begin();
     while (it != ActiveEmitters.Active.end()) {
@@ -127,3 +133,4 @@ void CParticleEmitterManager::Update(bool updateAll)
         ++it;
     }
 }
+// Naming (NF502 scope route, R499-5): CParticleEmitterManager moved into NParticleEngine from the PDB spelling (was ?Update@CParticleEmitterManager@@QAEX_N@Z); body unchanged

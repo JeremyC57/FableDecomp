@@ -6,6 +6,7 @@
 // Shape: the wait condition is a named `bool deactivated = !(A || B);` tested at the top of a `for (;;)` loop: VC keeps
 //   the two conversion temporaries' construction flags in ebx and the bool in a frame byte (1 = both inactive); a
 //   `while (!(...))` form inverts the stored byte; each string literal is passed straight to a `const CCharString&` parameter.
+// Leaf: ?WatchForExternalScriptDeactivation@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
 class CCharString { public:
     void* Data;
     CCharString(const char* text, long length = -1);   // 0x0099EBF0
@@ -18,12 +19,17 @@ class CCharString { public:
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
+// NF502 scope route: CQ_OrchardFarmRaidScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CQ_OrchardFarmRaidScript : CScriptBase {
     CGameScriptInterface* Game;                         // +0x40
     void WatchForExternalScriptDeactivation();
 };
+}
+using NScript::CQ_OrchardFarmRaidScript;
 
-void CQ_OrchardFarmRaidScript::WatchForExternalScriptDeactivation()
+
+void NScript::CQ_OrchardFarmRaidScript::WatchForExternalScriptDeactivation()
 {
     if (IsActiveThreadTerminating())
         return;
@@ -41,3 +47,4 @@ void CQ_OrchardFarmRaidScript::WatchForExternalScriptDeactivation()
     Game->AddQuestCard("OBJECT_QUEST_CARD_PROTECT_FARM_EVIL", "Q_OrchardFarmRaidEvil", false, false);
     Game->DeactivateQuestLater("Q_OrchardFarmRaid", 0);
 }
+// Naming (NF502 scope route, R499-5): CQ_OrchardFarmRaidScript moved into NScript from the PDB spelling (was ?WatchForExternalScriptDeactivation@CQ_OrchardFarmRaidScript@@QAEXXZ); body unchanged

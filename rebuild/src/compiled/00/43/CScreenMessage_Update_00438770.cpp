@@ -6,6 +6,7 @@
 // number of characters revealed per frame (descriptive name).
 // Shape: the lazy def load is the same inline helper as CPlayerGui::GetAbilityButton (agent153 0x00438990); the
 // sum is stored before the length call; the clamp is `if (n < 0) n = 0; else if (n > len) n = len;`.
+// Leaf: ?Update@CScreenMessage@NPlayerGui@@QAEXXZ
 #include "fable_compiler.h"
 class CCharString { public:
     void* PStringData;
@@ -45,6 +46,8 @@ class CWideString { public:
     long GetLength() const;                                 // 0x0099B220
 };
 
+// NF502 scope route: CScreenMessage lives in NPlayerGui (the PDB spelling's scope)
+namespace NPlayerGui { 
 class CScreenMessage {
 public:
     void Update();
@@ -54,8 +57,11 @@ private:
     long        NumberOfCharactersShowing;                  // +0x08
     long        LinesInText;                                // +0x0C
 };
+}
+using NPlayerGui::CScreenMessage;
 
-void CScreenMessage::Update()
+
+void NPlayerGui::CScreenMessage::Update()
 {
     --FramesToShowFor;
     NumberOfCharactersShowing += GetPlayerGuiDef()->MessageCharactersPerFrame;
@@ -65,3 +71,4 @@ void CScreenMessage::Update()
     else if (NumberOfCharactersShowing > length)
         NumberOfCharactersShowing = length;
 }
+// Naming (NF502 scope route, R499-5): CScreenMessage moved into NPlayerGui from the PDB spelling (was ?Update@CScreenMessage@@QAEXXZ); body unchanged

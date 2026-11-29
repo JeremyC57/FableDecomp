@@ -7,6 +7,7 @@
 // and a trailing `if (terminating) return; Pump();` -- both loops rotated (the valid test duplicated at the inner loop's
 // bottom, the `lea esp,[esp]` alignment pad before its head). The class layout follows the landed sibling
 // 0x00EFAFC0 (CScriptBase-derived, the interface pointer at +0x40).
+// Leaf: ?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@NScript@@QAEXXZ
 struct CScriptThing_Calls {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
@@ -39,12 +40,17 @@ struct CScriptBase_Retail {
     unsigned char _pad[0x3c];                      // +0x04 .. +0x40 (the active thread is at +0x2c)
     bool IsActiveThreadTerminating();              // 0x00CB7940
 };
+// NF502 scope route: CGlobal_WatchForHeroDeathScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CGlobal_WatchForHeroDeathScript : CScriptBase_Retail {
     CGameScriptInterface_Calls* m_pInterface;      // +0x40
     void WatchForHeroDeath();
 };
+}
+using NScript::CGlobal_WatchForHeroDeathScript;
 
-void CGlobal_WatchForHeroDeathScript::WatchForHeroDeath()
+
+void NScript::CGlobal_WatchForHeroDeathScript::WatchForHeroDeath()
 {
     while (!IsActiveThreadTerminating()) {
         while (m_pInterface->GetHero().IsValid() && !m_pInterface->GetHero().IsDead()) {
@@ -57,3 +63,4 @@ void CGlobal_WatchForHeroDeathScript::WatchForHeroDeath()
         m_pInterface->Pump();
     }
 }
+// Naming (NF502 scope route, R499-5): CGlobal_WatchForHeroDeathScript moved into NScript from the PDB spelling (was ?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@@QAEXXZ); body unchanged

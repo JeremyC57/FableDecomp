@@ -10,6 +10,7 @@
 // out-of-line CBaseClass ctor, zeroed counted pointer from the ebp zero register), then the speaker, the `false`,
 // and the concatenated line (the interface vtable is fetched before the operator+ call and spilled across it); the new
 // handle is stored only after both temporaries are destroyed.
+// Leaf: ?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z
 class CCharString { public:                                     // 4 bytes: the shared string block pointer
     void* PStringData;
     CCharString(const char* text, long length = -1);     // 0x0099EBF0
@@ -43,6 +44,8 @@ struct CQuestScriptBase : CScriptBase {                  // retail 0x48 bytes
     void*                 Owner;                         // +0x44
 };
 
+// NF502 scope route: CQ_PrisonEscapeRescueMotherScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CQ_PrisonEscapeRescueMotherScript : CQuestScriptBase {
     long CurrentTask;                                    // +0x48
     long TasksDone[3];                                   // +0x4c
@@ -60,8 +63,11 @@ struct CQ_PrisonEscapeRescueMotherScript : CQuestScriptBase {
     long ConversationIndex;                              // +0x74
     bool MakePrisonerComment(const CScriptThing& prisoner, const CCharString& line);
 };
+}
+using NScript::CQ_PrisonEscapeRescueMotherScript;
 
-bool CQ_PrisonEscapeRescueMotherScript::MakePrisonerComment(const CScriptThing& prisoner, const CCharString& line)
+
+bool NScript::CQ_PrisonEscapeRescueMotherScript::MakePrisonerComment(const CScriptThing& prisoner, const CCharString& line)
 {
     if (GSI->IsConversationActive(ConversationIndex))
         return false;
@@ -70,3 +76,4 @@ bool CQ_PrisonEscapeRescueMotherScript::MakePrisonerComment(const CScriptThing& 
     ConversationIndex = conversation;
     return true;
 }
+// Naming (NF502 scope route, R499-5): CQ_PrisonEscapeRescueMotherScript moved into NScript from the PDB spelling (was ?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z); body unchanged

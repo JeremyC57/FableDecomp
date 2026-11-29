@@ -1,6 +1,6 @@
 // CGameflowAssistanceScript::Tutorial_RenownLevelIncrease() -- while assistance runs, whenever the player-controlled hero's renown level rises have the guildmaster announce levels one to seven and, from level two on, retire the placeholder quest cards
 // Inline-split: exits wrapped individually; retail's construct is unproven
-// Leaf: Tutorial_RenownLevelIncrease
+// Leaf: ?Tutorial_RenownLevelIncrease@CGameflowAssistanceScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CF02A0, length 672 bytes (+ int3 padding; plain `ret`; no EH frame).
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940, CCharString() 0x0099E4B0 / CCharString(const char*, long)
 //   0x0099EBF0 / ~CCharString 0x0099EAE0, the vector destructor iterator 0x00401400 (catalog "vector_constructor_iterator":
@@ -34,6 +34,8 @@ struct CGameflowMasterData {
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
+// NF502 scope route: CGameflowAssistanceScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CGameflowAssistanceScript : CScriptBase {
     CGameScriptInterface* GSI;                              // +0x40
     CGameflowMasterData*  PMasterData;                      // +0x44
@@ -47,8 +49,11 @@ struct CGameflowAssistanceScript : CScriptBase {
     long                  SaveWarningsGiven;                // +0x64
     void Tutorial_RenownLevelIncrease();
 };
+}
+using NScript::CGameflowAssistanceScript;
 
-void CGameflowAssistanceScript::Tutorial_RenownLevelIncrease()
+
+void NScript::CGameflowAssistanceScript::Tutorial_RenownLevelIncrease()
 {
     CCharString messages[8] = {
         "TEXT_QST_080_RENOWN_LEVEL_ONE",
@@ -92,3 +97,4 @@ void CGameflowAssistanceScript::Tutorial_RenownLevelIncrease()
         break;
     }
 }
+// Naming (NF502 scope route, R499-5): CGameflowAssistanceScript moved into NScript from the PDB spelling (was ?Tutorial_RenownLevelIncrease@CGameflowAssistanceScript@@QAEXXZ); body unchanged

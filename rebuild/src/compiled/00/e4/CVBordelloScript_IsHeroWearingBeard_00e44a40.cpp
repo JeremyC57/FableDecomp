@@ -6,6 +6,7 @@
 // Shape: one short-circuit || chain of eight IsWearingHairstyle calls. Each string argument is a conditionally
 //   constructed temporary, so VC keeps a bit per temporary in ebx (1, 3, 7, ... 0xff) and destroys the built ones in
 //   reverse order after the whole expression; the bool result lives in a frame byte.
+// Leaf: ?IsHeroWearingBeard@CV_BordelloScript@NScript@@QAE_NXZ
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);     // 0x0099EBF0
@@ -45,12 +46,17 @@ struct GameCalls {                                       // CGameScriptInterface
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptBase.h"
+// NF502 scope route: CV_BordelloScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CV_BordelloScript : CScriptBase {
     GameCalls* Game;                                     // +0x40
     bool IsHeroWearingBeard();
 };
+}
+using NScript::CV_BordelloScript;
 
-bool CV_BordelloScript::IsHeroWearingBeard()
+
+bool NScript::CV_BordelloScript::IsHeroWearingBeard()
 {
     return Game->IsWearingHairstyle(Game->GetHero(), "OBJECT_HERO_BEARD_01")
         || Game->IsWearingHairstyle(Game->GetHero(), "OBJECT_HERO_BEARD_02")
@@ -61,3 +67,4 @@ bool CV_BordelloScript::IsHeroWearingBeard()
         || Game->IsWearingHairstyle(Game->GetHero(), "OBJECT_HERO_BEARD_TRAMP_01")
         || Game->IsWearingHairstyle(Game->GetHero(), "OBJECT_HERO_BEARD_WATSON_01");
 }
+// Naming (NF502 scope route, R499-5): CV_BordelloScript moved into NScript from the PDB spelling (was ?IsHeroWearingBeard@CV_BordelloScript@@QAE_NXZ); body unchanged

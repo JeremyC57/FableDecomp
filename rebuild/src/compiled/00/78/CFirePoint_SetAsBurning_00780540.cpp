@@ -11,6 +11,7 @@
 // Shape: Create's bool is pushed before the position call (right-to-left argument evaluation of a __fastcall); the emitter
 // getter is an inline zero-initialised local assigned under the bit test (`xor ecx,ecx` hoisted; a ternary adds a `jmp`); the effect is stored as `PEffect = CIntelligentPointer(effect)` (temporary
 // built with SetPItem, assigned through GetPItem/SetPItem, destroyed), as the landed CSeatTable::SetOccupant 0x007B85F0.
+// Leaf: ?SetAsBurning@CFirePoint@NFire@@QAEXXZ
 class CThing;
 #include "engine/C3DVector.h"
 
@@ -65,6 +66,8 @@ public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
+// NF502 scope route: CFirePoint lives in NFire (the PDB spelling's scope)
+namespace NFire { 
 struct CFirePoint {
     CCharString         HelperName;                 // +0x00
     long                HelperIndex;                // +0x04
@@ -77,8 +80,11 @@ struct CFirePoint {
     CIntelligentPointer<CThing> PSingeEffect;               // +0x24
     void SetAsBurning();
 };
+}
+using NFire::CFirePoint;
 
-void CFirePoint::SetAsBurning()
+
+void NFire::CFirePoint::SetAsBurning()
 {
     Burning = true;
     if (EffectIndex) {
@@ -89,3 +95,4 @@ void CFirePoint::SetAsBurning()
         }
     }
 }
+// Naming (NF502 scope route, R499-5): CFirePoint moved into NFire from the PDB spelling (was ?SetAsBurning@CFirePoint@@QAEXXZ); body unchanged

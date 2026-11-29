@@ -1,6 +1,6 @@
 // CQ_BountyHuntScript::WatchForEnableFisherCreekHutDoor() -- watch thread: wait for the Fisherman region to load, then open the fisherman's hut door if it is still there
 // Inline-split: exits wrapped individually; retail's construct is unproven
-// Leaf: WatchForEnableFisherCreekHutDoor
+// Leaf: ?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00D151D0, 531 bytes (padded to 544), plain `ret`.
 // Callees: CCharString() 0x0099E4B0 / CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CBaseClass()
 //   0x0099A2D0 (the local CScriptThing, vtable 0x01238C8C), IsActiveThreadTerminating 0x00CB7940, Compare 0x00411570
@@ -68,11 +68,16 @@ struct CQuestScriptBase : CScriptBase {
     CGameScriptInterface* Game;                             // +0x40
     void*                 Data;                             // +0x44
 };
+// NF502 scope route: CQ_BountyHuntScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CQ_BountyHuntScript : CQuestScriptBase {
     void WatchForEnableFisherCreekHutDoor();
 };
+}
+using NScript::CQ_BountyHuntScript;
 
-void CQ_BountyHuntScript::WatchForEnableFisherCreekHutDoor()
+
+void NScript::CQ_BountyHuntScript::WatchForEnableFisherCreekHutDoor()
 {
     CCharString region;
     CScriptThing door;
@@ -99,3 +104,4 @@ void CQ_BountyHuntScript::WatchForEnableFisherCreekHutDoor()
     if (IsActiveThreadTerminating())
         return;
 }
+// Naming (NF502 scope route, R499-5): CQ_BountyHuntScript moved into NScript from the PDB spelling (was ?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@@QAEXXZ); body unchanged

@@ -1,0 +1,72 @@
+addr       parity           behav  name
+00438770   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+00438770   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00438770   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00438770   RELOCATION_MATCH PASS   Update
+00780540   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+00780540   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00780540   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00780540   RELOCATION_MATCH PASS   SetAsBurning
+008f8370   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+008f8370   RELOCATION_MATCH PASS   CheckReadSize
+00aeb4a0   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+00aeb4a0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00aeb4a0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aeb4a0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+00aeb4a0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00aeb4a0   RELOCATION_MATCH PASS   Update
+00b102c0   WARN SHARED_HEADER_AVAILABLE CPSCEmitterGeneric (engine/CPSCEmitterGeneric.h)
+00b102c0   WARN RELOC_ALIAS: __CIpow -> 00bfeb40 is the import thunk 'MSVCR71.DLL::_CIpow'
+00b102c0   RELOCATION_MATCH PASS   GetRandomRadius
+00cf02a0   WARN SHARED_HEADER_AVAILABLE CGameflowAssistanceScript (engine/CGameflowAssistanceScript.h)
+00cf02a0   RELOCATION_MATCH PASS   Tutorial_RenownLevelIncrease
+00d150f0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d150f0   RELOCATION_MATCH PASS   WatchForQuestSuccess
+00d151d0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d151d0   RELOCATION_MATCH PASS   WatchForEnableFisherCreekHutDoor
+00d17340   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d17340   RELOCATION_MATCH PASS   WatchForAllGruntsKilled
+00d38000   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d38000   RELOCATION_MATCH PASS   TurnIntoASunSign
+00d387a0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d387a0   RELOCATION_MATCH PASS   TurnIntoAMoonSign
+00dccf30   WARN SHARED_HEADER_AVAILABLE CQ_OrchardFarmRaidScript (engine/CQ_OrchardFarmRaidScript.h)
+00dccf30   RELOCATION_MATCH PASS   WatchForExternalScriptDeactivation
+00dd5860   WARN SHARED_HEADER_AVAILABLE CQ_PrisonEscapeRescueMotherScript (engine/CQ_PrisonEscapeRescueMotherScript.h)
+00dd5860   RELOCATION_MATCH PASS   MakePrisonerComment
+00e27ac0   WARN SHARED_HEADER_AVAILABLE CQS_GuardianTrophyDealerInfoScript (engine/CQS_GuardianTrophyDealerInfoScript.h)
+00e27ac0   RELOCATION_MATCH PASS   WaitForPieceOver
+00e2ba50   WARN SHARED_HEADER_AVAILABLE CV_AmbushScamScript (engine/CV_AmbushScamScript.h)
+00e2ba50   RELOCATION_MATCH PASS   WatchForQuestFinished
+00e44a40   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e44a40   RELOCATION_MATCH PASS   IsHeroWearingBeard
+00e44cc0   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e44cc0   RELOCATION_MATCH PASS   IsHeroWearingTash
+00ee8fe0   RELOCATION_MATCH PASS   WatchForHeroDeath
+00f02100   WARN SHARED_HEADER_AVAILABLE CQ_CinemaTestScript (engine/CQ_CinemaTestScript.h)
+00f02100   RELOCATION_MATCH PASS   EndMission
+00f35ed0   WARN SHARED_HEADER_AVAILABLE CPerlinNoise (engine/CPerlinNoise.h)
+00f35ed0   WARN RELOC_ALIAS: __CIfmod -> 00bfeb28 is the import thunk 'MSVCR71.DLL::_CIfmod'
+00f35ed0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 20
+  00438770 RELOCATION_MATCH CScreenMessage::?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+  00780540 RELOCATION_MATCH CFirePoint::?SetAsBurning@CFirePoint@NFire@@QAEXXZ
+  008f8370 RELOCATION_MATCH LSocket::?CheckReadSize@LSocket@LHNetworkLib@@QAEKXZ
+  00aeb4a0 RELOCATION_MATCH CParticleEmitterManager::?Update@CParticleEmitterManager@NParticleEngine@@QAEX_N@Z
+  00b102c0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?GetRandomRadius@CPSCEmitterGeneric@NParticleEngine@@ABEMPAK@Z
+  00cf02a0 RELOCATION_MATCH CGameflowAssistanceScript::?Tutorial_RenownLevelIncrease@CGameflowAssistanceScript@NScript@@QAEXXZ
+  00d150f0 RELOCATION_MATCH CQ_BountyHuntScript::?WatchForQuestSuccess@CQ_BountyHuntScript@NScript@@QAEXXZ
+  00d151d0 RELOCATION_MATCH CQ_BountyHuntScript::?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@NScript@@QAEXXZ
+  00d17340 RELOCATION_MATCH CQ_BountyHuntScript::?WatchForAllGruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ
+  00d38000 RELOCATION_MATCH CPuzzleBlockMoon::?TurnIntoASunSign@CPuzzleBlockMoon@CQ_FireHeartScript@NScript@@AAEX_N@Z
+  00d387a0 RELOCATION_MATCH CPuzzleBlockSun::?TurnIntoAMoonSign@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@AAEX_N@Z
+  00dccf30 RELOCATION_MATCH CQ_OrchardFarmRaidScript::?WatchForExternalScriptDeactivation@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+  00dd5860 RELOCATION_MATCH CQ_PrisonEscapeRescueMotherScript::?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z
+  00e27ac0 RELOCATION_MATCH CQS_GuardianTrophyDealerInfoScript::?WaitForPieceOver@CQS_GuardianTrophyDealerInfoScript@NScript@@QAEXXZ
+  00e2ba50 RELOCATION_MATCH CV_AmbushScamScript::?WatchForQuestFinished@CV_AmbushScamScript@NScript@@QAEXXZ
+  00e44a40 RELOCATION_MATCH CV_BordelloScript::?IsHeroWearingBeard@CV_BordelloScript@NScript@@QAE_NXZ
+  00e44cc0 RELOCATION_MATCH CV_BordelloScript::?IsHeroWearingTash@CV_BordelloScript@NScript@@QAE_NXZ
+  00ee8fe0 RELOCATION_MATCH CGlobal_WatchForHeroDeathScript::?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@NScript@@QAEXXZ
+  00f02100 RELOCATION_MATCH CQ_CinemaTestScript::?EndMission@CQ_CinemaTestScript@NScript@@QAEXXZ
+  00f35ed0 RELOCATION_MATCH CPerlinNoise::?Initialise@CPerlinNoise@NFractal@@QAEXK@Z

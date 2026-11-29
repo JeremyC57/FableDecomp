@@ -1,5 +1,5 @@
 // LSocket::CheckReadSize() -- asks winsock how many bytes are waiting on the socket (ioctlsocket FIONREAD) and returns the count
-// Leaf: CheckReadSize
+// Leaf: ?CheckReadSize@LSocket@LHNetworkLib@@QAEKXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008F8370, 33 bytes. Ego_r.pdb ?CheckReadSize@LSocket@LHNetworkLib@@QAEKXZ.
 // Callee: ioctlsocket (WSOCK32 ordinal 12, IAT 0x01440558) with FIONREAD = 0x4004667F.
 // Layout: retail LSocket, Socket +0x38 (as the landed LSocket::Attach 0x008F8C00).
@@ -45,6 +45,8 @@ struct CCharVector {                               // STLport vector<char>, 12 b
 
 class LSocketServer;
 
+// NF502 scope route: LSocket lives in LHNetworkLib (the PDB spelling's scope)
+namespace LHNetworkLib { 
 class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
 public:
     LAddress       RemoteAddress;                  // +0x00
@@ -66,10 +68,14 @@ public:
     void*          _DEBUGFP;                       // +0x98
     unsigned long CheckReadSize();
 };
+}
+using LHNetworkLib::LSocket;
 
-unsigned long LSocket::CheckReadSize()
+
+unsigned long LHNetworkLib::LSocket::CheckReadSize()
 {
     unsigned long size = 0;
     ioctlsocket(Socket, 0x4004667F, &size);
     return size;
 }
+// Naming (NF502 scope route, R499-5): LSocket moved into LHNetworkLib from the PDB spelling (was ?CheckReadSize@LSocket@@QAEKXZ); body unchanged

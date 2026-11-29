@@ -1,5 +1,5 @@
 // CPerlinNoise::Initialise(unsigned long seed) -- build the noise tables from a seed: the identity permutation shuffled with the engine LCG (seed*0x24A1 + 0x24DF, rotated right 13), then 256 random gradient vectors with components GFFloatRandom(2, seed) - 1 in [-1, 1)
-// Leaf: ?Initialise@CPerlinNoise@@
+// Leaf: ?Initialise@CPerlinNoise@NFractal@@QAEXK@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00F35ED0, 307 bytes, `ret 4`. Ego_r.pdb CPerlinNoise::Initialise(unsigned long).
 // Callees: GFROR13(unsigned long) 0x00497890 (`__fastcall`, Ego_r ?GFROR13@@YIJK@Z, landed), the fmod intrinsic `_CIfmod` 0x00BFEB28.
@@ -32,14 +32,19 @@ inline float __fastcall GFFloatRandom(float range, unsigned long* seed)   // out
 
 #include "engine/C3DVector.h"
 
+// NF502 scope route: CPerlinNoise lives in NFractal (the PDB spelling's scope)
+namespace NFractal { 
 class CPerlinNoise {
 public:
     unsigned long IndexTable[256];                      // +0x000
     C3DVector     VectorTable[256];                     // +0x400
     void Initialise(unsigned long seed);
 };
+}
+using NFractal::CPerlinNoise;
 
-void CPerlinNoise::Initialise(unsigned long seed)
+
+void NFractal::CPerlinNoise::Initialise(unsigned long seed)
 {
     unsigned long i;
     for (i = 0; i < 256; ++i)
@@ -57,3 +62,4 @@ void CPerlinNoise::Initialise(unsigned long seed)
         v.Z = GFFloatRandom(2.0f, &seed) - 1.0f;
     }
 }
+// Naming (NF502 scope route, R499-5): CPerlinNoise moved into NFractal from the PDB spelling (was ?Initialise@CPerlinNoise@@QAEXK@Z); body unchanged

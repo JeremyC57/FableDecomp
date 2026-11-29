@@ -208435,7 +208435,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d150f0'
-        Module = 'CQ_BountyHuntScript'
+        Module = 'NScript::CQ_BountyHuntScript'
         Source = '00/d1/CQBountyHuntScript_WatchForQuestSuccess_00d150f0.cpp'
         TestSource = '00/d1/CQBountyHuntScript_WatchForQuestSuccess_00d150f0_test.cpp'
         PassPattern = '00d150f0_TEST PASS'
@@ -220406,7 +220406,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e2ba50'
-        Module = 'CV_AmbushScamScript'
+        Module = 'NScript::CV_AmbushScamScript'
         Source = '00/e2/CVAmbushScamScript_WatchForQuestFinished_00e2ba50.cpp'
         TestSource = '00/e2/CVAmbushScamScript_WatchForQuestFinished_00e2ba50_test.cpp'
         PassPattern = '00e2ba50_TEST PASS'
@@ -226745,7 +226745,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00780540'
-        Module = 'CFirePoint'
+        Module = 'NFire::CFirePoint'
         Source = '00/78/CFirePoint_SetAsBurning_00780540.cpp'
         TestSource = '00/78/CFirePoint_SetAsBurning_00780540_test.cpp'
         PassPattern = '00780540_TEST PASS'
@@ -227130,7 +227130,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ee8fe0'
-        Module = 'CGlobal_WatchForHeroDeathScript'
+        Module = 'NScript::CGlobal_WatchForHeroDeathScript'
         Source = '00/ee/CGlobalWatchForHeroDeathScript_WatchForHeroDeath_00ee8fe0.cpp'
         TestSource = '00/ee/CGlobalWatchForHeroDeathScript_WatchForHeroDeath_00ee8fe0_test.cpp'
         PassPattern = '00ee8fe0_TEST PASS'
@@ -229587,7 +229587,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f02100'
-        Module = 'CQ_CinemaTestScript'
+        Module = 'NScript::CQ_CinemaTestScript'
         Source = '00/f0/CQCinemaTestScript_EndMission_00f02100.cpp'
         TestSource = '00/f0/CQCinemaTestScript_EndMission_00f02100_test.cpp'
         PassPattern = '00f02100_TEST PASS'
@@ -230063,7 +230063,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00438770'
-        Module = 'CScreenMessage'
+        Module = 'NPlayerGui::CScreenMessage'
         Source = '00/43/CScreenMessage_Update_00438770.cpp'
         TestSource = '00/43/CScreenMessage_Update_00438770_test.cpp'
         PassPattern = '00438770_TEST PASS'
@@ -242162,7 +242162,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aeb4a0'
-        Module = 'CParticleEmitterManager'
+        Module = 'NParticleEngine::CParticleEmitterManager'
         Source = '00/ae/CParticleEmitterManager_Update_00aeb4a0.cpp'
         TestSource = '00/ae/CParticleEmitterManager_Update_00aeb4a0_test.cpp'
         PassPattern = '00aeb4a0_TEST PASS'
@@ -242927,7 +242927,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00dd5860'
-        Module = 'CQ_PrisonEscapeRescueMotherScript'
+        Module = 'NScript::CQ_PrisonEscapeRescueMotherScript'
         Source = '00/dd/CQPrisonEscapeRescueMotherScript_MakePrisonerComment_00dd5860.cpp'
         TestSource = '00/dd/CQPrisonEscapeRescueMotherScript_MakePrisonerComment_00dd5860_test.cpp'
         PassPattern = '00dd5860_TEST PASS'
@@ -243004,7 +243004,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e27ac0'
-        Module = 'CQS_GuardianTrophyDealerInfoScript'
+        Module = 'NScript::CQS_GuardianTrophyDealerInfoScript'
         Source = '00/e2/CQSGuardianTrophyDealerInfoScript_WaitForPieceOver_00e27ac0.cpp'
         TestSource = '00/e2/CQSGuardianTrophyDealerInfoScript_WaitForPieceOver_00e27ac0_test.cpp'
         PassPattern = '00e27ac0_TEST PASS'
@@ -248273,7 +248273,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d17340'
-        Module = 'CQ_BountyHuntScript'
+        Module = 'NScript::CQ_BountyHuntScript'
         Source = '00/d1/CQBountyHuntScript_WatchForAllGruntsKilled_00d17340.cpp'
         TestSource = '00/d1/CQBountyHuntScript_WatchForAllGruntsKilled_00d17340_test.cpp'
         PassPattern = '00d17340_TEST PASS'
@@ -262923,7 +262923,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00dccf30'
-        Module = 'CQ_OrchardFarmRaidScript'
+        Module = 'NScript::CQ_OrchardFarmRaidScript'
         Source = '00/dc/CQOrchardFarmRaidScript_WatchForExternalScriptDeactivation_00dccf30.cpp'
         TestSource = '00/dc/CQOrchardFarmRaidScript_WatchForExternalScriptDeactivation_00dccf30_test.cpp'
         PassPattern = '00dccf30_TEST PASS'
@@ -263872,7 +263872,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e44cc0'
-        Module = 'CV_BordelloScript'
+        Module = 'NScript::CV_BordelloScript'
         Source = '00/e4/CVBordelloScript_IsHeroWearingTash_00e44cc0.cpp'
         TestSource = '00/e4/CVBordelloScript_IsHeroWearingTash_00e44cc0_test.cpp'
         PassPattern = '00e44cc0_TEST PASS'
@@ -269877,14 +269877,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d38000'
-        Module = 'CPuzzleBlockMoon'
+        Module = 'NScript::CQ_FireHeartScript::CPuzzleBlockMoon'
         Source = '00/d3/CPuzzleBlockMoon_TurnIntoASunSign_00d38000.cpp'
         TestSource = '00/d3/CPuzzleBlockMoon_TurnIntoASunSign_00d38000_test.cpp'
         PassPattern = '00d38000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00d387a0'
-        Module = 'CPuzzleBlockSun'
+        Module = 'NScript::CQ_FireHeartScript::CPuzzleBlockSun'
         Source = '00/d3/CPuzzleBlockSun_TurnIntoAMoonSign_00d387a0.cpp'
         TestSource = '00/d3/CPuzzleBlockSun_TurnIntoAMoonSign_00d387a0_test.cpp'
         PassPattern = '00d387a0_TEST PASS'
@@ -272420,7 +272420,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e44a40'
-        Module = 'CV_BordelloScript'
+        Module = 'NScript::CV_BordelloScript'
         Source = '00/e4/CVBordelloScript_IsHeroWearingBeard_00e44a40.cpp'
         TestSource = '00/e4/CVBordelloScript_IsHeroWearingBeard_00e44a40_test.cpp'
         PassPattern = '00e44a40_TEST PASS'
@@ -279613,7 +279613,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f8370'
-        Module = 'LSocket'
+        Module = 'LHNetworkLib::LSocket'
         Source = '00/8f/LSocket_CheckReadSize_008f8370.cpp'
         TestSource = '00/8f/LSocket_CheckReadSize_008f8370_test.cpp'
         PassPattern = '008f8370_TEST PASS'
@@ -371015,7 +371015,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f35ed0'
-        Module = 'CPerlinNoise'
+        Module = 'NFractal::CPerlinNoise'
         Source = '00/f3/CPerlinNoise_Initialise_00f35ed0.cpp'
         TestSource = '00/f3/CPerlinNoise_Initialise_00f35ed0_test.cpp'
         PassPattern = '00f35ed0_TEST PASS'
@@ -381295,14 +381295,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cf02a0'
-        Module = 'CGameflowAssistanceScript'
+        Module = 'NScript::CGameflowAssistanceScript'
         Source = '00/cf/CGameflowAssistanceScript_TutorialRenownLevelIncrease_00cf02a0.cpp'
         TestSource = '00/cf/CGameflowAssistanceScript_TutorialRenownLevelIncrease_00cf02a0_test.cpp'
         PassPattern = '00cf02a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00d151d0'
-        Module = 'CQ_BountyHuntScript'
+        Module = 'NScript::CQ_BountyHuntScript'
         Source = '00/d1/CQBountyHuntScript_WatchForEnableFisherCreekHutDoor_00d151d0.cpp'
         TestSource = '00/d1/CQBountyHuntScript_WatchForEnableFisherCreekHutDoor_00d151d0_test.cpp'
         PassPattern = '00d151d0_TEST PASS'

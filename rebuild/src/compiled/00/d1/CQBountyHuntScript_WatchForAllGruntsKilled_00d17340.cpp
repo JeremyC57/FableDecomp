@@ -10,6 +10,7 @@
 // virtual destructor calls, then free) is expanded at all four returns with the free tail shared; the wait loop
 // is `for (;;) { if (term) return; if (AllDead) break; yield; }`, followed by two terminating re-tests (a plain
 // `inline` destructor is emitted out of line and called once).
+// Leaf: ?WatchForAllGruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ
 #include "fable_compiler.h"
 class CCharString {
 public:
@@ -62,6 +63,8 @@ bool __fastcall AreAllThingsInVectorDead(const vector<CScriptThing>& things);   
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
 
+// NF502 scope route: CQ_BountyHuntScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CQ_BountyHuntScript : CScriptBase {
     CGameScriptInterface* m_pInterface;              // +0x40
     void*                 m_pOwner;                  // +0x44
@@ -69,8 +72,11 @@ struct CQ_BountyHuntScript : CScriptBase {
     bool                  AllGruntsKilled;           // +0x61
     void WatchForAllGruntsKilled();
 };
+}
+using NScript::CQ_BountyHuntScript;
 
-void CQ_BountyHuntScript::WatchForAllGruntsKilled()
+
+void NScript::CQ_BountyHuntScript::WatchForAllGruntsKilled()
 {
     vector<CScriptThing> grunts;
     m_pInterface->GetAllThingsWithScriptName("BH_GangGruntSpawn", grunts);
@@ -87,3 +93,4 @@ void CQ_BountyHuntScript::WatchForAllGruntsKilled()
         return;
     AllGruntsKilled = true;
 }
+// Naming (NF502 scope route, R499-5): CQ_BountyHuntScript moved into NScript from the PDB spelling (was ?WatchForAllGruntsKilled@CQ_BountyHuntScript@@QAEXXZ); body unchanged

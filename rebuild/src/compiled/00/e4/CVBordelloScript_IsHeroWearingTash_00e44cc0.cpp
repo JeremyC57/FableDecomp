@@ -7,6 +7,7 @@
 //   conditional temporary in ebx (mov ebx,1/3/7/0Fh/1Fh/3Fh) and destroys the built ones after the chain.
 // Layout: interface pointer at +0x40 (CQuestScriptBase, landed relatives). Local model: the generated CGameScriptInterface.h
 //   carries no virtual slots.
+// Leaf: ?IsHeroWearingTash@CV_BordelloScript@NScript@@QAE_NXZ
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);        // 0x0099EBF0
@@ -17,12 +18,17 @@ class CScriptThing;
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+// NF502 scope route: CV_BordelloScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CV_BordelloScript {
     unsigned char _base[0x40];                              // CScriptBase
     CGameScriptInterface* Game;                             // +0x40
     bool IsHeroWearingTash();
 };
-bool CV_BordelloScript::IsHeroWearingTash()
+}
+using NScript::CV_BordelloScript;
+
+bool NScript::CV_BordelloScript::IsHeroWearingTash()
 {
     bool wearing = Game->IsWearingHairstyle(Game->GetHero(), "OBJECT_HERO_TASHSMITH_01")
         || Game->IsWearingHairstyle(Game->GetHero(), "OBJECT_HERO_TASHTRADER_01")
@@ -32,3 +38,4 @@ bool CV_BordelloScript::IsHeroWearingTash()
         || Game->IsWearingHairstyle(Game->GetHero(), "OBJECT_HERO_TASHSMALL_01");
     return wearing;
 }
+// Naming (NF502 scope route, R499-5): CV_BordelloScript moved into NScript from the PDB spelling (was ?IsHeroWearingTash@CV_BordelloScript@@QAE_NXZ); body unchanged

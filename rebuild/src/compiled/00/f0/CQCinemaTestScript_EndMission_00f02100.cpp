@@ -8,6 +8,7 @@
 // +0x48, MissionOver +0x4a (Ego_r.pdb offsets - 0x14, as the landed 0x00D68CD0 EndMission).
 // Shape: the landed EndMission loop (`while (!MissionOver) { NewScriptFrame(); if (terminating) return; }`), then the
 // quest name temporary is the first argument of SetQuestAsCompleted (both calls share one vtable load in edi).
+// Leaf: ?EndMission@CQ_CinemaTestScript@NScript@@QAEXXZ
 class CCharString { public:
     void* PStringData;
     ~CCharString();                                         // 0x0099EAE0
@@ -26,14 +27,19 @@ struct CQuestScriptBase : CScriptBase {                     // retail 0x48 bytes
     void*                 Owner;                            // +0x44
 };
 
+// NF502 scope route: CQ_CinemaTestScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CQ_CinemaTestScript : CQuestScriptBase {
     bool MissionSucceeded;                                  // +0x48
     bool MissionFailed;                                     // +0x49
     bool MissionOver;                                       // +0x4a
     void EndMission();
 };
+}
+using NScript::CQ_CinemaTestScript;
 
-void CQ_CinemaTestScript::EndMission()
+
+void NScript::CQ_CinemaTestScript::EndMission()
 {
     while (!MissionOver) {
         GSI->NewScriptFrame();
@@ -45,3 +51,4 @@ void CQ_CinemaTestScript::EndMission()
     GSI->SetQuestAsCompleted(GSI->GetActiveQuestName(), true, true, false);
     MissionSucceeded = true;
 }
+// Naming (NF502 scope route, R499-5): CQ_CinemaTestScript moved into NScript from the PDB spelling (was ?EndMission@CQ_CinemaTestScript@@QAEXXZ); body unchanged

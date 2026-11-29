@@ -290,3 +290,25 @@ CSurface	009f2e50	header_decl_ambiguous_overload	HP8 item 3	the added Unswizzle(
 -	00662820	strict_header_policy	RHP6-1	strict HEADER_POLICY HEAD and new (HP8 haf_port): the row still models other header classes locally
 -	00907670	strict_header_policy	RHP6-1	strict HEADER_POLICY HEAD and new (HP8 haf_port): the row still models other header classes locally
 -	00908da0	strict_header_policy	RHP6-1	strict HEADER_POLICY HEAD and new (HP8 haf_port): the row still models other header classes locally
+NPlayerGui::CScreenMessage	00438770	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NFire::CFirePoint	00780540	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+LHNetworkLib::LSocket	008f8370	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NParticleEngine::CParticleEmitterManager	00aeb4a0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NParticleEngine::CPSCEmitterGeneric	00b102c0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CGameflowAssistanceScript	00cf02a0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_BountyHuntScript	00d150f0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_BountyHuntScript	00d151d0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_BountyHuntScript	00d151d0	neq_inline_copy	RHP6-4 / R503-7	NF503 s1: H copies=11 neq=2 | N copies=11 neq=2; the NEQ copy (CScriptThing::IsAlive at 0x004AB130) is not referenced by the leaf
+NScript::CQ_BountyHuntScript	00d17340	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_FireHeartScript::CPuzzleBlockMoon	00d38000	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_FireHeartScript::CPuzzleBlockSun	00d387a0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_OrchardFarmRaidScript	00dccf30	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_PrisonEscapeRescueMotherScript	00dd5860	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_PrisonEscapeRescueMotherScript	00dd5860	neq_inline_copy	RHP6-4 / R503-7	NF503 s1: H copies=6 neq=1 | N copies=6 neq=1; the NEQ copy (CScriptThing::IsAlive at 0x004AB130) is not referenced by the leaf
+NScript::CQS_GuardianTrophyDealerInfoScript	00e27ac0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQS_GuardianTrophyDealerInfoScript	00e27ac0	neq_inline_copy	RHP6-4 / R503-7	NF503 s1: H copies=4 neq=1 | N copies=4 neq=1; the NEQ copy (CScriptThing::IsAlive at 0x004AB130) is not referenced by the leaf
+NScript::CV_AmbushScamScript	00e2ba50	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CV_BordelloScript	00e44a40	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CV_BordelloScript	00e44cc0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NScript::CQ_CinemaTestScript	00f02100	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
+NFractal::CPerlinNoise	00f35ed0	strict_header_policy	R502-2	NF503 s1 scope route: strict HEADER_POLICY on HEAD and new, same warning set
