@@ -1,0 +1,12 @@
+addr       parity           behav  name
+0042ded5   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0042ded5   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0042ded5   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0042ded5   HEADER_POLICY    -      GPlayMusic
+006be080   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+006be080   WARN SHARED_HEADER_AVAILABLE CSoundDef (engine/CSoundDef.h)
+006be080   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006be080   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+006be080   HEADER_POLICY    -      RegisterMusic
+
+WINS: 0

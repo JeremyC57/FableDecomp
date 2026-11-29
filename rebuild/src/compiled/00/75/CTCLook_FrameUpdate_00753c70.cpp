@@ -28,6 +28,9 @@ class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+// Naming (NF487 gen): 0x0085F200 ?IsLookTurningOverridenByParent@NCreatureMode@@YI_NABVCThing@@@Z (was ?IsLookTurningOverridenByParent@CThing@@QAE_NXZ, FREE+M2F)
+class CThing;  // NF481: forward declaration
+namespace NCreatureMode { bool __fastcall IsLookTurningOverridenByParent(CThing const &); }  // NF481: PDB declaration (bodiless, r3)
 class CThing { public:
     unsigned char _pad00[0x20];
     unsigned long m_presentBits[9];                        // +0x20
@@ -168,7 +171,7 @@ void CTCLook::FrameUpdate()
         ImplementHeadSettings();
         return;
     }
-    if (parent->IsLookTurningOverridenByParent()) {
+    if (NCreatureMode::IsLookTurningOverridenByParent(*reinterpret_cast<CThing const*>(parent))) {
         FrameUpdateOverriddenByParent();
         ImplementHeadSettings();
         return;

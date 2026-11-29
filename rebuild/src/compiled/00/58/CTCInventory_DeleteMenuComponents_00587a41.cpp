@@ -130,6 +130,8 @@ template <class T> struct CRetailVector {                   // STLport vector (1
 };
 struct CEditBoxList { void clear(); };                      // 0x00592BA7
 
+// Naming (NF487 gen): 0x00556470 ?Cancel@CRedefinerList@NUISystem@@SIXXZ (was ?BaseDeleteMenuComponents@CTCInventory@@QAEXXZ, STATIC+M2F)
+namespace NUISystem { class CRedefinerList { public: static void __fastcall Cancel(void); }; }  // NF481: PDB declaration (bodiless, r3)
 class CTCInventory { public:
     void*         __vftable;                                // +0x00
     CThing*       ParentThing;                              // +0x04 CTCBase
@@ -157,7 +159,7 @@ class CTCInventory { public:
 class CTCInGameMenu { public: void CloseInGameMenuPC(bool); };
 void CTCInventory::DeleteMenuComponents()
 {
-    BaseDeleteMenuComponents();
+    NUISystem::CRedefinerList::Cancel();
     DeactivateAllEditBoxes(false);
     EditBoxes.clear();
     switch (CurrentScreen) {

@@ -23,6 +23,9 @@ class CProcessedInput {
 public:
     void AddGameEvent(const CGameEvent& event);    // 0x00A0D340
 };
+// Naming (NF487 gen): 0x0068EB20 ?IsThingToKeepStrafing@NInputProcess@@YI_NABVCThingPlayerCreature@@@Z (was ?IsInThirdPersonRangedMode@CThingCreatureBase@@QAE_NXZ, FREE+M2F)
+class CThingPlayerCreature;  // NF481: forward declaration
+namespace NInputProcess { bool __fastcall IsThingToKeepStrafing(CThingPlayerCreature const &); }  // NF481: PDB declaration (bodiless, r3)
 class CThingCreatureBase { public:
     unsigned char _pad00[0x91];
     unsigned char m_dead : 1;                      // +0x91 bit 0
@@ -60,7 +63,7 @@ void CInputProcessZTarget::DeactivateZTarget(CProcessedInput& processed)
     CThingCreatureBase* hero = MyPlayer->GetPControlledCreature();
     CGameEvent deactivate(0x3e);
     processed.AddGameEvent(deactivate);
-    if (hero && !hero->m_dead && hero->IsInThirdPersonRangedMode()) {
+    if (hero && !hero->m_dead && NInputProcess::IsThingToKeepStrafing(*reinterpret_cast<CThingPlayerCreature const*>(hero))) {
         CGameEvent ranged(0x3a);
         processed.AddGameEvent(ranged);
     }

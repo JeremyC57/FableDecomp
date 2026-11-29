@@ -34,7 +34,8 @@ class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
-extern "C" long __fastcall Sub_InvokeTarget(void* iface);
+// Naming (NF481 gen): 0x006D63A0 ?GetRunningNumHits@CTCHeroExperience@@QBEJXZ (was @Sub_InvokeTarget@4, MEMBER)
+class CTCHeroExperience { public: long GetRunningNumHits(void) const; };  /* NF481: PDB declaration (bodiless, r3) */
 
 const ETCInterfaceType kTargetType = (ETCInterfaceType)0x68;
 
@@ -54,7 +55,7 @@ long CGameScriptInterface::GetPlayerCreatureCombatMultiplierRunningNumHits() con
         if (pEntry == pEnd || (int)pEntry->first > 0x68)
             pEntry = pEnd;
 
-        return Sub_InvokeTarget(((void*)pEntry->second));
+        return reinterpret_cast<const CTCHeroExperience*>(((void*)pEntry->second))->GetRunningNumHits();
     }
     return 0;
 }

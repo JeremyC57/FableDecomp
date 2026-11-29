@@ -39,7 +39,8 @@ public:
 };
 extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)                 // 0x013CA828
 
-CWideString __fastcall GetSoundDataDirectory();         // 0x0041A3F0 (L"Data\\Sound\\")
+// Naming (NF481 gen): 0x0041A3F0 ?GetDVDMusicDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ (was ?GetSoundDataDirectory@@YI?AVCWideString@@XZ, FREE)
+namespace NResourceDirectoryNames { CWideString __fastcall GetDVDMusicDir(void); }  /* NF481: PDB declaration (bodiless, r3) */         // 0x0041A3F0 (L"Data\\Sound\\")
 namespace NResourceDirectoryNames { CWideString __fastcall GetHDMusicDir(); }   // 0x0041A3D0        // 0x0041A3D0 (byte-identical twin)
 
 class CMusicEntry { public:
@@ -134,7 +135,7 @@ void CMusicManager::RegisterMusic()
 {
     for (unsigned long i = 0; i < PSoundDef->MusicEntries.size(); ++i) {
         const CMusicEntry& entry = PSoundDef->MusicEntries[i];
-        CWideString src = GetSoundDataDirectory() + GetWideText(entry.Filename);
+        CWideString src = NResourceDirectoryNames::GetDVDMusicDir() + GetWideText(entry.Filename);
         CWideString dst = NResourceDirectoryNames::GetHDMusicDir() + GetWideText(entry.Filename);
         src.Replace(L".wma", L".ogg");
         dst.Replace(L".wma", L".ogg");

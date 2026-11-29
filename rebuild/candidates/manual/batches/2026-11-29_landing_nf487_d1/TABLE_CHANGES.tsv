@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	@Member_dtor_00453e1a@4	00453e1a	00453e51	NF487 d1: @Member_dtor_00453e1a@4 -> ??1CCombatAbilityBlockingData@@UAE@XZ at 00453e1a (rows 00453e51); census: no other landed object references the old symbol
+add	??1CCombatAbilityBlockingData@@UAE@XZ	00453e1a	00453e51	NF487 d1: @Member_dtor_00453e1a@4 -> ??1CCombatAbilityBlockingData@@UAE@XZ at 00453e1a (rows 00453e51); the PDB spelling had no table line at this target
+delete	@Hero_CheckChild@4	00661f70	008902b0	NF487 d1: @Hero_CheckChild@4 -> ?IsChild@CThingCreatureBase@@QBE_NXZ at 00661f70 (rows 008902b0); census: no other landed object references the old symbol
+delete	@Sub_InvokeTarget@4	006d63a0	00899cf0	NF487 d1: @Sub_InvokeTarget@4 -> ?GetRunningNumHits@CTCHeroExperience@@QBEJXZ at 006d63a0 (rows 00899cf0); census: no other landed object references the old symbol
+delete	@FableBase_8b6530@4	00859ef0	008b6530	NF487 d1: @FableBase_8b6530@4 -> ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ at 00859ef0 (rows 008b6530); census: no other landed object references the old symbol
+delete	@DisplayProgress@16	009e9f40	0041735a	NF487 d1: @DisplayProgress@16 -> ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z at 009e9f40 (rows 0041735a); census: no other landed object references the old symbol
+delete	@MorphPair_CtorHelper@4	0085f0c0	006a73f0	NF487 d1: @MorphPair_CtorHelper@4 -> ?IsIncapacitated@NCreatureMode@@YI_NABVCThing@@@Z at 0085f0c0 (rows 006a73f0); census: no other landed object references the old symbol
+delete	@Real_Cons_val_pair_morph_c@4	0085f2b0	006a7400	NF487 d1: @Real_Cons_val_pair_morph_c@4 -> ?IsLyingDown@NCreatureMode@@YI_NABVCThing@@@Z at 0085f2b0 (rows 006a7400); census: no other landed object references the old symbol

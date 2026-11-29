@@ -308,7 +308,6 @@ _FreeThing@4	00451b82	00453630
 ??0CCombatAbilityBlockingData_Calls@@QAE@JJ@Z	00453de0	00453e2d
 ??_7CCombatAbilityBlockDefBase@@6B@	01232e04	00453e2d
 ?g_vtbl@@3QBQAXB	01230ba0	00453e51
-@Member_dtor_00453e1a@4	00453e1a	00453e51
 ?Copy@CMemberDef@@QAEXPBU1@@Z	00453ef1	00453ed2
 ?assign@CCombatAbilityBase@@QAEXPBU1@@Z	00453f18	00453ef1
 ?Copy@CMemberDef@@QAEXPAU1@@Z	00453ef1	00453f3f
@@ -2046,8 +2045,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?BuildCollisionLines@CPhysicsMeshObject@@QAEXPAUSCollisionLineList@@J@Z	00a12d20	006a4f60
 ??_7CPhysicsMeshObject@@6B@	0125d084	006a6b80
 ?Call@Inner@@QAEXPAXE@Z	00665190	006a73c0
-@MorphPair_CtorHelper@4	0085f0c0	006a73f0
-@Real_Cons_val_pair_morph_c@4	0085f2b0	006a7400
 ?IsAvailableForInteractionType@CThingAICreature@@QAE_NW4ECreatureInteractionType@@@Z	00830320	006a7430
 ?IsChild@CThingCreatureBase@@QBE_NXZ	00661f70	006a7430
 @Real_Cons_val_pair_morph_d@4	0085fbc0	006a7580
@@ -3078,7 +3075,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?g_movieSeqCameraFixed@@3EA	01380c30	0088e500
 ?EndFadeScreen@CGameScriptInterface@@IAEXXZ	006e7270	0088e520
 ?Rest@CGameScriptInterface@@IBEXM@Z	006e71f0	0088e520
-?RemoveMovementBlockingModes@CThing_Retail@@QAEXXZ	0085f600	0088e8d0
 ?SetCutscenePauseBehaviour@CThing_Retail@@QAEXJ@Z	004c78a0	0088ea20
 ?GetSex@CThing_Retail@@QAEJXZ	00661ff0	0088ea50
 ?SetAsGivingHeroStatChangesOnBeingHit@CThing_Retail@@QAEX_N@Z	008389c0	0088eb30
@@ -3194,7 +3190,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00899ba0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00899c10
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00899c90
-@Sub_InvokeTarget@4	006d63a0	00899cf0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0089a210
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0089a270
 ?IsLockPickable@CTCDoor@@QBE_NXZ	00730ae0	0089a2d0
@@ -3289,7 +3284,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ??_7CCombatSequence_WillForcePushLongRange@@6B@	0127a30c	008b6450
 ??_7CCombatSequence_WillPhysicalShield@@6B@	0127a364	008b6490
 ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@	0127a3b4	008b64d0
-@FableBase_8b6530@4	00859ef0	008b6530
 ?UnsheatheWeapons_BaseFinishAction@@YIXPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z	00859a20	008b69d0
 ?UnsheatheWeapons_CheckPredicate@@YI_NPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z	006925a0	008b69d0
 ?Refresh@CMiniMapDisplay@@QAEXXZ	0082b7c0	008b7640
@@ -6715,7 +6709,6 @@ _s_oneOver360	01238e00	00878ce0
 ?SetMediaType@CEngineScreenEffectRenderer@@QAEJPAUCMediaType@@@Z	00cab990	00cac4a0
 ?AddEvent@CGameEventPackage@@QAEXPBVCGameEvent@@@Z	009f1650	009f1ac0
 ?InitFromCompressedBuffer@CGameEvent@@QAEJPBE@Z	009f1870	009f1ac0
-?IsInThirdPersonRangedMode@CThingCreatureBase@@QAE_NXZ	0068eb20	00688ba0
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	0068fee0
 ?Quit@CTCFireheartMinigame@@QAEXXZ	007e7a40	007e7c00
 ?GetDisplayEngine@CThing@@QAEPAUCDisplayEngine_Retail@@XZ	004c7a70	0059dabb
@@ -8293,10 +8286,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?PhaseTwo@CQ_AmbushTradersScript@NScript@@QAEXXZ	00f0c140	00f0b130
 ?WatchForBanditsDeath@CQ_AmbushTradersScript@NScript@@QAEXXZ	00f0b960	00f0b130
 ?WatchForRegionLeaving@CQ_AmbushTradersScript@NScript@@QAEXXZ	00f0b810	00f0b130
-?CreateConfigOptionsDefaultsDef@@YAPAXXZ	00434660	004336bc
-?CreateControlSchemeDef@@YAPAXXZ	00432180	004336bc
-?CreateEngineDef@@YAPAXXZ	004343f0	004336bc
-?CreateEngineVideoOptionsDef@@YAPAXXZ	00434540	004336bc
 ?CreateUIDef@@YAPAXXZ	00433670	004336bc
 ??_7CScriptDef@@6B@	012fb5c8	00f28f90
 ??0CWideString@@QAE@PBG@Z	0099b6b0	00406e30
@@ -9065,7 +9054,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z	0042aab3	0042d45d
 ?_M_lower_bound@?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	0042ae58	0042d45d
 ?insert@?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@U32@ABU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@2@@Z	0042d2a9	0042d45d
-?GetDVDMusicDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a3d0	0042ded5
 ?Replace@CWideString@@QAEXABV1@0@Z	0099c1e0	0042ded5
 ??0CSoundBankLH@@QAE@PAVCSoundManagerLH@@@Z	00a0bac0	0042e17c
 ?Reset@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@@Z	0042fd6f	0042e17c
@@ -25077,7 +25065,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?push_back@CContextSensitiveItemVector@@QAEXABUCContextSensitiveItem@@@Z	00594782	0058502d
 ?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z	00582027	0058509f
 ?SetThingAsQuickAccessItem@CTCInventory@@QAEXJJ_N@Z	00584157	0058509f
-?BaseDeleteMenuComponents@CTCInventory@@QAEXXZ	00556470	00587a41
 ?ClosePCMapMenu@CTCInventory@@QAEXXZ	00584fe3	00587a41
 ?ClosePCScoreboard@CTCInventory@@QAEXXZ	00584af6	00587a41
 ?clear@CEditBoxList@@QAEXXZ	00592ba7	00587a41
@@ -26548,7 +26535,6 @@ _CommonStaticMapHeaderEntryName	01436ecc	012246c0
 ?InitEventPackageSaving@CMainGameComponent@@IAE_NPBG@Z	004160cc	0041735a
 ?g_flag1@@3EA	013b85f8	0041735a
 ?g_flag2@@3EA	013b85f7	0041735a
-@DisplayProgress@16	009e9f40	0041735a
 ?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ	00434cd0	00434f60
 ?g_primitiveDrawDistanceScale@@3MA	013b8774	00434f60
 ?Draw2DTexture@CRenderManager2D@@QAE_NABVC2DBoxF@@ABVCRGBColour@@AAVCTexture@@K@Z	009dc6e0	00494900
@@ -30541,9 +30527,6 @@ _toupper	00bfed16	0099ee20
 ??_7CV_FishingCompetitionScript@NScript@@6B@	012ea478	00e81eb0
 ?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	00cde280	00ec2240
 ?SetCurrentPopulationRegionFromRegionName@CV_RandomPopulationSimScript@NScript@@QAEXAAVCCharString@@@Z	00ec2520	00ec2240
-?AllocCCutsceneDef@@YAPAVCDefClassBase@@XZ	00f2a0d0	00f2a0f0
-?AllocCRegionScriptDef@@YAPAVCDefClassBase@@XZ	00f29fa0	00f2a0f0
-?AllocCScriptDef@@YAPAVCDefClassBase@@XZ	00f29f40	00f2a0f0
 ?g_refreshRateOptions@@3QBJB	0122de30	00406890
 ??0CDisplayModeVector@@QAE@ABU0@@Z	00410460	00408900
 _free	00bfea14	00408900
@@ -35106,7 +35089,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?WEAPONS_SUBTITLE@?A0x69cbc62b@@3VCCharString@@A	013b8b70	005af64e
 ?OnVillageKilled@CTCInterface243@@QAEXXZ	007e2780	0065b0b4
 ?CreateFish@CTCFishing@@QAE_N_N@Z	007b1a30	007b1eb0
-@Hero_CheckChild@4	00661f70	008902b0
 ?PlayGame@CTCOracleMinigame@@QAEXXZ	007e5d20	00895b60
 ?CancelAbilitiesForCutscene@CTCSpecialAbilities@@QAEXXZ	0072bc60	0089d690
 ?ResumeAbilitiesForCutscene@CTCSpecialAbilities@@QAEXXZ	0072bec0	0089d6f0
@@ -35264,7 +35246,6 @@ _ONE_OVER_360	01238e00	00878b60
 ?IsLoadMenuReceivingInput@CTCInGameMenu@@QBE_NXZ	0047d648	00690480
 ?IsQuitMenuReceivingInput@CTCInGameMenu@@QBE_NXZ	0047d537	00690480
 ?GetHDMusicDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a3d0	006be080
-?GetSoundDataDirectory@@YI?AVCWideString@@XZ	0041a3f0	006be080
 ?SortRegisteredMusic@@YIXPAUCRegisteredMusicPair@@0UCKeyPairCompareLess@@@Z	006bf6a0	006be080
 ?push_back@CRegisteredMusicVector@@QAEXABUCRegisteredMusicPair@@@Z	006bf410	006be080
 ?CalcByteLength@CTexture@@QAEXXZ	009f9ee0	009fa280
@@ -35628,7 +35609,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?ImplementHeadSettings@CTCLook@@AAEXXZ	00753ba0	00753c70
 ?IsAbleToTurnDaBody@CTCLook@@ABE_NXZ	00751da0	00753c70
 ?IsLookTimeOver@CTCLook@@ABE_NXZ	00753ad0	00753c70
-?IsLookTurningOverridenByParent@CThing@@QAE_NXZ	0085f200	00753c70
 ?SetBodyMoving@CTCLook@@AAEXXZ	00752e00	00753c70
 ?SetBodyMovingViaAnimation@CTCLook@@AAEXXZ	00753930	00753c70
 ?UpdateHeadPos@CTCLook@@AAEXXZ	00752000	00753c70
@@ -38547,3 +38527,8 @@ _COS_45	013bad6c	0121ee10
 ?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ	006a1440	008d9530
 ?IsThingCarryingMeleeWeapon@@YI_NPBUThingNative@@@Z	006a15a0	008d9530
 ?OpenShoppingInterface@CTCShop@@QAEXXZ	00773b20	00799120
+??1CCombatAbilityBlockingData@@UAE@XZ	00453e1a	00453e51
+?GetDVDMusicDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a3f0	006be080
+?Alloc@CCutsceneDef@@SIPAVCDefClassBase@@XZ	00f2a0d0	00f2a0f0
+?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ	00f29fa0	00f2a0f0
+?Alloc@CScriptDef@@SIPAVCDefClassBase@@XZ	00f29f40	00f2a0f0

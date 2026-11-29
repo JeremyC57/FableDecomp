@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0042ded5   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0042ded5   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0042ded5   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0042ded5   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+0042ded5   RELOCATION_MATCH PASS   GPlayMusic
+006be080   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+006be080   WARN SHARED_HEADER_AVAILABLE CSoundDef (engine/CSoundDef.h)
+006be080   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006be080   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+006be080   WARN RELOC_CONFLICT: ?GetDVDMusicDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ -> 0041a3f0 here, 0041a3d0 in landed 0042ded5
+006be080   WARN RELOC_NAME: ?SortRegisteredMusic@@YIXPAUCRegisteredMusicPair@@0UCKeyPairCompareLess@@@Z -> 006bf6a0 labelled '_global::Sort_SElement24_006bf6a0'
+006be080   RELOCATION_MATCH PASS   RegisterMusic
+
+WINS: 2
+  0042ded5 RELOCATION_MATCH _global::?GPlayMusic@@YIXM@Z
+  006be080 RELOCATION_MATCH CMusicManager::?RegisterMusic@CMusicManager@@IAEXXZ

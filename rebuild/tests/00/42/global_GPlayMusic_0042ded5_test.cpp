@@ -26,7 +26,7 @@ CWideString operator+(const CWideString& l, const CWideString& r)
 {
     CWideString s(l); int n = wlen(s.buf); int i = 0; for (; r.buf[i]; ++i) s.buf[n + i] = r.buf[i]; s.buf[n + i] = 0; return s;
 }
-namespace NResourceDirectoryNames { CWideString GetDVDMusicDir() { return CWideString(L"Data\\Sound\\"); } }
+namespace NResourceDirectoryNames { CWideString GetHDMusicDir() { return CWideString(L"Data\\Sound\\"); } }
 class CIVCountedPointeeBase {
 public:
     CIVCountedPointeeBase() : IVRefCount(1), deleted(0) {}
@@ -68,7 +68,7 @@ CSoundManagerLH* g_pSoundSystem = 0;
 void GPlayMusic(float fade)
 {
     if (g_pSoundSystem) {
-        CWideString fileName = NResourceDirectoryNames::GetDVDMusicDir()
+        CWideString fileName = NResourceDirectoryNames::GetHDMusicDir()
                              + NUISystem::CManager::GetInstance()->GetMiscThingsDef()->FrontEndMusic;
         fileName.Replace(L".wma", L".ogg");
         g_pSoundSystem->PlayStream(fileName, 0, 0, 1.0f, fade, -1);

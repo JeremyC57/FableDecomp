@@ -28,9 +28,10 @@ public:
 };
 CDefinitionManager* GFGetPDefinitionManager();         // 0x00CD3EF0
 
-CDefClassBase* AllocCScriptDef();                      // 0x00F29F40
-CDefClassBase* AllocCCutsceneDef();                    // 0x00F2A0D0
-CDefClassBase* AllocCRegionScriptDef();                // 0x00F29FA0
+// Naming (NF487 gen): 0x00F2A0D0 ?Alloc@CCutsceneDef@@SIPAVCDefClassBase@@XZ (was ?AllocCCutsceneDef@@YAPAVCDefClassBase@@XZ, STATIC+ADDR); 0x00F29FA0 ?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ (was ?AllocCRegionScriptDef@@YAPAVCDefClassBase@@XZ, STATIC+ADDR); 0x00F29F40 ?Alloc@CScriptDef@@SIPAVCDefClassBase@@XZ (was ?AllocCScriptDef@@YAPAVCDefClassBase@@XZ, STATIC+ADDR)
+class CScriptDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                      // 0x00F29F40
+class CCutsceneDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                    // 0x00F2A0D0
+class CRegionScriptDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                // 0x00F29FA0
 
 class CScriptInfoManager {
 public:
@@ -42,7 +43,7 @@ public:
 void CScriptInfoManager::RegisterDefs()
 {
     CDefinitionManager* manager = GFGetPDefinitionManager();
-    manager->AddDefClass(CDefClassInit("CScriptDef", AllocCScriptDef));
-    manager->AddDefClass(CDefClassInit("CCutsceneDef", AllocCCutsceneDef));
-    manager->AddDefClass(CDefClassInit("CRegionScriptDef", AllocCRegionScriptDef));
+    manager->AddDefClass(CDefClassInit("CScriptDef", reinterpret_cast<CDefClassBase * (__cdecl *)()>(&CScriptDef::Alloc)));
+    manager->AddDefClass(CDefClassInit("CCutsceneDef", reinterpret_cast<CDefClassBase * (__cdecl *)()>(&CCutsceneDef::Alloc)));
+    manager->AddDefClass(CDefClassInit("CRegionScriptDef", reinterpret_cast<CDefClassBase * (__cdecl *)()>(&CRegionScriptDef::Alloc)));
 }

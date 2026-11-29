@@ -464,3 +464,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     against stand-ins (82 rows, plus 29 for stand-in members). Next: the R486-1 census, a split of the 66 generator / layout-limit rows by
     cause, and a stand-in-member respell pilot on 5 rows (each respelled member is the header's PDB-named member at the same offset, as p1's
     `ParentThing`). vslot opt-ins and own-class header ports wait until measured.
+- NF487 (2026-11-29, advisor decision, owner delegated):
+  - **R487-1: identity accepted** (0x004E0D7E = `??1CBossDef@@UAE@XZ`, 0x004E424B = `??1CHeroMorphDef@@UAE@XZ`: each caller is slot 0 of
+    that class's vftable; the ~CPatchTesselationEdgeStrip labels are untrusted). One unit per class, its own batch: the self row, its
+    deleting-destructor caller, the catalog label, the table line and the self_symbols.tsv line. Renaming the row's local model to the right
+    class is allowed (HEAD already models a header class there, so no debt is added); strict stays HEADER_POLICY, name_gate no worse,
+    R480-5 (list every remangled symbol). If the PDB `U` needs `virtual`, R484-1 applies; if it emits `??_7` / `??_G`, land the class
+    rename alone and book the flip as T3. 0x00BFC410 is left alone (its label is untrusted too).
+  - **R487-2: no delete on a declaration scan alone.** Tighten ref_scan instead: the scope token is required in a row's text unless a
+    header under rebuild/include declares that identifier inside that class; rerun `--dry`, compile what is left plus the witnesses,
+    delete on NONE; if still too large, book R480-7 debt.
+  - **R487-3: yes:** "convention equal" (R485-2) means the same call sequence; a parameterless `__fastcall` and a `__cdecl` function have
+    one. With parameters it stays a mismatch.
+  - **R481-11 landed** on call order + definition order (the bodies do not discriminate).

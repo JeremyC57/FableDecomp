@@ -1,0 +1,43 @@
+addr       parity           behav  name
+00587a41   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00587a41   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00587a41   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00587a41   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+00587a41   HEADER_POLICY    -      DeleteMenuComponents
+00688ba0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00688ba0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00688ba0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00688ba0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00688ba0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00688ba0   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+00688ba0   WARN SHARED_HEADER_AVAILABLE CInputProcessZTarget (engine/CInputProcessZTarget.h)
+00688ba0   HEADER_POLICY    -      DeactivateZTarget
+0073fe70   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0073fe70   HEADER_POLICY    -      `scalar_deleting_destructor'
+007408c0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+007408c0   HEADER_POLICY    -      `scalar_deleting_destructor'
+00740990   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00740990   HEADER_POLICY    -      `scalar_deleting_destructor'
+00753c70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00753c70   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00753c70   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00753c70   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00753c70   HEADER_POLICY    -      FrameUpdate
+00868100   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00868100   HEADER_POLICY    -      `scalar_deleting_destructor'
+0088e8d0   RELOCATION_MATCH PASS   EntitySetAsRemoveAllMovementBlockingModes
+008a9db0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+008a9db0   HEADER_POLICY    -      AddRumourCategory
+008a9dd0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+008a9dd0   HEADER_POLICY    -      AddNewRumourToCategory
+008a9e30   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+008a9e30   HEADER_POLICY    -      AddGossipVillage
+008a9e60   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+008a9e60   HEADER_POLICY    -      AddGossipFactionToCategory
+008e36b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008e36b0   HEADER_POLICY    -      `scalar_deleting_destructor'
+008e39d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008e39d0   HEADER_POLICY    -      `scalar_deleting_destructor'
+
+WINS: 1
+  0088e8d0 RELOCATION_MATCH CGameScriptInterface::?EntitySetAsRemoveAllMovementBlockingModes@CGameScriptInterface@@UBEXAAVCScriptThing@@@Z

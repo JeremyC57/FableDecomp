@@ -7,6 +7,9 @@ struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
 class CWorld;
 struct CThingPhysics_Retail;
+// Naming (NF487 gen): 0x0085F600 ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z (was ?RemoveMovementBlockingModes@CThing_Retail@@QAEXXZ, FREE+M2F)
+class CThing;  // NF481: forward declaration
+namespace NCreatureMode { void __fastcall RemoveMovementBlockingModes(CThing &); }  // NF481: PDB declaration (bodiless, r3)
 struct CThing_Retail {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
     virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
@@ -75,6 +78,6 @@ void CGameScriptInterface::EntitySetAsRemoveAllMovementBlockingModes(CScriptThin
 {
     if (thing.IsAlive()) {
         if (((CThing_Retail*)thing.GetPThing())->m_flags & 8)
-            ((CThing_Retail*)thing.GetPThing())->RemoveMovementBlockingModes();
+            NCreatureMode::RemoveMovementBlockingModes(*reinterpret_cast<CThing*>(((CThing_Retail*)thing.GetPThing())));
     }
 }

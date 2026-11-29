@@ -8,6 +8,7 @@ high").
 | `2026-11-29_landing_nf485_c1` / `_c2` (T1 call sites, R485-1 / 3 / 4) | 14 | 12 deletes + 1 add, 3 rewitness | 31,139 (T1 1,696) |
 | `2026-11-29_landing_nf484_p1` / `_r1` (self flips: R483-1 pilot, R484-2 / 3 / 4) | 47 | none | 31,186 (T3 19,866) |
 | `2026-11-29_landing_nf486_b1` / `_b2` / `_b3` (self flips: R484-1, R484-5, route B) | 29 | none | 31,215 (T3 19,865) |
+| `2026-11-29_landing_nf487_d1` .. `_d4` (call sites, GetHDMusicDir fix, R485-2 pilot) | 15 | 20 deletes + 5 adds | 31,232 (T1 1,680) |
 
 Since the round started on 2026-11-28: agree_pdb 31,023 -> 31,186 (+163), T1 1,763 -> 1,696, T3 19,886 -> 19,866.
 
@@ -26,3 +27,8 @@ own (5 eligible members, 0 rows unblocked); the blocker is row code written agai
 R484-6 recheck: namegate over the 49 earlier flips, all no worse. Coordinator inventory `pending/2026-11-29_self_edit_classes/`: 693
 landed selves differ from a unique PDB name only in access / virtual / const letters (both name sets), and 1,540 only in parameter / return
 types (one PDB overload, both sets): the largest single-edit classes left. Total since 2026-11-28: agree_pdb 31,023 -> 31,215 (+192).
+
+**NF487.** 15 rows: a generator parse fix (fastcall `@x@4` stand-ins), the GetHDMusicDir research fix, a new parameterless-member shape and
+the R485-2 pilot. The call-site lane is nearly spent: 23 extension lines and 123 ports left of NF481's 159. Signature class check: of the
+1,540 signature-only selves, only 19 differ by wchar_t (`G` / `_W`) and 14 by class key or integer width; the rest are real stand-in
+parameter / return types (a self retype route, self + callers as a unit). Total since 2026-11-28: agree_pdb 31,023 -> 31,232 (+209).

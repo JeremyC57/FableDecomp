@@ -8,7 +8,10 @@
 // Callees: NUISystem::CManager::GetInstance @ 0x0041E5F2; CManager slot 42 (+0xA8) = GetMiscThingsDef @ 0x0041D8E7 (landed,
 // returns CDefPointer<CUIMiscThingsDef> through a hidden pointer); the NResourceDirectoryNames L"Data\\Sound\\" getter @ 0x0041A3D0
 // (one of five identical "Data\Sound\" getters 0x0041A2B0/390/3B0/3D0/3F0; by its TU position after the dialogue pair it is
-// GetDVDMusicDir -- the catalog's "CUserProfileManager::GetAutoSaveFileName" is a propagated label);
+// GetHDMusicDir -- the catalog's "CUserProfileManager::GetAutoSaveFileName" is a propagated label);
+// Naming (NF487, R481-11): the callee is GetHDMusicDir, not GetDVDMusicDir. Retail RegisterMusic 0x006BE080 calls 0x0041A3F0 then
+//   0x0041A3D0, both donor RegisterMusic bodies call GetDVDMusicDir then GetHDMusicDir, and the Ego_r / FableWin TU order puts HD before
+//   DVD (0x0041A3D0 < 0x0041A3F0). The getter bodies (landed and donor) all return the same literal, so they do not discriminate.
 // operator+(const CWideString&, const CWideString&) @ 0x0099BE70 (__fastcall: result ecx, left edx, right on the stack);
 // CWideString::CWideString(const wchar_t*) @ 0x0099B6B0, CWideString::Replace(const CWideString&, const CWideString&) @ 0x0099C1E0
 // (Ego_r `?Replace@CWideString@@QAEXABV1@0@Z`), CWideString::~CWideString @ 0x0099B510; the sound manager's (0x013B8394,
@@ -37,7 +40,7 @@ public:
 CWideString __fastcall operator+(const CWideString& left, const CWideString& right);   // 0x0099BE70
 
 namespace NResourceDirectoryNames {
-CWideString __fastcall GetDVDMusicDir();                 // 0x0041A3D0
+CWideString __fastcall GetHDMusicDir();                 // 0x0041A3D0
 }
 
 class CIVCountedPointeeBase {
@@ -82,7 +85,7 @@ public:
 void __fastcall GPlayMusic(float fade)
 {
     if (PSoundManager) {
-        CWideString fileName = NResourceDirectoryNames::GetDVDMusicDir()
+        CWideString fileName = NResourceDirectoryNames::GetHDMusicDir()
                              + NUISystem::CManager::GetInstance()->GetMiscThingsDef()->FrontEndMusic;
         fileName.Replace(L".wma", L".ogg");
         PSoundManager->PlayMusic(fileName, 0, 0, 1.0f, fade, -1);

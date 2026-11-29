@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00453e51   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00453e51   WARN SHARED_HEADER_AVAILABLE CCombatAbilityBlockingData (engine/CCombatAbilityBlockingData.h)
+00453e51   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverWanderAroundThing (engine/CAIStateGroup_HoverWanderAroundThing.h)
+00453e51   HEADER_POLICY    -      ~CCombatAbilityBlockDefBase
+0057463b   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057463b   HEADER_POLICY    -      allocator<bool>_>
+008902b0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008902b0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008902b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008902b0   HEADER_POLICY    -      IsHeroChild
+00892030   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00892030   HEADER_POLICY    -      MiniMapRemoveAllMarkers
+00899cf0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00899cf0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00899cf0   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+00899cf0   HEADER_POLICY    -      GetPlayerCreatureCombatMultiplierRunningNumHits
+0089b330   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089b330   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089b330   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+0089b330   HEADER_POLICY    -      IsHeroNaked
+008b6530   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GetUpFromSitting (engine/CCreatureAction_GetUpFromSitting.h)
+008b6530   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b6530   HEADER_POLICY    -      OnAnimationLoaded
+0041735a   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0041735a   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0041735a   HEADER_POLICY    -      InitWorld
+006a73f0   WARN STANDIN_LEAF _Cons_val_pair_morph_b@4 (catalog CThingFilter_IsIncapacitated::operator(); names another function)
+006a73f0   RELOCATION_MATCH PASS   operator()
+006a7400   WARN STANDIN_LEAF _Cons_val_pair_morph_c@4 (catalog CThingFilter_IsLyingDown::operator(); names another function)
+006a7400   RELOCATION_MATCH PASS   operator()
+
+WINS: 2
+  006a73f0 RELOCATION_MATCH CThingFilter_IsIncapacitated::_Cons_val_pair_morph_b@4
+  006a7400 RELOCATION_MATCH CThingFilter_IsLyingDown::_Cons_val_pair_morph_c@4

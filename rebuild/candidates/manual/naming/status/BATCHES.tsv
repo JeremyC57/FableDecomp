@@ -58,7 +58,6 @@ T1	standin_alias	NParticleEngine	3	3		013d2e1c 013d2e24 013d2e2c
 T1	standin_alias	C3DMeshFileMaterialChunk	2	1	engine/C3DMeshFileMaterialChunk.h	00ac0e50 00ac0ee0
 T1	standin_alias	CBankFileAsync	2	4	engine/CBankFileAsync.h	009d5f80 009d6490
 T1	standin_alias	CChunkedFileSuperChunk	2	2	engine/CChunkedFileSuperChunk.h	00aa8400 0129e4f0
-T1	standin_alias	CCombatAbilityBlockingData	2	2	engine/CCombatAbilityBlockingData.h	00453e1a 01232dec
 T1	standin_alias	CCompressorZlib	2	2	engine/CCompressorZlib.h	00a3aa40 01245974
 T1	standin_alias	CCreatureAction_DeclarePlayerACriminal	2	1	engine/CCreatureAction_DeclarePlayerACriminal.h	00910b20 00910c30
 T1	standin_alias	CDynamicObjectHeap	2	1	engine/CDynamicObjectHeap.h	00b48d40 012a20f0
@@ -103,6 +102,7 @@ T1	standin_alias	CChunkedFileChunk	1	1	engine/CChunkedFileChunk.h	0129e474
 T1	standin_alias	CChunkedFileRawDataChunk	1	1	engine/CChunkedFileRawDataChunk.h	0129e4b8
 T1	standin_alias	CChunkedFileSaver	1	2		00aa7c70
 T1	standin_alias	CClassFactory	1	1	engine/CClassFactory.h	00a373b0
+T1	standin_alias	CCombatAbilityBlockingData	1	1	engine/CCombatAbilityBlockingData.h	01232dec
 T1	standin_alias	CCombatAbilityData	1	1	engine/CCombatAbilityData.h	01232484
 T1	standin_alias	CCombatActionBase	1	1	engine/CCombatActionBase.h	0062f3b0
 T1	standin_alias	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_GenericStrikeResponseBase.h	006f83c0
@@ -376,12 +376,11 @@ T1	other	CTCAIScratchpad	8	13	engine/CTCAIScratchpad.h	008ae5e0 008ae660 008ae81
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
 T1	other	CCreatureActionBase	7	9	engine/CCreatureActionBase.h	00692620 006927f0 00692950 00693030 00693ef0 00694430 00694d10
 T1	other	CTCInventoryBase	7	11		005bc499 005bc65b 005bc68e 005bd273 005bd4ea 005bff07 005c0121
-T1	other	CThingCreatureBase	7	9	engine/CThingCreatureBase.h	00661d20 00661f70 006627f0 00662a00 00662ef0 00662fa0 00664d40
-T1	other	NCreatureMode	7	7	engine/NCreatureMode.h	0085f0c0 0085f120 0085f200 0085f2b0 0085f3e0 0085f600 0085fbc0
 T1	other	fill	7	7		00527c10 00819320 0085d680 0086d9d0 009d1bb0 00a6b000 00a95b00
 T1	other	CParticleSystem	6	9	engine/CParticleSystem.h	00af3dc0 00af43b0 00af5090 00af5430 00af56e0 00af5770
 T1	other	CTBaseSingleton	6	16	engine/CTBaseSingleton.h	00414c90 00436fb0 0123156c 013ba854 013caa40 013caa68
 T1	other	CTCInventoryItem	6	7	engine/CTCInventoryItem.h	005d8e50 005d9630 005d97f0 005d98b0 005d9aa0 013b8c14
+T1	other	CThingCreatureBase	6	8	engine/CThingCreatureBase.h	00661d20 006627f0 00662a00 00662ef0 00662fa0 00664d40
 T1	other	CUserProfileManager	6	6	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 0040a740 0040d2a0
 T1	other	FindMostRecentMessage	6	13		008abed0 008d46d0 00910cf0 0091a5b0 00934e50 00939c60
 T1	other	GetAllThingsInRoughArea	6	7		0063fd40 007197c0 00725f10 008e3eb0 0091a750 00978250
@@ -391,12 +390,11 @@ T1	other	CModeBase	5	14		00739e20 0073a760 0073a7d0 0073ac50 012673cc
 T1	other	CQuestManager	5	6	engine/CQuestManager.h	004af670 004b0160 004b1d30 004b2ca0 004b4260
 T1	other	CScriptThing	5	29	engine/CScriptThing.h	004aa840 004abe90 007046d0 01238c8c 0143e8e0
 T1	other	CTCDParticleEmitter	5	3	engine/CTCDParticleEmitter.h	006e0880 006e0970 006e0be0 006e0f10 006e11a0
-T1	other	CTCHeroExperience	5	4	engine/CTCHeroExperience.h	006d63a0 006d6570 006d6620 006d7e70 006d7f20
 T1	other	CWideString	5	16		0099aed0 0099b2c0 0099b510 0099b560 0099b720
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
 T1	other	CArray	4	4	engine/CArray.h	009b4b80 009b7b10 009e7680 00b83d30
-T1	other	CCombatActionBase	4	13	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
+T1	other	CCombatActionBase	4	12	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CDisplayManager	4	7	engine/CDisplayManager.h	004df84e 009bef80 009bf5e0 009c05c0
 T1	other	CKeyRedefiner	4	3		005580b0 0124ad90 0124ad98 0124adbc
 T1	other	CMiniMapDisplay	4	5	engine/CMiniMapDisplay.h	00442610 0082a1d0 0082a300 0082b7c0
@@ -407,10 +405,12 @@ T1	other	CScreenEffectPriorityStack	4	6		00880e50 008814c0 00881690 00881780
 T1	other	CSpawnedFunc	4	5	engine/CSpawnedFunc.h	012ccba4 012e35c4 012ea48c 012f59ac
 T1	other	CTCBase	4	6	engine/CTCBase.h	00686800 00686830 00686af0 00686f60
 T1	other	CTCCarrying	4	4	engine/CTCCarrying.h	006a1440 006a15a0 006a1620 006a2220
+T1	other	CTCHeroExperience	4	3	engine/CTCHeroExperience.h	006d6570 006d6620 006d7e70 006d7f20
 T1	other	CTCShotDefinitionBase	4	4		007beff0 007bfe30 007c0690 007c1000
 T1	other	CThingManager	4	7	engine/CThingManager.h	0051ed80 00521eb0 005239c0 013b8a80
 T1	other	CWorld	4	4	engine/CWorld.h	0048db13 0049d810 0049d880 004a67d0
 T1	other	GFSerialiseMapBinaryOut	4	1		0045df1e 0067b8b0 0067b930 0067b9b0
+T1	other	NCreatureMode	4	3	engine/NCreatureMode.h	0085f120 0085f3e0 0085f600 0085fbc0
 T1	other	Transfer	4	4		00405a60 004859ad 00580371 00800b90
 T1	other	set	4	11		00514400 00738dc0 00826000 00ad3a10
 T1	other	CAFile	3	2	engine/CAFile.h	00998570 00999c50 00999cb0
@@ -444,7 +444,6 @@ T1	other	GetDef	3	4		00528760 00593666 0079bd80
 T1	other	GetPBestThingInRoughArea	3	3		00937420 00937690 0093cdb0
 T1	other	LSocket	3	3	engine/LSocket.h	008f86f0 008f8a80 008fa120
 T1	other	NParticleEngine	3	4		00aeab00 00aebea0 013d2e14
-T1	other	NResourceDirectoryNames	3	3		0041a2b0 0041a3f0 0041a5b0
 T1	other	Process	3	1		00883530 00883640 00883750
 T1	other	C3DMeshFileRootChunk	2	1	engine/C3DMeshFileRootChunk.h	00a9b030 00a9b0c0
 T1	other	C3DVector	2	2	engine/C3DVector.h	00a13c60 00c25860
@@ -490,7 +489,6 @@ T1	other	CQuadTreeElement	2	2		00bddf30 012a7df0
 T1	other	CQuestInfoElementTick	2	2		00656c77 0125a518
 T1	other	CRandomAppearanceMorph	2	2	engine/CRandomAppearanceMorph.h	0086bc10 0086c4d0
 T1	other	CReactionMatch	2	2	engine/CReactionMatch.h	006fefb0 0125b6d0
-T1	other	CRedefinerList	2	2		00556470 00556a40
 T1	other	CResourceList	2	2	engine/CResourceList.h	009fc020 009fc170
 T1	other	CSmallVector	2	5	engine/CSmallVector.h	006fade0 009d2110
 T1	other	CSpecialAbilitiesDrainLifeDef	2	2	engine/CSpecialAbilitiesDrainLifeDef.h	00457936 004600cb
@@ -521,6 +519,7 @@ T1	other	GetPBestThing	2	2		0065f744 009107b0
 T1	other	IS_THING_ALIVE	2	4		0040dce0 004cc340
 T1	other	LSocketServer	2	2		0090aa10 0090b160
 T1	other	NCreatureAI	2	2	engine/NCreatureAI.h	008648a0 00864cb0
+T1	other	NResourceDirectoryNames	2	2		0041a2b0 0041a5b0
 T1	other	NThingShot	2	4		007c0ad0 007c0e80
 T1	other	_For_each	2	2		007f7b70 007fda80
 T1	other	checked_delete	2	1		004add30 004ae080
@@ -577,8 +576,6 @@ T1	other	CCombatAbilityStrafingData	1	1	engine/CCombatAbilityStrafingData.h	0044
 T1	other	CCombatRing	1	1		006ec380
 T1	other	CCombatSequenceBase	1	5	engine/CCombatSequenceBase.h	008b0b10
 T1	other	CCompositeBlendDesc	1	1	engine/CCompositeBlendDesc.h	005ba48a
-T1	other	CConfigOptionsDefaultsDef	1	1	engine/CConfigOptionsDefaultsDef.h	00434660
-T1	other	CControlsDef	1	1		00432180
 T1	other	CConversationAttitude	1	1	engine/CConversationAttitude.h	004cd9c0
 T1	other	CCreateIndicesFromItemNames	1	1		008ed440
 T1	other	CCreateItemNamesFromIndices	1	1		008ed3b0
@@ -595,7 +592,6 @@ T1	other	CCreatureAction_UnsheatheWeapons	1	1	engine/CCreatureAction_UnsheatheWe
 T1	other	CCreatureAction_UseWallMount	1	1	engine/CCreatureAction_UseWallMount.h	00843610
 T1	other	CCreatureAction_WaspQueenLashOutAttack	1	1	engine/CCreatureAction_WaspQueenLashOutAttack.h	0095cac0
 T1	other	CCreatureGenerationFamilyDef	1	1	engine/CCreatureGenerationFamilyDef.h	00456010
-T1	other	CCutsceneDef	1	1	engine/CCutsceneDef.h	00f2a0d0
 T1	other	CData	1	1		00a42ea0
 T1	other	CDataBank	1	1		009c8990
 T1	other	CDataInputStream	1	3	engine/CDataInputStream.h	00995030
@@ -611,7 +607,6 @@ T1	other	CDrawQuestInfo	1	2		00644efd
 T1	other	CDriveManager	1	1	engine/CDriveManager.h	009e4bc0
 T1	other	CEngine	1	2	engine/CEngine.h	00b24500
 T1	other	CEngineClothSimulationMeshBase	1	1	engine/CEngineClothSimulationMeshBase.h	00b80940
-T1	other	CEngineDef	1	1	engine/CEngineDef.h	004343f0
 T1	other	CEngineDynamic3DResourceManager	1	2		012a69dc
 T1	other	CEngineInternalAttachedPrimitive	1	1	engine/CEngineInternalAttachedPrimitive.h	00b3a910
 T1	other	CEngineInternalPrimitive2DViewport	1	1	engine/CEngineInternalPrimitive2DViewport.h	00be21f0
@@ -632,7 +627,6 @@ T1	other	CEngineSubPrimitiveBoundingBox	1	1	engine/CEngineSubPrimitiveBoundingBo
 T1	other	CEngineSubPrimitiveRenderer	1	1	engine/CEngineSubPrimitiveRenderer.h	00b842b0
 T1	other	CEngineTextureMorphSet	1	1		006ca950
 T1	other	CEngineVertexBufferPool	1	1	engine/CEngineVertexBufferPool.h	012a69ec
-T1	other	CEngineVideoOptionsDef	1	1	engine/CEngineVideoOptionsDef.h	00434540
 T1	other	CEntityRuntimePersistence	1	1		00520330
 T1	other	CEnvironmentSpellEffectInterpolator	1	2	engine/CEnvironmentSpellEffectInterpolator.h	006b83e0
 T1	other	CEnvironmentThemePriorityStack	1	1	engine/CEnvironmentThemePriorityStack.h	008883c0
@@ -723,7 +717,7 @@ T1	other	CQuickDrawTriInfo	1	1	engine/CQuickDrawTriInfo.h	009de890
 T1	other	CReactionFrequencyTraits_ControlledCount	1	1	engine/CReactionFrequencyTraits_ControlledCount.h	01264b94
 T1	other	CReactionFrequencyTraits_LinearTime	1	1	engine/CReactionFrequencyTraits_LinearTime.h	01264b64
 T1	other	CReactionMatch_AsymmetricPyramid	1	1	engine/CReactionMatch_AsymmetricPyramid.h	0125b718
-T1	other	CRegionScriptDef	1	1	engine/CRegionScriptDef.h	00f29fa0
+T1	other	CRedefinerList	1	1		00556a40
 T1	other	CRenderManager2D	1	2	engine/CRenderManager2D.h	009d9a30
 T1	other	CRenderStateCaptureBlock	1	5	engine/CRenderStateCaptureBlock.h	013cb508
 T1	other	CReplaceSerialise	1	1		00826560
@@ -732,7 +726,6 @@ T1	other	CSUMMONED_CREATURE	1	1		00d890a0
 T1	other	CScreenFilterParams	1	1		00882fe0
 T1	other	CScriptBase	1	1	engine/CScriptBase.h	00cb8110
 T1	other	CScriptConversation	1	1	engine/CScriptConversation.h	01265520
-T1	other	CScriptDef	1	1	engine/CScriptDef.h	00f29f40
 T1	other	CScriptGameResourceObjectBase	1	1	engine/CScriptGameResourceObjectBase.h	0126008c
 T1	other	CScriptGameResourceObjectMovieBase	1	4	engine/CScriptGameResourceObjectMovieBase.h	006e7b80
 T1	other	CShaderBase	1	2	engine/CShaderBase.h	0129a030
@@ -822,8 +815,7 @@ T1	other	NCameraModes	1	1		00874f80
 T1	other	NCombatActionHelpers	1	1		008f78e0
 T1	other	NCreatureHiding	1	1	engine/NCreatureHiding.h	0074a5d0
 T1	other	NGlobalConsole	1	1	engine/NGlobalConsole.h	01375740
-T1	other	NInputProcess	1	1		0068eb20
-T1	other	NProgressDisplay	1	4	engine/NProgressDisplay.h	009e9f40
+T1	other	NProgressDisplay	1	3	engine/NProgressDisplay.h	009e9f40
 T1	other	NThingMap	1	1		013ba848
 T1	other	ReadVar	1	1		00516e10
 T1	other	ResetBlockPercentageChance	1	1		00739360

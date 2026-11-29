@@ -52,11 +52,13 @@ struct SDefinitionType {
     TDefCreator Creator;
     SDefinitionType(const CCharString& name, TDefCreator creator) : Name(name), Creator(creator) { }
 };
-void* CreateEngineVideoOptionsDef();                   // 0x00434540
-void* CreateEngineDef();                               // 0x004343F0
+// Naming (NF487 gen): 0x00434660 ?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ (was ?CreateConfigOptionsDefaultsDef@@YAPAXXZ, STATIC+ADDR); 0x00432180 ?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ (was ?CreateControlSchemeDef@@YAPAXXZ, STATIC+ADDR); 0x004343F0 ?Alloc@CEngineDef@@SIPAVCDefClassBase@@XZ (was ?CreateEngineDef@@YAPAXXZ, STATIC+ADDR); 0x00434540 ?Alloc@CEngineVideoOptionsDef@@SIPAVCDefClassBase@@XZ (was ?CreateEngineVideoOptionsDef@@YAPAXXZ, STATIC+ADDR)
+class CDefClassBase;  // NF481: forward declaration
+class CEngineVideoOptionsDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                   // 0x00434540
+class CEngineDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                               // 0x004343F0
 void* CreateUIDef();                                   // 0x00433670
-void* CreateControlSchemeDef();                        // 0x00432180
-void* CreateConfigOptionsDefaultsDef();                // 0x00434660
+class CControlsDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                        // 0x00432180
+class CConfigOptionsDefaultsDef { public: static CDefClassBase * __fastcall Alloc(void); };  /* NF481: PDB declaration (bodiless, r3) */                // 0x00434660
 
 class CDefinitionManager {
 public:
@@ -108,11 +110,11 @@ void CStartupDefinitionManager::InitAndCompilePlatformSpecific(bool testFrontEnd
         defs.push_back(NResourceDirectoryNames::GetDefDir() + L"pc_controls.def");
         defs.push_back(NResourceDirectoryNames::GetDefDir() + L"config_options_defaults.def");
     }
-    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("ENGINE_VIDEO_OPTIONS", CreateEngineVideoOptionsDef)));
-    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("ENGINE", CreateEngineDef)));
+    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("ENGINE_VIDEO_OPTIONS", reinterpret_cast<void * (__cdecl *)()>(&CEngineVideoOptionsDef::Alloc))));
+    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("ENGINE", reinterpret_cast<void * (__cdecl *)()>(&CEngineDef::Alloc))));
     AddDefClass(*(CDefClassInit const*)&(SDefinitionType("UI", CreateUIDef)));
-    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("CONTROL_SCHEME", CreateControlSchemeDef)));
-    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("CONFIG_OPTIONS_DEFAULTS_DEF", CreateConfigOptionsDefaultsDef)));
+    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("CONTROL_SCHEME", reinterpret_cast<void * (__cdecl *)()>(&CControlsDef::Alloc))));
+    AddDefClass(*(CDefClassInit const*)&(SDefinitionType("CONFIG_OPTIONS_DEFAULTS_DEF", reinterpret_cast<void * (__cdecl *)()>(&CConfigOptionsDefaultsDef::Alloc))));
     SymbolPathList = headers;
     CompilePathList = defs;
     Compile();

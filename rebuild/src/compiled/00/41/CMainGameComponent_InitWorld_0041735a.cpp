@@ -18,7 +18,9 @@ struct WorldObj {
 struct WorldCtx { void* comp; int z4; void* f1c; CGameDefinitionManager* defmgr; int z10; };
 struct CCharString2 { char buf[4]; CCharString2(int lit, int n); ~CCharString2(); };
 struct CountedPtr { WorldObj* ptr; void DeleteData(WorldObj* w); };
-extern "C" void __fastcall DisplayProgress(CCharString2* text, bool edxBool, float progress, int flags);
+// Naming (NF481 gen): 0x009E9F40 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z (was @DisplayProgress@16, FREE)
+class CCharString;  // NF481: forward declaration
+namespace NProgressDisplay { void __fastcall DisplayProgress(CCharString const &, float, bool, bool); }  /* NF481: PDB declaration (bodiless, r3) */
 extern CWideString GEventPackageFileName;   // 0x013B8660
 extern unsigned char g_flag1, g_flag2;
 class CMainGameComponent { public:
@@ -48,7 +50,7 @@ void CMainGameComponent::InitWorld()
         CCharString2 s((int)"Init World Init", -1);
         // NF239 (2026-11-22, 0x0122DEE0 census): retail pushes the -1.0f literal at 0x0122DEE0 here (Fable.exe: 00 00 80 BF); the row
         //   had 0.5f (__real@3f000000), which graded only because relocation fields are masked.
-        DisplayProgress(&s, false, -1.0f, 0);
+        NProgressDisplay::DisplayProgress(*reinterpret_cast<CCharString const*>(&s), -1.0f, false, false);   // NF487 hand (R485-3): arguments in the PDB order
     }
     this->f24.ptr->vtbl9();
 }

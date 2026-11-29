@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?BaseDeleteMenuComponents@CTCInventory@@QAEXXZ	00556470	00587a41	NF487 d3: ?BaseDeleteMenuComponents@CTCInventory@@QAEXXZ -> ?Cancel@CRedefinerList@NUISystem@@SIXXZ at 00556470 (rows 00587a41); census: no other landed object references the old symbol
+delete	?IsInThirdPersonRangedMode@CThingCreatureBase@@QAE_NXZ	0068eb20	00688ba0	NF487 d3: ?IsInThirdPersonRangedMode@CThingCreatureBase@@QAE_NXZ -> ?IsThingToKeepStrafing@NInputProcess@@YI_NABVCThingPlayerCre at 0068eb20 (rows 00688ba0); census: no other landed object references the old symbol
+delete	?IsLookTurningOverridenByParent@CThing@@QAE_NXZ	0085f200	00753c70	NF487 d3: ?IsLookTurningOverridenByParent@CThing@@QAE_NXZ -> ?IsLookTurningOverridenByParent@NCreatureMode@@YI_NABVCThing at 0085f200 (rows 00753c70); census: no other landed object references the old symbol
+delete	?RemoveMovementBlockingModes@CThing_Retail@@QAEXXZ	0085f600	0088e8d0	NF487 d3: ?RemoveMovementBlockingModes@CThing_Retail@@QAEXXZ -> ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z at 0085f600 (rows 0088e8d0); census: no other landed object references the old symbol

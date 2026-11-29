@@ -19,7 +19,8 @@ struct WorldObj {
 struct WorldCtx { void* comp; int z4; void* f1c; CGameDefinitionManager* defmgr; int z10; };
 struct CCharString2 { char buf[4]; CCharString2(int lit, int n); ~CCharString2(); };
 struct CountedPtr { WorldObj* ptr; void DeleteData(WorldObj* w); };
-extern "C" void __fastcall DisplayProgress(CCharString2* text, bool edxBool, float progress, int flags);
+class CCharString;   // NF487 q2: the row now calls NProgressDisplay::DisplayProgress (PDB order: text, progress, edx bool, last bool)
+namespace NProgressDisplay { void __fastcall DisplayProgress(CCharString const& text, float progress, bool edxBool, bool flags); }
 extern CWideString GEventPackageFileName;
 extern unsigned char g_flag1, g_flag2;
 class CMainGameComponent { public:
@@ -51,8 +52,9 @@ bool CMainGameComponent::InitEventPackageSaving(const unsigned short* f) { ++g_s
 static const char* g_text; static int g_len;
 CCharString2::CCharString2(int lit, int n) { ++g_ctor; g_text = (const char*)lit; g_len = n; }
 CCharString2::~CCharString2() { ++g_dtor; if (g_prog != 1) ++g_bad; }
-extern "C" void __fastcall DisplayProgress(CCharString2* text, bool edxBool, float progress, int flags)
+void __fastcall NProgressDisplay::DisplayProgress(CCharString const& text_, float progress, bool edxBool, bool flags)
 {
+    const CCharString2* text = reinterpret_cast<const CCharString2*>(&text_);
     ++g_prog;
     if (text == 0 || g_ctor != 1 || g_dtor != 0 || edxBool || progress != -1.0f || flags != 0) ++g_bad;
 }

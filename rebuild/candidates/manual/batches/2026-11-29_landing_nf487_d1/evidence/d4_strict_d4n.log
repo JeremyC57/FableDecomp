@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00f2a0f0   WARN SHARED_HEADER_AVAILABLE CDefClassInit (engine/CDefClassInit.h)
+00f2a0f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00f2a0f0   WARN SHARED_HEADER_AVAILABLE CScriptDef (engine/CScriptDef.h)
+00f2a0f0   WARN SHARED_HEADER_AVAILABLE CCutsceneDef (engine/CCutsceneDef.h)
+00f2a0f0   WARN SHARED_HEADER_AVAILABLE CRegionScriptDef (engine/CRegionScriptDef.h)
+00f2a0f0   WARN SHARED_HEADER_AVAILABLE CScriptInfoManager (engine/CScriptInfoManager.h)
+00f2a0f0   HEADER_POLICY    -      RegisterDefs
+004336bc   WARN SHARED_HEADER_AVAILABLE CEngineVideoOptionsDef (engine/CEngineVideoOptionsDef.h)
+004336bc   WARN SHARED_HEADER_AVAILABLE CEngineDef (engine/CEngineDef.h)
+004336bc   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+004336bc   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+004336bc   WARN SHARED_HEADER_AVAILABLE CStartupDefinitionManager (engine/CStartupDefinitionManager.h)
+004336bc   HEADER_POLICY    -      InitAndCompilePlatformSpecific
+
+WINS: 0

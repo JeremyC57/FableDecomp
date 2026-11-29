@@ -14,9 +14,11 @@ struct MorphPair; // opaque; only address is ever touched by this thunk
 // Real constructor helper, __fastcall (this in ECX, no stack args) so the
 // call site matches the retail `call` + no extra pushes, and the callee's
 // own `ret` (not modeled here) cleans nothing else up.
-extern "C" void __fastcall MorphPair_CtorHelper(MorphPair* self);
+// Naming (NF481 gen): 0x0085F0C0 ?IsIncapacitated@NCreatureMode@@YI_NABVCThing@@@Z (was @MorphPair_CtorHelper@4, FREE)
+class CThing;  // NF481: forward declaration
+namespace NCreatureMode { bool __fastcall IsIncapacitated(CThing const &); }  /* NF481: PDB declaration (bodiless, r3) */
 
 extern "C" void __stdcall Cons_val_pair_morph_b(MorphPair* _Ptr)
 {
-    MorphPair_CtorHelper(_Ptr);
+    NCreatureMode::IsIncapacitated(*reinterpret_cast<CThing const*>(_Ptr));
 }

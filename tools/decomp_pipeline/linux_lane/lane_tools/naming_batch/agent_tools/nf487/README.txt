@@ -1,0 +1,128 @@
+NF481 tools (2026-11-28). New scripts first; the copied NF438 / NF443 tools follow with what changed.
+
+NEW
+  data_route481.py   standalone data-symbol route (gen481 restricted to DATA; usage docstring) -- for NF480 / later agents.
+  scope_route481.py  standalone made-up-scope rename route (gen481 restricted to FREE / STATIC / MEMBER; usage docstring).
+  master481.sh     serial driver: per batch census -> chain481 -> tablefix -> finalize -> tablefix -> UNITS.
+  trackdry481.sh   tracker dry run in work/trk (copied table, apply_table with FABLE_ROOT=work/trk) with a per-address status diff.
+  fullspell481.py  ENTRIES -> work/entries_full.tsv (full spellings by prefix; run first).
+  classify481.py   work/entries_full.tsv -> work/classified.tsv: full spellings (ENTRIES cut them at 160 chars; resolved from reloc_bindings.tsv /
+                   tracker OPEN.tsv; 0 misses), llvm-undname of both, caller / PDB kind (free, member, static, virtual, ctor, dtor, op, vtbl,
+                   data, C data `_x`, C fastcall `@x@N`).
+  ast481.py        the locator. Replaces ast438.py (libclang Python bindings are not on the lane; installing them was refused). Runs
+                   `clang -fsyntax-only -Xclang -ast-dump=json` (NF438 precheck flags) per caller row and records the stand-in
+                   declarations (by clang mangledName), every DeclRefExpr / MemberExpr to them, every call (callee / base / argument
+                   extents, implicit this, the enclosing function with its mangled name), the PDB symbol's declarations anywhere in the TU
+                   and the PDB class's definitions anywhere. JSON omits `file` when unchanged, so the file is tracked in document order.
+                   Gap: CXXConstructExpr carries no decl id, so constructor calls cannot be located (one reason special members stay
+                   residue).
+  gen481.py        the generator (docstring has the shapes): FREE (P free, any namespace), STATIC (free stand-in -> static member, same
+                   ABI), MEMBER (stand-in class member, or a one-argument __fastcall stand-in -> thiscall member, through the bodiless
+                   class + reinterpret_cast form, `Q::M` for a virtual P), DATA (extern of the PDB type in its namespace / bodiless class;
+                   a type pun at each use when the types differ, ruling R481-1). Declaration modes: BODILESS (r3), VISIBLE (P already
+                   declared by an included header: callee requalified only), MODEL (P added at the end of the row's own model of Q, as
+                   NF438's model edit). q1 friend lines for non-public P (calling class or plain free caller). Argument / return
+                   adaptation (T*<->T&, integer <-> enum, class pointer casts, `(&call)` for a T& result). Every reason it declines a line
+                   goes to RESIDUE.tsv; TRIAGE.tsv groups them into families.
+  pre481.sh        clang -fsyntax-only precheck (NOWCHAR), one PASS / FAIL / TOOLCHAIN_ONLY line per file.
+  mkb481.py        batch dir from generator output (rows/, orig/rows, orig/tests, rows.txt, renames.tsv, testhits.tsv).
+  predef481.sh     definer targets of a batch: precheck only (coordinator 2026-11-28: HEAD compiles of definers / census rows take NO locks).
+  runpair481.sh    NF443 runpair.sh, rewritten: clean.py instead of `rm -rf`, runs from work/rsroot (symlinked src / include / tests,
+                   COPIED catalog + oracles) with FABLE_ROOT=rsroot so nothing can reach the repo.
+  gates481.sh      pk (pkgate438), definer objects (defobj.py), /FORCE link (linkgate438), xrcheck438; releases definer locks after.
+  linkv481.py      link verdict with the NF302 Q2 allowance (a new unresolved name is fine when it renames an old name that was
+                   unresolved at HEAD: data targets without a row, definers locked by NF480).
+  chain481.sh      runs the gate chain serially per batch (one heavy job at a time).
+  tablefix481.py   table lines from the compiled census (ref_scan REFS.tsv): delete / rewitness / add, TABLE_CHANGES v HAND_TABLE_CHANGES,
+                   HOLD when the census is not conclusive and the witness is a batch row.
+  finalize481.py   ACCEPT / HOLD split, RESULTS.tsv (self symbol in old / new, `; target <addr>`), SELF_SYMBOLS.tsv (five columns),
+                   head/payload.json (HEAD sources only; the oracle stays in work/).
+  triage481.py     TRIAGE.tsv and STATUS.tsv for every ENTRIES line.
+
+COPIED AND CHANGED
+  all *.py / *.sh  hard-coded scratchpad 40effb6c-... -> 5221bbec-..., agentNF438 / agentNF443 -> agentNF481; lock owner NF481 in nf.py /
+                   rebind443.py.
+  ref_scan.py      `@name@N` identifiers; one token set per source (the per-symbol regex scan of 57k sources took > 10 min); rows locked
+                   by another agent are not compiled and are reported (column locked_not_compiled); no test compile for the census.
+  namegate438.py   name_gate.py runs from work/rsroot with S=work/fakeS, FABLE_ROOT=rsroot, LANDVERIFY_WORK=work/lv: name_gate writes its
+                   compiles to $S/wine/ng, which is outside the agent folder (RULINGS R481-5).
+  runpair.sh / run443.sh  superseded by runpair481.sh / chain481.sh (they used `rm -rf` and `wait`); not used.
+
+ROUND 2 (2026-11-28)
+  sel481.py        candidate rows for a new batch from a gen481 PLAN: drops rows already batched, rows / targets in any pending
+                   RESERVED.tsv (R480-1), rows another owner locks, rows binding a target an existing batch binds, and (transitively)
+                   rows sharing a target with a dropped row. Read-only.
+  refin481.sh      redo master481's light tail on a gated batch (no compiles): fold the hold split back (finalize481 --fold-only),
+                   xrcheck438 + xr2_438, tablefix -> finalize -> tablefix, UNITS.
+  zs481.py / zsrun481.sh  NF344's VC7.1 `cl /Zs` precheck (ruling D1), LANDVERIFY_WORK redirected to work/lvzs. Control run: a broken
+                   file gives ZS_FAIL rc=2 with the C2065 / C2059 errors, a good one ZS_OK (work/zs_ctl.log).
+  symcache_seed481.py  seeds ref_scan's source-hash symbol cache (work/symcache/<sha1>.syms) from an earlier census payload + wd.
+  abicut481.py     R481-3 cut by script (`ret N` of the target v each spelling's stack cleanup); evidence/abicut.tsv.
+  ref_scan.py      + the symbol cache: key = sha1(source path + compiler flags + text); CACHE481_RESET=1 rebuilds it.
+  ast481.py        + sha1 of each source (the generator refuses a row whose source changed since the locator ran); + the enclosing
+                   function of every data reference (DATA friend lines).
+  gen481.py        + GEN481_MODES route filter; AST481 input; R481-1 split (scalar / pointer: the PDB type with no cast; a class with a
+                   shared header: residue for the class-port route; else the pun); destructor calls (`p->Q::~Q()` on a bodiless
+                   `virtual ~Q();`) with a destructor-identity guard; nested-class guard (an outer scope that is a PDB class); DATA friend
+                   lines for protected / private static data; a row array of T bound to a PDB T: `(&Q::M)` (const_cast when the PDB
+                   element is const); one bodiless declaration per class (later ones folded in); a top-level forward declaration with the
+                   PDB class-key no longer blocks the bodiless definition; duplicate member inserts deduped; a stand-in that is a member
+                   of a class-template instance is template residue; NF281 D1 friend checks (class in pdb_class_keys and the row's own proven
+                   class; a free-function friend only as the row's agree_pdb self name). Backups gen481_v1..v6.py.
+  xr2_438.py       a row with no new object (SRC_FAIL) keeps its BAD line instead of crashing the batch.
+  finalize481.py   --fold-only.
+  triage481.py     gen14 (TRIAGE_GEN), batch renames checked first, b4 counted as landed, class-port lines for NF482, R481-7 suspects.
+  pull481.py       take rows out of an ungated batch (files via clean.py, census symbols rebuilt, locks released) and log them in
+                   batches/PULLED.tsv; finalize481 forces a HOLD for any PULLED row of an already-gated batch.
+  recensus481.sh   rerun the census (scope-token candidates) for gated batches, then refin481.sh.
+  ref_scan.py      round 2: a candidate source must also name every scope token of the mangled name that no shared header names
+                   (superset kept; checked against every round-1 REFS address); `--dry` prints candidate counts / rows, no compile.
+  dtorsym481.py    destructor-call rows: the new object adds no ??_G / ??_E / ??_7 over HEAD (b6 evidence/dtorsym.txt).
+  linkv481.py      round 2: implements its docstring's exception (an old name still bound only by batch rows that do not rename it).
+  xr2_438.py       round 2: a DIR32 value is resolved as retail value minus the addend the new object stores at that offset (a member
+                   displacement such as `[obj+0x54]`), then must equal the target exactly.
+  summ481.py       batch table + HOLD reasons for NOTES; notes481.sh assembles NOTES.md from work/notes_*.md and summ481.
+
+NF485 (2026-11-29). All NF481 tools copied with agentNF481 -> agentNF485 and lock owner NF481 -> NF485 (nf.py, rebind443.py,
+finalize481.py, pull481.py, ref_scan*.py, sel481.py, predef481.sh, gates481.sh). New:
+  open485.py       which STATUS.tsv lines are still open at HEAD: <status.tsv> <trk_rec.json> <classified.tsv> [status filter].
+  ast485.py        ast481 + `-Wno-address-of-temporary` and the clang-only "deleted function ... cannot override" errors moved to
+                   msvc_errs, so rows using MSVC extensions get located (the row precheck then goes NF300 D1 / NF305 Q2: cl /Zs and the
+                   same clang error on HEAD). Also reads CLASSIFIED=<tsv>.
+  strictpair485.sh the r449d strict check: vland --recheck-landed with LANDVERIFY_STRICT_HEADERS=1 on runpair481's HEAD / new payloads.
+  master485.sh     master481 without the vland pair (run runpair481 + strictpair485 first): census -> objgate -> name_gate -> pk / link /
+                   xrcheck -> xr2 -> linkv -> tablefix -> finalize -> tablefix -> UNITS.
+  abicut485.py     R481-3 cut: abicut481 + `@x@N` C fastcall names, by-value class sizes (struct_layouts_egor), VC7.1 __fastcall rule
+                   (only integral / pointer args in ecx / edx; class by value and float on the stack), a tail jmp followed, and a register
+                   check (does the callee read ecx / edx before writing them) that splits BOTH lines. evidence/abicut485.tsv.
+  dtorid485.py     R481-7 destructor identity: caller catalog class, vftables the target stores (rtti-vtables), RTTI base relation, PDB
+                   name sets for the caller class's own destructor; sweep of T1 ??1 spellings on several targets. evidence/dtorid485.tsv,
+                   dtor_multi485.tsv.
+  status485.py     STATUS.tsv for every line NF485 touched: batch verdicts (c1 / c2 and their _hold dirs), gen15 residue reasons, the
+                   R481-7 dtorid485 and R481-3 abicut485 verdicts, the R481-11 line.
+  CHANGED (NF485): finalize481.py: RESULTS reasons say "NF485 <b>" and end "r449d strict: no PASS -> HEADER_POLICY flip; callee targets
+                   <addr>". There is no `; target` (these are not binder rows, so the lander checks each row's own self symbol, and every
+                   `new` is the full decorated self symbol from the compiled object). tablefix481.py: notes say "NF485 <b>".
+
+NF487 (2026-11-29). Tools copied from NF485 with agentNF485 / agentNF481 -> agentNF487 and lock owner NF487. New:
+  gen487.py        gen481 + fixes and shapes:
+                   (1) `@x@N` C fastcall types: the `__attribute__((fastcall))` suffix is stripped before the parameters are split (the
+                       greedy regex had put it into the last parameter, so every one-object `@x@4` stand-in failed the objarg test);
+                   (2) objarg shape: a virtual P is called qualified (`Q::M`), as the MEMBER path does;
+                   (3) M2F: a thiscall stand-in with no parameters -> P __fastcall free / static taking the object (pointer / reference),
+                       or a parameterless static when the call object is `this`;
+                   (4) STD2FAST: __stdcall stand-in -> static __fastcall P when every P parameter is stack-passed under the VC7.1 rule;
+                   (5) NESTDTOR: R481-7 base-destructor lines (env R4817=<file of "caller target">) on a nested PDB class get an outer
+                       bodiless class;
+                   (6) ADDR (R485-2 pilot, env ADDR_ROWS=a,b): an address-taken allocator -> reinterpret_cast<row pointer>(&Q::Alloc);
+                   (7) precise decline reasons for stdcall / cdecl / `@x@0` stand-ins (no object at the call site);
+                   (8) forward declarations for the new shapes use the row's own class key when the row defines the type later.
+                   PLAN mode column carries +M2F / +STD2FAST / +NESTDTOR / +ADDR. Backups gen487_v1 / v2.
+                   Regression control: on NF485's locator output, every gen481 PLAN line and row file reproduces byte-identically.
+  s1res487.py      generator residue restricted to the step-1 lines (NF485 abicut485 + R481-7), with the abicut verdict.
+  strictpull487.py after strictpair485: rows strict PASS -> HEADER_POLICY are appended to batches/PULLED.tsv (finalize forces HOLD) and the
+                   census symbol list is rebuilt without them.
+  chain487.sh      strictpair485 -> strictpull487 -> master485, serial (run runpair481 first).
+  evid487.sh       copies a batch's gate logs from work/ into batches/<b>/evidence.
+  triage487.py     TRIAGE.tsv for the 159 residue-next lines: EXT / PORT / RESEARCH / BATCH / HELD with the gen487 reason.
+  status487.py     STATUS.tsv for every line NF487 touched.
