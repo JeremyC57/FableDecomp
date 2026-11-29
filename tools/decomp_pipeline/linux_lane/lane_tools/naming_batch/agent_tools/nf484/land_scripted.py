@@ -14,6 +14,7 @@ Steps, in order (nothing is committed; the coordinator writes the README / HANDO
   3. recheck.py + vland --recheck-landed on the landed tree (timeout 900), and the graded symbol of every object must be the run's new
      symbol; any failure restores that row's HEAD source and holds it;
   4. a binder run (access_fix.py --binders) also applies its TABLE_CHANGES.tsv for the landed callers (apply_table.py);
+  4b. replace each landed row's rebuild/oracles/self_symbols.tsv line(s) with the symbol and status its landing grade measured (F507-3);
   5. write rebuild/candidates/manual/batches/<batch>/ (RESULTS.tsv, rows.txt, rows_held.txt, logs/recheck.log), append the run's REJECT
      rows to T3_PORT_QUEUE.tsv as <queue tag>, release the locks (naming_batch/clean.py).
 A unit_fix.py run carries UNITS.tsv (address, unit[, ...]): a unit lands whole or not at all (held or failed member -> every member restored / held).
@@ -163,6 +164,31 @@ for u in {unit[a] for a in bad if a in unit}:
             bad.append(a); held[a] = f"unit {u}: a member failed the landing recheck"
             restore(a)
 land = [a for a in land if a not in bad]
+# self_symbols.tsv (F507-3, R507-4): each landed row's measured self, read from its own landing grade the way lane_tools/self_symbols.py
+# reads it (the object's function that matches the row's `// Leaf:`, else the largest); the row's existing line(s) are replaced in place,
+# else one line is appended. vtproof reads the first line per address and the tracker the last, so both see the new symbol.
+def self_lines(rows):
+    sp = "rebuild/oracles/self_symbols.tsv"
+    if not rows or not os.path.exists(sp): return 0
+    new = {}
+    for a in rows:
+        o = f"{wdir[a]}/{a[:2]}/{a[2:4]}/{a}/{a}.obj"; g = st.get(a, ("NOT_GRADED", "-"))
+        src = open("rebuild/src/compiled/" + ent[a]["Source"], encoding="utf-8", errors="replace").read()
+        lm = re.search(r"^//\s*Leaf:\s*(\S+)", src, re.M); lg = lm.group(1) if lm else acc[a][3]
+        if not os.path.exists(o) or not g[0].startswith(("MATCH", "RELOCATION_MATCH")): continue
+        with contextlib.redirect_stderr(io.StringIO()): s = V.obj_text(o, lg)[2]
+        if s: new[a] = f"{a}\t{s}\t{g[0]}\t{lg}"
+    ls = open(sp, encoding="utf-8").read().splitlines(); seen = set(); out = []
+    for l in ls:
+        k = l.split("\t", 1)[0].lower()
+        if k in new:
+            if k in seen: continue
+            seen.add(k); out.append(new[k])
+        else: out.append(l)
+    out += [new[a] for a in sorted(new) if a not in seen]
+    open(sp, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    return len(new)
+print("self_symbols:", self_lines(land))
 B = f"rebuild/candidates/manual/batches/{batch}"; os.makedirs(f"{B}/logs", exist_ok=True)
 shutil.copyfile(f"{run}/RESULTS.tsv", f"{B}/RESULTS.tsv")
 with open(f"{B}/logs/recheck.log", "w") as lo:
