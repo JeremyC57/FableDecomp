@@ -8,7 +8,8 @@ usage (repo root, lane env sourced, S set): python3 -u land_scripted.py <run dir
 Steps, in order (nothing is committed; the coordinator writes the README / HANDOFF / claims line and commits):
   1. reservations: an accepted address is HELD when it is in T3_PORT_QUEUE.tsv's address column or a unit column (NF316 Q3), under a live
      lane lock ($S/w22/nflocks/<addr>/owner not `released`), or named by an open (not done / released) COORDINATION_CLAIMS.tsv line;
-  2. lock the rest as COORD and copy <run>/rows/<addr>.cpp over the landed source;
+  2. lock the rest as COORD and copy <run>/rows/<addr>.cpp over the landed source, and <run>/tests/<addr>_test.cpp over the row's
+     TestSource when it differs (a held or failed row restores both);
      --fix-unsigned-pad restores `unsigned char` on a pad that an older access_fix.py (before 2026-11-23 evening) shrank as `char`;
   3. recheck.py + vland --recheck-landed on the landed tree (timeout 900), and the graded symbol of every object must be the run's new
      symbol; any failure restores that row's HEAD source and holds it;
@@ -83,7 +84,7 @@ def hold_units(why_of):
             if unit.get(a) == u and a not in held: held[a] = f"unit {u} member held"
 hold_units(dict(held))
 land = sorted(a for a in acc if a not in held)
-orig = {}
+orig = {}; orig_test = {}
 for a in land:
     d = f"{S}/w22/nflocks/{a}"; os.makedirs(d, exist_ok=True); open(d + "/owner", "w").write("COORD\n")
     dst = "rebuild/src/compiled/" + ent[a]["Source"]; orig[a] = open(dst, encoding="utf-8").read()
@@ -92,6 +93,14 @@ for a in land:
         for m in re.finditer(r"\bunsigned\s+char\s+(\w+)\s*\[", orig[a]):
             new = re.sub(r"(?<!unsigned )\bchar(\s+" + m.group(1) + r"\s*\[)", r"unsigned char\1", new)
     open(dst, "w", encoding="utf-8").write(new)
+    # a run's edited test (<run>/tests/<addr>_test.cpp) lands with its row and is restored with it (landing nf504 d1, 2026-11-29)
+    tsrc = f"{run}/tests/{a}_test.cpp"; tdst = "rebuild/tests/" + ent[a].get("TestSource", "") if ent[a].get("TestSource") else ""
+    if tdst and os.path.exists(tsrc) and os.path.exists(tdst):
+        cur = open(tdst, encoding="utf-8").read(); tn = open(tsrc, encoding="utf-8").read()
+        if tn != cur: orig_test[a] = cur; open(tdst, "w", encoding="utf-8").write(tn)
+def restore(a):
+    open("rebuild/src/compiled/" + ent[a]["Source"], "w", encoding="utf-8").write(orig[a])
+    if a in orig_test: open("rebuild/tests/" + ent[a]["TestSource"], "w", encoding="utf-8").write(orig_test.pop(a))
 W = f"{S}/land_{batch}"
 # includers outside the run: rows that compile a landed row's file (thin / fold); an edit to that file re-grades them
 inc_of = {}
@@ -131,7 +140,7 @@ for a in land:
     anon = acc[a][3].endswith("?A0x") and re.sub(r"(\?A0x)[0-9a-f]{8}.*", r"\1", sym) == acc[a][3]
     if not (g[0].startswith(("MATCH", "RELOCATION_MATCH")) and g[1] == "PASS" and (binder or sym == acc[a][3] or anon)):
         bad.append(a); held[a] = f"landing recheck {g} symbol {sym}"
-        open("rebuild/src/compiled/" + ent[a]["Source"], "w", encoding="utf-8").write(orig[a])
+        restore(a)
 inc_res = []
 for i, owners in sorted(inc_of.items()):
     g = st.get(i, ("NOT_GRADED", "-")); it = open("rebuild/src/compiled/" + ent[i]["Source"], encoding="utf-8", errors="replace").read()
@@ -147,12 +156,12 @@ for i, owners in sorted(inc_of.items()):
     for a in sorted(owners):
         if a in bad: continue
         bad.append(a); held[a] = f"includer {i} regrade {g} symbol {sym}"
-        open("rebuild/src/compiled/" + ent[a]["Source"], "w", encoding="utf-8").write(orig[a])
+        restore(a)
 for u in {unit[a] for a in bad if a in unit}:
     for a in land:
         if unit.get(a) == u and a not in bad:
             bad.append(a); held[a] = f"unit {u}: a member failed the landing recheck"
-            open("rebuild/src/compiled/" + ent[a]["Source"], "w", encoding="utf-8").write(orig[a])
+            restore(a)
 land = [a for a in land if a not in bad]
 B = f"rebuild/candidates/manual/batches/{batch}"; os.makedirs(f"{B}/logs", exist_ok=True)
 shutil.copyfile(f"{run}/RESULTS.tsv", f"{B}/RESULTS.tsv")
