@@ -214,3 +214,4 @@ baseline at the same commit; 0 new splits each and combined.
 
 - **Combined:** agree_pdb 31,481, agree_std 5,223, agree_unverified 3,993, standin 8,557, unmeasured 17.
 - **Done:** 57.17% (was 56.93%).
+- **R498-8:** the 304 stale binder T3 lines are closed. Every address they name is absent from OPEN.tsv; the lines are kept in `naming/T3_CLOSED_R498.tsv`. The queue is now 3,636 lines. Tracker: 0 new splits.

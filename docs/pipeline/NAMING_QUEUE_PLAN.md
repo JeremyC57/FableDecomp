@@ -73,8 +73,11 @@ NF498's twelve streams (`pending/2026-11-29_nf498_handback/STREAMS.md`, `FAMILIE
 small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct name at every address and closes by counting (R498-2).
 
 **T3 queue.**
-- 3,940 lines: 408 stale (`T3_AUDIT.tsv`). The 304 `stale:done_binder` lines close once each named address is checked absent from
-  OPEN.tsv (R498-8); the 98 others wait for a per-line check. The rest end closed, or tagged with the package that answers them.
+- 3,940 lines at NF498's audit: 408 stale (`T3_AUDIT.tsv`).
+  - The 304 `stale:done_binder` lines are closed (R498-8), after a mechanical check that every address they name is absent from
+    OPEN.tsv. They are kept in `naming/T3_CLOSED_R498.tsv` so a close can be undone. The queue is now 3,636 lines.
+  - The 98 `stale:done_other` lines wait for a per-line check.
+  - The rest end closed, or tagged with the package that answers them.
 
 **Where the current holds go.**
 - To package 10: the libpk losers (R494-1) and the SalFrame `sal_round` unit (`pending/2026-11-29_nf497_handback/SAL_ROUND.md`).
