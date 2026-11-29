@@ -19637,14 +19637,19 @@ address	symbol	status	leaf_given
 00a673a0	?CMouse_SetHasInputFocus@@YGXH@Z	MATCH	SetHasInputFocus
 00a673b0	??_GCMouse@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00a673e0	??0CVolume@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CVolume
-00a67410	?Unlock@CVolume@@QBEXXZ	MATCH	DoUnlock
+00a67410	?Unlock@CVolume@@QBEXXZ	MATCH	?Unlock@CVolume@@QBEXXZ
 00a67420	?ReleaseVolume@CVolume@@IAEXXZ	MATCH	
 00a67460	?Uninitialise@CVolume@@QAEX_N@Z	MATCH	?Uninitialise@CVolume@@QAEX_N@Z
+00a67480	?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ	RELOCATION_MATCH	?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ
 00a674b0	?GetDimensions@CVolume@@QBE?AUC3DVectorI@@XZ	MATCH	GetDimensions
 00a674e0	?GetByteLength@CVolume@@QBEKXZ	RELOCATION_MATCH	GetByteLength
 00a67670	?CopyFromVolume@CVolume@@QAEJPBVC3DBoxI@@ABV1@0K@Z	RELOCATION_MATCH	?CopyFromVolume@CVolume@@
 00a67730	??4CVolume@@QAEAAV0@ABV0@@Z	MATCH	??4CVolume
 00a67770	?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z	RELOCATION_MATCH	
+00a677d0	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z	MATCH	?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z
+00a67860	?CopyFromMemoryAutoSwizzle@CVolume@@QAEXPAXJJ@Z	RELOCATION_MATCH	?CopyFromMemoryAutoSwizzle@CVolume@@QAEXPAXJJ@Z
+00a67950	?Clear@CVolume@@QAEXABVCRGBColour@@@Z	RELOCATION_MATCH	?Clear@CVolume@@QAEXABVCRGBColour@@@Z
+00a67a20	?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z	RELOCATION_MATCH	?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z
 00a67da0	??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z	RELOCATION_MATCH	??0CVolume
 00a67dd0	??0CVolumeTexture@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CVolumeTexture
 00a67ea0	?GetVolumeLevel@CVolumeTexture@@QAE?AVCVolume@@I@Z	RELOCATION_MATCH	GetVolumeLevel

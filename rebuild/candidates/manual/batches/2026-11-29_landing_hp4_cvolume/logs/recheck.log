@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00a67410   MATCH            PASS   Unlock
+00a67480   RELOCATION_MATCH PASS   GetPixelFormat
+00a677d0   MATCH            PASS   Lock
+00a67860   RELOCATION_MATCH PASS   CopyFromMemoryAutoSwizzle
+00a67950   RELOCATION_MATCH PASS   Clear
+00a67a20   WARN STANDIN_LEAF ?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z (catalog CVolume::ClearArea; names another function)
+00a67a20   RELOCATION_MATCH PASS   ClearArea
+
+WINS: 6
+  00a67410 MATCH CVolume::?Unlock@CVolume@@QBEXXZ
+  00a67480 RELOCATION_MATCH CVolume::?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ
+  00a677d0 MATCH CVolume::?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z
+  00a67860 RELOCATION_MATCH CVolume::?CopyFromMemoryAutoSwizzle@CVolume@@QAEXPAXJJ@Z
+  00a67950 RELOCATION_MATCH CVolume::?Clear@CVolume@@QAEXABVCRGBColour@@@Z
+  00a67a20 RELOCATION_MATCH CVolume::?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z

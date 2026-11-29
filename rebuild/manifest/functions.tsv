@@ -37742,7 +37742,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a677d0	Lock	CVolume	__thiscall	CVolumeLockedBox	2	CVolume *,ulong	1	yes	accepted									
 00a67860	CopyFromMemoryAutoSwizzle	CVolume	__thiscall	void	4	CVolume *,void *,long,long	1	yes	accepted									
 00a67950	Clear	CVolume	__thiscall	void	2	CVolume *,CRGBColour *	1	yes	accepted									
-00a67a20	ClearArea	CVolume	__thiscall	void	3	CSurface *,C2DBoxI *,CRGBColour *	1	yes	accepted									
+00a67a20	DrawBox	CVolume	__thiscall	void	3	CSurface *,C2DBoxI *,CRGBColour *	1	yes	accepted									
 00a67da0	CVolume	CVolume	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
 00a67dd0	CVolumeTexture	CVolumeTexture	__thiscall	undefined	2	CVolumeTexture *,CVolumeTexture *	0	yes	accepted									
 00a67ea0	GetVolumeLevel	CVolumeTexture	__thiscall	void	3	CPlayer *,EPlayerMode,CProcessedInput *	1	yes	accepted									

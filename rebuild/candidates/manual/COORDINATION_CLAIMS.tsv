@@ -711,3 +711,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF497 NF496 follow-ups (CanRedefineAction Option S unit, Invoke_0099a410 thunks, access-only virtual rows, R496-3 pilot, sal_round research)	naming	done	handed back b1-b3 (8 rows) ready, b4 held (R496-3), SAL_ROUND research; landing nf497
 2026-11-29	A	HP4 booked header work (background-tree LOD row, CDefClassBase and script-base duplicates, CVolume header, friend units, CWorldMap follow-up, NF491 lines)	header	done	handed back 4 units (12 rows); bgtree, CSurface pair and friend units held; to HP5
 2026-11-29	A	NF499 split_fixable generator pilot (member renames), the T1-ready wave, vftable-unit evidence	naming	claimed	agent NF499, no header changes
+2026-11-29	A	HP5 header lane after HP4 (CVolume header rows, CSurface pair, made-up-class headers, friend units)	header	claimed	agent HP5 in a sandbox include tree; only HP5 may change rebuild/include

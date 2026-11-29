@@ -45,3 +45,22 @@ unit's orig rows, tests and the CWorldMap.h base were checked equal to HEAD.
 - Three prechecks shared a call with their compile.
 - HP4 took over the finished HP3's bgtree locks (now released).
 - One call carried a stray `rm` of a variable path; the permission layer denied it, so nothing ran.
+
+## CVolume.h (landed after the nine-row check, RHP4-4)
+- **Batch:** `2026-11-29_landing_hp4_cvolume`, the cvolume_header unit: 6 rows, 0 held.
+  - The rows are 0x00A67410 Unlock, 0x00A677D0 Lock, 0x00A67860 CopyFromMemoryAutoSwizzle, 0x00A67950 Clear, 0x00A67A20 DrawBox and
+    0x00A67480 GetPixelFormat.
+  - New header `engine/CVolume.h`, behind `FABLE_RETAIL_CVOLUME`.
+  - Lock is a noinline inline (pick-any) body, which clears the three-way `?Lock@CVolume@@` LNK2005 and the GetPixelFormat duplicate.
+- **The nine-row check:** HP4's nine rows are 0x009FCCF0, 0x009FCD10, 0x00A673E0, 0x00A67420, 0x00A67460, 0x00A674B0, 0x00A67730,
+  0x00A67770 and 0x00A67DA0. The coordinator graded them with vland `--recheck-landed`, before and after the header was put in place.
+  - **Land grade:** unchanged, MATCH / RELOCATION_MATCH PASS both times, with only a `SHARED_HEADER_AVAILABLE` warning.
+  - **Strict** (`LANDVERIFY_STRICT_HEADERS=1`): PASS -> HEADER_POLICY, as HP4 found.
+  - They are HP5's first item: ports onto the header.
+- **Catalog:** 0x00A67A20 is relabelled ClearArea -> DrawBox, in both the manifest and auto-re-candidates.
+  - `?DrawBox@CVolume@@QAEXABVC3DBoxI@@ABVCRGBColour@@@Z` is in Ego_r and FableWin.
+  - No other address claims it in the binding or self tables.
+- **Tracker:** 0 new splits and no status moved. The names were already agreed; the unit clears link duplicates.
+- **Note:** 0x00A67410's source file is still named `CVertexBufferWin32_DoUnlock_00a67410.cpp`, while its Leaf is
+  `?Unlock@CVolume@@QBEXXZ` (both PDB sets). Renaming the file is catalog hygiene for a later pass.
+- **Link on the landed tree** (coordinator): the 12 rows + 8 definers recompiled from HEAD, all MATCH / RELOCATION_MATCH. One /FORCE link (C31W link_dups.py) finds **0 duplicates** (HP4 measured 7 on the old HEAD).

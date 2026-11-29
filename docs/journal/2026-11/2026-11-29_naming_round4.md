@@ -229,3 +229,4 @@ baseline at the same commit; 0 new splits each and combined.
 - **CVolume.h** is landed separately, after the nine-row check (RHP4-4).
 - **Correction to R498-10** (advisor): some landed rows genuinely lack retail code, so the README's landed total includes rows the lane
   has never matched (FINDINGS_LOG).
+- **CVolume.h landed** (6 rows). The nine rows that model CVolume locally keep their land grade (vland before / after). Only strict flips them to HEADER_POLICY, and they are HP5's first item. The landed tree links clean: 20 objects, 0 duplicates. 0x00A67A20 is relabelled DrawBox. HP5 launched (CVolume rows, CSurface pair, made-up-class headers, friend units).

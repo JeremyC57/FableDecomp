@@ -22,31 +22,21 @@
 // Same-TU copy: CVolume::Lock is the retail TU-mate 0x00A677D0, written verbatim as the landed owner row over the owner's own D3D /
 //   CVolume declarations (the earlier noinline stand-in body is gone); it stays a call here, as in retail (`call 0A677D0h`), with no
 //   inline control.
+// Header port (HP4, 2026-11-29; the whole-set LNK2005 on ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z, HP2 landing): the local D3D /
+//   CVolumeLockedBox / CVolume models are replaced by the new engine/CVolume.h (FABLE_RETAIL_CVOLUME). The same-TU strong copy of
+//   CVolume::Lock 0x00A677D0 becomes the header's noinline inline body (FABLE_RETAIL_CVOLUME_LOCK_BODY): still visible to this TU, as
+//   retail's TU-mate was, but a pick-any COMDAT, so the five TU-mates no longer define it strongly. Leaf raw-equal HEAD v new.
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE
 #define FABLE_RETAIL_CPIXELFORMAT_CONVERTRGBTOPFDDATA_OUTOFLINE
+#define FABLE_RETAIL_CVOLUME
+#define FABLE_RETAIL_CVOLUME_LOCK_BODY
+#define FABLE_RETAIL_CVOLUME_DESC_ACCESSORS
 #include "engine/Direct3D9Types.h"
 #include "engine/CRGBColour.h"
 #include "engine/CPixelFormat.h"
-#include <string.h>
-#include "rebuild_abi.h"
-struct _GUID;struct IDirect3DDevice9;
-enum _D3DRESOURCETYPE{D3DRTYPE_VOLUME=2};enum _D3DPOOL{D3DPOOL_DEFAULT=0};
-struct _D3DVOLUME_DESC{_D3DFORMAT Format;_D3DRESOURCETYPE Type;unsigned long Usage;_D3DPOOL Pool;unsigned int Width,Height,Depth;};
-struct _D3DBOX{unsigned int Left,Top,Right,Bottom,Front,Back;};struct _D3DLOCKED_BOX{int RowPitch,SlicePitch;void*pBits;};
-struct IUnknown{virtual long __stdcall QueryInterface(const _GUID&,void**)=0;virtual unsigned long __stdcall AddRef()=0;virtual unsigned long __stdcall Release()=0;};
-struct IDirect3DVolume9:public IUnknown{virtual long __stdcall GetDevice(IDirect3DDevice9**)=0;virtual long __stdcall SetPrivateData(const _GUID&,const void*,unsigned long,unsigned long)=0;virtual long __stdcall GetPrivateData(const _GUID&,void*,unsigned long*)=0;virtual long __stdcall FreePrivateData(const _GUID&)=0;virtual long __stdcall GetContainer(const _GUID&,void**)=0;virtual long __stdcall GetDesc(_D3DVOLUME_DESC*)=0;virtual long __stdcall LockBox(_D3DLOCKED_BOX*,const _D3DBOX*,unsigned long)=0;virtual long __stdcall UnlockBox()=0;};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-#include "engine/C3DExtentsI.h"
-class CVolumeLockedBox{public:C3DExtentsI Dimensions;long RowPitch,SlicePitch;unsigned char*PMem;CVolumeLockedBox(){}CVolumeLockedBox(const CVolumeLockedBox&o):Dimensions(o.Dimensions),RowPitch(o.RowPitch),SlicePitch(o.SlicePitch),PMem(o.PMem){}};
-class CVolume:public CBaseClass{public:IDirect3DVolume9*PD3DVolume;virtual~CVolume();C3DExtentsI GetDimensions()const{_D3DVOLUME_DESC desc;PD3DVolume->GetDesc(&desc);return C3DExtentsI(desc.Width,desc.Height,desc.Depth);}CVolumeLockedBox Lock(unsigned long);CVolumeLockedBox ReadOnlyLock(unsigned long)const;void Unlock()const{PD3DVolume->UnlockBox();}CPixelFormat GetPixelFormat()const{_D3DVOLUME_DESC desc;PD3DVolume->GetDesc(&desc);return CPixelFormat(desc.Format);}unsigned long GetWidth()const{_D3DVOLUME_DESC desc;PD3DVolume->GetDesc(&desc);return desc.Width;}unsigned long GetHeight()const{_D3DVOLUME_DESC desc;PD3DVolume->GetDesc(&desc);return desc.Height;}unsigned long GetDepth()const{_D3DVOLUME_DESC desc;PD3DVolume->GetDesc(&desc);return desc.Depth;}void DrawBox(const class C3DBoxI& area,const CRGBColour& colour);};
+#include "engine/CVolume.h"
 class C3DBoxI { public: long Left, Top, Right, Bottom, Front, Back; };
-FABLE_STATIC_ASSERT(sizeof(C3DExtentsI)==12);FABLE_STATIC_ASSERT(sizeof(CVolumeLockedBox)==24);FABLE_STATIC_ASSERT(sizeof(CVolume)==8);
-// Fidelity: same-TU strong definition of 0x00A677D0 (retail TU-mate)
-CVolumeLockedBox CVolume::Lock(unsigned long flags){
- C3DExtentsI dimensions=GetDimensions();_D3DBOX box;box.Front=0;box.Top=0;box.Left=0;box.Bottom=dimensions.Y;box.Right=dimensions.X;box.Back=dimensions.Z;_D3DLOCKED_BOX locked;
- if(PD3DVolume->LockBox(&locked,&box,flags)>=0){CVolumeLockedBox result;result.Dimensions=dimensions;result.RowPitch=locked.RowPitch;result.SlicePitch=locked.SlicePitch;result.PMem=(unsigned char*)locked.pBits;return result;}return CVolumeLockedBox();
-}
 void CVolume::DrawBox(const C3DBoxI& area, const CRGBColour& colour)
 {
     CVolumeLockedBox locked = Lock(0);

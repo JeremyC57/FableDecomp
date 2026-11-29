@@ -618,3 +618,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R498-10: a landed row that grades DIFFER on the lane holds its Leaf. Before any repair pass, check the 24 were graded with their
       catalog flags and toolset (FINDINGS_LOG).
     - The tracker changes (R498-2, -3, -4, -9) land in one `tools:` commit, apart from any landing, with a per-rule trkcmp in the journal.
+  - **RHP4 (HP4):**
+    - RHP4-1: a row that still grades DIFFER never replaces a landed row, even a closer one. 0x00BF8810's 912 B attempt is filed in
+      pending with its residue. bgtree_private stays held. This is byte-matching work, outside the naming plan.
+    - RHP4-2: pick-any copies in HP1's 0x00430370 form and comment Leaf lines are accepted (RHP1-3 / RHP3-4, with strict-leaf
+      passing). A scaffolding helper that is not a retail function (MakeOne) may move into an anonymous namespace to clear a link
+      duplicate.
+    - RHP4-3: the 539-row MakeOne family is a Phase 6 link-hygiene pass, booked in the plan, and gets no T3 lines (a T3 line reserves
+      its rows).
+    - RHP4-4: a new header that removes real duplicate strong definitions lands even when its presence flips other rows from strict
+      PASS to HEADER_POLICY. The flipped rows are the next header pass's first item. This holds only when their land grade is
+      unchanged with the header in place.
+    - RHP4-5: a header copy that is shorter than its owner's is tested under RHP3-1 first (the owner's catalog flags), then routed to
+      Option S owned by that owner. Never edit a shared type on a guess.
+    - RHP4-6: a wchar_t header-edit T3 line closes once its R495-W registry line is applied. A line whose address stays split because
+      of a caller keeps its line, with the reason naming that caller.
+    - RHP4-7: a departure from the brief (over-cap compile batches, combined calls, lock takeovers from a finished agent) is accepted
+      when it is recorded in the landing README.
