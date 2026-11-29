@@ -8,8 +8,17 @@ enum ECombatSequenceType; enum ECombatSequenceInterruptionType;
 class CCombatSequenceBase {
 public:
     virtual ~CCombatSequenceBase();
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_VIRTUALS
+    // HP10 opt-in (2026-11-29, RHP8-4 / RHP9-6): the retail slot list of vftable 0x01278FEC (19 slots). Slots 1, 2 and 15 are
+    // _purecall (0x00BFEA08) in retail, so they are pure here; names and signatures from every descendant override at those slots
+    // (OnCreate 54 / GetName 64 / GetZone 64 of 64 classes, RHP7-10). OnCreate keeps its body (Ego_r.pdb + FableWin.pdb
+    // ?OnCreate@CCombatSequenceBase@@UAEXXZ, called qualified by the derived OnCreate rows): a pure virtual with a definition.
+    virtual void OnCreate() = 0;                                         // slot 1  _purecall
+    virtual CCharString GetName() const = 0;                             // slot 2  _purecall
+#else
     virtual void OnCreate();
     virtual CCharString GetName() const;
+#endif
     virtual ECombatSequenceType GetCombatSequenceType() const;
     virtual ECombatSequenceInterruptionType GetCombatSequenceInterruptionType() const;
     virtual bool IsInterruptable() const;
@@ -22,7 +31,11 @@ public:
     virtual bool IsValid() const;
     virtual bool IsToPreferSequenceWhenValid() const;
     virtual bool IsSequenceWithActions() const;
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_VIRTUALS
+    virtual unsigned long GetZone() const = 0;                           // slot 15 _purecall
+#else
     virtual unsigned long GetZone() const;
+#endif
 #ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE // NF325: retail access (RTTI vftable 0x01278FEC slots 16-18 + FableWin.pdb ?GetFramesToPredictTargetPosition@CCombatSequenceBase@@MBEJXZ, ?OnStart@..@@MAEXXZ, ?OnStop@..@@MAEXXZ)
 protected:
 #endif
