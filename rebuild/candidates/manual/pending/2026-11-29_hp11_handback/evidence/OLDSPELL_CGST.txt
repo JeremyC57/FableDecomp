@@ -1,0 +1,3 @@
+008d1440.obj D ?MsgIsHitByWithDecapitate@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z
+008d23c0.obj D ?MsgIsPresentedWithItem@CGameScriptThingMethods@@QBE_NAAVCCharString@@@Z
+008d1890.obj D ?MsgWhoHitMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ

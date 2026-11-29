@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00da7830	?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00f09950	?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+004aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	MATCH	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z

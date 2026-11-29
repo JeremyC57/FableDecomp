@@ -1,0 +1,173 @@
+cgst	008cfdf0	-	-	-	-	pairs_same hard_new=0
+cgst	008cfe20	-	-	-	-	pairs_same hard_new=0
+cgst	008d0610	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z	008d46d0	-	split_fixable	NO_SELF
+cgst	008d0610	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ	00704730	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ	split_fixable	SELF
+cgst	008d0610	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d0610	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+cgst	008d0610	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d0610	-	-	-	-	pairs_same hard_new=0
+cgst	008d0fb0	??0CCharString@@QAE@ABV0@@Z	0099ec30	??0CCharString@@QAE@ABV0@@Z	split_fixable	SELF
+cgst	008d0fb0	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+cgst	008d0fb0	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d0fb0	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind2@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@@@@Z	008d47a0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d0fb0	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind3@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@UCIsHitEventHitByThingWithScriptName@@@@@Z	008d4840	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d0fb0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d0fb0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d0fb0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d0fb0	-	-	-	-	pairs_same hard_new=0
+cgst	008d1130	??0CCharString@@QAE@ABV0@@Z	0099ec30	??0CCharString@@QAE@ABV0@@Z	split_fixable	SELF
+cgst	008d1130	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+cgst	008d1130	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d1130	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	split_fixable	SELF
+cgst	008d1130	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithNoWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z	008d48f0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithNoWeapon@?A0x550eec45@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithNoWeapon@?A0x550eec45@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d1130	?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind4@UCIsHitEventHitByThingWithScriptName@@UCEventFilter_HitEventWithWeapon@@UCIsEventCreatedBeforeOrOn@@UCIsEventCreatedAfter@@@@@Z	008d49b0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithWeapon@?A0x3e7c4f0c@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithWeapon@?A0x3e7c4f0c@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d1130	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d1130	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d1130	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d1130	?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ	004c7990	-	split_fixable	NO_SELF
+cgst	008d1130	-	-	-	-	pairs_same hard_new=0
+cgst	008d1330	??0CCharString@@QAE@ABV0@@Z	0099ec30	??0CCharString@@QAE@ABV0@@Z	split_fixable	SELF
+cgst	008d1330	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+cgst	008d1330	?GetEvent@EntityEventsMethods@@QBE_NPAPAUHitByEvent@@ABUBind4@@@Z	008d4a90	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitWithFlourish@?A0xa7e84afc@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitWithFlourish@?A0xa7e84afc@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d1330	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d1330	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d1330	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d1330	-	-	-	-	pairs_same hard_new=0
+cgst	008d15b0	??0CCharString@@QAE@ABV0@@Z	0099ec30	??0CCharString@@QAE@ABV0@@Z	split_fixable	SELF
+cgst	008d15b0	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+cgst	008d15b0	?GetBuildupTime@HitEventBase@@QBEMXZ	00810f30	?GetFloatThrough_0x08_0x2c_00810f30@_unattributed@@QAEMXZ	split_unknown	DIFF_AT_LANDED
+cgst	008d15b0	?GetEvent_008d4cd0@EntityEventsMethods@@QBE_NPAPAUHitByEvent@@ABUBind4@@@Z	008d4cd0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d15b0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d15b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d15b0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d15b0	-	-	-	-	pairs_same hard_new=0
+cgst	008d16d0	?GetFlourishEvent@EntityEventsMethods@@QAE_NPAPAUEventBase@@ABUBind2@@@Z	008d4d90	??$GetEvent@VCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d16d0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d16d0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d16d0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d16d0	-	-	-	-	pairs_same hard_new=0
+cgst	008d17b0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d17b0	?GetSuccessfulFlourishEvent@EntityEventsMethods@@QAE_NPAPAUEventBase@@ABUBind3@@@Z	008d4e30	??$GetEvent@VCEventHitThing@NEntityEvents@@V?$CFilter_Bind3@UCEventFilter_HitThingWithFlourish@?A0x006986ab@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitThing@NEntityEvents@@ABV?$CFilter_Bind3@UCEventFilter_HitThingWithFlourish@?A0x006986ab@@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@4@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d17b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d17b0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d17b0	-	-	-	-	pairs_same hard_new=0
+cgst	008d19a0	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+cgst	008d19a0	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d19a0	?Compare_00411570@@YIJPBD0@Z	00411570	-	split_fixable	NO_SELF
+cgst	008d19a0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d19a0	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+cgst	008d19a0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d19a0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d19a0	-	-	-	-	pairs_same hard_new=0
+cgst	008d1ca0	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+cgst	008d1ca0	??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	-	split_fixable	NO_SELF
+cgst	008d1ca0	?GDefStringTable@@3VCDefStringTable@@A	013ca828	-	split_fixable	NO_SELF
+cgst	008d1ca0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d1ca0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	009d49b0	-	split_fixable	NO_SELF
+cgst	008d1ca0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d1ca0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d1ca0	-	-	-	-	pairs_same hard_new=0
+cgst	008d1ef0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d1ef0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d1ef0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d1ef0	-	-	-	-	pairs_same hard_new=0
+cgst	008d1fd0	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+cgst	008d1fd0	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d1fd0	?Compare_00411570@@YIJPBD0@Z	00411570	-	split_fixable	NO_SELF
+cgst	008d1fd0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d1fd0	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+cgst	008d1fd0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d1fd0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d1fd0	-	-	-	-	pairs_same hard_new=0
+cgst	008d22d0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d22d0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d22d0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d22d0	-	-	-	-	pairs_same hard_new=0
+cgst	008d2540	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d2540	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d2540	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d2540	-	-	-	-	pairs_same hard_new=0
+cgst	008d27e0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d27e0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d27e0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d27e0	-	-	-	-	pairs_same hard_new=0
+cgst	008d28d0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d28d0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d28d0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d28d0	-	-	-	-	pairs_same hard_new=0
+cgst	008d29c0	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+cgst	008d29c0	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d29c0	?Compare_00411570@@YIJPBD0@Z	00411570	-	split_fixable	NO_SELF
+cgst	008d29c0	?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ	00810fc0	-	closed	NO_SELF
+cgst	008d29c0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d29c0	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+cgst	008d29c0	?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z	0040dce0	-	split_fixable	NO_SELF
+cgst	008d29c0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d29c0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d29c0	-	-	-	-	pairs_same hard_new=0
+cgst	008d2bb0	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+cgst	008d2bb0	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d2bb0	?Compare_00411570@@YIJPBD0@Z	00411570	-	split_fixable	NO_SELF
+cgst	008d2bb0	?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ	00810fc0	-	closed	NO_SELF
+cgst	008d2bb0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d2bb0	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+cgst	008d2bb0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d2bb0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d2bb0	-	-	-	-	pairs_same hard_new=0
+cgst	008d2d90	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+cgst	008d2d90	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d2d90	?Compare_00411570@@YIJPBD0@Z	00411570	-	split_fixable	NO_SELF
+cgst	008d2d90	?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ	00810fc0	-	closed	NO_SELF
+cgst	008d2d90	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d2d90	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+cgst	008d2d90	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d2d90	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d2d90	-	-	-	-	pairs_same hard_new=0
+cgst	008d2f80	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+cgst	008d2f80	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+cgst	008d2f80	?Compare_00411570@@YIJPBD0@Z	00411570	-	split_fixable	NO_SELF
+cgst	008d2f80	?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ	00810fc0	-	closed	NO_SELF
+cgst	008d2f80	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d2f80	?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+cgst	008d2f80	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d2f80	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d2f80	-	-	-	-	pairs_same hard_new=0
+cgst	008d3250	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3250	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3250	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3250	-	-	-	-	pairs_same hard_new=0
+cgst	008d3350	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3350	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3350	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3350	-	-	-	-	pairs_same hard_new=0
+cgst	008d3450	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3450	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3450	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3450	-	-	-	-	pairs_same hard_new=0
+cgst	008d3550	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3550	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3550	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3550	-	-	-	-	pairs_same hard_new=0
+cgst	008d3650	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3650	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3650	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3650	-	-	-	-	pairs_same hard_new=0
+cgst	008d3750	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3750	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3750	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3750	-	-	-	-	pairs_same hard_new=0
+cgst	008d3af0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3af0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3af0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3af0	-	-	-	-	pairs_same hard_new=0
+cgst	008d3bf0	??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	-	split_fixable	NO_SELF
+cgst	008d3bf0	??4CCharString@@QAEABV0@PBD@Z	0099efe0	??4CCharString@@QAEABV0@PBD@Z	split_fixable	SELF
+cgst	008d3bf0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3bf0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3bf0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3bf0	-	-	-	-	pairs_same hard_new=0
+cgst	008d3cf0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+cgst	008d3cf0	?HasEvent@EntityEventsMethods@@QAE_NABUBind3@@@Z	008d4f80	??$HasEvent@V?$CFilter_Bind3@VCIsEventOfType@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEventsMethods@@QBE_NABV?$CFilter_Bind3@VCIsEventOfType@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@Z	split_unknown	DIFF_AT_LANDED
+cgst	008d3cf0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+cgst	008d3cf0	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+cgst	008d3cf0	-	-	-	-	pairs_same hard_new=0

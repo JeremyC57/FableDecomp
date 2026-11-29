@@ -1,0 +1,4 @@
+graded False ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z -> ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 485 485
+DEF ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z - -> strong/code
+DEF ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z strong/code -> -

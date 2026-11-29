@@ -1,0 +1,4 @@
+graded False ?MsgHitFriendWithBareHands@CGameScriptThingMethods@@QBE_NXZ -> ?MsgHitFriendWithBareHands@CGameScriptThing@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 253 253
+DEF ?MsgHitFriendWithBareHands@CGameScriptThing@@UBE_NXZ - -> strong/code
+DEF ?MsgHitFriendWithBareHands@CGameScriptThingMethods@@QBE_NXZ strong/code -> -

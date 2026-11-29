@@ -1,0 +1,34 @@
+owner HP11 locks (address, reason)
+00da7830 item 3 (handed from HP10)
+008cfdf0 item 1 CGameScriptThing port
+008cfe20 item 1 CGameScriptThing port
+008d0610 item 1 CGameScriptThing port
+008d0fb0 item 1 CGameScriptThing port
+008d1130 item 1 CGameScriptThing port
+008d1330 item 1 CGameScriptThing port
+008d15b0 item 1 CGameScriptThing port
+008d16d0 item 1 CGameScriptThing port
+008d17b0 item 1 CGameScriptThing port
+008d19a0 item 1 CGameScriptThing port
+008d1ca0 item 1 CGameScriptThing port
+008d1ef0 item 1 CGameScriptThing port
+008d1fd0 item 1 CGameScriptThing port
+008d22d0 item 1 CGameScriptThing port
+008d2540 item 1 CGameScriptThing port
+008d27e0 item 1 CGameScriptThing port
+008d28d0 item 1 CGameScriptThing port
+008d29c0 item 1 CGameScriptThing port
+008d2bb0 item 1 CGameScriptThing port
+008d2d90 item 1 CGameScriptThing port
+008d2f80 item 1 CGameScriptThing port
+008d3250 item 1 CGameScriptThing port
+008d3350 item 1 CGameScriptThing port
+008d3450 item 1 CGameScriptThing port
+008d3550 item 1 CGameScriptThing port
+008d3650 item 1 CGameScriptThing port
+008d3750 item 1 CGameScriptThing port
+008d3af0 item 1 CGameScriptThing port
+008d3bf0 item 1 CGameScriptThing port
+008d3cf0 item 1 CGameScriptThing port
+00f09950 item 3 (second NEQ MsgIsHitBy copy in the census)
+004aab30 item 3 (HP7 cst_wrap_t3 self, with 0x00DA7830 / 0x00F09950)

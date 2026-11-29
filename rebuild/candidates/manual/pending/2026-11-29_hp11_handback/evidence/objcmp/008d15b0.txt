@@ -1,0 +1,4 @@
+graded False ?MsgIsHitByWithProjectileWeapon@CGameScriptThingMethods@@QBE_NABVCCharString@@AAM@Z -> ?MsgIsHitByWithProjectileWeapon@CGameScriptThing@@UBE_NABVCCharString@@AAM@Z
+leaf_raw_equal True leaf_masked_equal True 277 277
+DEF ?MsgIsHitByWithProjectileWeapon@CGameScriptThing@@UBE_NABVCCharString@@AAM@Z - -> strong/code
+DEF ?MsgIsHitByWithProjectileWeapon@CGameScriptThingMethods@@QBE_NABVCCharString@@AAM@Z strong/code -> -

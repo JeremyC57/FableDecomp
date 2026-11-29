@@ -1,0 +1,9 @@
+graded True ?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+leaf_raw_equal True leaf_masked_equal True 1269 1269
+DEF ??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CCPPointerImp@@QAE@ABU0@@Z pickany/code -> -
+DEF ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ - -> pickany/code
+DEF ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ - -> pickany/code
+DEF ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ - -> pickany/code
+BODY_DIFF ?IsAlive@CScriptThing@@UBE_NXZ 27 28
+BODY_DIFF ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z 20 17

@@ -1,0 +1,4 @@
+graded False ?MsgIsHitByWithFlourish@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z -> ?MsgIsHitByWithFlourish@CGameScriptThing@@UBE_NABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 267 267
+DEF ?MsgIsHitByWithFlourish@CGameScriptThing@@UBE_NABVCCharString@@@Z - -> strong/code
+DEF ?MsgIsHitByWithFlourish@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z strong/code -> -

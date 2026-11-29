@@ -1,0 +1,4 @@
+graded False ?MsgHitFriendWithMeleeWeapon@CGameScriptThingMethods@@QBE_NXZ -> ?MsgHitFriendWithMeleeWeapon@CGameScriptThing@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 246 246
+DEF ?MsgHitFriendWithMeleeWeapon@CGameScriptThing@@UBE_NXZ - -> strong/code
+DEF ?MsgHitFriendWithMeleeWeapon@CGameScriptThingMethods@@QBE_NXZ strong/code -> -

@@ -1,0 +1,4 @@
+graded False ?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThingMethods@@QBE_NXZ -> ?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 226 226
+DEF ?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ - -> strong/code
+DEF ?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThingMethods@@QBE_NXZ strong/code -> -

@@ -1,0 +1,4 @@
+graded False ?MsgIsKicked@CGameScriptThingMethods@@QBE_NXZ -> ?MsgIsKicked@CGameScriptThing@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 222 222
+DEF ?MsgIsKicked@CGameScriptThing@@UBE_NXZ - -> strong/code
+DEF ?MsgIsKicked@CGameScriptThingMethods@@QBE_NXZ strong/code -> -

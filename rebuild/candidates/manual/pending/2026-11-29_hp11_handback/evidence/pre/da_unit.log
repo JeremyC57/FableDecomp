@@ -1,0 +1,12 @@
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP11/work/da/run/004aab30.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP11/work/da/run/004aab30_test.cpp
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP11/work/da/run/00da7830.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP11/work/da/run/00da7830.cpp:158:37: error: deleted function '~CCorneredGuard' cannot override a non-deleted function
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP11/work/da/run/00f09950.cpp
+PASS rebuild/tests/00/4a/CScriptThing_MsgIsHitBy_004aab30_test.cpp
+FAIL rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp:160:37: error: deleted function '~CCorneredGuard' cannot override a non-deleted function
+TOOLCHAIN_ONLY rebuild/tests/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830_test.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71/include/ostream:51:16: error: invalid operands to binary expression ('fmtflags' (aka 'int') and 'ios_base
+PASS rebuild/src/compiled/00/f0/NScriptCQAmbushTradersScript_WatchForHeroAttackOnContact_00f09950.cpp
+PASS rebuild/tests/00/f0/NScriptCQAmbushTradersScript_WatchForHeroAttackOnContact_00f09950_test.cpp
+PASS rebuild/src/compiled/00/4a/CScriptThing_MsgIsHitBy_004aab30.cpp
+PASS rebuild/tests/00/4a/CScriptThing_MsgIsHitBy_004aab30_test.cpp
+PRE_DONE

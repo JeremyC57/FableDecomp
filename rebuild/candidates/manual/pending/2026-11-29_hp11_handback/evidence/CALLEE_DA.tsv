@@ -1,0 +1,28 @@
+da	00da7830	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	split_fixable	SELF
+da	00da7830	??0CScriptThing@@QAE@ABV0@@Z	004abe90	??0CScriptThing@@QAE@ABV0@@Z	split_fixable	SELF
+da	00da7830	??0CScriptThing@@QAE@XZ	006e7b40	-	closed	NO_SELF
+da	00da7830	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	00cdd450	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	closed	SELF
+da	00da7830	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+da	00da7830	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+da	00da7830	??2@YAPAXI@Z	00bfea1a	-	closed	NO_SELF
+da	00da7830	??H@YI?AVCCharString@@ABV0@0@Z	0099f570	-	closed	NO_SELF
+da	00da7830	??_7?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@6B@	012d771c	-	closed	NO_SELF
+da	00da7830	??_7CIsThingAlive@NScript@@6B@	012c32f0	-	closed	NO_SELF
+da	00da7830	??_7CScriptThing@@6B@	01238c8c	-	split_fixable	NO_SELF
+da	00da7830	?AddSpawnedFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@ABVCCharString@@@Z	00cb7e50	?Add@CGuiVarTransferStruct@@QAEXPAUCGuiVar@@ABVCCharString@@@Z	split_fixable	DIFF_AT_LANDED
+da	00da7830	?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z	00da71e0	-	closed	NO_SELF
+da	00da7830	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ	00f35b30	-	closed	NO_SELF
+da	00da7830	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	-	closed	NO_SELF
+da	00da7830	?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z	00cbe3ea	-	closed	NO_SELF
+da	00da7830	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00f35b10	-	split_fixable	NO_SELF
+da	00da7830	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0143e90c	-	split_fixable	NO_SELF
+da	00da7830	-	-	-	-	pairs_same hard_new=0
+da	00f09950	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	split_fixable	SELF
+da	00f09950	??1CBaseClass@@UAE@XZ	0099a2e0	-	split_fixable	NO_SELF
+da	00f09950	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+da	00f09950	??1CScriptThing@@UAE@XZ	004aa840	??1CScriptThing@@UAE@XZ	split_fixable	SELF
+da	00f09950	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+da	00f09950	??_7CScriptThing@@6B@	01238c8c	-	split_fixable	NO_SELF
+da	00f09950	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	?IsActiveThreadTerminating@@YIDPAUS@@@Z	split_fixable	DIFF_AT_LANDED
+da	00f09950	-	-	-	-	pairs_same hard_new=0
+da	004aab30	-	-	-	-	pairs_same hard_new=0

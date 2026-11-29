@@ -1,0 +1,4 @@
+graded False ?MsgIsHitBySpecialAbilityFrom@CGameScriptThingMethods@@QBE_NW4EHeroAbility@@ABVCCharString@@@Z -> ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 484 484
+DEF ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z - -> strong/code
+DEF ?MsgIsHitBySpecialAbilityFrom@CGameScriptThingMethods@@QBE_NW4EHeroAbility@@ABVCCharString@@@Z strong/code -> -

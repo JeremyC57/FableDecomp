@@ -1,0 +1,15 @@
+## set 0: 30 objects, duplicates 5 
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d1fd0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d29c0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2bb0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2d90.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2f80.obj 008d19a0.obj;
+## set 1: 31 objects, duplicates 6 
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d1fd0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d29c0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2bb0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2d90.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2f80.obj 008d19a0.obj;
+  DUP ?MsgHitEnemyWithMeleeWeapon@CGameScriptThing@@UBE_NXZ planted_008d3250.obj 008d3250.obj;
+## added by set 1: 1
+  NEWDUP ?MsgHitEnemyWithMeleeWeapon@CGameScriptThing@@UBE_NXZ planted_008d3250.obj 008d3250.obj;

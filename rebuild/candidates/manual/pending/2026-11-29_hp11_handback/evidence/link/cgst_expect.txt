@@ -1,0 +1,1 @@
+expected planted delta: +1 (?MsgHitEnemyWithMeleeWeapon@CGameScriptThing@@UBE_NXZ, the planted object's only strong external definition; its other D symbols are pick-any COMDATs)

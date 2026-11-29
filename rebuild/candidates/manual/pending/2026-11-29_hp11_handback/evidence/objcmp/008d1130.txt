@@ -1,0 +1,4 @@
+graded False ?MsgIsHitByWithWeapon@CGameScriptThingMethods@@QBE_NABVCCharString@@0@Z -> ?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z
+leaf_raw_equal True leaf_masked_equal True 499 499
+DEF ?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z - -> strong/code
+DEF ?MsgIsHitByWithWeapon@CGameScriptThingMethods@@QBE_NABVCCharString@@0@Z strong/code -> -

@@ -1,0 +1,8 @@
+HP11 item 5b: CEngineLandscapeRenderer ??_7 definers (VC7.1, catalog flags none, root_head; tools/vtread.py = vtproof's reader)
+row       variant  ??_7CEngineLandscapeRenderer@@6B@ (13 slots)       leaf
+00b6cab0  head     not emitted (default branch)                          -
+00b6cab0  virt     not emitted (the macro is inert without the branch)   raw-equal (30 B)
+00b67920  head     DTOR 1, EQ 7, PDB2 1, DIFF 4 (slots 1 3 4 9 = CEngineComponent's)
+00b67920  virt     DTOR 1, EQ 11, PDB2 1                                 raw-equal (1294 B); UND delta: 5 CEngineComponent:: -> CEngineLandscapeRenderer:: (slots 1 3 4 9 11)
+00b69000  head     DTOR 1, EQ 7, PDB2 1, DIFF 4
+00b69000  virt     DTOR 1, EQ 11, PDB2 1                                 raw-equal (8358 B); UND delta: the same 5

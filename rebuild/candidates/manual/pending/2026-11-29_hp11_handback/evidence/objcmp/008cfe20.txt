@@ -1,0 +1,4 @@
+graded False ?M@C_008cfe20@@QAEPAXXZ -> ?GetPos@CGameScriptThing@@UBEABVC3DVector@@XZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?GetPos@CGameScriptThing@@UBEABVC3DVector@@XZ - -> strong/code
+DEF ?M@C_008cfe20@@QAEPAXXZ strong/code -> -

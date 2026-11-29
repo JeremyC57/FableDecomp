@@ -1,0 +1,4 @@
+graded False ?MsgHitFriendWithRangedWeapon@CGameScriptThingMethods@@QBE_NXZ -> ?MsgHitFriendWithRangedWeapon@CGameScriptThing@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 246 246
+DEF ?MsgHitFriendWithRangedWeapon@CGameScriptThing@@UBE_NXZ - -> strong/code
+DEF ?MsgHitFriendWithRangedWeapon@CGameScriptThingMethods@@QBE_NXZ strong/code -> -

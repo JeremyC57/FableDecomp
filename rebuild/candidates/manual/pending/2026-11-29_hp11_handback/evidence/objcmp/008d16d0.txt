@@ -1,0 +1,4 @@
+graded False ?MsgPerformedFlourish@CGameScriptThingMethods@@QBE_NXZ -> ?MsgPerformedFlourish@CGameScriptThing@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 211 211
+DEF ?MsgPerformedFlourish@CGameScriptThing@@UBE_NXZ - -> strong/code
+DEF ?MsgPerformedFlourish@CGameScriptThingMethods@@QBE_NXZ strong/code -> -

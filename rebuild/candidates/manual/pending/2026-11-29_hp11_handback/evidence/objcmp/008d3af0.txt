@@ -1,0 +1,4 @@
+graded False ?MsgOnMoralityChanged@CGameScriptThingMethods@@QBE_NAAJ@Z -> ?MsgOnMoralityChanged@CGameScriptThing@@UBE_NAAJ@Z
+leaf_raw_equal True leaf_masked_equal True 244 244
+DEF ?MsgOnMoralityChanged@CGameScriptThing@@UBE_NAAJ@Z - -> strong/code
+DEF ?MsgOnMoralityChanged@CGameScriptThingMethods@@QBE_NAAJ@Z strong/code -> -

@@ -1,0 +1,10 @@
+address	item	reason	route	ruling
+009f2e70	5	the stand-in CSurface_Methods defines Uninitialise (0x009F2E20's self, a strong landed row) beside operator= and VC7.1 inlines it from the same TU: on CSurface the TU carries a second strong ?Uninitialise@CSurface@@QAEXXZ (LNK2005), or a pick-any copy over a strong owner	Option S unit owned by 0x009F2E20 (thin 0x009F2E70 row), ??4CSurface@@QAEAAV0@ABV0@@Z declared under a CSurface.h opt-in; then the Swizzle twins' descriptive lines go (RHP10-8 bracket)	R496-1 / R495-1
+008d04e0	1	CGameScriptThing row outside the generator shape: local_cbaseintelligentpointer	route: port the row's CBaseIntelligentPointer helper onto engine/CIntelligentPointer.h (its GetPTypedItem as a free inline over CBaseIntelligentPointer), then the generator	RHP10-2
+008d0c50	1	CGameScriptThing row outside the generator shape: flat_cscriptthing	route: port the row's CScriptThing use to the NSCRIPT branch first (its own leaf must stay raw-equal), then the generator	RHP10-2
+008d0e00	1	CGameScriptThing row outside the generator shape: flat_cscriptthing (as 0x008D0C50)	as 0x008D0C50	RHP10-2
+008d1b80	1	CGameScriptThing row outside the generator shape: flat_cscriptthing + scriptmethods_return	route: R489-3 class-type retype pilot (return the PDB CScriptThing by value) with the NSCRIPT port	RHP10-2
+008d1dd0	1	CGameScriptThing row outside the generator shape: flat_cscriptthing + scriptmethods_return (as 0x008D1B80)	as 0x008D1B80	RHP10-2
+008d21b0	1	CGameScriptThing row outside the generator shape: flat_cscriptthing + scriptmethods_return (as 0x008D1B80)	as 0x008D1B80	RHP10-2
+008d2610	1	CGameScriptThing row outside the generator shape: param_int_v_enum	route: R489-3 integer -> enum self retype with engine/EHeroAbility.h (an enum from its engine header), one row	RHP10-2
+008d0730	1	CGameScriptThing row outside the generator shape: standin_with_inline_helper	route: the helper as a free inline function over `const CGameScriptThing*` (generator option), then the same gates	RHP10-2

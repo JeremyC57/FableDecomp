@@ -1,0 +1,29 @@
+## set 0: 258 objects, duplicates 12 
+  DUP ??0CTimer@@QAE@XZ 00d56790.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00d9f6c0.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00db5330.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00de6c20.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00deb280.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00d56790.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00d9f6c0.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00db5330.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00de6c20.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00deb280.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00df2f90.obj 00d0a830.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 00e5f2b0.obj 00e2e520.obj;
+## set 1: 259 objects, duplicates 13 
+  DUP ??0CTimer@@QAE@XZ 00d56790.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00d9f6c0.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00db5330.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00de6c20.obj 00d0a830.obj;
+  DUP ??0CTimer@@QAE@XZ 00deb280.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00d56790.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00d9f6c0.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00db5330.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00de6c20.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00deb280.obj 00d0a830.obj;
+  DUP ??1CTimer@@QAE@XZ 00df2f90.obj 00d0a830.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 00e5f2b0.obj 00e2e520.obj;
+  DUP ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z planted_msgishitby.obj 00d16570.obj;
+## added by set 1: 1
+  NEWDUP ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z planted_msgishitby.obj 00d16570.obj;

@@ -1,0 +1,5 @@
+graded False ?M@S@@QAEDH@Z -> ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?M@S@@QAEDH@Z strong/code -> -
+DEF ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z - -> pickany/code
+DEF ?ReferenceScriptThingMsgIsHitBy@?A0x5f1280e0@@YA_NABVCScriptThing@@ABVCCharString@@@Z - -> strong/code

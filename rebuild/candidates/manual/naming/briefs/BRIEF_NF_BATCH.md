@@ -845,3 +845,18 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R505-6: an anchored initializer's thunk address comes from the owner's compiled `push offset _$E2` relocation and the retail push
       operand (einitev505.py), never a body match. The coordinator reruns it on the landed tree before admission, and checks for a
       duplicate key in einit_thunks.tsv.
+  - **RHP11 (HP11, derived-class slot headers; coordinator, 2026-11-29):**
+    - RHP11-1: inside a `_VIRTUALS` block, a slot that another opt-in of the same header already declares sits under `#ifndef <that
+      opt-in>`, proven by a probe with all the header's opt-ins defined. That is RHP8-4's form; folding the single-slot opt-ins in would
+      be a body change.
+    - RHP11-2: a slot name in one PDB set only is registered when a row self lands at that address, not before (`one-source:fablewin-pdb`).
+      For an override, the basis adds that the name is forced by the base slot's two-source name.
+    - RHP11-3: R490-3 covers a test that binds the row's symbol or includes its file. A self-contained flat test copy that passes stays,
+      as debt by class.
+    - RHP11-4: when RHP10-3 needs every copy EQ, a census row with a NEQ copy joins the unit, as required rather than extra (0x00F09950).
+      A T3 line the unit answers closes into T3_CLOSED (R504-3); otherwise pull and restore.
+    - RHP11-5: replacing a row's local helper model by a shared header's instance (`typedef CCountedPointer<CScriptThing>`) touches
+      only the row and is accepted. RHP9-4 protects shared headers. The definer link must include every landed row whose self is a
+      symbol the unit gains.
+    - RHP11-6: vtproof's scope check stands. An override slot must carry a symbol scoped to the derived class, and an inherited slot
+      must not.

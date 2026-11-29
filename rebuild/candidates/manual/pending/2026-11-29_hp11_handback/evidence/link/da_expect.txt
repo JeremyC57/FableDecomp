@@ -1,0 +1,1 @@
+expected planted delta: +1 duplicated symbol (?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z: the planted object's one strong external definition, against the unit's and the census rows' pick-any copies)

@@ -1,0 +1,6 @@
+graded True ?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 437 437
+DEF ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ - -> pickany/code
+DEF ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ - -> pickany/code
+BODY_DIFF ?IsAlive@CScriptThing@@UBE_NXZ 21 28
+BODY_DIFF ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z 20 17
