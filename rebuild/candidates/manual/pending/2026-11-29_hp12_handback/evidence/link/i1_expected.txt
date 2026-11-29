@@ -1,0 +1,1 @@
+planted copy of 0x008D2610's new object: expected +1 (its one strong external, ?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z)

@@ -1,0 +1,13 @@
+target	kind	row	detail
+008d04e0	candidate	008d0c50	names K, M and the target
+008d04e0	candidate	008d0e00	names K, M and the target
+008d04e0	text_K_M_only	-	6 rows name CGameScriptThingMethods and MsgIsKilledBy but neither the target nor a table line of it
+008d0c50	candidate	008d0e00	names K, M and the target
+008d0c50	candidate	008d29c0	names K, M and the target
+008d0c50	text_K_M_only	-	6 rows name CGameScriptThingMethods and MsgIsTriggeredBy but neither the target nor a table line of it
+008d0e00	text_K_M_only	-	4 rows name CGameScriptThingMethods and MsgIsUsedBy but neither the target nor a table line of it
+008d1b80	text_K_M_only	-	3 rows name CGameScriptThingMethods and MsgWhoTalkedToMe but neither the target nor a table line of it
+008d1dd0	text_K_M_only	-	3 rows name CGameScriptThingMethods and MsgWhoExpressedToMe but neither the target nor a table line of it
+008d21b0	text_K_M_only	-	3 rows name CGameScriptThingMethods and MsgWhoKnockedMeOut but neither the target nor a table line of it
+008d2610	text_K_M_only	-	4 rows name CGameScriptThingMethods and MsgPerformedSpecialAbility but neither the target nor a table line of it
+008d0730	text_K_M_only	-	4 rows name CGameScriptThingMethods and IsBeingCarriedBy but neither the target nor a table line of it

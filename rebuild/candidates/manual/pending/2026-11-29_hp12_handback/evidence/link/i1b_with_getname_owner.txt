@@ -1,0 +1,21 @@
+## set 0: 19 objects, duplicates 9 
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d04e0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d0c50.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d0e00.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d1fd0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d29c0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2bb0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2d90.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2f80.obj 008d19a0.obj;
+  DUP ?GetName@CScriptThing@@UBEABVCCharString@@XZ 004aa8b0.obj 008d0c50.obj;
+## set 1: 19 objects, duplicates 9 
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d04e0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d0c50.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d0e00.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d1fd0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d29c0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2bb0.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2d90.obj 008d19a0.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d2f80.obj 008d19a0.obj;
+  DUP ?GetName@CScriptThing@@UBEABVCCharString@@XZ 004aa8b0.obj 008d0c50.obj;
+## added by set 1: 0

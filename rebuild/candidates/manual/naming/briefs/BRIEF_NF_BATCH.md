@@ -877,3 +877,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       It does not mean every row naming the member.
     - R506-4: pkgate438's HEAD side read the wrong function when the leaf was renamed. Rows that passed the old version get the
       absolute R502-2 test (pk_all on the landed objects of their strict-debt rows) before the next regen.
+  - **RHP12 (HP12; coordinator, 2026-11-29):**
+    - RHP12-1: the Swizzle twins' descriptive lines stay while 0x009F2E70 is split (RHP10-8 needs a landed agree_pdb neighbour). The
+      route is its one stand-in binder 0x0082CD00 (`SMember10_14`), respelled to CSurface if the Ego_r layout of its containing class
+      puts a CSurface at that offset. The lines' removal and its +2 land with that unit.
+    - RHP12-2: a class in `ghidra_out/struct_layouts_egor.tsv` gets its header from gen_class_headers.py; that is not inventing one.
+      Every row that models the class locally is ported in the same pass, or the header flips it to HEADER_POLICY. A class with no
+      layout line keeps the local model copied from a landed row, booked as debt by class. CCombatSequenceDef has a layout (25 lines).
+    - RHP12-3: the MiniMap route is add-only declaration blocks, one opt-in per header, each declaration character-for-character in a
+      PDB set. Two selves are respelled first, as units with their callers: 0x00644179 (QBE) and 0x00643E52 GetRingAlpha. Re-pilot
+      with the 8-of-13 stop rule.
+    - RHP12-4: a parameter retype that includes the type's engine header is accepted (the shared-header rule), with leaf raw-equal,
+      only the self renamed, and no NEQ copy. The member name must be the PDB's (RenderLayer).
+    - RHP12-5: a planted copy that adds less than stated is accepted only when the HEAD link output shows the missing duplicate already
+      at HEAD.

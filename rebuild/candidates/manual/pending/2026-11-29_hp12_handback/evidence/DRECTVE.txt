@@ -1,0 +1,8 @@
+008d0c50 drectve EQUAL
+008d0e00 drectve EQUAL
+008d2610 drectve EQUAL
+008d04e0 drectve EQUAL
+008d0730 drectve EQUAL
+009f2e20 drectve EQUAL
+009f2e70 drectve EQUAL
+00b6b0b0 drectve EQUAL

@@ -1,0 +1,5 @@
+009f2e20 CSurface::Uninitialise MATCH
+OK   009f2e20 self   agree_pdb        ?Uninitialise@CSurface@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CSurface: #include "engine/CSurface.h"
+FAIL LOCAL_CLASS CSurfaceResource: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

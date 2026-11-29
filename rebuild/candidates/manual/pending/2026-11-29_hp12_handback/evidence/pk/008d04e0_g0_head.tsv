@@ -1,0 +1,9 @@
+# leaf ?MsgIsKilledBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_IsTargettedAtThing@@QAE@_K@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$IsThingOfType@UCThingRetail@@@@YA_NABQBUCThingRetail@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsTargettedAtThing@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?GetPTypedItem@CBaseIntelligentPointer@@QBEPAUCThingRetail@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsTargettedAtThing@@@Z

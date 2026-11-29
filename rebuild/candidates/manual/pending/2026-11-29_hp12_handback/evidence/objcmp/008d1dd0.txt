@@ -1,0 +1,8 @@
+graded False ?MsgWhoExpressedToMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ -> ?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+leaf_raw_equal True leaf_masked_equal True 273 273
+DEF ?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ - -> strong/code
+DEF ?MsgWhoExpressedToMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ strong/code -> -
+UND ?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ - new
+UND ?GetNullScriptThing@GameScriptThingManager@@QAE?AUScriptMethods@@XZ head -
+UND ?GetScriptThing@CThingNative@@QBE?AUScriptMethods@@XZ head -
+UND ?GetScriptThing@CThingNative@@QBE?AVCScriptThing@@XZ - new

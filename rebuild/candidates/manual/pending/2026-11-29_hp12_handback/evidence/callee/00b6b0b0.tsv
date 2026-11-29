@@ -1,0 +1,20 @@
+i5	00b6b0b0	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ	00988190	?DisablePixelShaders@CShaderRenderManagerDisablePixelShaderView@@QAEXXZ	split_fixable	DIFF_AT_LANDED
+i5	00b6b0b0	?DisableVertexShaders@CShaderRenderManager@@QAEXXZ	009880e0	-	closed	NO_SELF
+i5	00b6b0b0	?EnablePixelShaders@CShaderRenderManager@@QAEXXZ	00988110	?EnablePixelShaders@CShaderRenderManagerPixelShaderView@@QAEXXZ	split_fixable	DIFF_AT_LANDED
+i5	00b6b0b0	?EnableVertexShaders@CShaderRenderManager@@QAEXXZ	00987fe0	-	closed	NO_SELF
+i5	00b6b0b0	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	01436e8c	-	split_fixable	NO_SELF
+i5	00b6b0b0	?PostRenderClearRenderStates@CEngineLandscapeRenderer@@AAEXXZ	00b67510	-	closed	NO_SELF
+i5	00b6b0b0	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	00bdc060	?RenderBackground@CEngineLandscapeBackground@@QAEXXZ	split_fixable	DIFF_AT_LANDED
+i5	00b6b0b0	?RenderForeground@CEngineLandscapeMap@@QAEXXZ	00bdc2d0	?RenderForeground@CEngineLandscapeMap@@QAEXXZ	closed	SELF
+i5	00b6b0b0	?RenderSortedPatches@CEngineLandscapeRenderer@@AAEXXZ	00b68da0	-	closed	NO_SELF
+i5	00b6b0b0	?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ	00a05840	?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ	split_fixable	DIFF_AT_LANDED
+i5	00b6b0b0	?SetVertexShaderConstantLayout@CShaderRenderManager@@QAEXJ@Z	0098b5e0	-	closed	NO_SELF
+i5	00b6b0b0	?SetupBackgroundStates@CEngineLandscapeRenderer@@AAEXXZ	00b671a0	-	closed	NO_SELF
+i5	00b6b0b0	?SetupCommonStates@CEngineLandscapeRenderer@@AAEXXZ	00b67480	?SetupCommonStates@CEngineLandscapeRenderer@@AAEXXZ	closed	SELF
+i5	00b6b0b0	?SetupForegroundStates@CEngineLandscapeRenderer@@AAEXXZ	00b677d0	-	closed	NO_SELF
+i5	00b6b0b0	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc470	-	closed	NO_SELF
+i5	00b6b0b0	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc478	-	closed	NO_SELF
+i5	00b6b0b0	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc800	-	closed	NO_SELF
+i5	00b6b0b0	?SingletonInstance@CShaderRenderManager@@0V1@A	013bc801	-	closed	NO_SELF
+i5	00b6b0b0	?g_pRenderStateManager@@3PAVCRenderStateManager@@A	013cb508	-	split_fixable	NO_SELF
+i5	00b6b0b0	-	-	-	-	pairs_same hard_new=1

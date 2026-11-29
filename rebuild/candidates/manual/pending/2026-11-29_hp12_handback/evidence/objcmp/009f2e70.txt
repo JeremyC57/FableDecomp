@@ -1,0 +1,6 @@
+graded False ??4CSurface_Methods@@QAEAAU0@ABVCSurface@@@Z -> ??4CSurface@@QAEAAV0@ABV0@@Z
+leaf_raw_equal True leaf_masked_equal True 76 76
+DEF ??4CSurface@@QAEAAV0@ABV0@@Z - -> strong/code
+DEF ??4CSurface_Methods@@QAEAAU0@ABVCSurface@@@Z strong/code -> -
+DEF ?Uninitialise@CSurface@@QAEXXZ - -> strong/code
+DEF ?Uninitialise@CSurface_Methods@@QAEXXZ strong/code -> -

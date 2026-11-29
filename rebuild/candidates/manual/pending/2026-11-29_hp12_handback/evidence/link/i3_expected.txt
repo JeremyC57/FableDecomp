@@ -1,0 +1,1 @@
+planted: 0x009F2E70's new (thin) object beside the owner: expected +2 (its strong externals ?Uninitialise@CSurface@@QAEXXZ and ??4CSurface@@QAEAAV0@ABV0@@Z; the same TU twice)

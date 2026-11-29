@@ -1,0 +1,6 @@
+i1	008d0730	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+i1	008d0730	?Compare_00411570@@YIJPBD0@Z	00411570	-	split_fixable	NO_SELF
+i1	008d0730	?GetPCarriedByThing@CTCCarryable@@QBEPBVCThing@@XZ	00705170	-	closed	NO_SELF
+i1	008d0730	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+i1	008d0730	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+i1	008d0730	-	-	-	-	pairs_same hard_new=0

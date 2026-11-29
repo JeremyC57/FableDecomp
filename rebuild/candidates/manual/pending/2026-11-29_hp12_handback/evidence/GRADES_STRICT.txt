@@ -1,0 +1,31 @@
+008d04e0 g_head HEADER_POLICY - | SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h);SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h);SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h);SHARED_HEADER_AVAILABLE CThing (engine/CThing.h);
+008d04e0 g_new3 HEADER_POLICY - | SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h);SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h);SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h);SHARED_HEADER_AVAILABLE CThing (engine/CThing.h);
+008d0c50 g_head HEADER_POLICY - | SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h);SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h);SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h);SHARED_HEADER_AVAILABLE CThing (engine/CThing.h);
+008d0c50 g_new HEADER_POLICY - | SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h);SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h);SHARED_HEADER_AVAILABLE CThing (engine/CThing.h);
+008d0e00 g_head HEADER_POLICY - | SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h);SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h);SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h);SHARED_HEADER_AVAILABLE CThing (engine/CThing.h);
+008d0e00 g_new HEADER_POLICY - | SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h);SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h);SHARED_HEADER_AVAILABLE CThing (engine/CThing.h);
+008d2610 g_head RELOCATION_MATCH PASS | 
+008d2610 g_new RELOCATION_MATCH PASS | 
+008d0730 g_head HEADER_POLICY - | SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h);
+008d0730 g_new3 HEADER_POLICY - | SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h);
+009f2e20 g3_head HEADER_POLICY - | SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h);
+009f2e20 g3_new MATCH PASS | 
+009f2e70 g3_head MATCH PASS | 
+009f2e70 g3_new MATCH PASS | 
+00b6b0b0 g5_head HEADER_POLICY - | SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h);SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h);SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h);SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h);
+00b6b0b0 g5_new HEADER_POLICY - | SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h);SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h);SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h);SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h);
+# non-strict (STRICT=0) parity
+008d04e0 g0_head RELOCATION_MATCH PASS
+008d04e0 g0_new2 RELOCATION_MATCH PASS
+008d0c50 g0_head RELOCATION_MATCH PASS
+008d0c50 g0_new RELOCATION_MATCH PASS
+008d0e00 g0_head RELOCATION_MATCH PASS
+008d0e00 g0_new RELOCATION_MATCH PASS
+008d0730 g0_head RELOCATION_MATCH PASS
+008d0730 g0_new2 RELOCATION_MATCH PASS
+009f2e20 g3_head0 MATCH PASS
+009f2e20 g3_new0 MATCH PASS
+009f2e70 g3_head0 MATCH PASS
+009f2e70 g3_new0 MATCH PASS
+00b6b0b0 g5_head0 RELOCATION_MATCH PASS
+00b6b0b0 g5_new0 RELOCATION_MATCH PASS

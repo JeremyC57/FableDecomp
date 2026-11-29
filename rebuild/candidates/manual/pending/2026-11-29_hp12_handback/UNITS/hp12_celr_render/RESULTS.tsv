@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b6b0b0	ACCEPT	?Render@CEngineLandscapeRenderer@@QAEXABUCEngineRenderParams@@@Z	?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	HP12 item 5: CEngineLandscapeRenderer slot 4 self respell (R482-2 / R484-1 / R489-3)

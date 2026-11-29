@@ -1,0 +1,10 @@
+# leaf ?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?GetEvents@CThingNative@@QAEPAVCTCEntityEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@PointerView@@QBEPAUCThingNative@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?LastFrame@@YAJPAUActiveQuest@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?CurrentFrame@@YAJPAUActiveQuest@@@Z
+EQ	EQ	004aa8b0	b,c	pickany	18	18	n	n	?GetName@CScriptThing@@UBEABVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

@@ -1,0 +1,1 @@
+planted copy of 0x00B6B0B0's new object: expected +N where N = its strong external definitions (the self ?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z only; the other D symbols are pick-any)

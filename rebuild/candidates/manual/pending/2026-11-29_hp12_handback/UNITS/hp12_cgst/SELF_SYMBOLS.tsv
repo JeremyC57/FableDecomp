@@ -1,0 +1,6 @@
+address	symbol	status	leaf_given
+008d04e0	?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d0c50	?MsgIsTriggeredBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	?MsgIsTriggeredBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d0e00	?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d2610	?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z	RELOCATION_MATCH	?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z
+008d0730	?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z

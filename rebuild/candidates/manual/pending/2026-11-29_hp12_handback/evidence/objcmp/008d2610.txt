@@ -1,0 +1,4 @@
+graded False ?MsgPerformedSpecialAbility@CGameScriptThingMethods@@QBE_NH@Z -> ?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z
+leaf_raw_equal True leaf_masked_equal True 235 235
+DEF ?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z - -> strong/code
+DEF ?MsgPerformedSpecialAbility@CGameScriptThingMethods@@QBE_NH@Z strong/code -> -

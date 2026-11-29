@@ -1,0 +1,10 @@
+HP12 locks (owner HP12), held for the coordinator's landing of UNITS/:
+008d04e0	item 1	UNITS/hp12_cgst
+008d0c50	item 1	UNITS/hp12_cgst
+008d0e00	item 1	UNITS/hp12_cgst
+008d2610	item 1	UNITS/hp12_cgst
+008d0730	item 1	UNITS/hp12_cgst
+009f2e20	item 3	UNITS/hp12_csurface (Option S owner)
+009f2e70	item 3	UNITS/hp12_csurface (thin row)
+00b6b0b0	item 5	UNITS/hp12_celr_render
+Released (held rows, not handed back edited): 008d1b80 008d1dd0 008d21b0.

@@ -1,0 +1,5 @@
+graded False ?MsgIsKilledBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z -> ?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 299 299
+DEF ?GetPTypedItem@CBaseIntelligentPointer@@QBEPAUCThingRetail@@XZ pickany/code -> -
+DEF ?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z - -> strong/code
+DEF ?MsgIsKilledBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z strong/code -> -

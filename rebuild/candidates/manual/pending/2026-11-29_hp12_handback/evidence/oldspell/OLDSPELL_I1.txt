@@ -1,0 +1,8 @@
+RHP6-2 old-spelling census, item 1 (8 respelled selves, scope CGameScriptThingMethods, a made-up scope):
+- oldspell_census.py (OLDSPELL_I1.tsv): text candidates 0x008D0C50 / 0x008D0E00 (unit rows) and 0x008D29C0 (HP11 CGST unit row).
+- Landed sources naming CGameScriptThingMethods: 16 (008d04e0 008d0730 008d08a0 008d0c50 008d0e00 008d0fb0 008d1130 008d1440
+  008d1890 008d1b80 008d1dd0 008d21b0 008d23c0 008d2610 008d29c0 008d3dd0). Those naming one of the 8 respelled members outside the
+  unit: only 0x008D1890 (a full slot list).
+- Compiled objects read (objsyms.py, U lines): the 8 unit rows' HEAD objects (this folder), the 30 CGST HEAD objects + 0x008D1440 /
+  0x008D23C0 (HP11 work/g1_head, work/oldsp) and 0x008D1890 (HP11 work/census, newer than its source): 0 undefined references to any
+  CGameScriptThingMethods symbol; 0x008D1890's object names none of the 8 members. reloc_bindings.tsv: no CGameScriptThingMethods line.

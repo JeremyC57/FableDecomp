@@ -1,0 +1,3 @@
+address	symbol	basis	note
+009f2e40	?Swizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z	REMOVE	HP12 item 3 (RHP10-8): remove the descriptive_names.tsv line once UNITS/hp12_csurface lands; the pair is then bracketed by 0x009F2E20 (agree_pdb) and 0x009F2E70 (self ??4CSurface@@QAEAAV0@ABV0@@Z, both PDB sets). Tracker dry run (evidence/tracker/final_desc.*): agree_descriptive -> agree_pdb. CONDITIONAL: 0x009F2E70's tracker status stays split_fixable (caller 0x0082CD00 binds ??4SMember10_14@@QAEAAU0@ABU0@@Z), RQ HP12-1
+009f2e50	?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z	REMOVE	as 0x009F2E40 (the second twin)

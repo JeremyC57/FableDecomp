@@ -1,0 +1,3 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+00644179	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	Ego_r.pdb 0x006870C4 + FableWin.pdb 0x020E07D6 both spell it const (QBE); found reading item 4 (the IsMiniMapFinishedOpening forward 0x00437830 calls it); not edited	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QAE_NXZ (landed self)
+00643e52	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	Ego_r.pdb 0x00686D3C + FableWin.pdb 0x020E09B3; label NPlayerGui::CDrawMiniMap::GetRingAlpha; the GetMiniMapRingAlpha forward 0x00437880 calls it; not edited	?GetRingAlpha@@YIEPAD@Z (landed self, a free fastcall stand-in)

@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+008d04e0	ACCEPT	?MsgIsKilledBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z	?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	HP12 item 1: CGameScriptThing hold port (RHP10-2 generator port_cgst12.py + shape scripts)
+008d0c50	ACCEPT	?MsgIsTriggeredBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z	?MsgIsTriggeredBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	HP12 item 1: CGameScriptThing hold port (RHP10-2 generator port_cgst12.py + shape scripts)
+008d0e00	ACCEPT	?MsgIsUsedBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z	?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	HP12 item 1: CGameScriptThing hold port (RHP10-2 generator port_cgst12.py + shape scripts)
+008d2610	ACCEPT	?MsgPerformedSpecialAbility@CGameScriptThingMethods@@QBE_NH@Z	?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z	HP12 item 1: CGameScriptThing hold port (RHP10-2 generator port_cgst12.py + shape scripts)
+008d0730	ACCEPT	?IsBeingCarriedBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z	?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	HP12 item 1: CGameScriptThing hold port (RHP10-2 generator port_cgst12.py + shape scripts)

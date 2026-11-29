@@ -1,0 +1,5 @@
+?RenderBackground@CEngineLandscapeMap@@QAEXXZ	00bdc060	REPRODUCES
+?RenderForeground@CEngineLandscapeMap@@QAEXXZ	00bdc2d0	REPRODUCES
+?RenderSortedPatches@CEngineLandscapeRenderer@@AAEXXZ	00b68da0	REPRODUCES
+?SetupBackgroundStates@CEngineLandscapeRenderer@@AAEXXZ	00b671a0	REPRODUCES
+?SetupForegroundStates@CEngineLandscapeRenderer@@AAEXXZ	00b677d0	REPRODUCES

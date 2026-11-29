@@ -1,0 +1,5 @@
+graded False ?IsBeingCarriedBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z -> ?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 233 233
+DEF ?GetThing@CGameScriptThingMethods@@QBEPAUCThingRetail@@XZ pickany/code -> -
+DEF ?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z - -> strong/code
+DEF ?IsBeingCarriedBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z strong/code -> -

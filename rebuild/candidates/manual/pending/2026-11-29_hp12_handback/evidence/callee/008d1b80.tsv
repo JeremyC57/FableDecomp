@@ -1,0 +1,6 @@
+i1	008d1b80	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ	00704730	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ	split_fixable	SELF
+i1	008d1b80	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	-	split_fixable	NO_SELF
+i1	008d1b80	?GetScriptThing@CThingNative@@QBE?AVCScriptThing@@XZ	004c7e50	-	split_fixable	NO_SELF
+i1	008d1b80	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	-	split_unknown	NO_SELF
+i1	008d1b80	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	013b89fc	-	split_fixable	NO_SELF
+i1	008d1b80	-	-	-	-	pairs_differ hard_new=0

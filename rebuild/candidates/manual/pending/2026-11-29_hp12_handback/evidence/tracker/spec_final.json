@@ -1,0 +1,472 @@
+{
+ "units": [
+  {
+   "addr": "008d04e0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g1/008d04e0.cpp",
+   "relpairs_old": [
+    [
+     "??1CScriptThing@@UAE@XZ",
+     "004aa840"
+    ],
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z",
+     "008d46d0"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ",
+     "004c7e50"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CScriptThing@@UAE@XZ",
+     "004aa840"
+    ],
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsTargettedAtThing@@@@@Z",
+     "008d46d0"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ",
+     "004c7e50"
+    ]
+   ],
+   "head_symbol": "?MsgIsKilledBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z",
+   "new_symbol": "?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z"
+  },
+  {
+   "addr": "008d0c50",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g1/008d0c50.cpp",
+   "relpairs_old": [
+    [
+     "??1CScriptThing@@UAE@XZ",
+     "004aa840"
+    ],
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ",
+     "004c7e50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ],
+    [
+     "?NullString@CScriptThing@@2VCCharString@@A",
+     "0143e8ec"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A",
+     "013b89fc"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CScriptThing@@UAE@XZ",
+     "004aa840"
+    ],
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ",
+     "004c7e50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ],
+    [
+     "?NullString@CScriptThing@@2VCCharString@@A",
+     "0143e8ec"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A",
+     "013b89fc"
+    ]
+   ],
+   "head_symbol": "?MsgIsTriggeredBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z",
+   "new_symbol": "?MsgIsTriggeredBy@CGameScriptThing@@UBE_NABVCCharString@@@Z"
+  },
+  {
+   "addr": "008d0e00",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g1/008d0e00.cpp",
+   "relpairs_old": [
+    [
+     "??1CScriptThing@@UAE@XZ",
+     "004aa840"
+    ],
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ",
+     "004c7e50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ],
+    [
+     "?NullString@CScriptThing@@2VCCharString@@A",
+     "0143e8ec"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A",
+     "013b89fc"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CScriptThing@@UAE@XZ",
+     "004aa840"
+    ],
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ",
+     "004c7e50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ],
+    [
+     "?NullString@CScriptThing@@2VCCharString@@A",
+     "0143e8ec"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A",
+     "013b89fc"
+    ]
+   ],
+   "head_symbol": "?MsgIsUsedBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z",
+   "new_symbol": "?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z"
+  },
+  {
+   "addr": "008d2610",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g1/008d2610.cpp",
+   "relpairs_old": [
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A",
+     "013b89fc"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A",
+     "013b89fc"
+    ]
+   ],
+   "head_symbol": "?MsgPerformedSpecialAbility@CGameScriptThingMethods@@QBE_NH@Z",
+   "new_symbol": "?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z"
+  },
+  {
+   "addr": "008d0730",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g1/008d0730.cpp",
+   "relpairs_old": [
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?GetPCarriedByThing@CTCCarryable@@QBEPBVCThing@@XZ",
+     "00705170"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??8?$CBasicString@D@@QBE_NPBD@Z",
+     "004115a0"
+    ],
+    [
+     "?Compare_00411570@@YIJPBD0@Z",
+     "00411570"
+    ],
+    [
+     "?GetPCarriedByThing@CTCCarryable@@QBEPBVCThing@@XZ",
+     "00705170"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "004365b0"
+    ]
+   ],
+   "head_symbol": "?IsBeingCarriedBy@CGameScriptThingMethods@@QBE_NABVCCharString@@@Z",
+   "new_symbol": "?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z"
+  },
+  {
+   "addr": "009f2e20",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g3/009f2e20.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?Uninitialise@CSurface@@QAEXXZ",
+   "new_symbol": "?Uninitialise@CSurface@@QAEXXZ"
+  },
+  {
+   "addr": "009f2e70",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g3/009f2e70.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "??4CSurface_Methods@@QAEAAU0@ABVCSurface@@@Z",
+   "new_symbol": "??4CSurface@@QAEAAV0@ABV0@@Z"
+  },
+  {
+   "addr": "00b6b0b0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP12/work/g5/00b6b0b0.cpp",
+   "relpairs_old": [
+    [
+     "?DisablePixelShaders@CShaderRenderManager@@QAEXXZ",
+     "00988190"
+    ],
+    [
+     "?DisableVertexShaders@CShaderRenderManager@@QAEXXZ",
+     "009880e0"
+    ],
+    [
+     "?EnablePixelShaders@CShaderRenderManager@@QAEXXZ",
+     "00988110"
+    ],
+    [
+     "?EnableVertexShaders@CShaderRenderManager@@QAEXXZ",
+     "00987fe0"
+    ],
+    [
+     "?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A",
+     "01436e8c"
+    ],
+    [
+     "?PostRenderClearRenderStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b67510"
+    ],
+    [
+     "?RenderBackground@CEngineLandscapeMap@@QAEXXZ",
+     "00bdc060"
+    ],
+    [
+     "?RenderForeground@CEngineLandscapeMap@@QAEXXZ",
+     "00bdc2d0"
+    ],
+    [
+     "?RenderSortedPatches@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b68da0"
+    ],
+    [
+     "?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ",
+     "00a05840"
+    ],
+    [
+     "?SetVertexShaderConstantLayout@CShaderRenderManager@@QAEXJ@Z",
+     "0098b5e0"
+    ],
+    [
+     "?SetupBackgroundStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b671a0"
+    ],
+    [
+     "?SetupCommonStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b67480"
+    ],
+    [
+     "?SetupForegroundStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b677d0"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc470"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc478"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc800"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc801"
+    ],
+    [
+     "?g_pRenderStateManager@@3PAVCRenderStateManager@@A",
+     "013cb508"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?DisablePixelShaders@CShaderRenderManager@@QAEXXZ",
+     "00988190"
+    ],
+    [
+     "?DisableVertexShaders@CShaderRenderManager@@QAEXXZ",
+     "009880e0"
+    ],
+    [
+     "?EnablePixelShaders@CShaderRenderManager@@QAEXXZ",
+     "00988110"
+    ],
+    [
+     "?EnableVertexShaders@CShaderRenderManager@@QAEXXZ",
+     "00987fe0"
+    ],
+    [
+     "?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A",
+     "01436e8c"
+    ],
+    [
+     "?PostRenderClearRenderStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b67510"
+    ],
+    [
+     "?RenderBackground@CEngineLandscapeMap@@QAEXXZ",
+     "00bdc060"
+    ],
+    [
+     "?RenderForeground@CEngineLandscapeMap@@QAEXXZ",
+     "00bdc2d0"
+    ],
+    [
+     "?RenderSortedPatches@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b68da0"
+    ],
+    [
+     "?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ",
+     "00a05840"
+    ],
+    [
+     "?SetVertexShaderConstantLayout@CShaderRenderManager@@QAEXJ@Z",
+     "0098b5e0"
+    ],
+    [
+     "?SetupBackgroundStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b671a0"
+    ],
+    [
+     "?SetupCommonStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b67480"
+    ],
+    [
+     "?SetupForegroundStates@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b677d0"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc470"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc478"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc800"
+    ],
+    [
+     "?SingletonInstance@CShaderRenderManager@@0V1@A",
+     "013bc801"
+    ],
+    [
+     "?g_pRenderStateManager@@3PAVCRenderStateManager@@A",
+     "013cb508"
+    ]
+   ],
+   "head_symbol": "?Render@CEngineLandscapeRenderer@@QAEXABUCEngineRenderParams@@@Z",
+   "new_symbol": "?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z"
+  }
+ ]
+}
