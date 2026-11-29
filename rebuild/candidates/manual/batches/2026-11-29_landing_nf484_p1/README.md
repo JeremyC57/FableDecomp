@@ -23,3 +23,9 @@ NF484's 47 locks released; reloc_bindings.tsv has no line for any old / new self
 virtual. land_scripted.py 10 / 10 and 37 / 37 PASS. 0x00B109B0 keeps `// Leaf: vfunc_31` (graded RELOCATION_MATCH PASS on it); its object
 defines `?GetApproximateSplineLength@CPSCEmitterGeneric@NParticleEngine@@UAEMXZ` and not the QAE spelling (checked by hand).
 self_symbols.tsv takes the 47 new symbols. Tracker: agree_pdb 31,186 (+47: 40 agree_unverified, 7 rtti_identified), T3 19,866.
+
+## R484-6 recheck of the earlier self flips (coordinator, 2026-11-29)
+name_gate.py over the 49 landed rows of nf482 c1 and nf483 b1 / b2, HEAD source against its old self and the landed source against its new
+self (`evidence/R484-6_namegate_recheck.tsv`; script `agent_tools/coordinator/ng_recheck_484_6.py`): **49 / 49 NO_WORSE**, each row losing
+1-3 FAIL lines (its own agree_unverified line). 0x0045F178 reads `row does not match: DIFFER` on both sides (the D1 `cl /Zs` case NF483
+documented), so no change there. No row restored.

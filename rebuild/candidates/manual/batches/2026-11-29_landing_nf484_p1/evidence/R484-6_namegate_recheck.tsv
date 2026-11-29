@@ -1,0 +1,50 @@
+batch	address	head_fail	new_fail	gone	added	verdict
+c1	0056e5ec	6	3	FAIL X self   agree_unverified ?ProcessButtonAReleased@CTCInventoryExperience@@QAEXXZ | FAIL X +4     split_fixable    ?ProcessButtonAReleased@CTCInventoryBase@@QAEXXZ   [landed: ?ProcessButtonAReleased@CTCInventoryBase@NInventory@@UAEXXZ] | FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the 		NO_WORSE
+c1	0056e60f	6	3	FAIL X self   agree_unverified ?ProcessButtonXReleased@CTCInventoryExperience@@QAEXXZ | FAIL X +4     split_fixable    ?ProcessButtonXReleased@CTCInventoryBase@@QAEXXZ   [landed: ?ProcessButtonXReleased@CTCInventoryBase@NInventory@@UAEXXZ] | FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the 		NO_WORSE
+c1	00581a3b	5	2	FAIL X self   agree_unverified ?ProcessInventoryInputLeft@CTCInventory@@QAEXXZ | FAIL X +15    split_fixable    ?ProcessInventoryInputLeft@CTCInventoryBase@@QAEXXZ   [landed: ?ProcessInventoryInputLeft@CTCInventoryBase@NInventory@@UAEXXZ] | FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the c		NO_WORSE
+c1	00581a54	5	2	FAIL X self   agree_unverified ?ProcessInventoryInputRight@CTCInventory@@QAEXXZ | FAIL X +15    split_fixable    ?ProcessInventoryInputRight@CTCInventoryBase@@QAEXXZ   [landed: ?ProcessInventoryInputRight@CTCInventoryBase@NInventory@@UAEXXZ] | FAIL LOCAL_CLASS CTCInventoryBase: a local model; put th		NO_WORSE
+c1	00581b01	5	2	FAIL X self   agree_unverified ?ProcessButtonYReleased@CTCInventory@@QAEXXZ | FAIL X +2b    split_fixable    ?ProcessButtonYReleased@CTCInventoryBase@@QAEXXZ   [landed: ?ProcessButtonYReleased@CTCInventoryBase@NInventory@@UAEXXZ] | FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the class in a		NO_WORSE
+c1	005f6b47	4	1	FAIL X +a     split_fixable    ?OnInitialActivate@CTCInventoryBase@@QAEXXZ   [landed: ?OnInitialActivate@CTCInventoryBase@NInventory@@UAEXXZ] | FAIL X self   agree_unverified ?OnInitialActivate@CTCInventoryAbilities@@QAEXXZ | FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the class in a heade		NO_WORSE
+n483_b1	0057d1a4	7	5	FAIL X self   agree_unverified ?OnInitialActivate@CTCHeroStats@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	0057d5a0	18	16	FAIL X self   agree_unverified ?FrameUpdate@CTCHeroStats@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	0065c781	20	18	FAIL X self   agree_unverified ?FrameUpdate@CTCVillage@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	006ca4e0	17	15	FAIL X self   agree_unverified ?OnInitialActivate@CTCHero@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	006ca5a0	11	9	FAIL X self   agree_unverified ?OnCreate@CTCHero@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	006e0730	10	8	FAIL X self   agree_unverified ?OnSerialise@CTCDParticleEmitter@@QAEXAAVCPersistContext@@_N@Z | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	00706f40	12	10	FAIL X self   agree_unverified ?OnSerialise@CTCHeroAttachableAppearanceModifiers@@QAEXAAVCPersistContext@@_N@Z | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007079e0	25	23	FAIL X self   agree_unverified ?OnCreate@CTCHeroAttachableAppearanceModifiers@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	0071ae90	8	7	FAIL X self   agree_unverified ?DrawPreparePrimitivesForRendering@CTCEmoteIcon@@QAEXABVCEnginePrimitivePrepareInfo@@@Z		NO_WORSE
+n483_b1	0071af30	9	8	FAIL X self   agree_unverified ?FrameUpdate@CTCEmoteIcon@@QAEXXZ		NO_WORSE
+n483_b1	007294a0	18	16	FAIL X self   agree_unverified ?FrameUpdate@CTCCreatureExpression@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007319a0	3	2	FAIL X self   agree_unverified ?OnInitialActivate@CTCJackPillar@@QAEXXZ		NO_WORSE
+n483_b1	00732950	17	15	FAIL X self   agree_unverified ?FrameUpdate@CTCClock@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	00750b80	4	3	FAIL X self   agree_unverified ?OnCreate@CTCExplodingObject@@QAEXXZ		NO_WORSE
+n483_b1	00770e80	12	10	FAIL X self   agree_unverified ?FrameUpdate@CTCSolidToThing@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	00779430	7	6	FAIL X self   agree_unverified ?OnSerialise@CTCDRegionExit@@QAEXAAVCPersistContext@@_N@Z		NO_WORSE
+n483_b1	007796b0	18	16	FAIL X self   agree_unverified ?FrameUpdate@CTCDRegionExit@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	0077f650	8	6	FAIL X self   agree_unverified ?OnSerialise@CTCHeroCentreDoorMarker@@QAEXAAVCPersistContext@@_N@Z | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	00780d20	12	11	FAIL X self   agree_unverified ?OnInitialActivate@CTCFlammable@@QAEXXZ		NO_WORSE
+n483_b1	00798510	6	5	FAIL X self   agree_unverified ?OnKill@CTCForcePushed@@QAEXXZ		NO_WORSE
+n483_b1	007ab190	16	14	FAIL X self   agree_unverified ?FrameUpdate@CTCAssassinRush@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007b0330	5	4	FAIL X self   agree_unverified ?OnSerialise@CTCFishingSpot@@QAEXAAVCPersistContext@@_N@Z		NO_WORSE
+n483_b1	007c9920	9	7	FAIL X self   agree_unverified ?OnInitialActivate@CTCCreatureGeneratorCreator@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007e4a90	7	5	FAIL X self   agree_unverified ?FrameUpdate@CTCCreditsUI@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007e5b90	19	17	FAIL X self   agree_unverified ?FrameUpdate@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007e83b0	6	4	FAIL X self   agree_unverified ?OnInitialActivate@CTCOwnedEntity@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007e8a00	6	5	FAIL X self   agree_unverified ?OnInitialActivate@CTCFlourishTarget@@QAEXXZ		NO_WORSE
+n483_b1	007ee3d0	9	8	FAIL X self   agree_unverified ?OnSerialise@CTCVillageMember@@QAEXAAVCPersistContext@@_N@Z		NO_WORSE
+n483_b1	007ee5a0	19	17	FAIL X self   agree_unverified ?OnInitialActivate@CTCVillageMember@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b1	007f8e20	21	19	FAIL X self   agree_unverified ?FrameUpdate@CTCAnimatingObject@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"		NO_WORSE
+n483_b2	004189c2	24	22	FAIL X self   agree_unverified ?Run@CMainGameComponent@@QAE_NPAPAVCGameComponent@@@Z | FAIL SHARED_HEADER_AVAILABLE (row) CGameComponent: #include "engine/CGameComponent.h"		NO_WORSE
+n483_b2	0045f178	1	1			NO_WORSE
+n483_b2	00847fb0	12	10	FAIL X self   agree_unverified ?PerformAction@CCreatureAction_UseLamp@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"		NO_WORSE
+n483_b2	0092b800	14	13	FAIL X self   agree_unverified ?IsRunnable@CAIStateGroup_OnHeroPush@@QAE_NXZ		NO_WORSE
+n483_b2	0092c490	7	5	FAIL X self   agree_unverified ?InitStateGroup@CAIStateGroup_GoToBed@@QAEXABVCWorld@@AAVCThingAICreature@@@Z | FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"		NO_WORSE
+n483_b2	0093cb20	15	14	FAIL X self   agree_unverified ?Update@CAIStateGroup_NonVillageGuardPatrol@@QAEXXZ		NO_WORSE
+n483_b2	0093fad0	6	4	FAIL X self   agree_unverified ?IsStillValid@CAIStateGroup_VillageTaskSecuritySweep@@QBE_NXZ | FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"		NO_WORSE
+n483_b2	00960070	10	8	FAIL X self   agree_unverified ?OnActivate@CAIStateGroup_DeedReactionRoot@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"		NO_WORSE
+n483_b2	009720c0	11	9	FAIL X self   agree_unverified ?OnActivate@CAIStateGroup_JackOfBladesBase@@QAEXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"		NO_WORSE
+n483_b2	00a1bee0	16	14	FAIL X self   agree_unverified ?UpdateLastPosition@CNavigatorAStar@@QAEXABVC3DVector@@@Z | FAIL SHARED_HEADER_AVAILABLE (row) CNavigatorBase: #include "engine/CNavigatorBase.h"		NO_WORSE
+n483_b2	00bc5fc0	10	8	FAIL X self   agree_unverified ?GetBoundingBoxTransform@CEngineInternalPrimitiveGroup@@QAE_NAAVCMatrix3x4@@@Z | FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"		NO_WORSE
+n483_b2	00bc7f70	6	5	FAIL X self   agree_unverified ?Update@CEngineInternalPrimitiveLine@@QAEXABVCEnginePrimitive@@K@Z		NO_WORSE
+n483_b2	00bcd660	15	14	FAIL X self   agree_unverified ?Update@CEngineInternalPrimitiveWeaponTrail@@QAEXABVCEnginePrimitive@@K@Z		NO_WORSE

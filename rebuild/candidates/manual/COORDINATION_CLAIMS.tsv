@@ -676,3 +676,5 @@ date	account	item	kind	status	note
 2026-11-28	A	NF485 T1 call-site lines round 3	naming	claimed	agent NF485: NF481 residue-next, q2 tests, R481-3/7/11 research
 2026-11-29	A	NF484 self-flip pool round 2	naming	done	p1 + r1 landed (47 rows)
 2026-11-29	A	NF485 T1 call-site lines round 3	naming	done	c1 + c2 landed (14 rows), research in pending/2026-11-29_nf485_handback
+2026-11-29	A	NF486 self-flip pool round 3 (header route)	naming	claimed	agent NF486: R484-1 (b) rows, R484-5 via-intermediate, ranked add-only header opt-ins with equiv_check
+2026-11-29	A	NF487 T1 call-site lines round 4	naming	claimed	agent NF487: released R481-3 / R481-7 lines, two research name fixes, R485-2 pilot, residue split
