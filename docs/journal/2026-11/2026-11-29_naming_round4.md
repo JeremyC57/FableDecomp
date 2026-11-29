@@ -549,3 +549,17 @@ the retry. Per batch, each compared with the one before:
   are clean (`batches/2026-11-29_research_r502_copies/leaf_audit/`).
 - **NF509 launched:** 0x00B7F3B0 first, then the 0x009D5EE0 Option S destructor unit, the CTCPhysicsBase-derived held letters (if five
   or more), and the vorbis_ftoi static unit.
+
+**HP15 landed** (`batches/2026-11-29_landing_hp15_{header,units}/`, rulings RHP15-1..6): 12 rows, 8 moves; agree_pdb 31,900.
+- **Headers:** CPlayerGui.h's HP13_DECLS gains four declarations, and three drawer headers get new HP15_DECLS blocks. The equiv check
+  shows exactly the two rows that define HP13_DECLS differing, and both are object-identical. Rule from now on: new declarations go in a
+  new opt-in (RHP15-6).
+- **CCombatSequenceDef:** the last four local-model rows are ported. No landed row carries a CCombatSequenceDef warning now, and that
+  debt line is removed. 0x00461DA1's FableWin-only vector `operator=` gets its descriptive line (RHP15-1).
+- **R502-2:** the IS_THING_ALIVE family (2 rows) is EQ and lands. The GetSubDef family (6) holds: a declaration-only stand-in turns the
+  leaf DIFFER. Route 2 goes to HP16 as a one-row pilot.
+- **Other units:** MiniMap unit 4 (5 rows), and 0x007232E0's qualified base call (0x006B0780 narrows to 2 spellings).
+- **HP16 launched**, three items:
+  1. 0x00724010's BaseOnCreate, which closes 0x006B0780;
+  2. MiniMap 0x00437800 / 0x00437930;
+  3. a GetSubDef route-2 pilot.

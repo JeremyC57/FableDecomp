@@ -181,6 +181,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | HP13 | header lane / 3 | 14 (+0 header commit) | engine/CCombatSequenceDef.h generated + 7 local-model rows; CCSG 7, MiniMap 4, 0x0082CD00 closes 0x009F2E70 + Swizzle twins, celr definers; items 3-4 to HP14 |
 | 2026-11-29 | HP14 | header lane / 3 | 9 | CTCPhysicsBase flat-view slot list (body change, equiv 0 of 782); 4 V3_hold letters + 0x00724010; MiniMap unit 3 (4 of 11, stop rule); GetScriptThing route held (R502-2 stand-in copy, component-map collisions) |
 | 2026-11-29 | NF508 | 8 / 9 / 12 | 2 | sound-list census R508-2 (9,429 -> 293 rows, control exact); tavern Q -> U unit + CModeStrafe letter; CDriveManager datum reader (0, rewitness); destructor pilot holds on D-e (Option S, R508-4) |
+| 2026-11-29 | HP15 | header lane / 3 | 8 | last 4 CCombatSequenceDef local models ported (debt line closed); IS_THING_ALIVE copies EQ (2); MiniMap unit 4 (5); 0x007232E0 direct base call; GetSubDef family needs route 2 (HP16 pilot) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:
