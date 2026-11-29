@@ -414,3 +414,27 @@ the retry. Per batch, each compared with the one before:
 - 20 symbols now bind two addresses. They are classified in MULTI_TARGET.tsv as the follow-up list (witness rows borrowing a name).
 - The hit rate was 9.8% against the sample's 39%, so the predictor missed four-fold and the pass stops.
 - The witness tool only compiles a row's default flags (0x005BC0D3 needs `["s"]`) and skips rows that fail clang (9).
+
+**NF505 landed** (`batches/2026-11-29_landing_nf505_{s1,v1,v2,hs,b2,t3,e1,rewitness}/`, rulings R505-1..6): 97 tracker moves.
+- **Virtual letters, S1 / V1 / V2 (46 rows):** agree_unverified -> agree_pdb. NF505's generator fixes reached 46 of 50 (92%), so the
+  route scales (NF506 item 1).
+- **HS (0x00AEE940):** split_fixable -> agree_pdb, plus its catalog relabel. land_scripted does not apply catalog lines.
+- **Re-witness of the 47:** all 49 of their table lines reproduce. 4 bindings the table never had go in (NF505's F505-7 plus one),
+  and they surface 2 splits.
+- **B2 (0x00404440, 0x0042E3CE):** NF505's census was scoped to 22 sources, so the coordinator ran an unscoped one over 258 compiled
+  rows. No other definer and no other old-spelling binder. 0x013CA818 -> agree_pdb; NF504 tp's 0x01224090 / 0x0122A740 -> agree_std.
+  nf340 was pulled for the run and restored byte-identical.
+- **T3:** 15 atexit thunks as Option S thin rows, plus the `anch_th` tracker rule, which closes a thunk through its owner's anchor.
+  - The coordinator re-derived the 15 thunk addresses from the owners' compiled `push offset _$E2` relocations (15 of 15, the same as
+    NF505).
+  - Rule alone 0 moves; with the rows exactly 15; a removed anchor reverts exactly its owner and thunk.
+  - 30 catalog labels go to their PDB proc names, through a tab-safe script, since the names carry quotes and backticks.
+- **E1 (0x00B7F0F0):** the derived-rename proof (R505-2). The three static renames are exact substring swaps with storage, section and
+  value unchanged. 1 move.
+- **Held:**
+  - F2 (R505-4, NF506 item 3);
+  - 3 layout holds (F505-3);
+  - 0x00852160 (F505-4);
+  - all in HOLDS.tsv.
+- **0x00AEDDC0 (HS2, R505-3):** an unscoped census of 61 compiled rows: no old-spelling binder outside the row and no second definer
+  of the new spelling. Strict PASS, pk 0 NEQ at HEAD and new. Catalog relabel; 1 move. `IsEmitter2D` is booked as debt.
