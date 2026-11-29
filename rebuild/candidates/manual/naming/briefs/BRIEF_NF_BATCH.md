@@ -963,3 +963,6 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R509-3: a destructor class unit may land while the class's ctor row still emits its own stand-in `??_7`, when that object is
       unchanged and in the link set, the unresolved list is no longer than HEAD's, and slot 1's named target is a landed row in the link
       set. The ctor row is `vtable_definers_not_switched` debt (RHP8-4), ported next.
+  - **One-set descriptive lines suspended (coordinator, 2026-11-29):** RHP15-1 and R509-2 are suspended. Do not add one-set
+    (`one-source:<pdb>`) descriptive lines at landing, and expect agree_pdb where a dry run with such a line says agree_descriptive. 9,514
+    agree_pdb selves are in one PDB set only (`audits/2026-11-29_oneset_agree_pdb/`), so the question is the owner's, not a per-landing rule.
