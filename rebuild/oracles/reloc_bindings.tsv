@@ -3710,7 +3710,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_FodderUnblockablePrimaryAttack@@6B@	0128dd04	009075e0
 ??_7CCreatureAction_FodderSecondaryAttack@@6B@	0128de54	00907610
 ??_7CCreatureAction_FodderIdle@@6B@	0128dfa4	00907640
-?g_logicFramesPerSecond@@3JA	01375550	00907670
 ??_7CCreatureAction_TrollAngryGroundPound@@6B@	0128e23c	00908000
 ?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z	0099efe0	00908090
 ??_7CCreatureAction_TrollProjectileAttack@@6B@	0128e3ac	009080b0

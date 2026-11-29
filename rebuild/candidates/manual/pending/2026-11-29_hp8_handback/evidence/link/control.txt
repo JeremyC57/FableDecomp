@@ -1,0 +1,5 @@
+## set 0: 18 objects, duplicates 0 
+## set 1: 19 objects, duplicates 1 
+  DUP ?SetDefaultValue@CAnimComponentSetCreatureMode@@UAEXXZ planted_copy.obj 005db420.obj;
+## added by set 1: 1
+  NEWDUP ?SetDefaultValue@CAnimComponentSetCreatureMode@@UAEXXZ planted_copy.obj 005db420.obj;

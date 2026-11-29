@@ -194,6 +194,12 @@ private:
  IDirect3DSurface9* PD3DSurface;
  unsigned long AllocationSource;
  void* PAllocatedMemory;
+#ifdef FABLE_RETAIL_CSURFACE_HP7_DECLS   // HP8 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void Swizzle(class CSurfaceLockedRect &);   // 0x009F2E40 Ego_r.pdb / FableWin.pdb (the overload beside Swizzle(unsigned long) 0x009F4330)
+public:
+    void Unswizzle(class CSurfaceLockedRect &);   // 0x009F2E50 Ego_r.pdb / FableWin.pdb (the overload beside Unswizzle(unsigned long) 0x009F4360)
+#endif
 };
 #ifdef FABLE_RETAIL_CSURFACE_LOCK_BODY
 #ifndef FABLE_RETAIL_C2DEXTENTSI_INITIALISE
@@ -245,6 +251,12 @@ public:
     IDirect3DSurface9* PD3DSurface;                          // +0x04
     unsigned long      AllocationSource;                     // +0x08
     void*              PAllocatedMemory;                     // +0x0c
+#ifdef FABLE_RETAIL_CSURFACE_HP7_DECLS   // HP8 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void Swizzle(class CSurfaceLockedRect &);   // 0x009F2E40 Ego_r.pdb / FableWin.pdb (the overload beside Swizzle(unsigned long) 0x009F4330)
+public:
+    void Unswizzle(class CSurfaceLockedRect &);   // 0x009F2E50 Ego_r.pdb / FableWin.pdb (the overload beside Unswizzle(unsigned long) 0x009F4360)
+#endif
 };
 #pragma pack(pop)
 

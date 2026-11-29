@@ -1,3 +1,12 @@
+// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+// 6 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00ABFFB0, 0x00AC1290).
+#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#endif
 #ifndef FABLE_ENGINE_C3DMESHFILEMAPCHUNK_H
 #define FABLE_ENGINE_C3DMESHFILEMAPCHUNK_H
 // Retail opt-in (chunk 851, row 0x00A9BBE0 C3DMeshFileLoader::C3DMeshFileLoader): the polymorphic retail class, RTTI

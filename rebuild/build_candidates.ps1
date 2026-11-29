@@ -66554,7 +66554,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a4be00'
-        Module = '_global'
+        Module = 'C3DAnimation2'
         Source = '00/a4/AddExclusiveObserver_AddExclusiveObserver_00a4be00.cpp'
         TestSource = '00/a4/AddExclusiveObserver_AddExclusiveObserver_00a4be00_test.cpp'
         PassPattern = 'OK_00a4be00'
@@ -68795,7 +68795,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008139b0'
-        Module = '_global'
+        Module = 'CTCBoastingPodium'
         Source = '00/81/E2_E2_008139b0.cpp'
         TestSource = '00/81/E2_E2_008139b0_test.cpp'
         PassPattern = 'OK_008139b0'

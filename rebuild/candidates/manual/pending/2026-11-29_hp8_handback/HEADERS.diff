@@ -1,0 +1,1062 @@
+diff -ru work/inc_head/engine/C3DAnimFileObjectChunk.h work/inc_new/engine/C3DAnimFileObjectChunk.h
+--- work/inc_head/engine/C3DAnimFileObjectChunk.h	2026-11-29 15:00:14.177923592 +0000
++++ work/inc_new/engine/C3DAnimFileObjectChunk.h	2026-11-29 15:25:32.968611222 +0000
+@@ -1,3 +1,12 @@
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 7 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AB0870).
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
+ #ifndef FABLE_ENGINE_C3DANIMFILEOBJECTCHUNK_H
+ #define FABLE_ENGINE_C3DANIMFILEOBJECTCHUNK_H
+ #include "rebuild_abi.h"
+@@ -15,5 +24,5 @@
+ virtual CChunkedFileChunk* CreateNewInstance() const;
+ virtual ~C3DAnimFileObjectChunk();
+ private:CCharString Name;long SubMeshIndex,ParentIndex,FirstChildIndex,NextSiblingIndex;};
+-FABLE_STATIC_ASSERT(sizeof(C3DAnimFileObjectChunk)==0x40);
++FABLE_STATIC_ASSERT_AT(18, sizeof(C3DAnimFileObjectChunk)==0x40);
+ #endif
+diff -ru work/inc_head/engine/C3DAnimFileSequenceChunk.h work/inc_new/engine/C3DAnimFileSequenceChunk.h
+--- work/inc_head/engine/C3DAnimFileSequenceChunk.h	2026-11-29 15:00:14.177968417 +0000
++++ work/inc_new/engine/C3DAnimFileSequenceChunk.h	2026-11-29 15:25:32.969155804 +0000
+@@ -1,3 +1,37 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_BUILDER_INTERSECTION_PASS29 needs FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22 + FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 1 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AAF590).
++#if defined(FABLE_RETAIL_BUILDER_INTERSECTION_PASS29)
++#ifndef FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
++#endif
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_ADDMATRIX needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AAF800).
++#if defined(FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_ADDMATRIX)
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
++#endif
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 12 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AAFF90).
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
+ #ifndef FABLE_ENGINE_C3DANIMFILESEQUENCECHUNK_H
+ #define FABLE_ENGINE_C3DANIMFILESEQUENCECHUNK_H
+ #include "rebuild_abi.h"
+diff -ru work/inc_head/engine/C3DAnimation2.h work/inc_new/engine/C3DAnimation2.h
+--- work/inc_head/engine/C3DAnimation2.h	2026-11-29 15:00:14.178056457 +0000
++++ work/inc_new/engine/C3DAnimation2.h	2026-11-29 15:25:32.969753323 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DANIMATION2 + FABLE_RETAIL_C3DANIMATIONINFO_BUILD needs FABLE_RETAIL_BASE_OBJECT; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00A4BE00).
++#if defined(FABLE_RETAIL_C3DANIMATION2) && defined(FABLE_RETAIL_C3DANIMATIONINFO_BUILD)
++#ifndef FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_BASE_OBJECT
++#endif
++#endif
+ #ifdef FABLE_RETAIL_C3DANIMATION2
+ #ifndef FABLE_ENGINE_C3DANIMATION2_H
+ #define FABLE_ENGINE_C3DANIMATION2_H
+diff -ru work/inc_head/engine/C3DAnimationInfo.h work/inc_new/engine/C3DAnimationInfo.h
+--- work/inc_head/engine/C3DAnimationInfo.h	2026-11-29 15:00:14.178147640 +0000
++++ work/inc_new/engine/C3DAnimationInfo.h	2026-11-29 15:25:32.970338820 +0000
+@@ -1,3 +1,26 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DANIMATIONINFO + FABLE_RETAIL_C3DANIMATIONINFO_BUILD needs FABLE_RETAIL_CBANKFILE_ENTRYQUERY + FABLE_RETAIL_CMESHDATABANKENTRY + FABLE_RETAIL_CMESHDATABANK_BASES + FABLE_RETAIL_CRESOURCE_RESOURCELIST + FABLE_RETAIL_DEF_CLASS_BASE + FABLE_RETAIL_SCOPED_PTR; its
++// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00A23CE0).
++#if defined(FABLE_RETAIL_C3DANIMATIONINFO) && defined(FABLE_RETAIL_C3DANIMATIONINFO_BUILD)
++#ifndef FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#endif
++#ifndef FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#endif
++#ifndef FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#endif
++#ifndef FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#ifndef FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR
++#endif
++#endif
+ #ifndef FABLE_ENGINE_C3DANIMATIONINFO_H
+ #define FABLE_ENGINE_C3DANIMATIONINFO_H
+ #ifdef FABLE_RETAIL_C3DANIMATIONINFO
+diff -ru work/inc_head/engine/C3DMeshFileBoneChunk.h work/inc_new/engine/C3DMeshFileBoneChunk.h
+--- work/inc_head/engine/C3DMeshFileBoneChunk.h	2026-11-29 15:00:14.178785939 +0000
++++ work/inc_new/engine/C3DMeshFileBoneChunk.h	2026-11-29 15:25:32.970626697 +0000
+@@ -1,3 +1,12 @@
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 11 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AB9F00, 0x00ABD400).
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
+ #ifndef FABLE_ENGINE_C3DMESHFILEBONECHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILEBONECHUNK_H
+ // Retail opt-in (chunk 851, row 0x00A9BBE0 C3DMeshFileLoader::C3DMeshFileLoader): the polymorphic retail class, RTTI
+diff -ru work/inc_head/engine/C3DMeshFileConvexVolumeChunk.h work/inc_new/engine/C3DMeshFileConvexVolumeChunk.h
+--- work/inc_head/engine/C3DMeshFileConvexVolumeChunk.h	2026-11-29 15:00:14.178819040 +0000
++++ work/inc_new/engine/C3DMeshFileConvexVolumeChunk.h	2026-11-29 15:25:32.971051832 +0000
+@@ -1,3 +1,12 @@
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AAB6B0).
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
+ #ifndef FABLE_ENGINE_C3DMESHFILECONVEXVOLUMECHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILECONVEXVOLUMECHUNK_H
+ // Retail opt-in (chunk 851, row 0x00A9BBE0 C3DMeshFileLoader::C3DMeshFileLoader): the polymorphic retail class, RTTI
+diff -ru work/inc_head/engine/C3DMeshFileDummyObjectChunk.h work/inc_new/engine/C3DMeshFileDummyObjectChunk.h
+--- work/inc_head/engine/C3DMeshFileDummyObjectChunk.h	2026-11-29 15:00:14.178835930 +0000
++++ work/inc_new/engine/C3DMeshFileDummyObjectChunk.h	2026-11-29 15:25:32.971539290 +0000
+@@ -1,3 +1,17 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DMESHFILEDUMMYOBJECTCHUNK needs FABLE_RETAIL_C3DMESHFILEHELPERPOINTCHUNK + FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AAA0C0).
++#if defined(FABLE_RETAIL_C3DMESHFILEDUMMYOBJECTCHUNK)
++#ifndef FABLE_RETAIL_C3DMESHFILEHELPERPOINTCHUNK
++#define FABLE_RETAIL_C3DMESHFILEHELPERPOINTCHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
++#endif
+ #ifdef FABLE_RETAIL_C3DMESHFILEDUMMYOBJECTCHUNK
+ #ifndef FABLE_ENGINE_C3DMESHFILEDUMMYOBJECTCHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILEDUMMYOBJECTCHUNK_H
+diff -ru work/inc_head/engine/C3DMeshFileEngineMaterialChunk.h work/inc_new/engine/C3DMeshFileEngineMaterialChunk.h
+--- work/inc_head/engine/C3DMeshFileEngineMaterialChunk.h	2026-11-29 15:00:14.178853472 +0000
++++ work/inc_new/engine/C3DMeshFileEngineMaterialChunk.h	2026-11-29 15:25:32.972003406 +0000
+@@ -1,3 +1,14 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 6 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AC6180).
++#if defined(FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK)
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
++#endif
+ #ifdef FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK
+ #ifndef FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
+@@ -54,7 +65,7 @@
+     bool                              BooleanAlpha;                     // +0x52
+     bool                              DegenerateTriangles;              // +0x53
+ };
+-FABLE_STATIC_ASSERT(sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
++FABLE_STATIC_ASSERT_AT(57, sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
+ #endif // FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
+ #else
+ #ifndef FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
+@@ -96,21 +107,21 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, MaterialIndex) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, Name_PStringData) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, MapFilenames_Object) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, DiffuseMapBankIndex) == 0x38);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, BumpMapBankIndex) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, ReflectionMapBankIndex) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, IlluminationMapBankIndex) == 0x44);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, MapFlags) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, SelfIllumination) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, TwoSided) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, Transparent) == 0x51);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, BooleanAlpha) == 0x52);
+-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, DegenerateTriangles) == 0x53);
++FABLE_STATIC_ASSERT_AT(99, sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
++FABLE_STATIC_ASSERT_AT(100, offsetof(C3DMeshFileEngineMaterialChunk, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(101, offsetof(C3DMeshFileEngineMaterialChunk, MaterialIndex) == 0x2c);
++FABLE_STATIC_ASSERT_AT(102, offsetof(C3DMeshFileEngineMaterialChunk, Name_PStringData) == 0x30);
++FABLE_STATIC_ASSERT_AT(103, offsetof(C3DMeshFileEngineMaterialChunk, MapFilenames_Object) == 0x34);
++FABLE_STATIC_ASSERT_AT(104, offsetof(C3DMeshFileEngineMaterialChunk, DiffuseMapBankIndex) == 0x38);
++FABLE_STATIC_ASSERT_AT(105, offsetof(C3DMeshFileEngineMaterialChunk, BumpMapBankIndex) == 0x3c);
++FABLE_STATIC_ASSERT_AT(106, offsetof(C3DMeshFileEngineMaterialChunk, ReflectionMapBankIndex) == 0x40);
++FABLE_STATIC_ASSERT_AT(107, offsetof(C3DMeshFileEngineMaterialChunk, IlluminationMapBankIndex) == 0x44);
++FABLE_STATIC_ASSERT_AT(108, offsetof(C3DMeshFileEngineMaterialChunk, MapFlags) == 0x48);
++FABLE_STATIC_ASSERT_AT(109, offsetof(C3DMeshFileEngineMaterialChunk, SelfIllumination) == 0x4c);
++FABLE_STATIC_ASSERT_AT(110, offsetof(C3DMeshFileEngineMaterialChunk, TwoSided) == 0x50);
++FABLE_STATIC_ASSERT_AT(111, offsetof(C3DMeshFileEngineMaterialChunk, Transparent) == 0x51);
++FABLE_STATIC_ASSERT_AT(112, offsetof(C3DMeshFileEngineMaterialChunk, BooleanAlpha) == 0x52);
++FABLE_STATIC_ASSERT_AT(113, offsetof(C3DMeshFileEngineMaterialChunk, DegenerateTriangles) == 0x53);
+ 
+ #endif // FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
+ #endif // FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK
+diff -ru work/inc_head/engine/C3DMeshFileMapChunk.h work/inc_new/engine/C3DMeshFileMapChunk.h
+--- work/inc_head/engine/C3DMeshFileMapChunk.h	2026-11-29 15:00:14.178971849 +0000
++++ work/inc_new/engine/C3DMeshFileMapChunk.h	2026-11-29 15:25:32.972282936 +0000
+@@ -1,3 +1,12 @@
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 6 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00ABFFB0, 0x00AC1290).
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
+ #ifndef FABLE_ENGINE_C3DMESHFILEMAPCHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILEMAPCHUNK_H
+ // Retail opt-in (chunk 851, row 0x00A9BBE0 C3DMeshFileLoader::C3DMeshFileLoader): the polymorphic retail class, RTTI
+diff -ru work/inc_head/engine/C3DMeshFileMaterialChunk.h work/inc_new/engine/C3DMeshFileMaterialChunk.h
+--- work/inc_head/engine/C3DMeshFileMaterialChunk.h	2026-11-29 15:00:14.178987914 +0000
++++ work/inc_new/engine/C3DMeshFileMaterialChunk.h	2026-11-29 15:25:32.972624435 +0000
+@@ -1,3 +1,14 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AC0FC0).
++#if defined(FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK)
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
++#endif
+ #ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK
+ #ifndef FABLE_ENGINE_C3DMESHFILEMATERIALCHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILEMATERIALCHUNK_H
+diff -ru work/inc_head/engine/C3DMeshFileUniqueVerticesChunk.h work/inc_new/engine/C3DMeshFileUniqueVerticesChunk.h
+--- work/inc_head/engine/C3DMeshFileUniqueVerticesChunk.h	2026-11-29 15:00:14.179206677 +0000
++++ work/inc_new/engine/C3DMeshFileUniqueVerticesChunk.h	2026-11-29 15:25:32.972905466 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK needs FABLE_RETAIL_CCHUNKEDFILECHUNK; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00ABEAB0).
++#if defined(FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK)
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#endif
+ #ifdef FABLE_RETAIL_C3DMESHFILEUNIQUEVERTICESCHUNK
+ #ifndef FABLE_ENGINE_C3DMESHFILEUNIQUEVERTICESCHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILEUNIQUEVERTICESCHUNK_H
+diff -ru work/inc_head/engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h work/inc_new/engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h
+--- work/inc_head/engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h	2026-11-29 15:00:14.179242599 +0000
++++ work/inc_new/engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h	2026-11-29 15:25:32.973137618 +0000
+@@ -1,3 +1,12 @@
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00AA73B0).
++#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#endif
++#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#endif
+ #ifndef FABLE_ENGINE_C3DMESHFILEXANIMATEDPRIMITIVEBLOCKCHUNK_H
+ #define FABLE_ENGINE_C3DMESHFILEXANIMATEDPRIMITIVEBLOCKCHUNK_H
+ // New header (chunk 725b): C3DMeshFileXAnimatedPrimitiveBlockChunk : CChunkedFileSuperChunk (rtti_bases.tsv), vtable
+diff -ru work/inc_head/engine/CAIStateGroup_GazeAtHome.h work/inc_new/engine/CAIStateGroup_GazeAtHome.h
+--- work/inc_head/engine/CAIStateGroup_GazeAtHome.h	2026-11-29 15:00:14.181050345 +0000
++++ work/inc_new/engine/CAIStateGroup_GazeAtHome.h	2026-11-29 15:25:32.973405873 +0000
+@@ -1,3 +1,14 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CAISTATEGROUP_GAZEATHOME_VIRTUAL_MODEL needs FABLE_RETAIL_CAISTATEGROUPBASE + FABLE_RETAIL_CAISTATEGROUP_GAZE; its
++// 2 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00919000).
++#if defined(FABLE_RETAIL_CAISTATEGROUP_GAZEATHOME_VIRTUAL_MODEL)
++#ifndef FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#endif
++#ifndef FABLE_RETAIL_CAISTATEGROUP_GAZE
++#define FABLE_RETAIL_CAISTATEGROUP_GAZE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CAISTATEGROUP_GAZEATHOME_H
+ #define FABLE_ENGINE_CAISTATEGROUP_GAZEATHOME_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -36,7 +47,7 @@
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_GazeAtHome) == 0x30);
++FABLE_STATIC_ASSERT_AT(39, sizeof(CAIStateGroup_GazeAtHome) == 0x30);
+ #else
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+diff -ru work/inc_head/engine/CAIStateGroup_LightHomeCandle.h work/inc_new/engine/CAIStateGroup_LightHomeCandle.h
+--- work/inc_head/engine/CAIStateGroup_LightHomeCandle.h	2026-11-29 15:00:14.182084715 +0000
++++ work/inc_new/engine/CAIStateGroup_LightHomeCandle.h	2026-11-29 15:25:32.973722262 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL needs FABLE_RETAIL_CAISTATEGROUPBASE; its
++// 1 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00946650).
++#if defined(FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL)
++#ifndef FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CAISTATEGROUP_LIGHTHOMECANDLE_H
+ #define FABLE_ENGINE_CAISTATEGROUP_LIGHTHOMECANDLE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -37,8 +45,8 @@
+     unsigned char PCandle[0x8];                              // +0x14 CIntelligentPointer<CThing>
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_LightHomeCandle) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_LightHomeCandle, PCandle) == 0x14);
++FABLE_STATIC_ASSERT_AT(40, sizeof(CAIStateGroup_LightHomeCandle) == 0x1c);
++FABLE_STATIC_ASSERT_AT(41, offsetof(CAIStateGroup_LightHomeCandle, PCandle) == 0x14);
+ #else
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+diff -ru work/inc_head/engine/CAIStateGroup_LightWorkCandle.h work/inc_new/engine/CAIStateGroup_LightWorkCandle.h
+--- work/inc_head/engine/CAIStateGroup_LightWorkCandle.h	2026-11-29 15:00:14.182118434 +0000
++++ work/inc_new/engine/CAIStateGroup_LightWorkCandle.h	2026-11-29 15:25:32.973951007 +0000
+@@ -1,3 +1,14 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CAISTATEGROUP_LIGHTWORKCANDLE_VIRTUAL_MODEL needs FABLE_RETAIL_CAISTATEGROUPBASE + FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL; its
++// 1 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00946670).
++#if defined(FABLE_RETAIL_CAISTATEGROUP_LIGHTWORKCANDLE_VIRTUAL_MODEL)
++#ifndef FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#endif
++#ifndef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CAISTATEGROUP_LIGHTWORKCANDLE_H
+ #define FABLE_ENGINE_CAISTATEGROUP_LIGHTWORKCANDLE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -31,7 +42,7 @@
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_LightWorkCandle) == 0x1c);
++FABLE_STATIC_ASSERT_AT(34, sizeof(CAIStateGroup_LightWorkCandle) == 0x1c);
+ #else
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+diff -ru work/inc_head/engine/CAnimComponentCombatRecoil.h work/inc_new/engine/CAnimComponentCombatRecoil.h
+--- work/inc_head/engine/CAnimComponentCombatRecoil.h	2026-11-29 15:00:14.185023445 +0000
++++ work/inc_new/engine/CAnimComponentCombatRecoil.h	2026-11-29 15:25:32.974246863 +0000
+@@ -1,3 +1,15 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_ANIMCOMPONENT needs FABLE_RETAIL_CCHARSTRING + FABLE_RETAIL_DEF_CLASS_BASE + "fable_string.h"; its
++// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005DB330).
++#if defined(FABLE_RETAIL_ANIMCOMPONENT)
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "fable_string.h"
++#endif
+ #ifndef FABLE_ENGINE_CANIMCOMPONENTCOMBATRECOIL_H
+ #define FABLE_ENGINE_CANIMCOMPONENTCOMBATRECOIL_H
+ #ifdef FABLE_RETAIL_ANIMCOMPONENT
+@@ -26,7 +38,7 @@
+     long RecoilAnimIndex;                         // +0x08
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentCombatRecoil) == 0xc);
++FABLE_STATIC_ASSERT_AT(29, sizeof(CAnimComponentCombatRecoil) == 0xc);
+ #else // the generated Ego_r layout (the landed default, unchanged)
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CAnimComponentCombatRecoil = 0xc.
+@@ -45,9 +57,9 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentCombatRecoil) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentCombatRecoil, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentCombatRecoil, RecoilAnimIndex) == 0x8);
++FABLE_STATIC_ASSERT_AT(48, sizeof(CAnimComponentCombatRecoil) == 0xc);
++FABLE_STATIC_ASSERT_AT(49, offsetof(CAnimComponentCombatRecoil, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(50, offsetof(CAnimComponentCombatRecoil, RecoilAnimIndex) == 0x8);
+ 
+ #endif // FABLE_RETAIL_ANIMCOMPONENT
+ #endif // FABLE_ENGINE_CANIMCOMPONENTCOMBATRECOIL_H
+diff -ru work/inc_head/engine/CAnimComponentDelayTime.h work/inc_new/engine/CAnimComponentDelayTime.h
+--- work/inc_head/engine/CAnimComponentDelayTime.h	2026-11-29 15:00:14.185039612 +0000
++++ work/inc_new/engine/CAnimComponentDelayTime.h	2026-11-29 15:25:32.974477612 +0000
+@@ -1,3 +1,15 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_ANIMCOMPONENT needs FABLE_RETAIL_CCHARSTRING + FABLE_RETAIL_DEF_CLASS_BASE + "fable_string.h"; its
++// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005DB240).
++#if defined(FABLE_RETAIL_ANIMCOMPONENT)
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "fable_string.h"
++#endif
+ #ifndef FABLE_ENGINE_CANIMCOMPONENTDELAYTIME_H
+ #define FABLE_ENGINE_CANIMCOMPONENTDELAYTIME_H
+ #ifdef FABLE_RETAIL_ANIMCOMPONENT
+@@ -26,7 +38,7 @@
+     long Delay;                                   // +0x08
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentDelayTime) == 0xc);
++FABLE_STATIC_ASSERT_AT(29, sizeof(CAnimComponentDelayTime) == 0xc);
+ #else // the generated Ego_r layout (the landed default, unchanged)
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CAnimComponentDelayTime = 0xc.
+@@ -45,9 +57,9 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentDelayTime) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentDelayTime, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentDelayTime, Delay) == 0x8);
++FABLE_STATIC_ASSERT_AT(48, sizeof(CAnimComponentDelayTime) == 0xc);
++FABLE_STATIC_ASSERT_AT(49, offsetof(CAnimComponentDelayTime, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(50, offsetof(CAnimComponentDelayTime, Delay) == 0x8);
+ 
+ #endif // FABLE_RETAIL_ANIMCOMPONENT
+ #endif // FABLE_ENGINE_CANIMCOMPONENTDELAYTIME_H
+diff -ru work/inc_head/engine/CAnimComponentFollowingOnAnim.h work/inc_new/engine/CAnimComponentFollowingOnAnim.h
+--- work/inc_head/engine/CAnimComponentFollowingOnAnim.h	2026-11-29 15:00:14.185080137 +0000
++++ work/inc_new/engine/CAnimComponentFollowingOnAnim.h	2026-11-29 15:25:32.974700421 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_ANIMCOMPONENT + FABLE_RETAIL_CDEFSTRINGTABLE + FABLE_RETAIL_CCHARSTRING needs FABLE_RETAIL_DEF_CLASS_BASE; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005DB520).
++#if defined(FABLE_RETAIL_ANIMCOMPONENT) && defined(FABLE_RETAIL_CDEFSTRINGTABLE) && defined(FABLE_RETAIL_CCHARSTRING)
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CANIMCOMPONENTFOLLOWINGONANIM_H
+ #define FABLE_ENGINE_CANIMCOMPONENTFOLLOWINGONANIM_H
+ #ifdef FABLE_RETAIL_ANIMCOMPONENT
+@@ -32,7 +40,7 @@
+     CDefString NextAnimName;                      // +0x08 (its constructor stores -1: 0x005DE412)
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentFollowingOnAnim) == 0xc);
++FABLE_STATIC_ASSERT_AT(35, sizeof(CAnimComponentFollowingOnAnim) == 0xc);
+ #else // the generated Ego_r layout (the landed default, unchanged)
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CAnimComponentFollowingOnAnim = 0xc.
+@@ -51,9 +59,9 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentFollowingOnAnim) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentFollowingOnAnim, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentFollowingOnAnim, NextAnimName_TablePos) == 0x8);
++FABLE_STATIC_ASSERT_AT(54, sizeof(CAnimComponentFollowingOnAnim) == 0xc);
++FABLE_STATIC_ASSERT_AT(55, offsetof(CAnimComponentFollowingOnAnim, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(56, offsetof(CAnimComponentFollowingOnAnim, NextAnimName_TablePos) == 0x8);
+ 
+ #endif // FABLE_RETAIL_ANIMCOMPONENT
+ #endif // FABLE_ENGINE_CANIMCOMPONENTFOLLOWINGONANIM_H
+diff -ru work/inc_head/engine/CAnimComponentFollowingOnAnimFilter.h work/inc_new/engine/CAnimComponentFollowingOnAnimFilter.h
+--- work/inc_head/engine/CAnimComponentFollowingOnAnimFilter.h	2026-11-29 15:00:14.185107037 +0000
++++ work/inc_new/engine/CAnimComponentFollowingOnAnimFilter.h	2026-11-29 15:25:32.974941252 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_ANIMCOMPONENT + FABLE_RETAIL_CDEFSTRINGTABLE + FABLE_RETAIL_CCHARSTRING needs FABLE_RETAIL_DEF_CLASS_BASE; its
++// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005DB590).
++#if defined(FABLE_RETAIL_ANIMCOMPONENT) && defined(FABLE_RETAIL_CDEFSTRINGTABLE) && defined(FABLE_RETAIL_CCHARSTRING)
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CANIMCOMPONENTFOLLOWINGONANIMFILTER_H
+ #define FABLE_ENGINE_CANIMCOMPONENTFOLLOWINGONANIMFILTER_H
+ #ifdef FABLE_RETAIL_ANIMCOMPONENT
+diff -ru work/inc_head/engine/CAnimComponentSetCreatureMode.h work/inc_new/engine/CAnimComponentSetCreatureMode.h
+--- work/inc_head/engine/CAnimComponentSetCreatureMode.h	2026-11-29 15:00:14.185127078 +0000
++++ work/inc_new/engine/CAnimComponentSetCreatureMode.h	2026-11-29 15:25:32.975176582 +0000
+@@ -1,3 +1,15 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_ANIMCOMPONENT needs FABLE_RETAIL_CCHARSTRING + FABLE_RETAIL_DEF_CLASS_BASE + "fable_string.h"; its
++// 2 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005DB420, 0x005DB440).
++#if defined(FABLE_RETAIL_ANIMCOMPONENT)
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "fable_string.h"
++#endif
+ #ifndef FABLE_ENGINE_CANIMCOMPONENTSETCREATUREMODE_H
+ #define FABLE_ENGINE_CANIMCOMPONENTSETCREATUREMODE_H
+ #ifdef FABLE_RETAIL_ANIMCOMPONENT
+@@ -26,7 +38,7 @@
+     long Mode;                                    // +0x08 EMode
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentSetCreatureMode) == 0xc);
++FABLE_STATIC_ASSERT_AT(29, sizeof(CAnimComponentSetCreatureMode) == 0xc);
+ #else // the generated Ego_r layout (the landed default, unchanged)
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CAnimComponentSetCreatureMode = 0xc.
+@@ -45,9 +57,9 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentSetCreatureMode) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentSetCreatureMode, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentSetCreatureMode, Mode) == 0x8);
++FABLE_STATIC_ASSERT_AT(48, sizeof(CAnimComponentSetCreatureMode) == 0xc);
++FABLE_STATIC_ASSERT_AT(49, offsetof(CAnimComponentSetCreatureMode, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(50, offsetof(CAnimComponentSetCreatureMode, Mode) == 0x8);
+ 
+ #endif // FABLE_RETAIL_ANIMCOMPONENT
+ #endif // FABLE_ENGINE_CANIMCOMPONENTSETCREATUREMODE_H
+diff -ru work/inc_head/engine/CAnimComponentTransitionInTime.h work/inc_new/engine/CAnimComponentTransitionInTime.h
+--- work/inc_head/engine/CAnimComponentTransitionInTime.h	2026-11-29 15:00:14.185209048 +0000
++++ work/inc_new/engine/CAnimComponentTransitionInTime.h	2026-11-29 15:25:32.975385450 +0000
+@@ -1,3 +1,15 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_ANIMCOMPONENT needs FABLE_RETAIL_CCHARSTRING + FABLE_RETAIL_DEF_CLASS_BASE + "fable_string.h"; its
++// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005DB210).
++#if defined(FABLE_RETAIL_ANIMCOMPONENT)
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "fable_string.h"
++#endif
+ #ifndef FABLE_ENGINE_CANIMCOMPONENTTRANSITIONINTIME_H
+ #define FABLE_ENGINE_CANIMCOMPONENTTRANSITIONINTIME_H
+ #ifdef FABLE_RETAIL_ANIMCOMPONENT
+@@ -26,7 +38,7 @@
+     long TransitionInTime;                        // +0x08
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentTransitionInTime) == 0xc);
++FABLE_STATIC_ASSERT_AT(29, sizeof(CAnimComponentTransitionInTime) == 0xc);
+ #else // the generated Ego_r layout (the landed default, unchanged)
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CAnimComponentTransitionInTime = 0xc.
+@@ -45,9 +57,9 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CAnimComponentTransitionInTime) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentTransitionInTime, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CAnimComponentTransitionInTime, TransitionInTime) == 0x8);
++FABLE_STATIC_ASSERT_AT(48, sizeof(CAnimComponentTransitionInTime) == 0xc);
++FABLE_STATIC_ASSERT_AT(49, offsetof(CAnimComponentTransitionInTime, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(50, offsetof(CAnimComponentTransitionInTime, TransitionInTime) == 0x8);
+ 
+ #endif // FABLE_RETAIL_ANIMCOMPONENT
+ #endif // FABLE_ENGINE_CANIMCOMPONENTTRANSITIONINTIME_H
+diff -ru work/inc_head/engine/CCoinGameObstacleDef.h work/inc_new/engine/CCoinGameObstacleDef.h
+--- work/inc_head/engine/CCoinGameObstacleDef.h	2026-11-29 15:00:14.187408047 +0000
++++ work/inc_new/engine/CCoinGameObstacleDef.h	2026-11-29 15:25:32.975569589 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CCOINGAMEOBSTACLEDEF_PASS26 + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CCHARSTRING; its
++// 1 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x004DEC1C).
++#if defined(FABLE_RETAIL_CCOINGAMEOBSTACLEDEF_PASS26) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CCOINGAMEOBSTACLEDEF_H
+ #define FABLE_ENGINE_CCOINGAMEOBSTACLEDEF_H
+ #ifdef FABLE_RETAIL_CCOINGAMEOBSTACLEDEF_PASS26
+diff -ru work/inc_head/engine/CCombatSequenceBase.h work/inc_new/engine/CCombatSequenceBase.h
+--- work/inc_head/engine/CCombatSequenceBase.h	2026-11-29 15:00:14.188414391 +0000
++++ work/inc_new/engine/CCombatSequenceBase.h	2026-11-29 15:25:32.975768363 +0000
+@@ -1,6 +1,7 @@
+ #ifndef FABLE_ENGINE_CCOMBATSEQUENCEBASE_H
+ #define FABLE_ENGINE_CCOMBATSEQUENCEBASE_H
+ #if defined(FABLE_RETAIL_COMBAT_SEQUENCE_SELECTION_PASS27) || defined(FABLE_RETAIL_CCOMBATSEQUENCEBASE) // NF325: + the class-model opt-in (NF322 Q1 ruling)
++#include "rebuild_abi.h"   // HP8 header health (2026-11-29): FABLE_STATIC_ASSERT_AT below is defined there; every includer already has it
+ #include "stlport/fable_containers.h"
+ class CCombatAction; class CThingCreatureBase; class CCharString;
+ enum ECombatSequenceType; enum ECombatSequenceInterruptionType;
+diff -ru work/inc_head/engine/CCombatSequence_BattleCharge.h work/inc_new/engine/CCombatSequence_BattleCharge.h
+--- work/inc_head/engine/CCombatSequence_BattleCharge.h	2026-11-29 15:00:14.189039956 +0000
++++ work/inc_new/engine/CCombatSequence_BattleCharge.h	2026-11-29 15:25:32.976136767 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CCOMBATSEQUENCE_BATTLECHARGE_VIRTUAL_MODEL needs FABLE_RETAIL_CCOMBATSEQUENCEBASE; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00908DA0).
++#if defined(FABLE_RETAIL_CCOMBATSEQUENCE_BATTLECHARGE_VIRTUAL_MODEL)
++#ifndef FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CCOMBATSEQUENCE_BATTLECHARGE_H
+ #define FABLE_ENGINE_CCOMBATSEQUENCE_BATTLECHARGE_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -30,8 +38,8 @@
+     long          m_frameOfLastUse;                          // +0x28
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_BattleCharge) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CCombatSequence_BattleCharge, m_frameOfLastUse) == 0x28);
++FABLE_STATIC_ASSERT_AT(33, sizeof(CCombatSequence_BattleCharge) == 0x2c);
++FABLE_STATIC_ASSERT_AT(34, offsetof(CCombatSequence_BattleCharge, m_frameOfLastUse) == 0x28);
+ #else
+ #pragma pack(push, 1)
+ struct CCombatSequence_BattleCharge {
+diff -ru work/inc_head/engine/CCombatSequence_TrollOpeningGroundPound.h work/inc_new/engine/CCombatSequence_TrollOpeningGroundPound.h
+--- work/inc_head/engine/CCombatSequence_TrollOpeningGroundPound.h	2026-11-29 15:00:14.189386069 +0000
++++ work/inc_new/engine/CCombatSequence_TrollOpeningGroundPound.h	2026-11-29 15:25:32.976412348 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_VIRTUAL_MODEL needs FABLE_RETAIL_CCOMBATSEQUENCEBASE; its
++// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00907670).
++#if defined(FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_VIRTUAL_MODEL)
++#ifndef FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_H
+ #define FABLE_ENGINE_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -30,8 +38,8 @@
+     long          WFNextHappen;                              // +0x28
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_TrollOpeningGroundPound) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CCombatSequence_TrollOpeningGroundPound, WFNextHappen) == 0x28);
++FABLE_STATIC_ASSERT_AT(33, sizeof(CCombatSequence_TrollOpeningGroundPound) == 0x2c);
++FABLE_STATIC_ASSERT_AT(34, offsetof(CCombatSequence_TrollOpeningGroundPound, WFNextHappen) == 0x28);
+ #else
+ #pragma pack(push, 1)
+ struct CCombatSequence_TrollOpeningGroundPound {
+diff -ru work/inc_head/engine/CEngineInternalPrimitiveBase.h work/inc_new/engine/CEngineInternalPrimitiveBase.h
+--- work/inc_head/engine/CEngineInternalPrimitiveBase.h	2026-11-29 15:00:14.199473238 +0000
++++ work/inc_new/engine/CEngineInternalPrimitiveBase.h	2026-11-29 15:25:32.977126238 +0000
+@@ -1,3 +1,14 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED needs FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE + FABLE_RETAIL_DEF_CLASS_BASE; its
++// 36 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00B8FD90).
++#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED)
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#endif
+ // Retail opt-in (Codex 2026-11-10): complete original types from both PDBs and native field/virtual offsets; see 00b396e0 NAMING_EVIDENCE.md.
+ #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+ #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+diff -ru work/inc_head/engine/CGraphicDataBank.h work/inc_new/engine/CGraphicDataBank.h
+--- work/inc_head/engine/CGraphicDataBank.h	2026-11-29 15:00:14.205915365 +0000
++++ work/inc_new/engine/CGraphicDataBank.h	2026-11-29 15:25:32.978198524 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS + FABLE_RETAIL_CGRAPHICDATABANK_ORIGINAL_METHODS_PASS22 needs FABLE_RETAIL_CRESOURCELIST; its
++// 11 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x009FF8B0).
++#if defined(FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) && defined(FABLE_RETAIL_CGRAPHICDATABANK_ORIGINAL_METHODS_PASS22)
++#ifndef FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CGRAPHICDATABANK_H
+ #define FABLE_ENGINE_CGRAPHICDATABANK_H
+ #ifdef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+diff -ru work/inc_head/engine/CScriptDefinitionManager.h work/inc_new/engine/CScriptDefinitionManager.h
+--- work/inc_head/engine/CScriptDefinitionManager.h	2026-11-29 15:00:14.217088870 +0000
++++ work/inc_new/engine/CScriptDefinitionManager.h	2026-11-29 15:25:32.978490248 +0000
+@@ -1,3 +1,16 @@
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CDEFINITIONMANAGER + FABLE_RETAIL_CRESOURCELIST + FABLE_RETAIL_DEF_CLASS_BASE + "fable_string.h"; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00CD3EE0).
++#ifndef FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#endif
++#ifndef FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#include "fable_string.h"
+ #ifndef FABLE_ENGINE_CSCRIPTDEFINITIONMANAGER_H
+ #define FABLE_ENGINE_CSCRIPTDEFINITIONMANAGER_H
+ // NEW header (agentFAM08). CScriptDefinitionManager : public CDefinitionManager -- the script definition manager (script.bin).
+@@ -20,5 +33,5 @@
+ protected:
+     static void __fastcall ErrorCallback(const CCharString&);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CScriptDefinitionManager) == 0xd0);
++FABLE_STATIC_ASSERT_AT(23, sizeof(CScriptDefinitionManager) == 0xd0);
+ #endif
+diff -ru work/inc_head/engine/CSpecialEffectsDef.h work/inc_new/engine/CSpecialEffectsDef.h
+--- work/inc_head/engine/CSpecialEffectsDef.h	2026-11-29 15:00:14.218393812 +0000
++++ work/inc_new/engine/CSpecialEffectsDef.h	2026-11-29 15:25:32.978910410 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_SKYBEAM_ORIGINAL + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CCHARSTRING; its
++// 14 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x0045C8C3).
++#if defined(FABLE_RETAIL_SKYBEAM_ORIGINAL) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CSPECIALEFFECTSDEF_H
+ #define FABLE_ENGINE_CSPECIALEFFECTSDEF_H
+ #ifdef FABLE_RETAIL_SKYBEAM_ORIGINAL
+@@ -19,7 +27,7 @@
+  virtual ~CSpecialEffectsDef();
+  CSpecialEffectsDef & operator=(const CSpecialEffectsDef & p0);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CSpecialEffectsDef)==52);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CSpecialEffectsDef)==52);
+ #ifdef FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_INLINE
+ // NF74 opt-in (row 0x008DDAD0 CModeThunderLightningStorm::CreateLightningBeams): retail is link-time code generated, so VC7.1's inliner
+ // decides per call site (as FABLE_RETAIL_CCRC_CALC_BODY): that row calls GetEffectFromString 0x00669D30 out of line at its first site and
+diff -ru work/inc_head/engine/CSurface.h work/inc_new/engine/CSurface.h
+--- work/inc_head/engine/CSurface.h	2026-11-29 15:00:14.219059237 +0000
++++ work/inc_new/engine/CSurface.h	2026-11-29 15:30:00.302165842 +0000
+@@ -194,6 +194,12 @@
+  IDirect3DSurface9* PD3DSurface;
+  unsigned long AllocationSource;
+  void* PAllocatedMemory;
++#ifdef FABLE_RETAIL_CSURFACE_HP7_DECLS   // HP8 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
++public:
++    void Swizzle(class CSurfaceLockedRect &);   // 0x009F2E40 Ego_r.pdb / FableWin.pdb (the overload beside Swizzle(unsigned long) 0x009F4330)
++public:
++    void Unswizzle(class CSurfaceLockedRect &);   // 0x009F2E50 Ego_r.pdb / FableWin.pdb (the overload beside Unswizzle(unsigned long) 0x009F4360)
++#endif
+ };
+ #ifdef FABLE_RETAIL_CSURFACE_LOCK_BODY
+ #ifndef FABLE_RETAIL_C2DEXTENTSI_INITIALISE
+@@ -245,6 +251,12 @@
+     IDirect3DSurface9* PD3DSurface;                          // +0x04
+     unsigned long      AllocationSource;                     // +0x08
+     void*              PAllocatedMemory;                     // +0x0c
++#ifdef FABLE_RETAIL_CSURFACE_HP7_DECLS   // HP8 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
++public:
++    void Swizzle(class CSurfaceLockedRect &);   // 0x009F2E40 Ego_r.pdb / FableWin.pdb (the overload beside Swizzle(unsigned long) 0x009F4330)
++public:
++    void Unswizzle(class CSurfaceLockedRect &);   // 0x009F2E50 Ego_r.pdb / FableWin.pdb (the overload beside Unswizzle(unsigned long) 0x009F4360)
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff -ru work/inc_head/engine/CTCBoastUI.h work/inc_new/engine/CTCBoastUI.h
+--- work/inc_head/engine/CTCBoastUI.h	2026-11-29 15:00:14.219704534 +0000
++++ work/inc_new/engine/CTCBoastUI.h	2026-11-29 15:25:32.979239315 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCBOASTUI needs FABLE_RETAIL_CQUESTMANAGER; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x0056A880).
++#if defined(FABLE_RETAIL_CTCBOASTUI)
++#ifndef FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCBOASTUI_H
+ #define FABLE_ENGINE_CTCBOASTUI_H
+ #ifdef FABLE_RETAIL_CTCBOASTUI
+diff -ru work/inc_head/engine/CTCBoastingPodium.h work/inc_new/engine/CTCBoastingPodium.h
+--- work/inc_head/engine/CTCBoastingPodium.h	2026-11-29 15:00:14.219740544 +0000
++++ work/inc_new/engine/CTCBoastingPodium.h	2026-11-29 15:25:32.979477516 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_BOAST_AREA_PASS27 + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x008139B0).
++#if defined(FABLE_RETAIL_BOAST_AREA_PASS27) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCBOASTINGPODIUM_H
+ #define FABLE_ENGINE_CTCBOASTINGPODIUM_H
+ // Both original complete PDB classes and native slot9/field accesses; STLport map size0x10.
+diff -ru work/inc_head/engine/CTCCreatureGroupBoastingCrowd.h work/inc_new/engine/CTCCreatureGroupBoastingCrowd.h
+--- work/inc_head/engine/CTCCreatureGroupBoastingCrowd.h	2026-11-29 15:00:14.220379315 +0000
++++ work/inc_new/engine/CTCCreatureGroupBoastingCrowd.h	2026-11-29 15:25:32.979800954 +0000
+@@ -1,3 +1,14 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCBOASTINGCROWDCONTROL needs FABLE_RETAIL_CQUESTMANAGER + FABLE_RETAIL_CTCBASE; its
++// 8 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x007841C0, 0x00784B20).
++#if defined(FABLE_RETAIL_CTCBOASTINGCROWDCONTROL)
++#ifndef FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER
++#endif
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCCREATUREGROUPBOASTINGCROWD_H
+ #define FABLE_ENGINE_CTCCREATUREGROUPBOASTINGCROWD_H
+ // Layout: complete original members from both PDB type records; retail STLport maps use12bytes.
+@@ -53,7 +64,7 @@
+ public:
+ #endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CTCCreatureGroupBoastingCrowd)==72);
++FABLE_STATIC_ASSERT_AT(56, sizeof(CTCCreatureGroupBoastingCrowd)==72);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CTCCreatureGroupBoastingCrowd = 0x4c.
+@@ -98,19 +109,19 @@
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CTCCreatureGroupBoastingCrowd) == 0x48);
++FABLE_STATIC_ASSERT_AT(101, sizeof(CTCCreatureGroupBoastingCrowd) == 0x48);
+ #ifndef FABLE_RETAIL_CTCCREATUREGROUPBOASTINGCROWD_VSLOTS
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(103, offsetof(CTCCreatureGroupBoastingCrowd, __vftable) == 0x0);
+ #endif
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, PHero) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, CrowdState) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, CurrentEncouragementState) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, HeroBoasted) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, HeroMadeGoodBoast) == 0x35);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, CurrentOpinionDeedHandle) == 0x38);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, HeroOpinionSourcesPushed) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, FrameToClearRemainingOpinionSources) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(CTCCreatureGroupBoastingCrowd, FrameToLeavePostBoastState) == 0x44);
++FABLE_STATIC_ASSERT_AT(105, offsetof(CTCCreatureGroupBoastingCrowd, PHero) == 0x24);
++FABLE_STATIC_ASSERT_AT(106, offsetof(CTCCreatureGroupBoastingCrowd, CrowdState) == 0x2c);
++FABLE_STATIC_ASSERT_AT(107, offsetof(CTCCreatureGroupBoastingCrowd, CurrentEncouragementState) == 0x30);
++FABLE_STATIC_ASSERT_AT(108, offsetof(CTCCreatureGroupBoastingCrowd, HeroBoasted) == 0x34);
++FABLE_STATIC_ASSERT_AT(109, offsetof(CTCCreatureGroupBoastingCrowd, HeroMadeGoodBoast) == 0x35);
++FABLE_STATIC_ASSERT_AT(110, offsetof(CTCCreatureGroupBoastingCrowd, CurrentOpinionDeedHandle) == 0x38);
++FABLE_STATIC_ASSERT_AT(111, offsetof(CTCCreatureGroupBoastingCrowd, HeroOpinionSourcesPushed) == 0x3c);
++FABLE_STATIC_ASSERT_AT(112, offsetof(CTCCreatureGroupBoastingCrowd, FrameToClearRemainingOpinionSources) == 0x40);
++FABLE_STATIC_ASSERT_AT(113, offsetof(CTCCreatureGroupBoastingCrowd, FrameToLeavePostBoastState) == 0x44);
+ 
+ #endif
+ #endif // FABLE_ENGINE_CTCCREATUREGROUPBOASTINGCROWD_H
+diff -ru work/inc_head/engine/CTCEmoteIcon.h work/inc_new/engine/CTCEmoteIcon.h
+--- work/inc_head/engine/CTCEmoteIcon.h	2026-11-29 15:00:14.220989227 +0000
++++ work/inc_new/engine/CTCEmoteIcon.h	2026-11-29 15:25:32.980092502 +0000
+@@ -1,3 +1,15 @@
++// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE + FABLE_RETAIL_CTCBASE + FABLE_RETAIL_DEF_CLASS_BASE; its
++// 11 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00669390).
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
+ #ifndef FABLE_ENGINE_CTCEMOTEICON_H
+ #define FABLE_ENGINE_CTCEMOTEICON_H
+ #include "engine/CTCBase.h"
+diff -ru work/inc_head/engine/CTCHeroExperience.h work/inc_new/engine/CTCHeroExperience.h
+--- work/inc_head/engine/CTCHeroExperience.h	2026-11-29 15:00:14.221599959 +0000
++++ work/inc_new/engine/CTCHeroExperience.h	2026-11-29 15:25:32.980781275 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCHEROEXPERIENCE + FABLE_RETAIL_CTCHEROEXPERIENCE_MODIFYLEVEL + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x006D6810).
++#if defined(FABLE_RETAIL_CTCHEROEXPERIENCE) && defined(FABLE_RETAIL_CTCHEROEXPERIENCE_MODIFYLEVEL) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCHEROEXPERIENCE_H
+ #define FABLE_ENGINE_CTCHEROEXPERIENCE_H
+ #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE
+diff -ru work/inc_head/engine/CTCInventoryAbilities.h work/inc_new/engine/CTCInventoryAbilities.h
+--- work/inc_head/engine/CTCInventoryAbilities.h	2026-11-29 15:00:14.221993751 +0000
++++ work/inc_new/engine/CTCInventoryAbilities.h	2026-11-29 15:25:32.981711522 +0000
+@@ -1,3 +1,27 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCINVENTORYABILITIES + FABLE_RETAIL_CTCINVENTORYABILITIES_MAXLEVEL_FIRST needs FABLE_RETAIL_CTCBASE; its
++// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005EDEA3).
++#if defined(FABLE_RETAIL_CTCINVENTORYABILITIES) && defined(FABLE_RETAIL_CTCINVENTORYABILITIES_MAXLEVEL_FIRST)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCINVENTORYABILITIES + FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABILITY needs FABLE_RETAIL_CTCBASE; its
++// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005EE146).
++#if defined(FABLE_RETAIL_CTCINVENTORYABILITIES) && defined(FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABILITY)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCINVENTORYABILITIES + FABLE_RETAIL_CTCINVENTORYABILITIES_SPECIALBUTTONS needs FABLE_RETAIL_CTCBASE; its
++// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x005EE24B).
++#if defined(FABLE_RETAIL_CTCINVENTORYABILITIES) && defined(FABLE_RETAIL_CTCINVENTORYABILITIES_SPECIALBUTTONS)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCINVENTORYABILITIES_H
+ #define FABLE_ENGINE_CTCINVENTORYABILITIES_H
+ // Retail opt-in (header wave 2026-11-03, Codex pass 12 row 0x008EDFF0): define FABLE_RETAIL_CTCINVENTORYABILITIES for the
+diff -ru work/inc_head/engine/CTCInventoryTrade.h work/inc_new/engine/CTCInventoryTrade.h
+--- work/inc_head/engine/CTCInventoryTrade.h	2026-11-29 15:00:14.222212338 +0000
++++ work/inc_new/engine/CTCInventoryTrade.h	2026-11-29 15:25:32.982756172 +0000
+@@ -1,3 +1,17 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCINVENTORYTRADE + FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY needs FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE + FABLE_RETAIL_CTCBASE + FABLE_RETAIL_DEF_CLASS_BASE; its
++// 2 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x0059C8AE).
++#if defined(FABLE_RETAIL_CTCINVENTORYTRADE) && defined(FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY)
++#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#endif
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#ifndef FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYTRADE
+ #ifndef FABLE_ENGINE_CTCINVENTORYTRADE_RETAIL_H
+ #define FABLE_ENGINE_CTCINVENTORYTRADE_RETAIL_H
+diff -ru work/inc_head/engine/CTCPerceiveThing.h work/inc_new/engine/CTCPerceiveThing.h
+--- work/inc_head/engine/CTCPerceiveThing.h	2026-11-29 15:00:14.223055716 +0000
++++ work/inc_new/engine/CTCPerceiveThing.h	2026-11-29 15:25:32.983702196 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCPERCEIVETHING_SMELL + FABLE_RETAIL_HEARING + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
++// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00744440).
++#if defined(FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && defined(FABLE_RETAIL_HEARING) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCPERCEIVETHING_H
+ #define FABLE_ENGINE_CTCPERCEIVETHING_H
+ #ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+diff -ru work/inc_head/engine/CTCPhysicalShieldSpell.h work/inc_new/engine/CTCPhysicalShieldSpell.h
+--- work/inc_head/engine/CTCPhysicalShieldSpell.h	2026-11-29 15:00:14.223102401 +0000
++++ work/inc_new/engine/CTCPhysicalShieldSpell.h	2026-11-29 15:25:32.984122161 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_BRIAR_ROSE + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
++// 7 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x0079DD80, 0x0079E500).
++#if defined(FABLE_RETAIL_BRIAR_ROSE) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifdef FABLE_RETAIL_BRIAR_ROSE
+ #ifndef FABLE_ENGINE_CTCPHYSICALSHIELDSPELL_H
+ #define FABLE_ENGINE_CTCPHYSICALSHIELDSPELL_H
+@@ -69,7 +77,7 @@
+ public:
+ #endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CTCPhysicalShieldSpell)==84);
++FABLE_STATIC_ASSERT_AT(72, sizeof(CTCPhysicalShieldSpell)==84);
+ #endif
+ #else
+ #ifndef FABLE_ENGINE_CTCPHYSICALSHIELDSPELL_H
+diff -ru work/inc_head/engine/CTCStealth.h work/inc_new/engine/CTCStealth.h
+--- work/inc_head/engine/CTCStealth.h	2026-11-29 15:00:14.223747477 +0000
++++ work/inc_new/engine/CTCStealth.h	2026-11-29 15:25:32.984529394 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
++// 29 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00747020).
++#if defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCSTEALTH_H
+ #define FABLE_ENGINE_CTCSTEALTH_H
+ #include "engine/CTCBase.h"
+diff -ru work/inc_head/engine/CTCTavernGameCardBase.h work/inc_new/engine/CTCTavernGameCardBase.h
+--- work/inc_head/engine/CTCTavernGameCardBase.h	2026-11-29 15:00:14.224044948 +0000
++++ work/inc_new/engine/CTCTavernGameCardBase.h	2026-11-29 15:25:32.984883855 +0000
+@@ -1,3 +1,14 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_C3DVECTOR_PACKED + FABLE_RETAIL_CTCTAVERNGAME; its
++// 15 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x008F09C0).
++#if defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#endif
++#ifndef FABLE_RETAIL_CTCTAVERNGAME
++#define FABLE_RETAIL_CTCTAVERNGAME
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
+ #define FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
+ // CTCTavernGameCardBase (chunk 2016, row 0x007D6870 CTCTavernGameCardPairs::ProcessInput): the base of the tavern card games (RTTI
+diff -ru work/inc_head/engine/CTCTrapBase.h work/inc_new/engine/CTCTrapBase.h
+--- work/inc_head/engine/CTCTrapBase.h	2026-11-29 15:00:14.224364047 +0000
++++ work/inc_new/engine/CTCTrapBase.h	2026-11-29 15:25:32.985299663 +0000
+@@ -1,3 +1,11 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCTRAPBASE + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
++// 17 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00787C1B).
++#if defined(FABLE_RETAIL_CTCTRAPBASE) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
++#ifndef FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CTCTRAPBASE
+ #ifndef FABLE_ENGINE_CTCTRAPBASE_H
+ #define FABLE_ENGINE_CTCTRAPBASE_H
+diff -ru work/inc_head/engine/CThingCreatureBase.h work/inc_new/engine/CThingCreatureBase.h
+--- work/inc_head/engine/CThingCreatureBase.h	2026-11-29 15:00:14.225905786 +0000
++++ work/inc_new/engine/CThingCreatureBase.h	2026-11-29 15:25:32.987930471 +0000
+@@ -1,3 +1,19 @@
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTHINGCREATUREBASE needs FABLE_RETAIL_CTHINGGAMEOBJECT; its
++// 1167 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00661E80).
++#if defined(FABLE_RETAIL_CTHINGCREATUREBASE)
++#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#endif
++#endif
++// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTHINGCREATUREBASE + FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION needs FABLE_RETAIL_CTHINGGAMEOBJECT; its
++// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
++// (gen_port probe rows 0x00662820).
++#if defined(FABLE_RETAIL_CTHINGCREATUREBASE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION)
++#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CTHINGCREATUREBASE_H
+ #define FABLE_ENGINE_CTHINGCREATUREBASE_H
+ #ifdef FABLE_RETAIL_CTHINGCREATUREBASE

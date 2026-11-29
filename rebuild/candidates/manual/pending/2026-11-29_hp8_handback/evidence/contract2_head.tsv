@@ -1,0 +1,70 @@
+probe	header	n_branch_includers	result	added
+00438000_probe	engine/CPlayerGui.h	15	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CPlayerGui.h:265:98: error: unknown type name 'EEngine2DLayer'
+0045c8c3_probe	engine/CSpecialEffectsDef.h	14	PASS_ALL	FABLE_RETAIL_CCHARSTRING
+004dec1c_probe	engine/CCoinGameObstacleDef.h	0	NO_BRANCH_INCLUDER	-
+0056a880_probe	engine/CTCBoastUI.h	4	PASS_ALL	FABLE_RETAIL_CQUESTMANAGER
+0059c8ae_probe	engine/CTCInventoryTrade.h	2	PASS_ALL	FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_DEF_CLASS_BASE
+005db210_probe	engine/CAnimComponentTransitionInTime.h	3	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CAnimComponentTransitionInTime.h:24:35: error: incomplete result type 'CCharStrin
+005db240_probe	engine/CAnimComponentDelayTime.h	3	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CAnimComponentDelayTime.h:24:35: error: incomplete result type 'CCharString' in f
+005db330_probe	engine/CAnimComponentCombatRecoil.h	3	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CAnimComponentCombatRecoil.h:24:35: error: incomplete result type 'CCharString' i
+005db420_probe	engine/CAnimComponentSetCreatureMode.h	2	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CAnimComponentSetCreatureMode.h:24:35: error: incomplete result type 'CCharString
+005db440_probe	engine/CAnimComponentSetCreatureMode.h	2	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CAnimComponentSetCreatureMode.h:24:35: error: incomplete result type 'CCharString
+005db520_probe	engine/CAnimComponentFollowingOnAnim.h	4	PASS_ALL	FABLE_RETAIL_DEF_CLASS_BASE
+005db590_probe	engine/CAnimComponentFollowingOnAnimFilter.h	5	PASS_ALL	FABLE_RETAIL_DEF_CLASS_BASE
+005edea3_probe	engine/CTCInventoryAbilities.h	4	PASS_ALL	FABLE_RETAIL_CTCBASE
+005ee146_probe	engine/CTCInventoryAbilities.h	3	PASS_ALL	FABLE_RETAIL_CTCBASE
+005ee24b_probe	engine/CTCInventoryAbilities.h	3	PASS_ALL	FABLE_RETAIL_CTCBASE
+00661e80_probe	engine/CThingCreatureBase.h	1167	PASS_ALL	FABLE_RETAIL_CTHINGGAMEOBJECT
+00662820_probe	engine/CThingCreatureBase.h	3	PASS_ALL	FABLE_RETAIL_CTHINGGAMEOBJECT
+00669390_probe	engine/CTCEmoteIcon.h	11	PASS_ALL	FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_DEF_CLASS_BASE
+006d6810_probe	engine/CTCHeroExperience.h	4	PASS_ALL	FABLE_RETAIL_CTCBASE
+00744440_probe	engine/CTCPerceiveThing.h	5	PASS_ALL	FABLE_RETAIL_CTCBASE
+00747020_probe	engine/CTCStealth.h	29	PASS_ALL	FABLE_RETAIL_CTCBASE
+007841c0_probe	engine/CTCCreatureGroupBoastingCrowd.h	8	PASS_ALL	FABLE_RETAIL_CQUESTMANAGER+FABLE_RETAIL_CTCBASE
+00784b20_probe	engine/CTCCreatureGroupBoastingCrowd.h	8	PASS_ALL	FABLE_RETAIL_CQUESTMANAGER+FABLE_RETAIL_CTCBASE
+00787c1b_probe	engine/CTCTrapBase.h	17	PASS_ALL	FABLE_RETAIL_CTCBASE
+0079dd80_probe	engine/CTCPhysicalShieldSpell.h	7	PASS_ALL	FABLE_RETAIL_CTCBASE
+0079e500_probe	engine/CTCPhysicalShieldSpell.h	7	PASS_ALL	FABLE_RETAIL_CTCBASE
+007c76d0_probe	engine/CTCTurncoat.h	0	NO_BRANCH_INCLUDER	-
+007c7810_probe	engine/CTCTurncoat.h	0	NO_BRANCH_INCLUDER	-
+007e72e0_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007e73b0_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007e7470_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007e7480_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007f2100_probe	engine/CTCLightningOrb.h	3	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIntelligentPointer.h:178:75: error: static_cast from 'const CThing *' to 'const 
+008139b0_probe	engine/CTCBoastingPodium.h	0	NO_BRANCH_INCLUDER	-
+00868590_probe	engine/CHitParameters.h	13	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIntelligentPointer.h:88:29: error: static_cast from 'CBaseObject *' to 'CThing *
+008b0650_probe	engine/CCombatSequenceBase.h	1	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CCombatSequenceBase.h:43:1: error: a type specifier is required for all declarati
+008f09c0_probe	engine/CTCTavernGameCardBase.h	15	PASS_ALL	FABLE_RETAIL_C3DVECTOR_PACKED+FABLE_RETAIL_CTCTAVERNGAME
+00907670_probe	engine/CCombatSequence_TrollOpeningGroundPound.h	5	PASS_ALL	FABLE_RETAIL_CCOMBATSEQUENCEBASE
+00908da0_probe	engine/CCombatSequence_BattleCharge.h	4	PASS_ALL	FABLE_RETAIL_CCOMBATSEQUENCEBASE
+00919000_probe	engine/CAIStateGroup_GazeAtHome.h	2	PASS_ALL	FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUP_GAZE
+0092bf30_probe	engine/CAIStateGroup_MinionWander.h	0	NO_BRANCH_INCLUDER	-
+00933280_probe	engine/CTCVillage.h	2	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIntelligentPointer.h:88:29: error: static_cast from 'CBaseObject *' to 'CThingAI
+00946650_probe	engine/CAIStateGroup_LightHomeCandle.h	1	PASS_ALL	FABLE_RETAIL_CAISTATEGROUPBASE
+00946670_probe	engine/CAIStateGroup_LightWorkCandle.h	1	PASS_ALL	FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+009bef50_probe	engine/CDisplayManager.h	144	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CDisplayManager.h:33:3: error: unknown type name 'HWND'
+009ff8b0_probe	engine/CGraphicDataBank.h	11	PASS_ALL	FABLE_RETAIL_CRESOURCELIST
+00a0aa70_probe	engine/CRenderManagerCore.h	0	NO_BRANCH_INCLUDER	-
+00a23ce0_probe	engine/C3DAnimationInfo.h	5	PASS_ALL	FABLE_RETAIL_CBANKFILE_ENTRYQUERY+FABLE_RETAIL_CMESHDATABANKENTRY+FABLE_RETAIL_CMESHDATABANK_BASES+FABLE_RETAIL_CRESOURCE_RESOURCELIST+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_SCOPED_PTR
+00a4be00_probe	engine/C3DAnimation2.h	4	PASS_ALL	FABLE_RETAIL_BASE_OBJECT
+00a66b10_probe	engine/CMouse.h	7	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CMouse.h:58:5: error: use of undeclared identifier 'std'
+00a7f290_probe	engine/CNavNavigableLeafNode.h	0	NO_BRANCH_INCLUDER	-
+00aa73b0_probe	engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h	4	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00aaa0c0_probe	engine/C3DMeshFileDummyObjectChunk.h	4	PASS_ALL	FABLE_RETAIL_C3DMESHFILEHELPERPOINTCHUNK+FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00aab6b0_probe	engine/C3DMeshFileConvexVolumeChunk.h	4	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00aaf590_probe	engine/C3DAnimFileSequenceChunk.h	1	PASS_ALL	FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22+FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00aaf800_probe	engine/C3DAnimFileSequenceChunk.h	5	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00aaff90_probe	engine/C3DAnimFileSequenceChunk.h	12	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00ab0870_probe	engine/C3DAnimFileObjectChunk.h	7	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00ab9f00_probe	engine/C3DMeshFileBoneChunk.h	11	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00abd400_probe	engine/C3DMeshFileBoneChunk.h	11	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00abeab0_probe	engine/C3DMeshFileUniqueVerticesChunk.h	4	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK
+00abffb0_probe	engine/C3DMeshFileMapChunk.h	6	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00ac0fc0_probe	engine/C3DMeshFileMaterialChunk.h	4	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00ac1290_probe	engine/C3DMeshFileMapChunk.h	6	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00ac6180_probe	engine/C3DMeshFileEngineMaterialChunk.h	6	PASS_ALL	FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+00b2fbf0_probe	engine/CEngineCamera.h	0	NO_BRANCH_INCLUDER	-
+00b8fd90_probe	engine/CEngineInternalPrimitiveBase.h	36	PASS_ALL	FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_DEF_CLASS_BASE
+00ba80e0_probe	engine/CEngineInternalPrimitiveStaticMesh.h	16	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIVCountedPointer.h:7:25: error: redefinition of 'CIVCountedPointer'
+00cd3ee0_probe	engine/CScriptDefinitionManager.h	4	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CDefinitionManager.h:93:45: error: unknown type name 'CCharString'

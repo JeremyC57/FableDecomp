@@ -1,3 +1,11 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_SKYBEAM_ORIGINAL + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CCHARSTRING; its
+// 14 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x0045C8C3).
+#if defined(FABLE_RETAIL_SKYBEAM_ORIGINAL) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
+#ifndef FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING
+#endif
+#endif
 #ifndef FABLE_ENGINE_CSPECIALEFFECTSDEF_H
 #define FABLE_ENGINE_CSPECIALEFFECTSDEF_H
 #ifdef FABLE_RETAIL_SKYBEAM_ORIGINAL
@@ -19,7 +27,7 @@ public:
  virtual ~CSpecialEffectsDef();
  CSpecialEffectsDef & operator=(const CSpecialEffectsDef & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CSpecialEffectsDef)==52);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CSpecialEffectsDef)==52);
 #ifdef FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_INLINE
 // NF74 opt-in (row 0x008DDAD0 CModeThunderLightningStorm::CreateLightningBeams): retail is link-time code generated, so VC7.1's inliner
 // decides per call site (as FABLE_RETAIL_CCRC_CALC_BODY): that row calls GetEffectFromString 0x00669D30 out of line at its first site and

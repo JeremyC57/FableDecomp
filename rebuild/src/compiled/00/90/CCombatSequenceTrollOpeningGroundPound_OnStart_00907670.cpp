@@ -18,14 +18,14 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 
-struct CCombatSequence_TrollOpeningGroundPound_Retail {
-    virtual ~CCombatSequence_TrollOpeningGroundPound_Retail();
-    unsigned char _base[0x24];                 // +0x04 CCombatSequenceBase data
-    long WFNextHappen;                         // +0x28 (PDB +0x2c)
-    virtual void OnStart();
-};
+// Leaf: ?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CCombatSequence_TrollOpeningGroundPound_Retail` replaced by the shared header
+//   engine/CCombatSequence_TrollOpeningGroundPound.h (declaration line 36, virtual, opt-in FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_VIRTUAL_MODEL); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?OnStart@CCombatSequence_TrollOpeningGroundPound_Retail@@UAEXXZ. Fields by offset: WFNextHappen -> WFNextHappen.
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_VIRTUAL_MODEL
+#include "engine/CCombatSequence_TrollOpeningGroundPound.h"
 
-void CCombatSequence_TrollOpeningGroundPound_Retail::OnStart()
+void CCombatSequence_TrollOpeningGroundPound::OnStart()
 {
     long frame = CWorld::GetFrame();
     WFNextHappen = CMainGameComponent::GetConstantFPS() * 15.0f + frame;

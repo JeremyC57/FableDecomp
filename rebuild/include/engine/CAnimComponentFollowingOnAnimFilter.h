@@ -1,3 +1,11 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_ANIMCOMPONENT + FABLE_RETAIL_CDEFSTRINGTABLE + FABLE_RETAIL_CCHARSTRING needs FABLE_RETAIL_DEF_CLASS_BASE; its
+// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x005DB590).
+#if defined(FABLE_RETAIL_ANIMCOMPONENT) && defined(FABLE_RETAIL_CDEFSTRINGTABLE) && defined(FABLE_RETAIL_CCHARSTRING)
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CANIMCOMPONENTFOLLOWINGONANIMFILTER_H
 #define FABLE_ENGINE_CANIMCOMPONENTFOLLOWINGONANIMFILTER_H
 #ifdef FABLE_RETAIL_ANIMCOMPONENT

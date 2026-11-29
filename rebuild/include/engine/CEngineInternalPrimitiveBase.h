@@ -1,3 +1,14 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED needs FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE + FABLE_RETAIL_DEF_CLASS_BASE; its
+// 36 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00B8FD90).
+#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED)
+#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#endif
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#endif
 // Retail opt-in (Codex 2026-11-10): complete original types from both PDBs and native field/virtual offsets; see 00b396e0 NAMING_EVIDENCE.md.
 #ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
 #define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H

@@ -234,3 +234,59 @@ NScript::CGameflowAssistanceScript	00cefcc0	strict_header_policy	R502-2	NF502 p1
 NScript::CV_TrophyDealerScript	00ee71a0	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CScriptBase, CV_TrophyDealerScript (same set)
 NScript::CTonyTestScriptsScript	00eff1c0	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (same set)
 NScript::CShowTargetedThingHealthScript	00eff930	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CRGBColour, CScriptThing, CShowTargetedThingHealthScript (same set)
+CPlayerGui	00438000	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CSpecialEffectsDef	0045c8c3	old_spelling_census_uncompiled	HP8 item 1	census: old stand-in spelling co-spelled by landed rows 004ddb66 004de772 004e39a2 (+004dec1c): compiled census (RHP6-2) not run
+CCoinGameObstacleDef	004dec1c	old_spelling_census_uncompiled	HP8 item 1	census: old stand-in spelling co-spelled by landed rows 004ddb66 004de772 004e39a2 (+0045c8c3): compiled census (RHP6-2) not run
+CTCBoastUI	0056a880	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:redefinition of 'CTBaseSingletonNoDefaultAlloc'
+CTCInventoryTrade	0059c8ae	header_port_field_no_exact_map	HP8 item 1	generator: FIELD_NO_EXACT_MAP(Components@0xc)
+CAnimComponentTransitionInTime	005db210	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+CAnimComponentDelayTime	005db240	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+CAnimComponentCombatRecoil	005db330	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+CAnimComponentSetCreatureMode	005db440	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon
+CAnimComponentFollowingOnAnim	005db520	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:'TablePos' is a private member of 'CDefString'
+CAnimComponentFollowingOnAnimFilter	005db590	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:'TablePos' is a private member of 'CDefString'
+CTCInventoryAbilities	005edea3	header_port_field_no_exact_map	HP8 item 1	generator: FIELD_NO_EXACT_MAP(Abilities@0x160)
+CTCInventoryAbilities	005ee146	stl_chain_copies	HP8 item 1	object gate: def_delta
+CTCInventoryAbilities	005ee24b	stl_chain_copies	HP8 item 1	object gate: def_delta
+CThingCreatureBase	00661e80	header_port_field_no_exact_map	HP8 item 1	generator: FIELD_NO_EXACT_MAP(flags@0x15c)
+CTCEmoteIcon	00669390	port_leaf_differ	HP8 item 1	object gate: land_new
+CTCHeroExperience	006d6810	header_port_field_no_exact_map	HP8 item 1	generator: FIELD_NO_EXACT_MAP(table@0x24)
+CTCPerceiveThing	00744440	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:redefinition of 'GetSoundRadius'
+CTCCreatureGroupBoastingCrowd	007841c0	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CTCCreatureGroupBoastingCrowd	00784b20	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CTCTrapBase	00787c1b	header_port_field_no_exact_map	HP8 item 1	generator: FIELD_NO_EXACT_MAP(m_pointer@0x38)
+CTCPhysicalShieldSpell	0079dd80	header_port_field_no_exact_map	HP8 item 1	generator: FIELD_NO_EXACT_MAP(m_tree@0x48)
+CTCPhysicalShieldSpell	0079e500	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'void *' with an lvalue of type 'unsigned l
+CTCTurncoat	007c76d0	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CTCTurncoat	007c7810	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CScriptGameResourceObjectScriptedThingBase	007e72e0	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CScriptGameResourceObjectScriptedThingBase	007e73b0	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CScriptGameResourceObjectScriptedThingBase	007e7470	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CScriptGameResourceObjectScriptedThingBase	007e7480	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CTCLightningOrb	007f2100	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CHitParameters	00868590	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CAIStateGroup_GazeAtHome	00919000	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'
+CAIStateGroup_MinionWander	0092bf30	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CTCVillage	00933280	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CAIStateGroup_LightHomeCandle	00946650	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'
+CAIStateGroup_LightWorkCandle	00946670	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'
+CDisplayManager	009bef50	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CGraphicDataBank	009ff8b0	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:no member named 's1e0' in 'CGraphicDataBank'
+CRenderManagerCore	00a0aa70	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CMouse	00a66b10	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CNavNavigableLeafNode	00a7f290	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+C3DMeshFileDummyObjectChunk	00aaa0c0	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'
+C3DAnimFileSequenceChunk	00aaf590	old_spelling_census_uncompiled	HP8 item 1	census: old stand-in spelling co-spelled by 0049d8b0 00a5d4f0 0055c930 00c59880 00557af0: compiled census (RHP6-2) not run
+C3DAnimFileSequenceChunk	00aaf800	stl_chain_copies	HP8 item 1	object gate: def_delta
+C3DMeshFileBoneChunk	00ab9f00	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'
+C3DMeshFileMapChunk	00abffb0	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'
+C3DMeshFileMaterialChunk	00ac0fc0	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'
+C3DMeshFileEngineMaterialChunk	00ac6180	header_port_row_clang_fail	HP8 item 1	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'
+CEngineCamera	00b2fbf0	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+CEngineInternalPrimitiveBase	00b8fd90	new_name_definer	HP8 item 1	census: census new_def: landed row 00b8d0b0 defines the new name out of line (second definition)
+CEngineInternalPrimitiveStaticMesh	00ba80e0	header_alone_still_fails	HP8 item 1	generator: HEADER_ALONE_FAILS
+C3DAnimationInfo / CDisplayEngine	00662820	standin_callee_binding	HP8 absolute callee check	the ported row (READY) still binds ?GFGetDisplayEngine@@YAPAUCDisplayEngineCalls@@XZ at 004c7ab0 and ?IsCombinationAnimation@C3DAnimationInfoCalls@@ at 00a23f00 (HEAD spellings, pairs unchanged; T3 nf374 line names it in reason text)
+CSurface	009f2e50	header_decl_ambiguous_overload	HP8 item 3	the added Unswizzle(CSurfaceLockedRect&) declaration sits beside Unswizzle(unsigned long); gen_port needs a parameter-type rule to pick the overload
+-	00662820	strict_header_policy	RHP6-1	strict HEADER_POLICY HEAD and new (HP8 haf_port): the row still models other header classes locally
+-	00907670	strict_header_policy	RHP6-1	strict HEADER_POLICY HEAD and new (HP8 haf_port): the row still models other header classes locally
+-	00908da0	strict_header_policy	RHP6-1	strict HEADER_POLICY HEAD and new (HP8 haf_port): the row still models other header classes locally

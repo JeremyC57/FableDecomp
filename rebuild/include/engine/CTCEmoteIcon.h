@@ -1,3 +1,15 @@
+// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE + FABLE_RETAIL_CTCBASE + FABLE_RETAIL_DEF_CLASS_BASE; its
+// 11 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00669390).
+#ifndef FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#endif
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
 #ifndef FABLE_ENGINE_CTCEMOTEICON_H
 #define FABLE_ENGINE_CTCEMOTEICON_H
 #include "engine/CTCBase.h"

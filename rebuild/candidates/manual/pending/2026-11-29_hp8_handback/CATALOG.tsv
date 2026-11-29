@@ -1,0 +1,5 @@
+address	field	old	new	note
+008139b0	Module	_global	CTCBoastingPodium	the self is now CTCBoastingPodium::OnHeroLeaveBoastArea (HP8 unit haf_port); tracker catalog_standin until applied
+008139b0	auto-re-candidates name	_global::Nop_ret12_008139b0	CTCBoastingPodium::OnHeroLeaveBoastArea	same
+00a4be00	Module	_global	C3DAnimation2	the self is now C3DAnimation2::SetMemoryPool (HP8 unit haf_port); tracker catalog_standin until applied
+00a4be00	auto-re-candidates name	_global::SetMember_dword0x38_00a4be00	C3DAnimation2::SetMemoryPool	same

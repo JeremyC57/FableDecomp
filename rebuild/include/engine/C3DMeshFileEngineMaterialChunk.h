@@ -1,3 +1,14 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+// 6 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00AC6180).
+#if defined(FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK)
+#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#endif
+#endif
 #ifdef FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK
 #ifndef FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
 #define FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
@@ -54,7 +65,7 @@ public:
     bool                              BooleanAlpha;                     // +0x52
     bool                              DegenerateTriangles;              // +0x53
 };
-FABLE_STATIC_ASSERT(sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
+FABLE_STATIC_ASSERT_AT(57, sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
 #endif // FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
 #else
 #ifndef FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
@@ -96,21 +107,21 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, MaterialIndex) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, Name_PStringData) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, MapFilenames_Object) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, DiffuseMapBankIndex) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, BumpMapBankIndex) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, ReflectionMapBankIndex) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, IlluminationMapBankIndex) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, MapFlags) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, SelfIllumination) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, TwoSided) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, Transparent) == 0x51);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, BooleanAlpha) == 0x52);
-FABLE_STATIC_ASSERT(offsetof(C3DMeshFileEngineMaterialChunk, DegenerateTriangles) == 0x53);
+FABLE_STATIC_ASSERT_AT(99, sizeof(C3DMeshFileEngineMaterialChunk) == 0x54);
+FABLE_STATIC_ASSERT_AT(100, offsetof(C3DMeshFileEngineMaterialChunk, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(101, offsetof(C3DMeshFileEngineMaterialChunk, MaterialIndex) == 0x2c);
+FABLE_STATIC_ASSERT_AT(102, offsetof(C3DMeshFileEngineMaterialChunk, Name_PStringData) == 0x30);
+FABLE_STATIC_ASSERT_AT(103, offsetof(C3DMeshFileEngineMaterialChunk, MapFilenames_Object) == 0x34);
+FABLE_STATIC_ASSERT_AT(104, offsetof(C3DMeshFileEngineMaterialChunk, DiffuseMapBankIndex) == 0x38);
+FABLE_STATIC_ASSERT_AT(105, offsetof(C3DMeshFileEngineMaterialChunk, BumpMapBankIndex) == 0x3c);
+FABLE_STATIC_ASSERT_AT(106, offsetof(C3DMeshFileEngineMaterialChunk, ReflectionMapBankIndex) == 0x40);
+FABLE_STATIC_ASSERT_AT(107, offsetof(C3DMeshFileEngineMaterialChunk, IlluminationMapBankIndex) == 0x44);
+FABLE_STATIC_ASSERT_AT(108, offsetof(C3DMeshFileEngineMaterialChunk, MapFlags) == 0x48);
+FABLE_STATIC_ASSERT_AT(109, offsetof(C3DMeshFileEngineMaterialChunk, SelfIllumination) == 0x4c);
+FABLE_STATIC_ASSERT_AT(110, offsetof(C3DMeshFileEngineMaterialChunk, TwoSided) == 0x50);
+FABLE_STATIC_ASSERT_AT(111, offsetof(C3DMeshFileEngineMaterialChunk, Transparent) == 0x51);
+FABLE_STATIC_ASSERT_AT(112, offsetof(C3DMeshFileEngineMaterialChunk, BooleanAlpha) == 0x52);
+FABLE_STATIC_ASSERT_AT(113, offsetof(C3DMeshFileEngineMaterialChunk, DegenerateTriangles) == 0x53);
 
 #endif // FABLE_ENGINE_C3DMESHFILEENGINEMATERIALCHUNK_H
 #endif // FABLE_RETAIL_C3DMESHFILEENGINEMATERIALCHUNK

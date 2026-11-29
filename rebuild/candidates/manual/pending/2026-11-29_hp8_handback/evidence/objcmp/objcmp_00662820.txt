@@ -1,0 +1,4 @@
+graded False ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z -> ?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z
+leaf_raw_equal True leaf_masked_equal True 42 42
+DEF ?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z - -> strong/code
+DEF ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z strong/code -> -

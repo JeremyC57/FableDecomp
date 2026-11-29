@@ -1,3 +1,12 @@
+// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+// 7 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00AB0870).
+#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#endif
 #ifndef FABLE_ENGINE_C3DANIMFILEOBJECTCHUNK_H
 #define FABLE_ENGINE_C3DANIMFILEOBJECTCHUNK_H
 #include "rebuild_abi.h"
@@ -15,5 +24,5 @@ virtual void WriteToFile(CDataOutputStream&,CChunkedFileSaver&) const;
 virtual CChunkedFileChunk* CreateNewInstance() const;
 virtual ~C3DAnimFileObjectChunk();
 private:CCharString Name;long SubMeshIndex,ParentIndex,FirstChildIndex,NextSiblingIndex;};
-FABLE_STATIC_ASSERT(sizeof(C3DAnimFileObjectChunk)==0x40);
+FABLE_STATIC_ASSERT_AT(18, sizeof(C3DAnimFileObjectChunk)==0x40);
 #endif

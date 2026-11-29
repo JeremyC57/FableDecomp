@@ -1,0 +1,4 @@
+graded False ?M@C008139b0@@QAEXHHH@Z -> ?OnHeroLeaveBoastArea@CTCBoastingPodium@@QAEXJ_NAAVCThingCreatureBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?M@C008139b0@@QAEXHHH@Z strong/code -> -
+DEF ?OnHeroLeaveBoastArea@CTCBoastingPodium@@QAEXJ_NAAVCThingCreatureBase@@@Z - -> strong/code

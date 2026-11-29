@@ -1,3 +1,12 @@
+// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00AA73B0).
+#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#endif
 #ifndef FABLE_ENGINE_C3DMESHFILEXANIMATEDPRIMITIVEBLOCKCHUNK_H
 #define FABLE_ENGINE_C3DMESHFILEXANIMATEDPRIMITIVEBLOCKCHUNK_H
 // New header (chunk 725b): C3DMeshFileXAnimatedPrimitiveBlockChunk : CChunkedFileSuperChunk (rtti_bases.tsv), vtable

@@ -9466,7 +9466,7 @@ address	name	length	bytes
 00994500	CBufferedFileDataOutputStream::SetPosition	10	8b442404894120c20400
 009f0140	_global::SetMember_byte0x28_009f0140	10	8a442404884128c20400
 00a39bf0	CWADFile::SetPosition	10	8b44240489410cc20400
-00a4be00	_global::SetMember_dword0x38_00a4be00	10	8b442404894138c20400
+00a4be00	C3DAnimation2::SetMemoryPool	10	8b442404894138c20400
 00a5d4d0	_global::SetMember_dword0x14_00a5d4d0	10	8b442404894114c20400
 00a5d4e0	_global::SetMember_dword0x34_00a5d4e0	10	8b442404894134c20400
 00ab9f70	_global::SetMember_dword0x2c_00ab9f70	10	8b44240489412cc20400
@@ -9786,7 +9786,7 @@ address	name	length	bytes
 00749d60	_global::Nop_ret0_00749d60	1	c3
 007c3000	_global::Nop_ret0_007c3000	1	c3
 007eab90	CTCActionUseBase::OnActionUse	3	c20400
-008139b0	_global::Nop_ret12_008139b0	3	c20c00
+008139b0	CTCBoastingPodium::OnHeroLeaveBoastArea	3	c20c00
 00988730	CShaderRenderManager::SetUVCompressionVertexShaderConstant	3	c21000
 0098e1b0	_global::Nop_ret0_0098e1b0	1	c3
 009ac9e0	_global::Nop_ret4_009ac9e0	3	c20400

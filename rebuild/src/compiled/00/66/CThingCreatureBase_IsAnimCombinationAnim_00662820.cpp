@@ -29,11 +29,17 @@ struct CDisplayEngineCalls {
 
 extern CDisplayEngineCalls* GFGetDisplayEngine();         // 0x004C7AB0
 
-struct CThingCreatureBase_Methods {
-    bool IsAnimCombinationAnim(long animationId);
-};
+// Leaf: ?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CThingCreatureBase_Methods` replaced by the shared header
+//   engine/CThingCreatureBase.h (declaration line 676, opt-in FABLE_RETAIL_CTHINGCREATUREBASE + FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z. Fields by offset: none.
+//   Prerequisite includes (unknown types of the header alone): engine/CThing.h.
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
 
-bool CThingCreatureBase_Methods::IsAnimCombinationAnim(long animationId)
+bool CThingCreatureBase::IsAnimCombinationAnim(long animationId) const
 {
     // Positive ids are resolved through the display engine's animation manager; the manager
     // local sequences the engine call ahead of the argument push (retail keeps the id in esi

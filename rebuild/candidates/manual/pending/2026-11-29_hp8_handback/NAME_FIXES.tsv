@@ -1,0 +1,4 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ	both PDB name sets (SCREEN_BE target); HP8 haf_port self; tracker hp8a (narrowed)	?GetMaxSneakingSpeed@CTCSneakMovement@@QBEMXZ (binder 0x00664CB0)
+008b0650	?OnCreate@CCombatSequenceBase@@UAEXXZ	both PDB name sets; HP8 haf_port self; tracker hp8a (narrowed)	?OnCreate@CCombatSequenceBase@@QAEXXZ (0x00906380); ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ (0x00906150); ?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ (0x009092C0); ?OnCreateBase@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXXZ (0x009093F0)
+00a23ce0	?GetNonLoopingDuration@C3DAnimationInfo@@QBEMXZ	both PDB name sets; HP8 haf_port self; tracker hp8a (narrowed)	?GetTotalTimeSeconds@CAnimation@@QBEMXZ (binder 0x00856DD0)

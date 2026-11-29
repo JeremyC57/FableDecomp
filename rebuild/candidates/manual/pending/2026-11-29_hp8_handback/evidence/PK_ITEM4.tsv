@@ -1,0 +1,8 @@
+00e0d210	-	no copy
+00e04f10	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z objlen 20 retail_len 20 first_diff 1 pickany
+00da7830	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z objlen 20 retail_len 20 first_diff 1 pickany
+00d16d00	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	EQ ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z objlen 17 retail_len 17 first_diff None pickany
+00d16920	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	EQ ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z objlen 17 retail_len 17 first_diff None pickany
+00e2e520	?MsgIsHitBy@CScriptThing@@QBE_NABVCCharString@@@Z	004aab30	NEQ ?MsgIsHitBy@CScriptThing@@QBE_NABVCCharString@@@Z objlen 20 retail_len 20 first_diff 1 pickany
+00dbe4e0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z objlen 20 retail_len 20 first_diff 1 pickany
+00e503d0	?MsgIsKilledBy@CScriptThing@@QAE_NABVCCharString@@@Z	004aaaf0	NEQ ?MsgIsKilledBy@CScriptThing@@QAE_NABVCCharString@@@Z objlen 20 retail_len 20 first_diff 1 pickany

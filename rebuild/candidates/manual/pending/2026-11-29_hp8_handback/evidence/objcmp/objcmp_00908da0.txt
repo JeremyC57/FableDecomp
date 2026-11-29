@@ -1,0 +1,4 @@
+graded False ?IsValid@CCombatSequence_BattleCharge_Retail@@UAE_NXZ -> ?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 54 54
+DEF ?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ - -> strong/code
+DEF ?IsValid@CCombatSequence_BattleCharge_Retail@@UAE_NXZ strong/code -> -

@@ -1,0 +1,559 @@
+header	reason	first_error
+C3DAnimFileObjectChunk	UNDECLARED_TYPE	engine\C3DAnimFileObjectChunk.h(10) : error C2146: syntax error : missing ';' before identifier 'GetChunkDescription'
+C3DAnimFileRootChunk	UNDECLARED_TYPE	engine\C3DAnimFileRootChunk.h(20) : error C2146: syntax error : missing ';' before identifier 'GetChunkDescription'
+C3DAnimFileSequenceChunk	UNDECLARED_TYPE	engine\C3DAnimFileSequenceChunk.h(15) : error C2062: type 'long' unexpected
+C3DAnimationStats	STATIC_ASSERT	engine\C3DAnimationStats.h(65) : error C2118: negative subscript
+C3DMeshFileBoneChunk	UNDECLARED_TYPE	engine\C3DMeshFileBoneChunk.h(19) : error C2061: syntax error : identifier 'CDataInputStream'
+C3DMeshFileConvexVolumeChunk	UNDECLARED_TYPE	engine\C3DMeshFileConvexVolumeChunk.h(25) : error C2061: syntax error : identifier 'CDataInputStream'
+C3DMeshFileMapChunk	UNDECLARED_TYPE	engine\C3DMeshFileMapChunk.h(22) : error C2061: syntax error : identifier 'CDataInputStream'
+C3DMeshFileRootChunk	UNDECLARED_TYPE	engine\C3DMeshFileRootChunk.h(29) : error C2146: syntax error : missing ';' before identifier 'GetChunkDescription'
+C3DMeshFileXAnimatedPrimitiveBlockChunk	UNDECLARED_TYPE	engine\C3DMeshFileXAnimatedPrimitiveBlockChunk.h(18) : error C2146: syntax error : missing ';' before identifier 'GetChunkDescription'
+CAIFilter_ShouldStillBeWorkingInWarehouse	UNDECLARED_TYPE	engine\CAIFilter_ShouldStillBeWorkingInWarehouse.h(8) : error C2039: 'CAIFilterBase' : is not a member of 'CAIStateGroupBase'
+CAIStateGroup_BeetleToggleHover	UNDECLARED_TYPE	engine\CAIStateGroup_BeetleToggleHover.h(11) : error C2143: syntax error : missing ';' before '__fastcall'
+CAIStateGroup_BirdStartled	UNDECLARED_TYPE	engine\CAIStateGroup_FlyingThingBase.h(17) : error C2146: syntax error : missing ';' before identifier 'AIAction_RandomFlyToPos'
+CAIStateGroup_CreatureSeekEnemyUnderground	UNDECLARED_TYPE	engine\CAIStateGroup_CreatureSeekEnemyUnderground.h(12) : error C2146: syntax error : missing ',' before identifier 'CThing'
+CAIStateGroup_FlyingThingBase	UNDECLARED_TYPE	engine\CAIStateGroup_FlyingThingBase.h(17) : error C2146: syntax error : missing ';' before identifier 'AIAction_RandomFlyToPos'
+CAIStateGroup_JackOfBladesStage1	UNDECLARED_TYPE	engine\CAIStateGroup_JackOfBladesStage1.h(33) : error C2143: syntax error : missing ';' before '<'
+CAIStateGroup_JackOfBladesStage3	STATIC_ASSERT	engine\CAIStateGroup_JackOfBladesStage3.h(15) : error C2118: negative subscript
+CAIStateGroup_KidReactToBlockage	UNDECLARED_TYPE	engine\CAIStateGroup_KidReactToBlockage.h(8) : error C2143: syntax error : missing ',' before '&'
+CAIStateGroup_KidWatchHopscotch	UNDECLARED_TYPE	engine\CAIStateGroup_KidWatchHopscotch.h(9) : error C2143: syntax error : missing ';' before '__fastcall'
+CAIStateGroup_MinionBehaviourCrowdBase	UNDECLARED_TYPE	engine\CAIStateGroup_MinionBehaviourCrowdBase.h(20) : error C2061: syntax error : identifier 'CThingAICreature'
+CAIStateGroup_MinionFindPersonalSpace	STATIC_ASSERT	engine\CAIStateGroup_MinionFindPersonalSpace.h(13) : error C2118: negative subscript
+CAIStateGroup_MinionGuardHeardYellForHelp	UNDECLARED_TYPE	engine\CAIStateGroup_MinionGuardHeardYellForHelp.h(11) : error C2143: syntax error : missing ';' before '__fastcall'
+CAIStateGroup_MinionGuardReactToBodyFoundMessage	STATIC_ASSERT	engine\CAIStateGroup_MinionGuardReactToBodyFoundMessage.h(18) : error C2118: negative subscript
+CAIStateGroup_MinionReactToCorpse	STATIC_ASSERT	engine\CAIStateGroup_MinionReactToCorpse.h(20) : error C2118: negative subscript
+CAIStateGroup_MinionWorkInInn	UNDECLARED_TYPE	engine\CAIStateGroup_MinionWorkInInn.h(11) : error C2143: syntax error : missing ';' before '__fastcall'
+CAIStateGroup_NymphAttack	STATIC_ASSERT	engine\CAIStateGroup_NymphAttack.h(16) : error C2118: negative subscript
+CAIStateGroup_OnHeroPush	STATIC_ASSERT	engine\CAIStateGroup_OnHeroPush.h(22) : error C2118: negative subscript
+CAIStateGroup_ScreamerPursueTarget	UNDECLARED_TYPE	engine\CAIStateGroup_ScreamerPursueTarget.h(11) : error C2065: 'CThing' : undeclared identifier
+CAIStateGroup_SetupWares	UNDECLARED_TYPE	engine\CAIStateGroup_SetupWares.h(12) : error C2143: syntax error : missing ';' before '__fastcall'
+CAIStateGroup_SitForMeal	STATIC_ASSERT	engine\CAIStateGroup_UsesSeat.h(42) : error C2118: negative subscript
+CAIStateGroup_UsesSeat	STATIC_ASSERT	engine\CAIStateGroup_UsesSeat.h(42) : error C2118: negative subscript
+CAIStateGroup_VersusRockTroll	STATIC_ASSERT	engine\CAIStateGroup_VersusRockTroll.h(10) : error C2118: negative subscript
+CAIStateGroup_VillageTaskHorn	UNDECLARED_TYPE	engine\CAIStateGroup_VillageTaskHorn.h(17) : error C2061: syntax error : identifier 'CThingAICreature'
+CAIStateGroup_VillageTaskPatrol	UNDECLARED_TYPE	engine\CAIStateGroup_VillageTaskPatrol.h(13) : error C2061: syntax error : identifier 'CThingAICreature'
+CAIStateGroup_VillageTaskTorch	UNDECLARED_TYPE	engine\CAIStateGroup_VillageTaskTorch.h(5) : error C2146: syntax error : missing ';' before identifier 'ACTION_POINT_01'
+CAIStateGroup_WorkInWarehouse	UNDECLARED_TYPE	engine\CAIStateGroup_WorkInWarehouse.h(16) : error C2143: syntax error : missing ';' before '<'
+CActiveEntityScript	CONTRACT_OPTIN	CPP_ERROR engine/CActiveEntityScriptBase.h is the retail model: define FABLE_RETAIL_NSCRIPT and FABLE_RETAIL_SUSPENDABLE_PROCESS first
+CActiveEntityScriptBase	CONTRACT_OPTIN	CPP_ERROR engine/CActiveEntityScriptBase.h is the retail model: define FABLE_RETAIL_NSCRIPT and FABLE_RETAIL_SUSPENDABLE_PROCESS first
+CAnimComponentBase	STATIC_ASSERT	engine\CAnimComponentBase.h(30) : error C2118: negative subscript
+CAnimComponentStrikeSpeedMultiplier	STATIC_ASSERT	engine\CAnimComponentBase.h(30) : error C2118: negative subscript
+CAnimateThing_GetMeshBank	CONTRACT_OPTIN	CPP_ERROR engine/CAnimateThing_GetMeshBank.h needs FABLE_RETAIL_CANIMATETHING_GETMESHBANK, _CWORLD_MESH_BANK, _CMAINGAMECOMPONENT_GETWORLD
+CAnimatingObjectDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CAnimationEntry	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CAppearanceDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CAppearanceModifierDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CArenaCreatureDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CArenaRoundDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CArenaWaveDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CBedDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CBossDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CBusyResourceManager	UNDECLARED_TYPE	engine\CBusyResourceManager.h(9) : error C2653: 'std' : is not a class or namespace name
+CBuyableHouseDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCS_OakValeRevisitedScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CCard	STATIC_ASSERT	engine\CCard.h(47) : error C2118: negative subscript
+CCarrySlotDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CCoda3DSource	REDEFINITION	engine\CodaEnvironment.h(44) : error C2011: 'CCodaObject' : 'class' type redefinition
+CCombatAbilityBlockDefBase	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatAbilityBlockHeavyWeaponAttackDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatAbilityBlockLightWeaponAttackDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatAbilityBlockProjectileWeaponAttackDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatAbilityBlockUnarmedAttackDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatAbilityUseProjectileWeaponDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatActionBase	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCombatAction_GenericResponseToDrain	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCombatAction_GenericStrikeResponse	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCombatAction_GenericStrikeResponseBase	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCombatAction_Guildmaster_FollowersRelease	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCombatAction_StrikeResponseJackOfBladesIntoRush_GetValidRushPosition	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatAction_WillForcePushInto	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCombatAction_WillHealInto	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCombatDialogueDef	UNDECLARED_TYPE	engine\CCombatDialogueDef.h(7) : error C2143: syntax error : missing ',' before '*'
+CCombatManager	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCombatantInfo	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCompareDefPointer	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCompositeSurfaceCache	STATIC_ASSERT	engine\CCompositeSurfaceCache.h(34) : error C2118: negative subscript
+CConversation	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCreatureAction_AlertToPlayer	STATIC_ASSERT	engine\CCreatureAction_AlertToPlayer.h(12) : error C2118: negative subscript
+CCreatureAction_BanditKingChangeWeapons	UNDECLARED_TYPE	engine\CCreatureAction_BanditKingChangeWeapons.h(7) : error C2143: syntax error : missing ')' before '&'
+CCreatureAction_BlockBroken	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_DeclarePlayerACriminal	UNDECLARED_TYPE	engine\CCreatureAction_DeclarePlayerACriminal.h(9) : error C2143: syntax error : missing ')' before '&'
+CCreatureAction_DragonRoar	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_DuckAndCover	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_GetItemOutOfPocket	UNDECLARED_TYPE	engine\CCreatureAction_GetItemOutOfPocket.h(6) : error C2143: syntax error : missing ')' before '&'
+CCreatureAction_GetUpFromSitting	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_JumpOutFromCover	UNDECLARED_TYPE	engine\CCreatureAction_JumpOutFromCover.h(8) : error C2504: 'CCombatActionBase' : base class undefined
+CCreatureAction_KickCreature	UNDECLARED_TYPE	engine\CCreatureAction_KickCreature.h(7) : error C2143: syntax error : missing ')' before '&'
+CCreatureAction_KrakenRoar	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_MidAttackSide	UNDECLARED_TYPE	engine\CCreatureAction_MidAttackSide.h(18) : error C2504: 'CCombatActionBase' : base class undefined
+CCreatureAction_PlayIntoLoopOutOfAnimation	CONTRACT_OPTIN	CPP_ERROR engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h needs the retail CCreatureActionBase: define FABLE_RETAIL_CCREATUREACTIONBASE
+CCreatureAction_RiseUp	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_ScreamerIntoAggressive	UNDECLARED_TYPE	engine\CSoundPair.h(17) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CCreatureAction_SheatheItemToInventory	CONTRACT_OPTIN	CPP_ERROR engine/CCreatureAction_SheatheItemToInventory.h needs the retail CCreatureActionBase: define FABLE_RETAIL_CCREATUREACTIONBASE
+CCreatureAction_SheatheWeapons	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_ShopkeeperGetOut	UNDECLARED_TYPE	engine\CCreatureAction_ShopkeeperGetOut.h(9) : error C2143: syntax error : missing ')' before '&'
+CCreatureAction_ShopkeeperPutAway	UNDECLARED_TYPE	engine\CCreatureAction_ShopkeeperPutAway.h(8) : error C2143: syntax error : missing ')' before '&'
+CCreatureAction_SummonCreatures	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_SummonerLightningOrbOutOf	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_Tankard	STATIC_ASSERT	engine\CCreatureAction_Tankard.h(49) : error C2118: negative subscript
+CCreatureAction_TrollGroundPound	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_UndeadIdleUnderground	STATIC_ASSERT	engine\CCombatActionBase.h(469) : error C2118: negative subscript
+CCreatureAction_UnsheatheItemFromInventory	CONTRACT_OPTIN	CPP_ERROR engine/CCreatureAction_UnsheatheItemFromInventory.h needs the retail CCreatureActionBase: define FABLE_RETAIL_CCREATUREACTIONBASE
+CCreatureAction_UnsheatheToShowToSheatheTrophy	CONTRACT_OPTIN	CPP_ERROR engine/CCreatureAction_UnsheatheItemFromInventory.h needs the retail CCreatureActionBase: define FABLE_RETAIL_CCREATUREACTIONBASE
+CCreatureDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCreatureGeneratorDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CCutsceneDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CDefClassBase_GetSubDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CDefIndex	UNDECLARED_TYPE	engine\CDefIndex.h(11) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CDefPointeeBase	STATIC_ASSERT	engine\CDefPointeeBase.h(19) : error C2118: negative subscript
+CDefendingCombatantInfo	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CDisplayManager	UNDECLARED_TYPE	engine\CDisplayManager.h(33) : error C2146: syntax error : missing ';' before identifier 'WinHandle'
+CEngineInternalAttachedPrimitive	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CEngineInternalPrimitiveAnimatedMesh	UNDECLARED_TYPE	engine\CEngineInternalPrimitiveMeshBase.h(34) : error C2061: syntax error : identifier 'CMatrix3x4'
+CEngineInternalPrimitiveMeshBase	UNDECLARED_TYPE	engine\CEngineInternalPrimitiveMeshBase.h(34) : error C2061: syntax error : identifier 'CMatrix3x4'
+CEngineInternalPrimitiveMorphedAnimatedMesh	UNDECLARED_TYPE	engine\CEngineInternalPrimitiveMeshBase.h(34) : error C2061: syntax error : identifier 'CMatrix3x4'
+CEngineInternalPrimitiveParticleSpriteGroup	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CEngineInternalPrimitiveSpriteTrail	UNDECLARED_TYPE	engine\CEngineInternalPrimitiveSpriteTrail.h(14) : error C2143: syntax error : missing ',' before '&'
+CEngineLandscapeFreeableResource	STATIC_ASSERT	engine\CEngineLandscapeFreeableResource.h(13) : error C2118: negative subscript
+CEngineParticleSimulationRenderData	STATIC_ASSERT	engine\CEngineParticleSimulationRenderData.h(19) : error C2118: negative subscript
+CEnginePrimitive2DClockSprite	UNDECLARED_TYPE	engine\CEnginePrimitive2DClockSprite.h(8) : error C2146: syntax error : missing ';' before identifier 'Layer'
+CEnginePrimitiveAnimatingMesh	UNDECLARED_TYPE	engine\CEnginePrimitiveAnimatingMesh.h(34) : error C2143: syntax error : missing ';' before '<'
+CEnginePrimitiveFlareSprite	UNDECLARED_TYPE	engine\CEnginePrimitiveFlareSprite.h(12) : error C2146: syntax error : missing ';' before identifier 'BlendMode'
+CEnginePrimitiveHandle	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CEnginePrimitiveManager2DAnimatedMeshes	UNDECLARED_TYPE	engine\CEnginePrimitiveManagerAnimatedMeshesBase.h(25) : error C2143: syntax error : missing ';' before '*'
+CEnginePrimitiveManager2DStaticMeshes	UNDECLARED_TYPE	engine\CEnginePrimitiveManager2DStaticMeshes.h(16) : error C2143: syntax error : missing ';' before '*'
+CEnginePrimitiveManagerAnimatedMeshesBase	UNDECLARED_TYPE	engine\CEnginePrimitiveManagerAnimatedMeshesBase.h(25) : error C2143: syntax error : missing ';' before '*'
+CEnginePrimitiveOcclusionInfo	STATIC_ASSERT	engine\CEnginePrimitiveOcclusionInfo.h(17) : error C2118: negative subscript
+CEnginePrimitiveParticleDecalGroup	OTHER:C2661	engine\CEnginePrimitiveParticleDecalGroup.h(16) : error C2661: 'CEnginePrimitive::CEnginePrimitive' : no overloaded function takes 3 arguments
+CEnginePrimitiveParticleSpriteGroup	OTHER:C2661	engine\CEnginePrimitiveParticleSpriteGroup.h(11) : error C2661: 'CEnginePrimitive::CEnginePrimitive' : no overloaded function takes 3 arguments
+CEnginePrimitiveParticleSpriteTrailGroup	OTHER:C2661	engine\CEnginePrimitiveParticleSpriteTrailGroup.h(11) : error C2661: 'CEnginePrimitive::CEnginePrimitive' : no overloaded function takes 3 arguments
+CEnginePrimitiveSprite	UNDECLARED_TYPE	engine\CEnginePrimitiveSprite.h(21) : error C2146: syntax error : missing ';' before identifier 'BlendMode'
+CEngineRenderInfoAnimatedMesh	UNDECLARED_TYPE	engine\CEngineRenderInfoMeshBase.h(7) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CEngineRenderInfoMeshBase	UNDECLARED_TYPE	engine\CEngineRenderInfoMeshBase.h(7) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CEngineSceneGridCell	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CEngineSubPrimitiveSpriteTrail	UNDECLARED_TYPE	engine\CEngineInternalPrimitiveSpriteTrail.h(14) : error C2143: syntax error : missing ',' before '&'
+CEngineSubPrimitiveStaticMesh	UNDECLARED_TYPE	engine\CEngineSubPrimitiveStaticMesh.h(36) : error C2143: syntax error : missing ';' before '&'
+CEntityScriptBase	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CEntitySoundDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CExplosionDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CExpressionDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CFactionDef	UNDECLARED_TYPE	engine\CFactionDef.h(8) : error C2065: 'CCharString' : undeclared identifier
+CFactionManager	UNDECLARED_TYPE	engine\CFactionManager.h(20) : error C2143: syntax error : missing ',' before '&'
+CFeatDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CFileFormatBrush	CONTRACT_OPTIN	CPP_ERROR engine/CFileFormatBrush.h holds the packed retail file records only: define FABLE_RETAIL_CFILEFORMATBRUSH
+CFireEffectCreationSet	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CFireHeartPatternDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CFlammableDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CGameDefinitionManager	UNDECLARED_TYPE	engine\CGameDefinitionManager.h(41) : error C2061: syntax error : identifier 'CDefPointer'
+CGiftDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CGlobalDef	UNDECLARED_TYPE	engine\CGlobalDef.h(11) : error C2143: syntax error : missing ',' before '*'
+CGlobal_DebugCycleThroughSpeechScript	CONTRACT_OPTIN	CPP_ERROR engine/CScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CGraphicInfoFrame	STATIC_ASSERT	engine\CGraphicInfoFrame.h(304) : error C2118: negative subscript
+CGroupMemberData	UNDECLARED_TYPE	engine\CGroupMemberData.h(9) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T> &)' : cannot convert parameter 1 from 'const CThing
+CHeroExperienceDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CHeroSoulsCreatureDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CHeroSoulsRoundDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CHeroSoulsWaveDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CHeroSuitDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CHitLocationDef	UNDECLARED_TYPE	engine\CHitLocationDef.h(9) : error C2143: syntax error : missing ',' before '*'
+CHitLocationsDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CHitParameters	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CIDrawEnvironmentTextureSet	UNDECLARED_TYPE	engine\CIDrawEnvironmentTextureSet.h(10) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CInkeyBuffer	UNDECLARED_TYPE	engine\CInkeyBuffer.h(4) : error C2146: syntax error : missing ';' before identifier 'Char'
+CInputProcessBButtonExitMode	OTHER:C2226	engine\CInputProcessBButtonExitMode.h(12) : error C2226: syntax error : unexpected type 'CInputProcessBButtonExitMode'
+CInputProcessBlock	OTHER:C2226	engine\CInputProcessBlock.h(12) : error C2226: syntax error : unexpected type 'CInputProcessBlock'
+CInputProcessCameraLookAround	OTHER:C2226	engine\CInputProcessCameraLookAround.h(12) : error C2226: syntax error : unexpected type 'CInputProcessCameraLookAround'
+CInputProcessCombat	OTHER:C2226	engine\CInputProcessCombat.h(22) : error C2226: syntax error : unexpected type 'CInputProcessCombat'
+CInputProcessControlCreature	OTHER:C2226	engine\CInputProcessControlCreature.h(15) : error C2226: syntax error : unexpected type 'CInputProcessControlCreature'
+CInputProcessControlCreatureActivateZTarget	OTHER:C2226	engine\CInputProcessControlCreatureActivateZTarget.h(15) : error C2226: syntax error : unexpected type 'CInputProcessControlCreatureActivateZTarget'
+CInputProcessControlCreatureActivateZTargetOnPress	OTHER:C2226	engine\CInputProcessControlCreatureActivateZTargetOnPress.h(12) : error C2226: syntax error : unexpected type 'CInputProcessControlCreatureActivateZTargetOnPress'
+CInputProcessCreatureMovement	OTHER:C2226	engine\CInputProcessCreatureMovement.h(19) : error C2226: syntax error : unexpected type 'CInputProcessCreatureMovement'
+CInputProcessCreatureMovementWatchForControlAngleChange	OTHER:C2226	engine\CInputProcessCreatureMovementWatchForControlAngleChange.h(13) : error C2226: syntax error : unexpected type 'CInputProcessCreatureMovementWatchForControlAngleChan
+CInputProcessDebugControls	OTHER:C2226	engine\CInputProcessDebugControls.h(15) : error C2226: syntax error : unexpected type 'CInputProcessDebugControls'
+CInputProcessDigging	OTHER:C2226	engine\CInputProcessDigging.h(12) : error C2226: syntax error : unexpected type 'CInputProcessDigging'
+CInputProcessFirstPerson	OTHER:C2226	engine\CInputProcessFirstPerson.h(12) : error C2226: syntax error : unexpected type 'CInputProcessFirstPerson'
+CInputProcessFirstPersonLookAround	OTHER:C2226	engine\CInputProcessFirstPersonLookAround.h(12) : error C2226: syntax error : unexpected type 'CInputProcessFirstPersonLookAround'
+CInputProcessFirstPersonTargeting	OTHER:C2226	engine\CInputProcessFirstPersonTargeting.h(12) : error C2226: syntax error : unexpected type 'CInputProcessFirstPersonTargeting'
+CInputProcessFishing	OTHER:C2226	engine\CInputProcessFishing.h(12) : error C2226: syntax error : unexpected type 'CInputProcessFishing'
+CInputProcessManager	UNDECLARED_TYPE	engine\CInputProcessManager.h(25) : error C2143: syntax error : missing ',' before '&'
+CInputProcessOracleMinigame	OTHER:C2226	engine\CInputProcessOracleMinigame.h(12) : error C2226: syntax error : unexpected type 'CInputProcessOracleMinigame'
+CInputProcessPhotojournalCapture	OTHER:C2226	engine\CInputProcessPhotojournalCapture.h(12) : error C2226: syntax error : unexpected type 'CInputProcessPhotojournalCapture'
+CInputProcessProjectileTargetingAnalogueZoom	OTHER:C2226	engine\CInputProcessProjectileTargetingAnalogueZoom.h(12) : error C2226: syntax error : unexpected type 'CInputProcessProjectileTargetingAnalogueZoom'
+CInputProcessQuickAccessItems	OTHER:C2226	engine\CInputProcessQuickAccessItems.h(15) : error C2226: syntax error : unexpected type 'CInputProcessQuickAccessItems'
+CInputProcessRebootGame	OTHER:C2226	engine\CInputProcessRebootGame.h(12) : error C2226: syntax error : unexpected type 'CInputProcessRebootGame'
+CInputProcessSetRangedWeaponMode	OTHER:C2226	engine\CInputProcessSetRangedWeaponMode.h(12) : error C2226: syntax error : unexpected type 'CInputProcessSetRangedWeaponMode'
+CInputProcessSetRangedWeaponThirdPersonMode	OTHER:C2226	engine\CInputProcessSetRangedWeaponThirdPersonMode.h(12) : error C2226: syntax error : unexpected type 'CInputProcessSetRangedWeaponThirdPersonMode'
+CInputProcessSpecialAbilities	OTHER:C2226	engine\CInputProcessSpecialAbilities.h(12) : error C2226: syntax error : unexpected type 'CInputProcessSpecialAbilities'
+CInputProcessStrafe	OTHER:C2226	engine\CInputProcessStrafe.h(12) : error C2226: syntax error : unexpected type 'CInputProcessStrafe'
+CInputProcessTargetLockCycleTargets	OTHER:C2226	engine\CInputProcessTargetLockCycleTargets.h(13) : error C2226: syntax error : unexpected type 'CInputProcessTargetLockCycleTargets'
+CInputProcessToggleViewHeroMode	OTHER:C2226	engine\CInputProcessToggleViewHeroMode.h(12) : error C2226: syntax error : unexpected type 'CInputProcessToggleViewHeroMode'
+CInputProcessUseEnvironment	OTHER:C2226	engine\CInputProcessUseEnvironment.h(16) : error C2226: syntax error : unexpected type 'CInputProcessUseEnvironment'
+CInputProcessUseRangedWeapon	OTHER:C2226	engine\CInputProcessUseRangedWeapon.h(16) : error C2226: syntax error : unexpected type 'CInputProcessUseRangedWeapon'
+CInputProcessZTarget	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CIsHornTaskWithThisHorn	UNDECLARED_TYPE	engine\CIsHornTaskWithThisHorn.h(15) : error C2065: 'CThing' : undeclared identifier
+CIsNearCampfireWithSpace	UNDECLARED_TYPE	engine\CIsNearCampfireWithSpace.h(16) : error C3861: 'GFSqr': identifier not found, even with argument-dependent lookup
+CIsQuestCardWithDefName	UNDECLARED_TYPE	engine\CIsQuestCardWithDefName.h(6) : error C2039: 'CQuestCard' : is not a member of 'CQuestManager'
+CIsTask	STATIC_ASSERT	engine\CVillageTaskBase.h(22) : error C2118: negative subscript
+CIsThingAlive	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CIsThingConscious	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CIsVariableFalse	CONTRACT_OPTIN	CPP_ERROR engine/CPredicateBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CIsVeryCloseMotionlessCreature	UNDECLARED_TYPE	engine\CIsVeryCloseMotionlessCreature.h(6) : error C2065: 'CThingCreatureBase' : undeclared identifier
+CKinematic	UNDECLARED_TYPE	engine\CKinematic.h(32) : error C2501: 'FABLE_STATIC_ASSERT_AT' : missing storage-class or type specifiers
+CKrakenDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CLevelScriptNoMasterBase	CONTRACT_OPTIN	CPP_ERROR engine/CScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CLightingSIMDVarBlock	UNDECLARED_TYPE	engine\CLightingSIMDVarBlock.h(25) : error C2275: 'CLightingSIMDVarBlock' : illegal use of this type as an expression
+CLightningDef	STATIC_ASSERT	engine\CLightningDef.h(40) : error C2118: negative subscript
+CLightningOrbDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CMarkTestScriptsScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CMaterialDef	UNDECLARED_TYPE	engine\CMaterialDef.h(9) : error C2143: syntax error : missing ';' before '__fastcall'
+CMemoryAllocatorVariableSize	UNDECLARED_TYPE	engine\CMemoryAllocatorVariableSize.h(10) : error C2039: 'StaticAlign' : is not a member of 'CMemoryAllocatorBase'
+CMessageEventFilter_IsHopscotchPlayerOnThisBoard	OTHER:C2226	engine\CMessageEventFilter_IsHopscotchPlayerOnThisBoard.h(7) : error C2226: syntax error : unexpected type 'CMessageEventFilter_IsHopscotchPlayerOnThisBoard'
+CMessageEventManager	UNDECLARED_TYPE	engine\CMessageEventManager.h(72) : error C2501: 'FABLE_STATIC_ASSERT_AT' : missing storage-class or type specifiers
+CMouseDX	UNDECLARED_TYPE	engine\CMouseDX.h(23) : error C2065: 'CSurface' : undeclared identifier
+CMusicManager	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CNavWayPoint	UNDECLARED_TYPE	engine\CNavWayPoint.h(11) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CNavigatorAStar	STATIC_ASSERT	engine\CNavWayPoint.h(11) : error C2118: negative subscript
+CNavigatorQueueManager	UNDECLARED_TYPE	engine\CNavigatorQueueManager.h(17) : error C2039: 'remove_if' : is not a member of 'std::list<_Tp>'
+CObjectAugmentationParticleSet	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+COpinionDeed	UNDECLARED_TYPE	engine\COpinionDeed.h(16) : error C2146: syntax error : missing ',' before identifier 'CThing'
+COpinionDeedEffectsDef	UNDECLARED_TYPE	engine\COpinionDeedEffectsDef.h(22) : error C2143: syntax error : missing ',' before '*'
+COpinionDeedReaction	UNDECLARED_TYPE	engine\COpinionDeedReaction.h(10) : error C2146: syntax error : missing ';' before identifier 'Animations'
+COpinionDeedReactionDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+COpinionOfHeroDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+COptimisedMesh	UNDECLARED_TYPE	engine\COptimisedMesh.h(12) : error C2143: syntax error : missing ';' before '<'
+COracleMinigameTestScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CPSCDecalRenderer	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CPSCRenderSprite	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CPSCSingleSprite	UNDECLARED_TYPE	engine\CPSCSingleSprite.h(14) : error C2504: 'CPSCSplineBase' : base class undefined
+CPSCSpline	UNDECLARED_TYPE	engine\CPSCSpline.h(10) : error C2504: 'CPSCSplineBase' : base class undefined
+CParticle	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CParticleSystem	UNDECLARED_TYPE	engine\CParticleSystem.h(42) : error C2061: syntax error : identifier 'CPersistContext'
+CPersistTraits	UNDECLARED_TYPE	engine\CPersistTraits.h(320) : error C2027: use of undefined type 'CDataOutputStream'
+CPersonalScript_EmptyScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CPersonalScript_GlobalThingsScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CPersonalScript_alextestScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CPhysicsDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CPhysicsMesh	STATIC_ASSERT	engine\CPhysicsMesh.h(204) : error C2118: negative subscript
+CPreallocTexturePool	UNDECLARED_TYPE	engine\CPreallocTexturePool.h(20) : error C2039: 'IsAllocated' : is not a member of 'CManagedTextureData'
+CQS_GuardianSisterInfo2_SisterInBanditCampScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQS_GuardianSisterInfoScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_AmbushTradersScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_ArenaScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_BountyHuntScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_BreakSiegeScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_EndGameScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_GuildTrainingScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_HangingTreeEvilScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_HangingTreeGoodScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_HeroSoulsArenaScript	CONTRACT_OPTIN	CPP_ERROR engine/CTimer.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_HeroSoulsNostroScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_OakValeBanditRaidScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_OpeningGraveyardSecretPassageScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_PrisonEscapeRescueMotherScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_RansomVictimChiefsHouseScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_RansomVictimScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_SummoningTheShipScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQ_TraderEscortScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CQuestCardDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CQuestCardItem	UNDECLARED_TYPE	engine\CQuestCardItem.h(12) : error C2146: syntax error : missing ';' before identifier 'ItemText'
+CRandomAppearanceMorph	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CReactionMatch_MoralityRenownBlob	UNDECLARED_TYPE	engine\CReactionMatch_MoralityRenownBlob.h(13) : error C2146: syntax error : missing ')' before identifier 'type'
+CRegionScriptDef	CONTRACT_OPTIN	CPP_ERROR engine/CRegionScriptDef.h needs the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE
+CRigidBody	UNDECLARED_TYPE	engine\CRigidBody.h(23) : error C2039: 'Clear' : is not a member of 'C3DVector'
+CSBConstraint	UNDECLARED_TYPE	engine\CSBConstraint.h(10) : error C2061: syntax error : identifier 'CKinematic'
+CSalPlatform	REDEFINITION	engine\CodaEnvironment.h(44) : error C2011: 'CCodaObject' : 'class' type redefinition
+CSalRenderDisable	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderDisable.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderDisableMMX	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderDisable.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderDisableSSE2	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderDisable.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPan	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPan.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanDelay	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPanDelay.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanDelayMMX	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPanDelay.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanDelaySSE2	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPanDelay.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanMMX	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPan.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanSSE2	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPan.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CScorpionKingBattleDef	UNDECLARED_TYPE	engine\CScorpionKingBattleDef.h(16) : error C2440: 'type cast' : cannot convert from 'const char [23]' to 'CCharString'
+CScreenFilterSThingByPass	UNDECLARED_TYPE	engine\CScreenFilterSThingByPass.h(8) : error C2143: syntax error : missing ')' before '&'
+CScriptDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CScriptDefinitionManager	STATIC_ASSERT	engine\CScriptDefinitionManager.h(23) : error C2118: negative subscript
+CScriptGameResourceObjectBase	CONTRACT_OPTIN	CPP_ERROR engine/CScriptGameResourceObjectBase.h is the retail CBaseObject-family model: define FABLE_RETAIL_BASE_OBJECT first
+CScriptGameResourceObjectMovieBase	CONTRACT_OPTIN	CPP_ERROR engine/CScriptGameResourceObjectMovieBase.h is the retail CBaseObject-family model: define FABLE_RETAIL_BASE_OBJECT first
+CShaderDirectionalLight	UNDECLARED_TYPE	engine\CShaderDirectionalLight.h(15) : error C2275: 'CShaderDirectionalLight' : illegal use of this type as an expression
+CShopDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CSoundDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CSoundPair	UNDECLARED_TYPE	engine\CSoundPair.h(17) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CSpawnedFunc	UNDECLARED_TYPE	engine\CSpawnedFuncBase.h(28) : error C2059: syntax error : ''
+CSpawnedFunc1	UNDECLARED_TYPE	engine\CSpawnedFuncBase.h(28) : error C2059: syntax error : ''
+CSpawnedFunc2	OTHER:C2226	engine\CSpawnedFunc2.h(11) : error C2226: syntax error : unexpected type 'P2'
+CSpecialAbilitiesAssassinRushDef	UNDECLARED_TYPE	engine\CSpecialAbilitiesAssassinRushDef.h(23) : error C2653: 'std' : is not a class or namespace name
+CSpecialAbilitiesBulletTimeDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CSpecialAbilitiesDivineWrathDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CSpecialAbilitiesLightningSpellDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CSpecialAbilitiesMultiStrikeDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CSpecialAbilitiesThunderLightningStormDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CSpecialAbilitiesUnholyPowerDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+CSpecialEffectsDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CStreamingGlyphLookup	UNDECLARED_TYPE	engine\CStreamingGlyphLookup.h(9) : error C2146: syntax error : missing ';' before identifier 'indices'
+CSystemManager	UNDECLARED_TYPE	engine\CSystemManager.h(67) : error C2146: syntax error : missing ';' before identifier 'ApplicationWinHandle'
+CSystemManagerInit	REDEFINITION	engine\CSystemManager.h(19) : error C2011: '_GUID' : 'struct' type redefinition
+CTCAICreatureWillPowerIndicator	STATIC_ASSERT	engine\CTCAICreatureWillPowerIndicator.h(29) : error C2118: negative subscript
+CTCAIScratchpad	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCAISummon	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCAbsorbHits	UNDECLARED_TYPE	engine\CTCAbsorbHits.h(6) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCActionUseActivateQuest	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCActionUseBase	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCActionUseScriptedHook	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+CTCActionUseWindow	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCAnimationBase	STATIC_ASSERT	engine\CTCAnimationBase.h(17) : error C2118: negative subscript
+CTCAssassinRush	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCBed	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCBoastingCrowdControl	UNDECLARED_TYPE	engine\CTCBoastingCrowdControl.h(12) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCBoastingPodium	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCBoss	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCCameraPointGeneralCase	UNDECLARED_TYPE	engine\CTCCameraPointGeneralCase.h(86) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCCameraPointScriptedSpline	UNDECLARED_TYPE	engine\CTCCameraPointGeneralCase.h(86) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCCarriedActionUseActivateQuest	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCCarriedActionUseBase	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCCarriedActionUseExpression	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCClock	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCCombatLeader	UNDECLARED_TYPE	engine\CTCCombatLeader.h(7) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCCreatedEntity	UNDECLARED_TYPE	engine\CIntelligentPointer.h(178) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'
+CTCCreatureFlyInCircles	UNDECLARED_TYPE	engine\CTCCreatureFlyInCircles.h(34) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCCreatureGeneratorCreator	STATIC_ASSERT	engine\CTCCreatureGeneratorCreator.h(19) : error C2118: negative subscript
+CTCCreatureGroup	UNDECLARED_TYPE	engine\CTCCreatureGroup.h(61) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCCreatureHive	STATIC_ASSERT	engine\CTCCreatureHive.h(34) : error C2118: negative subscript
+CTCCreatureItemLevitationBase	UNDECLARED_TYPE	engine\CTCCreatureItemLevitationBase.h(7) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCCreatureModeManager	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCCreatureNavigation	UNDECLARED_TYPE	engine\CTCCreatureNavigation.h(124) : error C2143: syntax error : missing ',' before '&'
+CTCDExperienceOrb	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCDExplosion	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCDInternalMarker	UNDECLARED_TYPE	engine\CTCDInternalMarker.h(9) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCDecapitation	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCDegradableBase	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCDiggingSpot	STATIC_ASSERT	engine\CTCDiggingSpot.h(23) : error C2118: negative subscript
+CTCDiscovery	UNDECLARED_TYPE	engine\CTCDiscovery.h(10) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCDivineWrath	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCDummyVillager	UNDECLARED_TYPE	engine\CTCDummyVillager.h(7) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCElectrocuteOnTouch	UNDECLARED_TYPE	engine\CTCElectrocuteOnTouch.h(6) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCEmoteIcon	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CTCEnemy	UNDECLARED_TYPE	engine\CTCEnemy.h(16) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCExpression	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCFish	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCFlammable	UNDECLARED_TYPE	engine\CTCFlammable.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCFollowed	UNDECLARED_TYPE	engine\CTCFollowed.h(12) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCForcePushed	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCGossip	UNDECLARED_TYPE	engine\CTCGossip.h(19) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCGuard	UNDECLARED_TYPE	engine\CTCGuard.h(25) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCHaste	UNDECLARED_TYPE	engine\CTCHaste.h(133) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCHealLife	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCHeroSpecialMovement	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCIdleScheduler	UNDECLARED_TYPE	engine\CTCIdleScheduler.h(15) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCInterestingToVillagers	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCInventoryMap	UNDECLARED_TYPE	engine\NInventory_CTCInventoryBase.h(573) : error C2061: syntax error : identifier 'CPersistContext'
+CTCInventoryQuests	UNDECLARED_TYPE	engine\NInventory_CTCInventoryBase.h(573) : error C2061: syntax error : identifier 'CPersistContext'
+CTCInventoryStats	UNDECLARED_TYPE	engine\NInventory_CTCInventoryBase.h(573) : error C2061: syntax error : identifier 'CPersistContext'
+CTCInventoryWeapons	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCJackShield	UNDECLARED_TYPE	engine\CTCJackShield.h(8) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCKraken	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCLight	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCLightningNode	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCLightningOrb	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCLook	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCMeleeTrap	CONTRACT_OPTIN	CPP_ERROR "engine/CTCMeleeTrap.h needs FABLE_RETAIL_CTCTRAPBASE"
+CTCNoiseDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCNymph	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCPhysicalShieldSpell	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCQuestCompletionUI	UNDECLARED_TYPE	engine\CTCQuestCompletionUI.h(47) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCQuickAccessMenu	UNDECLARED_TYPE	engine\CTCQuickAccessMenu.h(14) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCRandomAppearanceMorph	UNDECLARED_TYPE	engine\CTCRandomAppearanceMorph.h(9) : error C2504: 'CTCAppearanceMorphBase' : base class undefined
+CTCRotate	UNDECLARED_TYPE	engine\CTCRotate.h(9) : error C2146: syntax error : missing ';' before identifier 'ObjectToRotateAround'
+CTCScriptedControl	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCShapeManager	UNDECLARED_TYPE	engine\CTCShapeManager.h(28) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCShop	UNDECLARED_TYPE	engine\CTCShop.h(18) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCSkeletalMorph	STATIC_ASSERT	engine\CTCSkeletalMorph.h(31) : error C2118: negative subscript
+CTCSmashableBase	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCSoundPlayer	UNDECLARED_TYPE	engine\CTCSoundPlayer.h(48) : error C2143: syntax error : missing ',' before '&'
+CTCStealth	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCSummonableCreature	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCSwitchableNavigation	UNDECLARED_TYPE	engine\CTCSwitchableNavigation.h(7) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCTalk	UNDECLARED_TYPE	engine\CTCTalk.h(25) : error C2146: syntax error : missing ';' before identifier 'LastNarrator'
+CTCTargetingAI	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCTargetingBase	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCTargetingSpirit	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCTavernGameCardBase	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCTavernGameCardBlackjack	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCTavernGameCardPairs	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCTavernGameCoinBase	UNDECLARED_TYPE	engine\CTCTavernGameCoinBase.h(32) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCTavernGameCoinGolf	UNDECLARED_TYPE	engine\CTCTavernGameCoinBase.h(32) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCTavernGameShoveHaPenny	UNDECLARED_TYPE	engine\CTCTavernGameCoinBase.h(32) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCTavernGameSpotTheAddition	UNDECLARED_TYPE	engine\CTCTavernGameSpotTheAddition.h(32) : error C2143: syntax error : missing ')' before '&'
+CTCTeleporter	UNDECLARED_TYPE	engine\CTCTeleporter.h(13) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCTrophy	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCUnholyPower	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCVolumeContainmentTracker	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+CTCWallMountEffects	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCWaterWader	UNDECLARED_TYPE	engine\CTCWaterWader.h(15) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCWeaponTrail	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+CTCWife_Marry_bodies	UNDECLARED_TYPE	engine\CTCWife_Marry_bodies.h(4) : error C2653: 'CTCWife' : is not a class or namespace name
+CTCWillResponse	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTCWound	UNDECLARED_TYPE	engine\CTCWound.h(7) : error C2143: syntax error : missing ';' before '__fastcall'
+CTargetPointFilters	OTHER:C2676	engine\CTargetPointFilters.h(20) : error C2676: binary '==' : 'const CIntelligentPointer<T>' does not define this operator or a conversion to a type acceptable to the pr
+CTargetingDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTavernGameDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTavernGameShoveHaPennyDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTavernGameSpotTheAdditionDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTestQuestCard1Script	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CThingAICreatureInit	UNDECLARED_TYPE	engine\CThingAICreatureInit.h(31) : error C2440: 'default argument' : cannot convert from 'const char [1]' to 'const CCharString &'
+CThingBuilding	UNDECLARED_TYPE	engine\CThingBuilding.h(53) : error C2143: syntax error : missing ',' before '&'
+CThingCompare_InDirectionOfAndNearestToHeuristicBitch	UNDECLARED_TYPE	engine\CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h(8) : error C2146: syntax error : missing ';' before identifier 'Pos'
+CThingCompare_NearestGroupByMember	UNDECLARED_TYPE	engine\CThingCompare_NearestGroupByMember.h(7) : error C2146: syntax error : missing ';' before identifier 'Pos'
+CThingDeadCreature	UNDECLARED_TYPE	engine\CThingDeadCreature.h(42) : error C2143: syntax error : missing ';' before '*'
+CThingFilter_HasScriptName	UNDECLARED_TYPE	engine\CThingFilter_HasScriptName.h(11) : error C2146: syntax error : missing ';' before identifier 'Name'
+CThingFilter_IsAlliedWithFaction	UNDECLARED_TYPE	engine\CThingFilter_IsAlliedWithFaction.h(18) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CThingFilter_IsCreatureType	UNDECLARED_TYPE	engine\CThingFilter_IsCreatureType.h(14) : error C2065: 'CThing' : undeclared identifier
+CThingFilter_IsNot	UNDECLARED_TYPE	engine\CThingFilter_IsNot.h(5) : error C2065: 'CThing' : undeclared identifier
+CThingFilter_OverlappingSphere	UNDECLARED_TYPE	engine\CThingFilter_OverlappingSphere.h(22) : error C2027: use of undefined type 'CThing'
+CThingFirePointFilters	UNDECLARED_TYPE	engine\CThingFirePointFilters.h(8) : error C2143: syntax error : missing ';' before '<'
+CThingHolySite	UNDECLARED_TYPE	engine\CThingHolySite.h(23) : error C2143: syntax error : missing ';' before '*'
+CThingManager	UNDECLARED_TYPE	engine\CThingManager.h(258) : error C2039: 'AddNewClassType' : is not a member of 'CClassFactory'
+CThingNoiseFilters	UNDECLARED_TYPE	engine\CThingNoiseFilters.h(19) : error C2039: 'GetDistanceCanBeHeardFrom' : is not a member of 'CTCNoise'
+CThingObject	UNDECLARED_TYPE	engine\CThingObject.h(28) : error C2143: syntax error : missing ';' before '*'
+CThingPhysicalSwitch	UNDECLARED_TYPE	engine\CThingPhysicalSwitch.h(10) : error C2146: syntax error : missing ';' before identifier 'TriggerableObjectScriptName'
+CThingSwitch	UNDECLARED_TYPE	engine\CThingSwitch.h(13) : error C2146: syntax error : missing ';' before identifier 'EnvironmentDef'
+CThingTrackNode	UNDECLARED_TYPE	engine\CThingTrackNode.h(12) : error C2146: syntax error : missing ';' before identifier 'TrackName'
+CThingVillage	UNDECLARED_TYPE	engine\CThingVillage.h(24) : error C2143: syntax error : missing ';' before '*'
+CThunderBattleDef	UNDECLARED_TYPE	engine\CThunderBattleDef.h(11) : error C2143: syntax error : missing ',' before '*'
+CTrapDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CTrollBattleDef	UNDECLARED_TYPE	engine\CTrollBattleDef.h(19) : error C2143: syntax error : missing ';' before '__fastcall'
+CTurncoatDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CV_AmbushScamScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_ArcheryCompetitionScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_AssassinAttacksScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_BanditTollScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_BodyGuardScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_BordelloScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_DemonDoorsScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_GhostGrannyNecklaceScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_HiddenBootyScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_KnotholeGladeGatesScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_LostTraderScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_MurderTwistFinalScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_MurderTwistScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_ParanoidWhispersScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_SickChildScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_TourGuideScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CV_TravellingHeroesScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CVertexShaderConstantLayoutEmpty	UNDECLARED_TYPE	engine\CVertexShaderConstantLayoutEmpty.h(7) : error C2146: syntax error : missing ';' before identifier 'PeekName'
+CVertexShaderInput	UNDECLARED_TYPE	engine\CVertexShaderInput.h(26) : error C2065: '_D3DVERTEXELEMENT9' : undeclared identifier
+CVillageDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CVillageTaskBase	STATIC_ASSERT	engine\CVillageTaskBase.h(22) : error C2118: negative subscript
+CWaveFile	UNDECLARED_TYPE	engine\CWaveFile.h(26) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+CWhisperBattleDef	UNDECLARED_TYPE	engine\CWhisperBattleDef.h(6) : error C2143: syntax error : missing ';' before '__fastcall'
+CWideScreenMagicPauseEntities	CONTRACT_OPTIN	CPP_ERROR engine/CGameScriptInterfaceBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+CWifeDef	CONTRACT_OPTIN	CPP_ERROR engine/CSubDefClassBase.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+CombatDialogueManager	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+D3D9StateTypes	MISSING_INCLUDE	CPP_ERROR 'd3d9types.h' file not found
+GFAngles	UNDECLARED_TYPE	engine\GFAngles.h(33) : error C2146: syntax error : missing ';' before identifier 'GFIsSignedAngleWithinRange'
+GFCos	UNDECLARED_TYPE	engine\GFCos.h(15) : error C2146: syntax error : missing ';' before identifier 'GFCos'
+GFExp	UNDECLARED_TYPE	engine\GFExp.h(9) : error C2146: syntax error : missing ';' before identifier 'GFExp'
+GFFastCos	UNDECLARED_TYPE	engine\GFFastCos.h(19) : error C2146: syntax error : missing ';' before identifier 'GFFastCos'
+GFFastSin	UNDECLARED_TYPE	engine\GFFastCos.h(19) : error C2146: syntax error : missing ';' before identifier 'GFFastCos'
+GFFloatAbs	UNDECLARED_TYPE	engine\GFFloatAbs.h(10) : error C2146: syntax error : missing ';' before identifier 'GFFloatAbs'
+GFGetTime	UNDECLARED_TYPE	engine\GFGetTime.h(5) : error C2146: syntax error : missing ';' before identifier 'GFGetTime'
+GFIsNonZero	UNDECLARED_TYPE	engine\GFFloatAbs.h(10) : error C2146: syntax error : missing ';' before identifier 'GFFloatAbs'
+GFPower	UNDECLARED_TYPE	engine\GFPower.h(7) : error C2146: syntax error : missing ';' before identifier 'GFPower'
+GFSin	UNDECLARED_TYPE	engine\GFSin.h(16) : error C2146: syntax error : missing ';' before identifier 'GFSin'
+GFSqr	UNDECLARED_TYPE	engine\GFSqr.h(5) : error C2146: syntax error : missing ';' before identifier 'GFSqr'
+LHHttpHeaders_bodies	UNDECLARED_TYPE	engine\LHHttpHeaders_bodies.h(6) : error C2653: 'LHHttpHeaders' : is not a class or namespace name
+LHStringFunctions_bodies	UNDECLARED_TYPE	engine\LHStringFunctions_bodies.h(7) : error C2653: 'std' : is not a class or namespace name
+NCameraModes_CMoveOnCylinder	UNDECLARED_TYPE	engine\NCameraModes_CMoveOnCylinder.h(7) : error C2039: 'CBaseInit' : is not a member of 'NCameraModes'
+NCameraModes_CRotateAround	STATIC_ASSERT	engine\NCameraModes_CRotateAround.h(31) : error C2118: negative subscript
+NCameraModes_CScriptedControl	OTHER:C2226	engine\NCameraModes_CScriptedControl.h(20) : error C2226: syntax error : unexpected type 'CGameCameraManager'
+NCameraModes_CStringAndCage	UNDECLARED_TYPE	engine\NCameraModes_CStringAndCage.h(10) : error C2143: syntax error : missing ')' before '&'
+NCameraModes_CZTargetNew	UNDECLARED_TYPE	engine\NCameraModes_CZTargetNew.h(13) : error C2146: syntax error : missing ';' before identifier 'XAxis'
+NCreatureAI	UNDECLARED_TYPE	engine\NCreatureAI.h(28) : error C2146: syntax error : missing ';' before identifier 'IsAwareOfThing'
+NCreatureHiding	UNDECLARED_TYPE	engine\NCreatureHiding.h(8) : error C2146: syntax error : missing ';' before identifier 'GetValidPositions'
+NCreatureMode_CModeBriarRoseConcentrate	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NCreatureMode_CModeDragonFlying	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeDragonFlyingBase	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeDragonStrafeBurninate	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeDrained	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeExplosiveForcePushed	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeGuildmasterPowerUpShield	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeJackOfBladesFlash	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeScorpionKingVulnerable	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeScreamerAggressive	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeScreamerSuperAttack	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeSitFloor	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeSummonerLightningOrb	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeThunderLightningStorm	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventApologyReceived	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventExpressionPerformedTo	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventFiredShot	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventHitBase	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventHitBy	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventHitThing	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventKillLocked	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventShotStruck	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NEntityEvents_CEventTriggered	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+NGraphicAppearance_CPrimitive	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NGraphicAppearance_CTCGraphicAppearance_HelperPoint	STATIC_ASSERT	engine\CTCAnimationBase.h(17) : error C2118: negative subscript
+NHeroInformationScreens_CManager	CONTRACT_OPTIN	CPP_ERROR "NHeroInformationScreens_CManager.h: define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER (retail model only)"
+NHeroStatModifierEvent_CHitThing	UNDECLARED_TYPE	engine\NHeroStatModifierEvent_CHitThing.h(20) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+NHitLocations_CHitLocation	UNDECLARED_TYPE	engine\NHitLocations_CHitLocation.h(107) : error C2501: 'FABLE_STATIC_ASSERT_AT' : missing storage-class or type specifiers
+NHitLocations_CPhysicalPrimitiveSphere	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+NInventory_CTCInventoryBase	UNDECLARED_TYPE	engine\NInventory_CTCInventoryBase.h(573) : error C2061: syntax error : identifier 'CPersistContext'
+NPlayerGui_CCrimeStatBar	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NPlayerGui_CDrawQuestInfo	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NPlayerGui_CDrawQuickAccessIcons	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NPlayerGui_CDrawQuickAccessIconsPC	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NPlayerGui_CDrawStamina	UNDECLARED_TYPE	engine\NPlayerGui_CDrawStamina.h(16) : error C2653: 'NParticleEngine' : is not a class or namespace name
+NPlayerGui_CStatBar	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NPlayerGui_CStatBase	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NRumble	UNDECLARED_TYPE	engine\NRumble.h(7) : error C2146: syntax error : missing ';' before identifier 'GetRumbleDistanceAttenuationAtPos'
+NScript_CQR_EscortTraderScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CQ_SecretPassageScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CQ_TraderEscortScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CQ_WaspBossScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CV_ChickenKickingScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CV_FishingCompetitionScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CV_FisticuffsClubScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CV_HeroDuelScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CV_RandomPopulationSimScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NScript_CV_TalentlessBardScript	CONTRACT_OPTIN	CPP_ERROR engine/CLevelScriptBase.h is the retail NScript model: define FABLE_RETAIL_NSCRIPT before including it
+NTCScriptedControl_CActionDoCreatureAction	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NTCScriptedControl_CActionDropGenericBox	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NTCScriptedControl_CActionFollowCreature	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NTCScriptedControl_CActionMoveTo	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NTCScriptedControl_CActionPlayAnimation	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NTCScriptedControl_CActionPlayCombatAnimation	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NTCScriptedControl_CActionSummonerLightningAttackTarget	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NTCScriptedControl_CActionTurnToFacePosition	UNDECLARED_TYPE	engine\CTCScriptedControl.h(42) : error C2143: syntax error : missing ';' before '__fastcall'
+NThingShot_CTCShotDefinitionDrainLife	STATIC_ASSERT	engine\NThingShot_CTCShotDefinitionDrainLife.h(36) : error C2118: negative subscript
+NThingShot_CTCShotDefinitionMultiArrow	UNDECLARED_TYPE	engine\NThingShot_CTCShotDefinitionMultiArrow.h(26) : error C2146: syntax error : missing ';' before identifier 'Acceleration'
+NThingShot_CTCShotDefinitionNymphFun	STATIC_ASSERT	engine\NThingShot_CTCShotDefinitionProjectilePredictive.h(22) : error C2118: negative subscript
+NThingShot_CTCShotDefinitionProjectilePredictive	STATIC_ASSERT	engine\NThingShot_CTCShotDefinitionProjectilePredictive.h(22) : error C2118: negative subscript
+NThingShot_CTCShotDefinitionSpreadShotProjectile	STATIC_ASSERT	engine\NThingShot_CTCShotDefinitionProjectilePredictive.h(22) : error C2118: negative subscript
+NUISystem_CActionParamCCountedPointer	CONTRACT_OPTIN	CPP_ERROR "engine/NUISystem_CActionParamCCountedPointer.h is a retail model: define FABLE_RETAIL_CACTIONPARAMCCOUNTEDPOINTER"
+NUISystem_CActionParamEBOOL	CONTRACT_OPTIN	CPP_ERROR "engine/NUISystem_CActionParamEBOOL.h is a retail model: define FABLE_RETAIL_CACTIONPARAMEBOOL"
+NUISystem_CActionParamSLONG	CONTRACT_OPTIN	CPP_ERROR "engine/NUISystem_CActionParamSLONG.h is a retail model: define FABLE_RETAIL_CACTIONPARAMSLONG"
+NUISystem_CActionParamState	CONTRACT_OPTIN	CPP_ERROR "engine/NUISystem_CActionParamState.h is a retail model: define FABLE_RETAIL_CACTIONPARAMSTATE"
+NUISystem_CActionParamULONG	CONTRACT_OPTIN	CPP_ERROR "engine/NUISystem_CActionParamULONG.h is a retail model: define FABLE_RETAIL_CACTIONPARAMULONG"
+NUISystem_CComponentContainer	CONTRACT_OPTIN	CPP_ERROR "engine/NUISystem_CComponentContainer.h is a retail model: define FABLE_RETAIL_CCOMPONENTCONTAINER"
+NUISystem_CIconText	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NUISystem_CListArrow	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NUISystem_CMesh	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NUISystem_CMorphingSprite	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NUISystem_CMouseCursor	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NUISystem_CSlider	CONTRACT_OPTIN	CPP_ERROR "engine/NUISystem_CSlider.h needs the byte-packed retail C2DVector: define FABLE_RETAIL_C2DVECTOR"
+NUISystem_CSprite	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NUISystem_CTable	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+NUISystem_CUIDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+NUISystem_CUILocaleGraphicsDef	CONTRACT_OPTIN	CPP_ERROR engine/NUISystem_CUILocaleGraphicsDef.h needs the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE
+NUISystem_CUIMiscThingsDef	CONTRACT_OPTIN	CPP_ERROR engine/CDefString.h needs the retail CDefStringTable: define FABLE_RETAIL_CDEFSTRINGTABLE (and FABLE_RETAIL_CCHARSTRING) before including it
+NUISystem_CUIStateDef	STATIC_ASSERT	engine\NUISystem_CUIStateDef.h(51) : error C2118: negative subscript
+NUISystem_CYesNo	CONTRACT_OPTIN	CPP_ERROR "NUISystem_CYesNo.h: define FABLE_RETAIL_CYESNO (retail model only)"
+ThingLList	UNDECLARED_TYPE	engine\ThingLList.h(6) : error C2501: 'FABLE_STATIC_ASSERT' : missing storage-class or type specifiers
+Vorbis	OTHER:C2332	engine\Vorbis.h(390) : error C2332: 'class' : missing tag name
+campfire_types	UNDECLARED_TYPE	engine\CThingObject.h(28) : error C2143: syntax error : missing ';' before '*'
+card_sorting_types	UNDECLARED_TYPE	engine\card_sorting_types.h(9) : error C2143: syntax error : missing ')' before '*'
+fable_script_def_global	CONTRACT_OPTIN	CPP_ERROR engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it

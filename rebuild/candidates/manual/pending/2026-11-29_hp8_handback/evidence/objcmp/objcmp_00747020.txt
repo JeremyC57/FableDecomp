@@ -1,0 +1,4 @@
+graded False ?M@C00747020@@QAEMXZ -> ?GetSneakingSpeed@CTCStealth@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?GetSneakingSpeed@CTCStealth@@QBEMXZ - -> strong/code
+DEF ?M@C00747020@@QAEMXZ strong/code -> -

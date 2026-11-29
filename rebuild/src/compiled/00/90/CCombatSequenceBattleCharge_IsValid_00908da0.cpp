@@ -24,14 +24,14 @@ private: public:
 //   HEAD local CMainGameComponent model with its inline accessor GetConstantFPS() (the engine/CMainGameComponent.h spellings, as the
 //   235 landed rows with the same local model); was the stand-in g_logicFramesPerSecond.
 
-struct CCombatSequence_BattleCharge_Retail {
-    virtual ~CCombatSequence_BattleCharge_Retail();
-    unsigned char _base[0x24];                 // +0x04 CCombatSequenceBase data (retail 0x28 bytes in all)
-    long m_frameOfLastUse;                     // +0x28 (PDB +0x2c)
-    virtual bool IsValid();
-};
+// Leaf: ?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CCombatSequence_BattleCharge_Retail` replaced by the shared header
+//   engine/CCombatSequence_BattleCharge.h (declaration line 33, virtual, opt-in FABLE_RETAIL_CCOMBATSEQUENCE_BATTLECHARGE_VIRTUAL_MODEL); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?IsValid@CCombatSequence_BattleCharge_Retail@@UAE_NXZ. Fields by offset: m_frameOfLastUse -> m_frameOfLastUse.
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BATTLECHARGE_VIRTUAL_MODEL
+#include "engine/CCombatSequence_BattleCharge.h"
 
-bool CCombatSequence_BattleCharge_Retail::IsValid()
+bool CCombatSequence_BattleCharge::IsValid() const
 {
     long frames = CMainGameComponent::Get()->GetCurrentWorldFrame() - m_frameOfLastUse;
     if ((float)frames / CMainGameComponent::GetConstantFPS() > 10.0f)

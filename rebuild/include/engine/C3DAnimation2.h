@@ -1,3 +1,11 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DANIMATION2 + FABLE_RETAIL_C3DANIMATIONINFO_BUILD needs FABLE_RETAIL_BASE_OBJECT; its
+// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00A4BE00).
+#if defined(FABLE_RETAIL_C3DANIMATION2) && defined(FABLE_RETAIL_C3DANIMATIONINFO_BUILD)
+#ifndef FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_BASE_OBJECT
+#endif
+#endif
 #ifdef FABLE_RETAIL_C3DANIMATION2
 #ifndef FABLE_ENGINE_C3DANIMATION2_H
 #define FABLE_ENGINE_C3DANIMATION2_H

@@ -1,3 +1,37 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_BUILDER_INTERSECTION_PASS29 needs FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22 + FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+// 1 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00AAF590).
+#if defined(FABLE_RETAIL_BUILDER_INTERSECTION_PASS29)
+#ifndef FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#endif
+#endif
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_ADDMATRIX needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00AAF800).
+#if defined(FABLE_RETAIL_C3DANIMFILESEQUENCECHUNK_ADDMATRIX)
+#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#endif
+#endif
+// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CCHUNKEDFILECHUNK + FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK; its
+// 12 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00AAFF90).
+#ifndef FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#endif
+#ifndef FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#endif
 #ifndef FABLE_ENGINE_C3DANIMFILESEQUENCECHUNK_H
 #define FABLE_ENGINE_C3DANIMFILESEQUENCECHUNK_H
 #include "rebuild_abi.h"

@@ -1,6 +1,7 @@
 #ifndef FABLE_ENGINE_CCOMBATSEQUENCEBASE_H
 #define FABLE_ENGINE_CCOMBATSEQUENCEBASE_H
 #if defined(FABLE_RETAIL_COMBAT_SEQUENCE_SELECTION_PASS27) || defined(FABLE_RETAIL_CCOMBATSEQUENCEBASE) // NF325: + the class-model opt-in (NF322 Q1 ruling)
+#include "rebuild_abi.h"   // HP8 header health (2026-11-29): FABLE_STATIC_ASSERT_AT below is defined there; every includer already has it
 #include "stlport/fable_containers.h"
 class CCombatAction; class CThingCreatureBase; class CCharString;
 enum ECombatSequenceType; enum ECombatSequenceInterruptionType;

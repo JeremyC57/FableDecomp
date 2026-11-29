@@ -1,0 +1,70 @@
+tu	verdict	first_errors
+00438000_probe	FAIL	engine\CPlayerGui.h(265) : error C2061: syntax error : identifier 'EEngine2DLayer'
+0045c8c3_probe	FAIL	engine\CSpecialEffectsDef.h(47) : error C2039: 'GetAsCharArray' : is not a member of 'CCharString' || engine\CSpecialEffectsDef.h(47) : error C2039: 'GetLength' : is not a member of 'CCharString'
+004dec1c_probe	FAIL	engine\CCoinGameObstacleDef.h(17) : error C2664: 'CCharString::CCharString(const CCharString &)' : cannot convert parameter 1 from 'const char [21]' to 'const CCharString &'
+0056a880_probe	FAIL	engine\CTCBoastUI.h(42) : error C2039: 'CBoast' : is not a member of 'CQuestManager' || engine\CTCBoastUI.h(42) : error C2143: syntax error : missing ',' before '*' || engine\CTCBoastUI.h(45) : error C2039: 'CBoast' : is not a member of 'CQuestManager'
+0059c8ae_probe	FAIL	engine\NInventory_CTCInventoryBase.h(762) : error C2118: negative subscript || engine\CTCInventoryTrade.h(329) : error C2118: negative subscript || engine\CTCInventoryTrade.h(330) : error C2118: negative subscript
+005db210_probe	FAIL	engine\CAnimComponentBase.h(30) : error C2118: negative subscript || engine\CAnimComponentTransitionInTime.h(29) : error C2118: negative subscript
+005db240_probe	FAIL	engine\CAnimComponentBase.h(30) : error C2118: negative subscript || engine\CAnimComponentDelayTime.h(29) : error C2118: negative subscript
+005db330_probe	FAIL	engine\CAnimComponentBase.h(30) : error C2118: negative subscript || engine\CAnimComponentCombatRecoil.h(29) : error C2118: negative subscript
+005db420_probe	FAIL	engine\CAnimComponentBase.h(30) : error C2118: negative subscript || engine\CAnimComponentSetCreatureMode.h(29) : error C2118: negative subscript
+005db440_probe	FAIL	engine\CAnimComponentBase.h(30) : error C2118: negative subscript || engine\CAnimComponentSetCreatureMode.h(29) : error C2118: negative subscript
+005db520_probe	FAIL	engine\CAnimComponentBase.h(30) : error C2118: negative subscript || engine\CAnimComponentFollowingOnAnim.h(35) : error C2118: negative subscript
+005db590_probe	FAIL	engine\CAnimComponentBase.h(30) : error C2118: negative subscript || engine\CAnimComponentFollowingOnAnimFilter.h(35) : error C2118: negative subscript
+005edea3_probe	FAIL	engine\NInventory_CTCInventoryBase.h(762) : error C2118: negative subscript || engine\CTCInventoryAbilities.h(267) : error C2118: negative subscript
+005ee146_probe	FAIL	engine\NInventory_CTCInventoryBase.h(762) : error C2118: negative subscript || engine\CTCInventoryAbilities.h(267) : error C2118: negative subscript
+005ee24b_probe	FAIL	engine\NInventory_CTCInventoryBase.h(762) : error C2118: negative subscript || engine\CTCInventoryAbilities.h(267) : error C2118: negative subscript
+00661e80_probe	FAIL	engine\CThingCreatureBase.h(372) : error C2118: negative subscript || engine\CThingCreatureBase.h(373) : error C2118: negative subscript || engine\CThingCreatureBase.h(374) : error C2118: negative subscript
+00662820_probe	FAIL	engine\CThingCreatureBase.h(372) : error C2118: negative subscript || engine\CThingCreatureBase.h(373) : error C2118: negative subscript || engine\CThingCreatureBase.h(374) : error C2118: negative subscript
+00669390_probe	FAIL	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase' || engine\CEnginePrimitiveHandle.h(36) : error C2039: 'NotifyReleased' : is not a member of 'CEnginePersistentPrimitiveBase' || engine\CEnginePrimitiveHandle.h(97) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+006d6810_probe	FAIL	engine\CTCHeroExperience.h(244) : error C2118: negative subscript
+00744440_probe	FAIL	engine\CTCPerceiveThing.h(139) : error C2118: negative subscript
+00747020_probe	FAIL	engine\CTCStealth.h(143) : error C2118: negative subscript
+007841c0_probe	FAIL	engine\CTCCreatureGroup.h(51) : error C2118: negative subscript || engine\CTCCreatureGroupBoastingCrowd.h(28) : error C2039: 'CBoast' : is not a member of 'CQuestManager' || engine\CTCCreatureGroupBoastingCrowd.h(28) : error C2143: syntax error : missing ',' before '*'
+00784b20_probe	FAIL	engine\CTCCreatureGroup.h(51) : error C2118: negative subscript || engine\CTCCreatureGroupBoastingCrowd.h(28) : error C2039: 'CBoast' : is not a member of 'CQuestManager' || engine\CTCCreatureGroupBoastingCrowd.h(28) : error C2143: syntax error : missing ',' before '*'
+00787c1b_probe	FAIL	engine\CTCTrapBase.h(84) : error C2118: negative subscript
+0079dd80_probe	FAIL	engine\CTCPhysicalShieldSpell.h(72) : error C2118: negative subscript
+0079e500_probe	FAIL	engine\CTCPhysicalShieldSpell.h(72) : error C2118: negative subscript
+007c76d0_probe	FAIL	engine\CTCTurncoat.h(58) : error C2118: negative subscript
+007c7810_probe	FAIL	engine\CTCTurncoat.h(58) : error C2118: negative subscript
+007e72e0_probe	FAIL	engine\CScriptGameResourceObjectScriptedThingBase.h(103) : error C2079: 'CScriptGameResourceObjectScriptedThingBase::PImp' uses undefined class 'CCountedPointer<T>' || engine\CScriptGameResourceObjectScriptedThingBase.h(105) : error C2118: negative subscript
+007e73b0_probe	FAIL	engine\CScriptGameResourceObjectScriptedThingBase.h(103) : error C2079: 'CScriptGameResourceObjectScriptedThingBase::PImp' uses undefined class 'CCountedPointer<T>' || engine\CScriptGameResourceObjectScriptedThingBase.h(105) : error C2118: negative subscript
+007e7470_probe	FAIL	engine\CScriptGameResourceObjectScriptedThingBase.h(103) : error C2079: 'CScriptGameResourceObjectScriptedThingBase::PImp' uses undefined class 'CCountedPointer<T>' || engine\CScriptGameResourceObjectScriptedThingBase.h(105) : error C2118: negative subscript
+007e7480_probe	FAIL	engine\CScriptGameResourceObjectScriptedThingBase.h(103) : error C2079: 'CScriptGameResourceObjectScriptedThingBase::PImp' uses undefined class 'CCountedPointer<T>' || engine\CScriptGameResourceObjectScriptedThingBase.h(105) : error C2118: negative subscript
+007f2100_probe	FAIL	engine\CTCLightningOrb.h(34) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion) || engine\CTCLightningOrb.h(35) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion) || engine\CTCLightningOrb.h(44) : error C2118: negative subscript
+008139b0_probe	FAIL	engine\CTCBoastingPodium.h(29) : error C2118: negative subscript
+00868590_probe	FAIL	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+008b0650_probe	FAIL	engine\CCombatSequenceBase.h(43) : error C2501: 'FABLE_STATIC_ASSERT_AT' : missing storage-class or type specifiers || engine\CCombatSequenceBase.h(43) : error C2078: too many initializers
+008f09c0_probe	FAIL	engine\CCard.h(47) : error C2118: negative subscript || engine\CTCTavernGameCardBase.h(101) : error C2118: negative subscript || engine\CTCTavernGameCardBase.h(102) : error C2118: negative subscript
+00907670_probe	FAIL	engine\CCombatSequence_TrollOpeningGroundPound.h(20) : error C2504: 'CCombatSequenceBase' : base class undefined || engine\CCombatSequence_TrollOpeningGroundPound.h(33) : error C2118: negative subscript || engine\CCombatSequence_TrollOpeningGroundPound.h(34) : error C2118: negative subscript
+00908da0_probe	FAIL	engine\CCombatSequence_BattleCharge.h(20) : error C2504: 'CCombatSequenceBase' : base class undefined || engine\CCombatSequence_BattleCharge.h(33) : error C2118: negative subscript || engine\CCombatSequence_BattleCharge.h(34) : error C2118: negative subscript
+00919000_probe	FAIL	engine\CAIStateGroup_GazeAtHome.h(39) : error C2118: negative subscript
+0092bf30_probe	FAIL	engine\CAIStateGroup_MinionWander.h(18) : error C2118: negative subscript
+00933280_probe	FAIL	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThingAICreature *'
+00946650_probe	FAIL	engine\CAIStateGroup_LightHomeCandle.h(40) : error C2118: negative subscript || engine\CAIStateGroup_LightHomeCandle.h(41) : error C2118: negative subscript
+00946670_probe	FAIL	engine\CAIStateGroup_LightWorkCandle.h(34) : error C2118: negative subscript
+009bef50_probe	FAIL	engine\CDisplayManager.h(33) : error C2146: syntax error : missing ';' before identifier 'WinHandle' || engine\CDisplayManager.h(33) : error C2501: 'CDisplayManager::CCreateDeviceParameters::HWND' : missing storage-class or type specifiers || engine\CDisplayManager.h(33) : error C2501: 'CDisplayManager::CCreateDeviceParameters::WinHandle' : missing storage-class or type specifiers
+009ff8b0_probe	FAIL	engine\CResourceBank.h(35) : error C2039: 'GetCurrentFrame' : is not a member of 'CResourceList'
+00a0aa70_probe	FAIL	engine\CRenderManagerCore.h(109) : error C2039: 'GetD3DIndexBuffer' : is not a member of 'CIndexBuffer'
+00a23ce0_probe	FAIL	engine\C3DAnimationInfo.h(43) : error C2227: left of '->AnimLoader' must point to class/struct/union || engine\C3DAnimationInfo.h(43) : error C3861: 'GetBank': identifier not found, even with argument-dependent lookup || engine\C3DAnimationInfo.h(60) : error C2039: 'RemoveFromResourceList' : is not a member of 'C3DAnimationInfo::CAnimationData'
+00a4be00_probe	FAIL	engine\C3DAnimationStats.h(65) : error C2118: negative subscript || engine\C3DAnimation2.h(117) : error C2118: negative subscript
+00a66b10_probe	FAIL	engine\CMouse.h(58) : error C2653: 'std' : is not a class or namespace name || engine\CMouse.h(58) : error C2143: syntax error : missing ';' before '<' || engine\CMouse.h(58) : error C2501: 'CMouse::list' : missing storage-class or type specifiers
+00a7f290_probe	FAIL	engine\CNavNavigableLeafNode.h(66) : error C2061: syntax error : identifier 'ENavQuadTreeNeighbours' || engine\CNavNavigableLeafNode.h(67) : error C2061: syntax error : identifier 'ENavQuadTreeNeighbours' || engine\CNavNavigableLeafNode.h(143) : error C2118: negative subscript
+00aa73b0_probe	FAIL	engine\C3DMeshFileXAnimatedPrimitiveBlockChunk.h(20) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileXAnimatedPrimitiveBlockChunk.h(40) : error C2118: negative subscript
+00aaa0c0_probe	FAIL	engine\C3DMeshFileDummyObjectChunk.h(25) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileDummyObjectChunk.h(32) : error C2118: negative subscript
+00aab6b0_probe	FAIL	engine\C3DMeshFileConvexVolumeChunk.h(26) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileConvexVolumeChunk.h(32) : error C2118: negative subscript
+00aaf590_probe	FAIL	engine\C3DAnimFileSequenceChunk.h(55) : error C2118: negative subscript
+00aaf800_probe	FAIL	engine\C3DAnimFileSequenceChunk.h(55) : error C2118: negative subscript
+00aaff90_probe	FAIL	engine\C3DAnimFileSequenceChunk.h(55) : error C2118: negative subscript
+00ab0870_probe	FAIL	engine\C3DAnimFileObjectChunk.h(18) : error C2118: negative subscript
+00ab9f00_probe	FAIL	engine\C3DMeshFileBoneChunk.h(20) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileBoneChunk.h(39) : error C2118: negative subscript
+00abd400_probe	FAIL	engine\C3DMeshFileBoneChunk.h(20) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileBoneChunk.h(39) : error C2118: negative subscript
+00abeab0_probe	FAIL	engine\C3DMeshFileUniqueVerticesChunk.h(18) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileUniqueVerticesChunk.h(28) : error C2118: negative subscript
+00abffb0_probe	FAIL	engine\C3DMeshFileMapChunk.h(23) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileMapChunk.h(36) : error C2118: negative subscript
+00ac0fc0_probe	FAIL	engine\C3DMeshFileMaterialChunk.h(28) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileMaterialChunk.h(56) : error C2118: negative subscript
+00ac1290_probe	FAIL	engine\C3DMeshFileMapChunk.h(23) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileMapChunk.h(36) : error C2118: negative subscript
+00ac6180_probe	FAIL	engine\C3DMeshFileEngineMaterialChunk.h(38) : error C2061: syntax error : identifier 'CChunkedFileSaver' || engine\C3DMeshFileEngineMaterialChunk.h(57) : error C2118: negative subscript
+00b2fbf0_probe	FAIL	engine\CEngineCamera.h(224) : error C2118: negative subscript
+00b8fd90_probe	FAIL	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase' || engine\CEnginePrimitiveHandle.h(36) : error C2039: 'NotifyReleased' : is not a member of 'CEnginePersistentPrimitiveBase' || engine\CEnginePrimitiveHandle.h(42) : error C2039: 'GetType' : is not a member of 'CEnginePersistentPrimitiveBase'
+00ba80e0_probe	FAIL	engine\CEngineInternalPrimitiveMeshBase.h(58) : error C2065: 'CEngineMeshEffect' : undeclared identifier || engine\CEngineInternalPrimitiveMeshBase.h(58) : error C2955: 'CIVCountedPointer' : use of class template requires template argument list || engine\CEngineInternalPrimitiveStaticMesh.h(13) : error C2143: syntax error : missing ',' before '&'
+00cd3ee0_probe	FAIL	engine\CScriptDefinitionManager.h(23) : error C2118: negative subscript

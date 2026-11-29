@@ -753,3 +753,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R502-6: the anchor's X names the initialized datum only, never a stand-in input the initializer reads.
     - R502-7: a stand-in thunk self is never done. The thunk becomes an `_$E<n>` self, as an Option S thin row on its initializer where
       the source form would otherwise define a datum twice.
+  - **RHP8 (HP8, header health):**
+    - RHP8-1: HP7's 0x009F2E50 NAME_FIXES line is withdrawn: both PDB sets carry both Unswizzle overloads. The add-only
+      `Unswizzle(CSurfaceLockedRect &)` and `Swizzle(CSurfaceLockedRect &)` declarations are accepted.
+    - RHP8-2: a "contract default" block (`#if defined(<branch>)`, then `#ifndef M / #define M / #endif` and the prerequisite includes
+      every landed includer of that branch already supplies) is an add-only guard, proven by equiv_check over the closure. Owed control:
+      including the configured prerequisite first, without the branch macro, must still fire the header's `#error`.
+    - RHP8-3: the block is gated only on a macro the header's own text tests on that branch. CTCStealth.h and CTCTavernGameCardBase.h,
+      gated on FABLE_RETAIL_DEF_CLASS_BASE, stay out with their rows.
+    - RHP8-4: virtual declarations go under `FABLE_RETAIL_<CLASS>_VIRTUALS`, one macro per class that turns on the whole named slot list
+      in retail order up to the last named slot, never a single slot.
+    - RHP8-5: RELOCATION_MATCH PASS counts as MATCH for RHP7-2. The cst_wrap_t3 selves stay held until the three rows with NEQ copies are
+      ported.
+    - RHP8-6: the definer link is a gate: every landed row that names a new self's member, compiled and linked with the unit, 0
+      duplicates, with a planted copy.
+    - RHP8-7: catalog lines are applied before the tracker compare.
+    - RHP8-8: HP8's three departures are accepted; the 4 census rows go to HP9.

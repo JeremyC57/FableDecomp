@@ -7,13 +7,15 @@
 // A CCharString returned by value: the hidden result slot (first stack argument) is constructed
 // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
 // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the manifest carries the real mangled PDB symbol for this body.
+// Leaf: ?GetChunkDescription@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `C3DMeshFileConvexVolumeChunk_Methods` replaced by the shared header
+//   engine/C3DMeshFileConvexVolumeChunk.h (declaration line 32, virtual); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?GetChunkDescription@C3DMeshFileConvexVolumeChunk_Methods@@QAE?AVCCharString@@XZ. Fields by offset: none.
 #include "fable_string.h"
 
-struct C3DMeshFileConvexVolumeChunk_Methods {
-    CCharString GetChunkDescription();
-};
+#include "engine/C3DMeshFileConvexVolumeChunk.h"
 
-CCharString C3DMeshFileConvexVolumeChunk_Methods::GetChunkDescription()
+const CCharString C3DMeshFileConvexVolumeChunk::GetChunkDescription() const
 {
     return CCharString("Convex Volume", -1);
 }

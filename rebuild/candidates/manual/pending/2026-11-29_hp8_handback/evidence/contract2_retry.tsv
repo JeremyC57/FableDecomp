@@ -1,0 +1,27 @@
+probe	header	n_branch_includers	result	added
+00438000_probe	engine/CPlayerGui.h	15	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CPlayerGui.h:265:98: error: unknown type name 'EEngine2DLayer'
+004dec1c_probe	engine/CCoinGameObstacleDef.h	1	PASS_ALL	FABLE_RETAIL_CCHARSTRING
+005db210_probe	engine/CAnimComponentTransitionInTime.h	3	PASS_INC	FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_DEF_CLASS_BASE | fable_string.h
+005db240_probe	engine/CAnimComponentDelayTime.h	3	PASS_INC	FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_DEF_CLASS_BASE | fable_string.h
+005db330_probe	engine/CAnimComponentCombatRecoil.h	3	PASS_INC	FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_DEF_CLASS_BASE | fable_string.h
+005db420_probe	engine/CAnimComponentSetCreatureMode.h	2	PASS_INC	FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_DEF_CLASS_BASE | fable_string.h
+005db440_probe	engine/CAnimComponentSetCreatureMode.h	2	PASS_INC	FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_DEF_CLASS_BASE | fable_string.h
+007c76d0_probe	engine/CTCTurncoat.h	7	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CTCTurncoat.h:58:1: error: 'fable_static_assert_58' declared as an array with a n
+007c7810_probe	engine/CTCTurncoat.h	7	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CTCTurncoat.h:58:1: error: 'fable_static_assert_58' declared as an array with a n
+007e72e0_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007e73b0_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007e7470_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007e7480_probe	engine/CScriptGameResourceObjectScriptedThingBase.h	398	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiatio
+007f2100_probe	engine/CTCLightningOrb.h	3	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIntelligentPointer.h:178:75: error: static_cast from 'const CThing *' to 'const 
+008139b0_probe	engine/CTCBoastingPodium.h	4	PASS_ALL	FABLE_RETAIL_CTCBASE
+00868590_probe	engine/CHitParameters.h	13	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIntelligentPointer.h:88:29: error: static_cast from 'CBaseObject *' to 'CThing *
+008b0650_probe	engine/CCombatSequenceBase.h	1	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CCombatSequenceBase.h:43:1: error: a type specifier is required for all declarati
+0092bf30_probe	engine/CAIStateGroup_MinionWander.h	2	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CAIStateGroup_MinionWander.h:18:1: error: 'fable_static_assert_18' declared as an
+00933280_probe	engine/CTCVillage.h	2	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIntelligentPointer.h:88:29: error: static_cast from 'CBaseObject *' to 'CThingAI
+009bef50_probe	engine/CDisplayManager.h	144	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CDisplayManager.h:33:3: error: unknown type name 'HWND'
+00a0aa70_probe	engine/CRenderManagerCore.h	39	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CRenderManagerCore.h:109:63: error: no member named 'GetD3DIndexBuffer' in 'CInde
+00a66b10_probe	engine/CMouse.h	7	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CMouse.h:58:5: error: use of undeclared identifier 'std'
+00a7f290_probe	engine/CNavNavigableLeafNode.h	21	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CNavNavigableLeafNode.h:66:42: error: unknown type name 'ENavQuadTreeNeighbours'
+00b2fbf0_probe	engine/CEngineCamera.h	113	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CEngineCamera.h:224:1: error: 'fable_static_assert_116' declared as an array with
+00ba80e0_probe	engine/CEngineInternalPrimitiveStaticMesh.h	16	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_head/engine/CIVCountedPointer.h:7:25: error: redefinition of 'CIVCountedPointer'
+00cd3ee0_probe	engine/CScriptDefinitionManager.h	4	PASS_INC	FABLE_RETAIL_CDEFINITIONMANAGER+FABLE_RETAIL_CRESOURCELIST+FABLE_RETAIL_DEF_CLASS_BASE | fable_string.h

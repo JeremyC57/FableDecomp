@@ -1,0 +1,4 @@
+graded False ?M@C008b0650@@QAEXXZ -> ?OnCreate@CCombatSequenceBase@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 5 5
+DEF ?M@C008b0650@@QAEXXZ strong/code -> -
+DEF ?OnCreate@CCombatSequenceBase@@UAEXXZ - -> strong/code

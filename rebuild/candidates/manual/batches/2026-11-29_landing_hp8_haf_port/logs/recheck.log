@@ -1,0 +1,41 @@
+addr       parity           behav  name
+005db420   MATCH            PASS   SetDefaultValue
+00662820   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00662820   WARN RELOC_NAME: ?GFGetDisplayEngine@@YAPAUCDisplayEngineCalls@@XZ -> 004c7ab0 labelled 'CThing::PeekWorld'
+00662820   RELOCATION_MATCH PASS   IsAnimCombinationAnim
+008139b0   MATCH            PASS   Nop_ret12_008139b0
+008b0650   MATCH            PASS   SetMemberConst_008b0650
+00907670   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00907670   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00907670   RELOCATION_MATCH PASS   OnStart
+00908da0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00908da0   RELOCATION_MATCH PASS   IsValid
+00a23ce0   MATCH            PASS   GetMember_float0x14_00a23ce0
+00a4be00   MATCH            PASS   SetMember_dword0x38_00a4be00
+00aa73b0   RELOCATION_MATCH PASS   GetChunkDescription
+00aab6b0   RELOCATION_MATCH PASS   GetChunkDescription
+00aaff90   RELOCATION_MATCH PASS   GetChunkDescription
+00ab0870   RELOCATION_MATCH PASS   GetChunkDescription
+00abd400   RELOCATION_MATCH PASS   GetChunkDescription
+00abeab0   RELOCATION_MATCH PASS   GetChunkDescription
+00ac1290   RELOCATION_MATCH PASS   GetChunkDescription
+00cd3ee0   WARN STANDIN_LEAF ?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z (catalog NullFunction; names another function)
+00cd3ee0   MATCH            PASS   NullFunction
+
+WINS: 16
+  005db420 MATCH CAnimComponentSetCreatureMode::?SetDefaultValue@CAnimComponentSetCreatureMode@@UAEXXZ
+  00662820 RELOCATION_MATCH CThingCreatureBase::?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z
+  008139b0 MATCH _global::?OnHeroLeaveBoastArea@CTCBoastingPodium@@QAEXJ_NAAVCThingCreatureBase@@@Z
+  008b0650 MATCH _global::?OnCreate@CCombatSequenceBase@@UAEXXZ
+  00907670 RELOCATION_MATCH CCombatSequence_TrollOpeningGroundPound::?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
+  00908da0 RELOCATION_MATCH CCombatSequence_BattleCharge::?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ
+  00a23ce0 MATCH _global::?GetNonLoopingDuration@C3DAnimationInfo@@QBEMXZ
+  00a4be00 MATCH _global::?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z
+  00aa73b0 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveBlockChunk::?GetChunkDescription@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBE?BVCCharString@@XZ
+  00aab6b0 RELOCATION_MATCH C3DMeshFileConvexVolumeChunk::?GetChunkDescription@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ
+  00aaff90 RELOCATION_MATCH C3DAnimFileSequenceChunk::?GetChunkDescription@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ
+  00ab0870 RELOCATION_MATCH C3DAnimFileObjectChunk::?GetChunkDescription@C3DAnimFileObjectChunk@@UBE?BVCCharString@@XZ
+  00abd400 RELOCATION_MATCH C3DMeshFileBoneChunk::?GetChunkDescription@C3DMeshFileBoneChunk@@UBE?BVCCharString@@XZ
+  00abeab0 RELOCATION_MATCH C3DMeshFileUniqueVerticesChunk::?GetChunkDescription@C3DMeshFileUniqueVerticesChunk@@UBE?BVCCharString@@XZ
+  00ac1290 RELOCATION_MATCH C3DMeshFileMapChunk::?GetChunkDescription@C3DMeshFileMapChunk@@UBE?BVCCharString@@XZ
+  00cd3ee0 MATCH NullFunction::?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z

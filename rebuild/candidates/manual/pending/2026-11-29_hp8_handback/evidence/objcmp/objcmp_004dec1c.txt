@@ -1,0 +1,4 @@
+graded False ?Transfer@S@@QAEXPAVCPersistContext@@@Z -> ?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z - -> strong/code
+DEF ?Transfer@S@@QAEXPAVCPersistContext@@@Z strong/code -> -

@@ -1,3 +1,16 @@
+// Contract default (HP8 header health, 2026-11-29): this header needs FABLE_RETAIL_CDEFINITIONMANAGER + FABLE_RETAIL_CRESOURCELIST + FABLE_RETAIL_DEF_CLASS_BASE + "fable_string.h"; its
+// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00CD3EE0).
+#ifndef FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#endif
+#ifndef FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST
+#endif
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#include "fable_string.h"
 #ifndef FABLE_ENGINE_CSCRIPTDEFINITIONMANAGER_H
 #define FABLE_ENGINE_CSCRIPTDEFINITIONMANAGER_H
 // NEW header (agentFAM08). CScriptDefinitionManager : public CDefinitionManager -- the script definition manager (script.bin).
@@ -20,5 +33,5 @@ public:
 protected:
     static void __fastcall ErrorCallback(const CCharString&);
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptDefinitionManager) == 0xd0);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CScriptDefinitionManager) == 0xd0);
 #endif

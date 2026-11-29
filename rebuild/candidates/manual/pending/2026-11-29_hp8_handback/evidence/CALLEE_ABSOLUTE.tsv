@@ -1,0 +1,18 @@
+row	symbol	target	self_at_target	verdict
+00662820	?GFGetDisplayEngine@@YAPAUCDisplayEngineCalls@@XZ	004c7ab0	-	TARGET_OPEN:split_fixable
+00662820	?IsCombinationAnimation@C3DAnimationInfoCalls@@QAE_NXZ	00a23f00	?IsCombinationAnimation@C3DAnimationInfo_Methods@@QAE_NXZ	TARGET_OPEN:split_unknown
+00662820	?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z	00a242c0	-	NO_SELF
+00907670	?ConstantFPS@CMainGameComponent@@1JA	01375550	-	TARGET_OPEN:split_fixable
+00907670	?GetFrame@CWorld@@SIJXZ	0049d870	-	NO_SELF
+00907670	__ftol2	00bfea70	-	NO_SELF
+00908da0	?ConstantFPS@CMainGameComponent@@1JA	01375550	-	TARGET_OPEN:split_fixable
+00908da0	?GetCurrentWorldFrame@CMainGameComponent@@QBEJXZ	004167c8	-	NO_SELF
+00908da0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	-	TARGET_OPEN:split_fixable
+00aa73b0	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF_EQUAL
+00aab6b0	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF_EQUAL
+00aaff90	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF_EQUAL
+00ab0870	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF_EQUAL
+00abd400	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF_EQUAL
+00abeab0	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF_EQUAL
+00ac1290	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF_EQUAL
+# pairs 16, differs at a closed target 0

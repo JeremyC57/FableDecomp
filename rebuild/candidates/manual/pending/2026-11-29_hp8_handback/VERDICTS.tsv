@@ -1,0 +1,74 @@
+address	item	verdict	reason	class	header
+00438000	item1	HOLD	generator: HEADER_ALONE_FAILS	CPlayerGui	engine/CPlayerGui.h
+0045c8c3	item1	HOLD	census: old stand-in spelling co-spelled by landed rows 004ddb66 004de772 004e39a2 (+004dec1c): compiled census (RHP6-2) not run	CSpecialEffectsDef	engine/CSpecialEffectsDef.h
+004dec1c	item1	HOLD	census: old stand-in spelling co-spelled by landed rows 004ddb66 004de772 004e39a2 (+0045c8c3): compiled census (RHP6-2) not run	CCoinGameObstacleDef	engine/CCoinGameObstacleDef.h
+0056a880	item1	HOLD	generator: ROW_CLANG_FAIL:redefinition of 'CTBaseSingletonNoDefaultAlloc'	CTCBoastUI	engine/CTCBoastUI.h
+0059c8ae	item1	HOLD	generator: FIELD_NO_EXACT_MAP(Components@0xc)	CTCInventoryTrade	engine/CTCInventoryTrade.h
+005db210	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon	CAnimComponentTransitionInTime	engine/CAnimComponentTransitionInTime.h
+005db240	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon	CAnimComponentDelayTime	engine/CAnimComponentDelayTime.h
+005db330	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon	CAnimComponentCombatRecoil	engine/CAnimComponentCombatRecoil.h
+005db420	item1	READY	UNITS/haf_port; tracker agree_pdb	CAnimComponentSetCreatureMode	engine/CAnimComponentSetCreatureMode.h
+005db440	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a parameter of type 'void *' with an lvalue of type 'const lon	CAnimComponentSetCreatureMode	engine/CAnimComponentSetCreatureMode.h
+005db520	item1	HOLD	generator: ROW_CLANG_FAIL:'TablePos' is a private member of 'CDefString'	CAnimComponentFollowingOnAnim	engine/CAnimComponentFollowingOnAnim.h
+005db590	item1	HOLD	generator: ROW_CLANG_FAIL:'TablePos' is a private member of 'CDefString'	CAnimComponentFollowingOnAnimFilter	engine/CAnimComponentFollowingOnAnimFilter.h
+005edea3	item1	HOLD	generator: FIELD_NO_EXACT_MAP(Abilities@0x160)	CTCInventoryAbilities	engine/CTCInventoryAbilities.h
+005ee146	item1	HOLD	object gate: def_delta	CTCInventoryAbilities	engine/CTCInventoryAbilities.h
+005ee24b	item1	HOLD	object gate: def_delta	CTCInventoryAbilities	engine/CTCInventoryAbilities.h
+00661e80	item1	HOLD	generator: FIELD_NO_EXACT_MAP(flags@0x15c)	CThingCreatureBase	engine/CThingCreatureBase.h
+00662820	item1	READY	UNITS/haf_port; tracker agree_pdb	CThingCreatureBase	engine/CThingCreatureBase.h
+00669390	item1	HOLD	object gate: land_new	CTCEmoteIcon	engine/CTCEmoteIcon.h
+006d6810	item1	HOLD	generator: FIELD_NO_EXACT_MAP(table@0x24)	CTCHeroExperience	engine/CTCHeroExperience.h
+00744440	item1	HOLD	generator: ROW_CLANG_FAIL:redefinition of 'GetSoundRadius'	CTCPerceiveThing	engine/CTCPerceiveThing.h
+00747020	item1	READY	UNITS/haf_port; tracker split_fixable	CTCStealth	engine/CTCStealth.h
+007841c0	item1	HOLD	generator: HEADER_ALONE_FAILS	CTCCreatureGroupBoastingCrowd	engine/CTCCreatureGroupBoastingCrowd.h
+00784b20	item1	HOLD	generator: HEADER_ALONE_FAILS	CTCCreatureGroupBoastingCrowd	engine/CTCCreatureGroupBoastingCrowd.h
+00787c1b	item1	HOLD	generator: FIELD_NO_EXACT_MAP(m_pointer@0x38)	CTCTrapBase	engine/CTCTrapBase.h
+0079dd80	item1	HOLD	generator: FIELD_NO_EXACT_MAP(m_tree@0x48)	CTCPhysicalShieldSpell	engine/CTCPhysicalShieldSpell.h
+0079e500	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'void *' with an lvalue of type 'unsigned l	CTCPhysicalShieldSpell	engine/CTCPhysicalShieldSpell.h
+007c76d0	item1	HOLD	generator: HEADER_ALONE_FAILS	CTCTurncoat	engine/CTCTurncoat.h
+007c7810	item1	HOLD	generator: HEADER_ALONE_FAILS	CTCTurncoat	engine/CTCTurncoat.h
+007e72e0	item1	HOLD	generator: HEADER_ALONE_FAILS	CScriptGameResourceObjectScriptedThingBase	engine/CScriptGameResourceObjectScriptedThingBase.h
+007e73b0	item1	HOLD	generator: HEADER_ALONE_FAILS	CScriptGameResourceObjectScriptedThingBase	engine/CScriptGameResourceObjectScriptedThingBase.h
+007e7470	item1	HOLD	generator: HEADER_ALONE_FAILS	CScriptGameResourceObjectScriptedThingBase	engine/CScriptGameResourceObjectScriptedThingBase.h
+007e7480	item1	HOLD	generator: HEADER_ALONE_FAILS	CScriptGameResourceObjectScriptedThingBase	engine/CScriptGameResourceObjectScriptedThingBase.h
+007f2100	item1	HOLD	generator: HEADER_ALONE_FAILS	CTCLightningOrb	engine/CTCLightningOrb.h
+008139b0	item1	READY	UNITS/haf_port; tracker catalog_standin	CTCBoastingPodium	engine/CTCBoastingPodium.h
+00868590	item1	HOLD	generator: HEADER_ALONE_FAILS	CHitParameters	engine/CHitParameters.h
+008b0650	item1	READY	UNITS/haf_port; tracker split_fixable	CCombatSequenceBase	engine/CCombatSequenceBase.h
+008f09c0	item1	READY	UNITS/haf_port; tracker agree_pdb	CTCTavernGameCardBase	engine/CTCTavernGameCardBase.h
+00907670	item1	READY	UNITS/haf_port; tracker agree_pdb	CCombatSequence_TrollOpeningGroundPound	engine/CCombatSequence_TrollOpeningGroundPound.h
+00908da0	item1	READY	UNITS/haf_port; tracker agree_pdb	CCombatSequence_BattleCharge	engine/CCombatSequence_BattleCharge.h
+00919000	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'	CAIStateGroup_GazeAtHome	engine/CAIStateGroup_GazeAtHome.h
+0092bf30	item1	HOLD	generator: HEADER_ALONE_FAILS	CAIStateGroup_MinionWander	engine/CAIStateGroup_MinionWander.h
+00933280	item1	HOLD	generator: HEADER_ALONE_FAILS	CTCVillage	engine/CTCVillage.h
+00946650	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'	CAIStateGroup_LightHomeCandle	engine/CAIStateGroup_LightHomeCandle.h
+00946670	item1	HOLD	generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CAIBrain *'	CAIStateGroup_LightWorkCandle	engine/CAIStateGroup_LightWorkCandle.h
+009bef50	item1	HOLD	generator: HEADER_ALONE_FAILS	CDisplayManager	engine/CDisplayManager.h
+009ff8b0	item1	HOLD	generator: ROW_CLANG_FAIL:no member named 's1e0' in 'CGraphicDataBank'	CGraphicDataBank	engine/CGraphicDataBank.h
+00a0aa70	item1	HOLD	generator: HEADER_ALONE_FAILS	CRenderManagerCore	engine/CRenderManagerCore.h
+00a23ce0	item1	READY	UNITS/haf_port; tracker split_fixable	C3DAnimationInfo	engine/C3DAnimationInfo.h
+00a4be00	item1	READY	UNITS/haf_port; tracker catalog_standin	C3DAnimation2	engine/C3DAnimation2.h
+00a66b10	item1	HOLD	generator: HEADER_ALONE_FAILS	CMouse	engine/CMouse.h
+00a7f290	item1	HOLD	generator: HEADER_ALONE_FAILS	CNavNavigableLeafNode	engine/CNavNavigableLeafNode.h
+00aa73b0	item1	READY	UNITS/haf_port; tracker agree_pdb	C3DMeshFileXAnimatedPrimitiveBlockChunk	engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h
+00aaa0c0	item1	HOLD	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'	C3DMeshFileDummyObjectChunk	engine/C3DMeshFileDummyObjectChunk.h
+00aab6b0	item1	READY	UNITS/haf_port; tracker agree_pdb	C3DMeshFileConvexVolumeChunk	engine/C3DMeshFileConvexVolumeChunk.h
+00aaf590	item1	HOLD	census: old stand-in spelling co-spelled by 0049d8b0 00a5d4f0 0055c930 00c59880 00557af0: compiled census (RHP6-2) not run	C3DAnimFileSequenceChunk	engine/C3DAnimFileSequenceChunk.h
+00aaf800	item1	HOLD	object gate: def_delta	C3DAnimFileSequenceChunk	engine/C3DAnimFileSequenceChunk.h
+00aaff90	item1	READY	UNITS/haf_port; tracker agree_pdb	C3DAnimFileSequenceChunk	engine/C3DAnimFileSequenceChunk.h
+00ab0870	item1	READY	UNITS/haf_port; tracker agree_pdb	C3DAnimFileObjectChunk	engine/C3DAnimFileObjectChunk.h
+00ab9f00	item1	HOLD	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'	C3DMeshFileBoneChunk	engine/C3DMeshFileBoneChunk.h
+00abd400	item1	READY	UNITS/haf_port; tracker agree_pdb	C3DMeshFileBoneChunk	engine/C3DMeshFileBoneChunk.h
+00abeab0	item1	READY	UNITS/haf_port; tracker agree_pdb	C3DMeshFileUniqueVerticesChunk	engine/C3DMeshFileUniqueVerticesChunk.h
+00abffb0	item1	HOLD	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'	C3DMeshFileMapChunk	engine/C3DMeshFileMapChunk.h
+00ac0fc0	item1	HOLD	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'	C3DMeshFileMaterialChunk	engine/C3DMeshFileMaterialChunk.h
+00ac1290	item1	READY	UNITS/haf_port; tracker agree_pdb	C3DMeshFileMapChunk	engine/C3DMeshFileMapChunk.h
+00ac6180	item1	HOLD	generator: ROW_CLANG_FAIL:unknown type name 'CCharString'	C3DMeshFileEngineMaterialChunk	engine/C3DMeshFileEngineMaterialChunk.h
+00b2fbf0	item1	HOLD	generator: HEADER_ALONE_FAILS	CEngineCamera	engine/CEngineCamera.h
+00b8fd90	item1	HOLD	census: census new_def: landed row 00b8d0b0 defines the new name out of line (second definition)	CEngineInternalPrimitiveBase	engine/CEngineInternalPrimitiveBase.h
+00ba80e0	item1	HOLD	generator: HEADER_ALONE_FAILS	CEngineInternalPrimitiveStaticMesh	engine/CEngineInternalPrimitiveStaticMesh.h
+00cd3ee0	item1	READY	UNITS/haf_port; tracker agree_pdb	CScriptDefinitionManager	engine/CScriptDefinitionManager.h
+004aaaf0	item4	HOLD	item4: pk NEQ copies of ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z in HEAD objects of 00e04f10, 00dbe4e0 (in-class bodies); research hold	-	-
+004aab30	item4	HOLD	item4: pk NEQ copy of ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z in the HEAD object of 00da7830; research hold	-	-
+00e0d210	item4	HOLD	item4: vland --recheck-landed at HEAD RELOCATION_MATCH PASS (RHP7-2 met); cst_wrap_t3 stays held with its selves	-	-
+009f2e50	item3	HOLD	item3: header declaration added (FABLE_RETAIL_CSURFACE_HP7_DECLS); the row port is not generated (gen_port reads two same-arity Unswizzle overloads: AMBIGUOUS_DECL)	-	-

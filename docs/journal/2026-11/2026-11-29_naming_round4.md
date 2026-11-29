@@ -324,3 +324,19 @@ baseline at the same commit; 0 new splits each and combined.
 - **Status:** done 57.45% (agree_pdb 31,675, agree_std 5,213 of 64,204); agree_descriptive 2,139.
 - **Running:** NF503 (stand-in atexit thunks as `_$E<n>` selves, the fold tool, the 40 scope rows, letter-only names, the blind-spot
   read) and HP8.
+
+**HP8 landed** (rulings RHP8-1..8; hand-back in `pending/2026-11-29_hp8_handback/`).
+- **Header health:** 41 engine headers compile alone, through add-only "contract default" blocks gated on each header's branch macro. The
+  sweep moves only 8 of 558 failures because most failures are branch contracts. On HP7's 69 HEADER_ALONE_FAILS rows, gen_port's own
+  probe went from 0 to 50.
+- **Rows:** 16 land (`batches/2026-11-29_landing_hp8_haf_port/`): 14 to agree_pdb, 3 narrowed, 0 new splits. One stale table line was
+  deleted (0x00907670's old witness for 0x01375550).
+- **Held under RHP8-3:** CTCStealth.h and CTCTavernGameCardBase.h, gated on a macro their own text never tests, and their rows
+  0x00747020 / 0x008F09C0.
+- **The coordinator's equiv:** a token planted in every one of the 41 headers flags 2,404 of the 2,643 closure rows. The other 239 take
+  an edited header only on a branch they do not use, checked by preprocessing.
+- **Q6 definer link:** 63 objects, 0 duplicates; a planted copy adds 1.
+- **Item 2 (77 virtuals):** none generated. 58 classes lack slots in their header; the macro is `FABLE_RETAIL_<CLASS>_VIRTUALS` (RHP8-4).
+- **Item 4:** 0x004AAAF0 / 0x004AAB30 stay held until the three rows with NEQ copies are ported.
+- **NF503 told:** the chain list landed with 2 lines, and each new line needs its re-derivation; the R502-2 hold rule.
+- **HP9 launched:** re-measure gen_port over the whole local-model pool first. That number decides whether header health continues.

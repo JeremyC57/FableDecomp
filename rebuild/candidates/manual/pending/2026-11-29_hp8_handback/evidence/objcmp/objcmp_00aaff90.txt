@@ -1,0 +1,4 @@
+graded False ?GetChunkDescription@C3DAnimFileSequenceChunk_Methods@@QAE?AVCCharString@@XZ -> ?GetChunkDescription@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?GetChunkDescription@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ - -> strong/code
+DEF ?GetChunkDescription@C3DAnimFileSequenceChunk_Methods@@QAE?AVCCharString@@XZ strong/code -> -

@@ -1,0 +1,4 @@
+graded False ?OnStart@CCombatSequence_TrollOpeningGroundPound_Retail@@UAEXXZ -> ?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 40 40
+DEF ?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ - -> strong/code
+DEF ?OnStart@CCombatSequence_TrollOpeningGroundPound_Retail@@UAEXXZ strong/code -> -

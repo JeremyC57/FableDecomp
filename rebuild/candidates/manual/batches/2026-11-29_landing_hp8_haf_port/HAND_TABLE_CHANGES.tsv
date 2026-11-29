@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_logicFramesPerSecond@@3JA	01375550	00907670	HP8 haf_port: the ported 0x00907670 now binds ?ConstantFPS@CMainGameComponent@@1JA at 0x01375550 (witness501 control: NOT_REPRODUCED); that pair is already in the table under witness 0x008E72D0

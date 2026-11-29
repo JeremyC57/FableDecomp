@@ -1,0 +1,3 @@
+address	hold	reason	evidence
+004aaaf0	research	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z: the in-class copies in the HEAD objects of 0x00E04F10 and 0x00DBE4E0 are NEQ at 0x004AAAF0 (fncmp, relocations masked; 0x00D16D00 / 0x00D16920 copies EQ). RHP5-9: port those rows first (R491-6)	evidence/PK_ITEM4.tsv
+004aab30	research	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z: the in-class copy in the HEAD object of 0x00DA7830 is NEQ at 0x004AAB30	evidence/PK_ITEM4.tsv

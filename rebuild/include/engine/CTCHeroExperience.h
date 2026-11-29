@@ -1,3 +1,11 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCHEROEXPERIENCE + FABLE_RETAIL_CTCHEROEXPERIENCE_MODIFYLEVEL + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
+// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x006D6810).
+#if defined(FABLE_RETAIL_CTCHEROEXPERIENCE) && defined(FABLE_RETAIL_CTCHEROEXPERIENCE_MODIFYLEVEL) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CTCHEROEXPERIENCE_H
 #define FABLE_ENGINE_CTCHEROEXPERIENCE_H
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE

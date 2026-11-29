@@ -1,3 +1,11 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCPERCEIVETHING_SMELL + FABLE_RETAIL_HEARING + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
+// 5 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00744440).
+#if defined(FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && defined(FABLE_RETAIL_HEARING) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CTCPERCEIVETHING_H
 #define FABLE_ENGINE_CTCPERCEIVETHING_H
 #ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL

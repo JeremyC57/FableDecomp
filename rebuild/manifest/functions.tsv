@@ -24079,7 +24079,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00813860	RemoveMember	CTCCreatureGroupTag	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008138a0	DeactivateMember	CTCCreatureGroupTag	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008138e0	GetTagger	CTCCreatureGroupTag	__thiscall	CThingAICreature *	1	CTCCreatureGroupTag *	1	yes	accepted									
-008139b0	Nop_ret12_008139b0	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\81\E2_E2_008139b0.cpp
+008139b0	OnHeroLeaveBoastArea	CTCBoastingPodium	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\81\E2_E2_008139b0.cpp
 008139c0	OnHeroEnterBoastArea	CTCBoastingPodium	__thiscall	void	4	CTCBoastingPodium *,long,bool,CThingCreatureBase *	1	yes	accepted									
 00813b70	OnCreate	CTCBoastingPodium	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00813b80	GetNumberOfActiveBoastingPositions	CTCBoastingPodium	__thiscall	long	1	CTCBoastingPodium *	1	yes	accepted									
@@ -37185,7 +37185,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a4b230	GetSquaredDistanceBetweenSphereTriangle	NBBBMaths	unknown	undefined	0		0	yes	accepted									
 00a4b670	IsPosInFOVWithWeight	_global	__fastcall	bool	5	C3DVector *,C3DVector *,float,C3DVector *,float *	1	yes	accepted									
 00a4b7b0	IsInRange	NBBBMaths	__fastcall	bool	3	C3DVector *,C3DVector *,float	1	yes	accepted									
-00a4be00	SetMember_dword0x38_00a4be00	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\AddExclusiveObserver_AddExclusiveObserver_00a4be00.cpp
+00a4be00	SetMemoryPool	C3DAnimation2	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\AddExclusiveObserver_AddExclusiveObserver_00a4be00.cpp
 00a4be80	GetDuration	C3DAnimationSequenceData	unknown	undefined	0		0			discovered	gapscan							
 00a4beb0	WriteCompressedToFile	C3DAnimationSequenceData	__thiscall	void	2	C3DAnimationSequenceData *,CDataOutputStream *	1	yes	accepted									
 00a4c1a0	HasRotation	C3DAnimation2	__thiscall	bool	1	C3DAnimation2 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a4\C3DAnimation2_HasRotation_00a4c1a0.cpp

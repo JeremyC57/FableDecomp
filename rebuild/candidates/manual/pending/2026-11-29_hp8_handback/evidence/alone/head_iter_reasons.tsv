@@ -1,0 +1,98 @@
+header	reason	first_error
+CActiveEntityScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CActiveEntityScriptBase	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CAnimateThing_GetMeshBank	CONTRACT_OPTIN	CPP_ERROR engine/CAnimateThing_GetMeshBank.h needs FABLE_RETAIL_CANIMATETHING_GETMESHBANK, _CWORLD_MESH_BANK, _CMAINGAMECOMPONENT_GETWORLD
+CAnimationEntry	STATIC_ASSERT	engine\CAnimComponentBase.h(30) : error C2118: negative subscript
+CBuyableHouseDef	UNDECLARED_TYPE	engine\CBuyableHouseDef.h(18) : error C2440: 'type cast' : cannot convert from 'const char [17]' to 'CCharString'
+CCarrySlotDef	STATIC_ASSERT	engine\CCarrySlotDef.h(33) : error C2118: negative subscript
+CCombatAbilityBlockDefBase	STATIC_ASSERT	engine\CCombatAbilityBlockDefBase.h(14) : error C2118: negative subscript
+CCombatAbilityBlockHeavyWeaponAttackDef	STATIC_ASSERT	engine\CCombatAbilityBlockDefBase.h(14) : error C2118: negative subscript
+CCombatAbilityBlockLightWeaponAttackDef	STATIC_ASSERT	engine\CCombatAbilityBlockDefBase.h(14) : error C2118: negative subscript
+CCombatAbilityBlockProjectileWeaponAttackDef	STATIC_ASSERT	engine\CCombatAbilityBlockDefBase.h(14) : error C2118: negative subscript
+CCombatAbilityBlockUnarmedAttackDef	STATIC_ASSERT	engine\CCombatAbilityBlockDefBase.h(14) : error C2118: negative subscript
+CCombatAbilityUseProjectileWeaponDef	STATIC_ASSERT	engine\CCombatAbilityUseProjectileWeaponDef.h(43) : error C2118: negative subscript
+CCombatAction_StrikeResponseJackOfBladesIntoRush_GetValidRushPosition	UNDECLARED_TYPE	engine\CTCBoss.h(14) : error C2143: syntax error : missing ';' before '__fastcall'
+CCreatureAction_PlayIntoLoopOutOfAnimation	STATIC_ASSERT	engine\CCreatureActionBase.h(403) : error C2118: negative subscript
+CCreatureAction_SheatheItemToInventory	STATIC_ASSERT	engine\CCreatureActionBase.h(403) : error C2118: negative subscript
+CCreatureAction_UnsheatheItemFromInventory	STATIC_ASSERT	engine\CCreatureActionBase.h(403) : error C2118: negative subscript
+CCreatureAction_UnsheatheToShowToSheatheTrophy	STATIC_ASSERT	engine\CCreatureActionBase.h(403) : error C2118: negative subscript
+CCutsceneDef	UNDECLARED_TYPE	engine\CCutsceneDef.h(27) : error C2143: syntax error : missing ';' before '*'
+CExpressionDef	UNDECLARED_TYPE	engine\CExpressionDef.h(96) : error C2143: syntax error : missing ';' before '*'
+CGiftDef	UNDECLARED_TYPE	engine\CGiftDef.h(20) : error C2027: use of undefined type 'CCharString'
+CHitParameters	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+CInputProcessZTarget	OTHER:C2226	engine\CInputProcessZTarget.h(16) : error C2226: syntax error : unexpected type 'CInputProcessZTarget'
+CPersonalScript_EmptyScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CQ_EndGameScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CQ_HangingTreeEvilScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CQ_HangingTreeGoodScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CQ_HeroSoulsNostroScript	UNDECLARED_TYPE	engine\CQ_HeroSoulsNostroScript.h(27) : error C2275: 'NScript::CQ_HeroSoulsNostroScript' : illegal use of this type as an expression
+CSalRenderDisable	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderDisable.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderDisableMMX	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderDisable.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderDisableSSE2	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderDisable.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPan	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPan.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanDelay	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPanDelay.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanDelayMMX	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPanDelay.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanDelaySSE2	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPanDelay.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanMMX	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPan.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CSalRenderPanSSE2	CONTRACT_OPTIN	CPP_ERROR engine/CSalRenderPan.h needs FABLE_RETAIL_CSALRENDER_MEMBERS and FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23 (retail CSalRender layout)
+CScriptGameResourceObjectMovieBase	UNDECLARED_TYPE	engine\CScriptGameResourceObjectMovieBase.h(60) : error C2079: 'CScriptGameResourceObjectMovieBase::PImp' uses undefined class 'CCountedPointer<T>'
+CSpecialAbilitiesThunderLightningStormDef	UNDECLARED_TYPE	engine\CSpecialAbilitiesThunderLightningStormDef.h(8) : error C2143: syntax error : missing ',' before '*'
+CTCAIScratchpad	UNDECLARED_TYPE	engine\CTCAIScratchpad.h(67) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCAISummon	UNDECLARED_TYPE	engine\CTCAISummon.h(16) : error C2143: syntax error : missing ',' before '*'
+CTCActionUseActivateQuest	UNDECLARED_TYPE	engine\CTCActionUseActivateQuest.h(13) : error C2440: 'type cast' : cannot convert from 'const char [26]' to 'CCharString'
+CTCActionUseWindow	UNDECLARED_TYPE	engine\CTCActionUseWindow.h(7) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCAssassinRush	UNDECLARED_TYPE	engine\CTCAssassinRush.h(11) : error C2146: syntax error : missing ',' before identifier 'CSpecialAbilitiesAssassinRushDef'
+CTCBoastingPodium	STATIC_ASSERT	engine\CTCBoastingPodium.h(29) : error C2118: negative subscript
+CTCBoss	UNDECLARED_TYPE	engine\CTCBoss.h(14) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCCarriedActionUseActivateQuest	STATIC_ASSERT	engine\CTCCarriedActionUseActivateQuest.h(12) : error C2118: negative subscript
+CTCCarriedActionUseExpression	STATIC_ASSERT	engine\CTCCarriedActionUseExpression.h(11) : error C2118: negative subscript
+CTCClock	STATIC_ASSERT	engine\CTCClock.h(27) : error C2118: negative subscript
+CTCDExperienceOrb	UNDECLARED_TYPE	engine\CTCDExperienceOrb.h(11) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCDExplosion	UNDECLARED_TYPE	engine\CTCDExplosion.h(47) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCDecapitation	UNDECLARED_TYPE	engine\CTCDecapitation.h(12) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCDegradableBase	STATIC_ASSERT	engine\CTCDegradableBase.h(37) : error C2118: negative subscript
+CTCDivineWrath	UNDECLARED_TYPE	engine\CTCDivineWrath.h(54) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCExpression	UNDECLARED_TYPE	engine\CDefPointer.h(129) : error C2440: 'static_cast' : cannot convert from 'CDefPointeeBase *const ' to 'const CExpressionDef *'
+CTCForcePushed	UNDECLARED_TYPE	engine\CTCForcePushed.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCHealLife	UNDECLARED_TYPE	engine\CTCHealLife.h(26) : error C2146: syntax error : missing ';' before identifier 'GetLevelEffectName'
+CTCHeroSpecialMovement	STATIC_ASSERT	engine\CTCHeroSpecialMovement.h(35) : error C2118: negative subscript
+CTCInterestingToVillagers	UNDECLARED_TYPE	engine\CTCInterestingToVillagers.h(13) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCInventoryWeapons	UNDECLARED_TYPE	engine\NInventory_CTCInventoryBase.h(573) : error C2061: syntax error : identifier 'CPersistContext'
+CTCKraken	UNDECLARED_TYPE	engine\CTCKraken.h(17) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCLight	UNDECLARED_TYPE	engine\CTCLight.h(17) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCLightningNode	OTHER:C2679	engine\CTCLightningNode.h(35) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)
+CTCLightningOrb	UNDECLARED_TYPE	engine\CTCLightningOrb.h(30) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCLook	UNDECLARED_TYPE	engine\CTCLook.h(124) : error C2065: 'DELTA_NOTIONAL_ZERO' : undeclared identifier
+CTCMeleeTrap	CONTRACT_OPTIN	CPP_ERROR "engine/CTCMeleeTrap.h needs FABLE_RETAIL_CTCTRAPBASE"
+CTCNymph	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThingCreatureBase *'
+CTCStealth	UNDECLARED_TYPE	engine\CTCStealth.h(24) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCTargetingAI	UNDECLARED_TYPE	engine\CTCTargetingBase.h(97) : error C2061: syntax error : identifier 'C3DVector'
+CTCTargetingBase	UNDECLARED_TYPE	engine\CTCTargetingBase.h(84) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCTargetingSpirit	UNDECLARED_TYPE	engine\CTCTargetingBase.h(84) : error C2143: syntax error : missing ';' before '__fastcall'
+CTCTavernGameCardBase	STATIC_ASSERT	engine\CCard.h(47) : error C2118: negative subscript
+CTCTavernGameCardBlackjack	STATIC_ASSERT	engine\CCard.h(47) : error C2118: negative subscript
+CTCTavernGameCardPairs	STATIC_ASSERT	engine\CCard.h(47) : error C2118: negative subscript
+CTCTrophy	UNDECLARED_TYPE	engine\CTCTrophy.h(45) : error C2146: syntax error : missing ';' before identifier 'GetInterfaceType'
+CTCUnholyPower	UNDECLARED_TYPE	engine\CTCSoundPlayer.h(48) : error C2143: syntax error : missing ',' before '&'
+CV_AssassinAttacksScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CV_BodyGuardScript	OTHER:C2514	engine\CV_BodyGuardScript.h(52) : error C2514: 'CScriptThing' : class has no constructors
+CV_BordelloScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CV_HiddenBootyScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CV_KnotholeGladeGatesScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+CVillageDef	STATIC_ASSERT	engine\CVillageTaskBase.h(22) : error C2118: negative subscript
+NCreatureMode_CModeBriarRoseConcentrate	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NCreatureMode_CModeThunderLightningStorm	UNDECLARED_TYPE	engine\CTCCreatureModeManager.h(26) : error C2143: syntax error : missing ';' before '__fastcall'
+NEntityEvents_CEventFiredShot	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+NEntityEvents_CEventHitBase	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+NEntityEvents_CEventHitBy	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+NEntityEvents_CEventHitThing	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+NEntityEvents_CEventKillLocked	UNDECLARED_TYPE	engine\NEntityEvents_CEventKillLocked.h(9) : error C2146: syntax error : missing ';' before identifier 'GetType'
+NEntityEvents_CEventShotStruck	UNDECLARED_TYPE	engine\NEntityEvents_CEventShotStruck.h(7) : error C2143: syntax error : missing ';' before '__fastcall'
+NEntityEvents_CEventTriggered	UNDECLARED_TYPE	engine\CIntelligentPointer.h(220) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThing *'
+NHitLocations_CPhysicalPrimitiveSphere	UNDECLARED_TYPE	engine\NHitLocations_CPhysicalPrimitiveSphere.h(43) : error C2027: use of undefined type 'CThing'
+NScript_CV_ChickenKickingScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+NScript_CV_FisticuffsClubScript	UNDECLARED_TYPE	engine\CScriptThing.h(119) : error C2079: 'CScriptThing::PImp' uses undefined class 'CCountedPointer<T>'
+NUISystem_CSlider	UNDECLARED_TYPE	engine\CEnginePrimitiveHandle.h(36) : error C2039: 'GetRefCount' : is not a member of 'CEnginePersistentPrimitiveBase'
+NUISystem_CTable	UNDECLARED_TYPE	engine\NUISystem_CUIDef.h(178) : error C2061: syntax error : identifier 'CPersistContext'
+NUISystem_CUIDef	UNDECLARED_TYPE	engine\NUISystem_CUIDef.h(178) : error C2061: syntax error : identifier 'CPersistContext'
+NUISystem_CUIMiscThingsDef	UNDECLARED_TYPE	engine\NUISystem_CUIMiscThingsDef.h(18) : error C2143: syntax error : missing ';' before '*'

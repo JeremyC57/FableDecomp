@@ -1,3 +1,19 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTHINGCREATUREBASE needs FABLE_RETAIL_CTHINGGAMEOBJECT; its
+// 1167 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00661E80).
+#if defined(FABLE_RETAIL_CTHINGCREATUREBASE)
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#endif
+#endif
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTHINGCREATUREBASE + FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION needs FABLE_RETAIL_CTHINGGAMEOBJECT; its
+// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00662820).
+#if defined(FABLE_RETAIL_CTHINGCREATUREBASE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION)
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#endif
+#endif
 #ifndef FABLE_ENGINE_CTHINGCREATUREBASE_H
 #define FABLE_ENGINE_CTHINGCREATUREBASE_H
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE

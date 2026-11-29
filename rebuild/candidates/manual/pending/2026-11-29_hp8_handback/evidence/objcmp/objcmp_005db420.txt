@@ -1,0 +1,4 @@
+graded False ?SetDefaultValue@C005db420@@QAEXXZ -> ?SetDefaultValue@CAnimComponentSetCreatureMode@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 8 8
+DEF ?SetDefaultValue@C005db420@@QAEXXZ strong/code -> -
+DEF ?SetDefaultValue@CAnimComponentSetCreatureMode@@UAEXXZ - -> strong/code

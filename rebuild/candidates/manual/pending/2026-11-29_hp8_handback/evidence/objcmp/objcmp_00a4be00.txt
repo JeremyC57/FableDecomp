@@ -1,0 +1,4 @@
+graded False ?M@C_00a4be00@@QAEXK@Z -> ?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z
+leaf_raw_equal True leaf_masked_equal True 10 10
+DEF ?M@C_00a4be00@@QAEXK@Z strong/code -> -
+DEF ?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z - -> strong/code

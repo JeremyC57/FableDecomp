@@ -1,3 +1,11 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCTRAPBASE + FABLE_RETAIL_DEF_CLASS_BASE needs FABLE_RETAIL_CTCBASE; its
+// 17 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x00787C1B).
+#if defined(FABLE_RETAIL_CTCTRAPBASE) && defined(FABLE_RETAIL_DEF_CLASS_BASE)
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#endif
 #ifdef FABLE_RETAIL_CTCTRAPBASE
 #ifndef FABLE_ENGINE_CTCTRAPBASE_H
 #define FABLE_ENGINE_CTCTRAPBASE_H

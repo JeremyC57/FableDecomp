@@ -1,0 +1,70 @@
+tu	verdict	first_errors
+00438000_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CPlayerGui.h:265:27: error: unknown type name 'C2DVector'; did you mean 'C3DVector'? || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CPlayerGui.h:265:44: error: unknown type name 'CWideString' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CPlayerGui.h:265:80: error: unknown type name 'CRGBColour'
+0045c8c3_probe	PASS	-
+004dec1c_probe	PASS	-
+0056a880_probe	PASS	-
+0059c8ae_probe	PASS	-
+005db210_probe	PASS	-
+005db240_probe	PASS	-
+005db330_probe	PASS	-
+005db420_probe	PASS	-
+005db440_probe	PASS	-
+005db520_probe	PASS	-
+005db590_probe	PASS	-
+005edea3_probe	PASS	-
+005ee146_probe	PASS	-
+005ee24b_probe	PASS	-
+00661e80_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CThingGameObject.h:54:25: error: use of undeclared identifier 'CThing' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CThingGameObject.h:144:1: error: 'fable_static_assert_132' declared as an array with a negative size || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CThingCreatureBase.h:265:5: error: no template named 'CDefPointer'
+00662820_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CThingGameObject.h:54:25: error: use of undeclared identifier 'CThing' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CThingGameObject.h:144:1: error: 'fable_static_assert_132' declared as an array with a negative size || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CThingCreatureBase.h:265:5: error: no template named 'CDefPointer'
+00669390_probe	PASS	-
+006d6810_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCHeroExperience.h:100:70: error: use of undeclared identifier 'TCI_HERO_EXPERIENCE'
+00744440_probe	PASS	-
+00747020_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCStealth.h:32:1: error: unknown type name 'C3DVector' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCStealth.h:101:2: error: unknown type name 'C3DVector'
+007841c0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCCreatureGroupBoastingCrowd.h:25:72: error: use of undeclared identifier 'TCI_CREATURE_GROUP_BOASTING_CROWD'
+00784b20_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCCreatureGroupBoastingCrowd.h:25:72: error: use of undeclared identifier 'TCI_CREATURE_GROUP_BOASTING_CROWD'
+00787c1b_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCTrapBase.h:91:83: error: use of undeclared identifier 'TCI_TRAP'
+0079dd80_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCPhysicalShieldSpell.h:33:32: error: unknown type name 'C3DVector'
+0079e500_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCPhysicalShieldSpell.h:33:32: error: unknown type name 'C3DVector'
+007c76d0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCTurncoat.h:16:9: error: unknown type name 'ETCInterfaceType' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCTurncoat.h:17:10: error: unknown type name 'ETCInterfaceType' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCTurncoat.h:19:9: error: unknown type name 'CCharString'
+007c7810_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCTurncoat.h:16:9: error: unknown type name 'ETCInterfaceType' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCTurncoat.h:17:10: error: unknown type name 'ETCInterfaceType' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCTurncoat.h:19:9: error: unknown type name 'CCharString'
+007e72e0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiation of undefined template 'CCountedPointer<CScriptGameResourceObjectScriptedThingBase>' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:105:1: error: 'fable_static_assert_105' declared as an array with a negative size
+007e73b0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiation of undefined template 'CCountedPointer<CScriptGameResourceObjectScriptedThingBase>' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:105:1: error: 'fable_static_assert_105' declared as an array with a negative size
+007e7470_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiation of undefined template 'CCountedPointer<CScriptGameResourceObjectScriptedThingBase>' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:105:1: error: 'fable_static_assert_105' declared as an array with a negative size
+007e7480_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:103:65: error: implicit instantiation of undefined template 'CCountedPointer<CScriptGameResourceObjectScriptedThingBase>' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CScriptGameResourceObjectScriptedThingBase.h:105:1: error: 'fable_static_assert_105' declared as an array with a negative size
+007f2100_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCLightningOrb.h:30:13: error: unknown type name 'ETCInterfaceType' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCLightningOrb.h:34:47: error: no viable overloaded '=' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCLightningOrb.h:35:47: error: no viable overloaded '='
+008139b0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCBoastingPodium.h:24:71: error: use of undeclared identifier 'TCI_BOASTING_PODIUM'
+00868590_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CIntelligentPointer.h:220:29: error: static_cast from 'CBaseObject *' to 'CThing *', which are not related by inheritance, is not allowed
+008b0650_probe	PASS	-
+008f09c0_probe	PASS	-
+00907670_probe	PASS	-
+00908da0_probe	PASS	-
+00919000_probe	PASS	-
+0092bf30_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CAIStateGroup_MinionWander.h:18:1: error: 'fable_static_assert_18' declared as an array with a negative size
+00933280_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CTCVillage.h:166:5: error: unknown type name 'CCharString' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CIntelligentPointer.h:220:29: error: static_cast from 'CBaseObject *' to 'CThingAICreature *', which are not related by inheritance, is not allowed
+00946650_probe	PASS	-
+00946670_probe	PASS	-
+009bef50_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CDisplayManager.h:33:3: error: unknown type name 'HWND' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CDisplayManager.h:238:46: error: unknown type name 'D3DCAPS9' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CDisplayManager.h:242:51: error: unknown type name 'HWND'
+009ff8b0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CGraphicDataBank.h:91:67: error: unknown type name 'CDataInputStream'; did you mean 'CDataOutputStream'?
+00a0aa70_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CRenderManagerCore.h:109:63: error: no member named 'GetD3DIndexBuffer' in 'CIndexBuffer'
+00a23ce0_probe	PASS	-
+00a4be00_probe	PASS	-
+00a66b10_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CMouse.h:43:47: error: unknown type name 'CInputEvent' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CMouse.h:44:46: error: unknown type name 'CInputEvent' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CMouse.h:49:32: error: unknown type name 'CInputEvent'
+00a7f290_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CNavNavigableLeafNode.h:66:42: error: unknown type name 'ENavQuadTreeNeighbours' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CNavNavigableLeafNode.h:67:34: error: unknown type name 'ENavQuadTreeNeighbours'
+00aa73b0_probe	PASS	-
+00aaa0c0_probe	PASS	-
+00aab6b0_probe	PASS	-
+00aaf590_probe	PASS	-
+00aaf800_probe	PASS	-
+00aaff90_probe	PASS	-
+00ab0870_probe	PASS	-
+00ab9f00_probe	PASS	-
+00abd400_probe	PASS	-
+00abeab0_probe	PASS	-
+00abffb0_probe	PASS	-
+00ac0fc0_probe	PASS	-
+00ac1290_probe	PASS	-
+00ac6180_probe	PASS	-
+00b2fbf0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CEngineCamera.h:224:1: error: 'fable_static_assert_116' declared as an array with a negative size
+00b8fd90_probe	PASS	-
+00ba80e0_probe	FAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CEngineInternalPrimitiveMeshBase.h:57:2: error: no template named 'CIVCountedPointer' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CEngineInternalPrimitiveMeshBase.h:58:20: error: use of undeclared identifier 'CEngineMeshEffect' || /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP8/work/inc_new/engine/CEngineInternalPrimitiveMeshBase.h:25:65: error: no matching constructor for initialization of 'CEngineInternalPrimitiveOcclusionBase'
+00cd3ee0_probe	PASS	-

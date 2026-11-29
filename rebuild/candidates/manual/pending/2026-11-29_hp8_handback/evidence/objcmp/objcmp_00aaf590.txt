@@ -1,0 +1,4 @@
+graded False ?AddExclusiveObserver@CObservable@@QAEXPAVCObserver@@@Z -> ?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 10 10
+DEF ?AddExclusiveObserver@CObservable@@QAEXPAVCObserver@@@Z strong/code -> -
+DEF ?SetParentIndex@C3DAnimFileSequenceChunk@@QAEXJ@Z - -> strong/code

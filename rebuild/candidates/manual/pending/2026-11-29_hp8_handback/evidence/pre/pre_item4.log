@@ -1,0 +1,33 @@
+FAIL /home/user/FableDecomp/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingBoss_Main_00e0d210.cpp /home/user/FableDecomp/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingBoss_Main_00e0d210.cpp:134:30: error: deleted function '~CUndeadRisingBoss' cannot override a non-deleted function
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingBoss_Main_00e0d210_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/e0/NScriptCQTraderEscortScript_WatchForPickpocketing_00e04f10.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/e0/NScriptCQTraderEscortScript_WatchForPickpocketing_00e04f10_test.cpp
+PRE_DONE
+FAIL /home/user/FableDecomp/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp /home/user/FableDecomp/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830.cpp:160:37: error: deleted function '~CCorneredGuard' cannot override a non-deleted function
+PRE_DONE
+TOOLCHAIN_ONLY /home/user/FableDecomp/rebuild/tests/00/da/NScriptCQMinionClifftopChaseScriptCCorneredGuard_Main_00da7830_test.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71/include/ostream:51:16: error: invalid operands to binary expression ('fmtflags' (aka 'int') and 'ios_base
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_WatchForHostage2Killed_00d16d00.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/d1/NScriptCQBountyHuntScript_WatchForHostage2Killed_00d16d00_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScript_WatchForHostage1Killed_00d16920.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/d1/NScriptCQBountyHuntScript_WatchForHostage1Killed_00d16920_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/e2/NScriptCVAmbushScamScript_WatchForHeroAttack_00e2e520.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/e2/NScriptCVAmbushScamScript_WatchForHeroAttack_00e2e520_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScript_ManageQuestCoreMarkers_00dbe4e0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/db/NScriptCQNewOakValeIntroScript_ManageQuestCoreMarkers_00dbe4e0_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_WatchForBeardyBaldyDeath_00e503d0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/e5/NScriptCVBeardyBaldyScript_WatchForBeardyBaldyDeath_00e503d0_test.cpp
+PRE_DONE
+00e0d210 00da7830: gcc cpp pre-pass (no #error) passed 15:31:34; clang fails outside toolchain headers (RHP7-2 route: vland HEAD MATCH first)

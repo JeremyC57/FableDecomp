@@ -1,3 +1,27 @@
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCINVENTORYABILITIES + FABLE_RETAIL_CTCINVENTORYABILITIES_MAXLEVEL_FIRST needs FABLE_RETAIL_CTCBASE; its
+// 4 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x005EDEA3).
+#if defined(FABLE_RETAIL_CTCINVENTORYABILITIES) && defined(FABLE_RETAIL_CTCINVENTORYABILITIES_MAXLEVEL_FIRST)
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#endif
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCINVENTORYABILITIES + FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABILITY needs FABLE_RETAIL_CTCBASE; its
+// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x005EE146).
+#if defined(FABLE_RETAIL_CTCINVENTORYABILITIES) && defined(FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABILITY)
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#endif
+// Contract default (HP8 header health, 2026-11-29): the branch FABLE_RETAIL_CTCINVENTORYABILITIES + FABLE_RETAIL_CTCINVENTORYABILITIES_SPECIALBUTTONS needs FABLE_RETAIL_CTCBASE; its
+// 3 landed includers supply them first (no includer's preprocessed text changes), so the header compiles alone
+// (gen_port probe rows 0x005EE24B).
+#if defined(FABLE_RETAIL_CTCINVENTORYABILITIES) && defined(FABLE_RETAIL_CTCINVENTORYABILITIES_SPECIALBUTTONS)
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CTCINVENTORYABILITIES_H
 #define FABLE_ENGINE_CTCINVENTORYABILITIES_H
 // Retail opt-in (header wave 2026-11-03, Codex pass 12 row 0x008EDFF0): define FABLE_RETAIL_CTCINVENTORYABILITIES for the
