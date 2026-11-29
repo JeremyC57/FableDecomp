@@ -18,8 +18,7 @@ address	item	reason	route	ruling
 0x009F1750	HP9 item 1	old self ?Get@T@@QAEHXZ is declared without a body by 163 landed rows (evidence/SIGSCAN.tsv); compiled census not run	compile + census_binds the 163 (one background batch), then land	RHP9
 0x00DA7830	HP9 item 3	not ported: the local model has no CBaseClass base and a FABLE_FORCEINLINE non-const copy ctor next to the out-of-line const copy 0x004ABE90; engine/CScriptThing.h has one copy ctor (FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY makes every copy inline)	ruling RQ4	RHP9
 0x004AAB30	HP9 item 3 (cst_wrap_t3 self)	its copy in 0x00DA7830 is still NEQ	lands with cst_wrap_t3 once 0x00DA7830 is ported	RHP9
-0x00B7EEC0	NF505 F2	definer link 0 -> 2 duplicates (LNK4006): the FORCEINLINE copy in 0x00B761D0 defines the same PDB name as the respelled self	Option S thin row on its definer 0x00B761D0 (R496-1): strict-leaf grade, s_unit_check, 0 definer-link duplicates (NF506 item 3)	R505-4
-0x00B7F3B0	NF505 F2	definer link duplicate as 0x00B7EEC0; its FORCEINLINE definer is 0x00B751F0	as 0x00B7EEC0 on 0x00B751F0 (NF506 item 3)	R505-4
+0x00B7F3B0	NF505 F2 / NF506 F2	as an Option S thin row of 0x00B751F0 it gains the owner's NEQ ?resize@?$vector@VCPreTransposedBoneMatrix@@... copy, which its leaf references (R503-1, R502-2)	make that copy EQ in 0x00B751F0 (pk), then the thin row as for 0x00B7EEC0 (NF507 item 5)	R506-1b
 0x0074F080	NF505 V1_hold	layout gate R484-1: the local model's base has no vptr, so the virtual letter adds one at +0 (sizeof 25 -> 32)	drop the +0 stand-in (R488-2 / R484-4) or model the base's own vptr; not a respell (F505-3)	R484-1
 0x0075D8F0	NF505 V1_hold	layout gate as 0x0074F080 (sizeof 12 -> 16)	as 0x0074F080 (F505-3)	R484-1
 0x007E0750	NF505 V1_hold	layout gate as 0x0074F080 (sizeof 28 -> 32)	as 0x0074F080 (F505-3)	R484-1
@@ -39,3 +38,12 @@ address	item	reason	route	ruling
 0x00816000	R506-4 pk retro-check	R502-2: strict-debt row (SHARED_HEADER_AVAILABLE) whose object carries a leaf-referenced NEQ copy, at HEAD as well: ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 0040f7e0 (27/135 B); 	make the copy EQ in the row's model (or port the row onto the shared header), then re-land its letter respell	R502-2 / R506-4
 0x00816150	R506-4 pk retro-check	R502-2: strict-debt row (SHARED_HEADER_AVAILABLE) whose object carries a leaf-referenced NEQ copy, at HEAD as well: ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z 0040f7e0 (27/135 B); 	make the copy EQ in the row's model (or port the row onto the shared header), then re-land its letter respell	R502-2 / R506-4
 0x008E7A00	R506-4 pk retro-check	R502-2: strict-debt row (SHARED_HEADER_AVAILABLE) whose object carries a leaf-referenced NEQ copy, at HEAD as well: ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z 00669d30 (34/100 B); ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z 00669580 (25/182 B); 	make the copy EQ in the row's model (or port the row onto the shared header), then re-land its letter respell	R502-2 / R506-4
+0x007232E0	NF506 V3_hold (F506-2)	layout gate R484-1: the self derives from engine/CTCPhysicsBase.h, which declares no vptr, so the virtual letter adds one	the base's retail slot list under an add-only opt-in (HP13 item 4), then the letter unit	R484-1
+0x00723320	NF506 V3_hold (F506-2)	as 0x007232E0	as 0x007232E0 (HP13 item 4)	R484-1
+0x00723360	NF506 V3_hold (F506-2)	as 0x007232E0	as 0x007232E0 (HP13 item 4)	R484-1
+0x00724F80	NF506 V3_hold (F506-2)	as 0x007232E0	as 0x007232E0 (HP13 item 4)	R484-1
+0x007498E0	NF506 V5	the census of the new spellings was scoped by member (R505-1)	the class-scoped census of R506-3 (NF507 item 1)	R506-3
+0x007888B4	NF506 V5	as 0x007498E0	as 0x007498E0 (NF507 item 1)	R506-3
+0x008728C0	NF506 V5	as 0x007498E0	as 0x007498E0 (NF507 item 1)	R506-3
+0x008EA220	NF506 V5	as 0x007498E0	as 0x007498E0 (NF507 item 1)	R506-3
+0x00C89BE0	NF506 F3	as an Option S thin row of ov_read it would share _vorbis_ftoi@8 with 0x00CA3B10; the tracker's shared-name rule makes both standin; stock s_unit_check cannot read the extern "C" block	read the symbol's storage class in both objects: external -> fix that spelling first; static -> an admitted list with a tracker compare plus the s_unit_check extern "C" fix (NF507 item 4)	R506-2

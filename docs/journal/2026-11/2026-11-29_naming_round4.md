@@ -450,3 +450,19 @@ the retry. Per batch, each compared with the one before:
   copy is now EQ, which clears HP10's R502-2 hold. 1 move.
 - **Launched HP12:** the 8 CGST out-of-shape rows, CCombatSequenceGeneric's and the third class's rows, 0x009F2E70 as Option S on
   0x009F2E20, and CPlayerGui's MiniMap rows. Its 13 CPlayerGui rows do not overlap NF506's 20 binders of 0x013B8790.
+
+**NF506 landed** (`batches/2026-11-29_landing_nf506_{v3,v4,d1,d2,f2,pkall,rewitness}/`, rulings R506-1..4): net 76 tracker moves.
+- **V3 / V4 (84 virtual letters):** exactly 84 agree_unverified -> agree_pdb. The scale-up rate was 88 of 94 (94%).
+- **pk retro-check (R506-4):** NF506 found that pkgate438 read the wrong HEAD function after a rename. So pk_all ran on all 133
+  self-changed letter rows' landed objects (NF505 + NF506). 12 strict-debt rows carry leaf-referenced NEQ copies, all present at HEAD
+  too: GetSubDef instantiations, `CPersistTraits<float>::TransferIn`, IS_THING_ALIVE, insert_unique, Rotate. They are reverted and
+  held (R502-2): -12.
+- I parked V3 / V4 out of the tree while pk ran. The advisor reversed that, because NF507 reads the tree. They went back in before
+  the commit, and NF507 was told twice.
+- **D1:** 0x00436FB0 closes 0x013BA854 and its template-static unit (+3). **D2:** 7 binders narrow two singleton datums (0). The T3
+  lines were pulled and restored, and the datum_witnesses hashes rechecked.
+- **Re-witness (85 rows):** 98 lines reproduce. F506-3's 3 lines go in, surfacing 3 splits and a GetHorizontalFOV name bound at two
+  addresses (follow-up).
+- **F2:** 0x00B7EEC0 lands as a thin row on its FORCEINLINE definer, with s_unit_check's inline-member rule. The rule leaves today's
+  baseline unchanged, reports UNCHK without `--objdir`, and a planted Leaf fails (+1). 0x00B7F3B0 holds (R506-1b).
+- **Held:** V5 (class-scoped census, NF507), F3 (storage class, NF507), the 4 CTCPhysicsBase rows (HP13 item 4).
