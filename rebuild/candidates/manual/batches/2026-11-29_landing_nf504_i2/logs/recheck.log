@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00af0710   MATCH            PASS   DeleteViaVtable0_00af0710
+
+WINS: 1
+  00af0710 MATCH _global::?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z

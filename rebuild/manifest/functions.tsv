@@ -40270,7 +40270,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00af0380	CParticleEmitter	NParticleEngine::CParticleEmitter	__thiscall	undefined	1	CParticleEmitter *	0	yes	accepted									
 00af0610	SetUpdateParameters	CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CParticleUpdateParameters<unsigned_long,unsigned_long> *	1	yes	accepted									
 00af0650	DatabaseClone	CParticleEmitter	__thiscall	CParticleEmitter *	1	CParticleEmitter *	1	yes	accepted									
-00af0710	DeleteViaVtable0_00af0710	_global	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\global_DeleteData_00af0710.cpp
+00af0710	DeleteData	CCountedPointer<NParticleEngine::CParticleSystem>	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\global_DeleteData_00af0710.cpp
 00af0760	CCountedPointer_Release_00af0760	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00af0760.cpp
 00af07a0	SetDefault	CRightHandedSet	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
 00af0830	ShareData	CCountedPointer<CScriptThing>	__thiscall	void	3	CCountedPointer<CScriptThing> *,CScriptThing *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\CCountedPointerCScriptThing_ShareData_00af0830.cpp

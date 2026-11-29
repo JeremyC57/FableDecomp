@@ -28816,7 +28816,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af0710'
-        Module = '_global'
+        Module = 'CCountedPointer<NParticleEngine::CParticleSystem>'
         Source = '00/af/global_DeleteData_00af0710.cpp'
         TestSource = '00/af/global_DeleteData_00af0710_test.cpp'
         PassPattern = 'AUTO_TINY_00af0710_TEST PASS'

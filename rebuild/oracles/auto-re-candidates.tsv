@@ -4102,7 +4102,7 @@ address	name	length	bytes
 00acf3b0	_global::DeleteViaVtable0_00acf3b0	11	85c974068b016a01ff10c3
 00acf420	_global::DeleteViaVtable0_00acf420	11	85c974068b016a01ff10c3
 00acf430	_global::DeleteViaVtable0_00acf430	11	85c974068b016a01ff10c3
-00af0710	_global::DeleteViaVtable0_00af0710	11	85c974068b016a01ff10c3
+00af0710	CCountedPointer<NParticleEngine::CParticleSystem>::DeleteData	11	85c974068b016a01ff10c3
 00b232e0	CIEngine::Release	11	85c974068b016a01ff10c3
 00b23990	CEngine::Release	11	85c974068b016a01ff10c3
 00b430a0	CCountedPointer<CStaticMapBankStateBlock>::DeleteData	11	85c974068b016a01ff10c3
