@@ -1728,7 +1728,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1955	c614	00783a30	?GetCrowd@CTCBoastingCrowdControl@@AAE_NAAVCThing@@PAPAV2@PAPAVCTCCreatureGroupBoastingCrowd@@_N@Z	closed	
 1956	c614	00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ	partial	?GetMaxSneakingSpeed@CTCSneakMovement@@QBEMXZ || ?M@C00747020@@QAEMXZ
 1957	c614	009fc440	?RemoveFromResourceList@CResource@@QAEXXZ	partial	?CompleteLoad@CFrameData@@QAEXXZ || ?CompleteLoad@CFrameData_009ff6b0@@QAEXXZ || ?RemoveFromList@C3DMeshLODInfo_Methods@@QAEXXZ
-1958	c614	00a4be00	?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z	partial	?M@C_00a4be00@@QAEXK@Z
+1958	c614	00a4be00	?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z	closed	
 1959	c614	007841f0	?SetHero@CTCCreatureGroupBoastingCrowd@@QAEXAAVCThing@@@Z	closed	
 1960	c614	00870bb0	?Create@CTCDInternalMarker@@SIPAVCThing@@JABVC3DVector@@@Z	closed	
 1961	c614	009c38c0	?OnWriteFinished@CActiveFile@CFileInstaller@@QAEXXZ	closed	
@@ -1765,7 +1765,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1997	c615	009d5b60	?WaitUntilFinished@CBankFileAsyncData@@QAE_NXZ	closed	
 1998	c615	009e9f40	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	partial	?DisplayProgress@@YIXABVCCharString@@M_N1@Z || ?DisplayProgress@@YIXABVCCharString@@_NM1@Z || ?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z
 1999	c615	00a99510	?LoadAnimFileCompressed@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VC3DAnimFile@@@@PBXKAAVCHandleBasedMemoryPool@@@Z	closed	
-2000	c615	00a4be00	?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z	partial	?M@C_00a4be00@@QAEXK@Z
+2000	c615	00a4be00	?SetMemoryPool@C3DAnimation2@@QAEXPAVCMovableResourceMemoryPool@@@Z	closed	
 2001	c615	00a4fe60	?InitialiseSharedAnimation@C3DAnimation2@@QAE_NABVC3DAnimFile@@W4EAnimationType@@@Z	closed	
 2002	c615	009cc210	?GetEntryDataType@CBankFile@@QBEKK@Z	closed	
 2003	c615	009fc210	?ShrinkResources@CResourceList@@QAEXK@Z	partial	?Helper@C@@QAEXPAX@Z || ?ShrinkResources@CResourceList_Methods@@QAEXK@Z
@@ -2121,7 +2121,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2466	codex50	0070c050	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z	closed	
 2467	codex50	007f8dc0	?PlayAnimation@CTCAnimatingObject@@AAEXABVCAnimInit@@J@Z	partial	PlayAnimation
 2468	codex50	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
-2469	codex50	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+2469	codex50	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 2470	codex50	00857520	?Initialise@CCombatActionBase@@UAEXXZ	partial	?BaseInit@CCreatureAction_ScorpionRecover_Methods@@QAEXXZ || ?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z
 2471	codex50	00833a10	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	closed	
 2472	codex50	00993b10	??1CDataStream@@UAE@XZ	partial	??1CDataInputStream@@UAE@XZ
@@ -2261,7 +2261,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2633	c654	007b85c0	?GetFood@CTCTavernTable@@QAEPAVCThingObject@@J@Z	closed	
 2634	c654	007b8590	?GetTankard@CTCTavernTable@@QAEPAVCThingObject@@J@Z	closed	
 2635	c654	007fef40	?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z	closed	
-2636	c654	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+2636	c654	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 2637	c654	0072abd0	?FadeOrKillEffect@CTCSpecialAbilities@@SIXAAV?$CIntelligentPointer@VCThing@@@@@Z	partial	?FadeOrKillEffect@@YIXAAVCBaseIntelligentPointer@@@Z || FadeOrKillEffect
 2638	c654	00a2ea20	?HasHelperPoint@C3DMeshStats@@QBE_NK@Z	closed	
 2639	c654	005dc2e0	?AnimExists@CAnimationSet@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z	partial	AnimExists
@@ -2853,7 +2853,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3248	cg10	0125ffdc	??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@	partial	??_7CParticleUpdateParameters@NFoot008f7bd0@@6B@ || ??_7CParticleUpdateParameters@NParticleEngine@@6B@
 3249	cg10	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 3250	cg10	0129ba40	?GD3DFormats@@3QBVCD3DFormatInfo@@B	partial	?g_FablePixelFormatTable@@3PAUFablePixelFormatRecord@@A || ?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A || ?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A || ?g_texFormatTable@@3PAIA
-3251	cg10	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+3251	cg10	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 3252	cg10	013756f5	?CombatParticleEffects@NGlobalConsole@@3_NA	closed	
 3253	cg10	01396fb0	?D3DPolyCullModeTable@CRenderStateManager@@0PAKA	closed	
 3254	cg10	013986c4	?min_height_diff@?1??ShouldIgnoreAgent@CSB@@QAE_NPBVCSteeringAgent@@00@Z@4MA	closed	
@@ -2956,7 +2956,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3354	c682	007898cc	??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	open	OnReadFinished
 3355	c682	0129ba3c	?EPSILON@@3MB	open	?DELTA_NOTIONAL_ZERO@@3MB
 3356	c682	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	closed	
-3357	c682	01375550	?g_framesPerSecond@@3JA	partial	?ConstantFPS@CMainGameComponent@@1JA || ?g_logicFramesPerSecond@@3JA
+3357	c682	01375550	?g_framesPerSecond@@3JA	partial	?ConstantFPS@CMainGameComponent@@1JA
 3358	c682	00788d68	??$?0V?$CIntelligentPointer@VCThing@@@@M@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@M@1@@Z	closed	
 3359	c682	004a96f0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	partial	??0?$CIntelligentPointer@ || ??0CIntelligentPointer@@QAE@PAVCThing@@@Z || ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z || ??0CIntelligentPointerConstThing@N_004a96f0@@QAE@PBVCThing@@@Z || ??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z || ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z || ??0CIntelligentPointer_CThing@NThingShot@@QAE@PAVCThing@@@Z
 3360	c682	004a9730	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	partial	??0?$CIntelligentPointer@
@@ -5186,7 +5186,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7112	land1011v	00c59b00	?TimeToFrames@CSalBaseVoice@@KAHM@Z	partial	?SecondsToMixBlocks@@YAJM@Z
 7113	land1011v	00c5a9d0	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	partial	?SetModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z
 7114	land1011v	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
-7115	land1011v	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+7115	land1011v	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 7116	land1011v	0139c988	?g_SalCaps@@3U_CCAPS@@A	partial	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A || ?g_audioConfig@@3USAudioConfig@@A || ?g_defaults_0139c988@@3USBlock160@@A || ?g_record_0139c988@@3USRecord_00c4d340@@A || ?g_voiceCaps@@3PAUSVoiceCaps@@A
 7117	land1011v	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
 7118	land1011v	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
@@ -6063,7 +6063,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8053	land1011bu	0122f598	??_7CEnginePrimitiveHandle@@6B@	partial	??_7CBatchRecord_0122f598@@6B@ || ??_7CEnginePrimitiveHandle@NUISystem@@6B@ || ??_7CEnginePrimitiveHandleNative@@6B@ || ?C3DAnimationBlendState_vtable@@3QAXA
 8054	land1011bu	012b5ab0	??_7CCoda3DSource@@6B@	partial	??_7C3DAnimationUtil@@6B@
 8055	land1011bu	013750b0	?IMERenderAlpha@@3EA	closed	
-8056	land1011bu	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+8056	land1011bu	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 8057	land1011bu	013828a0	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A<TU>@@3JA	open	?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0x8cc36e08@@3JA || ?NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE@?A0xc5952ace@@3JA || ?g_WeaponTrailInterpolationSteps@@3JA
 8058	land1011bu	0139c988	?g_SalCaps@@3U_CCAPS@@A	partial	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A || ?g_audioConfig@@3USAudioConfig@@A || ?g_defaults_0139c988@@3USBlock160@@A || ?g_record_0139c988@@3USRecord_00c4d340@@A || ?g_voiceCaps@@3PAUSVoiceCaps@@A
 8059	land1011bu	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?g_pApplication@@3PAUCApplication@@A || ?g_pWorld@@3PAVCWorld@@A
@@ -6870,7 +6870,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8877	land1011cr	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	partial	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ || ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableFill_006a3180@@@FableFill_006a3180@@6B@ || ??_7?$CIntelligent
 8878	land1011cr	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 8879	land1011cr	012c32f0	??_7CIsThingAlive@NScript@@6B@	closed	
-8880	land1011cr	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+8880	land1011cr	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 8881	land1011cr	01375748	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA	closed	
 8882	land1011cr	013ac854	?need_wee_frequency@?1??Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ@4JA	closed	
 8883	land1011cr	013ac858	?barrelman_near_distance@?1??Main@CNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@EAEXXZ@4MA	closed	
@@ -9430,7 +9430,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11668	land1120nf123	00693c70	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	closed	
 11669	land1120nf123	00857f30	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	partial	??0CCombatActionBase || ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z
 11670	land1120nf123	008d86e0	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@0M@Z	closed	
-11671	land1120nf123	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+11671	land1120nf123	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 11672	land1120nf123	0088b810	?IsUpdateZoneActiveThisFrame@CAIBrain@@QBE_NXZ	closed	
 11674	land1120nf128	006620e0	?GetDefHoverSlowSpeed@CThingCreatureBase@@QBEMXZ	closed	
 11675	land1120nf128	006620f0	?GetDefHoverMediumSpeed@CThingCreatureBase@@QBEMXZ	closed	
@@ -9441,7 +9441,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11680	landB1120b4	005daa40	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	closed	
 11681	landB1120b4	00789e60	?IsAbleToUseRangedWeapon@CTCHeroRangedAttacks@@ABE_NXZ	partial	IsAbleToUseRangedWeapon
 11682	landB1120b4	0078a390	?FireRangedWeapon@CTCHeroRangedAttacks@@AAEXXZ	closed	
-11683	landB1120b4	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+11683	landB1120b4	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 11684	land1120nf130	0073dff0	?SetCurrentGroupName@CAnimFilterOfGroup@@QAEXABVCCharString@@@Z	closed	
 11685	land1120nf127	0093d3a0	?IsEnemyRunningAway@CAIStateGroup_MeleeCombatNearbyBase@@ABE_NXZ	closed	
 11686	land1120nf127	0093db10	?IsStillRunnable@CAIStateGroup_MeleeCombatNearby2@@MBE_N_N@Z	closed	
@@ -9473,7 +9473,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11714	landB1120b6	009e1e10	?GFVXToAX@@YIMM@Z	closed	
 11715	landB1120b6	009e1e40	?GFVYToAY@@YIMM@Z	closed	
 11716	landB1120b6	013ca828	?GDefStringTable@@3VCDefStringTable@@A	partial	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A
-11717	landB1120b6	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+11717	landB1120b6	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 11718	land1120nf133	00a04110	?SetAsJoystickButtonReleased@CInputEvent@@QAEXJMABVC2DVector@@N@Z	closed	
 11719	land1120nf133	009fcba0	?Uninitialise@CGraphicFrameData@@QAEXXZ	closed	
 11720	land1120nf133	009fbf90	?ListInsert@CResource@@AAEXPAV1@0@Z	closed	
@@ -10337,7 +10337,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13169	land1122p28	00bca950	?RenderSpriteTrail@CEnginePrimitiveManagerSpriteTrails@@QAEXABVCEngineInternalPrimitiveSpriteTrail@@_N@Z	closed	
 13170	land1122p28	00cbeed2	?IsPlayerThreateningEntity@@YIHABVCScriptThing@@@Z	closed	
 13171	land1122p28	00dfde30	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV01@@Z	closed	
-13172	land1122p28	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA || ?g_logicFramesPerSecond@@3JA
+13172	land1122p28	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 13173	land1122p28	01375732	?EnableUnknownThreatDeedPostings@NGlobalConsole@@3_NA	closed	
 13174	land1122p28	013b86ef	?GCheatModeEnableRemoveProjectileModeWhenHit@NGlobalConsole@@3_NA	closed	
 13175	land1122p28	013bac30	?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B	closed	
@@ -10596,7 +10596,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13436	nf317	00958c00	?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ	partial	?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ
 13437	nf317	0096d2d0	?IsStaffed@CAIStateGroup_EatAtTavern@@IBE_NXZ	closed	
 13438	nf317	006a4cf0	?OnDie@CThingPhysical@@MAEXXZ	partial	_Forward
-13439	nf317	008b0650	?OnCreate@CCombatSequenceBase@@UAEXXZ	partial	?M@C008b0650@@QAEXXZ || ?OnCreate@CCombatSequenceBase@@QAEXXZ || ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ || ?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ || ?OnCreateBase@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXXZ
+13439	nf317	008b0650	?OnCreate@CCombatSequenceBase@@UAEXXZ	partial	?OnCreate@CCombatSequenceBase@@QAEXXZ || ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ || ?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ || ?OnCreateBase@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXXZ
 13440	nf318	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || ?g_pGameUI
 13441	nf320	00463bdb	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	no_binding	
 13442	nf321	006e7270	?EndFadeScreen@CGameScriptInterface@@IAEXXZ	partial	?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z || ?Run@T@@QAEXXZ

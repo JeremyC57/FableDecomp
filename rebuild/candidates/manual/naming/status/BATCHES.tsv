@@ -424,6 +424,7 @@ T1	other	set	4	11		00514400 00738dc0 00826000 00ad3a10
 T1	other	CAFile	3	2	engine/CAFile.h	00998570 00999c50 00999cb0
 T1	other	CBaseClass	3	8	engine/CBaseClass.h	0099a2d0 0099a2e0 01231710
 T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
+T1	other	CCombatSequenceBase	3	7	engine/CCombatSequenceBase.h	008b0650 008b0a60 008b0b10
 T1	other	CCompressorZlib	3	2	engine/CCompressorZlib.h	00a3a7d0 00a3a9c0 00a3aa00
 T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
 T1	other	CEngineComponent	3	5	engine/CEngineComponent.h	00b59710 00b59750 012a2544
@@ -463,7 +464,6 @@ T1	other	CBase	2	5		0084e420 0123a3e0
 T1	other	CBlendedEnvironmentTheme	2	3	engine/CBlendedEnvironmentTheme.h	006b5df0 008864a0
 T1	other	CChangeText	2	2		00654f80 0065564b
 T1	other	CChunkedFileSuperChunk	2	3	engine/CChunkedFileSuperChunk.h	00aa78c0 00aa8830
-T1	other	CCombatSequenceBase	2	7	engine/CCombatSequenceBase.h	008b0a60 008b0b10
 T1	other	CCombatWheel	2	2		006e8850 006e9200
 T1	other	CComponent	2	5		0052f1b0 00533b50
 T1	other	CCreatureAction_DropWeapon	2	2	engine/CCreatureAction_DropWeapon.h	007ecfd0 00845ce0
@@ -482,7 +482,7 @@ T1	other	CInputEvent	2	3	engine/CInputEvent.h	00a03b50 00a043a0
 T1	other	CIsThingConscious	2	3	engine/CIsThingConscious.h	00ef7ab0 012c2fe8
 T1	other	CLandscapeBackgroundLoadTask	2	2		00bdc000 00bf8c10
 T1	other	CLightningBeam	2	2		007a0770 007a1380
-T1	other	CMainGameComponent	2	4	engine/CMainGameComponent.h	01375550 013b86a0
+T1	other	CMainGameComponent	2	3	engine/CMainGameComponent.h	01375550 013b86a0
 T1	other	CManager	2	2	engine/CManager.h	006f90d0 006f96c0
 T1	other	CMap	2	3	engine/CMap.h	00820b80 00821850
 T1	other	CMemoryAllocatorBase	2	5	engine/CMemoryAllocatorBase.h	013d28d4 013d28d8
@@ -537,6 +537,7 @@ T1	other	?0VCQuestInfoElementMiniGameBar	1	1		00654c8f
 T1	other	?0VCQuestInfoElementTick	1	1		00654c4a
 T1	other	?4VC3DMesh2	1	1		00a2acc0
 T1	other	?9$$CBVCThing	1	1		00689270
+T1	other	C3DAnimationInfo	1	1	engine/C3DAnimationInfo.h	00a23ce0
 T1	other	C3DAnimationStats	1	1	engine/C3DAnimationStats.h	00a4ef90
 T1	other	C3DAnimationUtil	1	1		00c3d970
 T1	other	C3DBoundingBox	1	2	engine/C3DBoundingBox.h	00adebc0
@@ -905,7 +906,6 @@ T3	standin_alias	CPersistTraits	4	4	engine/CPersistTraits.h	00632470 006db0f0 00
 T3	standin_alias	CTCHeroRangedAttacks	4	4	engine/CTCHeroRangedAttacks.h	007899e0 00789b00 00789c90 00789e60
 T3	standin_alias	CTCInventoryAbilities	4	4	engine/CTCInventoryAbilities.h	005edea3 005ee146 005ee24b 005eedcf
 T3	standin_alias	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	005b406d 005b4771 005b4ea8 005b6881
-T3	standin_alias	CThingCreatureBase	4	4	engine/CThingCreatureBase.h	00661e80 00661f20 00662030 00662820
 T3	standin_alias	(none)	3	5		00401377 00405c10 00864250
 T3	standin_alias	CBusyResourceManager	3	3	engine/CBusyResourceManager.h	00a61880 00a61a80 00a61b10
 T3	standin_alias	CClickable	3	3		0055ac90 0055acf0 0055af60
@@ -927,9 +927,9 @@ T3	standin_alias	CTCTurncoat	3	4	engine/CTCTurncoat.h	007c76d0 007c7810 007c7890
 T3	standin_alias	CTCVillage	3	3	engine/CTCVillage.h	00658561 006588dc 00658ea0
 T3	standin_alias	CTexture	3	3	engine/CTexture.h	009f9d80 009f9db0 009f9de0
 T3	standin_alias	CThingAICreature	3	3	engine/CThingAICreature.h	006d5ac0 008302d0 008302e0
+T3	standin_alias	CThingCreatureBase	3	3	engine/CThingCreatureBase.h	00661e80 00661f20 00662030
 T3	standin_alias	GetDefaultVal	3	3		00cdca40 00cdca50 00cdca60
 T3	standin_alias	GetPFirstLeafThing	3	3		005800d6 006156e0 006698d0
-T3	standin_alias	C3DAnimation2	2	2	engine/C3DAnimation2.h	00a4be00 00a4c1c0
 T3	standin_alias	C3DAnimationInfo	2	2	engine/C3DAnimationInfo.h	00a23f30 00a23f50
 T3	standin_alias	C3DMeshVolume	2	2	engine/C3DMeshVolume.h	00a2e700 00a2e730
 T3	standin_alias	CAIBrain	2	2	engine/CAIBrain.h	0088bb60 0088bbb0
@@ -960,6 +960,7 @@ T3	standin_alias	CTattooDef	2	2	engine/CTattooDef.h	0057fc71 0057fc9c
 T3	standin_alias	CVirtualKeyboard	2	2	engine/CVirtualKeyboard.h	00851890 00851920
 T3	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a577b0
 T3	standin_alias	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf800
+T3	standin_alias	C3DAnimation2	1	1	engine/C3DAnimation2.h	00a4c1c0
 T3	standin_alias	C3DAnimationBlendState	1	1	engine/C3DAnimationBlendState.h	00710600
 T3	standin_alias	C3DAnimationSequenceData	1	1	engine/C3DAnimationSequenceData.h	00a4cd70
 T3	standin_alias	C3DGroup2	1	1	engine/C3DGroup2.h	00ac41d0
@@ -1606,7 +1607,6 @@ T3	other	CBankFileAsyncData	2	5	engine/CBankFileAsyncData.h	009d5630 009d68a0
 T3	other	CBasicString	2	6		009a0390 009a0590
 T3	other	CCombatAbilityData	2	7	engine/CCombatAbilityData.h	0044c3ee 00453f18
 T3	other	CCombatActionBase	2	4	engine/CCombatActionBase.h	00856b10 00857e40
-T3	other	CCombatSequenceBase	2	6	engine/CCombatSequenceBase.h	008b0640 008b0650
 T3	other	CCreatureAction_ReloadMissileWeapon	2	4		00718710 00929e60
 T3	other	CDiskFileWin32	2	4	engine/CDiskFileWin32.h	0099a960 0099aa90
 T3	other	CDrawAutoPickups	2	2		00643eb1 0064d36d
@@ -1701,7 +1701,6 @@ T3	other	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aae4d0
 T3	other	C3DAnimFileMovementVectorChunk	1	1	engine/C3DAnimFileMovementVectorChunk.h	00aae920
 T3	other	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf590
 T3	other	C3DAnimationBlendState	1	2	engine/C3DAnimationBlendState.h	00c59ba0
-T3	other	C3DAnimationInfo	1	2	engine/C3DAnimationInfo.h	00a23ce0
 T3	other	C3DMeshFileVerticesChunk	1	1	engine/C3DMeshFileVerticesChunk.h	00abc420
 T3	other	CAIBrain	1	1	engine/CAIBrain.h	0088b6e0
 T3	other	CAIStateGroupBehaviourBase	1	1	engine/CAIStateGroupBehaviourBase.h	00957750
@@ -1742,6 +1741,7 @@ T3	other	CChunkedFileSuperChunk	1	3	engine/CChunkedFileSuperChunk.h	00aa7ea0
 T3	other	CClass	1	1	engine/CClass.h	00a372d0
 T3	other	CCombatAction_GenericResponseToExplosion	1	1	engine/CCombatAction_GenericResponseToExplosion.h	0066a670
 T3	other	CCombatManager	1	3	engine/CCombatManager.h	006ebdd0
+T3	other	CCombatSequenceBase	1	1	engine/CCombatSequenceBase.h	008b0640
 T3	other	CCompare_FurthestFromInitPos2D	1	2		007483e0
 T3	other	CConsole	1	2	engine/CConsole.h	009ea530
 T3	other	CContainmentVolume	1	2	engine/CContainmentVolume.h	00a75430
@@ -1921,7 +1921,6 @@ T3	other	CRegisteredTCInfo	1	1		004d2ef0
 T3	other	CRenderStateManager	1	3	engine/CRenderStateManager.h	00a05840
 T3	other	CResource	1	4	engine/CResource.h	009fc440
 T3	other	CScratchBuffer	1	1		009f4980
-T3	other	CScriptDefinitionManager	1	1	engine/CScriptDefinitionManager.h	00cd3ee0
 T3	other	CScriptScreenText	1	1		0043f490
 T3	other	CScriptThing	1	1	engine/CScriptThing.h	004aaa60
 T3	other	CScriptedMapBrush	1	5	engine/CScriptedMapBrush.h	0082e250
@@ -1952,7 +1951,6 @@ T3	other	CTCAvoidRegionExit	1	1	engine/CTCAvoidRegionExit.h	007e92d0
 T3	other	CTCBase	1	1	engine/CTCBase.h	00686aa0
 T3	other	CTCBed	1	1	engine/CTCBed.h	00746810
 T3	other	CTCBoastingCrowdControl	1	1	engine/CTCBoastingCrowdControl.h	004d4759
-T3	other	CTCBoastingPodium	1	1	engine/CTCBoastingPodium.h	008139b0
 T3	other	CTCBoastingPosition	1	1	engine/CTCBoastingPosition.h	00781d80
 T3	other	CTCBulletTime	1	1	engine/CTCBulletTime.h	0079d020
 T3	other	CTCCameraPointDefinitionBase	1	1		0075c0e0
@@ -7226,7 +7224,6 @@ T3	emit ?Update@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEXABVCEnginePrimi
 T3	emit ?Update@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@	C	1	1		00bd2d50
 T3	emit ?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCS	C004df477	1	1		004df477
 T3	emit ?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEAAV?$vector@PBVCS	C004df47b	1	1		004df47b
-T3	emit ?SetDefaultValue@CAnimComponentSetCreatureMode@@UAEXXZ	C005db420	1	1		005db420
 T3	emit ?PeekWindSpeed@CEnvironment@@UBEMXZ	C006b7320	1	1		006b7320
 T3	emit ?OnAppearanceClear@CTCSpotLight@@UAEXXZ	C00731aa0	1	1		00731aa0
 T3	emit ?CountReferences@CPixelShader@@EAEKXZ	C00987ee0	1	1		00987ee0
@@ -7239,11 +7236,9 @@ T3	emit ?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z	C00b23390	1	1		00b23390
 T3	emit ?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTr	C00be8db0	1	1		00be8db0
 T3	emit ?GetChunkDescription@C3DMeshFileHelpersChunk@@UBE?BVCCharString@@XZ	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aaacd0
 T3	emit ?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aaea90
-T3	emit ?GetChunkDescription@C3DAnimFileObjectChunk@@UBE?BVCCharString@@XZ	C3DAnimFileObjectChunk_Methods	1	1		00ab0870
 T3	emit ??_GC3DAnimFileRootChunk@@UAEPAXI@Z	C3DAnimFileRootChunk	1	1	engine/C3DAnimFileRootChunk.h	00a9a2e0
 T3	emit ?GetChunkInfo@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf5b0
 T3	emit ??_EC3DAnimFileSequenceChunk@@UAEPAXI@Z	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aafff0
-T3	emit ?GetChunkDescription@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ	C3DAnimFileSequenceChunk_Methods	1	1		00aaff90
 T3	emit ?GetChunkInfo@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	C3DAnimFileTimingEventChunk	1	1		00aae190
 T3	emit ?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	C3DAnimFileTimingEventChunk_Methods	1	1		00aaeab0
 T3	emit ??_EC3DAnimFileXLoader@@UAEPAXI@Z	C3DAnimFileXLoader	1	1	engine/C3DAnimFileXLoader.h	00aa4a20
@@ -7254,12 +7249,10 @@ T3	emit ??_GC3DAnimationInfo@@UAEPAXI@Z	C3DAnimationInfo	1	1	engine/C3DAnimation
 T3	emit ??_EC3DClothPrimitive@@UAEPAXI@Z	C3DClothPrimitive	1	1	engine/C3DClothPrimitive.h	00a96000
 T3	emit ?CanRelocateData@C3DMesh2@@UBE_NJ@Z	C3DMesh2_Retail	1	1		00a8ca00
 T3	emit ?CreateNewInstance@C3DMeshFileBoneChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileBoneChunkFactory	1	1		00ab9f00
-T3	emit ?GetChunkDescription@C3DMeshFileBoneChunk@@UBE?BVCCharString@@XZ	C3DMeshFileBoneChunk_Methods	1	1		00abd400
 T3	emit ?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileClothChunk	1	1	engine/C3DMeshFileClothChunk.h	00ac66e0
 T3	emit ??_GC3DMeshFileClothChunk@@UAEPAXI@Z	C3DMeshFileClothChunk	1	1	engine/C3DMeshFileClothChunk.h	00ac69d0
 T3	emit ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	C3DMeshFileConvexVolumeChunk	1	1	engine/C3DMeshFileConvexVolumeChunk.h	00aa9ad0
 T3	emit ?CreateNewInstance@C3DMeshFileConvexVolumeChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileConvexVolumeChunkFactory	1	1		00aaaa60
-T3	emit ?GetChunkDescription@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	C3DMeshFileConvexVolumeChunk_Methods	1	1		00aab6b0
 T3	emit ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ	C3DMeshFileDummyObjectChunk	1	1	engine/C3DMeshFileDummyObjectChunk.h	00aa9910
 T3	emit ??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z	C3DMeshFileDummyObjectChunk	1	1	engine/C3DMeshFileDummyObjectChunk.h	00aab1a0
 T3	emit ?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileDummyObjectChunkFactory	1	1		00aaa0c0
@@ -7271,7 +7264,6 @@ T3	emit ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ	C3DMesh
 T3	emit ?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileHelperPointChunk	1	1	engine/C3DMeshFileHelperPointChunk.h	00aa9da0
 T3	emit ??_GC3DMeshFileLoader@@UAEPAXI@Z	C3DMeshFileLoader	1	1	engine/C3DMeshFileLoader.h	00a9d2c0
 T3	emit ?CreateNewInstance@C3DMeshFileMapChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileMapChunkFactory	1	1		00abffb0
-T3	emit ?GetChunkDescription@C3DMeshFileMapChunk@@UBE?BVCCharString@@XZ	C3DMeshFileMapChunk_Methods	1	1		00ac1290
 T3	emit ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	C3DMeshFileMaterialChunk	1	1	engine/C3DMeshFileMaterialChunk.h	00abfbf0
 T3	emit ?CreateNewInstance@C3DMeshFileMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileMaterialChunkFactory	1	1		00ac0fc0
 T3	emit ?GetChunkDescription@C3DMeshFileMaterialListChunk@@UBE?BVCCharString@@XZ	C3DMeshFileMaterialListChunk_Methods	1	1		00ac1270
@@ -7285,11 +7277,9 @@ T3	emit ??_EC3DMeshFileRootChunk@@UAEPAXI@Z	C3DMeshFileRootChunk	1	1	engine/C3DM
 T3	emit ?CreateNewInstance@C3DMeshFileSubMeshChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileSubMeshChunkFactory	1	1		00ab9b50
 T3	emit ?CreateNewInstance@C3DMeshFileTransformationChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileTransformationChunkFactory	1	1		00ab9ce0
 T3	emit ?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ	C3DMeshFileTrianglesChunk	1	1	engine/C3DMeshFileTrianglesChunk.h	00abbe90
-T3	emit ?GetChunkDescription@C3DMeshFileUniqueVerticesChunk@@UBE?BVCCharString@@XZ	C3DMeshFileUniqueVerticesChunk_Methods	1	1		00abeab0
 T3	emit ?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFil	C3DMeshFileVerticesChunkMethods	1	1		00abd150
 T3	emit ?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ	C3DMeshFileVerticesChunk_Methods	1	1		00abec70
 T3	emit ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBEPAVCChunkedFileCh	C3DMeshFileXAnimatedPrimitiveBlockChunkFactory	1	1		00aa5c20
-T3	emit ?GetChunkDescription@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UBE?BVCCharString@	C3DMeshFileXAnimatedPrimitiveBlockChunk_Methods	1	1		00aa73b0
 T3	emit ?CreateNewInstance@C3DMeshFileXAnimatedPrimitiveChunk@@UBEPAVCChunkedFileChunk@@	C3DMeshFileXAnimatedPrimitiveChunkFactory	1	1		00aa4cd0
 T3	emit ??_GC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z	C3DMeshFileXBoundingBoxChunk	1	1	engine/C3DMeshFileXBoundingBoxChunk.h	00aa7160
 T3	emit ?CreateNewInstance@C3DMeshFileXBoundingBoxChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileXBoundingBoxChunkFactory	1	1		00aa5250
@@ -7562,7 +7552,6 @@ T3	emit ??_ECCombatSequence_BanditUnblockableAttack@@UAEPAXI@Z	CCombatSequence_B
 T3	emit ?OnCreate@CCombatSequence_BanditUnblockableAttack@@UAEXXZ	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	00906380
 T3	emit ?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ	CCombatSequence_BanditUnblockableAttack_Retail	1	1		00906330
 T3	emit ??_ECCombatSequence_BattleCharge@@UAEPAXI@Z	CCombatSequence_BattleCharge	1	1	engine/CCombatSequence_BattleCharge.h	008b50e0
-T3	emit ?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ	CCombatSequence_BattleCharge_Retail	1	1		00908da0
 T3	emit ??_GCCombatSequence_FodderCombatIdle@@UAEPAXI@Z	CCombatSequence_FodderCombatIdle	1	1	engine/CCombatSequence_FodderCombatIdle.h	008b3e60
 T3	emit ??_GCCombatSequence_FodderMainAttack@@UAEPAXI@Z	CCombatSequence_FodderMainAttack	1	1	engine/CCombatSequence_FodderMainAttack.h	008b3cc0
 T3	emit ??_ECCombatSequence_FodderSecondaryAttack@@UAEPAXI@Z	CCombatSequence_FodderSecondaryAttack	1	1	engine/CCombatSequence_FodderSecondaryAttack.h	008b3dc0
@@ -7579,7 +7568,6 @@ T3	emit ??_ECCombatSequence_TrollBurrowPursueNoZone@@UAEPAXI@Z	CCombatSequence_T
 T3	emit ??_GCCombatSequence_TrollDoubleSwipe@@UAEPAXI@Z	CCombatSequence_TrollDoubleSwipe	1	1	engine/CCombatSequence_TrollDoubleSwipe.h	008b4030
 T3	emit ??_ECCombatSequence_TrollDoubleSwipeNonMelee@@UAEPAXI@Z	CCombatSequence_TrollDoubleSwipeNonMelee	1	1	engine/CCombatSequence_TrollDoubleSwipeNonMelee.h	008b40b0
 T3	emit ??_ECCombatSequence_TrollOpeningGroundPound@@UAEPAXI@Z	CCombatSequence_TrollOpeningGroundPound	1	1	engine/CCombatSequence_TrollOpeningGroundPound.h	008b4140
-T3	emit ?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ	CCombatSequence_TrollOpeningGroundPound_Retail	1	1		00907670
 T3	emit ?GetName@CCombatSequence_TrollProjectileAttack@@UBE?AVCCharString@@XZ	CCombatSequence_TrollProjectileAttack	1	1	engine/CCombatSequence_TrollProjectileAttack.h	008b4180
 T3	emit ??_ECCombatSequence_TrollProjectileAttack@@UAEPAXI@Z	CCombatSequence_TrollProjectileAttack	1	1	engine/CCombatSequence_TrollProjectileAttack.h	008b41c0
 T3	emit ??_ECCombatSequence_TrollRockAdvance@@UAEPAXI@Z	CCombatSequence_TrollRockAdvance	1	1	engine/CCombatSequence_TrollRockAdvance.h	008b4400
