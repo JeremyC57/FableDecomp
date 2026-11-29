@@ -38,6 +38,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **p31b:** 0x00931390 landed at 3,863 B with the 0x009322B0 catalog entry, the 11 minion respells and the 0x0097DF60 PDB self retype (agree_pdb 31,406). Owner: Codex rows unlocked (47 released; 8 with C31W). Agents running: NF493 (NF492's 37 name fixes), C31W (Codex wave 2).
 - **p31c:** 0x006E5A00 / 0x00988E80 (retail_asm evidence lines, conversation companions) and C31W's wave 2 (0x006E3B90 + talk unit, 0x00B4D370 + shadow unit) landed: agree_pdb 31,411. C31W holds 8 (handback_w2/VERDICTS.tsv); Codex rows all released to Claude agents.
 - **nf493 landed** (15 rows of NF492's proven name fixes, b1-b4, plus the 0x0081E7B0 caller fix): agree_pdb 31,423. R493-1..6. Held: 22 lines (`pending/2026-11-29_nf493_handback/STATUS.tsv`); header items in HEADER_EDITS.tsv.
+- **p31d:** 0x00C6B260 `_salFrameFloatToInt` landed under ASM_RULES (`batches/2026-11-29_landing_p31d/README.md`): new libpk/SalFrameFloatToInt.h
+  (two loop macros + portable twin, dual-path test), owner 0x00C6B490 + Option S thin row, retail_asm; purity.py grades a thin row by its owner's
+  helper calls when it keeps its own Retail-asm line. NF494 + HP1 hand-backs are in to land next.
 - **NF492 research** (`pending/2026-11-29_nf492_research/`): all 32 claimed-name rows decided, R491-5 / R491-7 owners proven, 37 PROVEN
   NAME_FIXES (two sources each), R489-4: no line takes `self->Member` before its self retype. Next: land NF492's name fixes as a batch,
   Codex wave 2 (companion units for 0x006E3B90 / 0x008D5AA0 / 0x009A2000 / 0x009F57A0 / 0x00A19430; 0x00B4D370 with owner 0x00B4B8B0).

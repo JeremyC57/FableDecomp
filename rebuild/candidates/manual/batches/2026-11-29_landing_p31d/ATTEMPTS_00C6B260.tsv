@@ -1,0 +1,47 @@
+# 0x00C6B260 salFrameFloatToInt: ASM_RULES rule 4 attempts (2026-11-29, p31d). Every attempt keeps the row's frame (CPU detection,
+# _MM_GET/SET_ROUNDING_MODE around the kernel, the scalar FtoL fallback) and changes only the two conversion loops. Retail is 315 bytes.
+# lane: graded here by vland (NOSWEEP=1, the row's /Oy- flags). codex-graded: Codex pass 31's own grades (work/sal/CPP_ALTERNATIVES.tsv
+# in its package, untrusted data: not regraded in this lane; the plain-C++ loops cannot emit cvtps2dq / cvtps2pi at all under VC7.1).
+tag	kind	graded_by	grade	spelling
+i01_named_locals	intrinsic	lane	DIFFER(395v315)	indexed loop, named __m128i / __m64 locals, _mm_load_ps + _mm_cvtps_epi32 / _mm_cvtps_pi32
+i02_deref_no_locals	intrinsic	lane	DIFFER(397v315)	indexed loop, no locals, typed __m128 dereference
+i03_countdown_bumped	intrinsic	lane	DIFFER(399v315)	do-while countdown (8 / 16), bumped source and destination pointers
+i04_while_postdec	intrinsic	lane	DIFFER(399v315)	while (n--) countdown, bumped pointers
+i05_end_pointer	intrinsic	lane	DIFFER(401v315)	loop to an end pointer
+i06_grouped	intrinsic	lane	DIFFER(386v315)	four loads grouped before four stores
+i07_one_per_iter	intrinsic	lane	DIFFER(299v315)	one vector per iteration (32 / 64 trips)
+i08_unaligned	intrinsic	lane	DIFFER(399v315)	_mm_loadu_ps / _mm_storeu_si128 forms
+i09_countdown_archsse2	intrinsic	lane	DIFFER(399v315)	i03 under /arch:SSE2
+i10_base_offsets	intrinsic	lane	DIFFER(399v315)	char* base + byte offsets, register countdown
+i11_inline_helpers	intrinsic	lane	DIFFER(399v315)	each kernel in a FABLE_FORCEINLINE static helper
+i12_store_ps_cast	intrinsic	lane	DIFFER(395v315)	_mm_store_ps of the converted vector cast back to __m128
+cpp_natural_truncate_fraction	plain_cpp	codex-graded	DIFFER(302v315)	Codex pass 31 strategy name
+cpp_natural_floor_fraction	plain_cpp	codex-graded	DIFFER(302v315)	Codex pass 31 strategy name
+cpp_cursor_truncate_fraction	plain_cpp	codex-graded	DIFFER(309v315)	Codex pass 31 strategy name
+cpp_cursor_floor_fraction	plain_cpp	codex-graded	DIFFER(309v315)	Codex pass 31 strategy name
+cpp_blocks_truncate_fraction	plain_cpp	codex-graded	DIFFER(318v315)	Codex pass 31 strategy name
+cpp_blocks_floor_fraction	plain_cpp	codex-graded	DIFFER(318v315)	Codex pass 31 strategy name
+cpp_snap_truncate_fraction	plain_cpp	codex-graded	DIFFER(510v315)	Codex pass 31 strategy name
+cpp_snap_floor_fraction	plain_cpp	codex-graded	DIFFER(510v315)	Codex pass 31 strategy name
+cpp_pair_truncate_fraction	plain_cpp	codex-graded	DIFFER(382v315)	Codex pass 31 strategy name
+cpp_pair_floor_fraction	plain_cpp	codex-graded	DIFFER(384v315)	Codex pass 31 strategy name
+cpp_four_truncate_fraction	plain_cpp	codex-graded	DIFFER(462v315)	Codex pass 31 strategy name
+cpp_four_floor_fraction	plain_cpp	codex-graded	DIFFER(462v315)	Codex pass 31 strategy name
+cpp_eight_truncate_fraction	plain_cpp	codex-graded	DIFFER(626v315)	Codex pass 31 strategy name
+cpp_eight_floor_fraction	plain_cpp	codex-graded	DIFFER(626v315)	Codex pass 31 strategy name
+cpp_descending_truncate_fraction	plain_cpp	codex-graded	DIFFER(307v315)	Codex pass 31 strategy name
+cpp_descending_floor_fraction	plain_cpp	codex-graded	DIFFER(307v315)	Codex pass 31 strategy name
+cpp_endindex_truncate_fraction	plain_cpp	codex-graded	DIFFER(334v315)	Codex pass 31 strategy name
+cpp_endindex_floor_fraction	plain_cpp	codex-graded	DIFFER(334v315)	Codex pass 31 strategy name
+cpp_pointer_distance_truncate_fraction	plain_cpp	codex-graded	DIFFER(318v315)	Codex pass 31 strategy name
+cpp_pointer_distance_floor_fraction	plain_cpp	codex-graded	DIFFER(318v315)	Codex pass 31 strategy name
+cpp_for_each_block_truncate_fraction	plain_cpp	codex-graded	DIFFER(657v315)	Codex pass 31 strategy name
+cpp_for_each_block_floor_fraction	plain_cpp	codex-graded	DIFFER(657v315)	Codex pass 31 strategy name
+cpp_stride_groups_truncate_fraction	plain_cpp	codex-graded	DIFFER(414v315)	Codex pass 31 strategy name
+cpp_stride_groups_floor_fraction	plain_cpp	codex-graded	DIFFER(414v315)	Codex pass 31 strategy name
+cpp_double_pair_truncate_fraction	plain_cpp	codex-graded	DIFFER(366v315)	Codex pass 31 strategy name
+cpp_double_pair_floor_fraction	plain_cpp	codex-graded	DIFFER(366v315)	Codex pass 31 strategy name
+cpp_matrix_truncate_fraction	plain_cpp	codex-graded	DIFFER(318v315)	Codex pass 31 strategy name
+cpp_matrix_floor_fraction	plain_cpp	codex-graded	DIFFER(318v315)	Codex pass 31 strategy name
+cpp_do_count_truncate_fraction	plain_cpp	codex-graded	DIFFER(302v315)	Codex pass 31 strategy name
+cpp_do_count_floor_fraction	plain_cpp	codex-graded	DIFFER(302v315)	Codex pass 31 strategy name

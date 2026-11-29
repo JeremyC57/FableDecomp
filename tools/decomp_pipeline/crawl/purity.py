@@ -63,7 +63,9 @@ a declared helper (the name as an identifier: a call, or `&Name` to emit the out
     naked/_emit/ret) AND the row keeps its own `// Retail-asm:` line citing a retail address (where retail runs the
     block in this function) and naming one instruction of the called helpers' asm;
   * `naked_asm` otherwise (an undocumented asm caller is a purity debt like an undocumented asm block).
-A row that includes a helper header but never calls a helper stays `genuine`. Limitation: a helper reached only through
+A row that includes a helper header but never calls a helper stays `genuine`. An Option S thin row (2026-11-29) spells no call
+itself: when it keeps its own `// Retail-asm:` line, the helper calls of the owner TU it includes (`../src/compiled/...`) count
+for it; without that line it stays `genuine` (the owner TU may hold asm-free functions). Limitation: a helper reached only through
 an inline function of another header (the row never spells the helper's name) is not seen.
 """
 import os
@@ -306,6 +308,12 @@ def included_asm_helpers(text, dirs=None, here=None):
     return out
 
 
+def code_with_includes(text):
+    """The row text with comments stripped (its #include lines kept)."""
+    code = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", code)
+
+
 def _helper_grade(text, dirs=None):
     """None when the row calls no shared retail-asm helper, else 'retail_asm' / 'naked_asm' (see the module doc)."""
     if "#include" not in text:
@@ -316,8 +324,25 @@ def _helper_grade(text, dirs=None):
     code = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     code = re.sub(r"//[^\n]*", "", code)
     code = re.sub(r"^\s*#[^\n]*", "", code, flags=re.M)     # the #include line spells the header, not a use
-    called = [(p, ok, mnems) for p, names, mnems, ok in helpers
-              if any(re.search(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"(?![A-Za-z0-9_])", code) for n in names)]
+    def _calls(src):
+        return [(p, ok, mnems) for p, names, mnems, ok in helpers
+                if any(re.search(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"(?![A-Za-z0-9_])", src) for n in names)]
+    called = _calls(code)
+    if not called and RETAIL_ASM_TAG in text:
+        # Option S thin row (2026-11-29, 0x00C6B260): the row spells only a Leaf line and `#include "../src/compiled/<owner>"`, so
+        # the helper call sits in the owner TU's text. The owner TU may hold asm-free functions too (0x00C6CF40 RebuildGain calls
+        # its owner's asm function), so the row reaches the helper grade only by keeping its own `// Retail-asm:` line (the
+        # function itself runs the block); a thin row without one stays genuine.
+        owner_code = []
+        for name in _INCLUDE.findall(code_with_includes(text)):
+            if "src/compiled/" in name.replace("\\", "/"):
+                p = _resolve(name, None, dirs if dirs is not None else _include_dirs())
+                if p is not None:
+                    ot = p.read_text(encoding="utf-8", errors="ignore")
+                    ot = re.sub(r"/\*.*?\*/", "", ot, flags=re.S)
+                    ot = re.sub(r"//[^\n]*", "", ot)
+                    owner_code.append(re.sub(r"^\s*#[^\n]*", "", ot, flags=re.M))
+        called = _calls("\n".join(owner_code))
     if not called:
         return None
     if not all(ok for _, ok, _ in called):

@@ -24325,6 +24325,7 @@ address	symbol	status	leaf_given
 00c6af50	?UpdateProgress@CStreamProgressMonitor@@QAE_NPAX_N0J@Z	MATCH	UpdateProgress
 00c6afc0	??0CSoundOutput00c6afc0@@QAE@XZ	RELOCATION_MATCH	??0CSoundOutput00c6afc0
 00c6b240	_FtoL	MATCH	FtoL
+00c6b260	_salFrameFloatToInt	RELOCATION_MATCH	_salFrameFloatToInt
 00c6b3a0	?ConvertInt128BlockToFloat@@YAXPAMPBJ@Z	RELOCATION_MATCH	?ConvertInt128BlockToFloat@@
 00c6b7c0	?FilterRampedWithGain@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterRampedWithGain@CStateVariableFilter
 00c6b8c0	?FilterRamped@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterRamped@CStateVariableFilter

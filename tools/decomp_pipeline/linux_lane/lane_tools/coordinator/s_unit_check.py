@@ -102,7 +102,12 @@ for own, mem in sorted(units.items()):
     defnote = "" if not objdir else (" (objects: DEF checked)" if ds is not None else " (no object under --objdir: DEF not checked)")
     for a in rows:
         lf = leaf(text(ent[a]["Source"]))
-        if not (lf.startswith("?") or re.fullmatch(r"_\$E\d+", lf)):   # `_$E<n>`: the compiler's dynamic-initializer symbol is complete (one per object)
+        # `_$E<n>`: the compiler's dynamic-initializer symbol is complete (one per object). An extern "C" function's decorated
+        # name is complete too when the owner declares it extern "C" (`_name` __cdecl, `_name@N` __stdcall, `@name@N` __fastcall;
+        # 0x00C6B260 _salFrameFloatToInt, 2026-11-29).
+        cname = re.fullmatch(r"[_@]([A-Za-z_][A-Za-z0-9_]*)(@\d+)?", lf)
+        cdecl = bool(cname) and re.search(r'extern\s+"C"[^;{]*\b' + re.escape(cname.group(1)) + r"\s*\(", ot) is not None
+        if not (lf.startswith("?") or re.fullmatch(r"_\$E\d+", lf) or cdecl):
             why.append(f"{a} leaf {lf!r} is not a full symbol"); continue
         if ds is not None and lf not in ds: why.append(f"{a} leaf not defined in the unit object")
         sp = spelled(lf)

@@ -17,6 +17,10 @@
 #define FABLE_LIBPK_FTOL_MACRO_ONLY   // this TU defines the C symbol _FtoL itself (0x00C6B240)
 #include "libpk/FtoL.h"
 #include "libpk/MixKernelsSIMD.h"
+#include "libpk/SalFrameFloatToInt.h"
+#ifndef FABLE_PORTABLE
+#include <xmmintrin.h>                                     // _MM_GET / _MM_SET_ROUNDING_MODE (stmxcsr / ldmxcsr)
+#endif
 extern bool g_cpuDetected;                                  // 0x0143BC78
 extern bool g_cpuHasSSE;                                    // 0x0143BC7C
 extern bool g_cpuHasSSE2;                                   // 0x0143BC7D
@@ -28,6 +32,37 @@ extern "C" long __cdecl FtoL(float f)                       // 0x00C6B240 (same 
     return result;
 }
 #pragma optimize("y", off)
+// salFrameFloatToInt (0x00C6B260, the Option S thin row global_salFrameFloatToInt_00c6b260.cpp; GameCODA 2.10 SalFrame.cpp, the
+// SDK's own C symbol _salFrameFloatToInt): pfSource's 128 floats rounded to nearest 32-bit integers in pDest, by the SSE2 or SSE+MMX
+// kernel of libpk/SalFrameFloatToInt.h (forced round-to-nearest MXCSR, saved and restored) or the scalar FtoL loop; detects the
+// CPU first when that has not been done. Retail order in this TU: FtoL 0x00C6B240, this 0x00C6B260, ..., 0x00C6B490 below.
+extern "C" void __cdecl salFrameFloatToInt(int* pDest, const float* pfSource)
+{
+    if (!g_cpuDetected)
+        DetectCpu();
+    if (g_cpuHasSSE2) {
+#ifndef FABLE_PORTABLE
+        unsigned int rounding = _MM_GET_ROUNDING_MODE();
+        _MM_SET_ROUNDING_MODE(_MM_ROUND_NEAREST);
+#endif
+        LIBPK_SSE2_CONVERT_FLOAT128_TO_INT(pfSource, pDest);
+#ifndef FABLE_PORTABLE
+        _MM_SET_ROUNDING_MODE(rounding);
+#endif
+    } else if (g_cpuHasSSE) {
+#ifndef FABLE_PORTABLE
+        unsigned int rounding = _MM_GET_ROUNDING_MODE();
+        _MM_SET_ROUNDING_MODE(_MM_ROUND_NEAREST);
+#endif
+        LIBPK_SSE_CONVERT_FLOAT128_TO_INT(pfSource, pDest);
+#ifndef FABLE_PORTABLE
+        _MM_SET_ROUNDING_MODE(rounding);
+#endif
+    } else {
+        for (unsigned long i = 0; i < 128; ++i)
+            pDest[i] = FtoL(pfSource[i]);
+    }
+}
 void __cdecl ConvertFloat128BlockToIntInPlace(float* block)
 {
     unsigned long csr;

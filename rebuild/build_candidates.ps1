@@ -405690,6 +405690,13 @@ $catalog = @(
         TestSource = '00/93/global_OrderByHeight2_00930d90_test.cpp'
         PassPattern = '00930d90_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c6b260'
+        Module = '_global'
+        Source = '00/c6/global_salFrameFloatToInt_00c6b260.cpp'
+        TestSource = '00/c6/global_salFrameFloatToInt_00c6b260_test.cpp'
+        PassPattern = '00c6b260_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

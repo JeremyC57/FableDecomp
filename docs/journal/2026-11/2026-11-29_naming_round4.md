@@ -91,3 +91,29 @@ boundary files: manifest-gaps.tsv, never_attempted/UNLISTED_STARTS.tsv and EXTEN
 catalogue of uncatalogued starts). They already held the splits. Catalogued 0x00797740, 0x00797750 and 0x00C724F0 the B way and
 recorded 0x00795300 at 9268. Lesson for GOTCHAS: before calling a catalog gap an owner item, grep the address in rebuild/manifest/ and
 pending/never_attempted/.
+
+**p31d: 0x00C6B260 under ASM_RULES (coordinator; Codex unavailable).** The two SIMD loops of salFrameFloatToInt are now macros in a new
+shared header, libpk/SalFrameFloatToInt.h, with a portable twin. The SDK debug object's inline-asm labels sse2FtoiLoop / sseFtoiLoop
+prove the original was asm. The MXCSR frame around each loop stays plain C++ intrinsics: putting stmxcsr inside the macro DIFFERed,
+because retail's frame registers are compiler-chosen. The owner 0x00C6B490 carries the body, and 0x00C6B260 is an Option S thin row:
+RELOCATION_MATCH PASS, retail_asm.
+
+Rule 4 attempts:
+- 12 intrinsic spellings, all DIFFER. The first runs failed on the generator: the header's HasSSE needs a pass-29 define, and the bare
+  __forceinline is not portable.
+- Codex's 30 plain-C++ spellings, labelled with Codex's own grades.
+
+Tools:
+- purity.py: an Option S thin row that keeps its own Retail-asm line takes its owner TU's helper calls. 57,413 rows are unchanged; the
+  3 RebuildGain thin rows, whose asm is in a different owner function, stay genuine.
+- s_unit_check.py: accepts an extern "C" leaf.
+
+The old name was in no source and no binding. The name is registered as one-source:gamecoda-sdk. The tracker shows 0 new splits.
+Lead: the SDK name of 0x00C6B490 is salFrameFloatToIntInplace.
+
+Rulings on NF494's questions (advisor, as the expert game RE):
+- Q1: hold the libpk losers for the libpk wave.
+- Q2: 0x00A63120 may land alone, given a b1 tracker dry run.
+- Q3: hold 0x00850A80 and book its 3 definers as T3 port lines.
+- Q4: IsValid@CRegionMinimap as a registered best guess.
+- Q5: accept the QBE remangle, given 0 new splits.
