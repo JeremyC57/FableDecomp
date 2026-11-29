@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00b7eec0   RELOCATION_MATCH PASS   SetupForegroundShaderConstantsAndFog
+
+WINS: 1
+  00b7eec0 RELOCATION_MATCH CEngineWaterRenderer::?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b7eec0	ACCEPT	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@QAEXXZ	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	R506-1 accepted (coordinator, 2026-11-29): Option S thin row on the FORCEINLINE definer 0x00B761D0; was: F2: NF506: Option S thin row of 0x00B761D0 (R505-4 / R496-1); Leaf ?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ -- HOLD R506-1 (stock s_unit_check owner text order; every other R505-4 gate passes)

@@ -17,7 +17,8 @@ A thin row is an S member when its text says `Option S`. Per unit (owner + membe
   Members the owner text does not spell (compiler-emitted: ??_G / ??_E, an implicit or inline-from-header ??0 / ??1 / ??4, template
   instances) are listed as `implicit` on the line. They have no text position, so the order check skips them, and without --objdir they
   are NOT verified (the summary counts them); with --objdir they must be DEF symbols of the unit object.
-Exit status 1 when any unit FAILs (a gate), else 0. The summary line: `s units: N checked, M failed, I implicit members (V verified)`."""
+A member the owner defines inline / FABLE_FORCEINLINE (R506-1) is implicit too; without --objdir its unit prints UNCHK, never OK.
+Exit status 1 when any unit FAILs (a gate), else 0. The summary line: `s units: N checked, M failed, U unchecked, I implicit members (V verified)`."""
 import os, re, sys, subprocess
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 root = args[0] if args else "."
@@ -85,9 +86,9 @@ for a, kv in sorted(ent.items()):
     if not t or "Option S" not in t: continue
     own = thin(t)
     if own: units.setdefault(own, []).append(a)
-n = bad = n_impl = n_ver = 0
+n = bad = n_impl = n_ver = n_unchk = 0
 for own, mem in sorted(units.items()):
-    n += 1; why = []; impl = []
+    n += 1; why = []; impl = []; inl = []
     owners = by_src.get(own, []); ot = text(own)
     if ot is None: why.append("owner file missing")
     elif not owners: why.append("owner is not a catalog Source")
@@ -112,16 +113,22 @@ for own, mem in sorted(units.items()):
         if ds is not None and lf not in ds: why.append(f"{a} leaf not defined in the unit object")
         sp = spelled(lf)
         m = re.search(sp[0], oc) if sp else None
+        # R506-1 (NF506, 2026-11-29): a member the owner defines as an inline / FABLE_FORCEINLINE out-of-line copy is a pick-any COMDAT
+        # the compiler places, not a text-order body: it is implicit, and it is verified only by its DEF in the unit object (--objdir).
+        if m and a != o:
+            _ls = oc.rfind("\n", 0, m.start()) + 1
+            if re.search(r"\b(?:FABLE_FORCEINLINE|__forceinline|inline|__inline)\b", oc[_ls:m.start()]): m = None; inl.append(a)
         if not m:
             impl.append(a); n_impl += 1; n_ver += ds is not None and lf in ds
             continue
         pos.append((int(a, 16), m.start(), a))
     if [p[2] for p in sorted(pos)] != [p[2] for p in sorted(pos, key=lambda p: p[1])]:
         why.append("owner text order " + " ".join(p[2] for p in sorted(pos, key=lambda p: p[1])) + " is not retail address order")
-    bad += bool(why)
-    if not quiet or why:
-        print(("FAIL " if why else "OK   ") + f"owner {o} {own} members {' '.join(mem)}"
+    unchk = bool(inl) and ds is None and not why   # an inline member with no object to check it in is never an OK
+    bad += bool(why); n_unchk += unchk
+    if not quiet or why or unchk:
+        print(("FAIL " if why else "UNCHK " if unchk else "OK   ") + f"owner {o} {own} members {' '.join(mem)}"
               + (f" implicit {' '.join(impl)}{' (DEF ok)' if ds is not None else ' (not verified)'}" if impl else "") + defnote
               + ("" if not why else " :: " + "; ".join(why)))
-print(f"s units: {n} checked, {bad} failed, {n_impl} implicit members ({n_ver} verified)")
+print(f"s units: {n} checked, {bad} failed, {n_unchk} unchecked (inline members, no --objdir), {n_impl} implicit members ({n_ver} verified)")
 sys.exit(1 if bad else 0)
