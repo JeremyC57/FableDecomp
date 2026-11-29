@@ -1,0 +1,6 @@
+address	item	reason	route	ruling
+0x00AC85D0	NF502 p1 scope route	pk: its NEQ copy at 0x009D2A40 (??0CByteArray@@QAE@KABEABUSAllocator@@@Z) is leaf-referenced on HEAD and new alike, so the strict HEADER_POLICY row does not count as not worse	port onto engine/COptimisedPrimitive.h (header lane), or first make the 0x009D2A40 copy EQ; then the NF502 p1 row lands as generated	R502-2
+0x0049BB30	flatten object-order gate	gate-clean flatten row; no RTTI label, so identity needs the object-order gate (naming/order_match.py as a generator gate)	build the gate into gen499 / flatten499, then re-emit this row	R499-3a
+0x007449E0	flatten object-order gate	as 0x0049BB30	as 0x0049BB30	R499-3a
+0x009ACCA0	flatten object-order gate	as 0x0049BB30	as 0x0049BB30	R499-3a
+(see NF502_SCOPE_SHAPE.tsv)	NF502 scope route, the rows outside the 40 generator-ready ones	the scope route alone cannot land them; NF502 SCOPE.md "Sub-shapes and routes" gives each sub-shape its route (TAIL_RETYPE 31, ALLOC_CTOR_SELF 13+6, ALLOC_FORM 13, SELF_NO_CLASS_SCOPE 4, HP6 NO_HEADER 34, NS_NOT_IN_HEADER 7, other HP6 8, pilot gate holds 6)	per sub-shape, as SCOPE.md says; the scope route is not briefed again	R502-1

@@ -1,0 +1,6 @@
+# leaf ?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z
+# leaf ?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+EQ	EQ	007044d0	b,c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00704580	b	pickany	72	72	n	n	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	008ab980	b,c	pickany	74	74	n	n	??4CScriptThing@@QAEAAV0@ABV0@@Z

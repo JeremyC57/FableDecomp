@@ -1,0 +1,12 @@
+00d3a9b0 CFH_Prisoner::MakeRoundStartComment RELOCATION_MATCH
+OK   0099eae0 +13e   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f100 +8b    agree_pdb        ??YCCharString@@QAEABV0@PBD@Z
+OK   0099f600 +2e    agree_pdb        ??H@YI?AVCCharString@@ABV0@PBD@Z
+OK   0099f690 +23    agree_pdb        ??H@YI?AVCCharString@@PBDABV0@@Z
+OK   0099f830 +14    agree_pdb        ?GFIntToCharString@@YI?AVCCharString@@J@Z
+FAIL 00d3a9b0 self   split_fixable    ?MakeRoundStartComment@CFH_Prisoner@@QAEXXZ   [landed: ?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ]
+OK   00f35b30 +116   agree_pdb        ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CQuestScript_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFH_Prisoner: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

@@ -1,0 +1,5 @@
+# leaf ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z
+# leaf ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	45	-	n	n	??8@YA_NABVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@CCharStringArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACCharStringArray@@QBEABVCCharString@@K@Z

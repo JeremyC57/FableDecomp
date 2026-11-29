@@ -1,0 +1,7 @@
+00e1f3a0 CQR_EscortTraderScript::EscortTrader RELOCATION_MATCH
+FAIL 00cb7940 +1b    split_fixable    ?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ   [landed: ?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ,?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ,?IsActiveThreadTerminatin]
+FAIL 00e1f3a0 self   split_fixable    ?EscortTrader@CQR_EscortTraderScript@@QAEXXZ   [landed: ?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ]
+FAIL LOCAL_CLASS CGameScriptInterface_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptBase_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CQR_EscortTraderScript: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

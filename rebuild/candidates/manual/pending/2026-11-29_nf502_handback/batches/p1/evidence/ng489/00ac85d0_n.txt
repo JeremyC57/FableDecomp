@@ -1,0 +1,13 @@
+00ac85d0 COptimisedPrimitive::CollapseSegments RELOCATION_MATCH
+FAIL 009d2a40 +22    split_unknown    ??0CByteArray@@QAE@KABEABUSAllocator@@@Z   [landed: ??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z,??0CByteArray@@QAE@KABEABUCRetailAllocator@@@Z]
+OK   00ac85d0 self   agree_pdb        ?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+OK   00bfea14 +95    agree_std        _free
+FAIL RELOC_NAME: ??0CByteArray@@QAE@KABEABUSAllocator@@@Z -> 009d2a40 labelled 'std::vector<unsigned char>::vector'
+FAIL SHARED_HEADER_AVAILABLE (row) COptimisedPrimitive: #include "engine/COptimisedPrimitive.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CArray: #include "engine/CArray.h"
+FAIL SHARED_HEADER_AVAILABLE (test) COptimisedPrimitive: #include "engine/COptimisedPrimitive.h"
+FAIL LOCAL_CLASS SAllocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CByteArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS COptimisedFace: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

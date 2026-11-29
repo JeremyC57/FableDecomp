@@ -1,0 +1,1 @@
+EQ  00cd1fb1 15 ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z 

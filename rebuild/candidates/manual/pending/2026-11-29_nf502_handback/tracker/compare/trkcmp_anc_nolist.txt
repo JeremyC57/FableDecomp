@@ -1,0 +1,8 @@
+status changes: {('split_fixable', 'catalog_standin'): 6, ('split_fixable', 'agree_pdb'): 1}
+   0043368c split_fixable -> agree_pdb
+   0049d830 split_fixable -> catalog_standin
+   006cba00 split_fixable -> catalog_standin
+   007330f0 split_fixable -> catalog_standin
+   00733230 split_fixable -> catalog_standin
+   009ea550 split_fixable -> catalog_standin
+   00a9d740 split_fixable -> catalog_standin

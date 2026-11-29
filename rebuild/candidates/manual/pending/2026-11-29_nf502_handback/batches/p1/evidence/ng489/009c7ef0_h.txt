@@ -1,0 +1,8 @@
+009c7ef0 CDataBank::ConvertNarratorNameToIndex RELOCATION_MATCH
+FAIL 00411570 +42    split_fixable    ?Compare_00411570@@YIJPBD0@Z   [landed: ?Compare@?$CBasicString@D@@KIJPBD0@Z,?Compare@@YIJPBD0@Z,?Compare@N006d41f0@@YIHPBD0@Z]
+FAIL 009c7ef0 self   split_fixable    ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z   [landed: ?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z]
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharStringArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDataBank: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

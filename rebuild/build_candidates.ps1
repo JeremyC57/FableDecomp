@@ -207053,7 +207053,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e1b40'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/6e/CParticleEmitter_GetCurrentOrientation_006e1b40.cpp'
         TestSource = '00/6e/CParticleEmitter_GetCurrentOrientation_006e1b40_test.cpp'
         PassPattern = '006e1b40_TEST PASS'
@@ -208484,7 +208484,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e1f3a0'
-        Module = 'CQR_EscortTraderScript'
+        Module = 'NScript::CQR_EscortTraderScript'
         Source = '00/e1/CQREscortTraderScript_EscortTrader_00e1f3a0.cpp'
         TestSource = '00/e1/CQREscortTraderScript_EscortTrader_00e1f3a0_test.cpp'
         PassPattern = '00e1f3a0_TEST PASS'
@@ -224501,7 +224501,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c7ef0'
-        Module = 'CDataBank'
+        Module = 'NGameText::CDataBank'
         Source = '00/9c/CDataBank_ConvertNarratorNameToIndex_009c7ef0.cpp'
         TestSource = '00/9c/CDataBank_ConvertNarratorNameToIndex_009c7ef0_test.cpp'
         PassPattern = '009c7ef0_TEST PASS'
@@ -263977,7 +263977,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ee71a0'
-        Module = 'CV_TrophyDealerScript'
+        Module = 'NScript::CV_TrophyDealerScript'
         Source = '00/ee/CVTrophyDealerScript_HilightGuildTeleporter_00ee71a0.cpp'
         TestSource = '00/ee/CVTrophyDealerScript_HilightGuildTeleporter_00ee71a0_test.cpp'
         PassPattern = '00ee71a0_TEST PASS'
@@ -268729,14 +268729,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cef550'
-        Module = 'CGameflowScript'
+        Module = 'NScript::CGameflowScript'
         Source = '00/ce/CGameflowScript_CheckBarrowFieldsGuards_00cef550.cpp'
         TestSource = '00/ce/CGameflowScript_CheckBarrowFieldsGuards_00cef550_test.cpp'
         PassPattern = '00cef550_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cefcc0'
-        Module = 'CGameflowAssistanceScript'
+        Module = 'NScript::CGameflowAssistanceScript'
         Source = '00/ce/CGameflowAssistanceScript_TutorialCombatMultiplier_00cefcc0.cpp'
         TestSource = '00/ce/CGameflowAssistanceScript_TutorialCombatMultiplier_00cefcc0_test.cpp'
         PassPattern = '00cefcc0_TEST PASS'
@@ -270979,7 +270979,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eff930'
-        Module = 'CShowTargetedThingHealthScript'
+        Module = 'NScript::CShowTargetedThingHealthScript'
         Source = '00/ef/CShowTargetedThingHealthScript_ShowTargetedThingsHealth_00eff930.cpp'
         TestSource = '00/ef/CShowTargetedThingHealthScript_ShowTargetedThingsHealth_00eff930_test.cpp'
         PassPattern = '00eff930_TEST PASS'
@@ -272483,7 +272483,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eff1c0'
-        Module = 'CTonyTestScriptsScript'
+        Module = 'NScript::CTonyTestScriptsScript'
         Source = '00/ef/CTonyTestScriptsScript_AddQuestsToGuild_00eff1c0.cpp'
         TestSource = '00/ef/CTonyTestScriptsScript_AddQuestsToGuild_00eff1c0_test.cpp'
         PassPattern = '00eff1c0_TEST PASS'

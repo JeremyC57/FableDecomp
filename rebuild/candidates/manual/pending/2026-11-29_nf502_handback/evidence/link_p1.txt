@@ -1,0 +1,33 @@
+## HEAD set (9 objects): 006e1b40/work 009c7ef0/work 00ac85d0/work 00cef550/work 00cefcc0/work 00e1f3a0/work 00ee71a0/work 00eff1c0/work 00eff930/work
+duplicates 0
+DEFINED ?AddQuestsToGuild@CTonyTestScriptsScript@@QAEXXZ in 00eff1c0.obj
+DEFINED ?CheckBarrowFieldsGuards@CGameflowScript@@QAEXXZ in 00cef550.obj
+DEFINED ?CollapseSegments@COptimisedPrimitive@@QAEXM@Z in 00ac85d0.obj
+DEFINED ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z in 009c7ef0.obj
+DEFINED ?EscortTrader@CQR_EscortTraderScript@@QAEXXZ in 00e1f3a0.obj
+DEFINED ?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ in 006e1b40.obj
+DEFINED ?HilightGuildTeleporter@CV_TrophyDealerScript@@QAEXXZ in 00ee71a0.obj
+DEFINED ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@@QAEXXZ in 00eff930.obj
+DEFINED ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@QAEXXZ in 00cefcc0.obj
+## new set (9 objects): 006e1b40/work 009c7ef0/work 00ac85d0/work 00cef550/work 00cefcc0/work 00e1f3a0/work 00ee71a0/work 00eff1c0/work 00eff930/work
+duplicates 0
+DEFINED ?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ in 00eff1c0.obj
+DEFINED ?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ in 00cef550.obj
+DEFINED ?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z in 00ac85d0.obj
+DEFINED ?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z in 009c7ef0.obj
+DEFINED ?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ in 00e1f3a0.obj
+DEFINED ?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ in 006e1b40.obj
+DEFINED ?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ in 00ee71a0.obj
+DEFINED ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ in 00eff930.obj
+DEFINED ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ in 00cefcc0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?AddQuestsToGuild@CTonyTestScriptsScript@@QAEXXZ
+RESOLVED_TO_GONE ?CheckBarrowFieldsGuards@CGameflowScript@@QAEXXZ
+RESOLVED_TO_GONE ?CollapseSegments@COptimisedPrimitive@@QAEXM@Z
+RESOLVED_TO_GONE ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z
+RESOLVED_TO_GONE ?EscortTrader@CQR_EscortTraderScript@@QAEXXZ
+RESOLVED_TO_GONE ?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ
+RESOLVED_TO_GONE ?HilightGuildTeleporter@CV_TrophyDealerScript@@QAEXXZ
+RESOLVED_TO_GONE ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@@QAEXXZ
+RESOLVED_TO_GONE ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@QAEXXZ
+LK_DONE

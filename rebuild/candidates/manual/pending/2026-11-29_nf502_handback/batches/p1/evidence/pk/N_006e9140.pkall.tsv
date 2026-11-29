@@ -1,0 +1,8 @@
+# leaf ?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z
+# leaf ?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	?SetPOccupierItem@CProng@CDefendingCombatantInfo@@QAEXPAVCBaseObject@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPOccupier@CProng@CDefendingCombatantInfo@@QAEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointer@@UAEPAXI@Z

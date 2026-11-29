@@ -1,5 +1,5 @@
 // CGameflowAssistanceScript::Tutorial_CombatMultiplier() -- while assistance runs and the player wields a weapon, have the guildmaster comment when the hero's combat multiplier reaches a new high (5 progress, 10 adept, 15 excellent, past the def's master level: master and stop) or stays unimproved too long (try)
-// Leaf: ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@
+// Leaf: ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CEFCC0, length 752 bytes (+ int3 padding; plain `ret`). The catalog's
 //   "Tutorial_LowHealth" label is wrong: the spawner at 0x00CEFAE0 builds this thread under the name
 //   "Tutorial_CombatMultiplier" (0x012C5E58), and the body only touches the CombatMult* members.
@@ -36,6 +36,8 @@ struct CGameflowMasterData {
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
+// NF502 scope route: CGameflowAssistanceScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CGameflowAssistanceScript : CScriptBase {
     CGameScriptInterface* GSI;                              // +0x40
     CGameflowMasterData*  PMasterData;                      // +0x44
@@ -49,8 +51,11 @@ struct CGameflowAssistanceScript : CScriptBase {
     long                  SaveWarningsGiven;                // +0x64
     void Tutorial_CombatMultiplier();
 };
+}
+using NScript::CGameflowAssistanceScript;
 
-void CGameflowAssistanceScript::Tutorial_CombatMultiplier()
+
+void NScript::CGameflowAssistanceScript::Tutorial_CombatMultiplier()
 {
     if (IsActiveThreadTerminating())
         return;
@@ -107,3 +112,4 @@ void CGameflowAssistanceScript::Tutorial_CombatMultiplier()
     if (IsActiveThreadTerminating())
         return;
 }
+// Naming (NF502 scope route, R499-5): CGameflowAssistanceScript moved into NScript from the PDB spelling (was ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@QAEXXZ); body unchanged

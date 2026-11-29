@@ -1,0 +1,121 @@
+address	unit	role	verdict	reason
+004d43f8	004d43f8	self	SKIP	ALLOC_CTOR_SELF split_fixable ??0CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@QAE@AAVCThing@ (want agree_pdb ??0CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@QAE@AAVCThing@)
+004d4428	004d4428	self	GEN	alloc+scope
+004d4458	004d4458	self	GEN	alloc+scope
+004d4488	004d4488	self	SKIP	ALLOC_CTOR_SELF split_unknown ??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z)
+004d4d71	004d4d71	self	SKIP	ALLOC_CTOR_SELF split_unknown ??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@PAVCThi (want agree_pdb ??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThi)
+004d5414	004d5414	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionQueenHornetShot@@QAE@PAX@Z (want agree_pdb ??0CTCShotDefinitionQueenHornetShot@NThingShot@@QAE@AAVCThing@@@Z)
+004d5e44	004d5e44	self	SKIP	ALLOC_CTOR_SELF split_unknown ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PA (want agree_pdb ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AA)
+004d8d9c	004d8d9c	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCShotDefinitionThrow@NThingShot@@QAE@AAVCThing@@@Z)
+004d8dd8	004d8dd8	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionThrowPredictive@@QAE@PAX@Z (want agree_pdb ??0CTCShotDefinitionThrowPredictive@NThingShot@@QAE@AAVCThing@@@Z)
+004d8e14	004d8e14	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCShotDefinitionTearInGround@NThingShot@@QAE@AAVCThing@@@Z)
+004d8e50	004d8e50	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionDragonFireball@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCShotDefinitionDragonFireball@NThingShot@@QAE@AAVCThing@@@Z)
+004dea57	004dea57	self	SKIP	ALLOC_CTOR_SELF split_fixable ??0CTCShotDefinitionProjectile@NThingShot@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCShotDefinitionProjectile@NThingShot@@QAE@AAVCThing@@@Z)
+004dea93	004dea93	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCShotDefinitionSpreadShotProjectile@NThingShot@@QAE@AAVCThing@@@Z)
+004deacf	004deacf	self	GEN	alloc+scope
+004deb0b	004deb0b	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionProjectilePredictive@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCShotDefinitionProjectilePredictive@NThingShot@@QAE@AAVCThing@@@Z)
+004deb83	004deb83	self	SKIP	ALLOC_CTOR_SELF agree_descriptive ??0CTCShotDefinitionFireballSpell@@QAE@PAVCThing@@@Z (want agree_pdb ??0CTCShotDefinitionFireballSpell@NThingShot@@QAE@AAVCThing@@@Z)
+0073a0a0	0073a0a0	self	SKIP	ALLOC_FORM
+0073a290	0073a290	self	SKIP	ALLOC_FORM
+0073a540	0073a540	self	SKIP	ALLOC_FORM
+00742550	00742550	self	SKIP	ALLOC_FORM
+00742590	00742590	self	SKIP	ALLOC_FORM
+00742630	00742630	self	SKIP	ALLOC_FORM
+007426b0	007426b0	self	SKIP	ALLOC_FORM
+00742a40	00742a40	self	SKIP	ALLOC_FORM
+00742a80	00742a80	self	SKIP	ALLOC_FORM
+00742b20	00742b20	self	SKIP	ALLOC_FORM
+00742ba0	00742ba0	self	SKIP	ALLOC_FORM
+00742c40	00742c40	self	SKIP	ALLOC_FORM
+00742c80	00742c80	self	SKIP	ALLOC_FORM
+00416268	00416268	self	SKIP	SELF_NO_CLASS_SCOPE (a flatten, not a scope add)
+00438770	00438770	self	GEN	scope
+00556520	00556520	self	SKIP	SELF_NO_CLASS_SCOPE (a flatten, not a scope add)
+00556540	00556540	self	SKIP	SELF_NO_CLASS_SCOPE (a flatten, not a scope add)
+00557840	00557840	self	SKIP	SELF_NO_CLASS_SCOPE (a flatten, not a scope add)
+00594fdb	00594fdb	self	SKIP	TAIL_RETYPE
+005bc4c0	005bc4c0	self	SKIP	TAIL_RETYPE
+005be119	005be119	self	SKIP	TAIL_RETYPE
+00637b10	00637b10	self	SKIP	TAIL_RETYPE
+00637e70	00637e70	self	SKIP	TAIL_RETYPE
+006e1b40	006e1b40	self	GEN	scope
+006e8560	006e8560	self	GEN	scope
+006e8790	006e8790	self	SKIP	TAIL_RETYPE
+006e87d0	006e87d0	self	SKIP	TAIL_RETYPE
+006e9140	006e9140	self	GEN	scope
+006ebee0	006ebee0	self	SKIP	TAIL_RETYPE
+006ec7d0	006ec7d0	self	SKIP	TAIL_RETYPE
+007428e0	007428e0	self	SKIP	TAIL_RETYPE
+00742fa0	00742fa0	self	SKIP	TAIL_RETYPE
+00743d10	00743d10	self	SKIP	TAIL_RETYPE
+00780540	00780540	self	GEN	scope
+0082a230	0082a230	self	SKIP	TAIL_RETYPE
+0084d8b0	0084d8b0	self	SKIP	TAIL_RETYPE
+008751d0	008751d0	self	SKIP	TAIL_RETYPE
+00875550	00875550	self	SKIP	TAIL_RETYPE
+008861d0	008861d0	self	SKIP	TAIL_RETYPE
+008f8370	008f8370	self	GEN	scope
+008f8440	008f8440	self	GEN	scope+access
+008f8ea0	008f8ea0	self	SKIP	TAIL_RETYPE
+009c7ef0	009c7ef0	self	GEN	scope
+009fd1e0	009fd1e0	self	SKIP	TAIL_RETYPE
+009fdbe0	009fdbe0	self	SKIP	TAIL_RETYPE
+009fe440	009fe440	self	GEN	scope
+00a8ea70	00a8ea70	self	SKIP	TAIL_RETYPE
+00a8eb10	00a8eb10	self	SKIP	TAIL_RETYPE
+00ac7e10	00ac7e10	self	SKIP	TAIL_RETYPE
+00ac85d0	00ac85d0	self	GEN	scope
+00acd900	00acd900	self	SKIP	TAIL_RETYPE
+00aeb4a0	00aeb4a0	self	GEN	scope
+00aecf90	00aecf90	self	SKIP	TAIL_RETYPE
+00aed010	00aed010	self	GEN	scope
+00aed020	00aed020	self	SKIP	TAIL_RETYPE
+00aed140	00aed140	self	GEN	scope
+00aed1e0	00aed1e0	self	GEN	scope
+00aed250	00aed250	self	GEN	scope
+00aeddc0	00aeddc0	self	GEN	scope
+00aee940	00aee940	self	GEN	scope
+00af0650	00af0650	self	SKIP	TAIL_RETYPE
+00af5870	00af5870	self	GEN	scope
+00b102c0	00b102c0	self	GEN	scope+access
+00b20fd0	00b20fd0	self	SKIP	TAIL_RETYPE
+00b21090	00b21090	self	GEN	scope
+00b21160	00b21160	self	GEN	scope
+00b21c90	00b21c90	self	GEN	scope
+00bde680	00bde680	self	SKIP	TAIL_RETYPE
+00cef550	00cef550	self	GEN	scope
+00cefcc0	00cefcc0	self	GEN	scope
+00cf02a0	00cf02a0	self	GEN	scope
+00cfee30	00cfee30	self	GEN	scope+access
+00d150f0	00d150f0	self	GEN	scope
+00d151d0	00d151d0	self	GEN	scope
+00d17340	00d17340	self	GEN	scope
+00d38000	00d38000	self	GEN	scope+access
+00d387a0	00d387a0	self	GEN	scope+access
+00d3a9b0	00d3a9b0	self	GEN	scope+access
+00d9ecf0	00d9ecf0	self	GEN	scope+access
+00da2a20	00da2a20	self	GEN	scope+access
+00dccf30	00dccf30	self	GEN	scope
+00dd5860	00dd5860	self	GEN	scope
+00e1f3a0	00e1f3a0	self	GEN	scope
+00e27ac0	00e27ac0	self	GEN	scope
+00e2ba50	00e2ba50	self	GEN	scope
+00e403d0	00e403d0	self	GEN	scope+access
+00e44a40	00e44a40	self	GEN	scope
+00e44cc0	00e44cc0	self	GEN	scope
+00e50650	00e50650	self	GEN	scope
+00e57530	00e57530	self	GEN	scope+access
+00e72f00	00e72f00	self	GEN	scope+access
+00e81ad0	00e81ad0	self	GEN	scope+access
+00e9a270	00e9a270	self	GEN	scope
+00ea4de0	00ea4de0	self	GEN	scope+access
+00ee71a0	00ee71a0	self	GEN	scope
+00ee8fe0	00ee8fe0	self	GEN	scope
+00eeed20	00eeed20	self	GEN	scope
+00efe9f0	00efe9f0	self	SKIP	TAIL_RETYPE
+00eff1c0	00eff1c0	self	GEN	scope
+00eff930	00eff930	self	GEN	scope
+00f02100	00f02100	self	GEN	scope
+00f079d0	00f079d0	self	GEN	scope+access
+00f14270	00f14270	self	SKIP	TAIL_RETYPE
+00f35ed0	00f35ed0	self	GEN	scope

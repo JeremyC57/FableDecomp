@@ -1,0 +1,17 @@
+# leaf ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ
+# leaf ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?IsDead@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Imp@CScriptThing@@QBEPBUCScriptThingImp@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??8@YA_NABVCScriptThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+EQ	EQ	004ab130	b	pickany	28	28	n	n	?IsAlive@CScriptThing@@UBE_NXZ
+EQ	EQ	006e7b40	b	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	007044d0	b,c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00704580	b	pickany	72	72	n	n	??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	008ab980	b,c	pickany	74	74	n	n	??4CScriptThing@@QAEAAV0@ABV0@@Z

@@ -8,6 +8,7 @@
 // Shape: `while (!TraderDeparted) { Pump(); if (terminating) return; }` then a final
 // IsActiveThreadTerminating() whose discarded result VC7.1 turns into a tail `jmp`; the loop is
 // rotated (entry test + bottom test) with the 6-byte `lea ebx,[ebx]` alignment pad.
+// Leaf: ?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ
 struct CGameScriptInterface_Calls {
     virtual void v000();
     virtual void v001();
@@ -25,14 +26,19 @@ struct CScriptBase_Retail {
     unsigned char IsActiveThreadTerminating();              // 0x00CB7940
 };
 
+// NF502 scope route: CQR_EscortTraderScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CQR_EscortTraderScript : CScriptBase_Retail {
     CGameScriptInterface_Calls* m_pInterface;               // +0x40
     unsigned char _pad44[0x0d];                             // +0x44 .. +0x51 (MissionSucceeded.. at +0x48)
     bool          TraderDeparted;                           // +0x51
     void EscortTrader();
 };
+}
+using NScript::CQR_EscortTraderScript;
 
-void CQR_EscortTraderScript::EscortTrader()
+
+void NScript::CQR_EscortTraderScript::EscortTrader()
 {
     while (!TraderDeparted) {
         m_pInterface->Pump();
@@ -41,3 +47,4 @@ void CQR_EscortTraderScript::EscortTrader()
     }
     IsActiveThreadTerminating();
 }
+// Naming (NF502 scope route, R499-5): CQR_EscortTraderScript moved into NScript from the PDB spelling (was ?EscortTrader@CQR_EscortTraderScript@@QAEXXZ); body unchanged

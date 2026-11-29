@@ -1,0 +1,1 @@
+00ac85d0	coordinator hold (R502-2): pk shows its NEQ copy at 0x009D2A40 (??0CByteArray@@QAE@KABEABUSAllocator@@@Z) is LEAF-REFERENCED on HEAD and new alike, so the strict-debt row does not count as not worse; HEAD source restored

@@ -1,0 +1,25 @@
+--- a/tools/decomp_pipeline/naming_status.py
++++ b/tools/decomp_pipeline/naming_status.py
+@@ -589,6 +589,22 @@
+                 ds = datums.get(t2, set())
+                 if ds and all(rec.get(d, {}).get("status") == "agree_pdb" for d in ds):
+                     e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"
++    # NF502 (R501-2): the chain rule, initializer -> its atexit thunk -> the thunk's datum (rebuild/oracles/einit_thunks.tsv)
++    _cp = P("rebuild", "oracles", "einit_thunks.tsv")
++    if "2" in R498 and os.path.exists(_cp):
++        import hashlib
++        _e_selves = {t2 for s2, ts in single.items() if _E_THUNK.match(s2) for t2 in ts}
++        for _l in open(_cp, encoding="utf-8").read().splitlines()[1:]:
++            _x = _l.split("\t")
++            if len(_x) < 3: continue
++            _r = _x[0].strip().lower().replace("0x", "").zfill(8); _th = _x[1].strip().lower().replace("0x", "").zfill(8)
++            if _r not in _e_selves or _r in e_done or datums.get(_r): continue
++            try:
++                with open(P("rebuild", "src", "compiled", ent[_r]["Source"]), "rb") as _f: _hh = hashlib.sha1(_f.read()).hexdigest()
++            except (KeyError, OSError):
++                continue
++            if _hh == _x[2].strip() and rec.get(_th, {}).get("status") in ("agree_std", "agree_pdb"):
++                e_done.add(_r); rec[_r].update(status="agree_std", tier="", fix=""); status[_r] = "agree_std"
+     shared_pdb = []
+     for s2, ts in single.items():
+         if len(ts) < 2: continue

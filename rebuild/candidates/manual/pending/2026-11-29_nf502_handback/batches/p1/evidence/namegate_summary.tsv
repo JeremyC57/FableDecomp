@@ -1,0 +1,16 @@
+address	head_fail	new_fail	gone	added	verdict
+006e1b40	8	7	FAIL X self   split_fixable    ?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ   [landed: ?GetCurrentOrientation@CParticleEmitter@NParticleEn		NO_WORSE
+006e9140	7	7	FAIL X self   split_fixable    ?SetBlocked@CProng@@QAEX_N@Z   [landed: ?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z]	FAIL SHARED_HEADER_AVAILABLE (row) CDefendingCombatantInfo: #include "engine/CDefendingCombatantInfo.h"	NO_WORSE
+009c7ef0	6	5	FAIL X self   split_fixable    ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z   [landed: ?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABV		NO_WORSE
+009fe440	6	6	FAIL X self   split_fixable    ?ResetTexture@CFrameData@@QAEXXZ   [landed: ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ]	FAIL SHARED_HEADER_AVAILABLE (row) CGraphicInfoFrame: #include "engine/CGraphicInfoFrame.h"	NO_WORSE
+00ac85d0	10	9	FAIL X self   split_fixable    ?CollapseSegments@COptimisedPrimitive@@QAEXM@Z   [landed: ?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@		NO_WORSE
+00cef550	6	5	FAIL X self   split_fixable    ?CheckBarrowFieldsGuards@CGameflowScript@@QAEXXZ   [landed: ?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ]		NO_WORSE
+00cefcc0	6	5	FAIL X self   split_fixable    ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@QAEXXZ   [landed: ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScr		NO_WORSE
+00d3a9b0	4	4	FAIL X self   split_fixable    ?MakeRoundStartComment@CFH_Prisoner@@QAEXXZ   [landed: ?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ]	FAIL SHARED_HEADER_AVAILABLE (row) CQ_FireHeartScript: #include "engine/CQ_FireHeartScript.h"	NO_WORSE
+00d9ecf0	6	6	FAIL X self   split_fixable    ?SetTarget@CMC_MinionGuard@@QAEXABVCScriptThing@@@Z   [landed: ?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCSc	FAIL SHARED_HEADER_AVAILABLE (row) CQ_MinionCampScript: #include "engine/CQ_MinionCampScript.h"	NO_WORSE
+00da2a20	6	6	FAIL X self   split_fixable    ?UpdateTarget@CBriarRose@@QAE_NXZ   [landed: ?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ]	FAIL SHARED_HEADER_AVAILABLE (row) CQ_MinionCampScript: #include "engine/CQ_MinionCampScript.h"	NO_WORSE
+00e1f3a0	5	4	FAIL X self   split_fixable    ?EscortTrader@CQR_EscortTraderScript@@QAEXXZ   [landed: ?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ]		NO_WORSE
+00e403d0	3	3	FAIL X self   split_fixable    ?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z   [landed: ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCChar	FAIL SHARED_HEADER_AVAILABLE (row) CV_BordelloScript: #include "engine/CV_BordelloScript.h"	NO_WORSE
+00ee71a0	8	7	FAIL X self   split_fixable    ?HilightGuildTeleporter@CV_TrophyDealerScript@@QAEXXZ   [landed: ?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ]		NO_WORSE
+00eff1c0	6	5	FAIL X self   split_fixable    ?AddQuestsToGuild@CTonyTestScriptsScript@@QAEXXZ   [landed: ?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ]		NO_WORSE
+00eff930	13	12	FAIL X self   split_fixable    ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@@QAEXXZ   [landed: ?ShowTargetedThingsHealth@CShowTargetedThingHealthScr		NO_WORSE

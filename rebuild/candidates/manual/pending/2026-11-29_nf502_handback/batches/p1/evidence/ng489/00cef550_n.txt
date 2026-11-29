@@ -1,0 +1,12 @@
+00cef550 CGameflowScript::CheckBarrowFieldsGuards RELOCATION_MATCH
+OK   004aa840 +376   split_fixable    ??1CScriptThing@@UAE@XZ   [landed: ??1CScriptThing@@QAE@XZ,??1CScriptThingCopy@@UAE@XZ,??1CScriptThingParam@@UAE@XZ,??1CScriptThingRuntime@@UAE@XZ,??1ScriptMethods@@UAE@XZ,??1ScriptThingCopy@@QAE]
+OK   0099eae0 +115   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +16a   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00cb7940 +13d   split_fixable    ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ   [landed: ?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ,?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ,?IsActiveThreadTerminatin]
+OK   00cef550 self   agree_pdb        ?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CGameflowScript: #include "engine/CGameflowScript.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CScriptThing: #include "engine/CScriptThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CGameScriptInterface: #include "engine/CGameScriptInterface.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CGameflowScript: #include "engine/CGameflowScript.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

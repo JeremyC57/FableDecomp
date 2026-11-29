@@ -17448,7 +17448,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006e1960	CCountedPointer_Release_006e1960	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006e1960.cpp
 006e1ad0	`scalar_deleting_destructor'	NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\CLandscapeBackgroundPatch_vectordeletingdestructor_006e1ad0.cpp
 006e1b10	EditSetThingForEditorSetThing	CTCCameraPointScripted	__thiscall	void	2	CTCCameraPointScripted *,CThing *	1	yes	accepted									
-006e1b40	GetCurrentOrientation	CParticleEmitter	__thiscall	CRightHandedSet	1	CParticleEmitter *	1	yes	accepted									
+006e1b40	GetCurrentOrientation	NParticleEngine::CParticleEmitter	__thiscall	CRightHandedSet	1	CParticleEmitter *	1	yes	accepted									
 006e1b90	CCountedPointer_Release_006e1b90	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006e1b90.cpp
 006e1c10	__copy_ptrs	std	unknown	undefined	0		0	yes	accepted									
 006e1cc0	ScalarDeletingDtor_006e1cc0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\CLandscapeBackgroundPatch_vectordeletingdestructor_006e1cc0.cpp
@@ -34423,7 +34423,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c7e00	UnloadResource	NGameText::CTextEntry	__thiscall	bool	1	CGroupEntry *	1	yes	accepted									
 009c7e40	Unload	CDataBankTextEntry	__thiscall	void	1	CDataBankGroupEntry *	1	yes	accepted									
 009c7eb0	UnloadResource	NGameText::CGroupEntry	__thiscall	bool	1	CGroupEntry *	1	yes	accepted									
-009c7ef0	ConvertNarratorNameToIndex	CDataBank	__thiscall	long	2	CDataBank *,CCharString *	1	yes	accepted									
+009c7ef0	ConvertNarratorNameToIndex	NGameText::CDataBank	__thiscall	long	2	CDataBank *,CCharString *	1	yes	accepted									
 009c8060	CGroupEntry	NGameText::CGroupEntry	__thiscall	undefined	3	CGroupEntry *,CCountedPointer<CBankFileAsyncData> *,CDataBankGroupEntry *	0	yes	accepted									
 009c80f0	BeginLoading	NGameText::CDataBankGroupEntry	__thiscall	void	3	CDataBankGroupEntry *,ulong,CDataBank *	1	yes	accepted									
 009c8220	BeginLoadingGroup	NGameText::CDataBank	__thiscall	void	2	CDataBank *,ulong	1	yes	accepted									
@@ -49472,7 +49472,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ce7650	`scalar deleting destructor'	CSpawnedFunc<NScript::CGameflowScript>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ce\CLandscapeBackgroundPatch_vectordeletingdestructor_00ce7650.cpp
 00ce7670	Main	NScript::CGameflowScript	unknown	undefined	0		0			discovered	gapscan							
 00cef3b0	CoreQuestReminder	NScript::CGameflowScript	__thiscall	void	1	CNostro *	1	yes	accepted									
-00cef550	CheckBarrowFieldsGuards	CGameflowScript	__thiscall	void	1	CGameflowScript *	1	yes	accepted									
+00cef550	CheckBarrowFieldsGuards	NScript::CGameflowScript	__thiscall	void	1	CGameflowScript *	1	yes	accepted									
 00cef8e0	OnPersist	NScript::CGameflowScript	unknown	undefined	0		0			discovered	gapscan							
 00cef950	Alloc	NScript::CGameflowScript	__fastcall	CScriptBase *	2	CScriptDataBase *,CGameScriptInterfaceBase *	1	yes	accepted									
 00cef9a0	`scalar deleting destructor'	NScript::CGameflowScript	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ce\CThingSwitch_vectordeletingdestructor_00cef9a0.cpp
@@ -49481,7 +49481,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cefa20	RegisterMain	NScript::CGameflowAssistanceScript	unknown	undefined	0		0			discovered	gapscan							
 00cefab0	SuspendableProcess	CSpawnedFunc<NScript::CGameflowAssistanceScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ce\CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00cefab0.cpp
 00cefac0	Main	NScript::CGameflowAssistanceScript	unknown	undefined	0		0			discovered	gapscan							
-00cefcc0	Tutorial_CombatMultiplier	CGameflowAssistanceScript	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted									
+00cefcc0	Tutorial_CombatMultiplier	NScript::CGameflowAssistanceScript	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted									
 00ceffb0	Tutorial_LowHealth	NScript::CGameflowAssistanceScript	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted									
 00cf0180	Tutorial_LowMagic	NScript::CGameflowAssistanceScript	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted									
 00cf02a0	Tutorial_RenownLevelIncrease	CGameflowAssistanceScript	__thiscall	void	1	CGameflowAssistanceScript *	1	yes	accepted									
@@ -52426,7 +52426,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e1ee30	Main	NScript::CQR_EscortTraderScript::CAttackingBandit	__thiscall	void	1	CAttackingBandit *	1	yes	accepted									
 00e1f0c0	DoMission	NScript::CQR_EscortTraderScript	unknown	undefined	0		0			discovered	gapscan							
 00e1f2d0	WatchForFailure	NScript::CQR_EscortTraderScript	__thiscall	void	1	CQR_EscortTraderScript *	1	yes	accepted									
-00e1f3a0	EscortTrader	CQR_EscortTraderScript	__thiscall	void	1	CQR_EscortTraderScript *	1	yes	accepted									
+00e1f3a0	EscortTrader	NScript::CQR_EscortTraderScript	__thiscall	void	1	CQR_EscortTraderScript *	1	yes	accepted									
 00e1f3e0	Init	NScript::CQR_EscortTraderScript::CAttackingBandit	__thiscall	void	1	CAttackingBandit *	1	yes	accepted									
 00e1f5e0	SuspendableProcess	CSpawnedFunc1<NScript::CQR_EscortTraderScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00e1f620	CreateActiveEntityScript	CEntityScriptBinding<NScript::CQR_EscortTraderScript>	unknown	undefined	0		0	yes	accepted									
@@ -54348,7 +54348,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ee6e80	SuspendableProcess	CSpawnedFunc<NScript::CV_TrophyDealerScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ee\CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00ee6e80.cpp
 00ee6e90	Main	NScript::CV_TrophyDealerScript	unknown	undefined	0		0			discovered	gapscan							
 00ee7190	GetEntityScriptName	CEntityScriptBinding<NScript::CV_TrophyDealerScript>	unknown	undefined	0		0			discovered	gapscan							
-00ee71a0	HilightGuildTeleporter	CV_TrophyDealerScript	__thiscall	void	1	CV_TrophyDealerScript *	1	yes	accepted									
+00ee71a0	HilightGuildTeleporter	NScript::CV_TrophyDealerScript	__thiscall	void	1	CV_TrophyDealerScript *	1	yes	accepted									
 00ee7340	Alloc	NScript::CV_TrophyDealerScript::CTrophyDealerInCave	__thiscall	undefined	1	CTriangleList *	0	yes	accepted									
 00ee73e0	GetParentScript	NScript::CV_TrophyDealerScript::CTrophyDealerInCave	unknown	undefined	0		0			discovered	gapscan							
 00ee73f0	Init	NScript::CV_TrophyDealerScript::CTrophyDealerInCave	unknown	undefined	0		0			discovered	gapscan							
@@ -54941,7 +54941,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00eff090	RegisterMain	NScript::CTonyTestScriptsScript	__thiscall	void	1	CGlobal_WatchForHeroDeathScript *	1	yes	accepted									
 00eff120	SuspendableProcess	CSpawnedFunc<NScript::CTonyTestScriptsScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ef\SuspendableProcess_SuspendableProcess_00eff120.cpp
 00eff130	Main	NScript::CTonyTestScriptsScript	unknown	undefined	0		0			discovered	gapscan							
-00eff1c0	AddQuestsToGuild	CTonyTestScriptsScript	__thiscall	void	1	CTonyTestScriptsScript *	1	yes	accepted									
+00eff1c0	AddQuestsToGuild	NScript::CTonyTestScriptsScript	__thiscall	void	1	CTonyTestScriptsScript *	1	yes	accepted									
 00eff3e0	GetEntityScriptName	CEntityScriptBinding<NScript::CTonyTestScriptsScript>	unknown	undefined	0		0			discovered	gapscan							
 00eff3f0	Alloc	NScript::CTonyTestScriptsScript::CDummy	__thiscall	undefined	1	CTriangleList *	0	yes	accepted									
 00eff490	GetParentScript	NScript::CTonyTestScriptsScript::CDummy	unknown	undefined	0		0			discovered	gapscan							
@@ -54958,7 +54958,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00eff800	RegisterMain	NScript::CShowTargetedThingHealthScript	__thiscall	void	1	CGlobal_WatchForHeroDeathScript *	1	yes	accepted									
 00eff890	SuspendableProcess	CSpawnedFunc<NScript::CShowTargetedThingHealthScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ef\CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00eff890.cpp
 00eff8a0	Main	NScript::CShowTargetedThingHealthScript	unknown	undefined	0		0			discovered	gapscan							
-00eff930	ShowTargetedThingsHealth	CShowTargetedThingHealthScript	__thiscall	void	1	CShowTargetedThingHealthScript *	1	yes	accepted									
+00eff930	ShowTargetedThingsHealth	NScript::CShowTargetedThingHealthScript	__thiscall	void	1	CShowTargetedThingHealthScript *	1	yes	accepted									
 00effcb0	`scalar deleting destructor'	CSpawnedFunc<NScript::CShowTargetedThingHealthScript>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ef\CLandscapeBackgroundPatch_vectordeletingdestructor_00effcb0.cpp
 00effcd0	Alloc	NScript::CShowTargetedThingHealthScript	__thiscall	CActionEventBase *	4	CActionEventShot *,long,CThingCreatureBase *,CGameCameraManager *	1	yes	accepted									
 00effd10	`scalar deleting destructor'	NScript::CShowTargetedThingHealthScript	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ef\CLandscapeBackgroundPatch_vectordeletingdestructor_00effd10.cpp

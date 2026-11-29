@@ -228,3 +228,9 @@ CGameEventPackageSet	009f1750	old_spelling_census_uncompiled	RHP6-2 / R497-4	com
 CRoughFrameCounter	009f8b10	old_spelling_census_uncompiled	RHP6-2 / R497-4	compiled port passes every object gate; 38 landed rows outside the compiled census spell the generic old stand-in K::kmem
 CVertexBufferWin32	00a63140	new_name_definer	R493-1	0x00662160 already defines the PDB name (census_madeup new_def)
 CScriptThing	(32 rows)	row_local_inline	RHP7-4	the cst_wrap_a rows carry row-local copies of CScriptThing inline wrappers in several textual forms (null-test order, inline / FABLE_FORCEINLINE); retail has one inline body: move them into engine/CScriptThing.h opt-ins
+NParticleEngine::CParticleEmitter	006e1b40	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CMatrix3x4, CParticleEmitter, CRightHandedSet (the same set HEAD and new)
+NScript::CGameflowScript	00cef550	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CGameflowScript (same set)
+NScript::CGameflowAssistanceScript	00cefcc0	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CGameflowAssistanceScript (same set)
+NScript::CV_TrophyDealerScript	00ee71a0	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CScriptBase, CV_TrophyDealerScript (same set)
+NScript::CTonyTestScriptsScript	00eff1c0	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (same set)
+NScript::CShowTargetedThingHealthScript	00eff930	strict_header_policy	R502-2	NF502 p1 scope route: strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CRGBColour, CScriptThing, CShowTargetedThingHealthScript (same set)

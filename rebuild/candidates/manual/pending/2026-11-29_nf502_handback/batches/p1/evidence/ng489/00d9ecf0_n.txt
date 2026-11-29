@@ -1,0 +1,10 @@
+00d9ecf0 CMC_MinionGuard::SetTarget RELOCATION_MATCH
+OK   00bfe9bc +3f    agree_pdb        ??3@YAXPAX@Z
+OK   00d9ecf0 self   agree_pdb        ?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CQ_MinionCampScript: #include "engine/CQ_MinionCampScript.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CScriptThing: #include "engine/CScriptThing.h"
+FAIL LOCAL_CLASS CQuestCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMC_MinionGuard: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

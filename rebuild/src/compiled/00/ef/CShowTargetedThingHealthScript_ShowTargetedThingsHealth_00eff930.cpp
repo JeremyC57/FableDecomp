@@ -2,7 +2,7 @@
 // Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
 //   living thing, replace the quest-info health bar with one for the new target; when the old target dies and nothing
 //   living is targeted, remove the bar. Runs until the thread terminates.
-// Leaf: ShowTargetedThingsHealth
+// Leaf: ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EFF930, 893 bytes (+ int3 padding), plain `ret`.
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940; CBaseClass() 0x0099A2D0 / ~CBaseClass 0x0099A2E0; ~CScriptThing
@@ -82,12 +82,17 @@ inline bool operator==(const CScriptThing& a, const CScriptThing& b)
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
+// NF502 scope route: CShowTargetedThingHealthScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CShowTargetedThingHealthScript : CScriptBase {
     CGameScriptInterface* GSI;                          // +0x40
     void ShowTargetedThingsHealth();
 };
+}
+using NScript::CShowTargetedThingHealthScript;
 
-void CShowTargetedThingHealthScript::ShowTargetedThingsHealth()
+
+void NScript::CShowTargetedThingHealthScript::ShowTargetedThingsHealth()
 {
     CScriptThing target;
     CScriptThing previous;
@@ -119,3 +124,4 @@ void CShowTargetedThingHealthScript::ShowTargetedThingsHealth()
         GSI->NewScriptFrame();
     }
 }
+// Naming (NF502 scope route, R499-5): CShowTargetedThingHealthScript moved into NScript from the PDB spelling (was ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@@QAEXXZ); body unchanged

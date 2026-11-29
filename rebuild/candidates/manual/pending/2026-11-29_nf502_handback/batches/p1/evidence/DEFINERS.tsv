@@ -1,0 +1,10 @@
+address	verdict	detail
+006e1b40	PASS	HEAD [] new [] expected []; planted control FLAGS
+009c7ef0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00ac85d0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00cef550	PASS	HEAD [] new [] expected []; planted control FLAGS
+00cefcc0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00e1f3a0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00ee71a0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00eff1c0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00eff930	PASS	HEAD ['??_7CScriptThing@@6B@', '??_GCScriptThing@@UAEPAXI@Z'] new ['??_7CScriptThing@@6B@', '??_GCScriptThing@@UAEPAXI@Z'] expected ['??_7CScriptThing@@6B@', '??_GCScriptThing@@UAEPAXI@Z']; planted control FLAGS

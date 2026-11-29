@@ -1,0 +1,15 @@
+006e1b40	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
+006e9140	H copies=6 neq=0 | N copies=6 neq=0	OK	leaf ?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z
+009c7ef0	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z
+009fe440	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ
+00ac85d0	H copies=7 neq=1 | N copies=7 neq=1	OK	leaf ?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+00cef550	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ
+00cefcc0	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ
+00d3a9b0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ
+00d9ecf0	H copies=4 neq=0 | N copies=4 neq=0	OK	leaf ?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z
+00da2a20	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ
+00e1f3a0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ
+00e403d0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z
+00ee71a0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ
+00eff1c0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ
+00eff930	H copies=15 neq=0 | N copies=15 neq=0	OK	leaf ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ

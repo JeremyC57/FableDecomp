@@ -1,0 +1,17 @@
+conflicts=1 of 16; includers=0
+006e1b40	?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ	UND 006dffb0; UND 006e0230
+006e9140	?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z	UND 006e9200
+009c7ef0	?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z	UND 009c8990
+009fe440	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	CONFLICT DEF 009fe6c0; UND 009fe460
+00ac85d0	?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z	UND 00ac8680
+00b21090	?GetPointAtIndex@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVC3DVector@@JM@Z	UND 00b219a0
+00cef550	?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ	UND 00ce7670
+00cefcc0	?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ	UND 00cefac0
+00d3a9b0	?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ	UND 00d3a4a0
+00d9ecf0	?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z	UND 00d9eb30
+00da2a20	?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ	UND 00da0ef0
+00e1f3a0	?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ	UND 00e1f0c0
+00e403d0	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z	UND 00e3eb10
+00ee71a0	?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ	UND 00ee6e90
+00eff1c0	?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ	UND 00eff130
+00eff930	?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ	UND 00eff8a0

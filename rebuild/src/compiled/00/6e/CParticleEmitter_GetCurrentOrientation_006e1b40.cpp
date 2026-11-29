@@ -1,5 +1,5 @@
 // CParticleEmitter::GetCurrentOrientation() const -- returns the emitter's orientation as a CRightHandedSet: Up = row 2 and Forward = row 1 of the current Transform
-// Leaf: GetCurrentOrientation
+// Leaf: ?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E1B40, length 78 bytes (`ret 4`: hidden result pointer).
 // Callees: none (everything inline).
@@ -28,14 +28,20 @@ class CMatrix3x4 { public:
     C3DVector GetRow(long index) const { return Row[index]; }
 };
 
+// NF502 scope route: CParticleEmitter lives in NParticleEngine (the PDB spelling's scope)
+namespace NParticleEngine { 
 struct CParticleEmitter {
     virtual void v00();
     unsigned char _state[0xac];                                           // +0x04 .. +0xb0
     CMatrix3x4    Transform;                                              // +0xb0
     CRightHandedSet GetCurrentOrientation() const;
 };
+}
+using NParticleEngine::CParticleEmitter;
 
-CRightHandedSet CParticleEmitter::GetCurrentOrientation() const
+
+CRightHandedSet NParticleEngine::CParticleEmitter::GetCurrentOrientation() const
 {
     return CRightHandedSet(Transform.GetRow(2), Transform.GetRow(1));
 }
+// Naming (NF502 scope route, R499-5): CParticleEmitter moved into NParticleEngine from the PDB spelling (was ?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ); body unchanged

@@ -1,5 +1,5 @@
 // CDataBank::ConvertNarratorNameToIndex(const CCharString& name) -- index of `name` in the bank's Narrators array, or -1
-// Leaf: ConvertNarratorNameToIndex
+// Leaf: ?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009C7EF0, length 120 bytes.
 // Callees: Compare(const char*, const char*) @ 0x00411570 (`__fastcall`), reached through the inlined CCharString equality
 // (same data block, both blocks present with equal lengths, then Compare == 0 as `neg ; sbb al,al ; inc al`).
@@ -39,13 +39,18 @@ struct CCharStringArray {                          // CArray<CCharString>: first
     const CCharString& operator[](unsigned long i) const { return m_pFirst[i]; }
 };
 
+// NF502 scope route: CDataBank lives in NGameText (the PDB spelling's scope)
+namespace NGameText { 
 struct CDataBank {
     unsigned char    _pad00[0x204];
     CCharStringArray Narrators;                    // +0x204
     long ConvertNarratorNameToIndex(const CCharString& name) const;
 };
+}
+using NGameText::CDataBank;
 
-long CDataBank::ConvertNarratorNameToIndex(const CCharString& name) const
+
+long NGameText::CDataBank::ConvertNarratorNameToIndex(const CCharString& name) const
 {
     unsigned long i = 0;
     if (i < Narrators.Size()) {
@@ -60,3 +65,4 @@ long CDataBank::ConvertNarratorNameToIndex(const CCharString& name) const
     }
     return -1;
 }
+// Naming (NF502 scope route, R499-5): CDataBank moved into NGameText from the PDB spelling (was ?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z); body unchanged

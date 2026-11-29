@@ -1,0 +1,34 @@
+addr       parity           behav  name
+006e1b40   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006e1b40   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+006e1b40   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+006e1b40   MATCH            PASS   GetCurrentOrientation
+009c7ef0   RELOCATION_MATCH PASS   ConvertNarratorNameToIndex
+00ac85d0   WARN SHARED_HEADER_AVAILABLE COptimisedPrimitive (engine/COptimisedPrimitive.h)
+00ac85d0   WARN RELOC_NAME: ??0CByteArray@@QAE@KABEABUSAllocator@@@Z -> 009d2a40 labelled 'std::vector<unsigned char>::vector'
+00ac85d0   RELOCATION_MATCH PASS   CollapseSegments
+00cef550   WARN SHARED_HEADER_AVAILABLE CGameflowScript (engine/CGameflowScript.h)
+00cef550   RELOCATION_MATCH PASS   CheckBarrowFieldsGuards
+00cefcc0   WARN SHARED_HEADER_AVAILABLE CGameflowAssistanceScript (engine/CGameflowAssistanceScript.h)
+00cefcc0   RELOCATION_MATCH PASS   Tutorial_CombatMultiplier
+00e1f3a0   RELOCATION_MATCH PASS   EscortTrader
+00ee71a0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00ee71a0   WARN SHARED_HEADER_AVAILABLE CV_TrophyDealerScript (engine/CV_TrophyDealerScript.h)
+00ee71a0   RELOCATION_MATCH PASS   HilightGuildTeleporter
+00eff1c0   WARN SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (engine/CTonyTestScriptsScript.h)
+00eff1c0   RELOCATION_MATCH PASS   AddQuestsToGuild
+00eff930   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00eff930   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00eff930   WARN SHARED_HEADER_AVAILABLE CShowTargetedThingHealthScript (engine/CShowTargetedThingHealthScript.h)
+00eff930   RELOCATION_MATCH PASS   ShowTargetedThingsHealth
+
+WINS: 9
+  006e1b40 MATCH CParticleEmitter::?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
+  009c7ef0 RELOCATION_MATCH CDataBank::?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z
+  00ac85d0 RELOCATION_MATCH COptimisedPrimitive::?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+  00cef550 RELOCATION_MATCH CGameflowScript::?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ
+  00cefcc0 RELOCATION_MATCH CGameflowAssistanceScript::?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ
+  00e1f3a0 RELOCATION_MATCH CQR_EscortTraderScript::?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ
+  00ee71a0 RELOCATION_MATCH CV_TrophyDealerScript::?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ
+  00eff1c0 RELOCATION_MATCH CTonyTestScriptsScript::?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ
+  00eff930 RELOCATION_MATCH CShowTargetedThingHealthScript::?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ

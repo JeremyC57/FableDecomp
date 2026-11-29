@@ -1,0 +1,9 @@
+00e403d0 CBordelloLady::GetLHTSTag RELOCATION_MATCH
+OK   0099eae0 +3b    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f570 +32    agree_pdb        ??H@YI?AVCCharString@@ABV0@0@Z
+OK   0099f600 +25    agree_pdb        ??H@YI?AVCCharString@@ABV0@PBD@Z
+OK   0099f690 +1a    agree_pdb        ??H@YI?AVCCharString@@PBDABV0@@Z
+FAIL 00e403d0 self   split_fixable    ?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z   [landed: ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z]
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBordelloLady: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

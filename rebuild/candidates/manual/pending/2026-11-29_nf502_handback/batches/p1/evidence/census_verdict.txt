@@ -1,0 +1,17 @@
+p1: old spellings 16, BAD 0
+OK	?AddQuestsToGuild@CTonyTestScriptsScript@@QAEXXZ	NONE	
+OK	?CheckBarrowFieldsGuards@CGameflowScript@@QAEXXZ	NONE	
+OK	?CollapseSegments@COptimisedPrimitive@@QAEXM@Z	NONE	
+OK	?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z	NONE	
+OK	?EscortTrader@CQR_EscortTraderScript@@QAEXXZ	NONE	
+OK	?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ	NONE	
+OK	?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z	NONE	
+OK	?GetPointAtIndex@CSplineRandomOffsetData@@QAEXAAVC3DVector@@JM@Z	NONE	
+OK	?HilightGuildTeleporter@CV_TrophyDealerScript@@QAEXXZ	NONE	
+OK	?MakeRoundStartComment@CFH_Prisoner@@QAEXXZ	NONE	
+OK	?ResetTexture@CFrameData@@QAEXXZ	NONE	
+OK	?SetBlocked@CProng@@QAEX_N@Z	NONE	
+OK	?SetTarget@CMC_MinionGuard@@QAEXABVCScriptThing@@@Z	NONE	
+OK	?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@@QAEXXZ	NONE	
+OK	?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@QAEXXZ	NONE	
+OK	?UpdateTarget@CBriarRose@@QAE_NXZ	NONE	

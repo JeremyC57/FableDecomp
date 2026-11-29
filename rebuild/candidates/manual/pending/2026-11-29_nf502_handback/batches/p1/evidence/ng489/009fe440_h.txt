@@ -1,0 +1,10 @@
+009fe440 CGraphicInfoFrame::CFrameData::ResetTexture RELOCATION_MATCH
+FAIL 009fe440 self   split_fixable    ?ResetTexture@CFrameData@@QAEXXZ   [landed: ?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ]
+OK   00a00b90 +f     agree_pdb        ?UnInitialise@CGraphicFrame@@QAEXXZ
+OK   00a69ad0 +7     agree_pdb        ?Release@CManagedTexture@@QAE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicFrame: #include "engine/CGraphicFrame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CManagedTexture: #include "engine/CManagedTexture.h"
+FAIL LOCAL_CLASS SubA: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SubB: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFrameData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,8 @@
+class	address	debt	rule
+NParticleEngine::CParticleEmitter	006e1b40	strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CMatrix3x4, CParticleEmitter, CRightHandedSet (the same set HEAD and new)	RHP6-1
+QuadricOptimiserInternals::COptimisedPrimitive	00ac85d0	strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE COptimisedPrimitive (same set); pk: 1 NEQ pick-any copy at HEAD and new (7 copies, count unchanged, not leaf-reached: objgate ALL_EQ)	RHP6-1, RHP6-4
+NScript::CGameflowScript	00cef550	strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CGameflowScript (same set)	RHP6-1
+NScript::CGameflowAssistanceScript	00cefcc0	strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CGameflowAssistanceScript (same set)	RHP6-1
+NScript::CV_TrophyDealerScript	00ee71a0	strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CScriptBase, CV_TrophyDealerScript (same set)	RHP6-1
+NScript::CTonyTestScriptsScript	00eff1c0	strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CTonyTestScriptsScript (same set)	RHP6-1
+NScript::CShowTargetedThingHealthScript	00eff930	strict HEADER_POLICY -> HEADER_POLICY; SHARED_HEADER_AVAILABLE CRGBColour, CScriptThing, CShowTargetedThingHealthScript (same set)	RHP6-1

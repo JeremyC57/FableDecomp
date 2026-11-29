@@ -1,0 +1,10 @@
+address	catalog_now	catalog_new	note
+006e1b40	CParticleEmitter	NParticleEngine::CParticleEmitter	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+009c7ef0	CDataBank	NGameText::CDataBank	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+00ac85d0	COptimisedPrimitive	QuadricOptimiserInternals::COptimisedPrimitive	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+00cef550	CGameflowScript	NScript::CGameflowScript	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+00cefcc0	CGameflowAssistanceScript	NScript::CGameflowAssistanceScript	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+00e1f3a0	CQR_EscortTraderScript	NScript::CQR_EscortTraderScript	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+00ee71a0	CV_TrophyDealerScript	NScript::CV_TrophyDealerScript	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+00eff1c0	CTonyTestScriptsScript	NScript::CTonyTestScriptsScript	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)
+00eff930	CShowTargetedThingHealthScript	NScript::CShowTargetedThingHealthScript	NF502 p1 scope route (RHP6-7: Module relabel to the PDB scope; source file names unchanged)

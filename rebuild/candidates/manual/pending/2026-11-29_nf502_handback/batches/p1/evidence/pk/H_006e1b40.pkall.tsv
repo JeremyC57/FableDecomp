@@ -1,0 +1,5 @@
+# leaf ?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ
+# leaf ?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00487050	b,c	pickany	46	46	n	n	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?GetRow@CMatrix3x4@@QBE?AVC3DVector@@J@Z

@@ -738,3 +738,18 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       such class descends from the slot's class (checked in rtti-vtables-full.tsv).
     - A "callee check" that compares HEAD v new relocation pairs is differential. It shows a port adds no wrong binding, not that the
       bindings are right. Report both the differential and the absolute check.
+  - **R502 (NF502, the scope route and the initializer anchor):**
+    - R502-1: the 40 generator-ready scope rows run in one batch (R499-1). The other 106 go to holds with NF502's routes; the scope route
+      is not briefed again.
+    - R502-2: a local model inside its PDB namespace is accepted when every symbol the new object gains is a PDB name (R499-3b). Rows
+      graded strict HEADER_POLICY on both sides are booked as debt by class.
+    - R502-3: when the mangling cannot tell a namespace from an outer class, N is an outer class when any PDB set has a layout,
+      constructor, destructor or vftable for it, and a namespace otherwise. The choice changes no symbol; record it in the row.
+    - R502-4: the initializer anchor lands as its own `tools:` commit. A row is anchored only when its proc is in that object and no
+      other object in both PDB object lists, the row binds exactly one datum, that datum is the proc's X, and the row's text hash
+      matches.
+    - R502-5: the chain rule (initializer -> thunk -> datum) lands now. A thunk is done when the tracker's own status at the thunk's
+      address is done.
+    - R502-6: the anchor's X names the initialized datum only, never a stand-in input the initializer reads.
+    - R502-7: a stand-in thunk self is never done. The thunk becomes an `_$E<n>` self, as an Option S thin row on its initializer where
+      the source form would otherwise define a datum twice.

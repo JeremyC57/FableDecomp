@@ -1,0 +1,9 @@
+006e1b40	?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ	?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
+009c7ef0	?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z	?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z
+00ac85d0	?CollapseSegments@COptimisedPrimitive@@QAEXM@Z	?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+00cef550	?CheckBarrowFieldsGuards@CGameflowScript@@QAEXXZ	?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ
+00cefcc0	?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@QAEXXZ	?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ
+00e1f3a0	?EscortTrader@CQR_EscortTraderScript@@QAEXXZ	?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ
+00ee71a0	?HilightGuildTeleporter@CV_TrophyDealerScript@@QAEXXZ	?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ
+00eff1c0	?AddQuestsToGuild@CTonyTestScriptsScript@@QAEXXZ	?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ
+00eff930	?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@@QAEXXZ	?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ

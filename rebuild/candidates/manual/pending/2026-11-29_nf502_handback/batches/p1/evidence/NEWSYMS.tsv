@@ -1,0 +1,10 @@
+address	verdict	detail
+006e1b40	PASS	new symbols 1: ?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ
+009c7ef0	PASS	new symbols 1: ?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z
+00ac85d0	PASS	new symbols 1: ?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+00cef550	PASS	new symbols 1: ?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ
+00cefcc0	PASS	new symbols 1: ?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ
+00e1f3a0	PASS	new symbols 1: ?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ
+00ee71a0	PASS	new symbols 1: ?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ
+00eff1c0	PASS	new symbols 1: ?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ
+00eff930	PASS	new symbols 1: ?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ

@@ -1,0 +1,22 @@
+status changes: {('split_fixable', 'catalog_standin'): 6, ('standin', 'agree_std'): 14, ('split_fixable', 'agree_pdb'): 1}
+   0043368c split_fixable -> agree_pdb
+   0049d830 split_fixable -> catalog_standin
+   006cba00 split_fixable -> catalog_standin
+   007330f0 split_fixable -> catalog_standin
+   00733230 split_fixable -> catalog_standin
+   009ea550 split_fixable -> catalog_standin
+   00a9d740 split_fixable -> catalog_standin
+   0121ab3f standin -> agree_std
+   0121ab5a standin -> agree_std
+   0121ab77 standin -> agree_std
+   0121abb1 standin -> agree_std
+   0121abce standin -> agree_std
+   0121abeb standin -> agree_std
+   0121e0e0 standin -> agree_std
+   0121e100 standin -> agree_std
+   0121e120 standin -> agree_std
+   0121ed00 standin -> agree_std
+   0121ed20 standin -> agree_std
+   01224680 standin -> agree_std
+   012246a0 standin -> agree_std
+   012246c0 standin -> agree_std

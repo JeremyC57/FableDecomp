@@ -1,0 +1,33 @@
+symbol	status	addresses	locked_not_compiled
+?GetCurrentOrientation@CParticleEmitter@@QBE?AVCRightHandedSet@@XZ	NONE		
+?GetCurrentOrientation@CParticleEmitter@NParticleEngine@@QBE?AVCRightHandedSet@@XZ	REFS	006dffb0,006e0230	
+?SetBlocked@CProng@@QAEX_N@Z	NONE		
+?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z	REFS	006e9200	
+?ConvertNarratorNameToIndex@CDataBank@@QBEJABVCCharString@@@Z	NONE		
+?ConvertNarratorNameToIndex@CDataBank@NGameText@@QBEJABVCCharString@@@Z	REFS	009c8990	
+?ResetTexture@CFrameData@@QAEXXZ	NONE		
+?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	REFS	009fe6c0,009fe460	
+?CollapseSegments@COptimisedPrimitive@@QAEXM@Z	NONE		
+?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z	REFS	00ac8680	
+?GetPointAtIndex@CSplineRandomOffsetData@@QAEXAAVC3DVector@@JM@Z	NONE		
+?GetPointAtIndex@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVC3DVector@@JM@Z	REFS	00b219a0	
+?CheckBarrowFieldsGuards@CGameflowScript@@QAEXXZ	NONE		
+?CheckBarrowFieldsGuards@CGameflowScript@NScript@@QAEXXZ	REFS	00ce7670	
+?Tutorial_CombatMultiplier@CGameflowAssistanceScript@@QAEXXZ	NONE		
+?Tutorial_CombatMultiplier@CGameflowAssistanceScript@NScript@@QAEXXZ	REFS	00cefac0	
+?MakeRoundStartComment@CFH_Prisoner@@QAEXXZ	NONE		
+?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ	REFS	00d3a4a0	
+?SetTarget@CMC_MinionGuard@@QAEXABVCScriptThing@@@Z	NONE		
+?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z	REFS	00d9eb30	
+?UpdateTarget@CBriarRose@@QAE_NXZ	NONE		
+?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ	REFS	00da0ef0	
+?EscortTrader@CQR_EscortTraderScript@@QAEXXZ	NONE		
+?EscortTrader@CQR_EscortTraderScript@NScript@@QAEXXZ	REFS	00e1f0c0	
+?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z	NONE		
+?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z	REFS	00e3eb10	
+?HilightGuildTeleporter@CV_TrophyDealerScript@@QAEXXZ	NONE		
+?HilightGuildTeleporter@CV_TrophyDealerScript@NScript@@QAEXXZ	REFS	00ee6e90	
+?AddQuestsToGuild@CTonyTestScriptsScript@@QAEXXZ	NONE		
+?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ	REFS	00eff130	
+?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@@QAEXXZ	NONE		
+?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ	REFS	00eff8a0	

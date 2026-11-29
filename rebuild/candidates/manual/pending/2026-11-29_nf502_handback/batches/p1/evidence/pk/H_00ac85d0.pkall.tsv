@@ -1,0 +1,9 @@
+# leaf ?CollapseSegments@COptimisedPrimitive@@QAEXM@Z
+# leaf ?CollapseSegments@COptimisedPrimitive@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CByteArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??ACByteArray@@QAEAAEK@Z
+NEQ	NEQ	009d2a40	a,b	strong	43	101	y	y	??0CByteArray@@QAE@KABEABUSAllocator@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCOptimisedFace@QuadricOptimiserInternals@@@@QAEAAVCOptimisedFace@QuadricOptimiserInternals@@I@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@M@@QAEAAMI@Z

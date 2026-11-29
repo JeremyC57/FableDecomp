@@ -5,6 +5,7 @@
 // Shape: seven copies of the CQ_OrchardFarmRaidScript::ReplaceQuestCards statement (0x00DD0EB0): both string
 // arguments are implicit conversion temporaries built right to left (quest name first), then the two `false`
 // pushes, then the virtual call; the temporaries die at the end of each statement, alternating the two 4-byte slots.
+// Leaf: ?AddQuestsToGuild@CTonyTestScriptsScript@NScript@@QAEXXZ
 class CCharString { public:                                     // 4 bytes: the shared string block pointer
     void* PStringData;
     CCharString(const char* text, long length = -1);     // 0x0099EBF0
@@ -23,11 +24,16 @@ struct CQuestScriptBase : CScriptBase {                  // retail 0x48 bytes
     void*                 Owner;                         // +0x44
 };
 
+// NF502 scope route: CTonyTestScriptsScript lives in NScript (the PDB spelling's scope)
+namespace NScript { 
 struct CTonyTestScriptsScript : CQuestScriptBase {
     void AddQuestsToGuild();
 };
+}
+using NScript::CTonyTestScriptsScript;
 
-void CTonyTestScriptsScript::AddQuestsToGuild()
+
+void NScript::CTonyTestScriptsScript::AddQuestsToGuild()
 {
     GSI->AddQuestCard("OBJECT_QUEST_CARD_ARENA", "Q_Arena", false, false);
     GSI->AddQuestCard("OBJECT_QUEST_CARD_WASP_MENACE", "Q_WaspBoss", false, false);
@@ -37,3 +43,4 @@ void CTonyTestScriptsScript::AddQuestsToGuild()
     GSI->AddQuestCard("OBJECT_QUEST_CARD_DARKWOOD_TRADER_ESCORT", "Q_TraderEscort", false, false);
     GSI->AddQuestCard("OBJECT_QUEST_CARD_HOBBE_CONTEST", "Q_HobbeContest", false, false);
 }
+// Naming (NF502 scope route, R499-5): CTonyTestScriptsScript moved into NScript from the PDB spelling (was ?AddQuestsToGuild@CTonyTestScriptsScript@@QAEXXZ); body unchanged
