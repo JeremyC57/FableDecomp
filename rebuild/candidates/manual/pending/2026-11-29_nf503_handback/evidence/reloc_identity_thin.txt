@@ -1,0 +1,5 @@
+01228bb0	hard=none	pairs=[('??3@YAXPAX@Z', '00bfe9bc'), ('?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A', '013b8998')]
+0122abb0	hard=none	pairs=[('??3@YAXPAX@Z', '00bfe9bc'), ('?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A', '013d2e1c')]
+0122a700	hard=none	pairs=[('??3@YAXPAX@Z', '00bfe9bc'), ('?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A', '013ca7f8')]
+0122ab70	hard=none	pairs=[('??3@YAXPAX@Z', '00bfe9bc'), ('?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A', '013d2e14')]
+0122abf0	hard=none	pairs=[('??3@YAXPAX@Z', '00bfe9bc'), ('?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A', '013d2e24')]

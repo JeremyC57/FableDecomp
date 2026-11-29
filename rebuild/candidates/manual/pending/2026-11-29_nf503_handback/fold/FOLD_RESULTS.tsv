@@ -1,0 +1,50 @@
+address	kept(self)	folded	verdict	body_B_object	detail
+004382c0	?PrepareForLoad@CPlayerGui@@QAEXXZ	?ForceClearGui@CPlayerGui@@QAEXXZ	RESEARCH	-	A EQ B NO_DEFINER
+0043e1c0	?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	RESEARCH	00655eea	A EQ B SIZE 44v53
+00448380	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	??4?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@QAEAAU01@ABU01@@Z	FOLD	00448e90	A EQ B EQ; same masked sha1 0b0af03f7722 / 0b0af03f7722, 1 relocations same targets
+0046fece	??0CIndexBuffer@@QAE@XZ	??0CAppearanceModifierGraphics@@QAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+004ea2ae	??0CIndexBuffer@@QAE@XZ	??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+004fcfe0	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	RESEARCH	-	A EQ B NO_DEFINER
+004fcfe0	?SetMapAsChanged@CEditWorldMap_Methods@@QAEXHD@Z	?SetMapAsLoading@CWorldMap@@QAEXJ_N@Z	RESEARCH	-	A EQ B NO_DEFINER
+00513700	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@ABV01@@Z	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00515ad0	??0?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAE@I@Z	??0?$CArray@VCMapInfo@@@@QAE@I@Z	RESEARCH	-	A EQ B NO_DEFINER
+005295b0	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@E@@QAEAAV0@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+0052c7e0	?Update@CChangingStateComponent@NUISystem@@QAEXM@Z	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	RESEARCH	-	A EQ B NO_DEFINER
+0052c7e0	?Update@CChangingStateComponent@NUISystem@@QAEXM@Z	?Update@CComponent@NUISystem@@UAEXM@Z	RESEARCH	-	A EQ B NO_DEFINER
+00533cc0	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RESEARCH	-	A EQ B NO_DEFINER
+005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ	RESEARCH	005c1946	A EQ B BYTES_DIFF
+00675230	??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+006755a0	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+006b6840	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z	??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@ABV01@@Z	RESEARCH	-	A EQ B NO_DEFINER
+006f0810	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+006f15e0	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	??$iter_swap@PAVCProng@CDefendingCombatantInfo@@PAV12@@std@@YIXPAVCProng@CDefendingCombatantInfo@@0@Z	RESEARCH	-	A EQ B NO_DEFINER
+0076d7b0	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	RESEARCH	-	A EQ B NO_DEFINER
+007c2930	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z	FOLD	00955c90	A EQ B EQ; same masked sha1 2e525a6a04c1 / 2e525a6a04c1, 4 relocations same targets
+0082cac0	??0CEditPrimitiveStats@@QAE@ABV0@@Z	??0CMinimapData@@QAE@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+008899c0	??0?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z	??0CEnvironmentThemeSetDay@NEnvironmentInternal@@QAE@ABV01@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00889f00	??4?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@QAEAAV01@ABV01@@Z	??4CEnvironmentThemeSetDay@NEnvironmentInternal@@QAEAAV01@ABV01@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00930d20	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	FOLD	00932b50	A EQ B EQ; same masked sha1 2e525a6a04c1 / 2e525a6a04c1, 4 relocations same targets
+00993b10	??1CDataStream@@UAE@XZ	??1CDataInputStream@@UAE@XZ	RESEARCH	00a4fe60	A EQ B SIZE 5v11
+0099a300	??1CBaseClassNonCopyable@@MAE@XZ	??1CAFile@@UAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+0099a300	??1CBaseClassNonCopyable@@MAE@XZ	??1CTCParamsPhysicsBase@@UAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+009d5060	?SetString@CDefString@@QAEXABVCCharString@@@Z	??0CDefString@@QAE@ABVCCharString@@@Z	RESEARCH	-	A EQ B NO_DEFINER
+009e6530	??MCCharString@@QBE_NABV0@@Z	?FastCompare@CCharString@@QBE_NABV1@@Z	RESEARCH	-	A EQ B NO_DEFINER
+009f6a70	??1?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ	??1CInputEventPackage@@QAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+009fc150	?FrameEnd@CResourceList@@QAEXXZ	?FrameEnd@CPreallocTexturePool@@QAEXXZ	RESEARCH	-	A EQ B NO_DEFINER
+00a3cdd0	??0?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VC3DAnimationStateAlpha@@@@QAE@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00a46790	??4?$vector@VC3DSkeletalBoneMorph@@V?$allocator@VC3DSkeletalBoneMorph@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@VC3DSkeletalBoneMorph@@@@QAEAAV0@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00a49c60	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z	??0CLipSyncFrameData@@QAE@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00a55500	?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z	?reserve@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXI@Z	RESEARCH	-	A BUILD_FAIL B NO_DEFINER
+00a5e0a0	??0?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VCDataElement@CVertexStreamFormat@@@@QAE@ABV0@@Z	RESEARCH	-	A BUILD_FAIL B NO_DEFINER
+00a5e2e0	??4?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@U_D3DVERTEXELEMENT9@@@@QAEAAV0@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00a62960	??1CCriticalSectionLock@@QAE@XZ	?Release@CCriticalSectionLock@@QAEXXZ	RESEARCH	-	A EQ B NO_DEFINER
+00a87090	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV01@@Z	??0?$CArray@G@@QAE@ABV0@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00ae5d80	??0?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAE@ABV01@@Z	??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z	RESEARCH	-	A BUILD_FAIL B NO_DEFINER
+00af0710	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCGuiVarTransferBase@@@@SIXPAX@Z	RESEARCH	00aeef40	A EQ B SIZE 8v11
+00af0710	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@SIXPAX@Z	FOLD	00aef1f0	A EQ B EQ; same masked sha1 1b71ebfa34cc / 1b71ebfa34cc, 0 relocations same targets
+00bfea30	__chkstk	__alloca_probe	RESEARCH	-	A NOT_DEFINED B NO_DEFINER
+00cbd510	??1CRecordSet_00cbd510@@UAE@XZ	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+00cbd510	??1CRecordSet_00cbd510@@UAE@XZ	??1CScriptBase@@UAE@XZ	RESEARCH	-	A EQ B NO_DEFINER
+00f3b640	??4?$vector@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z	??4?$CArray@G@@QAEAAV0@ABV0@@Z	FOLD	00f3b970	A EQ B EQ; same masked sha1 ed459126d64b / ed459126d64b, 5 relocations same targets
+00519970	?_M_erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@Z	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@@Z	RESEARCH	-	A EQ B NO_DEFINER
+00990a10	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@2@0@Z	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@2@0@Z	RESEARCH	-	A EQ B NO_DEFINER

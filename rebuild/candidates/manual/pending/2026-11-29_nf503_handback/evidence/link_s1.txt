@@ -1,0 +1,109 @@
+## HEAD set (35 objects): 00438770/work 004d4428/work 004d4458/work 004deacf/work 006e8560/work 00780540/work 008f8370/work 008f8440/work 00aeb4a0/work 00af5870/work 00b102c0/work 00b21160/work 00b21c90/work 00cf02a0/work 00d150f0/work 00d151d0/work 00d17340/work 00d38000/work 00d387a0/work 00dccf30/work 00dd5860/work 00e27ac0/work 00e2ba50/work 00e44a40/work 00e44cc0/work 00e72f00/work 00e81a60/work 00e81ad0/work 00e9a270/work 00ea4de0/work 00ee8fe0/work 00eeed20/work 00f02100/work 00f079d0/work 00f35ed0/work
+duplicates 1
+  DUP 00e81ad0.obj : warning LNK4006: "public: bool __thiscall CFishCompOrganiser::CheckForFish(void)" (?CheckForFish@CFishCompOrganiser@@QAE_NXZ) already defined in 00e81a60.obj; second definition ignored
+DEFINED ?CTCGraphicAppearanceStaticMeshFadeOutOnProximity_Alloc@@YIPAUCTCGraphicAppearanceStaticMeshFadeOutOnProximity@@PAVCThing@@@Z in 004d4458.obj
+DEFINED ?CTCGraphicAppearanceStaticMesh_Alloc@@YIPAUCTCGraphicAppearanceStaticMesh@@PAVCThing@@@Z in 004d4428.obj
+DEFINED ?CTCShotDefinitionNymphFun_Alloc@@YIPAUCTCShotDefinitionNymphFun@@PAVCThing@@@Z in 004deacf.obj
+DEFINED ?CheckForFish@CFishCompOrganiser@@QAE_NXZ in 00e81a60.obj
+DEFINED ?CheckReadSize@LSocket@@QAEKXZ in 008f8370.obj
+DEFINED ?DressedAsBandit@CDF_ThreeSuits@@QAE_NXZ in 00e72f00.obj
+DEFINED ?EndMission@CQ_CinemaTestScript@@QAEXXZ in 00f02100.obj
+DEFINED ?GetRandomRadius@CPSCEmitterGeneric@@QBEMPAK@Z in 00b102c0.obj
+DEFINED ?Initialise@CPerlinNoise@@QAEXK@Z in 00f35ed0.obj
+DEFINED ?IsHeroWearingBeard@CV_BordelloScript@@QAE_NXZ in 00e44a40.obj
+DEFINED ?IsHeroWearingTash@CV_BordelloScript@@QAE_NXZ in 00e44cc0.obj
+DEFINED ?Kill@CParticleSystem@@QAEXXZ in 00af5870.obj
+DEFINED ?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z in 00dd5860.obj
+DEFINED ?MakeRandomComment@CLostTraderTrader@@QAEXXZ in 00ea4de0.obj
+DEFINED ?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z in 00b21c90.obj
+DEFINED ?SetAsBurning@CFirePoint@@QAEXXZ in 00780540.obj
+DEFINED ?SwitchBanditAllegience@CAT_BanditAlly@@QAEXXZ in 00f079d0.obj
+DEFINED ?TestForLampOff@CTestTheInventoryScript@@QAEXXZ in 00eeed20.obj
+DEFINED ?TryToSendDataFromQueue@LSocket@@QAE_NXZ in 008f8440.obj
+DEFINED ?TurnIntoAMoonSign@CPuzzleBlockSun@@QAEX_N@Z in 00d387a0.obj
+DEFINED ?TurnIntoASunSign@CPuzzleBlockMoon@@QAEX_N@Z in 00d38000.obj
+DEFINED ?Tutorial_RenownLevelIncrease@CGameflowAssistanceScript@@QAEXXZ in 00cf02a0.obj
+DEFINED ?Update@CCombatWheel@@QAEXXZ in 006e8560.obj
+DEFINED ?Update@CParticleEmitterManager@@QAEX_N@Z in 00aeb4a0.obj
+DEFINED ?Update@CScreenMessage@@QAEXXZ in 00438770.obj
+DEFINED ?Update@CSplineRandomOffsetData@@QAEXXZ in 00b21160.obj
+DEFINED ?WaitForPieceOver@CQS_GuardianTrophyDealerInfoScript@@QAEXXZ in 00e27ac0.obj
+DEFINED ?WatchForAllGruntsKilled@CQ_BountyHuntScript@@QAEXXZ in 00d17340.obj
+DEFINED ?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@@QAEXXZ in 00d151d0.obj
+DEFINED ?WatchForExternalScriptDeactivation@CQ_OrchardFarmRaidScript@@QAEXXZ in 00dccf30.obj
+DEFINED ?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@@QAEXXZ in 00ee8fe0.obj
+DEFINED ?WatchForHeroEnteringCave@CV_HeroDuelScript@@QAEXXZ in 00e9a270.obj
+DEFINED ?WatchForQuestFinished@CV_AmbushScamScript@@QAEXXZ in 00e2ba50.obj
+DEFINED ?WatchForQuestSuccess@CQ_BountyHuntScript@@QAEXXZ in 00d150f0.obj
+## new set (35 objects): 00438770/work 004d4428/work 004d4458/work 004deacf/work 006e8560/work 00780540/work 008f8370/work 008f8440/work 00aeb4a0/work 00af5870/work 00b102c0/work 00b21160/work 00b21c90/work 00cf02a0/work 00d150f0/work 00d151d0/work 00d17340/work 00d38000/work 00d387a0/work 00dccf30/work 00dd5860/work 00e27ac0/work 00e2ba50/work 00e44a40/work 00e44cc0/work 00e72f00/work 00e81a60/work 00e81ad0/work 00e9a270/work 00ea4de0/work 00ee8fe0/work 00eeed20/work 00f02100/work 00f079d0/work 00f35ed0/work
+duplicates 0
+DEFINED ?Alloc@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4428.obj
+DEFINED ?Alloc@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z in 004d4458.obj
+DEFINED ?Alloc@CTCShotDefinitionNymphFun@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z in 004deacf.obj
+DEFINED ?CheckForFish@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAE_NXZ in 00e81ad0.obj
+DEFINED ?CheckReadSize@LSocket@LHNetworkLib@@QAEKXZ in 008f8370.obj
+DEFINED ?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ in 00e72f00.obj
+DEFINED ?EndMission@CQ_CinemaTestScript@NScript@@QAEXXZ in 00f02100.obj
+DEFINED ?GetRandomRadius@CPSCEmitterGeneric@NParticleEngine@@ABEMPAK@Z in 00b102c0.obj
+DEFINED ?Initialise@CPerlinNoise@NFractal@@QAEXK@Z in 00f35ed0.obj
+DEFINED ?IsHeroWearingBeard@CV_BordelloScript@NScript@@QAE_NXZ in 00e44a40.obj
+DEFINED ?IsHeroWearingTash@CV_BordelloScript@NScript@@QAE_NXZ in 00e44cc0.obj
+DEFINED ?Kill@CParticleSystem@NParticleEngine@@QAEXXZ in 00af5870.obj
+DEFINED ?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z in 00dd5860.obj
+DEFINED ?MakeRandomComment@CLostTraderTrader@CV_LostTraderScript@NScript@@AAEXXZ in 00ea4de0.obj
+DEFINED ?ReadBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z in 00b21c90.obj
+DEFINED ?SetAsBurning@CFirePoint@NFire@@QAEXXZ in 00780540.obj
+DEFINED ?SwitchBanditAllegience@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@AAEXXZ in 00f079d0.obj
+DEFINED ?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ in 00eeed20.obj
+DEFINED ?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ in 008f8440.obj
+DEFINED ?TurnIntoAMoonSign@CPuzzleBlockSun@CQ_FireHeartScript@NScript@@AAEX_N@Z in 00d387a0.obj
+DEFINED ?TurnIntoASunSign@CPuzzleBlockMoon@CQ_FireHeartScript@NScript@@AAEX_N@Z in 00d38000.obj
+DEFINED ?Tutorial_RenownLevelIncrease@CGameflowAssistanceScript@NScript@@QAEXXZ in 00cf02a0.obj
+DEFINED ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ in 006e8560.obj
+DEFINED ?Update@CParticleEmitterManager@NParticleEngine@@QAEX_N@Z in 00aeb4a0.obj
+DEFINED ?Update@CScreenMessage@NPlayerGui@@QAEXXZ in 00438770.obj
+DEFINED ?Update@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXXZ in 00b21160.obj
+DEFINED ?WaitForPieceOver@CQS_GuardianTrophyDealerInfoScript@NScript@@QAEXXZ in 00e27ac0.obj
+DEFINED ?WatchForAllGruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ in 00d17340.obj
+DEFINED ?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@NScript@@QAEXXZ in 00d151d0.obj
+DEFINED ?WatchForExternalScriptDeactivation@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ in 00dccf30.obj
+DEFINED ?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@NScript@@QAEXXZ in 00ee8fe0.obj
+DEFINED ?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ in 00e9a270.obj
+DEFINED ?WatchForQuestFinished@CV_AmbushScamScript@NScript@@QAEXXZ in 00e2ba50.obj
+DEFINED ?WatchForQuestSuccess@CQ_BountyHuntScript@NScript@@QAEXXZ in 00d150f0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CTCGraphicAppearanceStaticMeshFadeOutOnProximity_Alloc@@YIPAUCTCGraphicAppearanceStaticMeshFadeOutOnProximity@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCGraphicAppearanceStaticMesh_Alloc@@YIPAUCTCGraphicAppearanceStaticMesh@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCShotDefinitionNymphFun_Alloc@@YIPAUCTCShotDefinitionNymphFun@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CheckForFish@CFishCompOrganiser@@QAE_NXZ
+RESOLVED_TO_GONE ?CheckReadSize@LSocket@@QAEKXZ
+RESOLVED_TO_GONE ?DressedAsBandit@CDF_ThreeSuits@@QAE_NXZ
+RESOLVED_TO_GONE ?EndMission@CQ_CinemaTestScript@@QAEXXZ
+RESOLVED_TO_GONE ?GetRandomRadius@CPSCEmitterGeneric@@QBEMPAK@Z
+RESOLVED_TO_GONE ?Initialise@CPerlinNoise@@QAEXK@Z
+RESOLVED_TO_GONE ?IsHeroWearingBeard@CV_BordelloScript@@QAE_NXZ
+RESOLVED_TO_GONE ?IsHeroWearingTash@CV_BordelloScript@@QAE_NXZ
+RESOLVED_TO_GONE ?Kill@CParticleSystem@@QAEXXZ
+RESOLVED_TO_GONE ?MakePrisonerComment@CQ_PrisonEscapeRescueMotherScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z
+RESOLVED_TO_GONE ?MakeRandomComment@CLostTraderTrader@@QAEXXZ
+RESOLVED_TO_GONE ?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z
+RESOLVED_TO_GONE ?SetAsBurning@CFirePoint@@QAEXXZ
+RESOLVED_TO_GONE ?SwitchBanditAllegience@CAT_BanditAlly@@QAEXXZ
+RESOLVED_TO_GONE ?TestForLampOff@CTestTheInventoryScript@@QAEXXZ
+RESOLVED_TO_GONE ?TryToSendDataFromQueue@LSocket@@QAE_NXZ
+RESOLVED_TO_GONE ?TurnIntoAMoonSign@CPuzzleBlockSun@@QAEX_N@Z
+RESOLVED_TO_GONE ?TurnIntoASunSign@CPuzzleBlockMoon@@QAEX_N@Z
+RESOLVED_TO_GONE ?Tutorial_RenownLevelIncrease@CGameflowAssistanceScript@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CCombatWheel@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CParticleEmitterManager@@QAEX_N@Z
+RESOLVED_TO_GONE ?Update@CScreenMessage@@QAEXXZ
+RESOLVED_TO_GONE ?Update@CSplineRandomOffsetData@@QAEXXZ
+RESOLVED_TO_GONE ?WaitForPieceOver@CQS_GuardianTrophyDealerInfoScript@@QAEXXZ
+RESOLVED_TO_GONE ?WatchForAllGruntsKilled@CQ_BountyHuntScript@@QAEXXZ
+RESOLVED_TO_GONE ?WatchForEnableFisherCreekHutDoor@CQ_BountyHuntScript@@QAEXXZ
+RESOLVED_TO_GONE ?WatchForExternalScriptDeactivation@CQ_OrchardFarmRaidScript@@QAEXXZ
+RESOLVED_TO_GONE ?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@@QAEXXZ
+RESOLVED_TO_GONE ?WatchForHeroEnteringCave@CV_HeroDuelScript@@QAEXXZ
+RESOLVED_TO_GONE ?WatchForQuestFinished@CV_AmbushScamScript@@QAEXXZ
+RESOLVED_TO_GONE ?WatchForQuestSuccess@CQ_BountyHuntScript@@QAEXXZ
+LK_DONE

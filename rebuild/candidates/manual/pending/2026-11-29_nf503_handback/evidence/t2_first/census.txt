@@ -1,0 +1,8 @@
+01224080/0122a700	old identifiers ['CStatic_0122a700', 'Release_013ca7f8', 'g_CStatic_0122a700_0122a700', 'g_pointer_013ca7f8']: source/test hits outside the unit none; table lines outside the unit none	new datum ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A: other landed definers none
+01224080/0122a700	vftable / deleting-dtor definers HEAD none NEW none: EQUAL; planted control FLAGS
+012244b0/0122ab70	old identifiers ['CStatic_0122ab70', 'Release_013d2e14', 'g_CStatic_0122ab70_0122ab70', 'g_pointer_013d2e14']: source/test hits outside the unit none; table lines outside the unit none	new datum ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A: other landed definers none
+012244b0/0122ab70	vftable / deleting-dtor definers HEAD none NEW none: EQUAL; planted control FLAGS
+012244d0/0122abf0	old identifiers ['CStatic_0122abf0', 'Release_013d2e24', 'g_CStatic_0122abf0_0122abf0', 'g_pointer_013d2e24']: source/test hits outside the unit none; table lines outside the unit none	new datum ?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A: other landed definers none
+012244d0/0122abf0	vftable / deleting-dtor definers HEAD none NEW none: EQUAL; planted control FLAGS
+012244e0/0122ac30	old identifiers ['CStatic_0122ac30', 'Release_013d2e2c', 'g_CStatic_0122ac30_0122ac30', 'g_pointer_013d2e2c']: source/test hits outside the unit none; table lines outside the unit none	new datum ?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A: other landed definers none
+012244e0/0122ac30	vftable / deleting-dtor definers HEAD none NEW none: EQUAL; planted control FLAGS

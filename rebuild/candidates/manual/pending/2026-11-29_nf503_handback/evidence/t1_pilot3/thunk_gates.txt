@@ -1,0 +1,39 @@
+## owner 0121a3a0 thin 01228bb0 datum 013b8998
+  0121a3a0 vland: PASS HEAD ('RELOCATION_MATCH', 'PASS') NEW ('RELOCATION_MATCH', 'PASS')
+  0121a3a0 vland_strict_leaf: PASS NEW owner LANDVERIFY_STRICT_LEAF=1: ('RELOCATION_MATCH', 'PASS')
+  01228bb0 vland_strict_leaf: PASS HEAD ('RELOCATION_MATCH', 'PASS') NEW (strict leaf, Leaf _$E2) ('RELOCATION_MATCH', 'PASS'); NEW warnings []
+  0121a3a0 strict_r449d: PASS HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+  01228bb0 strict_r449d: PASS HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+  0121a3a0 one_pair: PASS NEW object _$E symbols ['_$E1', '_$E2']
+  0121a3a0 objgate_E1: PASS _$E1 bytes + relocation offsets/types equal HEAD v NEW: True; NEW _$E1 relocations ['_$E2', '_atexit']; HEAD ['_$E2', '_atexit']
+  0121a3a0 drectve: PASS .drectve equal [True]
+  0121a3a0 def_datum: PASS DEF gained ['??0?$CCountedPointer@VCFontBank@@@@QAE@XZ', '??1?$CCountedPointer@VCFontBank@@@@QAE@XZ', '?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A'] lost ['?g_CStatic_01228bb0_01228bb0@@3UCStatic_01228bb0@@A']; UND gained ['??3@YAXPAX@Z'] lost ['??1CStatic_01228bb0@@QAE@XZ']
+  0121a3a0 name_gate_like_for_like: PASS symbols gained not in a PDB set: none
+  01228bb0 reloc_identity_abs: PASS ?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A -> 0x013b899c (-, self -); ?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A -> 0x013b899c (-, self -); ?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A -> 0x013b899c (-, self -); ??3@YAXPAX@Z -> 0x00bfe9bc (agree_pdb, self ??3@YAXPAX@Z); ?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A -> 0x013b8998 (split_fixable, self ?PFont@CProgressDisplay@@0V?$CCountedPoi); ?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A -> 0x013b899c (-, self -)
+  0121a3a0 link: PASS duplicates HEAD 0 NEW 0; control (one TU twice) 1 (> 0); unresolved HEAD [] NEW []
+## owner 012244c0 thin 0122abb0 datum 013d2e1c
+  012244c0 vland: PASS HEAD ('RELOCATION_MATCH', 'PASS') NEW ('RELOCATION_MATCH', 'PASS')
+  012244c0 vland_strict_leaf: PASS NEW owner LANDVERIFY_STRICT_LEAF=1: ('RELOCATION_MATCH', 'PASS')
+  0122abb0 vland_strict_leaf: PASS HEAD ('RELOCATION_MATCH', 'PASS') NEW (strict leaf, Leaf _$E2) ('RELOCATION_MATCH', 'PASS'); NEW warnings []
+  012244c0 strict_r449d: PASS HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+  0122abb0 strict_r449d: PASS HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+  012244c0 one_pair: PASS NEW object _$E symbols ['_$E1', '_$E2']
+  012244c0 objgate_E1: PASS _$E1 bytes + relocation offsets/types equal HEAD v NEW: True; NEW _$E1 relocations ['_$E2', '_atexit']; HEAD ['_$E2', '_atexit']
+  012244c0 drectve: PASS .drectve equal [True]
+  012244c0 def_datum: PASS DEF gained ['??0?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@QAE@XZ', '??1?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@QAE@XZ', '?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A'] lost ['?g_CStatic_0122abb0_0122abb0@@3UCStatic_0122abb0@@A']; UND gained ['??3@YAXPAX@Z'] lost ['??1CStatic_0122abb0@@QAE@XZ']
+  012244c0 name_gate_like_for_like: PASS symbols gained not in a PDB set: none
+  0122abb0 reloc_identity_abs: PASS ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A -> 0x013d2e20 (-, self -); ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A -> 0x013d2e20 (-, self -); ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A -> 0x013d2e20 (-, self -); ??3@YAXPAX@Z -> 0x00bfe9bc (agree_pdb, self ??3@YAXPAX@Z); ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A -> 0x013d2e1c (split_fixable, self ?PEmitterManager@NParticleEngine@@3V?$CC); ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A -> 0x013d2e20 (-, self -)
+  012244c0 link: PASS duplicates HEAD 0 NEW 0; control (one TU twice) 1 (> 0); unresolved HEAD [] NEW []
+## owner 01224090 thin 0122a740 datum 013ca818
+  01224090 vland: PASS HEAD ('RELOCATION_MATCH', 'PASS') NEW ('RELOCATION_MATCH', 'PASS')
+  01224090 vland_strict_leaf: PASS NEW owner LANDVERIFY_STRICT_LEAF=1: ('RELOCATION_MATCH', 'PASS')
+  0122a740 vland_strict_leaf: PASS HEAD ('RELOCATION_MATCH', 'PASS') NEW (strict leaf, Leaf _$E2) ('RELOCATION_MATCH', 'PASS'); NEW warnings []
+  01224090 strict_r449d: PASS HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+  0122a740 strict_r449d: PASS HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+  01224090 one_pair: PASS NEW object _$E symbols ['_$E1', '_$E2']
+  01224090 objgate_E1: PASS _$E1 bytes + relocation offsets/types equal HEAD v NEW: True; NEW _$E1 relocations ['_$E2', '_atexit']; HEAD ['_$E2', '_atexit']
+  01224090 drectve: FAIL .drectve equal [False]
+  01224090 def_datum: PASS DEF gained ['??0?$CCountedPointer@VCFileInstaller@@@@QAE@XZ', '??1?$CCountedPointer@VCFileInstaller@@@@QAE@XZ', '?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A'] lost ['?g_CStatic_0122a740_0122a740@@3UCStatic_0122a740@@A']; UND gained ['??3@YAXPAX@Z'] lost ['??1CStatic_0122a740@@QAE@XZ']
+  01224090 name_gate_like_for_like: PASS symbols gained not in a PDB set: none
+  0122a740 reloc_identity_abs: PASS ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A -> 0x013ca81c (-, self -); ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A -> 0x013ca81c (-, self -); ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A -> 0x013ca81c (-, self -); ??3@YAXPAX@Z -> 0x00bfe9bc (agree_pdb, self ??3@YAXPAX@Z); ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A -> 0x013ca818 (agree_pdb, self ?PClass@?$CTBaseSingleton@VCFileInstalle); ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A -> 0x013ca81c (-, self -)
+  01224090 link: FAIL duplicates HEAD 0 NEW 0; control (one TU twice) 0 (> 0); unresolved HEAD [] NEW []

@@ -1,0 +1,49 @@
+owner	address	gate	verdict	detail
+01224080	01224080	vland	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW ('RELOCATION_MATCH', 'PASS')
+01224080	01224080	vland_strict_leaf	PASS	NEW owner LANDVERIFY_STRICT_LEAF=1: ('RELOCATION_MATCH', 'PASS')
+01224080	0122a700	vland_strict_leaf	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW (strict leaf, Leaf _$E2) ('RELOCATION_MATCH', 'PASS'); NEW warnings []
+01224080	01224080	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+01224080	0122a700	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+01224080	01224080	one_pair	PASS	NEW object _$E symbols ['_$E1', '_$E2']
+01224080	01224080	objgate_E1	PASS	_$E1 bytes + relocation offsets/types equal HEAD v NEW: True; NEW _$E1 relocations ['_$E2', '_atexit']; HEAD ['_$E2', '_atexit']
+01224080	01224080	drectve	PASS	.drectve equal [True]
+01224080	01224080	def_datum	PASS	DEF gained ['??0?$CCountedPointer@VCFontBank@@@@QAE@XZ', '??1?$CCountedPointer@VCFontBank@@@@QAE@XZ', '?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A'] lost ['?g_CStatic_0122a700_0122a700@@3UCStatic_0122a700@@A']; UND gained ['??3@YAXPAX@Z'] lost ['??1CStatic_0122a700@@QAE@XZ']
+01224080	01224080	name_gate_like_for_like	PASS	symbols gained not in a PDB set: none
+01224080	0122a700	reloc_identity_abs	PASS	?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A -> 0x013ca7fc (-, self -); ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A -> 0x013ca7fc (-, self -); ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A -> 0x013ca7fc (-, self -); ??3@YAXPAX@Z -> 0x00bfe9bc (agree_pdb, self ??3@YAXPAX@Z); ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A -> 0x013ca7f8 (split_fixable, self ?PFont@CMovieSubtitles@@1V?$CCountedPoin); ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A -> 0x013ca7fc (-, self -)
+01224080	01224080	link	PASS	duplicates HEAD 0 NEW 0; control (one TU twice) 1 (> 0); unresolved HEAD [] NEW []
+012244b0	012244b0	vland	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW ('RELOCATION_MATCH', 'PASS')
+012244b0	012244b0	vland_strict_leaf	PASS	NEW owner LANDVERIFY_STRICT_LEAF=1: ('RELOCATION_MATCH', 'PASS')
+012244b0	0122ab70	vland_strict_leaf	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW (strict leaf, Leaf _$E2) ('RELOCATION_MATCH', 'PASS'); NEW warnings []
+012244b0	012244b0	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+012244b0	0122ab70	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+012244b0	012244b0	one_pair	PASS	NEW object _$E symbols ['_$E1', '_$E2']
+012244b0	012244b0	objgate_E1	PASS	_$E1 bytes + relocation offsets/types equal HEAD v NEW: True; NEW _$E1 relocations ['_$E2', '_atexit']; HEAD ['_$E2', '_atexit']
+012244b0	012244b0	drectve	PASS	.drectve equal [True]
+012244b0	012244b0	def_datum	PASS	DEF gained ['??0?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAE@XZ', '??1?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAE@XZ', '?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A'] lost ['?g_CStatic_0122ab70_0122ab70@@3UCStatic_0122ab70@@A']; UND gained ['??3@YAXPAX@Z'] lost ['??1CStatic_0122ab70@@QAE@XZ']
+012244b0	012244b0	name_gate_like_for_like	PASS	symbols gained not in a PDB set: none
+012244b0	0122ab70	reloc_identity_abs	PASS	?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A -> 0x013d2e18 (-, self -); ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A -> 0x013d2e18 (-, self -); ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A -> 0x013d2e18 (-, self -); ??3@YAXPAX@Z -> 0x00bfe9bc (agree_pdb, self ??3@YAXPAX@Z); ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A -> 0x013d2e14 (split_fixable, self ?PEmitterDatabase@NParticleEngine@@3V?$C); ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A -> 0x013d2e18 (-, self -)
+012244b0	012244b0	link	PASS	duplicates HEAD 0 NEW 0; control (one TU twice) 1 (> 0); unresolved HEAD [] NEW []
+012244d0	012244d0	vland	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW ('RELOCATION_MATCH', 'PASS')
+012244d0	012244d0	vland_strict_leaf	PASS	NEW owner LANDVERIFY_STRICT_LEAF=1: ('RELOCATION_MATCH', 'PASS')
+012244d0	0122abf0	vland_strict_leaf	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW (strict leaf, Leaf _$E2) ('RELOCATION_MATCH', 'PASS'); NEW warnings []
+012244d0	012244d0	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+012244d0	0122abf0	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+012244d0	012244d0	one_pair	PASS	NEW object _$E symbols ['_$E1', '_$E2']
+012244d0	012244d0	objgate_E1	PASS	_$E1 bytes + relocation offsets/types equal HEAD v NEW: True; NEW _$E1 relocations ['_$E2', '_atexit']; HEAD ['_$E2', '_atexit']
+012244d0	012244d0	drectve	PASS	.drectve equal [True]
+012244d0	012244d0	def_datum	PASS	DEF gained ['??0?$CCountedPointer@VCPSCManager@NParticleEngine@@@@QAE@XZ', '??1?$CCountedPointer@VCPSCManager@NParticleEngine@@@@QAE@XZ', '?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A'] lost ['?g_CStatic_0122abf0_0122abf0@@3UCStatic_0122abf0@@A']; UND gained ['??3@YAXPAX@Z'] lost ['??1CStatic_0122abf0@@QAE@XZ']
+012244d0	012244d0	name_gate_like_for_like	PASS	symbols gained not in a PDB set: none
+012244d0	0122abf0	reloc_identity_abs	PASS	?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A -> 0x013d2e28 (-, self -); ?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A -> 0x013d2e28 (-, self -); ?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A -> 0x013d2e28 (-, self -); ??3@YAXPAX@Z -> 0x00bfe9bc (agree_pdb, self ??3@YAXPAX@Z); ?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A -> 0x013d2e24 (split_fixable, self ?PPSCManager@NParticleEngine@@3V?$CCount); ?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A -> 0x013d2e28 (-, self -)
+012244d0	012244d0	link	PASS	duplicates HEAD 0 NEW 0; control (one TU twice) 1 (> 0); unresolved HEAD [] NEW []
+012244e0	012244e0	vland	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW ('RELOCATION_MATCH', 'PASS')
+012244e0	012244e0	vland_strict_leaf	PASS	NEW owner LANDVERIFY_STRICT_LEAF=1: ('RELOCATION_MATCH', 'PASS')
+012244e0	0122ac30	vland_strict_leaf	PASS	HEAD ('RELOCATION_MATCH', 'PASS') NEW (strict leaf, Leaf _$E2) ('RELOCATION_MATCH', 'PASS'); NEW warnings []
+012244e0	012244e0	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+012244e0	0122ac30	strict_r449d	PASS	HEAD RELOCATION_MATCH NEW RELOCATION_MATCH
+012244e0	012244e0	one_pair	PASS	NEW object _$E symbols ['_$E1', '_$E2']
+012244e0	012244e0	objgate_E1	PASS	_$E1 bytes + relocation offsets/types equal HEAD v NEW: True; NEW _$E1 relocations ['_$E2', '_atexit']; HEAD ['_$E2', '_atexit']
+012244e0	012244e0	drectve	PASS	.drectve equal [True]
+012244e0	012244e0	def_datum	PASS	DEF gained ['??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ', '??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ', '?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A'] lost ['?g_CStatic_0122ac30_0122ac30@@3UCStatic_0122ac30@@A']; UND gained ['??3@YAXPAX@Z'] lost ['??1CStatic_0122ac30@@QAE@XZ']
+012244e0	012244e0	name_gate_like_for_like	PASS	symbols gained not in a PDB set: none
+012244e0	0122ac30	reloc_identity_abs	PASS	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A -> 0x013d2e30 (-, self -); ?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A -> 0x013d2e30 (-, self -); ?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A -> 0x013d2e30 (-, self -); ??3@YAXPAX@Z -> 0x00bfe9bc (agree_pdb, self ??3@YAXPAX@Z); ?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A -> 0x013d2e2c (split_fixable, self ?PEnvironmentInteraction@NParticleEngine); ?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A -> 0x013d2e30 (-, self -)
+012244e0	012244e0	link	PASS	duplicates HEAD 0 NEW 0; control (one TU twice) 1 (> 0); unresolved HEAD [] NEW []

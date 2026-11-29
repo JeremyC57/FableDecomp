@@ -110,6 +110,27 @@ def owner_source(src):
     return m[0] if len(m) == 1 and not re.sub(r'#[ \t]*include[ \t]+"[^"]+"', "", code).strip() else src
 
 
+def row_sha1(src):
+    """The hash the hash-keyed oracle lists (datum_witnesses.tsv, einit_anchors.tsv, einit_thunks.tsv) carry for a row (R503-6). A row with
+    no `#include "../src/compiled/..."` line: sha1 over its raw file bytes. A thin or fold row: sha1 over its raw bytes followed by the raw
+    bytes of every `../src/compiled/` file it includes, depth first in include order (each file once), so an edit to the owner opens the
+    line too. "" when a file cannot be read."""
+    import hashlib
+    h = hashlib.sha1(); seen = set()
+    def walk(f):
+        if f in seen: return True
+        seen.add(f)
+        try:
+            with open(P("rebuild", "src", "compiled", f), "rb") as fh: b = fh.read()
+        except OSError:
+            return False
+        h.update(b)
+        for inc in _COMPILED_INC.findall(re.sub(r"//[^\n]*", "", b.decode("utf-8", "replace"))):
+            if not walk(inc): return False
+        return True
+    return h.hexdigest() if walk(src) else ""
+
+
 _INCLUDERS = {}
 def includers_map(ent=None):
     """{included Source: [addresses of the landed rows that include it, directly]}, one pass over the landed sources (cached per catalog)."""
@@ -540,8 +561,8 @@ def main():
                 _r = _x[0].strip().lower().replace("0x", "").zfill(8)
                 if _r not in _h:
                     try:
-                        with open(P("rebuild", "src", "compiled", ent[_r]["Source"]), "rb") as _f: _h[_r] = hashlib.sha1(_f.read()).hexdigest()
-                    except (KeyError, OSError):
+                        _h[_r] = row_sha1(ent[_r]["Source"])
+                    except KeyError:
                         _h[_r] = ""
                 if _h[_r] and _h[_r] == _x[3].strip():
                     side[_r].append((_x[1].strip().lower().replace("0x", "").zfill(8), norm(_x[2].strip())))
@@ -565,10 +586,8 @@ def main():
                 _x = _l.split("\t")
                 if len(_x) < 7 or _x[1].strip() != "I": continue
                 _r = _x[0].strip().lower().replace("0x", "").zfill(8)
-                try:
-                    with open(P("rebuild", "src", "compiled", ent[_r]["Source"]), "rb") as _f: _hh = hashlib.sha1(_f.read()).hexdigest()
-                except (KeyError, OSError):
-                    continue
+                _hh = row_sha1(ent[_r]["Source"]) if _r in ent else ""
+                if not _hh: continue
                 _o, _X, _fo, _ds = _x[2], _x[3], _x[4], _x[5].strip()
                 if (_hh == _x[6].strip() and _ds == "_" + _X and _procs["egor"].get(_X) == {_o} and _procs["fablewin"].get(_X) == {_fo}
                         and _o.replace("\\", "/").split("/")[-1].lower() == _fo.replace("\\", "/").split("/")[-1].lower()):
@@ -598,10 +617,8 @@ def main():
             if len(_x) < 3: continue
             _r = _x[0].strip().lower().replace("0x", "").zfill(8); _th = _x[1].strip().lower().replace("0x", "").zfill(8)
             if _r not in _e_selves or _r in e_done or datums.get(_r): continue
-            try:
-                with open(P("rebuild", "src", "compiled", ent[_r]["Source"]), "rb") as _f: _hh = hashlib.sha1(_f.read()).hexdigest()
-            except (KeyError, OSError):
-                continue
+            _hh = row_sha1(ent[_r]["Source"]) if _r in ent else ""
+            if not _hh: continue
             if _hh == _x[2].strip() and rec.get(_th, {}).get("status") in ("agree_std", "agree_pdb"):
                 e_done.add(_r); rec[_r].update(status="agree_std", tier="", fix=""); status[_r] = "agree_std"
     shared_pdb = []

@@ -1,0 +1,31 @@
+batch	address	catalog_now	catalog_new	note
+t1	0121a3a0	_static_init::g_CStatic_01228bb0_01228bb0	CProgressDisplay::`dynamic initializer for 'PFont''	RHP6-7 relabel to the PDB proc name
+t1	01228bb0	_global::Release_013b8998	CProgressDisplay::`dynamic atexit destructor for 'PFont''	RHP6-7 relabel to the PDB proc name
+t1	012244c0	_static_init::g_CStatic_0122abb0_0122abb0	NParticleEngine::`dynamic initializer for 'PEmitterManager''	RHP6-7 relabel to the PDB proc name
+t1	0122abb0	_global::Release_013d2e1c	NParticleEngine::`dynamic atexit destructor for 'PEmitterManager''	RHP6-7 relabel to the PDB proc name
+t2	01224080	_static_init::g_CStatic_0122a700_0122a700	CMovieSubtitles::`dynamic initializer for 'PFont''	RHP6-7 relabel to the PDB proc name
+t2	0122a700	_global::Release_013ca7f8	CMovieSubtitles::`dynamic atexit destructor for 'PFont''	RHP6-7 relabel to the PDB proc name
+t2	012244b0	_static_init::g_CStatic_0122ab70_0122ab70	NParticleEngine::`dynamic initializer for 'PEmitterDatabase''	RHP6-7 relabel to the PDB proc name
+t2	0122ab70	_global::Release_013d2e14	NParticleEngine::`dynamic atexit destructor for 'PEmitterDatabase''	RHP6-7 relabel to the PDB proc name
+t2	012244d0	_static_init::g_CStatic_0122abf0_0122abf0	NParticleEngine::`dynamic initializer for 'PPSCManager''	RHP6-7 relabel to the PDB proc name
+t2	0122abf0	_global::Release_013d2e24	NParticleEngine::`dynamic atexit destructor for 'PPSCManager''	RHP6-7 relabel to the PDB proc name
+s1	00438770	CScreenMessage::Update	NPlayerGui::CScreenMessage::Update	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00780540	CFirePoint::SetAsBurning	NFire::CFirePoint::SetAsBurning	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	008f8370	LSocket::CheckReadSize	LHNetworkLib::LSocket::CheckReadSize	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00aeb4a0	CParticleEmitterManager::Update	NParticleEngine::CParticleEmitterManager::Update	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00b102c0	NParticleEngine::CPSCEmitterGeneric::GetRandomRadius	NParticleEngine::CPSCEmitterGeneric::GetRandomRadius	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00cf02a0	CGameflowAssistanceScript::Tutorial_RenownLevelIncrease	NScript::CGameflowAssistanceScript::Tutorial_RenownLevelIncrease	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00d150f0	CQ_BountyHuntScript::WatchForQuestSuccess	NScript::CQ_BountyHuntScript::WatchForQuestSuccess	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00d151d0	CQ_BountyHuntScript::WatchForEnableFisherCreekHutDoor	NScript::CQ_BountyHuntScript::WatchForEnableFisherCreekHutDoor	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00d17340	CQ_BountyHuntScript::WatchForAllGruntsKilled	NScript::CQ_BountyHuntScript::WatchForAllGruntsKilled	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00d38000	CPuzzleBlockMoon::TurnIntoASunSign	NScript::CQ_FireHeartScript::CPuzzleBlockMoon::TurnIntoASunSign	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00d387a0	CPuzzleBlockSun::TurnIntoAMoonSign	NScript::CQ_FireHeartScript::CPuzzleBlockSun::TurnIntoAMoonSign	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00dccf30	CQ_OrchardFarmRaidScript::WatchForExternalScriptDeactivation	NScript::CQ_OrchardFarmRaidScript::WatchForExternalScriptDeactivation	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00dd5860	CQ_PrisonEscapeRescueMotherScript::MakePrisonerComment	NScript::CQ_PrisonEscapeRescueMotherScript::MakePrisonerComment	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00e27ac0	CQS_GuardianTrophyDealerInfoScript::WaitForPieceOver	NScript::CQS_GuardianTrophyDealerInfoScript::WaitForPieceOver	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00e2ba50	CV_AmbushScamScript::WatchForQuestFinished	NScript::CV_AmbushScamScript::WatchForQuestFinished	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00e44a40	CV_BordelloScript::IsHeroWearingBeard	NScript::CV_BordelloScript::IsHeroWearingBeard	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00e44cc0	CV_BordelloScript::IsHeroWearingTash	NScript::CV_BordelloScript::IsHeroWearingTash	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00ee8fe0	CGlobal_WatchForHeroDeathScript::WatchForHeroDeath	NScript::CGlobal_WatchForHeroDeathScript::WatchForHeroDeath	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00f02100	CQ_CinemaTestScript::EndMission	NScript::CQ_CinemaTestScript::EndMission	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
+s1	00f35ed0	CPerlinNoise::Initialise	NFractal::CPerlinNoise::Initialise	RHP6-7: Module relabel to the PDB scope (source file keeps its name)
