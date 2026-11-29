@@ -15,6 +15,8 @@ i09_countdown_archsse2	intrinsic	lane	DIFFER(399v315)	i03 under /arch:SSE2
 i10_base_offsets	intrinsic	lane	DIFFER(399v315)	char* base + byte offsets, register countdown
 i11_inline_helpers	intrinsic	lane	DIFFER(399v315)	each kernel in a FABLE_FORCEINLINE static helper
 i12_store_ps_cast	intrinsic	lane	DIFFER(395v315)	_mm_store_ps of the converted vector cast back to __m128
+i13_sse_movehl_countdown	intrinsic	lane	DIFFER(385v315)	SSE loop: one aligned __m128 load per two converts (low half, then _mm_movehl_ps), countdown, bumped pointers (SSE2 loop = i03)
+i14_sse_loadhl_indexed	intrinsic	lane	DIFFER(412v315)	SSE loop: _mm_loadl_pi + _mm_loadh_pi building each __m128, indexed (SSE2 loop = i03)
 cpp_natural_truncate_fraction	plain_cpp	codex-graded	DIFFER(302v315)	Codex pass 31 strategy name
 cpp_natural_floor_fraction	plain_cpp	codex-graded	DIFFER(302v315)	Codex pass 31 strategy name
 cpp_cursor_truncate_fraction	plain_cpp	codex-graded	DIFFER(309v315)	Codex pass 31 strategy name

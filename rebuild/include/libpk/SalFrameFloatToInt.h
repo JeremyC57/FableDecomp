@@ -21,7 +21,7 @@
 //   memory operands, no `and esp,-16` frame.
 // Attempts (ASM_RULES rule 4): the family proof of libpk/MixKernelsSIMD.h (13 intrinsic spellings per macro, 30 plain-C++
 //   spellings per family: rebuild/candidates/manual/naming/2026-11-05_asm_helpers_r2/ATTEMPTS_SIMD_HELPERS.tsv); for this site,
-//   12 intrinsic spellings of both loops (graded in the lane, all DIFFER) and the 30 plain-C++ spellings Codex pass 31 graded
+//   14 intrinsic spellings (12 distinct of the SSE2 loop, 12 of the SSE loop; graded in the lane, all DIFFER) and the 30 plain-C++ spellings Codex pass 31 graded
 //   (its own grades, all DIFFER): rebuild/candidates/manual/batches/2026-11-29_landing_p31d/ATTEMPTS_00C6B260.tsv.
 // Semantics (asm and twin compared input by input in rebuild/tests/portable/test_SalFrameFloatToInt.cpp): 128 floats of src to
 //   32-bit integers in dst (cvtps2dq / cvtps2pi under MXCSR.RC; the callers set round-to-nearest-even first; NaN and values

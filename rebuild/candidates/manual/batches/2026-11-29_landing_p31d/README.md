@@ -53,4 +53,5 @@ name-fix candidate for the naming queue.
   emms / stmxcsr / ldmxcsr instruction.
 - **s_unit_check:** 208 units, 0 failed.
 - **Rule 4 per loop:** the SSE2 loop has 12 distinct intrinsic spellings, and the SSE loop 10, i09 being i03 under /arch:SSE2. Two
-  more SSE spellings, i13 and i14, were added to ATTEMPTS_00C6B260.tsv once graded.
+  more SSE spellings were graded and added to ATTEMPTS_00C6B260.tsv: i13 DIFFER(385v315) and i14 DIFFER(412v315), which brings
+  each loop to 12.
