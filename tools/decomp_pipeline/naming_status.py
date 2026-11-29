@@ -203,6 +203,56 @@ def lib_proven_at(addr):
     return _LIBPROVEN.get(addr.lower().replace("0x", "").zfill(8), "")
 
 
+# R498 tracker rules (advisor rulings 2026-11-29, BRIEF_NF_BATCH.md). NAMING_R498 lists the rules in force (default none until measured), so each rule's
+# movement can be measured on its own (coordinator/trkcmp.py).
+R498 = set((os.environ.get("NAMING_R498") or "none").replace(" ", "").split(","))
+
+
+def toolchain_claim_symbol(src):
+    """R498-3: the symbol of a toolchain_library row's own `// Toolchain-library:` / `// Vendor-library:` claim line, read only when
+    crawl/purity grades the row toolchain_library ('' otherwise). The lane may lack the import libraries / vendor trees that let
+    lib_verify reproduce the bytes; the claim line is what the grade counts, so the tracker reads the same symbol."""
+    text = _row_text(src)
+    if not text or ("Toolchain-library:" not in text and "Vendor-library:" not in text): return ""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "decomp_pipeline", "crawl"))
+    sys.path.insert(0, os.path.join(ROOT, "tools", "decomp_pipeline", "libsig"))
+    import purity, lib_verify
+    if purity.classify(text) != "toolchain_library": return ""
+    for l in text.splitlines():
+        c = lib_verify.parse_claim(l.strip())
+        if c and c["tag"] in ("Toolchain-library", "Vendor-library"): return c["symbol"]
+    return ""
+
+
+_IMPSLOT = None
+def import_slot_at(addr):
+    """R498-4: the IAT slot an import thunk at <addr> jumps through (library_signatures.tsv kind import_thunk, its +2 DIR32 relocation
+    target), '' when <addr> is not a proven import thunk."""
+    global _IMPSLOT
+    if _IMPSLOT is None:
+        _IMPSLOT = {}
+        rows = read_tsv(P("rebuild", "oracles", "library_signatures.tsv"))
+        if rows and "kind" in rows[0] and "relocations" in rows[0]:
+            h = rows[0]; ai, ki, ri, ci = h.index("address"), h.index("kind"), h.index("relocations"), h.index("confidence")
+            for r in rows[1:]:
+                if len(r) <= max(ai, ki, ri, ci) or r[ki] != "import_thunk" or r[ci] != "high": continue
+                m = re.match(r"\+2:DIR32:(\S+?)=(0x[0-9A-Fa-f]{8})\[ok\]", r[ri])
+                if m: _IMPSLOT[r[ai].lower().zfill(8)] = m.group(2).lower()
+    return _IMPSLOT.get(addr.lower().replace("0x", "").zfill(8), "")
+
+
+_HEXRUN = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{6,8}(?![0-9a-fA-F])")
+def address_standin(sym, addr):
+    """R498-9: a name that embeds its own address as a 6-8 digit hex run (`?g_displaySwitch_13b863c@@3EA` at 0x013B863C) is a stand-in.
+    Anchored on the address so a real name made of hex letters (`Facade`) never matches."""
+    a = int(addr, 16)
+    return any(int(m.group(0), 16) == a for m in _HEXRUN.finditer(sym))
+
+
+_E_THUNK = re.compile(r"^_\$E\d+$")
+_DATA_SYM = re.compile(r"\?[^@]+@(?:[^@]+@)*@[0-4]")
+
+
 def is_std(sym):
     # A C name (no `?`) counts only when it is a proven library symbol (finish plan route 0, 2026-11-23: is_std used to accept every C
     # name, so 1,270 made-up C names such as `_Construct` / `@VecDelDtor@12` counted as done).
@@ -356,6 +406,10 @@ def main():
                 ls = lib_symbol_at(r[0])
                 if ls and is_std(ls): libmeasured[r[0].lower()] = ls
 
+    _tc = {}
+    def toolclaim(t):
+        if t not in _tc: _tc[t] = toolchain_claim_symbol(ent[t]["Source"]) if t in ent else ""
+        return _tc[t]
     status, rec = {}, {}
     unmeasured = collections.Counter()
     for t in sorted(set(by) | set(ent)):
@@ -369,6 +423,10 @@ def main():
             # like a Leaf line so it agrees with the decorated caller spelling instead of splitting from it
             ls, how = resolve_leaf(libmeasured[t], sp)
             self_leaf, self_how = (norm(ls), "full") if ls else (libmeasured[t], "full")
+        elif t in ent and self_how != "full" and "3" in R498 and toolclaim(t):
+            # R498-3: a toolchain_library row's own claim-line symbol, read like a Leaf line (decorated / undecorated forms agree)
+            ls, how = resolve_leaf(toolclaim(t), sp)
+            self_leaf, self_how = (norm(ls), "full") if ls else (toolclaim(t), "full")
         if self_leaf: sp.setdefault(self_leaf, set()).add("self")
         # The anonymous-namespace tag ?A0x<8 hex>@ is a per-translation-unit hash (from the source path): two rows naming one
         # file-local global or function spell it with different hashes. Merge such spellings (prefer the PDB one, then the
@@ -395,7 +453,7 @@ def main():
             if descr.get(t.lower().replace("0x", "").zfill(8)) == s and not STANDIN.search(s):
                 st = "agree_descriptive"   # registry first: a guessed PDB name must not count as proven (R-NF440-1)
             else:
-                st = "agree_pdb" if s in pdb else ("standin" if STANDIN.search(s) else
+                st = "agree_pdb" if s in pdb else ("standin" if (STANDIN.search(s) or ("9" in R498 and address_standin(s, t))) else
                      ("agree_std" if (is_std(s) or (s.startswith("?") and s == lib_proven_at(t))) else "agree_unverified"))
         else:
             st = "split_fixable" if len(pd) == 1 else ("split_pdb_multi" if len(pd) > 1 else "split_unknown")
@@ -442,10 +500,28 @@ def main():
             s2 = r2["self_leaf"] or r2["pdb_spelling"] or r2["spellings"].split(" (")[0]
             if _not_a_second_address(t2, s2): continue
             single[s2].append(t2)
+    # R498-2: a dynamic initializer / atexit thunk self `_$E<n>` (the compiler's TU-local symbol, correct at every address) is done when
+    # every datum its row binds is agree_pdb at the datum's own address; a row with no bound datum, or a stand-in datum, stays open.
+    e_done = set()
+    if "2" in R498:
+        datums = collections.defaultdict(set)
+        for t2, sps in by.items():
+            for s2, callers in sps.items():
+                if _DATA_SYM.match(s2):
+                    for c2 in callers: datums[c2].add(t2)
+        for s2, ts in single.items():
+            if not _E_THUNK.match(s2): continue
+            for t2 in ts:
+                ds = datums.get(t2, set())
+                if ds and all(rec.get(d, {}).get("status") == "agree_pdb" for d in ds):
+                    e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"
     shared_pdb = []
     for s2, ts in single.items():
         if len(ts) < 2: continue
+        # R498-4: import thunks of one import through one IAT slot (two import-library objects) are one name at two addresses legitimately
+        if "4" in R498 and len(set(import_slot_at(x) for x in ts)) == 1 and import_slot_at(ts[0]): continue
         for t2 in ts:
+            if t2 in e_done: continue
             if rec[t2]["status"] == "agree_pdb": shared_pdb.append((s2, t2)); continue
             if rec[t2]["status"] == "agree_std" and s2.startswith("??_"): continue   # compiler-generated thunks fold legitimately
             rec[t2].update(status="standin", tier="T3", fix="shared name (%d addresses)" % len(ts)); status[t2] = "standin"
