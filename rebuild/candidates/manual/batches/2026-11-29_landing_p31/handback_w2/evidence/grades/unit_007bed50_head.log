@@ -1,0 +1,6 @@
+addr       parity           behav  name
+007bed50   WARN STANDIN_LEAF ?M@C_007bed50@@QAEXE@Z (catalog _global::SetMember_byte0x68_007bed50; generic placeholder)
+007bed50   MATCH            PASS   SetMember_byte0x68_007bed50
+
+WINS: 1
+  007bed50 MATCH _global::?M@C_007bed50@@QAEXE@Z

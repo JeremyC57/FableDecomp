@@ -1,0 +1,10 @@
+graded False ??$_M_allocate_and_copy@PBUSPhonemeAnimRecord@@@?$vector@USPhonemeAnimRecord@@V?$allocator@USPhonemeAnimRecord@@@std@@@std@@IAEPAUSPhonemeAnimRecord@@IPBU2@0@Z -> ??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z
+leaf_raw_equal True leaf_masked_equal True 78 78
+DEF ??$_Construct@USPhonemeAnimRecord@@U1@@std@@YAXPAUSPhonemeAnimRecord@@ABU1@@Z pickany/code -> -
+DEF ??$_Construct@VCAnimInit@@V1@@std@@YAXPAVCAnimInit@@ABV1@@Z - -> pickany/code
+DEF ??$_M_allocate_and_copy@PBUSPhonemeAnimRecord@@@?$vector@USPhonemeAnimRecord@@V?$allocator@USPhonemeAnimRecord@@@std@@@std@@IAEPAUSPhonemeAnimRecord@@IPBU2@0@Z pickany/code -> -
+DEF ??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PBUSPhonemeAnimRecord@@PAU1@@std@@YAPAUSPhonemeAnimRecord@@PBU1@0PAU1@ABU__false_type@0@@Z pickany/code -> -
+DEF ??$__uninitialized_copy@PBVCAnimInit@@PAV1@@std@@YAPAVCAnimInit@@PBV1@0PAV1@ABU__false_type@0@@Z - -> pickany/code
+DEF ?allocate@?$allocator@USPhonemeAnimRecord@@@std@@QAEPAUSPhonemeAnimRecord@@I@Z pickany/code -> -
+DEF ?allocate@?$allocator@VCAnimInit@@@std@@QAEPAVCAnimInit@@IPBX@Z - -> pickany/code

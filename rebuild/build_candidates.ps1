@@ -47880,7 +47880,8 @@ $catalog = @(
         Module = 'CTCMeleeTrap'
         Source = '00/78/CTCMeleeTrap_UpdateTrap_00788aef.cpp'
         TestSource = '00/78/CTCMeleeTrap_UpdateTrap_00788aef_test.cpp'
-        PassPattern = 'MELEETRAP_OK'
+        PassPattern = '00788aef_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /O1'
     }
     [pscustomobject]@{
         Address = '0082e8f0'
@@ -62972,7 +62973,7 @@ $catalog = @(
         Module = 'CScriptConversation'
         Source = '00/6e/CScriptConversation_GetCurrentSpeaker_006e55b0.cpp'
         TestSource = '00/6e/CScriptConversation_GetCurrentSpeaker_006e55b0_test.cpp'
-        PassPattern = 'SPEAKER_OK'
+        PassPattern = '006e55b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070d8c0'
@@ -191135,7 +191136,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e55d0'
-        Module = '_unattributed'
+        Module = 'CScriptConversation'
         Source = '00/6e/unattributed_GetAttachedItem_006e55d0.cpp'
         TestSource = '00/6e/unattributed_GetAttachedItem_006e55d0_test.cpp'
         PassPattern = '006e55d0_TEST PASS'
@@ -399351,6 +399352,7 @@ $catalog = @(
         Source = '00/b4/CEngineShadowRenderer_CalcLocalWorldToBaseShadowSpace_00b4b8b0.cpp'
         TestSource = '00/b4/CEngineShadowRenderer_CalcLocalWorldToBaseShadowSpace_00b4b8b0_test.cpp'
         PassPattern = '00b4b8b0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT314'
     }
     [pscustomobject]@{
         Address = '0091c0d0'
@@ -405651,6 +405653,42 @@ $catalog = @(
         Source = '00/93/CAIStateGroupMinionReactToCriminal_Update_00931390.cpp'
         TestSource = '00/93/CAIStateGroupMinionReactToCriminal_Update_00931390_test.cpp'
         PassPattern = '00931390_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006e5a00'
+        Module = 'CScriptConversation'
+        Source = '00/6e/CScriptConversation_FrameUpdate_006e5a00.cpp'
+        TestSource = '00/6e/CScriptConversation_FrameUpdate_006e5a00_test.cpp'
+        PassPattern = '006e5a00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00988e80'
+        Module = 'CShaderRenderManager'
+        Source = '00/98/CShaderRenderManager_UpdateLocalisedSphereMapping_00988e80.cpp'
+        TestSource = '00/98/CShaderRenderManager_UpdateLocalisedSphereMapping_00988e80_test.cpp'
+        PassPattern = '00988e80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006e3b90'
+        Module = 'CTCTalk'
+        Source = '00/6e/CTCTalk_Update_006e3b90.cpp'
+        TestSource = '00/6e/CTCTalk_Update_006e3b90_test.cpp'
+        PassPattern = '006e3b90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b4d370'
+        Module = 'CEngineShadowRenderer'
+        Source = '00/b4/CEngineShadowRenderer_UpdateShadowSpace_00b4d370.cpp'
+        TestSource = '00/b4/CEngineShadowRenderer_UpdateShadowSpace_00b4d370_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT314'
+        PassPattern = '00b4d370_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00930d90'
+        Module = '_global'
+        Source = '00/93/global_OrderByHeight2_00930d90.cpp'
+        TestSource = '00/93/global_OrderByHeight2_00930d90_test.cpp'
+        PassPattern = '00930d90_TEST PASS'
     }
 )
 

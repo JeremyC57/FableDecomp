@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c0b130   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c0b130   RELOCATION_MATCH PASS   GetPitch
+
+WINS: 1
+  00c0b130 RELOCATION_MATCH CAudioParamBlock::GetPitch

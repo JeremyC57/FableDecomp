@@ -8739,7 +8739,7 @@ address	symbol	status	leaf_given
 006e3b60	?PlayAISpeech@CTCTalk@@QAEJK_NJ00@Z	RELOCATION_MATCH	PlayAISpeech
 006e40e0	?GetClassTypeName@CTCTalk@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTalk@@UBE?AVCCharString@@XZ
 006e4650	?Hook@T@@QAEXXZ	MATCH	sub_006e4650
-006e4950	??$_M_allocate_and_copy@PBUSPhonemeAnimRecord@@@?$vector@USPhonemeAnimRecord@@V?$allocator@USPhonemeAnimRecord@@@std@@@std@@IAEPAUSPhonemeAnimRecord@@IPBU2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
+006e4950	??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z
 006e4b30	??0list_T_0x18_006e4b30@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x18_006e4b30@std@@
 006e4b80	??1CClass_006e4b80@@QAE@XZ	RELOCATION_MATCH	CClass_006e4b80
 006e4d10	??1list_T_006e4d10@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_006e4d10@std@@
@@ -8747,13 +8747,13 @@ address	symbol	status	leaf_given
 006e4e10	??0list_T_0x18_006e4e10@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x18_006e4e10@std@@
 006e4e60	??1list_T_006e4e60@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_006e4e60@std@@
 006e4ea0	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
-006e4f30	?reserve@?$vector@USPhonemeAnimRecord@@V?$allocator@USPhonemeAnimRecord@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@
+006e4f30	?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z
 006e4fc0	?_M_insert_overflow@?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@IAEXPAVCResponseTimes@NSpeechGainManager@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@
-006e5100	?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
+006e5100	?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z
 006e5240	?_M_fill_insert@?$vector@VCResponseTimes@NSpeechGainManager@@V?$allocator@VCResponseTimes@NSpeechGainManager@@@std@@@std@@QAEXPAVCResponseTimes@NSpeechGainManager@@IABV34@@Z	RELOCATION_MATCH	?_M_fill_insert@
-006e5390	?push_back@CRetailVector_006e5390@@QAEXABUSInputRecord_006e5390@@@Z	RELOCATION_MATCH	push_back
-006e55d0	?GetAttachedItem@CAttachmentHolder_006e55d0@@QBEPAVCBaseObject@@XZ	RELOCATION_MATCH	GetAttachedItem
-006e5600	?IsValid@CScriptConversationRetail@@QBE_NXZ	RELOCATION_MATCH	?IsValid@CScriptConversation
+006e5390	?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z
+006e55d0	?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ	RELOCATION_MATCH	?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ
+006e5600	?IsValid@CScriptConversation@@ABE_NXZ	RELOCATION_MATCH	?IsValid@CScriptConversation@@ABE_NXZ
 006e5660	?Contains@CRetailTree_longkey_006e5660@@QAEJJ@Z	RELOCATION_MATCH	Contains
 006e5690	?OnCleanup@CScriptConversationRetail@@QAEX_N@Z	RELOCATION_MATCH	OnCleanup
 006e5790	?AddPersonToConversation@CScriptConversation@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	AddPersonToConversation
@@ -10768,7 +10768,7 @@ address	symbol	status	leaf_given
 007887be	?UpdateTriggerOnProximity@CTCTrapBase@@IAEXXZ	RELOCATION_MATCH	?UpdateTriggerOnProximity@CTCTrapBase@@IAEXXZ
 0078888a	?UpdateTrigger@CTCTrapBase@@IAEXXZ	RELOCATION_MATCH	?UpdateTrigger@CTCTrapBase@@IAEXXZ
 007888b4	?FrameUpdate@CTCTrapBase@@QAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCTrapBase
-00788aef	?UpdateTrap@CTCMeleeTrap@@QAEXXZ	RELOCATION_MATCH	UpdateTrap
+00788aef	?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ	RELOCATION_MATCH	?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ
 00788b96	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
 00788c87	??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z	MATCH	fill_n
 00788fe6	?Forward_CForwarder_00788fe6@CForwarder_00788fe6@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_00788fe6
@@ -22559,7 +22559,7 @@ address	symbol	status	leaf_given
 00c0aee0	?SetMaskBit16@@YIXK_NPAG1@Z	RELOCATION_MATCH	SetMaskBit16
 00c0af00	?SetMaskBit8@@YIXK_NPAG1@Z	RELOCATION_MATCH	SetMaskBit8
 00c0af20	?Update@CAudioParamBlock@@QAEXXZ	RELOCATION_MATCH	Update
-00c0b130	?GetPitch@CAudioParamBlock@@QBEMMG@Z	RELOCATION_MATCH	GetPitch
+00c0b130	?GetPitch@CAudioParamBlock@@QBEMMG@Z	RELOCATION_MATCH	?GetPitch@CAudioParamBlock@@QBEMMG@Z
 00c0b180	?MultiplyMaskedParams@@YIMPBUCRampedParam@@KMK@Z	RELOCATION_MATCH	MultiplyMaskedParams
 00c0b420	?GetGain@CAudioParamBlock@@QBEMMG@Z	RELOCATION_MATCH	GetGain
 00c0b4c0	?WrapAngle@@YGMM@Z	RELOCATION_MATCH	WrapAngle
@@ -28499,3 +28499,10 @@ address	symbol	status	leaf_given
 009328d0	??$sort@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z	RELOCATION_MATCH	??$sort@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z
 00931390	?Update@CAIStateGroup_MinionReactToCriminal@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionReactToCriminal@@UAEXXZ
 0097df60	?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z	RELOCATION_MATCH	?AIAction_PerformActionTargetFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@@Z
+006e55b0	?GetCurrentSpeaker@CScriptConversation@@AAEPAVCThing@@XZ	RELOCATION_MATCH	?GetCurrentSpeaker@CScriptConversation@@AAEPAVCThing@@XZ
+006e5a00	?FrameUpdate@CScriptConversation@@QAEXXZ	RELOCATION_MATCH	?FrameUpdate@CScriptConversation@@QAEXXZ
+00988e80	?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ	RELOCATION_MATCH	?UpdateLocalisedSphereMapping@CShaderRenderManager@@AAEXXZ
+00b4b8b0	?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	RELOCATION_MATCH	?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z
+006e3b90	?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	RELOCATION_MATCH	?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z
+00b4d370	?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z	RELOCATION_MATCH	?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z
+00930d90	?OrderByHeight2@@YI_NPBVCThing@@0@Z	RELOCATION_MATCH	?OrderByHeight2@@YI_NPBVCThing@@0@Z

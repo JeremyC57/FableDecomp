@@ -1,0 +1,30 @@
+graded False ?ReleaseMissile@CCreatureAction_FireMissileWeapon@@QAEXPAPAVCThing@@0PAJ@Z -> ?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z
+leaf_raw_equal True leaf_masked_equal True 316 316
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCAnimatingObject@@@@YIPAVCTCAnimatingObject@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCCarrying@@@@YIPAVCTCCarrying@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCWeapon@@@@YIPAVCTCWeapon@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GetInterface@VCTCAnimatingObject@@@CThing@@QAE_NPAPAVCTCAnimatingObject@@J@Z pickany/code -> -
+DEF ??$GetInterface@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@J@Z pickany/code -> -
+DEF ??$GetInterface@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@J@Z pickany/code -> -
+DEF ??$GetTC@VCTCAnimatingObject@@@CThing@@QAE_NPAPAVCTCAnimatingObject@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+DEF ?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z - -> strong/code
+DEF ?ReleaseMissile@CCreatureAction_FireMissileWeapon@@QAEXPAPAVCThing@@0PAJ@Z strong/code -> -
+DEF ?StatGetInterfaceType@CTCAnimatingObject@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCCarrying@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCWeapon@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND _abort - new
+UND _puts - new

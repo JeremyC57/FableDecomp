@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008d58d0   RELOCATION_MATCH PASS   ResetCreatureUseProjectileWeaponState
+
+WINS: 1
+  008d58d0 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ

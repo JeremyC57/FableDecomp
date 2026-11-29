@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c0b130   RELOCATION_MATCH PASS   GetPitch
+
+WINS: 1
+  00c0b130 RELOCATION_MATCH CAudioParamBlock::?GetPitch@CAudioParamBlock@@QBEMMG@Z

@@ -1,0 +1,4 @@
+graded True ?GetPitch@CAudioParamBlock@@QBEMMG@Z
+leaf_raw_equal True leaf_masked_equal True 71 71
+DEF __real@3e800000 - -> pickany/data
+DEF __real@40800000 - -> pickany/data

@@ -1,0 +1,45 @@
+== 006e4950.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e4f30.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e5100.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e5390.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 00788aef.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+  helper engine/GFFloatToLongNear.h names ['GFFloatToLongNear'] called [] header_ok True mnemonics ['fistp', 'fld'] named_in_row_evidence []
+== 00b4b8b0.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+  helper engine/GFFloatToLongNear.h names ['GFFloatToLongNear'] called [] header_ok True mnemonics ['fistp', 'fld'] named_in_row_evidence []
+  helper engine/CMatrix4x4AlignedSSE.h names ['GF_SSE_MATRIX_PRESCALE_TRANSPOSED', 'GF_SSE_MATRIX_PRESCALE', 'GF_SSE_MATRIX_MULTIPLY', 'AlignedSetMultiply', 'AlignedSetMultiplyTransposed', 'AlignedPreMultiplyTransposed'] called [] header_ok True mnemonics ['addps', 'mov', 'movaps', 'mulps', 'shufps'] named_in_row_evidence []
+== 00c0b130.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e3b90.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 00b4d370.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+  helper engine/CMatrix4x4AlignedSSE.h names ['GF_SSE_MATRIX_PRESCALE_TRANSPOSED', 'GF_SSE_MATRIX_PRESCALE', 'GF_SSE_MATRIX_MULTIPLY', 'AlignedSetMultiply', 'AlignedSetMultiplyTransposed', 'AlignedPreMultiplyTransposed'] called [] header_ok True mnemonics ['addps', 'mov', 'movaps', 'mulps', 'shufps'] named_in_row_evidence []
+== 00788aef_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+  helper engine/GFFloatToLongNear.h names ['GFFloatToLongNear'] called [] header_ok True mnemonics ['fistp', 'fld'] named_in_row_evidence []
+== 00b4b8b0_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+  helper engine/GFFloatToLongNear.h names ['GFFloatToLongNear'] called [] header_ok True mnemonics ['fistp', 'fld'] named_in_row_evidence []
+  helper engine/CMatrix4x4AlignedSSE.h names ['GF_SSE_MATRIX_PRESCALE_TRANSPOSED', 'GF_SSE_MATRIX_PRESCALE', 'GF_SSE_MATRIX_MULTIPLY', 'AlignedSetMultiply', 'AlignedSetMultiplyTransposed', 'AlignedPreMultiplyTransposed'] called [] header_ok True mnemonics ['addps', 'mov', 'movaps', 'mulps', 'shufps'] named_in_row_evidence []
+== 00c0b130_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e4950_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e4f30_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e5100_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e5390_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 006e3b90_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+== 00b4d370_test.cpp grade genuine
+  row Retail-asm evidence: (none) | address cited: False
+  helper engine/GFFloatToLongNear.h names ['GFFloatToLongNear'] called [] header_ok True mnemonics ['fistp', 'fld'] named_in_row_evidence []
+  helper engine/CMatrix4x4AlignedSSE.h names ['GF_SSE_MATRIX_PRESCALE_TRANSPOSED', 'GF_SSE_MATRIX_PRESCALE', 'GF_SSE_MATRIX_MULTIPLY', 'AlignedSetMultiply', 'AlignedSetMultiplyTransposed', 'AlignedPreMultiplyTransposed'] called [] header_ok True mnemonics ['addps', 'mov', 'movaps', 'mulps', 'shufps'] named_in_row_evidence []

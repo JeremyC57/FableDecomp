@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006e4950   RELOCATION_MATCH PASS   _M_allocate_and_copy<const SPhonemeAnimRecord*>
+006e4f30   RELOCATION_MATCH PASS   reserve
+006e5100   RELOCATION_MATCH PASS   _M_insert_overflow
+006e5390   RELOCATION_MATCH PASS   push_back
+
+WINS: 4
+  006e4950 RELOCATION_MATCH std::vector<SPhonemeAnimRecord>::??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z
+  006e4f30 RELOCATION_MATCH std::vector<SPhonemeAnimRecord>::?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z
+  006e5100 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z
+  006e5390 RELOCATION_MATCH CRetailVector_006e5390::?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z

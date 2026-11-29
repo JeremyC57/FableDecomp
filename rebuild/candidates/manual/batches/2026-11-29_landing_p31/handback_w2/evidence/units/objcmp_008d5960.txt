@@ -1,0 +1,6 @@
+graded True ?FinishAction@CCreatureAction_FireMissileWeapon@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 16 16
+UND ?FinishAction@CCreatureActionBase@@UAEXXZ - new
+UND ?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ - new
+UND ?dv_h1_008d58d0@@YIXPAX@Z head -
+UND ?dv_h2_00694430@@YIXPAX@Z head -

@@ -1,24 +1,18 @@
-#pragma optimize("s",on)
-// CTCMeleeTrap::UpdateTrap @ 0x00788aef  (__fastcall, self in ecx)
-// mov eax,[ecx+0x54]; fld [eax+0x44]; push ecx;push ecx;
-// fstp [esp+4]; fld [0x123078c]; fstp [esp]; call helper; ret
+// Leaf: ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ
+// Flags: /O1
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCTRAPBASE
+#define FABLE_RETAIL_CTCMELEETRAP_VSLOTS3
+#define FABLE_RETAIL_MELEE_STRIKE_DAMAGE_PASS31
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCMeleeTrap.h"
 
-struct SubObj {
-    char pad[0x44];
-    float f44;
-};
-
-extern float g_someConst;
-
-void __stdcall MeleeTrapHelper(float a, float b);
-
-struct CTCMeleeTrap {
-    char pad[0x54];
-    SubObj* m54;
-    void UpdateTrap();
-};
-
-void CTCMeleeTrap::UpdateTrap()
+void CTCMeleeTrap::UpdateStrikeAction()
 {
-    MeleeTrapHelper(g_someConst, this->m54->f44);
+    PerformPossibleTrapDamage(0.25f, GetTrapDef().TrapDamage);
 }

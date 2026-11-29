@@ -1,0 +1,51 @@
+graded True ?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z
+leaf_raw_equal True leaf_masked_equal True 421 421
+DEF ??$GFLimit@MHH@@YIXAAMABH1@Z - -> pickany/code
+DEF ??$GFLimitLower@MM@@YIXAAMABM@Z - -> pickany/code
+DEF ??$GFLimitUpper@MM@@YIXAAMABM@Z - -> pickany/code
+DEF ??$SWAP@M@@YIXAAM0@Z - -> pickany/code
+DEF ??0C2DVector@@QAE@ABVC3DVector@@@Z - -> pickany/code
+DEF ??0C2DVector@@QAE@MM@Z - -> pickany/code
+DEF ??0C2DVector@@QAE@XZ - -> pickany/code
+DEF ??0CMatrix3x4@@QAE@MMMMMMMMMMMM@Z pickany/code -> -
+DEF ??0CMatrix3x4@@QAE@XZ - -> pickany/code
+DEF ??0CMatrix4x4@@QAE@ABVCMatrix3x4@@@Z - -> pickany/code
+DEF ??0CMatrix4x4@@QAE@W4EMatrix34Init@@@Z - -> pickany/code
+DEF ??0CMatrix4x4@@QAE@XZ - -> pickany/code
+DEF ??4C2DVector@@QAEXABVC3DVector@@@Z - -> pickany/code
+DEF ??DC3DVector@@QBE?BV0@M@Z - -> pickany/code
+DEF ??GC3DVector@@QBE?BV0@ABV0@@Z - -> pickany/code
+DEF ??GC3DVector@@QBE?BV0@XZ - -> pickany/code
+DEF ??HC3DVector@@QBE?BV0@ABV0@@Z - -> pickany/code
+DEF ??KC3DVector@@QBE?BV0@M@Z - -> pickany/code
+DEF ??XC3DVector@@QAEABV0@M@Z - -> pickany/code
+DEF ??_H@YGXPAXIHP6EPAX0@Z@Z - -> pickany/code
+DEF ?GFRoot@@YIMM@Z - -> pickany/code
+DEF ?GFSqr@@YIMM@Z - -> pickany/code
+DEF ?GetAccurateMagnitude@C3DVector@@QBEMXZ - -> pickany/code
+DEF ?GetDeterminant@CMatrix3x4@@QBEMXZ - -> pickany/code
+DEF ?GetSquaredMagnitude@C2DVector@@QBEMXZ - -> pickany/code
+DEF ?Initialise@CMatrix4x4@@QAEXABVCMatrix3x4@@@Z - -> pickany/code
+DEF ?Initialise@CMatrix4x4@@QAEXMMMMMMMMMMMMMMMM@Z - -> pickany/code
+DEF ?PeekDiffuseVector@CEngineLightingManager@@QBEABVC3DVector@@XZ - -> pickany/code
+DEF ?PerspectiveTransformPoint@CMatrix4x4@@QAEXAAVC3DVector@@@Z - -> pickany/code
+DEF ?PostMultiply@CMatrix4x4@@QAEXABV1@@Z - -> pickany/code
+DEF ?PostScale@CMatrix4x4@@QAEXABVC3DVector@@@Z - -> pickany/code
+DEF ?PostTranslate@CMatrix4x4@@QAEXABVC3DVector@@@Z - -> pickany/code
+DEF ?Set@CMatrix3x4@@QAEXMMMMMMMMMMMM@Z - -> pickany/code
+DEF ?SetInverse@CMatrix3x4@@QAEXABV1@@Z - -> pickany/code
+DEF ?SetTranslateOnly@CMatrix3x4@@QAEXMMM@Z - -> pickany/code
+DEF ?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z - -> pickany/code
+DEF ?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z - -> strong/code
+DEF ?sqrt@@YAMM@Z - -> pickany/code
+DEF __real@3e800000 - -> pickany/data
+DEF __real@3f000000 - -> pickany/data
+DEF __real@3feccccccccccccd - -> pickany/data
+DEF __real@7149f2ca - -> pickany/data
+DEF __real@bf800000 - -> pickany/data
+DEF __real@f149f2ca - -> pickany/data
+DEF _sqrtf - -> pickany/code
+UND ?AccurateNormalise@C2DVector@@QAEAAV1@XZ - new
+UND ?BuildDerivedShadowMatriciesFromWorldToShadowMatrix@CEngineShadowRenderer@@AAEXXZ - new
+UND ?CalcClipVolume@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z - new
+UND ?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A - new

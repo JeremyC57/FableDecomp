@@ -2168,7 +2168,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?Destroy_006e26f0@@YIXPAX@Z	006e26f0	006e2710
 ??_7CTCTalk@@6B@	0125ffec	006e27e0
 ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ	0073a6e0	006e3180
-?InsertGrow@CRetailVector_006e5390@@QAEXPAUSInputRecord_006e5390@@ABU2@ABUSScalarTag@@K_N@Z	006e5100	006e5390
 @ResolveSpeaker@4	00a01b50	006e55b0
 ?find@CRetailTree_longkey_006e5660@@QAE?AUiterator@1@ABJ@Z	006e69e0	006e5660
 ??1CValue_004ae0e0@@QAE@XZ	004ae0e0	006e6e50
@@ -2597,8 +2596,6 @@ _FableCam_788198@8	0078809b	00788198
 ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	004ad520	0078839a
 ?StartType3Trap@CTCMeleeTrap@@QAEXXZ	00788198	007883c3
 ?UpdateTriggerOnProximity@CTCTrapBase@@IAEXXZ	007887be	0078888a
-?MeleeTrapHelper@@YGXMM@Z	0078891d	00788aef
-?g_someConst@@3MA	0123078c	00788aef
 ?Helper@CForwarder_00788fe6@@QAEPAXPAXABUSScalarTag@@J@Z	00788f76	00788fe6
 ??0CFadeInFadeOutBase@@QAE@XZ	00436560	0078918d
 ??_7CTCTrapBase@@6B@	0126b7fc	0078918d
@@ -9395,7 +9392,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	006e0880	006e0970
 ?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@@QAEJABVCCharString@@@Z	00ae85b0	006e0970
 ?GetSpeechDurationInFrames@CTCTalk@@ABEJJ@Z	006e2940	006e29a0
-??$_M_allocate_and_copy@PBUSPhonemeAnimRecord@@@?$vector@USPhonemeAnimRecord@@V?$allocator@USPhonemeAnimRecord@@@std@@@std@@IAEPAUSPhonemeAnimRecord@@IPBU2@0@Z	006e4950	006e4f30
 ?__find@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV2@0ABQBVCThing@@ABUrandom_access_iterator_tag@1@@Z	006e67a0	006e58a0
 ?push_back@CLineVector@CScriptConversation@@QAEXABVCConversationLine@2@@Z	006e6d30	006e58a0
 ?FrameUpdate@CScriptConversation@@QAEXXZ	006e5a00	006e60f0
@@ -19456,8 +19452,6 @@ _swd_accept	00c071b0	00c07610
 _swd_findbest	00c07420	00c07610
 _swd_getbyte	00c07090	00c07610
 ?MultiplyMaskedFactors@@YIMMPBMKK@Z	00c0acc0	00c0b130
-_kMaxPitch	0123088c	00c0b130
-_kMinPitch	0123078c	00c0b130
 ?MultiplyMaskedParams@@YIMMPBUCRampedParam@@KK@Z	00c0b180	00c0b420
 ?OpenSegment@CSegmentFile@@QAEJABVCString@@@Z	00c2d9c0	00c16c10
 ??0CCreateEntryVisitor_00c37c40@@QAE@PAUCSoundEmitter_00c37c40@@@Z	00c37bd0	00c37c40
@@ -38528,3 +38522,17 @@ _COS_45	013bad6c	0121ee10
 ??$__introsort_loop@PAPBVCThing@@PBV1@HP6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@00HP6I_NPBV1@1@Z@Z	009327f0	009327f0
 ??$__partial_sort@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@000P6I_NPBV1@1@Z@Z	00932770	009327f0
 ??$__unguarded_partition@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIPAPBVCThing@@PAPBV1@0PBV1@P6I_N11@Z@Z	00932490	009327f0
+?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ	006e55d0	006e5a00
+?GetCurrentSpeaker@CScriptConversation@@AAEPAVCThing@@XZ	006e55b0	006e5a00
+?IsValid@CScriptConversation@@ABE_NXZ	006e5600	006e5a00
+??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z	006e4950	006e4f30
+?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z	006e5100	006e5390
+?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	0078891d	00788aef
+?GetCurrentLipSyncFrameData@CTCTalk@@AAE_NAAVCLipSyncFrameData@@@Z	006e2ed0	006e3b90
+?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z	006e3780	006e3b90
+?SetAlpha@CAnimSet@@QAEXM@Z	0070bfc0	006e3b90
+?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z	006e5390	006e3b90
+?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z	006e4f30	006e3b90
+?BuildDerivedShadowMatriciesFromWorldToShadowMatrix@CEngineShadowRenderer@@AAEXXZ	00b4ba60	00b4d370
+?CalcClipVolume@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z	00b4bcc0	00b4d370
+?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	00b4b8b0	00b4d370

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00b4b8b0   RELOCATION_MATCH PASS   CalcLocalWorldToBaseShadowSpace
+
+WINS: 1
+  00b4b8b0 RELOCATION_MATCH CEngineShadowRenderer::?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z

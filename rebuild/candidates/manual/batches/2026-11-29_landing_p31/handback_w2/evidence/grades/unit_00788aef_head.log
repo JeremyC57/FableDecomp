@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00788aef   WARN SHARED_HEADER_AVAILABLE CTCMeleeTrap (engine/CTCMeleeTrap.h)
+00788aef   RELOCATION_MATCH PASS   UpdateTrap
+
+WINS: 1
+  00788aef RELOCATION_MATCH CTCMeleeTrap::UpdateTrap

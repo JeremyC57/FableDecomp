@@ -81,3 +81,37 @@ retail or donor bytes). `logs/` holds the coordinator's regrade, equivalence and
 - **Owner (2026-11-29): "you can unlock any codex rows. codex cannot do work right now".** RESERVED.tsv: 47 rows are released to
   Claude agents. The 8 wave-2 rows (0x006E3B90, 0x008D5AA0, 0x009A2000, 0x009F57A0, 0x00A19430, 0x00850A80, 0x00B4D370, 0x00879900) are
   with agent C31W.
+
+## p31c (2026-11-29): the purity rows and Codex wave 2 (agent C31W)
+- **0x006E5A00** CScriptConversation::FrameUpdate and **0x00988E80** CShaderRenderManager::UpdateLocalisedSphereMapping landed as
+  `retail_asm`. Their code was already right: each lacked a valid `// Retail-asm:` line for the shared helper it calls.
+  - 0x006E5A00: added a line citing the GFFloatToLongCeil block, `fld ; fadd ; fistp dword ; fild ; fsub` at 0x006E5E63 and 0x006E5F68.
+  - 0x00988E80: rewrote its line to cite the SSE multiply at 0x00988ED3 (`movaps`, `shufps`, `mulps`, `addps`).
+  - Checks: RELOCATION_MATCH with tests passing, 0 link duplicates against the landed definers (0x0040F020, 0x004365B0), and pk_all
+    no NEQ copy (9 EQ / 50 unbound; 9 unbound).
+  - 0x006E5A00's 3 new splits closed with Codex's companions (batch `2026-11-29_landing_c31_conversation`): 0x006E55B0
+    GetCurrentSpeaker, 0x006E55D0 GetCurrentListener (catalog relabel from `_unattributed::GetAttachedItem`), 0x006E5600 IsValid.
+    Their sources were unchanged at HEAD since the package was built.
+  - The 0x006E55B0 PassPattern went from `SPEAKER_OK` to `006e55b0_TEST PASS` (its new test).
+- **C31W (wave 2, `handback_w2/`):** 2 of 10 land, 8 held (VERDICTS.tsv).
+  - **0x006E3B90** CTCTalk::Update with the talk unit (batch `2026-11-29_landing_c31w_talk`): 0x006E4950, 0x006E4F30, 0x006E5100
+    and 0x006E5390 were respelled onto vector<CAnimInit>.
+  - **0x00B4D370** CEngineShadowRenderer::UpdateShadowSpace landed as an Option S thin row with the shadow unit (batch
+    `2026-11-29_landing_c31w_shadow`): Codex's owner rewrite 0x00B4B8B0 (`/d2inlT314`), plus 0x00788AEF (relabelled
+    CTCMeleeTrap::UpdateStrikeAction, Ego_r + FableWin; flags `/O1`; PassPattern `00788aef_TEST PASS`) and 0x00C0B130.
+    The stand-in data names `?g_someConst@@3MA`, `_kMinPitch` and `_kMaxPitch` lost their bindings; the binders now bind retail's float
+    literals.
+  - Held: 0x008D5AA0 (LNK2005 on ReleaseMissile inside its own unit), 0x009A2000 (needs a 0x0122A610 respell and the font module),
+    0x009F57A0 / 0x00A19430 / 0x00850A80 (binder splits with no packaged companion), 0x00879900 (pk_all NEQ and the camera overlay).
+- Tracker after p31c: agree_pdb 31,411, 0 new splits. The coordinator checks are clean (S units 206, 0 failed).
+- **Extra gates run before the p31c commit (advisor).**
+  - C31W's rowcheck on 0x00931390, 0x0097DF60, 0x006E5A00 and 0x00988E80: pk_all found no NEQ copy (34 / 6 / 9 / 0 EQ, the rest
+    unbound), vftables OK, and no strong duplicate against landed rows.
+  - The int overload `??$?9VCThingBuilding..H@Z` that the Update TU emits has no retail address. That is the lead for 0x009322B0: one
+    comparison in the source may resolve to the wrong overload.
+  - The one strong definition the Update object exports, `OrderByHeight2`, lives at **0x00930D90**, which was also uncatalogued. It is now
+    catalogued and landed as an Option S thin row on 0x00931390 (42 B, RELOCATION_MATCH, test PASS, strict leaf). Both PDBs name it in
+    this object, and Update takes its address at 0x00931502.
+- **ASM_RULES rule 4:** each purity row now cites the helper's attempt table, as the landed siblings do (0x00989230 for the SSE
+  helper, 0x00750E30's 30 + 10 ladder for GFFloatToLongCeil).
+- **Regrade from the repo** of the 17 rows changed in p31b / p31c: all RELOCATION_MATCH with tests passing.

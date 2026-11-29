@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00788aef   RELOCATION_MATCH PASS   UpdateStrikeAction
+00b4b8b0   RELOCATION_MATCH PASS   CalcLocalWorldToBaseShadowSpace
+00c0b130   RELOCATION_MATCH PASS   GetPitch
+
+WINS: 3
+  00788aef RELOCATION_MATCH CTCMeleeTrap::?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ
+  00b4b8b0 RELOCATION_MATCH CEngineShadowRenderer::?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z
+  00c0b130 RELOCATION_MATCH CAudioParamBlock::?GetPitch@CAudioParamBlock@@QBEMMG@Z

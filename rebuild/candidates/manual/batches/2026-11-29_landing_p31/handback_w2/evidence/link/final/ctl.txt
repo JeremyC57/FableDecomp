@@ -1,0 +1,2 @@
+## set 0: 14 objects, duplicates 1 
+  DUP ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ dup.obj 00788aef.obj;

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008d58d0   WARN SHARED_HEADER_AVAILABLE CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h)
+008d58d0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008d58d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+008d58d0   RELOCATION_MATCH PASS   ResetCreatureUseProjectileWeaponState
+
+WINS: 1
+  008d58d0 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ

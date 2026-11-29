@@ -1,0 +1,4 @@
+row	symbol	row_kind	definer	why
+00b4b8b0	??_H@YGXPAXIHP6EPAX0@Z@Z	pickany	004038c0	pk_addr
+00b4d370	??_H@YGXPAXIHP6EPAX0@Z@Z	pickany	004038c0	pk_addr
+00b4d370	?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	strong	00b4b8b0	pk_addr

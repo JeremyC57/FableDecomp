@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00b4b8b0	ACCEPT	?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	Codex pass 31 wave 2 Option S owner unit of 0x00B4D370 (UpdateShadowSpace) and its quarter-float binders
+00788aef	ACCEPT	?UpdateTrap@CTCMeleeTrap@@QAEXXZ	?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ	Codex pass 31 wave 2 Option S owner unit of 0x00B4D370 (UpdateShadowSpace) and its quarter-float binders
+00c0b130	ACCEPT	?GetPitch@CAudioParamBlock@@QBEMMG@Z	?GetPitch@CAudioParamBlock@@QBEMMG@Z	Codex pass 31 wave 2 Option S owner unit of 0x00B4D370 (UpdateShadowSpace) and its quarter-float binders

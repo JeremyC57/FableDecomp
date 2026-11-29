@@ -1,0 +1,2095 @@
+{
+ "addr": "006e3b90",
+ "leaf": "?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z",
+ "graded_symbol": "?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z",
+ "graded_is_leaf": true,
+ "graded_len": 816,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "relpairs": [
+  [
+   "??0CCharString@@QAE@ABV0@@Z",
+   "0099ec30"
+  ],
+  [
+   "??1CCharString@@QAE@XZ",
+   "0099eae0"
+  ],
+  [
+   "?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z",
+   "0070d780"
+  ],
+  [
+   "?ConstantFPS@CMainGameComponent@@1JA",
+   "01375550"
+  ],
+  [
+   "?GFGetTime@@YINXZ",
+   "009e1bc0"
+  ],
+  [
+   "?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z",
+   "0070d0a0"
+  ],
+  [
+   "?GetCombinationAnimFromTypeAndIndex@CAnimateThing@@QAEPAVCAnimSet@@JJ@Z",
+   "0070c170"
+  ],
+  [
+   "?GetCurrentLipSyncFrameData@CTCTalk@@AAE_NAAVCLipSyncFrameData@@@Z",
+   "006e2ed0"
+  ],
+  [
+   "?GetCurrentServerFrame@CMainGameComponent@@QBEJXZ",
+   "00416225"
+  ],
+  [
+   "?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z",
+   "006e3780"
+  ],
+  [
+   "?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z",
+   "0070c050"
+  ],
+  [
+   "?IsAttachedSoundLoadedAndPlaying@CTCSoundPlayer@@QBE_NK@Z",
+   "0066ae60"
+  ],
+  [
+   "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+   "004365b0"
+  ],
+  [
+   "?PMainGameComponent@CMainGameComponent@@1PAV1@A",
+   "013b86a0"
+  ],
+  [
+   "?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z",
+   "0070d8e0"
+  ],
+  [
+   "?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z",
+   "0070d8c0"
+  ],
+  [
+   "?SetAlpha@CAnimSet@@QAEXM@Z",
+   "0070bfc0"
+  ],
+  [
+   "?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z",
+   "006e5390"
+  ],
+  [
+   "?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z",
+   "006e4f30"
+  ],
+  [
+   "_free",
+   "00bfea14"
+  ]
+ ],
+ "defined": [
+  {
+   "symbol": "??2@YAPAXIPAX@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 5
+  },
+  {
+   "symbol": "??0__true_type@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??0__false_type@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "?__stl_throw_out_of_range@std@@YAXPBD@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 18
+  },
+  {
+   "symbol": "?GetParentThing@CTCBase@@QAEAAVCThing@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "?StatGetInterfaceType@CTCSoundPlayer@@SI?AW4ETCInterfaceType@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 6
+  },
+  {
+   "symbol": "?Get@CMainGameComponent@@SIPAV1@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 6
+  },
+  {
+   "symbol": "?GetConstantFPS@CMainGameComponent@@SIJXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 6
+  },
+  {
+   "symbol": "?GetSymbol@CLipSyncPhoneme@@QBE?AVCCharString@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 19
+  },
+  {
+   "symbol": "?GetWeight@CLipSyncPhoneme@@QBEMXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "??0CAnimFrameInfo@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 16
+  },
+  {
+   "symbol": "??0CAnimFrameInfo@@QAE@M@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 16
+  },
+  {
+   "symbol": "??0CAnimInit@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 11
+  },
+  {
+   "symbol": "?GetLastAlpha@CAnimSet@@QBEMXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "?GetAlpha@CAnimSet@@QBEMXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "??A?$CArray@VCLipSyncPhoneme@@@@QBEABVCLipSyncPhoneme@@I@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "?size@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QBEIXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 24
+  },
+  {
+   "symbol": "?begin@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEPAVCAnimInit@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "?size@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QBEIXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 25
+  },
+  {
+   "symbol": "??0?$allocator@VCAnimInit@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??1?$allocator@VCAnimInit@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "?size@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QBEIXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 9
+  },
+  {
+   "symbol": "??0?$allocator@PAVCAnimSet@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??1?$allocator@PAVCAnimSet@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "??0?$allocator@VCLipSyncPhoneme@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??1?$allocator@VCLipSyncPhoneme@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "?begin@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEPAPAVCAnimSet@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??1?$_STLP_alloc_proxy@PAVCLipSyncPhoneme@@V1@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??1?$_STLP_alloc_proxy@PAVCAnimInit@@V1@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??1?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "?deallocate@?$allocator@VCLipSyncPhoneme@@@std@@QAEXPAVCLipSyncPhoneme@@I@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 18
+  },
+  {
+   "symbol": "?deallocate@?$allocator@VCAnimInit@@@std@@QAEXPAVCAnimInit@@I@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 18
+  },
+  {
+   "symbol": "?deallocate@?$allocator@PAVCAnimSet@@@std@@QAEXPAPAVCAnimSet@@I@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 18
+  },
+  {
+   "symbol": "?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 8
+  },
+  {
+   "symbol": "?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 8
+  },
+  {
+   "symbol": "??0?$allocator@VCAnimInit@@@std@@QAE@ABV01@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 5
+  },
+  {
+   "symbol": "??0?$allocator@PAVCAnimSet@@@std@@QAE@ABV01@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 5
+  },
+  {
+   "symbol": "??0?$allocator@VCLipSyncPhoneme@@@std@@QAE@ABV01@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 5
+  },
+  {
+   "symbol": "??$_Construct@VCAnimInit@@V1@@std@@YAXPAVCAnimInit@@ABV1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 24
+  },
+  {
+   "symbol": "?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "?capacity@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QBEIXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 25
+  },
+  {
+   "symbol": "?_M_set@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@00@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 23
+  },
+  {
+   "symbol": "?allocate@?$allocator@VCAnimInit@@@std@@QAEPAVCAnimInit@@IPBX@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 28
+  },
+  {
+   "symbol": "??$max@I@std@@YAABIABI0@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 17
+  },
+  {
+   "symbol": "??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCSoundPlayer@@@@YIPBVCTCSoundPlayer@@PBVCTCBase@@PBV0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??$__uninitialized_copy@PAVCAnimInit@@PAV1@@std@@YAPAVCAnimInit@@PAV1@00ABU__false_type@0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 48
+  },
+  {
+   "symbol": "??$__uninitialized_fill_n@PAVCAnimInit@@IV1@@std@@YAPAVCAnimInit@@PAV1@IABV1@ABU__false_type@0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 46
+  },
+  {
+   "symbol": "??$__uninitialized_copy@PBVCAnimInit@@PAV1@@std@@YAPAVCAnimInit@@PBV1@0PAV1@ABU__false_type@0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 48
+  },
+  {
+   "symbol": "??$__destroy_aux@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0ABU__true_type@0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??$_Destroy@VCAnimInit@@@std@@YAXPAVCAnimInit@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??1CLipSyncPhoneme@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 5
+  },
+  {
+   "symbol": "?GetPhonemeCount@CLipSyncFrameData@@QBEKXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 24
+  },
+  {
+   "symbol": "?GetPhoneme@CLipSyncFrameData@@QBEABVCLipSyncPhoneme@@K@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "??A?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEAAPAVCAnimSet@@I@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 12
+  },
+  {
+   "symbol": "??1?$_Vector_base@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 14
+  },
+  {
+   "symbol": "??1?$_Vector_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 14
+  },
+  {
+   "symbol": "??1?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 14
+  },
+  {
+   "symbol": "?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 13
+  },
+  {
+   "symbol": "??0?$_STLP_alloc_proxy@PAVCAnimInit@@V1@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@PAVCAnimInit@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 11
+  },
+  {
+   "symbol": "??0?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@PAPAVCAnimSet@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 11
+  },
+  {
+   "symbol": "??0?$_STLP_alloc_proxy@PAVCLipSyncPhoneme@@V1@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV?$allocator@VCLipSyncPhoneme@@@1@PAVCLipSyncPhoneme@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 11
+  },
+  {
+   "symbol": "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 60
+  },
+  {
+   "symbol": "??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 78
+  },
+  {
+   "symbol": "??$__destroy@PAPAVCAnimSet@@PAV1@@std@@YAXPAPAVCAnimSet@@00@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??$__destroy_aux@PAVCAnimInit@@@std@@YAXPAVCAnimInit@@0ABU__false_type@0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??_GCLipSyncPhoneme@@QAEPAXI@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 30
+  },
+  {
+   "symbol": "?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 34
+  },
+  {
+   "symbol": "?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 37
+  },
+  {
+   "symbol": "??0?$_Vector_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "??0?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "??0?$_Vector_base@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV?$allocator@VCLipSyncPhoneme@@@1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "??$_Destroy@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??$__destroy@PAVCAnimInit@@V1@@std@@YAXPAVCAnimInit@@00@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "??$_Destroy@VCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 9
+  },
+  {
+   "symbol": "?test@?$bitset@$0BBC@@std@@QBE_NI@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 63
+  },
+  {
+   "symbol": "??_C@_06CBNGNPJL@bitset?$AA@",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 7
+  },
+  {
+   "symbol": "??0?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "??0?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "??1?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 14
+  },
+  {
+   "symbol": "??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV?$allocator@VCLipSyncPhoneme@@@1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 15
+  },
+  {
+   "symbol": "??$_Destroy@PAVCAnimInit@@@std@@YAXPAVCAnimInit@@0@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 1
+  },
+  {
+   "symbol": "?_M_clear@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 14
+  },
+  {
+   "symbol": "??$__destroy_aux@PAVCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@0ABU__false_type@0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 33
+  },
+  {
+   "symbol": "?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 58
+  },
+  {
+   "symbol": "??1?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 14
+  },
+  {
+   "symbol": "??$PeekTC@$$CBVCTCSoundPlayer@@@CThing@@QBE_NPAPBVCTCSoundPlayer@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 70
+  },
+  {
+   "symbol": "?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 144
+  },
+  {
+   "symbol": "?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 310
+  },
+  {
+   "symbol": "??$__destroy@PAVCLipSyncPhoneme@@V1@@std@@YAXPAVCLipSyncPhoneme@@00@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 33
+  },
+  {
+   "symbol": "?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 64
+  },
+  {
+   "symbol": "??$_Destroy@PAVCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@0@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 33
+  },
+  {
+   "symbol": "??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 49
+  },
+  {
+   "symbol": "??1?$CArray@VCLipSyncPhoneme@@@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 49
+  },
+  {
+   "symbol": "??0?$CArray@VCLipSyncPhoneme@@@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 13
+  },
+  {
+   "symbol": "??0CLipSyncFrameData@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 13
+  },
+  {
+   "symbol": "??1CLipSyncFrameData@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 49
+  },
+  {
+   "symbol": "?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z",
+   "kind": "strong",
+   "code": true,
+   "section": ".text",
+   "leafsec": true,
+   "size": 816
+  },
+  {
+   "symbol": "__real@461c4000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "__real@00000000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  }
+ ],
+ "undefined": [
+  "??0CCharString@@QAE@ABV0@@Z",
+  "??1CCharString@@QAE@XZ",
+  "??3@YAXPAX@Z",
+  "?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z",
+  "?ConstantFPS@CMainGameComponent@@1JA",
+  "?GFGetTime@@YINXZ",
+  "?GetAllCombinationAnimsFromType@CAnimateThing@@QAEXJAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z",
+  "?GetCombinationAnimFromTypeAndIndex@CAnimateThing@@QAEPAVCAnimSet@@JJ@Z",
+  "?GetCurrentLipSyncFrameData@CTCTalk@@AAE_NAAVCLipSyncFrameData@@@Z",
+  "?GetCurrentServerFrame@CMainGameComponent@@QBEJXZ",
+  "?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z",
+  "?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z",
+  "?IsAttachedSoundLoadedAndPlaying@CTCSoundPlayer@@QBE_NK@Z",
+  "?PMainGameComponent@CMainGameComponent@@1PAV1@A",
+  "?RemoveCombinationAnim@CAnimateThing@@QAEXPBVCAnimSet@@@Z",
+  "?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z",
+  "?SetAlpha@CAnimSet@@QAEXM@Z",
+  "__fltused",
+  "_abort",
+  "_free",
+  "_malloc",
+  "_puts"
+ ],
+ "pk_leaf_ok": true,
+ "pk_note": "",
+ "pk": [
+  {
+   "status": "EQ",
+   "address": "00405c10",
+   "sources": "b",
+   "kind": "pickany",
+   "size": 5,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??2@YAPAXIPAX@Z",
+   "verdict": "EQ",
+   "catalog_len": "5"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0__true_type@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0__false_type@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 18,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?__stl_throw_out_of_range@std@@YAXPBD@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 4,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetParentThing@CTCBase@@QAEAAVCThing@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 6,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?StatGetInterfaceType@CTCSoundPlayer@@SI?AW4ETCInterfaceType@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 6,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?Get@CMainGameComponent@@SIPAV1@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 6,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetConstantFPS@CMainGameComponent@@SIJXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 19,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetSymbol@CLipSyncPhoneme@@QBE?AVCCharString@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 4,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetWeight@CLipSyncPhoneme@@QBEMXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 16,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CAnimFrameInfo@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 16,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CAnimFrameInfo@@QAE@M@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 11,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CAnimInit@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 4,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetLastAlpha@CAnimSet@@QBEMXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 4,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetAlpha@CAnimSet@@QBEMXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??A?$CArray@VCLipSyncPhoneme@@@@QBEABVCLipSyncPhoneme@@I@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 24,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?size@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QBEIXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?begin@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEPAVCAnimInit@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 25,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?size@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QBEIXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$allocator@VCAnimInit@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$allocator@VCAnimInit@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 9,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?size@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QBEIXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$allocator@PAVCAnimSet@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$allocator@PAVCAnimSet@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 4,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$allocator@VCLipSyncPhoneme@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$allocator@VCLipSyncPhoneme@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?begin@?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEPAPAVCAnimSet@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$_STLP_alloc_proxy@PAVCLipSyncPhoneme@@V1@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$_STLP_alloc_proxy@PAVCAnimInit@@V1@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 18,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?deallocate@?$allocator@VCLipSyncPhoneme@@@std@@QAEXPAVCLipSyncPhoneme@@I@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 18,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?deallocate@?$allocator@VCAnimInit@@@std@@QAEXPAVCAnimInit@@I@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 18,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?deallocate@?$allocator@PAVCAnimSet@@@std@@QAEXPAPAVCAnimSet@@I@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 8,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 8,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 5,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$allocator@VCAnimInit@@@std@@QAE@ABV01@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 5,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$allocator@PAVCAnimSet@@@std@@QAE@ABV01@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 5,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$allocator@VCLipSyncPhoneme@@@std@@QAE@ABV01@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 24,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$_Construct@VCAnimInit@@V1@@std@@YAXPAVCAnimInit@@ABV1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 25,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?capacity@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QBEIXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 23,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?_M_set@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@00@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 28,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?allocate@?$allocator@VCAnimInit@@@std@@QAEPAVCAnimInit@@IPBX@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 17,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$max@I@std@@YAABIABI0@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCSoundPlayer@@@@YIPBVCTCSoundPlayer@@PBVCTCBase@@PBV0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 48,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__uninitialized_copy@PAVCAnimInit@@PAV1@@std@@YAPAVCAnimInit@@PAV1@00ABU__false_type@0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 46,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__uninitialized_fill_n@PAVCAnimInit@@IV1@@std@@YAPAVCAnimInit@@PAV1@IABV1@ABU__false_type@0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 48,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__uninitialized_copy@PBVCAnimInit@@PAV1@@std@@YAPAVCAnimInit@@PBV1@0PAV1@ABU__false_type@0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__destroy_aux@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0ABU__true_type@0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$_Destroy@VCAnimInit@@@std@@YAXPAVCAnimInit@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 5,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1CLipSyncPhoneme@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 24,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetPhonemeCount@CLipSyncFrameData@@QBEKXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetPhoneme@CLipSyncFrameData@@QBEABVCLipSyncPhoneme@@K@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 12,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??A?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAEAAPAVCAnimSet@@I@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 14,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$_Vector_base@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 14,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$_Vector_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 14,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 13,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 11,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$_STLP_alloc_proxy@PAVCAnimInit@@V1@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@PAVCAnimInit@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 11,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$_STLP_alloc_proxy@PAPAVCAnimSet@@PAV1@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@PAPAVCAnimSet@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 11,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$_STLP_alloc_proxy@PAVCLipSyncPhoneme@@V1@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV?$allocator@VCLipSyncPhoneme@@@1@PAVCLipSyncPhoneme@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "004365b0",
+   "sources": "a,b",
+   "kind": "pickany",
+   "size": 60,
+   "leafref": "y",
+   "reach": "y",
+   "symbol": "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+   "verdict": "EQ",
+   "catalog_len": "60"
+  },
+  {
+   "status": "EQ",
+   "address": "006e4950",
+   "sources": "a2",
+   "kind": "pickany",
+   "size": 78,
+   "leafref": "n",
+   "reach": "y",
+   "symbol": "??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z",
+   "verdict": "EQ",
+   "catalog_len": "78"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__destroy@PAPAVCAnimSet@@PAV1@@std@@YAXPAPAVCAnimSet@@00@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__destroy_aux@PAVCAnimInit@@@std@@YAXPAVCAnimInit@@0ABU__false_type@0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 30,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??_GCLipSyncPhoneme@@QAEPAXI@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 34,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 37,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$_Vector_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$_Vector_base@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$_Vector_base@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV?$allocator@VCLipSyncPhoneme@@@1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$_Destroy@PAPAVCAnimSet@@@std@@YAXPAPAVCAnimSet@@0@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__destroy@PAVCAnimInit@@V1@@std@@YAXPAVCAnimInit@@00@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 9,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$_Destroy@VCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "00410de0",
+   "sources": "b,c",
+   "kind": "pickany",
+   "size": 63,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?test@?$bitset@$0BBC@@std@@QBE_NI@Z",
+   "verdict": "EQ",
+   "catalog_len": "63"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@ABV?$allocator@PAVCAnimSet@@@1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 14,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 15,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV?$allocator@VCLipSyncPhoneme@@@1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 1,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$_Destroy@PAVCAnimInit@@@std@@YAXPAVCAnimInit@@0@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 14,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?_M_clear@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 33,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__destroy_aux@PAVCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@0ABU__false_type@0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "004118c0",
+   "sources": "b",
+   "kind": "pickany",
+   "size": 58,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z",
+   "verdict": "EQ",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 14,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 70,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$PeekTC@$$CBVCTCSoundPlayer@@@CThing@@QBE_NPAPBVCTCSoundPlayer@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "006e4f30",
+   "sources": "a",
+   "kind": "pickany",
+   "size": 144,
+   "leafref": "y",
+   "reach": "y",
+   "symbol": "?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z",
+   "verdict": "EQ",
+   "catalog_len": "144"
+  },
+  {
+   "status": "EQ",
+   "address": "006e5100",
+   "sources": "a2,c",
+   "kind": "pickany",
+   "size": 310,
+   "leafref": "n",
+   "reach": "y",
+   "symbol": "?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z",
+   "verdict": "EQ",
+   "catalog_len": "310"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 33,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$__destroy@PAVCLipSyncPhoneme@@V1@@std@@YAXPAVCLipSyncPhoneme@@00@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "006e5390",
+   "sources": "a",
+   "kind": "pickany",
+   "size": 64,
+   "leafref": "y",
+   "reach": "y",
+   "symbol": "?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z",
+   "verdict": "EQ",
+   "catalog_len": "64"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 33,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$_Destroy@PAVCLipSyncPhoneme@@@std@@YAXPAVCLipSyncPhoneme@@0@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "006e54d0",
+   "sources": "b",
+   "kind": "pickany",
+   "size": 49,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ",
+   "verdict": "EQ",
+   "catalog_len": "49"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 49,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1?$CArray@VCLipSyncPhoneme@@@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 13,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0?$CArray@VCLipSyncPhoneme@@@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 13,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CLipSyncFrameData@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 49,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??1CLipSyncFrameData@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  }
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

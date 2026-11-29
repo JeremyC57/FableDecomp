@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008d5960   WARN RELOC_NAME: ?dv_h1_008d58d0@@YIXPAX@Z -> 008d58d0 labelled 'CCreatureAction_FireMissileWeapon::ResetCreatureUseProjectileWeaponState'
+008d5960   WARN RELOC_NAME: ?dv_h2_00694430@@YIXPAX@Z -> 00694430 labelled 'CCreatureActionBase::FinishAction'
+008d5960   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 1
+  008d5960 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?FinishAction@CCreatureAction_FireMissileWeapon@@UAEXXZ

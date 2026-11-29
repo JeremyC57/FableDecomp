@@ -1,0 +1,83 @@
+{
+ "addr": "00788aef",
+ "leaf": "?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ",
+ "graded_symbol": "?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ",
+ "graded_is_leaf": true,
+ "graded_len": 27,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "relpairs": [
+  [
+   "?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z",
+   "0078891d"
+  ]
+ ],
+ "defined": [
+  {
+   "symbol": "??D?$CDefPointer@$$CBVCTrapDef@@@@QBEABVCTrapDef@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "?GetTrapDef@CTCTrapBase@@IBEABVCTrapDef@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ",
+   "kind": "strong",
+   "code": true,
+   "section": ".text",
+   "leafsec": true,
+   "size": 27
+  },
+  {
+   "symbol": "__real@3e800000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  }
+ ],
+ "undefined": [
+  "?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z",
+  "__fltused"
+ ],
+ "pk_leaf_ok": true,
+ "pk_note": "",
+ "pk": [
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??D?$CDefPointer@$$CBVCTrapDef@@@@QBEABVCTrapDef@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 4,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetTrapDef@CTCTrapBase@@IBEABVCTrapDef@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  }
+ ],
+ "vftables": [],
+ "strong_defs": []
+}

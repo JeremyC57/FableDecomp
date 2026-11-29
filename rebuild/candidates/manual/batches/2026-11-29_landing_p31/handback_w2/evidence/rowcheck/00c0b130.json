@@ -1,0 +1,50 @@
+{
+ "addr": "00c0b130",
+ "leaf": "?GetPitch@CAudioParamBlock@@QBEMMG@Z",
+ "graded_symbol": "?GetPitch@CAudioParamBlock@@QBEMMG@Z",
+ "graded_is_leaf": true,
+ "graded_len": 71,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "relpairs": [
+  [
+   "?MultiplyMaskedFactors@@YIMMPBMKK@Z",
+   "00c0acc0"
+  ]
+ ],
+ "defined": [
+  {
+   "symbol": "?GetPitch@CAudioParamBlock@@QBEMMG@Z",
+   "kind": "strong",
+   "code": true,
+   "section": ".text",
+   "leafsec": true,
+   "size": 71
+  },
+  {
+   "symbol": "__real@40800000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "__real@3e800000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  }
+ ],
+ "undefined": [
+  "?MultiplyMaskedFactors@@YIMMPBMKK@Z",
+  "__fltused"
+ ],
+ "pk_leaf_ok": true,
+ "pk_note": "",
+ "pk": [],
+ "vftables": [],
+ "strong_defs": []
+}

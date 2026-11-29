@@ -1,23 +1,18 @@
-// CRetailVector_006e5390::push_back(const SInputRecord_006e5390& value) -- the retail vector push_back for 44-byte records: when there is room copy the record into place (`rep movsd` through a null-checked placement new) and advance `last`; else the reallocating insert (0x006E5100) with the scalar tag temporary homed in the dead argument slot
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E5390, length 64 bytes.
-// The chunk label "CInputManager::EventScanStart" is propagated; named by its effect. Shape: `rep movsd` of 11 dwords, `add dword ptr [eax+4],2Ch`, `ret 4`.
-#include <new>
-struct SScalarTag { SScalarTag() { } };
-struct SInputRecord_006e5390 { long m_words[11]; };   // 44 bytes
-struct CRetailVector_006e5390 {
-    SInputRecord_006e5390* first;
-    SInputRecord_006e5390* last;
-    SInputRecord_006e5390* end;
-    void InsertGrow(SInputRecord_006e5390* where, const SInputRecord_006e5390& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x006E5100
-    void push_back(const SInputRecord_006e5390& value);
-};
+// 006e5390 std::vector<CAnimInit>::push_back
+// Flags: default
+// Leaf: ?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z
+// Inline-budget: retail expands both eleven-word range copies in the growth function.
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_CTCTALK_ANIM_RESERVE_CONST_PASS31
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_LOOK_HEAD_ANIM
+#define FABLE_RETAIL_CANIMINIT_STRAFE_CALLED_PASS24
+#include "engine/CAnimInit.h"
+#include "stlport/fable_containers.h"
 
-void CRetailVector_006e5390::push_back(const SInputRecord_006e5390& value)
-{
-    if (last != end) {
-        new (last) SInputRecord_006e5390(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+template void std::vector<CAnimInit>::push_back(const CAnimInit&);

@@ -74,3 +74,9 @@ landed at 3,863 B, with the 0x009322B0 catalog entry (FableWin operator!=<CThing
 row open), the 11 minion sort respells as one unit and a byte-identical PDB self retype of 0x0097DF60 that removed the one split the row
 added. agree_pdb 31,402 -> 31,406. GOTCHA: apply_table writes nothing if any line misses (a duplicate add counts), so check land_scripted's
 `misses` count.
+
+**p31c.** The two purity rows landed as retail_asm after the coordinator wrote the missing `// Retail-asm:` evidence lines (each calls a
+shared helper that already passes). 0x006E5A00 came with its 3 Codex companions. C31W's wave 2: 0x006E3B90 (talk unit, 4 rows) and
+0x00B4D370 (shadow unit: owner rewrite + 2 binders) land, 8 held. agree_pdb 31,402 -> 31,411 since the p31 commit; 0 new splits throughout.
+Lane gotcha from C31W: the first wine call after a fresh wineserver starts winedevice.exe, which holds vland's output pipe (that grade
+times out as SRC_FAIL); warm wine first or regrade the first row.

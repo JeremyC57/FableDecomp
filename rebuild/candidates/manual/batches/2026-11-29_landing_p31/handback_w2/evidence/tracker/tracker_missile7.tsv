@@ -1,0 +1,10 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	007bed40	standin	catalog_standin	1	1	row:008d5aa0,unit:007bed40	?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z (008d5aa0,self)
+SPLIT_CLOSED	007bed50	split_fixable	catalog_standin	2	1	row:008d5aa0,unit:007bed50	?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z (007c89f0,self)
+CHANGED	007cc710	agree_pdb	agree_pdb	1	1	row:008d5aa0	?ReleaseShot@CTCMultiArrow@@QAEXXZ (008d5aa0,self)
+CHANGED	008d5790	agree_unverified	agree_pdb	1	1	row:008d5aa0,unit:008d5790,unit:008d58d0	?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z (008d5aa0,self)
+CHANGED	008d58d0	agree_pdb	agree_pdb	1	1	row:008d5aa0,unit:008d58d0,unit:008d5960	?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ (008d5aa0,self)
+CHANGED	008d5aa0	agree_pdb	agree_pdb	1	1	row:008d5aa0	?PerformAction@CCreatureAction_FireMissileWeapon@@UAEXXZ (0078a390,self)
+CHANGED	008d61a0	standin	agree_std	1	1	unit:008d61a0,unit:008d62b0	?_M_insert_overflow@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@IAEXPAU?$pair@PAVCT (008d62b0,self)
+CHANGED	008d62b0	standin	agree_std	1	1	row:008d5aa0,unit:008d62b0	?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAV (008d5aa0,self)
+CHANGED	013bafd0	-	agree_pdb	0	1	row:008d5aa0	?last_shoot_frame@@3JA (008d5aa0)

@@ -1,0 +1,5 @@
+graded True ?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z
+leaf_raw_equal True leaf_masked_equal True 310 310
+DEF ??$__destroy@PAVCAnimInit@@V1@@std@@YAXPAVCAnimInit@@00@Z - -> pickany/code
+DEF ?allocate@?$allocator@VCAnimInit@@@std@@QAEPAVCAnimInit@@I@Z pickany/code -> -
+DEF ?allocate@?$allocator@VCAnimInit@@@std@@QAEPAVCAnimInit@@IPBX@Z - -> pickany/code

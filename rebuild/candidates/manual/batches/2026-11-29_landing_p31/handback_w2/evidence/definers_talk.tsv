@@ -1,0 +1,15 @@
+row	symbol	row_kind	definer	why
+006e3b90	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+006e3b90	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	pickany	004365b0	pk_addr
+006e3b90	??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z	pickany	006e4950	pk_addr
+006e3b90	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	pickany	00410de0	self_symbols
+006e3b90	?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z	pickany	006e4f30	pk_addr
+006e3b90	?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z	pickany	006e5100	self_symbols
+006e3b90	?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z	pickany	006e5390	pk_addr
+006e3b90	??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	pickany	006e54d0	pk_addr
+006e4950	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+006e4f30	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+006e4f30	??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z	pickany	006e4950	pk_addr
+006e5100	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+006e5390	??2@YAPAXIPAX@Z	pickany	00405c10	pk_addr
+006e5390	?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z	pickany	006e5100	self_symbols

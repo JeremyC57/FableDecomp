@@ -1,0 +1,17 @@
+??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z	-	std	
+?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z	-	std	
+?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z	-	std	
+?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z	-	std	
+?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z	Ego_r,FableWin		
+?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ	Ego_r,FableWin		
+?GetPitch@CAudioParamBlock@@QBEMMG@Z	-		
+?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	Ego_r,FableWin		
+?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	Ego_r,FableWin		
+?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z	Ego_r,FableWin		
+?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ	Ego_r,FableWin		
+?FinishAction@CCreatureAction_FireMissileWeapon@@UAEXXZ	Ego_r,FableWin		
+?_M_insert_overflow@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@IAEXPAU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@ABU32@ABU__false_type@2@I_N@Z	-	std	
+?push_back@?$vector@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@V?$allocator@U?$pair@PAVCThing@@PAVCTCSolidToThing@@@std@@@2@@std@@QAEXABU?$pair@PAVCThing@@PAVCTCSolidToThing@@@2@@Z	-	std	
+?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z	Ego_r,FableWin		
+?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	Ego_r,FableWin		
+?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	Ego_r,FableWin		

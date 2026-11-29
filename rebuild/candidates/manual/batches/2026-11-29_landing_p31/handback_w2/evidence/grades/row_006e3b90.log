@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006e3b90   RELOCATION_MATCH PASS   Update
+
+WINS: 1
+  006e3b90 RELOCATION_MATCH CTCTalk::?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+008d5790   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CTCAnimatingObject (engine/CTCAnimatingObject.h)
+008d5790   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+008d5790   RELOCATION_MATCH PASS   ReleaseMissile
+
+WINS: 1
+  008d5790 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::ReleaseMissile

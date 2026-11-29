@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?MeleeTrapHelper@@YGXMM@Z	0078891d	00788aef	C31W: 00788AEF calls the member CTCMeleeTrap::PerformPossibleTrapDamage
+delete	?g_someConst@@3MA	0123078c	00788aef	C31W: 00788AEF binds the literal __real@3e800000 (0.25f)
+delete	_kMaxPitch	0123088c	00c0b130	C31W: 00C0B130 binds the literal __real@40800000 (4.0f)
+delete	_kMinPitch	0123078c	00c0b130	C31W: 00C0B130 binds the literal __real@3e800000 (0.25f)
+add	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	0078891d	00788aef	C31W: 00788AEF companion binding

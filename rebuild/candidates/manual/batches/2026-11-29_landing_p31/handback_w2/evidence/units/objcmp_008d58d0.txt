@@ -1,0 +1,41 @@
+graded True ?ResetCreatureUseProjectileWeaponState@CCreatureAction_FireMissileWeapon@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 134 134
+DEF ??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z - -> pickany/code
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCAnimatingObject@@@@YIPAVCTCAnimatingObject@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCCarrying@@@@YIPAVCTCCarrying@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCHeroRangedAttacks@@@@YIPAVCTCHeroRangedAttacks@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCWeapon@@@@YIPAVCTCWeapon@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GetTC@VCTCAnimatingObject@@@CThing@@QAE_NPAPAVCTCAnimatingObject@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHeroRangedAttacks@@@CThing@@QAE_NPAPAVCTCHeroRangedAttacks@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHeroRangedAttacks@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroRangedAttacks@@@Z pickany/code -> -
+DEF ??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ??_C@_0BH@LFHENEME@PROJECTILE_WEAPON_FIRE?$AA@ - -> pickany/data
+DEF ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z pickany/code -> -
+DEF ?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z - -> pickany/code
+DEF ?StatGetInterfaceType@CTCAnimatingObject@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCCarrying@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCHeroRangedAttacks@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCWeapon@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z pickany/code -> -
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z pickany/code -> -
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z pickany/code -> -
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z - -> pickany/code
+UND ??0CCharString@@QAE@PBDJ@Z - new
+UND ??1CCharString@@QAE@XZ - new
+UND ?GetCreatedShotDefGlobalIndex@CTCWeapon@@QBEJXZ - new
+UND ?GetMissileLoadCarrySlot@CTCWeapon@@QBEJXZ - new
+UND ?GetThingInCarrySlot@CTCCarrying@@QBEPAVCThing@@J@Z - new
+UND ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ - new
+UND ?PlayAnimation@CTCAnimatingObject@@QAEXABVCCharString@@J_N@Z - new
+UND ?ReleaseMissile@CCreatureAction_FireMissileWeapon@@QAEXPAPAVCThing@@0PAJ@Z head -
+UND ?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z - new
+UND ?SetProjectileWeaponLoaded@CTCWeapon@@QAEX_NPAVCThing@@@Z - new

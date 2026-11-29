@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008d5960   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 1
+  008d5960 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?FinishAction@CCreatureAction_FireMissileWeapon@@UAEXXZ

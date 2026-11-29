@@ -1,0 +1,1066 @@
+{
+ "addr": "00b4d370",
+ "leaf": "?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z",
+ "graded_symbol": "?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z",
+ "graded_is_leaf": true,
+ "graded_len": 7176,
+ "reloc_hard": [],
+ "reloc_warn": [],
+ "relpairs": [
+  [
+   "?AccurateNormalise@C2DVector@@QAEAAV1@XZ",
+   "00a14510"
+  ],
+  [
+   "?AccurateNormalise@C3DVector@@QAEAAV1@XZ",
+   "00a14440"
+  ],
+  [
+   "?BuildDerivedShadowMatriciesFromWorldToShadowMatrix@CEngineShadowRenderer@@AAEXXZ",
+   "00b4ba60"
+  ],
+  [
+   "?CalcClipVolume@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z",
+   "00b4bcc0"
+  ],
+  [
+   "?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z",
+   "00b4b8b0"
+  ],
+  [
+   "?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A",
+   "01436e9c"
+  ]
+ ],
+ "defined": [
+  {
+   "symbol": "_fabsf",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 7
+  },
+  {
+   "symbol": "_sqrtf",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 7
+  },
+  {
+   "symbol": "?fabs@@YAMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 7
+  },
+  {
+   "symbol": "?sqrt@@YAMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 7
+  },
+  {
+   "symbol": "?GFSqr@@YIMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 11
+  },
+  {
+   "symbol": "??0C2DVector@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??0C2DVector@@QAE@MM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 18
+  },
+  {
+   "symbol": "?GetSquaredMagnitude@C2DVector@@QBEMXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 20
+  },
+  {
+   "symbol": "?GFRoot@@YIMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 9
+  },
+  {
+   "symbol": "??0C3DVector@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "??0C3DVector@@QAE@MMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 25
+  },
+  {
+   "symbol": "??0C3DVector@@QAE@ABV0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 25
+  },
+  {
+   "symbol": "?Initialise@C3DVector@@QAEXMMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 23
+  },
+  {
+   "symbol": "??GC3DVector@@QBE?BV0@ABV0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 35
+  },
+  {
+   "symbol": "??HC3DVector@@QBE?BV0@ABV0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 35
+  },
+  {
+   "symbol": "??DC3DVector@@QBE?BV0@M@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 35
+  },
+  {
+   "symbol": "??GC3DVector@@QBE?BV0@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 29
+  },
+  {
+   "symbol": "??TC3DVector@@QBE?BV0@ABV0@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 57
+  },
+  {
+   "symbol": "??XC3DVector@@QAEABV0@M@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 33
+  },
+  {
+   "symbol": "??KC3DVector@@QBE?BV0@M@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 45
+  },
+  {
+   "symbol": "__real@3f800000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "?GetAccurateMagnitude@C3DVector@@QBEMXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 33
+  },
+  {
+   "symbol": "??0C2DVector@@QAE@ABVC3DVector@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 19
+  },
+  {
+   "symbol": "??4C2DVector@@QAEXABVC3DVector@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 17
+  },
+  {
+   "symbol": "??0CMatrix3x4@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "?GetDeterminant@CMatrix3x4@@QBEMXZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 55
+  },
+  {
+   "symbol": "?PostScale@CMatrix3x4@@QAEXABVC3DVector@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 109
+  },
+  {
+   "symbol": "?SetTranslateOnly@CMatrix3x4@@QAEXMMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 24
+  },
+  {
+   "symbol": "?Set@CMatrix3x4@@QAEXMMMMMMMMMMMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 86
+  },
+  {
+   "symbol": "?SetInverse@CMatrix3x4@@QAEXABV1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 305
+  },
+  {
+   "symbol": "?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 86
+  },
+  {
+   "symbol": "??0CMatrix4x4@@QAE@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 3
+  },
+  {
+   "symbol": "?Initialise@CMatrix4x4@@QAEXABVCMatrix3x4@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 97
+  },
+  {
+   "symbol": "?PostMultiply@CMatrix4x4@@QAEXABV1@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 186
+  },
+  {
+   "symbol": "??0CMatrix4x4@@QAE@W4EMatrix34Init@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 163
+  },
+  {
+   "symbol": "__real@00000000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "?Initialise@CMatrix4x4@@QAEXMMMMMMMMMMMMMMMM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 114
+  },
+  {
+   "symbol": "?PerspectiveTransformPoint@CMatrix4x4@@QAEXAAVC3DVector@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 128
+  },
+  {
+   "symbol": "?PostTranslate@CMatrix4x4@@QAEXABVC3DVector@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 145
+  },
+  {
+   "symbol": "?PostScale@CMatrix4x4@@QAEXABVC3DVector@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 109
+  },
+  {
+   "symbol": "??_H@YGXPAXIHP6EPAX0@Z@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 48
+  },
+  {
+   "symbol": "?PeekDiffuseVector@CEngineLightingManager@@QBEABVC3DVector@@XZ",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z",
+   "kind": "strong",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 421
+  },
+  {
+   "symbol": "__real@40000000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "??$SWAP@M@@YIXAAM0@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 9
+  },
+  {
+   "symbol": "??$GFLimitUpper@MM@@YIXAAMABM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 16
+  },
+  {
+   "symbol": "??$GFLimitLower@MM@@YIXAAMABM@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 16
+  },
+  {
+   "symbol": "??$GFLimit@MHH@@YIXAAMABH1@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 38
+  },
+  {
+   "symbol": "??0CMatrix4x4@@QAE@ABVCMatrix3x4@@@Z",
+   "kind": "pickany",
+   "code": true,
+   "section": ".text",
+   "leafsec": false,
+   "size": 99
+  },
+  {
+   "symbol": "?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z",
+   "kind": "strong",
+   "code": true,
+   "section": ".text",
+   "leafsec": true,
+   "size": 7176
+  },
+  {
+   "symbol": "__real@3feccccccccccccd",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 8
+  },
+  {
+   "symbol": "__real@3f000000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "__real@bf800000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "__real@f149f2ca",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "__real@7149f2ca",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  },
+  {
+   "symbol": "__real@3e800000",
+   "kind": "pickany",
+   "code": false,
+   "section": ".rdata",
+   "leafsec": false,
+   "size": 4
+  }
+ ],
+ "undefined": [
+  "?AccurateNormalise@C2DVector@@QAEAAV1@XZ",
+  "?AccurateNormalise@C3DVector@@QAEAAV1@XZ",
+  "?BuildDerivedShadowMatriciesFromWorldToShadowMatrix@CEngineShadowRenderer@@AAEXXZ",
+  "?CalcClipVolume@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z",
+  "?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A",
+  "__fltused"
+ ],
+ "pk_leaf_ok": true,
+ "pk_note": "",
+ "pk": [
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 7,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "_fabsf",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 7,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "_sqrtf",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 7,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?fabs@@YAMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 7,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?sqrt@@YAMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 11,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GFSqr@@YIMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0C2DVector@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 18,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0C2DVector@@QAE@MM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 20,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetSquaredMagnitude@C2DVector@@QBEMXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 9,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GFRoot@@YIMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0C3DVector@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 25,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0C3DVector@@QAE@MMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 25,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0C3DVector@@QAE@ABV0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 23,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?Initialise@C3DVector@@QAEXMMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 35,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??GC3DVector@@QBE?BV0@ABV0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 35,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??HC3DVector@@QBE?BV0@ABV0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 35,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??DC3DVector@@QBE?BV0@M@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 29,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??GC3DVector@@QBE?BV0@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 57,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??TC3DVector@@QBE?BV0@ABV0@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 33,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??XC3DVector@@QAEABV0@M@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 45,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??KC3DVector@@QBE?BV0@M@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 33,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetAccurateMagnitude@C3DVector@@QBEMXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 19,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0C2DVector@@QAE@ABVC3DVector@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 17,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??4C2DVector@@QAEXABVC3DVector@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CMatrix3x4@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 55,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?GetDeterminant@CMatrix3x4@@QBEMXZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 109,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?PostScale@CMatrix3x4@@QAEXABVC3DVector@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 24,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?SetTranslateOnly@CMatrix3x4@@QAEXMMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 86,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?Set@CMatrix3x4@@QAEXMMMMMMMMMMMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 305,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?SetInverse@CMatrix3x4@@QAEXABV1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 86,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 3,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CMatrix4x4@@QAE@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 97,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?Initialise@CMatrix4x4@@QAEXABVCMatrix3x4@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 186,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?PostMultiply@CMatrix4x4@@QAEXABV1@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 163,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CMatrix4x4@@QAE@W4EMatrix34Init@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 114,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?Initialise@CMatrix4x4@@QAEXMMMMMMMMMMMMMMMM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 128,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?PerspectiveTransformPoint@CMatrix4x4@@QAEXAAVC3DVector@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 145,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?PostTranslate@CMatrix4x4@@QAEXABVC3DVector@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 109,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?PostScale@CMatrix4x4@@QAEXABVC3DVector@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "004038c0",
+   "sources": "b",
+   "kind": "pickany",
+   "size": 48,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??_H@YGXPAXIHP6EPAX0@Z@Z",
+   "verdict": "EQ",
+   "catalog_len": "48"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 4,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "?PeekDiffuseVector@CEngineLightingManager@@QBEABVC3DVector@@XZ",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "EQ",
+   "address": "00b4b8b0",
+   "sources": "a",
+   "kind": "strong",
+   "size": 421,
+   "leafref": "y",
+   "reach": "y",
+   "symbol": "?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z",
+   "verdict": "EQ",
+   "catalog_len": "421"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 9,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$SWAP@M@@YIXAAM0@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 16,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$GFLimitUpper@MM@@YIXAAMABM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 16,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$GFLimitLower@MM@@YIXAAMABM@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 38,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??$GFLimit@MHH@@YIXAAMABH1@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  },
+  {
+   "status": "NOADDR",
+   "address": "-",
+   "sources": "-",
+   "kind": "pickany",
+   "size": 99,
+   "leafref": "n",
+   "reach": "n",
+   "symbol": "??0CMatrix4x4@@QAE@ABVCMatrix3x4@@@Z",
+   "verdict": "NOADDR",
+   "catalog_len": "-"
+  }
+ ],
+ "vftables": [],
+ "strong_defs": [
+  {
+   "symbol": "?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z",
+   "code": true,
+   "hits": [
+    [
+     "leaf_reloc_target_landed",
+     "00b4b8b0"
+    ],
+    [
+     "pk_addr_landed",
+     "00b4b8b0"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008d5790   RELOCATION_MATCH PASS   ReleaseMissile
+
+WINS: 1
+  008d5790 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::?ReleaseMissile@CCreatureAction_FireMissileWeapon@@AAEXPAPAVCThing@@0AAJ@Z

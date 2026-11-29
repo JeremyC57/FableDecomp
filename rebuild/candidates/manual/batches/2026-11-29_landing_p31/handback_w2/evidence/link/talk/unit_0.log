@@ -1,0 +1,6 @@
+00410de0.obj : error LNK2019: unresolved external symbol _abort referenced in function "public: bool __thiscall std::bitset<274>::test(unsigned int)const " (?test@?$bitset@$0BBC@@std@@QBE_NI@Z)
+00410de0.obj : error LNK2019: unresolved external symbol _puts referenced in function "public: bool __thiscall std::bitset<274>::test(unsigned int)const " (?test@?$bitset@$0BBC@@std@@QBE_NI@Z)
+006e54d0.obj : error LNK2019: unresolved external symbol _free referenced in function "public: void __thiscall std::allocator<class CLipSyncPhoneme>::deallocate(class CLipSyncPhoneme *,unsigned int)" (?deallocate@?$allocator@VCLipSyncPhoneme@@@std@@QAEXPAVCLipSyncPhoneme@@I@Z)
+006e54d0.obj : error LNK2019: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ) referenced in function "public: __thiscall CLipSyncPhoneme::~CLipSyncPhoneme(void)" (??1CLipSyncPhoneme@@QAE@XZ)
+006e54d0.obj : error LNK2019: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z) referenced in function "public: void * __thiscall CLipSyncPhoneme::`scalar deleting destructor'(unsigned int)" (??_GCLipSyncPhoneme@@QAEPAXI@Z)
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w22\agentC31W\work\link\talk\unit_0.dll : warning LNK4088: image being generated due to /FORCE option; image may not run

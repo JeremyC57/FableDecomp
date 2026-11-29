@@ -1,0 +1,4 @@
+graded False ?M@C_007bed50@@QAEXE@Z -> ?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 10 10
+DEF ?M@C_007bed50@@QAEXE@Z strong/code -> -
+DEF ?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z - -> strong/code

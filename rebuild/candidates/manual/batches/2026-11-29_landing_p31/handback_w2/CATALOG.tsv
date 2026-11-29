@@ -1,0 +1,3 @@
+address	module	name	catalog_name	leaf	pdb_sources	flags	pass_pattern	note
+006e3b90	CTCTalk	Update	CTCTalk::Update	?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z	Ego_r,FableWin	-	006e3b90_TEST PASS	lands with UNITS/talk (same batch)
+00b4d370	CEngineShadowRenderer	UpdateShadowSpace	CEngineShadowRenderer::UpdateShadowSpace	?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z	Ego_r,FableWin	/d2inlT314	00b4d370_TEST PASS	Option S thin row of 00B4B8B0: land UNITS/shadow first (with the owner catalog flags edit), then this row

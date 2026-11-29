@@ -1,0 +1,10 @@
+graded False ?UpdateTrap@CTCMeleeTrap@@QAEXXZ -> ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 27 27
+DEF ??D?$CDefPointer@$$CBVCTrapDef@@@@QBEABVCTrapDef@@XZ - -> pickany/code
+DEF ?GetTrapDef@CTCTrapBase@@IBEABVCTrapDef@@XZ - -> pickany/code
+DEF ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ - -> strong/code
+DEF ?UpdateTrap@CTCMeleeTrap@@QAEXXZ strong/code -> -
+DEF __real@3e800000 - -> pickany/data
+UND ?MeleeTrapHelper@@YGXMM@Z head -
+UND ?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z - new
+UND ?g_someConst@@3MA head -

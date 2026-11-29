@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	0078891d	agree_unverified	agree_pdb	1	1	unit:00788aef	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z (00788aef)
+SPLIT_CLOSED	00788aef	split_fixable	agree_pdb	2	1	unit:00788aef	?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ (00788b0a,self)
+CHANGED	00b4b8b0	agree_pdb	agree_pdb	1	1	row:00b4d370,unit:00b4b8b0	?CalcLocalWorldToBaseShadowSpace@CEngineShadowRenderer@@AAE?AVCMatrix3x4@@ABVC3DVector@@MM@Z (00b4d370,self)
+CHANGED	00b4ba60	agree_pdb	agree_pdb	1	1	row:00b4d370	?BuildDerivedShadowMatriciesFromWorldToShadowMatrix@CEngineShadowRenderer@@AAEXXZ (00b4d370,self)
+CHANGED	00b4bcc0	agree_pdb	agree_pdb	1	1	row:00b4d370	?CalcClipVolume@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z (00b4d370,self)
+CHANGED	00b4d370	agree_pdb	agree_pdb	1	1	row:00b4d370	?UpdateShadowSpace@CEngineShadowRenderer@@AAEXABVCEngineCamera@@@Z (00b4f390,self)
+SPLIT_CLOSED	0123078c	split_unknown	-	2	0	unit:00788aef,unit:00c0b130	
+CHANGED	0123088c	agree_unverified	-	1	0	unit:00c0b130	

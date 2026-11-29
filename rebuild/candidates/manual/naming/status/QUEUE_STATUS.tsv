@@ -2951,7 +2951,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3349	c682	00f25e40	??1CArenaCreatureDef@@UAE@XZ	closed	
 3350	c682	009bc120	?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z	closed	
 3351	c682	00bbbbc0	??1CEnginePrimitiveManagerDecal@@UAE@XZ	open	??1CEnginePrimitiveManagerDecal
-3352	c682	0078891d	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	open	?MeleeTrapHelper@@YGXMM@Z
+3352	c682	0078891d	?PerformPossibleTrapDamage@CTCMeleeTrap@@AAEXMM@Z	closed	
 3353	c682	00788617	?ProcessPossibleStrike@CTCMeleeTrap@@AAEXMMABU?$pair@VC3DVector@@V1@@std@@0AAVCThing@@@Z	closed	
 3354	c682	007898cc	??1?$vector@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@@2@@std@@QAE@XZ	open	OnReadFinished
 3355	c682	0129ba3c	?EPSILON@@3MB	open	?DELTA_NOTIONAL_ZERO@@3MB

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00788aef   WARN STANDIN_LEAF ?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ (catalog CTCMeleeTrap::UpdateTrap; names another function)
+00788aef   RELOCATION_MATCH PASS   UpdateTrap
+
+WINS: 1
+  00788aef RELOCATION_MATCH CTCMeleeTrap::?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ

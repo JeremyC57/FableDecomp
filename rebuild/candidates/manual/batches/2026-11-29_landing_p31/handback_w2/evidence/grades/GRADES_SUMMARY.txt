@@ -1,0 +1,36 @@
+# Every grade run, grouped by batch. A line marked SUPERSEDED was rerun; its rerun line is further down.
+008d5790 head rc=0 008d5790   RELOCATION_MATCH PASS   ReleaseMissile
+007bed40 head rc=0 007bed40   MATCH            PASS   SetMember_byte0x67_007bed40
+007bed50 head rc=0 007bed50   MATCH            PASS   SetMember_byte0x68_007bed50
+008d58d0 head rc=0 008d58d0   RELOCATION_MATCH PASS   ResetCreatureUseProjectileWeaponState
+008d5960 head rc=0 008d5960   RELOCATION_MATCH PASS   FinishAction
+008d61a0 head rc=0 008d61a0   RELOCATION_MATCH PASS   _M_insert_overflow
+008d62b0 head rc=0 008d62b0   RELOCATION_MATCH PASS   push_back
+008d5790 new rc=0 008d5790   RELOCATION_MATCH PASS   ReleaseMissile
+007bed40 new rc=0 007bed40   MATCH            PASS   SetMember_byte0x67_007bed40
+007bed50 new rc=0 007bed50   MATCH            PASS   SetMember_byte0x68_007bed50
+008d58d0 new rc=0 008d58d0   RELOCATION_MATCH PASS   ResetCreatureUseProjectileWeaponState
+008d5960 new rc=0 008d5960   RELOCATION_MATCH PASS   FinishAction
+008d61a0 new rc=0 008d61a0   RELOCATION_MATCH PASS   _M_insert_overflow
+008d62b0 new rc=0 008d62b0   RELOCATION_MATCH PASS   push_back
+00788aef head rc=0 00788aef   HEADER_POLICY    -      UpdateTrap   # SUPERSEDED: HEAD source fails the strict header check; regraded with LANDVERIFY_STRICT_HEADERS=0 for the HEAD v new comparison
+00788aef new rc=0 00788aef   RELOCATION_MATCH FAIL   UpdateTrap   # SUPERSEDED: stale pass pattern MELEETRAP_OK; regraded with 00788aef_TEST PASS
+00c0b130 head rc=0 00c0b130   HEADER_POLICY    -      GetPitch   # SUPERSEDED: HEAD source fails the strict header check; regraded with LANDVERIFY_STRICT_HEADERS=0 for the HEAD v new comparison
+00c0b130 new rc=0 00c0b130   RELOCATION_MATCH PASS   GetPitch
+00b4b8b0 head rc=0 00b4b8b0   RELOCATION_MATCH PASS   CalcLocalWorldToBaseShadowSpace
+00b4b8b0 new rc=0 00b4b8b0   RELOCATION_MATCH PASS   CalcLocalWorldToBaseShadowSpace
+00788aef new rc=0 00788aef   RELOCATION_MATCH PASS   UpdateTrap
+00788aef head rc=0 00788aef   RELOCATION_MATCH PASS   UpdateTrap
+00c0b130 head rc=0 00c0b130   RELOCATION_MATCH PASS   GetPitch
+006e4950 head rc=0 006e4950   SRC_FAIL         PASS   _M_allocate_and_copy<const SPhonemeAnimRecord*>   # SUPERSEDED: wine pipe hang on the first call (cl TIMEOUT); regraded RELOCATION_MATCH PASS
+006e4950 new rc=0 006e4950   RELOCATION_MATCH PASS   _M_allocate_and_copy<const SPhonemeAnimRecord*>
+006e4f30 head rc=0 006e4f30   RELOCATION_MATCH PASS   reserve
+006e4f30 new rc=0 006e4f30   RELOCATION_MATCH PASS   reserve
+006e5100 head rc=0 006e5100   HEADER_POLICY    -      _M_insert_overflow   # SUPERSEDED: HEAD source fails the strict header check; regraded with LANDVERIFY_STRICT_HEADERS=0 for the HEAD v new comparison
+006e5100 new rc=0 006e5100   RELOCATION_MATCH PASS   _M_insert_overflow
+006e5390 head rc=0 006e5390   RELOCATION_MATCH PASS   push_back
+006e5390 new rc=0 006e5390   RELOCATION_MATCH PASS   push_back
+006e4950 head rc=0 006e4950   RELOCATION_MATCH PASS   _M_allocate_and_copy<const SPhonemeAnimRecord*>
+006e5100 head rc=0 006e5100   RELOCATION_MATCH PASS   _M_insert_overflow
+00b4d370 rc=0 00b4d370   RELOCATION_MATCH PASS   UpdateShadowSpace
+006e3b90 rc=0 006e3b90   RELOCATION_MATCH PASS   Update

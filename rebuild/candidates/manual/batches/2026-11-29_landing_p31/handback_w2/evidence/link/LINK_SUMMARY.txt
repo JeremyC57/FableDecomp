@@ -1,0 +1,12 @@
+final/ctl_0.log LNK2005=0 LNK4006=1 
+final/land_0.log LNK2005=0 LNK4006=0 
+final/land_1.log LNK2005=0 LNK4006=0 
+missile/unit_0.log LNK2005=0 LNK4006=0 
+missile/unit_1.log LNK2005=0 LNK4006=1 
+missile/unit_no5790_0.log LNK2005=0 LNK4006=0 
+shadow/thin_plus_owner_0.log LNK2005=0 LNK4006=2 
+shadow/unit_0.log LNK2005=0 LNK4006=0 
+shadow/unit_1.log LNK2005=0 LNK4006=0 
+talk/ctl_0.log LNK2005=0 LNK4006=1 
+talk/unit_0.log LNK2005=0 LNK4006=0 
+talk/unit_1.log LNK2005=0 LNK4006=0 

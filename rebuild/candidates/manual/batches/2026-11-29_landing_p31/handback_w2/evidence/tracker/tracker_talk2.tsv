@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	006e2ed0	agree_pdb	agree_pdb	1	1	row:006e3b90	?GetCurrentLipSyncFrameData@CTCTalk@@AAE_NAAVCLipSyncFrameData@@@Z (006e3b90,self)
+CHANGED	006e3780	agree_pdb	agree_pdb	1	1	row:006e3b90	?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z (006e3b90,self)
+CHANGED	006e3b90	agree_pdb	agree_pdb	1	1	row:006e3b90	?Update@CTCTalk@@QAEXAAVCAnimateThing@@ABVCAnimateThingUpdate@@@Z (00665860,self)
+CHANGED	006e4950	agree_std	agree_std	1	1	unit:006e4950,unit:006e4f30	??$_M_allocate_and_copy@PBVCAnimInit@@@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEPAVCAnimInit@@IPBV2@0@Z (006e4f30,self)
+CHANGED	006e4f30	agree_std	agree_std	1	1	row:006e3b90,unit:006e4f30	?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z (006e3b90,self)
+SPLIT_CLOSED	006e5100	split_unknown	agree_std	2	1	unit:006e5100,unit:006e5390	?_M_insert_overflow@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@IAEXPAVCAnimInit@@ABV3@ABU__false_type@2@I_N@Z (006e5390,self)
+CHANGED	006e5390	standin	agree_std	1	1	row:006e3b90,unit:006e5390	?push_back@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXABVCAnimInit@@@Z (006e3b90,self)
+CHANGED	0070bfc0	agree_pdb	agree_pdb	1	1	row:006e3b90	?SetAlpha@CAnimSet@@QAEXM@Z (006e3b90,self)

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006e4f30   RELOCATION_MATCH PASS   reserve
+
+WINS: 1
+  006e4f30 RELOCATION_MATCH std::vector<SPhonemeAnimRecord>::?reserve@?$vector@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXI@Z

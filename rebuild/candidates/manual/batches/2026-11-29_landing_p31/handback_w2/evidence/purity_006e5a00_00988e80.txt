@@ -1,0 +1,8 @@
+== 006e5a00.cpp grade naked_asm
+  row Retail-asm evidence: (none) | address cited: False
+  helper engine/GFFloatToLongCeil.h names ['GFFloatToLongCeil'] called ['GFFloatToLongCeil'] header_ok True mnemonics ['cmp', 'dec', 'fadd', 'fild', 'fistp', 'fld', 'fstp', 'fsub', 'jne', 'mov'] named_in_row_evidence []
+  helper engine/GFFloatToLongNear.h names ['GFFloatToLongNear'] called [] header_ok True mnemonics ['fistp', 'fld'] named_in_row_evidence []
+== 00988e80.cpp grade naked_asm
+  row Retail-asm evidence: ' 00988ed3 uses the existing shared aligned SSE multiply. FABLE_PORTABLE selects its C++ twin.' | address cited: False
+  helper engine/CMatrix4x4AlignedSSE.h names ['GF_SSE_MATRIX_PRESCALE_TRANSPOSED', 'GF_SSE_MATRIX_PRESCALE', 'GF_SSE_MATRIX_MULTIPLY', 'AlignedSetMultiply', 'AlignedSetMultiplyTransposed', 'AlignedPreMultiplyTransposed'] called ['AlignedSetMultiplyTransposed'] header_ok True mnemonics ['addps', 'mov', 'movaps', 'mulps', 'shufps'] named_in_row_evidence []
+  helper engine/GFFloatToLongNear.h names ['GFFloatToLongNear'] called [] header_ok True mnemonics ['fistp', 'fld'] named_in_row_evidence []

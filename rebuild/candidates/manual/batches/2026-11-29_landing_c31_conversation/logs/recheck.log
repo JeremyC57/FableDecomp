@@ -1,0 +1,10 @@
+addr       parity           behav  name
+006e55b0   RELOCATION_MATCH PASS   GetCurrentSpeaker
+006e55d0   WARN STANDIN_LEAF ?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ (catalog _unattributed::GetAttachedItem; names another function)
+006e55d0   RELOCATION_MATCH PASS   GetAttachedItem
+006e5600   RELOCATION_MATCH PASS   IsValid
+
+WINS: 3
+  006e55b0 RELOCATION_MATCH CScriptConversation::?GetCurrentSpeaker@CScriptConversation@@AAEPAVCThing@@XZ
+  006e55d0 RELOCATION_MATCH _unattributed::?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ
+  006e5600 RELOCATION_MATCH CScriptConversation::?IsValid@CScriptConversation@@ABE_NXZ

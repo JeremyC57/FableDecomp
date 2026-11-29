@@ -1,21 +1,54 @@
-// Behaviour test for 0x00C0B130 CAudioParamBlock::GetPitch (see src/00c0b130.cpp): value times the masked pitch factors, clamped to [0.25, 4].
-#include <cstdio>
-static float Multiply(float value, const float* f, unsigned long mask, unsigned long count)
+// Leaf: ?GetPitch@CAudioParamBlock@@QBEMMG@Z
+#include "libpk/CAudioParamBlock.h"
+
+float FABLE_FASTCALL MultiplyMaskedFactors(float value, const float* factors, unsigned long mask, unsigned long count);
+
+float CAudioParamBlock::GetPitch(float value, unsigned short mask) const
 {
-    while (value != 0.0f && mask != 0 && count != 0) { if (mask & 1) value *= *f; --count; mask >>= 1; ++f; }
-    return value;
+    float pitch = MultiplyMaskedFactors(value, m_pitchFactors, mask, 8);
+    if (pitch < 0.25f)
+        return 0.25f;
+    if (pitch > 4.0f)
+        return 4.0f;
+    return pitch;
 }
-static float GetPitch(const float* f, float value, unsigned short mask)
+
+#include <stdio.h>
+#include <stdlib.h>
+static const float* expected_factors;
+static unsigned long expected_mask;
+static float expected_value;
+static unsigned calls;
+void CAudioParamBlock::SetSlot(unsigned long, void*, void*) { abort(); }
+float FABLE_FASTCALL MultiplyMaskedFactors(float value, const float* factors, unsigned long mask, unsigned long count)
 {
-    float p = Multiply(value, f, mask, 8);
-    if (p < 0.25f) return 0.25f;
-    if (p > 4.0f) return 4.0f;
-    return p;
+    if (factors != expected_factors || mask != expected_mask || value != expected_value || count != 8) abort();
+    ++calls;
+    for (unsigned i = 0; i < count; ++i)
+        if (mask & (1ul << i)) value *= factors[i];
+    return value;
 }
 int main()
 {
-    float f[8] = { 2.0f, 3.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 10.0f };
-    if (GetPitch(f, 1.0f, 0x0001) != 2.0f || GetPitch(f, 1.0f, 0x0003) != 4.0f || GetPitch(f, 1.0f, 0x0004) != 0.5f
-        || GetPitch(f, 0.1f, 0x0000) != 0.25f || GetPitch(f, 1.0f, 0x0180) != 4.0f) { std::printf("00c0b130_TEST FAIL\n"); return 1; }
-    std::printf("00c0b130_TEST PASS\n"); return 0;
+    CAudioParamBlock block;
+    const float base[] = {-1.0f, 0.0f, 0.125f, 0.25f, 0.5f, 1.0f, 2.0f, 4.0f, 16.0f};
+    const int exponent[] = {-2, -1, 0, 1, 2, -2, 1, 2};
+    for (unsigned i = 0; i < 8; ++i)
+        block.m_pitchFactors[i] = (exponent[i] < 0) ? 1.0f / (1 << -exponent[i]) : (float)(1 << exponent[i]);
+    expected_factors = block.m_pitchFactors;
+    for (unsigned mask = 0; mask < 65536; ++mask) {
+        int sum = 0;
+        for (unsigned i = 0; i < 8; ++i) if (mask & (1u << i)) sum += exponent[i];
+        const float factor = (sum < 0) ? 1.0f / (1 << -sum) : (float)(1 << sum);
+        for (unsigned sample = 0; sample < sizeof(base)/sizeof(base[0]); ++sample) {
+            expected_mask = mask;
+            expected_value = base[sample];
+            const float product = base[sample] * factor;
+            const float expected = (product < 0.25f) ? 0.25f : ((product > 4.0f) ? 4.0f : product);
+            if (block.GetPitch(base[sample], (unsigned short)mask) != expected) return 1;
+        }
+    }
+    if (calls != 65536u * 9u) return 2;
+    puts("00c0b130_TEST PASS 589824");
+    return 0;
 }

@@ -1,35 +1,23 @@
-// Byte-exact reconstruction of CScriptConversation::GetCurrentSpeaker @ 0x006e55b0
-// Leaf: ?CScriptConversation_GetCurrentSpeaker@@YIPAVCThing@@PAVCScriptConversation@@@Z
-class CThing;
+// 006e55b0 CScriptConversation::GetCurrentSpeaker
+// Leaf: ?GetCurrentSpeaker@CScriptConversation@@AAEPAVCThing@@XZ
+// Flags: none
+#define FABLE_RETAIL_SCRIPT_CONVERSATION_PARTICIPANTS_INLINE_PASS31
+#define FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CThing.h"
+#include "engine/CScriptConversation.h"
 
-// element of the +0x14 array: 16-byte records, first dword is an index
-struct SpeakerRec {
-    int index;      // +0x00
-    int pad[3];     // +0x04..0x0f  (16-byte stride)
-};
-
-// element of the +0x08 array: 8-byte records
-struct Entry8 {
-    int a;          // +0x00
-    int b;          // +0x04
-};
-
-class CScriptConversation { public:
-    char pad0[8];
-    Entry8*    entries;     // +0x08
-    char pad2[8];
-    SpeakerRec* speakers;   // +0x14
-    char pad3[8];
-    int        current;     // +0x20
-};
-
-// tail callee @ 0xa01b50 : takes a pointer to an Entry8, returns CThing*
-extern "C" CThing* __fastcall ResolveSpeaker(Entry8* e);
-
-CThing* __fastcall CScriptConversation_GetCurrentSpeaker(CScriptConversation* conversation)
-{
-    int idx = conversation->current;
-    if (idx > -1)
-        return ResolveSpeaker(&conversation->entries[ conversation->speakers[idx].index ]);
-    return 0;
+// Fidelity: scaffolding, not retail. Retain the private inline owner as a pick-any copy.
+namespace {
+    typedef CThing* (CScriptConversation::*ParticipantQuery)();
+    template<ParticipantQuery Query>
+    struct ParticipantDefinition {
+        static ParticipantQuery Address() { return Query; }
+    };
+    template struct ParticipantDefinition<&CScriptConversation::GetCurrentSpeaker>;
 }

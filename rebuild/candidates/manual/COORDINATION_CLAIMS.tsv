@@ -694,3 +694,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF493 apply NF492 name fixes (37 PROVEN lines)	naming	claimed	agent NF493: self + callers units, losing addresses take proven or registered best-guess names; no header changes
 2026-11-29	A	Codex pass 31 wave 2: 0x006E3B90 0x008D5AA0 0x009A2000 0x009F57A0 0x00A19430 0x00850A80 0x00B4D370 0x00879900	authoring	claimed	agent C31W verifies the companion units (owner granted 2026-11-29: "start Codex wave 2"); coordinator lands
 2026-11-29	A	Codex pass 31 held rows (owner: unlocked, Codex cannot work now)	authoring	claimed	coordinator fixes the held rows no agent works, easiest first (p31b: 0x00931390 done); wave-2 rows stay with C31W
+2026-11-29	A	Codex pass 31 wave 2: 0x006E3B90 0x008D5AA0 0x009A2000 0x009F57A0 0x00A19430 0x00850A80 0x00B4D370 0x00879900	authoring	done	C31W: 0x006E3B90 + 0x00B4D370 landed with their units (p31c); the other 6 released with reasons in handback_w2/VERDICTS.tsv

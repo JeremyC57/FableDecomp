@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+006e55b0	ACCEPT	-	?GetCurrentSpeaker@CScriptConversation@@AAEPAVCThing@@XZ	Codex pass 31 companion of 0x006E5A00 CScriptConversation::FrameUpdate (self respell to the PDB name its caller spells)
+006e55d0	ACCEPT	?GetAttachedItem@CAttachmentHolder_006e55d0@@QBEPAVCBaseObject@@XZ	?GetCurrentListener@CScriptConversation@@AAEPAVCThing@@XZ	Codex pass 31 companion of 0x006E5A00 CScriptConversation::FrameUpdate (self respell to the PDB name its caller spells)
+006e5600	ACCEPT	?IsValid@CScriptConversationRetail@@QBE_NXZ	?IsValid@CScriptConversation@@ABE_NXZ	Codex pass 31 companion of 0x006E5A00 CScriptConversation::FrameUpdate (self respell to the PDB name its caller spells)
