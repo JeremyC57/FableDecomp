@@ -516,3 +516,22 @@ the retry. Per batch, each compared with the one before:
 - HP14 runs CTCPhysicsBase's slot list, the engine/CThing.h route for 0x004C7E50, the MiniMap rest and the 4 CCombatSequenceDef debt
   rows.
 - agree_pdb is 31,882.
+
+**HP14 landed** (`batches/2026-11-29_landing_hp14_{header,units}/`, rulings RHP14-1..5): 8 rows, 9 moves; agree_pdb 31,891.
+- **Header:** `FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS` gives CTCPhysicsBase's flat view the retail slot list over the polymorphic CTCBase
+  (97 of 97 slots retail). It is a body change, proven:
+  - equiv 0 of 782 rows;
+  - the token flags 756 rows directly, 11 through their tests, and 15 do not reach it because they define none of the retail branches;
+  - the 80 declarations are character-identical to the retail branch's.
+- **Units:** NF506's four V3_hold letters land, and with 0x00724F80 the split at 0x00724010 closes (T3 nf372). MiniMap unit 3 lands 4
+  rows; one of its table adds was already in the table with another witness.
+- **Not landed:** item 2 (GetScriptThing) is held. 0x008A7D60's own stand-in copy is NEQ and leaf-referenced; the other rows collide on
+  local component-map models. Item 4 (the CCombatSequenceDef debt rows) is not done.
+- **HP15 launched:**
+  1. the 4 CCombatSequenceDef rows;
+  2. the R502-2 copies grouped by shared stub (`batches/2026-11-29_research_r502_copies/`, with pk_all `--leaf` runs of the 16 held
+     rows);
+  3. the MiniMap rest;
+  4. 0x007232E0's direct call to 0x006B0780.
+- **For the next naming brief (NF509):** the held letter rows in LETTERS.md that derive from CTCPhysicsBase are now script work under
+  the new opt-in.

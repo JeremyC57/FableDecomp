@@ -2706,7 +2706,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3099	cg10	004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	partial	?GetNoAllocatedAreas@@YAPAXPAX@Z || ?Helper@@YAHPAX@Z || ?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z || ?RbIncrement@@YAPAUSRbNode@@PAU1@@Z || ?RegionExitTextHelper@@YAHH@Z || ?RegionHelper_4292c0@@YAHH@Z || ?Region_ExitTextOffsetX_Alloc@@YAPAXPAX@Z || ?Successor@@YAPAUSNode@@PAU1@@Z || ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z || ?_M_increment@@YAPAUSMapNode@@PAU1@@Z || ?_M_increment@@YAPAUSN
 3100	cg10	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	closed	
 3101	cg10	0042b467	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z	open	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@ABVCCharString@@@Z || ?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z || ?find@CSubDefMap@@QAEPAUSSubDefMapNode@@J@Z
-3102	cg10	00437860	?IsMiniMapActive@CPlayerGui@@QBE_NXZ	partial	?Run@T@@QAEXXZ
+3102	cg10	00437860	?IsMiniMapActive@CPlayerGui@@QBE_NXZ	closed	
 3103	cg10	00437880	?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ	closed	
 3104	cg10	00438570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	partial	?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ || ?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ || ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ || ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ || PeekGuiDef
 3105	cg10	00449700	?GetMainPlayerNumber@CPlayerManager@@QBEJXZ	closed	
@@ -8083,7 +8083,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10194	land1116gn	005064b0	?EndMovePlayerPos@CWorldMap@@QAEXXZ	closed	
 10195	land1116gn	006ced30	?OnHeroReturnToRegion@CTCWife@@QAEXXZ	closed	
 10196	land1116gn	00437870	?IsMiniMapDrawing@CPlayerGui@@QBE_NXZ	closed	
-10197	land1116gn	00437840	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ	partial	?Run@T@@QAEXXZ
+10197	land1116gn	00437840	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ	closed	
 10198	land1116gn	00a892e0	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	closed	
 10200	land1116gn	0082dd90	?IsLockable@CThingBuilding@@QBE_NXZ	partial	CountMoneyBags
 10201	land1116gn	0082de20	?IsLocked@CThingBuilding@@QBE_NXZ	partial	CountMoneyBags

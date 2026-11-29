@@ -22,7 +22,6 @@ T1	access	CTCHaste	1	1	engine/CTCHaste.h	007fffb0
 T1	access	CTCHeroAttachableAppearanceModifiers	1	1	engine/CTCHeroAttachableAppearanceModifiers.h	007070d0
 T1	access	CTCInventory	1	1	engine/CTCInventory.h	00582027
 T1	access	CTCInventoryItem	1	1	engine/CTCInventoryItem.h	005d94b0
-T1	access	CTCPhysicsStandard	1	1	engine/CTCPhysicsStandard.h	00724010
 T1	access	CTCSoundAtmosphere	1	1		007f53a0
 T1	access	CTCSoundPlayer	1	1	engine/CTCSoundPlayer.h	0066bc10
 T1	access	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f1d40
@@ -895,8 +894,8 @@ T3	standin_alias	CTCHeroStats	17	17	engine/CTCHeroStats.h	0057a730 0057a774 0057
 T3	standin_alias	list	17	17		0042ac25 004ac4b0 004cc220 005939ee 005f8f6f 00656197 00660505 00660fc9 0075f6c0 007e6dc0 0090b7d0 0091ad70 00936910 009c6730 009c67d0 00a16cb0 00a17570
 T3	standin_alias	GetAllThings	15	18		004acd70 004acf90 00518850 005198b0 005ed860 00617b20 00617bb0 00617ca0 00618e60 0066e5a0 006c1dd0 008266e0 008ac5d0 008adba0 008adc30
 T3	standin_alias	map	15	15		0042bf35 0042d191 0045338b 00453447 00453465 004534c4 00453536 004dd5ad 004dd5ee 004df8ad 004ebab0 00594803 005bb3d1 00cd3640 00cd365e
-T3	standin_alias	CPlayerGui	14	15	engine/CPlayerGui.h	004374f0 00437660 00437800 00437840 00437860 004378b0 004378d0 00437930 004379b0 004379f0 00437a00 00437a10 00437d00 00438000
 T3	standin_alias	GetPBestThing	11	11		004a9da0 004a9e50 004ac2c0 0065f6da 00782670 00783110 009223a0 0093b640 0093f930 00941450 00986d90
+T3	standin_alias	CPlayerGui	10	11	engine/CPlayerGui.h	00437660 00437800 004378b0 00437930 004379b0 004379f0 00437a00 00437a10 00437d00 00438000
 T3	standin_alias	GetPFirstThing	10	10		00512ed0 00512f60 00615750 006d3fb0 00777000 00783090 00799c40 007ee660 008abdf0 00986e30
 T3	standin_alias	CRenderManagerCore	9	9	engine/CRenderManagerCore.h	00a0aa30 00a0abe0 00a0ac60 00a0aca0 00a0ae40 00a0ae70 00a0b0a0 00a0b140 00a0b480
 T3	standin_alias	CTCInventoryBase	9	9		005bc4b6 005bc4df 005bc505 005bc6b3 005bc9c8 005bca87 005bccf1 005bce49 005c024a
