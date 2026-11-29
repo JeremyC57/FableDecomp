@@ -466,3 +466,14 @@ the retry. Per batch, each compared with the one before:
 - **F2:** 0x00B7EEC0 lands as a thin row on its FORCEINLINE definer, with s_unit_check's inline-member rule. The rule leaves today's
   baseline unchanged, reports UNCHK without `--objdir`, and a planted Leaf fails (+1). 0x00B7F3B0 holds (R506-1b).
 - **Held:** V5 (class-scoped census, NF507), F3 (storage class, NF507), the 4 CTCPhysicsBase rows (HP13 item 4).
+
+**HP12 landed** (`batches/2026-11-29_landing_hp12_{cgst,csurface,celr_render}/`, rulings RHP12-1..5): 8 rows, 6 moves.
+- 5 of HP11's out-of-shape CGameScriptThing rows land.
+- The CSurface Option S unit: 0x009F2E20 owns 0x009F2E70's PDB `??4CSurface`. It stays split by its binder 0x0082CD00, so the Swizzle
+  twins' descriptive lines stay (RHP12-1).
+- 0x00B6B0B0's slot-4 Render override lands.
+- The csurface plant's +1 instead of +2 is accepted, because HEAD's link output shows the duplicate already there (RHP12-5).
+- s_unit_check: 241 units, as stated. pk on all 8 objects: 0 NEQ.
+- **Held:** 3 CGST return-retype rows, which need the GetScriptThing unit (HP13 item 3).
+- HP13 runs CCombatSequenceDef (its Ego_r layout exists, so the header is generated, RHP12-2), the MiniMap route, the GetScriptThing
+  unit, CTCPhysicsBase's slot list and small items.

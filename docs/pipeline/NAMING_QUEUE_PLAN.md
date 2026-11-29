@@ -176,6 +176,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | NF505 | 8 / 9 / 12 | 98 (46 letters, 15 thunks, 3 datum unit, 4 table, 2 scope, 1 rename proof) | virtual-letter route 92% on its pilot, scaling (NF506); thunk rule anch_th landed |
 | 2026-11-29 | HP11 | header lane / 3 | 28 | derived-class override lists by script (3 headers, all slots retail); CGST pilot 27 of 38 (3 held R502-2, 8 out of shape); MsgIsHitBy unit closes 0x004AAB30 |
 | 2026-11-29 | NF506 | 8 / 9 / 12 | 76 (84 letters - 12 pk holds + 3 datum unit + 1 thin - 3 table splits + 3 table) | letter route 94% at scale; R502-2 retro-check held 12 of 133 letter rows; tp datum binders by unit |
+| 2026-11-29 | HP12 | header lane / 3 | 6 + 1 narrowed | 5 CGST out-of-shape rows, CSurface operator= Option S unit, CEngineLandscapeRenderer::Render; MiniMap and CCombatSequenceDef blocked on headers (HP13) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:
