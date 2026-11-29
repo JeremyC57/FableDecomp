@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00687f80   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00687f80   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00687f80   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 1
+  00687f80 RELOCATION_MATCH CInputProcessConsole::?ProcessInput@CInputProcessConsole@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+007888b4   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+007888b4   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007888b4   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+007888b4   RELOCATION_MATCH PASS   FrameUpdate
+008728c0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+008728c0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+008728c0   WARN RELOC_NAME: ?UpdateStringLength@CStringAndCageBase@NCameraModes@@ABE_NAAVC3DVector@@@Z -> 008722d0 labelled 'ParticleMorph_UpdatePositionWithVelocity'
+008728c0   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  007888b4 RELOCATION_MATCH CTCTrapBase::?FrameUpdate@CTCTrapBase@@UAEXXZ
+  008728c0 RELOCATION_MATCH NCameraModes::CStringAndCageBase::?Update@CStringAndCageBase@NCameraModes@@UAEXXZ

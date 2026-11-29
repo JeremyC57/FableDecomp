@@ -1,5 +1,5 @@
 // NCameraModes::CStringAndCageBase::Update() -- step the string-and-cage camera: move the go-to point, ease both Z heights and commit go-to and look-at
-// Leaf: ?Update@CStringAndCageBase@NCameraModes@@
+// Leaf: ?Update@CStringAndCageBase@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail 0x008728C0, 352 bytes, `ret`. Callees: NCameraModes::CBase::GetObservedThing 0x0084F1B0,
 // CTCGraphicAppearance::GetCameraFocalPos 0x004C12D0 (hidden C3DVector result, float), the class's private const
@@ -65,7 +65,7 @@ public:
     float DesiredStringLength;                                     // +0xa8
     float DesiredCageRadius;                                       // +0xac
     float CurrentHeightOffset;                                     // +0xb0
-    void Update();
+    virtual void Update();
 private:
     void UpdateXYVars();                                           // 0x00871FD0
     void UpdateZVars();                                            // 0x00872050

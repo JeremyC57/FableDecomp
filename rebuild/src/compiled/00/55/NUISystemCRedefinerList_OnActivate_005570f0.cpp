@@ -38,7 +38,7 @@ struct CGuiControl_005570f0 {                           // the control base (vpt
 class CScrollableList : public CListRoot_005570f0, public CGuiControl_005570f0 { public:
     unsigned char _body[0x174];                         // +0x008 .. +0x17b
     protected: void HideComponent(CComponent* component, float startTime, float endTime, C2DVector position, unsigned char alpha); public:   // 0x00555440
-    void OnActivate();                                  // 0x00556200
+    virtual void OnActivate();                                  // 0x00556200
 };
 
 class CRedefinerList : public CScrollableList { public:

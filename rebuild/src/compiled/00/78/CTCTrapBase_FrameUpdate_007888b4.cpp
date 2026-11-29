@@ -5,7 +5,7 @@
 //   ?IS_THING_ALIVE_004cc340@@YI_NABUCBaseIntelligentPointer@@@Z). Other row-local models unchanged.
 #pragma optimize("s", on)
 // CTCTrapBase::FrameUpdate() -- advance the trap opener by the owner's update time, age the hit-things list (drop dead or expired entries), update the trigger things and the trigger, then the trap's own update
-// Leaf: ?FrameUpdate@CTCTrapBase
+// Leaf: ?FrameUpdate@CTCTrapBase@@UAEXXZ
 // Retail: Fable.exe @ 0x007888B4, 105 bytes; size TU (unaligned entry, as the landed CTCTrapBase rows): `optimize("s",on)`.
 // Callees: CTCBase::GetWorld() 0x00686A70; GetUpdateTimeForThing(CThing*, CWorld*) 0x00787C62 (__fastcall, float);
 //          CFadeInFadeOutBase::Update(float) 0x00434870 (TrapOpener); IS_THING_ALIVE(const CIntelligentPointer<CThing>&)
@@ -67,7 +67,7 @@ class CTCTrapBase : public CTCBase { public:
     void UpdateTrigger();
     public:
                                // 0x0078888A
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCTrapBase::FrameUpdate()

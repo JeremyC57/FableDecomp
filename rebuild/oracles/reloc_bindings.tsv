@@ -1276,7 +1276,7 @@ __stricmp	00bfeba8	004fb880
 ?g_obj@@3PAUObj@@A	013b8ac4	00556540
 ?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	00556580
 ?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	00556810	00556980
-?OnActivate@CScrollableList@NUISystem@@QAEXXZ	00556200	005570f0
+?OnActivate@CScrollableList@NUISystem@@UAEXXZ	00556200	005570f0
 ?Refresh@CRedefinerList@NUISystem@@QAEXXZ	00557000	005570f0
 ??1CScrollableList@NUISystem@@UAE@XZ	00555390	00557360
 ??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@	0124a970	00557360
@@ -6606,7 +6606,7 @@ __wcsupr	00f3fb8a	00557a10
 ?AddBoastQuestInfo@CQ_BountyHuntScript@NScript@@QAEXXZ	00d17ea0	00d17da0
 ?StartRound@CQ_FireHeartScript@NScript@@QAEXXZ	00d39960	00d3ad60
 ??_7CIsThingConscious@@6B@	012c2fe8	00e16a80
-?Update@CScriptModuleFOVZoom@NCameraModes@@QAEXXZ	00852160	00852fd0
+?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ	00852160	00852fd0
 ??0CActionSummonerLightningAttackTarget@NTCScriptedControl@@QAE@PAUCThing_Retail@@@Z	00713180	00903ca0
 ?AddAction@CTCScriptedControl@@QAEXPAUCActionBase@NTCScriptedControl@@@Z	007137d0	00903ca0
 ?IsActionRunning@CTCScriptedControl@@QBE_NABVCCharString@@@Z	00712d70	009040f0
@@ -30264,8 +30264,6 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?PlaceInMapwho@CTCMapwho@@QAEXABVC3DVector@@@Z	0071a710	004c8c00
 ??0CConsole@@QAE@XZ	009ecd80	00687f80
 ?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z	009ea530	00687f80
-?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z	00413520	00687f80
-?g_pConsole@@3UCCountedPointer_CConsole@@A	013caa40	00687f80
 ?SetRightStickLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z	00697b10	0068d790
 ?PushDownManualCameraList@CGameCameraManager@@QAEXXZ	00698c30	0068d890
 ?PushUpManualCameraList@CGameCameraManager@@QAEXXZ	00698b50	0068d890
@@ -38774,3 +38772,4 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ	004c7ae0	00834760
 ?WorldUpdate@CThingCreatureBase@@QAE_NXZ	006666a0	00834760
 ?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	0087bbf0
+?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z	00872110	008728c0

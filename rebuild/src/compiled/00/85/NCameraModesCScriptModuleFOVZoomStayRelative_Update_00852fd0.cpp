@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleFOVZoomStayRelative::Update() -- keep the camera at a fixed offset from the thing's facing (rotated about Axis by Angle, scaled by Mag) around LookAtPos, gliding there until EndFrame, then run the FOV zoom step
-// Leaf: ?Update@CScriptModuleFOVZoomStayRelative
+// Leaf: ?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00852FD0, length 211 bytes (`ret`).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (Thing), the physics component's virtual slot 70 GetFacing
@@ -50,14 +50,13 @@ namespace NCameraModes {
 
 class CScriptModuleFOVZoom {
 public:
-    void*         __vftable;                         // +0x00
     unsigned char _pad04[0x34];
     CCameraState* POwner;                            // +0x38
     unsigned char _pad3c[0x10];
     C3DVector     LookAtPos;                         // +0x4c
     long          EndFrame;                          // +0x58
     unsigned char _pad5c[0x28];
-    void Update();                                   protected: // 0x00852160
+    virtual void Update();                                   protected: // 0x00852160
     void CalculateIncrementVector(const C3DVector& from, const C3DVector& to, long frames); public:   // 0x008520F0
 };
 

@@ -5,7 +5,7 @@
 //   vftable slot 4), so the family vftables 0x00488D10 emits name this row. The base queries come from the retail view of
 //   engine/CInputProcessGameBase.h (the same PDB spellings; this row calls none). No body change.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00687F80, length 80 bytes. Vtable 0x01237F24 slot 4 (CInputProcessConsole); `this` is unused.
-// Callees: operator new @ 0x00BFEA1A (__cdecl, `add esp,4`), CConsole::CConsole @ 0x009ECD80 (vtable 0x0129C600; null-checked
+// Callees (through the inline CTBaseSingleton<CConsole>::Get): operator new @ 0x00BFEA1A (__cdecl, `add esp,4`), CConsole::CConsole @ 0x009ECD80 (vtable 0x0129C600; null-checked
 // placement), CCountedPointer<CConsole>::Reset @ 0x00413520, CConsole::ProcessInput(const CInputEvent&) @ 0x009EA530 (the stub
 // `xor al,al ; ret 4`; the label "CThingFilter_IsUnconscious::operator()" is propagated), CProcessedInput::SetAsPerformedEvent @ 0x00A0D390
 // (NoGameEvents = 0, Type = 2; labelled "CWomanToAttract::Init"). Shape: the global's object word is tested, the `new` result
@@ -20,12 +20,12 @@ class CConsole { public:                                   // vtable 0x0129C600,
     CConsole();                                     // 0x009ECD80
     bool ProcessInput(const CInputEvent& event);    // 0x009EA530
 };
-struct CCountedPointer_CConsole {                   // {object, count block}
-    CConsole* m_pObject;
-    void*     m_pCount;
-    void Reset(CConsole* object);                   // 0x00413520
-};
-extern CCountedPointer_CConsole g_pConsole;         // 0x013CAA40
+// NF507 (F506-4 pilot, R481-1): the console is CTBaseSingleton<CConsole>'s private static PClass (0x013CAA40, the initializer TUs
+// 0x012241C0 / 0x0122A900 define it) read through the header's inline Get (`if (PClass.IsNull()) PClass.Reset(new T); return *PClass;`),
+// which this TU expands (the out-of-line copy is 0x00414C90); Reset stays the out-of-line ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z
+// 0x00413520 (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL: declaration only).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#include "engine/CTBaseSingleton.h"
 
 #define FABLE_RETAIL_INPUTPROCESS
 #define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
@@ -35,8 +35,6 @@ extern CCountedPointer_CConsole g_pConsole;         // 0x013CAA40
 
 void CInputProcessConsole::ProcessInput(const CInputEvent& event, CProcessedInput& processed)
 {
-    if (g_pConsole.m_pObject == 0)
-        g_pConsole.Reset(new CConsole());
-    if (g_pConsole.m_pObject->ProcessInput(event))
+    if (CTBaseSingleton<CConsole>::Get().ProcessInput(event))
         processed.SetAsPerformedEvent();
 }

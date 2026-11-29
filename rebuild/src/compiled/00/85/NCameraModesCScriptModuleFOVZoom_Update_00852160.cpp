@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleFOVZoom::Update() -- until EndFrame, step the owning camera's position by Increment, aim it at LookAtPos and add FOVIncrement to its field of view
-// Leaf: Update
+// Leaf: ?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00852160, length 128 bytes (120 + int3 padding).
 // Callees: GFGetCurrentFrame @ 0x0049D870 (`__fastcall`, no arguments).
@@ -41,7 +41,7 @@ struct CScriptModuleFOVZoom {
     C3DVector     StartPos;                          // +0x74
     bool          ShortenOnOcclusion;                // +0x80
     bool          ResetCamera;                       // +0x81
-    void Update();
+    virtual void Update();
 };
 
 void CScriptModuleFOVZoom::Update()

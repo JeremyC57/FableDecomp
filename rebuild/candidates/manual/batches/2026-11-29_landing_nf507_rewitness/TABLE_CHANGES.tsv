@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z	00872110	008728c0	F507-7: NF507 re-witness, leaf relocation of landed row 008728c0 (func, self; target agree_pdb)

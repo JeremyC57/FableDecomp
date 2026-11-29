@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00556200   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00556200   RELOCATION_MATCH PASS   OnActivate
+005570f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005570f0   RELOCATION_MATCH PASS   OnActivate
+00852160   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00852160   RELOCATION_MATCH PASS   Update
+00852fd0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00852fd0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00852fd0   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  00556200 RELOCATION_MATCH NUISystem::CScrollableList::?OnActivate@CScrollableList@NUISystem@@UAEXXZ
+  005570f0 RELOCATION_MATCH NUISystem::CRedefinerList::?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
+  00852160 RELOCATION_MATCH NCameraModes::CScriptModuleFOVZoom::?Update@CScriptModuleFOVZoom@NCameraModes@@UAEXXZ
+  00852fd0 RELOCATION_MATCH NCameraModes::CScriptModuleFOVZoomStayRelative::?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ
