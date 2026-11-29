@@ -1,0 +1,23 @@
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0042db40   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0042db40   WARN SHARED_HEADER_AVAILABLE CXMVPlayerBuffers (engine/CXMVPlayerBuffers.h)
+0042db40   RELOCATION_MATCH PASS   CXMVPlayerBuffers
+0042db60   WARN STANDIN_LEAF ??_GCXMVPlayerBuffers@@UAEPAXI@Z (catalog CXMVPlayerBuffers::`scalar_deleting_destructor'; names another function)
+0042db60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006a6b80   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshObject (engine/CPhysicsMeshObject.h)
+006a6b80   RELOCATION_MATCH PASS   CPhysicsMeshObject
+006a6ba0   WARN STANDIN_LEAF ??_GCPhysicsMeshObject@@UAEPAXI@Z (catalog CPhysicsMeshObject::`scalar_deleting_destructor'; names another function)
+006a6ba0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a00600   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+00a00600   RELOCATION_MATCH PASS   CManagedTexture
+00a00620   WARN STANDIN_LEAF ??_GCManagedTexture@@UAEPAXI@Z (catalog CManagedTexture::`scalar_deleting_destructor'; names another function)
+00a00620   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  0042db40 RELOCATION_MATCH CXMVPlayerBuffers::??0CXMVPlayerBuffers@@QAE@XZ
+  0042db60 RELOCATION_MATCH CXMVPlayerBuffers::??_GCXMVPlayerBuffers@@UAEPAXI@Z
+  006a6b80 RELOCATION_MATCH CPhysicsMeshObject::??0CPhysicsMeshObject@@QAE@XZ
+  006a6ba0 RELOCATION_MATCH CPhysicsMeshObject::??_GCPhysicsMeshObject@@UAEPAXI@Z
+  00a00600 RELOCATION_MATCH CManagedTexture::??0CManagedTexture@@QAE@XZ
+  00a00620 RELOCATION_MATCH CManagedTexture::??_GCManagedTexture@@UAEPAXI@Z

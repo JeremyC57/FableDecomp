@@ -1,0 +1,81 @@
+addr       parity           behav  name
+004d2f13   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+004d2f13   RELOCATION_MATCH PASS   Alloc
+004d30a8   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+004d30a8   RELOCATION_MATCH PASS   Alloc
+004d3fd0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+004d3fd0   RELOCATION_MATCH PASS   Alloc
+004d41af   WARN SHARED_HEADER_AVAILABLE CTCFamilyMember (engine/CTCFamilyMember.h)
+004d41af   RELOCATION_MATCH PASS   Alloc
+004d580d   WARN SHARED_HEADER_AVAILABLE CTCGold (engine/CTCGold.h)
+004d580d   RELOCATION_MATCH PASS   Alloc
+004d7ae9   RELOCATION_MATCH PASS   Alloc
+004d7f42   RELOCATION_MATCH PASS   Alloc
+004d81e6   RELOCATION_MATCH PASS   Alloc
+004d85ff   RELOCATION_MATCH PASS   Alloc
+004d8638   RELOCATION_MATCH PASS   Alloc
+004d86b7   WARN SHARED_HEADER_AVAILABLE CTCCreatureHive (engine/CTCCreatureHive.h)
+004d86b7   RELOCATION_MATCH PASS   Alloc
+004d877c   WARN SHARED_HEADER_AVAILABLE CTCSwitchableNavigation (engine/CTCSwitchableNavigation.h)
+004d877c   RELOCATION_MATCH PASS   Alloc
+004d908d   WARN SHARED_HEADER_AVAILABLE CTCTavernGameMaster (engine/CTCTavernGameMaster.h)
+004d908d   RELOCATION_MATCH PASS   Alloc
+004d9580   RELOCATION_MATCH PASS   Alloc
+004d9723   RELOCATION_MATCH PASS   Alloc
+004d990e   WARN SHARED_HEADER_AVAILABLE CTCAbsorbHits (engine/CTCAbsorbHits.h)
+004d990e   RELOCATION_MATCH PASS   Alloc
+004daf2e   WARN SHARED_HEADER_AVAILABLE CTCExclusiveUse (engine/CTCExclusiveUse.h)
+004daf2e   RELOCATION_MATCH PASS   Alloc
+004daf85   WARN SHARED_HEADER_AVAILABLE CTCGeneratedCreature (engine/CTCGeneratedCreature.h)
+004daf85   RELOCATION_MATCH PASS   Alloc
+004dafca   RELOCATION_MATCH PASS   Alloc
+004db0ad   WARN SHARED_HEADER_AVAILABLE CTCSinglePersonOccupiable (engine/CTCSinglePersonOccupiable.h)
+004db0ad   RELOCATION_MATCH PASS   Alloc
+004dc78f   WARN SHARED_HEADER_AVAILABLE CTCExpression (engine/CTCExpression.h)
+004dc78f   RELOCATION_MATCH PASS   Alloc
+004dcc99   RELOCATION_MATCH PASS   Alloc
+004dcdc4   WARN SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h)
+004dcdc4   RELOCATION_MATCH PASS   Alloc
+004dcf15   WARN SHARED_HEADER_AVAILABLE CTCHasName (engine/CTCHasName.h)
+004dcf15   RELOCATION_MATCH PASS   Alloc
+004e0827   RELOCATION_MATCH PASS   Alloc
+004e0984   RELOCATION_MATCH PASS   Alloc
+004e1006   WARN SHARED_HEADER_AVAILABLE CTCTargetingSpirit (engine/CTCTargetingSpirit.h)
+004e1006   RELOCATION_MATCH PASS   Alloc
+004e23ff   WARN SHARED_HEADER_AVAILABLE CTCNamedUserActionPoints (engine/CTCNamedUserActionPoints.h)
+004e23ff   RELOCATION_MATCH PASS   Alloc
+004e746d   RELOCATION_MATCH PASS   Alloc
+004ea695   WARN SHARED_HEADER_AVAILABLE CTCCreatureHitNotification (engine/CTCCreatureHitNotification.h)
+004ea695   RELOCATION_MATCH PASS   Alloc
+
+WINS: 30
+  004d2f13 RELOCATION_MATCH CTCInventoryMap::?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d30a8 RELOCATION_MATCH CTCInventoryQuests::?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d3fd0 RELOCATION_MATCH CTCOpinionSource::?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d41af RELOCATION_MATCH CTCFamilyMember::?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d580d RELOCATION_MATCH CTCGold::?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d7ae9 RELOCATION_MATCH CTCUndeadSoul::?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d7f42 RELOCATION_MATCH CTCCupboard::?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d81e6 RELOCATION_MATCH CTCCameraPointFixedPoint::?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d85ff RELOCATION_MATCH CTCDRegionEntrance::?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d8638 RELOCATION_MATCH CTCActivationTrigger::?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d86b7 RELOCATION_MATCH CTCCreatureHive::?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d877c RELOCATION_MATCH CTCSwitchableNavigation::?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d908d RELOCATION_MATCH CTCTavernGameMaster::?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d9580 RELOCATION_MATCH CTCObstacle::?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d9723 RELOCATION_MATCH CTCFireRangedWeaponOnLeavingStateGroup::?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d990e RELOCATION_MATCH CTCAbsorbHits::?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z
+  004daf2e RELOCATION_MATCH CTCExclusiveUse::?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z
+  004daf85 RELOCATION_MATCH CTCGeneratedCreature::?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z
+  004dafca RELOCATION_MATCH CTCDCameraPoint::?Alloc@CTCDCameraPoint@@SIPAVCTCBase@@AAVCThing@@@Z
+  004db0ad RELOCATION_MATCH CTCSinglePersonOccupiable::?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z
+  004dc78f RELOCATION_MATCH CTCExpression::?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z
+  004dcc99 RELOCATION_MATCH CTCResurrectionItem::?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z
+  004dcdc4 RELOCATION_MATCH CTCDRumble::?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z
+  004dcf15 RELOCATION_MATCH CTCHasName::?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e0827 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e0984 RELOCATION_MATCH CTCCreatureItemLevitationNymph::?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e1006 RELOCATION_MATCH CTCTargetingSpirit::?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e23ff RELOCATION_MATCH CTCNamedUserActionPoints::?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e746d RELOCATION_MATCH CTCSearchableContainer::?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z
+  004ea695 RELOCATION_MATCH CTCCreatureHitNotification::?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z

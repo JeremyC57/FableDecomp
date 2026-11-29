@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCTargetingSpirit::Alloc(CThing&) -- factory: new CTCTargetingSpirit(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1006, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 struct CTCTargetingSpirit {
     unsigned char _body[0x54];       // sizeof(CTCTargetingSpirit) = 0x54
-    CTCTargetingSpirit(CThing* owner);                   // 0x004DEBD4
+    CTCTargetingSpirit(CThing& owner);                   // 0x004DEBD4 (NF500: the constructor's own self ??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCTargetingSpirit* __fastcall CTCTargetingSpirit_Alloc(CThing* owner)
+CTCBase* __fastcall CTCTargetingSpirit::Alloc(CThing& owner)
 {
-    return new CTCTargetingSpirit(owner);
+    return (CTCBase*)new CTCTargetingSpirit(owner);
 }
+// Naming (NF500 alloc500): CTCTargetingSpirit_Alloc -> the PDB static member CTCTargetingSpirit::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

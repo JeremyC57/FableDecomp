@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCHasName::Alloc(CThing&) -- factory: new CTCHasName(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DCF15, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCHasName { public:
     unsigned char _body[0x10];       // sizeof(CTCHasName) = 0x10
-    CTCHasName(CThing* owner);                   // 0x004DB543
+    CTCHasName(CThing& owner);                   // 0x004DB543 (NF500: the constructor's own self ??0CTCHasName@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCHasName* __fastcall CTCHasName_Alloc(CThing* owner)
+CTCBase* __fastcall CTCHasName::Alloc(CThing& owner)
 {
-    return new CTCHasName(owner);
+    return (CTCBase*)new CTCHasName(owner);
 }
+// Naming (NF500 alloc500): CTCHasName_Alloc -> the PDB static member CTCHasName::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCHasName@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

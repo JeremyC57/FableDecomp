@@ -1,0 +1,15 @@
+--- /home/user/FableDecomp/tools/decomp_pipeline/naming_status.py	2026-11-29 11:36:29.287727628 +0000
++++ tracker/naming_status.py	2026-11-29 12:46:56.231374500 +0000
+@@ -68,7 +68,11 @@
+     for fn in ("egor_pdb_names.tsv", "fablewin_pdb_names.tsv"):
+         for r in read_tsv(P("ghidra_out", fn)):
+             if len(r) > 1: s.add(r[1])
+-    return s | egod_names()
++    s |= egod_names()
++    # NF500 (R499-6): the deleting-destructor alias pair counts as one name. VC7.1 writes a vftable slot as a weak `??_E<tail>` that
++    # defaults to `??_G<tail>`, and a PDB may record either; every spelling the tracker compares is already norm()-ed (??_E -> ??_G),
++    # so a PDB `??_E<tail>` also stands for its `??_G<tail>` here.
++    return s | {norm(x) for x in s if x.startswith("??_E")}
+ 
+ 
+ def landed_rows():

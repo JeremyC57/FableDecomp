@@ -1,0 +1,5 @@
+batch	address	catalog_now	catalog_new	note
+v1	0042db60	CXMVPlayerBuffers::`scalar_deleting_destructor'	CXMVPlayerBuffers::`scalar deleting destructor'	GOTCHAS nf424: the underscore label trips STANDIN_LEAF on a real ??_G leaf
+v1	006a6ba0	CPhysicsMeshObject::`scalar_deleting_destructor'	CPhysicsMeshObject::`scalar deleting destructor'	GOTCHAS nf424: the underscore label trips STANDIN_LEAF on a real ??_G leaf
+v1	00a00620	CManagedTexture::`scalar_deleting_destructor'	CManagedTexture::`scalar deleting destructor'	GOTCHAS nf424: the underscore label trips STANDIN_LEAF on a real ??_G leaf
+v2	00be32d0	CEngineLandscapeMeshBuilder::`scalar_deleting_destructor'	CEngineLandscapeMeshBuilder::`scalar deleting destructor'	GOTCHAS nf424: the underscore label trips STANDIN_LEAF on a real ??_G leaf

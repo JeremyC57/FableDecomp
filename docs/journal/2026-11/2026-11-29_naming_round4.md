@@ -255,3 +255,14 @@ baseline at the same commit; 0 new splits each and combined.
 - **Variable-path `rm`:** HP4 and HP5 each ran one (HP5's executed on a nonexistent path), and I used a `find -exec rm -r` on
   `__pycache__` when filing NF499. Briefs now forbid it in bold.
 - **R500-4, the `??_E` / `??_G` alias in pdb_names():** 46 `??_G` selves agree_std -> agree_pdb (their `??_E` twin is in a PDB set). Nothing else moves; SHARED_PDB.tsv is unchanged (202 lines); 0 new splits. agree_pdb 31,549 -> 31,595.
+
+**NF500 landed: 38 rows.**
+- **What landed:** 4 deleting-destructor units, each an Option S member of its constructor's TU (R499-6), and NF499's 30 held alloc
+  rows with their constructor declaration respelled (R500-5).
+- **Tracker:** exactly 34 to agree_pdb; 0 new splits; agree_pdb 31,629.
+- **Measured routes:**
+  - the vtunit route lands 4 of ~104 constructor-adjacent classes;
+  - gen499 generates 0 of 275 stream-B renames.
+- **Debt file:** `naming/DEBT_BY_CLASS.tsv` now holds the recorded debt by class (R499-4 casts, R500-1 / R500-2 copies, strict
+  HEADER_POLICY rows). It is the header lane's backlog.
+- **NF501** launched: the table-witness pass, the 0x00A01C10 fold pilot, and the vtunit follow-ups.

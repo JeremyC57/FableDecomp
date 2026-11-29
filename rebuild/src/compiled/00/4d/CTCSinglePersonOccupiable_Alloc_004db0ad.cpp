@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCSinglePersonOccupiable::Alloc(CThing&) -- factory: new CTCSinglePersonOccupiable(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DB0AD, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CInputProcessGameBaseInit;
 
+class CThing;
+class CTCBase;
 class CTCSinglePersonOccupiable { public:
     unsigned char _body[0x14];       // sizeof(CTCSinglePersonOccupiable) = 0x14
-    CTCSinglePersonOccupiable(CInputProcessGameBaseInit* owner);                   // 0x004D8896
+    CTCSinglePersonOccupiable(CThing& owner);                   // 0x004D8896 (NF500: the constructor's own self ??0CTCSinglePersonOccupiable@@QAE@AAVCThing@@@Z; was CInputProcessGameBaseInit*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCSinglePersonOccupiable* __fastcall CTCSinglePersonOccupiable_Alloc(CInputProcessGameBaseInit* owner)
+CTCBase* __fastcall CTCSinglePersonOccupiable::Alloc(CThing& owner)
 {
-    return new CTCSinglePersonOccupiable(owner);
+    return (CTCBase*)new CTCSinglePersonOccupiable(owner);
 }
+// Naming (NF500 alloc500): CTCSinglePersonOccupiable_Alloc -> the PDB static member CTCSinglePersonOccupiable::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCSinglePersonOccupiable@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

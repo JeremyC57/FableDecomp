@@ -1,0 +1,216 @@
+## HEAD set (60 objects): 004d2ddb_D/w22 004d369b_D/w22 004d3a73_D/w22 004d42b2_D/w22 004d43b9_D/w22 004d45c7_D/w22 004d483f_D/w22 004d5b2c_D/w22 004d63fb_D/w22 004d656f_D/w22 004d6760_D/w22 004d7d7e_D/w22 004d7ff6_D/w22 004d812a_D/w22 004d8896_D/w22 004db050_D/w22 004db2b5_D/w22 004db399_D/w22 004db543_D/w22 004de623_D/w22 004de700_D/w22 004debd4_D/w22 004e0398_D/w22 004e48a7_D/w22 004e7f9f_D/w22 00606d20_D/w22 0061a420_D/w22 00771360_D/w22 00778ae0_D/w22 007cbda0_D/w22 004d2f13/work 004d30a8/work 004d3fd0/work 004d41af/work 004d580d/work 004d7ae9/work 004d7f42/work 004d81e6/work 004d85ff/work 004d8638/work 004d86b7/work 004d877c/work 004d908d/work 004d9580/work 004d9723/work 004d990e/work 004daf2e/work 004daf85/work 004dafca/work 004db0ad/work 004dc78f/work 004dcc99/work 004dcdc4/work 004dcf15/work 004e0827/work 004e0984/work 004e1006/work 004e23ff/work 004e746d/work 004ea695/work
+duplicates 0
+UNRESOLVED 1 ??0CTCAbsorbHits@@QAE@PAVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CTCActivationReceptorCreatureGenerator@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCActivationTrigger@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCCameraPointFixedPoint@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCCreatureHitNotification@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCCreatureHive@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCCreatureItemLevitationNymph@@QAE@PAVCInputProcessGameBaseInit@@@Z
+UNRESOLVED 1 ??0CTCCupboard@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCDCameraPoint@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCDRegionEntrance@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCDRumble@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCExclusiveUse@@QAE@PAVCInputProcessGameBaseInit@@@Z
+UNRESOLVED 1 ??0CTCExpression@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCFamilyMember@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCGeneratedCreature@@QAE@PAVCInputProcessGameBaseInit@@@Z
+UNRESOLVED 1 ??0CTCGold@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCHasName@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCInventoryMap@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCInventoryQuests@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCNamedUserActionPoints@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCObstacle@@QAE@PAVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CTCOpinionSource@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCResurrectionItem@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCSearchableContainer@@QAE@PAVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CTCSinglePersonOccupiable@@QAE@PAVCInputProcessGameBaseInit@@@Z
+UNRESOLVED 1 ??0CTCSwitchableNavigation@@QAE@PAVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CTCTargetingSpirit@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??0CTCTavernGameMaster@@QAE@PAVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CTCUndeadSoul@@QAE@PAX@Z
+DEFINED ??0CTCAbsorbHits@@QAE@AAVCThing@@@Z in 004d6760.obj
+DEFINED ??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z in 004de623.obj
+DEFINED ??0CTCActivationTrigger@@QAE@AAVCThing@@@Z in 004d43b9.obj
+DEFINED ??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z in 004d3a73.obj
+DEFINED ??0CTCCreatureHitNotification@@QAE@AAVCThing@@@Z in 004e7f9f.obj
+DEFINED ??0CTCCreatureHive@@QAE@AAVCThing@@@Z in 004d45c7.obj
+DEFINED ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z in 004de700.obj
+DEFINED ??0CTCCupboard@@QAE@AAVCThing@@@Z in 004d369b.obj
+DEFINED ??0CTCDCameraPoint@@QAE@AAVCThing@@@Z in 004d812a.obj
+DEFINED ??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z in 004d42b2.obj
+DEFINED ??0CTCDRumble@@QAE@AAVCThing@@@Z in 004db399.obj
+DEFINED ??0CTCExclusiveUse@@QAE@AAVCThing@@@Z in 004d7d7e.obj
+DEFINED ??0CTCExpression@@QAE@AAVCThing@@@Z in 004db050.obj
+DEFINED ??0CTCFamilyMember@@QAE@AAVCThing@@@Z in 00778ae0.obj
+DEFINED ??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@AAVCThing@@@Z in 004d656f.obj
+DEFINED ??0CTCGeneratedCreature@@QAE@AAVCThing@@@Z in 004d7ff6.obj
+DEFINED ??0CTCGold@@QAE@AAVCThing@@@Z in 007cbda0.obj
+DEFINED ??0CTCHasName@@QAE@AAVCThing@@@Z in 004db543.obj
+DEFINED ??0CTCInventoryMap@@QAE@AAVCThing@@@Z in 00606d20.obj
+DEFINED ??0CTCInventoryQuests@@QAE@AAVCThing@@@Z in 0061a420.obj
+DEFINED ??0CTCNamedUserActionPoints@@QAE@AAVCThing@@@Z in 004e0398.obj
+DEFINED ??0CTCObstacle@@QAE@AAVCThing@@@Z in 004d63fb.obj
+DEFINED ??0CTCOpinionSource@@QAE@AAVCThing@@@Z in 00771360.obj
+DEFINED ??0CTCResurrectionItem@@QAE@AAVCThing@@@Z in 004db2b5.obj
+DEFINED ??0CTCSearchableContainer@@QAE@AAVCThing@@@Z in 004e48a7.obj
+DEFINED ??0CTCSinglePersonOccupiable@@QAE@AAVCThing@@@Z in 004d8896.obj
+DEFINED ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z in 004d483f.obj
+DEFINED ??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z in 004debd4.obj
+DEFINED ??0CTCTavernGameMaster@@QAE@AAVCThing@@@Z in 004d5b2c.obj
+DEFINED ??0CTCUndeadSoul@@QAE@AAVCThing@@@Z in 004d2ddb.obj
+DEFINED ?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z in 004d990e.obj
+DEFINED ?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z in 004e0827.obj
+DEFINED ?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z in 004d8638.obj
+DEFINED ?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z in 004d81e6.obj
+DEFINED ?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z in 004ea695.obj
+DEFINED ?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z in 004d86b7.obj
+DEFINED ?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z in 004e0984.obj
+DEFINED ?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z in 004d7f42.obj
+DEFINED ?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z in 004dafca.obj
+DEFINED ?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z in 004d85ff.obj
+DEFINED ?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z in 004dcdc4.obj
+DEFINED ?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z in 004daf2e.obj
+DEFINED ?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z in 004dc78f.obj
+DEFINED ?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z in 004d41af.obj
+DEFINED ?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z in 004d9723.obj
+DEFINED ?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z in 004daf85.obj
+DEFINED ?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z in 004d580d.obj
+DEFINED ?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z in 004dcf15.obj
+DEFINED ?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z in 004d2f13.obj
+DEFINED ?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z in 004d30a8.obj
+DEFINED ?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z in 004e23ff.obj
+DEFINED ?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z in 004d9580.obj
+DEFINED ?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z in 004d3fd0.obj
+DEFINED ?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z in 004dcc99.obj
+DEFINED ?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z in 004e746d.obj
+DEFINED ?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z in 004db0ad.obj
+DEFINED ?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z in 004d877c.obj
+DEFINED ?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z in 004e1006.obj
+DEFINED ?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z in 004d908d.obj
+DEFINED ?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z in 004d7ae9.obj
+## new set (60 objects): 004d2ddb_D/w22 004d369b_D/w22 004d3a73_D/w22 004d42b2_D/w22 004d43b9_D/w22 004d45c7_D/w22 004d483f_D/w22 004d5b2c_D/w22 004d63fb_D/w22 004d656f_D/w22 004d6760_D/w22 004d7d7e_D/w22 004d7ff6_D/w22 004d812a_D/w22 004d8896_D/w22 004db050_D/w22 004db2b5_D/w22 004db399_D/w22 004db543_D/w22 004de623_D/w22 004de700_D/w22 004debd4_D/w22 004e0398_D/w22 004e48a7_D/w22 004e7f9f_D/w22 00606d20_D/w22 0061a420_D/w22 00771360_D/w22 00778ae0_D/w22 007cbda0_D/w22 004d2f13/work 004d30a8/work 004d3fd0/work 004d41af/work 004d580d/work 004d7ae9/work 004d7f42/work 004d81e6/work 004d85ff/work 004d8638/work 004d86b7/work 004d877c/work 004d908d/work 004d9580/work 004d9723/work 004d990e/work 004daf2e/work 004daf85/work 004dafca/work 004db0ad/work 004dc78f/work 004dcc99/work 004dcdc4/work 004dcf15/work 004e0827/work 004e0984/work 004e1006/work 004e23ff/work 004e746d/work 004ea695/work
+duplicates 0
+DEFINED ??0CTCAbsorbHits@@QAE@AAVCThing@@@Z in 004d6760.obj
+DEFINED ??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z in 004de623.obj
+DEFINED ??0CTCActivationTrigger@@QAE@AAVCThing@@@Z in 004d43b9.obj
+DEFINED ??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z in 004d3a73.obj
+DEFINED ??0CTCCreatureHitNotification@@QAE@AAVCThing@@@Z in 004e7f9f.obj
+DEFINED ??0CTCCreatureHive@@QAE@AAVCThing@@@Z in 004d45c7.obj
+DEFINED ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z in 004de700.obj
+DEFINED ??0CTCCupboard@@QAE@AAVCThing@@@Z in 004d369b.obj
+DEFINED ??0CTCDCameraPoint@@QAE@AAVCThing@@@Z in 004d812a.obj
+DEFINED ??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z in 004d42b2.obj
+DEFINED ??0CTCDRumble@@QAE@AAVCThing@@@Z in 004db399.obj
+DEFINED ??0CTCExclusiveUse@@QAE@AAVCThing@@@Z in 004d7d7e.obj
+DEFINED ??0CTCExpression@@QAE@AAVCThing@@@Z in 004db050.obj
+DEFINED ??0CTCFamilyMember@@QAE@AAVCThing@@@Z in 00778ae0.obj
+DEFINED ??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@AAVCThing@@@Z in 004d656f.obj
+DEFINED ??0CTCGeneratedCreature@@QAE@AAVCThing@@@Z in 004d7ff6.obj
+DEFINED ??0CTCGold@@QAE@AAVCThing@@@Z in 007cbda0.obj
+DEFINED ??0CTCHasName@@QAE@AAVCThing@@@Z in 004db543.obj
+DEFINED ??0CTCInventoryMap@@QAE@AAVCThing@@@Z in 00606d20.obj
+DEFINED ??0CTCInventoryQuests@@QAE@AAVCThing@@@Z in 0061a420.obj
+DEFINED ??0CTCNamedUserActionPoints@@QAE@AAVCThing@@@Z in 004e0398.obj
+DEFINED ??0CTCObstacle@@QAE@AAVCThing@@@Z in 004d63fb.obj
+DEFINED ??0CTCOpinionSource@@QAE@AAVCThing@@@Z in 00771360.obj
+DEFINED ??0CTCResurrectionItem@@QAE@AAVCThing@@@Z in 004db2b5.obj
+DEFINED ??0CTCSearchableContainer@@QAE@AAVCThing@@@Z in 004e48a7.obj
+DEFINED ??0CTCSinglePersonOccupiable@@QAE@AAVCThing@@@Z in 004d8896.obj
+DEFINED ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z in 004d483f.obj
+DEFINED ??0CTCTargetingSpirit@@QAE@AAVCThing@@@Z in 004debd4.obj
+DEFINED ??0CTCTavernGameMaster@@QAE@AAVCThing@@@Z in 004d5b2c.obj
+DEFINED ??0CTCUndeadSoul@@QAE@AAVCThing@@@Z in 004d2ddb.obj
+DEFINED ?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z in 004d990e.obj
+DEFINED ?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z in 004e0827.obj
+DEFINED ?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z in 004d8638.obj
+DEFINED ?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z in 004d81e6.obj
+DEFINED ?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z in 004ea695.obj
+DEFINED ?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z in 004d86b7.obj
+DEFINED ?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z in 004e0984.obj
+DEFINED ?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z in 004d7f42.obj
+DEFINED ?Alloc@CTCDCameraPoint@@SIPAVCTCBase@@AAVCThing@@@Z in 004dafca.obj
+DEFINED ?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z in 004d85ff.obj
+DEFINED ?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z in 004dcdc4.obj
+DEFINED ?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z in 004daf2e.obj
+DEFINED ?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z in 004dc78f.obj
+DEFINED ?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z in 004d41af.obj
+DEFINED ?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z in 004d9723.obj
+DEFINED ?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z in 004daf85.obj
+DEFINED ?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z in 004d580d.obj
+DEFINED ?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z in 004dcf15.obj
+DEFINED ?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z in 004d2f13.obj
+DEFINED ?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z in 004d30a8.obj
+DEFINED ?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z in 004e23ff.obj
+DEFINED ?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z in 004d9580.obj
+DEFINED ?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z in 004d3fd0.obj
+DEFINED ?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z in 004dcc99.obj
+DEFINED ?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z in 004e746d.obj
+DEFINED ?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z in 004db0ad.obj
+DEFINED ?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z in 004d877c.obj
+DEFINED ?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z in 004e1006.obj
+DEFINED ?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z in 004d908d.obj
+DEFINED ?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z in 004d7ae9.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z
+RESOLVED_TO_GONE ?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z
+RESOLVED_TO_GONE ?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z
+RESOLVED_TO_GONE ?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z
+GONE_UNRESOLVED ??0CTCAbsorbHits@@QAE@PAVCPlayerGuiDef@@@Z 
+GONE_UNRESOLVED ??0CTCActivationReceptorCreatureGenerator@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCActivationTrigger@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCCameraPointFixedPoint@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCCreatureHitNotification@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCCreatureHive@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCCreatureItemLevitationNymph@@QAE@PAVCInputProcessGameBaseInit@@@Z 
+GONE_UNRESOLVED ??0CTCCupboard@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCDCameraPoint@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCDRegionEntrance@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCDRumble@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCExclusiveUse@@QAE@PAVCInputProcessGameBaseInit@@@Z 
+GONE_UNRESOLVED ??0CTCExpression@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCFamilyMember@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCFireRangedWeaponOnLeavingStateGroup@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCGeneratedCreature@@QAE@PAVCInputProcessGameBaseInit@@@Z 
+GONE_UNRESOLVED ??0CTCGold@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCHasName@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCInventoryMap@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCInventoryQuests@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCNamedUserActionPoints@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCObstacle@@QAE@PAVCPlayerGuiDef@@@Z 
+GONE_UNRESOLVED ??0CTCOpinionSource@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCResurrectionItem@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCSearchableContainer@@QAE@PAVCPlayerGuiDef@@@Z 
+GONE_UNRESOLVED ??0CTCSinglePersonOccupiable@@QAE@PAVCInputProcessGameBaseInit@@@Z 
+GONE_UNRESOLVED ??0CTCSwitchableNavigation@@QAE@PAVCPlayerGuiDef@@@Z 
+GONE_UNRESOLVED ??0CTCTargetingSpirit@@QAE@PAVCThing@@@Z 
+GONE_UNRESOLVED ??0CTCTavernGameMaster@@QAE@PAVCPlayerGuiDef@@@Z 
+GONE_UNRESOLVED ??0CTCUndeadSoul@@QAE@PAX@Z 
+LK_DONE

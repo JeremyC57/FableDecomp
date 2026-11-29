@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCExclusiveUse::Alloc(CThing&) -- factory: new CTCExclusiveUse(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DAF2E, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CInputProcessGameBaseInit;
 
+class CThing;
+class CTCBase;
 class CTCExclusiveUse { public:
     unsigned char _body[0x14];       // sizeof(CTCExclusiveUse) = 0x14
-    CTCExclusiveUse(CInputProcessGameBaseInit* owner);                   // 0x004D7D7E
+    CTCExclusiveUse(CThing& owner);                   // 0x004D7D7E (NF500: the constructor's own self ??0CTCExclusiveUse@@QAE@AAVCThing@@@Z; was CInputProcessGameBaseInit*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCExclusiveUse* __fastcall CTCExclusiveUse_Alloc(CInputProcessGameBaseInit* owner)
+CTCBase* __fastcall CTCExclusiveUse::Alloc(CThing& owner)
 {
-    return new CTCExclusiveUse(owner);
+    return (CTCBase*)new CTCExclusiveUse(owner);
 }
+// Naming (NF500 alloc500): CTCExclusiveUse_Alloc -> the PDB static member CTCExclusiveUse::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCExclusiveUse@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

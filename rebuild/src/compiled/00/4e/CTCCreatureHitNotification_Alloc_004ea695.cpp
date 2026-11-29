@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCCreatureHitNotification::Alloc(CThing&) -- factory: new CTCCreatureHitNotification(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004EA695, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCCreatureHitNotification { public:
     unsigned char _body[0x18];       // sizeof(CTCCreatureHitNotification) = 0x18
-    CTCCreatureHitNotification(CThing* owner);                   // 0x004E7F9F
+    CTCCreatureHitNotification(CThing& owner);                   // 0x004E7F9F (NF500: the constructor's own self ??0CTCCreatureHitNotification@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCCreatureHitNotification* __fastcall CTCCreatureHitNotification_Alloc(CThing* owner)
+CTCBase* __fastcall CTCCreatureHitNotification::Alloc(CThing& owner)
 {
-    return new CTCCreatureHitNotification(owner);
+    return (CTCBase*)new CTCCreatureHitNotification(owner);
 }
+// Naming (NF500 alloc500): CTCCreatureHitNotification_Alloc -> the PDB static member CTCCreatureHitNotification::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCCreatureHitNotification@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

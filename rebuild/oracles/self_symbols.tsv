@@ -425,7 +425,8 @@ address	symbol	status	leaf_given
 0042da90	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	MATCH	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
 0042daa0	?CDefClassBase_GetPSubDefInfoMap@@YIPAUCVectorMap_ulong_CSubDefInfo@@PAVCDefClassBase@@@Z	MATCH	GetPSubDefInfoMap
 0042dab0	?ScalarDeletingDestructor@CDefClassBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0042db60	?ScalarDeletingDestructor@CXMVPlayerBuffers@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0042db40	??0CXMVPlayerBuffers@@QAE@XZ	RELOCATION_MATCH	??0CXMVPlayerBuffers@@QAE@XZ	(none)
+0042db60	??_GCXMVPlayerBuffers@@UAEPAXI@Z	RELOCATION_MATCH	??_GCXMVPlayerBuffers@@UAEPAXI@Z	0042db60 | ?ScalarDeletingDestructor@CXMVPlayerBuffers@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
 0042dbd8	?ReleaseXMVCode@CNewFrontendGameComponent@@AAEXXZ	RELOCATION_MATCH	ReleaseXMVCode@CNewFrontendGameComponent
 0042dbee	?ResetAttractModeTimer@CNewFrontendGameComponent@@QAEXXZ	RELOCATION_MATCH	ResetAttractModeTimer
 0042dbfa	?UpdateInterpolation@CNewFrontendGameComponent@@QAEXPAUFrontendInterpOut@@@Z	RELOCATION_MATCH	UpdateInterpolation
@@ -2916,13 +2917,13 @@ address	symbol	status	leaf_given
 004d2e74	?Alloc@CTCInventory@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d2eba	?CTCInventoryWeapons_Alloc@@YIPAVCTCInventoryWeapons@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d2ef0	??0CRegisteredTCInfo@@QAE@P6APAVCTCBase@@PAVCThing@@@ZKABVCCharString@@@Z	RELOCATION_MATCH	??0CRegisteredTCInfo
-004d2f13	?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d2f13	?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCInventoryMap@@SIPAVCTCBase@@AAVCThing@@@Z	004d2f13 | ?CTCInventoryMap_Alloc@@YIPAVCTCInventoryMap@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d2f46	?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCInventoryMagic@@SIPAVCTCBase@@AAVCThing@@@Z	004d2f46 | ?CTCInventoryMagic_Alloc@@YIPAVCTCInventoryMagic@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d2fdc	?CTCInventoryStats_Alloc@@YIPAVCTCInventoryStats@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d300f	?Alloc@CTCInventoryAbilities@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d3042	?Alloc@CTCInventoryExperience@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d3075	?CTCInventoryTrade_Alloc@@YIPAVCTCInventoryTrade@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
-004d30a8	?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d30a8	?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCInventoryQuests@@SIPAVCTCBase@@AAVCThing@@@Z	004d30a8 | ?CTCInventoryQuests_Alloc@@YIPAVCTCInventoryQuests@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d317d	?GetClassTypeName@CTCMeshAutomaticEntityCreator@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCMeshAutomaticEntityCreator@@UBE?AVCCharString@@XZ
 004d31c0	?StatGetClassTypeName@CTCVillage@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?StatGetClassTypeName@CTCVillage@@SI?AVCCharString@@XZ
 004d321b	?Alloc@CTCActionUseBuyHouse@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
@@ -2985,7 +2986,7 @@ address	symbol	status	leaf_given
 004d3f4d	?DrawPreparePrimitivesForRendering@CTCDNone@@QAEXH@Z	MATCH	DrawPreparePrimitivesForRendering
 004d3f50	?Alloc@CTCHeroOpinionDeedLog@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCHeroOpinionDeedLog@@SIPAVCTCBase@@AAVCThing@@@Z	004d3f50 | ?CTCHeroOpinionDeedLog_Alloc@@YIPAVCTCHeroOpinionDeedLog@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d3f99	?GetSizeofClass@COpinionOfHeroDef@@UAEKXZ	MATCH	?GetSizeofClass@COpinionOfHeroDef@@UAEKXZ
-004d3fd0	?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d3fd0	?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCOpinionSource@@SIPAVCTCBase@@AAVCThing@@@Z	004d3fd0 | ?CTCOpinionSource_Alloc@@YIPAVCTCOpinionSource@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d4033	??0CFloatRecord_004d4033@@QAE@XZ	MATCH	??0CShopItem@
 004d405a	??0CShopItemDef@@QAE@XZ	RELOCATION_MATCH	??0CShopItemDef@
 004d4078	?GetSizeofClass@CShopItemDef@@UAEKXZ	MATCH	?GetSizeofClass@CShopItemDef@@UAEKXZ
@@ -2997,7 +2998,7 @@ address	symbol	status	leaf_given
 004d4189	?GetClassTypeName@CTCGift@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCGift@@UBE?AVCCharString@@XZ
 004d4199	??0CGiftDef@@QAE@XZ	RELOCATION_MATCH	??0CGiftDef@
 004d41ab	?GetSizeofClass@CGiftDef@@UAEKXZ	MATCH	?GetSizeofClass@CGiftDef@@UAEKXZ
-004d41af	?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d41af	?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCFamilyMember@@SIPAVCTCBase@@AAVCThing@@@Z	004d41af | ?CTCFamilyMember_Alloc@@YIPAVCTCFamilyMember@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d41df	?StatGetClassTypeName@CTCDNavigationSeed@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?StatGetClassTypeName@CTCDNavigationSeed@@SI?AVCCharString@@XZ
 004d4212	?GetClassTypeName@CTCDNavigationSeed@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDNavigationSeed@@UBE?AVCCharString@@XZ
 004d4232	?StatGetClassTypeName@CTCDHeroSuit@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?StatGetClassTypeName@CTCDHeroSuit@@SI?AVCCharString@@XZ
@@ -3092,7 +3093,7 @@ address	symbol	status	leaf_given
 004d5723	?Alloc@CTCFireballSpell@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCFireballSpell@@SIPAVCTCBase@@AAVCThing@@@Z	004d5723 | ?CTCFireballSpell_Alloc@@YIPAVCTCFireballSpell@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d5787	?GetClassTypeName@CTCGeneratesExperienceOnKilling@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCGeneratesExperienceOnKilling@@UBE?AVCCharString@@XZ
 004d57c7	?Alloc@CTCHeroReceiveItems@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCHeroReceiveItems@@SIPAVCTCBase@@AAVCThing@@@Z	004d57c7 | ?CTCHeroReceiveItems_Alloc@@YIPAVCTCHeroReceiveItems@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
-004d580d	?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d580d	?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCGold@@SIPAVCTCBase@@AAVCThing@@@Z	004d580d | ?CTCGold_Alloc@@YIPAVCTCGold@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d583d	??0CGoldDef@@QAE@XZ	RELOCATION_MATCH	??0CGoldDef@
 004d584f	?CGoldDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 004d5896	?CTCMultiStrike_Alloc@@YIPAVCTCMultiStrike@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
@@ -3192,7 +3193,7 @@ address	symbol	status	leaf_given
 004d7aad	?CTCRotate_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d7ad3	??0CReadableDef@@QAE@XZ	RELOCATION_MATCH	??0CReadableDef@
 004d7ae5	?CReadableDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
-004d7ae9	?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z	RELOCATION_MATCH	Alloc
+004d7ae9	?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z	004d7ae9 | ?CTCUndeadSoul_Alloc@@YIPAUCTCUndeadSoul@@PAX@Z | RELOCATION_MATCH | Alloc
 004d7b06	?CTCUndeadSoul_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d7b3f	?CTCMeshAutomaticEntityCreator_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d7b5b	?Create_CBuyHouseDef@@YAPAVCBuyHouseDef@@XZ	RELOCATION_MATCH	Alloc
@@ -3203,7 +3204,7 @@ address	symbol	status	leaf_given
 004d7e20	?CTCCreatedEntity_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d7e80	?GetClassTypeName@CTCOwnedEntity@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCOwnedEntity@@UBE?AVCCharString@@XZ
 004d7e90	?CTCOwnedEntity_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d7f42	?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d7f42	?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z	004d7f42 | ?CTCCupboard_Alloc@@YIPAVCTCCupboard@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d7f5f	?CTCCupboard_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d7f91	?CTrophyDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d7fad	??1CTrophyDef@@UAE@XZ	RELOCATION_MATCH	??1CTrophyDef
@@ -3214,7 +3215,7 @@ address	symbol	status	leaf_given
 004d8177	?CTCDCameraPoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d81b6	?GetClassTypeName@CTCCameraPointBuilding@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCameraPointBuilding@@UBE?AVCCharString@@XZ
 004d81ca	?CTCCameraPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d81e6	?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d81e6	?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z	004d81e6 | ?CTCCameraPointFixedPoint_Alloc@@YIPAVCTCCameraPointFixedPoint@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d8264	?CTCCameraPointTrack_Alloc@@YIPAVCTCCameraPointTrack@@J@Z	RELOCATION_MATCH	Alloc
 004d833e	?CTCCarryable_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d83bd	?CTCDNone_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -3223,13 +3224,13 @@ address	symbol	status	leaf_given
 004d852b	?CTCGift_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d85aa	?CTCDNavigationSeed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d85e3	?CTCDInternalMarker_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d85ff	?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d85ff	?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z	004d85ff | ?CTCDRegionEntrance_Alloc@@YIPAVCTCDRegionEntrance@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d861c	?CTCDRegionEntrance_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d8638	?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d8638	?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCActivationTrigger@@SIPAVCTCBase@@AAVCThing@@@Z	004d8638 | ?CTCActivationTrigger_Alloc@@YIPAVCTCActivationTrigger@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d8655	?CTCActivationTrigger_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d86b7	?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d86b7	?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z	004d86b7 | ?CTCCreatureHive_Alloc@@YIPAVCTCCreatureHive@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d86d4	?CTCCreatureHive_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d877c	?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z	RELOCATION_MATCH	Alloc
+004d877c	?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z	004d877c | ?CTCSwitchableNavigation_Alloc@@YIPAVCTCSwitchableNavigation@@PAVCPlayerGuiDef@@@Z | RELOCATION_MATCH | Alloc
 004d87fc	?CTCMoneyReceiver_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d885e	?CSummonableCreatureDef_Alloc@@YAPAVCSummonableCreatureDef@@XZ	RELOCATION_MATCH	Alloc
 004d88c6	?GetClassTypeName@CTCSinglePersonOccupiable@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCSinglePersonOccupiable@@UBE?AVCCharString@@XZ
@@ -3256,7 +3257,7 @@ address	symbol	status	leaf_given
 004d8ea9	?CTCGeneratesExperienceOnKilling_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d9011	?GetClassTypeName@CTCGamePlayer@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCGamePlayer@@UBE?AVCCharString@@XZ
 004d9021	?CTCGamePlayer_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d908d	?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z	RELOCATION_MATCH	Alloc
+004d908d	?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z	004d908d | ?CTCTavernGameMaster_Alloc@@YIPAVCTCTavernGameMaster@@PAVCPlayerGuiDef@@@Z | RELOCATION_MATCH | Alloc
 004d90aa	?CTCTavernGameMaster_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d92b0	?CCarriedReadableDef_Alloc@@YAPAVCCarriedReadableDef@@XZ	RELOCATION_MATCH	Alloc
 004d92e8	?Alloc@CTCAmbientBird@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCAmbientBird@@SIPAVCTCBase@@AAVCThing@@@Z	004d92e8 | ?CTCAmbientBird_Alloc@@YIPAUCTCAmbientBird@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
@@ -3267,19 +3268,19 @@ address	symbol	status	leaf_given
 004d94ab	?Alloc@CTCFlashOnHit@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCFlashOnHit@@SIPAVCTCBase@@AAVCThing@@@Z	004d94ab | ?CTCFlashOnHit_Alloc@@YIPAVCTCFlashOnHit@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d952b	?CTCDestroyThingOnActionFinish_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d9564	?CTCDestroyThingOnSpecialAbilityFinish_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d9580	?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z	RELOCATION_MATCH	Alloc
+004d9580	?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z	004d9580 | ?CTCObstacle_Alloc@@YIPAVCTCObstacle@@PAVCPlayerGuiDef@@@Z | RELOCATION_MATCH | Alloc
 004d959d	?ReleaseDefaultPoolSurfaces@CPoolSurfaceOwner_004d959d@@QAEXXZ	RELOCATION_MATCH	ReleaseDefaultPoolSurfaces
 004d95cf	?CTCObstacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d96a7	?GetClassTypeName@CTCFlourishTarget@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCFlourishTarget@@UBE?AVCCharString@@XZ
 004d96b7	?CTCFlourishTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d9723	?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004d9723	?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCFireRangedWeaponOnLeavingStateGroup@@SIPAVCTCBase@@AAVCThing@@@Z	004d9723 | ?CTCFireRangedWeaponOnLeavingStateGroup_Alloc@@YIPAVCTCFireRangedWeaponOnLeavingStateGroup@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004d9740	?CTCFireRangedWeaponOnLeavingStateGroup_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d979f	?GetClassTypeName@CTCAvoidRegionExit@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCAvoidRegionExit@@UBE?AVCCharString@@XZ
 004d97b2	?CTCAvoidRegionExit_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004d97ce	??1CAggregate_004d97ce@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_004d97ce@
 004d982f	?CFireheartMinigameDef_Alloc@@YAPAVCFireheartMinigameDef@@XZ	RELOCATION_MATCH	Alloc
 004d9845	?CFireheartMinigameDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004d990e	?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z	RELOCATION_MATCH	Alloc
+004d990e	?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z	004d990e | ?CTCAbsorbHits_Alloc@@YIPAVCTCAbsorbHits@@PAVCPlayerGuiDef@@@Z | RELOCATION_MATCH | Alloc
 004d992b	?CTCAbsorbHits_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004da1cb	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	RELOCATION_MATCH	BuildTreeArray
 004da1f8	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	RELOCATION_MATCH	BuildTreeArray
@@ -3343,16 +3344,16 @@ address	symbol	status	leaf_given
 004daea9	??0CTCInventoryItem@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCInventoryItem
 004daed6	?GetClassTypeName@CTCInventoryItem@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInventoryItem@@UBE?AVCCharString@@XZ
 004daf1b	?GetClassTypeName@CTCVillageMember@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCVillageMember@@UBE?AVCCharString@@XZ
-004daf2e	?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z	RELOCATION_MATCH	Alloc
+004daf2e	?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCExclusiveUse@@SIPAVCTCBase@@AAVCThing@@@Z	004daf2e | ?CTCExclusiveUse_Alloc@@YIPAVCTCExclusiveUse@@PAVCInputProcessGameBaseInit@@@Z | RELOCATION_MATCH | Alloc
 004daf4b	?CTCCreatedEntity_Alloc@@YIPAVCTCCreatedEntity@@PAVCInputProcessGameBaseInit@@@Z	RELOCATION_MATCH	Alloc
-004daf85	?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z	RELOCATION_MATCH	Alloc
+004daf85	?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z	004daf85 | ?CTCGeneratedCreature_Alloc@@YIPAVCTCGeneratedCreature@@PAVCInputProcessGameBaseInit@@@Z | RELOCATION_MATCH | Alloc
 004dafba	?GetClassTypeName@CTCActionUseChest@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCActionUseChest@@UBE?AVCCharString@@XZ
-004dafca	?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004dafca	?Alloc@CTCDCameraPoint@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCDCameraPoint@@SIPAVCTCBase@@AAVCThing@@@Z	004dafca | ?CTCDCameraPoint_Alloc@@YIPAVCTCDCameraPoint@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004db024	??0CTCSmashableBarrier@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCSmashableBarrier@
 004db040	?GetClassTypeName@CTCSmashableBarrier@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCSmashableBarrier@@UBE?AVCCharString@@XZ
 004db072	?GetClassTypeName@CTCExpression@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCExpression@@UBE?AVCCharString@@XZ
 004db09d	?GetClassTypeName@CTCCarriedActionUseExpression@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCarriedActionUseExpression@@UBE?AVCCharString@@XZ
-004db0ad	?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z	RELOCATION_MATCH	Alloc
+004db0ad	?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCSinglePersonOccupiable@@SIPAVCTCBase@@AAVCThing@@@Z	004db0ad | ?CTCSinglePersonOccupiable_Alloc@@YIPAVCTCSinglePersonOccupiable@@PAVCInputProcessGameBaseInit@@@Z | RELOCATION_MATCH | Alloc
 004db0ec	?GetClassTypeName@CTCInterestingToVillagers@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInterestingToVillagers@@UBE?AVCCharString@@XZ
 004db114	?GetClassTypeName@CTCCarriedActionUseActivateQuest@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCarriedActionUseActivateQuest@@UBE?AVCCharString@@XZ
 004db124	?CTCTavernTankard_Alloc@@YIPAVCTCTavernTankard@@PAVCInputProcessGameBaseInit@@@Z	RELOCATION_MATCH	Alloc
@@ -3432,7 +3433,7 @@ address	symbol	status	leaf_given
 004dc6fe	?Alloc@CTCSmashableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004dc71b	?CTCSmashableBarrier_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dc779	?GetClassTypeName@CTCStockItem@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCStockItem@@UBE?AVCCharString@@XZ
-004dc78f	?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004dc78f	?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z	004dc78f | ?CTCExpression_Alloc@@YIPAVCTCExpression@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004dc7ac	?CTCExpression_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dc821	?CTCInterestingToVillagers_Alloc@@YIPAVCTCInterestingToVillagers@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004dc83e	?OnCreate@CTCActionUseBuyHouse@@QAEXXZ	RELOCATION_MATCH	OnCreate
@@ -3453,17 +3454,17 @@ address	symbol	status	leaf_given
 004dcb20	?CTCShotDefinitionFireballSpell_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dcb3c	?Alloc@CTCShotDefinitionDrainLife@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004dcbb2	?CTCDecapitation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004dcc99	?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004dcc99	?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCResurrectionItem@@SIPAVCTCBase@@AAVCThing@@@Z	004dcc99 | ?CTCResurrectionItem_Alloc@@YIPAVCTCResurrectionItem@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004dccb6	?CTCResurrectionItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dcd0f	?CTCKrakenTentacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dcd2b	??1CTCKrakenTentacle@@QAE@XZ	RELOCATION_MATCH	??1CTCKrakenTentacle
-004dcdc4	?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004dcdc4	?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z	004dcdc4 | ?CTCDRumble_Alloc@@YIPAVCTCDRumble@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004dcde1	?CTCDRumble_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dce57	??0CTCSoundAtmosphereVillage@@QAE@J@Z	RELOCATION_MATCH	??0CTCSoundAtmosphereVillage@
 004dce78	?GetClassTypeName@CTCSoundAtmosphereVillage@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCSoundAtmosphereVillage@@UBE?AVCCharString@@XZ
 004dcec1	?CTCLightningOrb_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dcedd	??1CTCLightningOrb@@UAE@XZ	RELOCATION_MATCH	??1CTCLightningOrb
-004dcf15	?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004dcf15	?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCHasName@@SIPAVCTCBase@@AAVCThing@@@Z	004dcf15 | ?CTCHasName_Alloc@@YIPAVCTCHasName@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004dcf32	?CTCHasName_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004dcfbb	?ReleaseFirstMember_004dcfbb@CFirstMemberOwner_004dcfbb@@QAEXXZ	RELOCATION_MATCH	?ReleaseFirstMember_004dcfbb@CFirstMemberOwner_004dcfbb@
 004dd0ee	?CopyBackBufferToTexture_InitSurface1@ListNodeOwner_004dd0ee@@QAEPAU1@KK@Z	RELOCATION_MATCH	CopyBackBufferToTexture_InitSurface1
@@ -3677,7 +3678,7 @@ address	symbol	status	leaf_given
 004e07e3	??0CTCActivationReceptorChest@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCActivationReceptorChest@
 004e07fb	?GetClassTypeName@CTCActivationReceptorChest@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCActivationReceptorChest@@UBE?AVCCharString@@XZ
 004e080b	?CTCActivationReceptorChest_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004e0827	?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004e0827	?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z	004e0827 | ?CTCActivationReceptorCreatureGenerator_Alloc@@YIPAUCTCActivationReceptorCreatureGenerator@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004e0844	?CTCActivationReceptorCreatureGenerator_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e088a	?CExperienceDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 004e088e	?Alloc@CTCActivationReceptorDoor@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
@@ -3688,7 +3689,7 @@ address	symbol	status	leaf_given
 004e091a	?CHeroSuitDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 004e091e	?Copy@CHighlightItemDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CHighlightItemDef@@UAEXPBVCDefClassBase@@@Z
 004e0968	?CTCCreatureItemLevitationBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004e0984	?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z	RELOCATION_MATCH	Alloc
+004e0984	?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z	004e0984 | ?CTCCreatureItemLevitationNymph_Alloc@@YIPAUCTCCreatureItemLevitationNymph@@PAVCInputProcessGameBaseInit@@@Z | RELOCATION_MATCH | Alloc
 004e09a1	?CTCCreatureItemLevitationNymph_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e09e4	?CTCCreatureItemLevitationHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e0a00	_CHeroCentreDef_Copy	RELOCATION_MATCH	Copy
@@ -3722,7 +3723,7 @@ address	symbol	status	leaf_given
 004e0fb2	?CTurncoatDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e0fce	?OnDie@@YIXPAVCTCInventoryItem@@@Z	RELOCATION_MATCH	OnDie
 004e0fed	?Copy@CGoldDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CGoldDef@@UAEXPBVCDefClassBase@@@Z
-004e1006	?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004e1006	?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z	004e1006 | ?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004e1049	??0CTavernGameDef@@QAE@XZ	RELOCATION_MATCH	??0CTavernGameDef@
 004e1086	?GetSizeofClass@CTavernGameDef@@UAEKXZ	MATCH	?GetSizeofClass@CTavernGameDef@@UAEKXZ
 004e108c	??1CAIStateGroup_HoverWanderAroundThing@@QAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_HoverWanderAroundThing@
@@ -3786,7 +3787,7 @@ address	symbol	status	leaf_given
 004e2365	??1CQuestCardDef@@UAE@XZ	RELOCATION_MATCH	??1CQuestCardDef
 004e238c	?Copy@CBuyableHouseDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CBuyableHouseDef@@UAEXPBVCDefClassBase@@@Z
 004e2391	??4CBuyableHouseDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CBuyableHouseDef
-004e23ff	?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004e23ff	?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCNamedUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z	004e23ff | ?CTCNamedUserActionPoints_Alloc@@YIPAVCTCNamedUserActionPoints@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004e241c	?CTCNamedUserActionPoints_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e2442	?Copy@CCreatureGeneratorDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CCreatureGeneratorDef@@UAEXPBVCDefClassBase@@@Z
 004e2447	??4CCreatureGeneratorDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CCreatureGeneratorDef
@@ -3962,7 +3963,7 @@ address	symbol	status	leaf_given
 004e72c8	??4CSkeletalMorphEntryVector@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CSkeletalMorphEntryVector
 004e740f	?OnReadFinished@@YIXPAUS@@@Z	RELOCATION_MATCH	OnReadFinished
 004e741d	?_M_allocate_and_copy@?$vector@U?$pair@KUCSkeletalMorphEntry@std@@@std@@@std@@QAEPAU?$pair@KUCSkeletalMorphEntry@std@@@2@IPBU32@0@Z	RELOCATION_MATCH	_M_allocate_and_copy
-004e746d	?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z	RELOCATION_MATCH	Alloc
+004e746d	?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCSearchableContainer@@SIPAVCTCBase@@AAVCThing@@@Z	004e746d | ?CTCSearchableContainer_Alloc@@YIPAVCTCSearchableContainer@@PAVCPlayerGuiDef@@@Z | RELOCATION_MATCH | Alloc
 004e74c9	?GetClassTypeName@CTCCarrying@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCarrying@@UBE?AVCCharString@@XZ
 004e74dc	?CTCCarrying_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004e7549	?GetClassTypeName@CTCBoastingPodium@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBoastingPodium@@UBE?AVCCharString@@XZ
@@ -4031,7 +4032,7 @@ address	symbol	status	leaf_given
 004ea446	?_M_fill_insert@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEXPAVCEngineGraphic@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
 004ea57f	??$uninitialized_fill_n@PAUCEngineGraphic@std@@IU12@@std@@YIPAUCEngineGraphic@0@PAU10@IABU10@@Z	MATCH	??$uninitialized_fill_n
 004ea5a1	?_M_insert_overflow@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@IAEXPAVCEngineGraphic@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
-004ea695	?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
+004ea695	?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCreatureHitNotification@@SIPAVCTCBase@@AAVCThing@@@Z	004ea695 | ?CTCCreatureHitNotification_Alloc@@YIPAVCTCCreatureHitNotification@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004ea6b2	?CTCCreatureHitNotification_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004ea6d8	?Copy@CTavernGameDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
 004ea6dd	??4CTavernGameDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CTavernGameDef
@@ -8150,8 +8151,8 @@ address	symbol	status	leaf_given
 006a62e0	?InternalModifyHealth@CThingPhysical@@AAEXM_N@Z	RELOCATION_MATCH	InternalModifyHealth
 006a68f0	?ModifyHealth@CThingPhysical@@AAEXM_N@Z	RELOCATION_MATCH	?ModifyHealth@CThingPhysical
 006a6ab0	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThingPhysical@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
-006a6b80	??0CPhysicsMeshObject@@QAE@XZ	RELOCATION_MATCH	??0CPhysicsMeshObject@
-006a6ba0	?ScalarDeletingDestructor@CPhysicsMeshObject@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+006a6b80	??0CPhysicsMeshObject@@QAE@XZ	RELOCATION_MATCH	??0CPhysicsMeshObject@@QAE@XZ	006a6b80 | ??0CPhysicsMeshObject@@QAE@XZ | RELOCATION_MATCH | ??0CPhysicsMeshObject@
+006a6ba0	??_GCPhysicsMeshObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsMeshObject@@UAEPAXI@Z	006a6ba0 | ?ScalarDeletingDestructor@CPhysicsMeshObject@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
 006a6f50	??RCThingFilter_HasPhysicsMesh@@QBE_NPAVCThing@@@Z	MATCH	??RCThingFilter_HasPhysicsMesh
 006a7020	??RCThingFilter_IsWithinZRange@@QBE_NPAVCThing@@@Z	MATCH	??RCThingFilter_IsWithinZRange
 006a7050	??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z
@@ -18543,7 +18544,8 @@ address	symbol	status	leaf_given
 009fffc0	?__uninitialized_fill_n@N009fffc0@@YIPAUCGraphicBankRecord@1@PAU21@IABU21@@Z	MATCH	__uninitialized_fill_n
 009ffff0	?Copy_SElement44_009ffff0@@YIPAUSElement44@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement44_009ffff0
 00a004d0	?__uninitialized_fill_n@std@@YIPAVCGraphicInfoFrame@@PAV2@IABV2@ABU__false_type@1@@Z	RELOCATION_MATCH	__uninitialized_fill_n
-00a00620	?ScalarDeletingDestructor@CManagedTexture@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a00600	??0CManagedTexture@@QAE@XZ	RELOCATION_MATCH	??0CManagedTexture@@QAE@XZ	(none)
+00a00620	??_GCManagedTexture@@UAEPAXI@Z	RELOCATION_MATCH	??_GCManagedTexture@@UAEPAXI@Z	00a00620 | ?ScalarDeletingDestructor@CManagedTexture@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
 00a006e0	??1CSharedOwner_00a006e0@@QAE@XZ	RELOCATION_MATCH	??1CSharedOwner_00a006e0@
 00a00750	?__uninitialized_copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABU__false_type@1@@Z	RELOCATION_MATCH	__uninitialized_copy
 00a00840	?__copy_backward@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	MATCH	__copy_backward
@@ -22202,7 +22204,8 @@ address	symbol	status	leaf_given
 00be2740	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ	RELOCATION_MATCH	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ
 00be27b0	?Load@CLocalDetailObjectCollectionType@@QAEXAAVCDataInputStream@@_N@Z	RELOCATION_MATCH	Load
 00be2a80	??0CEngineInlineTableBuilder@@QAE@XZ	RELOCATION_MATCH	??0CEngineInlineTableBuilder@
-00be32d0	?ScalarDeletingDestructor@CEngineLandscapeMeshBuilder@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00be32a0	??0CEngineLandscapeMeshBuilder@@QAE@XZ	RELOCATION_MATCH	??0CEngineLandscapeMeshBuilder@@QAE@XZ	(none)
+00be32d0	??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z	00be32d0 | ?ScalarDeletingDestructor@CEngineLandscapeMeshBuilder@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
 00be3660	?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@QAE_NJPAVCMovableResource@@@Z	RELOCATION_MATCH	BuildBridgeVertexAndIndexBuffers
 00be3910	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAUSLandscapePatch_00be3910@@PAX@Z	RELOCATION_MATCH	TesselatePatch
 00be4400	?DiscardStructResult@CDiscarder_Retail@@QAEXXZ	RELOCATION_MATCH	AddLearnedExpression

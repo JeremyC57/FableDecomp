@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCTavernGameMaster@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCTavernGameMaster::Alloc(CThing&) -- factory: new CTCTavernGameMaster(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D908D, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CPlayerGuiDef;
 
+class CThing;
+class CTCBase;
 class CTCTavernGameMaster { public:
     unsigned char _body[0x10];       // sizeof(CTCTavernGameMaster) = 0x10
-    CTCTavernGameMaster(CPlayerGuiDef* owner);                   // 0x004D5B2C
+    CTCTavernGameMaster(CThing& owner);                   // 0x004D5B2C (NF500: the constructor's own self ??0CTCTavernGameMaster@@QAE@AAVCThing@@@Z; was CPlayerGuiDef*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCTavernGameMaster* __fastcall CTCTavernGameMaster_Alloc(CPlayerGuiDef* owner)
+CTCBase* __fastcall CTCTavernGameMaster::Alloc(CThing& owner)
 {
-    return new CTCTavernGameMaster(owner);
+    return (CTCBase*)new CTCTavernGameMaster(owner);
 }
+// Naming (NF500 alloc500): CTCTavernGameMaster_Alloc -> the PDB static member CTCTavernGameMaster::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCTavernGameMaster@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

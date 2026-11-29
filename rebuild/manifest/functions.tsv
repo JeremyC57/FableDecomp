@@ -1079,7 +1079,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0042dae0	CDefClassInit	CDefClassInit	__thiscall	long	2	CEnginePrimitiveOcclusionManager *,CEnginePrimitiveOcclusionInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CEnginePrimitiveOcclusionManager_GetOccludedFrames_0042dae0.cpp
 0042db20	`scalar_deleting_destructor'	NUISystem::CManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CLandscapeBackgroundPatch_vectordeletingdestructor_0042db20.cpp
 0042db40	CXMVPlayerBuffers	CXMVPlayerBuffers	__thiscall	undefined	1	CXMVPlayerBuffers *	0	yes	accepted									
-0042db60	`scalar_deleting_destructor'	CXMVPlayerBuffers	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CLandscapeBackgroundPatch_vectordeletingdestructor_0042db60.cpp
+0042db60	`scalar deleting destructor'	CXMVPlayerBuffers	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CLandscapeBackgroundPatch_vectordeletingdestructor_0042db60.cpp
 0042dbb0	CIVCountedPointer_Release_0042dbb0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0042dbb0.cpp
 0042dbd8	ReleaseXMVCode	CNewFrontendGameComponent	__thiscall	void	1	CNewFrontendGameComponent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\CNewFrontendGameComponent_ReleaseXMVCode_0042dbd8.cpp
 0042dbee	ResetAttractModeTimer	CNewFrontendGameComponent	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\42\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTypeCParticleMorphsCEntrystdpairenumEHeroMorphTypeclassCParticleMorphs_CEntryconst_0042dbee.cpp
@@ -16206,7 +16206,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006a6ab0	CIntelligentPointer	CIntelligentPointer<CThingPhysical>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
 006a6ad0	CIntelligentPointer_Assign_006a6ad0	_global	__thiscall	CIntelligentPointer<class_CThingCreatureBase> *	2	CIntelligentPointer<CThingCreatureBase> *,CIntelligentPointer<class_CThingCreatureBase> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CIntelligentPointerCThingCreatureBase_operator_006a6ad0.cpp
 006a6b80	CPhysicsMeshObject	CPhysicsMeshObject	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
-006a6ba0	`scalar_deleting_destructor'	CPhysicsMeshObject	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CLandscapeBackgroundPatch_vectordeletingdestructor_006a6ba0.cpp
+006a6ba0	`scalar deleting destructor'	CPhysicsMeshObject	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CLandscapeBackgroundPatch_vectordeletingdestructor_006a6ba0.cpp
 006a6be0	operator=	CPhysicsMeshObject	unknown	undefined	0		0			discovered	gapscan							
 006a6f50	operator()	CThingFilter_HasPhysicsMesh	__thiscall	bool	2	CThingFilter_HasPhysicsMesh *,CThing *	1	yes	accepted									
 006a7020	operator()	CThingFilter_IsWithinZRange	__thiscall	bool	2	CThingFilter_IsWithinZRange *,CThing *	1	yes	accepted									
@@ -35597,7 +35597,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a00460	__copy_backward_ptrs<CGraphicInfo>	std	__fastcall	pair<unsigned_long,C3DDummyObject> *	3	pair<unsigned_long,class_C3DDummyObject> *,pair<unsigned_long,class_C3DDummyObject> *,pair<unsigned_long,class_C3DDummyObject> *	1	yes	accepted									
 00a004d0	__uninitialized_fill_n	std	unknown	undefined	0		0	yes	accepted									
 00a00600	CManagedTexture	CManagedTexture	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
-00a00620	`scalar_deleting_destructor'	CManagedTexture	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CLandscapeBackgroundPatch_vectordeletingdestructor_00a00620.cpp
+00a00620	`scalar deleting destructor'	CManagedTexture	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CLandscapeBackgroundPatch_vectordeletingdestructor_00a00620.cpp
 00a00680	ReleaseData	CGraphicInfoFrame	__thiscall	void	1	CAnimatedBlock *	1	yes	accepted									
 00a006e0	~CSharedOwner_00a006e0	_unattributed	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
 00a00750	__uninitialized_copy	std	__fastcall	CGameMapCell *	3	CGameMapCell *,CGameMapCell *,CGameMapCell *	1	yes	accepted									
@@ -43123,7 +43123,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00be2cd0	BuildSharedIndexBufferGenerationTables	CEngineLandscapeMeshBuilder	__thiscall	void	7	CEngineLandscapeMeshBuilder *,C2DCoordI *,ushort *,ushort *,long,long,long *	1	yes	accepted									
 00be3110	BuildSharedIndexBuffers	CEngineLandscapeMeshBuilder	unknown	undefined	0		0	yes	accepted									
 00be32a0	CEngineLandscapeMeshBuilder	CEngineLandscapeMeshBuilder	__thiscall	undefined	3	C3DMeshFileBoneChunk *,long,CMatrix3x4 *	0	yes	accepted									
-00be32d0	`scalar_deleting_destructor'	CEngineLandscapeMeshBuilder	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CLandscapeBackgroundPatch_vectordeletingdestructor_00be32d0.cpp
+00be32d0	`scalar deleting destructor'	CEngineLandscapeMeshBuilder	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\be\CLandscapeBackgroundPatch_vectordeletingdestructor_00be32d0.cpp
 00be3660	BuildBridgeVertexAndIndexBuffers	CLandscapeTesselatorBase	__thiscall	bool	3	CLandscapeTesselatorBase *,LANDSCAPE_EDGE_STRIP_SIDE,CMovableResource *	1	yes	accepted									
 00be37e0	TesselateEdgeGeneric	CLandscapeTesselatorBase	__thiscall	bool	4	CLandscapeTesselatorBase *,LANDSCAPE_EDGE_STRIP_SIDE,CPatchTesselationEdgeStrip *,CMovableResource *	1	yes	accepted									
 00be3910	TesselatePatch	CLandscapeTesselatorBase	__thiscall	bool	3	CLandscapeTesselatorBase *,CTesselationData *,CMovableResource *	1	yes	accepted									

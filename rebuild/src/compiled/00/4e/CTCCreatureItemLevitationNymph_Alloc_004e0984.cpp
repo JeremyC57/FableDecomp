@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCCreatureItemLevitationNymph@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCCreatureItemLevitationNymph::Alloc(CThing&) -- factory: new CTCCreatureItemLevitationNymph(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0984, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CInputProcessGameBaseInit;
 
+class CThing;
+class CTCBase;
 struct CTCCreatureItemLevitationNymph {
     unsigned char _body[0x30];       // sizeof(CTCCreatureItemLevitationNymph) = 0x30
-    CTCCreatureItemLevitationNymph(CInputProcessGameBaseInit* owner);                   // 0x004DE700
+    CTCCreatureItemLevitationNymph(CThing& owner);                   // 0x004DE700 (NF500: the constructor's own self ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z; was CInputProcessGameBaseInit*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCCreatureItemLevitationNymph* __fastcall CTCCreatureItemLevitationNymph_Alloc(CInputProcessGameBaseInit* owner)
+CTCBase* __fastcall CTCCreatureItemLevitationNymph::Alloc(CThing& owner)
 {
-    return new CTCCreatureItemLevitationNymph(owner);
+    return (CTCBase*)new CTCCreatureItemLevitationNymph(owner);
 }
+// Naming (NF500 alloc500): CTCCreatureItemLevitationNymph_Alloc -> the PDB static member CTCCreatureItemLevitationNymph::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCCreatureItemLevitationNymph@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

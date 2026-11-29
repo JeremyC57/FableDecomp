@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCAbsorbHits@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCAbsorbHits::Alloc(CThing&) -- factory: new CTCAbsorbHits(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D990E, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CPlayerGuiDef;
 
+class CThing;
+class CTCBase;
 class CTCAbsorbHits { public:
     unsigned char _body[0x10];       // sizeof(CTCAbsorbHits) = 0x10
-    CTCAbsorbHits(CPlayerGuiDef* owner);                   // 0x004D6760
+    CTCAbsorbHits(CThing& owner);                   // 0x004D6760 (NF500: the constructor's own self ??0CTCAbsorbHits@@QAE@AAVCThing@@@Z; was CPlayerGuiDef*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCAbsorbHits* __fastcall CTCAbsorbHits_Alloc(CPlayerGuiDef* owner)
+CTCBase* __fastcall CTCAbsorbHits::Alloc(CThing& owner)
 {
-    return new CTCAbsorbHits(owner);
+    return (CTCBase*)new CTCAbsorbHits(owner);
 }
+// Naming (NF500 alloc500): CTCAbsorbHits_Alloc -> the PDB static member CTCAbsorbHits::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCAbsorbHits@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

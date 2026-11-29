@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCUndeadSoul@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCUndeadSoul::Alloc(CThing&) -- factory: new CTCUndeadSoul(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D7AE9, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,12 +11,17 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 
+class CThing;
+class CTCBase;
 struct CTCUndeadSoul {
     unsigned char _body[0xc];       // sizeof(CTCUndeadSoul) = 0xc
-    CTCUndeadSoul(void* owner);                   // 0x004D2DDB
+    CTCUndeadSoul(CThing& owner);                   // 0x004D2DDB (NF500: the constructor's own self ??0CTCUndeadSoul@@QAE@AAVCThing@@@Z; was void*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCUndeadSoul* __fastcall CTCUndeadSoul_Alloc(void* owner)
+CTCBase* __fastcall CTCUndeadSoul::Alloc(CThing& owner)
 {
-    return new CTCUndeadSoul(owner);
+    return (CTCBase*)new CTCUndeadSoul(owner);
 }
+// Naming (NF500 alloc500): CTCUndeadSoul_Alloc -> the PDB static member CTCUndeadSoul::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCUndeadSoul@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

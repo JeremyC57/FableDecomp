@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCSwitchableNavigation@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCSwitchableNavigation::Alloc(CThing&) -- factory: new CTCSwitchableNavigation(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D877C, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CPlayerGuiDef;
 
+class CThing;
+class CTCBase;
 class CTCSwitchableNavigation { public:
     unsigned char _body[0x10];       // sizeof(CTCSwitchableNavigation) = 0x10
-    CTCSwitchableNavigation(CPlayerGuiDef* owner);                   // 0x004D483F
+    CTCSwitchableNavigation(CThing& owner);                   // 0x004D483F (NF500: the constructor's own self ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z; was CPlayerGuiDef*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCSwitchableNavigation* __fastcall CTCSwitchableNavigation_Alloc(CPlayerGuiDef* owner)
+CTCBase* __fastcall CTCSwitchableNavigation::Alloc(CThing& owner)
 {
-    return new CTCSwitchableNavigation(owner);
+    return (CTCBase*)new CTCSwitchableNavigation(owner);
 }
+// Naming (NF500 alloc500): CTCSwitchableNavigation_Alloc -> the PDB static member CTCSwitchableNavigation::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

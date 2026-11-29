@@ -1,5 +1,7 @@
 // CXMVPlayerBuffers::CXMVPlayerBuffers() -- construct the XMV movie player's buffer holder with no buffers allocated
 // Leaf: ??0CXMVPlayerBuffers@@QAE@XZ
+// Option S owner (NF500 vtunit, R499-6): 0x0042DB60 CXMVPlayerBuffers::`scalar deleting destructor' (??_GCXMVPlayerBuffers@@UAEPAXI@Z) is the pick-any COMDAT
+//   this TU emits beside the vftable; it is graded as the thin row 00/42/CXMVPlayerBuffers_scalardeletingdestructor_0042db60.cpp.
 // Retail: Fable.exe @ 0x0042DB40, 29 bytes, __fastcall.
 // Identity (proven): stores vtable 0x01230C34 (RTTI CXMVPlayerBuffers, bases CBaseClassNonCopyable @0 -> CBaseClass);
 // Ego_r.pdb / FableWin.pdb ??0CXMVPlayerBuffers@@QAE@XZ is the class's only constructor; the caller

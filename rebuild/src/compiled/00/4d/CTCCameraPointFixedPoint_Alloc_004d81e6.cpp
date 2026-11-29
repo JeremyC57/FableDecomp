@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCCameraPointFixedPoint@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCCameraPointFixedPoint::Alloc(CThing&) -- factory: new CTCCameraPointFixedPoint(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D81E6, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCCameraPointFixedPoint { public:
     unsigned char _body[0x50];       // sizeof(CTCCameraPointFixedPoint) = 0x50
-    CTCCameraPointFixedPoint(CThing* owner);                   // 0x004D3A73
+    CTCCameraPointFixedPoint(CThing& owner);                   // 0x004D3A73 (NF500: the constructor's own self ??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCCameraPointFixedPoint* __fastcall CTCCameraPointFixedPoint_Alloc(CThing* owner)
+CTCBase* __fastcall CTCCameraPointFixedPoint::Alloc(CThing& owner)
 {
-    return new CTCCameraPointFixedPoint(owner);
+    return (CTCBase*)new CTCCameraPointFixedPoint(owner);
 }
+// Naming (NF500 alloc500): CTCCameraPointFixedPoint_Alloc -> the PDB static member CTCCameraPointFixedPoint::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

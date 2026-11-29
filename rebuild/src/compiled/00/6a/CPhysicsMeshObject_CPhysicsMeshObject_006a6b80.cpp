@@ -1,5 +1,7 @@
 // CPhysicsMeshObject::CPhysicsMeshObject() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
-// Leaf: ??0CPhysicsMeshObject@
+// Leaf: ??0CPhysicsMeshObject@@QAE@XZ
+// Option S owner (NF500 vtunit, R499-6): 0x006A6BA0 CPhysicsMeshObject::`scalar deleting destructor' (??_GCPhysicsMeshObject@@UAEPAXI@Z) is the pick-any COMDAT
+//   this TU emits beside the vftable; it is graded as the thin row 00/6a/CPhysicsMeshObject_scalardeletingdestructor_006a6ba0.cpp.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A6B80, oracle length 25 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -21,6 +23,7 @@ struct SZeroed {                        // the zeroed block is one embedded memb
 class CPhysicsMeshObject : public CBaseClass { public:
     SZeroed m_data;                        // +0x4
     CPhysicsMeshObject();
+    virtual ~CPhysicsMeshObject();                // NF500 vtunit (R499-6): declared only; ??1CPhysicsMeshObject@@UAE@XZ is its own row (0x00A127D0)
 };
 
 CPhysicsMeshObject::CPhysicsMeshObject()

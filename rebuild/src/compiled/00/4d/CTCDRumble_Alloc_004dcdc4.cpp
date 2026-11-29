@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCDRumble@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCDRumble::Alloc(CThing&) -- factory: new CTCDRumble(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DCDC4, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCDRumble { public:
     unsigned char _body[0x20];       // sizeof(CTCDRumble) = 0x20
-    CTCDRumble(CThing* owner);                   // 0x004DB399
+    CTCDRumble(CThing& owner);                   // 0x004DB399 (NF500: the constructor's own self ??0CTCDRumble@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCDRumble* __fastcall CTCDRumble_Alloc(CThing* owner)
+CTCBase* __fastcall CTCDRumble::Alloc(CThing& owner)
 {
-    return new CTCDRumble(owner);
+    return (CTCBase*)new CTCDRumble(owner);
 }
+// Naming (NF500 alloc500): CTCDRumble_Alloc -> the PDB static member CTCDRumble::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCDRumble@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

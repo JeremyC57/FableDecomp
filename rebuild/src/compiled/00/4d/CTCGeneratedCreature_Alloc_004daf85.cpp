@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCGeneratedCreature@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCGeneratedCreature::Alloc(CThing&) -- factory: new CTCGeneratedCreature(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DAF85, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CInputProcessGameBaseInit;
 
+class CThing;
+class CTCBase;
 class CTCGeneratedCreature { public:
     unsigned char _body[0x14];       // sizeof(CTCGeneratedCreature) = 0x14
-    CTCGeneratedCreature(CInputProcessGameBaseInit* owner);                   // 0x004D7FF6
+    CTCGeneratedCreature(CThing& owner);                   // 0x004D7FF6 (NF500: the constructor's own self ??0CTCGeneratedCreature@@QAE@AAVCThing@@@Z; was CInputProcessGameBaseInit*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCGeneratedCreature* __fastcall CTCGeneratedCreature_Alloc(CInputProcessGameBaseInit* owner)
+CTCBase* __fastcall CTCGeneratedCreature::Alloc(CThing& owner)
 {
-    return new CTCGeneratedCreature(owner);
+    return (CTCBase*)new CTCGeneratedCreature(owner);
 }
+// Naming (NF500 alloc500): CTCGeneratedCreature_Alloc -> the PDB static member CTCGeneratedCreature::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCGeneratedCreature@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

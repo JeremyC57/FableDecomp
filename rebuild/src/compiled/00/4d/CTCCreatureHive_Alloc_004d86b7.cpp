@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCCreatureHive@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCCreatureHive::Alloc(CThing&) -- factory: new CTCCreatureHive(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D86B7, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCCreatureHive { public:
     unsigned char _body[0x10];       // sizeof(CTCCreatureHive) = 0x10
-    CTCCreatureHive(CThing* owner);                   // 0x004D45C7
+    CTCCreatureHive(CThing& owner);                   // 0x004D45C7 (NF500: the constructor's own self ??0CTCCreatureHive@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCCreatureHive* __fastcall CTCCreatureHive_Alloc(CThing* owner)
+CTCBase* __fastcall CTCCreatureHive::Alloc(CThing& owner)
 {
-    return new CTCCreatureHive(owner);
+    return (CTCBase*)new CTCCreatureHive(owner);
 }
+// Naming (NF500 alloc500): CTCCreatureHive_Alloc -> the PDB static member CTCCreatureHive::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCCreatureHive@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

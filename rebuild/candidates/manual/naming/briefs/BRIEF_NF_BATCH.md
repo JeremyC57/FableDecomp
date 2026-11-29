@@ -678,3 +678,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       pick-any (RHP1-3). If any copy is NEQ, port those rows first (R491-6).
     - A unit that touches ctor, dtor or virtual rows is gated on the set of `??_7X` definers being equal HEAD v new (R487-1), and on
       R499-2's callee check.
+  - **R500 (NF500, vftable units):**
+    - R500-1: a byte-NEQ `??_GX` copy in X's own destructor row (where `~X` is inlined) is accepted as recorded debt, per class. The
+      conditions: the copy is at HEAD, outside the unit, and the definer set is unchanged, and pk shows it is not reached from that
+      row's leaf. A copy whose row models the class wrongly (C3DClothPrimitive) holds its unit.
+    - R500-2: a byte-equal non-leaf copy that binds the base destructor at the class's own `~X` address (0x00A12CC0) is booked for the
+      landing. It is the R499-2 defect in a non-leaf copy; giving every `??_GX`-emitting row the class's `virtual ~X();` fixes it.
+    - R500-3: an Option S unit's strict and name_gate verdicts are the owner's, HEAD v new. A thin row's own PASS is not a gain. A
+      follow-up should make both checks follow the include, as purity.py does.
+    - R500-4: the tracker counts a PDB `??_E<tail>` as its `??_G<tail>` twin (landed alone: 46 agree_std -> agree_pdb, no shared name).
+    - R500-5: an alloc row's constructor declaration is respelled to the constructor's own self. That is the R499-2 fix.
+    - R500-6: the census of old constructor stand-in spellings elsewhere is a report, not a gate. The unit changes no constructor's
+      self, so those bindings are HEAD debt it neither creates nor hides.

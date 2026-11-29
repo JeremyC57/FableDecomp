@@ -1,0 +1,11 @@
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00be32a0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00be32a0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMeshBuilder (engine/CEngineLandscapeMeshBuilder.h)
+00be32a0   RELOCATION_MATCH PASS   CEngineLandscapeMeshBuilder
+00be32d0   WARN STANDIN_LEAF ??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z (catalog CEngineLandscapeMeshBuilder::`scalar_deleting_destructor'; names another function)
+00be32d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00be32a0 RELOCATION_MATCH CEngineLandscapeMeshBuilder::??0CEngineLandscapeMeshBuilder@@QAE@XZ
+  00be32d0 RELOCATION_MATCH CEngineLandscapeMeshBuilder::??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z

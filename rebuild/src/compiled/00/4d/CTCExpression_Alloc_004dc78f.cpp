@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCExpression@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCExpression::Alloc(CThing&) -- factory: new CTCExpression(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DC78F, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCExpression { public:
     unsigned char _body[0x10];       // sizeof(CTCExpression) = 0x10
-    CTCExpression(CThing* owner);                   // 0x004DB050
+    CTCExpression(CThing& owner);                   // 0x004DB050 (NF500: the constructor's own self ??0CTCExpression@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCExpression* __fastcall CTCExpression_Alloc(CThing* owner)
+CTCBase* __fastcall CTCExpression::Alloc(CThing& owner)
 {
-    return new CTCExpression(owner);
+    return (CTCBase*)new CTCExpression(owner);
 }
+// Naming (NF500 alloc500): CTCExpression_Alloc -> the PDB static member CTCExpression::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCExpression@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

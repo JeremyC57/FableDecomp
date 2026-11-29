@@ -1,0 +1,80 @@
+class	address	kind	ruling	note
+CXMVPlayerBuffers	0x009BC8F0	neq_dtor_copy	R500-1	own destructor row emits a NEQ ??_GCXMVPlayerBuffers copy (~X inlined); at HEAD, not in the unit, definer set unchanged
+CPhysicsMeshObject	0x00A127D0	neq_dtor_copy	R500-1	own destructor row emits a NEQ ??_G copy (~X inlined); NF500 census500
+CManagedTexture	0x00A69E20	neq_dtor_copy	R500-1	NEQ ??_GCManagedTexture copy binding ??1CBaseClass; NF500 census500
+CPhysicsMeshObject	0x00A12CC0	base_dtor_bound	R500-2	byte-equal ??_GCPhysicsMeshObject copy binds ??1CBaseClass at ~CPhysicsMeshObject's address (model lacks the destructor declaration; NF501 item 3)
+(several)	0x00A685E0	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+(several)	0x00A67530	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+(several)	0x00A68910	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+(several)	0x00A674E0	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+(several)	0x00705D40	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+(several)	0x009FD9B0	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+(several)	0x00A682A0	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+(several)	0x00A67DD0	strict_header_policy	RHP4-4	strict HEADER_POLICY before and after HP5: the row models classes with shared headers locally
+CEngineLandscapeMeshBuilder	0x00BE32A0	strict_header_policy	R500-3	vtunit owner: strict HEADER_POLICY before and after (local models)
+CXMVPlayerBuffers	0x0042DB40	strict_header_policy	R500-3	vtunit owner: strict HEADER_POLICY before and after (local models)
+CPhysicsMeshObject	0x006A6B80	strict_header_policy	R500-3	vtunit owner: strict HEADER_POLICY before and after (local models)
+CManagedTexture	0x00A00600	strict_header_policy	R500-3	vtunit owner: strict HEADER_POLICY before and after (local models)
+CTCFish	0x004D5C47	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCPhysicsStandard	0x004D297B	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCInventoryMagic	0x004D2F46	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCDoor	0x004D32DA	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCExplodingObject	0x004D3887	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCShapeManager	0x004D3C31	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCEnemy	0x004D3D69	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCAnimationComplex	0x004D44B8	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCBerserk	0x004D4A69	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCHeroReceiveItems	0x004D57C7	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCTavernGameCoinGolf	0x004D59DE	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCTavernGameCardPairs	0x004D5A44	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCOracleMinigame	0x004D65BC	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCHeroOnlineScoreboard	0x004D66DA	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCActionUseReadable	0x004DC004	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCInventoryItem	0x004DC5C7	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCInventoryClothing	0x004E8967	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCRandomAppearanceMorph	0x004D2A44	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCActionUseBuyOrSteal	0x004D2C12	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCHeroOpinionDeedLog	0x004D3F50	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCRegionDisplay	0x004D4B42	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCSummonSpell	0x004D4BDE	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCBulletTime	0x004D4C58	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCForcePushPower	0x004D4D1B	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCDrainLife	0x004D5600	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCHealLife	0x004D5630	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCGhostSword	0x004D5660	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCFireballSpell	0x004D5723	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCQuickAccessMenu	0x004D6135	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCFadeOutAndIn	0x004D624F	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCQuestCompletionUI	0x004D62ED	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCAmbientBird	0x004D92E8	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCFlashOnHit	0x004D94AB	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCInventoryMap	0x004D2F13	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCInventoryQuests	0x004D30A8	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCOpinionSource	0x004D3FD0	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCFamilyMember	0x004D41AF	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCGold	0x004D580D	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCUndeadSoul	0x004D7AE9	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCCupboard	0x004D7F42	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCCameraPointFixedPoint	0x004D81E6	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCDRegionEntrance	0x004D85FF	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCActivationTrigger	0x004D8638	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCCreatureHive	0x004D86B7	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCSwitchableNavigation	0x004D877C	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCTavernGameMaster	0x004D908D	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCObstacle	0x004D9580	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCFireRangedWeaponOnLeavingStateGroup	0x004D9723	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCAbsorbHits	0x004D990E	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCExclusiveUse	0x004DAF2E	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCGeneratedCreature	0x004DAF85	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCDCameraPoint	0x004DAFCA	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCSinglePersonOccupiable	0x004DB0AD	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCExpression	0x004DC78F	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCResurrectionItem	0x004DCC99	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCDRumble	0x004DCDC4	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCHasName	0x004DCF15	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCActivationReceptorCreatureGenerator	0x004E0827	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCCreatureItemLevitationNymph	0x004E0984	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCTargetingSpirit	0x004E1006	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCNamedUserActionPoints	0x004E23FF	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCSearchableContainer	0x004E746D	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header
+CTCCreatureHitNotification	0x004EA695	cast	R499-4	X::Alloc returns (CTCBase*) from a local model without the CTCBase base clause; port the class model onto its header

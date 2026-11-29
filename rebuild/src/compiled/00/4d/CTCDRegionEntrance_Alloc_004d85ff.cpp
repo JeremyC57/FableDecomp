@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCDRegionEntrance@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCDRegionEntrance::Alloc(CThing&) -- factory: new CTCDRegionEntrance(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D85FF, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCDRegionEntrance { public:
     unsigned char _body[0x10];       // sizeof(CTCDRegionEntrance) = 0x10
-    CTCDRegionEntrance(CThing* owner);                   // 0x004D42B2
+    CTCDRegionEntrance(CThing& owner);                   // 0x004D42B2 (NF500: the constructor's own self ??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCDRegionEntrance* __fastcall CTCDRegionEntrance_Alloc(CThing* owner)
+CTCBase* __fastcall CTCDRegionEntrance::Alloc(CThing& owner)
 {
-    return new CTCDRegionEntrance(owner);
+    return (CTCBase*)new CTCDRegionEntrance(owner);
 }
+// Naming (NF500 alloc500): CTCDRegionEntrance_Alloc -> the PDB static member CTCDRegionEntrance::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

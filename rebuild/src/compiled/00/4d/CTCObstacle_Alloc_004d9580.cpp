@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCObstacle@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCObstacle::Alloc(CThing&) -- factory: new CTCObstacle(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D9580, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,17 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CPlayerGuiDef;
 
+class CThing;
+class CTCBase;
 class CTCObstacle { public:
     unsigned char _body[0x14];       // sizeof(CTCObstacle) = 0x14
-    CTCObstacle(CPlayerGuiDef* owner);                   // 0x004D63FB
+    CTCObstacle(CThing& owner);                   // 0x004D63FB (NF500: the constructor's own self ??0CTCObstacle@@QAE@AAVCThing@@@Z; was CPlayerGuiDef*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCObstacle* __fastcall CTCObstacle_Alloc(CPlayerGuiDef* owner)
+CTCBase* __fastcall CTCObstacle::Alloc(CThing& owner)
 {
-    return new CTCObstacle(owner);
+    return (CTCBase*)new CTCObstacle(owner);
 }
+// Naming (NF500 alloc500): CTCObstacle_Alloc -> the PDB static member CTCObstacle::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCObstacle@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

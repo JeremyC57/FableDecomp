@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCActivationReceptorCreatureGenerator@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCActivationReceptorCreatureGenerator::Alloc(CThing&) -- factory: new CTCActivationReceptorCreatureGenerator(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0827, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 struct CTCActivationReceptorCreatureGenerator {
     unsigned char _body[0x30];       // sizeof(CTCActivationReceptorCreatureGenerator) = 0x30
-    CTCActivationReceptorCreatureGenerator(CThing* owner);                   // 0x004DE623
+    CTCActivationReceptorCreatureGenerator(CThing& owner);                   // 0x004DE623 (NF500: the constructor's own self ??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCActivationReceptorCreatureGenerator* __fastcall CTCActivationReceptorCreatureGenerator_Alloc(CThing* owner)
+CTCBase* __fastcall CTCActivationReceptorCreatureGenerator::Alloc(CThing& owner)
 {
-    return new CTCActivationReceptorCreatureGenerator(owner);
+    return (CTCBase*)new CTCActivationReceptorCreatureGenerator(owner);
 }
+// Naming (NF500 alloc500): CTCActivationReceptorCreatureGenerator_Alloc -> the PDB static member CTCActivationReceptorCreatureGenerator::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.

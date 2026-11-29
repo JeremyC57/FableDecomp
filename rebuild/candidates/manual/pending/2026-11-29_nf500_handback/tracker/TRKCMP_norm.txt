@@ -1,0 +1,96 @@
+status changes: {('agree_std', 'agree_pdb'): 46}
+   0041c6e0 agree_std -> agree_pdb
+   004ae8a0 agree_std -> agree_pdb
+   0051cdf0 agree_std -> agree_pdb
+   0052d700 agree_std -> agree_pdb
+   00535ab0 agree_std -> agree_pdb
+   0053e8c0 agree_std -> agree_pdb
+   0053fc10 agree_std -> agree_pdb
+   00540d50 agree_std -> agree_pdb
+   00541850 agree_std -> agree_pdb
+   00543b30 agree_std -> agree_pdb
+   00544090 agree_std -> agree_pdb
+   00546080 agree_std -> agree_pdb
+   005465b0 agree_std -> agree_pdb
+   00546c00 agree_std -> agree_pdb
+   00546ee0 agree_std -> agree_pdb
+   00547240 agree_std -> agree_pdb
+   00547980 agree_std -> agree_pdb
+   00548530 agree_std -> agree_pdb
+   0054a390 agree_std -> agree_pdb
+   0054c140 agree_std -> agree_pdb
+   0054c340 agree_std -> agree_pdb
+   0054da50 agree_std -> agree_pdb
+   0054e1a0 agree_std -> agree_pdb
+   0054e560 agree_std -> agree_pdb
+   0054ec50 agree_std -> agree_pdb
+   00550010 agree_std -> agree_pdb
+   00550c10 agree_std -> agree_pdb
+   00553fd0 agree_std -> agree_pdb
+   00555120 agree_std -> agree_pdb
+   005562d0 agree_std -> agree_pdb
+   00557340 agree_std -> agree_pdb
+   00558b10 agree_std -> agree_pdb
+   00559020 agree_std -> agree_pdb
+   005595a0 agree_std -> agree_pdb
+   0055a380 agree_std -> agree_pdb
+   0055ac50 agree_std -> agree_pdb
+   0055b830 agree_std -> agree_pdb
+   0055c1f0 agree_std -> agree_pdb
+   0055c8b0 agree_std -> agree_pdb
+   00827880 agree_std -> agree_pdb
+   00b2f5d0 agree_std -> agree_pdb
+   00b3aad0 agree_std -> agree_pdb
+   00b83d20 agree_std -> agree_pdb
+   00b8c790 agree_std -> agree_pdb
+   00b8fb50 agree_std -> agree_pdb
+   00bfe96b agree_std -> agree_pdb
+
+address	spelling	??_G_in_pdb	??_E_in_pdb
+0041c6e0	??_GCSprite@NUISystem@@W3AEPAXI@Z	False	True
+004ae8a0	??_GCWorld@@W3AEPAXI@Z	False	True
+0051cdf0	??_GCWorldMap@@W3AEPAXI@Z	False	True
+0052d700	??_GCChangingStateComponent@NUISystem@@W3AEPAXI@Z	False	True
+00535ab0	??_GCComponent@NUISystem@@W3AEPAXI@Z	False	True
+0053e8c0	??_GCMenuEntry@NUISystem@@W3AEPAXI@Z	False	True
+0053fc10	??_GCScrollingViewport@NUISystem@@W3AEPAXI@Z	False	True
+00540d50	??_GCEditBox@NUISystem@@W3AEPAXI@Z	False	True
+00541850	??_GCDynamicList@NUISystem@@W3AEPAXI@Z	False	True
+00543b30	??_GCIconText@NUISystem@@W3AEPAXI@Z	False	True
+00544090	??_GCParticleEffect@NUISystem@@W3AEPAXI@Z	False	True
+00546080	??_GCSpellContainer@NUISystem@@W3AEPAXI@Z	False	True
+005465b0	??_GCComponentContainer@NUISystem@@W3AEPAXI@Z	False	True
+00546c00	??_GCZoomingComponent@NUISystem@@W3AEPAXI@Z	False	True
+00546ee0	??_GCTextContainer@NUISystem@@W3AEPAXI@Z	False	True
+00547240	??_GCScrollingComponent@NUISystem@@W3AEPAXI@Z	False	True
+00547980	??_GCSwappingStateComponent@NUISystem@@W3AEPAXI@Z	False	True
+00548530	??_GCMovie@NUISystem@@W3AEPAXI@Z	False	True
+0054a390	??_GCTextSlider@NUISystem@@W3AEPAXI@Z	False	True
+0054c140	??_GCSlider@NUISystem@@W3AEPAXI@Z	False	True
+0054c340	??_GCListArrow@NUISystem@@W3AEPAXI@Z	False	True
+0054da50	??_GCFrontEndList@NUISystem@@W3AEPAXI@Z	False	True
+0054e1a0	??_GCFrontEndButton@NUISystem@@W3AEPAXI@Z	False	True
+0054e560	??_GCFrontEndScreen@NUISystem@@W3AEPAXI@Z	False	True
+0054ec50	??_GCViewport@NUISystem@@W3AEPAXI@Z	False	True
+00550010	??_GCText@NUISystem@@W3AEPAXI@Z	False	True
+00550c10	??_GCMesh@NUISystem@@W3AEPAXI@Z	False	True
+00553fd0	??_GCTable@NUISystem@@W3AEPAXI@Z	False	True
+00555120	??_GCMorphingSprite@NUISystem@@W3AEPAXI@Z	False	True
+005562d0	??_GCScrollableList@NUISystem@@W3AEPAXI@Z	False	True
+00557340	??_GCRedefinerList@NUISystem@@W3AEPAXI@Z	False	True
+00558b10	??_GCKeyRedefiner@NUISystem@@W3AEPAXI@Z	False	True
+00559020	??_GCDraggableInto@NUISystem@@W3AEPAXI@Z	False	True
+005595a0	??_GCScrollBarOutside@NUISystem@@W3AEPAXI@Z	False	True
+0055a380	??_GCScrollBar@NUISystem@@W3AEPAXI@Z	False	True
+0055ac50	??_GCDraggable@NUISystem@@W3AEPAXI@Z	False	True
+0055b830	??_GCClickable@NUISystem@@W3AEPAXI@Z	False	True
+0055c1f0	??_GCHoverable@NUISystem@@W3AEPAXI@Z	False	True
+0055c8b0	??_GCMouseCursor@NUISystem@@W3AEPAXI@Z	False	True
+00827880	??_GCMap@@W3AEPAXI@Z	False	True
+00b2f5d0	??_GCEngineSurfaceCompositionManager@@WHM@AEPAXI@Z	False	True
+00b3aad0	??_GCEnginePrimitiveAttachmentManager@@W3AEPAXI@Z	False	True
+00b83d20	??_GCEngineSimulationManager@@W3AEPAXI@Z	False	True
+00b8c790	??_GCEngineBillboardGenerator@@W3AEPAXI@Z	False	True
+00b8fb50	??_GCEnginePrimitiveTypeInfo@@WM@AEPAXI@Z	False	True
+00bfe96b	??_Gtype_info@@UAEPAXI@Z	False	True
+shape counts {('??_G', False, True): 46}

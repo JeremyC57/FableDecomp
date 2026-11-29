@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCCupboard@@SIPAVCTCBase@@AAVCThing@@@Z
 // CTCCupboard::Alloc(CThing&) -- factory: new CTCCupboard(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D7F42, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
+class CTCBase;
 class CTCCupboard { public:
     unsigned char _body[0x10];       // sizeof(CTCCupboard) = 0x10
-    CTCCupboard(CThing* owner);                   // 0x004D369B
+    CTCCupboard(CThing& owner);                   // 0x004D369B (NF500: the constructor's own self ??0CTCCupboard@@QAE@AAVCThing@@@Z; was CThing*)
+public:
+    static CTCBase* __fastcall Alloc(CThing& owner);   // NF500 (alloc500): the PDB static member
 };
 
-CTCCupboard* __fastcall CTCCupboard_Alloc(CThing* owner)
+CTCBase* __fastcall CTCCupboard::Alloc(CThing& owner)
 {
-    return new CTCCupboard(owner);
+    return (CTCBase*)new CTCCupboard(owner);
 }
+// Naming (NF500 alloc500): CTCCupboard_Alloc -> the PDB static member CTCCupboard::Alloc(CThing&) returning CTCBase*; the constructor declaration takes the constructor's own self ??0CTCCupboard@@QAE@AAVCThing@@@Z (NF500); the call keeps its bytes.
