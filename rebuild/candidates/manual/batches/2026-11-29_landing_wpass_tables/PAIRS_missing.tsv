@@ -1,0 +1,452 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self
+004016b0	5	dir32	?CDiskFileWin32_vftable@@3PBXB	0122d06c	missing	other_spelling	data	agree_pdb	??_7CDiskFileWin32@@6B@
+00445920	5	DISP32	??0?$fpair_00a03bb0@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@QAE@XZ	00a03bb0	missing	other_spelling	func	split_fixable	?M@C00a03bb0@@QAEMXZ
+004473a0	284	dir32	?g_bCompileFrontendDefinitions@@3_NA	013b8648	missing	other_spelling	data	agree_pdb	?GOnlyBuildStaticMaps@@3_NA
+0044a2a0	29	DISP32	?GetPlayer_00449910@CPlayerManager@@QAEPAVCPlayer@@J@Z	00449910	missing	other_spelling	func	split_fixable	?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z
+004758e3	169	DISP32	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z	004759ad	missing	other_spelling	func	agree_std	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U
+0048f1f4	32	dir32	?g_pGameUI@@3PAUCPlayerGui@@A	013b8790	missing	no_self	data	split_fixable	
+004942c3	22	DISP32	??0CElement20_00493617@@QAE@ABU0@@Z	00493617	missing	other_spelling	func	split_fixable	??4CBase_0099b720_Derived_00493617@@QAEAAU0@ABU0@@Z
+004a0940	51	DISP32	??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z	004adcb0	missing	other_spelling	func	agree_unverified	??$CopyIfFlagSet@U_ThingListIterator@@U_ThingBackInsertIterator@@@@YI?AU_ThingBackInsertIterator@@U_ThingListIterator@@0
+004b0160	55	DISP32	?erase@CCharStringVector@@QAEPAVCCharString@@PAV2@@Z	004b8770	missing	other_spelling	func	split_unknown	?erase@?$vector@VCCharString@@@std@@QAEPAVCCharString@@PAV3@@Z
+004c5040	112	DISP32	??FSIterator@N_004c29f0@@QAEAAU01@XZ	004c29f0	missing	other_spelling	func	split_unknown	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+004d54b2	8	DISP32	??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z	004d545a	missing	other_spelling	func	agree_descriptive	??0CTCShotDefinitionThrow@@QAE@PAVCThing@@@Z
+004e3cd7	28	DISP32	??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetailAllocator@@@Z	004db60e	missing	other_spelling	func	agree_unverified	?ListNode_InitSelfLinked_10@@YIPAPAXPAPAXPAX1@Z
+004fe630	164	DISP32	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z	0099f2e0	missing	other_spelling	func	agree_pdb	?LoadFromFile@CCharString@@QAEXAAVCAFile@@PAVCASuspendableProcess@@J@Z
+004fe630	319	DISP32	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z	004b9370	missing	other_spelling	func	agree_std	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$alloc
+004fe7f0	489	DISP32	?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z	00510da0	missing	other_spelling	func	split_unknown	?FreeTree_CTreeOwner_00510da0@CTreeOwner_00510da0@@QAEXPAUSNode@@@Z
+00519560	24	DISP32	_Unlink_0042a34e	0042a34e	missing	other_spelling	c	split_unknown	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+0052c4b0	81	DISP32	?DestroyRange_0052bd70@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z	0052bd70	missing	other_spelling	func	split_unknown	??$__destroy_aux@PAUCEntityScriptInfo@NThingManager@@@std@@YIXPAUCEntityScriptInfo@NThingManager@@0ABU__false_type@0@@Z
+0052c4b0	112	DISP32	?DestroyRange_0052bd70@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z	0052bd70	missing	other_spelling	func	split_unknown	??$__destroy_aux@PAUCEntityScriptInfo@NThingManager@@@std@@YIXPAUCEntityScriptInfo@NThingManager@@0ABU__false_type@0@@Z
+00542140	25	dir32	?Game_013b86a0@@3PAUGame@@A	013b86a0	missing	no_self	data	split_fixable	
+00542140	51	dir32	?Game_013b86a0@@3PAUGame@@A	013b86a0	missing	no_self	data	split_fixable	
+00542140	138	dir32	?Game_013b86a0@@3PAUGame@@A	013b86a0	missing	no_self	data	split_fixable	
+00549a00	19	dir32	??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@	01248a8c	missing	other_spelling	vftable	agree_pdb	??_7CTextSlider@NUISystem@@6BCUIInterface@1@@
+00549a00	26	dir32	??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@	01248a68	missing	other_spelling	vftable	agree_pdb	??_7CTextSlider@NUISystem@@6BCObserver@1@@
+00549a00	33	dir32	??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@	01248a60	missing	other_spelling	vftable	agree_pdb	??_7CTextSlider@NUISystem@@6BCActionParam@1@@
+0056a170	112	DISP32	??FSIterator@N_005662b0@@QAEAAU01@XZ	005662b0	missing	other_spelling	func	split_unknown	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+0056d930	112	DISP32	??FSIterator@N_0056cc50@@QAEAAU01@XZ	0056cc50	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+0056d9f0	112	DISP32	??FSIterator@N_0056ccc0@@QAEAAU01@XZ	0056ccc0	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+005bc237	22	DISP32	??0CElement12_005baec4@@QAE@ABU0@@Z	005baec4	missing	other_spelling	func	agree_pdb	??0?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV01@@Z
+005d97f0	2	DISP32	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	missing	other_spelling	func	agree_pdb	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+005d97f0	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	missing	no_self	data	split_fixable	
+005d9830	2	DISP32	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	missing	other_spelling	func	agree_pdb	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+005d9830	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	missing	no_self	data	split_fixable	
+005d9870	2	DISP32	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	missing	other_spelling	func	agree_pdb	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+005d9870	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	missing	no_self	data	split_fixable	
+005d98b0	2	DISP32	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	missing	other_spelling	func	agree_pdb	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+005d98b0	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	missing	no_self	data	split_fixable	
+005d98f0	2	DISP32	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	missing	other_spelling	func	agree_pdb	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+005d98f0	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	missing	no_self	data	split_fixable	
+005d9930	2	DISP32	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	missing	other_spelling	func	agree_pdb	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+005d9930	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	missing	no_self	data	split_fixable	
+005d9970	2	DISP32	?CacheDef@CTCInventoryItem@@SI_NJ@Z	005d94b0	missing	other_spelling	func	agree_pdb	?CacheDef@CTCInventoryItem@@CI_NJ@Z
+005d9970	12	dir32	?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	missing	no_self	data	split_fixable	
+00619620	125	DISP32	?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z	006148a0	missing	other_spelling	func	agree_unverified	?TransferBinaryIn@?$CPersistTraits@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECat
+00619d50	112	DISP32	??FSIterator@N_00613f00@@QAEAAU01@XZ	00613f00	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00656ef2	22	DISP32	??0CElement16_00654dd4@@QAE@ABU0@@Z	00654dd4	missing	other_spelling	func	agree_std	??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABU01@@Z
+0068e4d0	29	DISP32	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ	0068e3c0	missing	other_spelling	func	agree_pdb	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ
+006a22d0	134	DISP32	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	00436ac0	missing	other_spelling	func	split_unknown	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEX
+006e22f0	88	DISP32	??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f80	missing	other_spelling	func	standin	?__uninitialized_copy@std@@YIPAU?$pair@KU?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@@FableCopy_006e1f80@@PBU23@0P
+006e22f0	153	DISP32	??$__copy_ptrs@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f40	missing	self	func	agree_std	??$__copy_ptrs@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpd
+006e22f0	163	DISP32	??$_Destroy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z	006e2200	missing	other_spelling	func	agree_std	??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDe
+006e22f0	200	DISP32	??$__copy_ptrs@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f40	missing	self	func	agree_std	??$__copy_ptrs@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpd
+006e22f0	232	DISP32	??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	006e1f80	missing	other_spelling	func	standin	?__uninitialized_copy@std@@YIPAU?$pair@KU?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@@FableCopy_006e1f80@@PBU23@0P
+006e6e50	24	DISP32	_Unlink_0042a34e	0042a34e	missing	other_spelling	c	split_unknown	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+006e6f70	112	DISP32	??FSIterator@N_006e6650@@QAEAAU01@XZ	006e6650	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+006e93c0	47	DISP32	?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z	006f0250	missing	other_spelling	func	split_unknown	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?
+006e93c0	87	DISP32	?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z	006f0250	missing	other_spelling	func	split_unknown	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?
+006f2a40	112	DISP32	??FSIterator@N_006effe0@@QAEAAU01@XZ	006effe0	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+006f4e40	153	DISP32	_Unlink_0042a34e	0042a34e	missing	other_spelling	c	split_unknown	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+006f5400	112	DISP32	??FSIterator@N_006f51f0@@QAEAAU01@XZ	006f51f0	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+006f5650	4	DISP32	??0C3DAnimFileHelpersChunk@N_008bfd40@@QAE@XZ	008bfd40	missing	other_spelling	func	agree_pdb	??0CCreatureAction_StrafeBackward@@QAE@XZ
+006f5ac0	4	DISP32	??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ	008bfa40	missing	other_spelling	func	agree_pdb	??0CCreatureAction_GenericFireProjectileWeapon@@QAE@XZ
+006f8560	42	dir32	??_7CIntelligentPointer@@6B@	01238c6c	missing	no_self	vftable	split_fixable	
+00734320	4	DISP32	@sub_A_00739030@4	00739030	missing	other_spelling	c	agree_pdb	??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ
+00734320	11	DISP32	@sub_B_00739140@4	00739140	missing	other_spelling	c	agree_pdb	??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ
+00734320	18	DISP32	@sub_C_00739250@4	00739250	missing	other_spelling	c	agree_pdb	??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ
+0075faa0	21	DISP32	??0CKeyCamera@@QAE@ABU0@@Z	0075f1f0	missing	self	func	split_fixable	??0CKeyCamera@@QAE@ABU0@@Z
+0076c6d0	21	DISP32	??0CElement12_0076a0a0@@QAE@ABU0@@Z	0076a0a0	missing	other_spelling	func	agree_pdb	??0?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAE@ABV01@@Z
+0076c710	21	DISP32	??0CElement12_0076a030@@QAE@ABU0@@Z	0076a030	missing	other_spelling	func	agree_pdb	??0?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAE@ABV01@@Z
+00770cd0	21	DISP32	??0CElement12_0076fb00@@QAE@ABU0@@Z	0076fb00	missing	other_spelling	func	split_fixable	??0?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@QAE@ABV01@@Z
+007710d0	9	DISP32	??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z	008ec850	missing	other_spelling	func	agree_pdb	??0CTCDegradableBase@@IAE@AAVCThing@@@Z
+00781d30	21	DISP32	??0CFirePoint@@QAE@ABU0@@Z	007813d0	missing	self	func	split_fixable	??0CFirePoint@@QAE@ABU0@@Z
+007871d0	111	DISP32	??$__uninitialized_copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABU__false_type@0@@Z	00786e40	missing	other_spelling	func	standin	?UninitCopy_NamedRecord12_00786e40@@YIPAUSNamedRecord12_00786e40@@PBU1@0PAU1@ABU__false_type@@@Z
+007871d0	194	DISP32	??$__copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@H@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	00786ba0	missing	self	func	agree_std	??$__copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@H@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABUrandom_
+007871d0	204	DISP32	??$_Destroy@PAVCSkeletalMorph@CTCSkeletalMorph@@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@0@Z	00787120	missing	other_spelling	func	agree_unverified	?_Destroy_range_CSpeechFrame@@YIXPAVCSpeechFrame@@0@Z
+007871d0	235	DISP32	??$__copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@H@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	00786ba0	missing	self	func	agree_std	??$__copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@H@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABUrandom_
+007871d0	283	DISP32	??$__uninitialized_copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABU__false_type@0@@Z	00786e40	missing	other_spelling	func	standin	?UninitCopy_NamedRecord12_00786e40@@YIPAUSNamedRecord12_00786e40@@PBU1@0PAU1@ABU__false_type@@@Z
+00789515	22	DISP32	??0CElement12_00788d88@@QAE@ABU0@@Z	00788d88	missing	other_spelling	func	agree_std	??0?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU01@@Z
+00792a70	112	DISP32	??FSIterator@N_0078e650@@QAEAAU01@XZ	0078e650	missing	other_spelling	func	split_unknown	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00798330	133	DISP32	??0PerCreatureInfo@@QAE@ABU0@@Z	00793a80	missing	other_spelling	func	split_fixable	??0SIcicleRecord_00793a80@@QAE@ABU0@@Z
+0079fe90	101	dir32	??_7CIntelligentPointer@@6B@	0123e7d8	missing	no_self	vftable	split_fixable	
+007bcf67	8	DISP32	??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z	004dca3a	missing	other_spelling	func	agree_descriptive	??0CTCShotDefinitionSpreadShotProjectile@@QAE@PAVCThing@@@Z
+007e2450	36	DISP32	?GetSubDef_007e2390@CDefClassBase@@QAE_NPAUCDefPointer@@@Z	007e2390	missing	other_spelling	func	agree_pdb	??$GetSubDef@VCFishingRodDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFishingRodDef@@@@@Z
+007fdb10	26	DISP32	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	0049c6f0	missing	other_spelling	func	agree_pdb	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@
+007fdb10	106	DISP32	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0049c700	missing	other_spelling	func	agree_pdb	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
+008085c0	202	DISP32	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	00806ea0	missing	other_spelling	func	standin	?Copy_CTargetPoint_00806ea0@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z
+008085c0	212	DISP32	??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0@Z	004dfbc6	missing	self	func	agree_std	??$_Destroy@PAVCTargetPoint@NPlayerTargeting@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@0@Z
+008085c0	250	DISP32	??$__copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@H@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	00806ea0	missing	other_spelling	func	standin	?Copy_CTargetPoint_00806ea0@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z
+0081bda0	28	DISP32	?__copy_backward_00819670@@YIPAUSKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	00819670	missing	other_spelling	func	split_unknown	?CopyBackward_SElement24_00819670@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+0081bda0	126	DISP32	?__unguarded_linear_insert_00819940@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z	00819940	missing	other_spelling	func	split_unknown	??$__unguarded_linear_insert@PAUSKeyedRecord@@U1@USKeyLess@@@std@@YIXPAUSKeyedRecord@@U1@USKeyLess@@@Z
+00835560	112	DISP32	??FSIterator@N_00835010@@QAEAAU01@XZ	00835010	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00838530	6	DISP32	??0CThing@N_004c9030@@QAE@J@Z	004c9030	missing	other_spelling	func	split_fixable	??0CThing@@QAE@K@Z
+008455c0	420	dir32	??_7CIntelligentThingPointer@@6B@	01238c6c	missing	no_self	vftable	split_fixable	
+0086c620	28	DISP32	?__copy_backward_0086a4a0@@YIPAUSElement16@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	0086a4a0	missing	other_spelling	func	split_unknown	??$__copy_backward@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@PAU12@H@std@@YIPAU?$pair@JVCSkeletalMorph@CR
+0086c620	98	DISP32	?__unguarded_linear_insert_0086a6e0@@YIXPAUSElement16@@U1@USKeyLess@@@Z	0086a6e0	missing	other_spelling	func	split_unknown	??$__unguarded_linear_insert@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkel
+008953a0	114	DISP32	??8CDefString@N_006aeb10@@QBE_NABVCCharString@@@Z	006aeb10	missing	other_spelling	func	agree_pdb	??8CDefString@@QBE_NABVCCharString@@@Z
+0089d340	86	dir32	?g_zero_0122dedc@@3MB	0122dedc	missing	no_self	data	untracked	
+008e4360	21	DISP32	??0CElement36_008e2fc0@@QAE@ABU0@@Z	008e2fc0	missing	other_spelling	func	split_fixable	??0CIcicleData@@QAE@ABU0@@Z
+008e8de0	42	dir32	??_7CIntelligentPointer@@6B@	0123e7d8	missing	no_self	vftable	split_fixable	
+008f6de0	35	DISP32	??1CBaseClass@N_0099a300@@UAE@XZ	0099a300	missing	other_spelling	func	split_pdb_multi	??1CBaseClassNonCopyable@@MAE@XZ
+008fef8b	4	DISP32	??0CInterestingToVillagersDef@N_008fe95b@@QAE@XZ	008fe95b	missing	other_spelling	func	agree_descriptive	??0CAIStateGroup_ScriptingBase@@QAE@XZ
+009093f0	103	DISP32	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	00905fd0	missing	other_spelling	func	split_fixable	?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z
+009093f0	207	DISP32	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	00905fd0	missing	other_spelling	func	split_fixable	?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z
+0090ca60	61	DISP32	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	0090dee0	missing	other_spelling	func	split_fixable	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@CM
+00954130	11	DISP32	?Check_0085f010@M@@QAE_NXZ	0085f010	missing	other_spelling	func	agree_pdb	?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z
+00956fe0	246	DISP32	??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z	009572a0	missing	self	func	agree_pdb	??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z
+00957400	42	dir32	??_7CIntelligentPointer@@6B@	0123e7d8	missing	no_self	vftable	split_fixable	
+00957480	42	dir32	??_7CIntelligentPointer@@6B@	0123e7d8	missing	no_self	vftable	split_fixable	
+009683a0	129	dir32	??_7CIntelligentPointerCreature@@6B@	0123e7e0	missing	no_self	vftable	split_fixable	
+0098f0e0	1	dir32	?g_AutoTinyThunkObject_013bc870@@3UAutoTinyThunkTarget@@A	013bc870	missing	no_self	data	split_fixable	
+0098f0e0	6	DISP32	?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ	0098eff0	missing	other_spelling	func	split_unknown	?SetObjectPriority@CThreadedFileManager@@QAEXKJ@Z
+0099ec70	3	dir32	_g_charStringRefTrace_013bd800	013bd800	missing	no_self	c	split_fixable	
+0099ec70	14	dir32	_g_charStringRefTrace_013bd800	013bd800	missing	no_self	c	split_fixable	
+0099ec70	85	dir32	_g_charStringRefTrace_013bd800	013bd800	missing	no_self	c	split_fixable	
+0099ec70	98	dir32	_g_charStringRefTrace_013bd800	013bd800	missing	no_self	c	split_fixable	
+0099ec70	136	dir32	_g_charStringRefTrace_013bd800	013bd800	missing	no_self	c	split_fixable	
+009aaeb0	111	DISP32	?_M_insert@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@@std@@AAE?AU?$_Rb_tree_iterator@VCWideString@@@2@PAU_Rb_tree_node_base@2@0ABVCWideString@@0@Z	009aa900	missing	self	func	agree_std	?_M_insert@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@@std@@AAE?AU?$_Rb_tree_
+009ab020	119	DISP32	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	missing	self	func	split_unknown	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$p
+009ab020	208	DISP32	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	missing	self	func	split_unknown	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$p
+009ad410	111	DISP32	?Lookup@CSymbolMap@@QBE_NABVCCharString@@PAJ@Z	009e5170	missing	other_spelling	func	agree_pdb	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
+009cd480	11	dir32	??_7CBankFile@@6B@	0129b54c	missing	no_self	vftable	untracked	
+009d0630	109	DISP32	?InsertGrow_00464ace@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00464ace	missing	other_spelling	func	split_unknown	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+009e1870	21	DISP32	??0CElement60_009de890@@QAE@ABU0@@Z	009de890	missing	other_spelling	func	split_fixable	??0CQuickDrawTriInfo@@QAE@ABV0@@Z
+00a0d810	5	dir32	??_7CInputProcessManager@@6B@	0129ca38	missing	no_self	vftable	untracked	
+00a221b0	112	DISP32	??FSIterator@N_00a20fe0@@QAEAAU01@XZ	00a20fe0	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00a4a520	194	DISP32	??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00a484b0	missing	self	func	agree_std	??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+00a4a520	204	DISP32	??$_Destroy@PAVCLipSyncPhoneme@@@std@@YIXPAVCLipSyncPhoneme@@0@Z	006e5360	missing	self	func	agree_std	??$_Destroy@PAVCLipSyncPhoneme@@@std@@YIXPAVCLipSyncPhoneme@@0@Z
+00a4a520	235	DISP32	??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00a484b0	missing	self	func	agree_std	??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+00a819b0	112	DISP32	??FSIterator@N_00a7e730@@QAEAAU01@XZ	00a7e730	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00a84ff0	15	DISP32	?Sort_00a84cf0@@YIXPAUSElement12_00a84cf0@@0UCCompare_00a84ff0@@@Z	00a84cf0	missing	other_spelling	func	split_unknown	??$sort@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnec
+00a8e040	22	DISP32	??1CBaseClassNonCopyable@@QAE@XZ	0099a300	missing	other_spelling	func	split_pdb_multi	??1CBaseClassNonCopyable@@MAE@XZ
+00ad4480	112	DISP32	??FSIterator@N_00ad1800@@QAEAAU01@XZ	00ad1800	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00af1670	30	dir32	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@	0129f38c	missing	other_spelling	vftable	standin	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@
+00b21dd0	32	DISP32	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	0075b8d0	missing	other_spelling	func	split_fixable	??4?$vector@VC3DVector@@@std@@QAEAAV01@ABV01@@Z
+00b84470	261	dir32	?PFrameMemoryPool_0143bac4@@3PAVCSimpleMemoryPool@@A	0143bac4	missing	other_spelling	data	agree_pdb	?MemoryPool@CEngineSubPrimitiveBase@@0PAVCSimpleMemoryPool@@A
+00b96e40	112	DISP32	??FSIterator@N_00b960c0@@QAEAAU01@XZ	00b960c0	missing	other_spelling	func	split_unknown	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00bc7a50	32	DISP32	??0CCharString@N_0099aed0@@QAE@XZ	0099aed0	missing	other_spelling	func	split_fixable	??0CWideString@@QAE@XZ
+00bd2b70	15	DISP32	?BaseUpdate_00bd2920@C@@QAEXAAUP@@K@Z	00bd2920	missing	other_spelling	func	agree_pdb	?Update@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z
+00bd2b70	35	DISP32	?MX_00becde0@Sub@@QAEXPAX@Z	00becde0	missing	other_spelling	func	agree_pdb	?InitialiseTextureDecals@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineT
+00bd2b70	49	DISP32	?MY_00becba0@Sub@@QAEXPAX@Z	00becba0	missing	other_spelling	func	split_unknown	?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABUCDescVector@@@Z
+00be0bf0	112	DISP32	??FSIterator@N_00be0310@@QAEAAU01@XZ	00be0310	missing	other_spelling	func	standin	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ
+00c0a9a0	31	dir32	??_7CAudioParamBlock@@6B@	012b1e84	missing	no_self	vftable	split_unknown	
+00c0b380	78	DISP32	?SetTarget@CRampedParam@@QAEXPAXJ0@Z	00c0b570	missing	no_self	func	split_unknown	
+00c11f00	10	DISP32	?IsBusy@CSoundEventSet@@QAEJXZ	00c21df0	missing	self	func	split_unknown	?IsBusy@CSoundEventSet@@QAEJXZ
+00c11f00	28	DISP32	?IsBusy@CSoundEventSet@@QAEJXZ	00c21df0	missing	self	func	split_unknown	?IsBusy@CSoundEventSet@@QAEJXZ
+00c11f00	44	DISP32	?FindItem@CSoundEventSet@@QAEPAUCSoundEvent@@K@Z	00c21e60	missing	self	func	split_unknown	?FindItem@CSoundEventSet@@QAEPAUCSoundEvent@@K@Z
+00c11f00	63	DISP32	?IsBusy@CSoundEventSet@@QAEJXZ	00c21df0	missing	self	func	split_unknown	?IsBusy@CSoundEventSet@@QAEJXZ
+00c123b0	122	DISP32	?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z	00c26580	missing	other_spelling	func	split_unknown	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+00c16950	8	DISP32	?GetTarget_00c16800@CIntelligentPointer@@QAEPAVCThingCreatureBase@@XZ	00c16800	missing	other_spelling	func	split_unknown	?fn_00c16800@@YIHPAURG@@@Z
+00c17b10	31	dir32	??_7CPixelShaderData@@6B@	012b2dec	missing	other_spelling	vftable	standin	??_7CMorphableNode_00c185b0@@6B@
+00c1eb10	14	DISP32	?M_00c1ebf0@Sub@@QAEXPAX@Z	00c1ebf0	missing	other_spelling	func	agree_descriptive	?Remove@?$CPtrArray@PAUCDisplayElement@@@@QAEXPAUCDisplayElement@@@Z
+00c1fd60	54	DISP32	??0CMember8@N_00c34b30@@QAE@XZ	00c34b30	missing	other_spelling	func	standin	??0CMember_00c34b30@@QAE@XZ
+00c1fe00	54	DISP32	??0CMember8@N_00c34dd0@@QAE@XZ	00c34dd0	missing	other_spelling	func	standin	??0CMember_00c34dd0@@QAE@XZ
+00c20230	54	DISP32	??0CMember8@N_00c35170@@QAE@XZ	00c35170	missing	other_spelling	func	split_fixable	??0CBaseIntelligentPointer@@QAE@XZ
+00c27f80	62	DISP32	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	00c27ef0	missing	other_spelling	func	standin	?InsertFreeArea_00c27ef0@CHandleBasedMemoryPool_012b4098@@QAEXPAUCHeader@@@Z
+00c28ae0	57	dir32	??_7CFailedAllocationHandler@@6B@	012b37fc	missing	no_self	vftable	split_unknown	
+00c28c20	190	DISP32	?Defragment@CHandleBasedMemoryPool_012b4098@@QAEXXZ	00c28400	missing	self	func	standin	?Defragment@CHandleBasedMemoryPool_012b4098@@QAEXXZ
+00c30640	64	DISP32	??1CItem@N_00c3b960@@QAE@XZ	00c3b960	missing	other_spelling	func	standin	??1CUnprovenTransferRecord_00C3B970@@QAE@XZ
+00c32ba0	51	dir32	??_7CActionParamString@@6B@	012b4e80	missing	other_spelling	vftable	standin	??_7CResourceArray_00c32bf0@@6B@
+00c3a9e0	53	DISP32	?Reset@CReaderBase_00c4b300@@QAEXXZ	00c3a9c0	missing	other_spelling	func	agree_descriptive	?Reset@CBufferedRangeReader@@QAEXXZ
+00c3c8a0	6	dir32	??_7CNodePool@@6B@	012b586c	missing	no_self	vftable	split_unknown	
+00c3c9b0	17	DISP32	?Link@CPooledNode@@QAEXPAU1@0@Z	00c4ced0	missing	self	func	split_unknown	?Link@CPooledNode@@QAEXPAU1@0@Z
+00c3cf40	31	dir32	??_7CAIStateGroup_CreatureUseCoverBase@@6B@	012b5a88	missing	other_spelling	vftable	standin	??_7CAIStateGroup_CreatureUseCoverBase_00c42d60@@6B@
+00c3f600	10	dir32	??_7C3DAnimationUtil@@6B@	012b5cd0	missing	no_self	vftable	untracked	
+00c3f660	10	dir32	??_7C3DAnimationUtil@@6B@	012b5d40	missing	other_spelling	vftable	agree_std	??_7CSalMixerLimiterMMX@@6B@
+00c55130	31	dir32	??_7CLandscapeBackgroundTreeNode@@6B@	012b8ae0	missing	other_spelling	vftable	standin	??_7CLandscapeBackgroundTreeNode_00c555e0@@6B@
+00c5d790	31	dir32	??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	missing	other_spelling	vftable	standin	??_7CLockedHandler_00c5d750@@6B@
+00c5d790	45	dir32	??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	missing	other_spelling	vftable	standin	??_7CLockedHandler_00c5d750@@6B@
+00c62350	15	dir32	?g_scale_0129c81c@@3MA	0129c81c	missing	no_self	data	untracked	
+00c62e20	8	dir32	??_7PKRASlaveObject@@6B@	012b93d4	missing	other_spelling	vftable	standin	??_7CVtable_012b93d4@@6B@
+00c698d0	50	dir32	??_7CReverbFilterTap@@6B@	012b958c	missing	other_spelling	vftable	standin	??_7CAIStateGroupBehaviour_00c698d0@@6B@
+00c6a340	56	dir32	??1CDspGain@@UAE@XZ	00c69680	missing	self	func	split_unknown	??1CDspGain@@UAE@XZ
+00c8bb20	253	DISP32	_vorbis_ftoi@8	00c89be0	missing	other_spelling	c	agree_descriptive	_FtoL@8
+00c8bb20	480	DISP32	_vorbis_ftoi@8	00c89be0	missing	other_spelling	c	agree_descriptive	_FtoL@8
+00c8bb20	628	DISP32	_vorbis_ftoi@8	00c89be0	missing	other_spelling	c	agree_descriptive	_FtoL@8
+00c8bb20	759	DISP32	_vorbis_ftoi@8	00c89be0	missing	other_spelling	c	agree_descriptive	_FtoL@8
+00c8bb20	871	DISP32	_vorbis_ftoi@8	00c89be0	missing	other_spelling	c	agree_descriptive	_FtoL@8
+00ca4d80	69	dir32	__imp__timeBeginPeriod@4	014404ac	missing	no_self	c	untracked	
+00d97360	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00d9d8f0	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00da29b0	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00dca660	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00de8300	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00e39100	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00ea7610	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00ec52f0	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00ed76e0	32	dir32	??_7CV_TalentlessBardScript@NScript@@6B@	012f3428	missing	no_self	vftable	untracked	
+00ed9960	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00edc720	135	dir32	??_7CSpawnedFuncAmbush@@6B@	012f3ecc	missing	no_self	vftable	untracked	
+00edc720	371	dir32	??_7CSpawnedFuncAmbush@@6B@	012f3ecc	missing	no_self	vftable	untracked	
+00ef8cc0	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00f06370	8	dir32	??_7CEventBase@@6B@	01231710	missing	no_self	vftable	split_fixable	
+00f344c0	4	DISP32	??0CPSCBase@@QAE@XZ	0042d9e0	missing	other_spelling	func	agree_pdb	??0CDefClassBase@@AAE@XZ
+01219ec0	16	dir32	_$E2	012288c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012288c0@@YIXXZ
+01219ee0	11	dir32	_$E2	01228910	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228910@@YIXXZ
+01219f20	18	dir32	_$E2	01228920	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228920@@YIXXZ
+01219f60	11	dir32	_$E2	01228940	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228940@@YIXXZ
+01219f80	11	dir32	_$E2	01228950	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228950@@YIXXZ
+01219fa0	11	dir32	_$E2	01228960	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228960@@YIXXZ
+01219fc0	11	dir32	_$E2	01228970	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228970@@YIXXZ
+0121a000	18	dir32	_$E2	01228990	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228990@@YIXXZ
+0121a020	11	dir32	_$E2	012289a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012289a0@@YIXXZ
+0121a050	18	dir32	_$E2	012289f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012289f0@@YIXXZ
+0121a070	18	dir32	_$E2	01228a00	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a00@@YIXXZ
+0121a090	11	dir32	_$E2	01228a10	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a10@@YIXXZ
+0121a0b0	18	dir32	_$E2	01228a20	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a20@@YIXXZ
+0121a0d0	18	dir32	_$E2	01228a30	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a30@@YIXXZ
+0121a0f0	18	dir32	_$E2	01228a40	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a40@@YIXXZ
+0121a11c	16	dir32	_$E2	01228a51	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a51@@YIXXZ
+0121a137	16	dir32	_$E2	01228a5b	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a5b@@YIXXZ
+0121a152	16	dir32	_$E2	01228a65	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a65@@YIXXZ
+0121a16d	16	dir32	_$E2	01228a6f	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a6f@@YIXXZ
+0121a188	16	dir32	_$E2	01228a79	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a79@@YIXXZ
+0121a1a3	16	dir32	_$E2	01228a83	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a83@@YIXXZ
+0121a1be	16	dir32	_$E2	01228a8d	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a8d@@YIXXZ
+0121a1d9	16	dir32	_$E2	01228a97	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228a97@@YIXXZ
+0121a1f4	18	dir32	_$E2	01228aa1	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228aa1@@YIXXZ
+0121a211	18	dir32	_$E2	01228aab	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228aab@@YIXXZ
+0121a22e	18	dir32	_$E2	01228ab5	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ab5@@YIXXZ
+0121a24b	18	dir32	_$E2	01228abf	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228abf@@YIXXZ
+0121a268	18	dir32	_$E2	01228ac9	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ac9@@YIXXZ
+0121a285	18	dir32	_$E2	01228ad3	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ad3@@YIXXZ
+0121a2a2	18	dir32	_$E2	01228add	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228add@@YIXXZ
+0121a2bf	18	dir32	_$E2	01228ae7	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ae7@@YIXXZ
+0121a2f0	18	dir32	_$E2	01228b00	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228b00@@YIXXZ
+0121a310	11	dir32	_$E2	01228b10	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228b10@@YIXXZ
+0121a330	18	dir32	_$E2	01228b20	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228b20@@YIXXZ
+0121a36c	18	dir32	_$E2	01228b98	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228b98@@YIXXZ
+0121a3c0	18	dir32	_$E2	01228c30	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228c30@@YIXXZ
+0121a610	11	dir32	_$E2	01228dc0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228dc0@@YIXXZ
+0121a630	11	dir32	_$E2	01228dd0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228dd0@@YIXXZ
+0121a650	18	dir32	_$E2	01228de0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228de0@@YIXXZ
+0121a6d0	13	dir32	_$E2	01228e50	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228e50@@YIXXZ
+0121a6f0	11	dir32	_$E2	01228e60	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228e60@@YIXXZ
+0121a710	11	dir32	_$E2	01228e70	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228e70@@YIXXZ
+0121a730	11	dir32	_$E2	01228e80	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228e80@@YIXXZ
+0121a750	11	dir32	_$E2	01228e90	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228e90@@YIXXZ
+0121a770	11	dir32	_$E2	01228ea0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ea0@@YIXXZ
+0121a790	18	dir32	_$E2	01228eb0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228eb0@@YIXXZ
+0121a7ad	18	dir32	_$E2	01228eba	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228eba@@YIXXZ
+0121a7ca	165	dir32	_$E2	01228ed8	missing	e_thunk_symbol	c	standin	_$E2
+0121a87b	18	dir32	_$E2	01228ec4	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ec4@@YIXXZ
+0121a898	18	dir32	_$E2	01228ece	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ece@@YIXXZ
+0121a8c1	18	dir32	_$E2	01228eec	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228eec@@YIXXZ
+0121a8de	18	dir32	_$E2	01228ef6	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ef6@@YIXXZ
+0121a8fb	18	dir32	_$E2	01228f00	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f00@@YIXXZ
+0121a918	18	dir32	_$E2	01228f0a	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f0a@@YIXXZ
+0121a935	18	dir32	_$E2	01228f25	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f25@@YIXXZ
+0121a952	18	dir32	_$E2	01228f2f	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f2f@@YIXXZ
+0121a96f	18	dir32	_$E2	01228f39	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f39@@YIXXZ
+0121a98c	18	dir32	_$E2	01228f43	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f43@@YIXXZ
+0121a9a9	18	dir32	_$E2	01228f4d	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f4d@@YIXXZ
+0121a9c6	18	dir32	_$E2	01228f57	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f57@@YIXXZ
+0121a9e3	18	dir32	_$E2	01228f61	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f61@@YIXXZ
+0121aa00	18	dir32	_$E2	01228f6b	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f6b@@YIXXZ
+0121aa1d	18	dir32	_$E2	01228f75	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f75@@YIXXZ
+0121aa3a	18	dir32	_$E2	01228f7f	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f7f@@YIXXZ
+0121aa57	18	dir32	_$E2	01228f89	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f89@@YIXXZ
+0121aa74	18	dir32	_$E2	01228f93	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f93@@YIXXZ
+0121aa91	18	dir32	_$E2	01228f9d	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228f9d@@YIXXZ
+0121aaae	18	dir32	_$E2	01228fa7	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228fa7@@YIXXZ
+0121aacb	18	dir32	_$E2	01228fb1	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228fb1@@YIXXZ
+0121aae8	18	dir32	_$E2	01228fbb	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228fbb@@YIXXZ
+0121ab05	18	dir32	_$E2	01228fc5	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228fc5@@YIXXZ
+0121ab22	18	dir32	_$E2	01228fcf	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228fcf@@YIXXZ
+0121ab5a	18	dir32	_$E2	01228fe3	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228fe3@@YIXXZ
+0121ab77	18	dir32	_$E2	01228fed	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228fed@@YIXXZ
+0121ab94	18	dir32	_$E2	01228ff7	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01228ff7@@YIXXZ
+0121abb1	18	dir32	_$E2	01229001	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229001@@YIXXZ
+0121abce	18	dir32	_$E2	0122900b	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122900b@@YIXXZ
+0121abeb	18	dir32	_$E2	01229015	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229015@@YIXXZ
+0121ae40	44	dir32	_$E2	012290c0	missing	e_thunk_symbol	c	standin	_$E2
+0121df30	18	dir32	_$E2	012291d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012291d0@@YIXXZ
+0121df50	18	dir32	_$E2	012291e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012291e0@@YIXXZ
+0121df70	16	dir32	_$E2	012291f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012291f0@@YIXXZ
+0121df90	18	dir32	_$E2	01229200	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229200@@YIXXZ
+0121dfc0	18	dir32	_$E2	01229240	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229240@@YIXXZ
+0121dfe0	18	dir32	_$E2	01229250	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229250@@YIXXZ
+0121e070	44	dir32	_$E2	012292e0	missing	e_thunk_symbol	c	standin	_$E2
+0121e0c0	18	dir32	_$E2	012293a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012293a0@@YIXXZ
+0121e0e0	18	dir32	_$E2	012293b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012293b0@@YIXXZ
+0121e100	18	dir32	_$E2	012293c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012293c0@@YIXXZ
+0121e120	18	dir32	_$E2	012293d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012293d0@@YIXXZ
+0121e160	18	dir32	_$E2	012293f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012293f0@@YIXXZ
+0121e190	18	dir32	_$E2	01229440	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229440@@YIXXZ
+0121e1b0	18	dir32	_$E2	01229450	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229450@@YIXXZ
+0121e1d0	18	dir32	_$E2	01229460	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229460@@YIXXZ
+0121e1f0	18	dir32	_$E2	01229470	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229470@@YIXXZ
+0121e260	273	dir32	_$E2	01229480	missing	e_thunk_symbol	c	standin	?CreateCRC@@YIXXZ
+0121e380	18	dir32	_$E2	012294c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012294c0@@YIXXZ
+0121e3a0	35	dir32	_$E2	012294d0	missing	e_thunk_symbol	c	standin	?CreateCRC@@YIXXZ
+0121e3f0	13	dir32	_$E2	01229510	missing	e_thunk_symbol	c	standin	?RenderMeshPrimitiveBlocks@@YIXXZ
+0121e420	18	dir32	_$E2	01229550	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229550@@YIXXZ
+0121e460	18	dir32	_$E2	012295e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012295e0@@YIXXZ
+0121e480	307	dir32	_$E2	012295f0	missing	e_thunk_symbol	c	standin	?CreateCRC@@YIXXZ
+0121e5c0	18	dir32	_$E2	01229610	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229610@@YIXXZ
+0121e5e0	18	dir32	_$E2	01229620	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229620@@YIXXZ
+0121e740	18	dir32	_$E2	012296f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012296f0@@YIXXZ
+0121e760	18	dir32	_$E2	01229700	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229700@@YIXXZ
+0121e780	18	dir32	_$E2	01229710	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229710@@YIXXZ
+0121e7a0	18	dir32	_$E2	01229720	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229720@@YIXXZ
+0121e7c0	18	dir32	_$E2	01229730	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229730@@YIXXZ
+0121e7e0	18	dir32	_$E2	01229740	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229740@@YIXXZ
+0121e800	18	dir32	_$E2	01229750	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229750@@YIXXZ
+0121e820	18	dir32	_$E2	01229760	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229760@@YIXXZ
+0121e840	18	dir32	_$E2	01229770	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229770@@YIXXZ
+0121e860	18	dir32	_$E2	01229780	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229780@@YIXXZ
+0121e880	18	dir32	_$E2	01229790	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229790@@YIXXZ
+0121e8a0	18	dir32	_$E2	012297a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012297a0@@YIXXZ
+0121e8c0	18	dir32	_$E2	012297b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012297b0@@YIXXZ
+0121e8e0	18	dir32	_$E2	012297c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012297c0@@YIXXZ
+0121e900	18	dir32	_$E2	012297d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012297d0@@YIXXZ
+0121e920	18	dir32	_$E2	012297e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012297e0@@YIXXZ
+0121e9a0	18	dir32	_$E2	01229820	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229820@@YIXXZ
+0121e9c0	18	dir32	_$E2	01229830	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229830@@YIXXZ
+0121e9e0	18	dir32	_$E2	01229840	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229840@@YIXXZ
+0121ea00	18	dir32	_$E2	01229850	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229850@@YIXXZ
+0121ea40	18	dir32	_$E2	01229870	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229870@@YIXXZ
+0121ea60	18	dir32	_$E2	01229880	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229880@@YIXXZ
+0121eaa0	18	dir32	_$E2	012298a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012298a0@@YIXXZ
+0121eac0	18	dir32	_$E2	012298b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012298b0@@YIXXZ
+0121eae0	18	dir32	_$E2	012298c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012298c0@@YIXXZ
+0121eb00	18	dir32	_$E2	012298d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012298d0@@YIXXZ
+0121eb20	18	dir32	_$E2	012298e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012298e0@@YIXXZ
+0121eb40	18	dir32	_$E2	012298f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012298f0@@YIXXZ
+0121eb80	18	dir32	_$E2	01229910	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229910@@YIXXZ
+0121ebe0	18	dir32	_$E2	01229940	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229940@@YIXXZ
+0121ec00	18	dir32	_$E2	01229950	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229950@@YIXXZ
+0121ec20	18	dir32	_$E2	01229960	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229960@@YIXXZ
+0121ec40	18	dir32	_$E2	01229970	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229970@@YIXXZ
+0121ec60	18	dir32	_$E2	01229980	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229980@@YIXXZ
+0121eca0	11	dir32	_$E2	012299b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012299b0@@YIXXZ
+0121ecc0	18	dir32	_$E2	012299c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012299c0@@YIXXZ
+0121ece0	18	dir32	_$E2	012299d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_012299d0@@YIXXZ
+0121ed90	18	dir32	_$E2	01229a40	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229a40@@YIXXZ
+0121edb0	18	dir32	_$E2	01229a50	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229a50@@YIXXZ
+0121edd0	18	dir32	_$E2	01229a60	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229a60@@YIXXZ
+0121edf0	18	dir32	_$E2	01229a70	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229a70@@YIXXZ
+0121ee30	18	dir32	_$E2	01229a80	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229a80@@YIXXZ
+0121ee50	18	dir32	_$E2	01229a90	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229a90@@YIXXZ
+0121ee70	16	dir32	_$E2	01229aa0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229aa0@@YIXXZ
+0121ee90	16	dir32	_$E2	01229ad0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229ad0@@YIXXZ
+0121eeb0	16	dir32	_$E2	01229ae0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229ae0@@YIXXZ
+0121eed0	18	dir32	_$E2	01229af0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229af0@@YIXXZ
+0121eef0	18	dir32	_$E2	01229b00	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b00@@YIXXZ
+0121ef10	18	dir32	_$E2	01229b10	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b10@@YIXXZ
+0121ef30	11	dir32	_$E2	01229b20	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b20@@YIXXZ
+0121ef50	18	dir32	_$E2	01229b30	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b30@@YIXXZ
+0121efa0	18	dir32	_$E2	01229b50	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b50@@YIXXZ
+0121efc0	18	dir32	_$E2	01229b60	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b60@@YIXXZ
+0121efe0	18	dir32	_$E2	01229b70	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b70@@YIXXZ
+0121f000	18	dir32	_$E2	01229b80	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b80@@YIXXZ
+0121f01d	18	dir32	_$E2	01229b8a	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b8a@@YIXXZ
+0121f03a	18	dir32	_$E2	01229b94	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b94@@YIXXZ
+0121f057	18	dir32	_$E2	01229b9e	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229b9e@@YIXXZ
+0121f0a0	18	dir32	_$E2	01229bc0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229bc0@@YIXXZ
+0121f0c0	18	dir32	_$E2	01229bd0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229bd0@@YIXXZ
+0121f1a0	44	dir32	_$E2	01229d00	missing	e_thunk_symbol	c	standin	_$E2
+0121f1e0	44	dir32	_$E2	01229d60	missing	e_thunk_symbol	c	standin	_$E2
+0121f240	18	dir32	_$E2	01229dc0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229dc0@@YIXXZ
+0121f2d0	273	dir32	_$E2	01229e20	missing	e_thunk_symbol	c	standin	?CreateCRC@@YIXXZ
+0121f3f0	13	dir32	_$E2	01229e40	missing	e_thunk_symbol	c	standin	?RenderMeshPrimitiveBlocks@@YIXXZ
+0121f410	13	dir32	_$E2	01229e60	missing	e_thunk_symbol	c	standin	?RenderMeshPrimitiveBlocks@@YIXXZ
+0121f430	44	dir32	_$E2	01229e80	missing	e_thunk_symbol	c	standin	_$E2
+0121f470	18	dir32	_$E2	01229ee0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229ee0@@YIXXZ
+0121f490	13	dir32	_$E2	01229ef0	missing	e_thunk_symbol	c	standin	?RenderMeshPrimitiveBlocks@@YIXXZ
+0121f4b0	18	dir32	_$E2	01229f10	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229f10@@YIXXZ
+0121f4d0	18	dir32	_$E2	01229f20	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229f20@@YIXXZ
+0121f530	16	dir32	_$E2	01229f90	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229f90@@YIXXZ
+0121f550	16	dir32	_$E2	01229fa0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229fa0@@YIXXZ
+0121f570	18	dir32	_$E2	01229fb0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_01229fb0@@YIXXZ
+0121f590	11	dir32	_$E2	01229fc0	missing	e_thunk_symbol	c	standin	_$E2
+0121f5c0	11	dir32	_$E2	0122a010	missing	e_thunk_symbol	c	standin	_$E2
+0121f5f0	18	dir32	_$E2	0122a060	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a060@@YIXXZ
+0121f610	18	dir32	_$E2	0122a070	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a070@@YIXXZ
+0121f640	18	dir32	_$E2	0122a080	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a080@@YIXXZ
+0121f660	18	dir32	_$E2	0122a090	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a090@@YIXXZ
+0121f740	18	dir32	_$E2	0122a1c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a1c0@@YIXXZ
+0121f760	18	dir32	_$E2	0122a1d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a1d0@@YIXXZ
+0121f810	18	dir32	_$E2	0122a1e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a1e0@@YIXXZ
+0121f830	18	dir32	_$E2	0122a1f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a1f0@@YIXXZ
+01221840	13	dir32	_$E2	0122a230	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a230@@YIXXZ
+01221860	18	dir32	_$E2	0122a240	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a240@@YIXXZ
+01221880	18	dir32	_$E2	0122a250	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a250@@YIXXZ
+012218a0	18	dir32	_$E2	0122a260	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a260@@YIXXZ
+012218c0	18	dir32	_$E2	0122a270	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a270@@YIXXZ
+012218e0	18	dir32	_$E2	0122a280	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a280@@YIXXZ
+01221900	18	dir32	_$E2	0122a290	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a290@@YIXXZ
+01221920	18	dir32	_$E2	0122a2a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a2a0@@YIXXZ
+01221940	18	dir32	_$E2	0122a2b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a2b0@@YIXXZ
+01221960	18	dir32	_$E2	0122a2c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a2c0@@YIXXZ
+01221980	18	dir32	_$E2	0122a2d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a2d0@@YIXXZ
+012219a0	18	dir32	_$E2	0122a2e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a2e0@@YIXXZ
+012219c0	18	dir32	_$E2	0122a300	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a300@@YIXXZ
+012219e0	18	dir32	_$E2	0122a310	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a310@@YIXXZ
+01221a00	18	dir32	_$E2	0122a320	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a320@@YIXXZ
+01221a20	18	dir32	_$E2	0122a330	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a330@@YIXXZ
+01221a40	18	dir32	_$E2	0122a340	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a340@@YIXXZ
+01221a60	18	dir32	_$E2	0122a350	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a350@@YIXXZ
+01221a80	18	dir32	_$E2	0122a360	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a360@@YIXXZ
+01221aa0	18	dir32	_$E2	0122a370	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a370@@YIXXZ
+01221ac0	18	dir32	_$E2	0122a380	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a380@@YIXXZ
+01221ae0	18	dir32	_$E2	0122a390	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a390@@YIXXZ
+01221b00	18	dir32	_$E2	0122a3a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a3a0@@YIXXZ
+01221b20	18	dir32	_$E2	0122a3b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a3b0@@YIXXZ
+01221b40	18	dir32	_$E2	0122a3c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a3c0@@YIXXZ
+01221bb0	18	dir32	_$E2	0122a3d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a3d0@@YIXXZ
+01221bd0	18	dir32	_$E2	0122a3e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a3e0@@YIXXZ
+01221c20	18	dir32	_$E2	0122a3f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a3f0@@YIXXZ
+01221c40	18	dir32	_$E2	0122a400	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a400@@YIXXZ
+01221c60	18	dir32	_$E2	0122a410	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a410@@YIXXZ
+01221c80	18	dir32	_$E2	0122a420	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a420@@YIXXZ
+01221ca0	18	dir32	_$E2	0122a430	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a430@@YIXXZ
+01221cd0	18	dir32	_$E2	0122a440	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a440@@YIXXZ
+01221d00	18	dir32	_$E2	0122a450	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a450@@YIXXZ
+01223c60	18	dir32	_$E2	0122a480	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a480@@YIXXZ
+01223c90	18	dir32	_$E2	0122a490	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a490@@YIXXZ
+01223cc0	18	dir32	_$E2	0122a4a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a4a0@@YIXXZ
+01223ce0	11	dir32	_$E2	0122a4b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a4b0@@YIXXZ
+01223d00	11	dir32	_$E2	0122a4c0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a4c0@@YIXXZ
+01223d20	11	dir32	_$E2	0122a4d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a4d0@@YIXXZ
+01223d40	44	dir32	_$E2	0122a4f0	missing	e_thunk_symbol	c	standin	_$E2
+01223d80	11	dir32	_$E2	0122a4e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a4e0@@YIXXZ
+01224010	11	dir32	_$E2	0122a6a0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a6a0@@YIXXZ
+01224050	11	dir32	_$E2	0122a6b0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a6b0@@YIXXZ
+012240c0	44	dir32	_$E2	0122a7c0	missing	e_thunk_symbol	c	standin	_$E2
+01224100	31	dir32	_$E2	0122a790	missing	e_thunk_symbol	c	agree_std	_$E2
+01224140	11	dir32	_$E2	0122a820	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a820@@YIXXZ
+01224170	18	dir32	_$E2	0122a870	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a870@@YIXXZ
+01224190	11	dir32	_$E2	0122a880	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a880@@YIXXZ
+012241d0	18	dir32	_$E2	0122a8d0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a8d0@@YIXXZ
+012241f0	18	dir32	_$E2	0122a8e0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a8e0@@YIXXZ
+01224210	18	dir32	_$E2	0122a8f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a8f0@@YIXXZ
+01224270	11	dir32	_$E2	0122a9f0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122a9f0@@YIXXZ
+012242f0	11	dir32	_$E2	0122aa70	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122aa70@@YIXXZ
+012243d0	25	dir32	_$E2	0122aad0	missing	e_thunk_symbol	c	agree_unverified	?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_st
+012244f0	54	dir32	_$E2	0122ac70	missing	e_thunk_symbol	c	standin	?ClearCachedDefs@@YIXXZ
+01224540	56	dir32	_$E2	0122ac90	missing	e_thunk_symbol	c	standin	?ClearCachedDefs@@YIXXZ
+01224590	54	dir32	_$E2	0122acb0	missing	e_thunk_symbol	c	standin	?ClearCachedDefs@@YIXXZ
+01224680	18	dir32	_$E2	0122acd0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122acd0@@YIXXZ
+012246a0	18	dir32	_$E2	0122ace0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122ace0@@YIXXZ
+012246c0	18	dir32	_$E2	0122acf0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122acf0@@YIXXZ
+01224b40	11	dir32	_$E2	0122adf0	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122adf0@@YIXXZ
+01224b60	16	dir32	_$E2	0122ae00	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122ae00@@YIXXZ
+01224b80	11	dir32	_$E2	0122ae10	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122ae10@@YIXXZ
+01224ba0	11	dir32	_$E2	0122ae20	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122ae20@@YIXXZ
+01224bc0	11	dir32	_$E2	0122ae30	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122ae30@@YIXXZ
+01224be0	11	dir32	_$E2	0122ae40	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122ae40@@YIXXZ
+01224c00	11	dir32	_$E2	0122ae50	missing	e_thunk_symbol	c	standin	?GlobalMethodTailThunk_0122ae50@@YIXXZ
+01228ea0	6	DISP32	?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	missing	other_spelling	func	split_fixable	??1CCharString@@QAE@XZ
+01229930	6	DISP32	?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	missing	other_spelling	func	split_fixable	??1CCharString@@QAE@XZ
+01229980	6	DISP32	?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	missing	other_spelling	func	split_fixable	??1CCharString@@QAE@XZ

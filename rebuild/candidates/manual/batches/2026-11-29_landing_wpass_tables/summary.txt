@@ -1,0 +1,52 @@
+rows by grade: {'SKIP_TOOLCHAIN': 1, 'RELOCATION_MATCH': 4071, 'NOPRECHECK': 9, 'DIFFER': 2, 'MATCH': 1, 'SKIP_FUNCLET': 6, 'NOLOCK': 2}
+pairs by (table, self_check, sym_kind):
+  ('missing', 'e_thunk_symbol', 'c')	256
+  ('missing', 'no_self', 'c')	6
+  ('missing', 'no_self', 'data')	14
+  ('missing', 'no_self', 'func')	1
+  ('missing', 'no_self', 'vftable')	27
+  ('missing', 'other_spelling', 'c')	11
+  ('missing', 'other_spelling', 'data')	3
+  ('missing', 'other_spelling', 'func')	99
+  ('missing', 'other_spelling', 'vftable')	13
+  ('missing', 'self', 'func')	21
+  ('other_witness', 'no_self', 'c')	69
+  ('other_witness', 'no_self', 'data')	574
+  ('other_witness', 'no_self', 'func')	48
+  ('other_witness', 'no_self', 'vftable')	259
+  ('other_witness', 'other_spelling', 'c')	256
+  ('other_witness', 'other_spelling', 'func')	654
+  ('other_witness', 'self', 'c')	1930
+  ('other_witness', 'self', 'data')	419
+  ('other_witness', 'self', 'func')	5939
+  ('other_witness', 'self', 'vftable')	194
+  ('same_witness', 'no_self', 'c')	99
+  ('same_witness', 'no_self', 'data')	328
+  ('same_witness', 'no_self', 'func')	17
+  ('same_witness', 'no_self', 'vftable')	198
+  ('same_witness', 'other_spelling', 'c')	98
+  ('same_witness', 'other_spelling', 'data')	6
+  ('same_witness', 'other_spelling', 'func')	2415
+  ('same_witness', 'self', 'c')	74
+  ('same_witness', 'self', 'data')	346
+  ('same_witness', 'self', 'func')	1409
+  ('same_witness', 'self', 'vftable')	518
+  self_target	135
+R499-2 other-spelling pairs by (table, target status):
+  ('missing', 'agree_descriptive')	10
+  ('missing', 'agree_pdb')	33
+  ('missing', 'agree_std')	6
+  ('missing', 'agree_unverified')	4
+  ('missing', 'split_fixable')	17
+  ('missing', 'split_pdb_multi')	2
+  ('missing', 'split_unknown')	24
+  ('missing', 'standin')	30
+  ('other_witness', 'split_fixable')	715
+  ('other_witness', 'split_pdb_multi')	9
+  ('other_witness', 'split_unknown')	186
+  ('same_witness', 'rtti_identified')	4
+  ('same_witness', 'split_fixable')	653
+  ('same_witness', 'split_pdb_multi')	28
+  ('same_witness', 'split_unknown')	1834
+rows with >= 1 missing pair: 402 of 4092
+add lines: 142 in 1 files

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_7C3DAnimationUtil@@6B@	012b5cd0	00c3f600	NF501 witness: leaf relocation of landed row 00c3f600 (vftable, no_self; target untracked)
+add	??_7CV_TalentlessBardScript@NScript@@6B@	012f3428	00ed76e0	NF501 witness: leaf relocation of landed row 00ed76e0 (vftable, no_self; target untracked)
+add	??_7CSpawnedFuncAmbush@@6B@	012f3ecc	00edc720	NF501 witness: leaf relocation of landed row 00edc720 (vftable, no_self; target untracked)
