@@ -126,3 +126,15 @@ retail or donor bytes). `logs/` holds the coordinator's regrade, equivalence and
     pattern of a tree or vector in tc_unholy_power.obj. Which container is ambiguous, so they are not catalogued yet.
   - **0x00C724F0** (two `.rdata` references, `*out = this->+0x30; return 0`, `ret 8`): a stdcall interface getter beside
     0x00C72200 (the audio voice).
+- **Correction (2026-11-29, after the owner asked "did you check the updated catalog"):** the bounds catalog items were not owner items.
+  The repo already holds the boundary analysis: `rebuild/manifest/manifest-gaps.tsv`,
+  `pending/never_attempted/UNLISTED_STARTS.tsv` / `EXTENTS.tsv` (0x00795300 SPLIT at 9268 + unlisted 0x00797740; 0x00931390 SPLIT at
+  3863 + unlisted 0x009322B0), `rebuild/candidates/manual/BOUNDS_FIX.tsv` (0x00C72200 -> 741, next getter 0x00C724F0). Account B
+  catalogues such starts itself in `rebuild/manifest/boundary-starts.tsv` + functions.tsv (`tools: catalogue ...`, e.g. 0x00733090..0x007330E0).
+  Done here the same way:
+  - 0x00930D90 and 0x009322B0 added to boundary-starts.tsv; functions.tsv source `boundary`.
+  - Newly catalogued: 0x00797740 / 0x00797750 / 0x00C724F0, as `FUN_` stand-ins with evidence. 0x00C724F0 is the last slot of the two
+    audio-source tables at 0x012B8D14 / 0x012BEE8C.
+  - BOUNDS_FIX.tsv gains the 0x00795300 -> 9268 line, and UNMATCHED_ROWS lengths are 9268 / 741.
+  - B's 2026-11-24 notes (`pending/2026-11-24_acctB_b24/progress/00931390/NOTES.md`) already had the 0x009322B0 lead. Its form
+    `PHome != tracker->GetPThingInside()` also DIFFERs on the now-matching source (second try; stopped per the loop rule).

@@ -21656,6 +21656,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007952e0	OnKill	CTCUnholyPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007952f0	FinalCleanup	CTCUnholyPower	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00795300	FrameUpdate	CTCDivineWrath	__thiscall	void	1	CTCDivineWrath *	1	yes	accepted									
+00797740	FUN_00797740	_global	unknown	undefined	0		0			discovered	boundary							
+00797750	FUN_00797750	_global	unknown	undefined	0		0			discovered	boundary							
 00797760	Vector_Erase_TwoIntelligentPtr_v3	_global	unknown	undefined	0		0	yes	accepted									
 007977e0	_Rb_tree_base	std::_Rb_tree_base<node0x2c_007977e0>	unknown	undefined	0		0	yes	review-low									
 00797840	_M_erase	std::_Rb_tree<CThingCreatureBase *, std::pair<CThingCreatureBase *const, CTCUnholyPower::PerCreatureInfo>, std::_Select1st<std::pair<CThingCreatureBase *const, CTCUnholyPower::PerCreatureInfo>>, std::less<CThingCreatureBase *>, std::allocator<std::pair<CThingCreatureBase *const, CTCUnholyPower::PerCreatureInfo>>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
@@ -31674,14 +31676,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00930a70	IsRunnable	CAIStateGroup_MinionReactToPlayerInteraction	__thiscall	bool	1	CAIStateGroup_MinionReactToPlayerInteraction *	1	yes	accepted									
 00930d20	CIntelligentPointer	CIntelligentPointer<const CThing>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
 00930d70	InitStateGroup	CAIStateGroup_MinionReactToCriminal	__thiscall	void	3	CAIStateGroup_MinionReactToCriminal *,CWorld const &,CThingAICreature &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\93\CAIStateGroupMinionReactToCriminal_InitStateGroup_00930d70.cpp
-00930d90	OrderByHeight2	_global	__fastcall	bool	2	CThing const *,CThing const *	1			discovered	bounds_p31							
+00930d90	OrderByHeight2	_global	__fastcall	bool	2	CThing const *,CThing const *	1			discovered	boundary							
 00930dc0	OnActivate	CAIStateGroup_MinionReactToCriminal	__thiscall	void	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
 00930e20	OnReplace	CAIStateGroup_MinionReactToCriminal	__thiscall	void	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
 00930ee0	IsValid	CAIStateGroup_MinionReactToCriminal	__thiscall	bool	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
 00931010	IsRunnable	CAIStateGroup_MinionReactToCriminal	__thiscall	bool	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
 00931200	?IsStillValid@CAIStateGroup_MinionReactToCriminal@@UBE_NXZ	CAIStateGroup_MinionReactToCriminal	__thiscall	bool	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
 00931390	?Update@CAIStateGroup_MinionReactToCriminal@@UAEXXZ	CAIStateGroup_MinionReactToCriminal	__thiscall	void	1	CAIStateGroup_MinionReactToCriminal *	1	yes	accepted									
-009322b0	operator!=<CThingBuilding>	_global	__fastcall	bool	2	CIntelligentPointer<CThingBuilding> const &,CBaseObject const *	1			discovered	bounds_p31							
+009322b0	operator!=<CThingBuilding>	_global	__fastcall	bool	2	CIntelligentPointer<CThingBuilding> const &,CBaseObject const *	1			discovered	boundary							
 009322d0	__median<CThing *, bool (__fastcall *)(CThing *, CThing *)>	std	__thiscall	bool	1	CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> *	1	yes	accepted									
 00932330	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
 00932370	_Push_heap	_global	__fastcall	void	5	float *,int,int,float *,less<float>	1	yes	accepted									
@@ -47630,6 +47632,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c720c0	StartExponentialFade	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72130	StartLinearFade	CAudioSource	unknown	undefined	0		0	yes	accepted									
 00c72200	CAudioSource::UpdateGainState	CAudioSource	unknown	undefined	0		0	yes	accepted									
+00c724f0	FUN_00c724f0	_global	unknown	undefined	0		0			discovered	boundary							
 00c72510	Sourcef	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c72560	SourcePause	CAudioContext	unknown	undefined	0		0	yes	accepted									
 00c725b0	SourceRewind	CAudioContext	unknown	undefined	0		0	yes	accepted									

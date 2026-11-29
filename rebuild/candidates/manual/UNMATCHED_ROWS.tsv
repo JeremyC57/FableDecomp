@@ -162,7 +162,7 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 0078ecd0	CTCDivineWrath	CTCDivineWrath	2048	reserved (Codex pass 28, 2026-11-22; Account B agents off it)	DIFFER(2000v2034)	2	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/0078ecd0.cpp	original
 0078fd60	CTCDivineWrath	FrameUpdate	9280	reserved (Codex pass 31, 2026-11-28; was: held (pass 25 landing 2026-11-21: leaf RELOCATION_MATCH, pick-any copies differ from retail; held/HELD.md))	RELOCATION_MATCH (leaf only)	1	rebuild/candidates/manual/pending/2026-11-21_codex_pass25_open/held/0078fd60/0078fd60.cpp	original
 00793370	_global	Vector_InsertRange_CBaseIntelligentPointer	352	parked		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/00793370.cpp	original
-00795300	CTCUnholyPower	FrameUpdate	9312	reserved (Codex pass 31, 2026-11-28; was: held (pass 25 landing 2026-11-21: leaf RELOCATION_MATCH, pick-any copies differ from retail; held/HELD.md))	RELOCATION_MATCH (leaf only)	3	rebuild/candidates/manual/pending/2026-11-21_codex_pass25_open/held/00795300/00795300.cpp	original
+00795300	CTCUnholyPower	FrameUpdate	9268	reserved (Codex pass 31, 2026-11-28; was: held (pass 25 landing 2026-11-21: leaf RELOCATION_MATCH, pick-any copies differ from retail; held/HELD.md))	RELOCATION_MATCH (leaf only)	3	rebuild/candidates/manual/pending/2026-11-21_codex_pass25_open/held/00795300/00795300.cpp	original
 007981b0	_global	StdVector_ExpandAndCopy_CBaseIntelligentPointer	352	parked		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/007981b0.cpp	original
 0079e5f0	CTCPhysicalShieldSpell	CTCPhysicalShieldSpell	928	parked	DIFFER(892v916)	2	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/0079e5f0.cpp	original
 0079f970	CLightningBeam	UpdatePositions	1056	parked	DIFFER(8v1052)	2	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/0079f970.g3.cpp	original
@@ -592,7 +592,7 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 00c6e8f0	CVtable_012bedb8	Process	688	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand693/differ/00c6e8f0.cpp	gapscan/boundary
 00c71e10	_gapscan	sub_00c71e10	128	parked		0	rebuild/candidates/manual/pending/2026-10-28_chatgpt_pass8/differ/00c71e10.test.cpp	gapscan/boundary
 00c71e90	_gapscan	sub_00c71e90	128	parked		0	rebuild/candidates/manual/pending/2026-10-28_chatgpt_pass8/differ/00c71e90.test.cpp	gapscan/boundary
-00c72200	CAudioSource	CAudioSource::UpdateGainState	784	reserved (Codex pass 31, 2026-11-28; was: parked)	DIFFER(737v770)	3	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec6b/differ/00c72200.cpp	original
+00c72200	CAudioSource	CAudioSource::UpdateGainState	741	reserved (Codex pass 31, 2026-11-28; was: parked)	DIFFER(737v770)	3	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec6b/differ/00c72200.cpp	original
 00c72d00	_gapscan	sub_00c72d00	256	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand634/differ/00c72d00.cpp	gapscan/boundary
 00c733d0	CAudioSource	ApplySoftware	610	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand687/differ/00c733d0.cpp	original
 00c74ee0	_global	Math_IsPrimeNumber	128	parked		0	rebuild/candidates/manual/pending/2026-10-30_parked_retry1/differ/00c74ee0.cpp	original

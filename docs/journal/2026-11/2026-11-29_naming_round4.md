@@ -85,3 +85,9 @@ times out as SRC_FAIL); warm wine first or regrade the first row.
 ParserReadPastSeparator, HasCameraPhysicsMeshObject with HasEffect, GetMemoryFootprint, 2 best-guess losers. The coordinator then fixed
 the caller 0x0081E7B0, which still bound the old spelling and which the census had missed. 22 lines are held (R491-6 header copies, T3,
 class models, units waiting on a loser's name); rulings R493-1..6. agree_pdb 31,411 -> 31,423. Total since 2026-11-28: 31,023 -> 31,423 (+400).
+
+**Catalog check (owner question).** I had flagged the bounds rows' catalog entries as an owner decision without reading the repo's own
+boundary files: manifest-gaps.tsv, never_attempted/UNLISTED_STARTS.tsv and EXTENTS.tsv, BOUNDS_FIX.tsv, and boundary-starts.tsv (B's
+catalogue of uncatalogued starts). They already held the splits. Catalogued 0x00797740, 0x00797750 and 0x00C724F0 the B way and
+recorded 0x00795300 at 9268. Lesson for GOTCHAS: before calling a catalog gap an owner item, grep the address in rebuild/manifest/ and
+pending/never_attempted/.
