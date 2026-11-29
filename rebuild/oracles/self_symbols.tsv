@@ -532,7 +532,7 @@ address	symbol	status	leaf_given
 00437490	?GetHUDAlpha@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 004374b0	?Open@CPlayerGui@@QAEXXZ	MATCH	Open@CPlayerGui
 004374d0	?ForceOpen@CPlayerGui@@QAEXXZ	MATCH	ForceOpen@CPlayerGui
-004374f0	?HasPhysicsMesh@T@@QAE_NXZ	MATCH	IsOpen
+004374f0	?IsOpen@CPlayerGui@@QBE_NXZ	MATCH	?IsOpen@CPlayerGui@@QBE_NXZ
 00437500	?CPlayerGui_UpdateTimer_00437500@@YGXPBMMMPAHPAM@Z	RELOCATION_MATCH	UpdateTimer
 00437770	?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ	MATCH	SetCrimeAsDisplaying
 00437820	?GetGuildSealAlpha@CPlayerGui@@QBEMXZ	RELOCATION_MATCH	CEntry>_const&>
@@ -9568,9 +9568,9 @@ address	symbol	status	leaf_given
 007230d0	?GetClassTypeName@CTCSmokeGenerator@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCSmokeGenerator@@UBE?AVCCharString@@XZ
 00723240	?CTCSmokeGenerator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00723270	?push_back@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAEXABVCGenerationPos@CTCSmokeGenerator@@@Z	RELOCATION_MATCH	?push_back@
-007232e0	?OnCreate@CTCPhysicsLight@@QAEXXZ	RELOCATION_MATCH	OnCreate
-00723320	?ResetPosition@CTCPhysicsLight@@QAEXABVC3DVector@@@Z	MATCH	ResetPosition
-00723360	?Move@CTCPhysicsLight@@QAEXXZ	RELOCATION_MATCH	Move
+007232e0	?OnCreate@CTCPhysicsLight@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCPhysicsLight@@UAEXXZ
+00723320	?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z	MATCH	?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z
+00723360	?Move@CTCPhysicsLight@@UAEXXZ	RELOCATION_MATCH	?Move@CTCPhysicsLight@@UAEXXZ
 007233b0	?SetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z	RELOCATION_MATCH	SetPosition
 00723420	?GetClassTypeName@CTCPhysicsLight@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCPhysicsLight@@UBE?AVCCharString@@XZ
 00723450	?ScalarDeletingDestructor@CTCPhysicsLight@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -9596,7 +9596,7 @@ address	symbol	status	leaf_given
 00724b80	?GetClassTypeName@CTCPhysicsStandard@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCPhysicsStandard@@UBE?AVCCharString@@XZ
 00724de0	??_GCTCPhysicsStandard@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCPhysicsStandard
 00724f50	??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCPhysicsControlled
-00724f80	?OnCreate@CTCPhysicsControlled@@QAEXXZ	RELOCATION_MATCH	OnCreate
+00724f80	?OnCreate@CTCPhysicsControlled@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCPhysicsControlled@@UAEXXZ
 00724fc0	?ClearMovement@CTCPhysicsControlled@@QAEXXZ	MATCH	ClearMovement
 00725000	?SetForcedMoveToPos@CTCPhysicsControlled@@QAEXABVC3DVector@@_N@Z	MATCH	SetForcedMoveToPos
 00725060	?ApplyControlledAcceleration@CTCPhysicsControlled@@QAEXABVC3DVector@@M@Z	RELOCATION_MATCH	ApplyControlledAcceleration
@@ -28619,3 +28619,6 @@ address	symbol	status	leaf_given
 00b67920	??1CEngineLandscapeRenderer@@UAE@XZ	RELOCATION_MATCH	??1CEngineLandscapeRenderer@@UAE@XZ
 00b69000	??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z	RELOCATION_MATCH	??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z
 00b676a0	?OnReleaseDefaultPoolResources@CEngineLandscapeRenderer@@UAEXXZ	RELOCATION_MATCH	?OnReleaseDefaultPoolResources@CEngineLandscapeRenderer@@UAEXXZ
+00437840	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ
+00437860	?IsMiniMapActive@CPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsMiniMapActive@CPlayerGui@@QBE_NXZ
+004378d0	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004374f0   MATCH            PASS   IsOpen
+00437840   RELOCATION_MATCH PASS   IsMiniMapFinishedClosing
+00437860   RELOCATION_MATCH PASS   IsMiniMapActive
+004378d0   RELOCATION_MATCH PASS   ToggleMiniMapCentering
+
+WINS: 4
+  004374f0 MATCH CPlayerGui::?IsOpen@CPlayerGui@@QBE_NXZ
+  00437840 RELOCATION_MATCH CPlayerGui::?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ
+  00437860 RELOCATION_MATCH CPlayerGui::?IsMiniMapActive@CPlayerGui@@QBE_NXZ
+  004378d0 RELOCATION_MATCH CPlayerGui::?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ

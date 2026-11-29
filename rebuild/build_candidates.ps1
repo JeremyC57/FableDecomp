@@ -74787,7 +74787,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437860'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437860.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437860_test.cpp'
         PassPattern = 'PASS_00437860'
@@ -74808,7 +74808,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004378d0'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378d0.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378d0_test.cpp'
         PassPattern = 'PASS_004378d0'
@@ -76866,7 +76866,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004374f0'
-        Module = 'C3DMeshInfo'
+        Module = 'CPlayerGui'
         Source = '00/43/C3DMeshInfo_HasPhysicsMesh_004374f0.cpp'
         TestSource = '00/43/C3DMeshInfo_HasPhysicsMesh_004374f0_test.cpp'
         PassPattern = 'PASS_004374f0'
@@ -77048,7 +77048,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437840'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437840.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437840_test.cpp'
         PassPattern = 'PASS_00437840'

@@ -4,8 +4,10 @@
 //   0x01265DF0 = the per-step gravity decrement (float).
 // Layout: engine/CTCPhysicsBase.h (Position +0x0c, Velocity +0x28) viewed as C3DVectors; AffectedByGravity bool:1 at +0x40.
 // Shape: the Position reference lands in edi (`lea edi,[esi+0Ch]`) and is passed on to SetPosition.
-// Leaf: Move
+// Leaf: ?Move@CTCPhysicsLight@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+#define FABLE_RETAIL_CTCBASE                    // HP14 (F506-2): the polymorphic CTCBase the slot list below derives from
+#define FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS    // HP14 (F506-2): CTCPhysicsBase's retail slot list (vftable 0x0125D2C4, 97 slots)
 #include "engine/CTCPhysicsBase.h"
 
 #include "engine/C3DVector.h"
@@ -29,7 +31,7 @@ struct CTCPhysicsLight : CTCPhysicsBase {
     bool AffectedByGravity : 1;             // +0x40 bit 0
     C3DVector& PositionVector() { return *reinterpret_cast<C3DVector*>(&Position_X); }
     C3DVector& VelocityVector() { return *reinterpret_cast<C3DVector*>(&Velocity_X); }
-    void Move();
+    virtual void Move();
 };
 
 void CTCPhysicsLight::Move()

@@ -6783,7 +6783,6 @@ __imp__SleepEx@8	0143fddc	0098f1e0
 ?UpdateContextSensitiveItems@CTCInventory@@QAEXXZ	00591b7f	00591e8c
 ??_7CDrawQuickAccessIcons@NPlayerGui@@6B@	0125a704	00652f0a
 ?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z	007222f0	0071e180
-?OnCreate@CTCPhysicsStandard@@QAEXXZ	00724010	00724f80
 ??_7C3DAnimationStateAlpha@@6B@	01265128	00a9f0d0
 ?SetCategory@CSoundPlayParameters@@QAEXJ@Z	00c1bc00	00c35770
 ?SetDelay@CSoundPlayParameters@@QAEXF@Z	00c1bbd0	00c35770
@@ -38774,3 +38773,5 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z	00872110	008728c0
 ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00644179	00437830
 ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	00643e52	00437880
+?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	006441be	00437840
+?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	0064e019	004378d0

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?OnCreate@CTCPhysicsStandard@@QAEXXZ	00724010	00724f80	HP14 item 1 (unit hp14_ctcpc_oncreate): with the polymorphic base the row's local CTCPhysicsStandard::OnCreate overrides slot 4, so the qualified base call binds ?OnCreate@CTCPhysicsStandard@@UAEXXZ (reloc_identity on the new object, evidence/i1/callee.tsv), the PDB self at 0x00724010; that pair already has its line (witness 007268d0), so the stand-in line goes

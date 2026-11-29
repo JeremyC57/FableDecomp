@@ -10645,7 +10645,7 @@ address	name	length	bytes
 00437860	CPlayerGui::IsMiniMapActive	11	8b8960010000e99ec52000
 004378b0	_global::Forward_SetRegion_via0x160_004378b0	11	8b8960010000e923672100
 004378c0	CPlayerGui::UpdateMiniMapMarkers	11	8b8960010000e9cfc52000
-004378d0	_global::Forward_ToggleCentering_via0x160_004378d0	11	8b8960010000e93e672100
+004378d0	CPlayerGui::ToggleMiniMapCentering	11	8b8960010000e93e672100
 004378e0	_global::Forward_Init_via0x160_004378e0	11	8b8960010000e9b7c52000
 004378f0	CPlayerGui::AddPerceivingThing	11	8b89b8010000e9e0292100
 00437900	CPlayerGui::RemovePerceivingThing	11	8b89b8010000e991ea2000
@@ -10965,7 +10965,7 @@ address	name	length	bytes
 0042d980	CResource::OnResourceLoadAborted	1	c3
 00435f70	CDisplayEngine::Render	5	e9bbf5ffff
 00437800	_global::Forward_AddMessage_via0x1d0_00437800	11	8b89d0010000e9cf682100
-00437840	_global::Forward_IsFinishedClosing_via0x160_00437840	11	8b8960010000e973c92000
+00437840	CPlayerGui::IsMiniMapFinishedClosing	11	8b8960010000e973c92000
 00437880	CPlayerGui::GetMiniMapRingAlpha	11	8b8960010000e9c7c52000
 00437a10	CPlayerGui::ToggleQuickAccessCharge	11	8b89d8010000e90f5f2100
 00437a30	_global::Forward_ToggleFlash_via0x1d8_00437a30	11	8b89d8010000e9a9c52000

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00723320   MATCH            PASS   ResetPosition
+
+WINS: 1
+  00723320 MATCH CTCPhysicsLight::?ResetPosition@CTCPhysicsLight@@UAEXABVC3DVector@@@Z

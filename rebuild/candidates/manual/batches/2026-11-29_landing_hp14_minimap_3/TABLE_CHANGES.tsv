@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	006441be	00437840	HP14 item 3 (unit hp14_minimap_3): the CPlayerGui forward's one relocation, re-derived from its new object (evidence/i3/callee.tsv; was the stand-in ?Run_006441be@Sub@@QAEXXZ, never tabled)
+add	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	0064e019	004378d0	HP14 item 3 (unit hp14_minimap_3): as above (was ?Run_0064e019@Sub@@QAEXXZ, never tabled)

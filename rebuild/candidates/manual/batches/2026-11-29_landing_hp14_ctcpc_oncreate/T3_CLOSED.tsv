@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf372	0x00724010	standin_alias port	NF372 entry 164: binder 0x00724F80's local CTCPhysicsStandard derives the flat engine/CTCPhysicsBase.h default (no polymorphic base); a virtual OnCreate needs the FABLE_RETAIL_CTCPHYSICSBASE / CTCBASE class-model switch (it also turns the binder's own OnCreate from QAE to UAE and drops the OldMoving bytes view): a model change, out of T1 scope

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00723360   RELOCATION_MATCH PASS   Move
+
+WINS: 1
+  00723360 RELOCATION_MATCH CTCPhysicsLight::?Move@CTCPhysicsLight@@UAEXXZ

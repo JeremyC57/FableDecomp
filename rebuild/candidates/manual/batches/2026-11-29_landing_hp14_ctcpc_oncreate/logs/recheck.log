@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00724f80   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00724f80   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+00724f80   WARN SHARED_HEADER_AVAILABLE CTCPhysicsControlled (engine/CTCPhysicsControlled.h)
+00724f80   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  00724f80 RELOCATION_MATCH CTCPhysicsControlled::?OnCreate@CTCPhysicsControlled@@UAEXXZ

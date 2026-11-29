@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+004374f0	ACCEPT	?HasPhysicsMesh@T@@QAE_NXZ	?IsOpen@CPlayerGui@@QBE_NXZ	HP14 item 3 (RHP12-3): CPlayerGui self respell from the flat stand-in onto engine/CPlayerGui.h (+ CDrawMiniMap.h HP13_DECLS), the 0x00437830 template; callers already bind the PDB self
+00437840	ACCEPT	?Run@T@@QAEXXZ	?IsMiniMapFinishedClosing@CPlayerGui@@QBE_NXZ	HP14 item 3 (RHP12-3): CPlayerGui self respell from the flat stand-in onto engine/CPlayerGui.h (+ CDrawMiniMap.h HP13_DECLS), the 0x00437830 template; callers already bind the PDB self
+00437860	ACCEPT	?Run@T@@QAEXXZ	?IsMiniMapActive@CPlayerGui@@QBE_NXZ	HP14 item 3 (RHP12-3): CPlayerGui self respell from the flat stand-in onto engine/CPlayerGui.h (+ CDrawMiniMap.h HP13_DECLS), the 0x00437830 template; callers already bind the PDB self
+004378d0	ACCEPT	?Run@T@@QAEXXZ	?ToggleMiniMapCentering@CPlayerGui@@QAEXXZ	HP14 item 3 (RHP12-3): CPlayerGui self respell from the flat stand-in onto engine/CPlayerGui.h (+ CDrawMiniMap.h HP13_DECLS), the 0x00437830 template; callers already bind the PDB self

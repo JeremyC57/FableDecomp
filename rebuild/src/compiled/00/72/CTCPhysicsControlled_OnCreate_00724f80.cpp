@@ -7,7 +7,9 @@
 //   CTCPhysicsControlled (PDB 0xac): ImpulseVelocity +0x88, ForcedMoveToPos +0x94, {ForcedMoveToPosSet, ForcedMoveToPosUsePhysics} +0xa0.
 // Shape: the chained `X = Y = Z = 0` stores Z, Y, X from one xor register; the two flag updates are plain byte |= / &= (the
 //   bit-field forms fold to `or byte ptr [m],1`; the byte forms give retail's load/op/store pairs).
-// Leaf: OnCreate
+// Leaf: ?OnCreate@CTCPhysicsControlled@@UAEXXZ
+#define FABLE_RETAIL_CTCBASE                    // HP14 (F506-2): the polymorphic CTCBase the slot list below derives from
+#define FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS    // HP14 (F506-2): CTCPhysicsBase's retail slot list (vftable 0x0125D2C4, 97 slots)
 #include "engine/CTCPhysicsBase.h"
 
 class C3DVector { public:
@@ -32,7 +34,7 @@ struct CTCPhysicsControlled : CTCPhysicsStandard {
     unsigned char ForcedFlags;              // +0xa0 bit 0 ForcedMoveToPosSet, bit 1 ForcedMoveToPosUsePhysics
     float RenderZOffset;                    // +0xa4
     float LastRenderZOffset;                // +0xa8
-    void OnCreate();
+    virtual void OnCreate();
 };
 
 void CTCPhysicsControlled::OnCreate()
