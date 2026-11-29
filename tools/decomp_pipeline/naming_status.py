@@ -203,9 +203,9 @@ def lib_proven_at(addr):
     return _LIBPROVEN.get(addr.lower().replace("0x", "").zfill(8), "")
 
 
-# R498 tracker rules (advisor rulings 2026-11-29, BRIEF_NF_BATCH.md). NAMING_R498 lists the rules in force (default none until measured), so each rule's
+# R498 tracker rules (advisor rulings 2026-11-29, BRIEF_NF_BATCH.md). NAMING_R498 lists the rules in force (default all; "none" turns them off), so each rule's
 # movement can be measured on its own (coordinator/trkcmp.py).
-R498 = set((os.environ.get("NAMING_R498") or "none").replace(" ", "").split(","))
+R498 = set((os.environ.get("NAMING_R498") or "2,3,4,9").replace(" ", "").split(","))
 
 
 def toolchain_claim_symbol(src):

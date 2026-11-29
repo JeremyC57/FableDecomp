@@ -201,3 +201,16 @@ splits once 0x00507C30's three table lines were rewitnessed. bgtree_private is h
   - the stand-in pattern is anchored to the row's own address.
 - **Coordinator to-do:** the four tracker rules go in one `tools:` commit with a per-rule trkcmp.
 - **NF499** launched: the member-rename generator pilot, the T1-ready wave, and vftable-unit evidence for the 917 deleting destructors.
+
+**R498 tracker rules landed** (`naming_status.py`, `NAMING_R498` selects them; default all). Each rule was run alone against an all-off
+baseline at the same commit; 0 new splits each and combined.
+
+| Rule | Movement |
+|---|---|
+| R498-2 `_$E<n>` with a proven datum | 78 standin -> agree_std. NF498's name-level count was 382; the datum-address gate keeps the rest open. Control: 0x01219EB0 (stand-in datum) and 0x01219E90 (no datum line) stay standin; 0x01219EC0 (datum 0x013B7D54 agree_pdb) closes |
+| R498-3 toolchain claim symbols | unmeasured 102 -> 17: agree_pdb +3, agree_std +74, agree_unverified +6, standin +2 (the two `_timeSetEvent@20` thunks, which R498-4 clears) |
+| R498-4 one-slot import thunks | 0 alone; with R498-3 it keeps 0x00CB0C10 / 0x00F3FE0A (one IAT slot, 0x014404A4) out of the shared-name rule |
+| R498-9 address-anchored stand-ins | 45 -> standin: 42 agree_unverified and 3 agree_std. The 3 are `??_G` / `??1` names on classes named after an address (`CCountedDataOwner005e0de0`); the ruling expected only agree_unverified to move, but these are stand-ins too, so they move |
+
+- **Combined:** agree_pdb 31,481, agree_std 5,223, agree_unverified 3,993, standin 8,557, unmeasured 17.
+- **Done:** 57.17% (was 56.93%).
