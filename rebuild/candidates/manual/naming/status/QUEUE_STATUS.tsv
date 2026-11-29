@@ -2707,7 +2707,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3100	cg10	0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	closed	
 3101	cg10	0042b467	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABVCCharString@@@Z	open	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@ABVCCharString@@@Z || ?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z || ?find@CSubDefMap@@QAEPAUSSubDefMapNode@@J@Z
 3102	cg10	00437860	?IsMiniMapActive@CPlayerGui@@QBE_NXZ	partial	?Run@T@@QAEXXZ
-3103	cg10	00437880	?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ	partial	?Run@T@@QAEXXZ
+3103	cg10	00437880	?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ	closed	
 3104	cg10	00438570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	partial	?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ || ?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ || ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ || ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ || PeekGuiDef
 3105	cg10	00449700	?GetMainPlayerNumber@CPlayerManager@@QBEJXZ	closed	
 3106	cg10	0044c6b0	?Get@CGameDefinitionManager@@SIAAV1@XZ	partial	?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z || ?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ
@@ -8077,7 +8077,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10188	land1116gn	0049e590	?SetSaveGameMarkerPos@CWorld@@QAEXABVC3DVector@@@Z	closed	
 10189	land1116gn	004ab270	?SetTeleportParticle@CTCHero@@QAEXAAVCThing@@@Z	closed	
 10190	land1116gn	006bd830	?PauseMusic@CMusicManager@@QAEX_N@Z	partial	EnableNavigator
-10191	land1116gn	00437830	?IsMiniMapFinishedOpening@CPlayerGui@@QBE_NXZ	partial	?Run@T@@QAEXXZ
+10191	land1116gn	00437830	?IsMiniMapFinishedOpening@CPlayerGui@@QBE_NXZ	closed	
 10192	land1116gn	0066e73d	?Close@CManager@NHeroInformationScreens@@QAEXXZ	partial	?M@C0066e73d@@QAEXXZ
 10193	land1116gn	006c6010	?PlayerPutWeaponAway@CTCHeroOpinionDeedLog@@QAEXXZ	closed	
 10194	land1116gn	005064b0	?EndMovePlayerPos@CWorldMap@@QAEXXZ	closed	
@@ -10357,7 +10357,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13190	land1122nf282	004a98c0	?Reset@?$CCountedPointer@VCAProgressDisplay@@@@QAEXPAVCAProgressDisplay@@@Z	open	?Reset@CCountedPointer_00403600@@QAEXPAX@Z
 13191	land1122nf282	00403db0	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z	partial	?Reset@CCountedPointer_00403630@@QAEXPAX@Z
 13192	land1122nf282	00403e40	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z	partial	?Reset@CCountedPointer_CIPhysicsFacesSegmentBase_const@@QAEXPAX@Z
-13193	land1122nf282	00413520	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	partial	?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z
+13193	land1122nf282	00413520	?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z	closed	
 13194	land1122nf282	0041956c	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z	partial	??0CCountedPointer_00419086@@QAE@PAX@Z
 13195	land1122nf282	005669c0	?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	partial	?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z || ?Reset@CTexturePointer@@QAEXPAVCTexture@@@Z
 13196	land1122nf282	004366b0	?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	closed	
