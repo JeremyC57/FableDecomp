@@ -1,0 +1,8 @@
+graded False ?GetDimensions@CVolume@@QBE?AUC3DVectorI@@XZ -> ?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ??0C2DExtentsI@@QAE@JJ@Z - -> pickany/code
+DEF ??0C3DExtentsI@@QAE@JJJ@Z - -> pickany/code
+DEF ??0C3DVectorI@@QAE@JJJ@Z pickany/code -> -
+DEF ?GetDimensions@CVolume@@QBE?AUC3DVectorI@@XZ strong/code -> -
+DEF ?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ - -> pickany/code
+DEF ?ReferenceGetDimensions@?A0x92e58bbd@@YAP8CVolume@@BE?AVC3DExtentsI@@XZXZ - -> strong/code

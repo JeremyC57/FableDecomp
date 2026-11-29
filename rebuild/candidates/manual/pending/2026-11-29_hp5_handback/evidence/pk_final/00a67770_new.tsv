@@ -1,0 +1,3 @@
+# leaf ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z  source_a=yes  
+EQ	EQ	00a67420	c	pickany	25	25	n	n	?ReleaseVolume@CVolume@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?Sizeof@CVolume@@QBEKXZ

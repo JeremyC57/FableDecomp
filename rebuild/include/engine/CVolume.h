@@ -12,6 +12,18 @@
 //     EQ and its own copy EQ at 0x00A677D0. FABLE_RETAIL_CVOLUME_LOCK_BODY gives that body; without it Lock is a declaration.
 //   - FABLE_RETAIL_CVOLUME_DESC_ACCESSORS: the inline GetPixelFormat / GetWidth / GetHeight / GetDepth (FableWin.pdb QBE, each re-reads
 //     the description; DrawBox 0x00A67A20 expands them). Needs engine/CPixelFormat.h (FABLE_RETAIL_CPIXELFORMAT) first.
+// HP5 (2026-11-29; RHP4-4, the nine landed rows that modelled CVolume locally): the rest of the PDB member list those rows define or call.
+//   All add-only opt-ins (the six landed includers define none of them). Spellings: Ego_r.pdb + FableWin.pdb unless noted.
+//   - FABLE_RETAIL_CVOLUME_LIFETIME: declarations only (no body, no slot): Uninitialise(bool) 0x00A67460, InitialiseFromVolumeTexture-
+//     Mipmap 0x00A67770, GetByteLength 0x00A674E0, Sizeof, and the protected ReleaseVolume 0x00A67420 (IAE in both PDB sets).
+//   - FABLE_RETAIL_CVOLUME_CTORS: the user-declared ctors and assignment (a TU that defines it loses the implicit default ctor):
+//     CVolume(IDirect3DVolume9*) 0x00A67DA0 (FableWin.pdb), the copy ctor 0x00A673E0 and operator= 0x00A67730 (Ego_r + FableWin;
+//     operator= returns const CVolume&, ??4CVolume@@QAEABV0@ABV0@@Z).
+//   - The bodies below need FABLE_RETAIL_CVOLUME_LIFETIME. FABLE_RETAIL_CVOLUME_DTOR_BODY: the destructor's body (Uninitialise(true); retail 0x009FCCF0), forceinline, for the TUs whose
+//     vftable / `??_G` (0x009FCD10) expands it. Without it the destructor is a declaration (0x009FCCF0 defines it out of line).
+//   - FABLE_RETAIL_CVOLUME_RELEASEVOLUME_BODY / FABLE_RETAIL_CVOLUME_SIZEOF_BODY: the inline bodies 0x00A67770 expands (ReleaseVolume:
+//     null test, Release, clear; Sizeof: sizeof(CVolume), plus GetByteLength() + 4 while a volume is held). 0x00A67420 defines
+//     ReleaseVolume out of line, without the opt-in.
 #ifdef FABLE_RETAIL_CVOLUME
 #include "rebuild_abi.h"
 #include "engine/Direct3D9Types.h"
@@ -64,6 +76,17 @@ class CVolume : public CBaseClass {
 public:
     IDirect3DVolume9* PD3DVolume;                                        // +0x04
     virtual ~CVolume();                                                  // slot 0
+#ifdef FABLE_RETAIL_CVOLUME_CTORS
+    CVolume(IDirect3DVolume9* volume);                                   // 0x00A67DA0 ??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z
+    CVolume(const CVolume& other);                                       // 0x00A673E0 ??0CVolume@@QAE@ABV0@@Z
+    const CVolume& operator=(const CVolume& other);                      // 0x00A67730 ??4CVolume@@QAEABV0@ABV0@@Z
+#endif
+#ifdef FABLE_RETAIL_CVOLUME_LIFETIME
+    void Uninitialise(bool flag);                                        // 0x00A67460 ?Uninitialise@CVolume@@QAEX_N@Z
+    void InitialiseFromVolumeTextureMipmap(IDirect3DVolume9* volume);    // 0x00A67770
+    unsigned long GetByteLength() const;                                 // 0x00A674E0 ?GetByteLength@CVolume@@QBEKXZ
+    unsigned long Sizeof() const;                                        // ?Sizeof@CVolume@@QBEKXZ (inline: FABLE_RETAIL_CVOLUME_SIZEOF_BODY)
+#endif
     C3DExtentsI GetDimensions() const                                    // Ego_r ?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ (inline here)
     {
         _D3DVOLUME_DESC desc;
@@ -82,10 +105,39 @@ public:
     void CopyFromMemoryAutoSwizzle(void* data, long rowPitch, long slicePitch);   // 0x00A67860
     void Clear(const CRGBColour& colour);                                // 0x00A67950
     void DrawBox(const C3DBoxI& area, const CRGBColour& colour);         // 0x00A67A20
+#ifdef FABLE_RETAIL_CVOLUME_LIFETIME
+protected:
+    void ReleaseVolume();                                                // 0x00A67420 ?ReleaseVolume@CVolume@@IAEXXZ
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(C3DExtentsI) == 12);
-FABLE_STATIC_ASSERT(sizeof(CVolumeLockedBox) == 24);
-FABLE_STATIC_ASSERT(sizeof(CVolume) == 8);
+FABLE_STATIC_ASSERT_AT(86, sizeof(C3DExtentsI) == 12);
+FABLE_STATIC_ASSERT_AT(87, sizeof(CVolumeLockedBox) == 24);
+FABLE_STATIC_ASSERT_AT(88, sizeof(CVolume) == 8);
+#ifdef FABLE_RETAIL_CVOLUME_DTOR_BODY
+#include "fable_compiler.h"                     // FABLE_FORCEINLINE
+FABLE_FORCEINLINE CVolume::~CVolume()
+{
+    Uninitialise(1);
+}
+#endif
+#ifdef FABLE_RETAIL_CVOLUME_RELEASEVOLUME_BODY
+inline void CVolume::ReleaseVolume()
+{
+    if (PD3DVolume) {
+        PD3DVolume->Release();
+        PD3DVolume = 0;
+    }
+}
+#endif
+#ifdef FABLE_RETAIL_CVOLUME_SIZEOF_BODY
+inline unsigned long CVolume::Sizeof() const
+{
+    unsigned long size = sizeof(CVolume);
+    if (PD3DVolume)
+        size += GetByteLength() + 4;
+    return size;
+}
+#endif
 #ifdef FABLE_RETAIL_CVOLUME_LOCK_BODY
 // The landed owner 0x00A677D0's body, verbatim (GetDimensions, then a box from the origin to the extents, LockBox, and on success the
 // locked box; otherwise a default one). noinline inline: one pick-any COMDAT per TU, never expanded (retail calls 0x00A677D0).

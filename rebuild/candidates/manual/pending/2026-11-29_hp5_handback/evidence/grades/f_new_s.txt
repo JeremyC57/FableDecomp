@@ -1,0 +1,16 @@
+009fccf0 rc=0 009fccf0   RELOCATION_MATCH PASS   ~CVolume
+009fcd10 rc=0 009fcd10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a673e0 rc=0 00a673e0   RELOCATION_MATCH PASS   CVolume
+00a67420 rc=0 00a67420   MATCH            PASS   ReleaseVolume
+00a67460 rc=0 00a67460   MATCH            PASS   Uninitialise
+00a674b0 rc=0 00a674b0   MATCH            PASS   GetDimensions
+00a67730 rc=0 00a67730   MATCH            PASS   operator=
+00a67770 rc=0 00a67770   RELOCATION_MATCH PASS   InitialiseFromVolumeTextureMipmap
+00a67da0 rc=0 00a67da0   RELOCATION_MATCH PASS   CVolume
+00a67410 rc=0 00a67410   MATCH            PASS   Unlock
+00a677d0 rc=0 00a677d0   MATCH            PASS   Lock
+00a67860 rc=0 00a67860   RELOCATION_MATCH PASS   CopyFromMemoryAutoSwizzle
+00a67950 rc=0 00a67950   RELOCATION_MATCH PASS   Clear
+00a67a20 rc=0 00a67a20   RELOCATION_MATCH PASS   DrawBox
+00a67480 rc=0 00a67480   RELOCATION_MATCH PASS   GetPixelFormat
+ALLDONE

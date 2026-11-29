@@ -4,36 +4,20 @@
 // Callees: COM Release (slot 2, +0x08) and AddRef (slot 1, +0x04), __stdcall with the interface pushed.
 // Shape: `if (p) { p->Release(); p = 0; }` keeps the clear inside the test; the new pointer is stored between its
 // `test` and the `je` (the plain member assignment before the null-tested AddRef). Returns *this.
-struct IUnknownLike {
-    virtual long __stdcall QueryInterface(const void* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
-struct D3DVOLUME_DESC { long Format; long Type; unsigned long Usage; long Pool; unsigned long Width; unsigned long Height; unsigned long Depth; };
-struct IDirect3DVolume9 : IUnknownLike {
-    virtual long __stdcall GetDevice(void** device);
-    virtual long __stdcall SetPrivateData(const void* guid, const void* data, unsigned long size, unsigned long flags);
-    virtual long __stdcall GetPrivateData(const void* guid, void* data, unsigned long* size);
-    virtual long __stdcall FreePrivateData(const void* guid);
-    virtual long __stdcall GetContainer(const void* iid, void** container);
-    virtual long __stdcall GetDesc(D3DVOLUME_DESC* desc);             // slot 8 (+0x20)
-};
-struct CBase {
-    virtual ~CBase();
-    CBase();                                // 0x0099A2D0
-};
-class CVolume : public CBase { public:
-    IDirect3DVolume9* m_pVolume;
-    CVolume& operator=(const CVolume& other);
-};
-CVolume& CVolume::operator=(const CVolume& other)
+// Header port (HP5, 2026-11-29; RHP4-4): the local IUnknownLike / D3DVOLUME_DESC / IDirect3DVolume9 / CBase / CVolume models are replaced
+//   by engine/CVolume.h (FABLE_RETAIL_CVOLUME, _CTORS). Name: Ego_r.pdb + FableWin.pdb spell it ??4CVolume@@QAEABV0@ABV0@@Z (returns
+//   const CVolume&); the landed self was ??4CVolume@@QAEAAV0@ABV0@@Z (non-const return, no PDB set). The member is the PDB PD3DVolume.
+#define FABLE_RETAIL_CVOLUME
+#define FABLE_RETAIL_CVOLUME_CTORS
+#include "engine/CVolume.h"
+const CVolume& CVolume::operator=(const CVolume& other)
 {
-    if (m_pVolume) {
-        m_pVolume->Release();
-        m_pVolume = 0;
+    if (PD3DVolume) {
+        PD3DVolume->Release();
+        PD3DVolume = 0;
     }
-    m_pVolume = other.m_pVolume;
-    if (m_pVolume)
-        m_pVolume->AddRef();
+    PD3DVolume = other.PD3DVolume;
+    if (PD3DVolume)
+        PD3DVolume->AddRef();
     return *this;
 }

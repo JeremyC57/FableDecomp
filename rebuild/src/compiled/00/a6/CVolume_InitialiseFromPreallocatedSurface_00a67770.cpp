@@ -7,40 +7,17 @@
 // `mov ecx,[esi+4] ; test ecx,ecx ; mov eax,8 ; je ; call ; add eax,0Ch` = a size local initialised to
 // sizeof(CVolume) with `size += GetByteLength() + 4` under the test (a ternary gives `jmp`/`mov eax,8` arms).
 // The manifest's "CSurface" label is propagated; ReleaseVolume / GetByteLength around it are CVolume's.
-struct IDirect3DVolume9 {                          // IUnknown slots of the COM volume
-    virtual long __stdcall QueryInterface(const void* iid, void** object);   // slot 0
-    virtual unsigned long __stdcall AddRef();                                // slot 1 (+0x04)
-    virtual unsigned long __stdcall Release();                               // slot 2 (+0x08)
-};
+// Header port (HP5, 2026-11-29; RHP4-4): the local IDirect3DVolume9 / CVolume models (an opaque vptr word, the inline ReleaseVolume and
+//   Sizeof) are replaced by engine/CVolume.h (FABLE_RETAIL_CVOLUME, with the same two bodies under _RELEASEVOLUME_BODY / _SIZEOF_BODY).
 
 extern unsigned long g_VolumeMemoryBytes;          // 0x013D28DC
 extern unsigned long g_GraphicsMemoryBytes;        // 0x013CAAB0
 
-// CVolume (PDB, 8 bytes): +0 the vptr, +4 the Direct3D volume. No engine header exists for it; the body
-// never touches the vptr, so it is kept as an opaque word.
-class CVolume { public:
-    void*             __vftable;                   // +0x00
-    IDirect3DVolume9* PD3DVolume;                  // +0x04
-
-protected:
-    void ReleaseVolume()                           // 0x00A67420
-    {
-        if (PD3DVolume) {
-            PD3DVolume->Release();
-            PD3DVolume = 0;
-        }
-    }
-public:
-    unsigned long GetByteLength() const;           // 0x00A674E0
-    unsigned long Sizeof() const
-    {
-        unsigned long size = sizeof(CVolume);
-        if (PD3DVolume)
-            size += GetByteLength() + 4;
-        return size;
-    }
-    void InitialiseFromVolumeTextureMipmap(IDirect3DVolume9* volume);
-};
+#define FABLE_RETAIL_CVOLUME
+#define FABLE_RETAIL_CVOLUME_LIFETIME
+#define FABLE_RETAIL_CVOLUME_RELEASEVOLUME_BODY
+#define FABLE_RETAIL_CVOLUME_SIZEOF_BODY
+#include "engine/CVolume.h"
 
 void CVolume::InitialiseFromVolumeTextureMipmap(IDirect3DVolume9* volume)
 {

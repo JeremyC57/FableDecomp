@@ -1,0 +1,4 @@
+# leaf ?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DExtentsI@@QAE@JJJ@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetDimensions@?A0x7873e53d@@YAP8CVolume@@BE?AVC3DExtentsI@@XZXZ

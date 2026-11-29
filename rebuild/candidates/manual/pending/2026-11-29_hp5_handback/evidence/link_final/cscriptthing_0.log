@@ -1,0 +1,24 @@
+004aaaf0.obj : warning LNK4006: "public: char __thiscall S::M(int)" (?M@S@@QAEDH@Z) already defined in 004aaad0.obj; second definition ignored
+004aab10.obj : warning LNK4006: "public: char __thiscall S::M(int)" (?M@S@@QAEDH@Z) already defined in 004aaad0.obj; second definition ignored
+004aab30.obj : warning LNK4006: "public: char __thiscall S::M(int)" (?M@S@@QAEDH@Z) already defined in 004aaad0.obj; second definition ignored
+004aab50.obj : warning LNK4006: "public: char __thiscall S::M(int)" (?M@S@@QAEDH@Z) already defined in 004aaad0.obj; second definition ignored
+004aab70.obj : warning LNK4006: "public: char __thiscall S::M(int)" (?M@S@@QAEDH@Z) already defined in 004aaad0.obj; second definition ignored
+004aabb0.obj : warning LNK4006: "public: char __thiscall S::M(int,int)" (?M@S@@QAEDHH@Z) already defined in 004aab90.obj; second definition ignored
+004aabd0.obj : warning LNK4006: "public: char __thiscall S::M(int)" (?M@S@@QAEDH@Z) already defined in 004aaad0.obj; second definition ignored
+004aabf0.obj : warning LNK4006: "public: char __thiscall S::M(int)" (?M@S@@QAEDH@Z) already defined in 004aaad0.obj; second definition ignored
+004aadc0.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aade0.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aae00.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aae20.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aae40.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aae60.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aae80.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aaea0.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aaec0.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aaf00.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aaf20.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aafa0.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004aafc0.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004ab020.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+004ab080.obj : warning LNK4006: "public: char __thiscall S::M(void)" (?M@S@@QAEDXZ) already defined in 004aac80.obj; second definition ignored
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w22\agentHP5\evidence\link_final\cscriptthing_0.dll : warning LNK4088: image being generated due to /FORCE option; image may not run

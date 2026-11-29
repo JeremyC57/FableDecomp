@@ -110,7 +110,9 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
    - the friend units;
    - 0x004FE2A0;
    - NF491's header-edit lines.
-2. Polymorphic class headers, which gate the class moves of packages 3 and 9 (755 addresses). ROADMAP (b) counts 1,165 files that model polymorphic bases locally.
+2. The made-up-class rows of packages 3 and 9: 877 addresses over 445 classes (HP5's CLASS_TABLE), under two per class. This is row
+   regeneration by generator wherever the class's header already declares the member (HP5 closed 22 CScriptThing slots that way),
+   not header work (RHP5-7). ROADMAP (b) counts 1,165 files that model polymorphic bases locally.
 3. The per-family headers each Phase 3 / 4 family asks for.
 
 **Naming lane:** Phases 0 to 6 in order, one pass at a time.
@@ -151,6 +153,7 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 | 2026-11-29 | tracker | 8 / 1 | 78 + 85 | R498 rules: 78 `_$E` done, unmeasured 102 -> 17 |
 | 2026-11-29 | HP4 | header lane | 2 | 12 rows; 0 link duplicates |
 | 2026-11-29 | NF499 | 9 / 1 | 42 | 9 T1 + 33 alloc rows; 30 held (R499-2) |
+| 2026-11-29 | HP5 | header lane / 3 | 24 | 34 rows; 22 CScriptThing slots by generator |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

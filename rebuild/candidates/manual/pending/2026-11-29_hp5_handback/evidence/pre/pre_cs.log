@@ -1,0 +1,11 @@
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP5/rows/009f33e0.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP5/rows/009f40a0.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP5/rows/009f3b00.cpp
+PRE_DONE
+PASS rebuild/tests/00/9f/CSurface_Lock_009f33e0_test.cpp
+PASS rebuild/tests/00/9f/CSurface_Clear_009f40a0_test.cpp
+PASS rebuild/tests/00/9f/CSurface_CopyFromMemory_009f3b00_test.cpp
+PASS rebuild/src/compiled/00/9f/CSurface_Lock_009f33e0.cpp
+PASS rebuild/src/compiled/00/9f/CSurface_Clear_009f40a0.cpp
+PASS rebuild/src/compiled/00/9f/CSurface_CopyFromMemory_009f3b00.cpp
+PRE_DONE

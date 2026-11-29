@@ -1,0 +1,7 @@
+# leaf ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 135 bytes v retail 141; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSurfaceLockedRect@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CSurfaceLockedRect@@QAE@ABV0@@Z
+EQ	EQ	009f2f90	b	pickany	39	39	n	n	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceLock@?A0x8ef81bb5@@YAP8CSurface@@AE?AVCSurfaceLockedRect@@K@ZXZ

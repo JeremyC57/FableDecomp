@@ -5,27 +5,18 @@
 // catalog label "CVolumeTexture::CVolumeTexture" is propagated (CVolumeTexture's vtable is 0x0129DC18).
 // Shape: base call, vtable store, the pointer initialised from the other and null-tested in the body (the store lands
 // between `test` and `je`).
-struct IUnknownLike {
-    virtual long __stdcall QueryInterface(const void* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
-struct D3DVOLUME_DESC { long Format; long Type; unsigned long Usage; long Pool; unsigned long Width; unsigned long Height; unsigned long Depth; };
-struct IDirect3DVolume9 : IUnknownLike {
-    virtual long __stdcall GetDevice(void** device);
-    virtual long __stdcall SetPrivateData(const void* guid, const void* data, unsigned long size, unsigned long flags);
-    virtual long __stdcall GetPrivateData(const void* guid, void* data, unsigned long* size);
-    virtual long __stdcall FreePrivateData(const void* guid);
-    virtual long __stdcall GetContainer(const void* iid, void** container);
-    virtual long __stdcall GetDesc(D3DVOLUME_DESC* desc);             // slot 8 (+0x20)
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CVolume : public CBaseClass { public:
-    IDirect3DVolume9* m_pVolume;
-    CVolume(const CVolume& other);
-};
-CVolume::CVolume(const CVolume& other) : m_pVolume(other.m_pVolume)
+// Header port (HP5, 2026-11-29; RHP4-4): the local IUnknownLike / D3DVOLUME_DESC / IDirect3DVolume9 / CVolume models are replaced by
+//   engine/CVolume.h (FABLE_RETAIL_CVOLUME, _CTORS: the copy ctor ??0CVolume@@QAE@ABV0@@Z, Ego_r + FableWin). The member is the PDB
+//   PD3DVolume (was m_pVolume, same offset +4).
+// The ctor's vftable emits CVolume's `??_G` pick-any: with FABLE_RETAIL_CVOLUME_DTOR_BODY (+ _LIFETIME) it expands the destructor
+//   (Uninitialise(1)) and is EQ at 0x009FCD10 (pk; HEAD's copy, from the local model's implicit destructor, was NEQ, 30 v 45 B).
+#define FABLE_RETAIL_CVOLUME
+#define FABLE_RETAIL_CVOLUME_CTORS
+#define FABLE_RETAIL_CVOLUME_LIFETIME
+#define FABLE_RETAIL_CVOLUME_DTOR_BODY
+#include "engine/CVolume.h"
+CVolume::CVolume(const CVolume& other) : PD3DVolume(other.PD3DVolume)
 {
-    if (m_pVolume)
-        m_pVolume->AddRef();
+    if (PD3DVolume)
+        PD3DVolume->AddRef();
 }

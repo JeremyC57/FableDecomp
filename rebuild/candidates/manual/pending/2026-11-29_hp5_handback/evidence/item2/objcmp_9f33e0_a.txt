@@ -1,0 +1,7 @@
+graded True ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
+leaf_raw_equal False leaf_masked_equal False 141 135
+DEF ??0C2DExtentsI@@QAE@ABV0@@Z pickany/code -> -
+DEF ?Initialise@C2DExtentsI@@QAEXJJ@Z pickany/code -> -
+DEF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z strong/code -> pickany/code
+DEF ?ReferenceLock@?A0x8ef81bb5@@YAP8CSurface@@AE?AVCSurfaceLockedRect@@K@ZXZ - -> strong/code
+BODY_DIFF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 141 135

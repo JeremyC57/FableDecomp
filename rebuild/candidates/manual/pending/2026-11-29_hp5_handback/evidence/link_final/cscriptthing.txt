@@ -1,0 +1,26 @@
+## set 0: 28 objects, duplicates 23 
+  DUP ?M@S@@QAEDH@Z 004aaaf0.obj 004aaad0.obj;
+  DUP ?M@S@@QAEDH@Z 004aab10.obj 004aaad0.obj;
+  DUP ?M@S@@QAEDH@Z 004aab30.obj 004aaad0.obj;
+  DUP ?M@S@@QAEDH@Z 004aab50.obj 004aaad0.obj;
+  DUP ?M@S@@QAEDH@Z 004aab70.obj 004aaad0.obj;
+  DUP ?M@S@@QAEDH@Z 004aabd0.obj 004aaad0.obj;
+  DUP ?M@S@@QAEDH@Z 004aabf0.obj 004aaad0.obj;
+  DUP ?M@S@@QAEDHH@Z 004aabb0.obj 004aab90.obj;
+  DUP ?M@S@@QAEDXZ 004aadc0.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aade0.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aae00.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aae20.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aae40.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aae60.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aae80.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aaea0.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aaec0.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aaf00.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aaf20.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aafa0.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004aafc0.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004ab020.obj 004aac80.obj;
+  DUP ?M@S@@QAEDXZ 004ab080.obj 004aac80.obj;
+## set 1: 28 objects, duplicates 0 
+## added by set 1: 0

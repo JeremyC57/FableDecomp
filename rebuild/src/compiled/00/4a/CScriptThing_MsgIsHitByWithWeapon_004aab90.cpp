@@ -1,29 +1,19 @@
-struct P {
-  virtual char d0(){return 0;}
-  virtual char d1(){return 0;}
-  virtual char d2(){return 0;}
-  virtual char d3(){return 0;}
-  virtual char d4(){return 0;}
-  virtual char d5(){return 0;}
-  virtual char d6(){return 0;}
-  virtual char d7(){return 0;}
-  virtual char d8(){return 0;}
-  virtual char d9(){return 0;}
-  virtual char d10(){return 0;}
-  virtual char d11(){return 0;}
-  virtual char d12(){return 0;}
-  virtual char d13(){return 0;}
-  virtual char d14(){return 0;}
-  virtual char d15(){return 0;}
-  virtual char d16(){return 0;}
-  virtual char d17(){return 0;}
-  virtual char d18(){return 0;}
-  virtual char d19(){return 0;}
-  virtual char d20(){return 0;}
-  virtual char d21(){return 0;}
-  virtual char d22(){return 0;}
-  virtual char d23(){return 0;}
-  virtual char tgt(int a0, int a1);
-};
-struct S { char pad[4]; P* f4; char M(int a0, int a1); };
-char S::M(int a0, int a1){ P* p=this->f4; if(!p) return 0; return p->tgt(a0, a1); }
+// CScriptThing::MsgIsHitByWithWeapon -- forwards to the implementation object through the private PImp (null -> false)
+// Leaf: ?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z
+// Header port (HP5, 2026-11-29; package 3 self_madeup, the made-up class S): defined on the real class of engine/CScriptThing.h
+//   (FABLE_RETAIL_NSCRIPT: vtable 0x01238C8C slot 24, `// 24 0x004AAB90`, the FableWin.pdb / Ego_r.pdb spelling), in the NF320
+//   form of the landed 0x004AAF40 (CCountedPointer before the NScript class model). Was ?M@S@@QAEDHH@Z (a local P / S model:
+//   the pointee at +4, null -> 0, else its own slot-24 virtual). Leaf raw-equal HEAD v new.
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
+
+bool CScriptThing::MsgIsHitByWithWeapon(const CCharString& arg0, const CCharString& arg1) const
+{
+    const CScriptThing* imp = PImp.Data;
+    if (imp == 0)
+        return false;
+    return imp->MsgIsHitByWithWeapon(arg0, arg1);
+}

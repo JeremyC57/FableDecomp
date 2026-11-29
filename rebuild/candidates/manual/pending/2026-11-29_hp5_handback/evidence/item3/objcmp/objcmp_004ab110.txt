@@ -1,0 +1,4 @@
+graded False ?M@S@@QAEHXZ -> ?GetScriptCounter@CScriptThing@@UAEJXZ
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ?GetScriptCounter@CScriptThing@@UAEJXZ - -> strong/code
+DEF ?M@S@@QAEHXZ strong/code -> -

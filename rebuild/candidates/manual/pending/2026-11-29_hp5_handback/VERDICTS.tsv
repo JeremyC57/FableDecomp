@@ -1,0 +1,57 @@
+address	verdict	old	new	unit	reason
+009fccf0	ACCEPT	??1CVolume@@UAE@XZ	??1CVolume@@UAE@XZ	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+009fcd10	ACCEPT	??_GCVolume@@UAEPAXI@Z	??_GCVolume@@UAEPAXI@Z	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a673e0	ACCEPT	??0CVolume@@QAE@ABV0@@Z	??0CVolume@@QAE@ABV0@@Z	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a67420	ACCEPT	?ReleaseVolume@CVolume@@IAEXXZ	?ReleaseVolume@CVolume@@IAEXXZ	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a67460	ACCEPT	?Uninitialise@CVolume@@QAEX_N@Z	?Uninitialise@CVolume@@QAEX_N@Z	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a674b0	ACCEPT	?GetDimensions@CVolume@@QBE?AUC3DVectorI@@XZ	?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a67730	ACCEPT	??4CVolume@@QAEAAV0@ABV0@@Z	??4CVolume@@QAEABV0@ABV0@@Z	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a67770	ACCEPT	?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z	?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a67da0	ACCEPT	??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z	??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z	cvolume_rows9	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+009f33e0	ACCEPT	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	csurface_lock	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+009f40a0	ACCEPT	?Clear@CSurface@@QAEXXZ	?Clear@CSurface@@QAEXXZ	csurface_lock	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+009f3b00	ACCEPT	?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z	?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z	csurface_lock	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aaa70	ACCEPT	?GetPThingUniqueID@S@@QAE_JXZ	?GetPThingUniqueID@CScriptThing@@UBE_KXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aaad0	ACCEPT	?M@S@@QAEDH@Z	?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aaaf0	HELD	?M@S@@QAEDH@Z	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	-	R493-1: 44 landed NScript rows emit this new name as a pick-any copy (in-TU inline CScriptThing wrappers, census compile); a strong self over them is LNK4006 debt (Q9). Row built and graded (MATCH strict), in evidence/item3/held6/
+004aab10	HELD	?M@S@@QAEDH@Z	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	-	R493-1: 44 landed NScript rows emit this new name as a pick-any copy (in-TU inline CScriptThing wrappers, census compile); a strong self over them is LNK4006 debt (Q9). Row built and graded (MATCH strict), in evidence/item3/held6/
+004aab30	HELD	?M@S@@QAEDH@Z	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	-	R493-1: 44 landed NScript rows emit this new name as a pick-any copy (in-TU inline CScriptThing wrappers, census compile); a strong self over them is LNK4006 debt (Q9). Row built and graded (MATCH strict), in evidence/item3/held6/
+004aab50	ACCEPT	?M@S@@QAEDH@Z	?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aab70	ACCEPT	?M@S@@QAEDH@Z	?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aab90	ACCEPT	?M@S@@QAEDHH@Z	?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aabb0	HELD	?M@S@@QAEDHH@Z	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	-	R493-1: 44 landed NScript rows emit this new name as a pick-any copy (in-TU inline CScriptThing wrappers, census compile); a strong self over them is LNK4006 debt (Q9). Row built and graded (MATCH strict), in evidence/item3/held6/
+004aabd0	HELD	?M@S@@QAEDH@Z	?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z	-	R493-1: 44 landed NScript rows emit this new name as a pick-any copy (in-TU inline CScriptThing wrappers, census compile); a strong self over them is LNK4006 debt (Q9). Row built and graded (MATCH strict), in evidence/item3/held6/
+004aabf0	HELD	?M@S@@QAEDH@Z	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	-	R493-1: 44 landed NScript rows emit this new name as a pick-any copy (in-TU inline CScriptThing wrappers, census compile); a strong self over them is LNK4006 debt (Q9). Row built and graded (MATCH strict), in evidence/item3/held6/
+004aac80	ACCEPT	?M@S@@QAEDXZ	?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aadc0	ACCEPT	?M@S@@QAEDXZ	?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aade0	ACCEPT	?M@S@@QAEDXZ	?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aae00	ACCEPT	?M@S@@QAEDXZ	?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aae20	ACCEPT	?M@S@@QAEDXZ	?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aae40	ACCEPT	?M@S@@QAEDXZ	?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aae60	ACCEPT	?M@S@@QAEDXZ	?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aae80	ACCEPT	?M@S@@QAEDXZ	?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aaea0	ACCEPT	?M@S@@QAEDXZ	?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aaec0	ACCEPT	?M@S@@QAEDXZ	?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aaf00	ACCEPT	?M@S@@QAEDXZ	?MsgPerformedFlourish@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aaf20	ACCEPT	?M@S@@QAEDXZ	?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aafa0	ACCEPT	?M@S@@QAEDXZ	?IsUnconscious@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004aafc0	ACCEPT	?M@S@@QAEDXZ	?IsUsable@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004ab020	ACCEPT	?M@S@@QAEDXZ	?IsSummonedCreature@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004ab080	ACCEPT	?M@S@@QAEDXZ	?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+004ab110	ACCEPT	?M@S@@QAEHXZ	?GetScriptCounter@CScriptThing@@UAEJXZ	cscriptthing_slots	leaf raw-equal HEAD v new; strict PASS; tracker 0 new splits
+00a67410	REGRADED	-	-	(landed HP4 unit)	sources unchanged; regraded on the new CVolume.h (opt-ins + 3 pinned asserts): strict PASS, strict-leaf PASS for the pick-any selves, objcmp only per-TU ?A0x helper names
+00a677d0	REGRADED	-	-	(landed HP4 unit)	sources unchanged; regraded on the new CVolume.h (opt-ins + 3 pinned asserts): strict PASS, strict-leaf PASS for the pick-any selves, objcmp only per-TU ?A0x helper names
+00a67860	REGRADED	-	-	(landed HP4 unit)	sources unchanged; regraded on the new CVolume.h (opt-ins + 3 pinned asserts): strict PASS, strict-leaf PASS for the pick-any selves, objcmp only per-TU ?A0x helper names
+00a67950	REGRADED	-	-	(landed HP4 unit)	sources unchanged; regraded on the new CVolume.h (opt-ins + 3 pinned asserts): strict PASS, strict-leaf PASS for the pick-any selves, objcmp only per-TU ?A0x helper names
+00a67a20	REGRADED	-	-	(landed HP4 unit)	sources unchanged; regraded on the new CVolume.h (opt-ins + 3 pinned asserts): strict PASS, strict-leaf PASS for the pick-any selves, objcmp only per-TU ?A0x helper names
+00a67480	REGRADED	-	-	(landed HP4 unit)	sources unchanged; regraded on the new CVolume.h (opt-ins + 3 pinned asserts): strict PASS, strict-leaf PASS for the pick-any selves, objcmp only per-TU ?A0x helper names
+009f36e0	HELD	-	-	-	the 4th strong ?Lock@CSurface definer (local model, same-TU noinline copy); NF499 member_rename row (SCREEN_BE): left whole-set duplicate 1 of 2 (Q2)
+009f2f60	HELD	-	-	-	?GetPixelFormat@CSurface whole-set duplicate (0x009F40A0 strong v 0x009F3B00 pick-any): noinline-inline body measured: 0x009F40A0 Clear leaf NEQ (120 v 102 B); left whole-set duplicate 2 of 2 (Q3)
+00a02140	NOT_STARTED	-	-	-	item 4 friend unit: analysis only (NOTES item 4, Q5)
+00a02170	NOT_STARTED	-	-	-	item 4 friend unit: analysis only (NOTES item 4, Q5)
+00a028b0	NOT_STARTED	-	-	-	item 4 friend unit: analysis only (NOTES item 4, Q5)
+00a62e40	NOT_STARTED	-	-	-	item 4 friend unit: analysis only (NOTES item 4, Q5)
+009d52d0	HELD	-	-	-	item 4 friend unit: binder 0x009D5440 binds the old QAE spelling and is an NF499 member_rename row (Q6)
+009d5970	HELD	-	-	-	item 4 friend unit: binder 0x009D5440 binds the old QAE spelling and is an NF499 member_rename row (Q6)
+009d5440	HELD	-	-	-	item 4 friend unit: binder 0x009D5440 binds the old QAE spelling and is an NF499 member_rename row (Q6)
+008f5fa0	RESEARCH_HOLD	-	-	-	RESEARCH_HOLDS.tsv (caller 0x0081E810 is the stand-in RetailMap)

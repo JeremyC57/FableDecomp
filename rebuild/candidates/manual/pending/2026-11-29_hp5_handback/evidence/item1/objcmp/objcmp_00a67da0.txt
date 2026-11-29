@@ -1,0 +1,4 @@
+graded True ??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z
+leaf_raw_equal True leaf_masked_equal True 39 39
+UND ??1CBaseClass@@UAE@XZ head -
+UND ??1CVolume@@UAE@XZ - new

@@ -1,0 +1,4 @@
+graded True ?GetPixelFormat@CVolume@@QBE?AVCPixelFormat@@XZ
+leaf_raw_equal True leaf_masked_equal True 43 43
+DEF ?ReferenceGetPixelFormat@?A0xc635733e@@YAP8CVolume@@BE?AVCPixelFormat@@XZXZ - -> strong/code
+DEF ?ReferenceGetPixelFormat@?A0xe391317c@@YAP8CVolume@@BE?AVCPixelFormat@@XZXZ strong/code -> -

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+009fccf0   RELOCATION_MATCH PASS   ~CVolume
+009fcd10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a673e0   RELOCATION_MATCH PASS   CVolume
+00a67420   MATCH            PASS   ReleaseVolume
+00a67460   MATCH            PASS   Uninitialise
+00a674b0   MATCH            PASS   GetDimensions
+00a67730   MATCH            PASS   operator=
+00a67770   RELOCATION_MATCH PASS   InitialiseFromVolumeTextureMipmap
+00a67da0   RELOCATION_MATCH PASS   CVolume
+
+WINS: 9
+  009fccf0 RELOCATION_MATCH CVolume::??1CVolume@@UAE@XZ
+  009fcd10 RELOCATION_MATCH CVolume::??_GCVolume@@UAEPAXI@Z
+  00a673e0 RELOCATION_MATCH CVolume::??0CVolume
+  00a67420 MATCH CVolume::?ReleaseVolume@CVolume@@IAEXXZ
+  00a67460 MATCH CVolume::Uninitialise
+  00a674b0 MATCH CVolume::?GetDimensions@CVolume@@QBE?AVC3DExtentsI@@XZ
+  00a67730 MATCH CVolume::??4CVolume
+  00a67770 RELOCATION_MATCH CVolume::InitialiseFromVolumeTextureMipmap
+  00a67da0 RELOCATION_MATCH CVolume::??0CVolume

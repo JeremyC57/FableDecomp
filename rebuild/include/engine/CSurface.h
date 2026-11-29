@@ -195,6 +195,23 @@ private:
  unsigned long AllocationSource;
  void* PAllocatedMemory;
 };
+#ifdef FABLE_RETAIL_CSURFACE_LOCK_BODY
+// Add-only opt-in (HP5, 2026-11-29; RHP4-5, the CSurface pair 0x009F40A0 / 0x009F3B00): the landed owner 0x009F33E0's Lock body,
+// verbatim, as a noinline inline (one pick-any COMDAT per TU, never expanded: retail calls 0x009F33E0). Ego_r.pdb / FableWin.pdb
+// ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z. Needs: Lock declared (_CLEAR or _LOCK), GetDimensions inline (_DIMENSIONS_INLINE),
+// engine/Direct3DSurface9.h and engine/CSurfaceLockedRect.h before the include. The owner's C2DExtentsI is the Initialise spelling:
+// the includer defines FABLE_RETAIL_C2DEXTENTSI_INITIALISE (engine/C2DExtentsI.h), or the copy is not the owner's body.
+__declspec(noinline) inline CSurfaceLockedRect CSurface::Lock(unsigned long flags)
+{
+    C2DExtentsI dimensions = GetDimensions();
+    tagRECT rect; rect.top = 0; rect.left = 0; rect.bottom = dimensions.Y; rect.right = dimensions.X;
+    _D3DLOCKED_RECT locked;
+    if (PD3DSurface->LockRect(&locked, &rect, flags) >= 0) {
+        CSurfaceLockedRect result; result.Dimensions = dimensions; result.Pitch = locked.Pitch; result.PMem = (unsigned char*)locked.pBits; return result;
+    }
+    CSurfaceLockedRect result; result.Pitch = 0; result.PMem = 0; result.Dimensions = C2DExtentsI(0, 0); return result;
+}
+#endif
 #ifdef FABLE_RETAIL_CSURFACE_COPYTOMEMORY_PASS26
 FABLE_STATIC_ASSERT_AT(195, sizeof(CSurface)==0x10);
 #endif

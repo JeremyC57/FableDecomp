@@ -1,0 +1,3 @@
+PASS rebuild/src/compiled/00/9f/CVertexBufferWin32_DoUnlock_009f2dc0.cpp
+PASS rebuild/src/compiled/00/9f/CSurface_CopyFromUnsignedDataToSignedSurface_009f36e0.cpp
+PRE_DONE

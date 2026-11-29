@@ -12,7 +12,13 @@
 //   0x009E3830 (inline GetPixelFormat), IDirect3DSurface9::GetDesc (+0x30) / UnlockRect (+0x38, through the inline Unlock).
 // Shape: the default boxes are C2DBoxI::Initialise calls, so the two inline GetDimensions of the both-null arm stay alive in one
 //   full-expression (two desc slots, frame 0x9C); the row copy is an indexed loop that VC7.1 strength-reduces into two cursors and a
-//   down-counter. Lock is defined earlier in retail's CSurface.cpp: its real body sits here out of line (auto_inline off).
+//   down-counter. Lock is defined earlier in retail's CSurface.cpp (0x009F33E0).
+// Header port (HP5, 2026-11-29; RHP4-5, the CSurface Lock whole-set duplicate): the same-TU STRONG copy of CSurface::Lock 0x009F33E0
+//   (135 B here, NEQ at the 141 B owner) is replaced by engine/CSurface.h's FABLE_RETAIL_CSURFACE_LOCK_BODY: the owner's body as a
+//   noinline inline, a pick-any COMDAT that is EQ at 0x009F33E0 (pk) with the landed C2DExtentsI opt-in
+//   FABLE_RETAIL_C2DEXTENTSI_INITIALISE (the owner's (x, y) ctor through Initialise: with the default C2DExtentsI the copy is 135 B,
+//   NEQ, measured). The body needs GetDimensions inline (_BITMAP + _DIMENSIONS_INLINE). Leaf raw-equal HEAD v new.
+#define FABLE_RETAIL_C2DEXTENTSI_INITIALISE
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_CSURFACE
@@ -21,6 +27,7 @@
 #define FABLE_RETAIL_CSURFACE_BITMAP
 #define FABLE_RETAIL_CSURFACE_DIMENSIONS_INLINE
 #define FABLE_RETAIL_CSURFACE_LOCK
+#define FABLE_RETAIL_CSURFACE_LOCK_BODY
 #include <stddef.h>
 #include <string.h>
 #include "engine/Direct3DSurface9.h"
@@ -30,18 +37,6 @@
 #include "engine/CSurfaceLockedRect.h"
 #include "engine/CSurface.h"
 
-#pragma auto_inline(off)
-CSurfaceLockedRect CSurface::Lock(unsigned long flags)
-{
-    C2DExtentsI dimensions = GetDimensions();
-    tagRECT rect; rect.top = 0; rect.left = 0; rect.bottom = dimensions.Y; rect.right = dimensions.X;
-    _D3DLOCKED_RECT locked;
-    if (PD3DSurface->LockRect(&locked, &rect, flags) >= 0) {
-        CSurfaceLockedRect result; result.Dimensions = dimensions; result.Pitch = locked.Pitch; result.PMem = (unsigned char*)locked.pBits; return result;
-    }
-    CSurfaceLockedRect result; result.Pitch = 0; result.PMem = 0; result.Dimensions = C2DExtentsI(0, 0); return result;
-}
-#pragma auto_inline(on)
 
 void CSurface::CopyFromMemory(const C2DBoxI* destRect, const void* source, const C2DBoxI* sourceRect, long sourcePitch)
 {

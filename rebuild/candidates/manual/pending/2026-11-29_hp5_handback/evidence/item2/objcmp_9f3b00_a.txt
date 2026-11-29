@@ -1,0 +1,3 @@
+graded True ?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z
+leaf_raw_equal True leaf_masked_equal True 664 664
+DEF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z strong/code -> pickany/code

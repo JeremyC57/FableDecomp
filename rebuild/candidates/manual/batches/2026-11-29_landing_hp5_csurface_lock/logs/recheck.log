@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009f33e0   MATCH            PASS   Lock
+009f3b00   RELOCATION_MATCH PASS   CopyFromMemory
+009f40a0   RELOCATION_MATCH PASS   Clear
+
+WINS: 3
+  009f33e0 MATCH CSurface::?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
+  009f3b00 RELOCATION_MATCH CSurface::?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z
+  009f40a0 RELOCATION_MATCH CSurface::?Clear@CSurface@@QAEXXZ

@@ -1,0 +1,2 @@
+graded True ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z
+leaf_raw_equal True leaf_masked_equal True 96 96

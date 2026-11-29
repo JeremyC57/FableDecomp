@@ -1,0 +1,9 @@
+# leaf ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DExtentsI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?Initialise@C2DExtentsI@@QAEXJJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSurfaceLockedRect@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CSurfaceLockedRect@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+EQ	EQ	009f2f90	b	pickany	39	39	n	n	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceLock@?A0x086c691b@@YAP8CSurface@@AE?AVCSurfaceLockedRect@@K@ZXZ

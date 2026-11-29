@@ -661,3 +661,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       the reason is about the self row's form; keep it when it questions identity.
     - The stop rule never sends a split_fixable or rtti_identified family to state 2: a best guess never goes over a known PDB name. A
       failing generator there splits its family by sub-shape, each with a route or a header-lane item.
+  - **RHP5 (HP5):**
+    - RHP5-1: a self respell that a header port forces is accepted when both PDB sets give the name and no landed row outside the unit
+      binds the old spelling. 0x00A674B0 GetDimensions and 0x00A67730 operator= are the two cases.
+    - RHP5-2 / RHP5-6: a row that needs both a header port and a self rename (0x009F36E0, 0x009D5440) is one header-lane unit that does
+      both edits together.
+    - RHP5-3: an accessor duplicate is first tried in the plain-inline form the caller expands (CVolume `DESC_ACCESSORS`). If that
+      moves a caller's leaf, the duplicate is booked as link debt; there is no Option S for a single duplicate.
+    - RHP5-4: scaffolding outside the leaf may follow the PDB layout (0x009FCD10's `new CVolume` allocates 8 bytes).
+    - RHP5-5: a friend unit whose private members are inline bodies in one branch takes a body opt-in in the Lock form, not Option S.
+    - RHP5-7: made-up-class rows (877 over 445 classes) are row regeneration by generator, wherever the shared header already declares
+      the member. They are not header work.
+    - RHP5-8: a departure is accepted when recorded. Running `rm` on a variable path is never accepted; this was the second such
+      call (HP4, HP5), and briefs now say so in bold.
+    - RHP5-9: when a landed census of rows emits pick-any copies of a self's name, pk decides. If the copies are EQ, land the self as
+      pick-any (RHP1-3). If any copy is NEQ, port those rows first (R491-6).
+    - A unit that touches ctor, dtor or virtual rows is gated on the set of `??_7X` definers being equal HEAD v new (R487-1), and on
+      R499-2's callee check.

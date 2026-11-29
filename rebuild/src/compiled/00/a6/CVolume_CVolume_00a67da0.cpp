@@ -10,19 +10,16 @@
 // the model is the landed CVolume copy constructor's (0x00A673E0: CBase base, the D3D volume at +4).
 // Shape: base call; the argument push, the vtable store and the m_pVolume(0) initialiser scheduled before the
 // body's Initialise call.
-struct IUnknownLike {
-    virtual long __stdcall QueryInterface(const void* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
-struct IDirect3DVolume9 : IUnknownLike { };
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CVolume : public CBaseClass { public:
-    IDirect3DVolume9* m_pVolume;            // +0x04
-    CVolume(IDirect3DVolume9* volume);
-    void InitialiseFromVolumeTextureMipmap(IDirect3DVolume9* volume);   // 0x00A67770
-};
-CVolume::CVolume(IDirect3DVolume9* volume) : m_pVolume(0)
+// Header port (HP5, 2026-11-29; RHP4-4): the local IUnknownLike / IDirect3DVolume9 / CVolume models are replaced by engine/CVolume.h
+//   (FABLE_RETAIL_CVOLUME, _CTORS). The member is the PDB PD3DVolume (was m_pVolume, +4).
+// The ctor's vftable emits CVolume's `??_G` pick-any: with FABLE_RETAIL_CVOLUME_DTOR_BODY (+ _LIFETIME) it expands the destructor
+//   (Uninitialise(1)) and is EQ at 0x009FCD10 (pk; HEAD's copy, from the local model's implicit destructor, was NEQ, 30 v 45 B).
+#define FABLE_RETAIL_CVOLUME
+#define FABLE_RETAIL_CVOLUME_LIFETIME
+#define FABLE_RETAIL_CVOLUME_CTORS
+#define FABLE_RETAIL_CVOLUME_DTOR_BODY
+#include "engine/CVolume.h"
+CVolume::CVolume(IDirect3DVolume9* volume) : PD3DVolume(0)
 {
     InitialiseFromVolumeTextureMipmap(volume);
 }

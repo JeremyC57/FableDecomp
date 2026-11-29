@@ -241,3 +241,16 @@ baseline at the same commit; 0 new splits each and combined.
 - **Plan:** the budget is now measured, about 70 addresses a pass and about 280 passes, not 200.
 - **Hygiene:** a stray, untracked, empty `D:\Documents\FableTLC` folder was removed, and `crawl/rtti.py` now defaults ROOT to the repo.
 - **NF500** launched.
+
+**HP5 landed: 3 units, 34 rows.**
+- **The units:** CVolume.h's nine rows are ported, two selves respelled; the CSurface Lock pair is settled, its gap being the
+  C2DExtentsI opt-in; and 22 CScriptThing slots are regenerated with no header edit.
+- **Tracker:** agree_pdb 31,549; rtti_identified 2,280; 0 new splits.
+- **New coordinator gates** (advisor), run on the landed tree:
+  - the `??_7` definer set is the same HEAD v new;
+  - the R499-2 callee check finds no bad spelling.
+- **Correction to the plan:** the "755 made-up-class addresses" are 877 over 445 classes, under two per class. That is row regeneration,
+  not header work (RHP5-7).
+- **HP6** launched: the made-up-class rows by generator, then HP5's open rows and the friend units.
+- **Variable-path `rm`:** HP4 and HP5 each ran one (HP5's executed on a nonexistent path), and I used a `find -exec rm -r` on
+  `__pycache__` when filing NF499. Briefs now forbid it in bold.

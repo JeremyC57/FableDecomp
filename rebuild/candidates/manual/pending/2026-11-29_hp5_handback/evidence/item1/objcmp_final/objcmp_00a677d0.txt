@@ -1,0 +1,4 @@
+graded True ?Lock@CVolume@@QAE?AVCVolumeLockedBox@@K@Z
+leaf_raw_equal True leaf_masked_equal True 138 138
+DEF ?ReferenceLock@?A0x2f6f53a9@@YAP8CVolume@@AE?AVCVolumeLockedBox@@K@ZXZ - -> strong/code
+DEF ?ReferenceLock@?A0xe05d7f6b@@YAP8CVolume@@AE?AVCVolumeLockedBox@@K@ZXZ strong/code -> -

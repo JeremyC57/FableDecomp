@@ -1,0 +1,2 @@
+address	reason	what_would_unblock	source
+0x008F5FA0	?AreaChanged@CHeightMap@@AAEXABVC2DBoxI@@@Z is private in both PDB sets; its only binder 0x0081E810's self is the stand-in ?HeightAreaChanged@RetailMap@@QAEXPAVC2DBoxI@@@Z, so the friend's class (CMap / CWorldMap / CEditWorldMap::HeightAreaChanged, all PBVC2DBoxI) is not named from two sources	the identity of 0x0081E810 (object order / size in the PDBs, R497-1), then a `friend class <that>;` opt-in in the CHeightMap header (R495-3)	HP4 item 4; brief item 4 (not HP5's)

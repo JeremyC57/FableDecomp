@@ -1,0 +1,4 @@
+graded False ?GetPThingUniqueID@S@@QAE_JXZ -> ?GetPThingUniqueID@CScriptThing@@UBE_KXZ
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?GetPThingUniqueID@CScriptThing@@UBE_KXZ - -> strong/code
+DEF ?GetPThingUniqueID@S@@QAE_JXZ strong/code -> -

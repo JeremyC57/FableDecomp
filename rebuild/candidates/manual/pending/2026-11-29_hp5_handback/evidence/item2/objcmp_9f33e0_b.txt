@@ -1,0 +1,4 @@
+graded True ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
+leaf_raw_equal True leaf_masked_equal True 141 141
+DEF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z strong/code -> pickany/code
+DEF ?ReferenceLock@?A0x086c691b@@YAP8CSurface@@AE?AVCSurfaceLockedRect@@K@ZXZ - -> strong/code

@@ -1,0 +1,7 @@
+graded True ?Clear@CSurface@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 120 120
+DEF ??0C2DExtentsI@@QAE@ABV0@@Z - -> pickany/code
+DEF ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ - -> pickany/code
+DEF ?Initialise@C2DExtentsI@@QAEXJJ@Z - -> pickany/code
+DEF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z strong/code -> pickany/code
+BODY_DIFF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 124 141

@@ -1,0 +1,40 @@
+009fccf0 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+009fcd10 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+00a673e0 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+00a67420 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+00a67460 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+00a674b0 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+00a67730 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+00a67770 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+00a67da0 | SHARED_HEADER_AVAILABLE CVolume (engine/CVolume.h) | -
+009f33e0 | SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h); SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h); SHARED_HEADER_AVAILABLE CSurfaceLockedRect (engine/CSurfaceLockedRect.h) | -
+009f40a0 | - | -
+009f3b00 | - | -
+004aaa70 | GENERIC_STRUCT module=CScriptThing | -
+004aaad0 | GENERIC_STRUCT module=CScriptThing | -
+004aaaf0 | GENERIC_STRUCT module=CScriptThing | -
+004aab10 | GENERIC_STRUCT module=CScriptThing | -
+004aab30 | GENERIC_STRUCT module=CScriptThing | -
+004aab50 | GENERIC_STRUCT module=CScriptThing | -
+004aab70 | GENERIC_STRUCT module=CScriptThing | -
+004aab90 | GENERIC_STRUCT module=CScriptThing | -
+004aabb0 | GENERIC_STRUCT module=CScriptThing | -
+004aabd0 | GENERIC_STRUCT module=CScriptThing | -
+004aabf0 | GENERIC_STRUCT module=CScriptThing | -
+004aac80 | GENERIC_STRUCT module=CScriptThing | -
+004aadc0 | GENERIC_STRUCT module=CScriptThing | -
+004aade0 | GENERIC_STRUCT module=CScriptThing | -
+004aae00 | GENERIC_STRUCT module=CScriptThing | -
+004aae20 | GENERIC_STRUCT module=CScriptThing | -
+004aae40 | GENERIC_STRUCT module=CScriptThing | -
+004aae60 | GENERIC_STRUCT module=CScriptThing | -
+004aae80 | GENERIC_STRUCT module=CScriptThing | -
+004aaea0 | GENERIC_STRUCT module=CScriptThing | -
+004aaec0 | GENERIC_STRUCT module=CScriptThing | -
+004aaf00 | GENERIC_STRUCT module=CScriptThing | -
+004aaf20 | GENERIC_STRUCT module=CScriptThing | -
+004aafa0 | GENERIC_STRUCT module=CScriptThing | -
+004aafc0 | GENERIC_STRUCT module=CScriptThing | -
+004ab020 | GENERIC_STRUCT module=CScriptThing | -
+004ab080 | GENERIC_STRUCT module=CScriptThing | -
+004ab110 | GENERIC_STRUCT module=CScriptThing | -
