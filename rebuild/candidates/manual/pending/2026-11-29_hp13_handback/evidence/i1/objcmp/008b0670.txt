@@ -1,0 +1,5 @@
+graded False ?M@C_008b0670@@QAEKXZ -> ?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ??C?$CDefPointer@$$CBVCCombatSequenceDef@@@@QBEPBVCCombatSequenceDef@@XZ - -> pickany/code
+DEF ?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ - -> strong/code
+DEF ?M@C_008b0670@@QAEKXZ strong/code -> -

@@ -1,0 +1,6 @@
+## set 0: 9 objects, duplicates 1 
+  DUP ?Run@T@@QAEXXZ 00437880.obj 00437830.obj;
+## set 1: 10 objects, duplicates 1 
+  DUP ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ planted_00643e52.obj 00643e52.obj;
+## added by set 1: 1
+  NEWDUP ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ planted_00643e52.obj 00643e52.obj;

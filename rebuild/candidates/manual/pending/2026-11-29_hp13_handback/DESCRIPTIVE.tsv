@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+REMOVE	009f2e40	?Swizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z	best-evidence:pdb-object-order	RHP12-1 / RHP10-8: with unit hp13_small_0082cd00 0x009F2E70 reads agree_pdb in the dry run (its last stand-in binder respelled), so the bracket is landed; compare: evidence/tracker/final_desc.tsv (agree_descriptive -> agree_pdb). Lands with that unit
+REMOVE	009f2e50	?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z	best-evidence:pdb-object-order	as 0x009F2E40

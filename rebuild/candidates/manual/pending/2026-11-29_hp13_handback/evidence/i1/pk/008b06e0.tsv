@@ -1,0 +1,3 @@
+# leaf ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCombatSequenceDef@@@@QBEPBVCCombatSequenceDef@@XZ

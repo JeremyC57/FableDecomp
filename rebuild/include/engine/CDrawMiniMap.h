@@ -88,6 +88,16 @@ public:
     // UpdateMiniMapMarkers' tail jump through PDrawMiniMap (+0x160). Declaration only; no layout change.
     void UpdateMarkers(bool);                                            // 0x00643E9A
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP13_DECLS
+    // HP13 opt-in (2026-11-29, RHP12-3 / RHP7-6): add-only declarations of non-virtual members, each spelled character for character in
+    // Ego_r.pdb and FableWin.pdb (the CPlayerGui MiniMap forwards at 0x00437830 / 0x00437840 / 0x00437860 / 0x00437880 / 0x004378D0 call
+    // them through PDrawMiniMap +0x160). Declarations only; no layout change.
+    bool IsFinishedOpening() const;                                      // 0x00644179 ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+    bool IsFinishedClosing() const;                                      // 0x006441BE ?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+    bool IsActive() const;                                               // 0x00643E09 ?IsActive@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+    unsigned char GetRingAlpha() const;                                  // 0x00643E52 ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ
+    void ToggleCentering();                                              // 0x0064E019 ?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ
+#endif
 protected:
     unsigned char MiniMap[0xc0];                                         // +0x28 CMiniMapDisplay
     bool          Enabled;                                               // +0xe8
@@ -146,6 +156,6 @@ protected:
     std::vector<std::pair<C3DVector, CCharString> > RegionExits;         // +0x154
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawMiniMap) == 0x160);
+FABLE_STATIC_ASSERT_AT(149, sizeof(NPlayerGui::CDrawMiniMap) == 0x160);   // HP13: pinned to its HEAD line (the HP13_DECLS block above moved it)
 #endif
 #endif // FABLE_ENGINE_CDRAWMINIMAP_H

@@ -11,9 +11,9 @@
 //   "no module". STLport's map::find calls the out-of-line member-template _Rb_tree::find 0x008B24A0 (hidden iterator result, key by reference);
 //   the node is compared with end() (the header) and the module (+0x14) with null before the `__fastcall` call (ecx = the creature,
 //   edx = the target, FableWin.pdb's protected inline GetCreature / GetTarget accessors).
-// Layout: CCombatSequenceBase and CCombatSequenceDef have no shared header (both are quarantined; the landed rows 0x008B0B60 / 0x006F1770
+// Layout: CCombatSequenceBase is modelled locally (HP13: CCombatSequenceDef now from engine/CCombatSequenceDef.h; the landed rows 0x008B0B60 / 0x006F1770
 //   model them locally): CCombatSequenceBase with its Ego_r members at retail offsets, the STLport vector as opaque storage, its static
-//   maps and their Ego_d typedefs; CCombatSequenceDef with the three module types only.
+//   maps and their Ego_d typedefs; formerly CCombatSequenceDef with the three module types only.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL
 #include "stlport/fable_containers.h"
@@ -26,13 +26,8 @@ enum ECombatSequenceIsValidType;
 enum ECombatSequenceOnStartModuleType;
 enum ECombatSequenceOnStopModuleType;
 
-class CCombatSequenceDef : public CDefClassBase {           // no shared header (engine/CCombatSequenceDef.h is quarantined)
-public:
-    unsigned char _pad[0x48 - sizeof(CDefClassBase)];
-    ECombatSequenceIsValidType       IsValidType;           // +0x48 (Ego_r +0x4C)
-    ECombatSequenceOnStartModuleType OnStartType;           // +0x4C
-    ECombatSequenceOnStopModuleType  OnStopType;            // +0x50
-};
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF                       // HP13 (RHP12-2): the class from its generated header (Ego_r.pdb layout at retail offsets)
+#include "engine/CCombatSequenceDef.h"
 
 class CCombatSequenceBase {                                 // vtable 0x01278FEC; no shared header (engine/CCombatSequenceBase.h is quarantined)
 public:

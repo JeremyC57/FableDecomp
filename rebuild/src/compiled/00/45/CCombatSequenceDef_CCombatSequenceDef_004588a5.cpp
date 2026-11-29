@@ -4,36 +4,12 @@
 //   (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??0CCombatSequenceDef@@QAE@XZ.
 // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ), the shared
 //   engine/CParentDefClassBase.h retail model.
-// Layout: Ego_r.pdb CCombatSequenceDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
-//   are smaller than the Ego_r Dinkumware ones). No engine header models CCombatSequenceDef, so it is declared here.
+// Layout: engine/CCombatSequenceDef.h (FABLE_RETAIL_CCOMBATSEQUENCEDEF): the Ego_r.pdb CCombatSequenceDef members at the retail offsets
+//   (the retail CParentDefClassBase is 0x39 bytes and STLport containers are smaller than the Ego_r Dinkumware ones). HP13 (2026-11-29,
+//   RHP12-2): was a row-local model of the same class text; the header carries it now.
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-#include "stlport/fable_containers.h"
-#include "engine/EActionRegisteredType.h"
-class CPersistContext;
-enum ECombatSequenceInterruptionType { };                                   // enumerators not needed here (no engine header)
-enum ECombatSequenceIsValidType { };                                   // enumerators not needed here (no engine header)
-enum ECombatSequenceOnStartModuleType { };                                   // enumerators not needed here (no engine header)
-enum ECombatSequenceOnStopModuleType { };                                   // enumerators not needed here (no engine header)
-enum ECombatSequenceType { };                                   // enumerators not needed here (no engine header)
-
-class CCombatSequenceDef : public CParentDefClassBase {
-public:
-    static CDefClassBase* FABLE_FASTCALL Alloc();
-    CCombatSequenceDef();                                   // 0x004588A5
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    long ValidCombatZones;
-    ECombatSequenceType Type;
-    ECombatSequenceInterruptionType InterruptionType;
-    ECombatSequenceIsValidType IsValidType;
-    ECombatSequenceOnStartModuleType OnStartType;
-    ECombatSequenceOnStopModuleType OnStopType;
-    std::vector<EActionRegisteredType> ActionList;
-    float SecondsToPredictTargetPosition;
-    bool PreferIfValid;
-};
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#include "engine/CCombatSequenceDef.h"
 
 CCombatSequenceDef::CCombatSequenceDef()
 {

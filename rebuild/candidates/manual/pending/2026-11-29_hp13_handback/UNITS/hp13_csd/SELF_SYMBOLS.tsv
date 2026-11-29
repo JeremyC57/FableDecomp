@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given
+004588a5	??0CCombatSequenceDef@@QAE@XZ	RELOCATION_MATCH	??0CCombatSequenceDef@@QAE@XZ
+004588c2	?GetSizeofClass@CCombatSequenceDef@@UAEKXZ	MATCH	?GetSizeofClass@CCombatSequenceDef@@UAEKXZ
+00461d4b	?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z
+008b07e0	?IsValid@CCombatSequenceGeneric@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequenceGeneric@@UBE_NXZ
+008b0830	?OnStart@CCombatSequenceGeneric@@MAEXXZ	RELOCATION_MATCH	?OnStart@CCombatSequenceGeneric@@MAEXXZ
+008b0870	?OnStop@CCombatSequenceGeneric@@MAEXXZ	RELOCATION_MATCH	?OnStop@CCombatSequenceGeneric@@MAEXXZ

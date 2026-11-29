@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+0082cd00	??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00b67920	??1CEngineLandscapeRenderer@@UAE@XZ	RELOCATION_MATCH	??1CEngineLandscapeRenderer@@UAE@XZ
+00b69000	??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z	RELOCATION_MATCH	??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z

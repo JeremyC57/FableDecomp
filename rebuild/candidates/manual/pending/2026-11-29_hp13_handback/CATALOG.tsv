@@ -1,0 +1,5 @@
+address	field	old	new	note
+00437830	auto-re-candidates name	_global::Forward_IsFinishedOpening_via0x160_00437830	CPlayerGui::IsMiniMapFinishedOpening	unit hp13_minimap_a; without it the tracker reads 0x00437830 catalog_standin (evidence/tracker/nocat.tsv), with it agree_pdb (final.tsv); apply before the tracker compare (RHP8-7)
+00437830	Module	_global	CPlayerGui	same unit; RHP6-7 (the source file keeps its name)
+00437880	Module	_global	CPlayerGui	unit hp13_minimap_b; the auto-re name already reads CPlayerGui::GetMiniMapRingAlpha
+00643e52	Module	CDrawMiniMap	NPlayerGui::CDrawMiniMap	unit hp13_minimap_b; the auto-re name already reads NPlayerGui::CDrawMiniMap::GetRingAlpha

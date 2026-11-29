@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+004588a5	ACCEPT	-	??0CCombatSequenceDef@@QAE@XZ	HP13 item 1: CCombatSequenceDef row-local model -> engine/CCombatSequenceDef.h (RHP12-2), object unchanged
+004588c2	ACCEPT	?CCombatSequenceDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CCombatSequenceDef@@UAEKXZ	HP13 item 1: CCombatSequenceDef row-local model -> engine/CCombatSequenceDef.h (RHP12-2), object unchanged
+00461d4b	ACCEPT	?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z	?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z	HP13 item 1: CCombatSequenceDef row-local model -> engine/CCombatSequenceDef.h (RHP12-2), object unchanged
+008b07e0	ACCEPT	-	?IsValid@CCombatSequenceGeneric@@UBE_NXZ	HP13 item 1: CCombatSequenceDef row-local model -> engine/CCombatSequenceDef.h (RHP12-2), object unchanged
+008b0830	ACCEPT	-	?OnStart@CCombatSequenceGeneric@@MAEXXZ	HP13 item 1: CCombatSequenceDef row-local model -> engine/CCombatSequenceDef.h (RHP12-2), object unchanged
+008b0870	ACCEPT	-	?OnStop@CCombatSequenceGeneric@@MAEXXZ	HP13 item 1: CCombatSequenceDef row-local model -> engine/CCombatSequenceDef.h (RHP12-2), object unchanged

@@ -294,7 +294,7 @@ CCombatAction_WillShieldInto	CCombatAction_WillShieldInto.h	284	2	OK	0 retail fi
 CCombatDialogueDef	_quarantine/CCombatDialogueDef.h	140	20	QUARANTINED	1 conflict(s) in 1 file(s) vs 0 agreeing
 CCombatSequence2StrikeCombo	CCombatSequence2StrikeCombo.h	40	0	OK	1 retail files
 CCombatSequenceBase	_quarantine/CCombatSequenceBase.h	40	7	QUARANTINED	1 conflict(s) in 1 file(s) vs 1 agreeing
-CCombatSequenceDef	_quarantine/CCombatSequenceDef.h	104	9	QUARANTINED	1 conflict(s) in 1 file(s) vs 0 agreeing
+CCombatSequenceDef	CCombatSequenceDef.h	104	9	OK	0 retail files
 CCombatSequenceGeneric	CCombatSequenceGeneric.h	44	2	OK	4 retail files
 CCombatSequenceJacksCombo	CCombatSequenceJacksCombo.h	40	0	OK	0 retail files
 CCombatSequenceNonInterruptable2StrikeCombo	CCombatSequenceNonInterruptable2StrikeCombo.h	40	0	OK	0 retail files

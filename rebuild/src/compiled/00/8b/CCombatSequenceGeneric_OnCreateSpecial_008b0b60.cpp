@@ -51,11 +51,8 @@ public:
     CCountedPointer<CCombatActionBase> CreatureAction;      // +0x00
 };
 
-class CCombatSequenceDef : public CDefClassBase {
-public:
-    unsigned char _pad[0x54 - sizeof(CDefClassBase)];
-    std::vector<EActionRegisteredType> ActionList;          // +0x54
-};
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF                       // HP13 (RHP12-2): the class from its generated header (Ego_r.pdb layout at retail offsets)
+#include "engine/CCombatSequenceDef.h"
 
 class CCombatSequenceBase {
 public:

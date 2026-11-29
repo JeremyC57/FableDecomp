@@ -1,0 +1,73 @@
+i1	004588a5	??0CParentDefClassBase@@QAE@XZ	00430370	??0CParentDefClassBase@@QAE@XZ	split_fixable	SELF
+i1	004588a5	??_7CCombatSequenceDef@@6B@	01234bbc	-	closed	NO_SELF
+i1	004588a5	-	-	-	-	pairs_same hard_new=0
+i1	004588c2	-	-	-	-	pairs_same hard_new=0
+i1	00461d4b	??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z	00461d50	??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z	closed	SELF
+i1	00461d4b	-	-	-	-	pairs_same hard_new=0
+i1	008b0660	-	-	-	-	pairs_same hard_new=0
+i1	008b0670	-	-	-	-	pairs_same hard_new=0
+i1	008b0680	-	-	-	-	pairs_same hard_new=0
+i1	008b06b0	-	-	-	-	pairs_same hard_new=0
+i1	008b0700	??0CCharString@@QAE@ABV0@@Z	0099ec30	??0CCharString@@QAE@ABV0@@Z	split_fixable	SELF
+i1	008b0700	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+i1	008b0700	?GDefStringTable@@3VCDefStringTable@@A	013ca828	-	split_fixable	NO_SELF
+i1	008b0700	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	009d49b0	-	split_fixable	NO_SELF
+i1	008b0700	-	-	-	-	pairs_same hard_new=0
+i1	008b0690	-	-	-	-	pairs_same hard_new=0
+i1	008b06e0	?ConstantFPS@CMainGameComponent@@1JA	01375550	-	split_fixable	NO_SELF
+i1	008b06e0	__ftol2	00bfea70	-	closed	NO_SELF
+i1	008b06e0	-	-	-	-	pairs_same hard_new=0
+i1	008b07e0	??$find@W4ECombatSequenceIsValidType@@@?$_Rb_tree@W4ECombatSequenceIsValidType@@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceIsValidType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceIsValidType@@@Z	008b2400	-	closed	NO_SELF
+i1	008b07e0	?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceIsValidType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@4@@std@@A	013bafa8	-	closed	NO_SELF
+i1	008b07e0	-	-	-	-	pairs_same hard_new=0
+i1	008b0830	??$find@W4ECombatSequenceOnStartModuleType@@@?$_Rb_tree@W4ECombatSequenceOnStartModuleType@@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceOnStartModuleType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceOnStartModuleType@@@Z	008b2450	-	closed	NO_SELF
+i1	008b0830	?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStartModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A	013bafb4	-	closed	NO_SELF
+i1	008b0830	-	-	-	-	pairs_same hard_new=0
+i1	008b0870	??$find@W4ECombatSequenceOnStopModuleType@@@?$_Rb_tree@W4ECombatSequenceOnStopModuleType@@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceOnStopModuleType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceOnStopModuleType@@@Z	008b24a0	-	closed	NO_SELF
+i1	008b0870	?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStopModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A	013bafc0	-	closed	NO_SELF
+i1	008b0870	-	-	-	-	pairs_same hard_new=0
+i1	0082cd00	??4CSurface@@QAEAAV0@ABV0@@Z	009f2e70	??4CSurface_Methods@@QAEAAU0@ABVCSurface@@@Z	split_fixable	DIFF_AT_LANDED
+i1	0082cd00	??4CTexture@@QAEABV0@ABV0@@Z	009fa1c0	-	closed	NO_SELF
+i1	0082cd00	??4SMember0C_30@@QAEAAU0@ABU0@@Z	0045baaa	??4?$vector@VCRGBColour@@@std@@QAEAAV01@ABV01@@Z	split_fixable	DIFF_AT_LANDED
+i1	0082cd00	??4SMember0C_8@@QAEAAU0@ABU0@@Z	0082c980	??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z	split_fixable	DIFF_AT_LANDED
+i1	0082cd00	-	-	-	-	pairs_differ hard_new=0
+i1	00b67920	??1CBaseClassNonCopyable@@MAE@XZ	0099a300	-	split_pdb_multi	NO_SELF
+i1	00b67920	??1CEngineComponent@@UAE@XZ	00b59730	??1CEngineComponent@@QAE@XZ	split_fixable	DIFF_AT_LANDED
+i1	00b67920	??1CEngineLandscapeMeshBuilder@@UAE@XZ	00be2b20	-	closed	NO_SELF
+i1	00b67920	??_7CEngineLandscapeRenderer@@6B@	012a2b54	-	closed	NO_SELF
+i1	00b67920	??_7CIndexBuffer@@6B@	0129ef2c	-	closed	NO_SELF
+i1	00b67920	??_7CMovableResource@@6B@	0129b860	-	split_fixable	NO_SELF
+i1	00b67920	??_7CPixelShader@@6B@	0129a054	-	split_fixable	NO_SELF
+i1	00b67920	??_7CShaderBase@@6B@	0129a030	-	split_fixable	NO_SELF
+i1	00b67920	??_7CVertexShader@@6B@	0129b3d0	-	split_fixable	NO_SELF
+i1	00b67920	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	01436e8c	-	split_fixable	NO_SELF
+i1	00b67920	?Uninitialise@CIndexBuffer@@QAEXXZ	00ac1ee0	-	closed	NO_SELF
+i1	00b67920	?Uninitialise@CTexture@@QAEXXZ	009f9f70	-	closed	NO_SELF
+i1	00b67920	_free	00bfea14	-	closed	NO_SELF
+i1	00b67920	-	-	-	-	pairs_same hard_new=0
+i1	00b69000	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	-	split_fixable	NO_SELF
+i1	00b69000	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	split_fixable	SELF
+i1	00b69000	??0CEngineComponent@@QAE@XZ	00b59710	??0CEngineComponent@@QAE@XZ	split_fixable	SELF
+i1	00b69000	??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z	00bd9fd0	??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z	closed	SELF
+i1	00b69000	??0CEngineLandscapeMeshBuilder@@QAE@XZ	00be32a0	??0CEngineLandscapeMeshBuilder@@QAE@XZ	closed	SELF
+i1	00b69000	??0CIndexBuffer@@QAE@XZ	00ac1ec0	-	closed	NO_SELF
+i1	00b69000	??0CPixelShader@@QAE@XZ	00a5ec00	-	closed	NO_SELF
+i1	00b69000	??0CVertexShader@@QAE@XZ	00a62fb0	-	closed	NO_SELF
+i1	00b69000	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+i1	00b69000	??2@YAPAXI@Z	00bfea1a	-	closed	NO_SELF
+i1	00b69000	??_7CEngineLandscapeRenderer@@6B@	012a2b54	-	closed	NO_SELF
+i1	00b69000	??_7CLandscapeGPUUpdateQueue@@6B@	012a2b1c	-	closed	NO_SELF
+i1	00b69000	??_7CLandscapePatchTesselator@@6B@	012a2b3c	-	closed	NO_SELF
+i1	00b69000	??_7CPixelShader@@6B@	0129a054	-	split_fixable	NO_SELF
+i1	00b69000	??_7CShaderBase@@6B@	0129a030	-	split_fixable	NO_SELF
+i1	00b69000	??_7CVertexShader@@6B@	0129b3d0	-	split_fixable	NO_SELF
+i1	00b69000	?BuildBlendingTables@CEngineLandscapeRenderer@@AAEXXZ	00b67270	-	closed	NO_SELF
+i1	00b69000	?BuildThemes@CEngineLandscapeRenderer@@AAEXXZ	00b687d0	?BuildThemes@CEngineLandscapeRenderer@@QAEXXZ	closed	DIFF_AT_LANDED
+i1	00b69000	?CalcForegroundFadeFactors@CEngineLandscapeRenderer@@QAEXXZ	00b671e0	?CalcForegroundFadeFactors@CEngineLandscapeRenderer@@QAEXXZ	closed	SELF
+i1	00b69000	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	01436e1c	-	split_fixable	NO_SELF
+i1	00b69000	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	01436e98	-	split_fixable	NO_SELF
+i1	00b69000	?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z	00a5d720	-	closed	NO_SELF
+i1	00b69000	?GetPixelShaderVersion@CDisplayManager@@QBEKXZ	009bee00	-	closed	NO_SELF
+i1	00b69000	?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z	00a5d5f0	-	split_fixable	NO_SELF
+i1	00b69000	?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z	00b6cbd0	-	closed	NO_SELF
+i1	00b69000	-	-	-	-	pairs_same hard_new=0

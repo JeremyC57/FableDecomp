@@ -1,0 +1,2 @@
+graded True ?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 5 5

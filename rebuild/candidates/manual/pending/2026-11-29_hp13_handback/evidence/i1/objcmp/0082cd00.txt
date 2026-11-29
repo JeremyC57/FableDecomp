@@ -1,0 +1,4 @@
+graded True ??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+leaf_raw_equal True leaf_masked_equal True 127 127
+UND ??4CSurface@@QAEAAV0@ABV0@@Z - new
+UND ??4SMember10_14@@QAEAAU0@ABU0@@Z head -

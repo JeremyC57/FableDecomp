@@ -1,0 +1,12 @@
+graded True ??1CEngineLandscapeRenderer@@UAE@XZ
+leaf_raw_equal True leaf_masked_equal True 1294 1294
+UND ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z head -
+UND ?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z - new
+UND ?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ head -
+UND ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ - new
+UND ?LoadNewScene@CEngineComponent@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z head -
+UND ?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z - new
+UND ?OnReleaseDefaultPoolResources@CEngineComponent@@UAEXXZ head -
+UND ?OnReleaseDefaultPoolResources@CEngineLandscapeRenderer@@UAEXXZ - new
+UND ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z head -
+UND ?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z - new

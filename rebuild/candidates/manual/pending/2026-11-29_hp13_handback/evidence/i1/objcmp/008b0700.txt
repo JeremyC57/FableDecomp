@@ -1,0 +1,5 @@
+graded False ?GetName@CCombatSequenceGeneric_Retail@@UAE?AVCCharString@@XZ -> ?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 69 69
+DEF ??C?$CDefPointer@$$CBVCCombatSequenceDef@@@@QBEPBVCCombatSequenceDef@@XZ - -> pickany/code
+DEF ?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ - -> strong/code
+DEF ?GetName@CCombatSequenceGeneric_Retail@@UAE?AVCCharString@@XZ strong/code -> -

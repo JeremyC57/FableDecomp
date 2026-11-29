@@ -1,0 +1,7 @@
+graded False ?IsSequenceWithActions@CCombatSequenceGeneric_Retail@@UAE_NXZ -> ?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 34 34
+DEF ??C?$CDefPointer@$$CBVCCombatSequenceDef@@@@QBEPBVCCombatSequenceDef@@XZ - -> pickany/code
+DEF ?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ - -> strong/code
+DEF ?IsSequenceWithActions@CCombatSequenceGeneric_Retail@@UAE_NXZ strong/code -> -
+DEF ?begin@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QBEPBW4EActionRegisteredType@@XZ - -> pickany/code
+DEF ?end@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QBEPBW4EActionRegisteredType@@XZ - -> pickany/code

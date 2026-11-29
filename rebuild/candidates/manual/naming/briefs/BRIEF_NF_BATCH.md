@@ -907,3 +907,9 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       grouped census returns the same hits. Censuses already run in full stand.
     - R507-4: self_symbols.tsv is a fallback and can lag the tree. Take a row's self from its `// Leaf:` line, or from the tracker's rec
       dump, never from self_symbols.tsv alone.
+  - **RHP13 (HP13; coordinator, 2026-11-29):**
+    - RHP13-1: a new header may land while rows that are already HEADER_POLICY at HEAD only gain one more SHARED_HEADER_AVAILABLE line
+      for it. "Not worse" is per verdict, and none of them flips. They go to DEBT_BY_CLASS, and their ports go to the next header brief.
+    - RHP13-2: R502-2 stops a row gaining a claim on an object with a non-retail leaf copy. A port whose new object is byte- and
+      symbol-identical to HEAD's (sections and `.drectve` included, rechecked by the coordinator) and whose tracker rec does not move
+      gains none, so it lands. The copy's hold line stays, with the copy's route.

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008b0b60   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+008b0b60   RELOCATION_MATCH PASS   OnCreateSpecial
+
+WINS: 1
+  008b0b60 RELOCATION_MATCH CCombatSequenceGeneric::?OnCreateSpecial@CCombatSequenceGeneric@@UAEXABV?$map@VCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@5@@std@@@Z

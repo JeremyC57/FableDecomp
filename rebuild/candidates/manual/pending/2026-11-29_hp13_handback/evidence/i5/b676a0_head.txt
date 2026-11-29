@@ -1,0 +1,2 @@
+00b676a0   RELOCATION_MATCH PASS   OnReleaseDefaultPoolResources
+  00b676a0 RELOCATION_MATCH CEngineLandscapeRenderer::?OnReleaseDefaultPoolResources@CEngineLandscapeRenderer@@UAEXXZ

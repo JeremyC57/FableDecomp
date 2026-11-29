@@ -1,0 +1,11 @@
+i2	00644179	?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ	0049e9f0	?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ	closed	SELF
+i2	00644179	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	0048da30	?IsOpen@CFadeInFadeOutBase_Methods@@QAEJXZ	split_fixable	DIFF_AT_LANDED
+i2	00644179	?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ	004a9210	-	split_fixable	NO_SELF
+i2	00644179	-	-	-	-	pairs_same hard_new=0
+i2	00437830	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00644179	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QAE_NXZ	closed	DIFF_AT_LANDED
+i2	00437830	-	-	-	-	pairs_differ hard_new=0
+i2	00437880	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	00643e52	?GetRingAlpha@@YIEPAD@Z	closed	DIFF_AT_LANDED
+i2	00437880	-	-	-	-	pairs_differ hard_new=0
+i2	00643e52	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	004348d0	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	split_fixable	SELF
+i2	00643e52	__ftol2	00bfea70	-	closed	NO_SELF
+i2	00643e52	-	-	-	-	pairs_same hard_new=0

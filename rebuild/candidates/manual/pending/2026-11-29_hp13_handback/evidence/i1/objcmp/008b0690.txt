@@ -1,0 +1,5 @@
+graded False ?M@S@@QAEDXZ -> ?IsToPreferSequenceWhenValid@CCombatSequenceGeneric@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ??C?$CDefPointer@$$CBVCCombatSequenceDef@@@@QBEPBVCCombatSequenceDef@@XZ - -> pickany/code
+DEF ?IsToPreferSequenceWhenValid@CCombatSequenceGeneric@@UBE_NXZ - -> strong/code
+DEF ?M@S@@QAEDXZ strong/code -> -

@@ -1,0 +1,12 @@
+SYMS_DIFF 10
+< ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z
+> ?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z
+< ?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ
+> ?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ
+< ?LoadNewScene@CEngineComponent@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+< ?OnReleaseDefaultPoolResources@CEngineComponent@@UAEXXZ
+> ?LoadNewScene@CEngineLandscapeRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+> ?OnReleaseDefaultPoolResources@CEngineLandscapeRenderer@@UAEXXZ
+< ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z
+> ?Render@CEngineLandscapeRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+SECTIONS_DIFF 10

@@ -727,5 +727,5 @@ date	account	item	kind	status	note
 2026-11-29	A	NF506 scale the virtual-letter respells, tp datum binders, F2 as Option S, witness-pass follow-ups	naming	done	handed back 2026-11-29 (pending/2026-11-29_nf506_handback); landing by batch; agent NF506
 2026-11-29	A	HP12 CGameScriptThing holds, CCombatSequenceGeneric / CScriptGameResourceObjectScriptedThing rows, 0x009F2E70 Option S, CPlayerGui MiniMap rows	headers	done	handed back 2026-11-29 (pending/2026-11-29_hp12_handback); was: agent HP12, the only agent editing rebuild/include
 2026-11-29	A	NF507 Q -> U caller wave, V5, destructor letters, second tp-binder shape, F3, 0x00B7F3B0 copy, toolkit fixes	naming	done	agent NF507
-2026-11-29	A	HP13 CCombatSequenceDef header and rows, MiniMap route, GetScriptThing unit, CTCPhysicsBase slot list, small items	headers	claimed	agent HP13, the only agent editing rebuild/include
+2026-11-29	A	HP13 CCombatSequenceDef header and rows, MiniMap route, GetScriptThing unit, CTCPhysicsBase slot list, small items	headers	done	agent HP13, the only agent editing rebuild/include
 2026-11-29	A	NF508 grouped census (R507-3), tavern unit, V5_hold, P3-shape datums, destructor pilot, vorbis_ftoi, 0x00B7F3B0	naming	claimed	agent NF508

@@ -1,0 +1,6 @@
+engine/CDrawMiniMap.h                              pinned 0
+total pinned 0
+engine/CPlayerGui.h                                pinned 0
+total pinned 0
+      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/work/inc_head/engine/CCombatSequenceDef.h'

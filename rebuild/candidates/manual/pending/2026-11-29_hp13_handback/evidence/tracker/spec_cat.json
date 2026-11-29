@@ -1,0 +1,710 @@
+{
+ "units": [
+  {
+   "addr": "004588a5",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/004588a5.cpp",
+   "relpairs_old": [
+    [
+     "??0CParentDefClassBase@@QAE@XZ",
+     "00430370"
+    ],
+    [
+     "??_7CCombatSequenceDef@@6B@",
+     "01234bbc"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??0CParentDefClassBase@@QAE@XZ",
+     "00430370"
+    ],
+    [
+     "??_7CCombatSequenceDef@@6B@",
+     "01234bbc"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "??0CCombatSequenceDef@@QAE@XZ"
+  },
+  {
+   "addr": "004588c2",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/004588c2.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?CCombatSequenceDef_GetSizeofClass@@YIHXZ",
+   "new_symbol": "?GetSizeofClass@CCombatSequenceDef@@UAEKXZ"
+  },
+  {
+   "addr": "00461d4b",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/00461d4b.cpp",
+   "relpairs_old": [
+    [
+     "??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z",
+     "00461d50"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z",
+     "00461d50"
+    ]
+   ],
+   "head_symbol": "?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z",
+   "new_symbol": "?Copy@CCombatSequenceDef@@UAEXPBVCDefClassBase@@@Z"
+  },
+  {
+   "addr": "008b07e0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b07e0.cpp",
+   "relpairs_old": [
+    [
+     "??$find@W4ECombatSequenceIsValidType@@@?$_Rb_tree@W4ECombatSequenceIsValidType@@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceIsValidType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceIsValidType@@@Z",
+     "008b2400"
+    ],
+    [
+     "?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceIsValidType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@4@@std@@A",
+     "013bafa8"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??$find@W4ECombatSequenceIsValidType@@@?$_Rb_tree@W4ECombatSequenceIsValidType@@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceIsValidType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceIsValidType@@@Z",
+     "008b2400"
+    ],
+    [
+     "?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceIsValidType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@4@@std@@A",
+     "013bafa8"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "?IsValid@CCombatSequenceGeneric@@UBE_NXZ"
+  },
+  {
+   "addr": "008b0830",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b0830.cpp",
+   "relpairs_old": [
+    [
+     "??$find@W4ECombatSequenceOnStartModuleType@@@?$_Rb_tree@W4ECombatSequenceOnStartModuleType@@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceOnStartModuleType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceOnStartModuleType@@@Z",
+     "008b2450"
+    ],
+    [
+     "?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStartModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A",
+     "013bafb4"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??$find@W4ECombatSequenceOnStartModuleType@@@?$_Rb_tree@W4ECombatSequenceOnStartModuleType@@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceOnStartModuleType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceOnStartModuleType@@@Z",
+     "008b2450"
+    ],
+    [
+     "?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStartModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A",
+     "013bafb4"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "?OnStart@CCombatSequenceGeneric@@MAEXXZ"
+  },
+  {
+   "addr": "008b0870",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b0870.cpp",
+   "relpairs_old": [
+    [
+     "??$find@W4ECombatSequenceOnStopModuleType@@@?$_Rb_tree@W4ECombatSequenceOnStopModuleType@@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceOnStopModuleType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceOnStopModuleType@@@Z",
+     "008b24a0"
+    ],
+    [
+     "?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStopModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A",
+     "013bafc0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??$find@W4ECombatSequenceOnStopModuleType@@@?$_Rb_tree@W4ECombatSequenceOnStopModuleType@@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@U?$less@W4ECombatSequenceOnStopModuleType@@@3@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@2@@1@ABW4ECombatSequenceOnStopModuleType@@@Z",
+     "008b24a0"
+    ],
+    [
+     "?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStopModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A",
+     "013bafc0"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "?OnStop@CCombatSequenceGeneric@@MAEXXZ"
+  },
+  {
+   "addr": "0082cd00",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/0082cd00.cpp",
+   "relpairs_old": [
+    [
+     "??4CTexture@@QAEABV0@ABV0@@Z",
+     "009fa1c0"
+    ],
+    [
+     "??4SMember0C_30@@QAEAAU0@ABU0@@Z",
+     "0045baaa"
+    ],
+    [
+     "??4SMember0C_8@@QAEAAU0@ABU0@@Z",
+     "0082c980"
+    ],
+    [
+     "??4SMember10_14@@QAEAAU0@ABU0@@Z",
+     "009f2e70"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??4CSurface@@QAEAAV0@ABV0@@Z",
+     "009f2e70"
+    ],
+    [
+     "??4CTexture@@QAEABV0@ABV0@@Z",
+     "009fa1c0"
+    ],
+    [
+     "??4SMember0C_30@@QAEAAU0@ABU0@@Z",
+     "0045baaa"
+    ],
+    [
+     "??4SMember0C_8@@QAEAAU0@ABU0@@Z",
+     "0082c980"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z"
+  },
+  {
+   "addr": "008b0660",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b0660.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?M@C_008b0660@@QAEKXZ",
+   "new_symbol": "?GetZone@CCombatSequenceGeneric@@MBEKXZ"
+  },
+  {
+   "addr": "008b0670",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b0670.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?M@C_008b0670@@QAEKXZ",
+   "new_symbol": "?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ"
+  },
+  {
+   "addr": "008b0680",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b0680.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?M@C_008b0680@@QAEKXZ",
+   "new_symbol": "?GetCombatSequenceInterruptionType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceInterruptionType@@XZ"
+  },
+  {
+   "addr": "008b06b0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b06b0.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?IsSequenceWithActions@CCombatSequenceGeneric_Retail@@UAE_NXZ",
+   "new_symbol": "?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ"
+  },
+  {
+   "addr": "008b0700",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b0700.cpp",
+   "relpairs_old": [
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "?GDefStringTable@@3VCDefStringTable@@A",
+     "013ca828"
+    ],
+    [
+     "?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z",
+     "009d49b0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "?GDefStringTable@@3VCDefStringTable@@A",
+     "013ca828"
+    ],
+    [
+     "?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z",
+     "009d49b0"
+    ]
+   ],
+   "head_symbol": "?GetName@CCombatSequenceGeneric_Retail@@UAE?AVCCharString@@XZ",
+   "new_symbol": "?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ"
+  },
+  {
+   "addr": "008b0690",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b0690.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [],
+   "head_symbol": "?M@S@@QAEDXZ",
+   "new_symbol": "?IsToPreferSequenceWhenValid@CCombatSequenceGeneric@@UBE_NXZ"
+  },
+  {
+   "addr": "008b06e0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/008b06e0.cpp",
+   "relpairs_old": [
+    [
+     "?ConstantFPS@CMainGameComponent@@1JA",
+     "01375550"
+    ],
+    [
+     "__ftol2",
+     "00bfea70"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?ConstantFPS@CMainGameComponent@@1JA",
+     "01375550"
+    ],
+    [
+     "__ftol2",
+     "00bfea70"
+    ]
+   ],
+   "head_symbol": "?GetFramesToPredictTargetPosition@CCombatSequenceGeneric_Retail@@QAEJXZ",
+   "new_symbol": "?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ"
+  },
+  {
+   "addr": "00644179",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/00644179.cpp",
+   "relpairs_old": [
+    [
+     "?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ",
+     "0049e9f0"
+    ],
+    [
+     "?IsOpen@CFadeInFadeOutBase@@QBE_NXZ",
+     "0048da30"
+    ],
+    [
+     "?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ",
+     "004a9210"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ",
+     "0049e9f0"
+    ],
+    [
+     "?IsOpen@CFadeInFadeOutBase@@QBE_NXZ",
+     "0048da30"
+    ],
+    [
+     "?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ",
+     "004a9210"
+    ]
+   ],
+   "head_symbol": "?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QAE_NXZ",
+   "new_symbol": "?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ"
+  },
+  {
+   "addr": "00437830",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/00437830.cpp",
+   "relpairs_old": [
+    [
+     "?Run_00644179@Sub@@QAEXXZ",
+     "00644179"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ",
+     "00644179"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "?IsMiniMapFinishedOpening@CPlayerGui@@QBE_NXZ"
+  },
+  {
+   "addr": "00437880",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/00437880.cpp",
+   "relpairs_old": [
+    [
+     "?Run_00643e52@Sub@@QAEXXZ",
+     "00643e52"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ",
+     "00643e52"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ"
+  },
+  {
+   "addr": "00643e52",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/00643e52.cpp",
+   "relpairs_old": [
+    [
+     "?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ",
+     "004348d0"
+    ],
+    [
+     "__ftol2",
+     "00bfea70"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ",
+     "004348d0"
+    ],
+    [
+     "__ftol2",
+     "00bfea70"
+    ]
+   ],
+   "head_symbol": "?GetRingAlpha@@YIEPAD@Z",
+   "new_symbol": "?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ"
+  },
+  {
+   "addr": "00b67920",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/00b67920.cpp",
+   "relpairs_old": [
+    [
+     "??1CBaseClassNonCopyable@@MAE@XZ",
+     "0099a300"
+    ],
+    [
+     "??1CEngineComponent@@UAE@XZ",
+     "00b59730"
+    ],
+    [
+     "??1CEngineLandscapeMeshBuilder@@UAE@XZ",
+     "00be2b20"
+    ],
+    [
+     "??_7CEngineLandscapeRenderer@@6B@",
+     "012a2b54"
+    ],
+    [
+     "??_7CIndexBuffer@@6B@",
+     "0129ef2c"
+    ],
+    [
+     "??_7CMovableResource@@6B@",
+     "0129b860"
+    ],
+    [
+     "??_7CPixelShader@@6B@",
+     "0129a054"
+    ],
+    [
+     "??_7CShaderBase@@6B@",
+     "0129a030"
+    ],
+    [
+     "??_7CVertexShader@@6B@",
+     "0129b3d0"
+    ],
+    [
+     "?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A",
+     "01436e8c"
+    ],
+    [
+     "?Uninitialise@CIndexBuffer@@QAEXXZ",
+     "00ac1ee0"
+    ],
+    [
+     "?Uninitialise@CTexture@@QAEXXZ",
+     "009f9f70"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CBaseClassNonCopyable@@MAE@XZ",
+     "0099a300"
+    ],
+    [
+     "??1CEngineComponent@@UAE@XZ",
+     "00b59730"
+    ],
+    [
+     "??1CEngineLandscapeMeshBuilder@@UAE@XZ",
+     "00be2b20"
+    ],
+    [
+     "??_7CEngineLandscapeRenderer@@6B@",
+     "012a2b54"
+    ],
+    [
+     "??_7CIndexBuffer@@6B@",
+     "0129ef2c"
+    ],
+    [
+     "??_7CMovableResource@@6B@",
+     "0129b860"
+    ],
+    [
+     "??_7CPixelShader@@6B@",
+     "0129a054"
+    ],
+    [
+     "??_7CShaderBase@@6B@",
+     "0129a030"
+    ],
+    [
+     "??_7CVertexShader@@6B@",
+     "0129b3d0"
+    ],
+    [
+     "?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A",
+     "01436e8c"
+    ],
+    [
+     "?Uninitialise@CIndexBuffer@@QAEXXZ",
+     "00ac1ee0"
+    ],
+    [
+     "?Uninitialise@CTexture@@QAEXXZ",
+     "009f9f70"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "??1CEngineLandscapeRenderer@@UAE@XZ"
+  },
+  {
+   "addr": "00b69000",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP13/rows/all/00b69000.cpp",
+   "relpairs_old": [
+    [
+     "??0CBaseClassNonCopyable@@IAE@XZ",
+     "0099a2f0"
+    ],
+    [
+     "??0CCharString@@QAE@PBDJ@Z",
+     "0099ebf0"
+    ],
+    [
+     "??0CEngineComponent@@QAE@XZ",
+     "00b59710"
+    ],
+    [
+     "??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z",
+     "00bd9fd0"
+    ],
+    [
+     "??0CEngineLandscapeMeshBuilder@@QAE@XZ",
+     "00be32a0"
+    ],
+    [
+     "??0CIndexBuffer@@QAE@XZ",
+     "00ac1ec0"
+    ],
+    [
+     "??0CPixelShader@@QAE@XZ",
+     "00a5ec00"
+    ],
+    [
+     "??0CVertexShader@@QAE@XZ",
+     "00a62fb0"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??2@YAPAXI@Z",
+     "00bfea1a"
+    ],
+    [
+     "??_7CEngineLandscapeRenderer@@6B@",
+     "012a2b54"
+    ],
+    [
+     "??_7CLandscapeGPUUpdateQueue@@6B@",
+     "012a2b1c"
+    ],
+    [
+     "??_7CLandscapePatchTesselator@@6B@",
+     "012a2b3c"
+    ],
+    [
+     "??_7CPixelShader@@6B@",
+     "0129a054"
+    ],
+    [
+     "??_7CShaderBase@@6B@",
+     "0129a030"
+    ],
+    [
+     "??_7CVertexShader@@6B@",
+     "0129b3d0"
+    ],
+    [
+     "?BuildBlendingTables@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b67270"
+    ],
+    [
+     "?BuildThemes@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b687d0"
+    ],
+    [
+     "?CalcForegroundFadeFactors@CEngineLandscapeRenderer@@QAEXXZ",
+     "00b671e0"
+    ],
+    [
+     "?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A",
+     "01436e1c"
+    ],
+    [
+     "?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A",
+     "01436e98"
+    ],
+    [
+     "?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z",
+     "00a5d720"
+    ],
+    [
+     "?GetPixelShaderVersion@CDisplayManager@@QBEKXZ",
+     "009bee00"
+    ],
+    [
+     "?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z",
+     "00a5d5f0"
+    ],
+    [
+     "?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z",
+     "00b6cbd0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??0CBaseClassNonCopyable@@IAE@XZ",
+     "0099a2f0"
+    ],
+    [
+     "??0CCharString@@QAE@PBDJ@Z",
+     "0099ebf0"
+    ],
+    [
+     "??0CEngineComponent@@QAE@XZ",
+     "00b59710"
+    ],
+    [
+     "??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z",
+     "00bd9fd0"
+    ],
+    [
+     "??0CEngineLandscapeMeshBuilder@@QAE@XZ",
+     "00be32a0"
+    ],
+    [
+     "??0CIndexBuffer@@QAE@XZ",
+     "00ac1ec0"
+    ],
+    [
+     "??0CPixelShader@@QAE@XZ",
+     "00a5ec00"
+    ],
+    [
+     "??0CVertexShader@@QAE@XZ",
+     "00a62fb0"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??2@YAPAXI@Z",
+     "00bfea1a"
+    ],
+    [
+     "??_7CEngineLandscapeRenderer@@6B@",
+     "012a2b54"
+    ],
+    [
+     "??_7CLandscapeGPUUpdateQueue@@6B@",
+     "012a2b1c"
+    ],
+    [
+     "??_7CLandscapePatchTesselator@@6B@",
+     "012a2b3c"
+    ],
+    [
+     "??_7CPixelShader@@6B@",
+     "0129a054"
+    ],
+    [
+     "??_7CShaderBase@@6B@",
+     "0129a030"
+    ],
+    [
+     "??_7CVertexShader@@6B@",
+     "0129b3d0"
+    ],
+    [
+     "?BuildBlendingTables@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b67270"
+    ],
+    [
+     "?BuildThemes@CEngineLandscapeRenderer@@AAEXXZ",
+     "00b687d0"
+    ],
+    [
+     "?CalcForegroundFadeFactors@CEngineLandscapeRenderer@@QAEXXZ",
+     "00b671e0"
+    ],
+    [
+     "?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A",
+     "01436e1c"
+    ],
+    [
+     "?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A",
+     "01436e98"
+    ],
+    [
+     "?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z",
+     "00a5d720"
+    ],
+    [
+     "?GetPixelShaderVersion@CDisplayManager@@QBEKXZ",
+     "009bee00"
+    ],
+    [
+     "?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@@@Z",
+     "00a5d5f0"
+    ],
+    [
+     "?resize@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXI@Z",
+     "00b6cbd0"
+    ]
+   ],
+   "head_symbol": "-",
+   "new_symbol": "??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z"
+  }
+ ],
+ "catalog": [
+  [
+   "00437830",
+   "CPlayerGui::IsMiniMapFinishedOpening"
+  ]
+ ]
+}

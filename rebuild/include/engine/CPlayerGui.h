@@ -385,6 +385,12 @@ public:
     bool IsMiniMapFinishedOpening() const;                               // 0x00437830
     bool IsMiniMapFinishedClosing() const;                               // 0x00437840
 #endif // FABLE_RETAIL_CPLAYERGUI_MINIMAPREGIONLOAD
+#ifdef FABLE_RETAIL_CPLAYERGUI_HP13_DECLS
+    // HP13 opt-in (2026-11-29, RHP12-3 / RHP7-6): add-only declarations of non-virtual members, each spelled character for character in
+    // Ego_r.pdb and FableWin.pdb: the MiniMap forwards to PDrawMiniMap +0x160 that no other opt-in declares. Declarations only.
+    bool IsMiniMapActive() const;                                        // 0x00437860 ?IsMiniMapActive@CPlayerGui@@QBE_NXZ
+    unsigned char GetMiniMapRingAlpha() const;                           // 0x00437880 ?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_MINIMAPDRAWING
     // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw): Ego_r.pdb 0x0044A510 / FableWin.pdb 0x01A7F700
     // ?IsMiniMapDrawing@CPlayerGui@@QBE_NXZ, out of line in retail at 0x00437870 (reads PDrawMiniMap +0x160 -> CDrawBase::Drawing +0x18).

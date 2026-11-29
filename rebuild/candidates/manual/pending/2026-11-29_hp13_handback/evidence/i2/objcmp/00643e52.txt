@@ -1,0 +1,4 @@
+graded False ?GetRingAlpha@@YIEPAD@Z -> ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ
+leaf_raw_equal True leaf_masked_equal True 72 72
+DEF ?GetRingAlpha@@YIEPAD@Z strong/code -> -
+DEF ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ - -> strong/code

@@ -1,0 +1,3 @@
+tag	address	action	note
+nf303	0x009F2E70	close (R504-3)	the census line of 0x009F2E70 stand-in binders: unit hp13_small_0082cd00 respells the one stand-in binder (0x0082CD00) and the dry run reads 0x009F2E70 agree_pdb (evidence/tracker/final.tsv)
+nf374	0x0082C980	none	names 0x0082CD00 only in its reason text (not reserved, NF493 rule); 0x0082C980 (SMember0C_8) is unchanged

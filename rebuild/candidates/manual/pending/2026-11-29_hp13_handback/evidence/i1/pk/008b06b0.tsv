@@ -1,0 +1,4 @@
+# leaf ?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QBEPBW4EActionRegisteredType@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QBEPBW4EActionRegisteredType@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCombatSequenceDef@@@@QBEPBVCCombatSequenceDef@@XZ

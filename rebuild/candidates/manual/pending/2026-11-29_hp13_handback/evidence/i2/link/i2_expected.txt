@@ -1,0 +1,1 @@
+planted 00643e52 new object: strong external definitions expected = 1 (?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ)

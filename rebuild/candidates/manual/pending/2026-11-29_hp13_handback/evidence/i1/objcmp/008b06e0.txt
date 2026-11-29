@@ -1,0 +1,5 @@
+graded False ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric_Retail@@QAEJXZ -> ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ??C?$CDefPointer@$$CBVCCombatSequenceDef@@@@QBEPBVCCombatSequenceDef@@XZ - -> pickany/code
+DEF ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ - -> strong/code
+DEF ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric_Retail@@QAEJXZ strong/code -> -

@@ -1,0 +1,18 @@
+# leaf ??0CCombatSequenceDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@W4EActionRegisteredType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@W4EActionRegisteredType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAW4EActionRegisteredType@@W41@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4EActionRegisteredType@@@std@@QAEXPAW4EActionRegisteredType@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@W4EActionRegisteredType@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAW4EActionRegisteredType@@W41@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAE@ABV?$allocator@W4EActionRegisteredType@@@1@PAW4EActionRegisteredType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAE@ABV?$allocator@W4EActionRegisteredType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4EActionRegisteredType@@W41@@std@@YAXPAW4EActionRegisteredType@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAE@ABV?$allocator@W4EActionRegisteredType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4EActionRegisteredType@@@std@@YAXPAW4EActionRegisteredType@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCombatSequenceDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CCombatSequenceDef@@UAE@XZ

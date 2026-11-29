@@ -1,0 +1,5 @@
+## set 0: 27 objects, duplicates 0 
+## set 1: 28 objects, duplicates 1 
+  DUP ?GetZone@CCombatSequenceGeneric@@MBEKXZ planted_008b0660.obj 008b0660.obj;
+## added by set 1: 1
+  NEWDUP ?GetZone@CCombatSequenceGeneric@@MBEKXZ planted_008b0660.obj 008b0660.obj;

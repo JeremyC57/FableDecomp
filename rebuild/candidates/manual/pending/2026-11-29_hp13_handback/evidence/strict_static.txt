@@ -1,0 +1,21 @@
+00437830 | - | -
+00437880 | - | -
+004588a5 | - | -
+004588c2 | - | -
+00461d4b | - | -
+00643e52 | SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h) | -
+00644179 | SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h); SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h); SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h); SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h); SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h) | SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h); SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h); SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h); SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h); SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0082cd00 | SHARED_HEADER_AVAILABLE CMinimapData (engine/CMinimapData.h) | SHARED_HEADER_AVAILABLE CMinimapData (engine/CMinimapData.h)
+008b0660 | - | -
+008b0670 | - | -
+008b0680 | - | -
+008b0690 | GENERIC_STRUCT module=CCombatSequenceGeneric | -
+008b06b0 | - | -
+008b06e0 | SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h) | -
+008b0700 | - | -
+008b07e0 | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h) | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+008b0830 | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h) | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+008b0870 | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h) | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+008b0b60 | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h) | SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00b67920 | SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h) | SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00b69000 | - | -

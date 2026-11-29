@@ -5,14 +5,11 @@
 // Callee: CCombatSequenceDef::operator=(const CCombatSequenceDef&) 0x00461D50, ??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z (PDB name set + the landed operator= row's own definition at the jmp target).
 // NF337 (2026-11-24): moved from the flattened __fastcall stand-in and its made-up `_Copy_impl` callee onto the PDB member; operator= is
 //   declared out of line here, so the body is the one-instruction tail call retail has.
-#include "rebuild_abi.h"
-
-class CDefClassBase;
-class CCombatSequenceDef {                                // declarations only (no engine/CCombatSequenceDef.h)
-public:
-    virtual void Copy(const CDefClassBase* other);              // vftable slot 19, 0x00461D4B
-    CCombatSequenceDef& operator=(const CCombatSequenceDef& other);   // out of line: 0x00461D50
-};
+// HP13 (2026-11-29, RHP12-2): the class from engine/CCombatSequenceDef.h (FABLE_RETAIL_CCOMBATSEQUENCEDEF: Copy slot 19, operator=
+//   declared out of line); was a row-local declarations-only model.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#include "engine/CCombatSequenceDef.h"
 
 void CCombatSequenceDef::Copy(const CDefClassBase* other)
 {

@@ -1,0 +1,6 @@
+# HP13 locks (owner HP13), all held at hand-back for the coordinator's landing; release with lock.sh HP13 <addr> release
+004588a5 004588c2 00461d4b 008b07e0 008b0830 008b0870	unit hp13_csd_header (item 1)
+008b0660 008b0670 008b0680 008b0690 008b06b0 008b06e0 008b0700	units hp13_ccsg_* (item 1)
+# 008b0b60 released (graded only; HOLD R502-2)
+00644179 00437830 00643e52 00437880	units hp13_minimap_a / _b (item 2)
+0082cd00 00b67920 00b69000	units hp13_small_0082cd00 / hp13_small_celr (item 5)

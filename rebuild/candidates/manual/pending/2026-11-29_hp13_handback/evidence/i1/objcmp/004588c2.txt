@@ -1,0 +1,2 @@
+graded True ?GetSizeofClass@CCombatSequenceDef@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
