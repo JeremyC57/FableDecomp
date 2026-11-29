@@ -1,0 +1,26 @@
+graded False ?Resize@CSimulationTable_00ac41d0@@QAEXK@Z -> ?Resize@C3DGroup2@@QAEXK@Z
+leaf_raw_equal True leaf_masked_equal True 79 79
+DEF ??$_Destroy@PAVC3DVertexBlend2@@@std@@YAXPAVC3DVertexBlend2@@0@Z - -> pickany/code
+DEF ??$_Destroy@VC3DVertexBlend2@@@std@@YAXPAVC3DVertexBlend2@@@Z - -> pickany/code
+DEF ??$__copy@PAVC3DVertexBlend2@@PAV1@H@std@@YIPAVC3DVertexBlend2@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z - -> pickany/code
+DEF ??$__copy_ptrs@PAVC3DVertexBlend2@@PAV1@@std@@YAPAVC3DVertexBlend2@@PAV1@00ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__destroy@PAVC3DVertexBlend2@@V1@@std@@YAXPAVC3DVertexBlend2@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVC3DVertexBlend2@@@std@@YAXPAVC3DVertexBlend2@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0SSimulationEntry@@QAE@XZ pickany/code -> -
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??0bidirectional_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ??0forward_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ??0random_access_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ?Resize@C3DGroup2@@QAEXK@Z - -> strong/code
+DEF ?Resize@CSimulationTable_00ac41d0@@QAEXK@Z strong/code -> -
+DEF ?begin@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@XZ - -> pickany/code
+DEF ?end@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@XZ - -> pickany/code
+DEF ?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z - -> pickany/code
+DEF ?resize@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEXI@Z - -> pickany/code
+DEF ?resize@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEXIABVC3DVertexBlend2@@@Z - -> pickany/code
+DEF ?resize@CRetailVector_simulation@@QAEXK@Z pickany/code -> -
+DEF ?size@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@CRetailVector_simulation@@QBEKXZ pickany/code -> -
+UND ?_M_fill_insert@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEXPAVC3DVertexBlend2@@IABV3@@Z - new
+UND ?erase@CRetailVector_simulation@@QAEPAUSSimulationEntry@@PAU2@0@Z head -
+UND ?insert@CRetailVector_simulation@@QAEXPAUSSimulationEntry@@KABU2@@Z head -

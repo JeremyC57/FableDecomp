@@ -1,0 +1,8 @@
+## set 0: 57 objects, duplicates 4 
+  DUP ??1CScriptThing@@UAE@XZ 00e50910.obj 00d16570.obj;
+  DUP ?M@S@@QAEDH@Z 004aab10.obj 004aaaf0.obj;
+  DUP ?M@S@@QAEDH@Z 004aab30.obj 004aaaf0.obj;
+  DUP ?M@S@@QAEDH@Z 004aabf0.obj 004aaaf0.obj;
+## set 1: 57 objects, duplicates 1 
+  DUP ??1CScriptThing@@UAE@XZ 00e50910.obj 00d16570.obj;
+## added by set 1: 0

@@ -1,0 +1,5 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+00a67440	?Swizzle@CVolume@@QAEXAAVCVolumeLockedBox@@@Z	both PDB name sets (SCREEN_BE target); HP7 decl_port self	?Helper@CVolume@@QAEXPAX@Z (binder 0x009FCD40, tracker hp7d)
+00a67450	?Unswizzle@CVolume@@QAEXAAVCVolumeLockedBox@@@Z	same	?Helper_00a67450@CVolume@@QAEXPAX@Z (binder 0x00A69550)
+00b59750	?SetGlobalComponentPointer@CEngineComponent@@QAEXPAPAX@Z	same	?SetGlobalPointerAddress@CEngineComponent@@QAEXPAPAX@Z (binder 0x00B2A010)
+009f2e50	?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z	both PDB name sets; engine/CSurface.h declares Unswizzle(unsigned long) (a header declaration that is not the PDB signature)	?Unswizzle@CSurface@@QAEXK@Z (header text only; no landed row binds it)

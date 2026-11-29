@@ -204,6 +204,12 @@ private:
     virtual bool HasFrameUpdate() const;  // slot 8, 0x00739D10
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    static void __fastcall StatRegisterClass();   // 0x007330F0 Ego_r.pdb / FableWin.pdb
+public:
+    void SetStartingToBlock(bool);   // 0x00733230 Ego_r.pdb / FableWin.pdb
+#endif
 };
 FABLE_STATIC_ASSERT_AT(116, sizeof(CTCCombat)==0x98);
 #else
@@ -262,6 +268,12 @@ public:
     unsigned char       FlourishParticles[0xc];              // +0x88 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
     bool                IsInMiddleOfFlourishAction;          // +0x94
     unsigned char       _pad_0x95[0x3];                      // +0x95
+#ifdef FABLE_RETAIL_CTCCOMBAT_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    static void __fastcall StatRegisterClass();   // 0x007330F0 Ego_r.pdb / FableWin.pdb
+public:
+    void SetStartingToBlock(bool);   // 0x00733230 Ego_r.pdb / FableWin.pdb
+#endif
 };
 #pragma pack(pop)
 

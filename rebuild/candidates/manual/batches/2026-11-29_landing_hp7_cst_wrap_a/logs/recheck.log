@@ -1,0 +1,104 @@
+addr       parity           behav  name
+00d16570   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16570   RELOCATION_MATCH PASS   WatchForDeputy1Killed
+00d17090   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00d17090   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d17090   RELOCATION_MATCH PASS   WatchForLeaderKilled
+00d45060   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@XZ -> 00cdbfb0 labelled 'std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>::~map'
+00d45060   RELOCATION_MATCH PASS   CheckFriendlyAttacks
+00d4a270   RELOCATION_MATCH PASS   Main
+00d97170   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d97170   RELOCATION_MATCH PASS   CheckJamesKilled
+00d99a30   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d99a30   RELOCATION_MATCH PASS   CheckIfGotTreasure
+00da2860   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00da2860   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00da2860   RELOCATION_MATCH PASS   CheckBriarHit
+00dd4ad0   RELOCATION_MATCH PASS   Main
+00dd5a60   RELOCATION_MATCH PASS   Main
+00dd6a60   RELOCATION_MATCH PASS   Main
+00dde230   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00dde230   WARN SHARED_HEADER_AVAILABLE CQ_PrisonWardenGameScript (engine/CQ_PrisonWardenGameScript.h)
+00dde230   RELOCATION_MATCH PASS   WardenKeyMiniGame
+00de81b0   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00de81b0   WARN SHARED_HEADER_AVAILABLE CQ_RansomVictimScript (engine/CQ_RansomVictimScript.h)
+00de81b0   RELOCATION_MATCH PASS   CheckVictimHit
+00e1fcf0   RELOCATION_MATCH PASS   WatchForExpressionFollow
+00e1fef0   RELOCATION_MATCH PASS   WatchForExpressionWait
+00e32080   WARN SHARED_HEADER_AVAILABLE CV_AmbushScamScript (engine/CV_AmbushScamScript.h)
+00e32080   RELOCATION_MATCH PASS   WatchForExpressions
+00e331f0   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e331f0   RELOCATION_MATCH PASS   WatchForOwnerKilled
+00e36390   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e36390   RELOCATION_MATCH PASS   WatchForAttack
+00e504c0   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e504c0   RELOCATION_MATCH PASS   WatchForBarberLadyDeath
+00e53d90   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e53d90   RELOCATION_MATCH PASS   WatchForAttack
+00e6af20   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e6af20   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6af20   RELOCATION_MATCH PASS   WatchForAcolyteHit
+00e6b750   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6b750   RELOCATION_MATCH PASS   WatchForRegionEntry
+00e7c010   RELOCATION_MATCH PASS   NPCAttitudeProcess
+00e8cf40   WARN SHARED_HEADER_AVAILABLE CV_GhostGrannyNecklaceScript (engine/CV_GhostGrannyNecklaceScript.h)
+00e8cf40   RELOCATION_MATCH PASS   CheckBanditDead
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e9aeb0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e9aeb0   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00e9aeb0   RELOCATION_MATCH PASS   SecondFleeCutscene
+00ec5010   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ec5010   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec5010   RELOCATION_MATCH PASS   WatchForRockTrollKilled
+00ec5140   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00ec5140   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec5140   RELOCATION_MATCH PASS   WatchForRockTrollHit
+00ed7320   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ed7320   WARN SHARED_HEADER_AVAILABLE CV_SwordInTheStoneScript (engine/CV_SwordInTheStoneScript.h)
+00ed7320   RELOCATION_MATCH PASS   WatchForDeathDuringSwordPull
+00ed9790   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00ed9790   RELOCATION_MATCH PASS   WatchForAttack
+00ee4a70   WARN SHARED_HEADER_AVAILABLE CV_TourGuideScript (engine/CV_TourGuideScript.h)
+00ee4a70   RELOCATION_MATCH PASS   WatchForGuideKilled
+00f061e0   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f061e0   RELOCATION_MATCH PASS   WatchForHeroAttackOnBandit
+00f09260   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f09260   RELOCATION_MATCH PASS   WatchForHeroAttackOnSentry
+00f0eda0   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00f0eda0   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f0eda0   RELOCATION_MATCH PASS   WatchForSpyDeath
+
+WINS: 32
+  00d16570 RELOCATION_MATCH NScript::CQ_BountyHuntScript::WatchForDeputy1Killed
+  00d17090 RELOCATION_MATCH NScript::CQ_BountyHuntScript::WatchForLeaderKilled
+  00d45060 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::?CheckFriendlyAttacks@CQ_GuildTrainingScript@NScript@@QAEXXZ
+  00d4a270 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CCombatApprentice::?Main@CCombatApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d97170 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::?CheckJamesKilled@CQ_HobbeCaveScript@NScript@@QAEXVCScriptThing@@@Z
+  00d99a30 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::?CheckIfGotTreasure@CQ_HobbeCaveScript@NScript@@QAEXXZ
+  00da2860 RELOCATION_MATCH CQ_MinionCampScript::CheckBriarHit
+  00dd4ad0 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CPrisonerAccomplice::?Main@CPrisonerAccomplice@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+  00dd5a60 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CPrisoner::?Main@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+  00dd6a60 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CMotherTorture::?Main@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXXZ
+  00dde230 RELOCATION_MATCH NScript::CQ_PrisonWardenGameScript::WardenKeyMiniGame
+  00de81b0 RELOCATION_MATCH NScript::CQ_RansomVictimScript::CheckVictimHit
+  00e1fcf0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?WatchForExpressionFollow@CQR_EscortTraderScript@NScript@@
+  00e1fef0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?WatchForExpressionWait@CQR_EscortTraderScript@NScript@@
+  00e32080 RELOCATION_MATCH NScript::CV_AmbushScamScript::WatchForExpressions
+  00e331f0 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::WatchForOwnerKilled
+  00e36390 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::?WatchForAttack@CV_ArcheryCompetitionScript@NScript@@QAEXVCScriptThing@@@Z
+  00e504c0 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::WatchForBarberLadyDeath
+  00e53d90 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForAttack@CV_BeardyBaldyScript@NScript@@QAEXVCScriptThing@@@Z
+  00e6af20 RELOCATION_MATCH CV_ChapelOfEvilScript::WatchForAcolyteHit
+  00e6b750 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?WatchForRegionEntry@CV_ChapelOfEvilScript@NScript@@QAEXXZ
+  00e7c010 RELOCATION_MATCH NScript::CV_FishermanScript::?NPCAttitudeProcess@CV_FishermanScript@NScript@@QAEXVCScriptThing@@@Z
+  00e8cf40 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::CheckBanditDead
+  00e9aeb0 RELOCATION_MATCH NScript::CV_HeroDuelScript::?SecondFleeCutscene@CV_HeroDuelScript@NScript@@QAEXXZ
+  00ec5010 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::?WatchForRockTrollKilled@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z
+  00ec5140 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::?WatchForRockTrollHit@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z
+  00ed7320 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::WatchForDeathDuringSwordPull
+  00ed9790 RELOCATION_MATCH NScript::CV_TalentlessBardScript::?WatchForAttack@CV_TalentlessBardScript@NScript@@QAEXVCScriptThing@@@Z
+  00ee4a70 RELOCATION_MATCH NScript::CV_TourGuideScript::?WatchForGuideKilled@CV_TourGuideScript@NScript@@QAEXXZ
+  00f061e0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::WatchForHeroAttackOnBandit
+  00f09260 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForHeroAttackOnSentry@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+  00f0eda0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForSpyDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z

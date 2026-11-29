@@ -1,0 +1,4 @@
+graded False ?M@C00b59750@@QAEXK@Z -> ?SetGlobalComponentPointer@CEngineComponent@@QAEXPAPAX@Z
+leaf_raw_equal True leaf_masked_equal True 10 10
+DEF ?M@C00b59750@@QAEXK@Z strong/code -> -
+DEF ?SetGlobalComponentPointer@CEngineComponent@@QAEXPAPAX@Z - -> strong/code

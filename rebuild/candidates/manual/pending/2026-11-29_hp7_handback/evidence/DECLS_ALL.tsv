@@ -1,0 +1,205 @@
+address	verdict	reason	class	decl
+0042d437	OK	-	CTCInventoryTrade	void RemoveFromItemSellList(class NUISystem::CComponent *);
+0042d44a	OK	-	CTCInventoryTrade	void RemoveFromItemBuyList(class NUISystem::CComponent *);
+0043368c	OK	-	CStartupDefinitionManager	static void __fastcall ErrorCallback(class CCharString const &);
+004349d0	HOLD	CLASS_BODY_NOT_FOUND	CDisplayEngine	void EndLetterBoxMode();
+004349f0	HOLD	CLASS_BODY_NOT_FOUND	CDisplayEngine	float GetLetterBoxRatio() const;
+00434a00	HOLD	CLASS_BODY_NOT_FOUND	CDisplayEngine	float GetLetterBoxStrength() const;
+00434ba0	HOLD	CLASS_BODY_NOT_FOUND	CDisplayEngine	void StartLetterBoxMode(float, float, float);
+00434dc0	HOLD	CLASS_BODY_NOT_FOUND	CDisplayEngine	void ChangeTextureColourDepth(long);
+00435000	HOLD	CLASS_BODY_NOT_FOUND	CDisplayEngine	void RenderHeroFuckShit(class CInterpolationInfo const &) const;
+00437660	OK	-	CPlayerGui	void DrawReceivedItems(class CEnginePrimitivePrepareInfo const &);
+00437860	OK	-	CPlayerGui	bool IsMiniMapActive() const;
+00437880	OK	-	CPlayerGui	unsigned char GetMiniMapRingAlpha() const;
+00437930	OK	-	CPlayerGui	void AddMoralityChange(long);
+004379b0	OK	-	CPlayerGui	void OnEventAttack();
+00437a10	OK	-	CPlayerGui	void ToggleQuickAccessCharge(long, bool);
+00437d00	OK	-	CPlayerGui	void DrawBettingHUD(class CEnginePrimitivePrepareInfo const &);
+00449b40	OK	-	CPlayerManager	void RemovePlayerCharacter(long);
+00453178	HOLD	VIRTUAL	CExplosiveTrailDef	-
+0046fe8a	OK	-	CAppearanceModifierGraphics	void TransferBinaryOut(class CDataOutputStream &) const;
+0046fee9	OK	-	CAppearanceModifierGraphics	void TransferBinaryIn(class CMemoryDataInputStream &);
+00487180	HOLD	CLASS_BODY_NOT_FOUND	CPlayer	class CCamera GetFreeCamera(float) const;
+00487b80	HOLD	CLASS_BODY_NOT_FOUND	CPlayer	void SetPlayerCharacter(class CThingPlayerCreature *);
+00487c20	HOLD	CLASS_BODY_NOT_FOUND	CPlayer	bool LoadPlayerCharacterFromGameState(class NPlayerManager::CPlayerSave const &);
+00487fb0	HOLD	CLASS_BODY_NOT_FOUND	CPlayer	void InitPlayerGui();
+0048a1a0	HOLD	CLASS_BODY_NOT_FOUND	CPlayer	void InitPlayerHeroLogBook();
+00494380	OK	-	CFrontendGameComponent	bool ChangeSelection(enum NGameComponentHelpers::ECursorMovement);
+0049d830	OK	-	CWorld	void ChangeTextureColourDepth(long);
+0049e200	OK	-	CWorld	unsigned long GetChecksum() const;
+004af6d0	OK	-	CQuestManager	void SetQuestWorldMapOffset(class CCharString const &, class C2DCoordI const &);
+004afdd0	OK	-	CQuestManager	bool IsActiveQuestInRegion(class CRegion const &) const;
+004b14f0	OK	-	CQuestManager	void AddFeatCard(long, class CCharString const &, class CCharString const &);
+004de0bd	HOLD	VIRTUAL	CStealthDef	-
+004fb330	OK	-	CWorldMap	unsigned __int64 AllocateMapThingUID(long);
+004fcfc0	OK	-	CWorldMap	class CCharString const & GetLevelScriptName(long) const;
+004ff390	OK	-	CWorldMap	void UnloadAllMapsExceptPlayerPos();
+0051df60	OK	-	CThingManager	void AddToPhysicalList(class CThingPhysical &);
+0051df70	OK	-	CThingManager	void AddToGameObjectList(class CThingGameObject &);
+0051dff0	OK	-	CThingManager	void RemoveFromGameObjectList(class CThingGameObject &);
+0057a730	OK	-	CTCHeroStats	void SetMaxStamina(long);
+0057a774	OK	-	CTCHeroStats	void SetMoney(long, bool);
+0057ab6a	OK	-	CTCHeroStats	long GetMaxBoastingCrowdForRenownLevel(long) const;
+0057ac4b	OK	-	CTCHeroStats	bool HasCurrentMarriage() const;
+0057adb8	OK	-	CTCHeroStats	void ResetTrainingStatus();
+0057adf7	OK	-	CTCHeroStats	void RemoveHousePosition(class CRegion const &, class C3DVector const &);
+0057cb4b	OK	-	CTCHeroStats	void AddHousePosition(class CRegion const &, class C3DVector const &);
+005b406d	HOLD	CLASS_BODY_NOT_FOUND	CTCInventoryClothing	void SetThingAsWearingSelectedClothes(class CThing &);
+005b4771	HOLD	CLASS_BODY_NOT_FOUND	CTCInventoryClothing	void AddClothingMenuEntry(enum EClothingSuitPart, class NUISystem::CComponent *);
+005da540	OK	-	CTCWeapon	class CCharString const & GetUnsheatheAnim() const;
+005da5a0	OK	-	CTCWeapon	class CCharString const & GetSheatheAnim() const;
+005fa900	OK	-	CTCInventoryMap	void DropQuest(long);
+00636e50	HOLD	CLASS_BODY_NOT_FOUND	CPlayer	void InitModes();
+00640040	HOLD	SPECIAL	-	-
+00661f20	OK	-	CThingCreatureBase	bool HasQueuedActions() const;
+00662030	OK	-	CThingCreatureBase	float GetStunnedHealthThreshold() const;
+0066cb00	HOLD	CLASS_BODY_NOT_FOUND	CRegionMinimap	void InitialiseTexture();
+0066f060	OK	-	CInputTypeMouseButtonEvent	enum EInputEventType GetEventTypeFromGeneralButtonType(enum EInputButtonEventType) const;
+006a4d10	OK	-	CThingPhysical	class C3DVector const & PeekLastPos() const;
+006b8370	OK	-	CEnvironmentSpellEffectInterpolator	void * DisplacementMonochromeEffectColourFadeTo(float, enum NScreenEffect::ScreenEffectPriority, class CRGBFloatColour const &);
+006cba00	OK	-	CTCCreatureNavigation	static void __fastcall StatRegisterClass();
+006d5ac0	OK	-	CThingAICreature	void InitCreaturePosition();
+006d8ad0	OK	-	CTCHeroExperience	void UpdateAbilitiesForAllStats(bool);
+006e5690	OK	-	CScriptConversation	void OnCleanup(bool);
+00702560	OK	-	CTCQuestCard	void SetRegionName(class CCharString const &);
+0070d900	OK	-	CAnimateThing	void RemoveAllAnimsWithTypeFlags(unsigned long);
+00731aa0	HOLD	VIRTUAL	CTCSpotLight	-
+007330f0	OK	-	CTCCombat	static void __fastcall StatRegisterClass();
+00733230	OK	-	CTCCombat	void SetStartingToBlock(bool);
+00749d60	OK	-	CTCCreatureGenerator	static void __fastcall StatRegisterClass();
+0078be70	OK	-	CTCBerserk	void GetSuperRumble(float &, float &, float &, float &) const;
+0078bef0	OK	-	CTCBerserk	bool CanBerserkBlock() const;
+0079c660	OK	-	CTCBulletTime	void CancelForCutscene();
+0079f680	OK	-	CTCWillLightning	void SetWeaponState(enum CTCSpecialAbilities::EWEAPON_STATE);
+007c5440	OK	-	CTCGhostSword	void SetAICast(long);
+007cbee0	OK	-	CTCMultiArrow	void CancelMove();
+007e0670	OK	-	CTCHeroSpecialMovement	void SetSprinting(bool);
+007e0700	OK	-	CTCHeroSpecialMovement	bool IsAvailableForSprint() const;
+007fde60	OK	-	CTCAISummon	long GetNumberMySummonLimit() const;
+007fec10	OK	-	CTCUserActionPointBase	long GetNumberOfActionPointsInUse() const;
+0082e250	OK	-	CScriptedMapBrush	class CCharString const & GetName() const;
+0082e280	OK	-	CScriptedMapBrush	class C2DBoxI const & GetGameArea() const;
+008300f0	OK	-	CThingAICreature	bool GetWaveWithInformation() const;
+0088b6e0	HOLD	CLASS_BODY_NOT_FOUND	CAIBrain	void EnableCreatureAutoPlacing();
+0088bb60	HOLD	CLASS_BODY_NOT_FOUND	CAIBrain	void ForceReset();
+0088bbb0	HOLD	CLASS_BODY_NOT_FOUND	CAIBrain	void InitCreaturePosition();
+008abbf0	OK	-	CTCStockItem	void SetPrice(long);
+008b0640	OK	-	CCombatSequenceBase	void Stop();
+008b0660	HOLD	VIRTUAL	CCombatSequenceGeneric	-
+008b0670	HOLD	VIRTUAL	CCombatSequenceGeneric	-
+008b0680	HOLD	VIRTUAL	CCombatSequenceGeneric	-
+008b0690	HOLD	VIRTUAL	CCombatSequenceGeneric	-
+008b06b0	HOLD	VIRTUAL	CCombatSequenceGeneric	-
+008b06e0	HOLD	VIRTUAL	CCombatSequenceGeneric	-
+008b0700	HOLD	VIRTUAL	CCombatSequenceGeneric	-
+008b0750	OK	-	CCombatSequenceBase	bool IsNextActionInSequenceStrikeAction() const;
+008b0780	OK	-	CCombatSequenceBase	class CCombatActionBase * GetNextActionInSequence();
+008cfdf0	HOLD	VIRTUAL	CGameScriptThing	-
+008cfe20	HOLD	VIRTUAL	CGameScriptThing	-
+008d04e0	HOLD	VIRTUAL	CGameScriptThing	-
+008d0610	HOLD	VIRTUAL	CGameScriptThing	-
+008d0730	HOLD	VIRTUAL	CGameScriptThing	-
+008d0c50	HOLD	VIRTUAL	CGameScriptThing	-
+008d0e00	HOLD	VIRTUAL	CGameScriptThing	-
+008d0fb0	HOLD	VIRTUAL	CGameScriptThing	-
+008d1130	HOLD	VIRTUAL	CGameScriptThing	-
+008d1330	HOLD	VIRTUAL	CGameScriptThing	-
+008d15b0	HOLD	VIRTUAL	CGameScriptThing	-
+008d16d0	HOLD	VIRTUAL	CGameScriptThing	-
+008d17b0	HOLD	VIRTUAL	CGameScriptThing	-
+008d19a0	HOLD	VIRTUAL	CGameScriptThing	-
+008d1b80	HOLD	VIRTUAL	CGameScriptThing	-
+008d1ca0	HOLD	VIRTUAL	CGameScriptThing	-
+008d1dd0	HOLD	VIRTUAL	CGameScriptThing	-
+008d1ef0	HOLD	VIRTUAL	CGameScriptThing	-
+008d1fd0	HOLD	VIRTUAL	CGameScriptThing	-
+008d21b0	HOLD	VIRTUAL	CGameScriptThing	-
+008d22d0	HOLD	VIRTUAL	CGameScriptThing	-
+008d2540	HOLD	VIRTUAL	CGameScriptThing	-
+008d2610	HOLD	VIRTUAL	CGameScriptThing	-
+008d27e0	HOLD	VIRTUAL	CGameScriptThing	-
+008d28d0	HOLD	VIRTUAL	CGameScriptThing	-
+008d29c0	HOLD	VIRTUAL	CGameScriptThing	-
+008d2bb0	HOLD	VIRTUAL	CGameScriptThing	-
+008d2d90	HOLD	VIRTUAL	CGameScriptThing	-
+008d2f80	HOLD	VIRTUAL	CGameScriptThing	-
+008d3250	HOLD	VIRTUAL	CGameScriptThing	-
+008d3350	HOLD	VIRTUAL	CGameScriptThing	-
+008d3450	HOLD	VIRTUAL	CGameScriptThing	-
+008d3550	HOLD	VIRTUAL	CGameScriptThing	-
+008d3650	HOLD	VIRTUAL	CGameScriptThing	-
+008d3750	HOLD	VIRTUAL	CGameScriptThing	-
+008d3af0	HOLD	VIRTUAL	CGameScriptThing	-
+008d3bf0	HOLD	VIRTUAL	CGameScriptThing	-
+008d3cf0	HOLD	VIRTUAL	CGameScriptThing	-
+0090313b	HOLD	VIRTUAL	CAIStateGroup_HoverHornetQueen	-
+00903bc0	HOLD	VIRTUAL	CScriptGameResourceObjectScriptedThing	-
+009046a0	HOLD	VIRTUAL	CScriptGameResourceObjectScriptedThing	-
+00904780	HOLD	VIRTUAL	CScriptGameResourceObjectScriptedThing	-
+00917ad0	HOLD	VIRTUAL	CAIStateGroup_CleanHouse	-
+00919020	HOLD	VIRTUAL	CAIStateGroup_GazeAtWork	-
+009428a0	OK	-	CAIStateGroup_WorkAtSchool	bool CrouchAndTalk(float);
+00954b50	HOLD	VIRTUAL	CAIStateGroup_MazeTutorialBattleTeleport	-
+00957a20	OK	-	CAIStateGroupBehaviourBase	bool UpdateEmote();
+00962b80	HOLD	VIRTUAL	CAIStateGroup_VersusEnemyBase	-
+00966930	HOLD	VIRTUAL	CAIStateGroup_TavernServer	-
+0096cb20	HOLD	VIRTUAL	CAIStateGroup_EatAtHome	-
+009a52b0	OK	-	CSystemManager	void OnPreDeviceReset();
+009cc350	HOLD	CLASS_BODY_NOT_FOUND	CBankFile	long GetMaxEntryIndex() const;
+009ea550	OK	-	CConsole	void Draw(class C2DBoxF const &);
+009eac80	OK	-	CConsole	void ResetHistory();
+009ec710	OK	-	CConsole	void RunTextCommand(class CCharString const &);
+009f1870	OK	-	CGameEvent	long InitFromCompressedBuffer(unsigned char const *);
+009fbf50	OK	-	CResource	void SetAsUnloadable();
+009fc450	OK	-	CResource	void SetAsLRU();
+009fc520	OK	-	CResourceList	void SetMaximumMemory(unsigned long);
+00a03ba0	OK	-	CInputEvent	float GetJoystickButtonPressureFraction() const;
+00a03bb0	OK	-	CInputEvent	float GetMouseWheelMovement() const;
+00a14eb0	OK	-	CNavigatorManager	bool IsNavigationMapActivated(long) const;
+00a254a0	HOLD	VIRTUAL	C3DMeshLODInfo	-
+00a2e700	OK	-	C3DMeshVolume	float PeekRoughProportionOfSphereContained(class C3DVector const &, float) const;
+00a2e730	OK	-	C3DMeshVolume	bool IsContainingPartOfSphere(class C3DVector const &, float) const;
+00a4c1c0	OK	-	C3DAnimation2	unsigned long Sizeof() const;
+00a4cd70	OK	-	C3DAnimationSequenceData	void RelocateData(void *, void *);
+00a5cab0	OK	-	CMatrix4x4	void Transpose();
+00a5ee40	HOLD	VIRTUAL	CStreamingFontBankStateBlock	-
+00a5eea0	HOLD	VIRTUAL	CStreamingFontDataBank	-
+00a5f090	OK	-	CStreamingFontDataBank	class CStreamingFontDataBankEntry * GetFontInfo(unsigned long) const;
+00a61a80	OK	-	CBusyResourceManager	void ClearAllQueries();
+00a61fa0	OK	-	CShaderDataBank	class CShaderBankEntry * GetVertexShader(unsigned long) const;
+00a632f0	HOLD	VIRTUAL	CFontBankStateBlock	-
+00a635e0	OK	-	CFontDataBank	class CFontDataBankEntry * GetFontInfo(unsigned long) const;
+00a67440	OK	-	CVolume	void Swizzle(class CVolumeLockedBox &);
+00a67450	OK	-	CVolume	void Unswizzle(class CVolumeLockedBox &);
+00a73ce0	OK	-	CPhysicsMesh	bool HasNavigationLineListInfo() const;
+00a75400	HOLD	CLASS_BODY_NOT_FOUND	CContainmentVolume	void SaveBinary(class CDataOutputStream &);
+00a87580	HOLD	VIRTUAL	CSBGoal	-
+00a8ca00	HOLD	VIRTUAL	C3DMesh2	-
+00a9d740	OK	-	C3DAnimationManager	void Uninitialise();
+00ac29c0	HOLD	VIRTUAL	C3DMeshFilePartitionChunk	-
+00ac4080	OK	-	C3DGroup2	class C3DVertexBlend2 * GetVertexBlends();
+00ac40a0	OK	-	C3DGroup2	class C3DVertexBlend2 const * PeekVertexBlends() const;
+00ac41d0	OK	-	C3DGroup2	void Resize(unsigned long);
+00ae3330	OK	-	CParticleProgram	void ReserveGroups(unsigned long);
+00b2ad90	OK	-	CEngineSurfaceCompositionManager	void ProcessLoading(bool, double);
+00b2b820	HOLD	VIRTUAL	CEngineSurfaceCompositionManager	-
+00b32230	OK	-	CEnginePrimitiveRenderer	void PostRenderLayer();
+00b3b0c0	OK	-	CEngineResourceManager	void UninitialiseShaders();
+00b3edf0	OK	-	CEngineWorldMap	void LinkMapToWorld(class CEngineMap *, long);
+00b3ee80	OK	-	CEngineWorldMap	void UnlinkMapFromWorld(class CEngineMap *, long);
+00b4d2c0	HOLD	VIRTUAL	CEngineShadowRenderer	-
+00b59750	OK	-	CEngineComponent	void SetGlobalComponentPointer(void **);
+00b61690	OK	-	CEngineScreenEffectGlowRenderer	void ShowGlowTexture();
+00b6ca20	HOLD	VIRTUAL	CEngineLandscapeRenderer	-
+00b80790	HOLD	VIRTUAL	CEngineSimulationManager	-
+00b819e0	HOLD	VIRTUAL	CEngineSimulationManager	-
+00b98d70	HOLD	VIRTUAL	CEngineInternalPrimitiveRepeatedStaticMesh	-
+00b9e570	HOLD	VIRTUAL	CEngineInternalPrimitiveMorphedStaticMesh	-
+00baa430	HOLD	VIRTUAL	CEngineInternalPrimitiveRepeatedZSprite	-
+00bd2b70	HOLD	VIRTUAL	CEngineInternalPrimitiveMorphedAnimatedMesh	-
+00bd2d50	HOLD	VIRTUAL	CEngineInternalPrimitive2DMorphedAnimatedMesh	-
+00be63f0	HOLD	VIRTUAL	CLandscapeBackgroundPatch	-
+00be8db0	HOLD	VIRTUAL	CLandscapeBackgroundPatch	-
+00bf7370	OK	-	CLandscapeBackgroundTreeNode	void SetVisibilityFlagAndUpdateParentChain(bool);
+00bfd290	HOLD	CLASS_BODY_NOT_FOUND	CEngineWaterBackgroundSubPatch	bool TesselatePatch(class CTesselationData &);
+00bfd3b0	HOLD	CLASS_BODY_NOT_FOUND	CEngineWaterBackgroundSubPatch	void OnPostRelocation();

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+004aab10	ACCEPT	?M@S@@QAEDH@Z	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	RHP5-9 / RHP6-1: the self as a pick-any COMDAT (NF326 form); every landed copy EQ at the slot after unit cst_wrap_a; strict-leaf + strict MATCH
+004aabb0	ACCEPT	?M@S@@QAEDHH@Z	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	RHP5-9 / RHP6-1: the self as a pick-any COMDAT (NF326 form); every landed copy EQ at the slot after unit cst_wrap_a; strict-leaf + strict MATCH
+004aabf0	ACCEPT	?M@S@@QAEDH@Z	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	RHP5-9 / RHP6-1: the self as a pick-any COMDAT (NF326 form); every landed copy EQ at the slot after unit cst_wrap_a; strict-leaf + strict MATCH

@@ -1,0 +1,4 @@
+graded False ?M@C_00733230@@QAEXE@Z -> ?SetStartingToBlock@CTCCombat@@QAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 10 10
+DEF ?M@C_00733230@@QAEXE@Z strong/code -> -
+DEF ?SetStartingToBlock@CTCCombat@@QAEX_N@Z - -> strong/code

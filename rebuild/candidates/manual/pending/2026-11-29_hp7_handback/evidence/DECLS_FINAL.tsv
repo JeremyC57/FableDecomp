@@ -1,0 +1,11 @@
+address	verdict	reason	class	decl
+0043368c	OK	-	CStartupDefinitionManager	static void __fastcall ErrorCallback(class CCharString const &);
+0049d830	OK	-	CWorld	void ChangeTextureColourDepth(long);
+006cba00	OK	-	CTCCreatureNavigation	static void __fastcall StatRegisterClass();
+007330f0	OK	-	CTCCombat	static void __fastcall StatRegisterClass();
+00733230	OK	-	CTCCombat	void SetStartingToBlock(bool);
+009ea550	OK	-	CConsole	void Draw(class C2DBoxF const &);
+00a67440	OK	-	CVolume	void Swizzle(class CVolumeLockedBox &);
+00a67450	OK	-	CVolume	void Unswizzle(class CVolumeLockedBox &);
+00a9d740	OK	-	C3DAnimationManager	void Uninitialise();
+00b59750	OK	-	CEngineComponent	void SetGlobalComponentPointer(void **);

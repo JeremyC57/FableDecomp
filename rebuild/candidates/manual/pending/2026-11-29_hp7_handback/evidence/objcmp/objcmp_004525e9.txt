@@ -1,0 +1,4 @@
+graded False ?Transfer@CPersistable_004525e9@@UAEXAAVCPersistContext@@@Z -> ?Transfer@CCreatureStatsDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 101 101
+DEF ?Transfer@CCreatureStatsDef@@UAEXAAVCPersistContext@@@Z - -> strong/code
+DEF ?Transfer@CPersistable_004525e9@@UAEXAAVCPersistContext@@@Z strong/code -> -

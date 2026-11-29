@@ -1,0 +1,4 @@
+graded False ?M@S@@QAEHI@Z -> ?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z - -> strong/code
+DEF ?M@S@@QAEHI@Z strong/code -> -

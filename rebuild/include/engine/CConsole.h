@@ -42,6 +42,10 @@ private:
     CRGBColour TextColour;
     long CursorBlink;
     long CursorBlinkRate;
+#ifdef FABLE_RETAIL_CCONSOLE_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void Draw(class C2DBoxF const &);   // 0x009EA550 Ego_r.pdb / FableWin.pdb
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CConsole)==0x9c);
+FABLE_STATIC_ASSERT_AT(46, sizeof(CConsole)==0x9c);
 #endif

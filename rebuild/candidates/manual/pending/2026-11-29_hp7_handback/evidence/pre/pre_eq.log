@@ -1,0 +1,18 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_TeleportOutHero_00d64080.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/d6/NScriptCQGuildTrainingWoodsDepartureScript_TeleportOutHero_00d64080_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_TeleportOutHero_00d66f50.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/d6/NScriptCQGuildTrainingWoodsMeleeScript_TeleportOutHero_00d66f50_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/d8/NScriptCQHobbeCaveScript_WatchForGrannysRegion_00d8f040.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/d8/NScriptCQHobbeCaveScript_WatchForGrannysRegion_00d8f040_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCMotherTorture_Main_00dee2e0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/de/NScriptCQSecretPassageScriptCMotherTorture_Main_00dee2e0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/e1/NScriptCQWaspBossScript_EndMission_00e13310.cpp
+FAIL /home/user/FableDecomp/rebuild/tests/00/e1/NScriptCQWaspBossScript_EndMission_00e13310_test.cpp /home/user/FableDecomp/rebuild/tests/00/e1/NScriptCQWaspBossScript_EndMission_00e13310_test.cpp:1982:103: error: no matching function for call to '_assert'
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/e2/NScriptCQREscortTraderScript_WatchForTraderHit_00e20210.cpp
+TOOLCHAIN_ONLY /home/user/FableDecomp/rebuild/tests/00/e2/NScriptCQREscortTraderScript_WatchForTraderHit_00e20210_test.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71/include/ostream:51:16: error: invalid operands to binary expression ('fmtflags' (aka 'int') and 'ios_base
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_WatchForQuestCardConditions_00e50910.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/e5/NScriptCVBeardyBaldyScript_WatchForQuestCardConditions_00e50910_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CScriptThing_MsgIsTalkedToBy_004aabd0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/4a/CScriptThing_MsgIsTalkedToBy_004aabd0_test.cpp
+PRE_DONE
+PASS_ZS /home/user/FableDecomp/rebuild/tests/00/e1/NScriptCQWaspBossScript_EndMission_00e13310_test.cpp (cl /Zs rc 0, D1: clang fails on _assert only)

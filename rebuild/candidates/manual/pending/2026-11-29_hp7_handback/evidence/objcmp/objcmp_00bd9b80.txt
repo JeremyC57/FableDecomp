@@ -1,0 +1,4 @@
+graded False ?M@C00bd9b80@@QAE_NH@Z -> ?CanRelocateData@CEngineLandscapeMemoryManager@@EBE_NJ@Z
+leaf_raw_equal True leaf_masked_equal True 5 5
+DEF ?CanRelocateData@CEngineLandscapeMemoryManager@@EBE_NJ@Z - -> strong/code
+DEF ?M@C00bd9b80@@QAE_NH@Z strong/code -> -

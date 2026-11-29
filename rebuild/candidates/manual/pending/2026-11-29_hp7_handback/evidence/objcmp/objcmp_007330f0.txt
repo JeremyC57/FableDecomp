@@ -1,0 +1,4 @@
+graded False ?M@C007330f0@@QAEXXZ -> ?StatRegisterClass@CTCCombat@@SIXXZ
+leaf_raw_equal True leaf_masked_equal True 1 1
+DEF ?M@C007330f0@@QAEXXZ strong/code -> -
+DEF ?StatRegisterClass@CTCCombat@@SIXXZ - -> strong/code

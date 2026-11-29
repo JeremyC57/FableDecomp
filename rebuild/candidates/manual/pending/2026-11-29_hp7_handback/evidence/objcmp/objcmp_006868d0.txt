@@ -1,0 +1,4 @@
+graded False ?Copy@C006868d0@@QAEXH@Z -> ?Copy@CTCBase@@UAEXABV1@@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?Copy@C006868d0@@QAEXH@Z strong/code -> -
+DEF ?Copy@CTCBase@@UAEXABV1@@Z - -> strong/code

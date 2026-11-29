@@ -1,0 +1,4 @@
+graded False ?M@C0049d830@@QAEXH@Z -> ?ChangeTextureColourDepth@CWorld@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?ChangeTextureColourDepth@CWorld@@QAEXJ@Z - -> strong/code
+DEF ?M@C0049d830@@QAEXH@Z strong/code -> -

@@ -720,3 +720,21 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - R501-7: a table-only batch is capped at 500 lines, with rows uncapped.
     - Relocations for callee and witness checks are read with `reloc_identity.check`, not `nf.py xr`. `xr` keeps the addend, so a data
       reference at an offset is looked up at the wrong address.
+  - **RHP7 (HP7, scripted local-model ports):**
+    - RHP7-1: a held unit whose census rows sit in T3 lines is pulled for the run and restored unchanged, but only once the unit is
+      complete. Its census rows alone move nothing.
+    - RHP7-2: a row whose source fails the clang precheck outside the toolchain headers may use cl /Zs instead, once
+      `vland --recheck-landed` grades it MATCH at HEAD.
+    - RHP7-3: a NOADDR pick-any copy that is not leaf-reached and has the same hash as landed copies is accepted (RHP3-4).
+    - RHP7-4: a respell may reorder a wrapper's null test when the copy turns EQ and the leaf is unchanged. Wrapper texts that still
+      differ from each other are booked as debt: retail has one inline body.
+    - RHP7-5: a coordinator tool that writes into the repo on a dry run (`retype_landed.py` appends to `rebuild/backlog/retype_log.tsv`)
+      is replaced by an agent tool, not run.
+    - RHP7-6: add-only member declarations go in one `#ifdef FABLE_RETAIL_<CLASS>_HP7_DECLS` block per class, non-virtual members only.
+      Later passes extend the same macro and re-prove its users.
+    - RHP7-7: catalog relabels are applied before the tracker compare. A narrowed address (fewer spellings, still split) is counted as
+      narrowed, not closed.
+    - RHP7-10: a vftable-slot name is confirmed only when its address sits at one slot index in every vftable that holds it, and every
+      such class descends from the slot's class (checked in rtti-vtables-full.tsv).
+    - A "callee check" that compares HEAD v new relocation pairs is differential. It shows a port adds no wrong binding, not that the
+      bindings are right. Report both the differential and the absolute check.

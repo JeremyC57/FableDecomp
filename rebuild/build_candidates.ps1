@@ -66293,7 +66293,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009c32b0'
-        Module = '_global'
+        Module = 'CFileInstaller'
         Source = '00/9c/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_009c32b0.cpp'
         TestSource = '00/9c/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_009c32b0_test.cpp'
         PassPattern = 'OK_009c32b0'
@@ -66440,7 +66440,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00733230'
-        Module = '_global'
+        Module = 'CTCCombat'
         Source = '00/73/EnableNavigator_EnableNavigator_00733230.cpp'
         TestSource = '00/73/EnableNavigator_EnableNavigator_00733230_test.cpp'
         PassPattern = 'OK_00733230'
@@ -67808,7 +67808,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a9d740'
-        Module = '_global'
+        Module = 'C3DAnimationManager'
         Source = '00/a9/Clear_Clear_00a9d740.cpp'
         TestSource = '00/a9/Clear_Clear_00a9d740_test.cpp'
         PassPattern = 'OK_00a9d740'
@@ -67836,7 +67836,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b59750'
-        Module = '_global'
+        Module = 'CEngineComponent'
         Source = '00/b5/AddExclusiveObserver_AddExclusiveObserver_00b59750.cpp'
         TestSource = '00/b5/AddExclusiveObserver_AddExclusiveObserver_00b59750_test.cpp'
         PassPattern = 'OK_00b59750'
@@ -67976,7 +67976,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ced30'
-        Module = '_global'
+        Module = 'CTCWife'
         Source = '00/6c/CXMVPlaybackInfo_CXMVPlaybackInfo_006ced30.cpp'
         TestSource = '00/6c/CXMVPlaybackInfo_CXMVPlaybackInfo_006ced30_test.cpp'
         PassPattern = 'OK_006ced30'
@@ -68522,7 +68522,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0049d830'
-        Module = '_global'
+        Module = 'CWorld'
         Source = '00/49/E2_E2_0049d830.cpp'
         TestSource = '00/49/E2_E2_0049d830_test.cpp'
         PassPattern = 'OK_0049d830'
@@ -68536,7 +68536,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0049d9e0'
-        Module = '_global'
+        Module = 'CWorld'
         Source = '00/49/E2_E2_0049d9e0.cpp'
         TestSource = '00/49/E2_E2_0049d9e0_test.cpp'
         PassPattern = 'OK_0049d9e0'
@@ -68571,7 +68571,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004fb320'
-        Module = '_global'
+        Module = 'CWorldMap'
         Source = '00/4f/E2_E2_004fb320.cpp'
         TestSource = '00/4f/E2_E2_004fb320_test.cpp'
         PassPattern = 'OK_004fb320'
@@ -68662,7 +68662,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00658603'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/65/E2_E2_00658603.cpp'
         TestSource = '00/65/E2_E2_00658603_test.cpp'
         PassPattern = 'OK_00658603'
@@ -68746,7 +68746,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006cba00'
-        Module = '_global'
+        Module = 'CTCCreatureNavigation'
         Source = '00/6c/E2_E2_006cba00.cpp'
         TestSource = '00/6c/E2_E2_006cba00_test.cpp'
         PassPattern = 'OK_006cba00'
@@ -68767,7 +68767,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007330f0'
-        Module = '_global'
+        Module = 'CTCCombat'
         Source = '00/73/E2_E2_007330f0.cpp'
         TestSource = '00/73/E2_E2_007330f0_test.cpp'
         PassPattern = 'OK_007330f0'
@@ -68837,7 +68837,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009ea550'
-        Module = '_global'
+        Module = 'CConsole'
         Source = '00/9e/E2_E2_009ea550.cpp'
         TestSource = '00/9e/E2_E2_009ea550_test.cpp'
         PassPattern = 'OK_009ea550'
@@ -68949,28 +68949,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a67440'
-        Module = '_global'
+        Module = 'CVolume'
         Source = '00/a6/E2_E2_00a67440.cpp'
         TestSource = '00/a6/E2_E2_00a67440_test.cpp'
         PassPattern = 'OK_00a67440'
     }
     [pscustomobject]@{
         Address = '00a67450'
-        Module = '_global'
+        Module = 'CVolume'
         Source = '00/a6/E2_E2_00a67450.cpp'
         TestSource = '00/a6/E2_E2_00a67450_test.cpp'
         PassPattern = 'OK_00a67450'
     }
     [pscustomobject]@{
         Address = '00a753f0'
-        Module = '_global'
+        Module = 'CContainmentVolume'
         Source = '00/a7/E2_E2_00a753f0.cpp'
         TestSource = '00/a7/E2_E2_00a753f0_test.cpp'
         PassPattern = 'OK_00a753f0'
     }
     [pscustomobject]@{
         Address = '00ac1f60'
-        Module = '_global'
+        Module = 'CIndexBuffer'
         Source = '00/ac/E2_E2_00ac1f60.cpp'
         TestSource = '00/ac/E2_E2_00ac1f60_test.cpp'
         PassPattern = 'OK_00ac1f60'
@@ -69222,7 +69222,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f36f30'
-        Module = '_global'
+        Module = 'CGPUScratchBufferTextureManager'
         Source = '00/f3/E2_E2_00f36f30.cpp'
         TestSource = '00/f3/E2_E2_00f36f30_test.cpp'
         PassPattern = 'OK_00f36f30'

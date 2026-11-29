@@ -49,7 +49,7 @@ FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(Time
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 FABLE_FORCEINLINE bool CTimer::operator==(long time) const { return GetTime()==time; }
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::MsgIsUsedBy(const CCharString& user) const { if (!PImp.Data) return false; return PImp.Data->MsgIsUsedBy(user); }
+inline bool CScriptThing::MsgIsUsedBy(const CCharString& user) const { if (!PImp.Data) return false; return PImp->MsgIsUsedBy(user); }
 #ifdef _MSC_VER
 #pragma inline_depth(0)
 #endif

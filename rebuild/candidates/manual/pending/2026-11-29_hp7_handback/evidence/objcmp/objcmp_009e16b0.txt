@@ -1,0 +1,4 @@
+graded False ?PeekName@CVertexShaderConstantLayoutEmpty_Methods@@QAE?AVCCharString@@XZ -> ?PeekName@CVertexShaderConstantLayoutEmpty@@UBE?AVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?PeekName@CVertexShaderConstantLayoutEmpty@@UBE?AVCCharString@@XZ - -> strong/code
+DEF ?PeekName@CVertexShaderConstantLayoutEmpty_Methods@@QAE?AVCCharString@@XZ strong/code -> -

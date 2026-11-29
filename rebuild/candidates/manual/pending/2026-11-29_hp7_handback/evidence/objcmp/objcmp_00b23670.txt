@@ -1,0 +1,4 @@
+graded False ?M@C00b23670@@QAEHHHHH@Z -> ?AllocateTextureFromEngineResourcePools@CIEngine@@UAEPAVCTexture@@KABVC2DExtentsI@@JABVCPixelFormat@@@Z
+leaf_raw_equal True leaf_masked_equal True 5 5
+DEF ?AllocateTextureFromEngineResourcePools@CIEngine@@UAEPAVCTexture@@KABVC2DExtentsI@@JABVCPixelFormat@@@Z - -> strong/code
+DEF ?M@C00b23670@@QAEHHHHH@Z strong/code -> -

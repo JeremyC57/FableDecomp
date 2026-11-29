@@ -1,0 +1,4 @@
+graded False ?M@C00a14e40@@QAEXHH@Z -> ?UpdateNavigationMapArea@CNavigatorManager@@QAEXJABVC2DBoxF@@@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?M@C00a14e40@@QAEXHH@Z strong/code -> -
+DEF ?UpdateNavigationMapArea@CNavigatorManager@@QAEXJABVC2DBoxF@@@Z - -> strong/code

@@ -1,0 +1,19 @@
+address	verdict	reason	class	header	macros
+0049e200	HOLD	SIG_MISMATCH	CWorld	engine/CWorld.h	row=unsigned long() hdr=public : unsigned long()c|public : unsigned long()c
+004fb330	HOLD	SIG_MISMATCH	CWorldMap	engine/CWorldMap.h	row=unsigned __int64(long) hdr=public : unsigned __int64(long)|public : unsigned __int64(long)
+005da540	HOLD	STANDIN_HAS_DATA	CTCWeapon	engine/CTCWeapon.h	-
+005da5a0	HOLD	STANDIN_HAS_DATA	CTCWeapon	engine/CTCWeapon.h	-
+0066f060	HOLD	STANDIN_HAS_DATA	CInputTypeMouseButtonEvent	engine/CInputTypeMouseButtonEvent.h	-
+006d8ad0	HOLD	STANDIN_HAS_OTHER_MEMBERS	CTCHeroExperience	engine/CTCHeroExperience.h	-
+00702560	HOLD	STANDIN_HAS_DATA	CTCQuestCard	engine/CTCQuestCard.h	-
+0079c660	HOLD	STANDIN_HAS_DATA	CTCBulletTime	engine/CTCBulletTime.h	-
+008abbf0	HOLD	STANDIN_HAS_DATA	CTCStockItem	engine/CTCStockItem.h	-
+009428a0	HOLD	STANDIN_HAS_OTHER_MEMBERS	CAIStateGroup_WorkAtSchool	engine/CAIStateGroup_WorkAtSchool.h	-
+00957a20	HOLD	STANDIN_NOT_SUBCLASS	CAIStateGroupBehaviourBase	engine/CAIStateGroupBehaviourBase.h	-
+009f1870	HOLD	STANDIN_HAS_DATA	CGameEvent	engine/CGameEvent.h	-
+009fc450	HOLD	STANDIN_HAS_DATA	CResource	engine/CResource.h	-
+00b32230	HOLD	STANDIN_HAS_OTHER_MEMBERS	CEnginePrimitiveRenderer	engine/CEnginePrimitiveRenderer.h	-
+00b3b0c0	HOLD	STANDIN_NOT_SUBCLASS	CEngineResourceManager	engine/CEngineResourceManager.h	-
+00b3edf0	HOLD	SIG_MISMATCH	CEngineWorldMap	engine/CEngineWorldMap.h	row=void(CEngineMap_00b3edf0 *,long) hdr=private : void(CEngineMap *,long)|private : void(CEngineMap *,long)
+00b3ee80	HOLD	SIG_MISMATCH	CEngineWorldMap	engine/CEngineWorldMap.h	row=void(CEngineMap_00b3ee80 *,long) hdr=private : void(CEngineMap *,long)|private : void(CEngineMap *,long)
+00b61690	HOLD	SIG_MISMATCH	CEngineScreenEffectGlowRenderer	engine/CEngineScreenEffectGlowRenderer.h	row=void() hdr=private : void()|private : void()|private : void()

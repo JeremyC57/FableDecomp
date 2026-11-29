@@ -1,0 +1,4 @@
+graded False ?M@C00f36f30@@QAEXH@Z -> ?EndSurfaceUse@CGPUScratchBufferTextureManager@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?EndSurfaceUse@CGPUScratchBufferTextureManager@@QAEXJ@Z - -> strong/code
+DEF ?M@C00f36f30@@QAEXH@Z strong/code -> -

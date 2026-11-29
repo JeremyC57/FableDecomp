@@ -1,0 +1,132 @@
+address	side	symbol	copy_addr	verdict_head	reach_head	verdict_new	reach_new	note
+00d16570	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00d16570	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00d16570	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00d17090	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00d17090	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00d45060	-	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	00cdbfb0	NEQ	n	NEQ	n	debt_at_head
+00d45060	-	??4?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEAAV0@ABV0@@Z	008ab1e0	NEQ	n	NEQ	n	debt_at_head
+00d45060	-	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z	008abd10	NEQ	y	NEQ	y	debt_at_head
+00d45060	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00d45060	-	??_GCScriptThing@@UAEPAXI@Z	004ab170	NEQ	n	NEQ	n	debt_at_head
+00d45060	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00d45060	-	?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	007e70e0	NEQ	y	NEQ	y	debt_at_head
+00d45060	-	?ShareData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@PAVCCPPointerInfo@@@Z	008aa8e0	NEQ	n	NEQ	n	debt_at_head
+00d45060	-	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	00cd344a	NEQ	y	NEQ	y	debt_at_head
+00d45060	-	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	00cd3699	NEQ	n	NEQ	n	debt_at_head
+00d4a270	-	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ	00cd27b4	NEQ	n	NEQ	n	debt_at_head
+00d4a270	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00d4a270	-	??_GCBaseClass@@UAEPAXI@Z	0099a470	NEQ	n	NEQ	n	debt_at_head
+00d4a270	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00d4a270	-	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	004aabb0	NEQ	n	EQ	n	fixed
+00d4a270	-	?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	007e70e0	NEQ	n	NEQ	n	debt_at_head
+00d4a270	-	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z	004ab060	NEQ	n	NEQ	n	debt_at_head
+00d4a270	-	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z	00cd344a	NEQ	y	NEQ	y	debt_at_head
+00d4a270	-	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	00cd3699	NEQ	n	NEQ	n	debt_at_head
+00d97170	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00d97170	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00d97170	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00d97170	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00d99a30	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00d99a30	-	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab10	NEQ	n	EQ	n	fixed
+00da2860	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00da2860	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00dd4ad0	-	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0	NEQ	n	NEQ	n	debt_at_head
+00dd4ad0	-	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	NEQ	y	NEQ	y	debt_at_head
+00dd4ad0	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00dd4ad0	-	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab10	NEQ	n	EQ	n	fixed
+00dd5a60	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00dd5a60	-	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab10	NEQ	n	EQ	n	fixed
+00dd6a60	-	??1CIsThingAlive@NScript@@UAE@XZ	00e241b0	NEQ	n	NEQ	n	debt_at_head
+00dd6a60	-	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	NEQ	y	NEQ	y	debt_at_head
+00dd6a60	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00dd6a60	-	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab10	NEQ	n	EQ	n	fixed
+00dde230	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00dde230	-	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab10	NEQ	n	EQ	n	fixed
+00de81b0	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00de81b0	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e1fcf0	-	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	NEQ	n	NEQ	n	debt_at_head
+00e1fcf0	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e1fcf0	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e1fcf0	-	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	004aabf0	NEQ	n	EQ	n	fixed
+00e1fcf0	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e1fef0	-	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	NEQ	n	NEQ	n	debt_at_head
+00e1fef0	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e1fef0	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e1fef0	-	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	004aabf0	NEQ	n	EQ	n	fixed
+00e1fef0	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e32080	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e32080	-	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	004aabf0	NEQ	n	EQ	n	fixed
+00e331f0	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e331f0	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e331f0	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00e36390	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e36390	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e36390	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e504c0	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e504c0	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e504c0	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00e53d90	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e53d90	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e53d90	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e6ad20	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e6ad20	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e6ad20	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00e6af20	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e6af20	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e6af20	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e6af20	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00e6b750	-	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	NEQ	n	NEQ	n	debt_at_head
+00e6b750	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e6b750	-	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	004aabf0	NEQ	n	EQ	n	fixed
+00e6b750	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e7c010	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e7c010	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e8cf40	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e8cf40	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00e9aeb0	-	??1CScriptGameResourceObjectMovieBase@@UAE@XZ	006e7b80	NEQ	n	NEQ	n	debt_at_head
+00e9aeb0	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e9aeb0	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e9aeb0	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00e9dc80	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00e9dc80	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00e9dc80	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00e9dc80	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00ec5010	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00ec5010	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00ec5010	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00ec5140	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00ec5140	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00ed7320	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00ed7320	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00ed7320	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00ed7320	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00ed9790	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00ed9790	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00ed9790	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00ed9790	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00edc980	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00edc980	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00edc980	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00edcb80	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00edcb80	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00edcb80	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00edcb80	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00ee4a70	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00ee4a70	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00ee4a70	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+00f061e0	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00f061e0	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00f09260	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00f09260	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00f09260	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00f09950	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00f09950	-	?IsAlive@CScriptThing@@UBE_NXZ	004ab130	NEQ	n	NEQ	n	debt_at_head
+00f09950	-	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aab30	NEQ	n	EQ	n	fixed
+00f0eda0	-	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	-	-	-	NOADDR	n	
+00f0eda0	-	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	004aaaf0	NEQ	n	EQ	n	fixed
+004aaaf0	-	?ReferenceScriptThingMsgIsKilledBy@?A0x184281c8@@YA_NABVCScriptThing@@ABVCCharString@@@Z	-	-	-	NOADDR	n	
+004aab10	-	?ReferenceScriptThingMsgIsUsedBy@?A0xd1b7cc33@@YA_NABVCScriptThing@@ABVCCharString@@@Z	-	-	-	NOADDR	n	
+004aab30	-	?ReferenceScriptThingMsgIsHitBy@?A0x888c5a15@@YA_NABVCScriptThing@@ABVCCharString@@@Z	-	-	-	NOADDR	n	
+004aabb0	-	?ReferenceScriptThingMsgIsHitByWithProjectileWeapon@?A0xfcf3cffa@@YA_NABVCScriptThing@@ABVCCharString@@AAM@Z	-	-	-	NOADDR	n	
+004aabf0	-	?ReferenceScriptThingMsgExpressionPerformedTo@?A0x4e84e3b6@@YA_NABVCScriptThing@@AAVCCharString@@@Z	-	-	-	NOADDR	n	

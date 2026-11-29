@@ -9,32 +9,25 @@
 // context (2 distinct helpers, one per member type; their labels are propagated so they are
 // named by address). The last member's address is formed in place (`add esi,N`). Member types
 // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
-class CPersistContext { public:
-    template <class T> void Transfer(T& value);   // 0x00431061
-};
+// Leaf: ?Transfer@CShopItemDef@@UAEXAAVCPersistContext@@@Z
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CPersistable_004de3af` replaced by the shared header
+//   engine/CShopItemDef.h (declaration line 14, virtual, opt-in FABLE_RETAIL_CSHOPITEMDEF + FABLE_RETAIL_DEF_CLASS_BASE); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?Transfer@CPersistable_004de3af@@UAEXAAVCPersistContext@@@Z. Fields by offset: m_28 -> Type, m_2c -> Item.Quantity, m_30 -> Item.PriceMultiplier, m_34 -> Item.MaxStock, m_38 -> Item.RestockPeriod, m_3c -> Item.RestockPeriodRandomness, m_40 -> Item.SalesPerDay, m_44 -> Item.SalesPerDayRandomness.
+//   Local models the header defines, dropped: CPersistContext.
+//   Prerequisite includes (unknown types of the header alone): engine/CPersistContext.h.
+#define FABLE_RETAIL_CSHOPITEMDEF
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CPersistContext.h"
+#include "engine/CShopItemDef.h"
 
-struct CPersistable_004de3af {
-    virtual void v00();
-    unsigned char _pad[0x24];
-    long m_28;                          // +0x28 (via Transfer_00431102)
-    long m_2c;                          // +0x2c (via Transfer_00431061)
-    long m_30;                          // +0x30 (via Transfer_00431061)
-    long m_34;                          // +0x34 (via Transfer_00431061)
-    long m_38;                          // +0x38 (via Transfer_00431102)
-    long m_3c;                          // +0x3c (via Transfer_00431061)
-    long m_40;                          // +0x40 (via Transfer_00431061)
-    long m_44;                          // +0x44 (via Transfer_00431061)
-    virtual void Transfer(CPersistContext& context);
-};
-
-void CPersistable_004de3af::Transfer(CPersistContext& context)
+void CShopItemDef::Transfer(CPersistContext & context)
 {
-    context.Transfer(*(long*)(&m_28));
-    context.Transfer(*(float*)(&m_2c));
-    context.Transfer(*(float*)(&m_30));
-    context.Transfer(*(float*)(&m_34));
-    context.Transfer(*(long*)(&m_38));
-    context.Transfer(*(float*)(&m_3c));
-    context.Transfer(*(float*)(&m_40));
-    context.Transfer(*(float*)(&m_44));
+    context.Transfer(*(long*)(&Type));
+    context.Transfer(*(float*)(&Item.Quantity));
+    context.Transfer(*(float*)(&Item.PriceMultiplier));
+    context.Transfer(*(float*)(&Item.MaxStock));
+    context.Transfer(*(long*)(&Item.RestockPeriod));
+    context.Transfer(*(float*)(&Item.RestockPeriodRandomness));
+    context.Transfer(*(float*)(&Item.SalesPerDay));
+    context.Transfer(*(float*)(&Item.SalesPerDayRandomness));
 }

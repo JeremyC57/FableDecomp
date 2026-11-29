@@ -7,12 +7,14 @@
 // Tiny-body shape `SetFirst` synthesised from the instruction pattern (the class comes from the
 // manifest label when it is a plain class name, else the method is landed under a descriptive
 // placeholder); member names are descriptive. 
-struct CClass_00ac4070 {
-    long m_value;                          // +0
-    void __EH_epilog3(long value);
-};
+// Leaf: ?SetBoneIndex@C3DGroup2@@QAEXJ@Z
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CClass_00ac4070` replaced by the shared header
+//   engine/C3DGroup2.h (declaration line 20, opt-in FABLE_RETAIL_C3DGROUP2); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?__EH_epilog3@CClass_00ac4070@@QAEXJ@Z. Fields by offset: m_value -> BoneIndex.
+#define FABLE_RETAIL_C3DGROUP2
+#include "engine/C3DGroup2.h"
 
-void CClass_00ac4070::__EH_epilog3(long value)
+void C3DGroup2::SetBoneIndex(long value)
 {
-    m_value = value;
+    BoneIndex = value;
 }

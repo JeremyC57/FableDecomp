@@ -1,0 +1,9 @@
+engine/C3DAnimationManager.h                       pinned 0
+engine/CConsole.h                                  pinned 1
+engine/CEngineComponent.h                          pinned 6
+engine/CStartupDefinitionManager.h                 pinned 0
+engine/CTCCombat.h                                 pinned 0
+engine/CTCCreatureNavigation.h                     pinned 0
+engine/CVolume.h                                   pinned 0
+engine/CWorld.h                                    pinned 0
+total pinned 7

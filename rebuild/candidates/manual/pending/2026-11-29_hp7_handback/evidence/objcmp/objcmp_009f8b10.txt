@@ -1,0 +1,5 @@
+graded False ?Init@T@@QAEPAU1@XZ -> ??0CRoughFrameCounter@@QAE@XZ
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ??0CRoughFrameCounter@@QAE@XZ - -> strong/code
+DEF ?Init@T@@QAEPAU1@XZ strong/code -> -
+UND __fltused - new

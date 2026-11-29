@@ -1,0 +1,9 @@
+addr       parity           behav  name
+004aab10   MATCH            PASS   MsgIsUsedBy
+004aabb0   MATCH            PASS   MsgIsHitByWithProjectileWeapon
+004aabf0   MATCH            PASS   MsgExpressionPerformedTo
+
+WINS: 3
+  004aab10 MATCH CScriptThing::?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  004aabb0 MATCH CScriptThing::?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z
+  004aabf0 MATCH CScriptThing::?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z

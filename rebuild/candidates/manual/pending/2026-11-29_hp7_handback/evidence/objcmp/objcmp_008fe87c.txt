@@ -1,0 +1,4 @@
+graded False ?M@C_008fe87c@@QAEEXZ -> ?IsTimingCritical@CAIStateGroup_ApprenticeHero@@MBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?IsTimingCritical@CAIStateGroup_ApprenticeHero@@MBE_NXZ - -> strong/code
+DEF ?M@C_008fe87c@@QAEEXZ strong/code -> -

@@ -1,0 +1,4 @@
+graded False ?M@C00a762e0@@QAEXXZ -> ?Activate@CNavQuadTree@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 5 5
+DEF ?Activate@CNavQuadTree@@QAEXXZ - -> strong/code
+DEF ?M@C00a762e0@@QAEXXZ strong/code -> -

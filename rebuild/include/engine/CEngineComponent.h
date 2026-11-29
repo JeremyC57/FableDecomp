@@ -38,8 +38,12 @@ private:
     void** GlobalPointerAddress;                             // +0x04
     bool RenderEnabled;                                      // +0x08
     unsigned char KeepAlive;                                 // +0x09
+#ifdef FABLE_RETAIL_CENGINECOMPONENT_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void SetGlobalComponentPointer(void **);   // 0x00B59750 Ego_r.pdb / FableWin.pdb
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineComponent)==0xc);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CEngineComponent)==0xc);
 #endif // FABLE_ENGINE_CENGINECOMPONENT_H
 #else // generated flattened default (unchanged)
 #ifndef FABLE_ENGINE_CENGINECOMPONENT_H
@@ -60,14 +64,18 @@ public:
     bool          RenderEnabled;                             // +0x08
     unsigned char KeepAlive;                                 // +0x09
     unsigned char _pad_0x0a[0x2];                            // +0x0a
+#ifdef FABLE_RETAIL_CENGINECOMPONENT_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void SetGlobalComponentPointer(void **);   // 0x00B59750 Ego_r.pdb / FableWin.pdb
+#endif
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CEngineComponent) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CEngineComponent, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CEngineComponent, GlobalPointerAddress) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CEngineComponent, RenderEnabled) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CEngineComponent, KeepAlive) == 0x9);
+FABLE_STATIC_ASSERT_AT(66, sizeof(CEngineComponent) == 0xc);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CEngineComponent, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(68, offsetof(CEngineComponent, GlobalPointerAddress) == 0x4);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CEngineComponent, RenderEnabled) == 0x8);
+FABLE_STATIC_ASSERT_AT(70, offsetof(CEngineComponent, KeepAlive) == 0x9);
 
 #endif // FABLE_ENGINE_CENGINECOMPONENT_H
 #endif // FABLE_RETAIL_CENGINECOMPONENT

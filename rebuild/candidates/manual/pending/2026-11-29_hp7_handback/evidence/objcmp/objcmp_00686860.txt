@@ -1,0 +1,4 @@
+graded False ?InitialActivate@C00686860@@QAEXXZ -> ?InitialActivate@CTCBase@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 1 1
+DEF ?InitialActivate@C00686860@@QAEXXZ strong/code -> -
+DEF ?InitialActivate@CTCBase@@UAEXXZ - -> strong/code

@@ -109,6 +109,12 @@ public:
 protected:
     void ReleaseVolume();                                                // 0x00A67420 ?ReleaseVolume@CVolume@@IAEXXZ
 #endif
+#ifdef FABLE_RETAIL_CVOLUME_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void Swizzle(class CVolumeLockedBox &);   // 0x00A67440 Ego_r.pdb / FableWin.pdb
+public:
+    void Unswizzle(class CVolumeLockedBox &);   // 0x00A67450 Ego_r.pdb / FableWin.pdb
+#endif
 };
 FABLE_STATIC_ASSERT_AT(86, sizeof(C3DExtentsI) == 12);
 FABLE_STATIC_ASSERT_AT(87, sizeof(CVolumeLockedBox) == 24);

@@ -85,6 +85,10 @@ public:
     CArray<unsigned long>   BoneIndicesBuffer;                           // +0x08
     CSimpleMemoryPool       MemoryPool;                                  // +0x14
     CSimpleMemoryPool       MemoryPool2;                                 // +0x30
+#ifdef FABLE_RETAIL_C3DANIMATIONMANAGER_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void Uninitialise();   // 0x00A9D740 Ego_r.pdb / FableWin.pdb
+#endif
 };
 FABLE_STATIC_ASSERT_AT(69, sizeof(C3DAnimationManager) == 0x4c);
 FABLE_STATIC_ASSERT_AT(70, offsetof(C3DAnimationManager, MeshBank) == 0x4);

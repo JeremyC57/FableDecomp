@@ -27,7 +27,7 @@ inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, tim
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 inline bool CTimer::operator==(long time) const { return GetTime()==time; }
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::MsgIsUsedBy(const CCharString& user) const { if (!PImp.Data) return false; return PImp.Data->MsgIsUsedBy(user); }
+inline bool CScriptThing::MsgIsUsedBy(const CCharString& user) const { if (!PImp.Data) return false; return PImp->MsgIsUsedBy(user); }
 
 void NScript::CQ_PrisonEscapeRescueMotherScript::CPrisoner::Main()
 {

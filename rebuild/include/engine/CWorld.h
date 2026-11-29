@@ -870,6 +870,10 @@ public:
     double                      TimePlayed;                  // +0x188
     bool                        HasInitialisedStartTime;     // +0x190
     unsigned char               _pad_0x191[0x7];             // +0x191
+#ifdef FABLE_RETAIL_CWORLD_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
+#endif
 };
 FABLE_STATIC_ASSERT_AT(536, sizeof(CWorld) == 0x198);
 #else // flattened Ego_r layout (the landed default, unchanged)
@@ -1045,6 +1049,10 @@ public:
     // 0x0049D800 (`mov eax,[ecx+8] ; add eax,16140h`: &Component->LocalSeed; Ego_r donor order GetLocalSeed / GetWorldSeed = retail
     // 0x0049D800 / 0x0049D810), called by the landed CMaterialDef::GetRandom*ParticleEffect rows. Declaration only; no layout change.
     unsigned long* GetLocalSeed() const;                     // 0x0049D800 ?GetLocalSeed@CWorld@@QBEPAKXZ
+#endif
+#ifdef FABLE_RETAIL_CWORLD_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    void ChangeTextureColourDepth(long);   // 0x0049D830 Ego_r.pdb / FableWin.pdb
 #endif
 };
 #pragma pack(pop)

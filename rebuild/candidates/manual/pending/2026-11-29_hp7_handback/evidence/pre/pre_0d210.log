@@ -1,0 +1,3 @@
+FAIL /home/user/FableDecomp/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingBoss_Main_00e0d210.cpp /home/user/FableDecomp/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingBoss_Main_00e0d210.cpp:134:30: error: deleted function '~CUndeadRisingBoss' cannot override a non-deleted function
+PASS /home/user/FableDecomp/rebuild/tests/00/e0/NScriptCQUndeadRisingScriptCUndeadRisingBoss_Main_00e0d210_test.cpp
+PRE_DONE

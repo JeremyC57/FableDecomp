@@ -1,0 +1,13 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0042d9d0	split_fixable	agree_pdb	2	1	unit:0042d9d0	??0CDefString@@QAE@XZ (00457178,self)
+CHANGED	004525e9	rtti_identified	agree_pdb	1	1	unit:004525e9	?Transfer@CCreatureStatsDef@@UAEXAAVCPersistContext@@@Z (self)
+CHANGED	004aaaf0	rtti_identified	agree_pdb	1	1	unit:004aaaf0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z (self)
+CHANGED	004aab10	rtti_identified	agree_pdb	1	1	unit:004aab10	?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z (self)
+CHANGED	004aab30	rtti_identified	agree_pdb	1	1	unit:004aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z (self)
+CHANGED	004aabb0	rtti_identified	agree_pdb	1	1	unit:004aabb0	?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z (self)
+CHANGED	004aabf0	rtti_identified	agree_pdb	1	1	unit:004aabf0	?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z (self)
+CHANGED	004de3af	rtti_identified	agree_pdb	1	1	unit:004de3af	?Transfer@CShopItemDef@@UAEXAAVCPersistContext@@@Z (self)
+CHANGED	00a5f220	rtti_identified	agree_pdb	1	1	unit:00a5f220	?IsLoaded@CStreamingFontDataBankEntry@@UBE_NXZ (self)
+SPLIT_CLOSED	00a753f0	split_fixable	catalog_standin	2	1	unit:00a753f0	?CheckDebug@CContainmentVolume@@QBEXXZ (00a6d670,self)
+SPLIT_CLOSED	00ac4070	split_fixable	agree_pdb	2	1	unit:00ac4070	?SetBoneIndex@C3DGroup2@@QAEXJ@Z (00ae37d0,self)
+CHANGED	00b23670	rtti_identified	agree_pdb	1	1	unit:00b23670	?AllocateTextureFromEngineResourcePools@CIEngine@@UAEPAVCTexture@@KABVC2DExtentsI@@JABVCPixelFormat@@@Z (self)

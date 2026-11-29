@@ -49,7 +49,7 @@
 extern long NPCAttitudes[3];                                 // 0x0143E928 ?NPCAttitudes@@3PAJA (Ego_d.pdb data name; landed 0x00CDBA10 / 0x00E7C8E0)
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!PImp.Data) return false; return PImp.Data->MsgIsHitBy(attacker); }
+inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!PImp.Data) return false; return PImp->MsgIsHitBy(attacker); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAD40 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline bool CScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString& attacker) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->MsgIsHitByAnySpecialAbilityFrom(attacker); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAD20 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.

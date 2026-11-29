@@ -1,0 +1,4 @@
+graded False ?Transfer@CPersistable_004de3af@@UAEXAAVCPersistContext@@@Z -> ?Transfer@CShopItemDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 101 101
+DEF ?Transfer@CPersistable_004de3af@@UAEXAAVCPersistContext@@@Z strong/code -> -
+DEF ?Transfer@CShopItemDef@@UAEXAAVCPersistContext@@@Z - -> strong/code

@@ -9,32 +9,25 @@
 // context (2 distinct helpers, one per member type; their labels are propagated so they are
 // named by address). The last member's address is formed in place (`add esi,N`). Member types
 // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
-class CPersistContext { public:
-    template <class T> void Transfer(T& value);   // 0x00431061
-};
+// Leaf: ?Transfer@CCreatureStatsDef@@UAEXAAVCPersistContext@@@Z
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CPersistable_004525e9` replaced by the shared header
+//   engine/CCreatureStatsDef.h (declaration line 15, virtual, opt-in FABLE_RETAIL_CCREATUREDEF_TRANSFER + FABLE_RETAIL_DEF_CLASS_BASE); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?Transfer@CPersistable_004525e9@@UAEXAAVCPersistContext@@@Z. Fields by offset: m_28 -> MoralityForKill, m_2c -> MoralityForPunch, m_30 -> MoralityForWeaponHit, m_34 -> ExperienceWorth, m_38 -> RenownWorth, m_3c -> Speed, m_40 -> Dexterity, m_44 -> StrengthDamageMultiplier.
+//   Local models the header defines, dropped: CPersistContext.
+//   Prerequisite includes (unknown types of the header alone): engine/CPersistContext.h.
+#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CPersistContext.h"
+#include "engine/CCreatureStatsDef.h"
 
-struct CPersistable_004525e9 {
-    virtual void v00();
-    unsigned char _pad[0x24];
-    long m_28;                          // +0x28 (via Transfer_00431102)
-    long m_2c;                          // +0x2c (via Transfer_00431102)
-    long m_30;                          // +0x30 (via Transfer_00431102)
-    long m_34;                          // +0x34 (via Transfer_00431102)
-    long m_38;                          // +0x38 (via Transfer_00431102)
-    long m_3c;                          // +0x3c (via Transfer_00431061)
-    long m_40;                          // +0x40 (via Transfer_00431061)
-    long m_44;                          // +0x44 (via Transfer_00431061)
-    virtual void Transfer(CPersistContext& context);
-};
-
-void CPersistable_004525e9::Transfer(CPersistContext& context)
+void CCreatureStatsDef::Transfer(CPersistContext & context)
 {
-    context.Transfer(*(long*)(&m_28));
-    context.Transfer(*(long*)(&m_2c));
-    context.Transfer(*(long*)(&m_30));
-    context.Transfer(*(long*)(&m_34));
-    context.Transfer(*(long*)(&m_38));
-    context.Transfer(*(float*)(&m_3c));
-    context.Transfer(*(float*)(&m_40));
-    context.Transfer(*(float*)(&m_44));
+    context.Transfer(*(long*)(&MoralityForKill));
+    context.Transfer(*(long*)(&MoralityForPunch));
+    context.Transfer(*(long*)(&MoralityForWeaponHit));
+    context.Transfer(*(long*)(&ExperienceWorth));
+    context.Transfer(*(long*)(&RenownWorth));
+    context.Transfer(*(float*)(&Speed));
+    context.Transfer(*(float*)(&Dexterity));
+    context.Transfer(*(float*)(&StrengthDamageMultiplier));
 }

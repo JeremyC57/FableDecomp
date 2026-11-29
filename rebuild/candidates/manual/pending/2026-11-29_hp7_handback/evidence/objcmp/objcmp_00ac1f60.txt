@@ -1,0 +1,4 @@
+graded False ?M@C00ac1f60@@QAEXXZ -> ?OnPostRelocation@CIndexBuffer@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 1 1
+DEF ?M@C00ac1f60@@QAEXXZ strong/code -> -
+DEF ?OnPostRelocation@CIndexBuffer@@QAEXXZ - -> strong/code

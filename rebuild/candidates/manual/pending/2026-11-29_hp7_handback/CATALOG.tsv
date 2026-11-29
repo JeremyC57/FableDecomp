@@ -1,0 +1,35 @@
+address	field	old	new	note
+00a753f0	Module	_global	CContainmentVolume	the self is now CContainmentVolume::CheckDebug (HP7 unit); tracker catalog_standin until applied
+00a753f0	auto-re-candidates name	_global::Nop_ret0_00a753f0	CContainmentVolume::CheckDebug	same
+0049d830	Module	_global	CWorld	the self is now CWorld::ChangeTextureColourDepth (HP7 unit); tracker catalog_standin until applied
+0049d830	auto-re-candidates name	_global::Nop_ret4_0049d830	CWorld::ChangeTextureColourDepth	same
+006cba00	Module	_global	CTCCreatureNavigation	the self is now CTCCreatureNavigation::StatRegisterClass (HP7 unit); tracker catalog_standin until applied
+006cba00	auto-re-candidates name	_global::Nop_ret0_006cba00	CTCCreatureNavigation::StatRegisterClass	same
+007330f0	Module	_global	CTCCombat	the self is now CTCCombat::StatRegisterClass (HP7 unit); tracker catalog_standin until applied
+007330f0	auto-re-candidates name	_global::Nop_ret0_007330f0	CTCCombat::StatRegisterClass	same
+00733230	Module	_global	CTCCombat	the self is now CTCCombat::SetStartingToBlock (HP7 unit); tracker catalog_standin until applied
+00733230	auto-re-candidates name	_global::SetMember_byte0x62_00733230	CTCCombat::SetStartingToBlock	same
+009ea550	Module	_global	CConsole	the self is now CConsole::Draw (HP7 unit); tracker catalog_standin until applied
+009ea550	auto-re-candidates name	_global::Nop_ret4_009ea550	CConsole::Draw	same
+00a9d740	Module	_global	C3DAnimationManager	the self is now C3DAnimationManager::Uninitialise (HP7 unit); tracker catalog_standin until applied
+00a9d740	auto-re-candidates name	_global::SetMemberConst_00a9d740	C3DAnimationManager::Uninitialise	same
+00a67440	Module	_global	CVolume	the self is now CVolume::Swizzle (HP7 unit); tracker catalog_standin until applied
+00a67440	auto-re-candidates name	_global::Nop_ret4_00a67440	CVolume::Swizzle	same
+00a67450	Module	_global	CVolume	the self is now CVolume::Unswizzle (HP7 unit); tracker catalog_standin until applied
+00a67450	auto-re-candidates name	_global::Nop_ret4_00a67450	CVolume::Unswizzle	same
+00b59750	Module	_global	CEngineComponent	the self is now CEngineComponent::SetGlobalComponentPointer (HP7 unit); tracker catalog_standin until applied
+00b59750	auto-re-candidates name	_global::SetMember_dword0x4_00b59750	CEngineComponent::SetGlobalComponentPointer	same
+0049d9e0	Module	_global	CWorld	the self is now CWorld::UpdateInputRelatedInterpolation (HP7 port_scale); tracker catalog_standin until applied
+0049d9e0	auto-re-candidates name	_global::Nop_ret0_0049d9e0	CWorld::UpdateInputRelatedInterpolation	same
+004fb320	Module	_global	CWorldMap	the self is now CWorldMap::CreateStaticMaps (HP7 port_scale); tracker catalog_standin until applied
+004fb320	auto-re-candidates name	_global::Nop_ret8_004fb320	CWorldMap::CreateStaticMaps	same
+00658603	Module	_global	CTCVillage	the self is now CTCVillage::CreateDummyVillagersIfNecessary (HP7 port_scale); tracker catalog_standin until applied
+00658603	auto-re-candidates name	_global::Nop_ret0_00658603	CTCVillage::CreateDummyVillagersIfNecessary	same
+006ced30	Module	_global	CTCWife	the self is now CTCWife::OnHeroReturnToRegion (HP7 port_scale); tracker catalog_standin until applied
+006ced30	auto-re-candidates name	_global::SetMemberConst_006ced30	CTCWife::OnHeroReturnToRegion	same
+009c32b0	Module	_global	CFileInstaller	the self is now CFileInstaller::IsComplete (HP7 port_scale); tracker catalog_standin until applied
+009c32b0	auto-re-candidates name	_global::GetMember_byte0x80_009c32b0	CFileInstaller::IsComplete	same
+00ac1f60	Module	_global	CIndexBuffer	the self is now CIndexBuffer::OnPostRelocation (HP7 port_scale); tracker catalog_standin until applied
+00ac1f60	auto-re-candidates name	_global::Nop_ret0_00ac1f60	CIndexBuffer::OnPostRelocation	same
+00f36f30	Module	_global	CGPUScratchBufferTextureManager	the self is now CGPUScratchBufferTextureManager::EndSurfaceUse (HP7 port_scale); tracker catalog_standin until applied
+00f36f30	auto-re-candidates name	_global::Nop_ret4_00f36f30	CGPUScratchBufferTextureManager::EndSurfaceUse	same

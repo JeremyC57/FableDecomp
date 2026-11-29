@@ -1,0 +1,329 @@
+address	item	verdict	unit	reason
+00d16570	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00d17090	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00d45060	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00d4a270	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00d97170	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00d99a30	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00da2860	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00dd4ad0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00dd5a60	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00dd6a60	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00dde230	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00de81b0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e1fcf0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e1fef0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e32080	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e331f0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e36390	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e504c0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e53d90	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e6ad20	item1	HOLD	cst_wrap_t3	T3 line names the row (R497-3 pull-and-restore needed; the unit answers none of them)
+00e6af20	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e6b750	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e7c010	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e8cf40	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e9aeb0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00e9dc80	item1	HOLD	cst_wrap_t3	T3 line names the row (R497-3 pull-and-restore needed; the unit answers none of them)
+00ec5010	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00ec5140	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00ed7320	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00ed9790	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00edc980	item1	HOLD	cst_wrap_t3	T3 line names the row (R497-3 pull-and-restore needed; the unit answers none of them)
+00edcb80	item1	HOLD	cst_wrap_t3	T3 line names the row (R497-3 pull-and-restore needed; the unit answers none of them)
+00ee4a70	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00f061e0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00f09260	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+00f09950	item1	HOLD	cst_wrap_t3	T3 line names the row (R497-3 pull-and-restore needed; the unit answers none of them)
+00f0eda0	item1	READY	cst_wrap_a	census wrapper respell: leaf raw-equal, copies EQ, pk 0 new NEQ, strict no worse
+004aab10	item1	READY	cst_wrap_a_selves	pick-any self (RHP5-9); all landed copies EQ after cst_wrap_a; strict-leaf+strict MATCH PASS
+004aabb0	item1	READY	cst_wrap_a_selves	pick-any self (RHP5-9); all landed copies EQ after cst_wrap_a; strict-leaf+strict MATCH PASS
+004aabf0	item1	READY	cst_wrap_a_selves	pick-any self (RHP5-9); all landed copies EQ after cst_wrap_a; strict-leaf+strict MATCH PASS
+004aaaf0	item1	HOLD	cst_wrap_t3	pick-any self ready (MATCH, strict-leaf PASS) but copies in the 5 T3 rows and in 0x00E0D210 (not compiled: clang precheck fails outside toolchain headers)
+004aab30	item1	HOLD	cst_wrap_t3	pick-any self ready (MATCH, strict-leaf PASS) but copies in the 5 T3 rows and in 0x00E0D210 (not compiled: clang precheck fails outside toolchain headers)
+00e0d210	item1	HOLD	cst_wrap_t3/held_uncompiled	census row missed by HP5: two PImp.Data-> wrappers (MsgIsKilledBy, MsgIsHitBy); respelled source written, not compiled (precheck FAIL: deleted ~CUndeadRisingBoss override, clang-only); D1 ruling needed
+00abeab0	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+005edea3	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+0042d9d0	item2	HOLD	-	compiled, every object gate passes; new-name census: many landed rows define an in-class ??0CDefString (pick-any copies) -> RHP5-9 pk / R493-1 first
+00909780	item2	HOLD	-	generator: K_LAYOUT
+007e7480	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00ac4070	item2	READY	port_pilot (port_00ac4070)	all gates
+006e7270	item2	HOLD	-	generator: PRAGMA_PACK
+00aa5b30	item2	HOLD	-	generator: K_LAYOUT
+004525e9	item2	READY	port_pilot (port_004525e9)	all gates
+00aae4d0	item2	HOLD	-	generator: K_LAYOUT
+006334f0	item2	HOLD	-	generator: ROW_CLANG_FAIL:no member named 'RemoveFromInterface' in 'CInputProcessClickPastText'
+00a5f220	item2	READY	port_pilot (port_00a5f220)	all gates
+0083e1b0	item2	HOLD	-	generator: ROW_CLANG_FAIL:reference to type 'const CCharString' could not bind to an rvalue of type 'const
+00a753f0	item2	READY	port_pilot (port_00a753f0)	all gates; tracker catalog_standin until the CATALOG.tsv relabel is applied
+00687c70	item2	HOLD	-	generator: PRAGMA_PACK
+009f16d0	item2	HOLD	-	generator: ROW_CLANG_FAIL:cannot initialize return object of type 'const CGameEvent *' with an rvalue of t
+00909640	item2	HOLD	-	generator: K_LAYOUT
+004de3af	item2	READY	port_pilot (port_004de3af)	all gates
+0092bf30	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00bacdd0	item2	HOLD	-	generator: INCLASS_DEF
+00a66b10	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+005db520	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+008302d0	item2	HOLD	-	generator: FIELD_NO_EXACT_MAP(sub@0x1a8)
+009cccd0	item2	HOLD	-	generator: STANDIN_OTHER_MEMBER_USED
+004303e0	item2	HOLD	-	generator: FIELD_NO_EXACT_MAP(field@0x29)
+005db210	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00787c1b	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+0045c8c3	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+0082dd90	item2	HOLD	-	generator: STANDIN_OTHER_MEMBER_USED
+0081e810	item2	HOLD	-	generator: FIELD_NO_EXACT_MAP(HeightMap_ptr@0x1a7c)
+00ab0870	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00437830	item2	HOLD	-	generator: FIELD_NO_EXACT_MAP(sub@0x160)
+005db590	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00946650	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00686aa0	item2	HOLD	-	generator: STANDIN_OTHER_MEMBER_USED
+00a00940	item2	HOLD	-	generator: STANDIN_OTHER_MEMBER_USED
+00909830	item2	HOLD	-	generator: K_LAYOUT
+008139b0	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00b3ec90	item2	HOLD	-	generator: STANDIN_OTHER_MEMBER_USED
+009f1f10	item2	HOLD	-	generator: FIELD_NO_EXACT_MAP(f@0x40c)
+00cd3ee0	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00669390	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+00a5d4f0	item2	HOLD	-	generator: FIELD_NO_EXACT_MAP(m_observer@0x38)
+00b23670	item2	READY	port_pilot (port_00b23670)	all gates
+0096a250	item2	HOLD	-	generator: STANDIN_USED
+00aae920	item2	HOLD	-	generator: K_LAYOUT
+00658561	item2	HOLD	-	generator: SIG_CV_OR_VIRTUAL
+00b8fd90	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+009f2e50	item2	HOLD	-	DEF_NOT_PDB: header declares Unswizzle(unsigned long), PDB is Unswizzle(CSurfaceLockedRect&) (compiled: DEF delta wrong); header-lane fix
+00908da0	item2	HOLD	-	generator: HEADER_ALONE_FAILS
+0042d437	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0042d44a	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0043368c	item3	READY	decl_port (decl_CStartupDefinitionManager)	add-only decl + port; all gates; tracker agree_pdb
+004349d0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+004349f0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00434a00	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00434ba0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00434dc0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00435000	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00437660	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x198)
+00437860	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x160)
+00437880	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x160)
+00437930	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x1a8)
+004379b0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x1e8)
+00437a10	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x1d8)
+00437d00	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x210)
+00449b40	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:no matching function for call to 'FableSpellWrap_6a4dd0'
+00453178	item3	HOLD	-	gen_decls: VIRTUAL
+0046fe8a	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+0046fee9	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+00487180	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00487b80	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00487c20	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00487fb0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+0048a1a0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00494380	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0049d830	item3	READY	decl_port (decl_CWorld)	add-only decl + port; all gates; tracker catalog_standin until CATALOG.tsv applied
+0049e200	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_MISMATCH
+004af6d0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+004afdd0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(m_groups@0x38)
+004b14f0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(m_params@0x58)
+004de0bd	item3	HOLD	-	gen_decls: VIRTUAL
+004fb330	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_MISMATCH
+004fcfc0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:'_M_start' is a protected member of 'std::_Vector_base<CMapInfo, std::allocator<
+004ff390	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+0051df60	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0051df70	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0051dff0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0057a730	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(Stamina@0x58)
+0057a774	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(Money@0x3c)
+0057ab6a	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(RenownLevel@0x70)
+0057ac4b	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+0057adb8	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(TrainingStatus@0x114)
+0057adf7	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_CV_OR_VIRTUAL
+0057cb4b	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_CV_OR_VIRTUAL
+005b406d	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+005b4771	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+005da540	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+005da5a0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+005fa900	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+00636e50	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00640040	item3	HOLD	-	gen_decls: SPECIAL
+00661f20	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: K_LAYOUT
+00662030	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0066cb00	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+0066f060	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+006a4d10	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:reference to type 'const C3DVector' could not bind to an rvalue of type 'CTCPhys
+006b8370	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_CV_OR_VIRTUAL
+006cba00	item3	READY	decl_port (decl_CTCCreatureNavigation)	add-only decl + port; all gates; tracker catalog_standin until CATALOG.tsv applied
+006d5ac0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(sub@0x1a8)
+006d8ad0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_OTHER_MEMBERS
+006e5690	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: K_LAYOUT
+00702560	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+0070d900	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:no member named 'Push' in 'std::list<CAnimSet>'
+00731aa0	item3	HOLD	-	gen_decls: VIRTUAL
+007330f0	item3	READY	decl_port (decl_CTCCombat)	add-only decl + port; all gates; tracker catalog_standin until CATALOG.tsv applied
+00733230	item3	READY	decl_port (decl_CTCCombat)	add-only decl + port; all gates; tracker catalog_standin until CATALOG.tsv applied
+00749d60	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0078be70	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:no member named 'SuperRumbleLevel' in 'CDefPointeeBase'
+0078bef0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:no member named 'm_value' in 'CDefPointeeBase'
+0079c660	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+0079f680	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+007c5440	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(f@0x3c)
+007cbee0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:redefinition of 'CBaseObject'
+007e0670	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+007e0700	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+007fde60	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+007fec10	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(f0c@0xc)
+0082e250	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+0082e280	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+008300f0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_BITFIELD
+0088b6e0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+0088bb60	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+0088bbb0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+008abbf0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+008b0640	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+008b0660	item3	HOLD	-	gen_decls: VIRTUAL
+008b0670	item3	HOLD	-	gen_decls: VIRTUAL
+008b0680	item3	HOLD	-	gen_decls: VIRTUAL
+008b0690	item3	HOLD	-	gen_decls: VIRTUAL
+008b06b0	item3	HOLD	-	gen_decls: VIRTUAL
+008b06e0	item3	HOLD	-	gen_decls: VIRTUAL
+008b0700	item3	HOLD	-	gen_decls: VIRTUAL
+008b0750	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+008b0780	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+008cfdf0	item3	HOLD	-	gen_decls: VIRTUAL
+008cfe20	item3	HOLD	-	gen_decls: VIRTUAL
+008d04e0	item3	HOLD	-	gen_decls: VIRTUAL
+008d0610	item3	HOLD	-	gen_decls: VIRTUAL
+008d0730	item3	HOLD	-	gen_decls: VIRTUAL
+008d0c50	item3	HOLD	-	gen_decls: VIRTUAL
+008d0e00	item3	HOLD	-	gen_decls: VIRTUAL
+008d0fb0	item3	HOLD	-	gen_decls: VIRTUAL
+008d1130	item3	HOLD	-	gen_decls: VIRTUAL
+008d1330	item3	HOLD	-	gen_decls: VIRTUAL
+008d15b0	item3	HOLD	-	gen_decls: VIRTUAL
+008d16d0	item3	HOLD	-	gen_decls: VIRTUAL
+008d17b0	item3	HOLD	-	gen_decls: VIRTUAL
+008d19a0	item3	HOLD	-	gen_decls: VIRTUAL
+008d1b80	item3	HOLD	-	gen_decls: VIRTUAL
+008d1ca0	item3	HOLD	-	gen_decls: VIRTUAL
+008d1dd0	item3	HOLD	-	gen_decls: VIRTUAL
+008d1ef0	item3	HOLD	-	gen_decls: VIRTUAL
+008d1fd0	item3	HOLD	-	gen_decls: VIRTUAL
+008d21b0	item3	HOLD	-	gen_decls: VIRTUAL
+008d22d0	item3	HOLD	-	gen_decls: VIRTUAL
+008d2540	item3	HOLD	-	gen_decls: VIRTUAL
+008d2610	item3	HOLD	-	gen_decls: VIRTUAL
+008d27e0	item3	HOLD	-	gen_decls: VIRTUAL
+008d28d0	item3	HOLD	-	gen_decls: VIRTUAL
+008d29c0	item3	HOLD	-	gen_decls: VIRTUAL
+008d2bb0	item3	HOLD	-	gen_decls: VIRTUAL
+008d2d90	item3	HOLD	-	gen_decls: VIRTUAL
+008d2f80	item3	HOLD	-	gen_decls: VIRTUAL
+008d3250	item3	HOLD	-	gen_decls: VIRTUAL
+008d3350	item3	HOLD	-	gen_decls: VIRTUAL
+008d3450	item3	HOLD	-	gen_decls: VIRTUAL
+008d3550	item3	HOLD	-	gen_decls: VIRTUAL
+008d3650	item3	HOLD	-	gen_decls: VIRTUAL
+008d3750	item3	HOLD	-	gen_decls: VIRTUAL
+008d3af0	item3	HOLD	-	gen_decls: VIRTUAL
+008d3bf0	item3	HOLD	-	gen_decls: VIRTUAL
+008d3cf0	item3	HOLD	-	gen_decls: VIRTUAL
+0090313b	item3	HOLD	-	gen_decls: VIRTUAL
+00903bc0	item3	HOLD	-	gen_decls: VIRTUAL
+009046a0	item3	HOLD	-	gen_decls: VIRTUAL
+00904780	item3	HOLD	-	gen_decls: VIRTUAL
+00917ad0	item3	HOLD	-	gen_decls: VIRTUAL
+00919020	item3	HOLD	-	gen_decls: VIRTUAL
+009428a0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_OTHER_MEMBERS
+00954b50	item3	HOLD	-	gen_decls: VIRTUAL
+00957a20	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_NOT_SUBCLASS
+00962b80	item3	HOLD	-	gen_decls: VIRTUAL
+00966930	item3	HOLD	-	gen_decls: VIRTUAL
+0096cb20	item3	HOLD	-	gen_decls: VIRTUAL
+009a52b0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: COMPLEX_CONDITION
+009cc350	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+009ea550	item3	READY	decl_port (decl_CConsole)	add-only decl + port; all gates; tracker catalog_standin until CATALOG.tsv applied
+009eac80	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: K_LAYOUT
+009ec710	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_USED
+009f1870	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+009fbf50	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:cannot initialize a variable of type 'P *' with an lvalue of type 'CResourceList
+009fc450	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_DATA
+009fc520	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_OTHER_MEMBER_USED
+00a03ba0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(f@0xc)
+00a03bb0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(f@0x14)
+00a14eb0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(QuadTrees_Head@0x24)
+00a254a0	item3	HOLD	-	gen_decls: VIRTUAL
+00a2e700	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: PRAGMA_PACK
+00a2e730	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: PRAGMA_PACK
+00a4c1c0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+00a4cd70	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: ROW_CLANG_FAIL:arithmetic on a pointer to an incomplete type 'C3DVectorWord'
+00a5cab0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_NOT_FOUND
+00a5ee40	item3	HOLD	-	gen_decls: VIRTUAL
+00a5eea0	item3	HOLD	-	gen_decls: VIRTUAL
+00a5f090	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(arr@0x178)
+00a61a80	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: K_LAYOUT
+00a61fa0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+00a632f0	item3	HOLD	-	gen_decls: VIRTUAL
+00a635e0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(arr@0x120)
+00a67440	item3	READY	decl_port (decl_CVolume)	add-only decl + port; all gates; tracker split narrowed (binder stand-in, NAME_FIXES)
+00a67450	item3	READY	decl_port (decl_CVolume)	add-only decl + port; all gates; tracker split narrowed (binder stand-in, NAME_FIXES)
+00a73ce0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: HEADER_ALONE_FAILS
+00a75400	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00a87580	item3	HOLD	-	gen_decls: VIRTUAL
+00a8ca00	item3	HOLD	-	gen_decls: VIRTUAL
+00a9d740	item3	READY	decl_port (decl_C3DAnimationManager)	add-only decl + port; all gates; tracker catalog_standin until CATALOG.tsv applied
+00ac29c0	item3	HOLD	-	gen_decls: VIRTUAL
+00ac4080	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(v@0x4)
+00ac40a0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(v@0x4)
+00ac41d0	item3	HOLD	-	compiled PASS, leaf raw-equal; the header class adds STLport vector<C3DVertexBlend2> pick-any chain copies (DEF delta): R1 / pk review needed
+00ae3330	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(m_first@0xfc)
+00b2ad90	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: FIELD_NO_EXACT_MAP(m_bankAt4FC@0x4fc)
+00b2b820	item3	HOLD	-	gen_decls: VIRTUAL
+00b32230	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_HAS_OTHER_MEMBERS
+00b3b0c0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_NOT_SUBCLASS
+00b3edf0	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_MISMATCH
+00b3ee80	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_MISMATCH
+00b4d2c0	item3	HOLD	-	gen_decls: VIRTUAL
+00b59750	item3	READY	decl_port (decl_CEngineComponent)	add-only decl + port; all gates; tracker split narrowed (binder stand-in, NAME_FIXES)
+00b61690	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: SIG_MISMATCH
+00b6ca20	item3	HOLD	-	gen_decls: VIRTUAL
+00b80790	item3	HOLD	-	gen_decls: VIRTUAL
+00b819e0	item3	HOLD	-	gen_decls: VIRTUAL
+00b98d70	item3	HOLD	-	gen_decls: VIRTUAL
+00b9e570	item3	HOLD	-	gen_decls: VIRTUAL
+00baa430	item3	HOLD	-	gen_decls: VIRTUAL
+00bd2b70	item3	HOLD	-	gen_decls: VIRTUAL
+00bd2d50	item3	HOLD	-	gen_decls: VIRTUAL
+00be63f0	item3	HOLD	-	gen_decls: VIRTUAL
+00be8db0	item3	HOLD	-	gen_decls: VIRTUAL
+00bf7370	item3	HOLD	-	declaration generated (not handed back: no passing row); generator: STANDIN_USED
+00bfd290	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00bfd3b0	item3	HOLD	-	gen_decls: CLASS_BODY_NOT_FOUND
+00405d30	item2_scale	READY	port_scale (port_00405d30)	R499-1 scale: all object gates, strict no worse, empty census
+0049d910	item2_scale	HOLD	-	compiled, every object gate PASS; old-spelling census: 1 landed row outside the compiled set spells K::kmem (compile it)
+0049d9e0	item2_scale	READY	port_scale (port_0049d9e0)	R499-1 scale: all object gates, strict no worse, empty census
+004ddb66	item2_scale	HOLD	-	compiled, every object gate PASS; old-spelling census: 4 uncompiled rows spell K::kmem
+004fb320	item2_scale	READY	port_scale (port_004fb320)	R499-1 scale: all object gates, strict no worse, empty census
+00633400	item2_scale	HOLD	-	compiled, every object gate PASS; old-spelling census: 303 rows spell the generic K::kmem (needs a scoped compiled census, R497-4)
+00658603	item2_scale	READY	port_scale (port_00658603)	R499-1 scale: all object gates, strict no worse, empty census
+00686850	item2_scale	READY	port_scale (port_00686850)	R499-1 scale: all object gates, strict no worse, empty census
+00686860	item2_scale	READY	port_scale (port_00686860)	R499-1 scale: all object gates, strict no worse, empty census
+00686870	item2_scale	READY	port_scale (port_00686870)	R499-1 scale: all object gates, strict no worse, empty census
+006868d0	item2_scale	READY	port_scale (port_006868d0)	R499-1 scale: all object gates, strict no worse, empty census
+006ced30	item2_scale	READY	port_scale (port_006ced30)	R499-1 scale: all object gates, strict no worse, empty census
+007e33a0	item2_scale	HOLD	-	compiled, every object gate PASS; old-spelling census: 1 uncompiled row (00bf6d30)
+007ea240	item2_scale	READY	port_scale (port_007ea240)	R499-1 scale: all object gates, strict no worse, empty census
+008fe87c	item2_scale	READY	port_scale (port_008fe87c)	R499-1 scale: all object gates, strict no worse, empty census
+00929e80	item2_scale	HOLD	-	compiled, every object gate PASS; old-spelling census: 1 uncompiled row
+009c32b0	item2_scale	READY	port_scale (port_009c32b0)	R499-1 scale: all object gates, strict no worse, empty census
+009e16b0	item2_scale	READY	port_scale (port_009e16b0)	R499-1 scale: all object gates, strict no worse, empty census
+009e41a0	item2_scale	READY	port_scale (port_009e41a0)	R499-1 scale: all object gates, strict no worse, empty census
+009f1750	item2_scale	HOLD	-	compiled, every object gate PASS; old-spelling census: 257 rows (generic)
+009f8b10	item2_scale	HOLD	-	compiled, every object gate PASS; old-spelling census: 38 rows
+00a14e40	item2_scale	READY	port_scale (port_00a14e40)	R499-1 scale: all object gates, strict no worse, empty census
+00a39ba0	item2_scale	READY	port_scale (port_00a39ba0)	R499-1 scale: all object gates, strict no worse, empty census
+00a63140	item2_scale	HOLD	-	compiled, every object gate PASS; new-name census: 0x00662160 defines the PDB name (R493-1 / RHP5-9)
+00a63550	item2_scale	READY	port_scale (port_00a63550)	R499-1 scale: all object gates, strict no worse, empty census (compiled census of the 9 T::IsSet rows: no bind)
+00a762e0	item2_scale	READY	port_scale (port_00a762e0)	R499-1 scale: all object gates, strict no worse, empty census
+00ac1f60	item2_scale	READY	port_scale (port_00ac1f60)	R499-1 scale: all object gates, strict no worse, empty census
+00b23fc0	item2_scale	READY	port_scale (port_00b23fc0)	R499-1 scale: all object gates, strict no worse, empty census
+00b2aa30	item2_scale	READY	port_scale (port_00b2aa30)	R499-1 scale: all object gates, strict no worse, empty census
+00bd9b80	item2_scale	READY	port_scale (port_00bd9b80)	R499-1 scale: all object gates, strict no worse, empty census
+00f36f30	item2_scale	READY	port_scale (port_00f36f30)	R499-1 scale: all object gates, strict no worse, empty census

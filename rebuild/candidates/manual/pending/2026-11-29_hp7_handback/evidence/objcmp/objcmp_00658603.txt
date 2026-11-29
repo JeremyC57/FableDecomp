@@ -1,0 +1,4 @@
+graded False ?M@C00658603@@QAEXXZ -> ?CreateDummyVillagersIfNecessary@CTCVillage@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 1 1
+DEF ?CreateDummyVillagersIfNecessary@CTCVillage@@QAEXXZ - -> strong/code
+DEF ?M@C00658603@@QAEXXZ strong/code -> -

@@ -7,13 +7,16 @@
 // A CCharString returned by value: the hidden result slot (first stack argument) is constructed
 // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
 // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the manifest label is specific to this body (not the propagated family label).
+// Leaf: ?PeekName@CVertexShaderConstantLayoutEmpty@@UBE?AVCCharString@@XZ
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CVertexShaderConstantLayoutEmpty_Methods` replaced by the shared header
+//   engine/CVertexShaderConstantLayoutEmpty.h (declaration line 7, virtual); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?PeekName@CVertexShaderConstantLayoutEmpty_Methods@@QAE?AVCCharString@@XZ. Fields by offset: none.
+//   Prerequisite includes (unknown types of the header alone): fable_string.h.
 #include "fable_string.h"
 
-struct CVertexShaderConstantLayoutEmpty_Methods {
-    CCharString PeekName();
-};
+#include "engine/CVertexShaderConstantLayoutEmpty.h"
 
-CCharString CVertexShaderConstantLayoutEmpty_Methods::PeekName()
+CCharString CVertexShaderConstantLayoutEmpty::PeekName() const
 {
     return CCharString("LayoutEmpty", -1);
 }

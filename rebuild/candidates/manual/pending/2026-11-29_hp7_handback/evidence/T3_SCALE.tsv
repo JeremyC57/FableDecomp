@@ -1,0 +1,3 @@
+address	match	tag	line	text
+00ac1f60	text_only	nf321	2278	nf321	0x00BE65A0	port	00be65a0 skipped-port ?RelocateData@CLandscapeBackgroundPatch@@UAEXJPAX0J@Z header ABSENT (engine/CLandscapeBackgroundPatch.h is flat) + local CIndexBuffer / water sub-patch models; stand-in callee ?M@C00ac1f60 (OnPostRelo
+00686850	text_only	nf367	3061	nf367	0x01268A74	debt (pick-any vftable copy)	??_7CTCNoise@@6B@: 0x00749A70's HEAD object emits a 112 B copy whose slots 4 / 8 / 9 bind ?OnCreate@CTCBase (00686850), ?HasFrameUpdate@CTCBase and ?FrameUpdate@CTCBase (006868a0) where retail 0x01268A74 holds CTCNoise::OnCreate 0x007498E0, HasFrameUpdat

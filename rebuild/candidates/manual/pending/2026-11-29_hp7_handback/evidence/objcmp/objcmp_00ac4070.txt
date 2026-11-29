@@ -1,0 +1,4 @@
+graded False ?__EH_epilog3@CClass_00ac4070@@QAEXJ@Z -> ?SetBoneIndex@C3DGroup2@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 9 9
+DEF ?SetBoneIndex@C3DGroup2@@QAEXJ@Z - -> strong/code
+DEF ?__EH_epilog3@CClass_00ac4070@@QAEXJ@Z strong/code -> -

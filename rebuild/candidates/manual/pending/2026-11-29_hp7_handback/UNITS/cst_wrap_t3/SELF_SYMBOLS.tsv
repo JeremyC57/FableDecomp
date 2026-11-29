@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+004aaaf0	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	MATCH	?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+004aab30	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	MATCH	?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z

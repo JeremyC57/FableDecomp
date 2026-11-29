@@ -1,0 +1,4 @@
+graded False ?M@C00a63140@@QAEJXZ -> ?DoSizeof@CVertexBufferWin32@@EBEKXZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?DoSizeof@CVertexBufferWin32@@EBEKXZ - -> strong/code
+DEF ?M@C00a63140@@QAEJXZ strong/code -> -

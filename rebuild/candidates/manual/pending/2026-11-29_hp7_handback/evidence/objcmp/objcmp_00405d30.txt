@@ -1,0 +1,4 @@
+graded False ?M@C_00405d30@@QAEEXZ -> ?IsOpen@CMemoryFile@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?IsOpen@CMemoryFile@@UBE_NXZ - -> strong/code
+DEF ?M@C_00405d30@@QAEEXZ strong/code -> -

@@ -49,7 +49,7 @@ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 inline CScriptThing::~CScriptThing() { }
-inline bool CScriptThing::MsgIsUsedBy(const CCharString& user) const { if (!PImp.Data) return false; return PImp.Data->MsgIsUsedBy(user); }
+inline bool CScriptThing::MsgIsUsedBy(const CCharString& user) const { if (!PImp.Data) return false; return PImp->MsgIsUsedBy(user); }
 // Inline control (owner decision 2026-11-08, device 3): the predicate's special members are compiled with no inlining of their own,
 // so the CScriptThing member copy / destructor stay calls (0x004ABE90 / 0x004AA840) when Main expands them, as retail does at every
 // predicate site; FABLE_RETAIL_CPREDICATEBASE_NOVTABLE keeps the empty base constructor from becoming a call under the region.

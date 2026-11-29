@@ -1,0 +1,4 @@
+graded False ?M@C006cba00@@QAEXXZ -> ?StatRegisterClass@CTCCreatureNavigation@@SIXXZ
+leaf_raw_equal True leaf_masked_equal True 1 1
+DEF ?M@C006cba00@@QAEXXZ strong/code -> -
+DEF ?StatRegisterClass@CTCCreatureNavigation@@SIXXZ - -> strong/code

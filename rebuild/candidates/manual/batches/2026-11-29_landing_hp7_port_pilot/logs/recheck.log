@@ -1,0 +1,15 @@
+addr       parity           behav  name
+004525e9   RELOCATION_MATCH PASS   Transfer
+004de3af   RELOCATION_MATCH PASS   Transfer
+00a5f220   MATCH            PASS   IsLoaded
+00a753f0   MATCH            PASS   Nop_ret0_00a753f0
+00ac4070   MATCH            PASS   SetBoneIndex
+00b23670   MATCH            PASS   AllocateTextureFromEngineResourcePools
+
+WINS: 6
+  004525e9 RELOCATION_MATCH CCreatureStatsDef::?Transfer@CCreatureStatsDef@@UAEXAAVCPersistContext@@@Z
+  004de3af RELOCATION_MATCH CShopItemDef::?Transfer@CShopItemDef@@UAEXAAVCPersistContext@@@Z
+  00a5f220 MATCH CStreamingFontDataBankEntry::?IsLoaded@CStreamingFontDataBankEntry@@UBE_NXZ
+  00a753f0 MATCH _global::?CheckDebug@CContainmentVolume@@QBEXXZ
+  00ac4070 MATCH C3DGroup2::?SetBoneIndex@C3DGroup2@@QAEXJ@Z
+  00b23670 MATCH CIEngine::?AllocateTextureFromEngineResourcePools@CIEngine@@UAEPAVCTexture@@KABVC2DExtentsI@@JABVCPixelFormat@@@Z

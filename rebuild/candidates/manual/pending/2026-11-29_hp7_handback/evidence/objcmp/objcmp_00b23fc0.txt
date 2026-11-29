@@ -1,0 +1,4 @@
+graded False ?M@C00b23fc0@@QAEJXZ -> ?Is3DSceneRenderingEnabled@CEngine@@UAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 10 10
+DEF ?Is3DSceneRenderingEnabled@CEngine@@UAE_NXZ - -> strong/code
+DEF ?M@C00b23fc0@@QAEJXZ strong/code -> -

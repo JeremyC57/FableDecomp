@@ -34,7 +34,7 @@ inline bool CScriptThing::MsgIsKilledBy(const CCharString& killer) const   // sl
 {
     if (!PImp.Data)
         return false;
-    return PImp.Data->MsgIsKilledBy(killer);
+    return PImp->MsgIsKilledBy(killer);
 }
 #include "engine/CGameScriptInterfaceBase.h"           // vtable slots: CGameScriptInterface 0x01260F0C
 #include "engine/CLevelScriptBase.h"                   // CScriptBase (0x40, vtable 0x012C1648) + Game +0x40, MasterScriptData +0x44

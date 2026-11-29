@@ -1,0 +1,4 @@
+graded False ?M@C004fb320@@QAEXHH@Z -> ?CreateStaticMaps@CWorldMap@@QAEXABVCWideString@@AAVCIEngine@@@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?CreateStaticMaps@CWorldMap@@QAEXABVCWideString@@AAVCIEngine@@@Z - -> strong/code
+DEF ?M@C004fb320@@QAEXHH@Z strong/code -> -

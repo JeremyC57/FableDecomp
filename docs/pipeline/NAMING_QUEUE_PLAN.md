@@ -88,64 +88,58 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 
 **Outside this plan:** the 28 Codex pass 31 rows still reserved. They need byte-matching work, not naming (section 7).
 
-## 4. Phases
+## 4. Phases (rewritten 2026-11-29 after HP7: what has been measured, and what runs next)
+
+**What the measurements say.**
+- **Generators:** five are measured, and none passed 15% of its targets:
+
+  | Generator | Landed | Targets |
+  |---|---:|---:|
+  | gen499 member renames | 63 | 1,244 |
+  | vtunit deleting destructors | 4 | ~104 |
+  | stream-B RTTI renames | 0 | 275 |
+  | made-up-class regeneration | 15 | 855 |
+  | local-model ports | ~30 (ceiling) | 252 |
+
+  HP7's add-only declarations gave 10 of 204.
+- **Yield by route:** most of today's yield needed no row edit.
+  - tracker rules: R498 about 150, R500-4 46, R501-1 28, plus a fold;
+  - HP5's regeneration onto a header that already declared the slot: 22.
+- **Done is overstated:** the R501 witness sample shows the done count is overstated, by up to about 1,500 addresses (an upper bound).
+
+So the phases are no longer generator waves. They are, in order of measured yield per pass:
 
 | Phase | What | Exit test |
 |---|---|---|
-| 0 | **Measure** (NF498, done): FAMILIES.tsv, the full RTTI slot list, the T1 blocker histogram, the unverified triage, the T3 audit, the shared names, the multi-PDB check | every package has a measured count (done) |
-| 1 | **Tooling**, before any wave: one landing wrapper (locks, claims, tests, T3 snapshot / restore, records, table rewitness, tracker compare); a shared symbol cache refreshed at each landing; generators for packages 1, 3, 4-5 and 9 (the member-rename generator first, NF499), built by extending `retype_landed.py`, `flatten_pilot.py` and `unit_fix.py` | each generator lands a 50-row pilot with no hand edits |
-| 2 | **Cheap closes:** the tracker rules (R498-2, -3, -4, -9), the T1-ready 60 and A2's 2, the 1,244 member renames (package 9), the 508 RTTI member renames (package 3), the unverified letter respells, package 11, and the stale T3 lines | every ready row landed or held with a reason; the stale lines closed |
-| 3 | **Template families:** packages 4, 5, 6 and 7 (identity rules first) | each family at 0 or in state 2 |
-| 4 | **Header-gated:** the class moves of packages 3 and 9 (755) and the 917 deleting destructors, once the vftable-unit ruling is made | rtti_identified burns down every pass |
-| 5 | **Identity residue:** packages 8, 10 and 12 | every address in state 1, 2 or 3 |
-| 6 | **Global:** the wchar_t wave, then libpk, then a full-catalog regrade, link and tracker run. The wchar_t wave is gated on a full-catalog run in which the bytes stay equal and symbols differ only `G` -> `_W` | the queue closed |
+| A | **Tracker-side closes.** Rules that read evidence the table does not hold: sidecars, fold lists, aliases, chains (R501-2). Each lands alone, with a per-address compare and planted controls | each rule moves exactly its predicted addresses |
+| B | **Header health** (HP8). Engine headers that do not compile alone block the ports ("HEADER_ALONE_FAILS"), so fix those that block the most debt rows first, then rerun the port and declaration generators | the header-alone failure count falls; the port generator's ready set grows |
+| C | **Identity routes with an anchor.** The scope route, the initializer anchor by PDB object order, the fold tool, the vtunit route for classes whose vftable is fully named (NF502, HP8 item 2) | each route lands its pilot or goes to holds by sub-shape |
+| D | **The witness pass** over all landed rows (about 23 compile-hours), once BLINDSPOT.md's 85 sample rows say what predicts a miss. It lowers the done count to its true value before it raises it | every landed row's leaf relocations are in the table or the sidecar |
+| E | **Global:** the `/Zc:wchar_t` and `/GR` waves, libpk, then a full-catalog regrade, link and tracker run | the queue closed |
 
 ## 5. Lanes (two agents at a time)
 
-**Header lane, in this standing order:**
-1. HP4's booked items:
-   - 0x00BF8810;
-   - 0x0042D9E0 and the whole-set duplicates;
-   - CVolume.h / CSurface;
-   - the friend units;
-   - 0x004FE2A0;
-   - NF491's header-edit lines.
-2. The made-up-class rows of packages 3 and 9: 877 addresses over 445 classes (HP5's CLASS_TABLE), under two per class. This is row
-   regeneration by generator wherever the class's header already declares the member (HP5 closed 22 CScriptThing slots that way),
-   not header work (RHP5-7). ROADMAP (b) counts 1,165 files that model polymorphic bases locally.
-3. The per-family headers each Phase 3 / 4 family asks for.
+**Header lane:** HP8, header health first (Phase B), then the named virtuals and the CScriptThing census probe. The debt file
+`naming/DEBT_BY_CLASS.tsv` is its backlog, ranked by the rows each class blocks.
 
-**Naming lane:** Phases 0 to 6 in order, one pass at a time.
-- Done: NF499 built gen499 and landed 42 (9 T1 binders, 33 alloc rows).
-- Now: NF500, the deleting-destructor units (R499-6: 3 classes, then 101 by generator), the 30 held alloc rows, the flatten order gate, and a pre-screen of the 508 RTTI renames.
-- Next: the scope route (R499-5); the unverified letter respells; package 11.
-- The small hand units (owner ctor retypes, OWNERS35, nf497 b4, the SalFrame unit) fall under the 25-address rule. They run only
-  where they unblock a family.
+**Naming lane:** NF502 (Phase C), then a pass that pre-screens NF498's 442 letter-only unverified names (owned by no pass for six
+passes) and the T1 targets the header ports surfaced.
 
 **Every brief:**
-- the scripted route first;
-- a target of 50 rows per batch;
 - the hardest item first;
+- 50 rows per batch, or 500 lines for a table-only batch;
+- an item carried twice runs first or goes to holds;
 - no hand-back clause after the easy part.
 
 ## 6. Stop rules and budget
-- **Generators:** if a generator is still under 200 addresses per pass by its second pass, its family drops to state 2 (by unifying).
+- **Generators:** if a generator is still under 200 addresses per pass by its second pass, it stops; its family is split by sub-shape (below), never sent to state 2 over a known PDB name.
 - **Research:** one research pass per address. With no second source, the name is registered.
 - **Hand units:** only when one unblocks 25 or more addresses, or a Codex row.
-- **Budget (measured, re-ranked 2026-11-29 after HP6):**
-  - **Generators:** four are measured, and none passed 5%: gen499 63 of 1,244, vtunit 4 of ~104, stream B 0 of 275, made-up-class
-    15 of 855.
-  - **Naming passes:** two closed 42 + 34, about 38 a pass.
-  - **Where most of today's yield came from:** tracker rules that needed no row edit (R498: about 150; R500-4: 46) and HP5's
-    regeneration onto a header that already declared the slot (22).
-  - **Pass count:** not published. Nothing measured supports a pass count for the open queue until the local-model ports are
-    measured (HP7).
-- **The common blocker:** the generators' hold reasons point at rows that model a class locally instead of including its shared header:
-  - NF499: retype, no route, 226;
-  - NF500: base-clause / vptr declines, 144;
-  - HP6: 258 local models, 204 missing declarations.
-  So the header lane's standing order is now **scripted local-model ports** (retype_landed.py onto the class header; add-only
-  declarations generated from the PDB with gen_class_headers.py). The naming generators are rerun after each port wave.
+- **Rate (measured, today):** five landing passes closed 42, 24, 34, 17 and 45 addresses, about 30 a pass. At that rate the open
+  queue is about 700 passes. That is today's rate, not a forecast: Phases A-C exist to change it.
+- **The common blocker:** the generators' hold reasons point at rows that model a class locally instead of including its shared header.
+  The local-model ports themselves measured 12% (HP7). The deeper cause is engine headers that do not compile alone, so header health
+  (Phase B) comes before more ports.
 - **The stop rule never sends a split_fixable or rtti_identified family to state 2:** a best guess never goes over a known PDB name.
   A failing generator there splits its family by sub-shape (NF499's `SUBSHAPE.tsv`), each with a route or a header-lane item.
 - **Burn-down:** at every landing, record each package's burn-down from `naming/status/HISTORY.tsv` in the table below. Re-rank the
@@ -167,6 +161,9 @@ small-class tail (old 10) is mostly X, E and D. The `_$E1` group is a correct na
 | 2026-11-29 | tracker | 3 | 46 | R500-4: PDB `??_E` counts as `??_G` |
 | 2026-11-29 | NF500 | 3 / 9 | 34 | 4 vtunit classes, 30 alloc rows |
 | 2026-11-29 | HP6 | 3 / 9 | 17 | 15 generator rows, CSurface duplicates; generator exhausted at 15 of 855 |
+| 2026-11-29 | tracker | 11 / 8 | 1 + 28 | R501-3 fold list (0x00A01C10), R501-1 datum sidecar |
+| 2026-11-29 | NF501 table lines | - | -42 | 79 witnessed lines surface 42 hidden splits (17 agree_pdb) |
+| 2026-11-29 | HP7 | 3 / 9 | 38 + 4 narrowed | 74 rows; port pilot 12%, ceiling ~30 of 252 |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

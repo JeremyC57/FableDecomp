@@ -75,8 +75,8 @@ void FABLE_FASTCALL RunCutsceneMacro(const CCharString&, std::map<CCharString,CS
 inline CScriptThing::~CScriptThing() { }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 FABLE_FORCEINLINE const C3DVector& CScriptThing::GetPos() const { const CScriptThing* imp = PImp.Data; if (imp == 0) return NullCoord; return imp->GetPos(); }
-inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!PImp.Data) return false; return PImp.Data->MsgIsHitBy(attacker); }
-inline bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& attacker, float& damage) const { if (!PImp.Data) return false; return PImp.Data->MsgIsHitByWithProjectileWeapon(attacker, damage); }
+inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!PImp.Data) return false; return PImp->MsgIsHitBy(attacker); }
+inline bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& attacker, float& damage) const { if (!PImp.Data) return false; return PImp->MsgIsHitByWithProjectileWeapon(attacker, damage); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAD20 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline bool CScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility ability, const CCharString& attacker) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->MsgIsHitBySpecialAbilityFrom(ability, attacker); }
 inline void CScriptThing::SetFriendsWithEverythingFlag(bool on) { if (PImp.Data) PImp.Data->SetFriendsWithEverythingFlag(on); }

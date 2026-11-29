@@ -167,6 +167,10 @@ public:
     // ?GetNearbyDirectedPosition@CTCCreatureNavigation@@QBE_NABVC3DVector@@M0MAAV2@@Z (0x006CB780, called 0x004A4ED3). Declaration only.
     bool GetNearbyDirectedPosition(const C3DVector& pos, float radius, const C3DVector& direction, float angle, C3DVector& out) const;   // 0x006CB780
 #endif // FABLE_RETAIL_CTCCREATURENAVIGATION_NEARBYDIRECTED
+#ifdef FABLE_RETAIL_CTCCREATURENAVIGATION_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+public:
+    static void __fastcall StatRegisterClass();   // 0x006CBA00 Ego_r.pdb / FableWin.pdb
+#endif
 };
 FABLE_STATIC_ASSERT_AT(81, sizeof(CTCCreatureNavigation)==0x60);
 #endif

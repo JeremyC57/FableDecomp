@@ -1,0 +1,5 @@
+## set 0: 23 objects, duplicates 0 
+## set 1: 24 objects, duplicates 1 
+  DUP ?IsOpen@CMemoryFile@@UBE_NXZ 00405d30.obj 00405d30.obj;
+## added by set 1: 1
+  NEWDUP ?IsOpen@CMemoryFile@@UBE_NXZ 00405d30.obj 00405d30.obj;

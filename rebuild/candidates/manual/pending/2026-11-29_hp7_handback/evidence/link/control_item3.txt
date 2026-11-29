@@ -1,0 +1,5 @@
+## set 0: 10 objects, duplicates 0 
+## set 1: 11 objects, duplicates 1 
+  DUP ?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z 0043368c.obj 0043368c.obj;
+## added by set 1: 1
+  NEWDUP ?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z 0043368c.obj 0043368c.obj;

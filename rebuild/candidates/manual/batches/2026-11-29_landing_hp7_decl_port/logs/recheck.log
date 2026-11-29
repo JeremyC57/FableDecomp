@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0043368c   MATCH            PASS   ErrorCallback
+0049d830   MATCH            PASS   Nop_ret4_0049d830
+006cba00   MATCH            PASS   Nop_ret0_006cba00
+007330f0   MATCH            PASS   Nop_ret0_007330f0
+00733230   MATCH            PASS   SetMember_byte0x62_00733230
+009ea550   MATCH            PASS   Nop_ret4_009ea550
+00a67440   MATCH            PASS   Nop_ret4_00a67440
+00a67450   MATCH            PASS   Nop_ret4_00a67450
+00a9d740   MATCH            PASS   SetMemberConst_00a9d740
+00b59750   MATCH            PASS   SetMember_dword0x4_00b59750
+
+WINS: 10
+  0043368c MATCH CStartupDefinitionManager::?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z
+  0049d830 MATCH _global::?ChangeTextureColourDepth@CWorld@@QAEXJ@Z
+  006cba00 MATCH _global::?StatRegisterClass@CTCCreatureNavigation@@SIXXZ
+  007330f0 MATCH _global::?StatRegisterClass@CTCCombat@@SIXXZ
+  00733230 MATCH _global::?SetStartingToBlock@CTCCombat@@QAEX_N@Z
+  009ea550 MATCH _global::?Draw@CConsole@@QAEXABVC2DBoxF@@@Z
+  00a67440 MATCH _global::?Swizzle@CVolume@@QAEXAAVCVolumeLockedBox@@@Z
+  00a67450 MATCH _global::?Unswizzle@CVolume@@QAEXAAVCVolumeLockedBox@@@Z
+  00a9d740 MATCH _global::?Uninitialise@C3DAnimationManager@@QAEXXZ
+  00b59750 MATCH _global::?SetGlobalComponentPointer@CEngineComponent@@QAEXPAPAX@Z

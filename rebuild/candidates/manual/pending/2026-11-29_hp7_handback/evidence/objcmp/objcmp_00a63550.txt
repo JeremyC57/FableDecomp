@@ -1,0 +1,4 @@
+graded False ?IsSet@T@@QAE_NXZ -> ?IsLoaded@CFontDataBankEntry@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ?IsLoaded@CFontDataBankEntry@@UBE_NXZ - -> strong/code
+DEF ?IsSet@T@@QAE_NXZ strong/code -> -

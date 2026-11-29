@@ -1,0 +1,23 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/42/global_FieldSetToMinusOne_0042d9d0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/42/global_FieldSetToMinusOne_0042d9d0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/ac/C3DGroup2_SetBoneIndex_00ac4070.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/ac/C3DGroup2_SetBoneIndex_00ac4070_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/45/CCreatureStatsDef_Transfer_004525e9.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/45/CCreatureStatsDef_Transfer_004525e9_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/63/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006334f0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/a5/CStreamingFontDataBankEntry_IsLoaded_00a5f220.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/a5/CStreamingFontDataBankEntry_IsLoaded_00a5f220_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/83/CFourierAnalysis_CFourierAnalysis_0083e1b0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/83/CFourierAnalysis_CFourierAnalysis_0083e1b0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/a7/E2_E2_00a753f0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/a7/E2_E2_00a753f0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/CGraphicDataBank_GetBlankTexture_009f16d0.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/9f/CGraphicDataBank_GetBlankTexture_009f16d0_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4d/CShopItemDef_Transfer_004de3af.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/4d/CShopItemDef_Transfer_004de3af_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/b2/CIEngine_AllocateTextureFromEngineResourcePools_00b23670.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/b2/CIEngine_AllocateTextureFromEngineResourcePools_00b23670_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/9f/E2_E2_009f2e50.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/9f/E2_E2_009f2e50_test.cpp
+PRE_DONE

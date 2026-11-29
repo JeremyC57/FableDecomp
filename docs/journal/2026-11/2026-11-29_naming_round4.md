@@ -288,3 +288,19 @@ baseline at the same commit; 0 new splits each and combined.
   README: `batches/2026-11-29_landing_nf501_tables/`.
 - **The done figure is overstated.** In a 1,000-row sample, 27 addresses counted as agreed are really split, 17 of them agree_pdb.
   Scaled, that is up to about 1,500 (an upper bound). No corrected percentage is published until the blind spot's predictors are read.
+
+**HP7 landed: 74 rows and 8 add-only declaration blocks.**
+- **Tracker:** 38 to agree_pdb and 4 narrowed; 0 new splits. It equals HP7's dry run, address for address, minus the held rows.
+- **The landed set, re-measured:** vland 74 / 74; link 0 duplicates. The three census rows HP7 could not compile bind no HP7 target.
+- **The port generator:** 12% on the pilot, a ceiling near 30 of 252. Declarations gave 10 of 204.
+
+**Plan sections 4 and 5 rewritten** (advisor). The phases are no longer generator waves:
+- A: tracker-side closes;
+- B: header health (HP8);
+- C: anchored identity routes (NF502);
+- D: the witness pass;
+- E: the global waves.
+
+**Today's measured rate:** about 30 addresses a pass, so about 700 passes for the open queue. That is today's rate, not a forecast.
+
+**HP8** launched: header health first.

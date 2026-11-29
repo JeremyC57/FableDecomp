@@ -35,6 +35,10 @@ protected:
     static CCountedPointer<CStartupDefinitionManager> PClass;                // 0x013B8760
 public:
 #endif
+#ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+protected:
+    static void __fastcall ErrorCallback(class CCharString const &);   // 0x0043368C Ego_r.pdb / FableWin.pdb
+#endif
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CStartupDefinitionManager)==0xd0);
 #ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_ISALLOCATED
@@ -73,6 +77,10 @@ public:
     unsigned char _pad_0xc1[0x1];                            // +0xc1
     unsigned char _pad_0xc2[0x2];                            // +0xc2
     unsigned char _pad_0xc4[0xc];                            // +0xc4
+#ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
+protected:
+    static void __fastcall ErrorCallback(class CCharString const &);   // 0x0043368C Ego_r.pdb / FableWin.pdb
+#endif
 };
 #pragma pack(pop)
 
