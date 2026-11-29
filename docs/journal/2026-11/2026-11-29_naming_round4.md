@@ -415,7 +415,7 @@ the retry. Per batch, each compared with the one before:
 - The hit rate was 9.8% against the sample's 39%, so the predictor missed four-fold and the pass stops.
 - The witness tool only compiles a row's default flags (0x005BC0D3 needs `["s"]`) and skips rows that fail clang (9).
 
-**NF505 landed** (`batches/2026-11-29_landing_nf505_{s1,v1,v2,hs,b2,t3,e1,rewitness}/`, rulings R505-1..6): 97 tracker moves.
+**NF505 landed** (`batches/2026-11-29_landing_nf505_{s1,v1,v2,hs,b2,t3,e1,rewitness}/`, rulings R505-1..6): 98 tracker moves.
 - **Virtual letters, S1 / V1 / V2 (46 rows):** agree_unverified -> agree_pdb. NF505's generator fixes reached 46 of 50 (92%), so the
   route scales (NF506 item 1).
 - **HS (0x00AEE940):** split_fixable -> agree_pdb, plus its catalog relabel. land_scripted does not apply catalog lines.
