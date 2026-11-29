@@ -144565,7 +144565,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a3a0'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic01228bb001228bb0_0121a3a0.cpp'
         TestSource = '01/21/staticinit_gCStatic01228bb001228bb0_0121a3a0_test.cpp'
         PassPattern = '0121a3a0_TEST PASS'
@@ -144719,7 +144719,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01224080'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/22/staticinit_gCStatic0122a7000122a700_01224080.cpp'
         TestSource = '01/22/staticinit_gCStatic0122a7000122a700_01224080_test.cpp'
         PassPattern = '01224080_TEST PASS'
@@ -144803,21 +144803,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012244b0'
-        Module = '_static_init'
+        Module = 'NParticleEngine'
         Source = '01/22/staticinit_gCStatic0122ab700122ab70_012244b0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122ab700122ab70_012244b0_test.cpp'
         PassPattern = '012244b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012244c0'
-        Module = '_static_init'
+        Module = 'NParticleEngine'
         Source = '01/22/staticinit_gCStatic0122abb00122abb0_012244c0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122abb00122abb0_012244c0_test.cpp'
         PassPattern = '012244c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012244d0'
-        Module = '_static_init'
+        Module = 'NParticleEngine'
         Source = '01/22/staticinit_gCStatic0122abf00122abf0_012244d0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122abf00122abf0_012244d0_test.cpp'
         PassPattern = '012244d0_TEST PASS'
@@ -154226,21 +154226,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122ab70'
-        Module = '_global'
+        Module = 'NParticleEngine'
         Source = '01/22/global_Release013d2e14_0122ab70.cpp'
         TestSource = '01/22/global_Release013d2e14_0122ab70_test.cpp'
         PassPattern = '0122ab70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0122abb0'
-        Module = '_global'
+        Module = 'NParticleEngine'
         Source = '01/22/global_Release013d2e1c_0122abb0.cpp'
         TestSource = '01/22/global_Release013d2e1c_0122abb0_test.cpp'
         PassPattern = '0122abb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0122abf0'
-        Module = '_global'
+        Module = 'NParticleEngine'
         Source = '01/22/global_Release013d2e24_0122abf0.cpp'
         TestSource = '01/22/global_Release013d2e24_0122abf0_test.cpp'
         PassPattern = '0122abf0_TEST PASS'

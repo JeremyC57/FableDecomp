@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_pointer_013ca7f8@@3UCCountedPointerStatic@@A	013ca7f8	0122a700	NF503 t2: the row no longer binds this stand-in (R502-7 (b) unit 01224080 / 0122a700)
+delete	?g_pointer_013d2e14@@3UCCountedPointerStatic@@A	013d2e14	0122ab70	NF503 t2: the row no longer binds this stand-in (R502-7 (b) unit 012244b0 / 0122ab70)
+delete	?g_pointer_013d2e24@@3UCCountedPointerStatic@@A	013d2e24	0122abf0	NF503 t2: the row no longer binds this stand-in (R502-7 (b) unit 012244d0 / 0122abf0)

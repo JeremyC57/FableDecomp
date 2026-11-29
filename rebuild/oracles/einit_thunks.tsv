@@ -1,3 +1,8 @@
 row	thunk	row_sha1	note
 0121a2dc	01228af1	ee2934af085d7aaf04812dba2abd343672b6067a	NF502: compiled leaf push offset _$E2 ; call _atexit (NF501 PAIRS_e253, reloc_identity)
 01224070	0122a6c0	c829879b50bc86bbfe278a237e4b26c34ad95287	NF502: compiled leaf push offset _$E2 ; call _atexit (NF501 PAIRS_e253, reloc_identity)
+0121a3a0	01228bb0	4b063ae8a22f245f66b5445bf1b85a245c710a01	NF503 t1: _$E1 only registers _$E2 (R501-2 / R502-5)
+012244c0	0122abb0	369bf0db50e3d71b921f4c858241e33883c7e248	NF503 t1: _$E1 only registers _$E2 (R501-2 / R502-5)
+01224080	0122a700	7d94ddc99ab1fe284c1712a566b4feeb86ad5824	NF503 t2: _$E1 only registers _$E2 (R501-2 / R502-5)
+012244b0	0122ab70	ce1ee7c945c140dafd60b61e8ee3755fc8760d3a	NF503 t2: _$E1 only registers _$E2 (R501-2 / R502-5)
+012244d0	0122abf0	e109a4c3640ae6a456d0953107b6ab1035c5528c	NF503 t2: _$E1 only registers _$E2 (R501-2 / R502-5)

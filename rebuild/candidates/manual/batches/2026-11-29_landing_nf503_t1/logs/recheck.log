@@ -1,0 +1,16 @@
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0121a3a0   WARN RELOC_CONFLICT: _$E2 -> 01228bb0 here, 01228930 in landed 01219f00
+0121a3a0   WARN RELOC_NAME: _$E2 -> 01228bb0 labelled '_global::Release_013b8998'
+0121a3a0   RELOCATION_MATCH PASS   g_CStatic_01228bb0_01228bb0
+012244c0   WARN RELOC_CONFLICT: _$E2 -> 0122abb0 here, 01228930 in landed 01219f00
+012244c0   WARN RELOC_NAME: _$E2 -> 0122abb0 labelled '_global::Release_013d2e1c'
+012244c0   RELOCATION_MATCH PASS   g_CStatic_0122abb0_0122abb0
+01228bb0   RELOCATION_MATCH PASS   Release_013b8998
+0122abb0   RELOCATION_MATCH PASS   Release_013d2e1c
+
+WINS: 4
+  0121a3a0 RELOCATION_MATCH _static_init::_$E1
+  012244c0 RELOCATION_MATCH _static_init::_$E1
+  01228bb0 RELOCATION_MATCH _global::_$E2
+  0122abb0 RELOCATION_MATCH _global::_$E2

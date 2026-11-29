@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+0121a3a0	ACCEPT	_$E1	_$E1	t1: NF503 R502-7 (b) Option S owner: defines ?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A (shape cls) in place of the stand-in static; leaf _$E1 unchanged
+01228bb0	ACCEPT	?Release_013b8998@@YAXXZ	_$E2	t1: NF503 R502-7 (b) Option S thin member of 0121a3a0: the compiler's atexit destructor _$E2 of ?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A
+012244c0	ACCEPT	_$E1	_$E1	t1: NF503 R502-7 (b) Option S owner: defines ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A (shape ns) in place of the stand-in static; leaf _$E1 unchanged
+0122abb0	ACCEPT	?Release_013d2e1c@@YAXXZ	_$E2	t1: NF503 R502-7 (b) Option S thin member of 012244c0: the compiler's atexit destructor _$E2 of ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A

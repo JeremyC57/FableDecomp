@@ -1,40 +1,10 @@
-// Release_013d2e1c() -- drops the static counted pointer @ 0x013D2E1C: Reset(0) inlined
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122ABB0, oracle length 57 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[0x13d2e20] ; push esi ; xor esi,esi ; cmp eax,esi ; je Z ; dec dword ptr [eax] ; mov eax,[0x13d2e20] ; cmp [eax],esi ; jne Z ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[0x13d2e20] ; push eax ; call operator delete ; add esp,4 ; Z: mov [0x13d2e1c],esi ; mov [0x13d2e20],esi ; pop esi ; ret
-// A static CCountedPointer {object @ 0x013D2E1C, count block @ 0x013D2E20} being released: the
-// inlined Reset(0) decrements the block, destroys the object through the block's function pointer
-// and frees the block (operator delete @ 0x00BFE9BC) on the last reference, then nulls both
-// fields (the "adopt new object" half folds away for a null argument). One of 25 bodies.
-#include "fable_compiler.h"
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-
-struct CCountedPointerStatic {
-    void* m_pObject;
-    SCountBlock* m_pCount;
-    FABLE_FORCEINLINE void Reset(void* object)
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = object;                 // retail stores the object word first
-        m_pCount = 0;
-    }
-};
-
-extern CCountedPointerStatic g_pointer_013d2e1c;   // 0x013D2E1C
-
-void Release_013d2e1c()
-{
-    g_pointer_013d2e1c.Reset(0);
-}
+// NParticleEngine::`dynamic atexit destructor for 'PEmitterManager'' -- the inline ~CCountedPointer on the static NParticleEngine::PEmitterManager at exit: release the counted object through its
+//   info block (delete function, then operator delete of the block) on the last reference, then null both words
+// Leaf: _$E2
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0122ABB0, 57 bytes; registered with atexit by the dynamic initializer 0x012244C0.
+// Identity (NF503, R502-7 (b)): the static at 0x013D2E1C is ?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A (tracker PDB spelling at that address; name sets:
+//   Ego_d carved); Ego_r.pdb `dynamic atexit destructor for 'NParticleEngine::PEmitterManager'' in particle_engine.obj.
+//   Was the stand-in ?Release_013d2e1c@@YAXXZ on a descriptive static.
+// TU (Option S, owner 0x012244C0): the compiler emits this function as _$E2 from the static's definition in its initializer's
+//   translation unit, included below with no code of its own.
+#include "../src/compiled/01/22/staticinit_gCStatic0122abb00122abb0_012244c0.cpp"

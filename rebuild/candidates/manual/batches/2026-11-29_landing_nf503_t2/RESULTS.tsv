@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+01224080	ACCEPT	_$E1	_$E1	t2: NF503 R502-7 (b) Option S owner: defines ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A (shape cls) in place of the stand-in static; leaf _$E1 unchanged
+0122a700	ACCEPT	?Release_013ca7f8@@YAXXZ	_$E2	t2: NF503 R502-7 (b) Option S thin member of 01224080: the compiler's atexit destructor _$E2 of ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A
+012244b0	ACCEPT	_$E1	_$E1	t2: NF503 R502-7 (b) Option S owner: defines ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A (shape ns) in place of the stand-in static; leaf _$E1 unchanged
+0122ab70	ACCEPT	?Release_013d2e14@@YAXXZ	_$E2	t2: NF503 R502-7 (b) Option S thin member of 012244b0: the compiler's atexit destructor _$E2 of ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A
+012244d0	ACCEPT	_$E1	_$E1	t2: NF503 R502-7 (b) Option S owner: defines ?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A (shape ns) in place of the stand-in static; leaf _$E1 unchanged
+0122abf0	ACCEPT	?Release_013d2e24@@YAXXZ	_$E2	t2: NF503 R502-7 (b) Option S thin member of 012244d0: the compiler's atexit destructor _$E2 of ?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A

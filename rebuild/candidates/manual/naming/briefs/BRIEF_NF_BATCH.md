@@ -769,3 +769,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       duplicates, with a planted copy.
     - RHP8-7: catalog lines are applied before the tracker compare.
     - RHP8-8: HP8's three departures are accepted; the 4 census rows go to HP9.
+  - **R503 (NF503, thunks / fold / scope):**
+    - R503-1: a thunk unit is a respell, so ALL_EQ is not its gate. In its place: both leaves grade at their own addresses with
+      reloc_identity absolute; `.drectve` equal; the datum keeps its section and size; every symbol gained is a PDB name; every function
+      copy gained is pk EQ or NOADDR.
+    - R503-2: a template-static thunk is accepted when the only `.drectve` delta is `/include:` of the datum's own PDB symbol (compare
+      0x01229400's object).
+    - R503-3: thunk units go per pair; no name set records the `_$E<n>` number.
+    - R503-4: a fold line needs neither name claimed at another address. The fold tool is spent (0 of 44) and is not briefed again.
+    - R503-5: CParticleEmitter's 6 rows wait for a header opt-in branch that puts the class in NParticleEngine with a using-declaration.
+    - R503-6: a thin row's hash in the hash-keyed lists covers the thin file and every `../src/compiled/` file it includes
+      (`naming_status.row_sha1`).
+    - R503-7: the hold on 0x00B21C90 and the RHP6-4 debt for the other three strict rows are confirmed.
