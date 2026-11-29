@@ -63,7 +63,7 @@ NF498's twelve streams (`pending/2026-11-29_nf498_handback/STREAMS.md`, `FAMILIE
 
 **Outside the 21,499, still on the plan:**
 - **Unverified (4,029):** NF498's triage (`UNVERIFIED_TRIAGE.tsv`). 442 differ from a PDB name only by access / const / virtual letters
-  and 7 by calling convention (respells); 47 are wchar_t (the Phase 6 wave); 79 match the SDK (registered, R498-6); 56 are stand-ins the
+  and 7 by calling convention (respells); 47 are wchar_t (the Phase 6 wave); 79 match the SDK (74 registered 2026-11-29, R498-6; the wchar_t 46 also registered); 56 are stand-ins the
   tracker misses (R498-9). Ego_d gives none.
 - **Unmeasured (102):** 18 once the tracker reads toolchain claim symbols (R498-3). The 24 rows that grade DIFFER on the lane are a
   grading-setup check first (R498-10).
@@ -164,6 +164,9 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | tracker | 11 / 8 | 1 + 28 | R501-3 fold list (0x00A01C10), R501-1 datum sidecar |
 | 2026-11-29 | NF501 table lines | - | -42 | 79 witnessed lines surface 42 hidden splits (17 agree_pdb) |
 | 2026-11-29 | HP7 | 3 / 9 | 38 + 4 narrowed | 74 rows; port pilot 12%, ceiling ~30 of 252 |
+| 2026-11-29 | NF502 | 9 | 8 | scope route pilot 9 of 19 gated (8 land, 1 held); the route is not briefed again |
+| 2026-11-29 | tracker | 8 | 15 + 2 | initializer anchor (R502-4), chain rule (R502-5) |
+| 2026-11-29 | records | unverified | 120 to agree_descriptive | GameCODA SDK (74) and wchar_t `G` (46) best guesses |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

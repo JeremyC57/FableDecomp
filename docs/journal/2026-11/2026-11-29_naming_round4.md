@@ -304,3 +304,23 @@ baseline at the same commit; 0 new splits each and combined.
 **Today's measured rate:** about 30 addresses a pass, so about 700 passes for the open queue. That is today's rate, not a forecast.
 
 **HP8** launched: header health first.
+
+**NF502 landed** (rulings R502-1..7; hand-back in `pending/2026-11-29_nf502_handback/`).
+- **Scope route pilot:** 8 rows land (`batches/2026-11-29_landing_nf502_p1/`), exactly 8 split_fixable -> agree_pdb. 0x00AC85D0 is
+  held because its NEQ pick-any copy (0x009D2A40) is leaf-referenced (R502-2). 8 Module relabels; 6 strict rows booked as debt.
+- **The research holds file starts:** `pending/2026-11-29_research/HOLDS.tsv` holds 0x00AC85D0, the 3 flatten rows waiting on the
+  object-order gate (R499-3a), and NF502's scope sub-shapes with their routes.
+- **The initializer anchor** (`rebuild/oracles/einit_anchors.tsv`) closes exactly 15 file-static `_$E` rows. A wrong-object control stays
+  open. New admission check `coordinator/anchor_witness.py`: each object defines exactly one file-static datum, and it is the line's
+  `_X`; a second-datum control fails it.
+- **The chain rule** (`rebuild/oracles/einit_thunks.tsv`) closes exactly 2. The list carries only the 2 re-derived rows; each further
+  line needs its own re-derivation. A stand-in-thunk control stays open.
+- **Records:** 120 registered best guesses (74 GameCODA SDK, 46 wchar_t `G` forms); exactly those move to agree_descriptive.
+  0x0122ED70 `__real@0000000000000000` was left out: a compiler constant needs its own rule.
+- **R501-6 count:** 626 agree_std names sit outside std scope: 236 `??_7`, 150 `??_G`, 7 `??_9`, and 233 others, mostly library-proven
+  DirectShow base-class members.
+- **Coordinator error, fixed:** a `mv` to /dev/null replaced the device with a plain file for about a minute. It was restored with
+  mknod; GOTCHAS has the line.
+- **Status:** done 57.45% (agree_pdb 31,675, agree_std 5,213 of 64,204); agree_descriptive 2,139.
+- **Running:** NF503 (stand-in atexit thunks as `_$E<n>` selves, the fold tool, the 40 scope rows, letter-only names, the blind-spot
+  read) and HP8.
