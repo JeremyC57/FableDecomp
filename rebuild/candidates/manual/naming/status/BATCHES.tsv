@@ -7942,42 +7942,17 @@ T3	emit ?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z	CGameScriptThing	1	1	
 T3	emit ?GetCurrentStateGroupType@CGameScriptThing@@UBE?AW4EAIStateGroupType@@XZ	CGameScriptThing	1	1	engine/CGameScriptThing.h	008d0470
 T3	emit ?GetCurrentScriptPriority@CGameScriptThing@@UBE?AW4EScriptAIPriority@@XZ	CGameScriptThing	1	1	engine/CGameScriptThing.h	008d0ac0
 T3	emit ?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d04e0
-T3	emit ?MsgWhoKilledMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d0610
 T3	emit ?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d0730
 T3	emit ?MsgIsTriggeredBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d0c50
 T3	emit ?MsgIsUsedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d0e00
 T3	emit ?MsgIsHitBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d0fb0
 T3	emit ?MsgIsHitByWithWeapon@CGameScriptThing@@UBE_NABVCCharString@@0@Z	CGameScriptThingMethods	1	1		008d1130
-T3	emit ?MsgIsHitByWithFlourish@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d1330
-T3	emit ?MsgIsHitByWithProjectileWeapon@CGameScriptThing@@UBE_NABVCCharString@@AAM@Z	CGameScriptThingMethods	1	1		008d15b0
-T3	emit ?MsgPerformedFlourish@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d16d0
-T3	emit ?MsgPerformedSuccessfulFlourish@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d17b0
 T3	emit ?MsgWhoHitMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d1890
-T3	emit ?MsgIsTalkedToBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d19a0
 T3	emit ?MsgWhoTalkedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d1b80
-T3	emit ?MsgExpressionPerformedTo@CGameScriptThing@@UBE_NAAVCCharString@@@Z	CGameScriptThingMethods	1	1		008d1ca0
 T3	emit ?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d1dd0
-T3	emit ?MsgHowLongWasExpressionPerformed@CGameScriptThing@@UBEJXZ	CGameScriptThingMethods	1	1		008d1ef0
-T3	emit ?MsgIsKnockedOutBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d1fd0
 T3	emit ?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d21b0
-T3	emit ?MsgReceivedMoney@CGameScriptThing@@UBE_NAAJ@Z	CGameScriptThingMethods	1	1		008d22d0
-T3	emit ?MsgReceivedInventoryItem@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d2540
 T3	emit ?MsgPerformedSpecialAbility@CGameScriptThing@@UBE_NW4EHeroAbility@@@Z	CGameScriptThingMethods	1	1		008d2610
-T3	emit ?MsgPerformedAnyAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d27e0
-T3	emit ?MsgPerformedAnyNonAggressiveSpecialAbility@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d28d0
 T3	emit ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharStr	CGameScriptThingMethods	1	1		008d29c0
-T3	emit ?MsgIsHitByAnySpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString@@@Z	CGameScriptThingMethods	1	1		008d2bb0
-T3	emit ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharString	CGameScriptThingMethods	1	1		008d2d90
-T3	emit ?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CGameScriptThing@@UBE_NABVCCharStr	CGameScriptThingMethods	1	1		008d2f80
-T3	emit ?MsgHitEnemyWithMeleeWeapon@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d3250
-T3	emit ?MsgHitFriendWithMeleeWeapon@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d3350
-T3	emit ?MsgHitEnemyWithRangedWeapon@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d3450
-T3	emit ?MsgHitFriendWithRangedWeapon@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d3550
-T3	emit ?MsgHitEnemyWithBareHands@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d3650
-T3	emit ?MsgHitFriendWithBareHands@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d3750
-T3	emit ?MsgOnMoralityChanged@CGameScriptThing@@UBE_NAAJ@Z	CGameScriptThingMethods	1	1		008d3af0
-T3	emit ?MsgOnCutSceneAnimEvent@CGameScriptThing@@UBE_NAAVCCharString@@@Z	CGameScriptThingMethods	1	1		008d3bf0
-T3	emit ?MsgIsKicked@CGameScriptThing@@UBE_NXZ	CGameScriptThingMethods	1	1		008d3cf0
 T3	emit ?Init@CGenericVar@@UAEXABVCCharString@@@Z	CGenericVar	1	1	engine/CGenericVar.h	009ea210
 T3	emit ?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z	CGiftDef	1	1	engine/CGiftDef.h	004e077d
 T3	emit ?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	CGraphicBankStateBlock	1	1	engine/CGraphicBankStateBlock.h	009fd020
@@ -8310,8 +8285,6 @@ T3	emit ?PeekMoonVector@CEnvironment@@UBEABVC3DVector@@XZ	C_006b7340	1	1		006b73
 T3	emit ?GetZone@CCombatSequenceGeneric@@MBEKXZ	C_008b0660	1	1		008b0660
 T3	emit ?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ	C_008b0670	1	1		008b0670
 T3	emit ?GetCombatSequenceInterruptionType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenc	C_008b0680	1	1		008b0680
-T3	emit ?GetName@CGameScriptThing@@UBEABVCCharString@@XZ	C_008cfdf0	1	1		008cfdf0
-T3	emit ?GetPos@CGameScriptThing@@UBEABVC3DVector@@XZ	C_008cfe20	1	1		008cfe20
 T3	emit ?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ	C_0090313b	1	1		0090313b
 T3	emit ?GetCurrentDestination@CNavigatorFlyer@@UBEABVC3DVector@@XZ	C_00a19b00	1	1		00a19b00
 T3	emit ?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@	C_00a7f290	1	1		00a7f290
@@ -8334,7 +8307,6 @@ T3	emit ?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z	FixedSizeAllocator	1	1		0
 T3	emit ?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	LightningMethods	1	1		00954e30
 T3	emit ?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@	OuterAlloc	1	1		005dbe30
 T3	emit ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z	S	1	1		0045c8c3
-T3	emit ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	S	1	1		004aab30
 T3	emit ?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004de772
 T3	emit ?Transfer@CWaspQueenBattleDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004e39a2
 T3	emit ?TransferBinaryOut@CAnimComponentTransitionInTime@@UBEXAAVCDataOutputStream@@@Z	S	1	1		005db210
