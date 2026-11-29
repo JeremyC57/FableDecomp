@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c6b490   WARN STANDIN_LEAF _salFrameFloatToIntInplace (catalog ConvertFloat128BlockToIntInPlace; names another function)
+00c6b490   RELOCATION_MATCH PASS   ConvertFloat128BlockToIntInPlace
+
+WINS: 1
+  00c6b490 RELOCATION_MATCH _global::_salFrameFloatToIntInplace
+# ---- includers of the landed files
+addr       parity           behav  name
+00c6b260   RELOCATION_MATCH PASS   salFrameFloatToInt
+
+WINS: 1
+  00c6b260 RELOCATION_MATCH _global::_salFrameFloatToInt

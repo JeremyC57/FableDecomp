@@ -24337,6 +24337,7 @@ address	symbol	status	leaf_given
 00c6b240	_FtoL	MATCH	FtoL
 00c6b260	_salFrameFloatToInt	RELOCATION_MATCH	_salFrameFloatToInt
 00c6b3a0	?ConvertInt128BlockToFloat@@YAXPAMPBJ@Z	RELOCATION_MATCH	?ConvertInt128BlockToFloat@@
+00c6b490	_salFrameFloatToIntInplace	RELOCATION_MATCH	_salFrameFloatToIntInplace
 00c6b7c0	?FilterRampedWithGain@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterRampedWithGain@CStateVariableFilter
 00c6b8c0	?FilterRamped@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterRamped@CStateVariableFilter
 00c6b9d0	?FilterWithGain@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterWithGain@CStateVariableFilter

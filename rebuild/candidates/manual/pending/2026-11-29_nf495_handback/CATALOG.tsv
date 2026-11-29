@@ -1,0 +1,16 @@
+address	old	new	field	batch	note
+00a03cb0	CInputEvent::SetAsKeyboardCharacter	CInputEvent::SetAsCharPressed	name (auto-re-candidates.tsv catalog label)	b1	new self ?SetAsCharPressed@CInputEvent@@QAEXGN@Z
+00a03cb0	SetAsKeyboardCharacter / CInputEvent	SetAsCharPressed / CInputEvent	name / module (rebuild/manifest/functions.tsv)	b1	new self ?SetAsCharPressed@CInputEvent@@QAEXGN@Z
+00a03ce0	CInputEvent::SetAsKeyboardCharacterRepeat	CInputEvent::SetAsCharReleased	name (auto-re-candidates.tsv catalog label)	b1	new self ?SetAsCharReleased@CInputEvent@@QAEXGN@Z
+00a03ce0	SetAsKeyboardCharacterRepeat / CInputEvent	SetAsCharReleased / CInputEvent	name / module (rebuild/manifest/functions.tsv)	b1	new self ?SetAsCharReleased@CInputEvent@@QAEXGN@Z
+00a66850	CInputManager::EventScanEnd	CKeyboard::EventScanEnd	name (auto-re-candidates.tsv catalog label)	b1	new self ?EventScanEnd@CKeyboard@@QBEXAAVCInputEventScanInfo@@@Z
+00a66850	EventScanEnd / CInputManager	EventScanEnd / CKeyboard	name / module (rebuild/manifest/functions.tsv)	b1	new self ?EventScanEnd@CKeyboard@@QBEXAAVCInputEventScanInfo@@@Z
+00a66b00	CInputManager::EventScanEnd	CMouse::EventScanEnd	name (auto-re-candidates.tsv catalog label)	b1	new self ?EventScanEnd@CMouse@@QBEXAAVCInputEventScanInfo@@@Z
+00a66b00	EventScanEnd / CInputManager	EventScanEnd / CMouse	name / module (rebuild/manifest/functions.tsv)	b1	new self ?EventScanEnd@CMouse@@QBEXAAVCInputEventScanInfo@@@Z
+01224250	_gapscan::sub_01224250	`dynamic initializer for 'GInkeyBuffer''	name (auto-re-candidates.tsv catalog label)	b1	new self datum ?GInkeyBuffer@@3VCInkeyBuffer@@A (self _$E1 unchanged)
+01224250	sub_01224250 / _gapscan	`dynamic initializer for 'GInkeyBuffer'' / _global	name / module (rebuild/manifest/functions.tsv)	b1	new self datum ?GInkeyBuffer@@3VCInkeyBuffer@@A (self _$E1 unchanged)
+00c6b490	ConvertFloat128BlockToIntInPlace	salFrameFloatToIntInplace	name (auto-re-candidates.tsv catalog label)	b2	new self _salFrameFloatToIntInplace
+00c6b490	ConvertFloat128BlockToIntInPlace / _global	salFrameFloatToIntInplace / _global	name / module (rebuild/manifest/functions.tsv)	b2	new self _salFrameFloatToIntInplace
+00a66850	Module = 'CInputManager'	Module = 'CKeyboard'	Module (rebuild/build_candidates.ps1)	b1	optional (the strict check warns GENERIC_STRUCT module=CInputManager; the row defines a CKeyboard member)
+00a66b00	Module = 'CInputManager'	Module = 'CMouse'	Module (rebuild/build_candidates.ps1)	b1	optional (as 0x00A66850; the row defines a CMouse member)
+01224250	Source file name StaticInitialization_InitializeCUnprovenGlobal013CB2F8_01224250.cpp	(optional rename) StaticInitialization_InitializeGInkeyBuffer_01224250.cpp	Source path	b1	only with the includer 0x009F49E0 respelled in the same edit (its #include names the file); otherwise keep the path

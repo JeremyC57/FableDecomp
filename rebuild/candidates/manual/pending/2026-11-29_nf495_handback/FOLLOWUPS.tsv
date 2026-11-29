@@ -1,0 +1,7 @@
+kind	address	detail
+NAME_FIXES	00c6b3a0	SDK name _salFrameIntToFloat (GameCODA 2.10 CODAApi.lib SalFrame.obj; member order and size as the b2 evidence); landed as the descriptive ConvertInt128BlockToFloat (retail_asm twin); a gated batch of its own (R485 NAME_FIXES rule)
+NAME_FIXES	00c6b5d0	SDK name _salFrameIntToFloatInplace (same evidence); landed as ConvertInt128BlockToFloatInPlace_00c6b5d0
+T3 / R489-1	005559d0	after b3 the target is split_fixable: 0x005565C0 binds it as ?HideList@CRedefinerList@NUISystem@@QAEXM@Z (another class); one T3 line for that caller
+T3 / R489-1	00556810	after b3 split_fixable: 0x00556980 binds ?UpdateUndefinedWarning@CRedefinerList@@QAEXM@Z (no NUISystem scope); one T3 line for that caller
+T3	00557960	descriptive self ?CanRedefineAction@CKeyRedefiner@@QAE_NJ@Z (no namespace) v 0x00557EB0's unrecorded binding ...@CKeyRedefiner@NUISystem@@... (RULINGS_NEEDED Q2)
+T3	009e4850	CInputEvent copy constructor owner v the COPY_BODY header body (RULINGS_NEEDED Q1)
