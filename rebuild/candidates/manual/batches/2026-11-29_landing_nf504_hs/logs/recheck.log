@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00aed010   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed010   MATCH            PASS   IsVisible
+00aed140   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aed140   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aed140   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed140   RELOCATION_MATCH PASS   ClearAllParticles
+00aed1e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aed1e0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aed1e0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed1e0   RELOCATION_MATCH PASS   ClearAllDecals
+00aed250   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aed250   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed250   RELOCATION_MATCH PASS   EnterTimelineEnd
+
+WINS: 4
+  00aed010 MATCH NParticleEngine::CParticleEmitter::?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ
+  00aed140 RELOCATION_MATCH CParticleEmitter::?ClearAllParticles@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  00aed1e0 RELOCATION_MATCH CParticleEmitter::?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  00aed250 RELOCATION_MATCH CParticleEmitter::?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ

@@ -322,3 +322,7 @@ CCountedPointer<CScriptThing>	0x00E04F10	pickany_hash_families	RHP7-3	??0 / ??1 
 CSpecialEffectsDef	0x0045C8C3	standin_callee	R495-2	binds ?Xfer_0045c8d3@CPersistContext (stand-in) at 0x0045C8D3 HEAD and new; held (HOLDS.tsv)
 CScriptThing	0x00EDCB80	neq_pickany_copy_at_head	RHP6-4	unit hp9_cst_killedby: strict HEADER_POLICY both sides; its only NEQ copy ?IsAlive@CScriptThing@@UBE_NXZ (0x004AB130) is NEQ at HEAD too and not leaf-referenced (R502-2 met)
 CScriptThing	0x00E9DC80	neq_pickany_copy_at_head	RHP6-4	unit hp9_cst_killedby: as 0x00EDCB80
+NParticleEngine::CParticleEmitter	00aed010	strict_header_policy	R504-9	NF504 hs scope route: strict HEADER_POLICY on HEAD and new (engine/CParticleEmitter.h is not included by the row); pk: no NEQ copy
+NParticleEngine::CParticleEmitter	00aed140	strict_header_policy	R504-9	NF504 hs scope route: strict HEADER_POLICY on HEAD and new (engine/CParticleEmitter.h is not included by the row); pk: no NEQ copy
+NParticleEngine::CParticleEmitter	00aed1e0	strict_header_policy	R504-9	NF504 hs scope route: strict HEADER_POLICY on HEAD and new (engine/CParticleEmitter.h is not included by the row); pk: no NEQ copy
+NParticleEngine::CParticleEmitter	00aed250	strict_header_policy	R504-9	NF504 hs scope route: strict HEADER_POLICY on HEAD and new (engine/CParticleEmitter.h is not included by the row); pk: no NEQ copy

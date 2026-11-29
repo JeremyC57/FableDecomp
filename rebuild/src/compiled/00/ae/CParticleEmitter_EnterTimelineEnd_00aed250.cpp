@@ -1,5 +1,5 @@
 // CParticleEmitter::EnterTimelineEnd() -- tells every particle system that is present, enabled and not dead to enter its timeline end
-// Leaf: EnterTimelineEnd
+// Leaf: ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AED250, length 51 bytes (`ret`).
 // Callees: CParticleSystem::EnterTimelineEnd() @ 0x00AF4070.
 // Layout: ParticleSystems (retail 12-byte vector of 8-byte CCountedPointer<CParticleSystem>) at
@@ -33,14 +33,19 @@ struct CParticleSystemPtrVector {                                         // ret
     CParticleSystemPtr* m_end;
 };
 
+// NF502 scope route: CParticleEmitter lives in NParticleEngine (the PDB spelling's scope)
+namespace NParticleEngine { 
 struct CParticleEmitter {
     virtual void v00();
     unsigned char            _base4[4];                                   // +0x04
     CParticleSystemPtrVector ParticleSystems;                             // +0x08
     void EnterTimelineEnd();
 };
+}
+using NParticleEngine::CParticleEmitter;
 
-void CParticleEmitter::EnterTimelineEnd()
+
+void NParticleEngine::CParticleEmitter::EnterTimelineEnd()
 {
     for (CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it) {
         CParticleSystem* system = it->m_pObject;
@@ -48,3 +53,4 @@ void CParticleEmitter::EnterTimelineEnd()
             system->EnterTimelineEnd();
     }
 }
+// Naming (NF502 scope route, R499-5): CParticleEmitter moved into NParticleEngine from the PDB spelling (was ?EnterTimelineEnd@CParticleEmitter@@QAEXXZ); body unchanged

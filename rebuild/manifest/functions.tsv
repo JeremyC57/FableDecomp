@@ -40241,12 +40241,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aed020	GetEmitterCost	CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CParticleSystemCost *	1	yes	accepted									
 00aed050	GetApproximateTotalSplineLength	NParticleEngine::CParticleEmitter	__thiscall	float	1	CParticleEmitter *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ae\CParticleEmitter_GetApproximateTotalSplineLength_00aed050.cpp
 00aed090	Set2DPosition	NParticleEngine::CParticleEmitter	__thiscall	void	3	CParticleEmitter *,C2DVector *,EEngine2DLayer	1	yes	accepted									
-00aed140	ClearAllParticles	CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
+00aed140	ClearAllParticles	NParticleEngine::CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
 00aed180	DeleteAllParticles	NParticleEngine::CParticleEmitter	unknown	undefined	0		0	yes	accepted									
 00aed1b0	HasAllocatedDecals	NParticleEngine::CParticleEmitter	__thiscall	bool	1	CParticleEmitter *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ae\CParticleEmitter_HasAllocatedDecals_00aed1b0.cpp
-00aed1e0	ClearAllDecals	CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
+00aed1e0	ClearAllDecals	NParticleEngine::CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
 00aed220	HasAllocatedDecals	NParticleEngine::CParticleEmitter	__thiscall	bool	1	CParticleEmitter *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ae\CParticleEmitter_HasAllocatedDecals_00aed220.cpp
-00aed250	EnterTimelineEnd	CParticleEmitter	__thiscall	void	1	CParticleEmitter *	1	yes	accepted									
+00aed250	EnterTimelineEnd	NParticleEngine::CParticleEmitter	__thiscall	void	1	CParticleEmitter *	1	yes	accepted									
 00aed290	GetParticleStats	CParticleEmitter	__thiscall	void	2	CParticleEmitter *,CParticleStats *	1	yes	accepted									
 00aed2f0	IsVisible	NParticleEngine::CParticleEmitter	__thiscall	bool	3	CParticleEmitter *,float,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 00aed600	InterpolateTo	CParticleEmitter	__thiscall	void	3	CParticleEmitter *,CParticleEmitter *,float	1	yes	accepted									

@@ -1,5 +1,5 @@
 // CParticleEmitter::ClearAllDecals(CIEngine* engine) -- once (guarded by the ClearedDecals bit-field, bit 4 of +0x45): every particle system clears its decals from the emitter's primitive group, then the flag is set
-// Leaf: ClearAllDecals
+// Leaf: ?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AED1E0, length 52 bytes (`ret 4`; the engine argument is not read).
 // Callees: CParticleSystem::ClearAllDecals(const CEnginePrimitiveHandle&) @ 0x00AF58D0 (walks the system's Decals list (+0x20)).
 // Identity: the manifest names both this body and its twin "CParticleEmitter::ClearAllDecals"; the
@@ -38,6 +38,8 @@ struct CParticleSystemPtrVector {                                         // ret
 
 class CIEngine;
 
+// NF502 scope route: CParticleEmitter lives in NParticleEngine (the PDB spelling's scope)
+namespace NParticleEngine { 
 struct CParticleEmitter {
     virtual void v00();
     unsigned char            _base4[4];                                   // +0x04
@@ -70,8 +72,11 @@ struct CParticleEmitter {
     unsigned char            ClearedDecals              : 1;              //       bit 4
     void ClearAllDecals(CIEngine* engine);
 };
+}
+using NParticleEngine::CParticleEmitter;
 
-void CParticleEmitter::ClearAllDecals(CIEngine* engine)
+
+void NParticleEngine::CParticleEmitter::ClearAllDecals(CIEngine* engine)
 {
     if (!ClearedDecals) {
         for (CParticleSystemPtr* it = ParticleSystems.m_first; it != ParticleSystems.m_last; ++it)
@@ -79,3 +84,4 @@ void CParticleEmitter::ClearAllDecals(CIEngine* engine)
         ClearedDecals = 1;
     }
 }
+// Naming (NF502 scope route, R499-5): CParticleEmitter moved into NParticleEngine from the PDB spelling (was ?ClearAllDecals@CParticleEmitter@@QAEXPAVCIEngine@@@Z); body unchanged

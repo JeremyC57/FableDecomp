@@ -7,6 +7,9 @@
 // Tiny-body shape `GetFlagBitByte` synthesised from the instruction pattern (the class comes from the
 // manifest label when it is a plain class name, else the method is landed under a descriptive
 // placeholder); member names are descriptive. 
+// NF502 scope route: CParticleEmitter lives in NParticleEngine (the PDB spelling's scope)
+// Leaf: ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NXZ
+namespace NParticleEngine { 
 struct CParticleEmitter {
     unsigned char _pad[0x44];
     unsigned char m_bit0 : 1;              // bit 0
@@ -15,8 +18,12 @@ struct CParticleEmitter {
     unsigned char m_flag : 1;               // bit 3 of the byte at +0x44: VC reads an unsigned char bitfield with byte shifts
     bool IsVisible();
 };
+}
+using NParticleEngine::CParticleEmitter;
 
-bool CParticleEmitter::IsVisible()
+
+bool NParticleEngine::CParticleEmitter::IsVisible()
 {
     return m_flag;
 }
+// Naming (NF502 scope route, R499-5): CParticleEmitter moved into NParticleEngine from the PDB spelling (was ?IsVisible@CParticleEmitter@@QAE_NXZ); body unchanged

@@ -207123,21 +207123,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aed140'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_ClearAllParticles_00aed140.cpp'
         TestSource = '00/ae/CParticleEmitter_ClearAllParticles_00aed140_test.cpp'
         PassPattern = '00aed140_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00aed1e0'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_ClearAllDecals_00aed1e0.cpp'
         TestSource = '00/ae/CParticleEmitter_ClearAllDecals_00aed1e0_test.cpp'
         PassPattern = '00aed1e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00aed250'
-        Module = 'CParticleEmitter'
+        Module = 'NParticleEngine::CParticleEmitter'
         Source = '00/ae/CParticleEmitter_EnterTimelineEnd_00aed250.cpp'
         TestSource = '00/ae/CParticleEmitter_EnterTimelineEnd_00aed250_test.cpp'
         PassPattern = '00aed250_TEST PASS'
