@@ -18,3 +18,4 @@ Hand-back: `pending/2026-11-29_nf497_handback/` (NOTES, STATUS, RULINGS, FOLLOWU
 - **Tracker** (after HP3): agree_pdb 31,473 -> 31,478, 0 new splits. s_unit_check: 209 units, 0 failed.
 - **Held:** b4 (the R496-3 pilot: 0x00D80CC0, 0x00D83470, 0x00E5D1F0) until the owner ctors are retyped (R497-2). sal_round is research
   only (SAL_ROUND.md).
+- **R497-4:** the planted control for the scoped census was not run. The vftable-binding risk it guards was covered by compiling the seven emitter rows (all bind EAE).
