@@ -685,3 +685,4 @@ date	account	item	kind	status	note
 2026-11-29	A	NF488 self-flip pool round 4 + access-only triage	naming	done	b1 + b2 landed (23 rows)
 2026-11-29	A	NF490 self fixes round 5 (pilots, access-only rows)	naming	claimed	agent NF490: GEN_CRASH fix, R488-1..4, R488-3 access-only rows, claimed-name research; no header changes
 2026-11-29	A	NF489 call-site leftovers + self-retype pilot	naming	done	u1 u2 p1 t1 landed (16 rows, 9 deletes)
+2026-11-29	A	NF491 self-retype waves	naming	claimed	agent NF491: per-row clang flags, retype waves by family (R489-3), class-type pilot, R489-4, extension lines; no header changes
