@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00644179	00437830	HP13 item 2 (unit hp13_minimap_a): the CPlayerGui forward's one relocation, re-derived from its new object (was the stand-in ?Run_00644179@Sub@@QAEXXZ, never tabled)
+add	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	00643e52	00437880	HP13 item 2 (unit hp13_minimap_b): as above (was ?Run_00643e52@Sub@@QAEXXZ, never tabled)

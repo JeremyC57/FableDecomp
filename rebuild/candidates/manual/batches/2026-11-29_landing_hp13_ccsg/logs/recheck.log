@@ -1,0 +1,17 @@
+addr       parity           behav  name
+008b0660   MATCH            PASS   GetZone
+008b0670   MATCH            PASS   GetCombatSequenceType
+008b0680   MATCH            PASS   GetCombatSequenceInterruptionType
+008b0690   MATCH            PASS   IsToPreferSequenceWhenValid
+008b06b0   MATCH            PASS   IsSequenceWithActions
+008b06e0   RELOCATION_MATCH PASS   GetFramesToPredictTargetPosition
+008b0700   RELOCATION_MATCH PASS   GetName
+
+WINS: 7
+  008b0660 MATCH CCombatSequenceGeneric::?GetZone@CCombatSequenceGeneric@@MBEKXZ
+  008b0670 MATCH CCombatSequenceGeneric::?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ
+  008b0680 MATCH CCombatSequenceGeneric::?GetCombatSequenceInterruptionType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceInterruptionType@@XZ
+  008b0690 MATCH CCombatSequenceGeneric::?IsToPreferSequenceWhenValid@CCombatSequenceGeneric@@UBE_NXZ
+  008b06b0 MATCH CCombatSequenceGeneric::?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ
+  008b06e0 RELOCATION_MATCH CCombatSequenceGeneric::?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ
+  008b0700 RELOCATION_MATCH CCombatSequenceGeneric::?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ

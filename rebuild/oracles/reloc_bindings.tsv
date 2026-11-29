@@ -34842,7 +34842,6 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ?Reset@NativeCIME@NUISystem@@QAEXXZ	004051c0	00405650
 ??4SMember0C_30@@QAEAAU0@ABU0@@Z	0045baaa	0082cd00
 ??4SMember0C_8@@QAEAAU0@ABU0@@Z	0082c980	0082cd00
-??4SMember10_14@@QAEAAU0@ABU0@@Z	009f2e70	0082cd00
 ??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c1050
 ??_7CRenderManager@@6B@	0129b400	009c1050
 ?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z	009bf7e0	009c1050
@@ -38773,3 +38772,5 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?WorldUpdate@CThingCreatureBase@@QAE_NXZ	006666a0	00834760
 ?GetHorizontalFOV@CCamera@@QBEMXZ	00a0beb0	0087bbf0
 ?UpdateAutoGoBehind@CStringAndCageBase@NCameraModes@@ABEXAAVC3DVector@@@Z	00872110	008728c0
+?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00644179	00437830
+?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	00643e52	00437880

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0082cd00	ACCEPT	-	??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	HP13 item 5
+00b67920	ACCEPT	-	??1CEngineLandscapeRenderer@@UAE@XZ	HP13 item 5
+00b69000	ACCEPT	-	??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z	HP13 item 5

@@ -1,3 +1,21 @@
-struct I_008b0670 { char pad[0x40]; unsigned long f; };
-struct C_008b0670 { char pad[0x28]; I_008b0670* p; unsigned long M(); };
-unsigned long C_008b0670::M(){ return this->p->f; }
+// CCombatSequenceGeneric::GetCombatSequenceType() const -- the def's Type (Def +0x40); vftable 0x01261D74 slot 3
+// Leaf: ?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ
+// HP13 (2026-11-29, RHP12-2): moved from a flat stand-in onto engine/CCombatSequenceGeneric.h (FABLE_RETAIL_CCOMBATSEQUENCEGENERIC + the HP11
+//   _VIRTUALS override list, vftable 0x01261D74), its base engine/CCombatSequenceBase.h and the new engine/CCombatSequenceDef.h (Ego_r.pdb
+//   layout at retail offsets; Def is the CDefPointer<const CCombatSequenceDef> at +0x28). Self from Ego_r.pdb + FableWin.pdb.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26    // operator-> returns Object directly (FableWin.pdb ??C body): no Get copy
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEGENERIC
+#define FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_VIRTUALS
+#include "stlport/fable_map.h"                              // std::map for the OnCreateSpecial slot (_VIRTUALS)
+#include "engine/CDefPointer.h"
+#include "engine/CCombatSequenceDef.h"
+#include "engine/CCombatSequenceBase.h"
+#include "engine/CCombatSequenceGeneric.h"
+
+ECombatSequenceType CCombatSequenceGeneric::GetCombatSequenceType() const
+{
+    return Def->Type;
+}

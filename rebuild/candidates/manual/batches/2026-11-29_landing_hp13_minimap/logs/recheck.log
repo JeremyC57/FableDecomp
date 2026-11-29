@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00437830   RELOCATION_MATCH PASS   IsMiniMapFinishedOpening
+00437880   RELOCATION_MATCH PASS   GetMiniMapRingAlpha
+00643e52   RELOCATION_MATCH PASS   GetRingAlpha
+00644179   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+00644179   RELOCATION_MATCH PASS   IsFinishedOpening
+
+WINS: 4
+  00437830 RELOCATION_MATCH CPlayerGui::?IsMiniMapFinishedOpening@CPlayerGui@@QBE_NXZ
+  00437880 RELOCATION_MATCH CPlayerGui::?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ
+  00643e52 RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ
+  00644179 RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ

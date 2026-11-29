@@ -1,5 +1,7 @@
 #pragma optimize("s", on)
 // NPlayerGui::CDrawMiniMap::IsFinishedOpening() -- true unless the map is opening during a region change: then the fade must report open (the screen must be faded out, the world must be showing the mini map on region load and the fade must be active)
+// Leaf: ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+// HP13 (2026-11-29, RHP12-3 / HP12 NAME_FIXES): const per Ego_r.pdb 0x006870C4 + FableWin.pdb 0x020E07D6 (QBE; was QAE); the row-local models stay (debt).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00644179, length 69 bytes.
 // Callees: CDisplayEngine::IsScreenFullyFadedOut @ 0x004A9210 (on the component's display engine, `[Component+28h]`), CWorld::IsDisplayingMiniMapOnRegionLoad
 // @ 0x0049E9F0 (on CDrawBase::World +0xc), CFadeInFadeOutBase::IsOpen @ 0x0048DA30 (sibling call on FadeInOut +0x100).
@@ -38,13 +40,13 @@ class CDrawMiniMap { public:
     unsigned char       Alpha;                     // +0xec
     unsigned char       _padED[0x100 - 0xed];      // ScreenBox
     CFadeInFadeOutBase  FadeInOut;                 // +0x100
-    bool IsFinishedOpening();
+    bool IsFinishedOpening() const;
 };
 
-bool CDrawMiniMap::IsFinishedOpening()
+bool CDrawMiniMap::IsFinishedOpening() const
 {
     if (RegionChange != 0 && Active != 0 && Component->m_pDisplayEngine->IsScreenFullyFadedOut() && World->IsDisplayingMiniMapOnRegionLoad()) {
-        CFadeInFadeOutBase* fade = &FadeInOut;
+        const CFadeInFadeOutBase* fade = &FadeInOut;
         if (fade->Active != 0)
             return fade->IsOpen();
     }

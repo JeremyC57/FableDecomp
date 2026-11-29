@@ -65341,7 +65341,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00643e52'
-        Module = 'CDrawMiniMap'
+        Module = 'NPlayerGui::CDrawMiniMap'
         Source = '00/64/CDrawMiniMap_GetRingAlpha_00643e52.cpp'
         TestSource = '00/64/CDrawMiniMap_GetRingAlpha_00643e52_test.cpp'
         PassPattern = '00643e52_TEST PASS'
@@ -74780,7 +74780,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437830'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437830.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437830_test.cpp'
         PassPattern = 'PASS_00437830'
@@ -77055,7 +77055,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00437880'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437880.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437880_test.cpp'
         PassPattern = 'PASS_00437880'

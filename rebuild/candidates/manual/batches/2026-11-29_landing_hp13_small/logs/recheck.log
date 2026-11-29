@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0082cd00   WARN SHARED_HEADER_AVAILABLE CMinimapData (engine/CMinimapData.h)
+0082cd00   RELOCATION_MATCH PASS   __copy<CMinimapData*,CMinimapData*,int>
+00b67920   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00b67920   RELOCATION_MATCH PASS   ~CEngineLandscapeRenderer
+00b69000   RELOCATION_MATCH PASS   CEngineLandscapeRenderer
+
+WINS: 3
+  0082cd00 RELOCATION_MATCH std::??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00b67920 RELOCATION_MATCH CEngineLandscapeRenderer::??1CEngineLandscapeRenderer@@UAE@XZ
+  00b69000 RELOCATION_MATCH CEngineLandscapeRenderer::??0CEngineLandscapeRenderer@@QAE@ABVCEngineMemoryInit@@@Z

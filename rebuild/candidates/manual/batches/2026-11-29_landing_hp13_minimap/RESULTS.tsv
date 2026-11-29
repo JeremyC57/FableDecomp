@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00644179	ACCEPT	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QAE_NXZ	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	HP13 item 2: MiniMap self respell with its CPlayerGui forward (RHP12-3)
+00437830	ACCEPT	-	?IsMiniMapFinishedOpening@CPlayerGui@@QBE_NXZ	HP13 item 2: MiniMap self respell with its CPlayerGui forward (RHP12-3)
+00643e52	ACCEPT	?GetRingAlpha@@YIEPAD@Z	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	HP13 item 2: MiniMap self respell with its CPlayerGui forward (RHP12-3)
+00437880	ACCEPT	-	?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ	HP13 item 2: MiniMap self respell with its CPlayerGui forward (RHP12-3)

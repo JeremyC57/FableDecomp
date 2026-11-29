@@ -1,24 +1,29 @@
-// Flags: 
-// Leaf: ?GetRingAlpha@@YIEPAD@Z
+// NPlayerGui::CDrawMiniMap::GetRingAlpha() const -- the minimap ring's alpha: while the map fades in (FadeInOut active and not closing) the
+//   inverse of the screen-position fade's alpha, else the map fade's own alpha, scaled to 0..255
+// Leaf: ?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00643E52, size-optimised TU. Names: Ego_r.pdb 0x00686D3C + FableWin.pdb 0x020E09B3 (both QBEEXZ); the
+//   callee 0x004348D0 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ (engine/CFadeInFadeOutBase.h DECLS) and the __ftol helper the
+//   float -> int casts emit; the retail operand uses the pooled 255.0f literal.
+// Layout: engine/CDrawMiniMap.h retail class (FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_CLASS): FadeInOut +0x100 (its Active +0x100, Closing +0x10c)
+//   and ScreenPosFadeInOut +0x138, both CFadeInFadeOutBase (opaque storage in the header).
+// HP13 (2026-11-29, RHP12-3 / HP12 NAME_FIXES): was the free __fastcall stand-in ?GetRingAlpha@@YIEPAD@Z over a char* self; the member is
+//   declared under FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP13_DECLS.
 #pragma optimize("s",on)
-// Byte-exact reconstruction of CDrawMiniMap::GetRingAlpha @ 0x00643e52
-// __fastcall (ecx=this) returning unsigned char.
-// 0x4348d0 = subobject method returning float in st0 (this-call).
-// 0xbfea70 = __ftol helper (reads st0, returns eax) -> emitted by float->int cast.
-// The retail operand uses the pooled 255.0f literal.
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_CLASS
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP13_DECLS
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+#include "engine/CRGBColour.h"
+#include "engine/CFadeInFadeOutBase.h"
+#include "engine/CDrawMiniMap.h"
 
-// subobject method at 0x4348d0: __fastcall, returns float in st0
-// Naming (NF481 gen): 0x004348D0 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ (was ?Ring_GetValue@@YIMPAX@Z, MEMBER)
-class CFadeInFadeOutBase { public: float GetFadeInOutAlpha(void) const; };  /* NF481: PDB declaration (bodiless, r3) */
+namespace NPlayerGui {
 
-// flags at +0x100 and +0x10c are bytes; subobjects at +0x100 and +0x138.
-unsigned char __fastcall GetRingAlpha(char* self)
+unsigned char CDrawMiniMap::GetRingAlpha() const
 {
-    if (*(unsigned char*)(self + 0x10c) == 0 &&
-        *(unsigned char*)(self + 0x100) != 0)
-    {
-        int v = (int)(reinterpret_cast<const CFadeInFadeOutBase*>(self + 0x138)->GetFadeInOutAlpha() * 255.0f);
+    if (!reinterpret_cast<const CFadeInFadeOutBase*>(FadeInOut)->Closing && reinterpret_cast<const CFadeInFadeOutBase*>(FadeInOut)->Active) {
+        int v = (int)(reinterpret_cast<const CFadeInFadeOutBase*>(ScreenPosFadeInOut)->GetFadeInOutAlpha() * 255.0f);
         return (unsigned char)(0xff - v);
     }
-    return (unsigned char)(int)(reinterpret_cast<const CFadeInFadeOutBase*>(self + 0x100)->GetFadeInOutAlpha() * 255.0f);
+    return (unsigned char)(int)(reinterpret_cast<const CFadeInFadeOutBase*>(FadeInOut)->GetFadeInOutAlpha() * 255.0f);
+}
 }

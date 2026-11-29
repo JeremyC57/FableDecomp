@@ -18,6 +18,7 @@
 // Header: FABLE_RETAIL_CENGINELANDSCAPERENDERER / CENGINEWORLDMAP / CENGINEMAP and the new CLandscapeGPUUpdateQueue /
 //   CEngineLandscapeMeshBuilder headers (hand-back hdr/), plus the shader / tesselator headers of 0x00B71880.
 #define FABLE_RETAIL_CENGINELANDSCAPERENDERER
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_VIRTUALS   // HP13 (2026-11-29): the override list (slots 1 3 4 9 11 named; slot 4 Render respelled by HP12)
 #define FABLE_RETAIL_CENGINEWORLDMAP
 #define FABLE_RETAIL_CENGINEMAP
 #include "engine/CEngineLandscapeRenderer.h"

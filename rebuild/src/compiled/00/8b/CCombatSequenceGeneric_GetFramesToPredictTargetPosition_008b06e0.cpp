@@ -1,32 +1,24 @@
-// CCombatSequenceGeneric::GetFramesToPredictTargetPosition()
-// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B06E0, oracle length 17 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-//
-// Retail bytes:  fild dword ptr [01375550h] ; mov eax,[ecx+28h] ; fmul dword ptr [eax+60h] ; jmp _ftol
-// engine/CCombatSequenceGeneric.h: +0x28 is the def pointer in retail (PDB +0x2C). Seconds from the
-// def (+0x60) times the global frame rate, truncated to frames through the CRT _ftol (tail jump).
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
+// CCombatSequenceGeneric::GetFramesToPredictTargetPosition() const -- the def's SecondsToPredictTargetPosition (+0x60) times the constant frame rate, truncated (CRT _ftol tail jump); vftable 0x01261D74 slot 16
+// Leaf: ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ
+// HP13 (2026-11-29, RHP12-2): moved from a flat stand-in onto engine/CCombatSequenceGeneric.h (FABLE_RETAIL_CCOMBATSEQUENCEGENERIC + the HP11
+//   _VIRTUALS override list, vftable 0x01261D74), its base engine/CCombatSequenceBase.h and the new engine/CCombatSequenceDef.h (Ego_r.pdb
+//   layout at retail offsets; Def is the CDefPointer<const CCombatSequenceDef> at +0x28). Self from Ego_r.pdb + FableWin.pdb.
+//   CMainGameComponent::GetConstantFPS (Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ, inline) reads the protected static
+//   ConstantFPS 0x01375550 (?ConstantFPS@CMainGameComponent@@1JA) through engine/CMainGameComponent.h.
+#include "engine/CMainGameComponent.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26    // operator-> returns Object directly (FableWin.pdb ??C body): no Get copy
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEGENERIC
+#define FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_VIRTUALS
+#include "stlport/fable_map.h"                              // std::map for the OnCreateSpecial slot (_VIRTUALS)
+#include "engine/CDefPointer.h"
+#include "engine/CCombatSequenceDef.h"
+#include "engine/CCombatSequenceBase.h"
+#include "engine/CCombatSequenceGeneric.h"
 
-struct CCombatSequenceDefCalls {
-    unsigned char _pad_0x00[0x60];
-    float         SecondsToPredictTargetPosition;   // +0x60 (name from use)
-};
-
-struct CCombatSequenceGeneric_Retail {
-    unsigned char            _pad_0x00[0x28];
-    CCombatSequenceDefCalls* Def;           // +0x28 (PDB +0x2C)
-    long GetFramesToPredictTargetPosition();
-};
-
-long CCombatSequenceGeneric_Retail::GetFramesToPredictTargetPosition()
+long CCombatSequenceGeneric::GetFramesToPredictTargetPosition() const
 {
-    return (long)(CMainGameComponent::GetConstantFPS() * this->Def->SecondsToPredictTargetPosition);
+    return (long)(CMainGameComponent::GetConstantFPS() * Def->SecondsToPredictTargetPosition);
 }
