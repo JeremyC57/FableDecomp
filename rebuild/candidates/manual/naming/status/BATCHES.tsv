@@ -209,6 +209,7 @@ T1	standin_alias	CUIState	1	2		0052e5d0
 T1	standin_alias	CUserProfileManager	1	1	engine/CUserProfileManager.h	013b7d4c
 T1	standin_alias	CVertexStreamConverter	1	2		00ac4d70
 T1	standin_alias	CVertexStreamFormat	1	2	engine/CVertexStreamFormat.h	00ab37b0
+T1	standin_alias	CVolume	1	1	engine/CVolume.h	00a67450
 T1	standin_alias	CWaterSeaGenerator	1	1		00be91e0
 T1	standin_alias	Coin	1	1	engine/Coin.h	008eff40
 T1	standin_alias	GFSerialiseMultiMapBinaryOut	1	1		0046367a
@@ -396,6 +397,7 @@ T1	other	CChangingStateComponent	5	10		0052c730 0052c920 0052cab0 0052ccf0 0052c
 T1	other	CModeBase	5	14		00739e20 0073a760 0073a7d0 0073ac50 012673cc
 T1	other	CQuestManager	5	6	engine/CQuestManager.h	004af670 004b0160 004b1d30 004b2ca0 004b4260
 T1	other	CScriptThing	5	29	engine/CScriptThing.h	004aa840 004abe90 007046d0 01238c8c 0143e8e0
+T1	other	CTCBase	5	10	engine/CTCBase.h	00686800 00686830 00686870 00686af0 00686f60
 T1	other	CTCDParticleEmitter	5	3	engine/CTCDParticleEmitter.h	006e0880 006e0970 006e0be0 006e0f10 006e11a0
 T1	other	CWideString	5	17		0099aed0 0099b2c0 0099b510 0099b560 0099b720
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
@@ -410,7 +412,6 @@ T1	other	CPlayerManager	4	6	engine/CPlayerManager.h	004498c0 00449910 00449960 0
 T1	other	CResource	4	7	engine/CResource.h	009fbec0 009fbf20 009fbf70 009fc550
 T1	other	CScreenEffectPriorityStack	4	6		00880e50 008814c0 00881690 00881780
 T1	other	CSpawnedFunc	4	5	engine/CSpawnedFunc.h	012ccba4 012e35c4 012ea48c 012f59ac
-T1	other	CTCBase	4	7	engine/CTCBase.h	00686800 00686830 00686af0 00686f60
 T1	other	CTCCarrying	4	4	engine/CTCCarrying.h	006a1440 006a15a0 006a1620 006a2220
 T1	other	CTCHeroExperience	4	3	engine/CTCHeroExperience.h	006d6570 006d6620 006d7e70 006d7f20
 T1	other	CTCShotDefinitionBase	4	4		007beff0 007bfe30 007c0690 007c1000
@@ -425,6 +426,7 @@ T1	other	CBaseClass	3	8	engine/CBaseClass.h	0099a2d0 0099a2e0 01231710
 T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
 T1	other	CCompressorZlib	3	2	engine/CCompressorZlib.h	00a3a7d0 00a3a9c0 00a3aa00
 T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
+T1	other	CEngineComponent	3	5	engine/CEngineComponent.h	00b59710 00b59750 012a2544
 T1	other	CEngineInternalPrimitiveBase	3	10	engine/CEngineInternalPrimitiveBase.h	00b8fd40 00b8ff00 0143b8e0
 T1	other	CEngineStaticMapFileBlockManager	3	5	engine/CEngineStaticMapFileBlockManager.h	00be0400 00be04f0 00be06b0
 T1	other	CFileInstaller	3	2	engine/CFileInstaller.h	009c3590 009c3ae0 009c4120
@@ -470,7 +472,6 @@ T1	other	CDataOutputStream	2	2	engine/CDataOutputStream.h	00993eb0 00993fd0
 T1	other	CDecal	2	1	engine/CDecal.h	00af7c10 00af8ad0
 T1	other	CDrawAbilityButtonsPC	2	2		00657ba0 00657c80
 T1	other	CDynamicObjectHeap	2	2	engine/CDynamicObjectHeap.h	00af8780 00b48c70
-T1	other	CEngineComponent	2	4	engine/CEngineComponent.h	00b59710 012a2544
 T1	other	CEngineLandscapeMap	2	1		00bdc020 00bdc180
 T1	other	CEngineScene	2	3	engine/CEngineScene.h	00b93290 00b94060
 T1	other	CEntityScriptBase	2	3	engine/CEntityScriptBase.h	00f35b10 00f35b40
@@ -817,6 +818,7 @@ T1	other	CVertexShaderConstantLayout	1	1	engine/CVertexShaderConstantLayout.h	00
 T1	other	CVertexShaderInput	1	3	engine/CVertexShaderInput.h	00ab3b10
 T1	other	CView3DThirdPerson	1	1		0069e940
 T1	other	CVillagePeopleDef	1	1	engine/CVillagePeopleDef.h	0045473f
+T1	other	CVolume	1	1	engine/CVolume.h	00a67440
 T1	other	GFDataIsInsideBlock	1	1		00bfb750
 T1	other	GFSerialiseVectorBinaryIn	1	1		00466aa7
 T1	other	GetAllLeafThings	1	1		00617780
@@ -915,7 +917,6 @@ T3	standin_alias	CInputProcessGameBase	3	3	engine/CInputProcessGameBase.h	00687c
 T3	standin_alias	CLandscapeBackgroundTreeNode	3	4	engine/CLandscapeBackgroundTreeNode.h	00bf6130 00bf6160 00bf7370
 T3	standin_alias	CNavigatorManager	3	3	engine/CNavigatorManager.h	00a14e80 00a14eb0 00a15670
 T3	standin_alias	CTCBerserk	3	3	engine/CTCBerserk.h	0078be70 0078bec0 0078bf00
-T3	standin_alias	CTCCombat	3	3	engine/CTCCombat.h	00733230 007332d0 00734050
 T3	standin_alias	CTCCoopSpirit	3	3		0066fae0 0066fb00 0066fb20
 T3	standin_alias	CTCDoor	3	4	engine/CTCDoor.h	007305f0 00730c00 00730dd0
 T3	standin_alias	CTCHeroExperience	3	3	engine/CTCHeroExperience.h	006d6470 006d6810 006d8ad0
@@ -930,7 +931,6 @@ T3	standin_alias	GetDefaultVal	3	3		00cdca40 00cdca50 00cdca60
 T3	standin_alias	GetPFirstLeafThing	3	3		005800d6 006156e0 006698d0
 T3	standin_alias	C3DAnimation2	2	2	engine/C3DAnimation2.h	00a4be00 00a4c1c0
 T3	standin_alias	C3DAnimationInfo	2	2	engine/C3DAnimationInfo.h	00a23f30 00a23f50
-T3	standin_alias	C3DGroup2	2	2	engine/C3DGroup2.h	00ac4070 00ac41d0
 T3	standin_alias	C3DMeshVolume	2	2	engine/C3DMeshVolume.h	00a2e700 00a2e730
 T3	standin_alias	CAIBrain	2	2	engine/CAIBrain.h	0088bb60 0088bbb0
 T3	standin_alias	CAIStateGroup_CreatureUseCoverBase	2	2	engine/CAIStateGroup_CreatureUseCoverBase.h	00970760 00970930
@@ -950,6 +950,7 @@ T3	standin_alias	CResource	2	2	engine/CResource.h	009fbf50 009fc450
 T3	standin_alias	CResourceBank	2	3	engine/CResourceBank.h	009fc380 009fc3d0
 T3	standin_alias	CSimpleMemoryPool	2	2	engine/CSimpleMemoryPool.h	00a5c790 00a5c850
 T3	standin_alias	CTCBulletTime	2	2	engine/CTCBulletTime.h	0079c640 0079c660
+T3	standin_alias	CTCCombat	2	2	engine/CTCCombat.h	007332d0 00734050
 T3	standin_alias	CTCGift	2	2	engine/CTCGift.h	008fa2f0 008fa300
 T3	standin_alias	CTCHeroOpinionDeedLog	2	2	engine/CTCHeroOpinionDeedLog.h	006c5a50 006c6010
 T3	standin_alias	CTCHeroSpecialMovement	2	2	engine/CTCHeroSpecialMovement.h	007e0670 007e0700
@@ -961,6 +962,7 @@ T3	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a577b0
 T3	standin_alias	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf800
 T3	standin_alias	C3DAnimationBlendState	1	1	engine/C3DAnimationBlendState.h	00710600
 T3	standin_alias	C3DAnimationSequenceData	1	1	engine/C3DAnimationSequenceData.h	00a4cd70
+T3	standin_alias	C3DGroup2	1	1	engine/C3DGroup2.h	00ac41d0
 T3	standin_alias	C3DMeshFileMaterialChunk	1	1	engine/C3DMeshFileMaterialChunk.h	00abfcd0
 T3	standin_alias	CAIStateGroupBehaviourBase	1	1	engine/CAIStateGroupBehaviourBase.h	00957a20
 T3	standin_alias	CAIStateGroup_BalverineCornered	1	1	engine/CAIStateGroup_BalverineCornered.h	0094f090
@@ -1023,7 +1025,6 @@ T3	standin_alias	CEnvironmentSpellEffectInterpolator	1	1	engine/CEnvironmentSpel
 T3	standin_alias	CExplodingObjectDef	1	1	engine/CExplodingObjectDef.h	004e05ad
 T3	standin_alias	CFadeInFadeOutBase	1	2	engine/CFadeInFadeOutBase.h	0048da30
 T3	standin_alias	CFileFormatBrush	1	1	engine/CFileFormatBrush.h	0081e4f0
-T3	standin_alias	CFileInstaller	1	1	engine/CFileInstaller.h	009c32b0
 T3	standin_alias	CFishingRodDef	1	1		004e15a0
 T3	standin_alias	CFontDataBank	1	1	engine/CFontDataBank.h	00a635e0
 T3	standin_alias	CFrontendGameComponent	1	1	engine/CFrontendGameComponent.h	00494380
@@ -1532,7 +1533,6 @@ T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00
 T3	other	CInputEvent	8	11	engine/CInputEvent.h	00a03b60 00a03b90 00a03ba0 00a03bb0 00a03bf0 00a03c20 00a04000 00a040d0
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
 T3	other	CTCInventory	8	8	engine/CTCInventory.h	0041ca31 0041ca52 00581995 0058199b 005819a1 005819f2 00581bfe 0058a724
-T3	other	CWorld	8	9	engine/CWorld.h	0049c9b0 0049d830 0049d850 0049d9b0 0049d9e0 0049e7c0 004a08d0 004ae8d0
 T3	other	GetDef	8	18		0043ff30 005c0c99 006a3060 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
 T3	other	LSocket	8	11	engine/LSocket.h	008f8210 008f82e0 008f8370 008f8440 008f8870 008f8c70 008f8ea0 008f9780
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
@@ -1542,6 +1542,7 @@ T3	other	CAIStateGroupBase	6	31	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008
 T3	other	CDataInputStream	6	12	engine/CDataInputStream.h	00993c10 00994c80 009950f0 00995770 00996390 009964e0
 T3	other	CTCPerceiveThing	6	10	engine/CTCPerceiveThing.h	00661600 00744440 00744830 007449b0 007449e0 00744d00
 T3	other	CTCWeapon	6	9	engine/CTCWeapon.h	004d3c91 005da540 005da5a0 005da7f0 005daa00 005dad10
+T3	other	CWorld	6	7	engine/CWorld.h	0049c9b0 0049d850 0049d9b0 0049e7c0 004a08d0 004ae8d0
 T3	other	CAnimateThing	5	7	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900 0070d920
 T3	other	CCharString	5	5		00403a00 00403a10 0099e500 0099ef90 0099f390
 T3	other	CDisplayEngine	5	7	engine/CDisplayEngine.h	004349d0 00434ad0 00434dc0 00435000 004a9210
@@ -1549,10 +1550,8 @@ T3	other	CDisplayManager	5	5	engine/CDisplayManager.h	009be800 009be8f0 009bef50
 T3	other	CEnvironmentSpellEffectInterpolator	5	6	engine/CEnvironmentSpellEffectInterpolator.h	006b8310 006b8350 006b8370 006b8550 006b8730
 T3	other	CScriptBase	5	23	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d60 00cb7e50
 T3	other	CScriptGameResourceObjectScriptedThingBase	5	6	engine/CScriptGameResourceObjectScriptedThingBase.h	007e7310 007e7400 007e7430 007e7440 007e7460
-T3	other	CTCBase	5	8	engine/CTCBase.h	00686850 00686860 00686870 006868d0 00686aa0
 T3	other	CTCGraphicAppearance	5	7		004bbfc0 004bc180 004bfae0 004bff60 004bffc0
 T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c972 0041c994 005ede7f 005edeeb
-T3	other	CTCTargeted	5	5	engine/CTCTargeted.h	007ea240 007ea280 007ea290 007ea2b0 007ea2d0
 T3	other	CThingAICreature	5	9	engine/CThingAICreature.h	00512210 00512260 008300d0 008300e0 008300f0
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
 T3	other	CCombatRing	4	5		006e8790 006e87d0 006e8b60 006ebee0
@@ -1564,8 +1563,8 @@ T3	other	CManager	4	6	engine/CManager.h	0041ce6a 0066e73d 006f9720 006f9790
 T3	other	CParticleEmitterDatabase	4	7	engine/CParticleEmitterDatabase.h	00ae85b0 00ae8980 00ae89e0 00ae8bf0
 T3	other	CQuestManager	4	5	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004b14f0
 T3	other	CTCInventoryStats	4	4	engine/CTCInventoryStats.h	004d2fdc 005cc862 005cc9ad 005ccbbd
+T3	other	CTCTargeted	4	4	engine/CTCTargeted.h	007ea280 007ea290 007ea2b0 007ea2d0
 T3	other	CThingPhysical	4	5	engine/CThingPhysical.h	006a4b80 006a4cf0 006a4d10 006a4df0
-T3	other	CWorldMap	4	5	engine/CWorldMap.h	004fb150 004fb320 004fd020 0051d1e0
 T3	other	IS_THING_ALIVE	4	9		0048c740 004a88f0 004ab8f0 00655d04
 T3	other	CBase	3	5		0066e734 0084cf40 0084d8b0
 T3	other	CCombatWheel	3	4		006e8520 006e8560 006ec7d0
@@ -1583,14 +1582,11 @@ T3	other	CSplinePosParamData	3	3		00b21450 00b214c0 00b21c90
 T3	other	CSplineRandomOffsetData	3	3		00b20fd0 00b21090 00b21160
 T3	other	CSurface	3	4	engine/CSurface.h	009f2e40 009f2e50 009f2e70
 T3	other	CTCBuyableHouse	3	3	engine/CTCBuyableHouse.h	006bf7f0 006bfb10 006c04b0
-T3	other	CTCCombat	3	4	engine/CTCCombat.h	007330f0 007331a0 007331e0
 T3	other	CTCCreatureGenerator	3	3	engine/CTCCreatureGenerator.h	00749d60 00749dc0 00749e20
 T3	other	CTCInventoryClothing	3	3	engine/CTCInventoryClothing.h	005b34bb 005b34c1 005b34c7
 T3	other	CTCInventoryWeapons	3	3	engine/CTCInventoryWeapons.h	004d2eba 005c2de1 005c2de7
 T3	other	CTCMultiStrike	3	3	engine/CTCMultiStrike.h	004d5896 007cc9b0 007cca80
 T3	other	CTCQuestCard	3	3	engine/CTCQuestCard.h	004d2e44 00702280 007022e0
-T3	other	CTCVillage	3	5	engine/CTCVillage.h	00658603 00658e90 00933280
-T3	other	CTCWife	3	3	engine/CTCWife.h	006cec80 006ced30 006ceea0
 T3	other	CTextureMorphs	3	3		004e786c 004e787c 0081ace0
 T3	other	CThingManager	3	3	engine/CThingManager.h	0051df60 0051df70 0051dff0
 T3	other	CThingMapManager	3	3	engine/CThingMapManager.h	00637a10 00637b10 00637e70
@@ -1598,6 +1594,7 @@ T3	other	CTools	3	3		008751d0 00875550 00877160
 T3	other	CVectorMap	3	3	engine/CVectorMap.h	004e34ec 004ebace 0086d240
 T3	other	CViewBase	3	4		00640000 00640020 00640030
 T3	other	CWideString	3	3		0099b2a0 0099bc50 0099bdb0
+T3	other	CWorldMap	3	4	engine/CWorldMap.h	004fb150 004fd020 0051d1e0
 T3	other	TransferVectorOfSubComponents	3	3		00f274d0 00f27ea0 00f28610
 T3	other	set	3	6		00451b07 004ad460 005157f0
 T3	other	C3DGroup2	2	2	engine/C3DGroup2.h	00ac4080 00ac40a0
@@ -1610,15 +1607,12 @@ T3	other	CBasicString	2	6		009a0390 009a0590
 T3	other	CCombatAbilityData	2	7	engine/CCombatAbilityData.h	0044c3ee 00453f18
 T3	other	CCombatActionBase	2	4	engine/CCombatActionBase.h	00856b10 00857e40
 T3	other	CCombatSequenceBase	2	6	engine/CCombatSequenceBase.h	008b0640 008b0650
-T3	other	CConsole	2	3	engine/CConsole.h	009ea530 009ea550
-T3	other	CContainmentVolume	2	3	engine/CContainmentVolume.h	00a753f0 00a75430
 T3	other	CCreatureAction_ReloadMissileWeapon	2	4		00718710 00929e60
 T3	other	CDataBank	2	3		009c7ef0 009cb840
 T3	other	CDiskFileWin32	2	4	engine/CDiskFileWin32.h	0099a960 0099aa90
 T3	other	CDrawAutoPickups	2	2		00643eb1 0064d36d
 T3	other	CDrawMiniMap	2	2	engine/CDrawMiniMap.h	00643e2e 0064401c
 T3	other	CDrawMorality	2	2		006448a4 0064d2fd
-T3	other	CEngineComponent	2	3	engine/CEngineComponent.h	00b59750 00b59760
 T3	other	CEngineLandscapeMap	2	2		00bdc040 00bdc060
 T3	other	CEngineLandscapeMemoryManager	2	5	engine/CEngineLandscapeMemoryManager.h	00bd9ac0 00bd9af0
 T3	other	CEngineResourceManager	2	2	engine/CEngineResourceManager.h	00b3b0c0 00b3b6d0
@@ -1638,7 +1632,6 @@ T3	other	CHandleBasedMemoryPool	2	2	engine/CHandleBasedMemoryPool.h	00a026f0 00a
 T3	other	CHeroAbilityStatWeight	2	3	engine/CHeroAbilityStatWeight.h	004517a4 0046230e
 T3	other	CHitParameters	2	3	engine/CHitParameters.h	0083af60 00868590
 T3	other	CHoverable	2	3	engine/CHoverable.h	0055b9d0 0055c4a0
-T3	other	CIndexBuffer	2	2	engine/CIndexBuffer.h	00ac1f30 00ac1f60
 T3	other	CInputManager	2	3	engine/CInputManager.h	009f4ac0 009f4e20
 T3	other	CKeyCamera	2	4		0075f180 0075f1f0
 T3	other	CKeyRedefiner	2	2		00557840 00557940
@@ -1667,7 +1660,7 @@ T3	other	CSoundMap	2	4	engine/CSoundMap.h	0045645d 0047040e
 T3	other	CTCAnimationComplex	2	7	engine/CTCAnimationComplex.h	0070b460 0070b470
 T3	other	CTCBerserk	2	2	engine/CTCBerserk.h	0078be60 0078bef0
 T3	other	CTCBoastUI	2	2	engine/CTCBoastUI.h	004d5fab 0056a860
-T3	other	CTCCreatureNavigation	2	2	engine/CTCCreatureNavigation.h	006cb9d0 006cba00
+T3	other	CTCCombat	2	3	engine/CTCCombat.h	007331a0 007331e0
 T3	other	CTCEmoteIcon	2	2	engine/CTCEmoteIcon.h	004d3c61 00669390
 T3	other	CTCHeroExperience	2	3	engine/CTCHeroExperience.h	006d6830 006d8770
 T3	other	CTCHitLocations	2	2	engine/CTCHitLocations.h	00814be0 00815870
@@ -1678,6 +1671,8 @@ T3	other	CTCRandomAppearanceMorph	2	2	engine/CTCRandomAppearanceMorph.h	007283f0
 T3	other	CTCShotDefinitionBase	2	3		007bee20 007c21a0
 T3	other	CTCShotDefinitionProjectile	2	3	engine/CTCShotDefinitionProjectile.h	004dc991 004dea57
 T3	other	CTCTavernGame	2	3	engine/CTCTavernGame.h	005e9aa0 005e9c30
+T3	other	CTCVillage	2	4	engine/CTCVillage.h	00658e90 00933280
+T3	other	CTCWife	2	2	engine/CTCWife.h	006cec80 006ceea0
 T3	other	CTexture	2	2	engine/CTexture.h	009f9e60 009fa230
 T3	other	CThemeChannel	2	2		006b5fb0 006b6180
 T3	other	CThingBuilding	2	2	engine/CThingBuilding.h	0082dd90 0082de20
@@ -1685,7 +1680,6 @@ T3	other	CThingGameObject	2	6	engine/CThingGameObject.h	008389c0 00838ba0
 T3	other	CUIState	2	3		00429e29 0052f440
 T3	other	CUIStateDef	2	4		006250b0 00630350
 T3	other	CV_BordelloScript	2	2	engine/CV_BordelloScript.h	00e44a40 00e44cc0
-T3	other	CVolume	2	4	engine/CVolume.h	00a67440 00a67450
 T3	other	CXMVPlayer	2	2	engine/CXMVPlayer.h	009bc890 009bc8a0
 T3	other	FindMostRecentMessage	2	6		004ab8b0 0090e090
 T3	other	GFSerialiseMapBinaryOut	2	4		0045c91d 004ecd6b
@@ -1711,7 +1705,6 @@ T3	other	C3DAnimFileMovementVectorChunk	1	1	engine/C3DAnimFileMovementVectorChun
 T3	other	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf590
 T3	other	C3DAnimationBlendState	1	2	engine/C3DAnimationBlendState.h	00c59ba0
 T3	other	C3DAnimationInfo	1	2	engine/C3DAnimationInfo.h	00a23ce0
-T3	other	C3DAnimationManager	1	1	engine/C3DAnimationManager.h	00a9d740
 T3	other	C3DMeshFileVerticesChunk	1	1	engine/C3DMeshFileVerticesChunk.h	00abc420
 T3	other	CAIBrain	1	1	engine/CAIBrain.h	0088b6e0
 T3	other	CAIStateGroupBehaviourBase	1	1	engine/CAIStateGroupBehaviourBase.h	00957750
@@ -1753,6 +1746,8 @@ T3	other	CClass	1	1	engine/CClass.h	00a372d0
 T3	other	CCombatAction_GenericResponseToExplosion	1	1	engine/CCombatAction_GenericResponseToExplosion.h	0066a670
 T3	other	CCombatManager	1	3	engine/CCombatManager.h	006ebdd0
 T3	other	CCompare_FurthestFromInitPos2D	1	2		007483e0
+T3	other	CConsole	1	2	engine/CConsole.h	009ea530
+T3	other	CContainmentVolume	1	2	engine/CContainmentVolume.h	00a75430
 T3	other	CContextSensitiveItemDef	1	1	engine/CContextSensitiveItemDef.h	0044f969
 T3	other	CCrateTeamManager	1	1		00cdb3c0
 T3	other	CCreatureAction_Die	1	2	engine/CCreatureAction_Die.h	008ed650
@@ -1782,6 +1777,7 @@ T3	other	CDrawRenown	1	1		0064d2e1
 T3	other	CDrawSpiritScores	1	1		00644424
 T3	other	CDynamicObjectHeap	1	2	engine/CDynamicObjectHeap.h	00b48e10
 T3	other	CEditBox	1	2		00540dd0
+T3	other	CEngineComponent	1	1	engine/CEngineComponent.h	00b59760
 T3	other	CEngineInternalAttachedPrimitive	1	1	engine/CEngineInternalAttachedPrimitive.h	00b38db0
 T3	other	CEngineInternalPrimitiveBase	1	2	engine/CEngineInternalPrimitiveBase.h	00b8fee0
 T3	other	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b67780
@@ -1815,7 +1811,6 @@ T3	other	CFireEffectCreationSet	1	2	engine/CFireEffectCreationSet.h	004e0a1f
 T3	other	CFireheartMinigameDef	1	1	engine/CFireheartMinigameDef.h	004d982f
 T3	other	CFrontEndManager	1	1	engine/CFrontEndManager.h	00594fdb
 T3	other	CFrontEndScreen	1	2	engine/CFrontEndScreen.h	0054e580
-T3	other	CGPUScratchBufferTextureManager	1	1	engine/CGPUScratchBufferTextureManager.h	00f36f30
 T3	other	CGameDefinitionManager	1	1	engine/CGameDefinitionManager.h	0044c71f
 T3	other	CGameEvent	1	1	engine/CGameEvent.h	009f1870
 T3	other	CGameScriptInterface	1	2	engine/CGameScriptInterface.h	006e7270
@@ -1828,6 +1823,7 @@ T3	other	CHeroAbilityStatPackage	1	2	engine/CHeroAbilityStatPackage.h	00451763
 T3	other	CHeroMarriageInfo	1	1	engine/CHeroMarriageInfo.h	0057a3a2
 T3	other	CIME	1	1		00404f40
 T3	other	CIcicleData	1	2		008e2fc0
+T3	other	CIndexBuffer	1	1	engine/CIndexBuffer.h	00ac1f30
 T3	other	CInitBaseClass	1	4	engine/CInitBaseClass.h	0099a410
 T3	other	CInputProcessGameBase	1	4	engine/CInputProcessGameBase.h	00687d50
 T3	other	CInputProcessMain	1	1	engine/CInputProcessMain.h	00687e70
@@ -1877,8 +1873,6 @@ T3	other	CMouse	1	1	engine/CMouse.h	00a66b10
 T3	other	CMovie	1	2	engine/CMovie.h	00548550
 T3	other	CMultiStaticMeshDef	1	1		004e31fa
 T3	other	CMusicManager	1	1	engine/CMusicManager.h	006bd830
-T3	other	CNavQuadTree	1	1	engine/CNavQuadTree.h	00a762e0
-T3	other	CNavigatorManager	1	1	engine/CNavigatorManager.h	00a14e40
 T3	other	CObjectAugmentationParticleSet	1	1	engine/CObjectAugmentationParticleSet.h	004e9627
 T3	other	CObjectAugmentationsDef	1	1	engine/CObjectAugmentationsDef.h	004ec526
 T3	other	CObjectTypeCollection	1	1		00bde680
@@ -1945,7 +1939,6 @@ T3	other	CSpecialAbilitiesMultiStrikeDef	1	1	engine/CSpecialAbilitiesMultiStrike
 T3	other	CSpecialEffectsStringMap	1	4		004533c5
 T3	other	CSpellContainer	1	2		005460a0
 T3	other	CSprite	1	2	engine/CSprite.h	0041c760
-T3	other	CStartupDefinitionManager	1	1	engine/CStartupDefinitionManager.h	0043368c
 T3	other	CStaticBlock	1	1		00a8ea70
 T3	other	CStockItemDef	1	1	engine/CStockItemDef.h	004d8482
 T3	other	CSubtitleRenderer	1	1	engine/CSubtitleRenderer.h	004933e6
@@ -1958,6 +1951,7 @@ T3	other	CTCActivationReceptorBase	1	2	engine/CTCActivationReceptorBase.h	007f76
 T3	other	CTCAppearanceMorphBase	1	3	engine/CTCAppearanceMorphBase.h	006ca7f0
 T3	other	CTCAtmosPlayer	1	1		007e35f0
 T3	other	CTCAvoidRegionExit	1	1	engine/CTCAvoidRegionExit.h	007e92d0
+T3	other	CTCBase	1	1	engine/CTCBase.h	00686aa0
 T3	other	CTCBed	1	1	engine/CTCBed.h	00746810
 T3	other	CTCBoastingCrowdControl	1	1	engine/CTCBoastingCrowdControl.h	004d4759
 T3	other	CTCBoastingPodium	1	1	engine/CTCBoastingPodium.h	008139b0
@@ -1975,6 +1969,7 @@ T3	other	CTCCreatedEntity	1	1	engine/CTCCreatedEntity.h	004daf4b
 T3	other	CTCCreatureGroupBoastingCrowd	1	1	engine/CTCCreatureGroupBoastingCrowd.h	00784b20
 T3	other	CTCCreatureGroupTag	1	3	engine/CTCCreatureGroupTag.h	008138e0
 T3	other	CTCCreatureModeManager	1	3	engine/CTCCreatureModeManager.h	0073a840
+T3	other	CTCCreatureNavigation	1	1	engine/CTCCreatureNavigation.h	006cb9d0
 T3	other	CTCDegradableBarrier	1	1		004d3e99
 T3	other	CTCDivineWrath	1	1	engine/CTCDivineWrath.h	004d4a99
 T3	other	CTCDoor	1	1	engine/CTCDoor.h	00730610
@@ -7240,17 +7235,11 @@ T3	emit ?PeekWindSpeed@CEnvironment@@UBEMXZ	C006b7320	1	1		006b7320
 T3	emit ?OnAppearanceClear@CTCSpotLight@@UAEXXZ	C00731aa0	1	1		00731aa0
 T3	emit ?CountReferences@CPixelShader@@EAEKXZ	C00987ee0	1	1		00987ee0
 T3	emit ?CanRelocateData@CMovableResource@@UBE_NJ@Z	C009d50f0	1	1		009d50f0
-T3	emit ?SetExclusiveMode@CJoystick@@UAE_N_N@Z	C009e41a0	1	1		009e41a0
 T3	emit ?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z	C00a0d400	1	1		00a0d400
-T3	emit ?Close@CWADFile@@UAEXXZ	C00a39ba0	1	1		00a39ba0
 T3	emit ?DoSizeof@CVertexBufferWin32@@EBEKXZ	C00a63140	1	1		00a63140
 T3	emit ?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z	C00a76290	1	1		00a76290
 T3	emit ?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z	C00b23380	1	1		00b23380
 T3	emit ?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z	C00b23390	1	1		00b23390
-T3	emit ?AllocateTextureFromEngineResourcePools@CIEngine@@UAEPAVCTexture@@KABVC2DExtents	C00b23670	1	1		00b23670
-T3	emit ?Is3DSceneRenderingEnabled@CEngine@@UAE_NXZ	C00b23fc0	1	1		00b23fc0
-T3	emit ?PostChangeResolution@CEngine@@UAE_NKKK@Z	C00b2aa30	1	1		00b2aa30
-T3	emit ?CanRelocateData@CEngineLandscapeMemoryManager@@EBE_NJ@Z	C00bd9b80	1	1		00bd9b80
 T3	emit ?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTr	C00be8db0	1	1		00be8db0
 T3	emit ?GetChunkDescription@C3DMeshFileHelpersChunk@@UBE?BVCCharString@@XZ	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aaacd0
 T3	emit ?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aaea90
@@ -8192,9 +8181,7 @@ T3	emit ?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	CParticleAttacherDe
 T3	emit ?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	CParticleAttacherDef	1	1		004e9caa
 T3	emit ??_GCParticleSimulationRenderData@@UAEPAXI@Z	CParticleSimulationRenderData	1	1	engine/CParticleSimulationRenderData.h	00bb1df0
 T3	emit ?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@	CPatchEdges	1	1		00be63f0
-T3	emit ?Transfer@CCreatureStatsDef@@UAEXAAVCPersistContext@@@Z	CPersistable_004525e9	1	1		004525e9
 T3	emit ?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	CPersistable_004de0bd	1	1		004de0bd
-T3	emit ?Transfer@CShopItemDef@@UAEXAAVCPersistContext@@@Z	CPersistable_004de3af	1	1		004de3af
 T3	RTTI names ??_ECPhysicsFacesSegmentBranch@@MAEPAXI@Z	CPhysicsFacesSegmentBranch	1	1	engine/CPhysicsFacesSegmentBranch.h	00a86f60
 T3	emit ??_ECCreatureAction_GiveItemToThing@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0062da90	1	1		0062da90
 T3	emit ??_GCCreatureAction_HeroLoadRangedWeapon@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0078af00	1	1		0078af00
@@ -8311,7 +8298,6 @@ T3	emit ??_ECThingVillageDef@@UAEPAXI@Z	CThingVillageDef	1	1	engine/CThingVillag
 T3	emit ?GenerateTriangleListAndStrip@CTriangleStripifier2@@UAEXABV?$CArray@VC3DTriangle	CTriangleStripifier2	1	1	engine/CTriangleStripifier2.h	00f3f3a0
 T3	emit ?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	CVertexBufferWin32	1	1	engine/CVertexBufferWin32.h	00a63240
 T3	emit ?PeekName@CVertexShaderConstantLayout@@UBE?AVCCharString@@XZ	CVertexShaderConstantLayout	1	1	engine/CVertexShaderConstantLayout.h	0098d6f0
-T3	emit ?PeekName@CVertexShaderConstantLayoutEmpty@@UBE?AVCCharString@@XZ	CVertexShaderConstantLayoutEmpty_Methods	1	1		009e16b0
 T3	RTTI names ??_ECVertexShaderData@@EAEPAXI@Z	CVertexShaderData	1	1		00a630d0
 T3	emit ??_ECVertexShaderInput@@UAEPAXI@Z	CVertexShaderInput	1	1	engine/CVertexShaderInput.h	00ab4690
 T3	emit ??_GCVillagePeopleDef@@UAEPAXI@Z	CVillagePeopleDef_shim	1	1		00453af9
@@ -8341,7 +8327,6 @@ T3	emit ?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z	CWorldMap_Methods	1	1	
 T3	emit ?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z	CWorldMap_Methods	1	1		004fc150
 T3	emit ?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	CWorld_Methods	1	1		0049e220
 T3	emit ??_GCXMVPlayer@@UAEPAXI@Z	CXMVPlayer	1	1	engine/CXMVPlayer.h	009be1b0
-T3	emit ?IsOpen@CMemoryFile@@UBE_NXZ	C_00405d30	1	1		00405d30
 T3	emit ?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ	C_006b7310	1	1		006b7310
 T3	emit ?PeekSunVector@CEnvironment@@UBEABVC3DVector@@XZ	C_006b7330	1	1		006b7330
 T3	emit ?PeekMoonVector@CEnvironment@@UBEABVC3DVector@@XZ	C_006b7340	1	1		006b7340
@@ -8350,7 +8335,6 @@ T3	emit ?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceTyp
 T3	emit ?GetCombatSequenceInterruptionType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenc	C_008b0680	1	1		008b0680
 T3	emit ?GetName@CGameScriptThing@@UBEABVCCharString@@XZ	C_008cfdf0	1	1		008cfdf0
 T3	emit ?GetPos@CGameScriptThing@@UBEABVC3DVector@@XZ	C_008cfe20	1	1		008cfe20
-T3	emit ?IsTimingCritical@CAIStateGroup_ApprenticeHero@@MBE_NXZ	C_008fe87c	1	1		008fe87c
 T3	emit ?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ	C_0090313b	1	1		0090313b
 T3	emit ?GetCurrentDestination@CNavigatorFlyer@@UBEABVC3DVector@@XZ	C_00a19b00	1	1		00a19b00
 T3	emit ?GetNeighbours@CNavNavigableLeafNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@	C_00a7f290	1	1		00a7f290
@@ -8374,10 +8358,7 @@ T3	emit ?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	
 T3	emit ?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@	OuterAlloc	1	1		005dbe30
 T3	emit ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z	S	1	1		0045c8c3
 T3	emit ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z	S	1	1		004aaaf0
-T3	emit ?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z	S	1	1		004aab10
 T3	emit ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z	S	1	1		004aab30
-T3	emit ?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z	S	1	1		004aabb0
-T3	emit ?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z	S	1	1		004aabf0
 T3	emit ?Transfer@CWifeDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004ddb66
 T3	emit ?Transfer@CBoastingPodiumDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004de772
 T3	emit ?Transfer@CCoinGameObstacleDef@@UAEXAAVCPersistContext@@@Z	S	1	1		004dec1c
@@ -8416,6 +8397,4 @@ T3	emit ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo
 T3	emit ?GetSizeofClass@CEngineDef@@UAEKXZ	T	1	1		00433fd0
 T3	emit ?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ	T	1	1		00434110
 T3	emit ?IsBlockCounter@CCombatActionBase@@MBE_NXZ	T	1	1		008562d0
-T3	emit ?IsLoaded@CStreamingFontDataBankEntry@@UBE_NXZ	T	1	1		00a5f220
-T3	emit ?IsLoaded@CFontDataBankEntry@@UBE_NXZ	T	1	1		00a63550
 T3	emit ?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	TeleportMethods	1	1		00954b50
