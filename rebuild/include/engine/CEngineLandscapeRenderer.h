@@ -137,6 +137,22 @@ public:
     // override, public virtual; retail 0x00B676A0). Declaration only: an override, no new slot.
     virtual void OnReleaseDefaultPoolResources();                        // 0x00B676A0
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_VIRTUALS
+    // HP10 opt-in (2026-11-29, RHP8-4 / RHP9-6; row 0x00B6CA20): the class's whole override list in retail order. Retail vftable
+    // 0x012A2B54 has 13 slots, all CEngineComponent's (its list: engine/CEngineComponent.h, FABLE_RETAIL_CENGINECOMPONENT); this class
+    // overrides slots 0 1 3 4 9 10 11 and inherits 2 5 6 7 8 12. Slot 0 (~, above) and slot 10 (PeekSceneFilterFlags, above) are
+    // declared unconditionally; slot 3 and slot 11 already have opt-ins and are declared here only when those are off. Ego_r.pdb and
+    // FableWin.pdb carry every name. Declarations only: an override takes its base's slot and adds none.
+    virtual void FrameStart(const CEngineComponentParams&);              // slot 1  0x00B68610
+#ifndef FABLE_RETAIL_CENGINELANDSCAPERENDERER_LOADFOREGROUND_PASS30
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams&);  // slot 3  0x00B684F0
+#endif
+    virtual void Render(const CEngineComponentRenderParams&);            // slot 4  0x00B6B0B0
+    virtual CCharString GetConsoleEnableFunctionName();                  // slot 9  0x00B6CA20
+#ifndef FABLE_RETAIL_CENGINELANDSCAPERENDERER_ONRELEASEDEFAULTPOOLRESOURCES
+    virtual void OnReleaseDefaultPoolResources();                        // slot 11 0x00B676A0
+#endif
+#endif
 #ifdef FABLE_RETAIL_CENGINELANDSCAPERENDERER_GETSETTINGS
     // Retail opt-in (chunk 2030, row 0x00BEA110 CEngineWaterSettings::UpdateConstants): Ego_r.pdb / FableWin.pdb
     // ?GetSettings@CEngineLandscapeRenderer@@QAEABUCLandscapeSettings@1@XZ, inline in retail (0x00BEA579 `fld [ecx+614h]` =

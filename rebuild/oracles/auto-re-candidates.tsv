@@ -9700,7 +9700,7 @@ address	name	length	bytes
 00744440	_global::GetMember_float0x3c_00744440	4	d9413cc3
 00744450	_global::GetMember_float0x48_00744450	4	d94148c3
 00744460	CTCPerceiveThing::GetGiveUpChaseRadius	4	d9414cc3
-00747020	_global::GetMember_float0x18_00747020	4	d94118c3
+00747020	CTCStealth::GetSneakingSpeed	4	d94118c3
 00789a50	CTCHeroRangedAttacks::GetProjectileTargetingZoomParameter	4	d94140c3
 00789a70	CTCHeroRangedAttacks::GetPullBackAmount	4	d94120c3
 0078be40	_global::GetMember_float0x24_0078be40	4	d94124c3
@@ -9796,8 +9796,8 @@ address	name	length	bytes
 009f1f00	CMemoryAllocator::OnFailedAllocation	1	c3
 009f1f40	CMemoryAllocator::InternalValidateArea	3	c20400
 009f2080	CMemoryAllocator::SaveStackMemoryTrackerLog	3	c20400
-009f2e40	_global::Nop_ret4_009f2e40	3	c20400
-009f2e50	_global::Nop_ret4_009f2e50	3	c20400
+009f2e40	CSurface::Swizzle	3	c20400
+009f2e50	CSurface::Unswizzle	3	c20400
 009f8c10	_global::Nop_ret0_009f8c10	1	c3
 009f8d60	_global::Nop_ret8_009f8d60	3	c20800
 00a03b30	CInputEvent::~CInputEvent	1	c3

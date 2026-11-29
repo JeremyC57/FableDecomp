@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00747020	ACCEPT	?M@C00747020@@QAEMXZ	?GetSneakingSpeed@CTCStealth@@QBEMXZ	HP10 item 2 (RHP9-2): HP9 gen_port port onto engine/CTCStealth.h (guard-gated contract default; needs HEADERS/)
+00664cb0	ACCEPT	?GetMaxSneakingSpeed@CThingCreatureBase@@QBEMABVC3DVector@@@Z	?GetMaxSneakingSpeed@CThingCreatureBase@@QBEMABVC3DVector@@@Z	HP10 item 2: the rival binder of 0x00747020 respelled from the stand-in CTCSneakMovement::GetMaxSneakingSpeed to the PDB ?GetSneakingSpeed@CTCStealth@@QBEMXZ (local model, T1 standin_alias); table line delete
+008f09c0	ACCEPT	?SelectCard@CQuestCardScreen@@QAE_NXZ	?SelectCard@CTCTavernGameCardBase@@UAE_NXZ	HP10 item 2 (RHP9-2): HP9 gen_port port onto engine/CTCTavernGameCardBase.h (guard-gated contract default; needs HEADERS/)

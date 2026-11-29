@@ -19953,7 +19953,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00746db0	GetStabPosOnThing	NStealth	__fastcall	C3DVector	1	CThing *	1	yes	accepted									
 00746eb0	EditWorldUpdate	CThingPlayerCreature	__thiscall	bool	1	CThingPlayerCreature *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CThingPlayerCreature_EditWorldUpdate_00746eb0.cpp
 00746ec0	GetPositionToMoveToForStabOn	CTCStealth	unknown	undefined	0		0	yes	accepted									
-00747020	GetMember_float0x18_00747020	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00747020.cpp
+00747020	GetSneakingSpeed	CTCStealth	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00747020.cpp
 00747030	SetActionPermittedToSneak	CTCStealth	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted									
 00747090	ClearDangerStatus	CTCStealth	__thiscall	void	1	CTCStealth *	1	yes	accepted									
 007470e0	SetAsRunningAwayFromCombat	CTCStealth	__thiscall	void	1	CTCStealth *	1	yes	accepted									
@@ -35250,8 +35250,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f2dc0	Unlock	CSurface	__thiscall	void	1	CVertexBufferWin32 *	1	yes	accepted									
 009f2dd0	LoadFromBitmapFileToPreallocatedSurface	CSurface	__thiscall	bool	3	CSurface *,CWideString *,ulong	1	yes	accepted									
 009f2e20	Uninitialise	CSurface	__thiscall	void	1	CSurface *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CSurface_Uninitialise_009f2e20.cpp
-009f2e40	Nop_ret4_009f2e40	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\E2_E2_009f2e40.cpp
-009f2e50	Nop_ret4_009f2e50	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\E2_E2_009f2e50.cpp
+009f2e40	Swizzle	CSurface	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\E2_E2_009f2e40.cpp
+009f2e50	Unswizzle	CSurface	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\E2_E2_009f2e50.cpp
 009f2e70	operator=	CSurface	__thiscall	CSurface *	2	CSurface *,CSurface *	1	yes	accepted									
 009f2ec0	InitialiseFromPreallocatedSurface	CSurface	__thiscall	void	3	CSurface *,IDirect3DSurface9 *,bool	1	yes	accepted									
 009f2f10	InitialiseFromTextureMipmap	CSurface	__thiscall	void	2	CSurface *,IDirect3DSurface9 *	1	yes	accepted									

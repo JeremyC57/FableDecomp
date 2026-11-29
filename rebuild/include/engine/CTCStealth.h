@@ -1,3 +1,12 @@
+// Contract default (HP9, RHP8-3 form): every one of the 35 landed includers defines FABLE_RETAIL_CTCBASE before this header (the
+// CTCBase.h branch the class body needs). Gated on CTCBase.h's own guard, so the default applies only while CTCBase.h is not yet
+// configured (RHP8-2 control: an includer that configures CTCBase.h first without the macro is left as it was); no includer's
+// preprocessed text changes (equiv_check). Lets the header compile alone (gen_port probe row 0x00747020).
+#if !defined(FABLE_ENGINE_CTCBASE_H)
+#ifndef FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE
+#endif
+#endif
 #ifndef FABLE_ENGINE_CTCSTEALTH_H
 #define FABLE_ENGINE_CTCSTEALTH_H
 #include "engine/CTCBase.h"

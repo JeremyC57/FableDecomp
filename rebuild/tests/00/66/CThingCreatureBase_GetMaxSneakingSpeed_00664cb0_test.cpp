@@ -33,19 +33,19 @@ class CThing { public:
 
 
 class C3DVector { public: float x, y, z; };
-struct CTCSneakMovement { float m_speed; float GetMaxSneakingSpeed() const { return m_speed; } };
+struct CTCStealth { float m_speed; float GetSneakingSpeed() const { return m_speed; } };
 class CThingCreatureBase : public CThing { public:
     float GetMaxSneakingSpeed(const C3DVector& direction) const
     {
         if (HasTC(0x36))
-            return ((CTCSneakMovement*)GetTC(0x36))->GetMaxSneakingSpeed();
+            return ((CTCStealth*)GetTC(0x36))->GetSneakingSpeed();
         return 0.0f;
     }
 };
 #define CHECK(c) if (!(c)) { std::printf("00664cb0_TEST FAIL\n"); return 1; }
 int main()
 {
-    CTCSneakMovement m = { 2.5f }, end = { 9.0f };
+    CTCStealth m = { 2.5f }, end = { 9.0f };
     STCEntry e[2] = { { 0x36, (CTCBase*)&m }, { 0, (CTCBase*)&end } };
     CThingCreatureBase c; c.Clear(); c.m_tcs.m_pFirst = e; c.m_tcs.m_pLast = e + 1; c.m_tcs.m_pEnd = e + 2;
     C3DVector dir = { 1.0f, 0.0f, 0.0f };

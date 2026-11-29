@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b6ca20	ACCEPT	?GetConsoleEnableFunctionName@CEngineLandscapeRenderer_Methods@@QAE?AVCCharString@@XZ	?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ	HP10 item 1 (RHP8-4 / RHP9-6): the slot-9 override defined on engine/CEngineLandscapeRenderer.h with its FABLE_RETAIL_CENGINELANDSCAPERENDERER_VIRTUALS override list (needs HEADERS/)

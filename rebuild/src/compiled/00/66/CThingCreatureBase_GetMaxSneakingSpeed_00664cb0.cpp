@@ -46,8 +46,10 @@ class CThing { public:
 
 class C3DVector;
 
-struct CTCSneakMovement {                       // component kind 0x36
-    float GetMaxSneakingSpeed() const;          // 0x00747020
+class CTCStealth { public:                      // component kind 0x36
+    // HP10 (2026-11-29): the callee at 0x00747020 is Ego_r.pdb / FableWin.pdb ?GetSneakingSpeed@CTCStealth@@QBEMXZ (tc_stealth.obj; the
+    // landed self of 0x00747020 and the witness 0x006AB5D0 bind it); was the stand-in CTCSneakMovement::GetMaxSneakingSpeed.
+    float GetSneakingSpeed() const;             // 0x00747020
 };
 
 class CThingCreatureBase : public CThing { public:
@@ -57,6 +59,6 @@ class CThingCreatureBase : public CThing { public:
 float CThingCreatureBase::GetMaxSneakingSpeed(const C3DVector& direction) const
 {
     if (HasTC(0x36))
-        return ((CTCSneakMovement*)GetTC(0x36))->GetMaxSneakingSpeed();
+        return ((CTCStealth*)GetTC(0x36))->GetSneakingSpeed();
     return 0.0f;
 }

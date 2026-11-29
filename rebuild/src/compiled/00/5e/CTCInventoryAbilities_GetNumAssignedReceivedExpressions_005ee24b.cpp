@@ -19,14 +19,15 @@ struct CExpressionVector {                        // vector<long>
     const long& operator[](unsigned long n) const { return first[n]; }
 };
 
-struct CTCInventoryAbilities_Retail {
-    unsigned char  _pad_0x000[0x1BC];
-    CExpressionVector ReceivedExpressionOrder;    // +0x1BC (PDB +0x1F8)
+// Leaf: ?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ
+// Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `CTCInventoryAbilities_Retail` replaced by the shared header
+//   engine/CTCInventoryAbilities.h (declaration line 157, opt-in FABLE_RETAIL_CTCINVENTORYABILITIES + FABLE_RETAIL_CTCINVENTORYABILITIES_SPECIALBUTTONS); defined on the real class in
+//   the Ego_r.pdb / FableWin.pdb spelling. Was ?GetNumAssignedReceivedExpressions@CTCInventoryAbilities_Retail@@QBEJXZ. Fields by offset: ReceivedExpressionOrder -> ReceivedExpressionOrder.
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_SPECIALBUTTONS
+#include "engine/CTCInventoryAbilities.h"
 
-    long GetNumAssignedReceivedExpressions() const;
-};
-
-long CTCInventoryAbilities_Retail::GetNumAssignedReceivedExpressions() const
+long CTCInventoryAbilities::GetNumAssignedReceivedExpressions() const
 {
     long assigned = 0;
     for (unsigned long i = 0; i < ReceivedExpressionOrder.size(); ++i) {

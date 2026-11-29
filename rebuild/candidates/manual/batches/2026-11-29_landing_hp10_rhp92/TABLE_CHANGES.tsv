@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetMaxSneakingSpeed@CTCSneakMovement@@QBEMXZ	00747020	00664cb0	the witness 0x00664CB0 (unit hp10_rhp92_00747020) now binds ?GetSneakingSpeed@CTCStealth@@QBEMXZ at 0x00747020 (re-derived from its new object, reloc_identity); that pair is already in the table with witness 0x006AB5D0, so no add (one witness per pair); the stand-in spelling is in no PDB set

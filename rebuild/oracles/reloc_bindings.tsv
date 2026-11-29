@@ -1893,7 +1893,6 @@ _RbIncrement	004292c0	0065ce56
 ?SheatheAllWeapons@CThingCreatureBase@@QAEXXZ	006647f0	006649c0
 ?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z	006648d0	006649c0
 ?IsInMode@CTCCreatureModeQuery@@QBE_NJ@Z	00811340	00664c60
-?GetMaxSneakingSpeed@CTCSneakMovement@@QBEMXZ	00747020	00664cb0
 ?GetPCombatTypeDef@CThingCreatureBase_Methods@@QAE?AUCDefPointer_CombatTypeDef@@XZ	00664d40	00666d10
 ??1CTCMapwho@@QAE@XZ	00863790	00668ed0
 ?Destroy_00668e20@@YIXPAX@Z	00668e20	00669440

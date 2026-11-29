@@ -68193,7 +68193,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00747020'
-        Module = '_global'
+        Module = 'CTCStealth'
         Source = '00/74/DrawGetSeaLevel_DrawGetSeaLevel_00747020.cpp'
         TestSource = '00/74/DrawGetSeaLevel_DrawGetSeaLevel_00747020_test.cpp'
         PassPattern = 'OK_00747020'
@@ -68865,14 +68865,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f2e40'
-        Module = '_global'
+        Module = 'CSurface'
         Source = '00/9f/E2_E2_009f2e40.cpp'
         TestSource = '00/9f/E2_E2_009f2e40_test.cpp'
         PassPattern = 'OK_009f2e40'
     }
     [pscustomobject]@{
         Address = '009f2e50'
-        Module = '_global'
+        Module = 'CSurface'
         Source = '00/9f/E2_E2_009f2e50.cpp'
         TestSource = '00/9f/E2_E2_009f2e50_test.cpp'
         PassPattern = 'OK_009f2e50'

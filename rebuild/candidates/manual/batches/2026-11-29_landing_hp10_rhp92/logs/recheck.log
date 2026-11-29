@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00664cb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00664cb0   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+00664cb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00664cb0   RELOCATION_MATCH PASS   GetMaxSneakingSpeed
+00747020   MATCH            PASS   GetSneakingSpeed
+008f09c0   MATCH            PASS   SelectCard
+
+WINS: 3
+  00664cb0 RELOCATION_MATCH CThingCreatureBase::GetMaxSneakingSpeed
+  00747020 MATCH CTCStealth::?GetSneakingSpeed@CTCStealth@@QBEMXZ
+  008f09c0 MATCH CTCTavernGameCardBase::?SelectCard@CTCTavernGameCardBase@@UAE_NXZ

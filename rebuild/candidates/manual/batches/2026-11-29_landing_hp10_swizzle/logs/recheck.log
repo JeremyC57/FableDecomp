@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009f2e40   MATCH            PASS   Swizzle
+009f2e50   MATCH            PASS   Unswizzle
+
+WINS: 2
+  009f2e40 MATCH CSurface::?Swizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z
+  009f2e50 MATCH CSurface::?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z

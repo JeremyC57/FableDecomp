@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00b6ca20   RELOCATION_MATCH PASS   GetConsoleEnableFunctionName
+
+WINS: 1
+  00b6ca20 RELOCATION_MATCH CEngineLandscapeRenderer::?GetConsoleEnableFunctionName@CEngineLandscapeRenderer@@UAE?AVCCharString@@XZ

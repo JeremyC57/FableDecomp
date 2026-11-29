@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005ee24b   MATCH            PASS   GetNumAssignedReceivedExpressions
+
+WINS: 1
+  005ee24b MATCH CTCInventoryAbilities::?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ

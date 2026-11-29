@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+009f2e50	ACCEPT	?M@C009f2e50@@QAEXH@Z	?Unswizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z	HP10 item 4: gen_port overload choice by parameter type (the PDB symbol picks Unswizzle(CSurfaceLockedRect &) over Unswizzle(unsigned long)); HP8 declarations under FABLE_RETAIL_CSURFACE_HP7_DECLS (landed)
+009f2e40	ACCEPT	?M@C009f2e40@@QAEXH@Z	?Swizzle@CSurface@@QAEXAAVCSurfaceLockedRect@@@Z	HP10 item 4: as 0x009F2E50, the Swizzle twin (same generator change)

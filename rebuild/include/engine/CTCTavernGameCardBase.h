@@ -1,3 +1,13 @@
+// Contract default (HP9, RHP8-3 form): the class body needs C3DVector.h's packed branch and CTCTavernGame.h's retail branch; the 15
+// landed source includers define FABLE_RETAIL_C3DVECTOR_PACKED and FABLE_RETAIL_CTCTAVERNGAME first. Each default is gated on the
+// configured header's own guard, so it applies only while that header is not yet configured (RHP8-2 control); no includer's
+// preprocessed text changes (equiv_check). Lets the header compile alone (gen_port probe row 0x008F09C0).
+#if !defined(FABLE_ENGINE_C3DVECTOR_H) && !defined(FABLE_RETAIL_C3DVECTOR_PACKED)
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#endif
+#if !defined(FABLE_ENGINE_CTCTAVERNGAME_H) && !defined(FABLE_RETAIL_CTCTAVERNGAME)
+#define FABLE_RETAIL_CTCTAVERNGAME
+#endif
 #ifndef FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
 #define FABLE_ENGINE_CTCTAVERNGAMECARDBASE_H
 // CTCTavernGameCardBase (chunk 2016, row 0x007D6870 CTCTavernGameCardPairs::ProcessInput): the base of the tavern card games (RTTI
