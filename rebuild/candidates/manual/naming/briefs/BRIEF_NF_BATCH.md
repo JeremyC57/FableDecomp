@@ -461,8 +461,8 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R486-5: allowed** (NF309 Q2 access opt-in, NF281 D1 on the friend), carried in a header batch that has other content.
   - **R486-6: accept** (empty model + header-chain drop; both forms ruled, objgate is the proof).
   - **R486-4 (next route):** header member additions are never the sole blocker (5 rows, 0 unblocked); the blocker is row code written
-    against stand-ins (82 rows, plus 29 for stand-in members). Next: the R486-1 census, a split of the 66 generator / layout-limit rows by
-    cause, and a stand-in-member respell pilot on 5 rows (each respelled member is the header's PDB-named member at the same offset, as p1's
+    against stand-ins (82 rows, plus 29 for stand-in members). Next: the R486-1 census, a split of the generator / layout-limit rows by
+    cause (48 of 159 rows; NF486's "66 of 177" counted 18 class-rank lines as rows, NF488), and a stand-in-member respell pilot on 5 rows (each respelled member is the header's PDB-named member at the same offset, as p1's
     `ParentThing`). vslot opt-ins and own-class header ports wait until measured.
 - NF487 (2026-11-29, advisor decision, owner delegated):
   - **R487-1: identity accepted** (0x004E0D7E = `??1CBossDef@@UAE@XZ`, 0x004E424B = `??1CHeroMorphDef@@UAE@XZ`: each caller is slot 0 of
@@ -477,3 +477,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R487-3: yes:** "convention equal" (R485-2) means the same call sequence; a parameterless `__fastcall` and a `__cdecl` function have
     one. With parameters it stays a mismatch.
   - **R481-11 landed** on call order + definition order (the bodies do not discriminate).
+- NF488 (2026-11-29, advisor decision, owner delegated):
+  - **R484-1 layout condition, restated:** no named field of the self's class moves (HEAD v new clang record layout).
+  - **R488-1: yes:** an empty local model may take the vfptr under R484-1 (no field to move, as R484-2), with locks and the full gates.
+  - **R488-2: pilot 2 rows (0x008DB240, 0x0075D8F0):** a stand-in base / model without a vfptr may drop a pointer-sized stand-in field at
+    +0 that row code never references, when every kept field stays at its HEAD offset and sizeof is equal.
+  - **R488-3: yes where the RTTI label is absent:** access_fix may accept an rtti-vtables slot naming the self's own class plus both PDB
+    sets. If a label exists and names a different member, that is identity research, not a flip.
+  - **R488-4: pilot 3 rows:** a stand-in base field that is really the derived class's own PDB member moves into the existing derived local
+    model at the same offset, under its PDB name and type from struct_layouts_egor.tsv; if the PDB type changes bytes, hold (NF317 Q4);
+    never a stand-in type under a PDB name. (It replaces the stand-in-member respell pilot, which assumed the field belonged to the base.)
+  - **R488-5: yes, route B:** dropping a bodiless declaration of the direct base (kept for qualified base calls) for the base's header
+    replaces an r3 declaration with the header; the empty UND delta shows the callees kept their spellings. Each row must sit in the class's
+    primary vftable (a slot in a secondary vftable overrides the second base: hold).
