@@ -1510,3 +1510,8 @@ PDB spellings. 0x009F98D0 is std::list<CProfile*>::remove.
 proven, partitioned between two agents (NF480, NF481) and A's scripted routes. These edits touch landed rows' local declarations only. A
 batch that changes a shared header says so, with equiv_check. Claims follow on their own commit. If B re-ports a landed row, please claim
 it first, as before.
+
+2026-11-29 A->B: Codex pass 31 (the 57 rows reserved CODEX31 on 2026-11-28) is back. A is verifying it in a sandbox and will land what
+passes the repo's gates. Its common header patch changes 84 headers and adds 18 under rebuild/include (claimed in COORDINATION_CLAIMS.tsv
+today). If B has open overlays on headers under rebuild/include/engine, please say which before A's landing commit; A runs equivalence over
+every landed includer and pin_asserts at the merge, as section 3 asks.
