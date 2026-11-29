@@ -1,0 +1,3 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	007e00d0	agree_unverified	agree_pdb	1	1	unit:007e00d0	?FrameUpdate@CTCTeleporter@@UAEXXZ (self)
+CHANGED	008d29c0	rtti_identified	agree_pdb	1	1	unit:008d29c0	?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z (self)

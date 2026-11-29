@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+0046c6f0	?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z
+006ec4f0	?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z	RELOCATION_MATCH	?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z
+0044c72b	?InitAndCompile@CGameDefinitionManager@@UAEXXZ	RELOCATION_MATCH	?InitAndCompile@CGameDefinitionManager@@UAEXXZ

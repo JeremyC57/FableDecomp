@@ -1,0 +1,14 @@
+HP15 locks held for the handed-back units (release at landing or on a reject):
+00461d50
+0046c6f0
+006ec4f0
+0044c72b
+007e00d0
+008d29c0
+00437660
+00437d00
+004379b0
+00437a10
+00437a00
+007232e0
+Released: 00582944 (item 2 GetSubDef pilot, measured and held)

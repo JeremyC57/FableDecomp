@@ -14,6 +14,10 @@ namespace NPlayerGui { class CMultiStatBar;class CDrawExperience; }
 #include "engine/CInterpolationInfo.h"                           // RenderUpdateGuiTimers' parameter type (nested class)
 class CEnginePrimitivePrepareInfo;
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_HP13_DECLS
+// HP15 (2026-11-29): the parameter type of the HP13_DECLS draw forwards (DrawReceivedItems / DrawBettingHUD). Declaration only.
+class CEnginePrimitivePrepareInfo;
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_MEMBERS
 // Retail opt-in (chunk 853, row 0x0043A570 CPlayerGui::~CPlayerGui): the members PFont .. DisplayBottomHalfGUI with their Ego_r.pdb
 // types at the retail offsets (the generated layout below, STLport sizes), for the implicit member destruction the destructor emits.
@@ -390,6 +394,12 @@ public:
     // Ego_r.pdb and FableWin.pdb: the MiniMap forwards to PDrawMiniMap +0x160 that no other opt-in declares. Declarations only.
     bool IsMiniMapActive() const;                                        // 0x00437860 ?IsMiniMapActive@CPlayerGui@@QBE_NXZ
     unsigned char GetMiniMapRingAlpha() const;                           // 0x00437880 ?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ
+    // HP15 (2026-11-29, HP14 item 3 sub-shapes): four more drawer forwards (`mov ecx,[ecx+d] ; jmp`), each spelled character for character
+    // in Ego_r.pdb and FableWin.pdb; no other opt-in of this header declares them. Declarations only.
+    void DrawReceivedItems(const CEnginePrimitivePrepareInfo&);          // 0x00437660 ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (PDrawReceivedItems +0x198)
+    void DrawBettingHUD(const CEnginePrimitivePrepareInfo&);             // 0x00437D00 ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (PDrawBettingHUD +0x210)
+    void OnEventAttack();                                                // 0x004379B0 ?OnEventAttack@CPlayerGui@@QAEXXZ (PDrawTargetInfo +0x1e8)
+    void ToggleQuickAccessCharge(long, bool);                            // 0x00437A10 ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z (PDrawQuickAccessIcons +0x1d8)
 #endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_MINIMAPDRAWING
     // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw): Ego_r.pdb 0x0044A510 / FableWin.pdb 0x01A7F700

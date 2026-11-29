@@ -1,0 +1,5 @@
+## set 0: 15 objects, duplicates 0 
+## set 1: 16 objects, duplicates 1 
+  DUP ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z 00437660_new_copy.obj 00437660.obj;
+## added by set 1: 1
+  NEWDUP ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z 00437660_new_copy.obj 00437660.obj;

@@ -1,0 +1,10 @@
+0046c6f0	0046c6f0	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00431102	-	closed	NO_SELF
+0046c6f0	0046c6f0	??$Transfer@M@CPersistContext@@QAEXAAM@Z	00431061	-	split_unknown	NO_SELF
+0046c6f0	0046c6f0	??$Transfer@V?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@CPersistContext@@QAEXAAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z	0046ca94	?TransferBinary_0046ca94@CPersistContext@@QAEXPAUSValue@@@Z	split_unknown	DIFF_AT_LANDED
+0046c6f0	0046c6f0	??$Transfer@W4ECombatSequenceInterruptionType@@@CPersistContext@@QAEXAAW4ECombatSequenceInterruptionType@@@Z	0046c804	-	closed	NO_SELF
+0046c6f0	0046c6f0	??$Transfer@W4ECombatSequenceIsValidType@@@CPersistContext@@QAEXAAW4ECombatSequenceIsValidType@@@Z	0046c8a8	-	closed	NO_SELF
+0046c6f0	0046c6f0	??$Transfer@W4ECombatSequenceOnStartModuleType@@@CPersistContext@@QAEXAAW4ECombatSequenceOnStartModuleType@@@Z	0046c94c	-	closed	NO_SELF
+0046c6f0	0046c6f0	??$Transfer@W4ECombatSequenceOnStopModuleType@@@CPersistContext@@QAEXAAW4ECombatSequenceOnStopModuleType@@@Z	0046c9f0	-	closed	NO_SELF
+0046c6f0	0046c6f0	??$Transfer@W4ECombatSequenceType@@@CPersistContext@@QAEXAAW4ECombatSequenceType@@@Z	0046c760	-	closed	NO_SELF
+0046c6f0	0046c6f0	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	0043314a	-	split_unknown	NO_SELF
+0046c6f0	0046c6f0	-	-	-	-	pairs_same hard_new=0

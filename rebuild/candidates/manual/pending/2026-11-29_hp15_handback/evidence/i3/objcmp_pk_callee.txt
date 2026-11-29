@@ -1,0 +1,60 @@
+=== 00437660
+graded False ?Run@T@@QAEXXZ -> ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ??C?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QBEPAVCDrawReceivedItems@NPlayerGui@@XZ - -> pickany/code
+DEF ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - -> strong/code
+DEF ?Run@T@@QAEXXZ strong/code -> -
+UND ?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - new
+UND ?Run_0064e978@Sub@@QAEXXZ head -
+# leaf ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  so
+NOADDR	NOADDR	-	pickany	3	-	n	n
+00437660 pairs 1 hard [] 
+?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0064e978	?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	closed	SELF
+=== 00437d00
+graded False ?Run@T@@QAEXXZ -> ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ??C?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QBEPAVCDrawBettingHUD@NPlayerGui@@XZ - -> pickany/code
+DEF ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - -> strong/code
+DEF ?Run@T@@QAEXXZ strong/code -> -
+UND ?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - new
+UND ?Run_00649952@Sub@@QAEXXZ head -
+# leaf ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  sourc
+NOADDR	NOADDR	-	pickany	3	-	n	n
+00437d00 pairs 1 hard [] 
+?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	00649952	?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	closed	SELF
+=== 004379b0
+graded False ?Run@T@@QAEXXZ -> ?OnEventAttack@CPlayerGui@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ??C?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QBEPAVCDrawTargetInfo@NPlayerGui@@XZ - -> pickany/code
+DEF ?OnEventAttack@CPlayerGui@@QAEXXZ - -> strong/code
+DEF ?Run@T@@QAEXXZ strong/code -> -
+UND ?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ - new
+UND ?Run_00644587@Sub@@QAEXXZ head -
+# leaf ?OnEventAttack@CPlayerGui@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	pickany	3	-	n	n
+004379b0 pairs 1 hard [] 
+?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ	00644587	-	closed	NO_SELF
+=== 00437a10
+graded False ?Run@T@@QAEXXZ -> ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ??C?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QBEPAVCDrawQuickAccessIcons@NPlayerGui@@XZ - -> pickany/code
+DEF ?Run@T@@QAEXXZ strong/code -> -
+DEF ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z - -> strong/code
+UND ?Run_0064d92a@Sub@@QAEXXZ head -
+UND ?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z - new
+# leaf ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z  source_a=yes  
+NOADDR	NOADDR	-	pickany	3	-	n	n
+00437a10 pairs 1 hard [] 
+?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z	0064d92a	-	closed	NO_SELF
+=== 00437a00
+graded False ?Run@T@@QAEXXZ -> ?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ??C?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QBEPAVCDrawNPCName@NPlayerGui@@XZ - -> pickany/code
+DEF ?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ - -> strong/code
+DEF ?Run@T@@QAEXXZ strong/code -> -
+UND ?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ - new
+UND ?Run_00657240@Sub@@QAEXXZ head -
+# leaf ?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	pickany	3	-	n	n
+00437a00 pairs 1 hard [] 
+?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ	00657240	?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ	closed	SELF

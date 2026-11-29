@@ -1,0 +1,19 @@
+# leaf ?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?CombatTrace@@YAXABVCCharString@@@Z
+NEQ	NEQ	006f0ef0	a,b	strong	33	108	y	y	?GetDef@CDefManager@@QAEXJPAV?$CDefPointer@VCCombatSequenceDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CRegisteredSequenceMap@@QAEPAUSSequenceNode@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SCountBlock@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??0CSequencePointer@@QAE@PAVCCombatSequenceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSequencePointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CSequencePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCSequencePointer@@QBEPAVCCombatSequenceBase@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@CSequenceVector@@QAEAAUCSequencePointer@@XZ
+NEQ	NEQ	006f42e0	a,b	strong	41	218	y	y	?_M_insert_overflow@CSequenceVector@@QAEXPAUCSequencePointer@@ABU2@ABU__false_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCCombatSequenceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCCombatSequenceDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCCombatSequenceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0CCombatSequenceGeneric@@QAE@AAVCThingCreatureBase@@0ABV?$CDefPointer@VCCombatSequenceDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@CSequenceVector@@QAEXABUCSequencePointer@@@Z

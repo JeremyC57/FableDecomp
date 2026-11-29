@@ -16,6 +16,11 @@ class CDrawQuickAccessIcons : public CDrawBase
 {
 public:
     virtual void Draw(const CEnginePrimitivePrepareInfo& info);
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_HP15_DECLS
+    // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z
+    // (the CPlayerGui::ToggleQuickAccessCharge 0x00437A10 forward's callee). Declaration only.
+    void ToggleCharge(long, bool);                                       // 0x0064D92A
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CHARGE_GRAPHIC_PASS26
 private:
     // Ego_r and FableWin spell both private members; the native drawing routine calls activation at 0064B5C1.

@@ -1,0 +1,8 @@
+class	address	kind	ruling	note
+CCombatSequenceDef	0046c6f0 006ec4f0 0044c72b	strict_header_policy_both	RHP6-1	CCombatSequenceDef ported (HP15); the rows stay HEADER_POLICY on other local models: 0x0046C6F0 CPersistContext; 0x006EC4F0 CDefString / CDefStringTable / CCombatTypeDef / CThing / CThingCreatureBase / CWorld / CCombatSequenceBase / CCombatSequenceGeneric / CDefPointer / CCombatManager; 0x0044C72B 21 def classes with headers (registration-interface stand-ins)
+CCombatSequenceDef	00461d50 0046c6f0 006ec4f0 0044c72b	tests_keep_flat_standin	RHP11-3	the landed tests are self-contained flat copies (none includes its row); unchanged
+CTCPhysicsLight	007232e0	callee_standin_kept	-	CLOSED by unit hp15_ctcpl_oncreate_direct (HP14's line): the qualified CTCPhysicsBase::OnCreate() binds the PDB self
+CTCPhysicsStandard	00724010	callee_standin_kept	-	?BaseOnCreate@CTCPhysicsStandard@@QAEXXZ (target 0x006B0780) is the last rival spelling at 0x006B0780: the same direct-call route under FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS (next header item)
+CDefClassBase	00582944 00757c90 006a2540 007275c0 007f1930 008e7a00	standin_body_copy	R502-2	same-TU stand-in GetSubDef bodies (NEQ, leaf-referenced) hold the six rows; the route needs the family port (HOLDS.tsv)
+CThingPlayerCreature CThingNative	007e00d0 008d29c0	standin_body_copy	-	the same-TU IS_THING_ALIVE bodies are EQ now, but keep their row-local names / types (0x008D29C0's ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z is a non-PDB strong stand-in name; nf306)
+CPlayerGui	00437660 00437d00 004379b0 00437a10 00437a00	tests_keep_flat_standin	RHP11-3	the landed tests are self-contained flat copies (struct T / Sub); unchanged

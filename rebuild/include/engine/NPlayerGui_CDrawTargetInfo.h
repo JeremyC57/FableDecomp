@@ -9,6 +9,11 @@ namespace NPlayerGui {
 class CDrawTargetInfo : public CDrawBase {
 public:
     void Draw(const CEnginePrimitivePrepareInfo& info);
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWTARGETINFO_HP15_DECLS
+    // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ
+    // (the CPlayerGui::OnEventAttack 0x004379B0 forward's callee). Declaration only.
+    void OnEventAttack();                                                // 0x00644587
+#endif
 private:
     CFadeInFadeOutBase AttackAlphaFade;
     CFadeInFadeOutBase BlockAlphaFade;

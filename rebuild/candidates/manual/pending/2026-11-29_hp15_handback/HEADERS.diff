@@ -1,0 +1,72 @@
+diff -ru a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+--- a/rebuild/include/engine/CPlayerGui.h	2026-11-29 21:20:22.882924631 +0000
++++ b/rebuild/include/engine/CPlayerGui.h	2026-11-29 21:49:32.202302524 +0000
+@@ -14,6 +14,10 @@
+ #include "engine/CInterpolationInfo.h"                           // RenderUpdateGuiTimers' parameter type (nested class)
+ class CEnginePrimitivePrepareInfo;
+ #endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_HP13_DECLS
++// HP15 (2026-11-29): the parameter type of the HP13_DECLS draw forwards (DrawReceivedItems / DrawBettingHUD). Declaration only.
++class CEnginePrimitivePrepareInfo;
++#endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_MEMBERS
+ // Retail opt-in (chunk 853, row 0x0043A570 CPlayerGui::~CPlayerGui): the members PFont .. DisplayBottomHalfGUI with their Ego_r.pdb
+ // types at the retail offsets (the generated layout below, STLport sizes), for the implicit member destruction the destructor emits.
+@@ -390,6 +394,12 @@
+     // Ego_r.pdb and FableWin.pdb: the MiniMap forwards to PDrawMiniMap +0x160 that no other opt-in declares. Declarations only.
+     bool IsMiniMapActive() const;                                        // 0x00437860 ?IsMiniMapActive@CPlayerGui@@QBE_NXZ
+     unsigned char GetMiniMapRingAlpha() const;                           // 0x00437880 ?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ
++    // HP15 (2026-11-29, HP14 item 3 sub-shapes): four more drawer forwards (`mov ecx,[ecx+d] ; jmp`), each spelled character for character
++    // in Ego_r.pdb and FableWin.pdb; no other opt-in of this header declares them. Declarations only.
++    void DrawReceivedItems(const CEnginePrimitivePrepareInfo&);          // 0x00437660 ?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (PDrawReceivedItems +0x198)
++    void DrawBettingHUD(const CEnginePrimitivePrepareInfo&);             // 0x00437D00 ?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (PDrawBettingHUD +0x210)
++    void OnEventAttack();                                                // 0x004379B0 ?OnEventAttack@CPlayerGui@@QAEXXZ (PDrawTargetInfo +0x1e8)
++    void ToggleQuickAccessCharge(long, bool);                            // 0x00437A10 ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z (PDrawQuickAccessIcons +0x1d8)
+ #endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_MINIMAPDRAWING
+     // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw): Ego_r.pdb 0x0044A510 / FableWin.pdb 0x01A7F700
+diff -ru a/rebuild/include/engine/NPlayerGui_CDrawNPCName.h b/rebuild/include/engine/NPlayerGui_CDrawNPCName.h
+--- a/rebuild/include/engine/NPlayerGui_CDrawNPCName.h	2026-11-29 21:20:22.920068253 +0000
++++ b/rebuild/include/engine/NPlayerGui_CDrawNPCName.h	2026-11-29 21:47:42.922607611 +0000
+@@ -19,6 +19,11 @@
+         : CDrawBase(playerGui, illustrators), ScreenShotMessageCounter(-1) { }
+ #endif
+     void SetName(const CWideString& name);                               // 0x00657230
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_HP15_DECLS
++    // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ
++    // (the CPlayerGui::IsShowingScreenshotMessage 0x00437A00 forward's callee). Declaration only.
++    bool IsShowingScreenshotMessage();                                   // 0x00657240
++#endif
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_SHOWSCREENSHOTMESSAGE
+     // Opt-in (NF33, row 0x004379E0 CPlayerGui::ShowScreenshotMessage): Ego_r.pdb 0x00699480 ?ShowScreenshotMessage@CDrawNPCName@NPlayerGui@@QAEXXZ
+     // (retail 0x00657280, Ego_r donor order above; CPlayerGui::ShowScreenshotMessage forwards to it through PDrawNPCName +0x248).
+diff -ru a/rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h b/rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h
+--- a/rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h	2026-11-29 21:20:22.920127756 +0000
++++ b/rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h	2026-11-29 21:47:42.922191643 +0000
+@@ -16,6 +16,11 @@
+ {
+ public:
+     virtual void Draw(const CEnginePrimitivePrepareInfo& info);
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_HP15_DECLS
++    // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z
++    // (the CPlayerGui::ToggleQuickAccessCharge 0x00437A10 forward's callee). Declaration only.
++    void ToggleCharge(long, bool);                                       // 0x0064D92A
++#endif
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CHARGE_GRAPHIC_PASS26
+ private:
+     // Ego_r and FableWin spell both private members; the native drawing routine calls activation at 0064B5C1.
+diff -ru a/rebuild/include/engine/NPlayerGui_CDrawTargetInfo.h b/rebuild/include/engine/NPlayerGui_CDrawTargetInfo.h
+--- a/rebuild/include/engine/NPlayerGui_CDrawTargetInfo.h	2026-11-29 21:20:22.927128981 +0000
++++ b/rebuild/include/engine/NPlayerGui_CDrawTargetInfo.h	2026-11-29 21:47:42.921592356 +0000
+@@ -9,6 +9,11 @@
+ class CDrawTargetInfo : public CDrawBase {
+ public:
+     void Draw(const CEnginePrimitivePrepareInfo& info);
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWTARGETINFO_HP15_DECLS
++    // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ
++    // (the CPlayerGui::OnEventAttack 0x004379B0 forward's callee). Declaration only.
++    void OnEventAttack();                                                // 0x00644587
++#endif
+ private:
+     CFadeInFadeOutBase AttackAlphaFade;
+     CFadeInFadeOutBase BlockAlphaFade;

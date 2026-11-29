@@ -1,0 +1,9 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 8 objects, duplicates 3 
+  DUP ?Compare_00411570@@YIJPBD0@Z 008d29c0_new_copy.obj 008d29c0.obj;
+  DUP ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z 008d29c0_new_copy.obj 008d29c0.obj;
+  DUP ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z 008d29c0_new_copy.obj 008d29c0.obj;
+## added by set 1: 3
+  NEWDUP ?Compare_00411570@@YIJPBD0@Z 008d29c0_new_copy.obj 008d29c0.obj;
+  NEWDUP ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z 008d29c0_new_copy.obj 008d29c0.obj;
+  NEWDUP ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z 008d29c0_new_copy.obj 008d29c0.obj;

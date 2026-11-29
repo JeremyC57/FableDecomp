@@ -1,0 +1,22 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/69/NDisplayViewCView3DBase_vfunc3_0069e980.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/62/CWorld_EAControlledCreatureUseAbility_00629c40.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/64/NPlayerGuiCDrawTargetInfo_OnEventAttack_00644587.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/62/CWorld_EAChargeQuickAccessItem_00629b10.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/55/CTCPhotojournalCapture_TakeQuickScreenshot_0055d180.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/65/NPlayerGuiCDrawNPCName_SetName_00657230.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/64/NPlayerGuiCDrawBettingHUD_Draw_00649952.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuickAccessIcons_ToggleCharge_0064d92a.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/65/NPlayerGuiCDrawNPCName_IsShowingScreenshotMessage_00657240.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/6b/CTCPhysicsBase_OnCreate_006b0780.cpp
+PRE_DONE

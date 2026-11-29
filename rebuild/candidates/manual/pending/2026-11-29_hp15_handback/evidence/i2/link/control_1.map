@@ -1,0 +1,55 @@
+ control_1
+
+ Timestamp is 6b0c9d18 (Sun Nov 29 21:46:00 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000d24H .text                   CODE
+ 0002:00000000 0000001fH .rdata                  DATA
+ 0002:0000001f 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0001:00000000       ?HasFrameUpdate@CTCTeleporter@@UBE_NXZ 10001000 f   007e0520.obj
+ 0001:00000010       ?Get@PointerView@@QBEPAUCThingNative@@XZ 10001010 f i 008d1890.obj
+ 0001:00000020       ?LastFrame@@YAJPAUActiveQuest@@@Z 10001020 f i 008d1890.obj
+ 0001:00000040       ?CurrentFrame@@YAJPAUActiveQuest@@@Z 10001040 f i 008d1890.obj
+ 0001:00000060       ??0HasHitByThing@@QAE@XZ   10001060 f i 008d1890.obj
+ 0001:00000070       ??0CreatedAfter@@QAE@J@Z   10001070 f i 008d1890.obj
+ 0001:00000080       ??0CreatedBeforeOrOn@@QAE@J@Z 10001080 f i 008d1890.obj
+ 0001:00000090       ??0Bind3@@QAE@ABUHasHitByThing@@ABUCreatedAfter@@ABUCreatedBeforeOrOn@@@Z 10001090 f i 008d1890.obj
+ 0001:000000b0       ??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ 100010b0 f i 008d1890.obj
+ 0001:000000c0       ?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ 100010c0 f i 008d1890.obj
+ 0001:000000d0       ?MsgWhoHitMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ 100010d0 f   008d1890.obj
+ 0001:000001e0       ?MsgWhoTalkedToMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ 100011e0 f   008d1b80.obj
+ 0001:00000300       ?MsgWhoExpressedToMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ 10001300 f   008d1dd0.obj
+ 0001:00000420       ?MsgWhoKnockedMeOut@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ 10001420 f   008d21b0.obj
+ 0001:00000540       ?HasTC@CThing@@QBEKJ@Z     10001540 f i 007e00d0.obj
+ 0001:00000560       ??CCTeleporterDefPointer@@QBEPAVCTeleporterDef@@XZ 10001560 f i 007e00d0.obj
+ 0001:00000570       ?IsGuildMarkerOnly@CTeleporterDefPointer@@QBE_NXZ 10001570 f i 007e00d0.obj
+ 0001:00000580       ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ 10001580 f i 007e00d0.obj
+ 0001:00000590       ??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ 10001590 f i 007e00d0.obj
+ 0001:000005a0       ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z 100015a0 f i 007e00d0.obj
+ 0001:000005c0       ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100015c0 f i 007e00d0.obj
+ 0001:000005d0       ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100015d0 f i 007e00d0.obj
+ 0001:000005e0       ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ 100015e0 f i 007e00d0.obj
+ 0001:000005f0       ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 100015f0 f i 007e00d0.obj
+ 0001:00000630       ??$GetInterface@VCTCHero@@@CThing@@QAEPAVCTCHero@@J@Z 10001630 f i 007e00d0.obj
+ 0001:00000680       ??$GetInterface@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@J@Z 10001680 f i 007e00d0.obj
+ 0001:000006e0       ?FrameUpdate@CTCTeleporter@@UAEXXZ 100016e0 f   007e00d0.obj
+ 0001:00000a40       ?Compare_00411570@@YIJPBD0@Z 10001a40 f   008d29c0.obj
+ 0001:00000a70       ??8CCharString@@QBE_NPBD@Z 10001a70 f i 008d29c0.obj
+ 0001:00000aa0       ??8CCharString@@QBE_NABV0@@Z 10001aa0 f i 008d29c0.obj
+ 0001:00000ae0       ?GetEvents@CThingNative@@QAEPAVCTCEntityEvents@@XZ 10001ae0 f i 008d29c0.obj
+ 0001:00000b20       ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z 10001b20 f   008d29c0.obj
+ 0001:00000b40       ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z 10001b40 f   008d29c0.obj
+ 0002:00000000       ??_C@_00CNPNBAHC@?$AA@     10002000     007e00d0.obj
+ 0002:00000004       ??_C@_0BL@NAPEFPPI@HERO_GUILD_TELEPORT_MARKER?$AA@ 10002004     007e00d0.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

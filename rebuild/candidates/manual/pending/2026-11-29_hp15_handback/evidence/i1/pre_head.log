@@ -1,0 +1,5 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/46/CCombatSequenceDef_operator_00461d50.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/46/CCombatSequenceDef_Transfer_0046c6f0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/44/CGameDefinitionManager_InitAndCompile_0044c72b.cpp
+PRE_DONE

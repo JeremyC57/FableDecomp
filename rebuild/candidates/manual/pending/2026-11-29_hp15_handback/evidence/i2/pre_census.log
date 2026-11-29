@@ -1,0 +1,6 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/7e/CTCTeleporter_HasFrameUpdate_007e0520.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoExpressedToMe_008d1dd0.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoTalkedToMe_008d1b80.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoHitMe_008d1890.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoKnockedMeOut_008d21b0.cpp
+PRE_DONE

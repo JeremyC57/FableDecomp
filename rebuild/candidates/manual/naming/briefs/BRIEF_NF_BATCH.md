@@ -938,3 +938,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       not exceed HEAD's named duplicates.
     - R508-5: a pk_all verdict whose `# leaf` line does not name the row's self is void. Rerun it with `--leaf`; a leaf-referenced NEQ
       copy that this finds in a landed row is an R506-4 revert.
+  - **RHP15 (HP15; coordinator, 2026-11-29):**
+    - RHP15-1: a one-set spelling is owed its descriptive_names line, keyed on its address, when that address's self lands with it
+      (RHP11-2). A landed binder of it makes the gap visible; book the move from a tracker run that has the line.
+    - RHP15-2: a new-spelling census scoped to the text namers is enough for an override when the header hits call the member only
+      through the base type (here `CScriptThing Me`), so none can bind the override's symbol.
+    - RHP15-3: a T3 line keyed on a callee address that a unit closes may be closed by hand (R504-3), once the tracker run shows that
+      address at one spelling.
+    - RHP15-4: an identical-object port (RHP13-2) needs no `??_7` probe. The coordinator's objeq must show that the symbol difference is
+      exactly the stand-in out and the PDB name in, with no `??_7` / `??_G` name among them.
+    - RHP15-5: a row may forward-declare an enum that no header defines for the VC7.1 build (`_MSC_VER` branches count).
+    - RHP15-6 (brief rule): new declarations go in a new opt-in, never in one that landed rows define. HP15's HP13_DECLS additions land
+      on proof: equiv gives exactly the two defining rows differing, and both are object-identical HEAD v new.

@@ -730,5 +730,5 @@ date	account	item	kind	status	note
 2026-11-29	A	HP13 CCombatSequenceDef header and rows, MiniMap route, GetScriptThing unit, CTCPhysicsBase slot list, small items	headers	done	agent HP13, the only agent editing rebuild/include
 2026-11-29	A	NF508 grouped census (R507-3), tavern unit, V5_hold, P3-shape datums, destructor pilot, vorbis_ftoi, 0x00B7F3B0	naming	done	agent NF508
 2026-11-29	A	HP14 CTCPhysicsBase slot list (F506-2), engine/CThing.h route for 0x004C7E50, MiniMap rest, 4 CCombatSequenceDef debt rows	headers	done	agent HP14, the only agent editing rebuild/include
-2026-11-29	A	HP15 four CCombatSequenceDef rows, R502-2 copies by shared stub, MiniMap rest, 0x007232E0 direct call	headers	claimed	agent HP15, the only agent editing rebuild/include
+2026-11-29	A	HP15 four CCombatSequenceDef rows, R502-2 copies by shared stub, MiniMap rest, 0x007232E0 direct call	headers	done	agent HP15, the only agent editing rebuild/include
 2026-11-29	A	NF509 0x00B7F3B0, destructor unit 0x009D5EE0 (R508-3/4), CTCPhysicsBase letters, vorbis_ftoi unit	naming	claimed	agent NF509

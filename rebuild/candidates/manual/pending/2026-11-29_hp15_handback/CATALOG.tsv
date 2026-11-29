@@ -1,0 +1,7 @@
+address	field	old	new	note
+00437660	auto-re-candidates name	_global::Forward_Draw_via0x198_00437660	CPlayerGui::DrawReceivedItems	unit hp15_minimap_4; apply before the tracker compare (RHP8-7)
+00437660	Module	_global	CPlayerGui	unit hp15_minimap_4; RHP6-7 (the source file keeps its name)
+00437d00	auto-re-candidates name	_global::Forward_Draw_via0x210_00437d00	CPlayerGui::DrawBettingHUD	unit hp15_minimap_4; apply before the tracker compare (RHP8-7)
+00437d00	Module	_global	CPlayerGui	unit hp15_minimap_4; RHP6-7
+00437a00	auto-re-candidates name	_global::Forward_IsShowingScreenshotMessage_via0x248_00437a00	CPlayerGui::IsShowingScreenshotMessage	unit hp15_minimap_4; apply before the tracker compare (RHP8-7)
+00437a00	Module	_global	CPlayerGui	unit hp15_minimap_4; RHP6-7

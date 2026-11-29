@@ -1,0 +1,10 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00437660	split_fixable	agree_pdb	2	1	unit:00437660	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (0069e980,self)
+SPLIT_CLOSED	004379b0	split_fixable	agree_pdb	2	1	unit:004379b0	?OnEventAttack@CPlayerGui@@QAEXXZ (00629c40,self)
+SPLIT_CLOSED	00437a00	split_fixable	agree_pdb	2	1	unit:00437a00	?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ (0055d180,self)
+SPLIT_CLOSED	00437a10	split_fixable	agree_pdb	2	1	unit:00437a10	?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z (00629b10,self)
+SPLIT_CLOSED	00437d00	split_fixable	agree_pdb	2	1	unit:00437d00	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (0069e980,self)
+CHANGED	00644587	agree_pdb	agree_pdb	1	1	unit:004379b0	?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ (004379b0,self)
+CHANGED	00649952	agree_pdb	agree_pdb	1	1	unit:00437d00	?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (00437d00,self)
+CHANGED	0064d92a	agree_pdb	agree_pdb	1	1	unit:00437a10	?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z (00437a10,self)
+CHANGED	00657240	agree_pdb	agree_pdb	1	1	unit:00437a00	?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ (00437a00,self)

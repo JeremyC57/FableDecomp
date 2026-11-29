@@ -1,0 +1,34 @@
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437660.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/work/inc_new/engine/CPlayerGui.h:395:34: error: unknown type name 'CEnginePrimitivePrepareInfo'
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/004379b0.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/work/inc_new/engine/CPlayerGui.h:395:34: error: unknown type name 'CEnginePrimitivePrepareInfo'
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437a00.cpp
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437a10.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/work/inc_new/engine/CPlayerGui.h:395:34: error: unknown type name 'CEnginePrimitivePrepareInfo'
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437d00.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/work/inc_new/engine/CPlayerGui.h:395:34: error: unknown type name 'CEnginePrimitivePrepareInfo'
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437660.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437660_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437d00.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437d00_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/CPlayerGui_OnEventAttack_004379b0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_OnEventAttack_004379b0_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/CPlayerGui_ToggleQuickAccessCharge_00437a10.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_ToggleQuickAccessCharge_00437a10_test.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a00.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437a00_test.cpp
+PRE_DONE
+FAIL /home/user/FableDecomp/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437860.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/work/inc_new/engine/CPlayerGui.h:395:34: error: unknown type name 'CEnginePrimitivePrepareInfo'
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437860_test.cpp
+PRE_DONE
+FAIL /home/user/FableDecomp/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437880.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/work/inc_new/engine/CPlayerGui.h:395:34: error: unknown type name 'CEnginePrimitivePrepareInfo'
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437880_test.cpp
+PRE_DONE

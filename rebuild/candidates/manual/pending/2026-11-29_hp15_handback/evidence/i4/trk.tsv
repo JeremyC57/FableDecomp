@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_NARROWED	006b0780	split_fixable	split_fixable	3	2	unit:007232e0	?BaseOnCreate@CTCPhysicsStandard@@QAEXXZ (00724010) || ?OnCreate@CTCPhysicsBase@@UAEXXZ (0075b2d0,self)

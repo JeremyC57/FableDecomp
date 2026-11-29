@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00461d50	ACCEPT	??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z	??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z	HP15 item 1 (RHP13-1): CCombatSequenceDef::operator= onto engine/CCombatSequenceDef.h retail + CParentDefClassBase.h retail; ActionList the shared STLport vector (FABLE_RETAIL_STLP_VECTOR_ASSIGN), callee 0x00461DA1 now binds its PDB self

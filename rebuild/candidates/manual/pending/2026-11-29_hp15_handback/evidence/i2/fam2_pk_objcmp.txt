@@ -1,0 +1,34 @@
+== 007e00d0 new # leaf ?FrameUpdate@CTCTeleporter@@UAEXXZ  source_a=yes  
+EQ	EQ	0043dbd0	pickany	21	21	y	y
+EQ	EQ	0040f020	pickany	60	60	y	y
+EQ	ADDR_CONFLICT(EQ)	006804c0	pickany	60	60	y	y
+== 007e00d0 pend # leaf ?FrameUpdate@CTCTeleporter@@UAEXXZ  source_a=yes  
+NEQ	NEQ	0043dbd0	pickany	24	21	y	y
+EQ	EQ	0040f020	pickany	60	60	y	y
+EQ	ADDR_CONFLICT(EQ)	006804c0	pickany	60	60	y	y
+-- pend v new
+graded True ?FrameUpdate@CTCTeleporter@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 858 858
+BODY_DIFF ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z 24 21
+-- head v new
+graded False ?FrameUpdate@CTCTeleporter@@QAEXXZ -> ?FrameUpdate@CTCTeleporter@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 858 858
+DEF ?FrameUpdate@CTCTeleporter@@QAEXXZ strong/code -> -
+DEF ?FrameUpdate@CTCTeleporter@@UAEXXZ - -> strong/code
+BODY_DIFF ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z 24 21
+== 008d29c0 new # leaf ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString
+EQ	EQ	00411570	strong	40	40	y	y
+EQ	EQ	0040dce0	strong	21	21	y	y
+== 008d29c0 pend # leaf ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString
+EQ	EQ	00411570	strong	40	40	y	y
+NEQ	NEQ	0040dce0	strong	24	21	y	y
+-- pend v new
+graded True ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 484 484
+BODY_DIFF ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z 24 21
+-- head v new
+graded False ?MsgIsHitBySpecialAbilityFrom@CGameScriptThingMethods@@QBE_NW4EHeroAbility@@ABVCCharString@@@Z -> ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 484 484
+DEF ?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z - -> strong/code
+DEF ?MsgIsHitBySpecialAbilityFrom@CGameScriptThingMethods@@QBE_NW4EHeroAbility@@ABVCCharString@@@Z strong/code -> -
+BODY_DIFF ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z 24 21

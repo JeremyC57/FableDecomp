@@ -1,0 +1,29 @@
+ control_1
+
+ Timestamp is 6b0c99ff (Sun Nov 29 21:32:47 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000001c3H .text                   CODE
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0001:00000000       ??2@YAPAXIPAX@Z            10001000 f i 00461da1.obj
+ 0001:00000008       ??0random_access_iterator_tag@std@@QAE@XZ 10001008 f i 00461da1.obj
+ 0001:0000000b       ??0__false_type@std@@QAE@XZ 1000100b f i 00461da1.obj
+ 0001:0000000e       ?size@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QBEIXZ 1000100e f i 00461da1.obj
+ 0001:00000017       ?capacity@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QBEIXZ 10001017 f i 00461da1.obj
+ 0001:00000020       ??$__copy@PBW4EActionRegisteredType@@PAW41@H@std@@YAPAW4EActionRegisteredType@@PBW41@0PAW41@ABUrandom_access_iterator_tag@0@PAH@Z 10001020 f i 00461da1.obj
+ 0001:0000004a       ??$_Construct@W4EActionRegisteredType@@W41@@std@@YAXPAW4EActionRegisteredType@@ABW41@@Z 1000104a f i 00461da1.obj
+ 0001:0000005d       ??$__copy_ptrs@PBW4EActionRegisteredType@@PAW41@@std@@YAPAW4EActionRegisteredType@@PBW41@0PAW41@ABU__false_type@0@@Z 1000105d f i 00461da1.obj
+ 0001:00000083       ??$__uninitialized_copy@PBW4EActionRegisteredType@@PAW41@@std@@YAPAW4EActionRegisteredType@@PBW41@0PAW41@ABU__false_type@0@@Z 10001083 f i 00461da1.obj
+ 0001:000000a3       ??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z 100010a3 f i 00461da1.obj
+ 0001:00000172       ??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z 10001172 f   00461d50.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

@@ -1,0 +1,1 @@
+nf303	0x006B0780	port (census)	(restore after the run, R497-3) binder -: entry 486: the STANDIN binder 0x007232E0 is respelled by hp15_ctcpl_oncreate_direct; left: WRONGCLASS 1 (0x00724010 binds ?BaseOnCreate@CTCPhysicsStandard@@QAEXXZ)

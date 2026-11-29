@@ -1,0 +1,6 @@
+address	symbol	status	leaf_given
+00437660	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00437d00	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+004379b0	?OnEventAttack@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?OnEventAttack@CPlayerGui@@QAEXXZ
+00437a10	?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z	RELOCATION_MATCH	?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z
+00437a00	?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ	RELOCATION_MATCH	?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ

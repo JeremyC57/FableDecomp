@@ -1,0 +1,108 @@
+{
+ "units": [
+  {
+   "addr": "00437660",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437660.cpp",
+   "relpairs_old": [
+    [
+     "?Run_0064e978@Sub@@QAEXXZ",
+     "0064e978"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z",
+     "0064e978"
+    ]
+   ],
+   "head_symbol": "?Run@T@@QAEXXZ",
+   "new_symbol": "?DrawReceivedItems@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z"
+  },
+  {
+   "addr": "00437d00",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437d00.cpp",
+   "relpairs_old": [
+    [
+     "?Run_00649952@Sub@@QAEXXZ",
+     "00649952"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Draw@CDrawBettingHUD@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z",
+     "00649952"
+    ]
+   ],
+   "head_symbol": "?Run@T@@QAEXXZ",
+   "new_symbol": "?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z"
+  },
+  {
+   "addr": "004379b0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/004379b0.cpp",
+   "relpairs_old": [
+    [
+     "?Run_00644587@Sub@@QAEXXZ",
+     "00644587"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ",
+     "00644587"
+    ]
+   ],
+   "head_symbol": "?Run@T@@QAEXXZ",
+   "new_symbol": "?OnEventAttack@CPlayerGui@@QAEXXZ"
+  },
+  {
+   "addr": "00437a10",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437a10.cpp",
+   "relpairs_old": [
+    [
+     "?Run_0064d92a@Sub@@QAEXXZ",
+     "0064d92a"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z",
+     "0064d92a"
+    ]
+   ],
+   "head_symbol": "?Run@T@@QAEXXZ",
+   "new_symbol": "?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z"
+  },
+  {
+   "addr": "00437a00",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/i3/00437a00.cpp",
+   "relpairs_old": [
+    [
+     "?Run_00657240@Sub@@QAEXXZ",
+     "00657240"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ",
+     "00657240"
+    ]
+   ],
+   "head_symbol": "?Run@T@@QAEXXZ",
+   "new_symbol": "?IsShowingScreenshotMessage@CPlayerGui@@QAE_NXZ"
+  }
+ ],
+ "catalog": [
+  [
+   "00437660",
+   "CPlayerGui::DrawReceivedItems"
+  ],
+  [
+   "00437d00",
+   "CPlayerGui::DrawBettingHUD"
+  ],
+  [
+   "00437a00",
+   "CPlayerGui::IsShowingScreenshotMessage"
+  ]
+ ]
+}

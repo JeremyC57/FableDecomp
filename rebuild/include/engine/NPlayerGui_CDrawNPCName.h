@@ -19,6 +19,11 @@ public:
         : CDrawBase(playerGui, illustrators), ScreenShotMessageCounter(-1) { }
 #endif
     void SetName(const CWideString& name);                               // 0x00657230
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_HP15_DECLS
+    // HP15 opt-in (2026-11-29, RHP7-6 / RHP12-3): add-only, non-virtual, both PDB sets: ?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ
+    // (the CPlayerGui::IsShowingScreenshotMessage 0x00437A00 forward's callee). Declaration only.
+    bool IsShowingScreenshotMessage();                                   // 0x00657240
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_SHOWSCREENSHOTMESSAGE
     // Opt-in (NF33, row 0x004379E0 CPlayerGui::ShowScreenshotMessage): Ego_r.pdb 0x00699480 ?ShowScreenshotMessage@CDrawNPCName@NPlayerGui@@QAEXXZ
     // (retail 0x00657280, Ego_r donor order above; CPlayerGui::ShowScreenshotMessage forwards to it through PDrawNPCName +0x248).

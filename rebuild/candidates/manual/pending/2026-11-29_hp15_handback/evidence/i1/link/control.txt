@@ -1,0 +1,5 @@
+## set 0: 2 objects, duplicates 0 
+## set 1: 3 objects, duplicates 1 
+  DUP ??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z 00461d50_new_copy.obj 00461d50.obj;
+## added by set 1: 1
+  NEWDUP ??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z 00461d50_new_copy.obj 00461d50.obj;

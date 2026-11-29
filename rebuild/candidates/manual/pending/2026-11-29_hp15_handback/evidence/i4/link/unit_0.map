@@ -1,0 +1,35 @@
+ unit_0
+
+ Timestamp is 6b0c9f18 (Sun Nov 29 21:54:32 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 0000027eH .text                   CODE
+ 0002:00000000 00000008H .rdata                  DATA
+ 0002:00000008 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0001:00000010       ?Zero@C3DVector@@QAEXXZ    10001010 f i 006b0780.obj
+ 0001:00000020       ??C?$CDefPointer@$$CBVCPhysicsDef@@@@QBEPBVCPhysicsDef@@XZ 10001020 f i 006b0780.obj
+ 0001:00000030       ?Clear@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXXZ 10001030 f i 006b0780.obj
+ 0001:00000060       ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ 10001060 f i 006b0780.obj
+ 0001:00000070       ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z 10001070 f i 006b0780.obj
+ 0001:000000b0       ??$GetSubDef@VCPhysicsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPhysicsDef@@@@@Z 100010b0 f i 006b0780.obj
+ 0001:000000f0       ??$ReleaseDef@VCThingBaseDef@@@@YAXPAVCThingBaseDef@@@Z 100010f0 f i 006b0780.obj
+ 0001:00000110       ?CalculateRadius@CTCPhysicsBase@@QAEMXZ 10001110 f i 006b0780.obj
+ 0001:00000140       ??1?$CDefHolder@VCThingBaseDef@@@@QAE@XZ 10001140 f i 006b0780.obj
+ 0001:00000160       ?OnCreate@CTCPhysicsBase@@UAEXXZ 10001160 f   006b0780.obj
+ 0001:00000230       ?Base@CTCPhysicsLight@@QAEPAUCTCPhysicsBase_Calls@@XZ 10001230 f i 007232e0.obj
+ 0001:00000240       ?OnCreate@CTCPhysicsLight@@UAEXXZ 10001240 f   007232e0.obj
+ 0002:00000000       __real@3f800000            10002000     006b0780.obj
+ 0002:00000004       __real@3f000000            10002004     006b0780.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+
+ 0001:00000000       ?DecRefToZero@@YA_NAAJ@Z   10001000 f   006b0780.obj

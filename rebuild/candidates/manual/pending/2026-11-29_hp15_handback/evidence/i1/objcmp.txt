@@ -1,0 +1,24 @@
+=== 00461d50 leaf=??4CCombatSequenceDef
+SYMS_DIFF 2
+< ??4CActionRegisteredTypeVector@@QAEAAU0@ABU0@@Z
+> ??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z
+SECTIONS_DIFF 2
+graded True ??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z
+leaf_raw_equal True leaf_masked_equal True 81 81
+UND ??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z - new
+UND ??4CActionRegisteredTypeVector@@QAEAAU0@ABU0@@Z head -
+=== 0046c6f0 leaf=?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z
+SYMS_EQUAL
+SECTIONS_EQUAL
+graded True ?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 112 112
+=== 006ec4f0 leaf=FillCombatSequenceList
+SYMS_EQUAL
+SECTIONS_DIFF 4
+graded True ?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z
+leaf_raw_equal True leaf_masked_equal True 697 697
+=== 0044c72b leaf=?InitAndCompile@CGameDefinitionManager@@UAEXXZ
+SYMS_EQUAL
+SECTIONS_EQUAL
+graded True ?InitAndCompile@CGameDefinitionManager@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 8995 8995

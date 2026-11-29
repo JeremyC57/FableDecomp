@@ -1,0 +1,4 @@
+007232e0	007232e0	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	-	closed	NO_SELF
+007232e0	007232e0	?GetMass@CTCPhysicsBase@@QBEMXZ	006afe00	?GetMass@CTCPhysicsBase@@QBEMXZ	closed	SELF
+007232e0	007232e0	?OnCreate@CTCPhysicsBase@@UAEXXZ	006b0780	?OnCreate@CTCPhysicsBase@@UAEXXZ	split_fixable	SELF
+007232e0	007232e0	-	-	-	-	pairs_differ hard_new=0

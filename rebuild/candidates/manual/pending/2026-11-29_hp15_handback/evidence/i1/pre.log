@@ -1,0 +1,17 @@
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/00461d50.cpp
+PRE_DONE
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/0046c6f0.cpp
+PRE_DONE
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/006ec4f0.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/006ec4f0.cpp:174:85: error: unknown type name '__false_type'; did you mean 'std::__false_type'?
+PRE_DONE
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/0044c72b.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/tests/00/46/CCombatSequenceDef_operator_00461d50_test.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/46/CCombatSequenceDef_Transfer_0046c6f0_test.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/6e/CCombatManager_FillCombatSequenceList_006ec4f0_test.cpp
+TOOLCHAIN_ONLY /home/user/FableDecomp/rebuild/tests/00/44/CGameDefinitionManager_InitAndCompile_0044c72b_test.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71/include/ostream:51:16: error: invalid operands to binary expression ('fmtflags' (aka 'int') and 'ios_base
+PRE_DONE
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/006ec4f0.cpp
+PRE_DONE
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP15/rows/006ec4f0.cpp
+PRE_DONE
