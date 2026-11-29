@@ -85,7 +85,8 @@ class CThingMap { public:
 };
 }
 struct CLayerInfo {long Size;long ScaleShift;unsigned long UsedColour,UnusedColour;};
-namespace NThingMap {extern long g_NoMapwhoLevels;} // 0x013ba848
+// Naming (NF485 hand): 0x013BA848 ?MaxLayers@NThingMap@@3JA (was ?g_NoMapwhoLevels@NThingMap@@3JA, DATA, long both)
+namespace NThingMap {extern long MaxLayers;} // 0x013ba848
 extern CLayerInfo LayerInfo_0137dad8[]; // Original variable spelling unrecovered.
 class CThingFilter_None { public:FABLE_FORCEINLINE bool operator()(const CThing&)const{return true;}};
 class CThingFilter_IsThingAbleToBeEngagedInCombat { public:bool operator()(const CThing&)const;}; // 0x006a7580
@@ -114,7 +115,7 @@ void CThingSearchTools_Calls::GetAllThingsInRoughArea(const C2DBoxI& area,const 
  ++CThingSearchTools::NoLookups;CThingSearchTools::NoThingsScanned=0;++CThingSearchTools::SearchID;
  for(RetailVector<NThingMap::CThingMap*>::iterator m=AreaMaps.begin();m!=AreaMaps.end();++m) {
   NThingMap::CThingMap* map=*m;C2DBoxI bounds=ClipAndConvertWorldMapAreaToLocalArea(*map,area);
-  for(long layer=0;layer<NThingMap::g_NoMapwhoLevels;++layer) {
+  for(long layer=0;layer<NThingMap::MaxLayers;++layer) {
    const C2DBoxI scaled=GetMapwhoArea(*map,layer,bounds);
    if(scaled.Width()!=0 && scaled.Height()!=0) {
     for(long y=scaled.TLY;y<scaled.BRY;++y) {

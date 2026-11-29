@@ -10,10 +10,14 @@
 // arms copy the floats with integer moves instead. The fall-back is the retail 0.0f constant 0x0122DEDC (a global,
 // so `fld [mem]`, never `fldz`).
 
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared NParticleEngine::CPSCBase (its engine header under the landed
+// define block below, copied from the landed includer 00/b1/NParticleEngineCPSCAttractor_DatabaseClone_00b18740.cpp). CPSCUpdateNormal stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#include "engine/CPSCBase.h"
+
 namespace NParticleEngine {
-class CPSCUpdateNormal { public:
-    void* _vtable;                          // +0x00
-    unsigned char _base04[0x08];            // +0x04 CPSCBase members
+class CPSCUpdateNormal : public NParticleEngine::CPSCBase  { public:
     unsigned long FadeInEndInteger : 10;    // +0x0c
     unsigned long FadeOutBeginInteger : 10;
     unsigned long UseParticleLifeSecs : 1;  // bit 20

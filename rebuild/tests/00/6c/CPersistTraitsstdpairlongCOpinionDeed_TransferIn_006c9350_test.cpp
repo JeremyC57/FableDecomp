@@ -32,6 +32,7 @@ class CCharString { public:
 class CStringParser { public: CCharString ReadAsSymbol(); };
 class CPersistContext;
 void __fastcall TransferIn(CPersistContext* context, CStringParser* parser, long* value);
+struct CPersistTraitsSLONG { static void __fastcall TransferIn(CPersistContext& context, CStringParser& parser, long& value); };   // 0x009E2590 (NF481 q2: the stub is renamed with the row)
 namespace std {
 template <class _T1, class _T2> struct pair {
     _T1 first; _T2 second;
@@ -85,6 +86,7 @@ void __fastcall TransferIn(CPersistContext*, CStringParser*, long* value)
     ++g_long_calls;
     *value = g_handle;
 }
+void __fastcall CPersistTraitsSLONG::TransferIn(CPersistContext& context, CStringParser& parser, long& value) { ::TransferIn(&context, &parser, &value); }
 template <>
 void CPersistTraits<COpinionDeed*>::TransferIn(CPersistContext&, CStringParser&, COpinionDeed*& value)
 {

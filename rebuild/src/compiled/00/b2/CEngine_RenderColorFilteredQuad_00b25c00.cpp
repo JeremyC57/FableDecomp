@@ -54,7 +54,14 @@ class CEngineScreenEffectColourFilter { public:
 };
 extern CEngineScreenEffectColourFilter* g_pScreenEffectColourFilter;   // 0x01436E40
 
-class CEngine {
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CIEngine (its engine header under the landed
+// define block below, copied from the landed includer 00/b2/CIEngine_UpdateDebugOverlay_00b23620.cpp). CEngine stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CIENGINE
+#include "engine/CIEngine.h"
+
+class CEngine : public CIEngine  {
     void SetDefaultRenderStates();           // 0x00B24850 ?SetDefaultRenderStates@CEngine@@AAEXXZ (private in Ego_r.pdb / FableWin.pdb; landing 2026-11-03c)
 public:
     void RenderColorFilteredQuad(float x, float y, const C4DVector& colour, float width, float height, CTexture* texture);

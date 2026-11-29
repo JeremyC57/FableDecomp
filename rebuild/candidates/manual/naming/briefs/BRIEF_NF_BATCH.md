@@ -424,3 +424,27 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R483-3: yes:** defining a landed opt-in before an existing include is route B (c1's 0x005F6B47 did it).
   - **R483-4: moot:** nf481 b6 respelled four of the five clean OnCreate callers at the call site; the rest land per row as each gates.
   - **R483-5: yes:** any subset of landed opt-ins; the row's layout check and objgate are the proof.
+- NF485 (2026-11-29, advisor decision, owner delegated):
+  - **R485-1: yes:** the locator may run with `-Wno-address-of-temporary`; the proof stays the VC7.1 gates (NF305 Q2 precheck).
+  - **R485-2: pilot on 2 rows, no blanket rule:** an allocator whose address is stored in a table may take `&Q::Alloc` cast to the row's
+    own pointer type when the PDB member is static and its convention and parameter bytes equal the row's pointer type, objgate ALL_EQ.
+    A mismatch is research (R481-3).
+  - **R485-3: yes:** reordering arguments into PDB order is in place when each argument expression only moves (objgate ALL_EQ fixes which
+    value lands where); an added conversion that changes bytes is a hold.
+  - **R485-4: yes:** a member call on a bodiless class declared after a forward declaration is r3; the strict check applies.
+  - **R481-3 closed:** the `ret N` cut separates nothing (41 of 55 BOTH, none witness-only): BOTH / P_FITS lines return to the generator
+    with objgate as the proof; the UNKNOWN lines stay research. R481-7's 16 base-destructor lines keep their names (DTOR generator).
+  - **NAME_FIXES from research are their own gated batches,** never hand-applied at a landing: 0x0042DED5 (GetHDMusicDir) after reading
+    what the landed bodies of 0x0041A3D0 / 0x0041A3F0 return against the donor of each name; 0x004E0D7E / 0x004E424B (overturns a proven
+    name) after checking rtti-vtables.tsv, label_trust.py and where the wrong name lives.
+- NF484 (2026-11-29, advisor decision, owner delegated):
+  - **R484-1:** adding `virtual` to the self in the row's own model, with no new COMDAT, is in place, not a port (R481-6's "a virtual is a
+    port" covers callee declarations). Instead of the slot condition, the pool's retail_vftable_slots entry must name the self's own class.
+    Land through `access_fix.py --virtual` under locks with the full gates.
+  - **R484-2 / R484-3 / R484-4: yes:** an empty HEAD model may take sizeof(base); an unused pad straddling the base end may be split (kept
+    named fields at equal offsets, sizeof equal); an unused placeholder `virtual vNN()` with no body and no reference is dropped like the
+    vfptr field. objgate ALL_EQ with no new COMDAT is the proof.
+  - **R484-5:** route B on the direct (RTTI primary) base's own header only; never re-parent. A direct base with no landed opt-in is a
+    header change.
+  - **R484-6:** namegate438 graded the new row against the old self, so its NO_WORSE was vacuous for flipped selves; use namegate484.py
+    (new row against its new self). The coordinator re-runs it over nf482 c1 and nf483 b1 / b2.

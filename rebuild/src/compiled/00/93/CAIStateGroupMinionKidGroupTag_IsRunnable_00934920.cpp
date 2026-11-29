@@ -51,6 +51,9 @@ class CThingPhysical : public CThing { public:
 class CThingCreatureBase : public CThingPhysical { public:
 };
 class CThingAICreature : public CThingCreatureBase { public: };
+// Naming (NF481 gen): 0x008128F0 ?GetNearestMember@CTCCreatureGroup@@QBEPBVCThingAICreature@@ABVC3DVector@@@Z (was ?GetNearestMember@CTCCreatureGroupTag@@QAEPAVCThing@@ABVC3DVector@@@Z, MEMBER)
+class C3DVector;  // NF481: forward declaration
+class CTCCreatureGroup { public: CThingAICreature const * GetNearestMember(C3DVector const &) const; };  // NF481: PDB declaration (bodiless, r3)
 class CTCCreatureGroupTag { public:                    // interface 0xA4
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -208,7 +211,7 @@ bool CAIStateGroup_MinionKidGroupTag::IsRunnable()
                                               CThingCompare_Nearest(GetCreature()->GetPos()), &group)) {
         group->GetTC(TCI_CREATURE_GROUP_TAG, &PTCGroupTag);
         CTCCreatureGroupTag* tag = PTCGroupTag;
-        CThing* nearest = tag->GetNearestMember(GetCreature()->GetPos());
+        CThing* nearest = const_cast<CThing *>(reinterpret_cast<const CThing *>(reinterpret_cast<const CTCCreatureGroup*>(tag)->GetNearestMember(GetCreature()->GetPos())));
         if (nearest && GetDistance(nearest->GetPos(), GetCreature()->GetPos()) < 8.0f
                 && PTCGroupTag->AddMember(GetCreature())) {
             InitialTagPos = GetCreature()->PeekPos();

@@ -28,10 +28,16 @@ class CTCShop { public:
     unsigned char _pad00[0x0c];
     long StockState;                                    // +0x0c ESTOCK_STATE
 };
-class CTCShopKeeper { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04 (CTCBase)
-    unsigned char _pad08[0x42 - 0x08];
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CTCBase (its engine header under the landed
+// define block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp). CTCShopKeeper stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+class CTCShopKeeper : public CTCBase  {
+    unsigned char _pad_0xc[0x42 - 0xc];   // NF484: the derived model's bytes from the end of its bases
+ public:
     bool RepressedOpinions;                             // +0x42
     CTCShop* GetShopTC() const;                         // 0x00798F50
     bool RequiresNewCustomer();                         // 0x007990C0

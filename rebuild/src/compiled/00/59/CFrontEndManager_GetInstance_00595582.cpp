@@ -8,20 +8,21 @@
 #pragma optimize("s", on)
 
 namespace NUISystem {
+// Naming (NF481 gen): 0x013B8B5C ?m_pInstance@CFrontEndManager@NUISystem@@1PAV12@A (was _FableFrontEndManagerSingleton, DATA)
 class CFrontEndManager {
 public:
     unsigned char _body[0xe0];                           // retail sizeof (engine/CFrontEndManager.h)
     CFrontEndManager();                                  // 0x005953E2 ??0CFrontEndManager@NUISystem@@QAE@XZ
     static CFrontEndManager* __fastcall GetInstance();
-};
+protected: static NUISystem::CFrontEndManager * m_pInstance;  /* NF481: PDB member added to the row's model */ };
 }
 extern "C" NUISystem::CFrontEndManager* FableFrontEndManagerSingleton;   // 0x013B8B5C
 
 NUISystem::CFrontEndManager* NUISystem::CFrontEndManager::GetInstance()
 {
-    if (FableFrontEndManagerSingleton == 0)
-        FableFrontEndManagerSingleton = new CFrontEndManager;
-    return FableFrontEndManagerSingleton;
+    if (NUISystem::CFrontEndManager::m_pInstance == 0)
+        NUISystem::CFrontEndManager::m_pInstance = new CFrontEndManager;
+    return NUISystem::CFrontEndManager::m_pInstance;
 }
 
 #pragma optimize("s", off)

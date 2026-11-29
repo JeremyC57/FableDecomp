@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?g_NoMapwhoLevels@NThingMap@@3JA	013ba848	0078971d	NF485 c2: ?g_NoMapwhoLevels@NThingMap@@3JA -> ?MaxLayers@NThingMap@@3JA at 013ba848 (rows 0078954d); census: 0078971d still bind(s) the old symbol

@@ -90,9 +90,10 @@ private: public:
     CPlayerManager* PlayerManager;                      // +0x1c
     const CPlayerManager& PeekPlayerManager() const { return *PlayerManager; }   // FableWin.pdb ?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ
  public: long GetCurrentServerFrame() const; };
-extern bool g_BettingActive;                            // 0x013BAE1D
+// Naming (NF481 gen): 0x013BAE1D ?BettingActive@CTCAIScratchpad@@2_NA (was ?g_BettingActive@@3_NA, DATA); 0x013BAE20 ?BettingAmount@CTCAIScratchpad@@2JA (was ?g_CurrentBet@@3JA, DATA)
+class CTCAIScratchpad { public: static bool BettingActive; public: static long BettingAmount; };  /* NF481: PDB declaration (bodiless, r3) */                            // 0x013BAE1D
 extern bool g_BetPlaced;                                // 0x013BAE1E
-extern long g_CurrentBet;                               // 0x013BAE20
+// NF481: CTCAIScratchpad member declared in the declaration above                               // 0x013BAE20
 extern long g_BetRepeatDelay;                           // 0x01384040
 extern long g_BetRepeatSlow;                            // 0x01384044
 extern long g_BetRepeatFast;                            // 0x01384048
@@ -171,7 +172,7 @@ void CTCBetting::ProcessInput(const CInputEvent& event, CProcessedInput& process
     if (hero->HasTC(4))
         stats = hero->GetTC(4);
     CDefPointer<CBettingDef> def;
-    if (g_BettingActive && ParentThing->GetDef()->GetSubDef(&def)) {
+    if (CTCAIScratchpad::BettingActive && ParentThing->GetDef()->GetSubDef(&def)) {
     C2DVector stick;
     if (input->GetControlMovementFromGameActionEvent((EGameAction)(0x72), event, stick) && FrameToStart <= reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame()
         && event.GetEventType() == 2) {
@@ -190,39 +191,39 @@ void CTCBetting::ProcessInput(const CInputEvent& event, CProcessedInput& process
         }
         if (stick.y > 0.2f) {
             FrameBetWasLastChanged = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame();
-            if ((g_CurrentBet < def->MaxBet || def->MaxBet == 0) && change && g_CurrentBet < stats->Gold) {
+            if ((CTCAIScratchpad::BettingAmount < def->MaxBet || def->MaxBet == 0) && change && CTCAIScratchpad::BettingAmount < stats->Gold) {
                 PlaySoundW("TAVERN_GAME_BET_INCREMENT");
-                g_CurrentBet += def->BetStep * Mult;
+                CTCAIScratchpad::BettingAmount += def->BetStep * Mult;
             }
             processed.SetAsPerformedEvent();
         } else if (stick.y < -0.2f) {
             FrameBetWasLastChanged = reinterpret_cast<const CMainGameComponent*>(CMainGameComponent::Get())->GetCurrentServerFrame();
-            if (g_CurrentBet != def->MinBet && change) {
+            if (CTCAIScratchpad::BettingAmount != def->MinBet && change) {
                 PlaySoundW("TAVERN_GAME_BET_DECREMENT");
-                g_CurrentBet -= def->BetStep * Mult;
-                if (g_CurrentBet < def->MinBet)
-                    g_CurrentBet = def->MinBet;
+                CTCAIScratchpad::BettingAmount -= def->BetStep * Mult;
+                if (CTCAIScratchpad::BettingAmount < def->MinBet)
+                    CTCAIScratchpad::BettingAmount = def->MinBet;
             }
             processed.SetAsPerformedEvent();
         }
         if (stick.x < -0.2f)
-            g_CurrentBet = 1;
+            CTCAIScratchpad::BettingAmount = 1;
         else if (stick.x > 0.2f)
-            g_CurrentBet = PreviousDonation;
-        if (g_CurrentBet > stats->Gold)
-            g_CurrentBet = stats->Gold;
+            CTCAIScratchpad::BettingAmount = PreviousDonation;
+        if (CTCAIScratchpad::BettingAmount > stats->Gold)
+            CTCAIScratchpad::BettingAmount = stats->Gold;
     }
     if (input->IsEventButtonPressed(event)) {
         if (input->IsEventGameAction((EGameAction)(0x16), event)) {
             CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SubtitleRenderer.Clear(false);
             processed.SetAsPerformedEvent();
-            g_BettingActive = false;
+            CTCAIScratchpad::BettingActive = false;
             g_BetPlaced = true;
-            PreviousDonation = g_CurrentBet;
+            PreviousDonation = CTCAIScratchpad::BettingAmount;
         } else if (input->IsEventGameAction((EGameAction)(0x17), event)) {
             CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SubtitleRenderer.Clear(false);
             processed.SetAsPerformedEvent();
-            g_BettingActive = false;
+            CTCAIScratchpad::BettingActive = false;
             g_BetPlaced = false;
         }
     }

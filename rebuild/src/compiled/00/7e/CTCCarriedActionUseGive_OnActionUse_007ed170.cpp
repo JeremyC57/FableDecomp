@@ -74,6 +74,8 @@ class CTCTargetingBase { public:                                   // interface 
     virtual bool CanInteractWithTarget(long type);          // slot 38 (+0x98)
     bool IsTargetedThingOfType(ETargetingType type) const;  // 0x007F5A70
 };
+// Naming (NF481 gen): 0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ (was ?OnUseFailed@CTCInterface1A@@QAEXXZ, MEMBER)
+class CTCInventoryItem { public: void ReturnToInventory(void); };  // NF481: PDB declaration (bodiless, r3)
 struct CTCInterface1A {                                     // interface 0x1a component of the carried thing
     void OnUseFailed();                                     // 0x005D8E50
 };
@@ -103,5 +105,5 @@ void CTCCarriedActionUseGive::OnActionUse(CThing& thing)
         }
     }
     if (ParentThing->HasTC(0x1a))
-        ParentThing->GetTC<CTCInterface1A>(0x1a)->OnUseFailed();
+        reinterpret_cast<CTCInventoryItem*>(ParentThing->GetTC<CTCInterface1A>(0x1a))->ReturnToInventory();
 }

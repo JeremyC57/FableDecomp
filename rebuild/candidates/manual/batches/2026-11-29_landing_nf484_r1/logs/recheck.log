@@ -1,0 +1,166 @@
+addr       parity           behav  name
+0055cfa0   WARN SHARED_HEADER_AVAILABLE CTCPhotojournalCapture (engine/CTCPhotojournalCapture.h)
+0055cfa0   MATCH            PASS   OnCreate
+0056a840   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0056a840   MATCH            PASS   OnCreate
+005e3de0   WARN SHARED_HEADER_AVAILABLE CTCQuestCompletionUI (engine/CTCQuestCompletionUI.h)
+005e3de0   MATCH            PASS   OnCreate
+00625910   WARN SHARED_HEADER_AVAILABLE CTCQuickAccessMenu (engine/CTCQuickAccessMenu.h)
+00625910   MATCH            PASS   OnCreate
+006a2370   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a2370   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+006a2370   RELOCATION_MATCH PASS   OnSetInLimbo
+007224c0   MATCH            PASS   OnCreate
+0072f0b0   WARN SHARED_HEADER_AVAILABLE CTCDummyVillager (engine/CTCDummyVillager.h)
+0072f0b0   MATCH            PASS   OnCreate
+007320e0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007320e0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007320e0   WARN SHARED_HEADER_AVAILABLE CTCSpotLight (engine/CTCSpotLight.h)
+007320e0   RELOCATION_MATCH PASS   OnSerialise
+00749b30   MATCH            PASS   OnCreate
+00749ea0   WARN SHARED_HEADER_AVAILABLE CCreatureGeneratorDef (engine/CCreatureGeneratorDef.h)
+00749ea0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00749ea0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00749ea0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00749ea0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+00749ea0   RELOCATION_MATCH PASS   OnCreate
+00750d30   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00750d30   WARN SHARED_HEADER_AVAILABLE CTCExplodingObject (engine/CTCExplodingObject.h)
+00750d30   RELOCATION_MATCH PASS   OnSerialise
+00771230   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00771230   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+00771230   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00778600   MATCH            PASS   OnCreate
+0077cdd0   WARN SHARED_HEADER_AVAILABLE CTCHighlightItem (engine/CTCHighlightItem.h)
+0077cdd0   RELOCATION_MATCH PASS   OnSetInLimbo
+0077d180   WARN SHARED_HEADER_AVAILABLE CTCCreatureHive (engine/CTCCreatureHive.h)
+0077d180   MATCH            PASS   OnCreate
+007949f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007949f0   WARN SHARED_HEADER_AVAILABLE CTCDriverBase (engine/CTCDriverBase.h)
+007949f0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007949f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007949f0   WARN SHARED_HEADER_AVAILABLE CTCDPhysicalObstruction (engine/CTCDPhysicalObstruction.h)
+007949f0   WARN SHARED_HEADER_AVAILABLE CTCUnholyPower (engine/CTCUnholyPower.h)
+007949f0   RELOCATION_MATCH PASS   OnCreate
+00799aa0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00799aa0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00799aa0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00799aa0   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00799aa0   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+00799aa0   RELOCATION_MATCH PASS   FrameUpdate
+007aa6b0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007aa6b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+007aa6b0   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesAssassinRushDef (engine/CSpecialAbilitiesAssassinRushDef.h)
+007aa6b0   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+007aa6b0   RELOCATION_MATCH PASS   OnInitialActivate
+007bb770   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007bb770   WARN SHARED_HEADER_AVAILABLE CTCDrunkenness (engine/CTCDrunkenness.h)
+007bb770   RELOCATION_MATCH PASS   FrameUpdate
+007dccb0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+007dccb0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007dccb0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007dccb0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+007dccb0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+007dccb0   RELOCATION_MATCH PASS   FrameUpdate
+007dce40   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007dce40   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+007dce40   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+007dce40   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveLine (engine/CEnginePrimitiveLine.h)
+007dce40   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+007dce40   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+007dce40   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+007e1b10   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007e1b10   RELOCATION_MATCH PASS   OnSerialise
+007e2530   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007e2530   WARN SHARED_HEADER_AVAILABLE CTCDiggingSpot (engine/CTCDiggingSpot.h)
+007e2530   RELOCATION_MATCH PASS   OnSerialise
+007e33b0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007e33b0   WARN SHARED_HEADER_AVAILABLE CTCFlashOnHit (engine/CTCFlashOnHit.h)
+007e33b0   RELOCATION_MATCH PASS   FrameUpdate
+007e34e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007e34e0   WARN SHARED_HEADER_AVAILABLE CTCDeadShotInThingTracker (engine/CTCDeadShotInThingTracker.h)
+007e34e0   RELOCATION_MATCH PASS   FrameUpdate
+007e36a0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007e36a0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007e36a0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007e36a0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007e36a0   WARN RELOC_NAME: ?Transfer_007e39d0@CPersistContext@@QAEXPBDAAJABJ@Z -> 007e39d0 labelled 'CPersistContext::Transfer<CDefString>'
+007e36a0   RELOCATION_MATCH PASS   OnSerialise
+007e49b0   MATCH            PASS   OnCreate
+007e76b0   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+007e76b0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+007e76b0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+007e76b0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+007e76b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007e76b0   RELOCATION_MATCH PASS   FrameUpdate
+00815200   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00815200   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00815200   RELOCATION_MATCH PASS   GetBoundingSphere
+008156a0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+008156a0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+008156a0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008156a0   RELOCATION_MATCH PASS   TransferBinaryIn
+00b109b0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b109b0   WARN SHARED_HEADER_AVAILABLE CPSCEmitterGeneric (engine/CPSCEmitterGeneric.h)
+  WARN leaf 'vfunc_31' matches no symbol in 00b109b0.obj; graded the largest function
+  WARN leaf 'vfunc_31' matches no symbol in 00b109b0.obj; graded the largest function
+00b109b0   RELOCATION_MATCH PASS   vfunc_31
+00b23f00   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00b23f00   RELOCATION_MATCH PASS   SetSeaBodyToRender
+00b23fd0   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00b23fd0   MATCH            PASS   Enable2DSceneRendering
+00b240c0   WARN SHARED_HEADER_AVAILABLE CEngineComponent (engine/CEngineComponent.h)
+00b240c0   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00b240c0   RELOCATION_MATCH PASS   PausedWorldFrameUpdate
+00b25c00   WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h)
+00b25c00   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectColourFilter (engine/CEngineScreenEffectColourFilter.h)
+00b25c00   WARN SHARED_HEADER_AVAILABLE CEngine (engine/CEngine.h)
+00b25c00   RELOCATION_MATCH PASS   RenderColorFilteredQuad
+00b91340   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00b91340   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerOcclusionBase (engine/CEnginePrimitiveManagerOcclusionBase.h)
+00b91340   RELOCATION_MATCH PASS   RenderBoundingVolume
+00be1a00   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00be1a00   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00be1a00   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00be1a00   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DParticleGroup (engine/CEngineInternalPrimitive2DParticleGroup.h)
+00be1a00   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DParticleGroup (engine/CEnginePrimitiveManager2DParticleGroup.h)
+00be1a00   RELOCATION_MATCH PASS   CreateInternalPrimitive
+
+WINS: 37
+  0055cfa0 MATCH CTCPhotojournalCapture::OnCreate
+  0056a840 MATCH CTCBoastUI::OnCreate
+  005e3de0 MATCH CTCQuestCompletionUI::OnCreate
+  00625910 MATCH CTCQuickAccessMenu::OnCreate
+  006a2370 RELOCATION_MATCH CTCCarrying::OnSetInLimbo
+  007224c0 MATCH CTCSmokeGenerator::OnCreate
+  0072f0b0 MATCH CTCDummyVillager::OnCreate
+  007320e0 RELOCATION_MATCH CTCSpotLight::OnSerialise
+  00749b30 MATCH CTCCupboard::OnCreate
+  00749ea0 RELOCATION_MATCH CTCCreatureGenerator::OnCreate
+  00750d30 RELOCATION_MATCH CTCExplodingObject::OnSerialise
+  00771230 RELOCATION_MATCH CTCDriverBase::DrawPreparePrimitivesForRendering
+  00778600 MATCH CTCTimeAppearanceFade::OnCreate
+  0077cdd0 RELOCATION_MATCH CTCHighlightItem::OnSetInLimbo
+  0077d180 MATCH CTCCreatureHive::OnCreate
+  007949f0 RELOCATION_MATCH CTCUnholyPower::OnCreate
+  00799aa0 RELOCATION_MATCH CTCShopKeeper::FrameUpdate
+  007aa6b0 RELOCATION_MATCH CTCAssassinRush::OnInitialActivate
+  007bb770 RELOCATION_MATCH CTCDrunkenness::FrameUpdate
+  007dccb0 RELOCATION_MATCH CTCCreatureFlyOnSpline::FrameUpdate
+  007dce40 RELOCATION_MATCH CTCCreatureFlyOnSpline::DrawPreparePrimitivesForRendering
+  007e1b10 RELOCATION_MATCH CTCInfoDisplay::OnSerialise
+  007e2530 RELOCATION_MATCH CTCDiggingSpot::OnSerialise
+  007e33b0 RELOCATION_MATCH CTCFlashOnHit::FrameUpdate
+  007e34e0 RELOCATION_MATCH CTCDeadShotInThingTracker::FrameUpdate
+  007e36a0 RELOCATION_MATCH CTCAtmosPlayer::OnSerialise
+  007e49b0 MATCH CTCCreditsUI::OnCreate
+  007e76b0 RELOCATION_MATCH CTCFireheartMinigame::FrameUpdate
+  00815200 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveMesh::?GetBoundingSphere@CPhysicalPrimitiveMesh@
+  008156a0 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?TransferBinaryIn@CPhysicalPrimitiveCylinder@
+  00b109b0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::vfunc_31
+  00b23f00 RELOCATION_MATCH CEngine::SetSeaBodyToRender
+  00b23fd0 MATCH CEngine::Enable2DSceneRendering
+  00b240c0 RELOCATION_MATCH CEngine::PausedWorldFrameUpdate
+  00b25c00 RELOCATION_MATCH CEngine::RenderColorFilteredQuad
+  00b91340 RELOCATION_MATCH CEnginePrimitiveManagerOcclusionBase::RenderBoundingVolume
+  00be1a00 RELOCATION_MATCH CEnginePrimitiveManager2DParticleGroup::CreateInternalPrimitive

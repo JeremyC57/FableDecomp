@@ -1,0 +1,44 @@
+addr       parity           behav  name
+0049bdc0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0049bdc0   MATCH            PASS   GetCameraPos
+0055d5d0   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+0055d5d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0055d5d0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0055d5d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0055d5d0   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0055d5d0   WARN SHARED_HEADER_AVAILABLE CTCPhotojournalCapture (engine/CTCPhotojournalCapture.h)
+0055d5d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+0071ab10   WARN SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+0071ab10   MATCH            PASS   OnCreate
+0071b200   WARN SHARED_HEADER_AVAILABLE CTCThingOwner (engine/CTCThingOwner.h)
+0071b200   RELOCATION_MATCH PASS   OnKill
+007224e0   RELOCATION_MATCH PASS   OnKill
+0077cd50   WARN SHARED_HEADER_AVAILABLE CHighlightItemDef (engine/CHighlightItemDef.h)
+0077cd50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0077cd50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0077cd50   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0077cd50   WARN SHARED_HEADER_AVAILABLE CTCHighlightItem (engine/CTCHighlightItem.h)
+0077cd50   WARN RELOC_NAME: ?GetSubDefRaw@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z -> 0077d080 labelled 'CDefClassBase::GetSubDef<CHighlightItemDef>'
+0077cd50   RELOCATION_MATCH PASS   FrameUpdate
+00783a10   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupBoastingCrowd (engine/CTCCreatureGroupBoastingCrowd.h)
+00783a10   WARN SHARED_HEADER_AVAILABLE CTCBoastingCrowdControl (engine/CTCBoastingCrowdControl.h)
+00783a10   RELOCATION_MATCH PASS   OnSetInLimbo
+007cee40   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+007cee40   RELOCATION_MATCH PASS   FrameUpdate
+007e59b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007e59b0   WARN SHARED_HEADER_AVAILABLE CTCFadeOutAndIn (engine/CTCFadeOutAndIn.h)
+007e59b0   RELOCATION_MATCH PASS   FrameUpdate
+00b0f8e0   WARN SHARED_HEADER_AVAILABLE CPSCUpdateNormal (engine/CPSCUpdateNormal.h)
+00b0f8e0   RELOCATION_MATCH PASS   GetParticleLifeSecs
+
+WINS: 10
+  0049bdc0 MATCH CParticleEnvironmentInteraction::GetCameraPos
+  0055d5d0 RELOCATION_MATCH CTCPhotojournalCapture::DrawPreparePrimitivesForRendering
+  0071ab10 MATCH CTCEmoteIcon::OnCreate
+  0071b200 RELOCATION_MATCH CTCThingOwner::OnKill
+  007224e0 RELOCATION_MATCH CTCSmokeGenerator::OnKill
+  0077cd50 RELOCATION_MATCH CTCHighlightItem::FrameUpdate
+  00783a10 RELOCATION_MATCH CTCBoastingCrowdControl::OnSetInLimbo
+  007cee40 RELOCATION_MATCH CTCCreatureTintEffect::FrameUpdate
+  007e59b0 RELOCATION_MATCH CTCLifeTimer::FrameUpdate
+  00b0f8e0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::GetParticleLifeSecs

@@ -1,0 +1,103 @@
+addr       parity           behav  name
+00595582   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+00595582   RELOCATION_MATCH PASS   GetInstance
+006ac910   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006ac910   WARN RELOC_NAME: ?Allocate@NFactory006ac910@@YIPAXI_N@Z -> 004c7380 labelled 'CThing::operator new'
+006ac910   RELOCATION_MATCH PASS   Create
+006c9350   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+006c9350   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006c9350   RELOCATION_MATCH PASS   TransferIn
+007e5230   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CBettingDef (engine/CBettingDef.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007e5230   WARN SHARED_HEADER_AVAILABLE CTCBetting (engine/CTCBetting.h)
+007e5230   WARN RELOC_NAME: ?GetEventType@CInputEvent@@QBEJXZ -> 00a03b40 labelled 'CInputEvent::GetType'
+007e5230   RELOCATION_MATCH PASS   ProcessInput
+007ed170   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007ed170   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+007ed170   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GiveItemToThing (engine/CCreatureAction_GiveItemToThing.h)
+007ed170   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007ed170   WARN SHARED_HEADER_AVAILABLE CTCTargetingBase (engine/CTCTargetingBase.h)
+007ed170   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+007ed170   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+007ed170   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+007ed170   RELOCATION_MATCH PASS   OnActionUse
+007fbe50   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CKrakenDef (engine/CKrakenDef.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007fbe50   WARN SHARED_HEADER_AVAILABLE CTCKraken (engine/CTCKraken.h)
+007fbe50   RELOCATION_MATCH PASS   UpdateBeamExplosion
+00934920   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CTCCreatureGroupTag (engine/CTCCreatureGroupTag.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasDefGlobalIndex (engine/CThingFilter_HasDefGlobalIndex.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionKidGroupTag (engine/CAIStateGroup_MinionKidGroupTag.h)
+00934920   WARN SHARED_HEADER_AVAILABLE CTCDInternalMarker (engine/CTCDInternalMarker.h)
+00934920   WARN RELOC_NAME: ?GetPBestThing_00935040@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z -> 00935040 labelled 'CThingSearchTools::GetPBestThing<CThingFilter_HasTC, CThingCompare_NearestGroupByMember, CThing>'
+00934920   RELOCATION_MATCH PASS   IsRunnable
+0095b280   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverMovementBase (engine/CAIStateGroup_HoverMovementBase.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverHornetQueenTakeDamage (engine/CAIStateGroup_HoverHornetQueenTakeDamage.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0095b280   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonRoar (engine/CCreatureAction_DragonRoar.h)
+0095b280   WARN RELOC_NAME: ??0CCreatureAction_DragonRoar@@QAE@PAVCThing@@0@Z -> 0095cac0 labelled 'CCreatureAction_WaspQueenLashOutAttack::CCreatureAction_WaspQueenLashOutAttack'
+0095b280   RELOCATION_MATCH PASS   Update
+
+WINS: 8
+  00595582 RELOCATION_MATCH CFrontEndManager::?GetInstance@CFrontEndManager@NUISystem@@SIPAV12@XZ
+  006ac910 RELOCATION_MATCH _global::Create
+  006c9350 RELOCATION_MATCH CPersistTraits<std::pair<long, COpinionDeed*> >::?TransferIn@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JPAVCOpinionDeed@@@std@@@Z
+  007e5230 RELOCATION_MATCH CTCBetting::ProcessInput
+  007ed170 RELOCATION_MATCH CTCCarriedActionUseGive::OnActionUse
+  007fbe50 RELOCATION_MATCH CTCKraken::?UpdateBeamExplosion@CTCKraken@@AAEXXZ
+  00934920 RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ
+  0095b280 RELOCATION_MATCH CAIStateGroup_HoverHornetQueenTakeDamage::Update

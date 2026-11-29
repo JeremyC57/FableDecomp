@@ -20,7 +20,13 @@ class CEngineSubPrimitiveBase { public:
     CEngineInternalPrimitiveBase* Parent;       // +0x0C (PDB) owning internal primitive
 };
 
-struct CEnginePrimitiveManagerOcclusionBase {
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CEnginePrimitiveManager (its engine header under the landed
+// define block below, copied from the landed includer 00/ba/CEnginePrimitiveManager_AddEnableConsoleVariable_00bacd80.cpp). CEnginePrimitiveManagerOcclusionBase stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#include "engine/CEnginePrimitiveManager.h"
+
+struct CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager  {
     // 0x00B91140: draws the occlusion bounding box of one internal primitive (not in this TU).
     void RenderBoundingBox(CEngineInternalPrimitiveBase* primitive);
     // 0x00B91340: this TU.

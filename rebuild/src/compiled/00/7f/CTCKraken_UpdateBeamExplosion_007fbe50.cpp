@@ -86,6 +86,8 @@ struct CPhysicsBody {
     virtual C3DVector GetFacing() const;              // slot 70 (+0x118)
 };
 class CThing;
+// Naming (NF481 gen): 0x0080CBF0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z (was ?AddExcludedThing@CExplosionDriver@@QAEXPAVCThing@@@Z, MEMBER)
+class CTCDExplosion { public: void SetThingAsImmune(CThing &); };  // NF481: PDB declaration (bodiless, r3)
 struct CExplosionDriver {
     void AddExcludedThing(CThing* thing);             // 0x0080CBF0
 };
@@ -225,7 +227,7 @@ void CTCKraken::UpdateBeamExplosion()
     if (explosion) {
         CExplosionDriver* driver;
         explosion->GetTCDriver(&driver);
-        driver->AddExcludedThing(ParentThing);
+        reinterpret_cast<CTCDExplosion*>(driver)->SetThingAsImmune(*(ParentThing));
         AddStrikeExplosion(explosion);
         g_LastBeamExplosionFrame = now;
     }

@@ -21,10 +21,15 @@ class CThing { public:
     CTCPhysicsBase* PhysicsTC;                      // +0x60
 };
 
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared NHitLocations::CPhysicalPrimitiveBase (its engine header under the landed
+// define block below, copied from the landed includer 00/81/NHitLocationsCPhysicalPrimitiveMesh_GetClosestPointToPos2D_00814bc0.cpp). CPhysicalPrimitiveMesh stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
+
 namespace NHitLocations {
 
-struct CPhysicalPrimitiveMesh {
-    virtual void v00();
+struct CPhysicalPrimitiveMesh : public NHitLocations::CPhysicalPrimitiveBase  {
     void GetBoundingSphere(const CThing& thing, C3DVector& centre, float& radius) const;
 };
 

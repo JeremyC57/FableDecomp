@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00746eb0   WARN GENERIC_STRUCT module=CThingPlayerCreature (use engine/CThingPlayerCreature.h)
+00746eb0   WARN STANDIN_LEAF ?EditWorldUpdate@@YI_NPAUS@@@Z (catalog CThingPlayerCreature::EditWorldUpdate; free function lacks its class)
+00746eb0   RELOCATION_MATCH PASS   EditWorldUpdate
+0078954d   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingFilter_None (engine/CThingFilter_None.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsThingAbleToBeEngagedInCombat (engine/CThingFilter_IsThingAbleToBeEngagedInCombat.h)
+  WARN leaf 'allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>' matches no symbol in 0078954d.obj; graded the largest function
+  WARN leaf 'allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>' matches no symbol in 0078954d.obj; graded the largest function
+0078954d   WARN RELOC_NAME: ?GetCell@CThingMap@NThingMap@@QAEAAUCThingMapCell@@EKK@Z -> 00436830 labelled 'CLandscapeBackgroundDynamicBuildTemplate::CTopologySizeGrid::Hora'
+0078954d   WARN RELOC_NAME: ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z -> 006a7580 labelled '_global::CdeclCall_IsAbleToBeEngagedInCombat_006a7580'
+0078954d   WARN STANDIN_LEAF ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z (catalog GetAllThingsInRoughArea<CThingCreatureBase,std::vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>; names another function)
+0078954d   RELOCATION_MATCH PASS   allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>
+00799120   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+00799120   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00799120   WARN GENERIC_STRUCT module=CTCDParticleEmitter (use engine/CTCDParticleEmitter.h)
+  WARN leaf 'OnDie' matches no symbol in 00799120.obj; graded the largest function
+  WARN leaf 'OnDie' matches no symbol in 00799120.obj; graded the largest function
+00799120   WARN STANDIN_LEAF ?M@S@@QAEXXZ (catalog CTCDParticleEmitter::OnDie; generic placeholder)
+00799120   RELOCATION_MATCH PASS   OnDie
+0083f640   WARN SHARED_HEADER_AVAILABLE LHHttpHeaderStatus (engine/LHHttpHeaderStatus.h)
+0083f640   WARN GENERIC_STRUCT module=LHHttpHeaderStatus (use engine/LHHttpHeaderStatus.h)
+0083f640   WARN STANDIN_LEAF ?GetLocationPort@@YIGPAUS@@@Z (catalog LHNetworkLib::LHHttpHeaderStatus::GetLocationPort; free function lacks its class)
+0083f640   RELOCATION_MATCH PASS   GetLocationPort
+008f7bd0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008f7bd0   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+008f7bd0   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+008f7bd0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008f7bd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008f7bd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008f7bd0   WARN RELOC_NAME: ?GetBones@NFoot008f7bd0@@YI_NPAUCThingCreatureBase@1@AAU?$vector@UCCharString@NFoot008f7bd0@@@1@@Z -> 008f78e0 labelled 'NCombatActionHelpers::GetDustCreationHelperNames'
+008f7bd0   RELOCATION_MATCH PASS   CreateFootEffectForCreature
+00bdc4f0   WARN GENERIC_STRUCT module=CMemoryDataOutputStream (use engine/CMemoryDataOutputStream.h)
+  WARN leaf 'Clear' matches no symbol in 00bdc4f0.obj; graded the largest function
+  WARN leaf 'Clear' matches no symbol in 00bdc4f0.obj; graded the largest function
+00bdc4f0   WARN STANDIN_LEAF ?M@S@@QAEXXZ (catalog CMemoryDataOutputStream::Clear; generic placeholder)
+00bdc4f0   RELOCATION_MATCH PASS   Clear
+
+WINS: 6
+  00746eb0 RELOCATION_MATCH CThingPlayerCreature::EditWorldUpdate
+  0078954d RELOCATION_MATCH GetAllThingsInRoughArea<CThingCreatureBase,std::vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>
+  00799120 RELOCATION_MATCH CTCDParticleEmitter::OnDie
+  0083f640 RELOCATION_MATCH LHHttpHeaderStatus::GetLocationPort
+  008f7bd0 RELOCATION_MATCH _global::CreateFootEffectForCreature
+  00bdc4f0 RELOCATION_MATCH CMemoryDataOutputStream::Clear

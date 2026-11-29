@@ -57,11 +57,17 @@ class CSpecialAbilitiesAssassinRushDef { public:
     unsigned char _pad00[0x74];
     unsigned char Alpha;                                   // +0x74
 };
-class CTCAssassinRush {
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CTCBase (its engine header under the landed
+// define block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp). CTCAssassinRush stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+class CTCAssassinRush : public CTCBase  {
+    unsigned char _pad_0xc[0x14 - 0xc];   // NF484: the derived model's bytes from the end of its bases
+
 public:
-    void*                                      __vftable;  // +0x00
-    CThing*                                    ParentThing; // +0x04
-    unsigned char                              _pad08[0x14 - 0x08];
     CSpecialAbilitiesAssassinRushDef*          PDef;       // +0x14
     unsigned char                              _pad18[0x64 - 0x18];
     CRetailVector<CIntelligentPointer<CThing> > ItemAlphaList;   // +0x64

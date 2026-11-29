@@ -9,10 +9,13 @@ public:
     unsigned char _body[0xe0];
     CFrontEndManager();
     static CFrontEndManager* __fastcall GetInstance();
+    static CFrontEndManager*& Instance() { return m_pInstance; }   // test access (NF481 q2)
+protected:
+    static CFrontEndManager* m_pInstance;   // 0x013B8B5C ?m_pInstance@CFrontEndManager@NUISystem@@1PAV12@A (NF481 q2: renamed with the row)
 };
 }
 using NUISystem::CFrontEndManager;
-extern "C" CFrontEndManager* FableFrontEndManagerSingleton = 0;
+CFrontEndManager* CFrontEndManager::m_pInstance = 0;
 
 static unsigned char g_storage[0xe0];
 static CFrontEndManager* g_constructed = (CFrontEndManager*)g_storage;
@@ -37,7 +40,7 @@ CFrontEndManager::CFrontEndManager()
 
 static void Reset()
 {
-    FableFrontEndManagerSingleton = 0;
+    CFrontEndManager::Instance() = 0;
     g_allocationResult = 0;
     g_allocatedBytes = 0;
     g_allocateCalls = 0;
@@ -49,7 +52,7 @@ static bool RunExisting()
 {
     static unsigned char other[0xe0];
     Reset();
-    FableFrontEndManagerSingleton = (CFrontEndManager*)other;
+    CFrontEndManager::Instance() = (CFrontEndManager*)other;
     CFrontEndManager* result = CFrontEndManager::GetInstance();
     return result == (CFrontEndManager*)other && g_allocateCalls == 0 && g_constructorCalls == 0;
 }
@@ -58,7 +61,7 @@ static bool RunAllocationFailure()
 {
     Reset();
     CFrontEndManager* result = CFrontEndManager::GetInstance();
-    return result == 0 && FableFrontEndManagerSingleton == 0 && g_allocateCalls == 1 &&
+    return result == 0 && CFrontEndManager::Instance() == 0 && g_allocateCalls == 1 &&
         g_allocatedBytes == 0xe0 && g_constructorCalls == 0;
 }
 
@@ -67,7 +70,7 @@ static bool RunConstruction()
     Reset();
     g_allocationResult = g_storage;
     CFrontEndManager* result = CFrontEndManager::GetInstance();
-    return result == g_constructed && FableFrontEndManagerSingleton == g_constructed && g_allocateCalls == 1 &&
+    return result == g_constructed && CFrontEndManager::Instance() == g_constructed && g_allocateCalls == 1 &&
         g_allocatedBytes == 0xe0 && g_constructorCalls == 1 && g_constructorStorage == g_storage;
 }
 

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	?OnUseFailed@CTCInterface1A@@QAEXXZ	005d8e50	007ed870	NF485 c1: ?OnUseFailed@CTCInterface1A@@QAEXXZ -> ?ReturnToInventory@CTCInventoryItem@@QAEXXZ at 005d8e50 (rows 007ed170); census: 007ed870,007ed560 still bind(s) the old symbol
+rewitness	?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z	009e2590	00756d00	NF485 c1: ?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z -> ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVC at 009e2590 (rows 006c9350); census: 00756d00 still bind(s) the old symbol

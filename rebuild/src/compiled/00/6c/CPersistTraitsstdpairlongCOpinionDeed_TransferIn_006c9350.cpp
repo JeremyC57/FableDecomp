@@ -50,7 +50,8 @@ class CStringParser { public:
     CCharString ReadAsSymbol();                         // 0x009BA790
 };
 class CPersistContext;
-void __fastcall TransferIn(CPersistContext* context, CStringParser* parser, long* value);   // 0x009E2590
+// Naming (NF481 gen): 0x009E2590 ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z (was ?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z, STATIC)
+class CPersistTraitsSLONG { public: static void __fastcall TransferIn(CPersistContext &, CStringParser &, long &); };  /* NF481: PDB declaration (bodiless, r3) */   // 0x009E2590
 
 namespace std {
 template <class _T1, class _T2> struct pair {
@@ -76,7 +77,7 @@ public:
     long TransferIn(CPersistContext& context, CStringParser& parser)
     {
         long value;
-        ::TransferIn(&context, &parser, &value);
+        CPersistTraitsSLONG::TransferIn(*(&context), *(&parser), *(&value));
         return value;
     }
 };

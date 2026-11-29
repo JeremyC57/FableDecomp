@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?od2@@YIXPAUS@@@Z	00773b20	00799120	NF485 c2: ?od2@@YIXPAUS@@@Z -> ?OpenShoppingInterface@CTCShop@@QAEXXZ at 00773b20 (rows 00799120); census: no other landed object references the old symbol
+add	?OpenShoppingInterface@CTCShop@@QAEXXZ	00773b20	00799120	NF485 c2: ?od2@@YIXPAUS@@@Z -> ?OpenShoppingInterface@CTCShop@@QAEXXZ at 00773b20 (rows 00799120); the PDB spelling had no table line at this target
+delete	?glp_helper@@YIXPAUS@@@Z	0083f420	0083f640	NF485 c2: ?glp_helper@@YIXPAUS@@@Z -> ?ParseLocationData@LHHttpHeaderStatus@LHNetworkLib@@QAEXXZ at 0083f420 (rows 0083f640); census: no other landed object references the old symbol
+delete	?cl_h_00bdc4f0@@YIXPAUS@@@Z	00bdc450	00bdc4f0	NF485 c2: ?cl_h_00bdc4f0@@YIXPAUS@@@Z -> ?Clear@CEngineLandscapeMap@@QAEXXZ at 00bdc450 (rows 00bdc4f0); census: no other landed object references the old symbol
+delete	?ewu_probe@@YIEPAUSub@@@Z	0085ef70	00746eb0	NF485 c2: ?ewu_probe@@YIEPAUSub@@@Z -> ?IsCarryingTooHeavyWeapon@NCreatureMode@@YI_NABVCThing@@@Z at 0085ef70 (rows 00746eb0); census: no other landed object references the old symbol
+delete	?Enabled@NFoot008f7bd0@@3_NA	013756f5	008f7bd0	NF485 c2: ?Enabled@NFoot008f7bd0@@3_NA -> ?CombatParticleEffects@NGlobalConsole@@3_NA at 013756f5 (rows 008f7bd0); census: no other landed object references the old symbol

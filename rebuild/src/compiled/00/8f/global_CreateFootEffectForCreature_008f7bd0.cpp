@@ -5,8 +5,10 @@
 #include <new>
 #include <stdlib.h>
 #include "engine/CCRC.h"   // NF93 (q11327): CCRC::Calc 0x004014A0 (Ego_r.pdb / FableWin.pdb ?Calc@CCRC@@SIKKPBXK@Z), was a local NFoot008f7bd0::CCRC
+// Naming (NF485 hand): 0x013756F5 ?CombatParticleEffects@NGlobalConsole@@3_NA (was ?Enabled@NFoot008f7bd0@@3_NA, DATA, bool both)
+namespace NGlobalConsole { extern bool CombatParticleEffects; }  // NF485: PDB declaration
 namespace NFoot008f7bd0 {
-struct C3DVector {float x,y,z;};extern bool Enabled;struct CThingCreatureBase;struct SVectorParam {unsigned hash;C3DVector v;};struct Tag{Tag(){}};
+struct C3DVector {float x,y,z;};struct CThingCreatureBase;struct SVectorParam {unsigned hash;C3DVector v;};struct Tag{Tag(){}};
 #pragma pack(push,1)
 struct CCharStringData {char* text;int length,capacity;unsigned char owned;int refs;};
 #pragma pack(pop)
@@ -36,5 +38,5 @@ __declspec(noinline) bool __fastcall GetBones(CThingCreatureBase*,vector<CCharSt
 // Layout: Params36, genuine polymorphic Base4, values16, other16; OtherRecord16 includes CBaseClass member+4 per6e2510.
 // Layout: after frame4c and four saves, vector arg3 at68/output arg4 at6c; two earlier stack args unused.
 // Layout: Create6e0880 uses this ecx, position edx, stack bool. No guessed table writes.
-void __fastcall CreateFootEffectForCreature(CThingCreatureBase* thing,long effect,int unused,int unused2,const C3DVector& direction,CThingVector* out){if(!Enabled||!effect)return;vector<CCharString> bones;if(GetBones(thing,bones)){for(CCharString* i=bones.first;i!=bones.last;++i){CThing* e=CTCDParticleEmitter::Create(effect,thing->GetPosition(),false);if(e){if(out)out->push_back(e);CTCDParticleEmitter* extra=0;if(e->flags&0x800)extra=e->extra;extra->AttachToThing(thing,12,*i,0,0);SVectorParam rec;rec.hash=CCRC::Calc(0,"DIRECTION",9);rec.v.x=direction.x;rec.v.y=direction.y;rec.v.z=direction.z;CParticleUpdateParameters params;params.values._M_insert_overflow(0,rec,Tag(),1,1);extra->SetEmitterUpdateParameters(params);}}}}
+void __fastcall CreateFootEffectForCreature(CThingCreatureBase* thing,long effect,int unused,int unused2,const C3DVector& direction,CThingVector* out){if(!::NGlobalConsole::CombatParticleEffects||!effect)return;vector<CCharString> bones;if(GetBones(thing,bones)){for(CCharString* i=bones.first;i!=bones.last;++i){CThing* e=CTCDParticleEmitter::Create(effect,thing->GetPosition(),false);if(e){if(out)out->push_back(e);CTCDParticleEmitter* extra=0;if(e->flags&0x800)extra=e->extra;extra->AttachToThing(thing,12,*i,0,0);SVectorParam rec;rec.hash=CCRC::Calc(0,"DIRECTION",9);rec.v.x=direction.x;rec.v.y=direction.y;rec.v.z=direction.z;CParticleUpdateParameters params;params.values._M_insert_overflow(0,rec,Tag(),1,1);extra->SetEmitterUpdateParameters(params);}}}}
 }

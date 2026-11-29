@@ -19,9 +19,16 @@ struct CPointVector {
 class CCardinalSpline { public: CPointVector ControlPoints; };
 struct SCountedInfo;
 #include "engine/CCountedPointer.h"
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared NParticleEngine::CPSCBase (its engine header under the landed
+// define block below, copied from the landed includer 00/b1/NParticleEngineCPSCAttractor_DatabaseClone_00b18740.cpp). CPSCEmitterGeneric stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#include "engine/CPSCBase.h"
+
 namespace NParticleEngine {
-class CPSCEmitterGeneric { public:
-    unsigned char _pad00[0x18];
+class CPSCEmitterGeneric : public NParticleEngine::CPSCBase  {
+    unsigned char _pad_0xc[0x18 - 0xc];   // NF484: the derived model's bytes from the end of its bases
+ public:
     CCountedPointer<CCardinalSpline> Spline;
     unsigned long _pad20;
     unsigned long _pad24;

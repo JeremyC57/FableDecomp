@@ -43,6 +43,8 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CCombatManager;
+// Naming (NF481 gen): 0x00662410 ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ (was ?IsCombatant@CThing@@QAE_NXZ, MEMBER)
+class CThingCreatureBase { public: bool IsInMeleeAsAttacker(void) const; };  // NF481: PDB declaration (bodiless, r3)
 class CThing { public:
     unsigned char _pad0[0x20];
     unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
@@ -116,11 +118,11 @@ void CAIStateGroupHoverHornetQueenTakeDamageMethods::Update()
         if (elapsed < 90) {
             if (++RangeAttackCount >= 3) {
                 CCombatManager* combat = GetCreature()->GetCombatManager();
-                if (!GetCreature()->IsCombatant()) {
+                if (!reinterpret_cast<const CThingCreatureBase*>(GetCreature())->IsInMeleeAsAttacker()) {
                     CThing* creature = GetCreature();
                     combat->RegisterCombatant(creature, ((CThing*)PTarget().GetPItem()), true);
                 }
-                if (GetCreature()->IsCombatant()) {
+                if (reinterpret_cast<const CThingCreatureBase*>(GetCreature())->IsInMeleeAsAttacker()) {
                     CThing* creature = GetCreature();
                     CWorld* world = &GetWorld();
                     world->PCombatManager->SetAttackerAsReadyToAttack(*(const CThingCreatureBase*)creature, true);

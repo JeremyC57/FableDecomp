@@ -39,9 +39,14 @@ class CKillThing { public:
 
 CKillThing __fastcall for_each(CThingListIterator first, CThingListIterator last, CKillThing func);   // 0x0071B590
 
-class CTCThingOwner { public:
-    void* __vftable;                            // +0x00
-    unsigned char _pad_0x04[0x8];               // +0x04 CTCBase
+// NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CTCBase (its engine header under the landed
+// define block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp). CTCThingOwner stays the row's local retail-offset model, now derived
+// from it; the fields it modelled for the base's bytes (+0 .. sizeof(base)) are dropped, so its override is virtual (the
+// Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+class CTCThingOwner : public CTCBase  { public:
     CThingList ObjectList;                      // +0x0c
     bool CallOnDie;                             // +0x10
     void OnKill();
