@@ -24359,6 +24359,7 @@ address	symbol	status	leaf_given
 00c6b9d0	?FilterWithGain@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?FilterWithGain@CStateVariableFilter
 00c6bae0	?Filter@CStateVariableFilter@@QAEXPAFK@Z	RELOCATION_MATCH	?Filter@CStateVariableFilter
 00c6bdc0	?GetFrequencyTableEntry@@YAKMM@Z	RELOCATION_MATCH	?GetFrequencyTableEntry@@
+00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	RELOCATION_MATCH	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z
 00c6bf60	?Pow10_00c6bf60@@YAMM@Z	MATCH	?Pow10_00c6bf60@@
 00c6ca20	??0CSalRenderPanDelay@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012bed7c
 00c6caf0	?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	MATCH	?MixDelayTapRampUp@@

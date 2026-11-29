@@ -1,0 +1,551 @@
+address	kind	datum	pdb_proc_name_sets	catalog
+01219e90	initializer	gIME	both	`dynamic initializer for 'gIME'' (object symbol _$E1 of its TU)
+01219eb0	initializer	g_CStatic_012288d0	stand-in or no label	_static_init::g_CStatic_012288d0_012288d0
+01219ec0	initializer	m_strProfileName	both	_static_init::CUserProfileManager::m_strProfileName
+01219ee0	initializer	RelaunchSaveGameName	both	_static_init::RelaunchSaveGameName
+01219f00	initializer	-	stand-in or no label	`dynamic initializer for 'GGame'`
+01219f20	initializer	GVersionString	both	_static_init::GVersionString
+01219f40	initializer	GVersion	both	`dynamic initializer for 'GVersion'' (object symbol _$E1 of its TU)
+01219f60	initializer	GInputFileName	both	_static_init::GInputFileName
+01219f80	initializer	GEventPackageFileName	both	_static_init::GEventPackageFileName
+01219fa0	initializer	GPacketFileName	both	_static_init::GPacketFileName
+01219fc0	initializer	GForceLevel	both	_static_init::GForceLevel
+01219fe0	initializer	GForceStartingHolySite	both	_static_init::GForceStartingHolySite
+0121a000	initializer	GDummyObjectFilter	both	_static_init::GDummyObjectFilter
+0121a020	initializer	GRunLUAScript	both	_static_init::GRunLUAScript
+0121a040	initializer	g_CStatic_012289b0	stand-in or no label	_static_init::g_CStatic_012289b0_012289b0
+0121a050	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121a070	initializer	GDebugPlaySpeechForNarratorName	both	_static_init::GDebugPlaySpeechForNarratorName
+0121a090	initializer	XBPerfLogFileName	both	_static_init::NGlobalConsole::XBPerfLogFileName
+0121a0b0	initializer	LastSpeechSubString	both	_static_init::NGlobalConsole::LastSpeechSubString
+0121a0d0	initializer	LastSpeechSymbol	both	_static_init::NGlobalConsole::LastSpeechSymbol
+0121a0f0	initializer	GConsoleDebugString	both	_static_init::NGlobalConsole::GConsoleDebugString
+0121a110	initializer	g_CStatic_01228a50	stand-in or no label	_static_init::g_CStatic_01228a50_01228a50
+0121a11c	initializer	DEMO_WORLD_NAME	both	_static_init::DEMO_WORLD_NAME
+0121a137	initializer	DEMO_COMBAT_STRENGTH_HOLY_SITE	both	_static_init::DEMO_COMBAT_STRENGTH_HOLY_SITE
+0121a152	initializer	DEMO_COMBAT_SKILL_HOLY_SITE	both	_static_init::DEMO_COMBAT_SKILL_HOLY_SITE
+0121a16d	initializer	DEMO_COMBAT_WILL_HOLY_SITE	both	_static_init::DEMO_COMBAT_WILL_HOLY_SITE
+0121a188	initializer	DEMO_TOWNLIFE_SHOPPING_HOLY_SITE	both	_static_init::DEMO_TOWNLIFE_SHOPPING_HOLY_SITE
+0121a1a3	initializer	DEMO_TOWNLIFE_GUILD_HOLY_SITE	both	_static_init::DEMO_TOWNLIFE_GUILD_HOLY_SITE
+0121a1be	initializer	DEMO_TOWNLIFE_GOOD_ARRIVAL_HOLY_SITE	both	_static_init::DEMO_TOWNLIFE_GOOD_ARRIVAL_HOLY_SITE
+0121a1d9	initializer	DEMO_TOWNLIFE_EVIL_ARRIVAL_HOLY_SITE	both	_static_init::DEMO_TOWNLIFE_EVIL_ARRIVAL_HOLY_SITE
+0121a1f4	initializer	DEMO_COMBAT_STRENGTH_QUEST	both	_static_init::DEMO_COMBAT_STRENGTH_QUEST
+0121a211	initializer	DEMO_COMBAT_SKILL_QUEST	both	_static_init::DEMO_COMBAT_SKILL_QUEST
+0121a22e	initializer	DEMO_COMBAT_WILL_QUEST	both	_static_init::DEMO_COMBAT_WILL_QUEST
+0121a24b	initializer	DEMO_TOWNLIFE_SHOPPING_QUEST	both	_static_init::DEMO_TOWNLIFE_SHOPPING_QUEST
+0121a268	initializer	DEMO_TOWNLIFE_GUILD_QUEST	both	_static_init::DEMO_TOWNLIFE_GUILD_QUEST
+0121a285	initializer	DEMO_TOWNLIFE_GOOD_ARRIVAL_QUEST	both	_static_init::DEMO_TOWNLIFE_GOOD_ARRIVAL_QUEST
+0121a2a2	initializer	DEMO_TOWNLIFE_EVIL_ARRIVAL_QUEST	both	_static_init::DEMO_TOWNLIFE_EVIL_ARRIVAL_QUEST
+0121a2bf	initializer	DEFAULT_FRONT_END_FONT	both	_static_init::DEFAULT_FRONT_END_FONT
+0121a2dc	initializer	PClass	both	CStartupDefinitionManager::`dynamic initializer for 'PClass''
+0121a2f0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121a310	initializer	ScriptDebugString	both	_static_init::ScriptDebugString
+0121a330	initializer	GUI_FONT_NAME	both	_static_init::GUI_FONT_NAME
+0121a350	initializer	g_CStatic_01228b30	stand-in or no label	_static_init::g_CStatic_01228b30_01228b30
+0121a360	initializer	g_CStatic_01228b70	stand-in or no label	_static_init::g_CStatic_01228b70_01228b70
+0121a36c	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121a389	initializer	-	stand-in or no label	_global::g_global_0121a389
+0121a3a0	initializer	g_CStatic_01228bb0	stand-in or no label	_static_init::g_CStatic_01228bb0_01228bb0
+0121a3b0	initializer	g_CStatic_01228bf0	stand-in or no label	_static_init::g_CStatic_01228bf0_01228bf0
+0121a3c0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121a3e0	initializer	GResetProgressTipText	both	_static_init::GResetProgressTipText
+0121a400	initializer	GResetProgressTipTitleText	both	_static_init::GResetProgressTipTitleText
+0121a420	initializer	g_CStatic_01228c60	stand-in or no label	_static_init::g_CStatic_01228c60_01228c60
+0121a430	initializer	g_CStatic_01228ca0	stand-in or no label	_static_init::g_CStatic_01228ca0_01228ca0
+0121a440	initializer	TCsToBeRemoved	both	CThing::`dynamic initializer for 'TCsToBeRemoved''
+0121a460	initializer	GeneralAttitudeToAnimName	both	`dynamic initializer for 'CConversationAttitude::GeneralAttitudeToAnimName''
+0121a4f0	initializer	ConversationAttitudeToAnimName	both	`dynamic initializer for 'CConversationAttitude::ConversationAttitudeToAnimName''
+0121a580	initializer	ConversationAttitudeToAnimGroupName	both	`dynamic initializer for 'CConversationAttitude::ConversationAttitudeToAnimGroupName''
+0121a610	initializer	MostRecentGroupQueried	both	_static_init::CSubtitledMessage::MostRecentGroupQueried
+0121a630	initializer	g_CStatic_00a38500	stand-in or no label	_static_init::g_CStatic_00a38500_013b8a54
+0121a650	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121a670	initializer	UIDsToReplaceWithUID	both	NThingManager::`dynamic initializer for 'UIDsToReplaceWithUID''
+0121a6ac	initializer	-	stand-in or no label	NUISystem::CList::$E_GPreviousSelected
+0121a6d0	initializer	g_list	neither	_static_init::g_list_013b8ad4
+0121a6f0	initializer	ConsoleVarScoreboardUserName	both	_static_init::ConsoleVarScoreboardUserName
+0121a710	initializer	ConsoleVarScoreboardPassword	both	_static_init::ConsoleVarScoreboardPassword
+0121a730	initializer	ConsoleVarScoreboardSelectedClan	both	_static_init::ConsoleVarScoreboardSelectedClan
+0121a750	initializer	ConsoleVarScoreboardServerIPAddress	both	_static_init::ConsoleVarScoreboardServerIPAddress
+0121a770	initializer	ConsoleVarServerScoresAgent	both	_static_init::ConsoleVarServerScoresAgent
+0121a790	initializer	EASY_KEY	both	_static_init::EASY_KEY
+0121a7ad	initializer	DEFAULT_DEATH_RECOVERY_MARKER_NAME	both	_static_init::DEFAULT_DEATH_RECOVERY_MARKER_NAME
+0121a7ca	initializer	CrimeText	both	`anonymous namespace'::`dynamic initializer for 'CrimeText''
+0121a87b	initializer	CrimeTotalText	both	_static_init::CrimeTotalText
+0121a898	initializer	CrimeTimeLeftText	both	_static_init::CrimeTimeLeftText
+0121a8b5	initializer	g_CStatic_01228f14	stand-in or no label	_static_init::g_CStatic_01228f14_01228f14
+0121a8c1	initializer	TITLE_NAME	both	_static_init::TITLE_NAME
+0121a8de	initializer	ITEM_DESCRIPTION_STRING	both	_static_init::ITEM_DESCRIPTION_STRING
+0121a8fb	initializer	ITEM_NAME_TABLE_STRING	both	_static_init::ITEM_NAME_TABLE_STRING
+0121a918	initializer	ITEM_ICON_STRING	both	_static_init::ITEM_ICON_STRING
+0121a935	initializer	SPEC_SUBTITLE	both	_static_init::SPEC_SUBTITLE
+0121a952	initializer	BUY_SUBTITLE	both	_static_init::BUY_SUBTITLE
+0121a96f	initializer	SELL_SUBTITLE	both	_static_init::SELL_SUBTITLE
+0121a98c	initializer	WANTED_SUBTITLE	both	_static_init::WANTED_SUBTITLE
+0121a9a9	initializer	WEAPONS_SUBTITLE	both	_static_init::WEAPONS_SUBTITLE
+0121a9c6	initializer	CLOTHES_SUBTITLE	both	_static_init::CLOTHES_SUBTITLE
+0121a9e3	initializer	ITEMS_SUBTITLE	both	_static_init::ITEMS_SUBTITLE
+0121aa00	initializer	SELL_ITEM_DESC_STRING	both	_static_init::SELL_ITEM_DESC_STRING
+0121aa1d	initializer	BUY_ITEM_DESC_STRING	both	_static_init::BUY_ITEM_DESC_STRING
+0121aa3a	initializer	WANTED_ITEM_DESC_STRING	both	_static_init::WANTED_ITEM_DESC_STRING
+0121aa57	initializer	SELL_ITEM_ICON_STRING	both	_static_init::SELL_ITEM_ICON_STRING
+0121aa74	initializer	BUY_ITEM_ICON_STRING	both	_static_init::BUY_ITEM_ICON_STRING
+0121aa91	initializer	WANTED_ITEM_ICON_STRING	both	_static_init::WANTED_ITEM_ICON_STRING
+0121aaae	initializer	CATEGORY_CHILD_SELL_LIST_STRING	both	_static_init::CATEGORY_CHILD_SELL_LIST_STRING
+0121aacb	initializer	CLOTHING_TITLE_STRING	both	_static_init::CLOTHING_TITLE_STRING
+0121aae8	initializer	CLOTHING_DESC_STRING	both	_static_init::CLOTHING_DESC_STRING
+0121ab05	initializer	CLOTHING_ICON_STRING	both	_static_init::CLOTHING_ICON_STRING
+0121ab22	initializer	BANK_HANDLE	both	_static_init::BANK_HANDLE
+0121ab3f	initializer	-	stand-in or no label	`anonymous namespace'::`dynamic initializer for 'NEWLINE'`
+0121ab5a	initializer	WEAPON_DESCRIPTION_STRING	both	_static_init::WEAPON_DESCRIPTION_STRING
+0121ab77	initializer	AUG_DESCRIPTION_STRING	both	_static_init::AUG_DESCRIPTION_STRING
+0121ab94	initializer	WEAPON_TITLE_STRING	both	_static_init::WEAPON_TITLE_STRING
+0121abb1	initializer	AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M	both	_static_init::AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M
+0121abce	initializer	AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R	both	_static_init::AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R
+0121abeb	initializer	AUGMENTATIONS_MENU_ENTRY_NAME	both	_static_init::AUGMENTATIONS_MENU_ENTRY_NAME
+0121ac08	initializer	-	stand-in or no label	`anonymous namespace'::`dynamic initializer for 'REACTION_MANAGER_DEF_INSTANTIATION_NAME'`
+0121ac30	initializer	FORTY_FIVE_DEGREES_ORIENTATION	both	`anonymous namespace'::`dynamic initializer for 'FORTY_FIVE_DEGREES_ORIENTATION''
+0121ac70	initializer	RIGHT_FORTY_FIVE_DEGREES_ORIENTATION	both	_static_init::RIGHT_FORTY_FIVE_DEGREES_ORIENTATION
+0121aca0	initializer	LEFT_FORTY_FIVE_DEGREES_ORIENTATION	both	_static_init::LEFT_FORTY_FIVE_DEGREES_ORIENTATION
+0121acd0	initializer	UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	both	`anonymous namespace'::`dynamic initializer for 'UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATIO
+0121ad20	initializer	UPSIDE_DOWN_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION	both	`anonymous namespace'::`dynamic initializer for 'UPSIDE_DOWN_RIGHT_FORTY_FIVE_DEGREES_ORIE
+0121ad50	initializer	UPSIDE_DOWN_LEFT_FORTY_FIVE_DEGREES_ORIENTATION	both	`anonymous namespace'::`dynamic initializer for 'UPSIDE_DOWN_LEFT_FORTY_FIVE_DEGREES_ORIEN
+0121ad80	initializer	BACKWARDS_FORTY_FIVE_DEGREES_ORIENTATION	both	_static_init::BACKWARDS_FORTY_FIVE_DEGREES_ORIENTATION
+0121adc0	initializer	BACKWARDS_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION	both	_static_init::BACKWARDS_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION
+0121adf0	initializer	BACKWARDS_LEFT_FORTY_FIVE_DEGREES_ORIENTATION	both	_static_init::BACKWARDS_LEFT_FORTY_FIVE_DEGREES_ORIENTATION
+0121ae20	initializer	g_CStatic_01229030	stand-in or no label	_static_init::g_CStatic_01229030_01229030
+0121ae30	initializer	g_CStatic_01229060	stand-in or no label	_static_init::g_CStatic_01229060_01229060
+0121ae40	initializer	g_tree	neither	_static_init::g_tree_013b8c1c
+0121ae80	initializer	g_CStatic_01229120	stand-in or no label	_static_init::g_CStatic_01229120_01229120
+0121ae90	initializer	g_CStatic_01229090	stand-in or no label	_static_init::g_CStatic_01229090_01229090
+0121ae9c	initializer	-	stand-in or no label	`anonymous namespace'::`dynamic initializer for 'TITLE_NAME'`
+0121aec0	initializer	-	stand-in or no label	NInventoryQuestsGlobals::InitQuestCardRHSet
+0121af20	initializer	PlayerModeInfo	both	CPlayer::`dynamic initializer for 'PlayerModeInfo'' (object symbol _$E1 of its TU)
+0121b9b0	initializer	EventDispatch	both	CMainGameComponent::`dynamic initializer for 'EventDispatch'' (object symbol _$E1 of its T
+0121df10	initializer	g_CStatic_01229190	stand-in or no label	_static_init::g_CStatic_01229190_01229190
+0121df1c	initializer	VALUE_DISPLAY_DURATION	both	NPlayerGui::`dynamic initializer for 'VALUE_DISPLAY_DURATION'' (object symbol _$E1 of its 
+0121df30	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121df50	initializer	MISSING_ANIM_SHOW_IF_STARTS_WITH	both	_static_init::MISSING_ANIM_SHOW_IF_STARTS_WITH
+0121df70	initializer	MISSING_ANIM_EMOTE_TEXT	both	_static_init::MISSING_ANIM_EMOTE_TEXT
+0121df90	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121dfb0	initializer	g_CStatic_01229210	stand-in or no label	_static_init::g_CStatic_01229210_01229210
+0121dfc0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121dfe0	initializer	UNKNOWN_THREAT_OPINION_SOURCE	both	_static_init::UNKNOWN_THREAT_OPINION_SOURCE
+0121e000	initializer	g_CStatic_00687180	stand-in or no label	_static_init::g_CStatic_00687180_013ba89c
+0121e010	initializer	GlobalUpdateTCs	both	CTCBase::`dynamic initializer for 'GlobalUpdateTCs''
+0121e030	initializer	RegisteredActionEvents	both	CCreatureActionBase::`dynamic initializer for 'RegisteredActionEvents''
+0121e070	initializer	g_tree	neither	_static_init::g_tree_013ba8c8
+0121e0b0	initializer	g_CStatic_01229340	stand-in or no label	_static_init::g_CStatic_01229340_01229340
+0121e0c0	initializer	MAIN_SIGN_POST_DEF_NAME	both	_static_init::MAIN_SIGN_POST_DEF_NAME
+0121e0e0	initializer	DRESSING_SIGN_POST_DEF_NAME	both	_static_init::DRESSING_SIGN_POST_DEF_NAME
+0121e100	initializer	MAIN_OWNED_SIGN_POST_DEF_NAME	both	_static_init::MAIN_OWNED_SIGN_POST_DEF_NAME
+0121e120	initializer	MAIN_RENT_SIGN_POST_DEF_NAME	both	_static_init::MAIN_RENT_SIGN_POST_DEF_NAME
+0121e140	initializer	LoadAllSectionName	both	_static_init::CLevelLoader::LoadAllSectionName
+0121e160	initializer	GlobalSectionName	both	_static_init::CLevelLoader::GlobalSectionName
+0121e180	initializer	g_CStatic_01229400	stand-in or no label	_static_init::g_CStatic_01229400_01229400
+0121e190	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121e1b0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121e1d0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121e1f0	initializer	MarriageEnabledMaleVoice	both	_static_init::CTCWife::MarriageEnabledMaleVoice
+0121e210	initializer	CourtingAdviceGroupNames	both	`dynamic initializer for 'CTCWife::CourtingAdviceGroupNames''
+0121e260	initializer	-	stand-in or no label	CTCWife::WifeAppearanceDialogueGroupStemNames::`dynamic initializer'
+0121e380	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121e3a0	initializer	-	stand-in or no label	CTCTrophy::$E_InstructionsText
+0121e3d0	initializer	MIN_SPEECH_FRAMES	both	`anonymous namespace'::`dynamic initializer for 'MIN_SPEECH_FRAMES''
+0121e3e0	initializer	g_CStatic_012294f0	stand-in or no label	_static_init::g_CStatic_012294f0_012294f0
+0121e3f0	initializer	g_list	neither	_static_init::g_list_013baba0
+0121e410	initializer	g_CStatic_01229530	stand-in or no label	_static_init::g_CStatic_01229530_01229530
+0121e420	initializer	DEFAULT_ATTACK_PATTERN_DEF_NAME	both	_static_init::DEFAULT_ATTACK_PATTERN_DEF_NAME
+0121e440	initializer	g_CStatic_01229560	stand-in or no label	_static_init::g_CStatic_01229560_01229560
+0121e450	initializer	g_CStatic_012295a0	stand-in or no label	_static_init::g_CStatic_012295a0_012295a0
+0121e460	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121e480	initializer	-	stand-in or no label	COpinionReactionManager::AttitudeStrings::`dynamic initializer'
+0121e5c0	initializer	DAY_ONLY_SUFFIX	both	_static_init::CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX
+0121e5e0	initializer	NIGHT_ONLY_SUFFIX	both	_static_init::CTCDayOrNightOnlySupport::NIGHT_ONLY_SUFFIX
+0121e600	initializer	PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME	both	_static_init::PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME
+0121e620	initializer	SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME	both	_static_init::SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME
+0121e640	initializer	START_WEAPON_POINT_NAME	both	_static_init::START_WEAPON_POINT_NAME
+0121e660	initializer	END_WEAPON_POINT_NAME	both	_static_init::END_WEAPON_POINT_NAME
+0121e680	initializer	START_WEAPON_POINT_NAME_2	both	_static_init::START_WEAPON_POINT_NAME_2
+0121e6a0	initializer	END_WEAPON_POINT_NAME_2	both	_static_init::END_WEAPON_POINT_NAME_2
+0121e6c0	initializer	MAIN_FOCAL_POSITION_NAME	both	_static_init::MAIN_FOCAL_POSITION_NAME
+0121e6e0	initializer	CAMERA_FOCAL_POSITION_NAME	both	_static_init::CAMERA_FOCAL_POSITION_NAME
+0121e700	initializer	TARGETING_CURSOR_POSITION_NAME	both	_static_init::TARGETING_CURSOR_POSITION_NAME
+0121e720	initializer	EYE_LEFT_DUMMY_OBJECT_NAME	both	_static_init::EYE_LEFT_DUMMY_OBJECT_NAME
+0121e740	initializer	EYE_RIGHT_DUMMY_OBJECT_NAME	both	_static_init::EYE_RIGHT_DUMMY_OBJECT_NAME
+0121e760	initializer	HEAD_POS_HELPER_NAME	both	_static_init::HEAD_POS_HELPER_NAME
+0121e780	initializer	MOUTH_DUMMY_OBJECT_NAME	both	_static_init::MOUTH_DUMMY_OBJECT_NAME
+0121e7a0	initializer	STRIKE_EVENT_WEAPON_START_IDENTIFIER	both	_static_init::STRIKE_EVENT_WEAPON_START_IDENTIFIER
+0121e7c0	initializer	STRIKE_EVENT_WEAPON_END_IDENTIFIER	both	_static_init::STRIKE_EVENT_WEAPON_END_IDENTIFIER
+0121e7e0	initializer	STRIKE_EVENT_START_IDENTIFIER	both	_static_init::STRIKE_EVENT_START_IDENTIFIER
+0121e800	initializer	STRIKE_EVENT_END_IDENTIFIER	both	_static_init::STRIKE_EVENT_END_IDENTIFIER
+0121e820	initializer	STRIKE_EVENT_RESET_COMBO	both	_static_init::STRIKE_EVENT_RESET_COMBO
+0121e840	initializer	STRIKE_EVENT_BEGIN_LEGACY	both	_static_init::STRIKE_EVENT_BEGIN_LEGACY
+0121e860	initializer	STRIKE_EVENT_END_LEGACY	both	_static_init::STRIKE_EVENT_END_LEGACY
+0121e880	initializer	SECONDARY_STRIKE_EVENT_BEGIN_LEGACY	both	_static_init::SECONDARY_STRIKE_EVENT_BEGIN_LEGACY
+0121e8a0	initializer	SECONDARY_STRIKE_EVENT_END_LEGACY	both	_static_init::SECONDARY_STRIKE_EVENT_END_LEGACY
+0121e8c0	initializer	STRIKE_ACTION_FINISHED	both	_static_init::STRIKE_ACTION_FINISHED
+0121e8e0	initializer	ACTION_LATEST_START_TIME	both	_static_init::ACTION_LATEST_START_TIME
+0121e900	initializer	ACTION_PAUSE_ON_THIS_FRAME	both	_static_init::ACTION_PAUSE_ON_THIS_FRAME
+0121e920	initializer	NAVIGATION_TRANSITION_POINT	both	_static_init::NAVIGATION_TRANSITION_POINT
+0121e940	initializer	BUILDING_BOUNDRY	both	_static_init::BUILDING_BOUNDRY
+0121e960	initializer	ACTION_POINT	both	_static_init::ACTION_POINT
+0121e980	initializer	ACTION_POINT_01	both	_static_init::ACTION_POINT_01
+0121e9a0	initializer	ACTION_POINT_SWAB_01	both	_static_init::ACTION_POINT_SWAB_01
+0121e9c0	initializer	ACTION_POINT_SWAB_02	both	_static_init::ACTION_POINT_SWAB_02
+0121e9e0	initializer	ACTION_POINT_ADJUST_01	both	_static_init::ACTION_POINT_ADJUST_01
+0121ea00	initializer	ACTION_POINT_BED_START_NAME	both	_static_init::ACTION_POINT_BED_START_NAME
+0121ea20	initializer	SHOT_CREATION_DUMMY	both	_static_init::SHOT_CREATION_DUMMY
+0121ea40	initializer	SHOT_CREATION_POINT	both	_static_init::SHOT_CREATION_POINT
+0121ea60	initializer	WEAPON_SCABBARD_POS	both	_static_init::WEAPON_SCABBARD_POS
+0121ea80	initializer	CHIMNEY_FOCUS_START_NAME	both	_static_init::CHIMNEY_FOCUS_START_NAME
+0121eaa0	initializer	OBJECT_GROUP_PREFIX	both	_static_init::OBJECT_GROUP_PREFIX
+0121eac0	initializer	MESH_LIGHT_POINT_NAME	both	_static_init::MESH_LIGHT_POINT_NAME
+0121eae0	initializer	MESH_FLARE_POINT_NAME	both	_static_init::MESH_FLARE_POINT_NAME
+0121eb00	initializer	PERFORM_ACTION	both	_static_init::PERFORM_ACTION
+0121eb20	initializer	CAST_FIREBALL	both	_static_init::CAST_FIREBALL
+0121eb40	initializer	CUT_SCENE_EVENT_PREFIX	both	_static_init::CUT_SCENE_EVENT_PREFIX
+0121eb60	initializer	STAB_POS	both	_static_init::STAB_POS
+0121eb80	initializer	COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT	both	_static_init::COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT
+0121eba0	initializer	ST_HEAD_TURN_H	both	_static_init::ST_HEAD_TURN_H
+0121ebc0	initializer	ST_HEAD_TURN_V	both	_static_init::ST_HEAD_TURN_V
+0121ebe0	initializer	CARRY_SLOT_LEFT_HAND	both	_static_init::CARRY_SLOT_LEFT_HAND
+0121ec00	initializer	CARRY_SLOT_RIGHT_HAND	both	_static_init::CARRY_SLOT_RIGHT_HAND
+0121ec20	initializer	CARRY_SLOT_PRIMARY_SHEATHE	both	_static_init::CARRY_SLOT_PRIMARY_SHEATHE
+0121ec40	initializer	CARRY_SLOT_SECONDARY_SHEATHE	both	_static_init::CARRY_SLOT_SECONDARY_SHEATHE
+0121ec60	initializer	CARRY_SLOT_BELT	both	_static_init::CARRY_SLOT_BELT
+0121ec80	initializer	g_CStatic_01229990	stand-in or no label	_static_init::g_CStatic_01229990_01229990
+0121ec90	initializer	g_scaled	neither	_static_init::g_scaled_013bad24
+0121eca0	initializer	g_CCharString	neither	_static_init::g_CCharString_013bad28
+0121ecc0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121ece0	initializer	SHEATH_ACTION_NAME	both	_static_init::SHEATH_ACTION_NAME
+0121ed00	initializer	SDoorOpenAnim	both	_static_init::SDoorOpenAnim
+0121ed20	initializer	SDoorCloseAnim	both	_static_init::SDoorCloseAnim
+0121ed40	initializer	SClockTurnAnim	both	_static_init::SClockTurnAnim
+0121ed60	initializer	DEFAULT_UNARMED_COMBAT_IDLE_COUNT	both	_static_init::DEFAULT_UNARMED_COMBAT_IDLE_COUNT
+0121ed70	initializer	g_CStatic_01229a20	stand-in or no label	_static_init::g_CStatic_01229a20_01229a20
+0121ed80	initializer	g_CStatic_01229a10	stand-in or no label	_static_init::g_CStatic_01229a10_0122ffcc
+0121ed90	initializer	CLOCKWISE_90	both	_static_init::CLOCKWISE_90
+0121edb0	initializer	ANTI_CLOCKWISE_90	both	_static_init::ANTI_CLOCKWISE_90
+0121edd0	initializer	CLOCKWISE_180	both	_static_init::CLOCKWISE_180
+0121edf0	initializer	ANTI_CLOCKWISE_180	both	_static_init::ANTI_CLOCKWISE_180
+0121ee10	initializer	COS_45	both	_static_init::COS_45
+0121ee20	initializer	g_CStatic_01229ab0	stand-in or no label	_static_init::g_CStatic_01229ab0_01229ab0
+0121ee30	initializer	CLOSED_STRING_NAME	both	_static_init::CLOSED_STRING_NAME
+0121ee50	initializer	LINE_STRING_NAME	both	_static_init::LINE_STRING_NAME
+0121ee70	initializer	g_CStatic_0099ec30	stand-in or no label	_static_init::g_CStatic_0099ec30_013bad94
+0121ee90	initializer	MISSING_AUGMENTATION_TEXT	both	_static_init::MISSING_AUGMENTATION_TEXT
+0121eeb0	initializer	MISSING_EMPTY_TEXT	both	_static_init::MISSING_EMPTY_TEXT
+0121eed0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121eef0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121ef10	initializer	QUEST_CARD_POS_MARKER_NAME_PREFIX	both	_static_init::QUEST_CARD_POS_MARKER_NAME_PREFIX
+0121ef30	initializer	g_CStatic_009e5200	stand-in or no label	_static_init::g_CStatic_009e5200_013badb4
+0121ef50	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121ef70	initializer	-	stand-in or no label	NFire::$E_OPINION_SOURCE_DEF_NAME
+0121efa0	initializer	BOASTING_CROWD_HOOK_QUEST_NAME	both	_static_init::BOASTING_CROWD_HOOK_QUEST_NAME
+0121efc0	initializer	BOASTING_CROWD_MEMBER_SCRIPT_NAME	both	_static_init::BOASTING_CROWD_MEMBER_SCRIPT_NAME
+0121efe0	initializer	BOASTING_CROWD_MARKER_SCRIPT_NAME	both	_static_init::BOASTING_CROWD_MARKER_SCRIPT_NAME
+0121f000	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121f01d	initializer	STrapUntriggeredAnimName	both	_static_init::STrapUntriggeredAnimName
+0121f03a	initializer	STrapTrigger	both	_static_init::STrapTrigger
+0121f057	initializer	STrapReset	both	_static_init::STrapReset
+0121f074	initializer	-	stand-in or no label	`anonymous namespace'::`dynamic initializer for 'STrapCycle'`
+0121f0a0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121f0c0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121f0e0	initializer	ActiveGossipCategories	both	CTCAIScratchpad::`dynamic initializer for 'ActiveGossipCategories''
+0121f120	initializer	IsGossipForPlayer	both	CTCAIScratchpad::`dynamic initializer for 'IsGossipForPlayer''
+0121f160	initializer	Gossip	both	CTCAIScratchpad::`dynamic initializer for 'Gossip''
+0121f1a0	initializer	g_tree	neither	_static_init::g_tree_013bae50
+0121f1e0	initializer	g_tree	neither	_static_init::g_tree_013bae5c
+0121f220	initializer	-	stand-in or no label	_global::$E_VALUE_DISPLAY_DURATION
+0121f240	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121f260	initializer	-	stand-in or no label	CTCDrunkenness::$E_DrunkennessDeltaPerFrameOfDrinking
+0121f280	initializer	SymbolStrings	both	`dynamic initializer for 'CTCOracleMinigame::SymbolStrings''
+0121f2d0	initializer	-	stand-in or no label	CTCFireheartMinigame::BlockNames::`dynamic initializer'
+0121f3f0	initializer	g_list	neither	_static_init::g_list_013baef8
+0121f410	initializer	g_list	neither	_static_init::g_list_013baefc
+0121f430	initializer	g_tree	neither	_static_init::g_tree_013baf00
+0121f470	initializer	DECAPITATION_DUMMY_OBJECT_NAME	both	_static_init::DECAPITATION_DUMMY_OBJECT_NAME
+0121f490	initializer	g_list	neither	_static_init::g_list_013baf14
+0121f4b0	initializer	BOASTING_POSITION_NAME_PREFIX	both	_static_init::BOASTING_POSITION_NAME_PREFIX
+0121f4d0	initializer	BOASTING_DRUM_DEF_NAME	both	_static_init::BOASTING_DRUM_DEF_NAME
+0121f4f0	initializer	RegisteredHitLocationCodelets	both	`dynamic initializer for 'NHitLocations::CHitLocation::RegisteredHitLocationCodelets''
+0121f530	initializer	minimapFilePathArtist	both	_static_init::minimapFilePathArtist
+0121f550	initializer	minimapFilePathProgmr	both	_static_init::minimapFilePathProgmr
+0121f570	initializer	DEAD_ANIM_NAME	both	_static_init::DEAD_ANIM_NAME
+0121f590	initializer	-	stand-in or no label	_global::$E1
+0121f5c0	initializer	-	stand-in or no label	_global::$E1
+0121f5f0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121f610	initializer	TooHeavyAnimationGroupName	both	_static_init::CWeaponDef::TooHeavyAnimationGroupName
+0121f630	initializer	COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD	both	_static_init::NCreatureAI::COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD
+0121f640	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121f660	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+0121f680	initializer	IsValidPredicates	both	`dynamic initializer for 'CCombatSequenceBase::IsValidPredicates''
+0121f6c0	initializer	OnStartModules	both	`dynamic initializer for 'CCombatSequenceBase::OnStartModules''
+0121f700	initializer	OnStopModules	both	`dynamic initializer for 'CCombatSequenceBase::OnStopModules''
+0121f740	initializer	g_CCharString	neither	_static_init::g_CCharString_013bafcc
+0121f760	initializer	DEFAULT_SLEEP_ANIM_NAME	both	_static_init::DEFAULT_SLEEP_ANIM_NAME
+0121f780	initializer	-	stand-in or no label	_global::$E_JACK_TOTAL_DURATION
+0121f7c0	initializer	JACK_FADE_DOWN_TIME	both	`anonymous namespace'::`dynamic initializer for 'JACK_FADE_DOWN_TIME''
+0121f7d0	initializer	NO_FRAMES_BEFORE_PLAYING_COMB_IDLE_ANIMS	both	`dynamic initializer for 'CTCCreatureModeManager::CModeBase::NO_FRAMES_BEFORE_PLAYING_COMB
+0121f7e0	initializer	-	stand-in or no label	CTCCreatureModeManager::CModeBase::$E_NO_FRAMES_BEFORE_PLAYING_IDLE_ANIMS
+0121f800	initializer	NO_FRAMES_BEFORE_PLAYING_WAVE_ANIMS	both	`dynamic initializer for 'CTCCreatureModeManager::CModeBase::NO_FRAMES_BEFORE_PLAYING_WAVE
+0121f810	initializer	WeaponPosLeftFootHelperName	both	_static_init::NCombatActionHelpers::WeaponPosLeftFootHelperName
+0121f830	initializer	WeaponPosRightFootHelperName	both	_static_init::NCombatActionHelpers::WeaponPosRightFootHelperName
+0121f850	initializer	GlobalList	both	`dynamic initializer for 'LHNetworkLib::LSocket::GlobalList'' (object symbol _$E1 of its T
+0121f86f	initializer	StateGroupInfo	both	CAIBrain::`dynamic initializer for 'StateGroupInfo'' (object symbol _$E1 of its TU)
+01221840	initializer	g_list	neither	_static_init::g_list_013bb664
+01221860	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+01221880	initializer	SIT_ON_FLOOR_ANIM_NAME	both	_static_init::SIT_ON_FLOOR_ANIM_NAME
+012218a0	initializer	GET_UP_FROM_FLOOR_ANIM_NAME	both	_static_init::GET_UP_FROM_FLOOR_ANIM_NAME
+012218c0	initializer	LOG_DEF_NAME	both	_static_init::LOG_DEF_NAME
+012218e0	initializer	PICK_UP_ANIM_NAME	both	_static_init::PICK_UP_ANIM_NAME
+01221900	initializer	HOLDING_LOG_ANIM_NAME	both	_static_init::HOLDING_LOG_ANIM_NAME
+01221920	initializer	PUT_LOG_IN_BONFIRE_ANIM_NAME	both	_static_init::PUT_LOG_IN_BONFIRE_ANIM_NAME
+01221940	initializer	SUCCESS_STRING	both	_static_init::SUCCESS_STRING
+01221960	initializer	FAILURE_STRING	both	_static_init::FAILURE_STRING
+01221980	initializer	TEXT_TO_SAY	both	_static_init::TEXT_TO_SAY
+012219a0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+012219c0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+012219e0	initializer	HEED_STRING	both	_static_init::HEED_STRING
+01221a00	initializer	IGNORE_STRING	both	_static_init::IGNORE_STRING
+01221a20	initializer	RUN_AWAY_STRING	both	_static_init::RUN_AWAY_STRING
+01221a40	initializer	SEEN_MINOR_CRIME_STRING	both	_static_init::SEEN_MINOR_CRIME_STRING
+01221a60	initializer	SEEN_MODERATE_CRIME_STRING	both	_static_init::SEEN_MODERATE_CRIME_STRING
+01221a80	initializer	SEEN_SERIOUS_CRIME_STRING	both	_static_init::SEEN_SERIOUS_CRIME_STRING
+01221aa0	initializer	SIT_ON_CHAIR_ANIM_NAME	both	_static_init::SIT_ON_CHAIR_ANIM_NAME
+01221ac0	initializer	GET_UP_FROM_CHAIR_ANIM_NAME	both	_static_init::GET_UP_FROM_CHAIR_ANIM_NAME
+01221ae0	initializer	SIT_ON_BENCH_ANIM_NAME	both	_static_init::SIT_ON_BENCH_ANIM_NAME
+01221b00	initializer	GET_UP_FROM_BENCH_ANIM_NAME	both	_static_init::GET_UP_FROM_BENCH_ANIM_NAME
+01221b20	initializer	SIT_ON_FLOOR_ANIM_NAME	both	_static_init::SIT_ON_FLOOR_ANIM_NAME
+01221b40	initializer	GET_UP_FROM_FLOOR_ANIM_NAME	both	_static_init::GET_UP_FROM_FLOOR_ANIM_NAME
+01221b60	initializer	-	stand-in or no label	_global::$E_MIN_TIME_TO_SIT
+01221b80	initializer	RANGE_TIME_TO_SIT	both	`anonymous namespace'::`dynamic initializer for 'RANGE_TIME_TO_SIT''
+01221b90	initializer	MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS	both	_static_init::MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS
+01221ba0	initializer	RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS	both	_static_init::RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS
+01221bb0	initializer	SIT_ON_FLOOR_ANIM_NAME	both	_static_init::SIT_ON_FLOOR_ANIM_NAME
+01221bd0	initializer	GET_UP_FROM_FLOOR_ANIM_NAME	both	_static_init::GET_UP_FROM_FLOOR_ANIM_NAME
+01221bf0	initializer	MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS	both	_static_init::MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS
+01221c00	initializer	RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS	both	_static_init::RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS
+01221c10	initializer	TIME_TO_LEAVE_SHOUT_MESSAGE	both	_static_init::TIME_TO_LEAVE_SHOUT_MESSAGE
+01221c20	initializer	PICK_UP_ANIM_NAME_LEVEL1	both	_static_init::PICK_UP_ANIM_NAME_LEVEL1
+01221c40	initializer	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1	both	_static_init::PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1
+01221c60	initializer	PICK_UP_ANIM_NAME_LEVEL2	both	_static_init::PICK_UP_ANIM_NAME_LEVEL2
+01221c80	initializer	PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2	both	_static_init::PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2
+01221ca0	initializer	NAME_OF_BITCHIN_BOWL	both	_static_init::NAME_OF_BITCHIN_BOWL
+01221cc0	initializer	TIME_TO_LEAVE_BETWEEN_SPEAKING	both	_static_init::TIME_TO_LEAVE_BETWEEN_SPEAKING
+01221cd0	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+01221cf0	initializer	TOTAL_FRAMES_TO_RUN	both	_static_init::TOTAL_FRAMES_TO_RUN
+01221d00	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+01221d20	initializer	Behaviours	both	CAIStateGroup_OpinionReactionRoot::`dynamic initializer for 'Behaviours'' (object symbol _
+01223c60	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+01223c80	initializer	TIME_TO_LEAVE_SHOUT_MESSAGE	both	_static_init::TIME_TO_LEAVE_SHOUT_MESSAGE
+01223c90	initializer	REACTION_MANAGER_DEF_INSTANTIATION_NAME	both	_static_init::REACTION_MANAGER_DEF_INSTANTIATION_NAME
+01223cc0	initializer	NoneStr	both	_static_init::CShaderStats::NoneStr
+01223ce0	initializer	g_CStatic_0098dd10	stand-in or no label	_static_init::g_CStatic_0098dd10_013bc444
+01223d00	initializer	SingletonInstance	both	CShaderRenderManager::`dynamic initializer for 'SingletonInstance''
+01223d20	initializer	g_CThreadedFileManager	neither	_static_init::g_CThreadedFileManager_013bc870
+01223d40	initializer	g_tree	neither	_static_init::g_tree_013bca04
+01223d80	initializer	CurrentPath	both	_static_init::NFile::CurrentPath
+01223da0	initializer	NullString	both	_static_init::CWideString::NullString
+01223dc0	initializer	-	stand-in or no label	_global::_$E1
+01223e00	initializer	-	stand-in or no label	_global::_$E1
+01223e40	initializer	-	stand-in or no label	_global::_$E1
+01223e80	initializer	-	stand-in or no label	_global::_$E1
+01223ec0	initializer	-	stand-in or no label	CCharString::$E_NullString
+01223ee0	initializer	g_CStatic_009f9f70	stand-in or no label	_static_init::g_CStatic_009f9f70_013c5a80
+01223ef0	initializer	g_CStatic_0122a660	stand-in or no label	_static_init::g_CStatic_0122a660_0122a660
+01223fc0	initializer	-	stand-in or no label	NStreamingFontBankGlobals::$E_g_PendingLoadedGlyphs
+01223ff0	initializer	-	stand-in or no label	_$E1 = dynamic initializer for 'GSystemManager'
+01224010	initializer	g_CStatic_009a7ac0	stand-in or no label	_static_init::g_CStatic_009a7ac0_013ca79c
+01224030	initializer	SymbolHeaderDir	both	_static_init::NBankFileManager::SymbolHeaderDir
+01224050	initializer	CompiledDefDirectory	both	_static_init::CDefinitionManager::CompiledDefDirectory
+01224070	initializer	g_CStatic_0122a6c0	stand-in or no label	_static_init::g_CStatic_0122a6c0_0122a6c0
+01224080	initializer	g_CStatic_0122a700	stand-in or no label	_static_init::g_CStatic_0122a700_0122a700
+01224090	initializer	g_CStatic_0122a740	stand-in or no label	_static_init::g_CStatic_0122a740_0122a740
+012240a0	initializer	-	stand-in or no label	_$E1 = dynamic initializer for 'GDefStringTable'
+012240c0	initializer	g_tree	neither	_static_init::g_tree_013ca86c
+01224100	initializer	-	stand-in or no label	NProfileTimer::$E_LogFile
+01224140	initializer	-	stand-in or no label	_gapscan::sub_01224140
+01224160	initializer	g_CStatic_0122a830	stand-in or no label	_static_init::g_CStatic_0122a830_0122a830
+01224170	initializer	GNullName	both	_static_init::GNullName
+01224190	initializer	CurrentFilename	both	_static_init::CSymbolMap::CurrentFilename
+012241b0	initializer	g_CStatic_0122a890	stand-in or no label	_static_init::g_CStatic_0122a890_0122a890
+012241c0	initializer	g_CStatic_0122a900	stand-in or no label	_static_init::g_CStatic_0122a900_0122a900
+012241d0	initializer	OPEN_BRACKET	both	_static_init::OPEN_BRACKET
+012241f0	initializer	CLOSE_BRACKET	both	_static_init::CLOSE_BRACKET
+01224210	initializer	SEPARATOR	both	_static_init::SEPARATOR
+01224230	initializer	g_CStatic_0122a960	stand-in or no label	_static_init::g_CStatic_0122a960_0122a960
+01224240	initializer	g_CStatic_0122a9a0	stand-in or no label	_static_init::g_CStatic_0122a9a0_0122a9a0
+01224250	initializer	GInkeyBuffer	both	`dynamic initializer for 'GInkeyBuffer''
+01224270	initializer	-	stand-in or no label	_gapscan::sub_01224270
+01224290	initializer	g_CStatic_0122aa00	stand-in or no label	_static_init::g_CStatic_0122aa00_0122aa00
+012242a0	initializer	g_CStatic_0122aa40	stand-in or no label	_static_init::g_CStatic_0122aa40_0122aa40
+012242b0	initializer	-	stand-in or no label	_gapscan::sub_012242b0
+012242d0	initializer	GNullName	both	_static_init::GNullName
+012242f0	initializer	CurrentFilename	both	_static_init::CCRCSymbolMap::CurrentFilename
+01224310	initializer	g_CStatic_0122aa80	stand-in or no label	_static_init::g_CStatic_0122aa80_0122aa80
+01224320	initializer	g_list	neither	_static_init::g_list_013d2834
+01224340	initializer	-	stand-in or no label	CMatrix4x4::$E_Identity
+012243b0	initializer	-	stand-in or no label	_global::$E_DefaultUncompressedPFormat
+012243c0	initializer	g_CStatic_0122aab0	stand-in or no label	_static_init::g_CStatic_0122aab0_0122aab0
+012243d0	initializer	BlockedNode	both	`dynamic initializer for 'CNavQuadTree::BlockedNode''
+01224420	initializer	g_CStatic_0122aaf0	stand-in or no label	_static_init::g_CStatic_0122aaf0_0122aaf0
+01224430	initializer	-	stand-in or no label	_gapscan::sub_01224430
+01224450	initializer	-	stand-in or no label	_gapscan::sub_01224450
+01224470	initializer	-	stand-in or no label	_gapscan::sub_01224470
+01224490	initializer	-	stand-in or no label	_gapscan::sub_01224490
+012244b0	initializer	g_CStatic_0122ab70	stand-in or no label	_static_init::g_CStatic_0122ab70_0122ab70
+012244c0	initializer	g_CStatic_0122abb0	stand-in or no label	_static_init::g_CStatic_0122abb0_0122abb0
+012244d0	initializer	g_CStatic_0122abf0	stand-in or no label	_static_init::g_CStatic_0122abf0_0122abf0
+012244e0	initializer	g_CStatic_0122ac30	stand-in or no label	_static_init::g_CStatic_0122ac30_0122ac30
+012244f0	initializer	-	stand-in or no label	_gapscan::sub_012244f0
+01224540	initializer	-	stand-in or no label	_global::$E_LOCAL_HEAP_CParticle
+01224590	initializer	-	stand-in or no label	_gapscan::sub_01224590
+012245e0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+012245f0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224600	initializer	-	stand-in or no label	_gapscan::sub_01224600
+01224620	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224630	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224640	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224650	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224660	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224670	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224680	initializer	SeaStaticMapBankFileName	both	_static_init::SeaStaticMapBankFileName
+012246a0	initializer	WaterStaticMapBankFileName	both	_static_init::WaterStaticMapBankFileName
+012246c0	initializer	CommonStaticMapHeaderEntryName	both	_static_init::CommonStaticMapHeaderEntryName
+012246e0	initializer	-	stand-in or no label	_gapscan::sub_012246e0
+01224730	initializer	-	stand-in or no label	_gapscan::sub_01224730
+01224780	initializer	-	stand-in or no label	_gapscan::sub_01224780
+012247d0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+012247e0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+012247f0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224800	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224810	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224820	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224830	initializer	-	stand-in or no label	_gapscan::sub_01224830
+01224850	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224860	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224870	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224880	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224890	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+012248a0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+012248b0	initializer	-	stand-in or no label	_gapscan::sub_012248b0
+012248d0	initializer	g_CStatic_0122ad80	stand-in or no label	_static_init::g_CStatic_0122ad80_0122ad80
+012248e0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+012248f0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224900	initializer	-	stand-in or no label	CEngineInternalPrimitiveBase::$E_CurrentInterpolationInfo
+01224910	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224920	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224930	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224940	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224950	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224960	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224970	initializer	-	stand-in or no label	_global::$E_TableBuilder
+01224980	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224990	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+012249a0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+012249b0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+012249c0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+012249d0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+012249e0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+012249f0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224a00	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224a10	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224a20	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224a30	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224a40	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224a50	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224a60	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224a70	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224a80	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224a90	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224aa0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224ab0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224ac0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224ad0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224ae0	initializer	WATER_MESH_VERT_SPAN_SINE	both	_static_init::WATER_MESH_VERT_SPAN_SINE
+01224af0	initializer	WATER_MESH_VERT_SPAN_COSINE	both	_static_init::WATER_MESH_VERT_SPAN_COSINE
+01224b00	initializer	g_CStatic_00c1c810	stand-in or no label	_static_init::g_CStatic_00c1c810_0143bafc
+01224b20	initializer	g_CStatic_00c1c810	stand-in or no label	_static_init::g_CStatic_00c1c810_0143bb14
+01224b40	initializer	-	stand-in or no label	_$E1 = dynamic initializer for 'g_DefaultAllocator_0143bb34'
+01224b60	initializer	g_CStatic_00c0bfe0	stand-in or no label	_static_init::g_CStatic_00c0bfe0_0143bb3c
+01224b80	initializer	g_CStatic_00c3c8a0	stand-in or no label	_static_init::g_CStatic_00c3c8a0_0143bc00
+01224ba0	initializer	g_CStatic_00c3d7d0	stand-in or no label	_static_init::g_CStatic_00c3d7d0_0143bb58
+01224bc0	initializer	g_AudioContext	neither	`dynamic initializer for 'g_AudioContext''
+01224be0	initializer	g_CStatic_00c5d0a0	stand-in or no label	_static_init::g_CStatic_00c5d0a0_0143bf88
+01224c00	initializer	g_CStatic_00c5d0a0	stand-in or no label	_static_init::g_CStatic_00c5d0a0_0143bf68
+01224c20	initializer	-	stand-in or no label	_global::$E_CpuDetect_01224c20
+01224c30	initializer	g_scaled	neither	_static_init::g_scaled_0143e8c4
+01224c40	initializer	g_scaled	neither	_static_init::g_scaled_0143e8c0
+01224c50	initializer	NullString	both	_static_init::CScriptThing::NullString
+01224c6d	initializer	-	stand-in or no label	_gapscan::sub_01224c6d
+01224c83	initializer	-	stand-in or no label	_gapscan::sub_01224c83
+01224c99	initializer	pGlobalScriptDef	both	`dynamic initializer for 'pGlobalScriptDef''
+01224ca5	initializer	-	stand-in or no label	_global::$E_GlobalConsoleCutsceneName
+01224cd0	initializer	g_CStatic_0122aeb0	stand-in or no label	_static_init::g_CStatic_0122aeb0_0122aeb0
+01224ce0	initializer	-	stand-in or no label	_global::$E1
+012288b0	atexit destructor	gIME	both	`dynamic atexit destructor for 'gIME''
+012289b0	atexit destructor	-	stand-in or no label	_global::_$E2
+01228af1	atexit destructor	PClass	both	CStartupDefinitionManager::`dynamic atexit destructor for 'PClass''
+01228b70	atexit destructor	-	stand-in or no label	CPlayerGui::DestroyPGuiDef
+01228ca0	atexit destructor	PClass	both	`dynamic atexit destructor for 'CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass''
+01228ce0	atexit destructor	TCsToBeRemoved	both	CThing::`dynamic atexit destructor for 'TCsToBeRemoved''
+01228d00	atexit destructor	-	stand-in or no label	_global::_$E2
+01228d40	atexit destructor	-	stand-in or no label	_global::_$E2
+01228d80	atexit destructor	-	stand-in or no label	_global::_$E2
+01228df0	atexit destructor	UIDsToReplaceWithUID	both	NThingManager::`dynamic atexit destructor for 'UIDsToReplaceWithUID''
+01228e44	atexit destructor	-	stand-in or no label	NUISystem::CList::`dynamic atexit destructor for 'GPreviousSelected'`
+01228ed8	atexit destructor	CrimeText	both	`anonymous namespace'::`dynamic atexit destructor for 'CrimeText''
+01229030	atexit destructor	-	stand-in or no label	`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAME
+01229060	atexit destructor	-	stand-in or no label	`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAME
+01229090	atexit destructor	-	stand-in or no label	_global::_$E2
+012290c0	atexit destructor	-	stand-in or no label	_unattributed::BinaryTree_RefcountedNode_Deleter_012290c0
+01229120	atexit destructor	-	stand-in or no label	_global::_$E2
+01229150	atexit destructor	no_text_entry	both	CTCTavernGame::SetStateAfterInstructions'::`5'::`dynamic atexit destructor for 'no_text_en
+01229160	atexit destructor	no_text_entry	both	CTCTavernGame::GetText'::`2'::`dynamic atexit destructor for 'no_text_entry''
+01229170	atexit destructor	-	stand-in or no label	_global::CCharString_Destructor_Stub3
+01229210	atexit destructor	-	stand-in or no label	_global::_$E2
+01229260	atexit destructor	GlobalUpdateTCs	both	CTCBase::`dynamic atexit destructor for 'GlobalUpdateTCs''
+01229280	atexit destructor	RegisteredActionEvents	both	CCreatureActionBase::`dynamic atexit destructor for 'RegisteredActionEvents''
+012292e0	atexit destructor	-	stand-in or no label	_unattributed::CSoundPair_Tree_Deleter_012292e0
+01229340	atexit destructor	-	stand-in or no label	`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAME
+01229370	atexit destructor	-	stand-in or no label	_global::_$E2
+01229390	atexit destructor	interpolated_theme	both	CEnvironment::RenderUpdate'::`5'::`dynamic atexit destructor for 'interpolated_theme''
+01229400	atexit destructor	PClass	both	CTBaseSingleton<CSkeletalMorphResourceManager>::`dynamic atexit destructor for 'PClass''
+01229630	atexit destructor	-	stand-in or no label	_global::_$E2
+01229a10	atexit destructor	s_NoGroupAnimFilter	neither	_global::`dynamic atexit destructor for 's_NoGroupAnimFilter_01382438''
+01229be0	atexit destructor	ActiveGossipCategories	both	CTCAIScratchpad::`dynamic atexit destructor for 'ActiveGossipCategories''
+01229c40	atexit destructor	IsGossipForPlayer	both	CTCAIScratchpad::`dynamic atexit destructor for 'IsGossipForPlayer''
+01229ca0	atexit destructor	Gossip	both	CTCAIScratchpad::`dynamic atexit destructor for 'Gossip''
+01229d00	atexit destructor	-	stand-in or no label	_unattributed::List_RecursiveDestroy_Deleter2_01229d00
+01229d60	atexit destructor	-	stand-in or no label	_unattributed::List_RecursiveDestroy_Deleter3_01229d60
+01229dd0	atexit destructor	no_text_entry	both	CTCBetting::GetText'::`2'::`dynamic atexit destructor for 'no_text_entry''
+01229de0	atexit destructor	no_text_entry	both	CTCOracleMinigame::GetTextWithNarrator'::`2'::`dynamic atexit destructor for 'no_text_entr
+01229e10	atexit destructor	no_text_entry	both	CTCFireheartMinigame::GetText'::`2'::`dynamic atexit destructor for 'no_text_entry''
+01229e80	atexit destructor	-	stand-in or no label	_unattributed::Cleanup_LTextTreeWalker_0_01229e80
+01229f30	atexit destructor	RegisteredHitLocationCodelets	both	`dynamic atexit destructor for 'NHitLocations::CHitLocation::RegisteredHitLocationCodelets
+01229fc0	atexit destructor	hit_pos	both	`dynamic atexit destructor for 'hit_pos''
+0122a010	atexit destructor	hit_dir	both	`dynamic atexit destructor for 'hit_dir''
+0122a0a0	atexit destructor	IsValidPredicates	both	`dynamic atexit destructor for 'CCombatSequenceBase::IsValidPredicates''
+0122a100	atexit destructor	OnStartModules	both	`dynamic atexit destructor for 'CCombatSequenceBase::OnStartModules''
+0122a160	atexit destructor	OnStopModules	both	`dynamic atexit destructor for 'CCombatSequenceBase::OnStopModules''
+0122a200	atexit destructor	GlobalList	both	LHNetworkLib::LSocket::`dynamic atexit destructor for 'GlobalList''
+0122a20a	atexit destructor	-	stand-in or no label	CAIBrain::DestroyStateGroupInfo
+0122a4f0	atexit destructor	-	stand-in or no label	_unattributed::Cleanup_LTextTreeWalker_5_0122a4f0
+0122a550	atexit destructor	-	stand-in or no label	CWideString::DestroyNullString
+0122a5e0	atexit destructor	NullString	both	CCharString::`dynamic atexit destructor for 'NullString''
+0122a600	atexit destructor	GFontTextureCache	both	`dynamic atexit destructor for 'GFontTextureCache''
+0122a610	atexit destructor	-	stand-in or no label	NStreamingFontBankGlobals::DestroyPendingLoadedGlyphs
+0122a6c0	atexit destructor	PlayerFont	both	CXMVPlayer::`dynamic atexit destructor for 'PlayerFont''
+0122a790	atexit destructor	LogFile	both	NProfileTimer::`dynamic atexit destructor for 'LogFile'' (TU-local _$E2 of the 0x01224100 
+0122a7c0	atexit destructor	-	stand-in or no label	_unattributed::Cleanup_LTextTreeWalker_6_0122a7c0
+0122a940	atexit destructor	-	stand-in or no label	$E2
+0122a9a0	atexit destructor	-	stand-in or no label	CMemoryAllocator::DestroyDeallocator
+0122aa40	atexit destructor	-	stand-in or no label	_global::FreeGlobal_0x13d2770_0122aa40
+0122ab10	atexit destructor	MatrixBufferPool	both	`dynamic atexit destructor for 'MatrixBufferPool''
+0122ab30	atexit destructor	VectorBufferPool	both	`dynamic atexit destructor for 'VectorBufferPool''
+0122ab50	atexit destructor	GroupVectorBufferPool	both	`dynamic atexit destructor for 'GroupVectorBufferPool''
+0122ad60	atexit destructor	-	stand-in or no label	_global::_$E2
+0122ad80	atexit destructor	-	stand-in or no label	_global::_$E2
+0122adb0	atexit destructor	-	stand-in or no label	_global::_$E2
+0122ae7e	atexit destructor	pGlobalScriptDef	both	`dynamic atexit destructor for 'pGlobalScriptDef''

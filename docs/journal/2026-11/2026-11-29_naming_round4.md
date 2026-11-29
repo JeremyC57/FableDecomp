@@ -180,3 +180,24 @@ cut_oracle) are now committed.
 **HP3 landed:** 3 headers, 6 units, 16 rows. CUserProfileManager's header body was right all along (RHP3-1: a mode-only copy).
 FreeBuffer moved into its header, plus IsShieldActive, the CWorldMap protected trio and UpdateFogColour. agree_pdb 31,473, 0 new
 splits once 0x00507C30's three table lines were rewitnessed. bgtree_private is held: 0x00BF8810 has never matched (FINDINGS_LOG).
+
+**NF497 landed** (8 rows, 5 addresses closed); b4, the R496-3 pilot, is held (R497-2). The plan was rewritten to cover the whole queue
+(owner request): end states, packages, phases, lanes, stop rules, budget.
+
+**NF498 (Phase 0) measured the queue** (pending/2026-11-29_nf498_handback/).
+- **Partition:** twelve streams sum to the 21,499 open addresses. The plan's package table is now these streams.
+- **Scripted-ready:** about 1,750 member renames (1,244 split_fixable, 508 RTTI), not 3,500.
+- **T1:** only 60 are ready. The other T1 addresses sit behind T3 port lines or held binders.
+- **Stale T3 lines:** 408.
+- **The 485-address shared name** is `_$E1`, the per-TU dynamic initializer, and is correct.
+- **Committed rtti-vtables.tsv:** byte-identical to its generator's output. The tracker does not read it. The full slot list (74,922
+  slots) is what the slot checks need.
+- **Landed:** one Leaf row, 0x00C6BE60. It is re-based as a one-source SDK name (R498-6). 0 new splits.
+- **Rulings R498-1..10** (advisor; in BRIEF_NF_BATCH.md):
+  - toolchain stubs get no Leaf lines; the tracker reads their claim line;
+  - `_$E<n>` counts as done only when its datum is agree_pdb;
+  - fold multi-PDB pairs only after compiling every pair;
+  - close the 304 binder T3 lines after a mechanical check;
+  - the stand-in pattern is anchored to the row's own address.
+- **Coordinator to-do:** the four tracker rules go in one `tools:` commit with a per-rule trkcmp.
+- **NF499** launched: the member-rename generator pilot, the T1-ready wave, and vftable-unit evidence for the 917 deleting destructors.

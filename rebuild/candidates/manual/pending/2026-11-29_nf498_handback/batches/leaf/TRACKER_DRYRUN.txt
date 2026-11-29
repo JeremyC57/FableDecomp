@@ -1,0 +1,10 @@
+unmeasured         -> agree_std          75
+unmeasured         -> agree_unverified   6
+unmeasured         -> agree_pdb          3
+new splits: 0
+   00ca61a0	unmeasured	agree_unverified	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z (self)
+   00ca61b0	unmeasured	agree_unverified	?AddRef@CBaseInputPin@@WIM@AGKXZ (self)
+   00ca61c0	unmeasured	agree_unverified	?Release@CBaseInputPin@@WIM@AGKXZ (self)
+   00ca7d60	unmeasured	agree_unverified	?NonDelegatingAddRef@CBasePin@@UAGKXZ (self)
+   00caa750	unmeasured	agree_unverified	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z (self)
+   00caa760	unmeasured	agree_unverified	?AddRef@CDynamicOutputPin@@WJE@AGKXZ (self)

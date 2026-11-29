@@ -597,3 +597,24 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - SAL_ROUND: an S member may grade a static leaf, once s_unit_check's DEF test is changed under a planted control. A TU-local
       callee keeps one table line in the object's spelling. The unit goes through the SalMath.h opt-in and covers the whole SalFrame
       object (0x00C6B240 / 260 / 3A0 / 490 / 5D0). Test first that every table witness of 0x00C6B240 lies inside that object.
+  - **R498 (NF498, Phase 0 measurement):**
+    - R498-1: commit the full RTTI slot list (`rtti-vtables-full.tsv`, 74,922 vftable x slot pairs) with the `FABLE_EXE` / `RTTI_OUT`
+      patch of `crawl/rtti.py`, as one `tools:` commit, after the coordinator reproduces the committed file byte for byte. The R488-3 /
+      R490-4 inherited-slot checks read the full list.
+    - R498-2: a `_$E<n>` self (dynamic initializer / atexit thunk) counts as done only when the datum's own address is agree_pdb in the
+      tracker, not when the catalog label merely reads right. A planted stand-in datum must stay open.
+    - R498-3: toolchain_library stubs get no Leaf lines. The tracker reads the symbol from the `// Toolchain-library:` line, only for
+      rows graded `toolchain_library`.
+    - R498-4: two import thunks for one import are exempt from the shared-name rule, only when both jump through the same import slot.
+    - R498-5: no fold sampling. Compile every split_pdb_multi pair, and accept a fold only where the two bodies grade equal. Identity
+      conflicts and 0x0052C7E0 go to the research holds.
+    - R498-6: an SDK symbol is one source. With the retail caller's binding (not a name source), it is a registered best guess
+      (`one-source:gamecoda-sdk`), not proven.
+    - R498-7: the T1 tier stays. SUMMARY gains a T1-ready count.
+    - R498-8: close the 304 `stale:done_binder` T3 lines once every named address is checked absent from OPEN.tsv at HEAD. The closed
+      lines are kept in a file so a close can be undone. The 98 `stale:done_other` lines wait for a per-line check.
+    - R498-9: widen the stand-in pattern only where the hex digits equal the row's own address or its bound target's. trkcmp must show
+      only agree_unverified addresses moving.
+    - R498-10: a landed row that grades DIFFER on the lane holds its Leaf. Before any repair pass, check the 24 were graded with their
+      catalog flags and toolset (FINDINGS_LOG).
+    - The tracker changes (R498-2, -3, -4, -9) land in one `tools:` commit, apart from any landing, with a per-rule trkcmp in the journal.

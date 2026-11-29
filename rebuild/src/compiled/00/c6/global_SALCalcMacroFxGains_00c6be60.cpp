@@ -1,3 +1,4 @@
+// Leaf: ?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z
 #include <math.h>
 // SAL_CalcMacroFxGains -- descriptive, not a PDB name. The landed caller CSalSw3DVoice::CalcParams 0x00C54C10
 // already binds ?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z. No symbol in Ego_r or FableWin.

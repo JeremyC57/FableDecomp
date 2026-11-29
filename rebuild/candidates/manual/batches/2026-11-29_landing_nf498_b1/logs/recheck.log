@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c6be60   WARN RELOC_ALIAS: __CIpow -> 00bfeb40 is the import thunk 'MSVCR71.DLL::_CIpow'
+00c6be60   RELOCATION_MATCH PASS   SAL_CalcMacroFxGains
+
+WINS: 1
+  00c6be60 RELOCATION_MATCH _global::?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c6be60	ACCEPT	(no Leaf line; recheck leaf SAL_CalcMacroFxGains)	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	NF498 leaf b1: comment-only `// Leaf:` line naming the graded symbol; vland HEAD RELOCATION_MATCH PASS / new RELOCATION_MATCH PASS; objgate ALL_EQ (every non-debug section, relocations by name, external symbols, .drectve); graded symbol == Leaf; symbol == the GameCODA SDK CODAApi.lib name and the landed caller 0x00C54C10 binding; tracker 0 moves (already measured through its caller)

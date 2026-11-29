@@ -1692,3 +1692,8 @@ against CODAApi.lib, or stay compiled C++?
   candidate 22 (handoff archive: harness PASS/4), grades DIFFER(794v912) on HEAD (`vland --recheck-landed`). It has never matched. HP3's
   bgtree_private unit (0x00BF6530 / 0x00BF65B0 / 0x00BF8030 / 0x00BF8810, with the background-tree header's LOADTASKS_PRIVATE opt-in) is
   held, because 0x00BF8810 calls the old spellings. The DIFFER is the work item (booked for HP4).
+- 2026-11-29 (NF498, R498-10): 24 landed rows grade DIFFER on the lane and are recorded DIFFER in self_symbols.tsv. NF498 re-graded 7
+  at HEAD and all 7 still DIFFER. One example: 0x00BF4570's row moves retail's body into candidates/*.h helpers and grades 316 v 4431.
+  The 2026-11-23 measurement already lists 0x0082E3D0, 0x0082E420 and 0x008ED590. They hold their Leaf lines.
+  Before any repair pass, check whether these rows were graded with their catalog flags and toolset; the size gap looks like a
+  grading-setup problem. The list is pending/2026-11-29_nf498_handback/batches/leaf/HELD.tsv.
