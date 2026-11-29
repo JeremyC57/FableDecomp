@@ -535,3 +535,17 @@ the retry. Per batch, each compared with the one before:
   4. 0x007232E0's direct call to 0x006B0780.
 - **For the next naming brief (NF509):** the held letter rows in LETTERS.md that derive from CTCPhysicsBase are now script work under
   the new opt-in.
+
+**NF508 landed** (`batches/2026-11-29_landing_nf508_{tav,v6,p4}/`, rulings R508-1..5): 8 rows, 2 moves; agree_pdb 31,893.
+- **Census:** the sound-list census (R508-2) cut the tavern class's 9,429-row census to 293 rows (about 15 minutes). The control on the
+  246-row V5 set matched exactly.
+- **TAV:** 0x005EA010 with its five callers. **V6:** 0x008EA220. **P4:** the CDriveManager PClass reader; its table line was
+  re-witnessed and the datum stays split. T3 nf297 was pulled and restored.
+- **Held:**
+  - 0x007498E0: its own stand-in GetDef copy (R502-2; HP16).
+  - The destructor pilot 0x009D5EE0: D-e, which becomes an Option S unit (R508-4; NF509 item 2).
+  - 0x009A60D0: it needs a header-lane Reset body.
+- **pk leaf audit (R508-5):** every saved pk TSV was checked. 6 landed rows had been judged on a wrong leaf; rerun with `--leaf`, all
+  are clean (`batches/2026-11-29_research_r502_copies/leaf_audit/`).
+- **NF509 launched:** 0x00B7F3B0 first, then the 0x009D5EE0 Option S destructor unit, the CTCPhysicsBase-derived held letters (if five
+  or more), and the vorbis_ftoi static unit.

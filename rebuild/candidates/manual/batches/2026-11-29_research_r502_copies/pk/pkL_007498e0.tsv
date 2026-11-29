@@ -1,5 +1,5 @@
-# leaf ?OnCreate@CTCNoise@@QAEXXZ
-# leaf ?OnCreate@CTCNoise@@QAEXXZ  source_a=yes  
+# leaf ?OnCreate@CTCNoise@@UAEXXZ
+# leaf ?OnCreate@CTCNoise@@UAEXXZ  source_a=yes  
 NEQ	NEQ	00749ac0	a,b	strong	25	108	y	y	?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCThingNoiseDef@@@@@Z
 NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
 NEQ	NEQ	004537e9	b	pickany	39	39	n	n	??4CTCNoiseDef@@QAEAAV0@ABV0@@Z
