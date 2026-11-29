@@ -64,7 +64,7 @@ CSystemManager* __fastcall GFGetSystemManager();            // 0x009A4EC0
 void __fastcall GFABoxToVBox(const C2DBoxF& abox, C2DBoxF& vbox);   // 0x009E2020
 
 class CFontBank;
-extern CFontBank* g_pSubtitleFont;                          // 0x013CA7F8
+#include "engine/CCountedPointer.h"
 bool __fastcall FormatTextForVWindow(const C2DBoxF& box, const CFontBank& font, const CWideString& text,
                                      CWideString& outText, C2DBoxF& outBox);   // 0x009BC9D0
 void __fastcall DisplayCenteredText(const CFontBank& font, const CWideString& text, const C2DBoxF& box);   // 0x009BCA20
@@ -135,6 +135,9 @@ public:
     C2DBoxF              VSubtitleWindow;                   // +0x18
     long                 FrameCounter;                      // +0x28
     void Play(float time, bool display);
+protected:
+    static CCountedPointer<CFontBank> PFont;                // 0x013CA7F8 (Ego_r / FableWin protected static)
+public:
 };
 
 // Literal (NF420, 2026-11-25): made-up data symbol(s) replaced by retail's pooled literal (/GF-merged ??_C@) at each use site:
@@ -153,7 +156,7 @@ void CMovieSubtitles::Play(float time, bool display)
         if (!IsSubtitleTime) {
             if (time >= subtitle.StartTime) {
                 IsSubtitleTime = true;
-                const CFontBank& font = *g_pSubtitleFont;
+                const CFontBank& font = *PFont;
                 C2DBoxF box;
                 FormatTextForVWindow(VSubtitleWindow, font, subtitle.TextEntry->GetText(), FormattedText, box);
                 CASoundBank* bank = PSoundManager->GetPSoundBank(subtitle.TextEntry->BankName);
@@ -175,6 +178,10 @@ void CMovieSubtitles::Play(float time, bool display)
         }
     }
     if (IsSubtitleTime && display)
-        DisplayCenteredText(*g_pSubtitleFont, FormattedText, VSubtitleWindow);
+        DisplayCenteredText(*PFont, FormattedText, VSubtitleWindow);
     ++FrameCounter;
 }
+// Naming (NF504 item 3a, F503-1): the stand-in global ?g_pSubtitleFont@@3PAVCFontBank@@A respelled onto the datum's PDB name
+//   ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A (0x013CA7F8; NF503 t2 unit 0x01224080 / 0x0122A700 defines it): a
+//   protected static member of the local CMovieSubtitles model (R481-6, non-virtual), typed by engine/CCountedPointer.h; `*PFont` is
+//   the header's operator* (`*Data`, Data at +0), the same load the stand-in pointer made.

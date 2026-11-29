@@ -66,15 +66,12 @@ typedef NParticleEngine::CParticleEmitter CEmitter;
 
 struct SCountBlock;
 
-struct CParticleEmitterDatabase {
-    CEmitter* GetEmitterTemplate(long handle, bool flag);    // 0x00AE89E0 (Ego_r.pdb: second parameter bool)
-};
-struct CEmitterDatabasePointer {                   // static CCountedPointer<CParticleEmitterDatabase>
-    CParticleEmitterDatabase* Object;
-    SCountBlock*              Block;
-    CParticleEmitterDatabase* operator->() const { return Object; }
-};
-extern CEmitterDatabasePointer g_ParticleEmitterDatabase;   // 0x013D2E14
+#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE
+#include "engine/CCountedPointer.h"
+#include "engine/CParticleEmitterDatabase.h"
+namespace NParticleEngine {
+extern CCountedPointer<CParticleEmitterDatabase> PEmitterDatabase;   // 0x013D2E14
+}
 struct CEmitterPointer {                           // CCountedPointer<CParticleEmitter>
     CEmitter*    Object;
     SCountBlock* Block;
@@ -121,7 +118,7 @@ class CParticleEmitterManager { public:
 CEmitter* NParticleEngine::CParticleEmitterManager::CreateEmitter(long handle, const C3DVector& position, bool flag, const CRightHandedSet& orientation)
 {
     CEmitter* result;
-    CEmitter* emitterTemplate = g_ParticleEmitterDatabase->GetEmitterTemplate(handle, flag);
+    CEmitter* emitterTemplate = NParticleEngine::PEmitterDatabase->GetEmitterTemplate(handle, flag);
     result = 0;
     if (emitterTemplate && emitterTemplate->ShouldSpawn(position) && !emitterTemplate->Is2D()) {
         CEmitterPointer emitter(emitterTemplate->DatabaseClone());
@@ -133,3 +130,8 @@ CEmitter* NParticleEngine::CParticleEmitterManager::CreateEmitter(long handle, c
     }
     return result;
 }
+// Naming (NF504 item 3a, F503-1): the stand-in static ?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A (and its stand-in
+//   CEmitterDatabasePointer / global CParticleEmitterDatabase models) respelled onto the datum's PDB name
+//   ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A (0x013D2E14; NF503 t2 unit
+//   0x012244B0 / 0x0122AB70 defines it) through engine/CCountedPointer.h and engine/CParticleEmitterDatabase.h (opt-in GETEMITTERTEMPLATE,
+//   the 0x00AEB790 form): GetEmitterTemplate now binds its PDB name ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z.

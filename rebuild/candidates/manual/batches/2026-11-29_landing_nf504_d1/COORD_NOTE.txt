@@ -1,0 +1,1 @@
+0x009BD910: land_scripted held it on LINK_FAIL because it copies rows/ only, not tests/. The coordinator copied NF504's row and edited test (R504-4: the test diff touches only the datum's declaration, definition and a fixture that sets the protected static), regraded RELOCATION_MATCH PASS, and applied its table delete by hand (HAND_TABLE_CHANGES.tsv).

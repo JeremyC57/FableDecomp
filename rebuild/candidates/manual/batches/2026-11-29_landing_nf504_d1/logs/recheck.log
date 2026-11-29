@@ -1,0 +1,30 @@
+addr       parity           behav  name
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+009bd910   WARN SHARED_HEADER_AVAILABLE CMovieSubtitles (engine/CMovieSubtitles.h)
+009bd910   RELOCATION_MATCH LINK_FAIL Play
+00aeb6d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00aeb6d0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00aeb6d0   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00aeb6d0   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+00aeb6d0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aeb6d0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+00aeb6d0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00aeb6d0   WARN RELOC_NAME: ??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z -> 00ae9450 labelled 'CCountedPointer<NParticleEngine::CParticleEmitter>::CCountedPointer'
+00aeb6d0   WARN RELOC_NAME: ??1CEmitterPointer@@QAE@XZ -> 00ae94a0 labelled 'CCountedPointer<NParticleEngine::CParticleEmitter>::~CCountedPointer'
+00aeb6d0   RELOCATION_MATCH PASS   CreateEmitter
+00aeb850   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00aeb850   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00aeb850   RELOCATION_MATCH PASS   CreateInterpolatedEmitter
+00aeb8c0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00aeb8c0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00aeb8c0   RELOCATION_MATCH PASS   CreateInterpolatedEmitter
+
+WINS: 3
+  00aeb6d0 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z
+  00aeb850 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@JMABVC3DVector@@ABVCRightHandedSet@@_N@Z
+  00aeb8c0 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JJMABVC3DVector@@ABVCRightHandedSet@@_N@Z

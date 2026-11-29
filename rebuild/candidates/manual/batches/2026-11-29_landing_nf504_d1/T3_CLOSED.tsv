@@ -1,0 +1,2 @@
+tag	address	reason	unit
+nf298	0x00ae89e0	entry 64 (ENTRIES line 65): pulled ahead (stale-witness scan over all 535 entries: the stand-in and the PDB line share a witness). STALE: the witness object binds only the PDB spelling; stand-in line deleted; the delete is CONDITIONAL: 0x00AEB8C0 (compiled) binds the other J_N stand-in, and 0x00AEB6	NF298 done-partial (conditional)

@@ -13,16 +13,12 @@
 class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
 namespace NParticleEngine { class CParticleEmitter; }
 typedef NParticleEngine::CParticleEmitter CParticleEmitter;
-struct CParticleEmitterDatabase {
-    CParticleEmitter* GetEmitterTemplate(long handle, bool flag);   // 0x00AE89E0
-};
-struct SCountBlock;
-struct CEmitterDatabasePointer {           // static CCountedPointer<CParticleEmitterDatabase>
-    CParticleEmitterDatabase* Object;
-    SCountBlock*              Block;
-    CParticleEmitterDatabase* operator->() const { return Object; }
-};
-extern CEmitterDatabasePointer g_ParticleEmitterDatabase;   // 0x013D2E14
+#define FABLE_RETAIL_CPARTICLEEMITTERDATABASE_GETEMITTERTEMPLATE
+#include "engine/CCountedPointer.h"
+#include "engine/CParticleEmitterDatabase.h"
+namespace NParticleEngine {
+extern CCountedPointer<CParticleEmitterDatabase> PEmitterDatabase;   // 0x013D2E14
+}
 // NF158 (q4754 / q4954 family): in-place respell of the row's existing local model (same class token, now `class` in its PDB
 //   namespace NParticleEngine) with the Ego_r.pdb / FableWin.pdb overload signatures (the emitters of 0x00AEB600 / 0x00AEB850 are
 //   const): 0x00AEB6D0 Ego_r 0x00AAF9C0 / FableWin 0x02EF5EF0, 0x00AEB600 Ego_r 0x00AAF8F0 / FableWin 0x02EF5C00, 0x00AEB850 Ego_r
@@ -44,8 +40,13 @@ CParticleEmitter* NParticleEngine::CParticleEmitterManager::CreateInterpolatedEm
 {
     if (interpolate >= 1.0f)
         return CreateEmitter(toHandle, position, flag, orientation);
-    const CParticleEmitter* to = g_ParticleEmitterDatabase->GetEmitterTemplate(toHandle, flag);
+    const CParticleEmitter* to = NParticleEngine::PEmitterDatabase->GetEmitterTemplate(toHandle, flag);
     if (to)
         return CreateInterpolatedEmitter(from, to, interpolate, position, orientation);
     return 0;
 }
+// Naming (NF504 item 3a, F503-1): the stand-in static ?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A (and its stand-in
+//   CEmitterDatabasePointer / global CParticleEmitterDatabase models) respelled onto the datum's PDB name
+//   ?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A (0x013D2E14; NF503 t2 unit
+//   0x012244B0 / 0x0122AB70 defines it) through engine/CCountedPointer.h and engine/CParticleEmitterDatabase.h (opt-in GETEMITTERTEMPLATE,
+//   the 0x00AEB790 form): GetEmitterTemplate now binds its PDB name ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z.

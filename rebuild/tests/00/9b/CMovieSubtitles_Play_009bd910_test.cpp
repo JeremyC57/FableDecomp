@@ -74,7 +74,7 @@ CSystemManager* __fastcall GFGetSystemManager();            // 0x009A4EC0
 void __fastcall GFABoxToVBox(const C2DBoxF& abox, C2DBoxF& vbox);   // 0x009E2020
 
 class CFontBank;
-extern CFontBank* g_pSubtitleFont;                          // 0x013CA7F8
+#include "engine/CCountedPointer.h"
 bool __fastcall FormatTextForVWindow(const C2DBoxF& box, const CFontBank& font, const CWideString& text,
                                      CWideString& outText, C2DBoxF& outBox);   // 0x009BC9D0
 void __fastcall DisplayCenteredText(const CFontBank& font, const CWideString& text, const C2DBoxF& box);   // 0x009BCA20
@@ -145,6 +145,9 @@ public:
     C2DBoxF              VSubtitleWindow;                   // +0x18
     long                 FrameCounter;                      // +0x28
     void Play(float time, bool display);
+protected:
+    static CCountedPointer<CFontBank> PFont;                // 0x013CA7F8 (Ego_r / FableWin protected static)
+public:
 };
 
 
@@ -159,7 +162,8 @@ static double g_dispRaw[1]; static double g_sysRaw[0x68 / 8];
 CSystemManager* __fastcall GFGetSystemManager() { return (CSystemManager*)g_sysRaw; }
 const C2DExtentsI CDisplayManager::GetRenderTargetDimensions() { C2DExtentsI d; d.Width = 1000; d.Height = 800; return d; }
 void __fastcall GFABoxToVBox(const C2DBoxF& abox, C2DBoxF& vbox) { vbox = abox; }
-CFontBank* g_pSubtitleFont = (CFontBank*)g_dispRaw;
+CCountedPointer<CFontBank> CMovieSubtitles::PFont;   // NF504: the row binds the PDB static (was the stand-in g_pSubtitleFont)
+struct NF504_PFontFixture : CMovieSubtitles { static void Set(void* p) { PFont.Data = (CFontBank*)p; } };
 static unsigned short kText[] = { 'H', 'i', 0 };
 CWideString NGameText::CTextEntry::GetText() const { CWideString w; w.PStringData = kText; return w; }
 bool __fastcall FormatTextForVWindow(const C2DBoxF& box, const CFontBank&, const CWideString& text, CWideString& outText, C2DBoxF&)
@@ -186,6 +190,7 @@ int main()
     g_mgrVtbl[9] = (void*)NF420_Get2DEmitter; gEmitterVtbl[3] = (void*)NF420_PlaySample;
     void* mgr[0x50 / 4] = { g_mgrVtbl };
     *(void**)((unsigned char*)g_sysRaw + 0x60) = g_dispRaw;
+    NF504_PFontFixture::Set(g_dispRaw);
     static char bankName[] = "BANK_A", soundName[] = "VOICE_1";
     static unsigned char entry[0x28]; *(char**)(entry + 0x1c) = bankName; *(char**)(entry + 0x24) = soundName;
     static unsigned char node[0x8 + 0x1c]; static void* sentinel[2];

@@ -12706,7 +12706,6 @@ __imp__GetDiskFreeSpaceExW@16	0143fdb0	00999ab0
 ??$__make_heap@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@U12@H@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@0PAH@Z	009b8820	009b9030
 ??$__pop_heap@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@U12@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@H@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@00U10@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@PAH@Z	009b8770	009b9030
 ??$sort_heap@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z	009b8ca0	009b9030
-?g_pSubtitleFont@@3PAVCFontBank@@A	013ca7f8	009bd910
 ?pop_front@?$list@UCSubTitle@@@std@@QAEXXZ	009be100	009bd910
 ?_M_erase@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCDisplayModeDesc@@@2@@Z	009c1dc0	009c02d0
 ?erase@?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAEPAVCDisplayModeDesc@@PAV3@0@Z	009c2680	009c02d0
@@ -35153,8 +35152,6 @@ _ONE_OVER_360	01238e00	00878b60
 ?GetEmitterSpacing@CExplosionDef@@QBEMM@Z	0080c190	0080d0b0
 ?push_back@CEmitterVector@@QAEXABUSEmitter@@@Z	00789515	0080d0b0
 ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z	00aeb600	00aeb850
-?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@J_N@Z	00ae89e0	00aeb850
-?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A	013d2e14	00aeb850
 ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@JMABVC3DVector@@ABVCRightHandedSet@@_N@Z	00aeb850	00aeb8c0
 ??0CEnginePrimitiveSpriteTrail@@QAE@XZ	00b09f90	00b09360
 ??_7CPSCSingleSprite@NParticleEngine@@6B@	0129fb84	00b09360

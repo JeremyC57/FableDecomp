@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?g_ParticleEmitterDatabase@@3UCEmitterDatabasePointer@@A	013d2e14	00aeb850	NF504 d1: the row now binds the PDB datum (pair witnessed by 00aebe20; this witness goes to DATUM_WITNESSES, R501-1)
+delete	?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@J_N@Z	00ae89e0	00aeb850	NF504 d1: the row now binds ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z (pair witnessed by 00aeabe0); nf298's conditional delete (0x00AEB6D0 / 0x00AEB8C0 move with it)

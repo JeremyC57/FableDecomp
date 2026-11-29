@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_pSubtitleFont@@3PAVCFontBank@@A	013ca7f8	009bd910	NF504 d1: the row now binds the PDB datum ?PFont@CMovieSubtitles@@1V?$CCountedPointer@VCFontBank@@@@A (pair witnessed by 009bcef0; this witness goes to DATUM_WITNESSES, R501-1)
