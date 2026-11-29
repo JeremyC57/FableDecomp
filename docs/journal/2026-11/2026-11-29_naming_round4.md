@@ -282,3 +282,4 @@ baseline at the same commit; 0 new splits each and combined.
 - **Change:** the header lane's standing order becomes scripted local-model ports. HP7 launched on that.
 - **New coordinator tool:** `coordinator/defcheck.py`, for `??_7` definers and the R499-2 callee check, with a planted control.
 - **R501-3 fold list landed:** `rebuild/oracles/fold_list.tsv` (0x00A01C10). The two PDB-named bodies compile to the same 52 bytes and relocations and both grade at 0x00A01C10. Exactly one move: split_pdb_multi -> split_fixable (T1); the control (patch with no list) moves nothing.
+- **R501-1 sidecar landed:** `rebuild/oracles/datum_witnesses.tsv` (28 lines, NF501 w2). The tracker reads each covered `_$E` row's datums from it and checks each row's hash. Exactly the 28 close (standin -> agree_std). Planted controls: a stand-in datum line (0x012245F0), a wrong symbol (0x01219F00) and a stale hash (0x01219FE0) each keep their row open, and nothing else moves.

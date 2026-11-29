@@ -525,9 +525,36 @@ def main():
             for s2, callers in sps.items():
                 if _DATA_SYM.match(s2):
                     for c2 in callers: datums[c2].add(t2)
+        # R501-1: the datum-witness sidecar (rebuild/oracles/datum_witnesses.tsv `row  datum_target  symbol  row_sha1`). The table keeps
+        # one witness per (symbol, target), so a row whose datum pair is witnessed by another row shows no datum here. A sidecar line
+        # lists one datum the row's compiled leaf binds, and every datum of a covered row is listed. A covered row closes only when every
+        # listed datum is agree_pdb under that exact symbol. Lines whose hash no longer matches the row's text are ignored (the row changed).
+        side = collections.defaultdict(list)
+        _sp = P("rebuild", "oracles", "datum_witnesses.tsv")
+        if os.path.exists(_sp):
+            import hashlib
+            _h = {}
+            for _l in open(_sp, encoding="utf-8").read().splitlines()[1:]:
+                _x = _l.split("\t")
+                if len(_x) < 4 or not _x[0].strip(): continue
+                _r = _x[0].strip().lower().replace("0x", "").zfill(8)
+                if _r not in _h:
+                    try:
+                        with open(P("rebuild", "src", "compiled", ent[_r]["Source"]), "rb") as _f: _h[_r] = hashlib.sha1(_f.read()).hexdigest()
+                    except (KeyError, OSError):
+                        _h[_r] = ""
+                if _h[_r] and _h[_r] == _x[3].strip():
+                    side[_r].append((_x[1].strip().lower().replace("0x", "").zfill(8), norm(_x[2].strip())))
+        def _agrees(d, s=None):
+            r = rec.get(d, {})
+            return r.get("status") == "agree_pdb" and (s is None or r.get("pdb_spelling") == s)
         for s2, ts in single.items():
             if not _E_THUNK.match(s2): continue
             for t2 in ts:
+                if t2 in side:
+                    if all(_agrees(d, s) for d, s in side[t2]):
+                        e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"
+                    continue
                 ds = datums.get(t2, set())
                 if ds and all(rec.get(d, {}).get("status") == "agree_pdb" for d in ds):
                     e_done.add(t2); rec[t2].update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"
