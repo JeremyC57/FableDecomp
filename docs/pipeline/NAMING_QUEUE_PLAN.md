@@ -55,7 +55,7 @@ NF498's twelve streams (`pending/2026-11-29_nf498_handback/STREAMS.md`, `FAMILIE
 | 5 | STL instances (C2) | 2,486 | not screened | 1 (agree_std) | name derived from the element type | a proof rule for the element type (2,212 identity) |
 | 6 | Invented templates (C3) | 765 | 0 | 1 or 2 | one identity ruling each, then generate | 645 shared made-up names (AutoTinyCountedHandle::Reset 279, CIVCP::Release 157, ...) |
 | 7 | Engine function templates (C4) | 217 | 0 | 1 | the template argument (`??$GetDef` / `Transfer` / `GFSerialise*`) | 209 identity |
-| 8 | Placeholder and unclassed (D) | 6,219 | 0 (382 by counting) | 1, else 2 | PDB object order and size (the R497-1 method); else unify | 4,893 identity; 1,114 shared names; `_$E1` / `_$E2` close by the R498-2 tracker rule |
+| 8 | Placeholder and unclassed (D) | 6,219 | 0 (382 by counting) | 1, else 2 | PDB object order and size (the R497-1 method); else unify | 4,893 identity; 1,114 shared names; `_$E1` / `_$E2` close by the R498-2 tracker rule (78 closed; of the 472 still open, 253 have no datum line in the binding table, a scripted witness pass, and 219 bind a datum not yet agree_pdb) |
 | 9 | split_fixable units (E) | 2,183 | 1,244 | 1 | the member-rename generator (NF499 pilot), then unit_fix waves | 496 class moves (header lane); 328 T3 |
 | 10 | libpk / GameCODA (F) | 2,957 | 0 | 2 | match CODAApi.lib members by order and size | 2,583 identity; 79 SDK matches among the unverified |
 | 11 | Class rulings (G) | 141 | 0 | 1 | compile every split_pdb_multi pair; accept equal-grading folds (R498-5) | 13 unchecked pairs; 2 identity conflicts and 0x0052C7E0 to holds |
