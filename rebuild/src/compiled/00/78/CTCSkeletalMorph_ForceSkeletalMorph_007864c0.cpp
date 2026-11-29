@@ -13,6 +13,7 @@
 //   stores binds ?DeleteData@?$CCountedPointer@VC3DSkeletalMorphParameter@@@@SIXPAX@Z (FableWin.pdb 0x02664170, retail 0x00786A30) as in the
 //   sibling CalculateSkeletalMorph 0x00786700. Were local CCPPointerInfo / CCountedPointer<T> models and the stand-in deleter Destroy_00786a30.
 //   The local C3DSkeletalMorphParameter / C3DSkeletalMorph / CTCSkeletalMorph models are pre-existing.
+// Naming (NF491 sr491): self ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXPAVC3DSkeletalMorphTarget@@@Z -> ?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXABVC3DSkeletalMorphTarget@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/CCountedPointer.h"
 class C3DSkeletalMorphTarget;
 class C3DSkeletalMorphParameter { public:
@@ -34,14 +35,14 @@ class CTCSkeletalMorph { public:
     unsigned char _pad0d[0x10 - 0x0d];
     unsigned char Morphs[0xc];                          // +0x10 CArray<CTCSkeletalMorph::CSkeletalMorph>
     CCountedPointer<C3DSkeletalMorph> PSkeletalMorph;   // +0x1c
-    void ForceSkeletalMorph(C3DSkeletalMorphTarget* target);
+    void ForceSkeletalMorph(const C3DSkeletalMorphTarget& target);
 };
 
-void CTCSkeletalMorph::ForceSkeletalMorph(C3DSkeletalMorphTarget* target)
+void CTCSkeletalMorph::ForceSkeletalMorph(const C3DSkeletalMorphTarget& target)
 {
     Changed = false;
     PSkeletalMorph->Reset();
-    CCountedPointer<C3DSkeletalMorphParameter> parameter(new C3DSkeletalMorphParameter(*target));
+    CCountedPointer<C3DSkeletalMorphParameter> parameter(new C3DSkeletalMorphParameter(target));
     PSkeletalMorph->AddMorphParameter(parameter);
     parameter->SetCurrentValue(1.0f);
     PSkeletalMorph->NotifyParamUpdate();

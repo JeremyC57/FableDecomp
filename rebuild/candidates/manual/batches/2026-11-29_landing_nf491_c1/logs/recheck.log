@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00946e10   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+00946e10   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00946e10   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00946e10   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WanderAroundShops (engine/CAIStateGroup_WanderAroundShops.h)
+00946e10   RELOCATION_MATCH PASS   InitStateGroup
+
+WINS: 1
+  00946e10 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::InitStateGroup

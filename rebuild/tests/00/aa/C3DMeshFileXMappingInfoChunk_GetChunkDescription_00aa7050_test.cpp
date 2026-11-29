@@ -1,5 +1,6 @@
 // Behaviour test for 0x00AA7050 (NF388 literal audit): links the row object and asserts the string the row hands to
 // CCharString::CCharString(char const*, int): "Mapping Info", length -1, one call, into the hidden return slot.
+// Naming (NF491 sr491): callee ?GetChunkDescription@C3DMeshFileXMappingInfoChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileXMappingInfoChunk@@UBE?BVCCharString@@XZ (cv_add ret; unit with the self 0x00AA7050)
 #include <stdio.h>
 #include <string.h>
 // C3DMeshFileXMappingInfoChunk::GetChunkDescription
@@ -14,7 +15,7 @@ public:
 
 class C3DMeshFileXMappingInfoChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
     void* vtbl_pad;
 };
 

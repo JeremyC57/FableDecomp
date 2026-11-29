@@ -5,6 +5,7 @@
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
+// Naming (NF491 sr491): callee ?OnHeroPush@CThingAICreature@@QAEXPAVCThing@@MABVC3DVector@@@Z -> ?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z (ptr2cref p0; unit with the self 0x008328D0)
 #include "fable_compiler.h"
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
@@ -93,7 +94,7 @@ struct CThingView {
 };
 class CThingAICreature : public CThingCreatureBase {
 public:
-    void OnHeroPush(CThing* pusher, float distance, const C3DVector& direction);   // 0x008328D0
+    void OnHeroPush(const CThing& pusher, float distance, const C3DVector& direction);   // 0x008328D0
 };
 namespace NCreatureMode {
 bool __fastcall IsPhysicsPushableByHero(const CThing& thing);   // 0x0085FD70
@@ -163,7 +164,7 @@ void CApplyAdditionalPlayerImpulseIfTooClose::operator()(CThingCreatureBase* oth
             if (((CThingView*)other)->Type == 1 && (((CThingView*)Owner->ParentThing)->Flags6c & 8)) {
                 CThing* player = Owner->ParentThing;
                 if (((CThingView*)player)->MoveVector.GetLengthSquared() > 0.0001f)
-                    ((CThingAICreature*)other)->OnHeroPush(player, 0.1f - penetration, offset);
+                    ((CThingAICreature*)other)->OnHeroPush(*player, 0.1f - penetration, offset);
             }
         }
     }

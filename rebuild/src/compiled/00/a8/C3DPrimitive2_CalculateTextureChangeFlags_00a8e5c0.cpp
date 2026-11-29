@@ -11,6 +11,7 @@
 // block reference (`[eax+ebp-4]` ahead of `lea esi`; a reference to the previous material is CSE'd as
 // `[esi-4]`), both materials are scaled (`lea x,[x+x*2] ; shl x,4`) before the degenerate test; the loop index
 // lives in the `push ecx` frame slot and the count and block array are re-read every iteration.
+// Naming (NF491 sr491): self ?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXPBVC3DMesh2@@@Z -> ?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXABVC3DMesh2@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CTexture;
 struct CBaseBlock {                                  // 12 bytes (PDB)
     unsigned long PrimitiveCount;                    // +0x00
@@ -46,13 +47,13 @@ class C3DPrimitive2 { public:
     unsigned char _pad48[0x20];
     unsigned long InitFlags;                         // +0x68
     unsigned char _pad6c[0x34];                      // sizeof == 0xa0
-    void CalculateTextureChangeFlags(const C3DMesh2* mesh);
+    void CalculateTextureChangeFlags(const C3DMesh2& mesh);
 };
 
-void C3DPrimitive2::CalculateTextureChangeFlags(const C3DMesh2* mesh)
+void C3DPrimitive2::CalculateTextureChangeFlags(const C3DMesh2& mesh)
 {
     for (unsigned long i = 1; i < StaticBlockCount; ++i) {
-        const C3DMeshMaterial* materials = mesh->Materials;
+        const C3DMeshMaterial* materials = mesh.Materials;
         long previousIndex = StaticBlocks[i - 1].MaterialIndex;
         CStaticBlock& block = StaticBlocks[i];
         const C3DMeshMaterial& material = materials[block.MaterialIndex];

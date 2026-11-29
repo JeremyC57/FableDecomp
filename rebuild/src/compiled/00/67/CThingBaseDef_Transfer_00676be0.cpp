@@ -15,6 +15,7 @@
 //   function-scope flag local pushes the traits temporaries onto the default temporary's frame byte); the component set
 //   passes a default-constructed set, whose destructor survives as `delete[] 0`.
 // No engine header for CThingBaseDef; local model.
+// Naming (NF491 sr491): callee ?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; unit with the self 0x008707A0)
 class CMemoryDataInputStream;
 void __cdecl operator delete[](void* block);           // 0x00BFEB1C (MSVCR71 import thunk)
 
@@ -35,7 +36,7 @@ class CThingComponentSet { public:                             // CSmallVector<C
     unsigned char         _pad5[3];
     CThingComponentSet() : Start(0), Size(0) { }
     ~CThingComponentSet() { delete[] Start; }
-    void TransferBinaryIn(CMemoryDataInputStream* stream);          // 0x008707A0
+    void TransferBinaryIn(CMemoryDataInputStream& stream);          // 0x008707A0
     void TransferBinaryOut(CDataOutputStream& stream) const;        // 0x008708F0
 };
 #pragma pack(pop)
@@ -50,7 +51,7 @@ class CDefString { public:
 
 template<class T> struct CPersistTraits {              // a value with its own binary transfer
     CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value) { value.TransferBinaryIn(&stream); }
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value) { value.TransferBinaryIn(stream); }
     static void TransferBinaryOut(CDataOutputStream* stream, const T& value) { value.TransferBinaryOut(*stream); }
 };
 template<> struct CPersistTraits<long> {

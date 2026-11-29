@@ -9,6 +9,9 @@
 // The C3DVector twin of CPersistTraits<C2DVector>::TransferOut 0x009E7F00 (same TU, next function). The context is
 // unused, so its argument slot is dead and VC builds each FormatDouble temporary there (`lea ecx,[esp+18h]` after the
 // 8-byte double push); `out` stays in esi and `value` in edi across the calls.
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC3DVector@@@Z -> ?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC3DVector@@@Z -> ?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC3DVector@@@Z -> ?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z (ptr2ref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CPersistContext;
 
 class CCharString { public:
@@ -24,17 +27,17 @@ CCharString __fastcall GFFloatToCharString(double n, long precision);
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, T* value);
+    void TransferOut(CPersistContext& context, CCharString& out, T& value);
 };
 
 template <>
-void CPersistTraits<C3DVector>::TransferOut(CPersistContext* context, CCharString* out, C3DVector* value)
+void CPersistTraits<C3DVector>::TransferOut(CPersistContext& context, CCharString& out, C3DVector& value)
 {
-    *out += "C3DCoordF(";
-    *out += GFFloatToCharString(value->X, 6);
-    *out += ",";
-    *out += GFFloatToCharString(value->Y, 6);
-    *out += ",";
-    *out += GFFloatToCharString(value->Z, 6);
-    *out += ")";
+    out += "C3DCoordF(";
+    out += GFFloatToCharString(value.X, 6);
+    out += ",";
+    out += GFFloatToCharString(value.Y, 6);
+    out += ",";
+    out += GFFloatToCharString(value.Z, 6);
+    out += ")";
 }

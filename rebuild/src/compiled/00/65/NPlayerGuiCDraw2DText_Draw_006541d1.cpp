@@ -2,6 +2,7 @@
 //   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds
 //   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
 //   resize; the self row and 29 landed callers bind it).
+// Naming (NF491 sr491): self ?Draw@CDraw2DText@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z -> ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 #include "stlport/fable_containers.h"
 #pragma optimize("y", off)
@@ -76,10 +77,10 @@ class CDraw2DText { public:
     bool                Drawing;                   // +0x18
     std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
     CRetailTextList     TextPrimitives;            // +0x28
-    void Draw(CEnginePrimitivePrepareInfo* info);
+    void Draw(const CEnginePrimitivePrepareInfo& info);
 };
 
-void CDraw2DText::Draw(CEnginePrimitivePrepareInfo* info)
+void CDraw2DText::Draw(const CEnginePrimitivePrepareInfo& info)
 {
     CRetailTextList* texts = &TextPrimitives;
     if (!texts->empty()) {
@@ -90,7 +91,7 @@ void CDraw2DText::Draw(CEnginePrimitivePrepareInfo* info)
         unsigned long i = 0;
         for (CRetailTextList::node* n = texts->head->next; n != texts->head; n = n->next, ++i) {
             CEnginePrimitive2DText primitive(n->value);
-            info->Renderer->AddPrimitive(&(*handles)[i], &primitive, 0x40);
+            info.Renderer->AddPrimitive(&(*handles)[i], &primitive, 0x40);
         }
         texts->clear();
     }

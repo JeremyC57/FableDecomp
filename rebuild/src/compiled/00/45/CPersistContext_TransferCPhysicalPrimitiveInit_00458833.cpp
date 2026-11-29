@@ -18,6 +18,8 @@
 //   the out-of-line counted-pointer release on every path.
 // Fix (agent901): the switch arms RETURN instead of break (the landed 0x004E9550 TransferHelper shape): VC7.1 then
 //   forms the traits `this` once above the first `je` and the default arm falls straight into the destructor call.
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataOutputStream@@PBVCPhysicalPrimitiveInit@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCDataOutputStream@@ABVCPhysicalPrimitiveInit@@@Z (ptr2ref p0; unit with the self 0x0067F7D0)
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataOutputStream@@PBVCPhysicalPrimitiveInit@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCDataOutputStream@@ABVCPhysicalPrimitiveInit@@@Z (ptr2ref p1; unit with the self 0x0067F7D0)
 #pragma optimize("y", off)
 #pragma optimize("s", on)   // the def module is size-optimised
 
@@ -42,7 +44,7 @@ public:
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CPhysicalPrimitiveInit> {
     CPhysicalPrimitiveInit DefaultVal;                                                   // +0x00
-    void TransferBinaryOut(CDataOutputStream* stream, const CPhysicalPrimitiveInit* value); // 0x0067F7D0
+    void TransferBinaryOut(CDataOutputStream& stream, const CPhysicalPrimitiveInit& value); // 0x0067F7D0
     void TransferBinaryIn(CMemoryDataInputStream* stream, CPhysicalPrimitiveInit* value);   // 0x0067F870
 };
 
@@ -66,7 +68,7 @@ void CPersistContext::Transfer(T& value)
         traits.TransferBinaryIn(PLoadStream, &value);
         return;
     case 3:
-        traits.TransferBinaryOut(PSaveStream, &value);
+        traits.TransferBinaryOut(*PSaveStream, value);
         return;
     }
 }

@@ -1,5 +1,6 @@
 // C3DMeshFileXMappingInfoChunk::GetChunkDescription
 // Returns a CCharString by value describing the chunk.
+// Naming (NF491 sr491): self ?GetChunkDescription@C3DMeshFileXMappingInfoChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileXMappingInfoChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString {
 public:
@@ -10,11 +11,11 @@ public:
 
 class C3DMeshFileXMappingInfoChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
     void* vtbl_pad;
 };
 
-CCharString C3DMeshFileXMappingInfoChunk::GetChunkDescription() const
+const CCharString C3DMeshFileXMappingInfoChunk::GetChunkDescription() const
 {
     return CCharString("Mapping Info", -1);
 }

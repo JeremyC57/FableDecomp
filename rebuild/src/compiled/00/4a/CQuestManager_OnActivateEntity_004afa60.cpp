@@ -13,6 +13,7 @@
 // the second call; the CScriptThing is a named local of the hit block (retail pushes its frame address with
 // `lea ; push`, an unnamed temporary would push eax); the trailing bit set is a byte
 // load/or/store.
+// Naming (NF491 sr491): self ?OnActivateEntity@CQuestManager@@QAEXPAVCThing@@@Z -> ?OnActivateEntity@CQuestManager@@QAEXAAVCThing@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CCharString { public:
     void* PStringData;
     bool operator!=(const char* text) const;       // 0x0099E960
@@ -55,18 +56,18 @@ struct SActiveQuestNode {                          // STLport list node of CCoun
 class CQuestManager { public:
     unsigned char     _pad00[0x38];
     SActiveQuestNode* ActiveQuests;                // +0x38
-    void OnActivateEntity(CThing* thing);
+    void OnActivateEntity(CThing& thing);
 };
-void CQuestManager::OnActivateEntity(CThing* thing)
+void CQuestManager::OnActivateEntity(CThing& thing)
 {
-    if (thing->ScriptName != "NULL" && thing->ScriptName != "" && thing->ThingType != 0x0d) {
+    if (thing.ScriptName != "NULL" && thing.ScriptName != "" && thing.ThingType != 0x0d) {
         for (SActiveQuestNode* node = ActiveQuests->next; node != ActiveQuests; node = node->next) {
             CActiveQuest* quest = node->m_pData;
-            if (quest->PScript_Data && quest->PScript_Data->IsEntityScriptBound(thing->ScriptName)) {
-                CScriptThing scriptThing = thing->GetScriptThing();
-                quest->PScript_Data->OnScriptedEntityActivated(thing->UID, scriptThing);
+            if (quest->PScript_Data && quest->PScript_Data->IsEntityScriptBound(thing.ScriptName)) {
+                CScriptThing scriptThing = thing.GetScriptThing();
+                quest->PScript_Data->OnScriptedEntityActivated(thing.UID, scriptThing);
             }
         }
     }
-    thing->ActivatedScript = true;
+    thing.ActivatedScript = true;
 }

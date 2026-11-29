@@ -10,6 +10,7 @@
 // Shape: the inlined stream Read (64-bit position range check, inline memcpy or the overflow call) three times; the count
 //   is homed in the dead stream-argument slot, the end marker's value is never used (its copy is dropped); the byte count
 //   of the entry read is tested `> 0` first; the chunk test is written `size <= m_remaining` (`cmp size,[+14h] ; jg`).
+// Naming (NF491 sr491): self ?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -70,16 +71,16 @@ template<class T, int N> class CSmallVector { public:
 
 class CThingComponentSet { public:
     CSmallVector<CEntry, 8> Entries;    // +0x00
-    void TransferBinaryIn(CMemoryDataInputStream* stream);
+    void TransferBinaryIn(CMemoryDataInputStream& stream);
 };
 
-void CThingComponentSet::TransferBinaryIn(CMemoryDataInputStream* stream)
+void CThingComponentSet::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    long count = stream->ReadLong();
+    long count = stream.ReadLong();
     Entries.resize(count, CEntry());
     CEntry* data = Entries.GetData();
     long bytes = Entries.Size * sizeof(CEntry);
     if (bytes > 0)
-        stream->Read(data, bytes);
-    stream->ReadLong();
+        stream.Read(data, bytes);
+    stream.ReadLong();
 }

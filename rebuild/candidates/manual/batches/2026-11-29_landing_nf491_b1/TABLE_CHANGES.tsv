@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?OnThingKill@CThingManager@@QAEXPAVCThing@@@Z -> ?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z	00520c80	004c7cf0	NF491 b1: self retype unit 00520c80 (witness in the unit)
+replace	?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z	008707a0	00676be0	NF491 b1: self retype unit 008707a0 (witness in the unit)

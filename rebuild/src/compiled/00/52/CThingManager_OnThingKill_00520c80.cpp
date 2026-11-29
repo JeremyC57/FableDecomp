@@ -10,6 +10,7 @@
 // tracked); CThingManager EntityRuntimePersistence at retail +0xa0 (PDB +0xbc).
 // Shape: named locals in retail load order: the section-name length and text (inline CCharString GetLength() / GetString()),
 // then the UID, then the CRC call; the second IsGameStatePersisted call is the bool argument.
+// Naming (NF491 sr491): self ?OnThingKill@CThingManager@@QAEXPAVCThing@@@Z -> ?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CCharStringData { public:
     const char*   m_pChars;                     // +0x00
     unsigned long m_length;                     // +0x04
@@ -40,19 +41,19 @@ struct CEntityRuntimePersistence {
 class CThingManager { public:
     unsigned char             _pad00[0xa0];
     CEntityRuntimePersistence EntityRuntimePersistence;   // +0xa0
-    void OnThingKill(CThing* thing);
+    void OnThingKill(CThing& thing);
 };
 
-void CThingManager::OnThingKill(CThing* thing)
+void CThingManager::OnThingKill(CThing& thing)
 {
-    if (thing->m_flags93 & 2) {
-        if (thing->IsGameStatePersisted() || thing->IsLevelPersistent()) {
-            const CCharString& name = thing->SectionName;
+    if (thing.m_flags93 & 2) {
+        if (thing.IsGameStatePersisted() || thing.IsLevelPersistent()) {
+            const CCharString& name = thing.SectionName;
             unsigned long length = name.GetLength();
             const char* text = name.GetString();
-            unsigned __int64 uid = thing->UID;
+            unsigned __int64 uid = thing.UID;
             unsigned long crc = CCRC::Calc(0, text, length);
-            EntityRuntimePersistence.AddPersistedDeadEntity(uid, thing->IsGameStatePersisted(), crc);
+            EntityRuntimePersistence.AddPersistedDeadEntity(uid, thing.IsGameStatePersisted(), crc);
         }
     }
 }

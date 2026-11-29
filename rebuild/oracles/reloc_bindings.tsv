@@ -13181,7 +13181,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CMemoryFile@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	009e97b0	0040a740
 ?SaveGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z	00409fd0	0040a740
 ?LoadGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z	0040bca0	0040d350
-?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z	0040fa20	0040f9d0
+?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z	0040fa20	0040f9d0
 ?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC2DVector@@@Z	009e7f00	0040fa20
 ?TransferIn@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCActionInputControl@@@Z	004112a0	00411250
 ?Reset@CCountedCodeSectionManagerPointer@@QAEXPAVCCodeSectionManager@@@Z	00413590	00414ce0
@@ -13230,7 +13230,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$Transfer@VCPhysicalPrimitiveInit@@@CPersistContext@@QAEXAAVCPhysicalPrimitiveInit@@@Z	00458833	004585fe
 ?ReleaseData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXXZ	0044f3b2	00458833
 ?TransferBinaryIn@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCMemoryDataInputStream@@PAVCPhysicalPrimitiveInit@@@Z	0067f870	00458833
-?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataOutputStream@@PBVCPhysicalPrimitiveInit@@@Z	0067f7d0	00458833
+?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCDataOutputStream@@ABVCPhysicalPrimitiveInit@@@Z	0067f7d0	00458833
 ??$Transfer@VCFloatRange@@@CPersistContext@@QAEXAAVCFloatRange@@@Z	00458f2b	00458d6f
 ?WriteColour@CDataOutputStream@@QAEXABVCRGBColour@@@Z	00993f30	004595a3
 ??$_Construct@VCRGBColour@@V1@@std@@YIXPAVCRGBColour@@ABV1@@Z	0045bb8f	0045baaa
@@ -13626,7 +13626,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GFSerialiseVectorBinaryIn_CBrainUpdateZo_004e9d71@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	004e9d71	004e9cba
 ?GFSerialiseVectorBinaryOut_CMusicEntry_004e9ce8@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	004e9ce8	004e9cba
 ?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCMemoryDataInputStream@@PAVCReplaceableMeshes@NGraphicAppearance@@@Z	004ea2c9	004ea21e
-?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataOutputStream@@PBVCReplaceableMeshes@NGraphicAppearance@@@Z	004ea26b	004ea21e
+?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z	004ea26b	004ea21e
 ?resize@?$CArray@VCEngineGraphic@@@@QAEXK@Z	004ea398	004ea2c9
 ??4CTavernGameDef@@QAEAAV0@ABV0@@Z	004ea6dd	004ead07
 ?GFSerialiseVectorBinaryIn_CBrainUpdateZo_004eb219@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	004eb219	004eb17a
@@ -13720,7 +13720,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_G?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAEPAXI@Z	005799fd	00579d55
 ?push_back@CThingList@@QAEXABQAVCThingCreatureBase@@@Z	005805c9	0057ae53
 ??ACCrimeStatusMap@@QAEAAUMirroredCriminalStatus@@ABVCCharString@@@Z	005812df	0057d990
-?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCDataOutputStream@@PBVCHeroMarriageInfo@@@Z	0057a3cd	0057f109
+?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z	0057a3cd	0057f109
 ?TransferOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCHeroMarriageInfo@@@Z	0057f78f	0057f754
 ?TransferIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCHeroMarriageInfo@@@Z	00580194	00580159
 ??_7?$CPersistContext_TransferableComponent@VCDefIndex@@@@6B@	0124f2f4	00580371
@@ -24451,7 +24451,7 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?find@CRegisteredSequenceMap@@QAEPAUSSequenceNode@@ABVCCharString@@@Z	006f1360	006ec4f0
 ?DeleteData@?$CCountedPointer@VCActionBase@CTCScriptedControl@@@@SIXPAX@Z	007180c0	007137d0
 ?IsPhysicsPushableByHero@NCreatureMode@@YI_NABVCThing@@@Z	0085fd70	00726340
-?OnHeroPush@CThingAICreature@@QAEXPAVCThing@@MABVC3DVector@@@Z	008328d0	00726340
+?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z	008328d0	00726340
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCCreatureModeDef@@@@@Z	0073dbe0	0073afc0
 ?GetHeightZBelowPos@CWorldMap@@QBEMABVC3DVector@@@Z	0063e480	0074a260
 ?IsAbleToNavigateFromPosToPos@CTCCreatureNavigation@@QBE_NABVC3DVector@@0M@Z	006cb620	0074a260
@@ -25639,7 +25639,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z	005c1121	005c2831
 ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@00ABU__false_type@0@@Z	005f79f7	005fa10a
 ??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@IABV1@ABU__false_type@0@@Z	005f7a1d	005fa10a
-?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z	008707a0	00676be0
+?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z	008707a0	00676be0
 ?TransferBinaryOut@CThingComponentSet@@QBEXAAVCDataOutputStream@@@Z	008708f0	00676be0
 ?_M_erase@CCutSceneEventMap@@QAEXPAUSRbTreeNodeBase@@@Z	00451b4b	00693ef0
 ?_M_clear@?$vector@U?$pair@VCCharString@@J@std@@U?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	006d45c0	006d4680
@@ -34403,7 +34403,7 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?GetCurrentStateGroupScriptPriority@CAIBrain@@QBE?AW4EScriptAIPriority@@XZ	0088b760	006d5ad0
 ?GetWeapons_006a22d0@CTCCarrying@@QAEXPAUCThingVector@@_N@Z	006a22d0	006647f0
 ?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@VCCarrySlotDef@@@@@Z	006a3060	006a1490
-?OnThingKill@CThingManager@@QAEXPAVCThing@@@Z	00520c80	004c7cf0
+?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z	00520c80	004c7cf0
 ?for_each@@YI?AVCCallOnKill@@PAUSComponentPair@@0V1@@Z	004cb9f0	004c7cf0
 ?OnKill@CThing@@MAEXXZ	004c7cf0	00664370
 ?RemoveAllModes@CTCCreatureModeManager@@QAEXXZ	0073ae70	00664370

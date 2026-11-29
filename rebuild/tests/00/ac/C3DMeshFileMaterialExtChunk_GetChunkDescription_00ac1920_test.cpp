@@ -1,5 +1,6 @@
 // Behaviour test for 0x00AC1920 (NF388 literal audit): links the row object and asserts the string the row hands to
 // CCharString::CCharString(char const*, int): "Extended Material Properties", length -1, one call, into the hidden return slot.
+// Naming (NF491 sr491): callee ?GetChunkDescription@C3DMeshFileMaterialExtChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileMaterialExtChunk@@UBE?BVCCharString@@XZ (cv_add ret; unit with the self 0x00AC1920)
 #include <stdio.h>
 #include <string.h>
 // C3DMeshFileMaterialExtChunk::GetChunkDescription  (retail 0x00ac1920)
@@ -21,7 +22,7 @@ private:
 
 class C3DMeshFileMaterialExtChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
     // enough padding virtuals not required; single virtual is fine for body parity
 };
 

@@ -7,6 +7,7 @@
 // Shape: STLport `operator[]` as `*(begin() + n)` (the element base re-read from the member each pass); the entry is a
 // reference local (`lea edi,[ebx+edx+4]`); VC keeps the down-counter in the dead stream-argument slot.
 // Leaf: TransferBinaryOut
+// Naming (NF491 sr491): self ?TransferBinaryOut@CSkeletalMorphs@@QBEXPAVCDataOutputStream@@@Z -> ?TransferBinaryOut@CSkeletalMorphs@@QBEXAAVCDataOutputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CDataOutputStream { public:
 public:
     void WriteSWORD(short);   // 0x00993E90
@@ -36,18 +37,18 @@ struct CMorphVector {
 
 class CSkeletalMorphs { public:
     CMorphVector Morphs;                            // +0x00 (CVectorMap<unsigned long, CEntry>)
-    void TransferBinaryOut(CDataOutputStream* stream) const;
+    void TransferBinaryOut(CDataOutputStream& stream) const;
 };
 
-void CSkeletalMorphs::TransferBinaryOut(CDataOutputStream* stream) const
+void CSkeletalMorphs::TransferBinaryOut(CDataOutputStream& stream) const
 {
     unsigned long count = Morphs.size();
-    stream->WriteULONG(count);
+    stream.WriteULONG(count);
     for (unsigned long i = 0; i < count; ++i) {
-        stream->WriteULONG(Morphs[i].first);
+        stream.WriteULONG(Morphs[i].first);
         const NSkeletalMorphs::CEntry& entry = Morphs[i].second;
-        stream->WriteSLONG(entry.Morph);
-        stream->WriteSWORD(entry.Index);
-        stream->WriteEBOOL(entry.Enabled);
+        stream.WriteSLONG(entry.Morph);
+        stream.WriteSWORD(entry.Index);
+        stream.WriteEBOOL(entry.Enabled);
     }
 }

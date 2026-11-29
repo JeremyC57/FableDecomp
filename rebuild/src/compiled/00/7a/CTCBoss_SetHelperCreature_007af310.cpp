@@ -10,6 +10,7 @@
 // `*(begin() + n)` (a direct `_M_start[n]` rotates eax/ecx and computes the assigned slot before GetPItem); the dead slot is assigned from an intelligent-pointer temporary (inline operator= = GetPItem +
 // SetPItem); otherwise STLport push_back: placement-new copy (null-tested) or _M_insert_overflow with the tag homed in the
 // dead `creature` slot.
+// Naming (NF491 sr491): self ?SetHelperCreature@CTCBoss@@QAEXPAVCThingAICreature@@@Z -> ?SetHelperCreature@CTCBoss@@QAEXAAVCThingAICreature@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CBaseObject;
 #include "engine/CThing.h"
 class CThingAICreature : public CThing { public: };
@@ -66,21 +67,21 @@ class CTCBoss {
 public:
     unsigned char          _pad00[0x30];
     CCreaturePointerVector HelperCreatures;             // +0x30
-    void SetHelperCreature(CThingAICreature* creature);
+    void SetHelperCreature(CThingAICreature& creature);
 };
 
-void CTCBoss::SetHelperCreature(CThingAICreature* creature)
+void CTCBoss::SetHelperCreature(CThingAICreature& creature)
 {
     unsigned int i;
     for (i = 0; i < HelperCreatures.size(); ++i) {
-        if (IS_THING_ALIVE(HelperCreatures[i]) && creature == ((CThing*)HelperCreatures[i].GetPItem()))
+        if (IS_THING_ALIVE(HelperCreatures[i]) && (&creature) == ((CThing*)HelperCreatures[i].GetPItem()))
             return;
     }
     for (i = 0; i < HelperCreatures.size(); ++i) {
         if (!IS_THING_ALIVE(HelperCreatures[i])) {
-            HelperCreatures[i] = CCreaturePointer(creature);
+            HelperCreatures[i] = CCreaturePointer((&creature));
             return;
         }
     }
-    HelperCreatures.push_back(CCreaturePointer(creature));
+    HelperCreatures.push_back(CCreaturePointer((&creature)));
 }

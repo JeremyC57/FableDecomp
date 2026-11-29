@@ -12,6 +12,7 @@ high").
 | `2026-11-29_landing_nf488_b1` / `_b2` (self flips: R486-1, R488-5) | 23 | none | 31,255 (T3 19,863) |
 | `2026-11-29_landing_nf489_u1` / `_u2` / `_p1` / `_t1` (destructor name fixes, self-retype pilot, R487-2 deletes) | 16 | 2 replaces + 9 deletes | 31,267 (T3 19,855) |
 | `2026-11-29_landing_nf490_b1` / `_b3` / `_b4` / `_b5` (empty models, access-only selves, inherited slots) | 75 | none | 31,336 (T3 19,838) |
+| `2026-11-29_landing_nf491_b1` / `_b2` / `_b3` / `_c1` (self retypes: pointer -> reference, const, integer, one class pilot) | 87 | 7 replaces | 31,396 (T3 19,777, T1 1,702) |
 
 Since the round started on 2026-11-28: agree_pdb 31,023 -> 31,186 (+163), T1 1,763 -> 1,696, T3 19,886 -> 19,866.
 
@@ -49,3 +50,5 @@ positions, reference to a stand-in -> PDB class 154, pointer -> reference other 
 integer ~40. Total since 2026-11-28: agree_pdb 31,023 -> 31,267 (+244).
 
 **NF490.** 75 rows, the best yield of the round: 68 access-only self fixes under R488-3 (own-class slot instead of an RTTI label), 5 empty-model rows, 2 inherited slots. Total since 2026-11-28: agree_pdb 31,023 -> 31,336 (+313).
+
+**NF491.** 87 rows of self retypes (85 selves, 8 units with callers), the largest batch set of the round; 9 rows need a shared-header edit (T3), the class-type family is a port (R491-4). Total since 2026-11-28: agree_pdb 31,023 -> 31,396 (+373). Codex pass 31 is being verified (agent C31L) and lands next; no new row-editing naming agent until its headers are in.

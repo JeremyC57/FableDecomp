@@ -1,5 +1,6 @@
 // Behaviour test for 0x00ABEC50 (NF388 literal audit): links the row object and asserts the string the row hands to
 // CCharString::CCharString(char const*, int): "Vertex Group", length -1, one call, into the hidden return slot.
+// Naming (NF491 sr491): callee ?GetChunkDescription@C3DMeshFileGroupChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ (cv_add ret; unit with the self 0x00ABEC50)
 #include <stdio.h>
 #include <string.h>
 // CCharString: models the engine string. Only the (const char*, long) ctor
@@ -16,7 +17,7 @@ private:
 // engine method itself never touches 'this' (returns a constant string).
 class C3DMeshFileGroupChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
 

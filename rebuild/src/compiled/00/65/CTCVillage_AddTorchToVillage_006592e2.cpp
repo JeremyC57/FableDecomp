@@ -1,3 +1,4 @@
+// Naming (NF491 sr491): self ?AddTorchToVillage@CTCVillage@@QAEXPAVCThing@@@Z -> ?AddTorchToVillage@CTCVillage@@QAEXAAVCThing@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 // CTCVillage::AddTorchToVillage(CThing* torch) -- append the torch to the village's torch list and point its village-member component (interface 35) at this village
@@ -62,12 +63,12 @@ class CTCVillageMember { public:
 class CTCVillage { public:
     unsigned char _pad_0x00[0x30];
     CThingList    VillageTorches;               // +0x30
-    void AddTorchToVillage(CThing* torch);
+    void AddTorchToVillage(CThing& torch);
 };
 
-void CTCVillage::AddTorchToVillage(CThing* torch)
+void CTCVillage::AddTorchToVillage(CThing& torch)
 {
-    CIntelligentPointer pointer(torch);
+    CIntelligentPointer pointer((&torch));
     VillageTorches.push_back(pointer);
     CTCVillageMember* member = 0;
     CThing* thing = ((CThing*)((CBaseIntelligentPointer*)&pointer)->GetPItem());

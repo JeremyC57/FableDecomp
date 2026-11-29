@@ -2,6 +2,7 @@
 // Retail: 0x006B74B0, 11 bytes; no callees. Ego_r.pdb names SizeX/SizeY and CGameMapCell's seven bytes.
 // The landed ctor 0x006B7760 confirms retail offsets +0x1c/+0x20 (the donor vector is four bytes larger).
 // No shared CGameMap header exists. Only the field types needed by this method are complete here.
+// Naming (NF491 sr491): self ?GetMemoryFootprint@CGameMap@@QBEKXZ -> ?GetMemoryFootprint@CGameMap@@QBEJXZ (int ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CGameMapCell { public:
     unsigned char AtmosThemes[3];
     unsigned char AtmosBlends[2];
@@ -20,9 +21,9 @@ class CGameMap { public:
     unsigned long* WorldSeed;
     long SizeX;
     long SizeY;
-    unsigned long GetMemoryFootprint() const;
+    long GetMemoryFootprint() const;
 };
-unsigned long CGameMap::GetMemoryFootprint() const
+long CGameMap::GetMemoryFootprint() const
 {
     return SizeY * SizeX * sizeof(CGameMapCell);
 }

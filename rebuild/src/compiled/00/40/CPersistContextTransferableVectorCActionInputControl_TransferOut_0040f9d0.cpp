@@ -9,6 +9,9 @@
 // (Ego_r.pdb CActionInputControl, 0x1c bytes: five enums and a C2DVector ControlDirection). The traits object
 // ({ CActionInputControl DefaultVal; }, the `sub esp,1Ch` frame) is zeroed member by member through one register
 // by the element's inline default constructor, ahead of the argument loads; no destructor runs.
+// Naming (NF491 sr491): callee ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p0; unit with the self 0x0040FA20)
+// Naming (NF491 sr491): callee ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p1; unit with the self 0x0040FA20)
+// Naming (NF491 sr491): callee ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p2; unit with the self 0x0040FA20)
 class CPersistContext;
 class CStringParser;
 class CCharString;
@@ -42,7 +45,7 @@ template <class T> struct CRetailVector {
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, T* value);       // 0x0040FA20 for CActionInputControl
+    void TransferOut(CPersistContext& context, CCharString& out, T& value);       // 0x0040FA20 for CActionInputControl
     void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x004112A0 for CActionInputControl
 };
 
@@ -57,5 +60,5 @@ struct CPersistContext_TransferableVector {
 void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
 {
     CPersistTraits<CActionInputControl> traits;
-    traits.TransferOut(context, out, &(*TransVector)[index]);
+    traits.TransferOut(*context, *out, (*TransVector)[index]);
 }

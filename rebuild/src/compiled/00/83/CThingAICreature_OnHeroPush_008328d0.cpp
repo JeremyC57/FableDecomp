@@ -14,6 +14,7 @@
 //        escapes) and the name as a named local in the AddTC block (008967f0 idiom; with the temporary argument 35 lines).
 // Layout: CThing UniqueID +0x18, presence bits +0x20, Components +0x44, Dead +0x91 bit 0; CTCOnHeroPush DistPushed +0x0C,
 //         PushDir +0x10, FrameSincePushed +0x1C (Ego_r.pdb).
+// Naming (NF491 sr491): self ?OnHeroPush@CThingAICreature@@QAEXPAVCThing@@MABVC3DVector@@@Z -> ?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/C3DVector.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -39,12 +40,12 @@ class CPlayer { public:
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
 class CThingAICreature : public CThing { public:
-    void OnHeroPush(CThing* pusher, float distance, const C3DVector& direction);
+    void OnHeroPush(const CThing& pusher, float distance, const C3DVector& direction);
 };
-void CThingAICreature::OnHeroPush(CThing* pusher, float distance, const C3DVector& direction)
+void CThingAICreature::OnHeroPush(const CThing& pusher, float distance, const C3DVector& direction)
 {
     CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
-    if (hero && !hero->IsDead() && hero->GetUniqueID() == pusher->GetUniqueID() && pusher->HasTC(TCI_HERO_OPINION_DEED_LOG)) {
+    if (hero && !hero->IsDead() && hero->GetUniqueID() == pusher.GetUniqueID() && pusher.HasTC(TCI_HERO_OPINION_DEED_LOG)) {
         CTCOnHeroPush* push;
         if (!GetTC(TCI_ON_HERO_PUSH, &push)) {
             CCharString name("CTCOnHeroPush", -1);

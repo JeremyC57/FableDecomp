@@ -14,6 +14,7 @@
 //   replaced in place by the STLport map<long, CScriptConversation> (stlport/fable_map.h; its member-template find<long> 0x006E6990
 //   declared only, FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL) and the PDB members of engine/CScriptConversation.h
 //   (FABLE_RETAIL_CSCRIPTCONVERSATION_ADDTOCONVERSATION: they take the thing / line by reference).
+// Naming (NF491 sr491): self ?AddPersonToConversation@CScriptConversationManager@@QAEXJPAVCThing@@@Z -> ?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL
 #define FABLE_RETAIL_CSCRIPTCONVERSATION_ADDTOCONVERSATION
 #include "stlport/fable_map.h"
@@ -26,14 +27,14 @@ class CScriptConversationManager { public:
     std::map<long, CScriptConversation> Conversations;   // +0x00
     long             NextConversationIndex;    // +0x0c
     bool             AlwaysShowText;           // +0x10
-    void AddPersonToConversation(long conversation, CThing* person);
+    void AddPersonToConversation(long conversation, CThing& person);
     void AddLineToConversation(long conversation, CThing* speaker, CThing* listener, const CCharString* line,
                                bool playDuringCutScenes);
 };
 
-void CScriptConversationManager::AddPersonToConversation(long conversation, CThing* person)
+void CScriptConversationManager::AddPersonToConversation(long conversation, CThing& person)
 {
     std::map<long, CScriptConversation>::iterator it = Conversations.find(conversation);
     if (it != Conversations.end())
-        it->second.AddPersonToConversation(*person);
+        it->second.AddPersonToConversation(person);
 }

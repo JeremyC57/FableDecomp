@@ -11,6 +11,8 @@
 //   the traits holds a DefaultVal record (0x18 frame bytes, no constructor code: CHeroMarriageInfo has no default
 //   ctor), the element address strength-reduced to `begin() + 18h*i`, the count counted down. Size TU without a
 //   frame pointer (unlike 0x005C12A1).
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCDataOutputStream@@PBVCHeroMarriageInfo@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z (ptr2ref p0; unit with the self 0x0057A3CD)
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCDataOutputStream@@PBVCHeroMarriageInfo@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z (ptr2ref p1; unit with the self 0x0057A3CD)
 #pragma optimize("s", on)
 #include "engine/CHeroMarriageInfo.h"
 #define CDataOutputStream CDataOutputStreamLayout
@@ -38,7 +40,7 @@ public:
 }
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferBinaryOut(CDataOutputStream* stream, const T* value);           // 0x0057A3CD
+    void TransferBinaryOut(CDataOutputStream& stream, const T& value);           // 0x0057A3CD
 };
 template <class T>
 void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std::vector<T>& value)
@@ -47,7 +49,7 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std:
     long count = value.size();
     stream.WriteSLONG(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryOut(&stream, &value[i]);
+        traits.TransferBinaryOut(stream, value[i]);
 }
 template void __fastcall GFSerialiseVectorBinaryOut<CHeroMarriageInfo>(CDataOutputStreamWriter& stream,
                                                                      std::vector<CHeroMarriageInfo>& value);

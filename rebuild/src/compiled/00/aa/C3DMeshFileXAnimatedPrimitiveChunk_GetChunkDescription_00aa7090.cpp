@@ -14,6 +14,7 @@
 //
 // It is a const virtual returning CCharString by value; the body just
 // constructs a CCharString from a fixed string literal address with len -1.
+// Naming (NF491 sr491): self ?GetChunkDescription@C3DMeshFileXAnimatedPrimitiveChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileXAnimatedPrimitiveChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString
 {
@@ -27,11 +28,11 @@ private:
 class C3DMeshFileXAnimatedPrimitiveChunk
 {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
     // pad so the slot doesn't matter for byte parity of the body itself
 };
 
-CCharString C3DMeshFileXAnimatedPrimitiveChunk::GetChunkDescription() const
+const CCharString C3DMeshFileXAnimatedPrimitiveChunk::GetChunkDescription() const
 {
     return CCharString("Animated Primitive", -1);
 }

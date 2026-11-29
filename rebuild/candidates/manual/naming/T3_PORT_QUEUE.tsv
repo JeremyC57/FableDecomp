@@ -3935,3 +3935,13 @@ nf481	0x0065BFBC	R481-10 | header debt	friend line naming a stand-in (nf481 b4);
 nf481	0x007FC6F0	R481-10 | header debt	friend line naming a stand-in (nf481 b4); goes when the row's self moves onto its PDB member
 nf481	0x007FC710	R481-10 | header debt	friend line naming a stand-in (nf481 b4); goes when the row's self moves onto its PDB member
 nf481	family	r449d strict HEADER_POLICY reverts | port	14 nf481 round-2 rows restored at landing (batches/2026-11-28_landing_nf481_b3/REVERTED_r449d.txt): each needs its class's header opt-in, not a bodiless declaration
+nf491	family	R491-4 class-type self retype (reference / pointer to a stand-in -> PDB class) | port	25 of 26 class-family rows have row code typed for the stand-in (pending/2026-11-29_nf491_handback/STATUS.tsv); needs the class model, not a declaration retype
+nf491	0x00408C90	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x00540320	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x0054F4B0	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x00560BB0	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x005DC020	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x0083FCE0	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x00BDD0E0	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x00BEAA30	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)
+nf491	0x00BEBED0	header edit	the self's OLD signature is declared in a shared header (nf491 evidence/hdr_count.tsv, proven): the PDB retype is a header edit (add-only opt-in or header port)

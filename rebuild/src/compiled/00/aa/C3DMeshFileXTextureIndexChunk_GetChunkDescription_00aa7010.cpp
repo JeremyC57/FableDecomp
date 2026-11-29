@@ -1,5 +1,6 @@
 // C3DMeshFileXTextureIndexChunk::GetChunkDescription (const, virtual)
 // retail 0x00aa7010: returns CCharString built from a fixed string literal.
+// Naming (NF491 sr491): self ?GetChunkDescription@C3DMeshFileXTextureIndexChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileXTextureIndexChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString {
 public:
@@ -12,10 +13,10 @@ public:
 
 class C3DMeshFileXTextureIndexChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
-CCharString C3DMeshFileXTextureIndexChunk::GetChunkDescription() const
+const CCharString C3DMeshFileXTextureIndexChunk::GetChunkDescription() const
 {
     return CCharString("Texture Index", -1);
 }

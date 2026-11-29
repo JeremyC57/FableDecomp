@@ -516,3 +516,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R490-7:** an R488-4 field move lands together with the route-B port (alone it changes no symbol).
   - **One-set names (coordinator):** a self whose PDB spelling is in one name set only lands when the other sets are silent (no rival
     spelling), with a descriptive_names.tsv line naming the basis; a rival spelling is a hold.
+- NF491 (2026-11-29, advisor decision, owner delegated):
+  - **R491-1: yes, on two checks:** a whole-word grep of rebuild/include for the member inside the self's class (a header that declares the
+    OLD signature is a header edit: pull the row with its unit and table line), and the cached-symbol-table check on all old selves.
+  - **R491-2: as R490-5:** a callee takes `const` only where that string-equals its PDB name; a `const_cast` at the call only where the
+    callee's PDB parameter is non-const and no byte changes; a callee with no proven name is a hold.
+  - **R491-3: yes** (the 10 GetChunkInfo overrides' local base slot may take `const`) where the base's own PDB spelling carries the same
+    const in both sets and the base model is in the row: same slot count, R484-1 layout, objgate ALL_EQ, R480-5 list; a base self landed
+    non-const goes in the same batch; a base from a shared header is a hold.
+  - **R491-4: yes, one T3 family line** for the class-type retype family (code typed for the stand-in).
+  - **R491-5, R491-7:** identity research, no edit (one name, one address; label_trust.py on both sides).
+  - **R491-6:** another row's inline COMDAT copy under the new name: pk the copy against the row's bytes; NEQ is a different function
+    (research); EQ lands only if the /FORCE link shows no new duplicate (NF382 p1).
+  - **Census rule fix:** ref_scan489's scope-token rule missed every template-class member (`?$` scopes); use ref_scan491.

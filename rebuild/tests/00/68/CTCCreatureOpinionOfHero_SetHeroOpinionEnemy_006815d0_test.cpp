@@ -1,3 +1,4 @@
+// Naming (NF491 sr491): callee ?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEXD@Z -> ?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEX_N@Z (int p0; unit with the self 0x006815D0)
 #include <cstdio>
 
 class CTCCreatureOpinionOfHero { public:
@@ -6,7 +7,7 @@ class CTCCreatureOpinionOfHero { public:
     char pad2[0x342 - 0x33c - 4];
     char m_isEnemy;       // +0x342
 
-    void SetHeroOpinionEnemy(char bEnemy);
+    void SetHeroOpinionEnemy(bool bEnemy);
 };
 
 int main()

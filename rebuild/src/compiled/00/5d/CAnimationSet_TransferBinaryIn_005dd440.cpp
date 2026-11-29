@@ -8,6 +8,7 @@
 // Layout: Ego_r.pdb CAnimationSet (36 bytes PDB, 32 retail: the CVectorMap's STLport vector is 12 bytes, so DefaultFlags
 //         +0x10, DefaultTransitionTime +0x14, DefaultDelay +0x18, DefaultGroup +0x1c); CAnimationEntry {BankIndex, AnimName,
 //         GroupName, Components} 16 bytes (CDefString default -1, CIVCountedPointer default 0, BankIndex uninitialised).
+// Naming (NF491 sr491): self ?TransferBinaryIn@CAnimationSet@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -102,7 +103,7 @@ class CAnimationSet { public:
     long DefaultTransitionTime;            // +0x14
     long DefaultDelay;                     // +0x18
     CDefString DefaultGroup;               // +0x1c
-    void TransferBinaryIn(CMemoryDataInputStream* stream);
+    void TransferBinaryIn(CMemoryDataInputStream& stream);
 };
 
 // vector::resize stand-in: truncate, or fill the new tail with bitwise copies of x (storage assumed reserved).
@@ -121,16 +122,16 @@ void CAnimVector::resize(unsigned int n, const CAnimPair& x)
 }
 #pragma auto_inline(on)
 
-void CAnimationSet::TransferBinaryIn(CMemoryDataInputStream* stream)
+void CAnimationSet::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    unsigned long count = PersistRead<unsigned long>(stream);
+    unsigned long count = PersistRead<unsigned long>((&stream));
     Anims.resize(count, CAnimPair());
     for (unsigned long i = 0; i < count; ++i) {
-        Anims._M_start[i].first = PersistRead<unsigned long>(stream);
-        Anims._M_start[i].second.TransferBinaryIn(*stream);
+        Anims._M_start[i].first = PersistRead<unsigned long>((&stream));
+        Anims._M_start[i].second.TransferBinaryIn(stream);
     }
-    PersistTransferBinaryIn(stream, &DefaultFlags);
-    PersistTransferBinaryIn(stream, &DefaultTransitionTime);
-    PersistTransferBinaryIn(stream, &DefaultDelay);
-    DefaultGroup.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(stream));
+    PersistTransferBinaryIn((&stream), &DefaultFlags);
+    PersistTransferBinaryIn((&stream), &DefaultTransitionTime);
+    PersistTransferBinaryIn((&stream), &DefaultDelay);
+    DefaultGroup.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>((&stream)));
 }

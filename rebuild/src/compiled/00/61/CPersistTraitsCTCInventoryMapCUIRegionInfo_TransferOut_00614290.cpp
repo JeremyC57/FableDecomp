@@ -9,6 +9,9 @@
 //   TransferOutLong @ 0x009E2560 (`__fastcall` context, out, &copy).
 // Shape: the landed 0x00614080 / 0x0040FA20 text writers: each long through an inline CPersistTraits<long>::TransferOut
 //   (copy into the dead `out` argument slot, no frame). Speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIRegionInfo@CTCInventoryMap@@@Z -> ?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIRegionInfo@CTCInventoryMap@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIRegionInfo@CTCInventoryMap@@@Z -> ?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIRegionInfo@CTCInventoryMap@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIRegionInfo@CTCInventoryMap@@@Z -> ?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIRegionInfo@CTCInventoryMap@@@Z (ptr2ref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 class CPersistContext;
 class CCharString {
@@ -44,32 +47,32 @@ template <> struct CPersistTraits<long> {
     }
 };
 template <> struct CPersistTraits<CTCInventoryMap::CUIRegionInfo> {
-    void TransferOut(CPersistContext* context, CCharString* out, const CTCInventoryMap::CUIRegionInfo* value);
+    void TransferOut(CPersistContext& context, CCharString& out, const CTCInventoryMap::CUIRegionInfo& value);
 };
 
-void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferOut(CPersistContext* context, CCharString* out,
-                                                                 const CTCInventoryMap::CUIRegionInfo* value)
+void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferOut(CPersistContext& context, CCharString& out,
+                                                                 const CTCInventoryMap::CUIRegionInfo& value)
 {
     CPersistTraits<long> longTraits;
-    *out += "(";
-    longTraits.TransferOut(context, out, &value->Region);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->Shops);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->BarberShops);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->TatooShops);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->TitleShops);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->ShopsForSale);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->HousesForSale);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->ShopsOwned);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->HousesOwned);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->Taverns);
-    *out += ")";
+    out += "(";
+    longTraits.TransferOut((&context), (&out), &value.Region);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.Shops);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.BarberShops);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.TatooShops);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.TitleShops);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.ShopsForSale);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.HousesForSale);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.ShopsOwned);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.HousesOwned);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.Taverns);
+    out += ")";
 }

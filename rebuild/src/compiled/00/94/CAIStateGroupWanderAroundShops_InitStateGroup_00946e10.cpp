@@ -9,6 +9,7 @@
 // dword word 6 bit 19 -> `test dword ptr [eax+38h],80000h`; the key in a named local; end-or-larger
 // -> the end entry; out-pointer form) and, when present, the registration. The landed CleanHouse
 // InitStateGroup @ 0x00917AF0 shape with idle type 10.
+// Naming (NF491 sr491): self ?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z -> ?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z (cls p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 class CAIBrain;
 class CAIStateGroupBase;
@@ -46,14 +47,15 @@ class CAIStateGroupBase { public:
     unsigned char _pad[0x10];                   // PBrain, ScriptAIPriority, Name, flags (+0x4..+0x13)
 };
 
+class CWorld;   // R489-3 class pilot: the PDB class by forward declaration only
 struct CAIStateGroup_WanderAroundShops : CAIStateGroupBase {
     unsigned char Shop[8];                      // +0x14 CIntelligentPointer<CThing>
     unsigned char PrettyThing[8];               // +0x1c CIntelligentPointer<CThing>
     long NextFrameBuy;                          // +0x24
-    virtual void InitStateGroup(CAIBrain& brain, CThingAICreature& creature);
+    virtual void InitStateGroup(const CWorld& brain, CThingAICreature& creature);
 };
 
-void CAIStateGroup_WanderAroundShops::InitStateGroup(CAIBrain& brain, CThingAICreature& creature)
+void CAIStateGroup_WanderAroundShops::InitStateGroup(const CWorld& brain, CThingAICreature& creature)
 {
     NextFrameBuy = 0;
     CTCIdleScheduler* scheduler;

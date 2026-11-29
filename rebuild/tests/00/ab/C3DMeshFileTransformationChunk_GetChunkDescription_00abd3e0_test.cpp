@@ -1,5 +1,6 @@
 // Behaviour test for 0x00ABD3E0 (NF388 literal audit): links the row object and asserts the string the row hands to
 // CCharString::CCharString(char const*, int): "Transformation Matrix", length -1, one call, into the hidden return slot.
+// Naming (NF491 sr491): callee ?GetChunkDescription@C3DMeshFileTransformationChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileTransformationChunk@@UBE?BVCCharString@@XZ (cv_add ret; unit with the self 0x00ABD3E0)
 #include <stdio.h>
 #include <string.h>
 // C3DMeshFileTransformationChunk::GetChunkDescription
@@ -17,7 +18,7 @@ private:
 
 class C3DMeshFileTransformationChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
 

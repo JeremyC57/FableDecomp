@@ -5,6 +5,8 @@
 //   WriteEBOOL @ 0x00993E30 (AdditiveAlpha).
 // Layout (PDB CEngineGraphic, 0x0E bytes): BankIndex +0, AnimStep +4, RenderSizeX +8, AdditiveAlpha +0xC, Type (uchar)
 //   +0xD. No engine header exists; local model with the PDB member names. Speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXPAVCDataOutputStream@@PBVCEngineGraphic@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXPAVCDataOutputStream@@PBVCEngineGraphic@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/CDataOutputStream.h"
 
 
@@ -18,15 +20,15 @@ class CEngineGraphic { public:
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CEngineGraphic> {
-    void TransferBinaryOut(CDataOutputStream* stream, const CEngineGraphic* value);
+    void TransferBinaryOut(CDataOutputStream& stream, const CEngineGraphic& value);
 };
 
-void CPersistTraits<CEngineGraphic>::TransferBinaryOut(CDataOutputStream* stream, const CEngineGraphic* value)
+void CPersistTraits<CEngineGraphic>::TransferBinaryOut(CDataOutputStream& stream, const CEngineGraphic& value)
 {
-    CDataOutputStream* out = (CDataOutputStream*)stream;
-    out->WriteSLONG(value->Type);
-    out->WriteULONG(value->BankIndex);
-    out->WriteFloat(value->AnimStep);
-    out->WriteFloat(value->RenderSizeX);
-    out->WriteEBOOL(value->AdditiveAlpha);
+    CDataOutputStream* out = (CDataOutputStream*)(&stream);
+    out->WriteSLONG(value.Type);
+    out->WriteULONG(value.BankIndex);
+    out->WriteFloat(value.AnimStep);
+    out->WriteFloat(value.RenderSizeX);
+    out->WriteEBOOL(value.AdditiveAlpha);
 }

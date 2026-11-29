@@ -1,5 +1,6 @@
 // C3DMeshFileXBoundingBoxChunk::GetChunkDescription
 // Retail 0x00aa7140 - virtual, returns CCharString by value from a string literal.
+// Naming (NF491 sr491): self ?GetChunkDescription@C3DMeshFileXBoundingBoxChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileXBoundingBoxChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString {
 public:
@@ -13,9 +14,9 @@ private:
 
 class C3DMeshFileXBoundingBoxChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
-CCharString C3DMeshFileXBoundingBoxChunk::GetChunkDescription() const {
+const CCharString C3DMeshFileXBoundingBoxChunk::GetChunkDescription() const {
     return CCharString("Bounding Box", -1);
 }

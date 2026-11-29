@@ -1,5 +1,6 @@
 // Behaviour test for 0x00AB0110 (NF388 literal audit): links the row object and asserts the string the row hands to
 // CCharString::CCharString(char const*, int): "", length -1, one call, into the hidden return slot.
+// Naming (NF491 sr491): callee ?GetChunkInfo@C3DAnimFileBoneMaskChunk@@UBE?AVCCharString@@XZ -> ?GetChunkInfo@C3DAnimFileBoneMaskChunk@@UBE?BVCCharString@@XZ (cv_add ret; unit with the self 0x00AB0110)
 #include <stdio.h>
 #include <string.h>
 // C3DAnimFileBoneMaskChunk::GetChunkInfo  (retail 0x00ab0110)
@@ -14,7 +15,7 @@ public:
 
 class C3DAnimFileBoneMaskChunk {
 public:
-    virtual CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
 

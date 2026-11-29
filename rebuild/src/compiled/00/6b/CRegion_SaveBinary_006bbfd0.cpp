@@ -9,6 +9,7 @@
 // Shape: the two sizes are named locals written before either loop (the first loop's index lives in the dead
 // stream-argument slot); offsets go out truncated to long; the map walk inlines STLport's static _M_increment
 // (right-then-leftmost, else climb while we are the parent's right child) with end() re-read each pass.
+// Naming (NF491 sr491): self ?SaveBinary@CRegion@@QAEXPAVCDataOutputStream@@@Z -> ?SaveBinary@CRegion@@QAEXAAVCDataOutputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CCharString { public: void* PStringData; };
 class C2DVector { public: float X, Y; };
 
@@ -76,36 +77,36 @@ class CRegion { public:
     bool               AppearOnWorldMap;        // +0x54
     bool               CreatureGenerationEnabled;   // +0x55
     bool               SoundThemesEnabled;      // +0x56
-    void SaveBinary(CDataOutputStream* stream);
+    void SaveBinary(CDataOutputStream& stream);
 };
 
-void CRegion::SaveBinary(CDataOutputStream* stream)
+void CRegion::SaveBinary(CDataOutputStream& stream)
 {
     long mapCount = Maps.size();
-    stream->WriteSLONG(mapCount);
+    stream.WriteSLONG(mapCount);
     long visCount = VisMaps.size();
-    stream->WriteSLONG(visCount);
+    stream.WriteSLONG(visCount);
     for (long i = 0; i < mapCount; ++i)
-        stream->WriteSLONG(Maps[i]);
+        stream.WriteSLONG(Maps[i]);
     for (long j = 0; j < visCount; ++j)
-        stream->WriteSLONG(VisMaps[j]);
-    stream->WritePresizedString(Name);
-    stream->WritePresizedString(DisplayName);
-    stream->WritePresizedString(RegionDefName);
-    stream->WritePresizedString(MiniMapGraphic);
-    stream->WriteEBOOL(AppearOnWorldMap);
-    stream->WriteEBOOL(CreatureGenerationEnabled);
-    stream->WriteEBOOL(SoundThemesEnabled);
-    stream->WriteFloat(MiniMapScale);
-    stream->WriteSLONG((long)MiniMapOffset.X);
-    stream->WriteSLONG((long)MiniMapOffset.Y);
-    stream->WriteSLONG((long)WorldMapOffset.X);
-    stream->WriteSLONG((long)WorldMapOffset.Y);
-    stream->WriteSLONG(MiniMapRegionExitTextOffsets.NodeCount);
+        stream.WriteSLONG(VisMaps[j]);
+    stream.WritePresizedString(Name);
+    stream.WritePresizedString(DisplayName);
+    stream.WritePresizedString(RegionDefName);
+    stream.WritePresizedString(MiniMapGraphic);
+    stream.WriteEBOOL(AppearOnWorldMap);
+    stream.WriteEBOOL(CreatureGenerationEnabled);
+    stream.WriteEBOOL(SoundThemesEnabled);
+    stream.WriteFloat(MiniMapScale);
+    stream.WriteSLONG((long)MiniMapOffset.X);
+    stream.WriteSLONG((long)MiniMapOffset.Y);
+    stream.WriteSLONG((long)WorldMapOffset.X);
+    stream.WriteSLONG((long)WorldMapOffset.Y);
+    stream.WriteSLONG(MiniMapRegionExitTextOffsets.NodeCount);
     for (_Rb_tree_node_base* it = MiniMapRegionExitTextOffsets.Header->Left;
          it != MiniMapRegionExitTextOffsets.Header;
          it = _Rb_tree_node_base::Increment(it)) {
-        stream->WritePresizedString(static_cast<CExitTextOffsetNode*>(it)->Key);
-        stream->Write2DVector(static_cast<CExitTextOffsetNode*>(it)->Value);
+        stream.WritePresizedString(static_cast<CExitTextOffsetNode*>(it)->Key);
+        stream.Write2DVector(static_cast<CExitTextOffsetNode*>(it)->Value);
     }
 }

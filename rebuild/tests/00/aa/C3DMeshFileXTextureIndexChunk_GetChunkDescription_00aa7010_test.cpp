@@ -1,5 +1,6 @@
 // Behaviour test for 0x00AA7010 (NF388 literal audit): links the row object and asserts the string the row hands to
 // CCharString::CCharString(char const*, int): "Texture Index", length -1, one call, into the hidden return slot.
+// Naming (NF491 sr491): callee ?GetChunkDescription@C3DMeshFileXTextureIndexChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileXTextureIndexChunk@@UBE?BVCCharString@@XZ (cv_add ret; unit with the self 0x00AA7010)
 #include <stdio.h>
 #include <string.h>
 // C3DMeshFileXTextureIndexChunk::GetChunkDescription (const, virtual)
@@ -16,7 +17,7 @@ public:
 
 class C3DMeshFileXTextureIndexChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
 

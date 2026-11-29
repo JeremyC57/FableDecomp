@@ -13,6 +13,7 @@
 //   ret  4
 //
 // => returns CCharString("<chunk-name>", -1) by value.
+// Naming (NF491 sr491): self ?GetChunkInfo@C3DMeshFileSmoothingGroupsChunk@@UBE?AVCCharString@@XZ -> ?GetChunkInfo@C3DMeshFileSmoothingGroupsChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString
 {
@@ -26,10 +27,10 @@ private:
 class C3DMeshFileSmoothingGroupsChunk
 {
 public:
-    virtual CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
-CCharString C3DMeshFileSmoothingGroupsChunk::GetChunkInfo() const
+const CCharString C3DMeshFileSmoothingGroupsChunk::GetChunkInfo() const
 {
     return CCharString("", -1);
 }

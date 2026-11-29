@@ -17,6 +17,7 @@
 // of +0x93 cleared around the for_each with a value-initialised functor (`mov byte ptr [esp+4],0` into the
 // `push ecx` slot). LevelIsUnloading (bit 4 of +0x93) is widened to the bool argument with
 // `xor eax,eax ; mov al ; shr al,4 ; and eax,0FFFFFF01h`.
+// Naming (NF491 sr491): callee ?OnThingKill@CThingManager@@QAEXPAVCThing@@@Z -> ?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z (ptr2ref p0; unit with the self 0x00520C80)
 class CTCBase;
 class CThing;
 
@@ -42,7 +43,7 @@ class CQuestManager { public:
 };
 
 class CThingManager { public:
-    void OnThingKill(CThing* thing);                 // 0x00520C80
+    void OnThingKill(CThing& thing);                 // 0x00520C80
 };
 
 
@@ -74,5 +75,5 @@ void CThing::OnKill()
     AddingTCsPermitted = false;
     for_each(m_componentsFirst, m_componentsLast, CCallOnKill());
     AddingTCsPermitted = true;
-    CThing::GetPCurrentThingManager()->OnThingKill(this);
+    CThing::GetPCurrentThingManager()->OnThingKill(*this);
 }

@@ -8,6 +8,9 @@
 // CCrimeWaitingForBribe: DeedHandle (long) +0, Type (EOpinionDeedType) +4; the enum is formatted as a long. The context
 // is unused, so each GFIntToCharString temporary is built in its dead argument slot (`lea ecx,[esp+10h]`); `out` stays
 // in esi and `value` in edi.
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCCrimeWaitingForBribe@@@Z -> ?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCCrimeWaitingForBribe@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCCrimeWaitingForBribe@@@Z -> ?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCCrimeWaitingForBribe@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCCrimeWaitingForBribe@@@Z -> ?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCCrimeWaitingForBribe@@@Z (ptr2ref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CPersistContext;
 
 class CCharString { public:
@@ -26,15 +29,15 @@ class CCrimeWaitingForBribe { public:                     // 8 bytes
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, T* value);
+    void TransferOut(CPersistContext& context, CCharString& out, T& value);
 };
 
 template <>
-void CPersistTraits<CCrimeWaitingForBribe>::TransferOut(CPersistContext* context, CCharString* out, CCrimeWaitingForBribe* value)
+void CPersistTraits<CCrimeWaitingForBribe>::TransferOut(CPersistContext& context, CCharString& out, CCrimeWaitingForBribe& value)
 {
-    *out += "(";
-    *out += GFIntToCharString(value->DeedHandle);
-    *out += ",";
-    *out += GFIntToCharString(value->Type);
-    *out += ")";
+    out += "(";
+    out += GFIntToCharString(value.DeedHandle);
+    out += ",";
+    out += GFIntToCharString(value.Type);
+    out += ")";
 }

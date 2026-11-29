@@ -7,6 +7,8 @@
 //   +0, whose first word is the raw object pointer. No engine header exists; local model.
 // Shape: the pointer is re-read through the counted pointer for the second virtual call (`mov ecx,[edi]` again);
 //   speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataOutputStream@@PBVCPhysicalPrimitiveInit@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCDataOutputStream@@ABVCPhysicalPrimitiveInit@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataOutputStream@@PBVCPhysicalPrimitiveInit@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCDataOutputStream@@ABVCPhysicalPrimitiveInit@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/CDataOutputStream.h"
 
 
@@ -30,15 +32,15 @@ class CPhysicalPrimitiveInit { public:
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CPhysicalPrimitiveInit> {
-    void TransferBinaryOut(CDataOutputStream* stream, const CPhysicalPrimitiveInit* value);
+    void TransferBinaryOut(CDataOutputStream& stream, const CPhysicalPrimitiveInit& value);
 };
 
-void CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryOut(CDataOutputStream* stream, const CPhysicalPrimitiveInit* value)
+void CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryOut(CDataOutputStream& stream, const CPhysicalPrimitiveInit& value)
 {
-    if (value->PPrimitive.Get() != 0) {
-        ((CDataOutputStream*)stream)->WriteSLONG(value->PPrimitive->GetType());
-        value->PPrimitive->TransferBinaryOut(stream);
+    if (value.PPrimitive.Get() != 0) {
+        ((CDataOutputStream*)(&stream))->WriteSLONG(value.PPrimitive->GetType());
+        value.PPrimitive->TransferBinaryOut((&stream));
     }
     else
-        ((CDataOutputStream*)stream)->WriteSLONG(0);
+        ((CDataOutputStream*)(&stream))->WriteSLONG(0);
 }

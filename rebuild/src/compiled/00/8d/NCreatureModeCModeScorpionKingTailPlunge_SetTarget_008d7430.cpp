@@ -8,6 +8,7 @@
 // Callees: CBaseIntelligentPointer: ctor 0x00A01B10, SetPItem 0x00A01B90, GetPItem 0x00A01B50, ~ 0x00A01C10;
 // CThing::GetPos @ 0x004C73D0.
 // Shape: as 0x008D7370 (temporary + inline operator= with the item in a local, position copied word by word), members under `#pragma pack(1)`.
+// Naming (NF491 sr491): self ?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXPAVCThingCreatureBase@@@Z -> ?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/C3DVector.h"
 
 #include "engine/CThing.h"
@@ -54,13 +55,13 @@ class CModeScorpionKingTailPlunge : public CModeStandBase { public:
     C3DVector                               TargetPos;          // +0x89
     C3DVector                               TailPos;            // +0x95
     CIntelligentPointer<CThingCreatureBase> PTarget;            // +0xa1 (vtable 0x0123E7D8)
-    void SetTarget(CThingCreatureBase* target);
+    void SetTarget(CThingCreatureBase& target);
 };
 #pragma pack(pop)
 
-void CModeScorpionKingTailPlunge::SetTarget(CThingCreatureBase* target)
+void CModeScorpionKingTailPlunge::SetTarget(CThingCreatureBase& target)
 {
-    PTarget = CIntelligentPointer<CThingCreatureBase>(target);
+    PTarget = CIntelligentPointer<CThingCreatureBase>((&target));
     TargetPos = PTarget->GetPos();
 }
 

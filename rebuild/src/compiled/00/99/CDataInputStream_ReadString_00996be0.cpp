@@ -18,6 +18,7 @@
 // (char*)this` GetData; the result string is a named local copied out (no NRVO in VC7.1).
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+// Naming (NF491 sr491): self ?ReadString@CDataInputStream@@QAE?AVCCharString@@J@Z -> ?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z (int p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #define CDataInputStream CDataInputStreamLayout
 #include "engine/CDataInputStream.h"
 #undef CDataInputStream
@@ -75,10 +76,10 @@ class CDataInputStream : public CDataStream { public:
     unsigned long SourceChunkStreamPos;           // +0x10
     long SourceChunkBytesRemaining;               // +0x14
     void ReadWithChunking(CDataOutputStream& output, unsigned long length);   // 0x009964E0
-    CCharString ReadString(long length);
+    CCharString ReadString(unsigned long length);
 };
 
-CCharString CDataInputStream::ReadString(long length)
+CCharString CDataInputStream::ReadString(unsigned long length)
 {
     CMemoryDataOutputStream stream;
     ReadWithChunking(stream, length);

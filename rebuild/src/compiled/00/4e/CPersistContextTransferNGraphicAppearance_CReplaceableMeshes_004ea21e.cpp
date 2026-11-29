@@ -16,6 +16,8 @@
 //   PDB NGraphicAppearance::CReplaceableMeshes = { CArray<CEngineGraphic> Vector } (retail STLport vector, 12 bytes).
 // Fix (agent901): the switch arms RETURN instead of break (the landed 0x004E9550 TransferHelper shape): VC7.1 then
 //   forms the traits `this` once above the first `je` and the default arm falls straight into the destructor call.
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataOutputStream@@PBVCReplaceableMeshes@NGraphicAppearance@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z (ptr2ref p0; unit with the self 0x004EA26B)
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataOutputStream@@PBVCReplaceableMeshes@NGraphicAppearance@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z (ptr2ref p1; unit with the self 0x004EA26B)
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -39,7 +41,7 @@ template <> struct CPersistTraits<NGraphicAppearance::CReplaceableMeshes> {
     NGraphicAppearance::CReplaceableMeshes DefaultVal;                                                  // +0x00
     CPersistTraits();                                                                                   // 0x004EA2AE
     ~CPersistTraits();                                                                                  // 0x004EA2BB
-    void TransferBinaryOut(CDataOutputStream* stream, const NGraphicAppearance::CReplaceableMeshes* value);   // 0x004EA26B
+    void TransferBinaryOut(CDataOutputStream& stream, const NGraphicAppearance::CReplaceableMeshes& value);   // 0x004EA26B
     void TransferBinaryIn(CMemoryDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value);     // 0x004EA2C9
 };
 
@@ -63,7 +65,7 @@ void CPersistContext::Transfer(T& value)
         traits.TransferBinaryIn(PLoadStream, &value);
         return;
     case 3:
-        traits.TransferBinaryOut(PSaveStream, &value);
+        traits.TransferBinaryOut(*PSaveStream, value);
         return;
     }
 }

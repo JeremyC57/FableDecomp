@@ -10,6 +10,7 @@
 // Shape: the selected iterator is a named local (esi); C3DVector has a user copy ctor and the view
 // direction comes from an inline by-value getter, so it is copied into a frame
 // temporary first and then into the key camera; the position is a direct member copy.
+// Naming (NF491 sr491): self ?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXPAVCCamera@@@Z -> ?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/C3DVector.h"
 
 class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
@@ -42,17 +43,17 @@ class CTCCameraPointScriptedSpline { public:
     CKeyCamera*   KeyCameras_end;                   // +0x70
     CKeyCamera*   SelectedKeyCamera;                // +0x74 vector iterator
     void UpdateSplines();                           // 0x0075DDF0
-    void EditUpdateResetSelected(CCamera* camera);
+    void EditUpdateResetSelected(const CCamera& camera);
 };
 
-void CTCCameraPointScriptedSpline::EditUpdateResetSelected(CCamera* camera)
+void CTCCameraPointScriptedSpline::EditUpdateResetSelected(const CCamera& camera)
 {
     CKeyCamera* key = SelectedKeyCamera;
     if (key != KeyCameras_last)
     {
-        key->Pos = camera->WorldPosition;
-        key->LookDirection = camera->GetViewVector();
-        key->FOV = camera->GetHorizontalFOV();
+        key->Pos = camera.WorldPosition;
+        key->LookDirection = camera.GetViewVector();
+        key->FOV = camera.GetHorizontalFOV();
     }
     UpdateSplines();
 }

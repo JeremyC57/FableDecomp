@@ -12,6 +12,7 @@
 // from a __forceinline ReadULong (count lives in edi; the fast path loads straight into the register), the short
 // and the bool byte through address-taken locals; the loop is strength-reduced (byte offset in ebx, a
 // count-down in the frame).
+// Naming (NF491 sr491): self ?TransferBinaryIn@CSkeletalMorphs@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CSkeletalMorphs@@QAEXAAVCMemoryDataInputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -73,22 +74,22 @@ class CSkeletalMorphs { public:
     CMorphVector Morphs;      // +0
     bool Compare;             // +0xc
     bool Dirty;               // +0xd
-    void TransferBinaryIn(CMemoryDataInputStream* stream);
+    void TransferBinaryIn(CMemoryDataInputStream& stream);
 };
 
-void CSkeletalMorphs::TransferBinaryIn(CMemoryDataInputStream* stream)
+void CSkeletalMorphs::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    unsigned long count = stream->ReadULong();
+    unsigned long count = stream.ReadULong();
     Morphs.resize(count, CMorphPair());
     for (unsigned long i = 0; i < count; ++i) {
-        Morphs._M_start[i].first = stream->ReadULong();
+        Morphs._M_start[i].first = stream.ReadULong();
         CEntry& entry = Morphs._M_start[i].second;
-        entry.Name.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>(stream));
+        entry.Name.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>((&stream)));
         short index;
-        stream->Read(&index, sizeof(index));
+        stream.Read(&index, sizeof(index));
         entry.m_index = index;
         unsigned char enabled;
-        stream->Read(&enabled, sizeof(enabled));
+        stream.Read(&enabled, sizeof(enabled));
         entry.m_enabled = enabled != 0;
     }
     Dirty = false;

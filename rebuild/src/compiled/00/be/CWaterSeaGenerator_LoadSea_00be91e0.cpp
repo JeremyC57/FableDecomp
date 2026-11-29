@@ -10,6 +10,11 @@
 //   virtual GetPosition slot 2), reused verbatim; the generator itself holds no state used here.
 // Shape: that function twice over (vertex block, then index block) with one function-scope range compressor; the counts
 //   are written through the out-pointers and re-read from them.
+// Naming (NF491 sr491): self ?LoadSea@CWaterSeaGenerator@@QAEXPAVCMemoryDataInputStream@@PAVCVertexBufferWin32@@PAJPAVCIndexBuffer@@2@Z -> ?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?LoadSea@CWaterSeaGenerator@@QAEXPAVCMemoryDataInputStream@@PAVCVertexBufferWin32@@PAJPAVCIndexBuffer@@2@Z -> ?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?LoadSea@CWaterSeaGenerator@@QAEXPAVCMemoryDataInputStream@@PAVCVertexBufferWin32@@PAJPAVCIndexBuffer@@2@Z -> ?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z (ptr2ref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?LoadSea@CWaterSeaGenerator@@QAEXPAVCMemoryDataInputStream@@PAVCVertexBufferWin32@@PAJPAVCIndexBuffer@@2@Z -> ?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z (ptr2ref p3; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?LoadSea@CWaterSeaGenerator@@QAEXPAVCMemoryDataInputStream@@PAVCVertexBufferWin32@@PAJPAVCIndexBuffer@@2@Z -> ?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z (ptr2ref p4; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
@@ -93,33 +98,33 @@ struct CRangeCompressor {
 
 class CWaterSeaGenerator { public:
     long m_state;
-    void LoadSea(CMemoryDataInputStream* stream, CVertexBufferWin32* vertexBuffer, long* vertexCount,
-                 CIndexBuffer* indexBuffer, long* polyCount);
+    void LoadSea(CMemoryDataInputStream& stream, CVertexBufferWin32& vertexBuffer, long& vertexCount,
+                 CIndexBuffer& indexBuffer, long& polyCount);
 };
 
-void CWaterSeaGenerator::LoadSea(CMemoryDataInputStream* stream, CVertexBufferWin32* vertexBuffer, long* vertexCount,
-                                 CIndexBuffer* indexBuffer, long* polyCount)
+void CWaterSeaGenerator::LoadSea(CMemoryDataInputStream& stream, CVertexBufferWin32& vertexBuffer, long& vertexCount,
+                                 CIndexBuffer& indexBuffer, long& polyCount)
 {
     CRangeCompressor compressor;
-    vertexBuffer->Uninitialise();
-    indexBuffer->Uninitialise();
-    *vertexCount = stream->ReadLong();
-    *polyCount = stream->ReadLong();
-    if (*vertexCount) {
-        vertexBuffer->Initialise(VERTEX_NULL, *vertexCount, 0xc, NEngineInternal::GPResourceManager->GetVertexBufferUsage(), VB_POOL_MANAGED);
-        unsigned char* data = vertexBuffer->Lock(0, 0, 0);
-        long compressedSize = stream->ReadLong();
+    vertexBuffer.Uninitialise();
+    indexBuffer.Uninitialise();
+    vertexCount = stream.ReadLong();
+    polyCount = stream.ReadLong();
+    if (vertexCount) {
+        vertexBuffer.Initialise(VERTEX_NULL, vertexCount, 0xc, NEngineInternal::GPResourceManager->GetVertexBufferUsage(), VB_POOL_MANAGED);
+        unsigned char* data = vertexBuffer.Lock(0, 0, 0);
+        long compressedSize = stream.ReadLong();
         if (compressedSize > 0)
-            compressor.Decompress(stream->GetDataAndSkip(compressedSize), *vertexCount, 0xc, data);
-        vertexBuffer->Unlock();
+            compressor.Decompress(stream.GetDataAndSkip(compressedSize), vertexCount, 0xc, data);
+        vertexBuffer.Unlock();
     }
-    if (*polyCount) {
-        indexBuffer->Initialise(*polyCount * 2, NEngineInternal::GPResourceManager->GetIndexBufferUsage(), IB_FORMAT_16,
+    if (polyCount) {
+        indexBuffer.Initialise(polyCount * 2, NEngineInternal::GPResourceManager->GetIndexBufferUsage(), IB_FORMAT_16,
                                 NEngineInternal::GPResourceManager->GetIndexBufferMemPool(), PT_TRIANGLE_STRIP);
-        unsigned char* data = indexBuffer->Lock(0, 0, 0);
-        long compressedSize = stream->ReadLong();
+        unsigned char* data = indexBuffer.Lock(0, 0, 0);
+        long compressedSize = stream.ReadLong();
         if (compressedSize > 0)
-            compressor.Decompress(stream->GetDataAndSkip(compressedSize), *polyCount, 2, data);
-        indexBuffer->Unlock();
+            compressor.Decompress(stream.GetDataAndSkip(compressedSize), polyCount, 2, data);
+        indexBuffer.Unlock();
     }
 }

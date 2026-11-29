@@ -6,6 +6,7 @@
 // inline helper that takes the register FIRST and the four components by value: the components are copied
 // into the frame around the device / layout loads and the register push lands where retail puts it (the
 // same body written inline, with a device local, a register local or a float[4] all schedule the push late).
+// Naming (NF491 sr491): self ?SetShadowFadeTransform@CShaderRenderManager@@QAEXPBVC4DVector@@@Z -> ?SetShadowFadeTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 struct IDirect3DDevice9;
 struct IDirect3DDevice9Vtbl {
     void* _slots[94];                                                       // IUnknown + device slots 0..93
@@ -35,7 +36,7 @@ class CShaderRenderManager { public:
     unsigned char                _pad008[0x1cc];
     IDirect3DDevice9*            D3DDevice;                 // +0x1d4
 
-    void SetShadowFadeTransform(const C4DVector* transform);
+    void SetShadowFadeTransform(const C4DVector& transform);
 
     // inline upload of one vector: the four components arrive by value (right-to-left argument
     // evaluation puts the register expression last, which is what fixes retail's push schedule)
@@ -50,7 +51,7 @@ class CShaderRenderManager { public:
     }
 };
 
-void CShaderRenderManager::SetShadowFadeTransform(const C4DVector* transform)
+void CShaderRenderManager::SetShadowFadeTransform(const C4DVector& transform)
 {
-    SetVertexShaderConstant(ConstantRange(CurrentVSConstantLayout->ShadowFadeTransform).Offset, transform->x, transform->y, transform->z, transform->w);
+    SetVertexShaderConstant(ConstantRange(CurrentVSConstantLayout->ShadowFadeTransform).Offset, transform.x, transform.y, transform.z, transform.w);
 }

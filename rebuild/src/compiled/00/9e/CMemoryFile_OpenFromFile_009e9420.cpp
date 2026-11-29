@@ -7,6 +7,7 @@
 // block size from vtable slot 13 (unsigned div/imul), the fill value `unsigned char()` again in the dead
 // argument slot; finally slot 3 reads `length` bytes into the buffer start with the process argument.
 // Members per the PDB CMemoryFile (retail packs DataBuffer in 12 bytes: Opened +0x1c, Pathname +0x20).
+// Naming (NF491 sr491): self ?OpenFromFile@CMemoryFile@@QAEXPAVCAFile@@JPAVCASuspendableProcess@@@Z -> ?OpenFromFile@CMemoryFile@@QAEXAAVCAFile@@JPAVCASuspendableProcess@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include <stddef.h>    // wchar_t
 
 class CWideStringData;
@@ -45,16 +46,16 @@ class CMemoryFile { public:
     CArrayUChar   DataBuffer;                       // +0x10
     bool          Opened;                           // +0x1c
     CWideString   Pathname;                         // +0x20
-    void OpenFromFile(CAFile* file, long length, CASuspendableProcess* process);
+    void OpenFromFile(CAFile& file, long length, CASuspendableProcess* process);
 };
 
-void CMemoryFile::OpenFromFile(CAFile* file, long length, CASuspendableProcess* process)
+void CMemoryFile::OpenFromFile(CAFile& file, long length, CASuspendableProcess* process)
 {
-    Pathname = file->GetPathname();
+    Pathname = file.GetPathname();
     Position = 0;
     Length = length;
     Opened = true;
-    unsigned long blockSize = file->GetBlockSize();
+    unsigned long blockSize = file.GetBlockSize();
     DataBuffer.resize((length + blockSize - 1) / blockSize * blockSize);
-    file->Read(DataBuffer.m_start, length, process);
+    file.Read(DataBuffer.m_start, length, process);
 }

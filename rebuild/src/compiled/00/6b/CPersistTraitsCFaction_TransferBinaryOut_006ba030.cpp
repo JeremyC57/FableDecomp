@@ -11,6 +11,8 @@
 //   the first length reuses the zero data pointer, the second pair shares one test with the empty arm laid out first
 //   (the `?:` form inverts both). Length pushed first.
 //   Speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXPAVCDataOutputStream@@PBVCFaction@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXPAVCDataOutputStream@@PBVCFaction@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CDataOutputStream;
 struct CBasicStringChar {
     char*         PData;                              // +0x00
@@ -61,15 +63,15 @@ template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CFaction> {
     CFaction DefaultVal;
     void TransferOut(CPersistContext& context, CCharString& out, const CFaction& value);   // 0x006B91A0
-    void TransferBinaryOut(CDataOutputStream* stream, const CFaction* value);
+    void TransferBinaryOut(CDataOutputStream& stream, const CFaction& value);
 };
 
-void CPersistTraits<CFaction>::TransferBinaryOut(CDataOutputStream* stream, const CFaction* value)
+void CPersistTraits<CFaction>::TransferBinaryOut(CDataOutputStream& stream, const CFaction& value)
 {
     CCharString text;
     CPersistContext context(text);
-    TransferOut(context, text, *value);
-    CDataOutputStream* out = (CDataOutputStream*)stream;
+    TransferOut(context, text, value);
+    CDataOutputStream* out = (CDataOutputStream*)(&stream);
     out->WriteULONG(text.GetLength());
     out->WriteCompressed(text.GetString(), text.GetLength());
 }

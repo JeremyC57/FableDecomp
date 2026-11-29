@@ -1,3 +1,4 @@
+// Naming (NF491 sr491): self ?TransferBinaryOut@CExplosionRing@@QAEXPAVCDataOutputStream@@@Z -> ?TransferBinaryOut@CExplosionRing@@QAEXAAVCDataOutputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #pragma optimize("s", on)
 // CExplosionRing::TransferBinaryOut(CDataOutputStream* stream) -- write the ring's count byte (+4) then its three floats (+0, +8, +0xc) to the stream
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004EB1D9, length 61 bytes.
@@ -18,13 +19,13 @@ class CExplosionRing { public:
     float GetRadius() const { return m_radius; }   // inline getters: the values travel through the x87 into the pushed slots
     float GetHeight() const { return m_height; }
     float GetSpeed() const { return m_speed; }
-    void TransferBinaryOut(CDataOutputStream* stream);
+    void TransferBinaryOut(CDataOutputStream& stream);
 };
 
-void CExplosionRing::TransferBinaryOut(CDataOutputStream* stream)
+void CExplosionRing::TransferBinaryOut(CDataOutputStream& stream)
 {
-    stream->WriteSLONG(m_count);
-    stream->WriteFloat(GetRadius());
-    stream->WriteFloat(GetHeight());
-    stream->WriteFloat(GetSpeed());
+    stream.WriteSLONG(m_count);
+    stream.WriteFloat(GetRadius());
+    stream.WriteFloat(GetHeight());
+    stream.WriteFloat(GetSpeed());
 }

@@ -1,0 +1,112 @@
+addr       parity           behav  name
+004138d0   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+004138d0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+004138d0   WARN RELOC_ALIAS: __stricmp -> 00bfeba8 is the import thunk 'MSVCR71.DLL::_stricmp'
+004138d0   RELOCATION_MATCH PASS   GFParseCommandLine
+00662550   WARN SHARED_HEADER_AVAILABLE CCreatureInteraction (engine/CCreatureInteraction.h)
+00662550   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00662550   RELOCATION_MATCH PASS   AddToCreatureInteraction
+006815d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureOpinionOfHero (engine/CTCCreatureOpinionOfHero.h)
+006815d0   MATCH            PASS   SetHeroOpinionEnemy
+006b74b0   WARN SHARED_HEADER_AVAILABLE CGameMap (engine/CGameMap.h)
+006b74b0   MATCH            PASS   GetMemoryFootprint
+00703010   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+00703010   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+00703010   MATCH            PASS   UseHighDetailQuadTree
+0071ba40   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+0071ba40   MATCH            PASS   SetAsTeenager
+007b9f60   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007b9f60   RELOCATION_MATCH PASS   GetJug
+009896d0   WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+009896d0   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+009896d0   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+009896d0   MATCH            PASS   SetUserVertexShaderConstants
+00996be0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00996be0   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00996be0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00996be0   WARN SHARED_HEADER_AVAILABLE CMemoryDataOutputStream (engine/CMemoryDataOutputStream.h)
+00996be0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00996be0   WARN RELOC_NAME: ?ReadWithChunking@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z -> 009964e0 labelled 'CDataInputStream::CopyTo'
+00996be0   RELOCATION_MATCH PASS   ReadString
+009be750   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+009be750   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009be750   RELOCATION_MATCH PASS   GetBestBooleanAlphaTextureFormat
+00a02610   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+00a02610   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a02610   RELOCATION_MATCH PASS   InitialiseFromPreallocatedBuffer
+00a10800   WARN RELOC_NAME: __alloca_probe -> 00bfea30 labelled '__chkstk'
+00a10800   WARN RELOC_ALIAS: _wcslen -> 00bfed94 is the import thunk 'MSVCR71.DLL::wcslen'
+00a10800   WARN RELOC_NAME: ?WordWrap_CanBreakAt@@YI_NPBG0@Z -> 00a102b0 labelled '_global::WordWrap_CanBreakLineAt'
+00a10800   RELOCATION_MATCH PASS   WordWrap_TokenizeA
+00a48a40   WARN SHARED_HEADER_AVAILABLE CLipSyncPhoneme (engine/CLipSyncPhoneme.h)
+00a48a40   WARN SHARED_HEADER_AVAILABLE CLipSyncFrameData (engine/CLipSyncFrameData.h)
+00a48a40   RELOCATION_MATCH PASS   FindPhonemeID
+00a89250   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a89250   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a89250   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a89250   RELOCATION_MATCH PASS   LockPrimitive
+00aa7010   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXTextureIndexChunk (engine/C3DMeshFileXTextureIndexChunk.h)
+00aa7010   RELOCATION_MATCH PASS   GetChunkDescription
+00aa7050   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXMappingInfoChunk (engine/C3DMeshFileXMappingInfoChunk.h)
+00aa7050   RELOCATION_MATCH PASS   GetChunkDescription
+00aa7090   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXAnimatedPrimitiveChunk (engine/C3DMeshFileXAnimatedPrimitiveChunk.h)
+00aa7090   RELOCATION_MATCH PASS   GetChunkDescription
+00aa7100   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXBoundingSphereChunk (engine/C3DMeshFileXBoundingSphereChunk.h)
+00aa7100   RELOCATION_MATCH PASS   GetChunkDescription
+00aa7140   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXBoundingBoxChunk (engine/C3DMeshFileXBoundingBoxChunk.h)
+00aa7140   RELOCATION_MATCH PASS   GetChunkDescription
+00aa7280   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXTriangleStripChunk (engine/C3DMeshFileXTriangleStripChunk.h)
+00aa7280   RELOCATION_MATCH PASS   GetChunkDescription
+00ab0110   WARN SHARED_HEADER_AVAILABLE C3DAnimFileBoneMaskChunk (engine/C3DAnimFileBoneMaskChunk.h)
+00ab0110   RELOCATION_MATCH PASS   GetChunkInfo
+00ab9f80   WARN SHARED_HEADER_AVAILABLE C3DMeshFileSmoothingGroupsChunk (engine/C3DMeshFileSmoothingGroupsChunk.h)
+00ab9f80   RELOCATION_MATCH PASS   GetChunkInfo
+00abd3e0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileTransformationChunk (engine/C3DMeshFileTransformationChunk.h)
+00abd3e0   RELOCATION_MATCH PASS   GetChunkDescription
+00abec50   WARN SHARED_HEADER_AVAILABLE C3DMeshFileGroupChunk (engine/C3DMeshFileGroupChunk.h)
+00abec50   RELOCATION_MATCH PASS   GetChunkDescription
+00abee90   WARN SHARED_HEADER_AVAILABLE C3DMeshFilePrimitiveChunk (engine/C3DMeshFilePrimitiveChunk.h)
+00abee90   RELOCATION_MATCH PASS   GetChunkDescription
+00ac1920   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialExtChunk (engine/C3DMeshFileMaterialExtChunk.h)
+00ac1920   RELOCATION_MATCH PASS   GetChunkDescription
+00ac1e70   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialChunk (engine/C3DMeshFileMaterialChunk.h)
+00ac1e70   RELOCATION_MATCH PASS   GetChunkDescription
+00ac69b0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileClothChunk (engine/C3DMeshFileClothChunk.h)
+00ac69b0   RELOCATION_MATCH PASS   GetChunkDescription
+00d6c4a0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00d6c4a0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6c4a0   RELOCATION_MATCH PASS   SpawnParty
+00e8a140   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e8a140   RELOCATION_MATCH PASS   SetAllowedHits
+
+WINS: 30
+  004138d0 RELOCATION_MATCH _global::?GFParseCommandLine@@
+  00662550 RELOCATION_MATCH CThingCreatureBase::AddToCreatureInteraction
+  006815d0 MATCH CTCCreatureOpinionOfHero::SetHeroOpinionEnemy
+  006b74b0 MATCH CGameMap::GetMemoryFootprint
+  00703010 MATCH CThingObject::UseHighDetailQuadTree
+  0071ba40 MATCH CTCHeroMorph::SetAsTeenager
+  007b9f60 RELOCATION_MATCH CTCTavernBar::GetJug
+  009896d0 MATCH CShaderRenderManager::SetUserVertexShaderConstants
+  00996be0 RELOCATION_MATCH CDataInputStream::ReadString
+  009be750 RELOCATION_MATCH CDisplayManager::GetBestBooleanAlphaTextureFormat
+  00a02610 RELOCATION_MATCH CHandleBasedMemoryPool::InitialiseFromPreallocatedBuffer
+  00a10800 RELOCATION_MATCH _global::?WordWrap_TokenizeA@@
+  00a48a40 RELOCATION_MATCH CLipSyncFrameData::FindPhonemeID
+  00a89250 RELOCATION_MATCH C3DMesh2::LockPrimitive
+  00aa7010 RELOCATION_MATCH C3DMeshFileXTextureIndexChunk::GetChunkDescription
+  00aa7050 RELOCATION_MATCH C3DMeshFileXMappingInfoChunk::GetChunkDescription
+  00aa7090 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveChunk::GetChunkDescription
+  00aa7100 RELOCATION_MATCH C3DMeshFileXBoundingSphereChunk::GetChunkDescription
+  00aa7140 RELOCATION_MATCH C3DMeshFileXBoundingBoxChunk::GetChunkDescription
+  00aa7280 RELOCATION_MATCH C3DMeshFileXTriangleStripChunk::GetChunkDescription
+  00ab0110 RELOCATION_MATCH C3DAnimFileBoneMaskChunk::GetChunkInfo
+  00ab9f80 RELOCATION_MATCH C3DMeshFileSmoothingGroupsChunk::GetChunkInfo
+  00abd3e0 RELOCATION_MATCH C3DMeshFileTransformationChunk::GetChunkDescription
+  00abec50 RELOCATION_MATCH C3DMeshFileGroupChunk::GetChunkDescription
+  00abee90 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::GetChunkDescription
+  00ac1920 RELOCATION_MATCH C3DMeshFileMaterialExtChunk::GetChunkDescription
+  00ac1e70 RELOCATION_MATCH C3DMeshFileMaterialChunk::GetChunkDescription
+  00ac69b0 RELOCATION_MATCH C3DMeshFileClothChunk::GetChunkDescription
+  00d6c4a0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::SpawnParty
+  00e8a140 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::?SetAllowedHits@CV_FisticuffsClubScript@NScript@@

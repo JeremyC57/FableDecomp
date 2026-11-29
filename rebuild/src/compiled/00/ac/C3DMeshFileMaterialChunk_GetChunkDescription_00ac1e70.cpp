@@ -1,5 +1,6 @@
 // C3DMeshFileMaterialChunk::GetChunkDescription
 // retail 0x00ac1e70 : returns CCharString by value ("...const string literal...")
+// Naming (NF491 sr491): self ?GetChunkDescription@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString {
 public:
@@ -15,10 +16,10 @@ private:
 // codegen shape; use a plausible chunk-description literal.
 class C3DMeshFileMaterialChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
-CCharString C3DMeshFileMaterialChunk::GetChunkDescription() const
+const CCharString C3DMeshFileMaterialChunk::GetChunkDescription() const
 {
     return CCharString("Material Description", -1);
 }

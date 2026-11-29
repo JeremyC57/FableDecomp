@@ -1,0 +1,130 @@
+addr       parity           behav  name
+0040e840   RELOCATION_MATCH PASS   TransferOut
+0040f9d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0040f9d0   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+0040f9d0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0040f9d0   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVector (engine/CPersistContext_TransferableVector.h)
+0040f9d0   RELOCATION_MATCH PASS   TransferOut
+0040fa20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0040fa20   WARN SHARED_HEADER_AVAILABLE CActionInputControl (engine/CActionInputControl.h)
+0040fa20   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+0040fa20   RELOCATION_MATCH PASS   TransferOut
+00458833   WARN SHARED_HEADER_AVAILABLE CPhysicalPrimitiveInit (engine/CPhysicalPrimitiveInit.h)
+00458833   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00458833   RELOCATION_MATCH PASS   Transfer<CPhysicalPrimitiveInit>
+0046aaf0   RELOCATION_MATCH PASS   TransferBinaryOut
+004ea21e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ea21e   WARN RELOC_NAME: ??0?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ -> 004ea2ae labelled 'CIndexBuffer::CIndexBuffer'
+004ea21e   RELOCATION_MATCH PASS   CReplaceableMeshes>
+004ea26b   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+004ea26b   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004ea26b   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+004ea26b   RELOCATION_MATCH PASS   TransferBinaryOut
+0057a3cd   RELOCATION_MATCH PASS   TransferBinaryOut
+0057f109   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+0057f109   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0057f109   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<CHeroMarriageInfo>
+005fa610   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fa610   RELOCATION_MATCH PASS   TransferBinaryOut
+00614080   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00614080   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614080   RELOCATION_MATCH PASS   TransferOut
+00614290   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614290   RELOCATION_MATCH PASS   TransferOut
+0064b6da   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0064b6da   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064b6da   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DText (engine/CEnginePrimitive2DText.h)
+0064b6da   WARN RELOC_NAME: ?push_back@CTextList@@QAEXABVCEnginePrimitive2DText@@@Z -> 006561c8 labelled 'Lua_Closure_Factory'
+0064b6da   RELOCATION_MATCH PASS   AddText
+006541d1   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+006541d1   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DText (engine/CEnginePrimitive2DText.h)
+006541d1   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+006541d1   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+006541d1   WARN RELOC_NAME: ?clear@CRetailTextList@NPlayerGui@@QAEXXZ -> 00440770 labelled 'CGuiControlTreePane::SortTreeRecursively'
+006541d1   RELOCATION_MATCH PASS   Draw
+00677840   WARN SHARED_HEADER_AVAILABLE CReactionFrequencyTraits (engine/CReactionFrequencyTraits.h)
+00677840   WARN SHARED_HEADER_AVAILABLE CReactionFrequencyTraitsArray (engine/CReactionFrequencyTraitsArray.h)
+00677840   RELOCATION_MATCH PASS   TransferBinaryOut
+0067d7d0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+0067d7d0   RELOCATION_MATCH PASS   TransferBinaryOut
+0067f7d0   WARN SHARED_HEADER_AVAILABLE CPhysicalPrimitiveInit (engine/CPhysicalPrimitiveInit.h)
+0067f7d0   RELOCATION_MATCH PASS   TransferBinaryOut
+006ba030   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006ba030   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006ba030   WARN SHARED_HEADER_AVAILABLE CFaction (engine/CFaction.h)
+006ba030   RELOCATION_MATCH PASS   TransferBinaryOut
+006babd0   WARN SHARED_HEADER_AVAILABLE CFaction (engine/CFaction.h)
+006babd0   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableComponent (engine/CPersistContext_TransferableComponent.h)
+006babd0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006babd0   RELOCATION_MATCH PASS   Transfer<CFaction>
+00726340   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+00726340   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00726340   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00726340   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00726340   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00726340   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00726340   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00726340   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00726340   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00726340   RELOCATION_MATCH PASS   operator()
+0075c210   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0075c210   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0075c210   RELOCATION_MATCH PASS   SetCoordSystem
+0075e3f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0075e3f0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0075e3f0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075e3f0   WARN RELOC_CONFLICT: ?GetHorizontalFOV@CCamera@@QBEMXZ -> 00a0beb0 here, 00a0be90 in landed 00487570
+0075e3f0   WARN RELOC_NAME: ?GetHorizontalFOV@CCamera@@QBEMXZ -> 00a0beb0 labelled 'CCamera::GetFOV'
+0075e3f0   RELOCATION_MATCH PASS   EditUpdateResetSelected
+007864c0   WARN SHARED_HEADER_AVAILABLE C3DSkeletalMorph (engine/C3DSkeletalMorph.h)
+007864c0   WARN SHARED_HEADER_AVAILABLE CTCSkeletalMorph (engine/CTCSkeletalMorph.h)
+007864c0   RELOCATION_MATCH PASS   ForceSkeletalMorph
+007b4060   WARN SHARED_HEADER_AVAILABLE CCrimeWaitingForBribe (engine/CCrimeWaitingForBribe.h)
+007b4060   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+007b4060   RELOCATION_MATCH PASS   TransferOut
+007e49d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+007e49d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e49d0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+008328d0   WARN SHARED_HEADER_AVAILABLE CTCOnHeroPush (engine/CTCOnHeroPush.h)
+008328d0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008328d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008328d0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008328d0   RELOCATION_MATCH PASS   OnHeroPush
+009e7f90   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+009e7f90   RELOCATION_MATCH PASS   TransferOut
+00a2ec40   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE C3DGeneratorObject (engine/C3DGeneratorObject.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2ec40   RELOCATION_MATCH PASS   InitialiseMeshGenerators
+
+WINS: 28
+  0040e840 RELOCATION_MATCH CPersistTraits<CWideString>::TransferOut
+  0040f9d0 RELOCATION_MATCH CPersistContext_TransferableVector<CActionInputControl>::TransferOut
+  0040fa20 RELOCATION_MATCH CPersistTraits<CActionInputControl>::?TransferOut@?$CPersistTraits@VCActionInputControl@@
+  00458833 RELOCATION_MATCH CPersistContext::??$Transfer@VCPhysicalPrimitiveInit@@@CPersistContext@@QAEXAAVCPhysicalPrimitiveInit@@@Z
+  0046aaf0 RELOCATION_MATCH CPersistTraits<CSoundBankEntry>::TransferBinaryOut
+  004ea21e RELOCATION_MATCH CPersistContext::Transfer<NGraphicAppearance::??$Transfer@VCReplaceableMeshes@NGraphicAppearance@@@CPersistContext@@QAEXAAVCReplaceableMeshes@NGraphicAppearance@@@Z
+  004ea26b RELOCATION_MATCH CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryOut
+  0057a3cd RELOCATION_MATCH CPersistTraits<CHeroMarriageInfo>::TransferBinaryOut
+  0057f109 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut
+  005fa610 RELOCATION_MATCH CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferBinaryOut
+  00614080 RELOCATION_MATCH CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@
+  00614290 RELOCATION_MATCH CPersistTraits<CTCInventoryMap::CUIRegionInfo>::?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@
+  0064b6da RELOCATION_MATCH NPlayerGui::CDraw2DText::AddText
+  006541d1 RELOCATION_MATCH NPlayerGui::CDraw2DText::Draw
+  00677840 RELOCATION_MATCH CPersistTraits<CReactionFrequencyTraitsArray>::TransferBinaryOut
+  0067d7d0 RELOCATION_MATCH CPersistTraits<CEngineGraphic>::TransferBinaryOut
+  0067f7d0 RELOCATION_MATCH CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryOut
+  006ba030 RELOCATION_MATCH CPersistTraits<CFaction>::TransferBinaryOut
+  006babd0 RELOCATION_MATCH CPersistContext::Transfer
+  00726340 RELOCATION_MATCH CApplyAdditionalPlayerImpulseIfTooClose::??RCApplyAdditionalPlayerImpulseIfTooClose
+  0075c210 RELOCATION_MATCH CTCCameraPointDefinitionBase::SetCoordSystem
+  0075e3f0 RELOCATION_MATCH CTCCameraPointScriptedSpline::EditUpdateResetSelected
+  007864c0 RELOCATION_MATCH CTCSkeletalMorph::ForceSkeletalMorph
+  007b4060 RELOCATION_MATCH CPersistTraits<CCrimeWaitingForBribe>::TransferOut
+  007e49d0 RELOCATION_MATCH CTCCreditsUI::DrawPreparePrimitivesForRendering
+  008328d0 RELOCATION_MATCH CThingAICreature::OnHeroPush
+  009e7f90 RELOCATION_MATCH CPersistTraits<C3DVector>::TransferOut
+  00a2ec40 RELOCATION_MATCH C3DMeshStats::InitialiseMeshGenerators

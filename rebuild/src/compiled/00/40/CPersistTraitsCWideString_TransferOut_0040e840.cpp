@@ -8,6 +8,9 @@
 //   to left (the closing quote is pushed first, then the conversion, then the opening quote and the empty string), the
 //   five temporaries are destroyed in reverse order of construction after the append (as the landed
 //   CPersistContext::TransferVectorSaveText 0x009BAC80). Speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCWideString@@@Z -> ?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCWideString@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCWideString@@@Z -> ?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCWideString@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCWideString@@@Z -> ?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCWideString@@@Z (ptr2ref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CCharStringData;
 class CPersistContext;
 class CCharString { public:
@@ -28,10 +31,10 @@ private: public:
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CWideString> {
-    void TransferOut(CPersistContext* context, CCharString* out, const CWideString* value);
+    void TransferOut(CPersistContext& context, CCharString& out, const CWideString& value);
 };
 
-void CPersistTraits<CWideString>::TransferOut(CPersistContext* context, CCharString* out, const CWideString* value)
+void CPersistTraits<CWideString>::TransferOut(CPersistContext& context, CCharString& out, const CWideString& value)
 {
-    *out += CCharString("") + "\"" + ((CWideString*)value)->ToCharString() + "\"";
+    out += CCharString("") + "\"" + ((CWideString*)(&value))->ToCharString() + "\"";
 }

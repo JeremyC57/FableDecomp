@@ -1,6 +1,7 @@
 // C3DMeshFileXBoundingSphereChunk::GetChunkDescription  (retail 0x00aa7100)
 // virtual CCharString GetChunkDescription() const;  -- returns a CCharString by
 // value built from a fixed string literal via CCharString::CCharString(char const*, int).
+// Naming (NF491 sr491): self ?GetChunkDescription@C3DMeshFileXBoundingSphereChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileXBoundingSphereChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString {
 public:
@@ -12,10 +13,10 @@ private:
 
 class C3DMeshFileXBoundingSphereChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
-CCharString C3DMeshFileXBoundingSphereChunk::GetChunkDescription() const
+const CCharString C3DMeshFileXBoundingSphereChunk::GetChunkDescription() const
 {
     return CCharString("Bounding Sphere", -1);
 }

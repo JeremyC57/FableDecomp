@@ -14,6 +14,7 @@
 // WorkBuilding +0x170 (PDB +0x190/+0x198); CThing bitset +0x20, map +0x44, Dead bit 0 of +0x91, LevelPersistent bit 4 of +0x92.
 // Shape: each remove gets an intelligent-pointer temporary (base ctor, vtable store, SetPItem, direct dtor); the two lookups are the
 // out-parameter GetInterface with the result unchecked; the deed lookup's thing is a named local reused for the position.
+// Naming (NF491 sr491): self ?QuitAIFollower@CTCFollowed@@QAEXPAVCThingAICreature@@@Z -> ?QuitAIFollower@CTCFollowed@@QAEXAAVCThingAICreature@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_LIST_REMOVE_DECL
 class CTCBase;
@@ -102,29 +103,29 @@ public:
     std::list<CIntelligentPointer<CThingAICreature> > AIFollowers;   // +0x10
     bool IsAIFollower(const CThingAICreature* creature) const;   // 0x006D4DB0
     protected: void RemoveEmoteIcon(CThing& thing); public:       // 0x006D5050 (NF315: the PDB signature, Ego_r + FableWin)
-    void QuitAIFollower(CThingAICreature* creature);
+    void QuitAIFollower(CThingAICreature& creature);
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x006AEBA0 ?RemoveFollower@CTCRegionFollower@@QAEXAAVCThing@@@Z (was ?HandleFollowerQuit@CTCFollowActionHandler@@QAEXPAVCThing@@@Z)
 class CTCRegionFollower { public: void RemoveFollower(CThing&); };
-void CTCFollowed::QuitAIFollower(CThingAICreature* creature)
+void CTCFollowed::QuitAIFollower(CThingAICreature& creature)
 {
-    if (IsAIFollower(creature)) {
-        AIFollowers.remove(CIntelligentPointer<CThingAICreature>(creature));
-        Followers.remove(CIntelligentPointer<CThing>(creature));
+    if (IsAIFollower((&creature))) {
+        AIFollowers.remove(CIntelligentPointer<CThingAICreature>((&creature)));
+        Followers.remove(CIntelligentPointer<CThing>((&creature)));
         CTCFollowActionHandler* handler;
         ParentThing->GetInterface(&handler, 0x7a);
-        reinterpret_cast<CTCRegionFollower*>(handler)->RemoveFollower(*(creature));
+        reinterpret_cast<CTCRegionFollower*>(handler)->RemoveFollower((creature));
         CThing* thing = ParentThing;
         CTCHeroOpinionDeedLog* deeds;
         thing->GetInterface(&deeds, 0x51);
-        deeds->PostDeed(OPINION_DEED_TYPE_FOLLOWER_QUIT, thing->GetPos(), creature, creature, (EOpinionPostDeedType)1, false, false, 0, false, 0);
-        RemoveEmoteIcon(*creature);
-        if (!IsAlive(creature->HomeBuilding.GetPItem()) && !IsAlive(creature->WorkBuilding.GetPItem())) {
-            creature->SetAsGameStatePersisted(false);
-            creature->LevelPersistent = false;
+        deeds->PostDeed(OPINION_DEED_TYPE_FOLLOWER_QUIT, thing->GetPos(), (&creature), (&creature), (EOpinionPostDeedType)1, false, false, 0, false, 0);
+        RemoveEmoteIcon(creature);
+        if (!IsAlive(creature.HomeBuilding.GetPItem()) && !IsAlive(creature.WorkBuilding.GetPItem())) {
+            creature.SetAsGameStatePersisted(false);
+            creature.LevelPersistent = false;
         }
     }
 }

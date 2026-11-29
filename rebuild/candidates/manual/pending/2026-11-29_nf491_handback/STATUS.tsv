@@ -1,0 +1,303 @@
+address	family	old_self	new_self	status	note
+00408c90	ptr2ref			held-unit	mkspec491: flags HDR:HEADER; caller 0064fb47 in T3 / RESERVED; caller 00652fa4 in T3 / RESERVED; caller 00651b04 in T3 / RESERVED
+0040e840	ptr2ref / ptr2cref	?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCWideString@@@Z	?TransferOut@?$CPersistTraits@VCWideString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCWideString@@@Z	done	b2: ACCEPT (finalize491)
+0040f9d0	ptr2ref / ptr2cref	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	done	b2: ACCEPT (finalize491)
+0040fa20	ptr2ref / ptr2cref	?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z	?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z	done	b2: ACCEPT (finalize491)
+004138d0	cv / integer	?GFParseCommandLine@@YIXPAD@Z	?GFParseCommandLine@@YIXPBD@Z	done	b3: ACCEPT (finalize491)
+00416268	EXT / R489-4	?Begin@CLoader@@QAEXABVCVersion@@H@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): callee text not B->M / B.M ('Begin(G') | callee parser: an unqualified call inside the class body (implicit this) or a call through a macro-free alias
+0041627f	EXT / R489-4	?Begin_009f5e10@CLoader@@QAEXABVCVersion@@H@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): callee text not B->M / B.M ('Begin_009f5e10(G') | callee parser: an unqualified call inside the class body (implicit this) or a call through a macro-free alias
+004473a0	ptr2ref			held-unit	mkspec491: flags HDR:UNKNOWN_CAP; no census line
+00458833	ptr2ref / ptr2cref			done	b2: ACCEPT (finalize491)
+0046944c	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+0046aaf0	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QAEXPAVCDataOutputStream@@PBVCSoundBankEntry@@@Z	?TransferBinaryOut@?$CPersistTraits@VCSoundBankEntry@@@@QAEXAAVCDataOutputStream@@ABVCSoundBankEntry@@@Z	done	b2: ACCEPT (finalize491)
+0046b46e	ptr2ref			held-unit	mkspec491: caller 004e9d34 is another unit's self (deferred)
+0047df8a	ptr2ref			held-unit	mkspec491: no census line
+0049166e	ptr2ref			held-unit	mkspec491: flags HDR:UNKNOWN_CAP; no census line
+004afa60	ptr2ref	?OnActivateEntity@CQuestManager@@QAEXPAVCThing@@@Z	?OnActivateEntity@CQuestManager@@QAEXAAVCThing@@@Z	done	b1: ACCEPT (finalize491)
+004b02f0	ptr2ref			held-unit	mkspec491: flags T3; no census line
+004b4590	ptr2ref			held-unit	mkspec491: flags INCL,HDR:UNKNOWN_CAP; no census line
+004c0000	ptr2ref			held-unit	mkspec491: flags T3; no census line; a position drops a const (pointer -> reference)
+004c7ca0	EXT / R489-4	?GetDeviceNumber@CInputProvider@@QAEJXZ		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): overlapping edits | edit merge: two rebinds touch one expression (generator: compose nested edits)
+004c7cf0	ptr2ref	?OnKill@CThing@@MAEXXZ	?OnKill@CThing@@MAEXXZ	done	b1: ACCEPT (finalize491)
+004dc991	ptr2ref			held-unit	mkspec491: flags T3; no census line
+004e959d	ptr2ref			held-unit	mkspec491: flags T3; no census line
+004e9d34	ptr2ref			held-unit	mkspec491: caller 0046b46e is another unit's self (deferred)
+004ea21e	ptr2ref / ptr2cref			done	b2: ACCEPT (finalize491)
+004ea26b	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataOutputStream@@PBVCReplaceableMeshes@NGraphicAppearance@@@Z	?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z	done	b2: ACCEPT (finalize491)
+004eb1d9	ptr2ref	?TransferBinaryOut@CExplosionRing@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CExplosionRing@@QAEXAAVCDataOutputStream@@@Z	done	b1: ACCEPT (finalize491)
+004fab40	cv / integer			held-unit	mkspec491: flags T3; no census line
+004fb3e0	ptr2ref	?SaveBinary@CMapInfo@@QAEXPAVCDataOutputStream@@@Z	?SaveBinary@CMapInfo@@QAEXAAVCDataOutputStream@@@Z	done	b1: ACCEPT (finalize491)
+00516d90	ptr2ref			held-unit	mkspec491: no census line
+0051e000	ptr2ref			held-unit	mkspec491: caller 004c9b80 in T3 / RESERVED; caller 004c9ca0 in T3 / RESERVED
+0051ecc0	ptr2ref	?RemoveFromUpdateList@CThingManager@@QAEXPAVCThing@@@Z	?RemoveFromUpdateList@CThingManager@@QAEXAAVCThing@@@Z	done	b1: ACCEPT (finalize491)
+00520c80	ptr2ref	?OnThingKill@CThingManager@@QAEXPAVCThing@@@Z	?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z	done	b1: ACCEPT (finalize491)
+00546140	EXT / R489-4	?GetFont@CFontBank@NUISystem@@QAEPAUCFont@2@ABVCCharString@2@@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): callee text not B->M / B.M ('GetFont') | callee parser: an unqualified call inside the class body (implicit this) or a call through a macro-free alias
+00560bb0	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 00563480 of the old spelling not in the unit; a position is not a cv / scalar-integer change
+0056ac10	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+0057a3cd	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXPAVCDataOutputStream@@PBVCHeroMarriageInfo@@@Z	?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z	done	b2: ACCEPT (finalize491)
+0057f109	ptr2ref / ptr2cref	??$GFSerialiseVectorBinaryOut@VCHeroMarriageInfo@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCHeroMarriageInfo@@@std@@@Z	??$GFSerialiseVectorBinaryOut@VCHeroMarriageInfo@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCHeroMarriageInfo@@@std@@@Z	done	b2: ACCEPT (finalize491)
+0059eb0c	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 004d3075 of the old spelling not in the unit
+005c3947	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 004d2eba of the old spelling not in the unit
+005cbf58	ptr2ref	?SetMiniMapRegionExitTextOffsetX@CRegion@@QAEXPAVCCharString@@M@Z	?SetMiniMapRegionExitTextOffsetX@CRegion@@QAEXABVCCharString@@M@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot assign to variable 'out' with const-qualified type 'const CCharString &' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr2cref attempt
+005dc230	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 008d6cb0 of the old spelling not in the unit
+005dd440	ptr2ref	?TransferBinaryIn@CAnimationSet@@QAEXPAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z	done	b1: ACCEPT (finalize491)
+005ec8a0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 007d09c0 of the old spelling not in the unit
+005fa610	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCDataOutputStream@@PBVCUIRegionInfo@CTCInventoryMap@@@Z	?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z	done	b2: ACCEPT (finalize491)
+00614080	ptr2ref / ptr2cref	?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIMiniMapMarker@CTCInventoryMap@@@Z	?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z	done	b2: ACCEPT (finalize491)
+00614290	ptr2ref / ptr2cref	?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIRegionInfo@CTCInventoryMap@@@Z	?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIRegionInfo@CTCInventoryMap@@@Z	done	b2: ACCEPT (finalize491)
+00637f40	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+00638540	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 00507c30 of the old spelling not in the unit
+00639b70	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00640050	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (arrow)
+00643eb2	ptr2ref	?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z	?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot initialize a parameter of type 'CEnginePrimitivePrepareInfo *' with an rvalue of type 'const CEnginePrimitivePrepareInfo *' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr
+006441f6	ptr2ref	?Draw@CDrawMoney@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDrawMoney@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot initialize a parameter of type 'CEnginePrimitivePrepareInfo *' with an rvalue of type 'const CEnginePrimitivePrepareInfo *' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr
+006442ae	ptr2ref	?Draw@CDrawCrime@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDrawCrime@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot initialize a parameter of type 'CEnginePrimitivePrepareInfo *' with an rvalue of type 'const CEnginePrimitivePrepareInfo *' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr
+0064483d	ptr2ref	?Draw@CDrawRenown@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDrawRenown@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot initialize a parameter of type 'CEnginePrimitivePrepareInfo *' with an rvalue of type 'const CEnginePrimitivePrepareInfo *' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr
+0064499c	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+0064560d	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+0064b6da	ptr2ref / ptr2cref	?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	done	b2: ACCEPT (finalize491)
+0064cc11	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+0064f885	ptr2ref	?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJPBVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z	?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z	done	b1: ACCEPT (finalize491)
+006541d1	ptr2ref / ptr2cref	?Draw@CDraw2DText@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	done	b2: ACCEPT (finalize491)
+006592e2	ptr2ref	?AddTorchToVillage@CTCVillage@@QAEXPAVCThing@@@Z	?AddTorchToVillage@CTCVillage@@QAEXAAVCThing@@@Z	done	b1: ACCEPT (finalize491)
+0065ee66	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+0065ef94	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 00659c7e of the old spelling not in the unit
+00662550	cv / integer	?AddToCreatureInteraction@CThingCreatureBase@@QAEXABV?$CCountedPointer@VCCreatureInteraction@@@@@Z	?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z	done	b3: ACCEPT (finalize491)
+00666090	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 00831f80 of the old spelling not in the unit
+0066eab7	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+00675c00	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 00676a50 of the old spelling not in the unit
+00676be0	ptr2ref	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	done	b1: ACCEPT (finalize491)
+00677840	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXPAVCDataOutputStream@@PBVCReactionFrequencyTraitsArray@@@Z	?TransferBinaryOut@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCDataOutputStream@@ABVCReactionFrequencyTraitsArray@@@Z	done	b2: ACCEPT (finalize491)
+0067d7d0	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXPAVCDataOutputStream@@PBVCEngineGraphic@@@Z	?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z	done	b2: ACCEPT (finalize491)
+0067d830	ptr2ref			held-unit	mkspec491: census TOO_MANY; caller 528 sources is THIN / Option S
+0067f7d0	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXPAVCDataOutputStream@@PBVCPhysicalPrimitiveInit@@@Z	?TransferBinaryOut@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCDataOutputStream@@ABVCPhysicalPrimitiveInit@@@Z	done	b2: ACCEPT (finalize491)
+00680950	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+006815d0	cv / integer	?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEXD@Z	?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEX_N@Z	done	b3: ACCEPT (finalize491)
+006859f0	ptr2ref			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w1b2/rows/006859f0.cpp:12:42: error: out-of-line definition of 'TransferOut' does not match any declaration in 'CPersistTraits<T>'
+00695480	cv / integer			held-unit	mkspec491: flags HDR:UNKNOWN_CAP; census TOO_MANY; caller 4764 sources is THIN / Option S; a position is not a cv / scalar-integer change
+006954f0	cv / integer			held-unit	mkspec491: flags HDR:UNKNOWN_CAP; census TOO_MANY; caller 4764 sources is THIN / Option S; a position is not a cv / scalar-integer change
+00695560	cv / integer			held-unit	mkspec491: flags HDR:UNKNOWN_CAP; census TOO_MANY; caller 4764 sources is THIN / Option S; a position is not a cv / scalar-integer change
+00695710	cv / integer			held-unit	mkspec491: flags HDR:UNKNOWN_CAP; census TOO_MANY; caller 4764 sources is THIN / Option S; a position is not a cv / scalar-integer change
+0069ac90	cv / integer			held-generator	sr491: type text 'const CDefPointer<CCameraManagerSetDef>&' does not fit cv_add
+0069ed40	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 0069ede0 of the old spelling not in the unit
+006a6f50	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7020	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7430	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7640	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7700	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7780	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7960	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7990	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7a80	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7ad0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a7eb0	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+006a81f0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8240	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8300	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8370	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8450	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a84f0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8560	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8630	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8b40	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8c00	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006a8c60	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+006b4900	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+006b74b0	cv / integer	?GetMemoryFootprint@CGameMap@@QBEKXZ	?GetMemoryFootprint@CGameMap@@QBEJXZ	done	b3: ACCEPT (finalize491)
+006ba030	ptr2ref / ptr2cref	?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXPAVCDataOutputStream@@PBVCFaction@@@Z	?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z	done	b2: ACCEPT (finalize491)
+006babd0	ptr2ref / ptr2cref	??$Transfer@VCFaction@@@CPersistContext@@QAEXPBDAAVCFaction@@ABV1@@Z	??$Transfer@VCFaction@@@CPersistContext@@QAEXPBDAAVCFaction@@ABV1@@Z	done	b2: ACCEPT (finalize491)
+006bbfd0	ptr2ref	?SaveBinary@CRegion@@QAEXPAVCDataOutputStream@@@Z	?SaveBinary@CRegion@@QAEXAAVCDataOutputStream@@@Z	done	b1: ACCEPT (finalize491)
+006c7960	ptr2ref			held-unit	mkspec491: a position drops a const (pointer -> reference)
+006c88d0	ptr2ref			held-unit	mkspec491: census TOO_MANY; caller 528 sources is THIN / Option S
+006d4db0	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/006d4db0.cpp:56:33: error: comparison of distinct pointer types ('CThing *' and 'const CThingAICreature *')
+006d56e0	ptr2ref	?QuitAIFollower@CTCFollowed@@QAEXPAVCThingAICreature@@@Z	?QuitAIFollower@CTCFollowed@@QAEXAAVCThingAICreature@@@Z	done	b1: ACCEPT (finalize491)
+006ddae0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 004d36ce of the old spelling not in the unit
+006e5800	ptr2ref	?AddPersonToConversation@CScriptConversationManager@@QAEXJPAVCThing@@@Z	?AddPersonToConversation@CScriptConversationManager@@QAEXJAAVCThing@@@Z	done	b1: ACCEPT (finalize491)
+006e7630	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+007004b0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+007008c0	ptr2ref			held-unit	mkspec491: caller 007846b0 in T3 / RESERVED; unit of 7 rows (max 6)
+007026a0	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 004d2e44 of the old spelling not in the unit
+00703010	cv / integer	?UseHighDetailQuadTree@CThingObject@@UBEEXZ	?UseHighDetailQuadTree@CThingObject@@UBE_NXZ	done	b3: ACCEPT (finalize491)
+00704790	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+0070a3e0	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/0070a3e0.cpp:42:32: error: no viable overloaded '='
+00713180	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+0071ba40	cv / integer	?SetAsTeenager@CTCHeroMorph@@QAEXE@Z	?SetAsTeenager@CTCHeroMorph@@QAEX_N@Z	done	b3: ACCEPT (finalize491)
+007234c0	cv / integer	?SetInteractionFlags@CTCPhysicsStandard@@UAEXK@Z	?SetInteractionFlags@CTCPhysicsStandard@@UAEXJ@Z	held	b3_hold: objgate NOT_EQ, vland new DIFFER(169v169) (HEAD MATCH / RELOCATION_MATCH): the PDB scalar type changes codegen (unsigned -> signed compare, long -> bool return conversion); retail matches the stand-in type: revision-difference hold (NF317 Q4)
+00723570	ptr2ref	?ConstructFromParams@CTCPhysicsStandard@@UAEXPAVCTCParamsBase@@@Z	?ConstructFromParams@CTCPhysicsStandard@@UAEXABVCTCParamsBase@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot initialize a parameter of type 'CTCParamsBase *' with an rvalue of type 'const CTCParamsBase *' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr2cref attempt
+00726340	ptr2ref / ptr2cref	??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	done	b2: ACCEPT (finalize491)
+007266c0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 004d29e1 of the old spelling not in the unit
+0073fdb0	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00740340	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00740640	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+00741fe0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+007509d0	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/007509d0.cpp:48:18: error: no matching conversion for functional-style cast from 'const CThing *' to 'CIntelligentPointer'
+00757990	ptr2ref			held-unit	mkspec491: census TOO_MANY; caller 528 sources is THIN / Option S
+00759900	ptr2ref	?ConstructFromParams@CTCPhysicsRigidBody@@UAEXPAVCTCParamsBase@@@Z	?ConstructFromParams@CTCPhysicsRigidBody@@UAEXABVCTCParamsBase@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot initialize a parameter of type 'CTCParamsBase *' with an rvalue of type 'const CTCParamsBase *' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr2cref attempt
+0075c210	ptr2ref / ptr2cref	?SetCoordSystem@CTCCameraPointDefinitionBase@@QAEXPAVCThing@@@Z	?SetCoordSystem@CTCCameraPointDefinitionBase@@QAEXABVCThing@@@Z	done	b2: ACCEPT (finalize491)
+0075e3f0	ptr2ref / ptr2cref	?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXPAVCCamera@@@Z	?EditUpdateResetSelected@CTCCameraPointScriptedSpline@@QAEXABVCCamera@@@Z	done	b2: ACCEPT (finalize491)
+00760870	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/00760870.cpp:54:36: error: no viable conversion from 'const C3DVector' to 'C2DVector'
+00762ab0	ptr2ref	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z	held	b1_hold: the PDB DROPS a const (`T const *` -> `T &`): not a pointer -> reference of the same type; held (rows/ holds the first-run ptr2ref attempt, objgate NOT_EQ)
+00762e10	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+007710d0	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00773aa0	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+0077c3e0	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+007864c0	ptr2ref / ptr2cref	?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXPAVC3DSkeletalMorphTarget@@@Z	?ForceSkeletalMorph@CTCSkeletalMorph@@QAEXABVC3DSkeletalMorphTarget@@@Z	done	b2: ACCEPT (finalize491)
+0079c640	EXT / R489-4	?m@That@@QAEXH@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): row has no header comment block (the declaration would land on line 1) | insertion point: put the declaration after the first #include instead of line 1
+0079e500	EXT / R489-4	_FableUninit_79e500@4		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): spelling not parsed | C __stdcall `_x@N` names: parse the clang type as for `@x@N` (gen487 fix pattern)
+007a66a0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+007af310	ptr2ref	?SetHelperCreature@CTCBoss@@QAEXPAVCThingAICreature@@@Z	?SetHelperCreature@CTCBoss@@QAEXAAVCThingAICreature@@@Z	done	b1: ACCEPT (finalize491)
+007b4060	ptr2ref / ptr2cref	?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCCrimeWaitingForBribe@@@Z	?TransferOut@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCCrimeWaitingForBribe@@@Z	done	b2: ACCEPT (finalize491)
+007b9f60	cv / integer	?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@K@Z	?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@J@Z	done	b3: ACCEPT (finalize491)
+007bba50	cv / integer	?IsAngry@CTCOnHeroPush@@QBEJXZ	?IsAngry@CTCOnHeroPush@@QBE_NXZ	held	b3_hold: objgate NOT_EQ, vland new DIFFER(22v25) (HEAD MATCH / RELOCATION_MATCH): the PDB scalar type changes codegen (unsigned -> signed compare, long -> bool return conversion); retail matches the stand-in type: revision-difference hold (NF317 Q4)
+007bf460	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 004dc991 of the old spelling not in the unit
+007c3e90	EXT / R489-4	?Dtor@Sub@@QAEXH@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): row has no header comment block (the declaration would land on line 1) | insertion point: put the declaration after the first #include instead of line 1
+007d09c0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 004d5995 of the old spelling not in the unit
+007e14c0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+007e2730	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 004d60a2 of the old spelling not in the unit
+007e3930	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+007e49d0	ptr2ref / ptr2cref	?DrawPreparePrimitivesForRendering@CTCCreditsUI@@UAEXPAVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CTCCreditsUI@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	done	b2: ACCEPT (finalize491)
+007f6bf0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 007f6fd0 of the old spelling not in the unit
+007fd830	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+00809210	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+00812e20	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (arrow)
+00812eb0	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (arrow)
+00812f20	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (arrow)
+00813100	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (arrow)
+0081adc0	ptr2ref	?TransferBinaryOut@CSkeletalMorphs@@QBEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CSkeletalMorphs@@QBEXAAVCDataOutputStream@@@Z	done	b1: ACCEPT (finalize491)
+0081aed0	ptr2ref	?TransferBinaryIn@CSkeletalMorphs@@QAEXPAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CSkeletalMorphs@@QAEXAAVCMemoryDataInputStream@@@Z	done	b1: ACCEPT (finalize491)
+0082a340	ptr2ref	?SetMarkerGraphic@CMiniMapDisplay@@QAEXPBVCThing@@J@Z	?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z	done	b1: ACCEPT (finalize491)
+008328d0	ptr2ref / ptr2cref	?OnHeroPush@CThingAICreature@@QAEXPAVCThing@@MABVC3DVector@@@Z	?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z	done	b2: ACCEPT (finalize491)
+0083ecf0	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; a position is not a cv / scalar-integer change
+0083fce0	cv / integer			held-unit	mkspec491: flags HDR:HEADER; a position is not a cv / scalar-integer change
+008530b0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+00853190	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+00861e00	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 00740340 of the old spelling not in the unit
+008640c0	cv / integer	?PeekWitnessWillNotAttack@CTCOpinionSource@@QBEJPAVCThingAICreature@@@Z	?PeekWitnessWillNotAttack@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z	held	b3_hold: objgate NOT_EQ, vland new DIFFER(31v34) (HEAD MATCH / RELOCATION_MATCH): the PDB scalar type changes codegen (unsigned -> signed compare, long -> bool return conversion); retail matches the stand-in type: revision-difference hold (NF317 Q4)
+008640f0	cv / integer	?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBEJPAVCThingAICreature@@@Z	?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z	held	b3_hold: objgate NOT_EQ, vland new DIFFER(31v34) (HEAD MATCH / RELOCATION_MATCH): the PDB scalar type changes codegen (unsigned -> signed compare, long -> bool return conversion); retail matches the stand-in type: revision-difference hold (NF317 Q4)
+008707a0	ptr2ref	?TransferBinaryIn@CThingComponentSet@@QAEXPAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z	done	b1: ACCEPT (finalize491)
+00875550	EXT / R489-4	?IsLandscapeToBlockCameraBetween@@YI_NPAVCWorldMap@@PBVC3DVector@@1_N@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): non-call reference (address taken / member pointer) | ADDR shape (address taken): R485-2 allocators piloted in d4; member pointers / thread entries need their own shape
+00880200	EXT / R489-4	_FableSpellWrap_880200@4		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): spelling not parsed | C __stdcall `_x@N` names: parse the clang type as for `@x@N` (gen487 fix pattern)
+00884f90	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/00884f90.cpp:19:24: error: no viable overloaded '='
+008865c0	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+008c35d0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008c3700	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008cb940	EXT / R489-4	?GetWorld@CCombatActionBase@@QBEPAVCWorld@@XZ		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): callee text not B->M / B.M ('') | callee parser: an unqualified call inside the class body (implicit this) or a call through a macro-free alias
+008cc0b0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008cc180	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008d7430	ptr2ref	?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXPAVCThingCreatureBase@@@Z	?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z	done	b1: ACCEPT (finalize491)
+008d7e60	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008d8120	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008d81f0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008d82b0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008eac40	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+008efa00	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/008efa00.cpp:155:15: error: no viable overloaded '='
+008f2c60	EXT / R489-4	?gcf_helper@@YINPAUS@@@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): stand-in declaration shares its line | split the shared line (NF485 c2 hand pattern)
+008fda24	EXT / R489-4	_ForwardTarget_008fd288		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): spelling not parsed | C __stdcall `_x@N` names: parse the clang type as for `@x@N` (gen487 fix pattern)
+0090c870	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line
+0093e760	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00946e10	class pilot	?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	done	c1: ACCEPT (finalize491)
+00988600	ptr2ref			held-unit	mkspec491: caller 009886c0 is another unit's self (deferred)
+009886c0	ptr2ref			held-unit	mkspec491: caller 00988600 is another unit's self (deferred)
+009896d0	cv / integer	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKKPBM@Z	?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z	done	b3: ACCEPT (finalize491)
+00989910	ptr2ref	?SetShadowFadeTransform@CShaderRenderManager@@QAEXPBVC4DVector@@@Z	?SetShadowFadeTransform@CShaderRenderManager@@QAEXABVC4DVector@@@Z	done	b1: ACCEPT (finalize491)
+0098f0f0	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 0098f350 of the old spelling not in the unit
+009944a0	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00995eb0	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+00996be0	cv / integer	?ReadString@CDataInputStream@@QAE?AVCCharString@@J@Z	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z	done	b3: ACCEPT (finalize491)
+009a73b0	EXT / R489-4	_helper_9f9020		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): spelling not parsed | C __stdcall `_x@N` names: parse the clang type as for `@x@N` (gen487 fix pattern)
+009be750	cv / integer	?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NJAAVCPixelFormat@@@Z	?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	done	b3: ACCEPT (finalize491)
+009d4ab0	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+009e7f00	ptr2ref			held-unit	mkspec491: caller 0040fa20 is another unit's self (deferred); a row is in an earlier unit (deferred)
+009e7f90	ptr2ref / ptr2cref	?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC3DVector@@@Z	?TransferOut@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVC3DVector@@@Z	done	b2: ACCEPT (finalize491)
+009e8110	ptr2ref			held-unit	mkspec491: a position drops a const (pointer -> reference)
+009e9420	ptr2ref	?OpenFromFile@CMemoryFile@@QAEXPAVCAFile@@JPAVCASuspendableProcess@@@Z	?OpenFromFile@CMemoryFile@@QAEXAAVCAFile@@JPAVCASuspendableProcess@@@Z	done	b1: ACCEPT (finalize491)
+009e9ad0	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+009f4e20	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+009fc540	EXT / R489-4	_Helper_9fc540@4		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): spelling not parsed | C __stdcall `_x@N` names: parse the clang type as for `@x@N` (gen487 fix pattern)
+00a02570	cv / integer			held-unit	mkspec491: flags HDR:UNKNOWN_CAP
+00a02610	cv / integer	?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXJ_N@Z	?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z	done	b3: ACCEPT (finalize491)
+00a10800	cv / integer	?WordWrap_TokenizeA@@YIJPBDPAPAD@Z	?WordWrap_TokenizeA@@YIHPBDPAPAD@Z	done	b3: ACCEPT (finalize491)
+00a13b80	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+00a13bb0	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+00a2d810	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 00a26ad0 of the old spelling not in the unit; a position is not a cv / scalar-integer change
+00a2e5b0	ptr2ref			held-unit	mkspec491: caller 00a2f2d0 is another unit's self (deferred); a row is in an earlier unit (deferred)
+00a2e860	ptr2ref			held-unit	mkspec491: caller 00a2f2d0 is another unit's self (deferred); a row is in an earlier unit (deferred)
+00a2ec40	ptr2ref / ptr2cref	?InitialiseMeshGenerators@C3DMeshStats@@QAEXPAVCMeshDataBank@@ABVCCharString@@@Z	?InitialiseMeshGenerators@C3DMeshStats@@QAEXABVCMeshDataBank@@ABVCCharString@@@Z	done	b2: ACCEPT (finalize491)
+00a2f2d0	ptr2ref	?LoadBinary@C3DMeshStats@@QAE_NPAVCMemoryDataInputStream@@@Z	?LoadBinary@C3DMeshStats@@QAE_NAAVCMemoryDataInputStream@@@Z	done	b1: ACCEPT (finalize491)
+00a3ab90	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00a3c310	ptr2ref	?AddCombinationBlend@C3DAnimationBlendState@@QAEXPAVC3DAnimationStateAlpha@@@Z	?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: cannot initialize a parameter of type 'C3DAnimationStateAlpha *' with an rvalue of type 'const C3DAnimationStateAlpha *' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr2cref atte
+00a3e180	ptr2ref			held-unit	mkspec491: a position drops a const (pointer -> reference)
+00a44740	EXT / R489-4	?MicrothreadEntry@@YAXPAX@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): non-call reference (address taken / member pointer) | ADDR shape (address taken): R485-2 allocators piloted in d4; member pointers / thread entries need their own shape
+00a48a40	cv / integer	?FindPhonemeID@CLipSyncFrameData@@QBE?AVCLipSyncPhoneme@@K@Z	?FindPhonemeID@CLipSyncFrameData@@QBE?BVCLipSyncPhoneme@@K@Z	done	b3: ACCEPT (finalize491)
+00a4b220	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00a5c300	ptr2ref			held-generator	sr491: parameter use in a macro
+00a5c5c0	cv / integer	?SetCapacity@CSimpleMemoryPool@@QAEXI@Z	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	held	b3_hold: new-name census: 0x00A5C570 (the CSimpleMemoryPool ctor row) defines an inline COMDAT SetCapacity under the new PDB spelling (pick-any copy, a second definer): held for a ruling
+00a67730	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+00a682a0	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+00a6a540	cv / integer			held-unit	mkspec491: flags HDR:UNKNOWN_CAP
+00a763f0	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+00a769a0	cv / integer			held-unit	mkspec491: a position is not a cv / scalar-integer change
+00a77a10	cv / integer			held-unit	mkspec491: a position is not a cv / scalar-integer change
+00a77b80	cv / integer			held-unit	mkspec491: a position is not a cv / scalar-integer change
+00a89250	cv / integer	?LockPrimitive@C3DMesh2@@QAEPAVC3DPrimitive2@@J@Z	?LockPrimitive@C3DMesh2@@QAEPAVC3DPrimitive2@@K@Z	done	b3: ACCEPT (finalize491)
+00a8e5c0	ptr2ref	?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXPBVC3DMesh2@@@Z	?CalculateTextureChangeFlags@C3DPrimitive2@@QAEXABVC3DMesh2@@@Z	done	b1: ACCEPT (finalize491)
+00a91180	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line; table witness 00a914b0 of the old spelling not in the unit
+00a92740	ptr2ref	?ConvertToVBFormatStatic@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z	?ConvertToVBFormatStatic@C3DPrimitive2@@QAEXPAXKKABVCVertexCompressionParams@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: no matching function for call to 'ConvertStaticVertices' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr2cref attempt
+00a931f0	ptr2ref	?UploadToVertexBufferStatic@C3DPrimitive2@@AAE_NK@Z	?UploadToVertexBufferStatic@C3DPrimitive2@@AAE_NK@Z	held	b1_hold: unit 00a92740 held: its self fails clang after ptr2cref (see that line)
+00a9f0d0	ptr2ref	?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z	?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z	held	b1_hold: unit 00a3c310 held: its self fails clang after ptr2cref (see that line)
+00aa7010	cv / integer	?GetChunkDescription@C3DMeshFileXTextureIndexChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileXTextureIndexChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00aa7050	cv / integer	?GetChunkDescription@C3DMeshFileXMappingInfoChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileXMappingInfoChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00aa7090	cv / integer	?GetChunkDescription@C3DMeshFileXAnimatedPrimitiveChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileXAnimatedPrimitiveChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00aa7100	cv / integer	?GetChunkDescription@C3DMeshFileXBoundingSphereChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileXBoundingSphereChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00aa7140	cv / integer	?GetChunkDescription@C3DMeshFileXBoundingBoxChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileXBoundingBoxChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00aa7280	cv / integer	?GetChunkDescription@C3DMeshFileXTriangleStripChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileXTriangleStripChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00aa7ea0	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00aa96b0	cv / integer			held-unit	mkspec491: caller 00aa9910 is another unit's self (deferred); a row is in an earlier unit (deferred)
+00aa9910	cv / integer	?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00aa9ad0	cv / integer	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00aaaa10	cv / integer	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00aaaa60	cv / integer	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00ab0110	cv / integer	?GetChunkInfo@C3DAnimFileBoneMaskChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DAnimFileBoneMaskChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00ab96b0	ptr2ref			held-unit	mkspec491: census TOO_MANY; caller 555 sources is THIN / Option S
+00ab9f80	cv / integer	?GetChunkInfo@C3DMeshFileSmoothingGroupsChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileSmoothingGroupsChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00abbe90	cv / integer	?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00abd3e0	cv / integer	?GetChunkDescription@C3DMeshFileTransformationChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileTransformationChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00abec50	cv / integer	?GetChunkDescription@C3DMeshFileGroupChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00abee90	cv / integer	?GetChunkDescription@C3DMeshFilePrimitiveChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFilePrimitiveChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00abf840	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (arrow)
+00abfbf0	cv / integer	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00ac0ab0	cv / integer	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00ac0fc0	cv / integer	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00ac1920	cv / integer	?GetChunkDescription@C3DMeshFileMaterialExtChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileMaterialExtChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00ac1e70	cv / integer	?GetChunkDescription@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00ac51d0	cv / integer	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00ac56f0	cv / integer	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	held	b3_hold: cv_add ret on a virtual override: the local base model slot returns CCharString (clang: different return type than the function it overrides); a second declaration edit (the base slot) is needed, not a one-position self retype (RULINGS R491-3)
+00ac69b0	cv / integer	?GetChunkDescription@C3DMeshFileClothChunk@@UBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileClothChunk@@UBE?BVCCharString@@XZ	done	b3: ACCEPT (finalize491)
+00aeb990	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+00aee560	ptr2ref			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w1b2/rows/00aee560.cpp:160:13: error: taking the address of a temporary object of type 'CEnginePrimitiveParticleGroup2D' [-Waddress-of-temporary]
+00af4530	class pilot	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@2@ABK_N2@Z		held	class pilot: NParticleEngine::CCharString -> ::CCharString cannot be spelled without renaming the row's own stand-in namespace class, which its callee CreateComponent also takes (row code typed for the stand-in)
+00b21dd0	ptr2ref			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 00b22310 of the old spelling not in the unit
+00b32f70	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/00b32f70.cpp:27:55: error: no viable conversion from 'const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc' to incomplete type 'const CAddMeshDesc'
+00b50c80	cv / integer	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z	held	b3_hold: new-name census: 0x00BB6B50 defines a noinline stand-in body CEngineWeatherRenderer::AddWeatherMask under the new PDB spelling (a second definer with another body): held
+00b677a0	ptr2ref	?UnregisterSubPatchForZSorting@CEngineLandscapeRenderer@@QAEXPAJ@Z	?UnregisterSubPatchForZSorting@CEngineLandscapeRenderer@@QAEXAAJ@Z	done	b1: ACCEPT (finalize491)
+00b6d420	ptr2ref	?LoadSea@CEngineWaterRenderer@@QAEXPAVCMemoryDataInputStream@@@Z	?LoadSea@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@@Z	done	b1: ACCEPT (finalize491)
+00b81ad0	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+00b86a10	EXT / R489-4	?FableBuyHelper_b86a10@@YIPAXPAUCBuyHost@@@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): overlapping edits | edit merge: two rebinds touch one expression (generator: compose nested edits)
+00b92d10	ptr2ref	?GetCellBoundingBox@CEngineSceneGrid@@QAE_NPAVC3DBoundingBox@@KK@Z	?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z	done	b1: ACCEPT (finalize491)
+00b94d30	ptr2ref			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00bdd0e0	class pilot			held-generator	sr491: a declaration outside the row file (header): no header changes
+00bdd2f0	cv / integer			held-unit	mkspec491: flags INCL,HDR:unscanned; no census line; table witness 00b67140 of the old spelling not in the unit
+00bdda80	ptr2ref			held-generator	sr491: overlapping edits
+00bde290	class pilot			held-generator	sr491: class pilot hold: row code reaches into the type (other)
+00be91e0	ptr2ref	?LoadSea@CWaterSeaGenerator@@QAEXPAVCMemoryDataInputStream@@PAVCVertexBufferWin32@@PAJPAVCIndexBuffer@@2@Z	?LoadSea@CWaterSeaGenerator@@QAEXAAVCMemoryDataInputStream@@AAVCVertexBufferWin32@@AAJAAVCIndexBuffer@@2@Z	done	b1: ACCEPT (finalize491)
+00bf6f80	cv / integer			held-unit	mkspec491: flags T3,HDR:unscanned; no census line
+00bf90a0	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line; table witness 00bdd2f0 of the old spelling not in the unit
+00bfc770	ptr2ref	?Save@CPatchTesselationEdgeStrip@@QAEXPAVCDataOutputStream@@@Z	?Save@CPatchTesselationEdgeStrip@@QAEXAAVCDataOutputStream@@@Z	done	b1: ACCEPT (finalize491)
+00c1bc00	cv / integer	?SetCurrentMapNumber@CThing@@QAEXF@Z	?SetCurrentMapNumber@CThing@@QAEXJ@Z	held	b3_hold: pk NEW_NEQ 1>0; new-name census: the new spelling ?SetCurrentMapNumber@CThing@@QAEXJ@Z is already the full Leaf and DEF of 0x004C7580 (one address, one name): identity research
+00cbe2e0	ptr2ref	?IsThingAwareOfHero@@YI_NPAVCScriptThing@@@Z	?IsThingAwareOfHero@@YI_NABVCScriptThing@@@Z	held	b1_hold: pointer -> const reference (ptr2cref, the PDB adds the referee const): the regenerated row fails clang: no matching function for call to 'CST_HelperCheck' -> the row writes through the parameter or passes it to a stand-in callee declared non-const: revision-difference hold (RULINGS R491-2); rows/ holds the ptr2cref attempt
+00d6c4a0	cv / integer	?SpawnParty@CQ_HangingTreeEvilScript@NScript@@QAEXJABVCScriptThing@@@Z	?SpawnParty@CQ_HangingTreeEvilScript@NScript@@QAEXJAAVCScriptThing@@@Z	done	b3: ACCEPT (finalize491)
+00d80ba0	class pilot			held	generated row fails clang (row code writes through / passes the parameter as non-const, or a generator gap): /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491/work/g_w4so/rows/00d80ba0.cpp:80:16: error: no matching constructor for initialization of 'CQ_HeroSoulsArenaScript'
+00d90670	cv / integer			held-unit	mkspec491: flags HDR:unscanned; no census line
+00e6aac0	EXT / R489-4	?WatchForAcolyteDeath@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): non-call reference (address taken / member pointer) | ADDR shape (address taken): R485-2 allocators piloted in d4; member pointers / thread entries need their own shape
+00e8a140	cv / integer	?SetAllowedHits@CV_FisticuffsClubScript@NScript@@QAEXJ@Z	?SetAllowedHits@CV_FisticuffsClubScript@NScript@@QAEXH@Z	done	b3: ACCEPT (finalize491)
+00edc720	EXT / R489-4	?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z		not-reached	NF491 did not reach the EXT / R489-4 lines (task 4 / 5): non-call reference (address taken / member pointer) | ADDR shape (address taken): R485-2 allocators piloted in d4; member pointers / thread entries need their own shape

@@ -10,6 +10,7 @@
 //   do / while over wcslen characters starting one character in; the count is only kept when no array is given. The
 //   loop counter is a second local copied from the length INSIDE the `> 0` test: counting down the length itself stores
 //   it before the `jle` (retail stores it after).
+// Naming (NF491 sr491): self ?WordWrap_TokenizeA@@YIJPBDPAPAD@Z -> ?WordWrap_TokenizeA@@YIHPBDPAPAD@Z (int ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 typedef unsigned short wchar_t;                     // VC7.1 default /Zc:wchar_t-
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int codePage, unsigned long flags,
@@ -29,7 +30,7 @@ extern unsigned int g_uWordWrapCodePage;            // 0x01397098
 
 bool __fastcall WordWrap_CanBreakAt(const wchar_t* p, const wchar_t* start);   // 0x00A102B0
 
-long __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
+int __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
 {
     if (text == 0)
         return 0;

@@ -4,6 +4,7 @@
 // Shape: the record count is `(last - first) / 12` (0x2AAAAAAB multiply, `sar edx,1`) compared unsigned; the
 // record is returned through the hidden pointer (implicit memberwise copy ctor: the string's copy ctor, then two
 // dword copies); the not-found result is the record's inline default ctor (CCharString(), then two zero stores).
+// Naming (NF491 sr491): self ?FindPhonemeID@CLipSyncFrameData@@QBE?AVCLipSyncPhoneme@@K@Z -> ?FindPhonemeID@CLipSyncFrameData@@QBE?BVCLipSyncPhoneme@@K@Z (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CCharString {
 public:
     CCharString();                                 // 0x0099E4B0
@@ -22,10 +23,10 @@ class CLipSyncFrameData { public:
     CLipSyncPhoneme* m_last;
     CLipSyncPhoneme* m_end;
     unsigned long size() const { return m_last - m_first; }
-    CLipSyncPhoneme FindPhonemeID(unsigned long id) const;
+    const CLipSyncPhoneme FindPhonemeID(unsigned long id) const;
 };
 
-CLipSyncPhoneme CLipSyncFrameData::FindPhonemeID(unsigned long id) const
+const CLipSyncPhoneme CLipSyncFrameData::FindPhonemeID(unsigned long id) const
 {
     for (unsigned long i = 0; i < size(); ++i)
         if (m_first[i].ID == id)

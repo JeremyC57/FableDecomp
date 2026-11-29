@@ -11,6 +11,7 @@
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
 // agentNF60: the local CScriptDef model named these members descriptively; engine/CScriptDef.h (Ego_r / FableWin names at the
 //   retail offsets) names them: FisticuffsAllowedHitsBowerstone -> FC_BowerstoneAllowedHits (+0x5ec), FisticuffsAllowedHitsOakvale -> FC_OakvaleAllowedHits (+0x5f0), FisticuffsAllowedHitsBanditCamp -> FC_BanditCampAllowedHits (+0x5f4), FisticuffsAllowedHitsKnotholeGlade -> FC_KnotholeGladeAllowedHits (+0x5f8), FisticuffsAllowedHitsScale -> FC_HitsDepletionOverSession (+0x5fc), FisticuffsFightCountBowerstone -> FC_BowerstoneFightCount (+0x600), FisticuffsFightCountOakvale -> FC_OakvaleFightCount (+0x604), FisticuffsFightCountBanditCamp -> FC_BanditCampFightCount (+0x608), FisticuffsFightCountKnotholeGlade -> FC_KnotholeGladeFightCount (+0x60c).
+// Naming (NF491 sr491): self ?SetAllowedHits@CV_FisticuffsClubScript@NScript@@QAEXJ@Z -> ?SetAllowedHits@CV_FisticuffsClubScript@NScript@@QAEXH@Z (int p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
@@ -25,11 +26,11 @@ public:
     bool LostWhileOutside;                         // +0x8d
     bool FisticuffsActive;                         // +0x8e
     long AllowedHits;                              // +0x90
-    void SetAllowedHits(long hits);
+    void SetAllowedHits(int hits);
 };
 } // namespace NScript
 using NScript::CV_FisticuffsClubScript;
-void NScript::CV_FisticuffsClubScript::SetAllowedHits(long hits)
+void NScript::CV_FisticuffsClubScript::SetAllowedHits(int hits)
 {
     switch (RelevantRegion)
     {

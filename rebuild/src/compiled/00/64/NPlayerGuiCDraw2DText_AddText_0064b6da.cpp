@@ -11,6 +11,7 @@
 // `pos + C2DVector(...)` each time (the operator+ temporary is copied through eax); the shadow colour a CRGBColour temporary in the
 // constructor call (homed in the dead `shadow` slot).
 // Leaf: AddText
+// Naming (NF491 sr491): self ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z -> ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z (ptr2cref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #pragma optimize("s", on)
 class C2DVector { public:
     float X, Y;
@@ -54,11 +55,11 @@ namespace NPlayerGui {
 class CDraw2DText { public:
     unsigned char _pad00[0x28];
     CTextList     Texts;                           // +0x28
-    void AddText(const C2DVector& position, const CWideString& text, CFontBank* font, const CRGBColour& colour,
+    void AddText(const C2DVector& position, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                  float depth, EEngine2DLayer layer, bool shadow);
 };
 
-void CDraw2DText::AddText(const C2DVector& position, const CWideString& text, CFontBank* font, const CRGBColour& colour,
+void CDraw2DText::AddText(const C2DVector& position, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                           float depth, EEngine2DLayer layer, bool shadow)
 {
     C2DVector rounded = position;
@@ -69,16 +70,16 @@ void CDraw2DText::AddText(const C2DVector& position, const CWideString& text, CF
     if (shadow) {
         C2DVector shadowPos;
         shadowPos = pos + C2DVector(1.0f, 1.0f);
-        CEnginePrimitive2DText t1(0, shadowPos, (EEngine2DLayer)(layer + 1), depth, text, *font, CRGBColour(0, 0, 0, colour.A), ENGINE_INTERPOLATION_SET_0);
+        CEnginePrimitive2DText t1(0, shadowPos, (EEngine2DLayer)(layer + 1), depth, text, font, CRGBColour(0, 0, 0, colour.A), ENGINE_INTERPOLATION_SET_0);
         Texts.push_back(t1);
         shadowPos = pos + C2DVector(1.0f, -1.0f);
-        CEnginePrimitive2DText t2(0, shadowPos, (EEngine2DLayer)(layer + 1), depth, text, *font, CRGBColour(0, 0, 0, colour.A), ENGINE_INTERPOLATION_SET_0);
+        CEnginePrimitive2DText t2(0, shadowPos, (EEngine2DLayer)(layer + 1), depth, text, font, CRGBColour(0, 0, 0, colour.A), ENGINE_INTERPOLATION_SET_0);
         Texts.push_back(t2);
         shadowPos = pos + C2DVector(-1.0f, 1.0f);
-        CEnginePrimitive2DText t3(0, shadowPos, (EEngine2DLayer)(layer + 1), depth, text, *font, CRGBColour(0, 0, 0, colour.A), ENGINE_INTERPOLATION_SET_0);
+        CEnginePrimitive2DText t3(0, shadowPos, (EEngine2DLayer)(layer + 1), depth, text, font, CRGBColour(0, 0, 0, colour.A), ENGINE_INTERPOLATION_SET_0);
         Texts.push_back(t3);
     }
-    CEnginePrimitive2DText t(0, pos, layer, depth, text, *font, colour, ENGINE_INTERPOLATION_SET_0);
+    CEnginePrimitive2DText t(0, pos, layer, depth, text, font, colour, ENGINE_INTERPOLATION_SET_0);
     Texts.push_back(t);
 }
 }

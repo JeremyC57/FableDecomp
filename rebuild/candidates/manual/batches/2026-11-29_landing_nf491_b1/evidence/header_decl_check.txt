@@ -1,0 +1,135 @@
+== b1 004afa60
+  OLD public: void __thiscall CQuestManager::OnActivateEntity(class CThing *)
+  NEW public: void __thiscall CQuestManager::OnActivateEntity(class CThing &)
+   rebuild/include/engine/CQuestManager.h:657: void OnActivateEntity(CThing&);                                      // 0x004AFA60
+== b1 006d56e0
+  OLD public: void __thiscall CTCFollowed::QuitAIFollower(class CThingAICreature *)
+  NEW public: void __thiscall CTCFollowed::QuitAIFollower(class CThingAICreature &)
+   rebuild/include/engine/CTCFollowed.h:25: void QuitAIFollower(CThingAICreature&);
+== b1 007af310
+  OLD public: void __thiscall CTCBoss::SetHelperCreature(class CThingAICreature *)
+  NEW public: void __thiscall CTCBoss::SetHelperCreature(class CThingAICreature &)
+   rebuild/include/engine/CTCBoss.h:47: void SetHelperCreature(CThingAICreature&);                           // 0x007AF310
+   rebuild/include/engine/CTCBoss.h:75: void SetHelperCreature(CThingAICreature& helper);                       // 0x007AF310
+== b1 00989910
+  OLD public: void __thiscall CShaderRenderManager::SetShadowFadeTransform(class C4DVector const *)
+  NEW public: void __thiscall CShaderRenderManager::SetShadowFadeTransform(class C4DVector const &)
+   rebuild/include/engine/CVertexShaderConstantLayout.h:76: void SetShadowFadeTransform(const CShaderConstantRange&);
+   rebuild/include/engine/CShaderRenderManager.h:214: void SetShadowFadeTransform(const C4DVector&);
+   rebuild/include/engine/CShaderRenderManager.h:544: void SetShadowFadeTransform(const C4DVector&);
+== b1 009e9420
+  OLD public: void __thiscall CMemoryFile::OpenFromFile(class CAFile *, long, class CASuspendableProcess *)
+  NEW public: void __thiscall CMemoryFile::OpenFromFile(class CAFile &, long, class CASuspendableProcess *)
+   rebuild/include/engine/CMemoryFile.h:21: void OpenFromFile(CAFile& file, long length, CASuspendableProcess* process);   // 0x009E9420
+== b1 00a2f2d0
+  OLD public: bool __thiscall C3DMeshStats::LoadBinary(class CMemoryDataInputStream *)
+  NEW public: bool __thiscall C3DMeshStats::LoadBinary(class CMemoryDataInputStream &)
+   rebuild/include/engine/C3DMeshStats.h:78: bool LoadBinary(class CMemoryDataInputStream&);
+== b1 00b677a0
+  OLD public: void __thiscall CEngineLandscapeRenderer::UnregisterSubPatchForZSorting(long *)
+  NEW public: void __thiscall CEngineLandscapeRenderer::UnregisterSubPatchForZSorting(long &)
+   rebuild/include/engine/CEngineLandscapeRenderer.h:171: void UnregisterSubPatchForZSorting(long& index);                     // 0x00B677A0
+== b1 00b6d420
+  OLD public: void __thiscall CEngineWaterRenderer::LoadSea(class CMemoryDataInputStream *)
+  NEW public: void __thiscall CEngineWaterRenderer::LoadSea(class CMemoryDataInputStream &)
+   rebuild/include/engine/CEngineWaterRenderer.h:89: void LoadSea(CMemoryDataInputStream &);
+== b1 006e5800
+  OLD public: void __thiscall CScriptConversationManager::AddPersonToConversation(long, class CThing *)
+  NEW public: void __thiscall CScriptConversationManager::AddPersonToConversation(long, class CThing &)
+   rebuild/include/engine/CScriptConversation.h:25: void AddPersonToConversation(CThing& person);                                          // 0x006E5790
+== b2 00a2ec40
+  OLD public: void __thiscall C3DMeshStats::InitialiseMeshGenerators(class CMeshDataBank *, class CCharString const &)
+  NEW public: void __thiscall C3DMeshStats::InitialiseMeshGenerators(class CMeshDataBank const &, class CCharString const &)
+   rebuild/include/engine/C3DMeshStats.h:83: void InitialiseMeshGenerators(const class CMeshDataBank&,const CCharString&);   // 0x00A2EC40
+== b3 009896d0
+  OLD public: void __thiscall CShaderRenderManager::SetUserVertexShaderConstants(unsigned long, unsigned long, float const *)
+  NEW public: void __thiscall CShaderRenderManager::SetUserVertexShaderConstants(unsigned long, long, float *)
+   rebuild/include/engine/CShaderRenderManager.h:266: void SetUserVertexShaderConstants(unsigned long index, long count, float* values);
+   rebuild/include/engine/CShaderRenderManager.h:559: void SetUserVertexShaderConstants(unsigned long index, long count, float* values);          // 0x009896D0 ?SetUserVertexShaderConstants@CShaderRenderM
+== b3 00996be0
+  OLD public: class CCharString __thiscall CDataInputStream::ReadString(long)
+  NEW public: class CCharString __thiscall CDataInputStream::ReadString(unsigned long)
+   rebuild/include/engine/CDataInputStream.h:111: CCharString ReadString(unsigned long length);                    // 0x00996BE0
+== b3 009be750
+  OLD public: bool __thiscall CDisplayManager::GetBestBooleanAlphaTextureFormat(long, class CPixelFormat &)
+  NEW public: bool __thiscall CDisplayManager::GetBestBooleanAlphaTextureFormat(unsigned long, class CPixelFormat &)
+   rebuild/include/engine/CDisplayManager.h:92: bool GetBestBooleanAlphaTextureFormat(unsigned long bitDepth, CPixelFormat& format);              // 0x009BE750
+== b3 00a48a40
+  OLD public: class CLipSyncPhoneme __thiscall CLipSyncFrameData::FindPhonemeID(unsigned long) const
+  NEW public: class CLipSyncPhoneme const __thiscall CLipSyncFrameData::FindPhonemeID(unsigned long) const
+   rebuild/include/engine/CLipSyncFrameData.h:30: const CLipSyncPhoneme FindPhonemeID(unsigned long)const;
+== b3 00a89250
+  OLD public: class C3DPrimitive2 * __thiscall C3DMesh2::LockPrimitive(long)
+  NEW public: class C3DPrimitive2 * __thiscall C3DMesh2::LockPrimitive(unsigned long)
+   rebuild/include/engine/C3DMesh2.h:49: C3DPrimitive2* LockPrimitive(unsigned long);                         // 0x00A89250
+== b3 00aa7010
+  OLD public: virtual class CCharString __thiscall C3DMeshFileXTextureIndexChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileXTextureIndexChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileXTextureIndexChunk.h:15: virtual const CCharString GetChunkDescription() const;
+== b3 00aa7050
+  OLD public: virtual class CCharString __thiscall C3DMeshFileXMappingInfoChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileXMappingInfoChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileXMappingInfoChunk.h:15: virtual const CCharString GetChunkDescription() const;
+== b3 00aa7090
+  OLD public: virtual class CCharString __thiscall C3DMeshFileXAnimatedPrimitiveChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileXAnimatedPrimitiveChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileXAnimatedPrimitiveChunk.h:15: virtual const CCharString GetChunkDescription() const;
+== b3 00aa7100
+  OLD public: virtual class CCharString __thiscall C3DMeshFileXBoundingSphereChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileXBoundingSphereChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileXBoundingSphereChunk.h:16: virtual const CCharString GetChunkDescription() const;
+== b3 00aa7140
+  OLD public: virtual class CCharString __thiscall C3DMeshFileXBoundingBoxChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileXBoundingBoxChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileXBoundingBoxChunk.h:27: virtual const CCharString GetChunkDescription() const;
+== b3 00aa7280
+  OLD public: virtual class CCharString __thiscall C3DMeshFileXTriangleStripChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileXTriangleStripChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileXTriangleStripChunk.h:16: virtual const CCharString GetChunkDescription() const;
+== b3 00ab0110
+  OLD public: virtual class CCharString __thiscall C3DAnimFileBoneMaskChunk::GetChunkInfo(void) const
+  NEW public: virtual class CCharString const __thiscall C3DAnimFileBoneMaskChunk::GetChunkInfo(void) const
+   rebuild/include/engine/C3DAnimFileSequenceChunk.h:17: virtual const CCharString GetChunkInfo() const;
+   rebuild/include/engine/C3DAnimFileMovementVectorChunk.h:12: virtual const CCharString GetChunkInfo() const;
+   rebuild/include/engine/CChunkedFileChunk.h:17: virtual const CCharString GetChunkInfo() const;
+== b3 00ab9f80
+  OLD public: virtual class CCharString __thiscall C3DMeshFileSmoothingGroupsChunk::GetChunkInfo(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileSmoothingGroupsChunk::GetChunkInfo(void) const
+   rebuild/include/engine/C3DMeshFileSmoothingGroupsChunk.h:16: virtual const CCharString GetChunkInfo() const;
+== b3 00abd3e0
+  OLD public: virtual class CCharString __thiscall C3DMeshFileTransformationChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileTransformationChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileTransformationChunk.h:14: virtual const CCharString GetChunkDescription() const;
+== b3 00abec50
+  OLD public: virtual class CCharString __thiscall C3DMeshFileGroupChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileGroupChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileGroupChunk.h:21: virtual const CCharString GetChunkDescription() const;
+   rebuild/include/engine/C3DMeshFilePrimitiveChunk.h:23: virtual const CCharString GetChunkDescription() const;
+== b3 00abee90
+  OLD public: virtual class CCharString __thiscall C3DMeshFilePrimitiveChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFilePrimitiveChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileSubMeshChunk.h:25: virtual const CCharString GetChunkDescription() const;
+   rebuild/include/engine/C3DMeshFilePrimitiveChunk.h:23: virtual const CCharString GetChunkDescription() const;
+== b3 00ac1920
+  OLD public: virtual class CCharString __thiscall C3DMeshFileMaterialExtChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileMaterialExtChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileMaterialExtChunk.h:13: virtual const CCharString GetChunkDescription() const;
+   rebuild/include/engine/C3DMeshFileMaterialChunk.h:25: virtual const CCharString GetChunkDescription() const;
+== b3 00ac1e70
+  OLD public: virtual class CCharString __thiscall C3DMeshFileMaterialChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileMaterialChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileEngineMaterialChunk.h:35: virtual const CCharString GetChunkDescription() const;              // 0x00AC6270
+   rebuild/include/engine/C3DMeshFileMaterialChunk.h:25: virtual const CCharString GetChunkDescription() const;
+== b3 00ac69b0
+  OLD public: virtual class CCharString __thiscall C3DMeshFileClothChunk::GetChunkDescription(void) const
+  NEW public: virtual class CCharString const __thiscall C3DMeshFileClothChunk::GetChunkDescription(void) const
+   rebuild/include/engine/C3DMeshFileClothChunk.h:15: virtual const CCharString GetChunkDescription() const;
+   rebuild/include/engine/C3DMeshFilePrimitiveChunk.h:23: virtual const CCharString GetChunkDescription() const;
+== b3 00e8a140
+  OLD public: void __thiscall NScript::CV_FisticuffsClubScript::SetAllowedHits(long)
+  NEW public: void __thiscall NScript::CV_FisticuffsClubScript::SetAllowedHits(int)
+   rebuild/include/engine/NScript_CV_FisticuffsClubScript.h:62: void SetAllowedHits(int);
+== c1 00946e10
+  OLD public: virtual void __thiscall CAIStateGroup_WanderAroundShops::InitStateGroup(class CAIBrain &, class CThingAICreature &)
+  NEW public: virtual void __thiscall CAIStateGroup_WanderAroundShops::InitStateGroup(class CWorld const &, class CThingAICreature &)
+   rebuild/include/engine/CAIStateGroup_WanderAroundShops.h:33: virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // slot 13 0x00946E10 ?InitStateGroup@CAIStateGroup_WanderAroundShops@

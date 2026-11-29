@@ -8,6 +8,7 @@
 // CoordBase +0x16, CoordAxis (Up, Forward) +0x22, UsingRelativeCoords +0x3a, UsingRelativeOrientation +0x3b.
 // Shape: plain member assignments with the implicit operator= (dword moves through the `lea` /
 // `add esi,22h` destination register).
+// Naming (NF491 sr491): self ?SetCoordSystem@CTCCameraPointDefinitionBase@@QAEXPAVCThing@@@Z -> ?SetCoordSystem@CTCCameraPointDefinitionBase@@QAEXABVCThing@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #pragma pack(push, 1)
 #include "engine/C3DVector.h"
 
@@ -58,14 +59,14 @@ class CTCCameraPointDefinitionBase { public:
     bool            Activated;                      // +0x3c
     unsigned char   _pad3d[3];
 
-    void SetCoordSystem(CThing* thing);
+    void SetCoordSystem(const CThing& thing);
 };
 #pragma pack(pop)
 
-void CTCCameraPointDefinitionBase::SetCoordSystem(CThing* thing)
+void CTCCameraPointDefinitionBase::SetCoordSystem(const CThing& thing)
 {
     if (UsingRelativeCoords)
-        CoordBase = thing->GetPos();
+        CoordBase = thing.GetPos();
     if (UsingRelativeOrientation)
-        CoordAxis = thing->m_pPhysics->GetOrientation();
+        CoordAxis = thing.m_pPhysics->GetOrientation();
 }

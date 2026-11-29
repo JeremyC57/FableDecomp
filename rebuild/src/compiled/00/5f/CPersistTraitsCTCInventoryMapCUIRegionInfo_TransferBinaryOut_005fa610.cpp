@@ -4,6 +4,8 @@
 // Layout (PDB CTCInventoryMap::CUIRegionInfo, 0x28 bytes, ten longs): Region, Shops, BarberShops, TitleShops, TatooShops,
 //   ShopsForSale, HousesForSale, ShopsOwned, HousesOwned, Taverns. Retail writes TatooShops (+0x10) before TitleShops
 //   (+0xC): the persist order differs from the declaration order. Speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCDataOutputStream@@PBVCUIRegionInfo@CTCInventoryMap@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXPAVCDataOutputStream@@PBVCUIRegionInfo@CTCInventoryMap@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/CDataOutputStream.h"
 
 
@@ -24,20 +26,20 @@ class CTCInventoryMap { public:
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CTCInventoryMap::CUIRegionInfo> {
-    void TransferBinaryOut(CDataOutputStream* stream, const CTCInventoryMap::CUIRegionInfo* value);
+    void TransferBinaryOut(CDataOutputStream& stream, const CTCInventoryMap::CUIRegionInfo& value);
 };
 
-void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferBinaryOut(CDataOutputStream* stream, const CTCInventoryMap::CUIRegionInfo* value)
+void CPersistTraits<CTCInventoryMap::CUIRegionInfo>::TransferBinaryOut(CDataOutputStream& stream, const CTCInventoryMap::CUIRegionInfo& value)
 {
-    CDataOutputStream* out = (CDataOutputStream*)stream;
-    out->WriteSLONG(value->Region);
-    out->WriteSLONG(value->Shops);
-    out->WriteSLONG(value->BarberShops);
-    out->WriteSLONG(value->TatooShops);
-    out->WriteSLONG(value->TitleShops);
-    out->WriteSLONG(value->ShopsForSale);
-    out->WriteSLONG(value->HousesForSale);
-    out->WriteSLONG(value->ShopsOwned);
-    out->WriteSLONG(value->HousesOwned);
-    out->WriteSLONG(value->Taverns);
+    CDataOutputStream* out = (CDataOutputStream*)(&stream);
+    out->WriteSLONG(value.Region);
+    out->WriteSLONG(value.Shops);
+    out->WriteSLONG(value.BarberShops);
+    out->WriteSLONG(value.TatooShops);
+    out->WriteSLONG(value.TitleShops);
+    out->WriteSLONG(value.ShopsForSale);
+    out->WriteSLONG(value.HousesForSale);
+    out->WriteSLONG(value.ShopsOwned);
+    out->WriteSLONG(value.HousesOwned);
+    out->WriteSLONG(value.Taverns);
 }

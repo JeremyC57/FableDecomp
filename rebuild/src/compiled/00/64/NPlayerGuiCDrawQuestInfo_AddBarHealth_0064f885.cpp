@@ -1,3 +1,4 @@
+// Naming (NF491 sr491): self ?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJPBVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z -> ?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 // NPlayerGui::CDrawQuestInfo::AddBarHealth(const CThingPhysical* thing, const CRGBColour& colour, const CCharString& symbol, float scale) -- return the ID of the health bar already tracking this thing, else create one with the symbol's sprite, append it through AddElement and return its new ID
@@ -77,21 +78,21 @@ class CDrawQuestInfo { public:
     SElementNode* Elements;                        // +0x58 STLport list header
     long GetScriptSpriteBySymbol(const CCharString& symbol);           // 0x0064A37B
     void AddElement(CCountedPointer<CQuestInfoElement> element);       // 0x0064A3ED
-    long AddBarHealth(const CThingPhysical* thing, const CRGBColour& colour, const CCharString& symbol, float scale);
+    long AddBarHealth(const CThingPhysical& thing, const CRGBColour& colour, const CCharString& symbol, float scale);
 };
 
-long CDrawQuestInfo::AddBarHealth(const CThingPhysical* thing, const CRGBColour& colour, const CCharString& symbol, float scale)
+long CDrawQuestInfo::AddBarHealth(const CThingPhysical& thing, const CRGBColour& colour, const CCharString& symbol, float scale)
 {
     for (SElementNode* node = Elements->Next; node != Elements; node = node->Next) {
         CQuestInfoElement* element = node->Data.Data;
         if (element->GetType() == 1) {
             CQuestInfoElementBar* bar = static_cast<CQuestInfoElementBar*>(element);
-            if (IS_THING_ALIVE(bar->PThing) && bar->PThing.GetPItem()->UID == thing->UID)
+            if (IS_THING_ALIVE(bar->PThing) && bar->PThing.GetPItem()->UID == thing.UID)
                 return element->ID;
         }
     }
     long graphic = GetScriptSpriteBySymbol(symbol);
-    CCountedPointer<CQuestInfoElementBar> element(new CQuestInfoElementBar(thing, colour, graphic, scale));
+    CCountedPointer<CQuestInfoElementBar> element(new CQuestInfoElementBar((&thing), colour, graphic, scale));
     AddElement(element);
     return element->ID;
 }

@@ -12,6 +12,7 @@
 // filtered by type, depth, positive R/G/B/alpha, `best == 0 || AlphaBits < best->AlphaBits` and the device check
 // (usage 0); the best record initialises the output.
 // IDirect3D9: the shared header (d3d9.h slot order and SDK parameter types; engine/IDirect3D9.h).
+// Naming (NF491 sr491): self ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NJAAVCPixelFormat@@@Z -> ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z (int p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/IDirect3D9.h"
 
 
@@ -44,10 +45,10 @@ class CDisplayManager { public:
     unsigned long AdapterOrdinal;                  // +0x60 D3DDeviceCaps.AdapterOrdinal
     unsigned char _caps[0x1c4 - 0x64];             // rest of the caps, extents, flags, formats, window handle, mode size
     D3DFORMAT     CurrentModeFormat;               // +0x1c4 CurrentMode.Format
-    bool GetBestBooleanAlphaTextureFormat(long bitDepth, CPixelFormat& out);
+    bool GetBestBooleanAlphaTextureFormat(unsigned long bitDepth, CPixelFormat& out);
 };
 
-bool CDisplayManager::GetBestBooleanAlphaTextureFormat(long bitDepth, CPixelFormat& out)
+bool CDisplayManager::GetBestBooleanAlphaTextureFormat(unsigned long bitDepth, CPixelFormat& out)
 {
     const CD3DFormatInfo* best = 0;
     for (long i = 0; GD3DFormats[i].BitDepth != -1; ++i) {

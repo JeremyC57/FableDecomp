@@ -2,6 +2,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A89250, length 80 bytes.
 // Callees: 0x00A026F0 CHandleBasedMemoryPool::Lock x3
 //
+// Naming (NF491 sr491): self ?LockPrimitive@C3DMesh2@@QAEPAVC3DPrimitive2@@J@Z -> ?LockPrimitive@C3DMesh2@@QAEPAVC3DPrimitive2@@K@Z (int p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "rebuild_abi.h"
 class CHandleBasedMemoryPool { public:
     void Lock(long handle);                             // 0x00A026F0
@@ -24,10 +25,10 @@ class C3DMesh2 { public:
     unsigned long           m_numPrimitives;            // +0x90
     C3DPrimitive2*          m_pPrimitives;              // +0x94
     bool UploadBuffers();
-    C3DPrimitive2* LockPrimitive(long index);
+    C3DPrimitive2* LockPrimitive(unsigned long index);
 };
 
-C3DPrimitive2* C3DMesh2::LockPrimitive(long index)
+C3DPrimitive2* C3DMesh2::LockPrimitive(unsigned long index)
 {
     m_pPool->Lock(m_vertexBufferHandle);
     m_pPool->Lock(m_indexBufferHandle);

@@ -7,6 +7,7 @@
 // BeginCritical 0x00A02140). CHeader as landed with InsertFreeArea (0x00A01DA0).
 // Globals: the global CMemoryAllocator @ 0x013CAA90 and its destroy-when-empty flag @ 0x013CAA94 (as the
 // landed GFFreeFromGlobalAllocator 0x009A4350 / CFileInstaller::InitBuffers 0x009C5310).
+// Naming (NF491 sr491): self ?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXJ_N@Z -> ?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z (int p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 struct _RTL_CRITICAL_SECTION_Retail { long m_words[6]; };   // 24 bytes
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION_Retail* cs);   // IAT 0x0143FEE4
@@ -82,7 +83,7 @@ class CHandleBasedMemoryPool { public:
     void Uninitialise();                           // 0x00A02190
     void EndShutdown();
     void Initialise(long poolSize, bool multiThreaded, unsigned long memoryFlags);
-    void InitialiseFromPreallocatedBuffer(void* buffer, long size, bool multiThreaded);
+    void InitialiseFromPreallocatedBuffer(void* buffer, unsigned long size, bool multiThreaded);
     FABLE_FORCEINLINE void CreateInitialFreeArea()     // the whole pool as one free area
     {
         CHeader* area = (CHeader*)Buffer;
@@ -97,7 +98,7 @@ class CHandleBasedMemoryPool { public:
     }
 };
 
-void CHandleBasedMemoryPool::InitialiseFromPreallocatedBuffer(void* buffer, long size, bool multiThreaded)
+void CHandleBasedMemoryPool::InitialiseFromPreallocatedBuffer(void* buffer, unsigned long size, bool multiThreaded)
 {
     Uninitialise();
     MultiThreaded = multiThreaded;

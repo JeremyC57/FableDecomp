@@ -1,5 +1,6 @@
 // C3DMeshFileTransformationChunk::GetChunkDescription
 // Retail 0x00abd3e0 - virtual, returns CCharString by value from a string literal.
+// Naming (NF491 sr491): self ?GetChunkDescription@C3DMeshFileTransformationChunk@@UBE?AVCCharString@@XZ -> ?GetChunkDescription@C3DMeshFileTransformationChunk@@UBE?BVCCharString@@XZ (cv_add ret; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 
 class CCharString {
 public:
@@ -13,9 +14,9 @@ private:
 
 class C3DMeshFileTransformationChunk {
 public:
-    virtual CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 
-CCharString C3DMeshFileTransformationChunk::GetChunkDescription() const {
+const CCharString C3DMeshFileTransformationChunk::GetChunkDescription() const {
     return CCharString("Transformation Matrix", -1);
 }

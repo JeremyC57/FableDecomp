@@ -5,6 +5,7 @@
 //   @ 0x00993EC0 (the manifest's "WriteCBYTE" label is wrong: it writes 8 bytes from its argument slot, so the UID goes out as `push 0 ; push uid`).
 // Layout: see CMapInfo below (PDB, 0x48 bytes).
 // Shape: the stream lives in edi; each bool argument is zero-extended with `xor reg,reg ; mov reg8,[esi+N]`.
+// Naming (NF491 sr491): self ?SaveBinary@CMapInfo@@QAEXPAVCDataOutputStream@@@Z -> ?SaveBinary@CMapInfo@@QAEXAAVCDataOutputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
 class CCharString { public:
     void* m_pStringData;
@@ -43,20 +44,20 @@ class CMapInfo { public:                                  // PDB CMapInfo, 0x48,
     bool                   IsSea;                  // +0x40
     CMapInfo(const CMapInfo& o);
     void Clear();
-    void SaveBinary(CDataOutputStream* s);
+    void SaveBinary(CDataOutputStream& s);
 };
 
-void CMapInfo::SaveBinary(CDataOutputStream* s)
+void CMapInfo::SaveBinary(CDataOutputStream& s)
 {
-    s->WritePresizedString(LevelName);
-    s->WritePresizedString(LevelScriptName);
-    s->WriteEBOOL(Used);
-    s->WriteEBOOL(LoadedOnPlayerProximity);
-    s->WriteEBOOL(IsSea);
-    s->WriteSLONG(Area.TLX);
-    s->WriteSLONG(Area.BRX);
-    s->WriteSLONG(Area.TLY);
-    s->WriteSLONG(Area.BRY);
-    s->WriteEBOOL(Placed);
-    s->WriteUHUGE(MapUID);
+    s.WritePresizedString(LevelName);
+    s.WritePresizedString(LevelScriptName);
+    s.WriteEBOOL(Used);
+    s.WriteEBOOL(LoadedOnPlayerProximity);
+    s.WriteEBOOL(IsSea);
+    s.WriteSLONG(Area.TLX);
+    s.WriteSLONG(Area.BRX);
+    s.WriteSLONG(Area.TLY);
+    s.WriteSLONG(Area.BRY);
+    s.WriteEBOOL(Placed);
+    s.WriteUHUGE(MapUID);
 }

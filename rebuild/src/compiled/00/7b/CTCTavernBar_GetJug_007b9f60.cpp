@@ -10,6 +10,7 @@
 // (`*(begin() + n)`, the landed CRetailVector of 0x004AF3C0): a raw `first[index]` forms the element address before the
 // constructor and computes size() first-load-first (94v94); the iterator keeps index/first in ebx/edi and re-derives
 // `lea ecx,[edi+ebx*8]` after the base constructor.
+// Naming (NF491 sr491): self ?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@K@Z -> ?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@J@Z (int p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CBaseObject;
 class CThingObject;
 
@@ -44,10 +45,10 @@ class CTCTavernBar { public:
     void*         __vftable;                 // +0x00
     unsigned char _pad_0x04[8];              // CTCBase
     CRetailVector<CIntelligentPointer<CThingObject> > Jugs;   // +0x0c
-    CIntelligentPointer<CThingObject> GetJug(unsigned long index);
+    CIntelligentPointer<CThingObject> GetJug(long index);
 };
 
-CIntelligentPointer<CThingObject> CTCTavernBar::GetJug(unsigned long index)
+CIntelligentPointer<CThingObject> CTCTavernBar::GetJug(long index)
 {
     if (index >= Jugs.size())
         return CIntelligentPointer<CThingObject>(0);

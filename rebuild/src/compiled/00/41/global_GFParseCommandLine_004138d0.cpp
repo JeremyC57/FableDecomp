@@ -20,6 +20,7 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013B8668 GForceLevel (global; initializer 0x01219FC0), was g_WorldToLoad.
+// Naming (NF491 sr491): self ?GFParseCommandLine@@YIXPAD@Z -> ?GFParseCommandLine@@YIXPBD@Z (cv_add p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include <stddef.h>
 extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
 
@@ -92,7 +93,7 @@ extern bool g_bFrontEndFlag_137548F;               // 0x0137548F
 extern bool g_bFrontEndFlag_137544A;               // 0x0137544A
 extern long GStaticMapQuality;                        // 0x01375490 (Ego_r / FableWin / Ego_d publics; NF236: was g_CommandLineQ)
 
-void GFParseCommandLine(char* commandLine)
+void GFParseCommandLine(const char* commandLine)
 {
     bool worldSpecified = false;
     if (commandLine != 0) {

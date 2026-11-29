@@ -10,6 +10,8 @@
 //   (void*)&vector` (unsigned `ja`), byte count Size() * sizeof; with both accessors __forceinline (the size TU
 //   otherwise keeps data() out of line) the second Size() is computed once and shared.
 //   Size-optimised TU: #pragma optimize("s", on) (`push 0Eh ; pop ecx`).
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataOutputStream@@PBVCReplaceableMeshes@NGraphicAppearance@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataOutputStream@@PBVCReplaceableMeshes@NGraphicAppearance@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 
@@ -49,11 +51,11 @@ class CReplaceableMeshes { public:
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<NGraphicAppearance::CReplaceableMeshes> {
-    void TransferBinaryOut(CDataOutputStream* stream, const NGraphicAppearance::CReplaceableMeshes* value);
+    void TransferBinaryOut(CDataOutputStream& stream, const NGraphicAppearance::CReplaceableMeshes& value);
 };
 
-void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryOut(CDataOutputStream* stream, const NGraphicAppearance::CReplaceableMeshes* value)
+void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryOut(CDataOutputStream& stream, const NGraphicAppearance::CReplaceableMeshes& value)
 {
-    stream->WriteSLONG(value->Vector.size());
-    stream->Write(value->Vector.data(), value->Vector.size() * sizeof(CEngineGraphic));
+    stream.WriteSLONG(value.Vector.size());
+    stream.Write(value.Vector.data(), value.Vector.size() * sizeof(CEngineGraphic));
 }

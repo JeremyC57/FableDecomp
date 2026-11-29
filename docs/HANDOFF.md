@@ -30,6 +30,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **nf489 landed** (destructor name fixes 0x004E424B / 0x004E0D7E, self-retype pilot 14 rows, 9 table deletes): agree_pdb 31,267. R489-1..4.
   Next: retype waves by family (pointer -> reference first), generator per-row clang flags, 18 unreached extension lines.
 - **nf490 landed** (75 self fixes): agree_pdb 31,336. R490-1..7. Open: 3 + 32 unit candidates (unit_fix wave), 71 no-label rows (`--inherited-slot`).
+- **nf491 landed** (87 self-retype rows): agree_pdb 31,396, T1 1,702. R491-1..7. **Codex pass 31** hand-back (57 rows, 84 + 18 headers) is being
+  verified by agent C31L in a sandbox; land it before the next row-editing naming agent, then reset the symbol caches.
 
 ## Account A, 2026-11-28 (Codex pass 30 landed; catalog relabel; Codex pass 31 handed out)
 - **Codex pass 30 landed** (`batches/2026-11-28_landing_p30/README.md`): 45 rows, 152 respell units, 282 headers; 7 rows + 28 units

@@ -17,6 +17,8 @@
 //   The text-load arm ends in `return` rather than `break`: with `break` VC7.1 pops the ebx it saved for that arm
 //   (the value pointer) before the shared traits-dtor tail; with `return` the arm keeps its own dtor copy and the
 //   `pop ebx` follows it, as in retail.
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXPAVCDataOutputStream@@PBVCFaction@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z (ptr2ref p0; unit with the self 0x006BA030)
+// Naming (NF491 sr491): callee ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXPAVCDataOutputStream@@PBVCFaction@@@Z -> ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z (ptr2ref p1; unit with the self 0x006BA030)
 class CDataOutputStream;
 class CMemoryDataInputStream;
 class CCharString { public:
@@ -38,7 +40,7 @@ class CFaction { public:
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CFaction> {
     CFaction DefaultVal;                          // +0x00
-    void TransferBinaryOut(CDataOutputStream* stream, const CFaction* value);   // 0x006BA030
+    void TransferBinaryOut(CDataOutputStream& stream, const CFaction& value);   // 0x006BA030
     void TransferBinaryIn(CMemoryDataInputStream* stream, CFaction* value);     // 0x006BA8B0
 };
 
@@ -75,7 +77,7 @@ void CPersistContext::Transfer(const char* name, T& value, const T& defaultValue
         value = defaultValue;
         break;
     case 3:
-        traits.TransferBinaryOut(PSaveStream, &value);
+        traits.TransferBinaryOut(*PSaveStream, value);
         break;
     case 2: {
         traits.TransferBinaryIn(PLoadStream, &value);

@@ -13,6 +13,9 @@
 //   dead `out` argument slot, then TransferOutLong); the controller switch (1 Xbox button, 2 keyboard key, 3 mouse button)
 //   is a `dec eax ; je` chain with one merged call; the direction is written when its squared length beats eps*eps and the
 //   action is 0x3C or 0x72 (the float test first). Speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCActionInputControl@@@Z -> ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z (ptr2ref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 class CPersistContext;
 class CCharString {
@@ -56,33 +59,33 @@ template <> struct CPersistTraits<C2DVector> {
 };
 template <> struct CPersistTraits<CActionInputControl> {
     CActionInputControl DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, CActionInputControl* value);
+    void TransferOut(CPersistContext& context, CCharString& out, CActionInputControl& value);
 };
 
-void CPersistTraits<CActionInputControl>::TransferOut(CPersistContext* context, CCharString* out, CActionInputControl* value)
+void CPersistTraits<CActionInputControl>::TransferOut(CPersistContext& context, CCharString& out, CActionInputControl& value)
 {
-    *out += "CActionInputControl";
-    *out += "(";
+    out += "CActionInputControl";
+    out += "(";
     CPersistTraits<long> longTraits;
-    longTraits.TransferOut(context, out, &value->GameAction);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->ControllerType);
-    *out += ",";
-    switch (value->ControllerType) {
+    longTraits.TransferOut((&context), (&out), &value.GameAction);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.ControllerType);
+    out += ",";
+    switch (value.ControllerType) {
     case 1:
-        longTraits.TransferOut(context, out, &value->XboxButton);
+        longTraits.TransferOut((&context), (&out), &value.XboxButton);
         break;
     case 2:
-        longTraits.TransferOut(context, out, &value->KeyboardKey);
+        longTraits.TransferOut((&context), (&out), &value.KeyboardKey);
         break;
     case 3:
-        longTraits.TransferOut(context, out, &value->MouseButton);
+        longTraits.TransferOut((&context), (&out), &value.MouseButton);
         break;
     }
-    if (value->ControlDirection.GetLengthSquared() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO &&
-        (value->GameAction == 0x3C || value->GameAction == 0x72)) {
-        *out += ",";
-        CPersistTraits<C2DVector>().TransferOut(context, out, &value->ControlDirection);
+    if (value.ControlDirection.GetLengthSquared() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO &&
+        (value.GameAction == 0x3C || value.GameAction == 0x72)) {
+        out += ",";
+        CPersistTraits<C2DVector>().TransferOut((&context), (&out), &value.ControlDirection);
     }
-    *out += ")";
+    out += ")";
 }

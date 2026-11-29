@@ -1,5 +1,6 @@
 // Behaviour test for 0x00AB9F80 (NF388 literal audit): links the row object and asserts the string the row hands to
 // CCharString::CCharString(char const*, int): "", length -1, one call, into the hidden return slot.
+// Naming (NF491 sr491): callee ?GetChunkInfo@C3DMeshFileSmoothingGroupsChunk@@UBE?AVCCharString@@XZ -> ?GetChunkInfo@C3DMeshFileSmoothingGroupsChunk@@UBE?BVCCharString@@XZ (cv_add ret; unit with the self 0x00AB9F80)
 #include <stdio.h>
 #include <string.h>
 // Faithful VC7.1 reconstruction of
@@ -30,7 +31,7 @@ private:
 class C3DMeshFileSmoothingGroupsChunk
 {
 public:
-    virtual CCharString GetChunkInfo() const;
+    virtual const CCharString GetChunkInfo() const;
 };
 
 

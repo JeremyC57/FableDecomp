@@ -8,6 +8,7 @@
 // LastRenderTime +0x28 (double).
 // Shape: the elapsed time is a named float local (kept in ebx); STLport operator[] is `*(begin() + i)` re-read for each call;
 // size() recomputed every pass (`sar 2 ; jb`).
+// Naming (NF491 sr491): self ?DrawPreparePrimitivesForRendering@CTCCreditsUI@@UAEXPAVCEnginePrimitivePrepareInfo@@@Z -> ?DrawPreparePrimitivesForRendering@CTCCreditsUI@@UAEXABVCEnginePrimitivePrepareInfo@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 double __fastcall GFGetTime();                  // 0x009E1BC0
 
 class CEnginePrimitivePrepareInfo { public:
@@ -44,17 +45,17 @@ class CTCCreditsUI : public CTCBase { public:
     bool Quitting;                              // +0x1c
     CCharString CreditPart;                     // +0x20
     double LastRenderTime;                      // +0x28
-    virtual void DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo* info);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
 };
 
-void CTCCreditsUI::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo* info)
+void CTCCreditsUI::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     if (Active && !Quitting) {
         float deltaTime = (float)(GFGetTime() - LastRenderTime);
         LastRenderTime = GFGetTime();
         for (unsigned int i = 0; i < Components.size(); ++i) {
             Components[i]->Update(deltaTime);
-            Components[i]->Draw(info->m_target, 0, 0, 0, 0);
+            Components[i]->Draw(info.m_target, 0, 0, 0, 0);
         }
     }
 }

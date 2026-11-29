@@ -4,6 +4,8 @@
 // Callees: IDirect3DDevice9::SetVertexShaderConstantF (COM slot 94, vtable +0x178, `__stdcall`, `this` pushed).
 // Shape: the count tested first (`test edx,edx ; je` straight to `ret 0Ch`), then the device and the layout
 // loaded, the arguments pushed right to left with the register computed as `base + index` from the stack slot.
+// Naming (NF491 sr491): self ?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKKPBM@Z -> ?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z (int p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKKPBM@Z -> ?SetUserVertexShaderConstants@CShaderRenderManager@@QAEXKJPAM@Z (cv_drop p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 struct IDirect3DDevice9;
 struct IDirect3DDevice9Vtbl {
     void* _slots[94];                                                       // IUnknown + device slots 0..93
@@ -31,10 +33,10 @@ class CShaderRenderManager { public:
     unsigned char                _pad008[0x1cc];
     IDirect3DDevice9*            D3DDevice;                 // +0x1d4
 
-    void SetUserVertexShaderConstants(unsigned long index, unsigned long count, const float* data);
+    void SetUserVertexShaderConstants(unsigned long index, long count, float* data);
 };
 
-void CShaderRenderManager::SetUserVertexShaderConstants(unsigned long index, unsigned long count, const float* data)
+void CShaderRenderManager::SetUserVertexShaderConstants(unsigned long index, long count, float* data)
 {
     if (count != 0)
         D3DDevice->lpVtbl->SetVertexShaderConstantF(D3DDevice, ConstantRange(CurrentVSConstantLayout->User).Offset + index, data, count);

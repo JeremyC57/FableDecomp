@@ -14,6 +14,9 @@
 //   (copy into the dead `out` argument slot), each float through an inline CPersistTraits<float>::TransferOut (the
 //   formatted temporary built in that slot after the 8-byte push), the name copied into a function-scope local that is
 //   destroyed at the end before the traits. No EH frame (the TU has no /EHsc). Speed-optimised (default) TU.
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIMiniMapMarker@CTCInventoryMap@@@Z -> ?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIMiniMapMarker@CTCInventoryMap@@@Z -> ?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z (ptr2ref p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// Naming (NF491 sr491): self ?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCPersistContext@@PAVCCharString@@PBVCUIMiniMapMarker@CTCInventoryMap@@@Z -> ?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z (ptr2ref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 class CPersistContext;
 class CCharString {
@@ -67,29 +70,29 @@ template <> struct CPersistTraits<CCharString> {
     void TransferOut(CPersistContext& context, CCharString& out, const CCharString& value);   // 0x0040E630
 };
 template <> struct CPersistTraits<CTCInventoryMap::CUIMiniMapMarker> {
-    void TransferOut(CPersistContext* context, CCharString* out, const CTCInventoryMap::CUIMiniMapMarker* value);
+    void TransferOut(CPersistContext& context, CCharString& out, const CTCInventoryMap::CUIMiniMapMarker& value);
 };
 
-void CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext* context, CCharString* out,
-                                                                    const CTCInventoryMap::CUIMiniMapMarker* value)
+void CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext& context, CCharString& out,
+                                                                    const CTCInventoryMap::CUIMiniMapMarker& value)
 {
     CPersistTraits<CCharString> stringTraits;
     CPersistTraits<long> longTraits;
     CPersistTraits<float> floatTraits;
-    *out += "(";
-    longTraits.TransferOut(context, out, &value->Region);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->DefNameLength);
-    *out += ",";
-    CCharString name(value->UIDefName);
-    stringTraits.TransferOut(*context, *out, name);
-    *out += ",";
-    floatTraits.TransferOut(context, out, &value->Position.X);
-    *out += ",";
-    floatTraits.TransferOut(context, out, &value->Position.Y);
-    *out += ",";
-    longTraits.TransferOut(context, out, &value->GraphicIndex);
-    *out += ",";
-    floatTraits.TransferOut(context, out, &value->Angle);
-    *out += ")";
+    out += "(";
+    longTraits.TransferOut((&context), (&out), &value.Region);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.DefNameLength);
+    out += ",";
+    CCharString name(value.UIDefName);
+    stringTraits.TransferOut(context, out, name);
+    out += ",";
+    floatTraits.TransferOut((&context), (&out), &value.Position.X);
+    out += ",";
+    floatTraits.TransferOut((&context), (&out), &value.Position.Y);
+    out += ",";
+    longTraits.TransferOut((&context), (&out), &value.GraphicIndex);
+    out += ",";
+    floatTraits.TransferOut((&context), (&out), &value.Angle);
+    out += ")";
 }

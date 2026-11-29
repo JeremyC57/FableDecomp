@@ -10,6 +10,7 @@
 //   chunk has room, else ReadWithSrcChunkOverflow), as in the landed 0x007AD7F0 / 0x00AAAB10.
 // Layout: retail differs from Ego_r.pdb after +0x58 (MeshVolumes is 0x10 bytes in retail, 0x14 in the PDB):
 //   MeshGenerators +0x68, PackedNames +0x74, PackedNamesSize +0x78, AnimatedFlag +0x7a. Local model.
+// Naming (NF491 sr491): self ?LoadBinary@C3DMeshStats@@QAE_NPAVCMemoryDataInputStream@@@Z -> ?LoadBinary@C3DMeshStats@@QAE_NAAVCMemoryDataInputStream@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -117,10 +118,10 @@ class C3DMeshStats { public:
     bool AllocateBuffers(unsigned long helpers, unsigned long dummies, unsigned long namesSize);
     public:
    // 0x00A2E760
-    bool LoadBinary(CMemoryDataInputStream* in);
+    bool LoadBinary(CMemoryDataInputStream& in);
 };
 
-bool C3DMeshStats::LoadBinary(CMemoryDataInputStream* in)
+bool C3DMeshStats::LoadBinary(CMemoryDataInputStream& in)
 {
     float u0 = 0.0f;
     float u1 = 0.0f;
@@ -130,34 +131,34 @@ bool C3DMeshStats::LoadBinary(CMemoryDataInputStream* in)
     float u5 = 0.0f;
     float u6 = 0.0f;
     float u7 = 0.0f;
-    Name = in->ReadNullTerminatedString();
-    AnimatedFlag = in->ReadBool();
-    BoundingSphere.Centre = in->Read3DVector();
-    BoundingSphere.Radius = in->ReadFloat();
-    C3DVector boxMin = in->Read3DVector();
-    C3DVector boxMax = in->Read3DVector();
+    Name = in.ReadNullTerminatedString();
+    AnimatedFlag = in.ReadBool();
+    BoundingSphere.Centre = in.Read3DVector();
+    BoundingSphere.Radius = in.ReadFloat();
+    C3DVector boxMin = in.Read3DVector();
+    C3DVector boxMax = in.Read3DVector();
     BoundingBox.Set(boxMin, boxMax);
-    unsigned long numHelpers = in->ReadUShort();
-    unsigned long numDummies = in->ReadUShort();
-    PackedNamesSize = in->ReadUShort();
-    unsigned long numVolumes = in->ReadUShort();
-    unsigned long numGenerators = in->ReadUShort();
+    unsigned long numHelpers = in.ReadUShort();
+    unsigned long numDummies = in.ReadUShort();
+    PackedNamesSize = in.ReadUShort();
+    unsigned long numVolumes = in.ReadUShort();
+    unsigned long numGenerators = in.ReadUShort();
     if (!AllocateBuffers(numHelpers, numDummies, PackedNamesSize))
         return false;
-    in->Read(HelperPoints.Data, HelperPoints.Count * sizeof(C3DHelperPoint));
+    in.Read(HelperPoints.Data, HelperPoints.Count * sizeof(C3DHelperPoint));
     HelperPoints.Sorted = false;
-    in->Read(DummyObjects.Data, DummyObjects.Count * sizeof(C3DDummyObject));
+    in.Read(DummyObjects.Data, DummyObjects.Count * sizeof(C3DDummyObject));
     HelperPoints.Sorted = false;
-    in->Read(PackedNames, PackedNamesSize);
+    in.Read(PackedNames, PackedNamesSize);
     MeshVolumes.resize(numVolumes);
     for (unsigned long i = 0; i < MeshVolumes.size(); ++i) {
-        MeshVolumes[i].Key = in->ReadULong();
-        if (!MeshVolumes[i].Value.LoadBinary(in, MemoryPool))
+        MeshVolumes[i].Key = in.ReadULong();
+        if (!MeshVolumes[i].Value.LoadBinary((&in), MemoryPool))
             return false;
     }
     MeshVolumes.Sorted = false;
     MeshGenerators.resize(numGenerators);
     for (unsigned long j = 0; j < MeshGenerators.size(); ++j)
-        MeshGenerators._M_start[j].LoadBinary(in);
+        MeshGenerators._M_start[j].LoadBinary((&in));
     return true;
 }

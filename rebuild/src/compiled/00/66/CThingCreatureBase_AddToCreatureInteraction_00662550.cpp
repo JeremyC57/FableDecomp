@@ -8,6 +8,7 @@
 //   +0x12c (object) / +0x130 (count block), 0x24 lower, so the class is modelled locally.
 // Shape: the counted pointer's inline operator= (both source words read into locals first, then the self test on the block, release
 //   re-reading the member block, object then block stores, count up), then the member call through the object.
+// Naming (NF491 sr491): self ?AddToCreatureInteraction@CThingCreatureBase@@QAEXABV?$CCountedPointer@VCCreatureInteraction@@@@@Z -> ?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z (cv_drop p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 void __cdecl operator delete(void* block);              // 0x00BFE9BC
 
 #include "engine/CCountedPointer.h"
@@ -20,10 +21,10 @@ class CCreatureInteraction { public:
 class CThingCreatureBase { public:
     unsigned char _pad[0x12c];
     CCountedPointer<CCreatureInteraction> PCreatureInteraction;     // +0x12c
-    void AddToCreatureInteraction(const CCountedPointer<CCreatureInteraction>& interaction);
+    void AddToCreatureInteraction(CCountedPointer<CCreatureInteraction>& interaction);
 };
 
-void CThingCreatureBase::AddToCreatureInteraction(const CCountedPointer<CCreatureInteraction>& interaction)
+void CThingCreatureBase::AddToCreatureInteraction(CCountedPointer<CCreatureInteraction>& interaction)
 {
     PCreatureInteraction = interaction;
     PCreatureInteraction->AddParticipant(*this);

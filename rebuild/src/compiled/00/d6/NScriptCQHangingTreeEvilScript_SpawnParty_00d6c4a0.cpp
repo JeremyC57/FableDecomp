@@ -17,6 +17,7 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
+// Naming (NF491 sr491): self ?SpawnParty@CQ_HangingTreeEvilScript@NScript@@QAEXJABVCScriptThing@@@Z -> ?SpawnParty@CQ_HangingTreeEvilScript@NScript@@QAEXJAAVCScriptThing@@@Z (cv_drop p1; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #include "engine/C3DVector.h"
 void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #include "engine/CCountedPointer.h"
@@ -60,12 +61,12 @@ public:
     void*                 Data;                         // +0x44
     unsigned char         _pad48[0x4e - 0x48];
     bool                  BanditsLeftRegion;            // +0x4e
-    void SpawnParty(long count, const CScriptThing& spawnPoint);
+    void SpawnParty(long count, CScriptThing& spawnPoint);
     void CheckBanditFollowStatus();                     // 0x00D6C830
     void WatchForHeroNearExit();                        // 0x00D6CA90
     void MonitorBanditRegion();                         // 0x00D6CCC0
 };
-void CQ_HangingTreeEvilScript::SpawnParty(long count, const CScriptThing& spawnPoint)
+void CQ_HangingTreeEvilScript::SpawnParty(long count, CScriptThing& spawnPoint)
 {
     if (count > 0) {
         while (!BanditsLeftRegion) {

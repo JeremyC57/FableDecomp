@@ -17,6 +17,7 @@
 // MeshGenerators.erase(it)` with the SGI vector erase inlined: copy [it+1, last) down to it when there is
 // a tail, step `last` back one element and destroy the vacated element (its CCharString). The copy's
 // iterator-tag temporary is built in the dead first argument's home slot and the distance-type pointer is null.
+// Naming (NF491 sr491): self ?InitialiseMeshGenerators@C3DMeshStats@@QAEXPAVCMeshDataBank@@ABVCCharString@@@Z -> ?InitialiseMeshGenerators@C3DMeshStats@@QAEXABVCMeshDataBank@@ABVCCharString@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 class CCharString { public:
     char* m_pString;
     ~CCharString();                        // 0x0099EAE0
@@ -68,15 +69,15 @@ class C3DMeshStats { public:
     virtual void v00();
     unsigned char   _pad_0x04[0x68 - 0x04];
     CGeneratorArray MeshGenerators;        // +0x68
-    void InitialiseMeshGenerators(CMeshDataBank* bank, const CCharString& name);
+    void InitialiseMeshGenerators(const CMeshDataBank& bank, const CCharString& name);
 };
 
-void C3DMeshStats::InitialiseMeshGenerators(CMeshDataBank* bank, const CCharString& /*name*/)
+void C3DMeshStats::InitialiseMeshGenerators(const CMeshDataBank& bank, const CCharString& /*name*/)
 {
     C3DGeneratorObject* it = MeshGenerators.Begin();
     while (it != MeshGenerators.End()) {
         C3DGeneratorObject* next = it + 1;
-        it->BankIndex = bank->FindIndexBySymbol(it->ObjectName);
+        it->BankIndex = bank.FindIndexBySymbol(it->ObjectName);
         if (!it->BankIndex)
             next = MeshGenerators.Erase(it);
         it = next;
