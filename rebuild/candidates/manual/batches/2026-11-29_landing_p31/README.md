@@ -115,3 +115,14 @@ retail or donor bytes). `logs/` holds the coordinator's regrade, equivalence and
 - **ASM_RULES rule 4:** each purity row now cites the helper's attempt table, as the landed siblings do (0x00989230 for the SSE
   helper, 0x00750E30's 30 + 10 ladder for GFFloatToLongCeil).
 - **Regrade from the repo** of the 17 rows changed in p31b / p31c: all RELOCATION_MATCH with tests passing.
+- **Open leads (coordinator, not landed).**
+  - **0x009322B0:**
+    - VC7.1 emits out-of-line copies of inline operators it never calls: our Update object carries the uncalled `int` overload.
+      So retail's uncalled pointer overload at 0x009322B0 means retail's Update used `operator!=(CIntelligentPointer const&,
+      CBaseObject const*)` somewhere.
+    - Rewriting line 216 as `PHome != thing_in` (with the COMPARE_ITEM_NE opt-in) emits that copy, but Update then differs
+      (3863 v 3863 bytes). The comparison is another site, or the opt-in body needs retail's operand order.
+  - **0x00797740 / 0x00797750** (no callers; 14 B `*ret = (*this)->left`, 11 B `*ret = *this`): the STLport `begin()` / `end()`
+    pattern of a tree or vector in tc_unholy_power.obj. Which container is ambiguous, so they are not catalogued yet.
+  - **0x00C724F0** (two `.rdata` references, `*out = this->+0x30; return 0`, `ret 8`): a stdcall interface getter beside
+    0x00C72200 (the audio voice).
