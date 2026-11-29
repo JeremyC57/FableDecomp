@@ -28,11 +28,7 @@ class CRGBColour { public:
 };
 #include "engine/CCountedPointer.h"
 class CScriptThing;
-struct CCPPointerImp {                                 // CCountedPointer<CScriptThingImp>: Data, Info
-    CScriptThing*   Data;
-    CCPPointerInfo* Info;
-    FABLE_FORCEINLINE CCPPointerImp(const CCPPointerImp& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
-};
+typedef CCountedPointer<CScriptThing> CCPPointerImp;   // HP11: the shared engine/CCountedPointer.h instance (was a local struct)
 #define VPAD1(a) virtual void a() const;
 #define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
 #define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
@@ -47,16 +43,18 @@ class CScriptThing { public:                                  // 12 bytes, vtabl
     VPAD16(ta) VPAD4(tb)                               // slots 1..20
     virtual bool MsgIsHitBy(const CCharString& name) const   // slot 21 (+0x54), 0x004AAB30
     {
-        if (!PImp.Data)
+        // HP10 (2026-11-29, RHP9-4): only this in-class body is respelled (the local model stays: DEBT). Read through a const reference
+        // to PImp, as the cst_wrap form's `PImp->` reads CCountedPointer::Data, the TU's pick-any copy of
+        // ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z is 17 bytes and EQ at 0x004AAB30 (was 20 bytes, NEQ; pk).
+        const CCPPointerImp& p = PImp;
+        if (!p.Data)
             return false;
-        return PImp.Data->MsgIsHitBy(name);
+        return p.Data->MsgIsHitBy(name);
     }
     VPAD32(td) VPAD16(te) VPAD4(tf) VPAD1(tg)          // slots 22..74
     virtual bool IsAlive() const                       // slot 75 (+0x12c), 0x004AB130
     {
-        if (PImp.Data && PImp.Data->IsAlive())
-            return true;
-        return false;
+        return !PImp.IsNull() && PImp->IsAlive();
     }
     CCPPointerImp PImp;                                // +0x04
     CScriptThing();                                    // 0x006E7B40

@@ -28,10 +28,13 @@ void operator delete(void* p);                              // 0x00BFE9BC (MSVCR
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 FABLE_FORCEINLINE CScriptThing::~CScriptThing() {}
-inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!PImp.Data) return false; return PImp.Data->MsgIsHitBy(attacker); }
+// HP11 (RHP10-3 / RHP9-4): the inline body respelled to the landed EQ form (`PImp->`, as 24 census rows), so the TU's pick-any copy
+//   ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z is EQ at 0x004AAB30 (was 20 B, NEQ).
+inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!PImp.Data) return false; return PImp->MsgIsHitBy(attacker); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAD60 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline bool CScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& attacker) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->MsgIsHitByAnyAggressiveSpecialAbilityFrom(attacker); }
-inline bool CScriptThing::IsAlive() const { if (!PImp.Data) return false; return PImp.Data->IsAlive(); }
+// HP11 (R502-2): IsAlive in the landed EQ form of 0x00D7E0C0 / 0x00E20210 (its pick-any copy 28 B, EQ at 0x004AB130; was 21 B, NEQ).
+inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT

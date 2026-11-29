@@ -1,0 +1,18 @@
+addr       parity           behav  name
+004aab30   MATCH            PASS   MsgIsHitBy
+00da7830   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CSpawnedFunc1 (engine/CSpawnedFunc1.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00da7830   RELOCATION_MATCH PASS   Main
+00f09950   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f09950   RELOCATION_MATCH PASS   WatchForHeroAttackOnContact
+
+WINS: 3
+  004aab30 MATCH CScriptThing::?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  00da7830 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00f09950 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
