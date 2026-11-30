@@ -1,0 +1,9 @@
+006a8300 CThingFilter_CanCollideWithThing::operator RELOCATION_MATCH
+FAIL 004365b0 +3f    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+FAIL 006a8300 self   split_fixable    ??RCThingFilter_CanCollideWithThing@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z]
+OK   00770de0 +58    agree_pdb        ?IsSolidToThing@CTCSolidToThing@@QBE_NPBVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSolidToThing: #include "engine/CTCSolidToThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_CanCollideWithThing: #include "engine/CThingFilter_CanCollideWithThing.h"
+NAME_GATE FAIL (6)

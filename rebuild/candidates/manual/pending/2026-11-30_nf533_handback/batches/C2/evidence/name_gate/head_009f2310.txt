@@ -1,0 +1,11 @@
+009f2310 CMemoryAllocator::~CMemoryAllocator RELOCATION_MATCH
+FAIL 009f2310 self   split_fixable    ??1CMemoryAllocator@@QAE@XZ   [landed: ??1CMemoryAllocator@@IAE@XZ]
+DEBT 00a66750 +33    split_unknown    ?ReleaseAllocator@@YIXPAUCMemoryAllocatorBase@@@Z   [landed: ?ReleaseAllocator_00a66750@@YIXPAX@Z]
+OK   00bfea14 +10    agree_std        _free
+DEBT 01396868 +25    agree_unverified ?g_AllocatorInfo@@3PAUCAllocatorInfo@@A
+DEBT 013caa70 +67    split_unknown    ?g_allocatorLock@@3PAEA   [landed: ?g_perfStatsObject@@3HA]
+OK   0143fde4 +6d    agree_std        __imp__DeleteCriticalSection@4
+FAIL RELOC_NAME: ?ReleaseAllocator@@YIXPAUCMemoryAllocatorBase@@@Z -> 00a66750 labelled 'CMemoryAllocator::operator_delete'
+FAIL SHARED_HEADER_AVAILABLE (row) CMemoryAllocator: #include "engine/CMemoryAllocator.h"
+FAIL LOCAL_CLASS CAllocatorInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

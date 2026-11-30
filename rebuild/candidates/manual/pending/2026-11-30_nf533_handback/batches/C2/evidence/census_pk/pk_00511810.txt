@@ -1,0 +1,7 @@
+# leaf ??$?RVCThingObject@@@?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@QBE_NABVCThingObject@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ??0C2DBoxI@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     65 leaf=n reach=n ?Grow@C2DBoxI@@QAEXM@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+EQ        EQ                 004fa9a0 c,o      pickany     58 leaf=n reach=n ?GFFloatToLongCeil@@YIJM@Z
+EQ        EQ                 0050ef30 b,o      pickany    242 leaf=n reach=n ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z

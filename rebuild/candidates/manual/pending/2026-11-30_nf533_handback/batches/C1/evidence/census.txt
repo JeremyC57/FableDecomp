@@ -1,0 +1,47 @@
+== 00633d80 new ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?InitModeControlCreature@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 1
+== 00633f10 new ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?InitModeBoastUI@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 1
+== 00633ff0 new ?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?InitModeQuickAccessMenu@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 1
+== 006355d0 new ?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?InitModeZTarget@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 1
+== 00635840 new ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): ['rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp']
+  new-spelling table lines: 1 self_symbols: 0
+  old ?UninitModeZTarget@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 0
+== 00635a50 new ?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): ['rebuild/src/compiled/00/63/CPlayer_UninitModeLightning_006366b0.cpp']
+  new-spelling table lines: 1 self_symbols: 0
+  old ?InitModeFirstPersonTargeting@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 0
+== 00635bf0 new ?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?InitModeUseProjectileWeapon@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 0
+== 00636480 new ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?InitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 1
+== 006366b0 new ?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?UninitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z: table lines 0 (); self_symbols lines 1
+# NF533 note: every 'other definers' grep hit above was checked by hand: each is a comment line naming the callee (no definition); no landed source defines the new spellings. Table: no reloc_bindings line carries any old self spelling; the old spellings appear only in self_symbols lines of the rows themselves.
+# NF533 inline-body census (advisor; coordinator correction 4): for each new self, rebuild/src/compiled (minus the row) and rebuild/include searched for an in-class inline body of the member inside a <Class> block, and out-of-line definitions. Raw hits (loose regex): work/inline_census.txt; checked hits:
+00633d80 ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+00633f10 ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+00633ff0 ?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+006355d0 ?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+00635840 ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+00635a50 ?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+00635bf0 ?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+00636480 ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none
+006366b0 ?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z none

@@ -1,0 +1,93 @@
+addr       parity           behav  name
+00633d80   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CDisplayViewManager (engine/CDisplayViewManager.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00633d80   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633d80   RELOCATION_MATCH PASS   InitModeControlCreature
+00633f10   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CDisplayViewManager (engine/CDisplayViewManager.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00633f10   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633f10   RELOCATION_MATCH PASS   InitModeBoastUI
+00633ff0   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CDisplayViewManager (engine/CDisplayViewManager.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00633ff0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633ff0   RELOCATION_MATCH PASS   InitModeQuickAccessMenu
+006355d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CTCTargetingPlayer (engine/CTCTargetingPlayer.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+006355d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006355d0   RELOCATION_MATCH PASS   InitModeZTarget
+00635840   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CTCTargetingPlayer (engine/CTCTargetingPlayer.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00635840   RELOCATION_MATCH PASS   UninitModeZTarget
+00635a50   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00635a50   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00635a50   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00635a50   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00635a50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00635a50   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00635a50   RELOCATION_MATCH PASS   InitModeFirstPersonTargeting
+00635bf0   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00635bf0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00635bf0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00635bf0   WARN SHARED_HEADER_AVAILABLE CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h)
+00635bf0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00635bf0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00635bf0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00635bf0   RELOCATION_MATCH PASS   InitModeUseProjectileWeapon
+00636480   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CTCTargetingPlayer (engine/CTCTargetingPlayer.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00636480   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00636480   RELOCATION_MATCH PASS   InitModeLightning
+006366b0   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+006366b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006366b0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006366b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+006366b0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+006366b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006366b0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+006366b0   RELOCATION_MATCH PASS   UninitModeLightning
+
+WINS: 9
+  00633d80 RELOCATION_MATCH CPlayer::?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633f10 RELOCATION_MATCH CPlayer::?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633ff0 RELOCATION_MATCH CPlayer::?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006355d0 RELOCATION_MATCH CPlayer::?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635840 RELOCATION_MATCH CPlayer::?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635a50 RELOCATION_MATCH CPlayer::?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635bf0 RELOCATION_MATCH CPlayer::?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00636480 RELOCATION_MATCH CPlayer::?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006366b0 RELOCATION_MATCH CPlayer::?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

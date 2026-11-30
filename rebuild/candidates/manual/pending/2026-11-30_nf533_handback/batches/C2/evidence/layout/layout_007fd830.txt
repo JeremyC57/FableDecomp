@@ -1,0 +1,18 @@
+== HEAD CThingFilter_IsWithinArea
+         0 | class CThingFilter_IsWithinArea
+         0 |   C3DVector * StartPos
+         4 |   C3DVector * EndPos
+         8 |   float Radius
+        12 |   _Bool IncludeThingRad
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsWithinArea
+         0 |   const C3DVector & StartPos
+         4 |   const C3DVector & EndPos
+         8 |   float Radius
+        12 |   _Bool IncludeThingRad
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

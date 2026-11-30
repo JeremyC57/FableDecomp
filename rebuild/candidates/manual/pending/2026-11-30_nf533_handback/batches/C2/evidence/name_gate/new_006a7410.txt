@@ -1,0 +1,4 @@
+006a7410 CThingFilter_MinAllowedRadius::operator() MATCH
+OK   006a7410 self   agree_pdb        ??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+NAME_GATE FAIL (1)

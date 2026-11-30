@@ -1,0 +1,4 @@
+graded False ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NPAVCThing@@@Z strong/code -> -

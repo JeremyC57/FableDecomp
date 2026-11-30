@@ -1,0 +1,6 @@
+graded False ??RCThingFilter_IsTargetable@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 104 104
+DEF ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_IsTargetable@@QBE_NPAVCThing@@@Z strong/code -> -
+DEF ?GetTC@CThing@@QAEPAVCTCBase@@J@Z pickany/code -> -
+DEF ?GetTC@CThing@@QBEPAVCTCBase@@J@Z - -> pickany/code

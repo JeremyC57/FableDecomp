@@ -1,4 +1,5 @@
 // CPlayer::InitModeControlCreature(EPlayerMode mode, CProcessedInput* input) -- entering the control-creature mode attaches the eighteen walking/combat input processes to the player interface and, with a player character present, switches the display to a fresh third-person view, sets the character's controlled movement type and levels the controlled creature's facing pitch
+// Leaf: ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00633D80, length 398 bytes (+ int3 padding), `ret 8`.
@@ -18,7 +19,7 @@
 #include "engine/CPlayer.h"
 #undef CPlayer
 
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z)
 typedef long EControlledMovementType;
 class CProcessedInput;
 class CBaseObject;
@@ -102,7 +103,8 @@ class CPlayer : public CPlayerPdb { public:
     CIntelligentPointer<CThingPlayerCreature>& PlayerCharacterPointer() { return *reinterpret_cast<CIntelligentPointer<CThingPlayerCreature>*>(PlayerCharacter); }
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
     const CThingPlayerCreature* PeekPControlledCreature() const;                    // 0x00487DD0
-    void InitModeControlCreature(EPlayerMode mode, CProcessedInput* input);
+private:
+    void InitModeControlCreature(EPlayerMode mode, CProcessedInput* input);   // private: Ego_r / FableWin ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (NF533)
 };
 
 void CPlayer::InitModeControlCreature(EPlayerMode mode, CProcessedInput* input)

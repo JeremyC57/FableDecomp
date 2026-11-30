@@ -1128,7 +1128,6 @@ T3	standin_alias	deque	1	1		00913cc0
 T3	standin_alias	multimap	1	1		0045433f
 T3	signature	map	16	17		0042d131 0042d1b7 0042d45d 0047cb50 0051bf90 00594a08 005bbc4e 0076aff0 009efcf0 00a2e290 00a617e0 00ad6420 00ad6740 00adbff0 00b2f5e0 00cd39b1
 T3	signature	CPersistTraits	12	19	engine/CPersistTraits.h	00403ff0 00405940 0040efb0 0044b890 004cbc70 004e959d 005cc6c0 00614da0 006778a0 006c78f0 007e3820 007e3930
-T3	signature	CPlayer	12	12	engine/CPlayer.h	00488b20 00633bf0 00633cb0 00633d80 00633f10 00633ff0 006355d0 00635840 00635a50 00635bf0 00636480 006366b0
 T3	signature	vector	12	12		0046f06a 0049b7f0 004ba7a0 005806df 005f9f5a 006253d0 006d4680 00770d60 007b9ec0 00808470 009cb7d0 00ae7d10
 T3	signature	GFSerialiseVectorBinaryIn	10	11		00412c70 00464d23 00465852 00468f15 00581404 005c2ad8 00672530 006c9e40 006d4b40 006dd580
 T3	signature	GFSerialiseVectorBinaryOut	8	9		0040fca0 00464ced 0057f109 005c12a1 006724f0 006c7ba0 006d3a30 006dc550
@@ -1150,6 +1149,7 @@ T3	signature	CDefinitionManager	3	4	engine/CDefinitionManager.h	009b02e0 009b047
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
 T3	signature	CHitParameters	3	3	engine/CHitParameters.h	00789238 00868640 0087ff60
 T3	signature	CMiniMapDisplay	3	3	engine/CMiniMapDisplay.h	00829d90 0082a390 0082ba00
+T3	signature	CPlayer	3	3	engine/CPlayer.h	00488b20 00633bf0 00633cb0
 T3	signature	CPlayerGui	3	3	engine/CPlayerGui.h	004387f0 00438cb0 00438ff0
 T3	signature	CStringParser	3	3	engine/CStringParser.h	009b9530 009b9570 009ba110
 T3	signature	CSubtitleRenderer	3	3	engine/CSubtitleRenderer.h	0048dba6 0048f1f4 0049166e
@@ -1381,7 +1381,6 @@ T3	signature	CLevelLoader	1	1	engine/CLevelLoader.h	006c26b0
 T3	signature	CLipSyncDataBank	1	1	engine/CLipSyncDataBank.h	00a42fc0
 T3	signature	CMainGameComponent	1	1	engine/CMainGameComponent.h	00418c3b
 T3	signature	CMap	1	1	engine/CMap.h	00820f80
-T3	signature	CMemoryAllocator	1	1	engine/CMemoryAllocator.h	009f2310
 T3	signature	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a64e70
 T3	signature	CMeshBankStateBlock	1	1	engine/CMeshBankStateBlock.h	00a2d710
 T3	signature	CMeshDataBank	1	1	engine/CMeshDataBank.h	00a23b00
@@ -1391,7 +1390,6 @@ T3	signature	CModeConversation	1	1		008d92c0
 T3	signature	CModeScorpionKingVulnerable	1	1		008d8120
 T3	signature	CModeStandBase	1	1	engine/CModeStandBase.h	0073d860
 T3	signature	CModeStrafe	1	1		00741fe0
-T3	signature	CMouse	1	1	engine/CMouse.h	00a66b60
 T3	signature	CNavBlockedQuadTreeNode	1	1	engine/CNavBlockedQuadTreeNode.h	00a768c0
 T3	signature	CNavNavigableLeafNode	1	1	engine/CNavNavigableLeafNode.h	00a772d0
 T3	signature	CNavQuadTreeNode	1	1	engine/CNavQuadTreeNode.h	00a76580
@@ -1402,7 +1400,6 @@ T3	signature	COpinionDeed	1	1	engine/COpinionDeed.h	006c54c0
 T3	signature	CParticleSimulation	1	1	engine/CParticleSimulation.h	00adf760
 T3	signature	CParticleSystem	1	1	engine/CParticleSystem.h	00af4530
 T3	signature	CPhysicsMeshObject	1	2	engine/CPhysicsMeshObject.h	00a12cc0
-T3	signature	CPlane	1	1	engine/CPlane.h	00a422c0
 T3	signature	CPreallocTexturePool	1	1	engine/CPreallocTexturePool.h	00a6a540
 T3	signature	CQ_HangingTreeEvilScript	1	1	engine/CQ_HangingTreeEvilScript.h	00d68f00
 T3	signature	CQ_HeroSoulsArenaScript	1	1	engine/CQ_HeroSoulsArenaScript.h	00d80ba0
@@ -1464,29 +1461,19 @@ T3	signature	CTCWife	1	1	engine/CTCWife.h	006cf900
 T3	signature	CTestQuestNameCompare	1	1		006238a0
 T3	signature	CTextureManager	1	1	engine/CTextureManager.h	00a6aaa0
 T3	signature	CThing	1	1	engine/CThing.h	004c74b0
-T3	signature	CThingFilter_CanBeUsedAsCover	1	1	engine/CThingFilter_CanBeUsedAsCover.h	006a7ab0
 T3	signature	CThingFilter_CanCollideOrInteractWithThing	1	1		006a8370
-T3	signature	CThingFilter_CanCollideWithThing	1	1	engine/CThingFilter_CanCollideWithThing.h	006a8300
 T3	signature	CThingFilter_HasFreeActionPoint	1	1		006a8b40
-T3	signature	CThingFilter_HasPhysicsMesh	1	1	engine/CThingFilter_HasPhysicsMesh.h	006a6f50
-T3	signature	CThingFilter_HasScriptedControl	1	1	engine/CThingFilter_HasScriptedControl.h	006a8560
 T3	signature	CThingFilter_In2DRangeLimit	1	1		006a7700
-T3	signature	CThingFilter_In3DRange	1	1	engine/CThingFilter_In3DRange.h	006a7780
 T3	signature	CThingFilter_InArea	1	1		006a7990
 T3	signature	CThingFilter_InRegion	1	1		006a7960
 T3	signature	CThingFilter_IsAvailableForCreatureInteraction	1	1		006a7430
 T3	signature	CThingFilter_IsAwareOfThing	1	1		006a8630
 T3	signature	CThingFilter_IsEligibleWitness	1	1	engine/CThingFilter_IsEligibleWitness.h	006c8de0
-T3	signature	CThingFilter_IsNavLineOfSightToThing	1	1	engine/CThingFilter_IsNavLineOfSightToThing.h	006a7640
 T3	signature	CThingFilter_IsNotList	1	2	engine/CThingFilter_IsNotList.h	006a7eb0
 T3	signature	CThingFilter_IsPerceptible	1	1		006a8450
-T3	signature	CThingFilter_IsTargetable	1	1	engine/CThingFilter_IsTargetable.h	006a84f0
-T3	signature	CThingFilter_IsValidGossipee	1	1	engine/CThingFilter_IsValidGossipee.h	0090c870
-T3	signature	CThingFilter_IsWithinArea	1	1	engine/CThingFilter_IsWithinArea.h	007fd830
 T3	signature	CThingFilter_IsWithinZRange	1	1		006a7020
 T3	signature	CThingFilter_MakesLineWithPosInDirectionOfLine	1	1		006a7ad0
 T3	signature	CThingFilter_MarkerHasProperty	1	1		006a75b0
-T3	signature	CThingFilter_MinAllowedRadius	1	1	engine/CThingFilter_MinAllowedRadius.h	006a7410
 T3	signature	CThingFilter_NoiseCameFromThing	1	1		006a81f0
 T3	signature	CThingFilter_NoiseCanBeHeardFromPosition	1	1		006a8240
 T3	signature	CThingFilter_OverlappingArea	1	1	engine/CThingFilter_OverlappingArea.h	0050ef30

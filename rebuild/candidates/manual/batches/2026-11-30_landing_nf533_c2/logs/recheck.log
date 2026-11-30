@@ -1,0 +1,51 @@
+addr       parity           behav  name
+006a6f50   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a6f50   MATCH            PASS   operator()
+006a7410   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a7410   MATCH            PASS   operator()
+006a7640   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+006a7640   RELOCATION_MATCH PASS   operator()
+006a7780   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a7780   MATCH            PASS   operator()
+006a7ab0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a7ab0   MATCH            PASS   operator()
+006a8300   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+006a8300   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a8300   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a8300   WARN STANDIN_LEAF ??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z (catalog CThingFilter_CanCollideWithThing::operator; names another function)
+006a8300   RELOCATION_MATCH PASS   operator
+006a84f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a84f0   WARN SHARED_HEADER_AVAILABLE CTCTargeted (engine/CTCTargeted.h)
+006a84f0   WARN RELOC_NAME: ?IsTargetable@CTCTargeted@@QBE_NXZ -> 007ea280 labelled 'CScriptBase::IsActiveThreadTerminating'
+006a84f0   WARN STANDIN_LEAF ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z (catalog CThingFilter_IsTargetable::operator; names another function)
+006a84f0   RELOCATION_MATCH PASS   operator
+006a8560   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+006a8560   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a8560   WARN STANDIN_LEAF ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z (catalog CThingFilter_HasScriptedControl::operator; names another function)
+006a8560   RELOCATION_MATCH PASS   operator
+007fd830   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007fd830   WARN STANDIN_LEAF ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z (catalog CThingFilter_IsWithinArea::operator; names another function)
+007fd830   RELOCATION_MATCH PASS   operator
+0090c870   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0090c870   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0090c870   RELOCATION_MATCH PASS   CThingFilter_IsValidGossipee
+009f2310   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+009f2310   WARN RELOC_NAME: ?ReleaseAllocator@@YIXPAUCMemoryAllocatorBase@@@Z -> 00a66750 labelled 'CMemoryAllocator::operator_delete'
+009f2310   RELOCATION_MATCH PASS   ~CMemoryAllocator
+00a422c0   RELOCATION_MATCH PASS   GetIntersectionWithLine
+00a66b60   MATCH            PASS   GetEventFromStore
+
+WINS: 13
+  006a6f50 MATCH CThingFilter_HasPhysicsMesh::??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z
+  006a7410 MATCH CThingFilter_MinAllowedRadius::??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z
+  006a7640 RELOCATION_MATCH CThingFilter_IsNavLineOfSightToThing::??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z
+  006a7780 MATCH CThingFilter_In3DRange::??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z
+  006a7ab0 MATCH CThingFilter_CanBeUsedAsCover::??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z
+  006a8300 RELOCATION_MATCH CThingFilter_CanCollideWithThing::??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z
+  006a84f0 RELOCATION_MATCH CThingFilter_IsTargetable::??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z
+  006a8560 RELOCATION_MATCH CThingFilter_HasScriptedControl::??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z
+  007fd830 RELOCATION_MATCH CThingFilter_IsWithinArea::??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z
+  0090c870 RELOCATION_MATCH CThingFilter_IsValidGossipee::??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z
+  009f2310 RELOCATION_MATCH CMemoryAllocator::??1CMemoryAllocator@@IAE@XZ
+  00a422c0 RELOCATION_MATCH CPlane::?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z
+  00a66b60 MATCH CMouse::?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z

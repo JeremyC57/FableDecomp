@@ -1,4 +1,5 @@
 // CPlayer::InitModeZTarget(EPlayerMode mode, CProcessedInput* input) -- entering Z-targeting attaches its sixteen input processes, flags ZTargeting, drops a pending carried thing if the creature is in mode 0x22, puts the creature mode manager into the Z-target mode 25 (re-adding mode 12 when it was current), switches the player to aggressive mode, pushes the Z-target camera and asks the targeting component to pick a new lock target
+// Leaf: ?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006355D0, length 611 bytes (+ int3 padding), `ret 8`.
 // Callees: CAInputProcess::AddToInterface (virtual slot 1, sixteen processes), CPlayer::GetPControlledCreature 0x00487DC0,
@@ -18,7 +19,7 @@
 #include "engine/CPlayer.h"
 #undef CPlayer
 
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z)
 class CProcessedInput;
 class CThingPlayerCreature;
 class CPlayer : public CPlayerLayout
@@ -26,7 +27,8 @@ class CPlayer : public CPlayerLayout
 public:
     void SetAggressiveMode(bool);   // 0x00487EB0
     CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0
-    void InitModeZTarget(EPlayerMode mode, CProcessedInput* input);
+private:
+    void InitModeZTarget(EPlayerMode mode, CProcessedInput* input);   // private: Ego_r / FableWin ?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (NF533)
 };
 
 class CTCBase;

@@ -1,0 +1,4 @@
+graded False ?InitModeQuickAccessMenu@CPlayer@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 353 353
+DEF ?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeQuickAccessMenu@CPlayer@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

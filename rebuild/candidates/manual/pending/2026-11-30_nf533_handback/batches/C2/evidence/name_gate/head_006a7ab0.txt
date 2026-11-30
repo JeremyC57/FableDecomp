@@ -1,0 +1,5 @@
+006a7ab0 CThingFilter_CanBeUsedAsCover::operator() MATCH
+FAIL 006a7ab0 self   split_fixable    ??RCThingFilter_CanBeUsedAsCover@@QAE_NPAVCThing@@@Z   [landed: ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_CanBeUsedAsCover: #include "engine/CThingFilter_CanBeUsedAsCover.h"
+NAME_GATE FAIL (3)

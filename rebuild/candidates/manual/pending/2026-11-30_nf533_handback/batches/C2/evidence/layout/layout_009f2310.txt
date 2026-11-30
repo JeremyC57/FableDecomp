@@ -1,0 +1,30 @@
+== HEAD CMemoryAllocator
+         0 | class CMemoryAllocator
+         0 |   unsigned long[256] MemoryAllocatedPerTrackingID
+      1024 |   unsigned long MemoryAllocated
+      1028 |   void ** MemoryAuditBuffer
+      1032 |   void * Heap
+      1036 |   unsigned long NoAllocations
+      1040 |   unsigned long NoAllocators
+      1044 |   unsigned char CurrentTrackingID
+      1045 |   _Bool[15] AllocatorExists
+      1060 |   long[15] MaxFixedAllocationSizes
+      1120 |   CAllocSizeToAllocator *[15] AllocSizeToAllocator
+           | [sizeof=1180, align=4,
+           |  nvsize=1180, nvalign=4]
+
+== NEW
+         0 | class CMemoryAllocator
+         0 |   unsigned long[256] MemoryAllocatedPerTrackingID
+      1024 |   unsigned long MemoryAllocated
+      1028 |   void ** MemoryAuditBuffer
+      1032 |   void * Heap
+      1036 |   unsigned long NoAllocations
+      1040 |   unsigned long NoAllocators
+      1044 |   unsigned char CurrentTrackingID
+      1045 |   _Bool[15] AllocatorExists
+      1060 |   long[15] MaxFixedAllocationSizes
+      1120 |   CAllocSizeToAllocator *[15] AllocSizeToAllocator
+           | [sizeof=1180, align=4,
+           |  nvsize=1180, nvalign=4]
+

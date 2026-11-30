@@ -1,0 +1,8 @@
+NF533 C2 definer link (RHP8-6, R504-8), stated before the run.
+X = HEAD objects of the 15 PDB-spelling witnesses (EMITTERS.tsv: the landed callers 0x006437D0, 0x00746560, 0x006FE5B0, 0x0090DFB0,
+0x007A63D0, 0x00971530, 0x0075BC40, 0x007A3CA0, 0x00982450, 0x007FDB10, 0x0090D030, 0x009F2B20, 0x0063BBC0, 0x00A4FE60, 0x00AB58E0).
+No gained.txt `:self` hit: each new object gains its own new self (a `binding` hit) and NOADDR pick-any inline helpers
+(CThing::GetPhysicsTC const, the row-local GetTC const forms) that no landed row defines as a self, so no other landed object joins X.
+unit: X + HEAD rows v X + new rows: 0 new duplicates (the pick-any helper copies fold; expected 0 -> 0).
+control: X + new rows v X + new rows + a byte copy of 0x006A6F50's new object: exactly +1, the planted strong
+??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z (its pick-any GetPhysicsTC copy does not count).

@@ -1,0 +1,3 @@
+00a422c0 CPlane::GetIntersectionWithLine RELOCATION_MATCH
+OK   00a422c0 self   agree_pdb        ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z
+NAME_GATE PASS

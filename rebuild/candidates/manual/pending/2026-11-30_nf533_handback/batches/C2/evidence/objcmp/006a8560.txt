@@ -1,0 +1,6 @@
+graded False ??RCThingFilter_HasScriptedControl@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 101 101
+DEF ??$GetTC@VCTCScriptedControl@@@CThing@@QAEPAVCTCScriptedControl@@J@Z pickany/code -> -
+DEF ??$GetTC@VCTCScriptedControl@@@CThing@@QBEPAVCTCScriptedControl@@J@Z - -> pickany/code
+DEF ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_HasScriptedControl@@QBE_NPAVCThing@@@Z strong/code -> -

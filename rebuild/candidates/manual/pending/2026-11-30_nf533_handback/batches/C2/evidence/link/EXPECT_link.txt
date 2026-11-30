@@ -1,0 +1,8 @@
+NF533 C2 definer link, run 2 (thirteen rows), stated before the run.
+Run 1 (fifteen rows, evidence/link_run1_15rows): unit 0, control +1 as stated, but its X held only the witnesses. The advisor's census of
+inline bodies (in-class definitions of each new self in other landed sources / rebuild/include) found ten landed objects that emit a pick-any
+??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z (four NEQ at 0x0050EF30) and the landed 0x00A5C570 emitting a pick-any
+?SetCapacity@CSimpleMemoryPool@@QAEXK@Z (EQ); a link with them in X read +2 (unit_census.txt): 0x0050EF30 and 0x00A5C5C0 moved to held_rows/C2h.
+X = the witness HEAD objects (EMITTERS.tsv) + the eleven census objects (work/cen2).
+unit: X + HEAD rows v X + new rows (thirteen): expected 0 new duplicates (no other census object defines any of the thirteen new selfs).
+control: plant a byte copy of 0x006A6F50's new object: exactly +1 (strong ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z).

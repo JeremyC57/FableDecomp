@@ -1,5 +1,5 @@
 // CThingFilter_IsWithinArea::operator()(CThing* thing) -- true when the thing lies within Radius (plus its own physics radius when IncludeThingRad) of the segment StartPos..EndPos in the XY plane
-// Leaf: ??RCThingFilter_IsWithinArea
+// Leaf: ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FD830, length 116 bytes.
 // Callees: CThing::GetPos @ 0x004C73D0 (manifest "CVertexBufferWin32::DoSizeof" is a propagated label),
@@ -18,20 +18,18 @@ class CTCPhysicsBase { public:
 namespace NPhysicsHelpers {
 C3DVector __fastcall GetLineOutFromClosestPointOnFiniteLineToPoint(const C3DVector& start, const C3DVector& end, const C3DVector& point);   // 0x008F5B50 (Ego_r / FableWin namespace function)
 }
-class CThingFilter_IsWithinArea { public:
-    C3DVector* StartPos;                        // +0x00
-    C3DVector* EndPos;                          // +0x04
-    float      Radius;                          // +0x08
-    bool       IncludeThingRad;                 // +0x0c
-    bool operator()(CThing* thing) const;
-};
+// NF533 (2026-11-30): the row-local filter class ported onto engine/CThingFilter_IsWithinArea.h under its opt-in
+//   FABLE_RETAIL_EXPLOSION_HITS_PASS29 (Ego_r / FableWin ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z; StartPos +0x00 and
+//   EndPos +0x04 as const C3DVector&, Radius +0x08, IncludeThingRad +0x0c).
+#define FABLE_RETAIL_EXPLOSION_HITS_PASS29
+#include "engine/CThingFilter_IsWithinArea.h"
 
-bool CThingFilter_IsWithinArea::operator()(CThing* thing) const
+bool CThingFilter_IsWithinArea::operator()(const CThing& thing) const
 {
     float thingRadius = 0.0f;
     if (IncludeThingRad)
-        thingRadius = thing->GetPhysicsTC()->m_radius;
-    C3DVector out = NPhysicsHelpers::GetLineOutFromClosestPointOnFiniteLineToPoint(*StartPos, *EndPos, thing->GetPos());
+        thingRadius = thing.GetPhysicsTC()->m_radius;
+    C3DVector out = NPhysicsHelpers::GetLineOutFromClosestPointOnFiniteLineToPoint(StartPos, EndPos, thing.GetPos());
     float radius = thingRadius + Radius;
     return out.X * out.X + out.Y * out.Y < radius * radius;
 }

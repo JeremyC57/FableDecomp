@@ -1,0 +1,3 @@
+class CInputEvent; class CMouse { public: CInputEvent* GetEventFromStore(unsigned long i); };
+CInputEvent* CMouse::GetEventFromStore(unsigned long i){ return (CInputEvent*)((char*)this + i*0x34 + 4); }
+typedef char z488_layout_probe[sizeof(CMouse)];

@@ -1,0 +1,10 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00633d80	split_fixable	agree_pdb	2	1	unit:00633d80	?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	00633f10	split_fixable	agree_pdb	2	1	unit:00633f10	?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	00633ff0	split_fixable	agree_pdb	2	1	unit:00633ff0	?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	006355d0	split_fixable	agree_pdb	2	1	unit:006355d0	?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	00635840	split_fixable	agree_pdb	2	1	unit:00635840	?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	00635a50	split_fixable	agree_pdb	2	1	unit:00635a50	?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	00635bf0	split_fixable	agree_pdb	2	1	unit:00635bf0	?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	00636480	split_fixable	agree_pdb	2	1	unit:00636480	?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)
+SPLIT_CLOSED	006366b0	split_fixable	agree_pdb	2	1	unit:006366b0	?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (0121af20,self)

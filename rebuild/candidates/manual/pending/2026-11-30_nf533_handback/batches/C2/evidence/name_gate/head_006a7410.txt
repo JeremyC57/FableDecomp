@@ -1,0 +1,5 @@
+006a7410 CThingFilter_MinAllowedRadius::operator() MATCH
+FAIL 006a7410 self   split_fixable    ??RCThingFilter_MinAllowedRadius@@QAE_NPAVCThing@@@Z   [landed: ??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_MinAllowedRadius: #include "engine/CThingFilter_MinAllowedRadius.h"
+NAME_GATE FAIL (3)

@@ -1,0 +1,4 @@
+graded False ?InitModeFirstPersonTargeting@CPlayer@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 217 217
+DEF ?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeFirstPersonTargeting@CPlayer@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

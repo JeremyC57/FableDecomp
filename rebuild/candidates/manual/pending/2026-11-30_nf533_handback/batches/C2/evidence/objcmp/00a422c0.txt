@@ -1,0 +1,4 @@
+graded False ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z -> ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z
+leaf_raw_equal True leaf_masked_equal True 165 165
+DEF ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z strong/code -> -
+DEF ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z - -> strong/code

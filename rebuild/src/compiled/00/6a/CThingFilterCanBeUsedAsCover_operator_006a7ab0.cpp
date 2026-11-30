@@ -1,4 +1,5 @@
 // CThingFilter_CanBeUsedAsCover::operator()
+// Leaf: ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z
 // Retail 0x006a7ab0: checks a flag on the CThing arg, then virtual-dispatches.
 
 class CThing
@@ -68,19 +69,19 @@ class CThing
     virtual bool vf61();
     virtual bool vf62();
     virtual bool vf63();
-    virtual bool CanBeUsedAsCoverImpl(); // slot 64, offset 0x100
+    virtual bool CanBeUsedAsCoverImpl() const; // slot 64, offset 0x100
     char pad[0x6c - 4];
     unsigned char flags; // +0x6c
 };
 
-class CThingFilter_CanBeUsedAsCover
-{ public:
-    bool operator()(CThing *t);
-};
+// NF533 (2026-11-30): the row-local filter class ported onto engine/CThingFilter_CanBeUsedAsCover.h under its opt-in
+//   FABLE_RETAIL_CAISTATEGROUP_TESTTESTTEST_PASS27 (Ego_r / FableWin ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z; an empty filter).
+#define FABLE_RETAIL_CAISTATEGROUP_TESTTESTTEST_PASS27
+#include "engine/CThingFilter_CanBeUsedAsCover.h"
 
-bool CThingFilter_CanBeUsedAsCover::operator()(CThing *t)
+bool CThingFilter_CanBeUsedAsCover::operator()(const CThing& t) const
 {
-    if (t->flags & 4)
-        return t->CanBeUsedAsCoverImpl();
+    if (t.flags & 4)
+        return t.CanBeUsedAsCoverImpl();
     return false;
 }

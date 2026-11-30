@@ -1,0 +1,9 @@
+006a8560 CThingFilter_HasScriptedControl::operator RELOCATION_MATCH
+FAIL 004365b0 +32    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004c7e70 +b     agree_pdb        ?HasScriptThing@CThing@@QBE_NXZ
+FAIL 006a8560 self   split_fixable    ??RCThingFilter_HasScriptedControl@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z]
+OK   007122c0 +4f    agree_pdb        ?IsActionListEmpty@CTCScriptedControl@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCScriptedControl: #include "engine/CTCScriptedControl.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_HasScriptedControl: #include "engine/CThingFilter_HasScriptedControl.h"
+NAME_GATE FAIL (5)

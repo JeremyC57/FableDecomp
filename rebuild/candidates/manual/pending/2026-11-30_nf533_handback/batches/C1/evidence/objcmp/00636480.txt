@@ -1,0 +1,4 @@
+graded False ?InitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 548 548
+DEF ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

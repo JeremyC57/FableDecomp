@@ -1,0 +1,5 @@
+# leaf ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 163 bytes v retail 187; no single object block of the retail length)
+EQ        EQ                 004159a0 b,o      pickany     11 leaf=n reach=n ??0CGameEvent@@QAE@XZ
+EQ        EQ                 004038c0 b,o      pickany     48 leaf=n reach=n ??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ        EQ                 00633be0 b,o      pickany     13 leaf=n reach=n ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ
+NOADDR    NOADDR                    - -        pickany     55 leaf=n reach=n ??0CProcessedInput@@QAE@XZ

@@ -1,0 +1,10 @@
+006a84f0 CThingFilter_IsTargetable::operator RELOCATION_MATCH
+FAIL 004365b0 +23    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+FAIL 006a84f0 self   split_fixable    ??RCThingFilter_IsTargetable@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z]
+OK   007ea280 +3b    agree_pdb        ?IsTargetable@CTCTargeted@@QBE_NXZ
+OK   007ea290 +4b    split_fixable    ?IsZTargetable@CTCTargeted@@QBE_NXZ   [landed: ?CTCTargeted_IsZTargetable@@YI_NPAVCTCTargeted@@@Z]
+FAIL RELOC_NAME: ?IsTargetable@CTCTargeted@@QBE_NXZ -> 007ea280 labelled 'CScriptBase::IsActiveThreadTerminating'
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTargeted: #include "engine/CTCTargeted.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsTargetable: #include "engine/CThingFilter_IsTargetable.h"
+NAME_GATE FAIL (6)

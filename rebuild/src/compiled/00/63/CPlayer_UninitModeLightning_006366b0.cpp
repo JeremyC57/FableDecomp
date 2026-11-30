@@ -1,4 +1,5 @@
 // CPlayer::UninitModeLightning(EPlayerMode, CProcessedInput*) -- detach the lightning-mode input processes, take the hero's creature mode manager out of mode 25, clear Z-targeting and hand the camera back to automatic control
+// Leaf: ?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006366B0, length 255 bytes, `ret 8` (a CPlayer::PlayerModeInfo UninitFunc,
 // table slot at 0x0121B7F0).
 // Callees: CAInputProcess::RemoveFromInterface 0x00A0D2D0 (x12), CPlayer::GetPControlledCreature 0x00487DC0,
@@ -15,7 +16,7 @@
 #include "engine/CPlayer.h"
 #undef CPlayer
 
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z)
 class CProcessedInput;
 class CTCBase;
 
@@ -73,7 +74,8 @@ class CWorld { public:
 
 class CPlayer : public CPlayerPdb { public:
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
-    void UninitModeLightning(EPlayerMode mode, CProcessedInput* input);
+private:
+    void UninitModeLightning(EPlayerMode mode, CProcessedInput* input);   // private: Ego_r / FableWin ?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (NF533)
 };
 
 void CPlayer::UninitModeLightning(EPlayerMode mode, CProcessedInput* input)

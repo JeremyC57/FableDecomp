@@ -1,0 +1,4 @@
+graded False ?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z -> ?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z
+leaf_raw_equal True leaf_masked_equal True 14 14
+DEF ?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z - -> strong/code
+DEF ?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z strong/code -> -

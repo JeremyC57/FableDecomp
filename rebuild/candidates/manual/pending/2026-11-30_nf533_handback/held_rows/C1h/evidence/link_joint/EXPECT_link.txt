@@ -1,0 +1,9 @@
+NF533 C1 definer link (RHP8-6, R504-8), stated before the run.
+X = HEAD objects of the PDB-spelling witnesses 0x0121AF20 (PlayerModeInfo dynamic initialiser) and 0x006345C0 (AddMode) (EMITTERS.tsv),
+plus every landed row whose self / self_leaf a batch object gains (gained.txt `:self` hit): 0x00633BE0 (?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ,
+the landed strong self; the two ActiveMode rows' inline GetCurrentMode now carries the enum spelling).
+unit: X + HEAD rows v X + new rows. Expected: the nine mode rows add 0; 0x00633BF0 and 0x00633CB0 each add one duplicate,
+their pick-any ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ (EQ at 0x00633BE0, leaf n reach n) against 0x00633BE0's strong
+definition: expected +2 (two object pairs). If it reads +2, those two rows are held (NF531-3 / NF530-6) and C1 lands the nine.
+control: X + new rows v X + new rows + a byte copy of 0x00633F10's new object: exactly +1, the planted strong
+?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (its pick-any helpers do not count).

@@ -1,0 +1,4 @@
+# leaf ?UninitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     49 leaf=n reach=n ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCBase@@J@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ?HasTC@CThing@@QBEKJ@Z
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ?GetTC@CThing@@QAEPAVCTCBase@@J@Z

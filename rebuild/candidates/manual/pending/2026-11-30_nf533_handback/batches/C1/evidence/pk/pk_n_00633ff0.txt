@@ -1,0 +1,6 @@
+# leaf ?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QBEPAVCTCPhysicsBase@@XZ
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ?IsThingAlive@@YA_NPBVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?PlayerCharacterPointer@CPlayer@@QAEAAV?$CIntelligentPointer@VCThingPlayerCreature@@@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ

@@ -1,5 +1,5 @@
 // CThingFilter_In3DRange::operator()(CThing* thing) -- true when the thing has a physics component and its position lies strictly within Range of Pos (full 3D distance)
-// Leaf: ??RCThingFilter_In3DRange
+// Leaf: ??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A7780, length 86 bytes.
 // Callees: none (x87 only).
@@ -19,15 +19,13 @@ class CTCPhysicsBase { public:
 
 #include "engine/CThing.h"
 
-class CThingFilter_In3DRange { public:
-    C3DVector Pos;                                  // +0x00
-    float     Range;                                // +0x0c
-    bool operator()(CThing* thing) const;
-};
+// NF533 (2026-11-30): the row-local filter class ported onto engine/CThingFilter_In3DRange.h (Ego_r / FableWin
+//   ??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z; Pos +0x00, Range +0x0c, the header's size assert 0x10).
+#include "engine/CThingFilter_In3DRange.h"
 
-bool CThingFilter_In3DRange::operator()(CThing* thing) const
+bool CThingFilter_In3DRange::operator()(const CThing& thing) const
 {
-    CTCPhysicsBase* physics = thing->GetPhysicsTC();
+    const CTCPhysicsBase* physics = thing.GetPhysicsTC();
     if (physics) {
         float range = Range;
         float dx = Pos.X - physics->m_position.X;

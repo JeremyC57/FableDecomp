@@ -1,0 +1,4 @@
+graded False ??0CThingFilter_IsValidGossipee@@QAE@PAVCThingAICreature@@@Z -> ??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z
+leaf_raw_equal True leaf_masked_equal True 135 135
+DEF ??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z - -> strong/code
+DEF ??0CThingFilter_IsValidGossipee@@QAE@PAVCThingAICreature@@@Z strong/code -> -

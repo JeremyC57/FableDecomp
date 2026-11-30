@@ -1,0 +1,6 @@
+graded False ?UnInitActiveMode@CPlayer@@QAEXJ@Z -> ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z
+leaf_raw_equal True leaf_masked_equal True 163 163
+DEF ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ - -> pickany/code
+DEF ?GetCurrentMode@CPlayer@@QBEJXZ pickany/code -> -
+DEF ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z - -> strong/code
+DEF ?UnInitActiveMode@CPlayer@@QAEXJ@Z strong/code -> -

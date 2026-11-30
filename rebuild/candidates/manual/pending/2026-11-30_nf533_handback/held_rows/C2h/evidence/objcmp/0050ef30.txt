@@ -1,0 +1,8 @@
+graded False ??RCThingFilter_OverlappingArea@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 242 242
+DEF ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_OverlappingArea@@QBE_NPAVCThing@@@Z strong/code -> -
+DEF ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ pickany/code -> -
+DEF ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ - -> pickany/code
+UND ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z head -
+UND ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z - new

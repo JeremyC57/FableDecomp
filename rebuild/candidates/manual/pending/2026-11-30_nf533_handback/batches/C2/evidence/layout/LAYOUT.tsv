@@ -1,0 +1,13 @@
+006a6f50	DIFF	CThingFilter_HasPhysicsMesh	1	1	
+006a7410	DIFF	CThingFilter_MinAllowedRadius	4	4	
+006a7640	DIFF	CThingFilter_IsNavLineOfSightToThing	8	8	
+006a7780	DIFF	CThingFilter_In3DRange	16	16	
+006a7ab0	SAME	CThingFilter_CanBeUsedAsCover	1	1	
+006a8300	DIFF	CThingFilter_CanCollideWithThing	4	4	
+006a84f0	DIFF	CThingFilter_IsTargetable	2	2	
+006a8560	DIFF	CThingFilter_HasScriptedControl	1	1	
+007fd830	DIFF	CThingFilter_IsWithinArea	16	16	
+0090c870	DIFF	CThingFilter_IsValidGossipee	12	12	
+009f2310	SAME	CMemoryAllocator	1180	1180	
+00a422c0	SAME	CPlane	16	16	
+00a66b60	DIFF	CMouse	1	13332	

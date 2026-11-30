@@ -1,0 +1,7 @@
+007fd830 CThingFilter_IsWithinArea::operator RELOCATION_MATCH
+OK   004c73d0 +24    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+FAIL 007fd830 self   split_fixable    ??RCThingFilter_IsWithinArea@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z]
+OK   008f5b50 +34    agree_pdb        ?GetLineOutFromClosestPointOnFiniteLineToPoint@NPhysicsHelpers@@YI?AVC3DVector@@ABV2@00@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsWithinArea: #include "engine/CThingFilter_IsWithinArea.h"
+NAME_GATE FAIL (3)

@@ -1,4 +1,5 @@
 // CPlayer::InitModeBoastUI(EPlayerMode, CProcessedInput*) -- attach the boast-UI mode's input processes to the player interface and, with a player character present, switch the display to a third-person view, set the character's controlled movement type and level the controlled creature's facing pitch
+// Leaf: ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00633F10, length 224 bytes (+ int3 padding), `ret 8`.
@@ -20,7 +21,7 @@
 #include "engine/CPlayer.h"
 #undef CPlayer
 
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z)
 typedef long EControlledMovementType;
 class CProcessedInput;
 class CBaseObject;
@@ -104,7 +105,8 @@ class CPlayer : public CPlayerPdb { public:
     CIntelligentPointer<CThingPlayerCreature>& PlayerCharacterPointer() { return *reinterpret_cast<CIntelligentPointer<CThingPlayerCreature>*>(PlayerCharacter); }
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
     const CThingPlayerCreature* PeekPControlledCreature() const;                    // 0x00487DD0
-    void InitModeBoastUI(EPlayerMode mode, CProcessedInput* input);
+private:
+    void InitModeBoastUI(EPlayerMode mode, CProcessedInput* input);   // private: Ego_r / FableWin ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (NF533)
 };
 
 void CPlayer::InitModeBoastUI(EPlayerMode mode, CProcessedInput* input)

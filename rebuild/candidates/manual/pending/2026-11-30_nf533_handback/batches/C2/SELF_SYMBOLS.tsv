@@ -1,0 +1,14 @@
+address	symbol	status	leaf_given	current_line
+006a6f50	??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z	006a6f50 | ??RCThingFilter_HasPhysicsMesh@@QBE_NPAVCThing@@@Z | MATCH | ??RCThingFilter_HasPhysicsMesh
+006a7410	??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z	-
+006a7640	??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z	006a7640 | ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NPAVCThing@@@Z | RELOCATION_MATCH | ??RCThingFilter_IsNavLineOfSightToThing
+006a7780	??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z	006a7780 | ??RCThingFilter_In3DRange@@QBE_NPAVCThing@@@Z | MATCH | ??RCThingFilter_In3DRange
+006a7ab0	??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z	006a7ab0 | ??RCThingFilter_CanBeUsedAsCover@@QAE_NPAVCThing@@@Z | MATCH | ??RCThingFilter_CanBeUsedAsCover@
+006a8300	??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z	006a8300 | ??RCThingFilter_CanCollideWithThing@@QBE_NPAVCThing@@@Z | RELOCATION_MATCH | ??RCThingFilter_CanCollideWithThing
+006a84f0	??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z	006a84f0 | ??RCThingFilter_IsTargetable@@QBE_NPAVCThing@@@Z | RELOCATION_MATCH | ??RCThingFilter_IsTargetable
+006a8560	??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z	006a8560 | ??RCThingFilter_HasScriptedControl@@QBE_NPAVCThing@@@Z | RELOCATION_MATCH | operator
+007fd830	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z	007fd830 | ??RCThingFilter_IsWithinArea@@QBE_NPAVCThing@@@Z | RELOCATION_MATCH | ??RCThingFilter_IsWithinArea
+0090c870	??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z	RELOCATION_MATCH	??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z	0090c870 | ??0CThingFilter_IsValidGossipee@@QAE@PAVCThingAICreature@@@Z | RELOCATION_MATCH | ??0CThingFilter_IsValidGossipee
+009f2310	??1CMemoryAllocator@@IAE@XZ	RELOCATION_MATCH	??1CMemoryAllocator@@IAE@XZ	009f2310 | ??1CMemoryAllocator@@QAE@XZ | RELOCATION_MATCH | ??1CMemoryAllocator
+00a422c0	?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z	RELOCATION_MATCH	?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z	00a422c0 | ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z | RELOCATION_MATCH | GetIntersectionWithLine
+00a66b60	?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z	MATCH	?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z	00a66b60 | ?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z | MATCH | GetEventFromStore

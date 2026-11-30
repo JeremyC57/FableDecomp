@@ -1,0 +1,9 @@
+## set 0: 30 objects, duplicates 2 
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 007a3ca0.obj 0075bc40.obj;
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 00971530.obj 0075bc40.obj;
+## set 1: 31 objects, duplicates 3 
+  DUP ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z plant_006a6f50.obj 006a6f50.obj;
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 007a3ca0.obj 0075bc40.obj;
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 00971530.obj 0075bc40.obj;
+## added by set 1: 1
+  NEWDUP ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z plant_006a6f50.obj 006a6f50.obj;

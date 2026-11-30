@@ -1,0 +1,22 @@
+== HEAD CMouse
+         0 | class CMouse (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+== NEW
+         0 | class CMouse
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+         4 |   CInputEvent[256] EventStore
+     13316 |   long NoStoredEvents
+     13320 |   long NoEventScansRunning
+     13324 |   class std::list<class CMaintainedEvent> MaintainedEventsList
+     13324 |     class std::_List_base<class CMaintainedEvent, class std::allocator<class CMaintainedEvent> > (base)
+     13324 |       class std::_STLP_alloc_proxy<struct std::_List_node<class CMaintainedEvent> *, struct std::_List_node<class CMaintainedEvent>, class std::allocator<struct std::_List_node<class CMaintainedEvent> > > _M_node
+     13324 |         class std::allocator<struct std::_List_node<class CMaintainedEvent> > (base) (empty)
+     13324 |         struct std::_List_node<class CMaintainedEvent> * _M_data
+     13328 |   CInputManager * InputManager
+           | [sizeof=13332, align=4,
+           |  nvsize=13332, nvalign=4]
+

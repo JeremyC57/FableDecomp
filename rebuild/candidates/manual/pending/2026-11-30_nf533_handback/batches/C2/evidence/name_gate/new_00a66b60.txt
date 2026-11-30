@@ -1,0 +1,3 @@
+00a66b60 CMouse::GetEventFromStore MATCH
+OK   00a66b60 self   agree_pdb        ?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z
+NAME_GATE PASS

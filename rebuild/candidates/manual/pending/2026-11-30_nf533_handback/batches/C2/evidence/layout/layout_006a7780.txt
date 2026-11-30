@@ -1,0 +1,21 @@
+== HEAD CThingFilter_In3DRange
+         0 | class CThingFilter_In3DRange
+         0 |   class C3DVector Pos
+         0 |     float X
+         4 |     float Y
+         8 |     float Z
+        12 |   float Range
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_In3DRange
+         0 |   struct std::unary_function<class CThing, _Bool> (base) (empty)
+         0 |   class C3DVector Pos
+         0 |     float X
+         4 |     float Y
+         8 |     float Z
+        12 |   float Range
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

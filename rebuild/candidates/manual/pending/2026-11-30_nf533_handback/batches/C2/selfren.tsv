@@ -1,0 +1,13 @@
+006a6f50	?x@CThingFilter_HasPhysicsMesh@@
+006a7410	?x@CThingFilter_MinAllowedRadius@@
+006a7640	?x@CThingFilter_IsNavLineOfSightToThing@@
+006a7780	?x@CThingFilter_In3DRange@@
+006a7ab0	?x@CThingFilter_CanBeUsedAsCover@@
+006a8300	?x@CThingFilter_CanCollideWithThing@@
+006a84f0	?x@CThingFilter_IsTargetable@@
+006a8560	?x@CThingFilter_HasScriptedControl@@
+007fd830	?x@CThingFilter_IsWithinArea@@
+0090c870	?x@CThingFilter_IsValidGossipee@@
+009f2310	?x@CMemoryAllocator@@
+00a422c0	?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z
+00a66b60	?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z

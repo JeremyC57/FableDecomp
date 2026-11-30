@@ -1,0 +1,4 @@
+graded False ?InitModeBoastUI@CPlayer@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 218 218
+DEF ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeBoastUI@CPlayer@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

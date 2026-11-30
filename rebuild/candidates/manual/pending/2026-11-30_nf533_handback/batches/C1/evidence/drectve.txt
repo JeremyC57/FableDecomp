@@ -1,0 +1,9 @@
+00633d80 drectve EQUAL
+00633f10 drectve EQUAL
+00633ff0 drectve EQUAL
+006355d0 drectve EQUAL
+00635840 drectve EQUAL
+00635a50 drectve EQUAL
+00635bf0 drectve EQUAL
+00636480 drectve EQUAL
+006366b0 drectve EQUAL

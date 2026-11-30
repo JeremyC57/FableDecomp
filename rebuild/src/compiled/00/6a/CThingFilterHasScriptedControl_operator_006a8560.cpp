@@ -1,4 +1,5 @@
 // CThingFilter_HasScriptedControl::operator()(CThing* thing) const -- a script thing with a scripted-control component that, when CheckForActive is set, is also active (locked or with queued script tasks)
+// Leaf: ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the interface lookup written as the ternary entry pick (`((it == last || type < it->type) ? last : it)->component`, the landed 0x00584157 idiom): the component loads straight into ecx
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006A8560, 99 bytes (`ret 4`).
@@ -25,7 +26,7 @@ class CThing { public:
     unsigned char _pad00[0x20];
     unsigned long m_presentBits[9];             // +0x20
     CInterfaceMap m_interfaces;                 // +0x44
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType) const
     {
         ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
         const CInterfaceMap* map = &m_interfaces;
@@ -40,15 +41,14 @@ class CThing { public:
     }
 };
 
-class CThingFilter_HasScriptedControl { public:
-    bool CheckForActive;                        // +0x00
-    bool operator()(CThing* thing) const;
-};
+// NF533 (2026-11-30): the row-local filter class ported onto engine/CThingFilter_HasScriptedControl.h (Ego_r / FableWin
+//   ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z; CheckForActive +0x00, the header's size assert 1).
+#include "engine/CThingFilter_HasScriptedControl.h"
 
-bool CThingFilter_HasScriptedControl::operator()(CThing* thing) const
+bool CThingFilter_HasScriptedControl::operator()(const CThing& thing) const
 {
-    if (thing->HasScriptThing() && thing->HasTC(0x1f)) {
-        if (!CheckForActive || thing->GetTC<CTCScriptedControl>(0x1f)->IsActive())
+    if (thing.HasScriptThing() && thing.HasTC(0x1f)) {
+        if (!CheckForActive || thing.GetTC<CTCScriptedControl>(0x1f)->IsActive())
             return true;
     }
     return false;

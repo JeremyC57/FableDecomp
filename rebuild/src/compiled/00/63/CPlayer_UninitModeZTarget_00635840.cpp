@@ -1,5 +1,5 @@
 // CPlayer::UninitModeZTarget(EPlayerMode mode, CProcessedInput* input) -- leaving the Z-target mode removes its sixteen input processes from the player interface, drops creature mode 25 from the hero, clears the ZTargeting flag, gives the camera back to automatic control and, unless the next mode is 0x12, clears the hero's locked target
-// Leaf: ?UninitModeZTarget@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+// Leaf: ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00635840, length 370 bytes (+ int3 padding), `ret 8`.
 // Identity: Ego_r.pdb `?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z` (a CPlayer::PlayerModeInfo
@@ -20,7 +20,7 @@
 #include "engine/CPlayer.h"
 #undef CPlayer
 
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z)
 class CProcessedInput;
 class CTCBase;
 
@@ -55,7 +55,8 @@ class CWorld { public:
 
 class CPlayer : public CPlayerPdb { public:
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
-    void UninitModeZTarget(EPlayerMode mode, CProcessedInput* input);
+private:
+    void UninitModeZTarget(EPlayerMode mode, CProcessedInput* input);   // private: Ego_r / FableWin ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (NF533)
 };
 
 void CPlayer::UninitModeZTarget(EPlayerMode mode, CProcessedInput* input)

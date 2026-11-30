@@ -1,0 +1,4 @@
+graded False ?InitModeUseProjectileWeapon@CPlayer@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 383 383
+DEF ?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeUseProjectileWeapon@CPlayer@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

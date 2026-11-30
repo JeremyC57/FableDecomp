@@ -1,0 +1,79 @@
+== 0050ef30 new ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): ['rebuild/src/compiled/00/64/CThingSearchTools_GetAllThings_006437d0.cpp']
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_OverlappingArea@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 0
+== 006a6f50 new ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_HasPhysicsMesh@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 006a7410 new ??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_MinAllowedRadius@@QAE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 0
+== 006a7640 new ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 006a7780 new ??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): ['rebuild/src/compiled/00/7a/CThingSearchTools_GetAllThingsInRoughArea_007a63d0.cpp', 'rebuild/src/compiled/00/77/CThingSearchTools_GetPFirstThingCFilterBind2CThingFilterHasTCCThin_00777000.cpp']
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_In3DRange@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 006a7ab0 new ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_CanBeUsedAsCover@@QAE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 006a8300 new ??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_CanCollideWithThing@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 006a84f0 new ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_IsTargetable@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 006a8560 new ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_HasScriptedControl@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 007fd830 new ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??RCThingFilter_IsWithinArea@@QBE_NPAVCThing@@@Z: table lines 0 (); self_symbols lines 1
+== 0090c870 new ??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??0CThingFilter_IsValidGossipee@@QAE@PAVCThingAICreature@@@Z: table lines 0 (); self_symbols lines 1
+== 009f2310 new ??1CMemoryAllocator@@IAE@XZ
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ??1CMemoryAllocator@@QAE@XZ: table lines 0 (); self_symbols lines 1
+== 00a422c0 new ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z
+  new-spelling other definers (sources): ['rebuild/src/compiled/00/a4/CPlane_GetIntersectionWithTriangle_00a42470.cpp', 'rebuild/src/compiled/00/63/CWorldMap_ClipLinePointsToMapBox_0063bbc0.cpp']
+  new-spelling table lines: 1 self_symbols: 0
+  old ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z: table lines 0 (); self_symbols lines 1
+== 00a5c5c0 new ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?SetCapacity@CSimpleMemoryPool@@QAEXI@Z: table lines 0 (); self_symbols lines 1
+== 00a66b60 new ?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z
+  new-spelling other definers (sources): none
+  new-spelling table lines: 1 self_symbols: 0
+  old ?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z: table lines 0 (); self_symbols lines 1
+# NF533 note: every 'other definers' grep hit above was checked by hand: each is a comment line naming the callee (no definition); no landed source defines the new spellings. Table: no reloc_bindings line carries any old self spelling; the old spellings appear only in self_symbols lines of the rows themselves.
+# NF533 inline-body census (advisor; coordinator correction 4): for each new self, rebuild/src/compiled (minus the row) and rebuild/include searched for an in-class inline body of the member inside a <Class> block, and out-of-line definitions. Raw hits (loose regex): work/inline_census.txt; checked hits:
+006a6f50 ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z none
+006a7410 ??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z see below
+006a7640 ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z see below
+006a7780 ??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z see below
+006a7ab0 ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z see below
+006a8300 ??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z see below
+006a84f0 ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z see below
+006a8560 ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z see below
+007fd830 ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z see below
+0090c870 ??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z none
+009f2310 ??1CMemoryAllocator@@IAE@XZ none
+00a422c0 ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z none
+00a66b60 ?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z none
+Checked: the only in-class inline bodies of a new self were ??RCThingFilter_OverlappingArea (ten landed objects 0x005115E0 0x00511710 0x00511810
+0x00511910 0x00511A10 0x00516200 0x005163B0 0x00516530 0x005166B0 0x00516830; pk --addrs: 6 EQ, 4 NEQ at 0x0050EF30) and ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+(landed 0x00A5C570, EQ at 0x00A5C5C0): those two rows are held (held_rows/C2h). Every other hit is a CFilter_Bind / other-class operator() body
+or a comment (no definition of a C2 self). 0x006A7780's 0x00777000 hit is a comment.

@@ -1,0 +1,14 @@
+006a6f50 rc=0 006a6f50   MATCH            PASS   operator()
+006a7410 rc=0 006a7410   MATCH            PASS   operator()
+006a7640 rc=0 006a7640   RELOCATION_MATCH PASS   operator()
+006a7780 rc=0 006a7780   MATCH            PASS   operator()
+006a7ab0 rc=0 006a7ab0   MATCH            PASS   operator()
+006a8300 rc=0 006a8300   RELOCATION_MATCH PASS   operator
+006a84f0 rc=0 006a84f0   RELOCATION_MATCH PASS   operator
+006a8560 rc=0 006a8560   RELOCATION_MATCH PASS   operator
+007fd830 rc=0 007fd830   RELOCATION_MATCH PASS   operator
+0090c870 rc=0 0090c870   RELOCATION_MATCH PASS   CThingFilter_IsValidGossipee
+009f2310 rc=0 009f2310   RELOCATION_MATCH PASS   ~CMemoryAllocator
+00a422c0 rc=0 00a422c0   RELOCATION_MATCH PASS   GetIntersectionWithLine
+00a66b60 rc=0 00a66b60   MATCH            PASS   GetEventFromStore
+ALLDONE

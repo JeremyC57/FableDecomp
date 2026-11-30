@@ -1,0 +1,8 @@
+0050ef30 CThingFilter_OverlappingArea::operator() RELOCATION_MATCH
+FAIL 0050ef30 self   split_fixable    ??RCThingFilter_OverlappingArea@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z]
+FAIL 006af640 +22    split_fixable    ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z   [landed: ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z]
+OK   00bfea70 +7d    agree_pdb        __ftol2
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_OverlappingArea: #include "engine/CThingFilter_OverlappingArea.h"
+NAME_GATE FAIL (5)

@@ -1,0 +1,24 @@
+00636480 CPlayer::InitModeLightning RELOCATION_MATCH
+FAIL 0040f020 +128   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004365b0 +e9    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00487dc0 +c7    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+FAIL 00636480 self   split_fixable    ?InitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z   [landed: ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z]
+OK   00698e40 +21a   agree_pdb        ?PushZTargetMode@CGameCameraManager@@QAEXXZ
+OK   006a1270 +140   agree_pdb        ?IsPrimarySlotFree@CTCCarrying@@QBE_NXZ
+OK   006a1e00 +14d   agree_pdb        ?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z
+OK   0073a6e0 +188   split_fixable    ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ   [landed: ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ,?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ,?GetCurrentMode@CTCModeOwner@@QAEPAUCM]
+OK   0073aba0 +1ac   agree_pdb        ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+OK   0073ae10 +19f   agree_pdb        ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+OK   008023a0 +1f2   split_fixable    ?SetAsPickUpNewLockTarget@CTCTargetingPlayer@@QAEXXZ   [landed: ?CTCTargetingPlayer_SetAsPickUpNewLockTarget@@YIXPAVCTCTargetingPlayer@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CAInputProcess: #include "engine/CAInputProcess.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarrying: #include "engine/CTCCarrying.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTargetingPlayer: #include "engine/CTCTargetingPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameCameraManager: #include "engine/CGameCameraManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCameraManagerSource: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

@@ -1,0 +1,9 @@
+00633d80	?InitModeControlCreature@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+00633f10	?InitModeBoastUI@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+00633ff0	?InitModeQuickAccessMenu@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+006355d0	?InitModeZTarget@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+00635840	?UninitModeZTarget@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+00635a50	?InitModeFirstPersonTargeting@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+00635bf0	?InitModeUseProjectileWeapon@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+00636480	?InitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+006366b0	?UninitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z

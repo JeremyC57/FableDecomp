@@ -1,0 +1,4 @@
+006a6f50 CThingFilter_HasPhysicsMesh::operator() MATCH
+OK   006a6f50 self   agree_pdb        ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+NAME_GATE FAIL (1)

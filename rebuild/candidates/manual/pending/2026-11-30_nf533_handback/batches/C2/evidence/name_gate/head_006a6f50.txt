@@ -1,0 +1,5 @@
+006a6f50 CThingFilter_HasPhysicsMesh::operator() MATCH
+FAIL 006a6f50 self   split_fixable    ??RCThingFilter_HasPhysicsMesh@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_HasPhysicsMesh: #include "engine/CThingFilter_HasPhysicsMesh.h"
+NAME_GATE FAIL (3)

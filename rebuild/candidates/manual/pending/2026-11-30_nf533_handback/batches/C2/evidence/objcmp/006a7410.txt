@@ -1,0 +1,6 @@
+graded False ??RCThingFilter_MinAllowedRadius@@QAE_NPAVCThing@@@Z -> ??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 32 32
+DEF ??RCThingFilter_MinAllowedRadius@@QAE_NPAVCThing@@@Z strong/code -> -
+DEF ??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ?GetPhysicsTC@CThing@@QAEPAUCTCPhysicsBase@@XZ pickany/code -> -
+DEF ?GetPhysicsTC@CThing@@QBEPBUCTCPhysicsBase@@XZ - -> pickany/code

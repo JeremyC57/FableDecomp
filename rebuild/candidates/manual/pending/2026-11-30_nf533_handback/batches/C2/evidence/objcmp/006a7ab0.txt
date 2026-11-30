@@ -1,0 +1,4 @@
+graded False ??RCThingFilter_CanBeUsedAsCover@@QAE_NPAVCThing@@@Z -> ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 26 26
+DEF ??RCThingFilter_CanBeUsedAsCover@@QAE_NPAVCThing@@@Z strong/code -> -
+DEF ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z - -> strong/code

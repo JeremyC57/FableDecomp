@@ -1,0 +1,20 @@
+== HEAD CPlane
+         0 | class CPlane
+         0 |   class C3DVector Normal
+         0 |     float X
+         4 |     float Y
+         8 |     float Z
+        12 |   float Distance
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+== NEW
+         0 | class CPlane
+         0 |   class C3DVector Normal
+         0 |     float X
+         4 |     float Y
+         8 |     float Z
+        12 |   float Distance
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

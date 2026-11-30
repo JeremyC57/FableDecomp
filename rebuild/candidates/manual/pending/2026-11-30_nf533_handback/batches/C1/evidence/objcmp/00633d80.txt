@@ -1,0 +1,4 @@
+graded False ?InitModeControlCreature@CPlayer@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 398 398
+DEF ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeControlCreature@CPlayer@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

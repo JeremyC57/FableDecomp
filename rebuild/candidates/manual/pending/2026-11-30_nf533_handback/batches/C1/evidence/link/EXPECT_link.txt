@@ -1,0 +1,7 @@
+NF533 C1 definer link, run 2 (the nine mode rows), stated before the run.
+Run 1 (the joint run of eleven, held_rows/C1h/evidence/link_joint*) read unit +2 as stated: 0x00633BF0 / 0x00633CB0's pick-any
+?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ v the landed strong 0x00633BE0; both rows moved to held_rows/C1h.
+X = HEAD objects of the witness 0x0121AF20 (EMITTERS.tsv) plus 0x00633BE0 (still listed by gained.txt's `:self` hit from the joint run).
+unit: X + HEAD rows v X + new rows (nine): expected 0 new duplicates.
+control: X + new rows v X + new rows + a byte copy of 0x00633F10's new object: exactly +1, the planted strong
+?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z.

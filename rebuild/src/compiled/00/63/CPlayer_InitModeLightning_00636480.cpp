@@ -1,4 +1,5 @@
 // CPlayer::InitModeLightning(EPlayerMode mode, CProcessedInput* input) -- entering the lightning mode attaches its twelve input processes, flags ZTargeting, drops a pending carried thing if the creature is in mode 0x22, puts the creature mode manager into the Z-target mode 25 (re-adding mode 12 when it was current), for player mode 2 asks the targeting component to pick a new lock target, and pushes the Z-target camera
+// Leaf: ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00636480, length 548 bytes (+ int3 padding), `ret 8`.
 // Callees: CAInputProcess::AddToInterface (virtual slot 1, twelve processes), CPlayer::GetPControlledCreature 0x00487DC0,
@@ -16,7 +17,7 @@
 #include "engine/CPlayer.h"
 #undef CPlayer
 
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z)
 class CProcessedInput;
 class CTCBase;
 
@@ -99,7 +100,8 @@ class CWorld { public:
 
 class CPlayer : public CPlayerPdb { public:
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
-    void InitModeLightning(EPlayerMode mode, CProcessedInput* input);
+private:
+    void InitModeLightning(EPlayerMode mode, CProcessedInput* input);   // private: Ego_r / FableWin ?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (NF533)
 };
 
 void CPlayer::InitModeLightning(EPlayerMode mode, CProcessedInput* input)

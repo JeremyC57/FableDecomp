@@ -1,5 +1,5 @@
 // CThingFilter_HasPhysicsMesh::operator()(CThing* thing) -- true when the thing has a physics component (+0x60) and that component reports a physics mesh (virtual slot 93 non-null)
-// Leaf: ??RCThingFilter_HasPhysicsMesh
+// Leaf: ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A6F50, length 33 bytes.
 // Callees: CTCPhysicsBase virtual slot 93 (`call [edx+174h]`, returns the mesh pointer).
 // Layout: retail CThing holds PhysicsTC at +0x60 (the PDB's +0x70 less the retail CThing's 0x10 narrower head, as in the
@@ -27,18 +27,18 @@ class CTCPhysicsBase { public:
     virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
     virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
     virtual void v90(); virtual void v91(); virtual void v92();
-    virtual CPhysicsMesh* GetPhysicsMesh();         // slot 93 (+0x174)
+    virtual CPhysicsMesh* GetPhysicsMesh() const;   // slot 93 (+0x174)
 };
 
 #include "engine/CThing.h"
 
-class CThingFilter_HasPhysicsMesh { public:
-    bool operator()(CThing* thing) const;
-};
+// NF533 (2026-11-30): the row-local filter class ported onto engine/CThingFilter_HasPhysicsMesh.h (Ego_r / FableWin
+//   ??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z, the spelling the landed caller 0x00746560 binds); slot 93 read as const.
+#include "engine/CThingFilter_HasPhysicsMesh.h"
 
-bool CThingFilter_HasPhysicsMesh::operator()(CThing* thing) const
+bool CThingFilter_HasPhysicsMesh::operator()(const CThing& thing) const
 {
-    CTCPhysicsBase* physics = thing->GetPhysicsTC();
+    const CTCPhysicsBase* physics = thing.GetPhysicsTC();
     if (physics)
         return physics->GetPhysicsMesh() != 0;
     return false;

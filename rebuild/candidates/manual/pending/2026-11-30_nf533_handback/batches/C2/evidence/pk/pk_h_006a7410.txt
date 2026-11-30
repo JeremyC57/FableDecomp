@@ -1,0 +1,2 @@
+# leaf ??RCThingFilter_MinAllowedRadius@@QAE_NPAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QAEPAUCTCPhysicsBase@@XZ

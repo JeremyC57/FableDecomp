@@ -1,0 +1,22 @@
+00633d80 CPlayer::InitModeControlCreature RELOCATION_MATCH
+OK   00487dc0 +178   agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00487dd0 +164   split_fixable    ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ   [landed: ?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ]
+FAIL 00633d80 self   split_fixable    ?InitModeControlCreature@CPlayer@@QAEXJPAVCProcessedInput@@@Z   [landed: ?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z]
+DEBT 00640050 +14c   split_unknown    ?SetView@CDisplayViewManager@@QAEXPAUCViewBase@@@Z   [landed: ?SetView@CDisplayViewManager@@QAEXPAVCView3DThirdPerson@@@Z]
+OK   0069e940 +134   split_fixable    ??0CView3DThirdPerson@NDisplayView@@QAE@XZ   [landed: ??0CView3DThirdPerson@@QAE@XZ]
+OK   00a01b50 +118   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea1a +126   agree_pdb        ??2@YAPAXI@Z
+OK   013b86a0 +13e   split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CAInputProcess: #include "engine/CAInputProcess.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayViewManager: #include "engine/CDisplayViewManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CViewBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CView3DThirdPerson: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

@@ -1,6 +1,6 @@
 // CMemoryAllocator::~CMemoryAllocator() -- tear down the global allocator: free the audit buffer, release every sub-allocator of the allocator-info table, free the fifteen size-to-allocator maps and delete the allocator lock
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F2310, length 116 bytes.
-// Leaf: ??1CMemoryAllocator
+// Leaf: ??1CMemoryAllocator@@IAE@XZ
 // Callees: free @ 0x00BFEA14, the sub-allocator release @ 0x00A66750 (`__fastcall`, the allocator in ecx; the class operator delete
 //   that the landed CMemoryAllocatorFixedSize `??_G` also calls), KERNEL32 DeleteCriticalSection (IAT 0x0143FDE4) on the lock 0x013CAA70.
 // Globals: CAllocatorInfo table (0x1c-byte entries) whose PAllocator of entry 0 sits at 0x01396880.
@@ -33,7 +33,8 @@ class CMemoryAllocator { public:
     bool                   AllocatorExists[15];                 // +0x415
     long                   MaxFixedAllocationSizes[15];         // +0x424
     CAllocSizeToAllocator* AllocSizeToAllocator[15];            // +0x460
-    ~CMemoryAllocator();
+protected:
+    ~CMemoryAllocator();   // NF533 (R522-7 access respell): protected, Ego_r / FableWin ??1CMemoryAllocator@@IAE@XZ (the spelling 0x009F2B20 binds)
 };
 CMemoryAllocator::~CMemoryAllocator()
 {

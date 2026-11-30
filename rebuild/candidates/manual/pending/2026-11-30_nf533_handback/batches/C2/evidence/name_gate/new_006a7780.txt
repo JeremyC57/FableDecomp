@@ -1,0 +1,4 @@
+006a7780 CThingFilter_In3DRange::operator() MATCH
+OK   006a7780 self   agree_pdb        ??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+NAME_GATE FAIL (1)

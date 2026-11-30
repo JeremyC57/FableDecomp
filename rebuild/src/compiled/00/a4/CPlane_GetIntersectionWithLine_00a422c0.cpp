@@ -1,4 +1,5 @@
 // CPlane::GetIntersectionWithLine(const C3DVector& point, const C3DVector& direction, C3DVector& intersection) -- intersect the line point + t*direction with the plane; false when the line is parallel to it
+// Leaf: ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A422C0, 165 bytes, `ret 0Ch`.
 // Callees: none (float constant 0.0f at 0x0122DEDC).
@@ -11,18 +12,18 @@
 inline float DotProduct(const C3DVector& a, const C3DVector& b) { return a.X * b.X + a.Y * b.Y + a.Z * b.Z; }
 inline float DotProductByValue(C3DVector a, const C3DVector& b) { return a.X * b.X + a.Y * b.Y + a.Z * b.Z; }
 
-class CPlane { public:
-    C3DVector Normal;                              // +0x00
-    float     Distance;                            // +0x0c
-    bool GetIntersectionWithLine(const C3DVector& point, const C3DVector& direction, C3DVector& intersection) const;
-};
+// NF533 (2026-11-30): the row-local class ported onto engine/CPlane.h under its opt-in FABLE_RETAIL_CPLANE_LINE (Normal +0x00,
+//   Distance +0x0C; Ego_r ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z, the out-parameter a pointer, the spelling
+//   the landed caller 0x0063BBC0 binds).
+#define FABLE_RETAIL_CPLANE_LINE
+#include "engine/CPlane.h"
 
-bool CPlane::GetIntersectionWithLine(const C3DVector& point, const C3DVector& direction, C3DVector& intersection) const
+bool CPlane::GetIntersectionWithLine(const C3DVector& point, const C3DVector& direction, C3DVector* intersection) const
 {
     float denominator = DotProduct(Normal, direction);
     if (denominator != 0.0f) {
         float t = (Distance - DotProductByValue(point, Normal)) / denominator;
-        intersection = direction * t + point;
+        *intersection = direction * t + point;
         return true;
     }
     return false;

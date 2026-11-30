@@ -1,0 +1,7 @@
+# leaf ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??DC3DVector@@QBE?BV0@M@Z
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ?DotProduct@@YAMABVC3DVector@@0@Z
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ?DotProductByValue@@YAMVC3DVector@@ABV1@@Z

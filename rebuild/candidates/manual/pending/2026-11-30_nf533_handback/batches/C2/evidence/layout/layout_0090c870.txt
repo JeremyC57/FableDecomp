@@ -1,0 +1,16 @@
+== HEAD CThingFilter_IsValidGossipee
+         0 | class CThingFilter_IsValidGossipee
+         0 |   CThingAICreature * Thing
+         4 |   CFaction * PFaction
+         8 |   CTCVillage * PTCVillage
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsValidGossipee
+         0 |   const CThingAICreature * Thing
+         4 |   const CFaction * PFaction
+         8 |   CTCVillage * PTCVillage
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+

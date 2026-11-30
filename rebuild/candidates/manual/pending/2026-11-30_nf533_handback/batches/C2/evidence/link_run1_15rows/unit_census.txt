@@ -1,0 +1,11 @@
+## set 0: 41 objects, duplicates 2 
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 007a3ca0.obj 0075bc40.obj;
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 00971530.obj 0075bc40.obj;
+## set 1: 41 objects, duplicates 4 
+  DUP ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z 0050ef30.obj 005115e0.obj;
+  DUP ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z 00a5c5c0.obj 00a5c570.obj;
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 007a3ca0.obj 0075bc40.obj;
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 00971530.obj 0075bc40.obj;
+## added by set 1: 2
+  NEWDUP ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z 0050ef30.obj 005115e0.obj;
+  NEWDUP ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z 00a5c5c0.obj 00a5c570.obj;

@@ -1,0 +1,13 @@
+== HEAD CThingFilter_MinAllowedRadius
+         0 | class CThingFilter_MinAllowedRadius
+         0 |   float minAllowedRadius
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_MinAllowedRadius
+         0 |   struct std::unary_function<class CThing, _Bool> (base) (empty)
+         0 |   float MinRadius
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

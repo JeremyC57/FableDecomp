@@ -1,5 +1,5 @@
 // CThingFilter_IsTargetable::operator()(CThing* thing) -- true when the thing has a targeted component (kind 9) that is targetable and, when ZTargeting, is Z-targetable or UsingLightning is set
-// Leaf: ??RCThingFilter_IsTargetable
+// Leaf: ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A84F0, length 103 bytes (+ int3 padding).
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x004365B0 (inlined GetTC of kind 9 = bit 9 of CThing+0x20),
@@ -24,7 +24,7 @@ public:
             return true;
         return false;
     }
-    CTCBase* GetTC(long interfaceType)
+    CTCBase* GetTC(long interfaceType) const
     {
         ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
         const CInterfaceMap* map = &m_interfaces;
@@ -38,16 +38,14 @@ class CTCTargeted { public:
     bool IsTargetable() const;                  // 0x007EA280
     bool IsZTargetable() const;                 // 0x007EA290
 };
-class CThingFilter_IsTargetable { public:
-    bool ZTargeting;                            // +0x00
-    bool UsingLightning;                        // +0x01
-    bool operator()(CThing* thing) const;
-};
+// NF533 (2026-11-30): the row-local filter class ported onto engine/CThingFilter_IsTargetable.h (Ego_r / FableWin
+//   ??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z; ZTargeting +0x00, UsingLightning +0x01, the header's size assert 2).
+#include "engine/CThingFilter_IsTargetable.h"
 
-bool CThingFilter_IsTargetable::operator()(CThing* thing) const
+bool CThingFilter_IsTargetable::operator()(const CThing& thing) const
 {
-    if (thing->HasTC(9)) {
-        CTCTargeted* targeted = (CTCTargeted*)thing->GetTC(9);
+    if (thing.HasTC(9)) {
+        CTCTargeted* targeted = (CTCTargeted*)thing.GetTC(9);
         if (targeted->IsTargetable() && (!ZTargeting || targeted->IsZTargetable() || UsingLightning))
             return true;
     }

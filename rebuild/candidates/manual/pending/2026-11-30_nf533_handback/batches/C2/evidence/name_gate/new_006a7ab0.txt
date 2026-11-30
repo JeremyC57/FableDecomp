@@ -1,0 +1,4 @@
+006a7ab0 CThingFilter_CanBeUsedAsCover::operator() MATCH
+OK   006a7ab0 self   agree_pdb        ??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+NAME_GATE FAIL (1)

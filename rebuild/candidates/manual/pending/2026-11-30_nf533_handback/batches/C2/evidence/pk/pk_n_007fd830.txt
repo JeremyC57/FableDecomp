@@ -1,0 +1,2 @@
+# leaf ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ

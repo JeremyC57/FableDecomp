@@ -1,0 +1,9 @@
+## set 0: 14 objects, duplicates 2 
+  DUP ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633bf0.obj 00633be0.obj;
+  DUP ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633cb0.obj 00633be0.obj;
+## set 1: 15 objects, duplicates 3 
+  DUP ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633bf0.obj 00633be0.obj;
+  DUP ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633cb0.obj 00633be0.obj;
+  DUP ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z plant_00633f10.obj 00633f10.obj;
+## added by set 1: 1
+  NEWDUP ?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z plant_00633f10.obj 00633f10.obj;

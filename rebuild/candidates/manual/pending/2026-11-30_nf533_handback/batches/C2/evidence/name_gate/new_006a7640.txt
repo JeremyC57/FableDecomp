@@ -1,0 +1,6 @@
+006a7640 CThingFilter_IsNavLineOfSightToThing::operator() RELOCATION_MATCH
+OK   004c73d0 +8     split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   006a7640 self   agree_pdb        ??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z
+OK   006cb610 +14    agree_pdb        ?IsPosNavLineOfSightToPos@CTCCreatureNavigation@@QBE_NABVC3DVector@@0@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureNavigation: #include "engine/CTCCreatureNavigation.h"
+NAME_GATE FAIL (1)

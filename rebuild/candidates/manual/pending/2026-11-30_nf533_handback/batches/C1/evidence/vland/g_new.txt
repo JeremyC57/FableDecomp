@@ -1,0 +1,10 @@
+00633d80 rc=0 00633d80   HEADER_POLICY    -      InitModeControlCreature
+00633f10 rc=0 00633f10   HEADER_POLICY    -      InitModeBoastUI
+00633ff0 rc=0 00633ff0   HEADER_POLICY    -      InitModeQuickAccessMenu
+006355d0 rc=0 006355d0   HEADER_POLICY    -      InitModeZTarget
+00635840 rc=0 00635840   HEADER_POLICY    -      UninitModeZTarget
+00635a50 rc=0 00635a50   HEADER_POLICY    -      InitModeFirstPersonTargeting
+00635bf0 rc=0 00635bf0   HEADER_POLICY    -      InitModeUseProjectileWeapon
+00636480 rc=0 00636480   HEADER_POLICY    -      InitModeLightning
+006366b0 rc=0 006366b0   HEADER_POLICY    -      UninitModeLightning
+ALLDONE

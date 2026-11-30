@@ -1,0 +1,6 @@
+graded False ??RCThingFilter_CanCollideWithThing@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 111 111
+DEF ??$GetTC@VCTCSolidToThing@@@CThing@@QAEPAVCTCSolidToThing@@J@Z pickany/code -> -
+DEF ??$GetTC@VCTCSolidToThing@@@CThing@@QBEPAVCTCSolidToThing@@J@Z - -> pickany/code
+DEF ??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_CanCollideWithThing@@QBE_NPAVCThing@@@Z strong/code -> -

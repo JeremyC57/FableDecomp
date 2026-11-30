@@ -1,0 +1,5 @@
+006a7780 CThingFilter_In3DRange::operator() MATCH
+FAIL 006a7780 self   split_fixable    ??RCThingFilter_In3DRange@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_In3DRange: #include "engine/CThingFilter_In3DRange.h"
+NAME_GATE FAIL (3)

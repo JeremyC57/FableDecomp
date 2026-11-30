@@ -1,0 +1,4 @@
+00633bf0.obj GAINED ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633be0:binding 00633be0:self_leaf
+00633bf0.obj GAINED ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z 00633bf0:binding
+00633cb0.obj GAINED ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633be0:binding 00633be0:self_leaf
+00633cb0.obj GAINED ?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z 00633cb0:binding

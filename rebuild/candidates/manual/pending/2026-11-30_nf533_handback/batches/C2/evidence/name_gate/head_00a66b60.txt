@@ -1,0 +1,4 @@
+00a66b60 CMouse::GetEventFromStore MATCH
+FAIL 00a66b60 self   split_fixable    ?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z   [landed: ?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CMouse: #include "engine/CMouse.h"
+NAME_GATE FAIL (2)

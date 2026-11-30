@@ -6724,16 +6724,16 @@ address	symbol	status	leaf_given
 00633b40	?UninitModeQuestCompletionUI@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	UninitModeQuestCompletionUI
 00633bf0	?UnInitActiveMode@CPlayer@@QAEXJ@Z	RELOCATION_MATCH	UnInitActiveMode
 00633cb0	?InitActiveMode@CPlayer@@QAEXJ@Z	RELOCATION_MATCH	InitActiveMode
-00633d80	?InitModeControlCreature@CPlayer@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	InitModeControlCreature
-00633f10	?InitModeBoastUI@CPlayer@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	InitModeBoastUI
-00633ff0	?InitModeQuickAccessMenu@CPlayer@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	InitModeQuickAccessMenu
+00633d80	?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+00633f10	?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeBoastUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+00633ff0	?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeQuickAccessMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 00634160	?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z	MATCH	HasMode
 00634470	?UninitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	UninitModeChargeQuickAccess
 00634870	?ResetModes@CPlayer@@QAEXXZ	RELOCATION_MATCH	ResetModes
-006355d0	?InitModeZTarget@CPlayer@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	InitModeZTarget
+006355d0	?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 006359c0	?InitModeClickPastText@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	InitModeClickPastText
-00636480	?InitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	InitModeLightning
-006366b0	?UninitModeLightning@CPlayer@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	UninitModeLightning
+00636480	?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+006366b0	?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeLightning@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 00636e50	?InitModes@CPlayer_Methods@@QAEXXZ	RELOCATION_MATCH	InitModes
 00636e90	?InitModeViewHero@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z	RELOCATION_MATCH	InitModeViewHero
 00637140	?Get@T@@QAEHXZ	MATCH	sub_00637140
@@ -8158,7 +8158,7 @@ address	symbol	status	leaf_given
 006a6ab0	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThingPhysical@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 006a6b80	??0CPhysicsMeshObject@@QAE@XZ	RELOCATION_MATCH	??0CPhysicsMeshObject@@QAE@XZ	006a6b80 | ??0CPhysicsMeshObject@@QAE@XZ | RELOCATION_MATCH | ??0CPhysicsMeshObject@
 006a6ba0	??_GCPhysicsMeshObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsMeshObject@@UAEPAXI@Z	006a6ba0 | ?ScalarDeletingDestructor@CPhysicsMeshObject@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
-006a6f50	??RCThingFilter_HasPhysicsMesh@@QBE_NPAVCThing@@@Z	MATCH	??RCThingFilter_HasPhysicsMesh
+006a6f50	??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_HasPhysicsMesh@@QBE_NABVCThing@@@Z
 006a7020	??RCThingFilter_IsWithinZRange@@QBE_NPAVCThing@@@Z	MATCH	??RCThingFilter_IsWithinZRange
 006a7050	??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_RadiusIntersectsInfiniteLine@@QBE_NABVCThing@@@Z
 006a70b0	??RCThingFilter_HasDefGlobalIndex@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_HasDefGlobalIndex
@@ -8174,15 +8174,15 @@ address	symbol	status	leaf_given
 006a7580	_Cons_val_pair_morph_d@4	RELOCATION_MATCH	_Cons_val_pair_morph_d@4
 006a75b0	??RCThingFilter_MarkerHasProperty@@QAE_NPAVCThingMarker@@@Z	MATCH	??RCThingFilter_MarkerHasProperty@
 006a75d0	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z	MATCH	??RCThingFilter_AICreatureHasProperty
-006a7640	??RCThingFilter_IsNavLineOfSightToThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsNavLineOfSightToThing
+006a7640	??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsNavLineOfSightToThing@@QBE_NABVCThing@@@Z
 006a7700	??RCThingFilter_In2DRangeLimit@@QBE_NPAVCThing@@@Z	MATCH	??RCThingFilter_In2DRangeLimit
-006a7780	??RCThingFilter_In3DRange@@QBE_NPAVCThing@@@Z	MATCH	??RCThingFilter_In3DRange
+006a7780	??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_In3DRange@@QBE_NABVCThing@@@Z
 006a78d0	??RCThingFilter_CanSeeEachOther@@QBE_NABVCThingCreatureBase@@@Z	RELOCATION_MATCH	??RCThingFilter_CanSeeEachOther
 006a7960	??RCThingFilter_InRegion@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_InRegion
 006a7990	??RCThingFilter_InArea@@QBE_NPAVCThing@@@Z	MATCH	??RCThingFilter_InArea
 006a7a40	?Cons_val@@YIXPAUAlloc@@PAUPair@@1@Z	RELOCATION_MATCH	CEntry>_const&>
 006a7a80	??RCThingFilter_IsInBuilding@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsInBuilding
-006a7ab0	??RCThingFilter_CanBeUsedAsCover@@QAE_NPAVCThing@@@Z	MATCH	??RCThingFilter_CanBeUsedAsCover@
+006a7ab0	??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_CanBeUsedAsCover@@QBE_NABVCThing@@@Z
 006a7ad0	??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_MakesLineWithPosInDirectionOfLine
 006a7c00	?op@@YI_NPAVCThingFilter_HasInstantiationName@@PAXPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_HasInstantiationName@
 006a7eb0	??RCThingFilter_IsNotList@@QBE_NPBVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsNotList
@@ -8192,12 +8192,12 @@ address	symbol	status	leaf_given
 006a80e0	??RCThingFilter_IsPerceivingThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsPerceivingThing
 006a81f0	??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_NoiseCameFromThing
 006a8240	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_NoiseCanBeHeardFromPosition
-006a8300	??RCThingFilter_CanCollideWithThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CanCollideWithThing
+006a8300	??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CanCollideWithThing@@QBE_NABVCThing@@@Z
 006a8370	??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CanCollideOrInteractWithThing
 006a8450	??RCThingFilter_IsPerceptible@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsPerceptible
 006a84b0	??RCThingFilter_HasBeenDiscovered@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_HasBeenDiscovered
-006a84f0	??RCThingFilter_IsTargetable@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsTargetable
-006a8560	??RCThingFilter_HasScriptedControl@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	operator
+006a84f0	??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsTargetable@@QBE_NABVCThing@@@Z
+006a8560	??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z
 006a8630	??RCThingFilter_IsAwareOfThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsAwareOfThing
 006a8710	??0CThingFilter_IsNavLineOfSightToThing@@QAE@ABVCThing@@@Z	RELOCATION_MATCH	??0CThingFilter_IsNavLineOfSightToThing
 006a8880	??RCThingFilter_IsRelatedTo@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsRelatedTo
@@ -11858,7 +11858,7 @@ address	symbol	status	leaf_given
 007fcd00	?AssignTarget_007fcd00@CClass_007fcd00@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_007fcd00
 007fce10	??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z	RELOCATION_MATCH	GetEvent
 007fd580	?UpdateAdditionalImpulse@CTCDPhysicalObstruction@@AAEXXZ	RELOCATION_MATCH	?UpdateAdditionalImpulse@CTCDPhysicalObstruction@@AAEXXZ
-007fd830	??RCThingFilter_IsWithinArea@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsWithinArea
+007fd830	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z
 007fda20	??RCThingFilter_IsAffectedByObstructions@?A0x3cd3fb68@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsAffectedByObstructions@
 007fdb10	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	RELOCATION_MATCH	allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
 007fde00	?IsTimeToSummon@CTCAISummon@@ABE_NXZ	RELOCATION_MATCH	?IsTimeToSummon@CTCAISummon@@ABE_NXZ
@@ -16245,7 +16245,7 @@ address	symbol	status	leaf_given
 0090c7e0	?GetTimeToInitiate@CAIStateGroup_MinionGossip@@MBEJXZ	MATCH	?GetTimeToInitiate@CAIStateGroup_MinionGossip@@MBEJXZ
 0090c7f0	?GetTimeToRespond@CAIStateGroup_MinionGossip@@MBEJXZ	MATCH	?GetTimeToRespond@CAIStateGroup_MinionGossip@@MBEJXZ
 0090c800	?InitStateGroup@CAIStateGroup_MinionGossip@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	?InitStateGroup@CAIStateGroup_MinionGossip@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
-0090c870	??0CThingFilter_IsValidGossipee@@QAE@PAVCThingAICreature@@@Z	RELOCATION_MATCH	??0CThingFilter_IsValidGossipee
+0090c870	??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z	RELOCATION_MATCH	??0CThingFilter_IsValidGossipee@@QAE@ABVCThingAICreature@@@Z
 0090ca60	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ
 0090dea0	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0090e090	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z	RELOCATION_MATCH	FindMostRecentMessage
@@ -18346,7 +18346,7 @@ address	symbol	status	leaf_given
 009f19a0	?CompressIntoBuffer@CGameEventPackageSet@@QBEJPAE@Z	MATCH	CompressIntoBuffer
 009f1a80	??0CGameEventPackageSet@@QAE@XZ	RELOCATION_MATCH	??0CGameEventPackageSet
 009f1c80	?GetSizeVal@?A0x08693d4c@@YIIPBD0@Z	RELOCATION_MATCH	?GetSizeVal@
-009f2310	??1CMemoryAllocator@@QAE@XZ	RELOCATION_MATCH	??1CMemoryAllocator
+009f2310	??1CMemoryAllocator@@IAE@XZ	RELOCATION_MATCH	??1CMemoryAllocator@@IAE@XZ
 009f2390	?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z	RELOCATION_MATCH	GetAllocationSize
 009f2660	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ	RELOCATION_MATCH	ConsolidateFreeAreas
 009f26b0	?ClearPerformanceStats@@YIXPAVCMemoryAllocator@@@Z	RELOCATION_MATCH	ClearPerformanceStats
@@ -19263,7 +19263,7 @@ address	symbol	status	leaf_given
 00a420e0	?Sort@CVectorMap_T_12_00a420e0@@QAEXXZ	RELOCATION_MATCH	?Sort@CVectorMap_T_12_00a420e0@
 00a42100	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
 00a42140	?Initialise@CPlane@@QAE_NABVC3DVector@@M@Z	MATCH	Initialise
-00a422c0	?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z	RELOCATION_MATCH	GetIntersectionWithLine
+00a422c0	?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z	RELOCATION_MATCH	?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z
 00a42790	?CLipSyncDataBank_GetDataFormatVersion@@YIHXZ	MATCH	GetDataFormatVersion
 00a427c0	?IsDiskFile@CLipSyncDataBank@@MAE_NKK@Z	MATCH	?IsDiskFile@CLipSyncDataBank@@MAE_NKK@Z
 00a427e0	?GetEnumerationType@CLipSyncDataBank@@MBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEnumerationType@CLipSyncDataBank
@@ -19648,7 +19648,7 @@ address	symbol	status	leaf_given
 00a66ae0	??_GCKeyboard@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00a66b00	?EventScanEnd@CMouse@@QBEXAAVCInputEventScanInfo@@@Z	MATCH	EventScanEnd
 00a66b10	?M@C00a66b10@@QAEXXZ	MATCH	EmptyEventStore
-00a66b60	?GetEventFromStore@CMouse@@QAEPAVCInputEvent@@K@Z	MATCH	GetEventFromStore
+00a66b60	?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z	MATCH	?GetEventFromStore@CMouse@@IBEPBVCInputEvent@@K@Z
 00a66b70	?EventScanStart@CMouse@@QBE_NAAVCInputEventScanInfo@@AAVCInputEvent@@@Z	MATCH	EventScanStart
 00a66c00	?ClearAllMaintainedEvents@CMouse@@QAEXXZ	RELOCATION_MATCH	?ClearAllMaintainedEvents@CMouse@@QAEXXZ
 00a66c20	?UpdateMaintainedEvents@CMouse@@IAEXXZ	RELOCATION_MATCH	?UpdateMaintainedEvents@CMouse@@IAEXXZ
@@ -28692,3 +28692,7 @@ address	symbol	status	leaf_given
 0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	MATCH	?Delete@CIVCountedPointeeBase@@UBEXXZ
 009ea230	??_GCGenericVar@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGenericVar@@UAEPAXI@Z
 00478827	?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z
+00635840	?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+00635a50	?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+00635bf0	?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+006a7410	??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z

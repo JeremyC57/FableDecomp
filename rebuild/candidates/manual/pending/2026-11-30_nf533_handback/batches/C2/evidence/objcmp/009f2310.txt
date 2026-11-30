@@ -1,0 +1,4 @@
+graded False ??1CMemoryAllocator@@QAE@XZ -> ??1CMemoryAllocator@@IAE@XZ
+leaf_raw_equal True leaf_masked_equal True 116 116
+DEF ??1CMemoryAllocator@@IAE@XZ - -> strong/code
+DEF ??1CMemoryAllocator@@QAE@XZ strong/code -> -

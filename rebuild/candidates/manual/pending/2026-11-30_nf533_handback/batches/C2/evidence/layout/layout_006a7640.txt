@@ -1,0 +1,15 @@
+== HEAD CThingFilter_IsNavLineOfSightToThing
+         0 | class CThingFilter_IsNavLineOfSightToThing
+         0 |   C3DVector * Pos
+         4 |   CTCCreatureNavigation * PTCNav
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsNavLineOfSightToThing
+         0 |   struct std::unary_function<class CThing, _Bool> (base) (empty)
+         0 |   const C3DVector * Pos
+         4 |   CTCCreatureNavigation * PTCNav
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

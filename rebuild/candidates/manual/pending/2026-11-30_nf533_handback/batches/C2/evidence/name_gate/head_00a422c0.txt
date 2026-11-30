@@ -1,0 +1,4 @@
+00a422c0 CPlane::GetIntersectionWithLine RELOCATION_MATCH
+FAIL 00a422c0 self   split_fixable    ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0AAV2@@Z   [landed: ?GetIntersectionWithLine@CPlane@@QBE_NABVC3DVector@@0PAV2@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CPlane: #include "engine/CPlane.h"
+NAME_GATE FAIL (2)

@@ -1,5 +1,5 @@
 // CPlayer::InitModeFirstPersonTargeting(EPlayerMode, CProcessedInput*) -- attach the first-person targeting input processes and, for a living hero, put its creature mode manager into mode 25 (unless already there) and push the special camera mode
-// Leaf: ?InitModeFirstPersonTargeting@CPlayer@@QAEXJPAVCProcessedInput@@@Z
+// Leaf: ?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00635A50, length 224 bytes (+ int3 padding), `ret 8`.
 // Identity: Ego_r.pdb `?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z` (a
@@ -19,7 +19,7 @@
 #include "engine/CPlayer.h"
 #undef CPlayer
 
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z)
 class CProcessedInput;
 class CTCBase;
 
@@ -65,7 +65,8 @@ class CWorld { public:
 
 class CPlayer : public CPlayerPdb { public:
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
-    void InitModeFirstPersonTargeting(EPlayerMode mode, CProcessedInput* input);
+private:
+    void InitModeFirstPersonTargeting(EPlayerMode mode, CProcessedInput* input);   // private: Ego_r / FableWin ?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z (NF533)
 };
 
 void CPlayer::InitModeFirstPersonTargeting(EPlayerMode mode, CProcessedInput* input)

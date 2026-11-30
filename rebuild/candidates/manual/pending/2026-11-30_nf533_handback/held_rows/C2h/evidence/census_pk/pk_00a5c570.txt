@@ -1,0 +1,3 @@
+# leaf ??0CSimpleMemoryPool@@QAE@KK@Z  source_a=yes  
+EQ        EQ                 00a5c5c0 b,o      pickany     19 leaf=n reach=n ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+NEQ       NEQ                00987f30 o        pickany     30 leaf=n reach=n ??_GCSimpleMemoryPool@@UAEPAXI@Z
