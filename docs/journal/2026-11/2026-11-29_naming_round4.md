@@ -941,3 +941,8 @@ The owner restated the rule: two naming agents. HP32 was stopped at its start an
 
 **NF530 landed** (2026-11-30, NF530-1..7): 5 rows from about 49 screened; agree_pdb 32,108 -> 32,113. Item 2 (copy harness) gave 0.
 The owner's order: "once naming only work is done, do the rest".
+
+**NF529 landed** (2026-11-30, NF529-1..3): 19 rows; agree_pdb 32,113 -> 32,134. The `??_E` / `??_G` destructor pool gave 15 of 93 and is
+exhausted (38 wait on ctor ports, 9 on strong-duplicate ctors, 3 are fold proofs). 0x007650D0 was pulled at landing: its base
+`NShape::CShape` is defined in a header. 0x00730C00 turned out not to be naming-only (it needs CTCDoor's `PlaySoundW` declaration, F529-4).
+NF532 took the second naming slot; NF531 keeps the P6 / P4 families at `CF` and above, NF532 those below.

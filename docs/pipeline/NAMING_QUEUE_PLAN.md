@@ -137,6 +137,7 @@ checks and rulings. In short:
 | 2026-11-30 | NF526 | P1 (HP30 screen) | 8 | five Def ??_G (yes pairs 5 of 41: 14 abstract, 15 no vftable emission, 3 leaf differs, 3 held, 1 false) + three stat-bar binders; NF526-1..3 |
 | 2026-11-30 | NF528 | P1 (opt-in pairs) | 16 | 0x004784E4 Transfer + 15 ??_G harness rows (15 of 161 opt-in pairs; pool exhausted); NF528-1..3 |
 | 2026-11-30 | NF530 | naming (slot-named respells) | 5 | 4 slot-named selves + 0x00458C66; screen 32 targets -> 12 pass; copy-harness item 0 of 17; NF530-1..7 |
+| 2026-11-30 | NF529 | naming (carried rows + ??_E / ??_G pool) | 19 | NCameraModes / CGenericVar ??_G (I1), 0x008571A0 slot-8 self (I2), 15 ??_G header ports (destructor pool 15 of 93, exhausted: 38 wait on P7, 9 strong-duplicate ctors, 3 fold proofs); 0x007650D0 pulled at landing (header defines its base); NF529-1..3 |
 | 2026-11-30 | NF525 | naming / 3 | 9 | I2 + I3 (NF524) and P1 (port_onto_header calibration, 4 of 4); PORT_SCREEN: 532 pairs -> 322 candidates, 118 T3, 64 inherited_slot; R525-1..3 |
 | 2026-11-30 | NF527 | P2 (port_onto_header) | 19 | 16 Transferable* slot selves (16 of 28), 0x004B6AA0 / 0x009A6B70 singleton twins, 0x0043B570 opt-in; R527-1..3 |
 | 2026-11-30 | HP31 | header round | 11 | six header opt-ins; 11 of 11 attempted overrides (CTCDoor, CTCStockItem, CMap, CMenuEntry, CFrontEndButton, CTCGuard); HP31-1 / HP31-2 |

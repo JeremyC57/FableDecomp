@@ -65,3 +65,10 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
   header work (69) or ctor ports (47). The naming-only pools are thinning; the largest left is NF530's slot-named self respells.
 - **Owner, 2026-11-30:** "once naming only work is done, do the rest". Naming-only pools first; then HEADER_QUEUE rounds, P7 ctor
   ports and the rest, without waiting to be asked again.
+- **`??_E` / `??_G` destructor pool (NF529 item 2):** 15 rows from 93, and the pool is exhausted. Of the 70 not ported:
+  - 38 emit no vftable, because the class's ctors are out of line (P7);
+  - 9 hit a strong duplicate ctor (HEADER_QUEUE, NF530-6);
+  - 3 are fold proofs (P3, NF532);
+  - the rest are abstract-class harnesses, leaf differs, size asserts and timeouts.
+- **Naming-only pools left:** P6 / P4 (NF531 takes `klass >= "CF"`, NF532 below) and P3. When both report a batch under 15 rows, the
+  header rounds start.

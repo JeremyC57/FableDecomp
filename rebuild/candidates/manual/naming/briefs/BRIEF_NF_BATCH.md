@@ -1419,3 +1419,18 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Finding:** the tracker's `is_std` treats any spelling containing `@std@@` as std, including one where std appears only in a
     template argument (`?LowerBound@?$CVectorMap@...@std@@...`). agree_std is overcounted by an unmeasured amount. A registered line
     wins over that test (the registry is read first).
+- **NF529 (2026-11-30; coordinator via the advisor):**
+  - **NF529-1:** no two-target (R525-2), and `~set` is never picked by preference. One image cannot hold one pick-any symbol at two
+    addresses, so 0x0052E050 and 0x0052E1E0 are two symbols. Check whether the two copies differ in relocation targets: a difference names
+    the instantiation. 0x0052E2F0 lands only when its new object defines the copy, pk reads it EQ at 0x0052E1E0 (NF530-1), and the
+    spelling is not the one bound to 0x0052E050. Held until then.
+  - **NF529-2:** the 7 other-spelling slot pairs of I1 are not added (R527-1). They go to NF532 with F529-7: 0x0056E2F0 UAE -> MAE and the
+    five CGenericVar `Init` rows 0x009EA190-0x009EA210.
+  - **NF529-3:** 0x00AA7440, 0x00B38870 and 0x00BA92B0 stay held until a fold line exists. Without one, the second spelling turns an
+    agree_pdb address into a split. They are P3 fold proofs under RP-8 (both names in a PDB set; the destructor bodies byte- and
+    relocation-equal) and start NF532's five-pair sample.
+  - **Shared-header check at landing:** 0x007650D0 (`??_GCTrack@NShape@@`) was pulled from I1. Its base `NShape::CShape` is defined in
+    `engine/NShape_CClosedShapeBase.h`, so a row-local CShape model breaks the shared-header rule; the row goes to NF532 to port onto the
+    header. The two NCameraModes rows stay: no header defines their direct base `NCameraModes::CCameraPointModeBase`.
+  - **Measured:** the `??_E` / `??_G` destructor pool gave 15 rows from 93, and it is exhausted. Most misses wait on ctor ports (P7: 37
+    rows) or a header declaration. 0x00730C00 was not a naming-only row: it needs CTCDoor's `PlaySoundW` declaration (F529-4).
