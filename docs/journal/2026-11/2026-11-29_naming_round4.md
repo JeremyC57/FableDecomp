@@ -946,3 +946,8 @@ The owner's order: "once naming only work is done, do the rest".
 exhausted (38 wait on ctor ports, 9 on strong-duplicate ctors, 3 are fold proofs). 0x007650D0 was pulled at landing: its base
 `NShape::CShape` is defined in a header. 0x00730C00 turned out not to be naming-only (it needs CTCDoor's `PlaySoundW` declaration, F529-4).
 NF532 took the second naming slot; NF531 keeps the P6 / P4 families at `CF` and above, NF532 those below.
+
+**NF531 landed** (2026-11-30, NF531-1..3): 14 rows; agree_pdb 32,134 -> 32,148. P6 slot forwarders on a family whose landed siblings
+already use the engine header went 9 of 9. The P4 `_Methods` shape is dead as a rename (0 of 16). NF531 stopped on budget, so NF533
+took over its half. NF531-1 narrows NF303 Q2: a full-gate port may gain the compiler's `/alternatename` line when nothing defines or binds
+its right-hand side.

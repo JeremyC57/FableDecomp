@@ -1434,3 +1434,22 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     header. The two NCameraModes rows stay: no header defines their direct base `NCameraModes::CCameraPointModeBase`.
   - **Measured:** the `??_E` / `??_G` destructor pool gave 15 rows from 93, and it is exhausted. Most misses wait on ctor ports (P7: 37
     rows) or a header declaration. 0x00730C00 was not a naming-only row: it needs CTCDoor's `PlaySoundW` declaration (F529-4).
+- **NF531 (2026-11-30; coordinator via the advisor):**
+  - **NF531-1:** NF303 Q2 stands (a `.drectve` change is T3 work, never a rename), and this narrows it. A full-gate port may gain a
+    compiler-emitted `/alternatename` line when:
+    - the declaration is already in the shared header;
+    - nothing in the table or `rebuild/src` defines or binds the line's right-hand side;
+    - no `drectve unit` T3 line names the callee.
+    0x00478827 (I1b) qualifies: its right-hand side is `?Transfer@CPersistContext@@QAEXAAW4EHeroAbility@@@Z`. The landed 0x00469AB3
+    carries the same line from land1011by; that is a byte precedent, not a ruling.
+  - **NF531-2:** a row-local view truncated short of the header class becomes that class (the port itself) when:
+    - the header's size is asserted or retail-proven;
+    - no touched member changes offset;
+    - no row depends on `sizeof` (new, copy, arrays).
+    P6a's 12 -> 16 bytes qualifies: `CScriptGameResourceObjectScriptedThingBase.h` asserts 0x10, and +0x08 is equal.
+  - **NF531-3:** 0x009F2EC0 / 0x009F2F10 stay held. An EQ pick-any copy does not remove a duplicate definition (NF530-6). Open question
+    (HEADER_QUEUE): can the landed 0x009F2E20 itself emit the header's inline Uninitialise and read EQ? If it can, the three rows are one
+    naming unit that links with 0 added; if not, a declare-only opt-in.
+  - **Measured:** the P4 `_Methods` shape is dead as a rename (0 of 16 compiled without the class's retail opt-in); those rows go to P5a.
+    P6 slot forwarders on a family whose landed siblings are on the header gave 9 of 9 (P6a). Name gate: 0x009F9DE0 keeps a LOCAL_CLASS
+    (IDirect3DTexture9) HEAD also had, FAIL(3) -> FAIL(1), "no worse" (R489-2); DEBT.

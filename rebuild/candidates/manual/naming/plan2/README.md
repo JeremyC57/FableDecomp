@@ -72,3 +72,6 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
   - the rest are abstract-class harnesses, leaf differs, size asserts and timeouts.
 - **Naming-only pools left:** P6 / P4 (NF531 takes `klass >= "CF"`, NF532 below) and P3. When both report a batch under 15 rows, the
   header rounds start.
+- **NF531:** P6a (slot forwarders whose landed siblings already sit on the engine header) gave 9 of 9, so the selector for P6 is now
+  "a landed sibling on the header", largest family first. The P4 `_Methods` shape gave 0 of 16 as a rename; those rows (F531-4, 12
+  listed) move to P5a. NF531 stopped on budget, not the stop rule, so the `klass >= "CF"` half continues with NF533.
