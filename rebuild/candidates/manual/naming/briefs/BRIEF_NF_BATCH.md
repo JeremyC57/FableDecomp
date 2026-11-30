@@ -1600,3 +1600,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     and the anonymous placement-new helper; no gained `??_G` / `??1` / `??_7` reads NEQ at a table address (else NF536-1: pull); and no
     owner's `// Leaf:` is the same ctor spelling as its partner's new self (one name, one address).
   - **F539-5's three rows** (0x00A64C10, 0x007BA4F0, 0x0099BDB0) were left unprobed by three agents: HOLDS, no longer re-issued.
+- **NF541 (2026-11-30; coordinator via the advisor):**
+  - **NF541-1: no; U3 lands in form G.** NF536-3 governs spellings that enter the binding table. A callee of a non-leaf pick-any copy
+    (here `_M_fill_insert`, called by the two-argument `resize` copy) enters none. Checks: no `_M_fill_insert` line in TABLE_CHANGES or the
+    derived adds, and the landing's own pk reads the two-argument `resize` EQ at 0x00656F6D and `??_G` EQ at 0x006548A5. The `??1` thunk at
+    0x00A01C10 is NF540-6's debt (compared with 0x00645F8D's copy).
+  - **NF541-2: decided per row by the HP31-1 objdump compare** on the lander's objects (selfs from `self_symbols.tsv`): identical, or only
+    swapped `leafref n / reach n` helpers, lands.
+  - **NF541-3: the units stay.** Each unrecorded relocation pair is classified: a symbol equal to its target's self, with multi-target
+    unchanged, is added under R495-2 (as NF538 P4 and NF540 W3); another spelling stays unapplied (RHP25-5) with a DEBT line.
+  - **T3 reading:** land_check's own `t3_mentions()` (columns 2 and 3, where column 3 can be reason text); a hit the unit does not
+    answer is pulled and restored (R505-1).
+  - **The below-`CF` half is not exhausted:** NF541's header-tested screen ported 21 of 23, so the owner's test (no candidates, or a batch
+    under 15) is not met. The 40-row screen line in NF541 / NF542's briefs is withdrawn; the stop rule is the owner's.

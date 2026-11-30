@@ -780,6 +780,7 @@ date	account	item	kind	status	note
 2026-11-30	A	NF538 naming-only explicit list below CF: R1 0x00761F40 (NF532-1 form), 0x00B2AE60 unit, F536-8 + registered-over-PDB scan, NF534 screen singles	naming	done	agent NF538
 2026-11-30	A	NF539 naming-only explicit list at CF and above: 0x0055EF00 (HP31-1), 0x006238A0 + sort helpers, AddResource binders, NF537 item-4 pool, registered-over-PDB leads >= CF	naming	done	agent NF539
 2026-11-30	A	NF540 naming-only explicit list below CF: 0x007634E0 ~CShape, CDraw resize unit (0x00657037), 0x00B50C80 / 0x00550A70, F538-7/8 screen passes, registered-over-PDB leads < CF	naming	done	agent NF540
-2026-11-30	A	NF541 naming below CF, screen first: U2 resize probes (0x00657037), 0x00BB6B50 own respell, the W3 owner plain-inline probe (after NF540 lands), screened P4/P6 pool	naming	claimed	agent NF541
+2026-11-30	A	NF541 naming below CF, screen first: U2 resize probes (0x00657037), 0x00BB6B50 own respell, the W3 owner plain-inline probe (after NF540 lands), screened P4/P6 pool	naming	done	agent NF541
 2026-11-30	A	NF542 naming at CF and above, screen first: F539-7 strong-definer holds, F539-4/5/8, NF539-1 pulled rows, screened P4/P6 pool	naming	done	agent NF542
 2026-11-30	A	NF543 naming at CF and above from NF542 screen: clean singles, other-definer units, the SwapInPlayerToMainPlayer candidate, the CNavQuadTreeNode unit	naming	claimed	agent NF543
+2026-11-30	A	NF544 naming below CF: NF541 unprobed screen passes, the GetTimeToBlendIn unit, P5a rows onto existing headers	naming	claimed	agent NF544
