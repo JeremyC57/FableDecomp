@@ -783,5 +783,6 @@ date	account	item	kind	status	note
 2026-11-30	A	NF541 naming below CF, screen first: U2 resize probes (0x00657037), 0x00BB6B50 own respell, the W3 owner plain-inline probe (after NF540 lands), screened P4/P6 pool	naming	done	agent NF541
 2026-11-30	A	NF542 naming at CF and above, screen first: F539-7 strong-definer holds, F539-4/5/8, NF539-1 pulled rows, screened P4/P6 pool	naming	done	agent NF542
 2026-11-30	A	NF543 naming at CF and above from NF542 screen: clean singles, other-definer units, the SwapInPlayerToMainPlayer candidate, the CNavQuadTreeNode unit	naming	done	agent NF543
-2026-11-30	A	NF544 naming below CF: NF541 unprobed screen passes, the GetTimeToBlendIn unit, P5a rows onto existing headers	naming	claimed	agent NF544
+2026-11-30	A	NF544 naming below CF: NF541 unprobed screen passes, the GetTimeToBlendIn unit, P5a rows onto existing headers	naming	done	agent NF544
 2026-11-30	A	NF545 naming at CF and above: P5a class moves from the NF542 screen, header-taking drops, other-definer units, F543-4 / F543-5	naming	claimed	agent NF545
+2026-11-30	A	NF546 naming below CF: P5a rows onto existing headers from the NF544 screen, NF544 item-1 ports	naming	claimed	agent NF546

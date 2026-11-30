@@ -1626,3 +1626,7 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     is like for like.
   - **NF537-1 progress:** NF543's same-path, two-content compile shows the `?A0x` hash does not follow the content. Two compiles remain:
     the same file in two directories, and two basenames in one directory.
+- **NF544 (2026-11-30; coordinator):**
+  - **NF544-1: lands (NF535-5, as NF543-2).** E1's row-local CActionEventBase fields +0x0C / +0x10 become `CThingCreatureBase*` /
+    `CGameCameraManager*`, which is what `engine/NCreatureActionEvents.h` declares (PThing, PCameraManager); no member added or moved,
+    no vfptr or sizeof change. A row-local retype that agrees with the engine header is a respell; one that disagrees is header-lane work.
