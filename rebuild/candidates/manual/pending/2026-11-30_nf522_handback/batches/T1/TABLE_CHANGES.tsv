@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?LongToWideString@@YI?AVCWideString@@J@Z	00405f00	00646010	GONE: 0x00646010 now binds ?GFIntToWideString@@YI?AVCWideString@@J@Z, already recorded under witness 0x00558170 (NF517: a duplicate, not added)
+rewitness	??1CTemporaryBuffer@@QAE@XZ	00a98910	00be8920	the witness 0x00BDE860 now binds ??1CTemporaryBuffer@@UAE@XZ; the landed 0x00BE8920 object (fresh HEAD compile, tc_be89; row grade DIFFER 328 v 365) still emits U ??1CTemporaryBuffer@@QAE@XZ through include/candidates/landscape_background_patch_compressed.h (T3 3241), so the pair stays with a new witness (R495-2); ruling R522-6
+delete	?FinishAction@CCombatActionBase@@UAEXXZ	00859a20	008e6940	GONE: 0x008E6940 now binds ?FinishAction@CCombatActionBase@@MAEXXZ, already recorded under witness 0x008BA140

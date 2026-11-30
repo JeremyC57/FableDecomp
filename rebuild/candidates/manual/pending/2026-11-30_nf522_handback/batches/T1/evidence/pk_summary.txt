@@ -1,0 +1,3 @@
+00646010	H copies=5 neq=0 | N copies=5 neq=0	OK	leaf ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+00bde860	H copies=10 neq=1 | N copies=10 neq=1	OK	leaf ?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+008e6940	H copies=7 neq=0 | N copies=7 neq=0	OK	leaf ?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ

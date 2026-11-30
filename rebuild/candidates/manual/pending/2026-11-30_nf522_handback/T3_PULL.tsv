@@ -1,0 +1,4 @@
+binder	T3_line	source	column2	note
+0x00646010	T3:404	nf296	0x00405f00	R521-3: the line records the same respell (LongToWideString -> GFIntToWideString, "Left: 0x00646010 (skipped-held: NF295 entry)"); batch T1 row 0x00646010 answers it: close it at landing (0x00405F00 split_fixable -> agree_pdb expected)
+0x00BDE860	T3:3241	nf377	0x00A98910	R505-1 pull and restore: batch T1 row 0x00BDE860 now binds ??1CTemporaryBuffer@@UAE@XZ (answers that binder); restore the line with 0x00BE8920 (through include/candidates/landscape_background_patch_compressed.h) as the one binder left
+0x008E6940	T3:3100	nf374	0x00859A20	R499-8 match on the target only (tag nf374, address 0x00859A20): the line names binders 0x00865E20 / 0x0085BAF0, not 0x008E6940; restore unchanged (batch T1 narrows 0x00859A20 by one spelling, the split stays)

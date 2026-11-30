@@ -1,0 +1,5 @@
+== HEAD
+      1 (??1CTemporaryBuffer@@QAE@XZ)
+      1 (?FinishAction@CCombatActionBase@@UAEXXZ)
+      1 (?LongToWideString@@YI?AVCWideString@@J@Z)
+== new

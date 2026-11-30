@@ -1,0 +1,7 @@
+NF522 T1 definer link, stated before the run (R504-8 / RHP8-6):
+- objects: HEAD (wd_T1h) or new (wd_T1n) objects of the three rows, plus fresh HEAD objects of the three target rows that define the
+  new names (tc_T1def: 0x00405F00 ?GFIntToWideString@@YI?AVCWideString@@J@Z, 0x00A98910 ??1CTemporaryBuffer@@UAE@XZ,
+  0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ; each a strong T definition).
+- expected HEAD: 0 duplicates; the three OLD names (?LongToWideString, ??1CTemporaryBuffer QAE, ?FinishAction UAE) unresolved (no definer).
+- expected new: 0 duplicates; the three new names resolved by the target objects; the old names gone; no new unresolved name.
+- plant: a copy of the new 0x00646010 object (deflink506: 1 strong non-COMDAT external definition, its self): +1 duplicate exactly.

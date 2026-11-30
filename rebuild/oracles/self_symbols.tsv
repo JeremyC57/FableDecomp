@@ -6875,7 +6875,7 @@ address	symbol	status	leaf_given
 00645ce9	?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	RELOCATION_MATCH	?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z
 00645f2e	?DrawChangeText@CStatBar@NPlayerGui@@IAEXABVC2DVector@@ABVCWideString@@ABVCRGBColour@@@Z	RELOCATION_MATCH	?DrawChangeText@CStatBar@NPlayerGui@@IAEXABVC2DVector@@ABVCWideString@@ABVCRGBColour@@@Z
 00645f8d	?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	ClearGraphics
-00646010	?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	RELOCATION_MATCH	DrawStatBarOnLeft@CCrimeStatBar
+00646010	?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	RELOCATION_MATCH	?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
 0064639c	?RemoveThing@CPlayerGuiThingList_0064639c@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	RemoveThing
 006463f0	?DetachTarget@@YIXPAUS@@@Z	RELOCATION_MATCH	DetachTarget
 006463ff	?Update@CQuestInfoElementBar@@QAE_NXZ	RELOCATION_MATCH	Update
@@ -15320,7 +15320,7 @@ address	symbol	status	leaf_given
 008e60d0	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	RELOCATION_MATCH	allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
 008e6780	?Initialise@CCreatureAction_CastStrengthMultiStrike@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_CastStrengthMultiStrike
 008e6880	??0CCreatureAction_CastStrengthBerserk@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastStrengthBerserk@
-008e6940	?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ	RELOCATION_MATCH	FinishAction
+008e6940	?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
 008e6a70	??0CCreatureAction_CastStrengthMultiStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	RELOCATION_MATCH	??0CCreatureAction_CastStrengthMultiStrike@
 008e6de0	?PerformAction@CCreatureAction_CastStrengthBerserk@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_CastStrengthBerserk@@UAEXXZ
 008e6df0	?PerformAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
@@ -28667,3 +28667,4 @@ address	symbol	status	leaf_given
 00464b8a	?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z
 0047989b	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z
 004e6248	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z
+00bde860	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	RELOCATION_MATCH	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z

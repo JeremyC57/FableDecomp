@@ -1,0 +1,4 @@
+address	head_fail	new_fail	gone	added	verdict
+00646010	15	13	FAIL X +10a   split_fixable    ?LongToWideString@@YI?AVCWideString@@J@Z   [landed: ?GFIntToWideString@@YI?AVCWideString@@J@Z] | FAIL RELOC_NAME: ?LongToWideString@@YI?AVCWideString@@J@Z -> X labelled '_global::GFIntToWideString'		NO_WORSE
+00bde860	1	1			NO_WORSE
+008e6940	28	27	FAIL X +117   split_fixable    ?FinishAction@CCombatActionBase@@UAEXXZ   [landed: ?BaseFinishAction@CCreatureAction_Base@@QAEXXZ,?CreatureAction_FinishAction_Ba		NO_WORSE

@@ -2953,7 +2953,6 @@ _SpiritHelper	00694d10	008545f0
 ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	0085adb0
 ?Destroy_0085b090@@YIXPAX@Z	0085b090	0085b250
 ??_7CCreatureActionHeroRunningStop@@6B@	012767ec	0085bd20
-?FinishAction@CCombatActionBase@@UAEXXZ	00859a20	008e6940
 ??_7CCombatAction_ControlledStrafeJump@@6B@	01276974	0085c360
 ??_7CPhysicsLeaf_0085ca40@@6B@	01276aec	0085ca40
 ??_7CThingMap@NThingMap@@6B@	01276b00	0085d370
@@ -19557,7 +19556,6 @@ _floor0_map_lazy_init@12	00ca36e0	00ca39c0
 ?Reset@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXPAVCLightInfo@CTCLight@@@Z	00641eb0	00641020
 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	00646010
 ?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z	0048da62	00646010
-?LongToWideString@@YI?AVCWideString@@J@Z	00405f00	00646010
 ?GetPCriteriaString@CSoundMap@@QBEPBVCDefString@@ABVCCharString@@@Z	0069d090	00698a30
 ??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	0079bd80	008bc1a0
 ??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@@Z	008bd880	008bc1a0
@@ -34710,7 +34708,7 @@ _time	00bfed22	008405f0
 ?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasDefGlobalIndex@@AAUCCreatureVector@@@Z	008e3eb0	00977b10
 ?SetHelperCreature@CTCBoss@@QAEXAAVCThingAICreature@@@Z	007af310	00977b10
 ??0CTemporaryBuffer@@QAE@KPAVCHandleBasedMemoryPool@@PAVCScratchBuffer@@@Z	00a98860	00a99510
-??1CTemporaryBuffer@@QAE@XZ	00a98910	00bde860
+??1CTemporaryBuffer@@QAE@XZ	00a98910	00be8920
 ?LoadAnimFile@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VC3DAnimFile@@@@AAVCDataInputStream@@@Z	00a99420	00a99510
 ?EnableXBoxShaderConstants@CRenderManagerCore@@QAEX_N@Z	00a0aa20	00987fe0
 ??_7CMovableResourceMemoryPool@@6B@	0129d6a0	00a62e20

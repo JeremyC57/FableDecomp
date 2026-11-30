@@ -1,0 +1,7 @@
+# leaf ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+# leaf ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z  source_a=yes  
+NEQ	NEQ	0048d940	c	pickany	54	58	n	n	?GFFloatToLongFloor@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z

@@ -1,0 +1,13 @@
+Expected tracker moves for batch T1 (stated before the dry run):
+- 0x00405F00 split_fixable -> agree_pdb (2 spellings -> 1; ?LongToWideString gone; T3 line 404 answered)
+- 0x00A98910 split_fixable -> agree_pdb (2 -> 1; ??1CTemporaryBuffer@@QAE@XZ gone)
+- 0x00859A20 split_fixable stays split_fixable (7 -> 6 spellings: ?FinishAction@CCombatActionBase@@UAEXXZ gone; 5 other binders remain): narrowing, not a new split
+- binders 0x00646010 (agree_unverified), 0x00BDE860 (agree_pdb), 0x008E6940 (agree_pdb): unchanged
+- agree_pdb +2; 0 new splits
+
+REVISED before the second tracker run (B2), after the old-spelling emitter census: 0x00BE8920 still emits ??1CTemporaryBuffer@@QAE@XZ,
+so that table line is rewitnessed (not deleted):
+- 0x00405F00 split_fixable -> agree_pdb (2 -> 1)
+- 0x00A98910 stays split_fixable (2 spellings: QAE now witnessed by 0x00BE8920, UAE self)
+- 0x00859A20 split_fixable, 7 -> 6 (UAE: no other emitter; the text census of the 107 callers finds the public-virtual form only in 0x008E6940)
+- agree_pdb +1 (31,996 -> 31,997); 0 new splits

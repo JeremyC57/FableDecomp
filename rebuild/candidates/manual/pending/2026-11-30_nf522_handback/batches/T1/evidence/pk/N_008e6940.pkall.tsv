@@ -1,0 +1,9 @@
+# leaf ?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
+# leaf ?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??B?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCSpecialAbilities@@@CThing@@QAE_NPAPAVCTCSpecialAbilities@@J@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCombat@@@CThing@@QAE_NPAPAVCTCCombat@@J@Z

@@ -1,0 +1,7 @@
+00bde860 CTemporaryBuffer -> CTemporaryBuffer: HEAD sizeof 24 vfptr True fields 5 | new sizeof 24 vfptr True fields 5 
+common named fields 5, moved 0: 
+  Data                            4 ->    4
+  MemoryPool                      8 ->    8
+  MemoryHandle                   12 ->   12
+  ScratchBuffer                  16 ->   16
+  AllocateType                   20 ->   20

@@ -44,8 +44,7 @@ class CScratchBuffer;
 extern CScratchBuffer g_ScratchBuffer;                       // 0x013CB498
 struct CTemporaryBuffer {                                    // 0x18 bytes
     CTemporaryBuffer(unsigned long size, CHandleBasedMemoryPool* pool, CScratchBuffer* scratch);   // 0x00A98860
-    ~CTemporaryBuffer();                                     // 0x00A98910
-    virtual void v00();
+    virtual ~CTemporaryBuffer();                             // 0x00A98910 (Ego_r + FableWin UAE; the one slot of vftable 0x0129DFD8)
     unsigned char*          Data;                            // +0x04
     CHandleBasedMemoryPool* MemoryPool;                      // +0x08
     long                    MemoryHandle;                    // +0x0c

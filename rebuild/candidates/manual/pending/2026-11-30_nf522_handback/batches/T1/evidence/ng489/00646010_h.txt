@@ -1,0 +1,24 @@
+00646010 NPlayerGui::CCrimeStatBar::DrawStatBarOnLeft RELOCATION_MATCH
+FAIL 00405f00 +10a   split_fixable    ?LongToWideString@@YI?AVCWideString@@J@Z   [landed: ?GFIntToWideString@@YI?AVCWideString@@J@Z]
+OK   00438010 +17c   split_fixable    ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z   [landed: ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z]
+OK   0048da62 +113   agree_pdb        ?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z
+FAIL 00646010 self   agree_unverified ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+OK   0099b510 +127   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   009bedc0 +67    agree_pdb        ?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ
+OK   009e21d0 +132   split_fixable    ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z   [landed: ?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z]
+OK   00bfea70 +100   agree_pdb        __ftol2
+OK   013b8390 +58    agree_pdb        ?GPDisplayManager@@3PAVCDisplayManager@@A
+FAIL 013b8790 +13d   split_fixable    ?g_pGameUI@@3PAUCPlayerGui@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A,?g_GlobalCountedPointer@]
+FAIL RELOC_NAME: ?LongToWideString@@YI?AVCWideString@@J@Z -> 00405f00 labelled '_global::GFIntToWideString'
+FAIL RELOC_NAME: ?g_pGameUI@@3PAUCPlayerGui@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitivePrepareInfo: #include "engine/CEnginePrimitivePrepareInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DExtentsI: #include "engine/C2DExtentsI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayManager: #include "engine/CDisplayManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFontBank: #include "engine/CFontBank.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCrimeStatBar: #include "engine/NPlayerGui_CCrimeStatBar.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCrimeStatBarDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

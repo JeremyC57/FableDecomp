@@ -1,0 +1,431 @@
+(b) standin_alias lines 284
+  header exists / include: {(False, '-'): 72, (True, 'no'): 156, (True, 'direct'): 51, (True, 'trans'): 5}
+  rows including the real header: lines 56 (direct 51, trans 5), binders 42
+  member state: {'optin': 37, '-': 19}
+   	27	0066ea46	CFadeInFadeOutBase.h	direct	optin:FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS|FABLE_RETAIL_CFADEINFADEOUTBASE_FADE|FABLE_RET	-	-	scope
+   	28	00434a00	CFadeInFadeOutBase.h	direct	optin:FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS|FABLE_RETAIL_CFADEINFADEOUTBASE_FADE	-	-	scope
+   	29	00434f60	CDisplayEngine.h	direct	optin:FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY	-	-	scope
+   	39	00445370	NPlayerGui_CDrawQuestInfo.h	direct	-	-	stale:id	scope
+   	99	0048a070	CPlayer.h	direct	optin:FABLE_RETAIL_PLAYER|FABLE_RETAIL_PLAYER_CREATECHARACTER	129,130	-	scope
+   	118	00896a30	CQuestManager.h	direct	optin:FABLE_RETAIL_CQUESTMANAGER|FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS|FABLE_R	-	-	scope
+   	121	00896a30	CQuestManager.h	direct	optin:FABLE_RETAIL_CQUESTMANAGER|FABLE_RETAIL_CQUESTMANAGER_BOASTUI|FABLE_RETAIL_CQUESTMAN	-	-	scope
+   	122	00896a30	CQuestManager.h	direct	-	-	-	scope
+   	211	00572672	CTCInventoryExperience.h	direct	optin:FABLE_RETAIL_CTCINVENTORYEXPERIENCE	-	-	scope
+   	212	00572689	CTCInventoryExperience.h	direct	optin:FABLE_RETAIL_CTCINVENTORYEXPERIENCE	-	-	scope
+   	213	00576c0b	CTCInventoryExperience.h	direct	-	-	-	scope
+   	214	00576c0b	CTCInventoryExperience.h	direct	-	-	-	scope
+   	215	00576c0b	CTCInventoryExperience.h	direct	-	-	-	scope
+   	219	008986d0	CTCHeroStats.h	direct	-	-	-	scope
+   	241	005bd8a0	CItem.h	direct	-	-	-	scope
+   	321	00967650	CIntelligentPointer.h	direct	-	-	-	scope
+   	345	0094c850	CThingCreatureBase.h	trans	optin:FABLE_RETAIL_CTHINGCREATUREBASE|FABLE_RETAIL_CTHINGCREATUREBASE_AUTOPLACENEAR	3486	-	scope
+   	415	006c04b0	CTCBuyableHouse.h	direct	optin:FABLE_RETAIL_CTCBUYABLEHOUSE|FABLE_RETAIL_CTCBUYABLEHOUSE_FRAMEUPDATE	143	-	scope
+   	423	006ce650	CGroundNavigatorExternalInterface.h	direct	-	2046,2272	-	scope
+   	482	007311f0	CTCDoor.h	direct	-	-	-	scope
+   	483	007311f0	CTCDoor.h	direct	-	-	-	scope
+   	484	00736ae0	CTCCombat.h	direct	-	-	-	scope
+   	488	00736ae0	CTCCombat.h	direct	optin:FABLE_RETAIL_CTCCOMBAT|FABLE_RETAIL_CTCCOMBAT_ABILITYLIST	-	-	scope
+   	489	00736ae0	CTCCombat.h	direct	-	-	-	scope
+   	519	0077cde0	CTCHighlightItem.h	direct	optin:FABLE_RETAIL_CTCHIGHLIGHTITEM	403,520	-	scope
+   	675	008c63a0	CCreatureAction_TrollWhackGroundBase.h	trans	optin:FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS	2054,2167,2306	-	scope
+   	711	0092a0c0	CAIStateGroup_ApprenticeHero.h	direct	optin:FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO|FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_	-	-	scope
+   	722	00942820	CAIStateGroup_WorkAtSchool.h	direct	-	-	-	scope
+   	725	00954e30	CAIStateGroup_MazeTutorialBattleRespondToLightning.h	direct	-	-	-	scope
+   	726	00958720	CAIStateGroup_MinionReactToTrespassing.h	direct	optin:FABLE_RETAIL_MINION_TRESPASS_UPDATE_PASS24	2084	-	scope
+   	727	00958cb0	CAIStateGroup_MinionReactToCrime.h	direct	optin:FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME	-	-	scope
+   	730	009635c0	CAIStateGroup_VersusEnemyBase.h	direct	optin:FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE|FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29	-	-	scope
+   	738	00968230	CAIStateGroupBase.h	trans	optin:FABLE_RETAIL_CAISTATEGROUPBASE|FABLE_RETAIL_CAISTATEGROUPBASE_FLAT_AIACTION_LOOKATPO	-	-	scope
+   	741	00968230	CAIStateGroupBase.h	trans	optin:FABLE_RETAIL_CAISTATEGROUPBASE|FABLE_RETAIL_CAISTATEGROUPBASE_FLAT_AIACTION_MOVETOPO	-	-	scope
+   	755	00994870	CBufferedFileDataOutputStream.h	direct	-	2091,2184,2323	-	scope
+   	841	00a07900	CRenderStateManager.h	direct	optin:FABLE_RETAIL_CRENDERSTATEMANAGER|FABLE_RETAIL_PASS22_RENDERSTATE_ORIGINAL_METHOD_ORD	135,136	-	scope
+   	842	00a07900	CRenderStateManager.h	direct	optin:FABLE_RETAIL_CRENDERSTATEMANAGER|FABLE_RETAIL_PASS22_RENDERSTATE_ORIGINAL_METHOD_ORD	135,136	-	scope
+   	873	00a3ac40	CCompressorZlib.h	direct	optin:FABLE_RETAIL_CCOMPRESSORZLIB|FABLE_RETAIL_CCOMPRESSORZLIB_COMPRESS_ARRAY|FABLE_RETAI	-	-	scope
+   	913	00aa8490	CChunkedFileSuperChunk.h	direct	-	-	-	scope
+   	918	00ac1160	C3DMeshFileMaterialChunk.h	direct	optin:FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK|FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS	-	-	scope
+   	919	00ac1160	C3DMeshFileMaterialChunk.h	direct	optin:FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK|FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_METHODS	-	-	scope
+   	960	00b91f50	CEngineCamera.h	direct	optin:FABLE_RETAIL_CENGINECAMERA_POSITION|FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27	-	-	scope
+   	971	00b66190	CEngineSkyRenderer.h	direct	optin:FABLE_RETAIL_CENGINESKYRENDERER|FABLE_RETAIL_CENGINESKYRENDERER_ENVMAP|FABLE_RETAIL_	92	-	scope
+   	972	00b66190	CEngineSkyRenderer.h	direct	optin:FABLE_RETAIL_CENGINESKYRENDERER|FABLE_RETAIL_CENGINESKYRENDERER_MOON_PASS30	92	-	scope
+   	973	00b662f0	CEngineSkyRenderer.h	direct	optin:FABLE_RETAIL_CENGINESKYRENDERER|FABLE_RETAIL_CENGINESKYRENDERER_RENDERSUNFLARE	2100,2257	-	scope
+   	974	00b66190	CEngineSkyRenderer.h	direct	optin:FABLE_RETAIL_CENGINESKYRENDERER|FABLE_RETAIL_CENGINESKYRENDERER_RENDERCLOUDS	92	-	scope
+   	975	00b66190	CEngineSkyRenderer.h	direct	optin:FABLE_RETAIL_CENGINESKYRENDERER|FABLE_RETAIL_CENGINESKYRENDERER_RENDEROUTERSKY	92	-	scope
+   	977	00b9de90	CEngineSimulationManager.h	direct	-	-	-	scope
+   	985	00b936e0	CEngineInternalPrimitiveBase.h	direct	optin:FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED|FABLE_RETAIL_SCENEGRID_VISIBILITY	-	-	scope
+   	1028	00be6090	CPatchTesselationEdgeStrip.h	trans	-	-	-	scope
+   	1228	006d8ad0	CTCHeroExperience.h	direct	optin:FABLE_RETAIL_CTCHEROEXPERIENCE|FABLE_RETAIL_CTCHEROEXPERIENCE_UPGRADESTAT	-	-	scope
+   	1230	006d8ad0	CTCHeroExperience.h	direct	optin:FABLE_RETAIL_CTCHEROEXPERIENCE|FABLE_RETAIL_CTCHEROEXPERIENCE_UPGRADESTAT	-	-	scope
+   	1234	00892f80	CGameScriptInterface.h	direct	optin:FABLE_RETAIL_CGAMESCRIPTINTERFACE_ENDCUTFADE_CALLEES|FABLE_RETAIL_NSCRIPT	2550	-	scope
+   	1235	00892fd0	CGameScriptInterface.h	direct	optin:FABLE_RETAIL_CGAMESCRIPTINTERFACE_ENDCUTFADE_CALLEES|FABLE_RETAIL_NSCRIPT	-	-	scope
+   	1318	00a99840	CMemoryDataOutputStream.h	direct	optin:FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM	-	-	scope
+   	1319	00a9ba70	CMemoryDataOutputStream.h	direct	optin:FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM	-	-	scope
+(c) needs_port (engine header exists, row lacks it directly and transitively, local class model in the row)
+  lines 955, headers 361
+  	CCountedPointer.h	31	28	26
+  	CThing.h	23	21	15
+  	CMessageEventManager.h	19	19	10
+  	CThingSearchTools.h	19	18	17
+  	CPersistTraits.h	18	17	18
+  	CAIStateGroupBase.h	18	15	10
+  	CTCCreatureModeManager.h	16	14	5
+  	CThingCreatureBase.h	13	13	10
+  	NGraphicAppearance_CTCGraphicAppearance.h	13	13	10
+  	NInventory_CTCInventoryBase.h	13	13	9
+  	CTCVillage.h	16	11	16
+  	NUISystem_CChangingStateComponent.h	10	10	5
+  	CParticleSystem.h	10	9	7
+  	CThingManager.h	9	9	5
+  	CScriptThing.h	10	8	3
+  	CDisplayManager.h	8	8	6
+  	CTCEntityEvents.h	8	8	4
+  	NPlayerGui_CDrawQuestInfo.h	8	8	6
+  	NScreenEffect_CScreenEffectPriorityStack.h	9	7	7
+  	CQuestManager.h	8	7	6
+  	CCreatureActionBase.h	7	7	6
+  	CDefinitionManager.h	7	7	5
+  	CIntelligentPointer.h	7	7	4
+  	CPersistContext.h	7	7	6
+  	CTCBase.h	7	7	3
+  	CPSCSplineBase.h	7	6	6
+  	CPlayerManager.h	7	6	4
+  	C3DAnimationInfo.h	6	6	5
+  	CActiveEntityScriptBase.h	6	6	1
+  	CBankFileAsync.h	6	6	4
+  	CDefString.h	6	6	4
+  	CDefendingCombatantInfo.h	6	6	4
+  	CScriptGameResourceObjectScriptedThingBase.h	6	6	5
+  	NUISystem_CComponent.h	6	6	3
+  	CBankFile.h	7	5	6
+  	CWorldMap.h	6	5	5
+  	CBaseClass.h	5	5	2
+  	CCombatManager.h	5	5	3
+  	CParentDefClassBase.h	5	5	2
+  	CTCCarrying.h	5	5	4
+  	CThingBuilding.h	5	5	2
+  	NCameraModes_CTools.h	5	5	3
+  	CEnvironmentSpellEffectInterface.h	7	4	7
+  	CTCDParticleEmitter.h	6	4	6
+  	CLocalDetailCacheMap.h	5	4	5
+  	CUserProfileManager.h	5	4	5
+  	CBlendedEnvironmentTheme.h	4	4	3
+  	CCombatActionBase.h	4	4	2
+  	CDataInputStream.h	4	4	2
+  	CDefClassBase.h	4	4	3
+  	CEngineComponent.h	4	4	2
+  	CEnginePrimitiveManager.h	4	4	3
+  	CEngineStaticMapFileBlockManager.h	4	4	2
+  	CFadeInFadeOutBase.h	4	4	1
+  	CScriptGameResourceObjectMovieBase.h	4	4	1
+  	CSmallVector.h	4	4	2
+  	CTBaseSingleton.h	4	4	2
+  	CTCDExplosion.h	4	4	4
+  	CTCInventoryAbilities.h	4	4	4
+  	CThingPhysical.h	4	4	4
+  	NCreatureMode.h	4	4	4
+  	NParticleEngine_CParticleUpdateParameters.h	4	4	1
+  	NThingShot_CTCShotDefinitionBase.h	4	4	4
+  	CTCHeroOpinionDeedLog.h	5	3	4
+  	CCombatSequenceBase.h	4	3	3
+  	CTCHeroExperience.h	4	3	4
+  	CTCInventory.h	4	3	4
+  	CThingPlayerCreature.h	4	3	4
+  	C3DAnimationStats.h	3	3	3
+  	CAnimationSet.h	3	3	3
+  	CArray.h	3	3	3
+  	CBaseObject.h	3	3	3
+  	CChunkedFileSuperChunk.h	3	3	2
+  	CEnginePrimitiveManagerOcclusionBase.h	3	3	2
+  	CEngineScene.h	3	3	2
+  	CEngineSubPrimitiveRenderer.h	3	3	3
+  	CEntityScriptBase.h	3	3	2
+  	CInputEvent.h	3	3	2
+  	CInputManager.h	3	3	3
+  	CMiniMapDisplay.h	3	3	2
+  	CModeStandBase.h	3	3	2
+  	CPlayer.h	3	3	3
+  	CPlayerGui.h	3	3	3
+  	CRandomAppearanceMorph.h	3	3	2
+  	CResource.h	3	3	2
+  	CSymbolMap.h	3	3	3
+  	CTCInventoryItem.h	3	3	3
+  	CTCSoundPlayer.h	3	3	3
+  	CTCStealth.h	3	3	2
+  	CTavernTableDef.h	3	3	3
+  	CThingBaseDef.h	3	3	1
+  	CVertexShaderInput.h	3	3	1
+  	LSocket.h	3	3	3
+  	NPlayerGui_CStatBar.h	3	3	3
+  	NUISystem_CSprite.h	3	3	3
+  	CFileInstaller.h	4	2	4
+  	CSubtitledMessage.h	4	2	3
+  	CMemoryAllocatorVariableSize.h	3	2	2
+  	CTCCombat.h	3	2	3
+  	CTCEnemy.h	3	2	3
+  	CTCWound.h	3	2	3
+  	NAnimationEvents_CManager.h	3	2	2
+  	C3DBoundingBox.h	2	2	1
+  	CAFile.h	2	2	2
+  	CAIStateGroup_FlyingThingBase.h	2	2	1
+  	CAnimateThing.h	2	2	1
+  	CAnimationEntry.h	2	2	2
+  	CBaseClassNonCopyable.h	2	2	1
+  	CCategory.h	2	2	1
+  	CConsole.h	2	2	2
+  	CDataOutputStream.h	2	2	2
+  	CDiskFileWin32.h	2	2	2
+  	CDriveManager.h	2	2	2
+  	CEngine.h	2	2	1
+  	CEngineInternalPrimitiveBase.h	2	2	1
+  	CEngineInternalPrimitiveMorphInfo.h	2	2	2
+  	CEnginePrimitiveRenderer.h	2	2	2
+  	CEnvironmentSpellEffectInterpolator.h	2	2	1
+  	CGraphicInfoFrame.h	2	2	1
+  	CItem.h	2	2	2
+  	CMap.h	2	2	1
+  	CMapInfo.h	2	2	2
+  	CMemoryFile.h	2	2	2
+  	CNavigatorAStar.h	2	2	2
+  	COptimisedPrimitive.h	2	2	2
+  	CParticleEmitterList.h	2	2	2
+  	CQ_AmbushTradersScript.h	2	2	2
+  	CQ_BountyHuntScript.h	2	2	2
+  	CQuickDrawTriInfo.h	2	2	1
+  	CScriptedMapBrush.h	2	2	2
+  	CShaderResource.h	2	2	1
+  	CSphere.h	2	2	2
+  	CSuspendableProcessMicrothread.h	2	2	2
+  	CTCCameraPointScriptedSpline.h	2	2	1
+  	CTCHeroStats.h	2	2	1
+  	CTCIdleScheduler.h	2	2	2
+  	CTCInventoryMap.h	2	2	2
+  	CTCParamsPhysicsBase.h	2	2	1
+  	CTCPhysicalShieldSpell.h	2	2	2
+  	CTCRegionDisplay.h	2	2	2
+  	CTCScriptedControl.h	2	2	1
+  	CTCTavernGame.h	2	2	2
+  	CTCWeaponTrail.h	2	2	1
+  	CThingAICreature.h	2	2	2
+  	CThingCompare_BestForTargeting2.h	2	2	1
+  	CThingGameObject.h	2	2	2
+  	CVectorMap.h	2	2	2
+  	CVertexStreamFormat.h	2	2	1
+  	CVolume.h	2	2	2
+  	CWorld.h	2	2	2
+  	NBBBMaths_CCylinder.h	2	2	2
+  	NCameraModes_CBase.h	2	2	2
+  	NGameText_CDataBank.h	2	2	2
+  	NThingMap_CThingMap.h	2	2	2
+  	NUISystem_CRedefinerList.h	2	2	2
+  	NUISystem_CUIState.h	2	2	1
+  	CPatchTesselationEdgeStrip.h	4	1	4
+  	C3DMeshFileRootChunk.h	2	1	2
+  	CAIStateGroup_ThrowLogsOnFire.h	2	1	2
+  	CCreatureAction_DeclarePlayerACriminal.h	2	1	2
+  	CGameTimeManager.h	2	1	2
+  	CHeroSoulsCreatureDef.h	2	1	2
+  	CMusicManager.h	2	1	2
+  	CTCShapeManager.h	2	1	2
+  	CTCWillLightning.h	2	1	2
+  	CV_TempleOfLightScript.h	2	1	2
+  	CVsyncCallbackTimer.h	2	1	2
+  	AttackParticleAndEndPoints.h	1	1	1
+  	C2DLineF.h	1	1	1
+  	C3DAnimation2.h	1	1	1
+  	C3DAnimationInterpolator.h	1	1	1
+  	C3DMeshPartitionElement.h	1	1	1
+  	C3DPrimitive2.h	1	1	1
+  	C3DVector.h	1	1	1
+  	CAIStateGroup_GoToPub.h	1	1	1
+  	CAIStateGroup_JackOfBladesBase.h	1	1	1
+  	CAIStateGroup_MinionReactToPlayerInteraction.h	1	1	1
+  	CAIStateGroup_MoveGoodsBase.h	1	1	1
+  	CAIStateGroup_NymphAttack.h	1	1	1
+  	CAIStateGroup_OpinionReactionRoot.h	1	1	1
+  	CAIStateGroup_RangedCombatUsePreferredFirePoint.h	1	1	1
+  	CAIStateGroup_RecoverStealableItem.h	1	1	1
+  	CAIStateGroup_ScriptingBase.h	1	1	1
+  	CAIStateGroup_WorkBase.h	1	1	1
+  	CAInputProcess.h	1	1	1
+  	CAbilityTrackLevelDef.h	1	1	1
+  	CActionInputControl.h	1	1	1
+  	CAppearanceModifierDef.h	1	1	1
+  	CArenaWaveDef.h	1	1	1
+  	CBankFileAsyncData.h	1	1	1
+  	CBankFileManager.h	1	1	1
+  	CBulletTimeManager.h	1	1	1
+  	CCRCSymbolMap.h	1	1	1
+  	CCamera.h	1	1	1
+  	CChunkedFileChunk.h	1	1	1
+  	CClassFactory.h	1	1	1
+  	CCombatAbilityProjectileAttackData.h	1	1	1
+  	CCombatAbilityStrafingData.h	1	1	1
+  	CCombatAction_GenericStrikeResponseBase.h	1	1	1
+  	CCompositeBlendDesc.h	1	1	1
+  	CCompressorZlib.h	1	1	1
+  	CCreatureAction_CallSpouseHome.h	1	1	1
+  	CCreatureAction_DropWeapon.h	1	1	1
+  	CCreatureAction_FireMissileWeapon.h	1	1	1
+  	CCreatureAction_FodderIdle.h	1	1	1
+  	CCreatureAction_FodderPrimaryAttack.h	1	1	1
+  	CCreatureAction_FodderSecondaryAttack.h	1	1	1
+  	CCreatureAction_FodderUnblockablePrimaryAttack.h	1	1	1
+  	CCreatureAction_GenericFireProjectileWeapon.h	1	1	1
+  	CCreatureAction_InterruptableMidAttack.h	1	1	1
+  	CCreatureAction_LeapLong.h	1	1	1
+  	CCreatureAction_PlayAnimation.h	1	1	1
+  	CCreatureAction_StartFillingTankard.h	1	1	1
+  	CCreatureAction_StopFillingTankard.h	1	1	1
+  	CCreatureAction_StrafeBackward.h	1	1	1
+  	CCreatureAction_StrafeForward.h	1	1	1
+  	CCreatureAction_TrollGroundPound.h	1	1	1
+  	CCreatureAction_UnsheatheItemFromInventory.h	1	1	1
+  	CCreatureAction_UnsheatheWeapons.h	1	1	1
+  	CCreatureAction_UseWallMount.h	1	1	1
+  	CCreatureAction_VillagerAdvance.h	1	1	1
+  	CCreatureAction_VillagerAttack.h	1	1	1
+  	CCreatureAction_VillagerBackOff.h	1	1	1
+  	CCreatureAction_WaspQueenLashOutAttack.h	1	1	1
+  	CCreatureGenerationFamilyDef.h	1	1	1
+  	CCriticalSectionLock.h	1	1	1
+  	CDefStringTable.h	1	1	1
+  	CEngineClothSimulationMeshBase.h	1	1	1
+  	CEngineInternalAttachedPrimitive.h	1	1	1
+  	CEngineInternalPrimitiveAnimatedMesh.h	1	1	1
+  	CEngineInternalPrimitiveMeshBase.h	1	1	1
+  	CEngineInternalPrimitiveOcclusionBase.h	1	1	1
+  	CEngineInternalPrimitiveStaticMesh.h	1	1	1
+  	CEngineInterpolationInfo.h	1	1	1
+  	CEngineLightingManager.h	1	1	1
+  	CEnginePrimitive2DText.h	1	1	1
+  	CEnginePrimitiveManagerAnimatedMeshesBase.h	1	1	1
+  	CEnginePrimitiveOcclusionInfo.h	1	1	1
+  	CEnginePrimitiveOcclusionManager.h	1	1	1
+  	CEngineSceneMap.h	1	1	1
+  	CEngineShadowRenderer.h	1	1	1
+  	CEngineSimulationManager.h	1	1	1
+  	CEngineSubPrimitiveBoundingBox.h	1	1	1
+  	CEngineVSConstantLayoutBasic.h	1	1	1
+  	CEnvironmentThemePriorityStack.h	1	1	1
+  	CEnvironmentThemePriorityStackEntry.h	1	1	1
+  	CExplosionRing.h	1	1	1
+  	CFaction.h	1	1	1
+  	CFileDataInputStream.h	1	1	1
+  	CFireEffectCreationSet.h	1	1	1
+  	CFrontEndManager.h	1	1	1
+  	CGameDefinitionManager.h	1	1	1
+  	CGameEvent.h	1	1	1
+  	CGamePlayerInterface.h	1	1	1
+  	CGraphicDataBank.h	1	1	1
+  	CHandleBasedMemoryPool.h	1	1	1
+  	CHeightMap.h	1	1	1
+  	CHeroAbilityStatPackage.h	1	1	1
+  	CHeroMarriageDef.h	1	1	1
+  	CHoverable.h	1	1	1
+  	CIndexedArray.h	1	1	1
+  	CInputEventPackage.h	1	1	1
+  	CInputProcessManager.h	1	1	1
+  	CInputProcessQuickAccessItems.h	1	1	1
+  	CInputProcessUseRangedWeapon.h	1	1	1
+  	CIsThingConscious.h	1	1	1
+  	CLandscapeBackgroundPatch.h	1	1	1
+  	CLevelLoader.h	1	1	1
+  	CLipSyncDataBankEntry.h	1	1	1
+  	CLocalDetailPrimitiveMeshZSpriteBatch.h	1	1	1
+  	CMeshBankStateBlock.h	1	1	1
+  	CMessageEvent.h	1	1	1
+  	CMouseDX.h	1	1	1
+  	CMovableResourceMemoryPool.h	1	1	1
+  	CNavQuadTree.h	1	1	1
+  	CNavigatorFlyer.h	1	1	1
+  	CObserver.h	1	1	1
+  	COpinionReactionManager.h	1	1	1
+  	COptimisedMesh.h	1	1	1
+  	CParticleEmitter.h	1	1	1
+  	CPhysicsCollisionPointsObject.h	1	1	1
+  	CPhysicsMesh.h	1	1	1
+  	CPreAllocVectorMap.h	1	1	1
+  	CPredicate_And.h	1	1	1
+  	CProgressDisplay.h	1	1	1
+  	CQ_HeroSoulsNostroScript.h	1	1	1
+  	CQ_HobbeCaveScript.h	1	1	1
+  	CQuickAccessItemButtonGuiDef.h	1	1	1
+  	CRegion.h	1	1	1
+  	CRenderManager2D.h	1	1	1
+  	CResourceBank.h	1	1	1
+  	CResourceList.h	1	1	1
+  	CScreenFilterSThingByPass.h	1	1	1
+  	CScriptBase.h	1	1	1
+  	CScriptConversationManager.h	1	1	1
+  	CShaderRenderManager.h	1	1	1
+  	CSkeletalMorphResourceManager.h	1	1	1
+  	CSpecialAbilitiesBerserkDef.h	1	1	1
+  	CSpecialAbilitiesBulletTimeDef.h	1	1	1
+  	CSpecialAbilitiesDivineWrathDef.h	1	1	1
+  	CSpecialAbilitiesPhysicalShieldDef.h	1	1	1
+  	CSteeringAgent.h	1	1	1
+  	CSubDefClassBase.h	1	1	1
+  	CTCAISummon.h	1	1	1
+  	CTCAvoidRegionExit.h	1	1	1
+  	CTCBattleCharge.h	1	1	1
+  	CTCBoastingPosition.h	1	1	1
+  	CTCContainerRewardHero.h	1	1	1
+  	CTCDPhysicalObstruction.h	1	1	1
+  	CTCDegradableBase.h	1	1	1
+  	CTCDummyVillager.h	1	1	1
+  	CTCEmoteIcon.h	1	1	1
+  	CTCFishing.h	1	1	1
+  	CTCGatherPointBase.h	1	1	1
+  	CTCHaste.h	1	1	1
+  	CTCHero.h	1	1	1
+  	CTCHeroAttachableAppearanceModifiers.h	1	1	1
+  	CTCHeroMorph.h	1	1	1
+  	CTCHeroReceiveItems.h	1	1	1
+  	CTCInventoryStats.h	1	1	1
+  	CTCNoiseDef.h	1	1	1
+  	CTCOpinionSource.h	1	1	1
+  	CTCQuestCompletionUI.h	1	1	1
+  	CTCSkeletalMorph.h	1	1	1
+  	CTCSmashableBase.h	1	1	1
+  	CTCSolidToThing.h	1	1	1
+  	CTCStockItem.h	1	1	1
+  	CTCTavernGameCardBase.h	1	1	1
+  	CTCTrapBase.h	1	1	1
+  	CTCUnholyPower.h	1	1	1
+  	CTCWillResponse.h	1	1	1
+  	CTestQuest.h	1	1	1
+  	CTestTheInventoryScript.h	1	1	1
+  	CTexture.h	1	1	1
+  	CTextureManager.h	1	1	1
+  	CThingBodyReorienter.h	1	1	1
+  	CThingDeadCreature.h	1	1	1
+  	CThingFilter_EnemyCreature.h	1	1	1
+  	CThingFilter_IsInFOV.h	1	1	1
+  	CThingFilter_IsNot.h	1	1	1
+  	CV_BookCollectingScript.h	1	1	1
+  	CV_ChapelOfEvilScript.h	1	1	1
+  	CV_IntroductionToTrophiesScript.h	1	1	1
+  	CVertexShaderConstantLayout.h	1	1	1
+  	Coin.h	1	1	1
+  	NCameraModes_CPhysicsForceModelBase.h	1	1	1
+  	NCameraModes_CProjectileWeapon.h	1	1	1
+  	NCameraModes_CScriptedControl.h	1	1	1
+  	NCameraModes_CZTargetNew.h	1	1	1
+  	NEntityEvents_CEventDied.h	1	1	1
+  	NEntityEvents_CEventHitBase.h	1	1	1
+  	NEntityEvents_CEventKilledCreature.h	1	1	1
+  	NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h	1	1	1
+  	NHeroInformationScreens_CManager.h	1	1	1
+  	NHitLocations_CPhysicalPrimitiveSphere.h	1	1	1
+  	NParticleEngine_CPSCOrbit.h	1	1	1
+  	NSpeechGainManager.h	1	1	1
+  	NThingManager_CEntityRuntimePersistence.h	1	1	1
+  	NUISystem_CIME.h	1	1	1
+  	NUISystem_CManager.h	1	1	1
+  	NUISystem_CUIDef.h	1	1	1
+(d) screens
+  t3 binder held lines 440 binders 332
+  t3 target-only hits 1328
+  stale (identifier gone) 9 nosrc 0
+  no table line for (binder spelling, target, binder) 1
+  already PDB (pool line from the 160-char cut: full binder spelling = target) 42
+  locks held by others Counter()
+  open claims 21  hp27 1

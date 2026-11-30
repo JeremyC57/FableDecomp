@@ -1,0 +1,2 @@
+00646010 CCrimeStatBar -> CCrimeStatBar: HEAD sizeof None vfptr None fields 0 /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF522/batches/T1/evidence/layout/_l515_00646010_H.cpp:97:34: error: unknown type name 'CCrimeStatBar'; did| new sizeof None vfptr None fields 0 /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF522/batches/T1/evidence/layout/_l515_00646010_N.cpp:97:34: error: unknown type name 'CCrimeStatBar'; did
+common named fields 0, moved 0: 

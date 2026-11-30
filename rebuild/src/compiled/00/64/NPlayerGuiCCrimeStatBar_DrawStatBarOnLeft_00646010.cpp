@@ -1,6 +1,6 @@
 // NPlayerGui::CCrimeStatBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& bank, const C2DVector& pos, const C2DVector& textOffset, const CRGBColour& colour, unsigned char alpha, bool withText) -- the crime bar grows upward: round the bar end (lerped from the def's left offset by the fill fraction) to a whole pixel, flip it against the render-target height, draw the stat box with the value text, then centre the value text horizontally over the bar in the def's text colour when the bar is flagged
 // Grade: RELOCATION_MATCH (retail_asm grade: the FloorToLong inline-asm helper as the landed ModifyHealth 0x006A68F0)
-// Leaf: DrawStatBarOnLeft@CCrimeStatBar
+// Leaf: ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail-asm: 0x00646044..0x0064605E `fld [ebp-0Ch] ; fsub [ebp-8] ; fistp dword ptr [ebp+10h] ; fild [ebp+10h] ; fadd [ebp-4] ; fstp [ebp-10h] ; mov eax,[ebp-0Ch] ; cmp eax,[ebp-10h] ; jne ; inc dword ptr [ebp+10h]` -- the engine's inline-assembly floor helper expanded in place (0.5f / 1.0f frame constants, a bare dword fistp; same block as GFFloatToLongFloor 0x0048D940, the landed CThingPhysical::ModifyHealth 0x006A68F0 and the sibling CStatBar::DrawStatBarOnLeft 0x00646762); VC7.1 emits no bare dword fistp from C++.
 // Helper (2026-11-03 asm twins): the retail inline-asm block is the shared engine/GFFloatToLongFloor.h (two-path: the byte-matching asm, and a FABLE_PORTABLE C++ twin); this row carries no asm of its own.
@@ -34,7 +34,7 @@ public:
     ~CWideString();                                                     // 0x0099B510
     void* Data;
 };
-CWideString __fastcall LongToWideString(long value);                    // 0x00405F00
+CWideString __fastcall GFIntToWideString(long value);                   // 0x00405F00
 class CEnginePrimitivePrepareInfo { public: unsigned long _pad0; float FrameFraction; };
 class CGraphicDataBank;
 void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);  // 0x009E21D0
@@ -81,16 +81,16 @@ void CCrimeStatBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, c
     long rounded = GFFloatToLongFloor(y);
     C2DVector barEnd(pos.X, (float)rounded);
     barEnd.Y = (float)GPDisplayManager->GetRenderTargetDimensions().Height - barEnd.Y;
-    DrawStatBox(info, bank, barEnd, StatType, Effect, Graphic, LongToWideString((long)Value), alpha, withText, true);
+    DrawStatBox(info, bank, barEnd, StatType, Effect, Graphic, GFIntToWideString((long)Value), alpha, withText, true);
     CRGBColour textColour = colour;
     if (TextColourFlag > 0)
         textColour = Def->TextColour;
     C2DVector textPos(0.0f, barEnd.Y + textOffset.Y);
     float width = (float)GPDisplayManager->GetRenderTargetDimensions().Width;
-    textPos.X = (width - Font->GetStringWidth(LongToWideString((long)Value))) * 0.5f;
+    textPos.X = (width - Font->GetStringWidth(GFIntToWideString((long)Value))) * 0.5f;
     C2DVector screen;
     GFACoordToVCoord(textPos, screen);
     CPlayerGui* gameUI = g_pGameUI;
-    gameUI->Draw2DText(screen, LongToWideString((long)Value), *Font, CRGBColour(textColour.R, textColour.G, textColour.B, alpha), 1.0f, ENGINE_2D_LAYER_SUBTITLE, false);
+    gameUI->Draw2DText(screen, GFIntToWideString((long)Value), *Font, CRGBColour(textColour.R, textColour.G, textColour.B, alpha), 1.0f, ENGINE_2D_LAYER_SUBTITLE, false);
 }
 }

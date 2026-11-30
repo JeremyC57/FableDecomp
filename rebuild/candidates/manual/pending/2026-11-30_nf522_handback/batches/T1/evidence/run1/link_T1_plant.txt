@@ -1,0 +1,7 @@
+## HEAD set (6 objects): 00646010/work 00bde860/work 008e6940/work 00405f00/tc_T1def 00859a20/tc_T1def 00a98910/tc_T1def
+duplicates 0
+## new set (7 objects): 00646010/work 00bde860/work 008e6940/work 00405f00/tc_T1def 00859a20/tc_T1def 00a98910/tc_T1def d/plant_T1
+duplicates 1
+  DUP DVector const &,class CRGBColour const &,unsigned char,bool)" (?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z) already defined in 00646010.obj; second definition ignored
+## diff HEAD -> new
+LK_DONE

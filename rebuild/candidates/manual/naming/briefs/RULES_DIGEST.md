@@ -39,6 +39,10 @@ a case needs it. The coordinator keeps this page current.
 - **Rename-only rows (reduced gates):** HEAD and new objects equal under a map that touches undefined symbols only, decided by that object
   test and not by the shape of the edit (R521-1). That proof plus the table re-derive and the tracker covers the row, but only after ten
   rename-only rows have passed the full gates (R521-2); until then every row takes the full gates.
+- **Old-spelling census:** a respell that drops a spelling includes a census of every landed object that still emits the old spelling, in
+  the full and the reduced gates. A spelling still emitted keeps its table line, rewitnessed; it is never deleted (NF514, R522-6, R522-8).
+- **Respelling inside a row-local model** (name, access, qualifiers; no new member, vfptr or layout change) is a rename. More than that is
+  port_onto_header (R522-7).
 
 ## Table (reloc_bindings.tsv)
 - Re-derive every line a unit's rows witness. A line that no longer reproduces gets a TABLE_CHANGES line. A line witnessed outside the

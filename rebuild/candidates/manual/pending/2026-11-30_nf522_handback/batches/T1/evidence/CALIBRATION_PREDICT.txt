@@ -1,0 +1,5 @@
+# Written BEFORE any full-gate result was read (NF522, 2026-11-30). Reduced gates = vland HEAD=new, objects equal under RENAME_MAP
+# (undefined symbols only), table re-derive, tracker. Prediction per row:
+00646010	reduced: PASS (decl-only free function rename; 3 call sites; map 1 UNDEF name)	expected full: PASS
+00bde860	reduced: PASS (decl-only dtor QAE->UAE; v00 placeholder dropped, the vfptr stays from the virtual dtor; stack object -> direct ??1 call; no vftable emitted since the ctor is declaration only)	expected full: PASS; risk: layout gate (v00 dropped) and any ??_G / ??_7 emission
+008e6940	reduced: PASS (access only, UAE->MAE in the existing local model; qualified base call stays direct)	expected full: strict = HEAD debt (local CCombatActionBase model while the header exists), not worse

@@ -1,0 +1,2 @@
+source	address	fix	reason
+nf296	0x00405f00	entry 885: unit 3. Free LongToWideString -> GFIntToWideString (Ego_r + FableWin ?GFIntToWideString@@YI?AVCWideString@@J@Z; donor CProgressDisplay::InitialiseTextures calls it), three lines. Left: 0x00646010 (skipped-held: NF295 entry). The 92 other landed callers bind it already. Binder test passed 	NF296 done-partial

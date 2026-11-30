@@ -1,0 +1,39 @@
+address	verdict	symbol	target	other_witnesses
+00646010	REPRODUCED	?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	
+00646010	REPRODUCED	?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z	0048da62	
+00646010	GONE	?LongToWideString@@YI?AVCWideString@@J@Z	00405f00	
+00646010	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+00646010	sidecar	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	009e21d0	00646a46
+00646010	sidecar	?GFIntToWideString@@YI?AVCWideString@@J@Z	00405f00	00558170
+00646010	sidecar	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	004022b0
+00646010	sidecar	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	009bedc0	004299a8
+00646010	sidecar	?g_pGameUI@@3PAUCPlayerGui@@A	013b8790	0048f1f4
+00646010	sidecar	__ftol2	00bfea70	00405f40
+00bde860	GONE	??1CTemporaryBuffer@@QAE@XZ	00a98910	
+00bde860	REPRODUCED	?Allocate@CMovableResourceMemoryPool@@QAEPAXIPAVCMovableResource@@@Z	00bd9af0	
+00bde860	REPRODUCED	?Load@CObjectTypeCollection@CLocalDetailCacheMap@@QAE_NAAVCDataInputStream@@ABVCObjectTypeCollectionPalette@2@@Z	00bde680	
+00bde860	REPRODUCED	?g_pEngineGlobals_01436ea8@@3PAUCEngineGlobals@@A	01436ea8	
+00bde860	sidecar	??0CMemoryDataInputStream@@QAE@PBXK@Z	00994930	00a24520
+00bde860	sidecar	??0CTemporaryBuffer@@QAE@KPAVCHandleBasedMemoryPool@@PAVCScratchBuffer@@@Z	00a98860	00a99510
+00bde860	sidecar	??1CDataStream@@UAE@XZ	00993b10	009ff590
+00bde860	sidecar	??1CTemporaryBuffer@@UAE@XZ	00a98910	00a99510
+00bde860	sidecar	??_7CObjectTypeCollection@CLocalDetailCacheMap@@6B@	012a7d9c	00bddda0
+00bde860	sidecar	?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z	00be06b0	00bf6530
+00bde860	sidecar	?GetBlockData@CEngineStaticMapFileBlockManager@@QBEPBEJ@Z	00be04c0	00bdc180
+00bde860	sidecar	?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z	00be0480	00bdc180
+00bde860	sidecar	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	00993ca0	00993ca0
+00bde860	sidecar	?ReleaseRequest@CEngineStaticMapFileBlockManager@@QAEXJ@Z	00be0400	00bdc3c0
+00bde860	sidecar	?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z	00993c10	00521240
+00bde860	sidecar	?UnloadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bdd9a0	00bdeb50
+00bde860	sidecar	?g_ScratchBuffer@@3VCScratchBuffer@@A	013cb498	00416148
+00bde860	sidecar	_lzo1x_decompress_asm_fast	00c069d0	00be8920
+008e6940	GONE	?FinishAction@CCombatActionBase@@UAEXXZ	00859a20	
+008e6940	REPRODUCED	?Erase@IntelligentThingVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z	004ac0f0	
+008e6940	sidecar	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0044a5a0
+008e6940	sidecar	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00692f30,008fd2ca,008fd544,008fd769
+008e6940	sidecar	??_7?$CIntelligentPointer@VCThing@@@@6B@	01238c6c	0077f5c0
+008e6940	sidecar	?FinishAction@CCombatActionBase@@MAEXXZ	00859a20	008ba140
+008e6940	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+008e6940	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+008e6940	sidecar	?PushBack@IntelligentThingVector@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	008cbb90
+008e6940	sidecar	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	006ca4e0

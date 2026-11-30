@@ -1,4 +1,5 @@
 // CCreatureAction_ReleaseStrengthBerserk::FinishAction -- unlock abilities and transfer living dependents to combat block exemptions.
+// Leaf: ?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail008E6940,291bytes. Native component167 is CTCSpecialAbilities (type getter72D9F0), not CTCBerserk.
 #include "fable_compiler.h"
@@ -199,7 +200,9 @@ struct __declspec(novtable) CCreatureActionBase {
 struct __declspec(novtable) CCombatActionBase:CCreatureActionBase {
     virtual ~CCombatActionBase();
     virtual void PerformAction();
-    virtual void FinishAction();
+protected:
+    virtual void FinishAction();      // 0x00859A20 (Ego_r + FableWin ?FinishAction@CCombatActionBase@@MAEXXZ: protected)
+public:
     virtual long GetAnimDelayTime() const;
     virtual long GetAnimationIndex() const;
     virtual long GetAnimationTransitionInTime() const;

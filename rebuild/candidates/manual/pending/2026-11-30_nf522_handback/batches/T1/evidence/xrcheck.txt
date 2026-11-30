@@ -1,0 +1,3 @@
+00646010	OK	?GFIntToWideString@@YI?AVCWideString@@J@Z -> 00405f00	00405f00
+00bde860	OK	??1CTemporaryBuffer@@UAE@XZ -> 00a98910	00a98910
+008e6940	OK	?FinishAction@CCombatActionBase@@MAEXXZ -> 00859a20	00859a20

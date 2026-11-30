@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?LongToWideString@@YI?AVCWideString@@J@Z	00405f00	00646010	GONE: 0x00646010 now binds ?GFIntToWideString@@YI?AVCWideString@@J@Z, already recorded under witness 0x00558170 (NF517: a duplicate, not added)
+delete	?FinishAction@CCombatActionBase@@UAEXXZ	00859a20	008e6940	GONE: 0x008E6940 now binds ?FinishAction@CCombatActionBase@@MAEXXZ, already recorded under witness 0x008BA140

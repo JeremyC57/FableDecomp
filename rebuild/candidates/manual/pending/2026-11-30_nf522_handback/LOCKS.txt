@@ -1,0 +1,1 @@
+NF522 locks (2026-11-30): 0x00646010 0x00BDE860 0x008E6940 (batch T1) and 0x007786F0 (dropped): all RELEASED at hand-back. No other lock taken (item 3 rows 0x0043CB60 / 0x00444F20 / 0x00436560 / 0x0082A460 were read only).

@@ -1,0 +1,18 @@
+## HEAD set (3 objects): 00646010/work 00bde860/work 008e6940/work
+duplicates 0
+UNRESOLVED 1 ??1CTemporaryBuffer@@QAE@XZ
+UNRESOLVED 1 ?FinishAction@CCombatActionBase@@UAEXXZ
+UNRESOLVED 1 ?LongToWideString@@YI?AVCWideString@@J@Z
+## new set (3 objects): 00646010/work 00bde860/work 008e6940/work
+duplicates 0
+UNRESOLVED 1 ??1CTemporaryBuffer@@UAE@XZ
+UNRESOLVED 1 ?FinishAction@CCombatActionBase@@MAEXXZ
+UNRESOLVED 1 ?GFIntToWideString@@YI?AVCWideString@@J@Z
+## diff HEAD -> new
+NEW_UNRESOLVED ??1CTemporaryBuffer@@UAE@XZ (not at HEAD)
+NEW_UNRESOLVED ?FinishAction@CCombatActionBase@@MAEXXZ (not at HEAD)
+NEW_UNRESOLVED ?GFIntToWideString@@YI?AVCWideString@@J@Z (not at HEAD)
+GONE_UNRESOLVED ??1CTemporaryBuffer@@QAE@XZ 
+GONE_UNRESOLVED ?FinishAction@CCombatActionBase@@UAEXXZ 
+GONE_UNRESOLVED ?LongToWideString@@YI?AVCWideString@@J@Z 
+LK_DONE

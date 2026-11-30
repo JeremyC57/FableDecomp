@@ -1,0 +1,4 @@
+binder	target	old	new
+00646010	00405f00	?LongToWideString@@YI?AVCWideString@@J@Z	?GFIntToWideString@@YI?AVCWideString@@J@Z
+00bde860	00a98910	??1CTemporaryBuffer@@QAE@XZ	??1CTemporaryBuffer@@UAE@XZ
+008e6940	00859a20	?FinishAction@CCombatActionBase@@UAEXXZ	?FinishAction@CCombatActionBase@@MAEXXZ

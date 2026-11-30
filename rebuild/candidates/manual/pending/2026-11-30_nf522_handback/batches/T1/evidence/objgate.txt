@@ -1,0 +1,6 @@
+##### 00646010 ALL_EQ sections=8 renames=?LongToWideString@@YI?AVCWideString@@J@Z -> ?GFIntToWideString@@YI?AVCWideString@@J@Z
+
+##### 00bde860 ALL_EQ sections=14 renames=??1CTemporaryBuffer@@QAE@XZ -> ??1CTemporaryBuffer@@UAE@XZ
+
+##### 008e6940 ALL_EQ sections=10 renames=?FinishAction@CCombatActionBase@@UAEXXZ -> ?FinishAction@CCombatActionBase@@MAEXXZ
+

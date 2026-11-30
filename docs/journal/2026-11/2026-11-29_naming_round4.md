@@ -880,3 +880,12 @@ agree_pdb unchanged at 31,996.
 
 **Owner, 2026-11-30:** "actually i liked the plan but not the third agent. decrease to 2 when the next finishes". The next agent to finish
 is not replaced. After that, keep one naming agent and one header agent.
+
+**NF522 landed** (2026-11-30; `batches/2026-11-30_landing_nf522_t1/`, rulings R522-1..8): 3 rename-only rows under full gates;
+agree_pdb 31,996 -> 31,997.
+- **T1 census:** T1 has yielded 3 rows over two rounds. Its volume is in ports by header: 955 needs_port lines under 361 headers.
+- **Not replaced** under the owner's two-agent rule. NF523 and HP28 remain.
+- **land_check:**
+  - The rename stage's first run found a gap: a binder with no map line went unchecked. It is fixed, and both planted controls now
+    fail.
+  - The lander drops a rewitness to a row outside the run (GOTCHAS).

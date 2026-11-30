@@ -1255,3 +1255,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
 
     SLOT_OTHER stays unapplied (RHP25-5). Its sandbox figure (2,400 of the 3,551 `??_7`-witness rows derived): agree_pdb 31,996 ->
     30,477, NEW_SPLIT 3,263.
+- **NF522 (2026-11-30; coordinator via the advisor):** three T1 rows landed. Over two rounds, T1 has yielded 3 rows.
+  - **R522-1:** a header that declares the member only under an opt-in may be used. Defining an existing opt-in is a row-side edit, but
+    it is a port under full gates, and the signature is compared to the PDB spelling first (the census matched names only).
+  - **R522-2:** calibration rows are counted as they occur, not hunted. The volume is in ports by header (census c), not renames.
+  - **R522-3:** 0x0043CB60 takes `??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z` (Ego_r only: one PDB, used as proven).
+    The inline empty virtual dtor opt-in goes to the header lane (HP28).
+  - **R522-4:** 0x00444F20 `??_GCPlayerGui@@UAEPAXI@Z` goes as an Option S thin row of 0x0043B570 only if that object emits a copy. HP27's
+    landed pk output for 0x0043B570 has no 0x00444F20 or 0x0043CB60 line, so it is held (HOLDS).
+  - **R522-5:** the CFadeInFadeOutBase ctor duplicate (0x00436560 v 0x0082A460's local inline ctor) is debt, plus an inline-ctor opt-in
+    request for the header lane.
+  - **R522-6:** a binding that a landed object still emits is rewitnessed, never deleted. Deleting would hide a live spelling (R495-2,
+    R518-2). Where the witness is a DIFFER row, the line's note says the target is carried over, not re-derived. The coordinator
+    confirms the symbol is undefined in the witness's own HEAD object. The line goes when no landed object emits the spelling.
+  - **R522-7:** respelling a declaration already in a row-local model (name, access, qualifiers) with no new member, vfptr or layout
+    change is a rename; the model's debt stays. Anything more is port_onto_header (R520-2 ii).
+  - **R522-8:** the reduced gates include a census of the old spelling's emitters (NF514's rule). T1's three rows count toward the R521-2
+    calibration (3 of 10) only with it.

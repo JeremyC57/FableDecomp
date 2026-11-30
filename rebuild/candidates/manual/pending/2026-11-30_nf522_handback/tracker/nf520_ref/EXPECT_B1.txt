@@ -1,0 +1,6 @@
+NF520 B1 tracker expectations (stated before the run; A = working tree, B = B1 overlay: rows, SELF_SYMBOLS, HAND_TABLE_CHANGES):
+- 0x0045E2E9, 0x00464B8A, 0x00477288, 0x0047989B, 0x004E6248: rtti_identified -> agree_pdb (self = the PDB slot name; the new slot line binds
+  the same name from the class's vftable emitter).
+- 0x0071A4E0: agree_unverified -> agree_pdb (same).
+- 0 new splits; agree_pdb +6; no other address moves.
+ALL (A1 + B1, CATALOG.tsv first): the A1 three and the B1 six, agree_pdb +9, 0 new splits.

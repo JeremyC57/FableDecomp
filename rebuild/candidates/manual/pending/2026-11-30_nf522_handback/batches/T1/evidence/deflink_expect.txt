@@ -1,0 +1,3 @@
+planted copy: 00646010.obj (row 00646010)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z

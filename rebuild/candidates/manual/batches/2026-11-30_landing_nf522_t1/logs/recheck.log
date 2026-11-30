@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00646010   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00646010   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00646010   WARN SHARED_HEADER_AVAILABLE CCrimeStatBar (engine/NPlayerGui_CCrimeStatBar.h)
+00646010   WARN RELOC_NAME: ?g_pGameUI@@3PAUCPlayerGui@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00646010   RELOCATION_MATCH PASS   DrawStatBarOnLeft
+008e6940   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e6940   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+008e6940   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008e6940   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e6940   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e6940   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+008e6940   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+008e6940   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ReleaseStrengthBerserk (engine/CCreatureAction_ReleaseStrengthBerserk.h)
+008e6940   RELOCATION_MATCH PASS   FinishAction
+00bde860   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00bde860   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bde860   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bde860   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00bde860   WARN RELOC_NAME: ?Allocate@CMovableResourceMemoryPool@@QAEPAXIPAVCMovableResource@@@Z -> 00bd9af0 labelled 'CEngineLandscapeMemoryManager::AllocVirtual'
+00bde860   RELOCATION_MATCH PASS   LoadContents
+
+WINS: 3
+  00646010 RELOCATION_MATCH NPlayerGui::CCrimeStatBar::?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  008e6940 RELOCATION_MATCH CCreatureAction_ReleaseStrengthBerserk::?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
+  00bde860 RELOCATION_MATCH CLocalDetailCacheMap::CObjectCacheGroupCollection::?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z

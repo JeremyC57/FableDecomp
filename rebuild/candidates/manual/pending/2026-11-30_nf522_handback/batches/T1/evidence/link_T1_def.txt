@@ -1,0 +1,6 @@
+## HEAD set (6 objects): 00646010/work 00bde860/work 008e6940/work 00405f00/tc_T1def 00859a20/tc_T1def 00a98910/tc_T1def
+duplicates 0
+## new set (6 objects): 00646010/work 00bde860/work 008e6940/work 00405f00/tc_T1def 00859a20/tc_T1def 00a98910/tc_T1def
+duplicates 0
+## diff HEAD -> new
+LK_DONE
