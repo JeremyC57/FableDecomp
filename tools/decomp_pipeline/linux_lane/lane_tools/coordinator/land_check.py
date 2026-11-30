@@ -17,7 +17,9 @@ usage (repo root, lane env sourced, S set; every grade runs under timeout 900, o
                      [--stages pk,tracker,rename,witness] [--table FILE (witness: a reloc_bindings copy, for planted controls)]
                      [--head-work DIR (the pre run's --work: HEAD objects and pk_head_<addr>.tsv; default --work)]
       5 pk       pk_all --leaf=<new self> --tsv on every landed object: the `# leaf` line must name the self; every NEQ is listed and
-                 fails the stage (leaf-referenced NEQ = hold, reach-only = debt only if HEAD has it too: the coordinator decides)
+                 fails the stage (leaf-referenced NEQ = hold, reach-only = debt only if HEAD has it too: the coordinator decides).
+                 A gained copy (not in HEAD's object) that is not EQ fails when reachable (R524-1) or when it reads NEQ at a table
+                 address (NF532-4: it could become another landed row's definer); a gained NOADDR copy is a note.
       5b rename  (RENAME_MAP.tsv: binder, target, old, new) per line: `old` undefined in the HEAD object and absent from the new one,
                  `new` undefined in the new object, `new` == the target's self_leaf in the fresh rec dump, and the two objects equal
                  (symbol names and every non-debug section's bytes + relocations) once the map is applied to HEAD's
@@ -226,6 +228,8 @@ def stage_pk(rep, run, batch, hw):
             f = l.split("\t")
             if l.startswith("#") or len(f) < 10 or f[9] in hsyms: continue
             if f[0] != "EQ" and (f[8] == "y" or f[7] == "y"): bad.append(f"{a}: gained copy, not EQ, reachable (R524-1): {l}")
+            # NF532-4: a gained copy that reads NEQ at a table address can become another landed row's definer, whatever its reach
+            elif f[0] != "EQ" and f[2] not in ("-", ""): bad.append(f"{a}: gained copy, not EQ, at a table address (NF532-4): {l}")
             elif f[0] != "EQ": rep.note(f"{a}: gained copy, not EQ, leafref n / reach n (R524-1, may land): {l}")
         for l in t.splitlines():
             if not l.startswith("NEQ"): continue
