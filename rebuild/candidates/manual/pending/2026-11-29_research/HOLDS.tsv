@@ -161,3 +161,5 @@ nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link c
 009c5110 009c5310	NF539 D2	NF539-1 elimination test fails: two unbound CFileInstaller names with signature QAEXXZ (ClearBuffers, ResetTotalNumberOfBytesWritten), one address	NF542 item 3	NF539-1
 00449cb0 0066ff20	NF539 D2	NF539-1 elimination test fails: two unbound names (SwapInPlayerToMainPlayer, UpgradePlayerToMainPlayer) and two unproven addresses (0x00449B40, 0x00449CB0)	NF542 item 3	NF539-1
 006c59a0 00684050	NF539 D1	NF539-1 elimination test fails: one unbound name (Decriminalise), five unproven CTCHeroOpinionDeedLog QAEXJ addresses	NF542 item 3	NF539-1
+00a64c10 007ba4f0 0099bdb0	NF537 R3 / F539-5	left unprobed by NF537, NF539 and NF542	no longer re-issued; a later round picks them up only with a new lead	NF542 (F539-5)
+007e50c0 007e5680	F539-8 / F542-2	the data spelling is ?BettingActive@CTCAIScratchpad@@2_NA; the rows reach it only by moving onto the headers 0x007E5570 uses, with T3 1077 / 1187	header move as one unit with the T3 lines	F542-2

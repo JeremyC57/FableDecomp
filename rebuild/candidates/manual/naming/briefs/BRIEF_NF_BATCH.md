@@ -1587,3 +1587,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     duplicate with `engine/CUserProfileManager.h` joins F539-6 in the header queue.
   - **NF539-4:** (a) the stale GetPlayer line is deleted only on the coordinator's own token census of every source that declares
     `GetPlayer` on CPlayerManager. (b) T3 1028 closes if HEAD's 0x00449CB0 object binds the `AAVCPlayer` form.
+- **NF542 (2026-11-30; coordinator via the advisor):**
+  - **NF542-1: the working reading stands.** A screen pool excludes the rows earlier agents probed, held or gave a verdict on, not every
+    address their screen listings name. NF542's planted control (174 of 176 header-new passes flip under a self / target swap) shows the
+    text header test discriminates. S4 is in scope.
+  - **NF542-2: a call target read in the PDB builds (Ego_r.exe, FableWin.exe) is the listed call-target kind**, per unit, when the
+    retail caller is itself proven (agree_pdb) and the call sits at the same point in a matching callee sequence. 0x00449CB0 is
+    `?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z` (CTCCoopSpirit::SwapToHero's call; the body calls Kill and
+    GetPControlledCreature twice, as Ego_r's Upgrade does), not NF539's SwapInPlayerToMainPlayer. By elimination 0x00449B40 is then the
+    SwapInPlayerToMainPlayer candidate (NF543).
+  - **NF542-3: accepted under NF540-3**, on three checks: each owner object differs from HEAD only by the ctor going from strong to pick-any
+    and the anonymous placement-new helper; no gained `??_G` / `??1` / `??_7` reads NEQ at a table address (else NF536-1: pull); and no
+    owner's `// Leaf:` is the same ctor spelling as its partner's new self (one name, one address).
+  - **F539-5's three rows** (0x00A64C10, 0x007BA4F0, 0x0099BDB0) were left unprobed by three agents: HOLDS, no longer re-issued.
