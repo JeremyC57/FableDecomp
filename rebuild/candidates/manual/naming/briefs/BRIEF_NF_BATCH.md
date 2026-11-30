@@ -1398,3 +1398,9 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **NF528-3:** the 71 other-spelling slot pairs are not added (R527-1). They are NF530's pool: self respells of the targets.
   - **Measured:** P1's opt-in pool gave 15 rows from 161 pairs, against PLAN2's 64 to 129, and the pool is exhausted. The misses: 69
     header-lane, 47 waiting on ctor ports (P7), 4 leaf differs, 2 pk holds, 5 timeouts.
+- **Owner, 2026-11-30:** "once naming only work is done, do the rest". Both slots run naming-only work (no header edits) until those
+  pools are exhausted. A pool counts as exhausted when an agent's screen finds no candidate, or a full batch ports fewer than 15 rows.
+  Then the rest follows, in this order:
+  1. header rounds from `naming/HEADER_QUEUE.tsv`, largest unblock first;
+  2. ctor ports (PLAN2 P7), which the copy-harness rows wait on;
+  3. the remaining PLAN2 packages.

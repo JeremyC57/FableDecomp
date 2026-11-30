@@ -63,3 +63,5 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
   agent that finds a needed header change writes it to FOLLOWUPS, and the coordinator queues it.
 - **P1 opt-in pairs (NF528):** 15 rows from 161 pairs (the plan priced 64 to 129), and the pool is exhausted. The remainder needs
   header work (69) or ctor ports (47). The naming-only pools are thinning; the largest left is NF530's slot-named self respells.
+- **Owner, 2026-11-30:** "once naming only work is done, do the rest". Naming-only pools first; then HEADER_QUEUE rounds, P7 ctor
+  ports and the rest, without waiting to be asked again.
