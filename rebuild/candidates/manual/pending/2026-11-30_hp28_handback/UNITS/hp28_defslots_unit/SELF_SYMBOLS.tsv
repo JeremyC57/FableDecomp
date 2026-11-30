@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+00431e30	?GetSizeofClass@CFrontEndDef@@UAEKXZ	MATCH	?GetSizeofClass@CFrontEndDef@@UAEKXZ
+0046c294	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z

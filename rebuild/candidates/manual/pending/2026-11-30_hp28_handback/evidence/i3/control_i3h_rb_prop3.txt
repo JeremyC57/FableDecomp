@@ -1,0 +1,3 @@
+NOT_REPRODUCED 0064d3da ??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z 00655b18
+NOT_REPRODUCED 0064d3da ??_7CDrawDamage@NPlayerGui@@6B@ 0125a5a4
+{'not_reproduced': 2, 'table_lines': 3, 'reproduced': 1, 'reproduced_leaf': 1}

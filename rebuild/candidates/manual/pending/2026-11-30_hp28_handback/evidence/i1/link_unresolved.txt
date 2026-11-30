@@ -1,0 +1,5 @@
+HEAD set unresolved 82 new set 78
+GONE ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
+GONE ??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+GONE ??0CRetailElementList@NPlayerGui@@QAE@ABUSAllocator@@@Z
+GONE ?v00@CDrawQuestInfo@NPlayerGui@@UAEXXZ

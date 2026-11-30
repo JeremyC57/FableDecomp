@@ -1,0 +1,4 @@
+NOT_REPRODUCED 0064d3da ??0CRetailList_node0x14@@QAE@ABUCRetailAllocator@@@Z 00655b18
+NOT_REPRODUCED 0064d3da ??_7CDrawDamage@@6B@ 0125a5a4
+NOT_REPRODUCED 006542a4 ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z 004a96f0
+{'not_reproduced': 3, 'table_lines': 4, 'reproduced': 1, 'reproduced_leaf': 1}

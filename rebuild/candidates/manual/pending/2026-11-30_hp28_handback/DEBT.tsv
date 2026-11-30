@@ -1,0 +1,4 @@
+address	kind	note
+0046c294	strict_debt	SHARED_HEADER_AVAILABLE CPersistContext: the row-local CPersistContext { Xfer_0046c2a4 } stays for the stand-in callee 0x0046C2A4 (split_unknown; F520-2); HEAD had it too (2 -> 1 warns)
+0064f659	object_und	0x0064F659 new object: U ??1?$_List_base<CCountedPointer<CQuestInfoElement>> from its unreferenced pick-any ~list copy; no landed definer (HR1); retail homes 0x00442330 / 0x00443290 are stand-in rows
+0064f659	pk_neq	??1?$vector<CEnginePrimitiveHandle> 0x00440C40 pick-any NEQ (leafref n, reach n), HEAD and new alike (RHP25-2 debt)

@@ -1,0 +1,6 @@
+== hp28_questinfo_unit TABLE_CHANGES (table: repo HEAD 3f768d1f82)
+{'replace': 1} misses 0
+multi-target before 21 after 21 new []
+== HAND_TABLE_CHANGES
+{'add': 1} misses 0
+multi-target before 21 after 21 new []

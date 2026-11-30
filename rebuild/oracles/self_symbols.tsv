@@ -6914,7 +6914,7 @@ address	symbol	status	leaf_given
 0064d36d	??0CDrawAutoPickups@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawAutoPickups@
 0064d389	??0CDrawSpiritScores@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawSpiritScores@
 0064d3a5	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXPAUCRetailThingVector@@@Z	RELOCATION_MATCH	GetPerceivedThings
-0064d3da	??0CDrawDamage@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawDamage@
+0064d3da	??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 0064d404	?DrawMiniGameInfo@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawMiniGameInfo
 0064d593	?GetAbilityButtonMapping_0064d593@@YGXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	RELOCATION_MATCH	GetAbilityButtonMapping_0064d593
 0064d5e1	?GetAbilityButtonMapping_0064d5e1@@YGXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	RELOCATION_MATCH	GetAbilityButtonMapping_0064d5e1
@@ -6934,7 +6934,7 @@ address	symbol	status	leaf_given
 0064e8dc	??0CDrawScreenFade@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawScreenFade@
 0064e978	?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 0064ed06	??0CDrawPerceivers@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawPerceivers@
-0064f659	??0CDrawQuestInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawQuestInfo@
+0064f659	??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 0064f6dc	?DrawOracleSymbols@DrawQuestNative@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawOracleSymbols
 0064f7fc	?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABUCRGBColour@2@0ABVCCharString@@1M@Z	RELOCATION_MATCH	AddBar
 0064f885	?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z	RELOCATION_MATCH	AddBarHealth
@@ -6949,7 +6949,7 @@ address	symbol	status	leaf_given
 00652fa4	?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 006541d1	?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00654258	??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawMeleeActionButtonEffects@
-006542a4	??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawHighlightingTargetingCursor@
+006542a4	??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 00654392	??0CCrimeStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	RELOCATION_MATCH	??0CCrimeStatBar@
 006543af	??0CMultiStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	RELOCATION_MATCH	??0CMultiStatBar
 006543ff	??0CAutoPickupBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	RELOCATION_MATCH	??0CAutoPickupBar
@@ -6988,8 +6988,8 @@ address	symbol	status	leaf_given
 00655aa4	?pop_front@@YIXPAUMyList@@@Z	RELOCATION_MATCH	pop_front
 00655ad8	?std_list_allocate_sentinel@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	std_list_allocate_sentinel
 00655af3	?std_list_insert_node_before@@YGPAPAUInsertNode_00655af3@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	std_list_insert_node_before
-00655b18	?std_list_allocate_sentinel_0x14@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	std_list_allocate_sentinel_0x14
-00655b33	?std_list_allocate_sentinel_0x10@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	std_list_allocate_sentinel_0x10
+00655b18	??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z
+00655b33	??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z
 00655b4e	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z
 00655b69	??0?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCChangeText@CStatBar@NPlayerGui@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@VCChangeText@CStatBar@NPlayerGui@@
 00655b84	?std_list_insert_node_before_2@@YGPAPAUInsertNode_00655b84@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	std_list_insert_node_before_2
@@ -28668,3 +28668,5 @@ address	symbol	status	leaf_given
 0047989b	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z
 004e6248	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z
 00bde860	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	RELOCATION_MATCH	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+00431e30	?GetSizeofClass@CFrontEndDef@@UAEKXZ	MATCH	?GetSizeofClass@CFrontEndDef@@UAEKXZ
+0046c294	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z

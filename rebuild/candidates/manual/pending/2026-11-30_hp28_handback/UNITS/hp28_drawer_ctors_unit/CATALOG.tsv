@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00655b18	std::_List_base<NPlayerGui::CDrawDamage::SDamageValue>::_List_base	std::_List_base<NPlayerGui::CDrawDamage::SDamageValue,std::allocator<NPlayerGui::CDrawDamage::SDamageValue> >	was std_list_allocate_sentinel_0x14 / _global (0x00655B4E form)

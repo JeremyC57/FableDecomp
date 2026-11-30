@@ -125856,14 +125856,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655b18'
-        Module = '_global'
+        Module = 'std::_List_base<NPlayerGui::CDrawDamage::SDamageValue>'
         Source = '00/65/global_stdlistallocatesentinel0x14_00655b18.cpp'
         TestSource = '00/65/global_stdlistallocatesentinel0x14_00655b18_test.cpp'
         PassPattern = 'CIRCULARINIT_00655b18_PASS'
     }
     [pscustomobject]@{
         Address = '00655b33'
-        Module = '_global'
+        Module = 'std::_List_base<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement> >'
         Source = '00/65/global_stdlistallocatesentinel0x10_00655b33.cpp'
         TestSource = '00/65/global_stdlistallocatesentinel0x10_00655b33_test.cpp'
         PassPattern = 'CIRCULARINIT_00655b33_PASS'

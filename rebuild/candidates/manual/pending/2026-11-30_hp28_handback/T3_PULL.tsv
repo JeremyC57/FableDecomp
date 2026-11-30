@@ -1,0 +1,2 @@
+tag	line_at_read	address	column	action	note
+nf432	3554	0x0064D3DA	reason (col 4)	pull_and_restore	family hold line ("0x0064D3DA CDrawDamage (STLport list ctor copy NEQ 0x00655B18: one unit, NF390 R5)"): this unit answers the 0x0064D3DA part (the list base ctor is out of line to the ported 0x00655B18, no copy in the object); the other rows of the line (0x00C3C840, 0x00CBD4E0 ...) are not touched, so pull at landing and restore without the 0x0064D3DA clause (R505-1)

@@ -1,0 +1,12 @@
+address	verdict	item	note
+0064f659	GATED	1	UNITS/hp28_questinfo_unit; self -> PDB ctor; needs HEADERS NPlayerGui_CDrawQuestInfo.h (HP28_VIRTUALS + HP28_GUIMODE)
+00655b33	GATED	1	UNITS/hp28_questinfo_unit; self -> STLport _List_base<CCountedPointer<CQuestInfoElement>> ctor
+00644d0e	NOT_PORTED	1	self already the PDB name (agree_pdb); defines the slot-0 symbol the new vftable names
+0064d3da	GATED	3	UNITS/hp28_drawer_ctors_unit; self -> PDB ctor (HP27_DECLS)
+006542a4	GATED	3	UNITS/hp28_drawer_ctors_unit; self -> PDB ctor (HP27_DECLS)
+00655b18	GATED	3	UNITS/hp28_drawer_ctors_unit; self -> STLport _List_base<SDamageValue> ctor
+00431e30	GATED	2	UNITS/hp28_defslots_unit; needs HEADERS CFrontEndDef.h HP28_DECLS
+0046c294	GATED	2	UNITS/hp28_defslots_unit; needs HEADERS CObjectFamilyDef.h HP28_DECLS
+0055bae0	RULING	2	HR2 (no lock, not edited)
+0055bbf0	RULING	2	HR2
+0055bde0	RULING	2	HR2

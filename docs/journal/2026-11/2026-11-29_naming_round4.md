@@ -889,3 +889,12 @@ agree_pdb 31,996 -> 31,997.
   - The rename stage's first run found a gap: a binder with no map line went unchecked. It is fixed, and both planted controls now
     fail.
   - The lander drops a rewitness to a row outside the run (GOTCHAS).
+
+**HP28 landed** (2026-11-30; `batches/2026-11-30_landing_hp28_{questinfo,defslots,drawer_ctors}/`, rulings RHP28-1..4 and
+R523-1..4): 7 rows plus five header changes; agree_pdb 31,997 -> 32,003.
+- **Coordinator corrections at landing:**
+  - UNITS paired so each ctor lands with its list-base ctor.
+  - A malformed RESULTS.tsv cut to its first section; the first try was held. `land_check pre` now checks RESULTS' shape.
+  - HP28's delete of `??0CIntelligentPointer_CThing` became a rewitness: the old-spelling census found two live emitters.
+- **Agents:** HP29 (header lane) and NF524 (naming lane) are running, per the owner's two-agent rule. NF523 handed back A1 / B1, to land
+  next, after the coordinator's proof of its three headers.

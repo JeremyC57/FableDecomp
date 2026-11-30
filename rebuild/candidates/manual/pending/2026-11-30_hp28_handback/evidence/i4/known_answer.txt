@@ -1,0 +1,11 @@
+NF520 SLOT_QUEUE (queue_status, HP28 kind): count
+('B1_gated', 'not_in_HP27_pdb_name') 5
+('B1_gated', 'same_scope') 1
+('header_lane', 'header_lane') 5
+('held', 'port_onto_header') 3
+('held', 'same_scope') 1
+('not_respell', 'not_respell') 8
+('port_onto_header', 'not_respell') 1
+('port_onto_header', 'port_onto_header') 16
+('unclassified', 'not_respell') 27
+('unclassified', 'port_onto_header') 2

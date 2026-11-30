@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	?Delete@CIVCountedPointeeBase@@UBEXXZ	0042d930	00431e40	HP26 slot witness: ??_7CFrontEndDef@@6B@ slot 1 emitted by landed row 00431e40 (other_spelling; target rtti_identified)
+add	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	004303e0	00431e40	HP26 slot witness: ??_7CFrontEndDef@@6B@ slot 24 emitted by landed row 00431e40 (other_spelling; target rtti_identified)
+add	?GetSizeofClass@CFrontEndDef@@UAEKXZ	00431e30	00431e40	HP26 slot witness: ??_7CFrontEndDef@@6B@ slot 20 emitted by landed row 00431e40 (other_spelling; target rtti_identified)
+add	?GetSizeofClass@CObjectFamilyDef@@UAEKXZ	0045853a	0045851d	HP26 slot witness: ??_7CObjectFamilyDef@@6B@ slot 20 emitted by landed row 0045851d (other_spelling; target rtti_identified)
+add	??_ECObjectFamilyDef@@UAEPAXI@Z	0045853e	0045851d	HP26 slot witness: ??_7CObjectFamilyDef@@6B@ slot 0 emitted by landed row 0045851d (other_spelling; target rtti_identified)
+add	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	0046c294	0045851d	HP26 slot witness: ??_7CObjectFamilyDef@@6B@ slot 18 emitted by landed row 0045851d (other_spelling; target rtti_identified)
+add	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	009ad4a0	00431e40	HP26 slot witness: ??_7CFrontEndDef@@6B@ slot 14 emitted by landed row 00431e40 (other_spelling; target rtti_identified)
+add	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	009ad510	00431e40	HP26 slot witness: ??_7CFrontEndDef@@6B@ slot 15 emitted by landed row 00431e40 (other_spelling; target rtti_identified)
+add	?GetUnloadableMemory@CResource@@UBEKXZ	009fbef0	00431e40	HP26 slot witness: ??_7CFrontEndDef@@6B@ slot 3 emitted by landed row 00431e40 (other_spelling; target rtti_identified)
+add	?GetDebugMemoryInUse@CResource@@UBEKXZ	009fbf00	00431e40	HP26 slot witness: ??_7CFrontEndDef@@6B@ slot 8 emitted by landed row 00431e40 (other_spelling; target rtti_identified)

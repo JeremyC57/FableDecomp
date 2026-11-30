@@ -1,0 +1,3 @@
+HEAD set unresolved 36 new set 34
+GONE ?GetSizeofClass@CFrontEndDef@@UAEKXZ
+GONE ?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z

@@ -1272,3 +1272,25 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     change is a rename; the model's debt stays. Anything more is port_onto_header (R520-2 ii).
   - **R522-8:** the reduced gates include a census of the old spelling's emitters (NF514's rule). T1's three rows count toward the R521-2
     calibration (3 of 10) only with it.
+- **HP28 / NF523 (2026-11-30; coordinator via the advisor):**
+  - **RHP28-1:** an undefined symbol that only an unreferenced pick-any copy references (pk `reach n`) is debt, not a RHP27-1 hold.
+  - **RHP28-2:** a slot that needs a whole new class branch on a flat generated header (three NUISystem::CHoverable rows, 155 slots) is
+    not a header round. It goes to the naming lane as a local-model respell with debt; the flat generated header is the checkable reason
+    R520-2 (ii) asks for.
+  - **RHP28-3:** a declaration that cannot change in place add-only takes an opt-in, and the default line stays as debt (CTCHaste).
+  - **RHP28-4:** a type swap under an opt-in is accepted when:
+    - the default branch is HEAD's line verbatim;
+    - the size assert holds in both branches;
+    - the PDB layout gives the member that type;
+    - the type is defined once per TU under rebuild/include.
+
+    Ego_r offsets can differ from retail where Ego_r's STL is larger (CDrawBase 0x2C v 0x28): take the type from Ego_r and the offset
+    from retail.
+  - **Old-spelling census at landing:** the coordinator censuses every old spelling a hand-back's TABLE_CHANGES drops.
+    - HP28's delete of `??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z` -> 0x004A96F0 became a rewitness to 0x005C3947, because
+      0x005C3947 and 0x004DB3DB still bind it (R522-6).
+  - **R523-1:** `??1` / `??_G` binder rows of a class with an engine header go to the header lane, not to a naming-lane respell.
+  - **R523-2:** a naming agent's proposed headers land only after the coordinator's includer proof: the closure including
+    header-to-header includes, every includer compiled before and after, and a grep for another definition of a new class.
+  - **R523-3:** moving a class into a namespace changes defined symbols, so it is a port under full gates.
+  - **R523-4:** a batch may land before a header port when the copies it leaves NEQ are NEQ in HEAD too (RHP25-2).

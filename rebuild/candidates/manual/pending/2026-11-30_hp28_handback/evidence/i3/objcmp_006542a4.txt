@@ -1,0 +1,26 @@
+graded False ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z -> ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 83 83
+DEF ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z pickany/code -> -
+DEF ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z pickany/code -> -
+DEF ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z pickany/code -> -
+DEF ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z pickany/code -> -
+DEF ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - -> strong/code
+DEF ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z strong/code -> -
+DEF ??0__false_type@std@@QAE@XZ pickany/code -> -
+DEF ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ pickany/code -> -
+DEF ??1CDrawBase@NPlayerGui@@QAE@XZ pickany/code -> -
+DEF ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z pickany/code -> -
+UND ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z - new
+UND ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - new
+UND ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z head -
+UND ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z head -
+UND ??1CBaseIntelligentPointer@@UAE@XZ - new
+UND ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?v00@CDrawHighlightingTargetingCursor@NPlayerGui@@UAEXXZ head -
+UND _free head -
+BODY_DIFF ??0CRGBColour@@QAE@EEEE@Z 32 32

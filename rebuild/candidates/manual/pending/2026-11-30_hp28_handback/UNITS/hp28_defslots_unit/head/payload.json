@@ -1,0 +1,24 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "00431e30",
+    "module": "CFrontEndDef",
+    "name": "GetSizeofClass",
+    "source_cpp": "// Constant-return member: returns 0x54. __fastcall this=ecx.\n// Leaf: ?GetSizeofClass@CFrontEndDef@@QAEHXZ\nstruct CFrontEndDef { int GetSizeofClass(); };\nint CFrontEndDef::GetSizeofClass() { return 0x54; }\n// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?GetSizeofClass@CFrontEndDef@@UAEKXZ); evidence: RTTI vtable slot + PDB name set.\n",
+    "test_cpp": "#include <stdio.h>\nint main(void){ printf(\"PASS_00431e30\\n\"); return 0; }",
+    "pass_pattern": "PASS_00431e30",
+    "leaf": "?GetSizeofClass@CFrontEndDef@@QAEHXZ"
+   },
+   {
+    "address": "0046c294",
+    "module": "CObjectFamilyDef",
+    "name": "Transfer",
+    "source_cpp": "// Leaf: ?Transfer@CObjectFamilyDef@@QAEXPAVCPersistContext@@@Z\nclass CPersistContext { public: void Xfer_0046c2a4(void* sub); };\nstruct CObjectFamilyDef { char pad[0x3c]; void Transfer(CPersistContext* ctx); };\nvoid CObjectFamilyDef::Transfer(CPersistContext* ctx){ ctx->Xfer_0046c2a4(reinterpret_cast<char*>(this) + 0x3c); }\n// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.\n",
+    "test_cpp": "#include <cstdio>\nstatic void* g_sub=0;\nclass CPersistContext { public: void Xfer_0046c2a4(void* sub); };\nvoid CPersistContext::Xfer_0046c2a4(void* sub){ g_sub=sub; }\nstruct S { char pad[0x3c]; void Transfer(CPersistContext* ctx); };\nvoid S::Transfer(CPersistContext* ctx){ ctx->Xfer_0046c2a4(reinterpret_cast<char*>(this) + 0x3c); }\nint main(){ S o; CPersistContext c; o.Transfer(&c); if(g_sub!=(char*)&o+0x3c){ std::printf(\"0046c294_TEST FAIL\\n\"); return 1;}\n std::printf(\"0046c294_TEST PASS\\n\"); return 0;}",
+    "pass_pattern": "0046c294_TEST PASS",
+    "leaf": "?Transfer@CObjectFamilyDef@@QAEXPAVCPersistContext@@@Z"
+   }
+  ]
+ }
+}

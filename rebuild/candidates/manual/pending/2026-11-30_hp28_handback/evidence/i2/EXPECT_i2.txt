@@ -1,0 +1,4 @@
+Expected tracker moves (stated before the run), unit hp28_defslots_unit v base1:
+- 0x00431E30 rtti_identified -> agree_pdb (self = FableWin ?GetSizeofClass@CFrontEndDef@@UAEKXZ, witnessed by 0x00431E40's slot line)
+- 0x0046C294 rtti_identified -> agree_pdb (self = the Ego_r + FableWin Transfer, witnessed by 0x0045851D's slot line)
+- 0 NEW_SPLIT; agree_pdb +2 (31,996 -> 31,998 on base1)

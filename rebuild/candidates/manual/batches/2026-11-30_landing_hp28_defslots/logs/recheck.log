@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00431e30   MATCH            PASS   GetSizeofClass
+0046c294   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046c294   WARN RELOC_NAME: ?Xfer_0046c2a4@CPersistContext@@QAEXPAX@Z -> 0046c2a4 labelled 'CPersistContext::TransferBinary_0046c2a4'
+0046c294   RELOCATION_MATCH PASS   Transfer
+
+WINS: 2
+  00431e30 MATCH CFrontEndDef::?GetSizeofClass@CFrontEndDef@@UAEKXZ
+  0046c294 RELOCATION_MATCH CObjectFamilyDef::?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z

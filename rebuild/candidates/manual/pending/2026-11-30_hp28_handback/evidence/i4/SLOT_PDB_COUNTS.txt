@@ -1,0 +1,41 @@
+pdb_name pairs 1283
+port_onto_header	532
+header_lane	396
+unclassified	231
+folded	60
+not_respell	59
+same_scope	5
+
+by kind / bucket
+folded	pdb_other_scope	60
+header_lane	a_letter_only	5
+header_lane	b_int_width	1
+header_lane	b_ptr_to_ref	1
+header_lane	scope_differs	72
+header_lane	self_free_function	317
+not_respell	c_convention	4
+not_respell	c_signature	50
+not_respell	c_standin_type	5
+port_onto_header	a_letter_only	23
+port_onto_header	b_int_width	1
+port_onto_header	b_letter_const	2
+port_onto_header	b_ptr_to_ref	4
+port_onto_header	scope_differs	266
+port_onto_header	self_free_function	236
+same_scope	a_letter_only	5
+unclassified	scope_differs	67
+unclassified	self_free_function	164
+
+by kind / generated header (y = gen_class_headers.py flat struct: a header_lane / port there is really a new-class job, cf. HR2)
+folded	-	17
+folded	n	10
+folded	y	33
+header_lane	n	240
+header_lane	y	156
+not_respell	-	8
+not_respell	n	20
+not_respell	y	31
+port_onto_header	n	278
+port_onto_header	y	254
+same_scope	-	5
+unclassified	-	231

@@ -1,0 +1,4 @@
+graded False ?Transfer@CObjectFamilyDef@@QAEXPAVCPersistContext@@@Z -> ?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ?Transfer@CObjectFamilyDef@@QAEXPAVCPersistContext@@@Z strong/code -> -
+DEF ?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z - -> strong/code

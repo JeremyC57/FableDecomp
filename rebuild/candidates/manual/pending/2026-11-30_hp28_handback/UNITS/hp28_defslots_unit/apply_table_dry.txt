@@ -1,0 +1,6 @@
+== hp28_defslots_unit TABLE_CHANGES (table: repo HEAD 3f768d1f82)
+{} misses 0
+multi-target before 21 after 21 new []
+== HAND_TABLE_CHANGES
+{'add': 2} misses 0
+multi-target before 21 after 21 new []

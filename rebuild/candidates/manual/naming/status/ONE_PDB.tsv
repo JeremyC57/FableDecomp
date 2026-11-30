@@ -144,6 +144,7 @@ address	set	witnessed_by_other_row	symbol
 004311df	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EMusicSetType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EMusicSetType@@@Z
 00431be0	fablewin	n	??0CUIIconsDef@NUISystem@@QAE@XZ
 00431df0	fablewin	n	??0CFrontEndDef@@QAE@XZ
+00431e30	fablewin	y	?GetSizeofClass@CFrontEndDef@@UAEKXZ
 00431f60	fablewin	y	??4CResource@@QAEAAV0@ABV0@@Z
 00432e60	fablewin	y	??4CFrontEndDef@@QAEAAV0@ABV0@@Z
 00433cb5	fablewin	y	?DeleteData@?$CCountedPointer@VCStartupDefinitionManager@@@@SIXPAX@Z
@@ -7125,6 +7126,7 @@ address	set	witnessed_by_other_row	symbol
 0125a574	egod	y	??_7CDrawReceivedItems@NPlayerGui@@6B@
 0125a580	egod	y	??_7CDrawFishingGame@NPlayerGui@@6B@
 0125a598	egod	y	??_7CDrawSpiritScores@NPlayerGui@@6B@
+0125a5a4	egod	y	??_7CDrawDamage@NPlayerGui@@6B@
 0125a5c4	egod	y	??_7CDrawScriptScreenText@NPlayerGui@@6B@
 0125a5d0	egod	y	??_7CDraw2DText@NPlayerGui@@6B@
 0125a5dc	egod	y	??_7CDrawTargetInfo@NPlayerGui@@6B@

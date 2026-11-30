@@ -1,0 +1,5 @@
+# leaf ??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@QAE@XZ

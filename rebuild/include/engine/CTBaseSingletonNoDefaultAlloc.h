@@ -5,7 +5,15 @@
 template<class T> class CTBaseSingletonNoDefaultAlloc {
 private: static CCountedPointer<T> PClass;
 public:
+#ifdef FABLE_RETAIL_SINGLETON_INLINE_DTOR
+    // HP28 opt-in (2026-11-30, R522-3; for row 0x0043CB60's `new CTBaseSingletonNoDefaultAlloc<CPlayerGui>`): the template's virtual
+    // destructor inline and empty, so the includer emits the template's own ??_G (Ego_r.pdb
+    // ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z, one PDB) and ??_7 with no ??1 call (the retail body has none).
+    // Same vptr; no layout change. The default branch below is unchanged.
+    virtual ~CTBaseSingletonNoDefaultAlloc() { }
+#else
     virtual ~CTBaseSingletonNoDefaultAlloc();
+#endif
     static T& __fastcall Get() { return *PClass; }
 #ifdef FABLE_RETAIL_SINGLETON_ISSETUP
     // Retail opt-in (chunk 890, row 0x00498490 CProgressDisplay::DrawRetailDisplay): FableWin.pdb

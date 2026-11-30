@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0064d3da   WARN RELOC_NAME: ??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z -> 00655b18 labelled 'std_list_allocate_sentinel_0x14'
+0064d3da   RELOCATION_MATCH PASS   CDrawDamage
+006542a4   RELOCATION_MATCH PASS   CDrawHighlightingTargetingCursor
+00655b18   WARN STANDIN_LEAF ??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z (catalog std_list_allocate_sentinel_0x14; names another function)
+00655b18   RELOCATION_MATCH PASS   std_list_allocate_sentinel_0x14
+
+WINS: 3
+  0064d3da RELOCATION_MATCH NPlayerGui::CDrawDamage::??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  006542a4 RELOCATION_MATCH NPlayerGui::CDrawHighlightingTargetingCursor::??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  00655b18 RELOCATION_MATCH _global::??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z

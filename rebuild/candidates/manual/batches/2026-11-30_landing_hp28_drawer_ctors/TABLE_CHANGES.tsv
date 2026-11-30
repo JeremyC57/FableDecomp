@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	??0CRetailList_node0x14@@QAE@ABUCRetailAllocator@@@Z -> ??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z	00655b18	0064d3da	HP28: the ported Damage ctor builds the header's std::list<SDamageValue> DamageValues and calls its out-of-line _List_base ctor at the same reloc target (the unit's 0x00655B18 self); was the stand-in
+replace	??_7CDrawDamage@@6B@ -> ??_7CDrawDamage@NPlayerGui@@6B@	0125a5a4	0064d3da	HP28: the ctor's vptr store names the namespaced class's vftable (retail RTTI .?AVCDrawDamage@NPlayerGui@@; Ego_d carved name set); was the global-scope stand-in

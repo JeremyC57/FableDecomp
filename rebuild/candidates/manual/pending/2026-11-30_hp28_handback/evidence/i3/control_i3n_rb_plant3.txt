@@ -1,0 +1,2 @@
+NOT_REPRODUCED 0064d3da ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ 00442760
+{'reproduced': 3, 'reproduced_leaf': 3, 'not_reproduced': 1, 'table_lines': 4}

@@ -1,0 +1,3 @@
+NOT_REPRODUCED 0064f659 ??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z 00655b33
+NOT_REPRODUCED 0064f659 ?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ 00644d0e
+{'not_reproduced': 2, 'reproduced': 1, 'reproduced_leaf': 1, 'table_lines': 3}

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?v00@CDrawDamage@@UAEXXZ	00644627	0064d3da	HP26 slot witness: ??_7CDrawDamage@@6B@ slot 0 emitted by landed row 0064d3da (other_spelling; target agree_pdb)
+add	?v00@CDrawHighlightingTargetingCursor@NPlayerGui@@UAEXXZ	00644627	006542a4	HP26 slot witness: ??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@ slot 0 emitted by landed row 006542a4 (other_spelling; target agree_pdb)

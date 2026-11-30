@@ -1,0 +1,2 @@
+source	address	fix	reason
+nf432	family	held rows | HOLD	0x0064D3DA CDrawDamage (STLport list ctor copy NEQ 0x00655B18: one unit, NF390 R5); 0x00C3C840 ??_GCCodaObjectBase (R-NF432-1 granted; rebuild the batch with CHECKS / SELF_SYMBOLS / UNITS, then land). 0x00CBD4E0 OnPersist landed by nf434 g1o. Rows: rebuild/candidates/manual/pending/2026-11-25_nf432_handback/hold_*.

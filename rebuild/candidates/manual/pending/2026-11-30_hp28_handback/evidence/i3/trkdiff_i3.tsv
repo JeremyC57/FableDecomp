@@ -1,0 +1,6 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_NARROWED	004a96f0	split_fixable	split_fixable	7	6	unit:006542a4	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z (004e2250,self) || ??0CIntelligentPointer@@QAE@PAVCThing@@@Z (006592e2) || ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z (00961e80) || ??0CIntelligentPointerConstThing@N_004a96f0@@QAE@PBVCThing@@@Z (004db2e7) || ??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z (0065ef94) || ??0CIntelligentPointer_CThing@NThingShot@@QAE@PAVCThing@@@Z (004db15e)
+SPLIT_CLOSED	0064d3da	split_fixable	agree_pdb	2	1	unit:0064d3da	??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0043b570,self)
+SPLIT_CLOSED	006542a4	split_fixable	agree_pdb	2	1	unit:006542a4	??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0043b570,self)
+SPLIT_CLOSED	00655b18	split_unknown	agree_std	2	1	unit:0064d3da,unit:00655b18	??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamag (0064d3da,self)
+CHANGED	0125a5a4	agree_std	agree_pdb	1	1	unit:0064d3da	??_7CDrawDamage@NPlayerGui@@6B@ (0064d3da)

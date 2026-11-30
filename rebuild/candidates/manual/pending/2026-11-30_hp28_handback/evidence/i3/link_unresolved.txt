@@ -1,0 +1,9 @@
+HEAD set unresolved 85 new set 77
+GONE ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z
+GONE ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
+GONE ??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+GONE ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+GONE ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z
+GONE ??0CRetailList_node0x14@@QAE@ABUCRetailAllocator@@@Z
+GONE ?v00@CDrawDamage@@UAEXXZ
+GONE ?v00@CDrawHighlightingTargetingCursor@NPlayerGui@@UAEXXZ

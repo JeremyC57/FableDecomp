@@ -24,6 +24,13 @@ public:
 // Both original PDBs, public original constructor; fixture normal lifetimes.
  CDrawQuestInfo(CPlayerGui&,std::vector<CDrawBase*>&);
 #endif
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_HP28_VIRTUALS
+    // HP28 opt-in (2026-11-30, R520-1 / RHP15-6; for the ctor 0x0064F659's ??_7CDrawQuestInfo@NPlayerGui@@6B@, retail 0x0125A688): the one
+    // CDrawBase virtual the class overrides, Ego_r.pdb / FableWin.pdb ?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ (retail
+    // vftable slot 0 = 0x00644D0E; slot 1 = 0x00442760 stays CDrawBase::ClearPrimitives; rtti-vtables-full.tsv). The slot order is CDrawBase's:
+    // define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS for retail's. Declaration only; no layout change.
+    virtual void ClearPrimitivesIfNecessary();                           // 0x00644D0E (slot 0)
+#endif
     enum EElementType {QUEST_INFO_ELEMENT_NONE=0, QUEST_INFO_ELEMENT_BAR=1, QUEST_INFO_ELEMENT_TIMER=2, QUEST_INFO_ELEMENT_COUNTER=3, QUEST_INFO_ELEMENT_COUNTER_LIST=4, QUEST_INFO_ELEMENT_COUNTER_TICK=5, QUEST_INFO_ELEMENT_MINIGAME_BAR=6};
     class CQuestInfoElement {
     public:
@@ -170,7 +177,14 @@ private:
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDELEMENT
     void AddElement(CCountedPointer<CQuestInfoElement> pelement);
 #endif
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_HP28_GUIMODE
+    // HP28 opt-in (2026-11-30, F520-1; for the ctor 0x0064F659, whose `mov [esi+28h],ebx` is GuiMode's mem-initializer): Ego_r.pdb's type
+    // of CDrawQuestInfo::GuiMode, EPlayerGuiMode (struct_layouts_egor.tsv), in the same 4 bytes at +0x28. The includer declares the enum
+    // (engine/CPlayerGui.h with FABLE_RETAIL_CPLAYERGUI_GUIMODE or _MEMBERS). Same layout; the default branch is unchanged.
+    EPlayerGuiMode GuiMode;
+#else
     unsigned char GuiMode[4];
+#endif
     float FadeInTimer,MiniModeTimer;
     bool MiniMode;
     long FramesUntilMiniMode,MiniGameElementIndex;

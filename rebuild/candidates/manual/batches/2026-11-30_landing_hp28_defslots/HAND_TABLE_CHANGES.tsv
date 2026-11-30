@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetSizeofClass@CFrontEndDef@@UAEKXZ	00431e30	00431e40	R495-2 slot line (witnessed outside the run): the landed ??_GCFrontEndDef 0x00431E40 object emits ??_7CFrontEndDef@@6B@ slot 20 = this symbol (witness501s slots_obj, HEAD object); retail 0x01230FBC slot 20 = 0x00431E30; now the target self
+add	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	0046c294	0045851d	R495-2 slot line (witnessed outside the run): the landed ctor 0x0045851D object emits ??_7CObjectFamilyDef@@6B@ slot 18 = this symbol (witness501s slots_obj, HEAD object); retail 0x01234A84 slot 18 = 0x0046C294; now the target self

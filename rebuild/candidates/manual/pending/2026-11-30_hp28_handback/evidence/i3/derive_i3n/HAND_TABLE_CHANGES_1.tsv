@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z	00655b18	0064d3da	NF501 witness: leaf relocation of landed row 0064d3da (func, other_spelling; target split_unknown)
+add	??_7CDrawDamage@NPlayerGui@@6B@	0125a5a4	0064d3da	NF501 witness: leaf relocation of landed row 0064d3da (vftable, other_spelling; target agree_std)

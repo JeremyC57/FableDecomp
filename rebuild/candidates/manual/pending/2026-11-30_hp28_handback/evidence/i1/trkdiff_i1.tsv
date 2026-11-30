@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00644d0e	agree_pdb	agree_pdb	1	1	-	?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ (0064f659,self)
+SPLIT_CLOSED	0064f659	split_fixable	agree_pdb	2	1	unit:0064f659	??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (0043b570,self)
+SPLIT_CLOSED	00655b33	split_unknown	agree_std	2	1	unit:0064f659,unit:00655b33	??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@ (0064f659,self)

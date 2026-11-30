@@ -71,7 +71,14 @@ private:
     void UpdateActionSpeedMultiplier();                                  // 0x00800020
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWHEALTH_PASS28
 public:
+#ifdef FABLE_RETAIL_CTCHASTE_HP28_GETACTIONSPEEDMULTIPLIER_CONST
+    // HP28 opt-in (2026-11-30, F522-4; for binder row 0x00647AB4 CDrawHealth::Draw, T1 pool line 563): the PDB spelling is const,
+    // Ego_r.pdb / FableWin.pdb ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ (retail 0x007FFFB0; the table binds it there under witness
+    // 0x006655A0). Replaces the non-const declaration below for the includer that defines it; the default branch is unchanged.
+    float GetActionSpeedMultiplier() const;                             // 0x007FFFB0
+#else
     float GetActionSpeedMultiplier(); // Ego_r and FableWin, retail 0x007FFFB0
+#endif
 private:
 #endif
 #ifdef FABLE_RETAIL_CTCHASTE_UNSET

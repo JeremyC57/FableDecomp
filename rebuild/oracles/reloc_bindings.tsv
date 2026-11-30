@@ -1738,8 +1738,8 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CDrawFishingGame@NPlayerGui@@6B@	0125a580	0064d351
 ??_7CDrawAutoPickups@@6B@	0125a58c	0064d36d
 ??_7CDrawSpiritScores@NPlayerGui@@6B@	0125a598	0064d389
-??0CRetailList_node0x14@@QAE@ABUCRetailAllocator@@@Z	00655b18	0064d3da
-??_7CDrawDamage@@6B@	0125a5a4	0064d3da
+??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z	00655b18	0064d3da
+??_7CDrawDamage@NPlayerGui@@6B@	0125a5a4	0064d3da
 ??_7CDrawScriptScreenText@NPlayerGui@@6B@	0125a5c4	0064da6e
 ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	00655b4e	0064da8a
 ??_7CDraw2DText@NPlayerGui@@6B@	0125a5d0	0064da8a
@@ -31265,7 +31265,7 @@ _wcscpy	00bfed76	00999850
 ??4CQuestCard@@QAEAAU0@ABU0@@Z	006255b0	00621720
 ?BaseCloseInventory@CTCInventoryQuests@@QAEXXZ	005bd597	00621720
 ?__destroy_aux@@YIXPAUCQuestCard@@0ABU__false_type@@@Z	005c2a8e	00621720
-??0CRetailElementList@NPlayerGui@@QAE@ABUSAllocator@@@Z	00655b33	0064f659
+??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z	00655b33	0064f659
 ??_7CDrawQuestInfo@NPlayerGui@@6B@	0125a688	0064f659
 ?g_maxNumberOfAttackers@@3JA	01375728	00747890
 ??$GetDef@$$CBVCFactionDef@@@CGameDefinitionManager@@QBE_NJAAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0
@@ -35168,7 +35168,7 @@ _ONE_OVER_360	01238e00	00878b60
 ??0CEnginePrimitive2DText@@QAE@ABV0@@Z	00655048	006541d1
 ??_7CDrawMeleeActionButtonEffects@NPlayerGui@@6B@	0125a714	00654258
 ?Reserve@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	00654258
-??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	004a96f0	006542a4
+??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	004a96f0	005c3947
 ??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@	0125a720	006542a4
 ??0CChangeTextList@CStatBar@NPlayerGui@@QAE@ABV?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@Z	00655b69	0065431d
 ??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	0064cc11	0065431d
@@ -40635,3 +40635,6 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexWaterBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z	00be4660	00b73760
 ?TesselateEdge@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEXPAVCPatchTesselationEdgeStrip@@JJ_N1W4LANDSCAPE_EDGE_STRIP_SIDE@@PAG@Z	00be4fe0	00b73760
 __purecall	00bfea08	00418b7a
+?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ	00644d0e	0064f659
+?GetSizeofClass@CFrontEndDef@@UAEKXZ	00431e30	00431e40
+?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	0046c294	0045851d

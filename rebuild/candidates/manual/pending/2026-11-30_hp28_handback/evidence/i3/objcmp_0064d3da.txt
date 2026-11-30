@@ -1,0 +1,19 @@
+graded False ??0CDrawDamage@@QAE@PAVCPlayerGui@@PAX@Z -> ??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 42 42
+DEF ??0?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z - -> pickany/code
+DEF ??0CDrawDamage@@QAE@PAVCPlayerGui@@PAX@Z strong/code -> -
+DEF ??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - -> strong/code
+DEF ??0CRetailAllocator@@QAE@XZ pickany/code -> -
+DEF ??1?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??_7CDrawDamage@@6B@ pickany/data -> -
+DEF ??_7CDrawDamage@NPlayerGui@@6B@ - -> pickany/data
+UND ??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z - new
+UND ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z head -
+UND ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - new
+UND ??0CRetailList_node0x14@@QAE@ABUCRetailAllocator@@@Z head -
+UND ??1?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@XZ - new
+UND ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?v00@CDrawDamage@@UAEXXZ head -

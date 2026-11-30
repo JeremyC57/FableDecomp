@@ -1,0 +1,7 @@
+00595a03	src	DIFF		rebuild/src/compiled/00/59/CFrontEndManager_CanStartAttractMode_00595a03.cpp
+00432e50	test	DIFF		rebuild/tests/00/43/CFrontEndDef_Copy_00432e50_test.cpp
+0042ebb6	src	DIFF		rebuild/src/compiled/00/42/CNewFrontendGameComponent_Shutdown_0042ebb6.cpp
+0042ebb6	test	DIFF		rebuild/tests/00/42/CNewFrontendGameComponent_Shutdown_0042ebb6_test.cpp
+004331c0	src	DIFF		rebuild/src/compiled/00/43/CFrontEndDef_Transfer_004331c0.cpp
+0042ec7c	src	DIFF		rebuild/src/compiled/00/42/CNewFrontendGameComponent_Run_0042ec7c.cpp
+0074ec50	src	DIFF		rebuild/src/compiled/00/74/CTCContainerRewardHero_CreateItemPickupContainer_0074ec50.cpp

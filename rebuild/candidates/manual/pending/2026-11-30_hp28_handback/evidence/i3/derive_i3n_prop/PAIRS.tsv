@@ -1,0 +1,13 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0064d3da	13	DISP32	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	other_witness	other_spelling	func	split_fixable	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAUCRetailDrawList@1@@Z	leaf	-
+0064d3da	26	dir32	??_7CDrawDamage@NPlayerGui@@6B@	0125a5a4	same_witness	other_spelling	vftable	agree_std	??_7CDrawDamage@@6B@	leaf	-
+0064d3da	31	DISP32	??0?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@1@@Z	00655b18	same_witness	other_spelling	func	split_unknown	?std_list_allocate_sentinel_0x14@@YIPAPAXPAPAXPAX1@Z	leaf	-
+006542a4	13	DISP32	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	other_witness	other_spelling	func	split_fixable	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAUCRetailDrawList@1@@Z	leaf	-
+006542a4	25	dir32	??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@	0125a720	same_witness	self	vftable	agree_pdb	??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@	leaf	-
+006542a4	30	DISP32	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	004a96f0	other_witness	self	func	split_fixable	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	leaf	-
+006542a4	72	DISP32	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	other_witness	self	func	agree_pdb	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	leaf	-
+00655b18	9	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+0064d3da	-	slot	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	other_witness	self	slot	agree_pdb	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawDamage@NPlayerGui@@6B@#0
+0064d3da	-	slot	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00442760	other_witness	self	slot	agree_pdb	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawDamage@NPlayerGui@@6B@#1
+006542a4	-	slot	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	other_witness	self	slot	agree_pdb	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@#0
+006542a4	-	slot	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00442760	other_witness	self	slot	agree_pdb	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@#1

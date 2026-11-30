@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	004a96f0	005c3947	coordinator (R522-6 / R522-8 census): HP28 deleted this line, but landed 0x005C3947 and 0x004DB3DB still bind it to 0x004A96F0 (slot reader leaf pairs) and 0x00692F30 defines it; rewitness to 0x005C3947, not delete

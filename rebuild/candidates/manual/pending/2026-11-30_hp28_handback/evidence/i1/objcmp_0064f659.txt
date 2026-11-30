@@ -1,0 +1,18 @@
+graded False ??0CDrawQuestInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z -> ??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 131 131
+DEF ??0?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z - -> pickany/code
+DEF ??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - -> strong/code
+DEF ??0CDrawQuestInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z strong/code -> -
+DEF ??0SAllocator@@QAE@XZ pickany/code -> -
+DEF ??1?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CDrawBase@NPlayerGui@@QAE@XZ pickany/code -> -
+UND ??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z - new
+UND ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - new
+UND ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z head -
+UND ??0CRetailElementList@NPlayerGui@@QAE@ABUSAllocator@@@Z head -
+UND ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ - new
+UND ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ - new
+UND ?v00@CDrawQuestInfo@NPlayerGui@@UAEXXZ head -

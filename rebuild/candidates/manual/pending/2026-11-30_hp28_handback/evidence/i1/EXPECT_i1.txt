@@ -1,0 +1,6 @@
+Expected tracker moves (stated before the run), unit hp28_questinfo_unit v baseline base1 (HEAD 2d9a2b1dff table):
+- 0x0064F659 split_fixable -> agree_pdb (self = the PDB ctor that 0x0043B570 binds; 1 spelling)
+- 0x00655B33 split_unknown -> agree_std (self = the STLport _List_base ctor; the CRetailElementList line replaced)
+- 0x00644D0E agree_pdb stays (gains the 0x0064F659 slot witness)
+- 0x0125A688 agree_pdb stays; 0x00442760 agree_pdb stays
+- 0 NEW_SPLIT; agree_pdb +1

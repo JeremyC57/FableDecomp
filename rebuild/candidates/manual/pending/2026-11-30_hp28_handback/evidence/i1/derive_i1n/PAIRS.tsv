@@ -1,0 +1,12 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0064f659	15	DISP32	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	other_witness	other_spelling	func	split_fixable	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAUCRetailDrawList@1@@Z	leaf	-
+0064f659	40	dir32	??_7CDrawQuestInfo@NPlayerGui@@6B@	0125a688	same_witness	self	vftable	agree_pdb	??_7CDrawQuestInfo@NPlayerGui@@6B@	leaf	-
+0064f659	57	DISP32	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	0042ab58	other_witness	self	func	agree_std	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z	leaf	-
+0064f659	76	DISP32	??0CWideString@@QAE@XZ	0099aed0	other_witness	self	func	split_fixable	??0CWideString@@QAE@XZ	leaf	-
+0064f659	84	DISP32	??0CWideString@@QAE@XZ	0099aed0	other_witness	self	func	split_fixable	??0CWideString@@QAE@XZ	leaf	-
+0064f659	96	DISP32	??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z	00655b33	missing	other_spelling	func	split_unknown	?std_list_allocate_sentinel_0x10@@YIPAPAXPAPAXPAX1@Z	leaf	-
+0064f659	106	DISP32	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	other_witness	self	func	agree_pdb	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	leaf	-
+0064f659	118	DISP32	?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@PAV3@0@Z	00440d70	other_witness	self	func	agree_std	?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@	leaf	-
+00655b33	9	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+0064f659	-	slot	?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ	00644d0e	missing	self	slot	agree_pdb	?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ	slot	??_7CDrawQuestInfo@NPlayerGui@@6B@#0
+0064f659	-	slot	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00442760	other_witness	self	slot	agree_pdb	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawQuestInfo@NPlayerGui@@6B@#1

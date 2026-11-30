@@ -1,0 +1,4 @@
+graded False ?GetSizeofClass@CFrontEndDef@@QAEHXZ -> ?GetSizeofClass@CFrontEndDef@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 6 6
+DEF ?GetSizeofClass@CFrontEndDef@@QAEHXZ strong/code -> -
+DEF ?GetSizeofClass@CFrontEndDef@@UAEKXZ - -> strong/code

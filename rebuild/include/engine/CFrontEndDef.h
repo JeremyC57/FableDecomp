@@ -17,6 +17,13 @@ public:
 public: virtual void Transfer(class CPersistContext&);
 public:
 #endif
+#ifdef FABLE_RETAIL_CFRONTENDDEF_HP28_DECLS
+// HP28 opt-in (2026-11-30, NF520 SLOT_QUEUE header_lane, row 0x00431E30): FableWin.pdb ?GetSizeofClass@CFrontEndDef@@UAEKXZ (one PDB), the def's
+// override of CDefClassBase::GetSizeofClass (virtual slot 20; retail ??_7CFrontEndDef@@6B@ 0x01230FBC slot 20 = 0x00431E30,
+// rtti-vtables-full.tsv). Declaration only; no layout change.
+public: virtual unsigned long GetSizeofClass();                              // 0x00431E30 (slot 20)
+public:
+#endif
     std::vector<CCharString> vAttractModeMovie;                               // +0x3C
     long ErrorMessageBackgroundGraphic;                                       // +0x48
     long ButtonABigGraphic;                                                   // +0x4C

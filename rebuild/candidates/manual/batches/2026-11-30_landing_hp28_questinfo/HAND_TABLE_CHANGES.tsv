@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ	00644d0e	0064f659	R495-2 (R515 vftable form): the new 0x0064F659 object emits ??_7CDrawQuestInfo@NPlayerGui@@6B@ slot 0 = this symbol; retail 0x0125A688 slot 0 = 0x00644D0E (rtti-vtables-full.tsv); witness501s derives it missing. Slot 1 (?ClearPrimitives@CDrawBase 0x00442760) is in the table already (other_witness)

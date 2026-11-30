@@ -1,0 +1,4 @@
+engine/CObjectFamilyDef.h                          pinned 1
+engine/CFrontEndDef.h                              pinned 0
+engine/NPlayerGui_CDrawQuestInfo.h                 pinned 0
+total pinned 1

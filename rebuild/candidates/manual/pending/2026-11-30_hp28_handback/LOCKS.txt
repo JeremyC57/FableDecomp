@@ -1,0 +1,8 @@
+address	owner	state
+0064f659	HP28	released at hand-back
+00655b33	HP28	released at hand-back
+00431e30	HP28	released at hand-back
+0046c294	HP28	released at hand-back
+0064d3da	HP28	released at hand-back
+006542a4	HP28	released at hand-back
+00655b18	HP28	released at hand-back

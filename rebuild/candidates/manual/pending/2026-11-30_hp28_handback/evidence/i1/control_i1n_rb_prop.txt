@@ -1,0 +1,2 @@
+REPRODUCED_SLOT 0064f659 ?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ 00644d0e
+{'reproduced': 3, 'reproduced_leaf': 2, 'reproduced_slot': 1, 'table_lines': 3}

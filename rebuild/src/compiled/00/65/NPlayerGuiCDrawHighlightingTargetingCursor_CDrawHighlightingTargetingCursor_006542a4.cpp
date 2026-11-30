@@ -1,62 +1,36 @@
-// Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle>
-//   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Reserve call binds
-//   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
-//   resize; the self row and 29 landed callers bind it).
+// NPlayerGui::CDrawHighlightingTargetingCursor::CDrawHighlightingTargetingCursor(CPlayerGui&, std::vector<CDrawBase*>&) -- CDrawBase(gui, illustrators), own vtable, a null targeted-thing pointer, opaque black colour, zero widths / steps / cursor type, then two primitive handles reserved
+// Leaf: ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006542A4, length 83 bytes; size TU without a frame pointer (`optimize("s",on)`, HEAD's pragma).
+// Names (HP28, 2026-11-30): Ego_r.pdb + FableWin.pdb ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@...; the landed
+//   CPlayerGui::CPlayerGui 0x0043B570 binds that spelling at this address (table; engine/NPlayerGui_CDrawHighlightingTargetingCursor.h HP27_DECLS).
+//   Was the local stand-in ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z over a row-local CDrawBase / class model.
+// Vtable 0x0125A720 = ??_7CDrawHighlightingTargetingCursor@NPlayerGui@@6B@: CDrawBase's two virtuals (0x00644627, 0x00442760; rtti-vtables-full.tsv;
+//   engine/NPlayerGui_CDrawBase.h VSLOTS order; no override).
+// Callees: CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) @ 0x0064CC65, CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0
+//   (null), vector<CEnginePrimitiveHandle>::resize @ 0x00443F90 (+0x1c, 2).
+// Layout: engine/NPlayerGui_CDrawHighlightingTargetingCursor.h (PTargetedThing +0x28, CurrentColour +0x30 (R +0x32, G +0x31, B +0x30, A +0x33:
+//   CRGBColour(r, g, b, a) stores R, G, B, A in that order), CurrentWidthScreenSpace +0x34, CurrentWidthWorldSpace +0x38, CurrentFadeStep +0x3c,
+//   Width +0x40, CursorType +0x44).
+// Form: NF517 K1 (0x0064DA8A) / HP26 0x0064E83F on the shared headers.
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 #include "stlport/fable_containers.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_HP27_DECLS
+#include "engine/NPlayerGui_CDrawBase.h"
 #include "engine/CEnginePrimitiveHandle.h"
+#include "engine/NPlayerGui_CDrawHighlightingTargetingCursor.h"
 #pragma optimize("s", on)
-// NPlayerGui::CDrawHighlightingTargetingCursor::CDrawHighlightingTargetingCursor(CPlayerGui*, std::vector<CDrawBase*>*) -- CDrawBase(gui, list), own vtable, a null targeted-thing pointer, opaque black colour, zero widths/steps, then two primitive handles reserved
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006542A4, length 83 bytes.
-// Callees: NPlayerGui::CDrawBase::CDrawBase @ 0x0064CC65 (pass-through pushes), CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0 (null),
-// the primitive-handle vector's Reserve @ 0x00443F90 (on +0x1c, count 2; manifest "CEnginePrimitiveRenderer::AddPrimitive" is propagated). Vtable 0x0125A720
-// (NPlayerGui::CDrawHighlightingTargetingCursor; not in rtti-vtables.tsv). Size TU: the zero register ebx feeds the pointer constructor's argument, the three
-// colour bytes and the three longs; the alpha 0xff and the float zeroes (`fldz`/`fstp`) are separate. The colour's own constructor
-// stores B, G, R, A in that order (its parameters are (b, g, r, a)); the rest is the init list in declaration order. PDB layout (76 bytes): PTargetedThing +0x2c,
-// CurrentColour +0x34, CurrentWidthScreenSpace +0x38, CurrentWidthWorldSpace +0x3c, CurrentFadeStep +0x40, Width +0x44, CursorType +0x48 -- retail 4 lower.
-class CPlayerGui;
-class CThing;
-
-struct CIntelligentPointer_CThing {
-    void* m_pItem;
-    void* m_pInfo;
-    CIntelligentPointer_CThing(CThing* thing);     // 0x004A96F0
-};
-
-class CRGBColour { public:
-    unsigned char R, G, B, A;
-    CRGBColour(unsigned char b, unsigned char g, unsigned char r, unsigned char a) { B = b; G = g; R = r; A = a; }
-};
-
 namespace NPlayerGui {
-
-
-class CDrawBase { public:
-    virtual void v00();
-    unsigned char       _body[0x1c - 4];           // +0x04 .. +0x1c
-    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
-    CDrawBase(CPlayerGui* gui, void* drawList);    // 0x0064CC65
-};
-
-class CDrawHighlightingTargetingCursor : public CDrawBase { public:   // vtable 0x0125A720
-    virtual void v00();
-    CIntelligentPointer_CThing PTargetedThing;     // +0x28
-    CRGBColour                 CurrentColour;      // +0x30
-    float                      CurrentWidthScreenSpace;   // +0x34
-    float                      CurrentWidthWorldSpace;    // +0x38
-    long                       CurrentFadeStep;    // +0x3c
-    long                       Width;              // +0x40
-    long                       CursorType;         // +0x44
-    CDrawHighlightingTargetingCursor(CPlayerGui* gui, void* drawList);
-};
-
-CDrawHighlightingTargetingCursor::CDrawHighlightingTargetingCursor(CPlayerGui* gui, void* drawList)
-    : CDrawBase(gui, drawList), PTargetedThing(0), CurrentColour(0, 0, 0, 0xff), CurrentWidthScreenSpace(0.0f),
-      CurrentWidthWorldSpace(0.0f), CurrentFadeStep(0), Width(0), CursorType(0)
+CDrawHighlightingTargetingCursor::CDrawHighlightingTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators)
+    : CDrawBase(gui, illustrators), PTargetedThing(0), CurrentColour(0, 0, 0, 0xff), CurrentWidthScreenSpace(0.0f),
+      CurrentWidthWorldSpace(0.0f), CurrentFadeStep(0), Width(0), CursorType(HIGHLIGHTING_CURSOR_NONE)
 {
     PrimitiveHandles.resize(2);
 }
-
 }
