@@ -151,8 +151,8 @@ nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link c
 00950a30	NF536 B1	R489-3: the row models EDragonState locally though engine/CAIStateGroup_JackDragon.h defines it	port onto the header	NF536
 00809210	NF537	NF537-1: the PDB name carries a per-TU ?A0x anonymous-namespace hash no rebuilt TU reproduces yet	design item (HEADER_QUEUE NF537-1)	NF537-1
 00744fb0 006a81f0 006a8240	NF537 I1	the NEQ filter copies come from engine/CThingNoiseFilters.h inline operator() bodies	header lane opt-in (F537-1), then the three rows as one unit	NF537-2
-0055ef00	NF537	R502-2: leaf-referenced NEQ CCountedPointer<CAction> ctor copy at 0x0042AA29 (HEAD has it too)	NF539 item 1 (HP31-1)	NF538 (0x00B59C70 ruling)
-006238a0	NF537	the new self is defined by the landed 0x006251C0 (pick-any) and 0x00625440, both NEQ	NF539 item 2 (port the helpers first)	R491-6
+0055ef00	NF537	R502-2: leaf-referenced NEQ CCountedPointer<CAction> ctor copy at 0x0042AA29 (HEAD has it too)	NF539 item 1 (HP31-1)	NF538 (0x00B59C70 ruling) (closed: NF539 landing, A1 under HP31-1)
+006238a0	NF537	the new self is defined by the landed 0x006251C0 (pick-any) and 0x00625440, both NEQ	NF539 item 2 (port the helpers first)	R491-6 (closed: NF539 landing, unit B2)
 007bba50 00798dd0	NF537	probes did not port: long -> bool body form; const operator[]	NF539 item 4	-
 00b50c80	NF538	0x00BB6B50 has a strong stand-in body of the new self	NF540 item 3	R491-6 / NF538-1
 00550a70	NF538	0x005502E0 defines the new self strongly, 0x0064E978 pick-any	NF540 item 3	R491-6 / NF538-1 (closed: NF540 landing, W3 unit 00550a70)

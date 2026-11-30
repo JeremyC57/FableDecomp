@@ -994,3 +994,11 @@ leaf-referenced NEQ InsertGrow copy that NF540's NOTES called HP31-1 debt but it
 coordinator reverted run 1 and re-landed without it. The coordinator now scans every run's pk evidence for `leaf=y` NEQ before landing
 (GOTCHAS). NF541 (below `CF`) and NF542 (`CF` and above) started screen-first: each hands back its screen without porting if fewer than
 40 candidates pass NF533-1's header test.
+
+**NF539 landed** (2026-11-30, NF539-1..4): 34 rows; agree_pdb 32,264 -> 32,291 (27 moves, 12 of them registered guesses giving way to
+PDB names). NF539-1 sets the elimination test for a registered self moved to a PDB name on layout-predictor evidence: exactly one unbound
+PDB name with the signature in the class, and exactly one unproven address. Four rows passed; three units failed it and go to NF542.
+The coordinator's HP31-1 objdump compare had a bug (it read a prefix column as the new self); fixed, it shows 0x009B05F0 differs only in
+two swapped pick-any helpers (leafref n / reach n), which HP31-1 allows, so that row is re-landed alone.
+Departures recorded for NF539: a recursive delete inside its own folder (changed at once), a 70-second busy wait, two `sleep 0`, shell `&`
+chains, and screening copies made before "HEAD moved" (none used for a gate).
