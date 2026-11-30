@@ -119,3 +119,7 @@ rulings and applying table lines stay with the coordinator.
 `land_all.sh` writes `$S/LANDING_IN_PROGRESS` when it starts. Agents take no tracker base while it exists: they read the working tree,
 and a landing changes it before it is committed. The coordinator moves the marker away (never `rm`) after the landing's commit, or after
 reverting a landing that was not committed.
+
+**Write it by hand first** when a landing needs pre-landing edits (descriptive_names removals, T3 pulls, claim changes): those change the
+working tree before `land_all.sh` starts. NF541 saw NF542's descriptive_names edit with no marker present (2026-11-30). For example:
+`printf 'landing NF541 (pre-landing edits) started %s\n' "$(date -u +%FT%TZ)" > $S/LANDING_IN_PROGRESS`. `land_all.sh` overwrites it.
