@@ -1,5 +1,9 @@
 // CChunkedFileSuperChunk::CountSubChunksOfType(const char*) const -- (label propagated) returns the registered prototype chunk whose four-character code equals the given type, or null
-// Leaf: FindRegisteredSubChunkType
+// Leaf: ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z (private, returns
+//   a const chunk), the spelling the landed 0x00AA8830 binds here; engine/CChunkedFileSuperChunk.h declares `private: const
+//   CChunkedFileChunk* FindRegisteredSubChunkType(const char* type) const;` (mangles to the new self). Was
+//   ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@QBEPAVCChunkedFileChunk@@PBD@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AA7950, 100 bytes of code (`ret 4`). The manifest names this body after its
 // neighbour 0x00AA7EA0, which really counts; this one walks RegisteredSubChunkTypes (+0x1c) and returns a chunk pointer.
 // Callees: none (strcmp is the VC7.1 intrinsic: two bytes per step, `sbb eax,eax ; sbb eax,-1` for the sign).
@@ -56,10 +60,11 @@ class CChunkedFileSuperChunk : public CChunkedFileChunk { public:
     CChunkArray SubChunks;                          // +0x10
     CChunkArray RegisteredSubChunkTypes;            // +0x1c
     unsigned long CurrentChunkIndex;                // +0x28
-    CChunkedFileChunk* FindRegisteredSubChunkType(const char* type) const;
+private:
+    const CChunkedFileChunk* FindRegisteredSubChunkType(const char* type) const;
 };
 
-CChunkedFileChunk* CChunkedFileSuperChunk::FindRegisteredSubChunkType(const char* type) const
+const CChunkedFileChunk* CChunkedFileSuperChunk::FindRegisteredSubChunkType(const char* type) const
 {
     for (CChunkPointer* it = RegisteredSubChunkTypes.begin(); it != RegisteredSubChunkTypes.end(); ++it) {
         if (strcmp(type, it->Object->ChunkType) == 0)

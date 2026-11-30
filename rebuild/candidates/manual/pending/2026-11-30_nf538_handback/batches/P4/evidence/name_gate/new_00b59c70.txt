@@ -1,0 +1,12 @@
+00b59c70 CEngineLocalDetailGenerator::RegisterObjectCollectionType RELOCATION_MATCH
+OK   00b59c70 self   agree_pdb        ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z
+FAIL 00b59f60 +93    split_unknown    ?InsertGrow@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEXPAPAVCLocalDetailObjectCollectionType@@ABQAV2@ABUSScalarTag@@K_N@Z   [landed: ?_M_insert_overflow@?$vector@PAVCLocalDetailObjectCollectionType@@V?$allocator@PAVCLocalDetailObjectCollectionType@@@std@@@std@@IAEX]
+OK   00be2680 +27    agree_pdb        ?IsEquivalent@CLocalDetailObjectCollectionType@@QBE_NABV1@@Z
+OK   00be26c0 +4e    agree_pdb        ??0CLocalDetailObjectCollectionType@@QAE@ABV0@@Z
+OK   00bfea1a +3f    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?InsertGrow@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEXPAPAVCLocalDetailObjectCollectionType@@ABQAV2@ABUSScalarTag@@K_N@Z -> 00b59f60 labelled 'std::vector::_M_insert_overflow'
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineLocalDetailGenerator: #include "engine/CEngineLocalDetailGenerator.h"
+FAIL LOCAL_CLASS SScalarTag: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CLocalDetailObjectCollectionType: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

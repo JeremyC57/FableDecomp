@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00b2ae60   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+00b2ae60   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00b2ae60   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00b2ae60   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2ae60   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2ae60   RELOCATION_MATCH PASS   FindIndexInCompletedBank
+00b2b9b0   RELOCATION_MATCH PASS   GetComposedSurface
+
+WINS: 2
+  00b2ae60 RELOCATION_MATCH CEngineSurfaceCompositionManager::?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
+  00b2b9b0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?GetComposedSurface@CEngineSurfaceCompositionManager@@QAE_NAAVCGraphicFrame@@AAVCCompositeSurfaceInfo@@K_N@Z

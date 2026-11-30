@@ -1,0 +1,6 @@
+NF538 F3 tracker dry run (u_F3 v base1; catalog line first; spec descriptive_remove 00645f8d = the DESCRIPTIVE.tsv REMOVE line), stated before the run:
+- 0x00645F8D: agree_descriptive -> agree_pdb (1 spelling: ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ (0065431d,self); Ego_r + FableWin).
+- 0x0065431D: split_fixable, unchanged (its self ??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z is untouched; 0x00654392 still binds the
+  ??0CStatBase stand-in spelling there).
+- 0 NEW_SPLIT; agree_descriptive 2,100 -> 2,099; agree_pdb 32,226 -> 32,227.
+- Without the REMOVE line the registry is read first, so 0x00645F8D would stay agree_descriptive under a now-stale guess (the line must land with F3).

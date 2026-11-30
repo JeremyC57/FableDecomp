@@ -1,0 +1,8 @@
+00643eb2 NPlayerGui::CDrawQuestInfo::DrawBox RELOCATION_MATCH
+DEBT 0048e0a2 +59    split_unknown    ?DrawBox@@YIXPAVCEnginePrimitivePrepareInfo@@PAUCRetailHandleVector@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z   [landed: ?DrawBox@@YIXJABVCBoxStyle@@ABVC2DBoxF@@J@Z]
+OK   00643eb2 self   agree_pdb        ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawQuestInfo: #include "engine/NPlayerGui_CDrawQuestInfo.h"
+FAIL LOCAL_CLASS CRetailHandleVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

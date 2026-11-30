@@ -1,0 +1,8 @@
+# leaf ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPAVCLocalDetailObjectCollectionType@@ABV2@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0SScalarTag@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEPAPAVCLocalDetailObjectCollectionType@@XZ
+NEQ       NEQ                00b59f60 a,b,o    pickany     29 leaf=y reach=y ?InsertGrow@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEXPAPAVCLocalDetailObjectCollectionType@@ABQAV2@ABUSScalarTag@@K_N@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEAAPAVCLocalDetailObjectCollectionType@@K@Z
+NOADDR    NOADDR                    - -        pickany     48 leaf=n reach=n ?push_back@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEXPAVCLocalDetailObjectCollectionType@@@Z

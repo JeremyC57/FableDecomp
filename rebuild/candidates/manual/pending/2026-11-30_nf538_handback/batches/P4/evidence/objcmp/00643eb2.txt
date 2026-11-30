@@ -1,0 +1,4 @@
+graded False ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z -> ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z
+leaf_raw_equal True leaf_masked_equal True 97 97
+DEF ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z - -> strong/code
+DEF ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z strong/code -> -

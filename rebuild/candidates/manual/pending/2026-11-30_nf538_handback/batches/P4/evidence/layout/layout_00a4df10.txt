@@ -1,0 +1,72 @@
+== HEAD C3DAnimation2
+         0 | class C3DAnimation2
+         0 |   class C3DAnimation2Donor (base)
+         0 |     void * __vftable
+         4 |     unsigned char[4] _pad_0x04
+         8 |     unsigned char[4] _pad_0x08
+        12 |     unsigned char[4] _pad_0x0c
+        16 |     unsigned char[4] _pad_0x10
+        20 |     unsigned char[4] _pad_0x14
+        24 |     unsigned char[4] _pad_0x18
+        28 |     unsigned char[2] _pad_0x1c
+        30 |     unsigned char[18] _pad_0x1e
+        48 |     CSimpleMemoryPool * Allocator_Data
+        52 |     CCPPointerInfo * Allocator_Info
+        56 |     CMovableResourceMemoryPool * MemoryPool
+        60 |     long MemoryHandle
+        64 |     C3DAnimationSequence * MovementTrack_Data
+        68 |     CCPPointerInfo * MovementTrack_Info
+        72 |     C3DAnimationSequenceData * MovementTrackData_Data
+        76 |     CCPPointerInfo * MovementTrackData_Info
+        80 |     float SamplesPerSecond
+        84 |     unsigned long FrameCount
+        88 |     unsigned long SequenceCount
+        92 |     C3DAnimationSequence * Sequences
+        96 |     unsigned long SequenceDataBufferSize
+       100 |     C3DAnimationSequenceData * SequenceDataBuffer
+       104 |     void * BoneMask
+       108 |     void * RigidBoneMask
+       112 |     C3DVector * RigidBonePositions
+       116 |     _Bool LockedFromMemMemoryRelocation
+       117 |     unsigned char[1] _pad_0x75
+       118 |     unsigned char[2] _pad_0x76
+       120 |     unsigned char[4] InstanceList
+           | [sizeof=124, align=1,
+           |  nvsize=124, nvalign=1]
+
+== NEW
+         0 | class C3DAnimation2
+         0 |   class C3DAnimation2Donor (base)
+         0 |     void * __vftable
+         4 |     unsigned char[4] _pad_0x04
+         8 |     unsigned char[4] _pad_0x08
+        12 |     unsigned char[4] _pad_0x0c
+        16 |     unsigned char[4] _pad_0x10
+        20 |     unsigned char[4] _pad_0x14
+        24 |     unsigned char[4] _pad_0x18
+        28 |     unsigned char[2] _pad_0x1c
+        30 |     unsigned char[18] _pad_0x1e
+        48 |     CSimpleMemoryPool * Allocator_Data
+        52 |     CCPPointerInfo * Allocator_Info
+        56 |     CMovableResourceMemoryPool * MemoryPool
+        60 |     long MemoryHandle
+        64 |     C3DAnimationSequence * MovementTrack_Data
+        68 |     CCPPointerInfo * MovementTrack_Info
+        72 |     C3DAnimationSequenceData * MovementTrackData_Data
+        76 |     CCPPointerInfo * MovementTrackData_Info
+        80 |     float SamplesPerSecond
+        84 |     unsigned long FrameCount
+        88 |     unsigned long SequenceCount
+        92 |     C3DAnimationSequence * Sequences
+        96 |     unsigned long SequenceDataBufferSize
+       100 |     C3DAnimationSequenceData * SequenceDataBuffer
+       104 |     void * BoneMask
+       108 |     void * RigidBoneMask
+       112 |     C3DVector * RigidBonePositions
+       116 |     _Bool LockedFromMemMemoryRelocation
+       117 |     unsigned char[1] _pad_0x75
+       118 |     unsigned char[2] _pad_0x76
+       120 |     unsigned char[4] InstanceList
+           | [sizeof=124, align=1,
+           |  nvsize=124, nvalign=1]
+

@@ -1,0 +1,4 @@
+graded True ??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+leaf_raw_equal True leaf_masked_equal True 117 117
+UND ?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ head -
+UND ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ - new

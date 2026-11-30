@@ -1,10 +1,14 @@
-// NPlayerGui::CStatBar::ClearGraphics() -- clears every primitive handle (for_each + mem_fun_ref(&CEnginePrimitiveHandle::Clear)) and kills and forgets every live particle effect
+// NPlayerGui::CStatBar::ClearPrimitiveHandles() -- clears every primitive handle (for_each + mem_fun_ref(&CEnginePrimitiveHandle::Clear)) and kills and forgets every live particle effect
 // Grade: RELOCATION_MATCH -- the null pointer assigned to each killed effect is a NAMED local (`CIntelligentPointer<CParticleEmitter> none(0); *(Effects.begin() + i) = none;`): retail builds it before reloading begin and passes its frame address, and the shared element offset stays in edi (`mov edi,ebx ; shl edi,3`) across the calls instead of being folded into each lea
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00645F8D, length 131 bytes.
-// Leaf: ClearGraphics
+// Leaf: ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ
+// Name (NF538, 2026-11-30; F536-8): Ego_r.pdb and FableWin.pdb both carry ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ, and
+//   engine/NPlayerGui_CStatBar.h / NPlayerGui_CStatBase.h declare this slot (1) as `virtual void ClearPrimitiveHandles();` (retail vftables
+//   0x0125A738 / 0x0125A748 / 0x0125A768 slot 1 = 0x00645F8D). Was the registered best guess ?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ
+//   (descriptive_names.tsv), which may not stand over a PDB name. Rename only: the row-local model and the body are unchanged.
 // Label: the manifest's "C3DPrimitive2::GetUsedBones" is propagated; the body is virtual slot 1 of
 // NPlayerGui::CStatBar (vtable 0x0125A738, rtti-vtables.tsv) and of three sibling stat-bar vtables
-// (0x0125A748.., absolute references at 0x0125A73C/4C/5C/6C). The method name is descriptive.
+// (0x0125A748.., absolute references at 0x0125A73C/4C/5C/6C). The method name is the PDB one (F536-8).
 // Callees: 0x0043F360 std::for_each<CEnginePrimitiveHandle*, mem_fun_ref_t> (/Gr `__fastcall`: hidden result
 // in ecx, first in edx, last and the 4-byte functor on the stack), 0x0041BE70 CEnginePrimitiveHandle::Clear
 // (the member-function pointer pushed as the functor), 0x00A01B50 CBaseIntelligentPointer::GetPItem,
@@ -62,13 +66,13 @@ namespace NPlayerGui {
 
 class CStatBar { public:
     virtual void v00();
-    virtual void ClearGraphics();                        // slot 1
+    virtual void ClearPrimitiveHandles();                        // slot 1
     unsigned char                                                       _pad04[0x2c];
     CRetailVector<CEnginePrimitiveHandle>                               PrimitiveHandles;   // +0x30
     CRetailVector<CIntelligentPointer<NParticleEngine::CParticleEmitter> > Effects;         // +0x3c
 };
 
-void CStatBar::ClearGraphics()
+void CStatBar::ClearPrimitiveHandles()
 {
     std::for_each(PrimitiveHandles.m_pFirst, PrimitiveHandles.m_pLast, std::mem_fun_ref(&CEnginePrimitiveHandle::Clear));
     for (unsigned long i = 0; i < Effects.size(); ++i) {

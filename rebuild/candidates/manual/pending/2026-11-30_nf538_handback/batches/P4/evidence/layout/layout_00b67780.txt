@@ -1,0 +1,14 @@
+== HEAD CEngineLandscapeRenderer
+         0 | class CEngineLandscapeRenderer
+         0 |   char[1508] pad
+      1508 |   Slot8 * m_arr
+           | [sizeof=1512, align=4,
+           |  nvsize=1512, nvalign=4]
+
+== NEW
+         0 | class CEngineLandscapeRenderer
+         0 |   char[1508] pad
+      1508 |   Slot8 * m_arr
+           | [sizeof=1512, align=4,
+           |  nvsize=1512, nvalign=4]
+

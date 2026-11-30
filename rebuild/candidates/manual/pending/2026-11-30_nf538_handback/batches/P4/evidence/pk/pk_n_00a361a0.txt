@@ -1,0 +1,5 @@
+# leaf ?GetHelperPointPositionStatic@C3DMeshObject@@QBE?AVC3DVector@@ABVCCharString@@J@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?c_str@CCharStringNativeView@@QBEPBDXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?length@CCharStringNativeView@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??CCMeshPointer@@QBEPAVC3DMeshStats@@XZ

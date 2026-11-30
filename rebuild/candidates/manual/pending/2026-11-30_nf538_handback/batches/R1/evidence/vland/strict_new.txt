@@ -1,0 +1,2 @@
+00761f40   RELOCATION_MATCH PASS   CTrack
+  00761f40 RELOCATION_MATCH NShape::CTrack::??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z

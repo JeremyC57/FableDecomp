@@ -1,0 +1,4 @@
+graded False ?InitialisePointers@C3DMesh2@@QAEXK_N@Z -> ?InitialisePointers@C3DMesh2@@AAEXKK@Z
+leaf_raw_equal True leaf_masked_equal True 156 156
+DEF ?InitialisePointers@C3DMesh2@@AAEXKK@Z - -> strong/code
+DEF ?InitialisePointers@C3DMesh2@@QAEXK_N@Z strong/code -> -

@@ -1,0 +1,7 @@
+NF538 U2 definer link (RHP8-6 / R504-8), stated before the run:
+- unit: X (HEAD objects of the caller 0x00B2C010 PreloadCompletedBank, + every landed row whose self / self_leaf a U2 object gains) + HEAD(0x00B2AE60,
+  0x00B2B9B0) v X + new(0x00B2AE60, 0x00B2B9B0). Expected: 0 duplicates added. At HEAD 0x00B2B9B0 defines the PDB spelling
+  ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z pick-any and 0x00B2AE60 defines the old stand-in strongly;
+  new: 0x00B2AE60 defines the PDB spelling strongly and 0x00B2B9B0 only references it (declaration, no copy), so the NF536 run-1 duplicate is gone.
+- control: X + new v X + new + a byte copy of 0x00B2AE60's new object. Expected: exactly +1 duplicate, the strong
+  ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z.

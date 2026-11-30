@@ -1,0 +1,3 @@
+batch	line	tag	address	action	note
+F3	795	T3_PORT_QUEUE (nf303)	0x0065431D	pull and restore	the line asks for a port of 0x0065431D's stand-in model (census entry 372); F3 only respells slot 1 of its row-local CStatBar (ClearGraphics -> ClearPrimitiveHandles), which does not answer it (R505-1)
+F3	72	HEADER_QUEUE (F536-7)	0x0065431D	none (stays queued)	names 0x0065431D as the CStatBase stand-in callee of the CAutoPickupBar / CCrimeStatBar ctors; not answered; RULINGS_NEEDED NF538-3

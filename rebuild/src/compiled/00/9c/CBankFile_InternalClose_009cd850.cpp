@@ -1,9 +1,12 @@
-// CBankFile::InternalClose() -- release everything an open bank holds: delete every update-data entry and free the update/runtime/symbol arrays, drop the bank file counted pointer, empty the symbol, old-symbol and filename trees and the CRC vector map, free the four packed arrays and zero the size
-// Leaf: InternalClose
+// CBankFile::CloseEntries() -- release everything an open bank holds: delete every update-data entry and free the update/runtime/symbol arrays, drop the bank file counted pointer, empty the symbol, old-symbol and filename trees and the CRC vector map, free the four packed arrays and zero the size
+// Leaf: ?CloseEntries@CBankFile@@AAEXXZ
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?CloseEntries@CBankFile@@AAEXXZ (private), the spelling the landed ~CBankFile 0x009CE180 binds here (and
+//   0x009D1090 OpenFileReadOnly declares it at this address); engine/CBankFile.h declares no CloseEntries, so the row-local model is respelled
+//   (NF533-1). Was the made-up ?InternalClose@CBankFile@@QAEXXZ; the body is unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CD850, length 538 bytes (+ int3 padding), plain `ret`.
 // Label correction: catalogued as "CDefStringTable::Destructor" (propagated); the body works on the retail CBankFile
 //   layout (+0x2c UpdateData .. +0xc4 FilenameIndices), it is called first by CBankFile::~CBankFile (0x009CE180) and
-//   CBankFile::Close (0x009CE360, PDB ?Close@CBankFile@@UAEXXZ) is a bare `jmp` to it. Name descriptive.
+//   CBankFile::Close (0x009CE360, PDB ?Close@CBankFile@@UAEXXZ) is a bare `jmp` to it. Name: the PDB one (NF538).
 // Callees: operator delete[] @ 0x00BFEB1C, CSmallVector<CCharString,8>::~CSmallVector @ 0x009D2110 (the entry's
 //          filenames), operator delete @ 0x00BFE9BC, memmove @ 0x00BFEAE6, free @ 0x00BFEA14,
 //          CArray<CCharString> storage release @ 0x009D3FB0 (the out-of-line ~CArray body), STLport tree _M_erase
@@ -140,10 +143,11 @@ public:
     CSymbolTree                         OldSymbolIndices;    // +0xb8
     CSymbolTree                         FilenameIndices;     // +0xc4
     CCRCMap                             SymbolCRCIndices;    // +0xd0
-    void InternalClose();
+private:
+    void CloseEntries();
 };
 
-void CBankFile::InternalClose()
+void CBankFile::CloseEntries()
 {
     for (CBankFileEntryUpdateData** it = UpdateData.first; it != UpdateData.last; ++it) {
         CBankFileEntryUpdateData* entry = *it;

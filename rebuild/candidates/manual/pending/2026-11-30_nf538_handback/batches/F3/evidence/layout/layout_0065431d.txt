@@ -1,0 +1,76 @@
+== HEAD NPlayerGui::CStatBar
+         0 | class NPlayerGui::CStatBar
+         0 |   class NPlayerGui::CStatBase (primary base)
+         0 |     (CStatBase vftable pointer)
+         4 |     const CPlayerGuiDef * GuiDef
+         8 |     _Bool ValueInitialised
+        12 |     float CurrentValue
+        16 |     float OldValue
+        20 |     float LastOldValue
+        24 |     float RecentMaxValue
+        28 |     float OldRecentMaxValue
+        32 |     unsigned long FrameCurrentValueLastMoved
+        36 |     unsigned long FrameFullyOpenedOn
+        40 |     EPlayerGuiMode GuiMode
+        44 |     float FadeInTimer
+        48 |     class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        48 |       class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        48 |         class CEnginePrimitiveHandle * _M_start
+        52 |         class CEnginePrimitiveHandle * _M_finish
+        56 |         class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        56 |           class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        56 |           class CEnginePrimitiveHandle * _M_data
+        60 |     struct NPlayerGui::CRetailEmitterVector Effects
+        60 |       void * m_pFirst
+        64 |       void * m_pLast
+        68 |       void * m_pEnd
+        72 |   unsigned long GraphicFrame
+        76 |   unsigned long OldGraphicFrame
+        80 |   long GraphicIndex
+        84 |   long BorderGraphicIndex
+        88 |   long EffectIndex
+        92 |   long OldEffectIndex
+        96 |   CFontBank * FontBank
+       100 |   class NPlayerGui::CStatBar::CChangeTextList ChangeTexts
+       100 |     void * _M_node
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+
+== NEW
+         0 | class NPlayerGui::CStatBar
+         0 |   class NPlayerGui::CStatBase (primary base)
+         0 |     (CStatBase vftable pointer)
+         4 |     const CPlayerGuiDef * GuiDef
+         8 |     _Bool ValueInitialised
+        12 |     float CurrentValue
+        16 |     float OldValue
+        20 |     float LastOldValue
+        24 |     float RecentMaxValue
+        28 |     float OldRecentMaxValue
+        32 |     unsigned long FrameCurrentValueLastMoved
+        36 |     unsigned long FrameFullyOpenedOn
+        40 |     EPlayerGuiMode GuiMode
+        44 |     float FadeInTimer
+        48 |     class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        48 |       class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        48 |         class CEnginePrimitiveHandle * _M_start
+        52 |         class CEnginePrimitiveHandle * _M_finish
+        56 |         class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        56 |           class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        56 |           class CEnginePrimitiveHandle * _M_data
+        60 |     struct NPlayerGui::CRetailEmitterVector Effects
+        60 |       void * m_pFirst
+        64 |       void * m_pLast
+        68 |       void * m_pEnd
+        72 |   unsigned long GraphicFrame
+        76 |   unsigned long OldGraphicFrame
+        80 |   long GraphicIndex
+        84 |   long BorderGraphicIndex
+        88 |   long EffectIndex
+        92 |   long OldEffectIndex
+        96 |   CFontBank * FontBank
+       100 |   class NPlayerGui::CStatBar::CChangeTextList ChangeTexts
+       100 |     void * _M_node
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+

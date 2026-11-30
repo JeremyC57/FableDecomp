@@ -1,4 +1,9 @@
-// CEngineSurfaceCompositionManager::FindIndexInCompletedBank(const CEngineTextureMorph*) -- look the morph up in the completed-surface bank by its "<from>-<to>" name
+// CEngineSurfaceCompositionManager::FindIndexInCompletedBank(const CEngineTextureMorph&) const -- look the morph up in the completed-surface bank by its "<from>-<to>" name
+// Leaf: ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
+// Naming (NF536, 2026-11-30): Ego_r.pdb / FableWin.pdb ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
+//   (private, const, a reference), the spelling the landed 0x00B2B9B0 binds here; engine/CEngineSurfaceCompositionManager.h declares it
+//   `private: unsigned long FindIndexInCompletedBank(const CEngineTextureMorph&) const;` (NF533-1: the header's declaration mangles to the new self;
+//   the row-local model is respelled). Was self ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@QAEKPBVCEngineTextureMorph@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2AE60, length 128 bytes.
 // Callees: GFIntToCharString(long) @ 0x0099F830 (twice), operator+(const CCharString&, const char*) @ 0x0099F600,
 // operator+(const CCharString&, const CCharString&) @ 0x0099F570 (all __fastcall: hidden result ecx, left edx, right on the
@@ -37,13 +42,14 @@ class CGraphicDataBank : public CBankFileAsync { public:
 class CEngineSurfaceCompositionManager { public:
     unsigned char    _pad[0x398];
     CGraphicDataBank m_completedBank;              // +0x398
-    unsigned long FindIndexInCompletedBank(const CEngineTextureMorph* morph);
+private:
+    unsigned long FindIndexInCompletedBank(const CEngineTextureMorph& morph) const;
 };
 
-unsigned long CEngineSurfaceCompositionManager::FindIndexInCompletedBank(const CEngineTextureMorph* morph)
+unsigned long CEngineSurfaceCompositionManager::FindIndexInCompletedBank(const CEngineTextureMorph& morph) const
 {
-    long from = morph->m_fromTexture;
-    long to = morph->m_toTexture;
+    long from = morph.m_fromTexture;
+    long to = morph.m_toTexture;
     CCharString name = GFIntToCharString(from) + "-" + GFIntToCharString(to);
     return m_completedBank.FindIndexBySymbol(name);
 }

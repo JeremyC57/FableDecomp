@@ -1,0 +1,14 @@
+00b2ae60 CEngineSurfaceCompositionManager::FindIndexInCompletedBank RELOCATION_MATCH
+OK   0099eae0 +45    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f570 +3c    agree_pdb        ??H@YI?AVCCharString@@ABV0@0@Z
+OK   0099f600 +31    agree_pdb        ??H@YI?AVCCharString@@ABV0@PBD@Z
+OK   0099f830 +15    agree_pdb        ?GFIntToCharString@@YI?AVCCharString@@J@Z
+OK   009ccdc0 +67    split_fixable    ?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z   [landed: ?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z,?GetFont@CFontBank@NUISystem@@QAEPAUCFont@2@ABVCCharString@2@@Z]
+OK   00b2ae60 self   agree_pdb        ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineTextureMorph: #include "engine/CEngineTextureMorph.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBankFile: #include "engine/CBankFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBankFileAsync: #include "engine/CBankFileAsync.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicDataBank: #include "engine/CGraphicDataBank.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSurfaceCompositionManager: #include "engine/CEngineSurfaceCompositionManager.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

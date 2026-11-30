@@ -1,0 +1,4 @@
+graded False ?ReadCompressedFileData@C3DAnimation2@@QAEXPAVC3DAnimFileObjectChunk@@PAVCSimpleMemoryPool@@@Z -> ?ReadCompressedFileData@C3DAnimation2@@AAEXABVC3DAnimFileObjectChunk@@AAVCSimpleMemoryPool@@@Z
+leaf_raw_equal True leaf_masked_equal True 491 491
+DEF ?ReadCompressedFileData@C3DAnimation2@@AAEXABVC3DAnimFileObjectChunk@@AAVCSimpleMemoryPool@@@Z - -> strong/code
+DEF ?ReadCompressedFileData@C3DAnimation2@@QAEXPAVC3DAnimFileObjectChunk@@PAVCSimpleMemoryPool@@@Z strong/code -> -

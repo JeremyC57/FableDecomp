@@ -1,0 +1,3 @@
+# leaf ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@QBEPAVCChunkedFileChunk@@PBD@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CChunkArray@@QBEPAUCChunkPointer@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CChunkArray@@QBEPAUCChunkPointer@@XZ

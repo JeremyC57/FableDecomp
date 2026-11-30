@@ -1,4 +1,9 @@
 // CAnimateThing::PreloadAnims(const CCompleteAnimation&) -- touch every animation the complete animation (and the delayed combination anims) will need
+// Leaf: ?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z (private; the argument is the nested class
+//   CAnimateThing::CCompleteAnimation), the spelling the landed 0x0070E8B0 binds here; engine/CAnimateThing.h declares it so (mangles to the
+//   new self; NF533-1). The row-local CCompleteAnimation moves into CAnimateThing as a nested class (no layout change). Was
+//   ?PreloadAnims@CAnimateThing@@QAEXABUCCompleteAnimation@@@Z.
 // Naming wave 18: the global stand-in g_PMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Layout: no engine/CAnimSet.h / CCompleteAnimation.h; retail STLport vector is 12 bytes and list 4 bytes, so CAnimSet is 0x54,
@@ -82,17 +87,18 @@ public:
 struct CAnimSetNode { CAnimSetNode* _M_next; CAnimSetNode* _M_prev; CAnimSet _M_data; };
 struct CAnimSetList { CAnimSetNode* _M_node; };
 
-struct CCompleteAnimation {
-    CAnimSet MainAnimSet;                  // +0x00
-    CAnimSetList TransitionAnimSets;       // +0x54
-    CAnimSetList CombinationAnims;         // +0x58
-};
-
 class CAnimateThing
 {
 public:
+    class CCompleteAnimation {
+    public:
+        CAnimSet MainAnimSet;                  // +0x00
+        CAnimSetList TransitionAnimSets;       // +0x54
+        CAnimSetList CombinationAnims;         // +0x58
+    };
     char _pad0[0x64];
     CAnimSetList DelayedCombinationAnims;  // +0x64 (DelayedAnim.CombinationAnims)
+private:
     void PreloadAnims(const CCompleteAnimation& animation);
 };
 

@@ -1,5 +1,9 @@
 // CEngineClothSimulationMeshBase::CEngineClothSimulationMeshBase(C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveMeshBase*) -- constructor: CEngineSimulationBase (reference count 1, the next simulation id), an empty ParticleSims vector, the mesh/index/owner arguments, and the three transforms set to identity
-// Leaf: ??0CEngineClothSimulationMeshBase
+// Leaf: ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z
+//   (a const C3DMeshInfo*), the spelling the landed 0x00B81EA0 binds here; engine/CEngineClothSimulationMeshBase.h declares
+//   `CEngineClothSimulationMeshBase(const C3DMeshInfo*, unsigned long, CEngineInternalPrimitiveMeshBase*);` (mangles to the new self).
+//   The MeshInfo member becomes const C3DMeshInfo*, as engine/CEngineClothSimulationMeshBase.h declares it (+0xA8; offset unchanged). Was ...QAE@PAVC3DMeshInfo@@KPAV...@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B81AD0, 236 bytes (+ int3 padding), `ret 0Ch`.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0. Vtables: 0x012A38FC CEngineSimulationBase (stored by its
 //   inline ctor, as landed 0x00B80900), 0x012A3924 CEngineClothSimulationMeshBase (RTTI). Global: the physics settings
@@ -65,14 +69,14 @@ struct CEngineClothSimulationMeshBase : CEngineSimulationBase {   // vtable 0x01
     CMatrix3x4                        CurrentTransform;   // +0x18
     CMatrix3x4                        LastTransform;      // +0x48
     CMatrix3x4                        InverseTransform;   // +0x78
-    C3DMeshInfo*                      MeshInfo;        // +0xa8
+    const C3DMeshInfo*                MeshInfo;        // +0xa8
     unsigned long                     PrimitiveIndex;  // +0xac
     CEngineInternalPrimitiveMeshBase* Owner;           // +0xb0
     virtual void v00();
-    CEngineClothSimulationMeshBase(C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveMeshBase* owner);
+    CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveMeshBase* owner);
 };
 
-CEngineClothSimulationMeshBase::CEngineClothSimulationMeshBase(C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveMeshBase* owner)
+CEngineClothSimulationMeshBase::CEngineClothSimulationMeshBase(const C3DMeshInfo* meshInfo, unsigned long primitiveIndex, CEngineInternalPrimitiveMeshBase* owner)
     : MeshInfo(meshInfo)
     , PrimitiveIndex(primitiveIndex)
     , Owner(owner)

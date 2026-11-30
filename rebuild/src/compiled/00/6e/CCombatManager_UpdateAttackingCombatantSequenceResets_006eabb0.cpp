@@ -1,4 +1,8 @@
-// CCombatManager::UpdateAttackingCombatantSequenceResets(CCombatantInfo* info) -- reset the attacker's combat sequence when the current one has run its course (and let the creature finish its action), or when the sequence asks for a reset and the attacked thing can no longer be attacked
+// CCombatManager::UpdateAttackingCombatantSequenceResets(CCombatantInfo& info) -- reset the attacker's combat sequence when the current one has run its course (and let the creature finish its action), or when the sequence asks for a reset and the attacked thing can no longer be attacked
+// Leaf: ?UpdateAttackingCombatantSequenceResets@CCombatManager@@AAEXAAUCCombatantInfo@@@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?UpdateAttackingCombatantSequenceResets@CCombatManager@@AAEXAAUCCombatantInfo@@@Z (private, the
+//   combatant info by reference), the spelling the landed 0x006ED030 binds here; engine/CCombatManager.h declares no such member, so the
+//   row-local model is respelled (NF533-1; R489-3: the info is never null-tested, reassigned or indexed). Was ...QAEXPAUCCombatantInfo@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006EABB0, 146 bytes (160 with padding).
 // Callees: the current sequence's vtable slots 6 (+0x18), 7 (+0x1c) and 5 (+0x14) (bool queries),
 //          CCombatSequenceBase::IsZoneValid 0x008B0610, CCombatManager::PerformSequenceReset 0x006EA2C0,
@@ -53,14 +57,15 @@ struct CCombatantInfo {
 class CCombatManager { public:
     private: void PerformSequenceReset(CThingCreatureBase& creature); public:   // 0x006EA2C0 (NF313: AAE, both PDBs)
     void UpdateCurrentAction(CThingCreatureBase* creature);    // 0x006E8400
-    void UpdateAttackingCombatantSequenceResets(CCombatantInfo* info);
+private:
+    void UpdateAttackingCombatantSequenceResets(CCombatantInfo& info);
 };
 
-void CCombatManager::UpdateAttackingCombatantSequenceResets(CCombatantInfo* info)
+void CCombatManager::UpdateAttackingCombatantSequenceResets(CCombatantInfo& info)
 {
-    CThingCreatureBase* parent = info->Parent;
-    CThing* attacked = info->Attacked;
-    CCombatSequenceBase* sequence = info->CombatSequences_first[info->CurrentSequence].m_pObject;
+    CThingCreatureBase* parent = info.Parent;
+    CThing* attacked = info.Attacked;
+    CCombatSequenceBase* sequence = info.CombatSequences_first[info.CurrentSequence].m_pObject;
     if (sequence->IsFinished() && !sequence->IsZoneValid()) {
         PerformSequenceReset(*parent);
         if (parent->IsPerformingAnyAction() && parent->IsFreeToFinishAction())

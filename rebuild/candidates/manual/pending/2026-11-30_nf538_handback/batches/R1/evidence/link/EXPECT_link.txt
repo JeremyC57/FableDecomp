@@ -1,0 +1,8 @@
+NF538 R1 definer link (RHP8-6 / R504-8), stated before the run:
+- unit: X (the NShape emitters 0x00761BD0, 0x00762440, 0x00762480, 0x00762AB0, 0x00764F70, 0x00764FC0, 0x00765050, 0x00765080, 0x007650D0, 0x00765370,
+  binder 0x007624E0, + HEAD objects of every landed row whose self / self_leaf the new object gains) + HEAD v X + new. Expected: 0 duplicates added.
+  The new strong leaf ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@...@Z has no landed definer (0x007624E0 declares it only); the row-carried
+  inline ~CShape is a pick-any ??1CShape@NShape@@UAE@XZ beside the landed pick-any copies (0x00764F70 / 0x00765080 / 0x00765370 define it inline:
+  NF532-1), and the gained ??_GCShape / ??_GCTrack / STLport copies are pick-any.
+- control: X + new v X + new + a byte copy of 0x00761F40's new object. Expected: exactly +1 duplicate, the strong ctor leaf (the pick-any
+  copies in the plant do not duplicate).

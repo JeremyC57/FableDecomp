@@ -1,0 +1,30 @@
+== HEAD NPlayerGui::CStatBar
+         0 | class NPlayerGui::CStatBar
+         0 |   (CStatBar vftable pointer)
+         4 |   unsigned char[44] _pad04
+        48 |   struct CRetailVector<class CEnginePrimitiveHandle> PrimitiveHandles
+        48 |     class CEnginePrimitiveHandle * m_pFirst
+        52 |     class CEnginePrimitiveHandle * m_pLast
+        56 |     class CEnginePrimitiveHandle * m_pEnd
+        60 |   struct CRetailVector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > Effects
+        60 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * m_pFirst
+        64 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * m_pLast
+        68 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * m_pEnd
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+
+== NEW
+         0 | class NPlayerGui::CStatBar
+         0 |   (CStatBar vftable pointer)
+         4 |   unsigned char[44] _pad04
+        48 |   struct CRetailVector<class CEnginePrimitiveHandle> PrimitiveHandles
+        48 |     class CEnginePrimitiveHandle * m_pFirst
+        52 |     class CEnginePrimitiveHandle * m_pLast
+        56 |     class CEnginePrimitiveHandle * m_pEnd
+        60 |   struct CRetailVector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > Effects
+        60 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * m_pFirst
+        64 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * m_pLast
+        68 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * m_pEnd
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+

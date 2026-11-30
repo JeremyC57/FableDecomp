@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00b2ae60	split_fixable	agree_pdb	2	1	unit:00b2ae60,unit:00b2b9b0	?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z (00b2b9b0,self)

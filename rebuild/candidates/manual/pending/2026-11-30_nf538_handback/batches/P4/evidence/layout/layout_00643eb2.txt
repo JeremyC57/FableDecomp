@@ -1,0 +1,22 @@
+== HEAD NPlayerGui::CDrawQuestInfo
+         0 | class NPlayerGui::CDrawQuestInfo
+         0 |   unsigned char[24] _base
+        24 |   _Bool Drawing
+        28 |   struct CRetailHandleVector PrimitiveHandles
+        28 |     CEnginePrimitiveHandle * m_pFirst
+        32 |     CEnginePrimitiveHandle * m_pLast
+        36 |     CEnginePrimitiveHandle * m_pEnd
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+
+== NEW
+         0 | class NPlayerGui::CDrawQuestInfo
+         0 |   unsigned char[24] _base
+        24 |   _Bool Drawing
+        28 |   struct CRetailHandleVector PrimitiveHandles
+        28 |     CEnginePrimitiveHandle * m_pFirst
+        32 |     CEnginePrimitiveHandle * m_pLast
+        36 |     CEnginePrimitiveHandle * m_pEnd
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+

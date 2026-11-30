@@ -1,0 +1,14 @@
+00b81ad0 CEngineClothSimulationMeshBase::CEngineClothSimulationMeshBase RELOCATION_MATCH
+OK   0099a2f0 +4     split_fixable    ??0CBaseClassNonCopyable@@IAE@XZ   [landed: ??0CBaseClass@N_0099a2f0@@QAE@XZ,??0CBaseObject@N_0099a2f0@@QAE@XZ]
+FAIL 00b81ad0 self   split_fixable    ??0CEngineClothSimulationMeshBase@@QAE@PAVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z   [landed: ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z]
+OK   012a38fc +a     agree_pdb        ??_7CEngineSimulationBase@@6B@
+OK   012a3924 +2a    agree_pdb        ??_7CEngineClothSimulationMeshBase@@6B@
+DEBT 01436e68 +17    split_unknown    ?g_pPhysicsSettings@@3PAUSPhysicsSettings@@A   [landed: ?g_SimulationManager@@3PAUCEngineSimulationManager_Methods@@A,?g_object_01436e68@@3PAUCGlobalObject@@A,?g_pEngineSimulationManager@@3PAVCEngineSimulationManager]
+FAIL SHARED_HEADER_AVAILABLE (row) CBaseClassNonCopyable: #include "engine/CBaseClassNonCopyable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSimulationBase: #include "engine/CEngineSimulationBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineClothSimulationMeshBase: #include "engine/CEngineClothSimulationMeshBase.h"
+FAIL LOCAL_CLASS SPhysicsSettings: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CParticleSimulationPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SParticleSimArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

@@ -1,0 +1,3 @@
+00761f40   WARN RELOC_NAME: ??0CPointVector@@QAE@ABU0@@Z -> 006f0810 labelled 'std::vector<C3DVector>::vector'
+00761f40   RELOCATION_MATCH PASS   CTrack
+  00761f40 RELOCATION_MATCH NShape::CTrack::??0CTrack

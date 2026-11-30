@@ -1,0 +1,9 @@
+00aa7950 CChunkedFileSuperChunk::CountSubChunksOfType MATCH
+FAIL 00aa7950 self   split_fixable    ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@QBEPAVCChunkedFileChunk@@PBD@Z   [landed: ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileChunk: #include "engine/CChunkedFileChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileSuperChunk: #include "engine/CChunkedFileSuperChunk.h"
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CChunkPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CChunkArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

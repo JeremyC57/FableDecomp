@@ -1,0 +1,13 @@
+g	00550a70 rc=0 00550a70   HEADER_POLICY    -      CEnginePrimitive2DAnimatingMesh
+g	00643eb2 rc=0 00643eb2   HEADER_POLICY    -      DrawBox
+g	006eabb0 rc=0 006eabb0   HEADER_POLICY    -      UpdateAttackingCombatantSequenceResets
+g	00945b10 rc=0 00945b10   HEADER_POLICY    -      GetPFreeChair
+g	00a361a0 rc=0 00a361a0   HEADER_POLICY    -      GetHelperPointPositionStatic
+g	00a4df10 rc=0 00a4df10   HEADER_POLICY    -      ReadCompressedFileData
+g	00a896a0 rc=0 00a896a0   HEADER_POLICY    -      InitialisePointers
+g	00aa7950 rc=0 00aa7950   HEADER_POLICY    -      CountSubChunksOfType
+g	00aa8830 rc=0 00aa8830   RELOCATION_MATCH PASS   ReadFromFile
+g	00b59c70 rc=0 00b59c70   HEADER_POLICY    -      RegisterObjectCollectionType
+g	00b67780 rc=0 00b67780   HEADER_POLICY    -      OnRegistedZSortingPatchRelocation
+g	00b81ad0 rc=0 00b81ad0   HEADER_POLICY    -      CEngineClothSimulationMeshBase
+g	ALLDONE

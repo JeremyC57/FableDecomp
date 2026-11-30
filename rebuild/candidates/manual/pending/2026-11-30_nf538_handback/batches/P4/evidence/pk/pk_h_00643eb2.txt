@@ -1,0 +1,3 @@
+# leaf ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ??0C2DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ??0C2DBoxF@@QAE@ABV0@@Z

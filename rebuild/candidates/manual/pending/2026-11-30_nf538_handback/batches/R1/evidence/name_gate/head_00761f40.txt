@@ -1,0 +1,11 @@
+00761f40 NShape::CTrack::CTrack RELOCATION_MATCH
+FAIL 006f0810 +1f    split_pdb_multi  ??0CPointVector@@QAE@ABU0@@Z   [landed: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z,??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z,??0?$CRetailVector@VC3DVector@@@@QAE@ABU0@@Z,??0?$vector@VC3DVector@@V]
+FAIL 00761f40 self   split_fixable    ??0CTrack@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z   [landed: ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z]
+OK   0126a208 +17    agree_pdb        ??_7CShape@NShape@@6B@
+OK   0126a288 +36    agree_pdb        ??_7CTrack@NShape@@6B@
+FAIL RELOC_NAME: ??0CPointVector@@QAE@ABU0@@Z -> 006f0810 labelled 'std::vector<C3DVector>::vector'
+FAIL LOCAL_CLASS CPointVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSelectionVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CShape: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTrack: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

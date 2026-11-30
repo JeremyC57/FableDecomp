@@ -1,0 +1,58 @@
+== HEAD C3DMesh2
+         0 | class C3DMesh2
+         0 |   class C3DMeshStats (primary base)
+         0 |     (C3DMeshStats vftable pointer)
+         4 |     CMovableResourceMemoryPool * MemoryPool
+         8 |     long StatsMemoryHandle
+        12 |     unsigned char[112] _stats
+       124 |   long MemoryHandle
+       128 |   long PrimMemoryHandle
+       132 |   long BoneNameMemoryHandle
+       136 |   unsigned long MaterialCount
+       140 |   C3DMeshMaterial * Materials
+       144 |   unsigned long PrimitiveCount
+       148 |   C3DPrimitive2 * Primitives
+       152 |   unsigned long BoneCount
+       156 |   C3DBone2 * Bones
+       160 |   C3DKeyframe * BoneKeyframes
+       164 |   unsigned short * BoneNameIndices
+       168 |   char * BoneNameData
+       172 |   unsigned long BoneNameDataSize
+       176 |   class CMatrix3x4 InverseTransform
+       176 |     float[3][4] m_row
+       224 |   CMatrix4x4 * BoneSpaceTransforms
+       228 |   _Bool ClothFlag
+       229 |   _Bool LockedFromMemoryRelocation
+       232 |   unsigned long MeshID
+           | [sizeof=236, align=4,
+           |  nvsize=236, nvalign=4]
+
+== NEW
+         0 | class C3DMesh2
+         0 |   class C3DMeshStats (primary base)
+         0 |     (C3DMeshStats vftable pointer)
+         4 |     CMovableResourceMemoryPool * MemoryPool
+         8 |     long StatsMemoryHandle
+        12 |     unsigned char[112] _stats
+       124 |   long MemoryHandle
+       128 |   long PrimMemoryHandle
+       132 |   long BoneNameMemoryHandle
+       136 |   unsigned long MaterialCount
+       140 |   C3DMeshMaterial * Materials
+       144 |   unsigned long PrimitiveCount
+       148 |   C3DPrimitive2 * Primitives
+       152 |   unsigned long BoneCount
+       156 |   C3DBone2 * Bones
+       160 |   C3DKeyframe * BoneKeyframes
+       164 |   unsigned short * BoneNameIndices
+       168 |   char * BoneNameData
+       172 |   unsigned long BoneNameDataSize
+       176 |   class CMatrix3x4 InverseTransform
+       176 |     float[3][4] m_row
+       224 |   CMatrix4x4 * BoneSpaceTransforms
+       228 |   _Bool ClothFlag
+       229 |   _Bool LockedFromMemoryRelocation
+       232 |   unsigned long MeshID
+           | [sizeof=236, align=4,
+           |  nvsize=236, nvalign=4]
+

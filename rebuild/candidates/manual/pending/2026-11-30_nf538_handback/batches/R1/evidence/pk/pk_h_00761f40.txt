@@ -1,0 +1,9 @@
+# leaf ??0CTrack@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _sqrtf
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?sqrt@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CPointVector@@QBEPAVC3DVector@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CPointVector@@QBEPAVC3DVector@@XZ
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?size@CPointVector@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CSelectionVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     46 leaf=n reach=n ??0CShape@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z

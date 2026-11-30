@@ -1,3 +1,8 @@
+// Leaf: ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z (the prepare info
+//   by const reference), the spelling the landed 0x00654438 binds here; engine/NPlayerGui_CDrawQuestInfo.h declares `void DrawBox(const
+//   CEnginePrimitivePrepareInfo& info, const C2DBoxF& box);` (mangles to the new self). The body forwards the address to the (stand-in)
+//   free DrawBox callee unchanged (R489-3: never null-tested, reassigned or indexed). Was ...QAEXPAVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z.
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -44,10 +49,10 @@ class CDrawQuestInfo { public:
     unsigned char       _base[0x18];               // CDrawBase vptr, GUI pointers
     bool                Drawing;                   // +0x18
     CRetailHandleVector PrimitiveHandles;          // +0x1c
-    void DrawBox(CEnginePrimitivePrepareInfo* info, const C2DBoxF& box);
+    void DrawBox(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box);
 };
 
-void CDrawQuestInfo::DrawBox(CEnginePrimitivePrepareInfo* info, const C2DBoxF& box)
+void CDrawQuestInfo::DrawBox(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box)
 {
     Drawing = true;
     C2DBoxF border = box;
@@ -55,7 +60,7 @@ void CDrawQuestInfo::DrawBox(CEnginePrimitivePrepareInfo* info, const C2DBoxF& b
     border.TopLeft.Y -= 8.0f;
     border.BottomRight.X += 2.0f;
     border.BottomRight.Y += 8.0f;
-    ::DrawBox(info, &PrimitiveHandles, border, ENGINE_2D_LAYER_QUEST_BOX);
+    ::DrawBox(const_cast<CEnginePrimitivePrepareInfo*>(&info), &PrimitiveHandles, border, ENGINE_2D_LAYER_QUEST_BOX);
 }
 
 }

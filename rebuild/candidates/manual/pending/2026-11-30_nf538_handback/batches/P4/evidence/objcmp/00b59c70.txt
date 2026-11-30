@@ -1,0 +1,4 @@
+graded False ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPAVCLocalDetailObjectCollectionType@@ABV2@@Z -> ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z
+leaf_raw_equal True leaf_masked_equal True 159 159
+DEF ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPAVCLocalDetailObjectCollectionType@@ABV2@@Z strong/code -> -
+DEF ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z - -> strong/code

@@ -1,0 +1,4 @@
+graded False ?OnReg@CEngineLandscapeRenderer@@QAEXIPAX@Z -> ?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z
+leaf_raw_equal True leaf_masked_equal True 20 20
+DEF ?OnReg@CEngineLandscapeRenderer@@QAEXIPAX@Z strong/code -> -
+DEF ?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z - -> strong/code

@@ -1,0 +1,16 @@
+# leaf ?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?DecRef@CIVCountedPointeeBase@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetRefCount@CIVCountedPointeeBase@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?Release@CIVCountedPointeeBase@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CIVCountedPointer@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1CIVCountedPointer@@QAE@XZ
+NEQ       ADDR_CONFLICT(EQ)  004c2dd0 c        pickany     25 leaf=n reach=n ??0C3DAnimationBlendState@@QAE@XZ
+NEQ       NEQ                00c59ba0 b,o      pickany     25 leaf=n reach=n ??0C3DAnimationBlendState@@QAE@XZ
+EQ        EQ                 004c2df0 b,o      pickany     35 leaf=n reach=n ??1C3DAnimationBlendState@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?size@CShortVector@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??ACShortVector@@QBEABFI@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@CAlphaVector@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ?PreloadAnimation@@YAXJ@Z
+NOADDR    NOADDR                    - -        pickany     81 leaf=n reach=n ?Preload@CAnimSet@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany     56 leaf=n reach=n ??_GC3DAnimationBlendState@@UAEPAXI@Z

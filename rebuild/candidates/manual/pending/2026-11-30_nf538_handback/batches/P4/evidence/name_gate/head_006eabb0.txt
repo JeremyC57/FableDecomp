@@ -1,0 +1,15 @@
+006eabb0 CCombatManager::UpdateAttackingCombatantSequenceResets RELOCATION_MATCH
+OK   006621c0 +44    agree_pdb        ?IsFreeToFinishAction@CThingCreatureBase@@QBE_NXZ
+OK   006622a0 +39    agree_pdb        ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ
+OK   00662650 +4f    agree_pdb        ?FinishCurrentAction@CThingCreatureBase@@QAEXXZ
+DEBT 006e8400 +87    agree_unverified ?UpdateCurrentAction@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z
+OK   006ea2c0 +32    agree_pdb        ?PerformSequenceReset@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z
+FAIL 006eabb0 self   split_fixable    ?UpdateAttackingCombatantSequenceResets@CCombatManager@@QAEXPAUCCombatantInfo@@@Z   [landed: ?UpdateAttackingCombatantSequenceResets@CCombatManager@@AAEXAAUCCombatantInfo@@@Z]
+OK   0085fb30 +73    agree_pdb        ?IsAbleToBeAttacked@NCreatureMode@@YI_NABVCThing@@@Z
+OK   008b0610 +26    agree_pdb        ?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatSequenceBase: #include "engine/CCombatSequenceBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatantInfo: #include "engine/CCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatManager: #include "engine/CCombatManager.h"
+FAIL LOCAL_CLASS CCountedSequencePointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00645f8d	NPlayerGui::CStatBar::ClearPrimitiveHandles	NPlayerGui::CStatBar	was NPlayerGui::CStatBar::ClearGraphics (registered best guess, descriptive_names.tsv line 251): Ego_r / FableWin ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ, slot 1 of ??_7CStatBar (emitted by 0x0065431D); F536-8

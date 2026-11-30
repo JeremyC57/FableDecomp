@@ -1,0 +1,23 @@
+00a4df10 C3DAnimation2::ReadCompressedFileData RELOCATION_MATCH
+OK   00993b10 +1bb   split_pdb_multi  ??1CDataStream@@UAE@XZ   [landed: ??1CDataInputStream@@UAE@XZ]
+OK   00994930 +c2    agree_pdb        ??0CMemoryDataInputStream@@QAE@PBXK@Z
+OK   00a4cdd0 +e9    agree_pdb        ?ReadCompressedFromFile@C3DAnimationSequence@@QAEXAAVCDataInputStream@@KPAVC3DAnimationSequenceData@@AAVCSimpleMemoryPool@@@Z
+OK   00a4df10 self   agree_pdb        ?ReadCompressedFileData@C3DAnimation2@@AAEXABVC3DAnimFileObjectChunk@@AAVCSimpleMemoryPool@@@Z
+OK   00a533f0 +27    agree_pdb        ??$New@VC3DAnimationSequence@@@CSimpleMemoryPool@@QAEPAVC3DAnimationSequence@@K@Z
+OK   00a53440 +38    agree_pdb        ??$New@VC3DAnimationSequenceData@@@CSimpleMemoryPool@@QAEPAVC3DAnimationSequenceData@@K@Z
+OK   00aa7ea0 +19    split_fixable    ?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEKPBD@Z   [landed: ?CountSubChunksOfType@C3DMeshFileClothChunk@@QBEKPBD@Z,?FableHasExtHelper_abfcd0@@YGHPBD@Z]
+OK   00aa7f40 +52    agree_pdb        ?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z
+OK   00aa7ff0 +11f   agree_pdb        ?FindNextSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@ABV?$CCountedPointer@$$CBVCChunkedFileChunk@@@@@Z
+OK   00bfe9bc +140   agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CArray: #include "engine/CArray.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileSuperChunk: #include "engine/CChunkedFileSuperChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimFileObjectChunk: #include "engine/C3DAnimFileObjectChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimFileXSequenceChunk: #include "engine/C3DAnimFileXSequenceChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSimpleMemoryPool: #include "engine/CSimpleMemoryPool.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationSequenceData: #include "engine/C3DAnimationSequenceData.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationSequence: #include "engine/C3DAnimationSequence.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimation2: #include "engine/C3DAnimation2.h"
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CastTag: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

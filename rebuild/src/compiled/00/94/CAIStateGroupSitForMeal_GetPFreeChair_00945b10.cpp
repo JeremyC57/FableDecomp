@@ -1,5 +1,8 @@
 // CAIStateGroup_SitForMeal::GetPFreeChair() -- find a free chair among the things of the creature's home
-// Leaf: ?GetPFreeChair@CAIStateGroup_SitForMeal@@QAEPAVCThing@@XZ
+// Leaf: ?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ (private, const, returns the chair as
+//   a CThingObject*), the spelling the landed 0x00945BD0 binds here; no engine header declares GetPFreeChair, so the row-local model is
+//   respelled (NF533-1). Was ?GetPFreeChair@CAIStateGroup_SitForMeal@@QAEPAVCThing@@XZ.
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00945B10, length 122 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the home at CThingAICreature+0x168, then the found
@@ -104,16 +107,18 @@ class CAIStateGroupBase { public:
     bool Enabled;                               // +0x12
 };
 
+class CThingObject;
 struct CAIStateGroup_SitForMeal : CAIStateGroupBase {
     unsigned char _base2[0x20];                 // +0x14
     CIntelligentPointer<CThing> PPot;               // +0x34 CIntelligentPointer<CThing>
     long ActionPointIndex;                      // +0x3c
     bool HoldingBowl;                           // +0x40
     long DayLastAte;                            // +0x44
-    CThing* GetPFreeChair();
+private:
+    CThingObject* GetPFreeChair() const;
 };
 
-CThing* CAIStateGroup_SitForMeal::GetPFreeChair()
+CThingObject* CAIStateGroup_SitForMeal::GetPFreeChair() const
 {
     CThing* home = PBrain->PCreature->GetPHome();
     CTCBuildingContents* contents;
@@ -125,7 +130,7 @@ CThing* CAIStateGroup_SitForMeal::GetPFreeChair()
         if (it.node != contents->Things.end().node) {
             CThingChair* chair = (CThingChair*)it.node->value.Get();
             if (chair->ThingFlags & 0x800)
-                return (CThing*)chair;
+                return (CThingObject*)chair;
         }
     }
     return 0;

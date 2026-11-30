@@ -1,4 +1,8 @@
 // CEngineLocalDetailGenerator::RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type) -- returns the registered collection type equivalent to `type`, or registers (appends) a new copy of it
+// Leaf: ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z
+//   (returns a const pointer), the spelling the landed 0x00BDEDD0 binds here; engine/CEngineLocalDetailGenerator.h declares no such
+//   member, so the row-local model is respelled (was ...QAEPAVCLocalDetailObjectCollectionType@@ABV2@@Z).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B59C70, length 157 bytes (160 with padding).
 // Callees: CLocalDetailObjectCollectionType::IsEquivalent(const CLocalDetailObjectCollectionType&) @ 0x00BE2680 (bool),
 // operator new @ 0x00BFEA1A (0x54 bytes), CLocalDetailObjectCollectionType::CLocalDetailObjectCollectionType(const
@@ -56,10 +60,10 @@ __declspec(noinline) void CRetailVector<T>::InsertGrow(T* where, const T& value,
 class CEngineLocalDetailGenerator { public:
     unsigned char _pad00[0xc];
     CRetailVector<CLocalDetailObjectCollectionType*> m_collectionTypes;   // +0x0C
-    CLocalDetailObjectCollectionType* RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type);
+    const CLocalDetailObjectCollectionType* RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type);
 };
 
-CLocalDetailObjectCollectionType* CEngineLocalDetailGenerator::RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type)
+const CLocalDetailObjectCollectionType* CEngineLocalDetailGenerator::RegisterObjectCollectionType(const CLocalDetailObjectCollectionType& type)
 {
     CRetailVector<CLocalDetailObjectCollectionType*>* types = &m_collectionTypes;
     for (unsigned long i = 0; i < types->size(); ++i) {

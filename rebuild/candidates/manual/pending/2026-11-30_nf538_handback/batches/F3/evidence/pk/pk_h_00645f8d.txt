@@ -1,0 +1,7 @@
+# leaf ?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ  source_a=yes  
+NEQ       NEQ                00a01c10 b        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$CRetailVector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??0?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@QAE@P8CEnginePrimitiveHandle@@AEXXZ@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??$mem_fun_ref@XVCEnginePrimitiveHandle@@@std@@YA?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@P8CEnginePrimitiveHandle@@AEXXZ@Z

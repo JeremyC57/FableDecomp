@@ -1,0 +1,36 @@
+== HEAD CChunkedFileSuperChunk
+         0 | class CChunkedFileSuperChunk
+         0 |   class CChunkedFileChunk (primary base)
+         0 |     (CChunkedFileChunk vftable pointer)
+         4 |     char[5] ChunkType
+        12 |     CChunkedFileSuperChunk * Parent
+        16 |   struct CChunkArray SubChunks
+        16 |     CChunkPointer * m_pFirst
+        20 |     CChunkPointer * m_pLast
+        24 |     CChunkPointer * m_pEnd
+        28 |   struct CChunkArray RegisteredSubChunkTypes
+        28 |     CChunkPointer * m_pFirst
+        32 |     CChunkPointer * m_pLast
+        36 |     CChunkPointer * m_pEnd
+        40 |   unsigned long CurrentChunkIndex
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+
+== NEW
+         0 | class CChunkedFileSuperChunk
+         0 |   class CChunkedFileChunk (primary base)
+         0 |     (CChunkedFileChunk vftable pointer)
+         4 |     char[5] ChunkType
+        12 |     CChunkedFileSuperChunk * Parent
+        16 |   struct CChunkArray SubChunks
+        16 |     CChunkPointer * m_pFirst
+        20 |     CChunkPointer * m_pLast
+        24 |     CChunkPointer * m_pEnd
+        28 |   struct CChunkArray RegisteredSubChunkTypes
+        28 |     CChunkPointer * m_pFirst
+        32 |     CChunkPointer * m_pLast
+        36 |     CChunkPointer * m_pEnd
+        40 |   unsigned long CurrentChunkIndex
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+

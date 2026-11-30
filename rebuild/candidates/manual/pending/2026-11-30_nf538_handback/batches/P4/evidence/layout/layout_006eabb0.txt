@@ -1,0 +1,10 @@
+== HEAD CCombatManager
+         0 | class CCombatManager (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+== NEW
+         0 | class CCombatManager (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+

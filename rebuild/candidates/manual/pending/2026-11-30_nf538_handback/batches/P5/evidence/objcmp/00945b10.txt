@@ -1,0 +1,4 @@
+graded False ?GetPFreeChair@CAIStateGroup_SitForMeal@@QAEPAVCThing@@XZ -> ?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ
+leaf_raw_equal True leaf_masked_equal True 122 122
+DEF ?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ - -> strong/code
+DEF ?GetPFreeChair@CAIStateGroup_SitForMeal@@QAEPAVCThing@@XZ strong/code -> -

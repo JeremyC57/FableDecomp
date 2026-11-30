@@ -1,0 +1,996 @@
+== HEAD CEngineSurfaceCompositionManager
+         0 | class CEngineSurfaceCompositionManager
+         0 |   class CResourceBank (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     class CResourceList ResourceList
+         4 |       class CFailedAllocationHandler (primary base)
+         4 |         (CFailedAllocationHandler vftable pointer)
+         8 |       class CResource Head
+         8 |         class CIVCountedPointeeBase (primary base)
+         8 |           (CIVCountedPointeeBase vftable pointer)
+        12 |           unsigned long IVRefCount
+        16 |         CResourceList * ResourceList
+        20 |         CResource * PrevResource
+        24 |         CResource * NextResource
+        28 |         unsigned long ResourceSize
+        32 |         unsigned long LastUsedFrame
+        36 |       unsigned long ResourceCount
+        40 |       long AllocatedMemory
+        44 |       long MaximumMemory
+        48 |       unsigned long CurrentFrame
+        52 |       unsigned long DebugStatsFrame
+        56 |       unsigned long UnloadDelay
+        60 |       unsigned long UnloadedThisFrame
+        64 |     class CResourceList LoadingQueue
+        64 |       class CFailedAllocationHandler (primary base)
+        64 |         (CFailedAllocationHandler vftable pointer)
+        68 |       class CResource Head
+        68 |         class CIVCountedPointeeBase (primary base)
+        68 |           (CIVCountedPointeeBase vftable pointer)
+        72 |           unsigned long IVRefCount
+        76 |         CResourceList * ResourceList
+        80 |         CResource * PrevResource
+        84 |         CResource * NextResource
+        88 |         unsigned long ResourceSize
+        92 |         unsigned long LastUsedFrame
+        96 |       unsigned long ResourceCount
+       100 |       long AllocatedMemory
+       104 |       long MaximumMemory
+       108 |       unsigned long CurrentFrame
+       112 |       unsigned long DebugStatsFrame
+       116 |       unsigned long UnloadDelay
+       120 |       unsigned long UnloadedThisFrame
+       124 |   class CEngineComponent (base)
+       124 |     (CEngineComponent vftable pointer)
+       128 |     void ** GlobalPointerAddress
+       132 |     _Bool RenderEnabled
+       133 |     unsigned char KeepAlive
+       136 |   class std::list<class CCountedPointer<class CCompositeSurfaceCache> > CachedSurfaces
+       136 |     class std::_List_base<class CCountedPointer<class CCompositeSurfaceCache>, class std::allocator<class CCountedPointer<class CCompositeSurfaceCache> > > (base)
+       136 |       class std::_STLP_alloc_proxy<struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > *, struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> >, class std::allocator<struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > > > _M_node
+       136 |         class std::allocator<struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > > (base) (empty)
+       136 |         struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > * _M_data
+       140 |   class CGraphicDataBank IntermediateBankFile
+       140 |     class CBankFileAsync (primary base)
+       140 |       class CBankFile (primary base)
+       140 |         class CBaseClassNonCopyable (primary base)
+       140 |           class CBaseClass (primary base)
+       140 |             (CBaseClass vftable pointer)
+       144 |         unsigned long Size
+       148 |         unsigned char[12] Symbols
+       160 |         unsigned char[12] Checksums
+       172 |         unsigned char[12] RuntimeData
+       184 |         unsigned char[12] UpdateData
+       196 |         unsigned char[16] PackedDataOffset
+       212 |         unsigned char[16] PackedDataSize
+       228 |         unsigned char[16] PackedDataType
+       244 |         unsigned char[16] PackedValid
+       260 |         unsigned long OpenFlags
+       264 |         CDiskFileWin32 * BankFile_Data
+       268 |         CCPPointerInfo * BankFile_Info
+       272 |         CWideStringData * Filename_PStringData
+       276 |         CCharStringData * BankHandle_PStringData
+       280 |         _Bool RetailMode
+       281 |         _Bool ReadOnly
+       282 |         _Bool WrittenToFile
+       283 |         _Bool Solid
+       284 |         unsigned long ChangeCount
+       288 |         _Bool FileValid
+       289 |         _Bool UpdatingFlag
+       290 |         unsigned char[2] _pad_0x96
+       292 |         unsigned long Alignment
+       296 |         unsigned long BankFormatVersion
+       300 |         unsigned long HeaderSize
+       304 |         unsigned long FileInformationSize
+       308 |         unsigned long FileSize
+       312 |         unsigned char[12] SymbolIndices
+       324 |         unsigned char[12] OldSymbolIndices
+       336 |         unsigned char[12] FilenameIndices
+       348 |         unsigned char[16] SymbolCRCIndices
+       364 |         unsigned char[12] BlockOrder
+       376 |         CProgressCallback * ProgressCallback
+       380 |         CCharStringData * HeaderEnumerationType_PStringData
+       384 |         _Bool WarningFlag
+       385 |         unsigned char[3] _pad_0xf5
+       388 |         unsigned char[24] ChecksumCache
+       412 |       class CCountedPointer<class CThreadedFile> ThreadedFile
+       412 |         class CThreadedFile * Data
+       416 |         CCPPointerInfo * Info
+       420 |       class CCountedPointer<class CMovableResourceMemoryPool> LoadingMemoryPool
+       420 |         class CMovableResourceMemoryPool * Data
+       424 |         CCPPointerInfo * Info
+       428 |       class CCountedPointer<class CLoadingMemoryFailureHandler> MemoryFailureHandler
+       428 |         class CLoadingMemoryFailureHandler * Data
+       432 |         CCPPointerInfo * Info
+       436 |       unsigned char[12] AsyncDataInstances
+       448 |       unsigned char[12] ReadsToRestart
+       460 |       CBankFileAsyncData * LastRestartingData
+       464 |       unsigned char[4] DisposalList
+       468 |       _Bool NonCached
+       469 |       _Bool DisableAsync
+       470 |       unsigned char[24] CriticalSection
+       496 |     class CResourceBank (base)
+       496 |       class CBaseClassNonCopyable (primary base)
+       496 |         class CBaseClass (primary base)
+       496 |           (CBaseClass vftable pointer)
+       500 |       class CResourceList ResourceList
+       500 |         class CFailedAllocationHandler (primary base)
+       500 |           (CFailedAllocationHandler vftable pointer)
+       504 |         class CResource Head
+       504 |           class CIVCountedPointeeBase (primary base)
+       504 |             (CIVCountedPointeeBase vftable pointer)
+       508 |             unsigned long IVRefCount
+       512 |           CResourceList * ResourceList
+       516 |           CResource * PrevResource
+       520 |           CResource * NextResource
+       524 |           unsigned long ResourceSize
+       528 |           unsigned long LastUsedFrame
+       532 |         unsigned long ResourceCount
+       536 |         long AllocatedMemory
+       540 |         long MaximumMemory
+       544 |         unsigned long CurrentFrame
+       548 |         unsigned long DebugStatsFrame
+       552 |         unsigned long UnloadDelay
+       556 |         unsigned long UnloadedThisFrame
+       560 |       class CResourceList LoadingQueue
+       560 |         class CFailedAllocationHandler (primary base)
+       560 |           (CFailedAllocationHandler vftable pointer)
+       564 |         class CResource Head
+       564 |           class CIVCountedPointeeBase (primary base)
+       564 |             (CIVCountedPointeeBase vftable pointer)
+       568 |             unsigned long IVRefCount
+       572 |           CResourceList * ResourceList
+       576 |           CResource * PrevResource
+       580 |           CResource * NextResource
+       584 |           unsigned long ResourceSize
+       588 |           unsigned long LastUsedFrame
+       592 |         unsigned long ResourceCount
+       596 |         long AllocatedMemory
+       600 |         long MaximumMemory
+       604 |         unsigned long CurrentFrame
+       608 |         unsigned long DebugStatsFrame
+       612 |         unsigned long UnloadDelay
+       616 |         unsigned long UnloadedThisFrame
+       620 |     class CArray<class CGraphicInfo> GraphicList
+       620 |       class std::vector<class CGraphicInfo> (base)
+       620 |         class std::_Vector_base<class CGraphicInfo, class std::allocator<class CGraphicInfo> > (base)
+       620 |           class CGraphicInfo * _M_start
+       624 |           class CGraphicInfo * _M_finish
+       628 |           class std::_STLP_alloc_proxy<class CGraphicInfo *, class CGraphicInfo, class std::allocator<class CGraphicInfo> > _M_end_of_storage
+       628 |             class std::allocator<class CGraphicInfo> (base) (empty)
+       628 |             class CGraphicInfo * _M_data
+       632 |     class CArray<class CGraphicInfoFrame> GraphicFrameBuffer
+       632 |       class std::vector<class CGraphicInfoFrame> (base)
+       632 |         class std::_Vector_base<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > (base)
+       632 |           class CGraphicInfoFrame * _M_start
+       636 |           class CGraphicInfoFrame * _M_finish
+       640 |           class std::_STLP_alloc_proxy<class CGraphicInfoFrame *, class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > _M_end_of_storage
+       640 |             class std::allocator<class CGraphicInfoFrame> (base) (empty)
+       640 |             class CGraphicInfoFrame * _M_data
+       644 |     _Bool Initialised
+       645 |     unsigned char[100] StateBlock
+       748 |     long TextureSizeWarningMaxWidth
+       752 |     long TextureSizeWarningMaxHeight
+       756 |     unsigned long UnloadFrameDelay
+       760 |     unsigned long ReduceSizeFrameDelay
+       764 |     unsigned long TexturePointersValidForFrames
+       768 |     long MinAvailablePreloadMemory
+       772 |     long AvailableMemory
+       776 |     _Bool FreezeGraphics
+       780 |     class CCountedPointer<class CTextureManager> TextureManager
+       780 |       class CTextureManager * Data
+       784 |       CCPPointerInfo * Info
+       788 |     unsigned char[44] PixelFormats
+       832 |     CTexture[11] BlankTextures
+       920 |   class CGraphicDataBank CompletedBankFile
+       920 |     class CBankFileAsync (primary base)
+       920 |       class CBankFile (primary base)
+       920 |         class CBaseClassNonCopyable (primary base)
+       920 |           class CBaseClass (primary base)
+       920 |             (CBaseClass vftable pointer)
+       924 |         unsigned long Size
+       928 |         unsigned char[12] Symbols
+       940 |         unsigned char[12] Checksums
+       952 |         unsigned char[12] RuntimeData
+       964 |         unsigned char[12] UpdateData
+       976 |         unsigned char[16] PackedDataOffset
+       992 |         unsigned char[16] PackedDataSize
+      1008 |         unsigned char[16] PackedDataType
+      1024 |         unsigned char[16] PackedValid
+      1040 |         unsigned long OpenFlags
+      1044 |         CDiskFileWin32 * BankFile_Data
+      1048 |         CCPPointerInfo * BankFile_Info
+      1052 |         CWideStringData * Filename_PStringData
+      1056 |         CCharStringData * BankHandle_PStringData
+      1060 |         _Bool RetailMode
+      1061 |         _Bool ReadOnly
+      1062 |         _Bool WrittenToFile
+      1063 |         _Bool Solid
+      1064 |         unsigned long ChangeCount
+      1068 |         _Bool FileValid
+      1069 |         _Bool UpdatingFlag
+      1070 |         unsigned char[2] _pad_0x96
+      1072 |         unsigned long Alignment
+      1076 |         unsigned long BankFormatVersion
+      1080 |         unsigned long HeaderSize
+      1084 |         unsigned long FileInformationSize
+      1088 |         unsigned long FileSize
+      1092 |         unsigned char[12] SymbolIndices
+      1104 |         unsigned char[12] OldSymbolIndices
+      1116 |         unsigned char[12] FilenameIndices
+      1128 |         unsigned char[16] SymbolCRCIndices
+      1144 |         unsigned char[12] BlockOrder
+      1156 |         CProgressCallback * ProgressCallback
+      1160 |         CCharStringData * HeaderEnumerationType_PStringData
+      1164 |         _Bool WarningFlag
+      1165 |         unsigned char[3] _pad_0xf5
+      1168 |         unsigned char[24] ChecksumCache
+      1192 |       class CCountedPointer<class CThreadedFile> ThreadedFile
+      1192 |         class CThreadedFile * Data
+      1196 |         CCPPointerInfo * Info
+      1200 |       class CCountedPointer<class CMovableResourceMemoryPool> LoadingMemoryPool
+      1200 |         class CMovableResourceMemoryPool * Data
+      1204 |         CCPPointerInfo * Info
+      1208 |       class CCountedPointer<class CLoadingMemoryFailureHandler> MemoryFailureHandler
+      1208 |         class CLoadingMemoryFailureHandler * Data
+      1212 |         CCPPointerInfo * Info
+      1216 |       unsigned char[12] AsyncDataInstances
+      1228 |       unsigned char[12] ReadsToRestart
+      1240 |       CBankFileAsyncData * LastRestartingData
+      1244 |       unsigned char[4] DisposalList
+      1248 |       _Bool NonCached
+      1249 |       _Bool DisableAsync
+      1250 |       unsigned char[24] CriticalSection
+      1276 |     class CResourceBank (base)
+      1276 |       class CBaseClassNonCopyable (primary base)
+      1276 |         class CBaseClass (primary base)
+      1276 |           (CBaseClass vftable pointer)
+      1280 |       class CResourceList ResourceList
+      1280 |         class CFailedAllocationHandler (primary base)
+      1280 |           (CFailedAllocationHandler vftable pointer)
+      1284 |         class CResource Head
+      1284 |           class CIVCountedPointeeBase (primary base)
+      1284 |             (CIVCountedPointeeBase vftable pointer)
+      1288 |             unsigned long IVRefCount
+      1292 |           CResourceList * ResourceList
+      1296 |           CResource * PrevResource
+      1300 |           CResource * NextResource
+      1304 |           unsigned long ResourceSize
+      1308 |           unsigned long LastUsedFrame
+      1312 |         unsigned long ResourceCount
+      1316 |         long AllocatedMemory
+      1320 |         long MaximumMemory
+      1324 |         unsigned long CurrentFrame
+      1328 |         unsigned long DebugStatsFrame
+      1332 |         unsigned long UnloadDelay
+      1336 |         unsigned long UnloadedThisFrame
+      1340 |       class CResourceList LoadingQueue
+      1340 |         class CFailedAllocationHandler (primary base)
+      1340 |           (CFailedAllocationHandler vftable pointer)
+      1344 |         class CResource Head
+      1344 |           class CIVCountedPointeeBase (primary base)
+      1344 |             (CIVCountedPointeeBase vftable pointer)
+      1348 |             unsigned long IVRefCount
+      1352 |           CResourceList * ResourceList
+      1356 |           CResource * PrevResource
+      1360 |           CResource * NextResource
+      1364 |           unsigned long ResourceSize
+      1368 |           unsigned long LastUsedFrame
+      1372 |         unsigned long ResourceCount
+      1376 |         long AllocatedMemory
+      1380 |         long MaximumMemory
+      1384 |         unsigned long CurrentFrame
+      1388 |         unsigned long DebugStatsFrame
+      1392 |         unsigned long UnloadDelay
+      1396 |         unsigned long UnloadedThisFrame
+      1400 |     class CArray<class CGraphicInfo> GraphicList
+      1400 |       class std::vector<class CGraphicInfo> (base)
+      1400 |         class std::_Vector_base<class CGraphicInfo, class std::allocator<class CGraphicInfo> > (base)
+      1400 |           class CGraphicInfo * _M_start
+      1404 |           class CGraphicInfo * _M_finish
+      1408 |           class std::_STLP_alloc_proxy<class CGraphicInfo *, class CGraphicInfo, class std::allocator<class CGraphicInfo> > _M_end_of_storage
+      1408 |             class std::allocator<class CGraphicInfo> (base) (empty)
+      1408 |             class CGraphicInfo * _M_data
+      1412 |     class CArray<class CGraphicInfoFrame> GraphicFrameBuffer
+      1412 |       class std::vector<class CGraphicInfoFrame> (base)
+      1412 |         class std::_Vector_base<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > (base)
+      1412 |           class CGraphicInfoFrame * _M_start
+      1416 |           class CGraphicInfoFrame * _M_finish
+      1420 |           class std::_STLP_alloc_proxy<class CGraphicInfoFrame *, class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > _M_end_of_storage
+      1420 |             class std::allocator<class CGraphicInfoFrame> (base) (empty)
+      1420 |             class CGraphicInfoFrame * _M_data
+      1424 |     _Bool Initialised
+      1425 |     unsigned char[100] StateBlock
+      1528 |     long TextureSizeWarningMaxWidth
+      1532 |     long TextureSizeWarningMaxHeight
+      1536 |     unsigned long UnloadFrameDelay
+      1540 |     unsigned long ReduceSizeFrameDelay
+      1544 |     unsigned long TexturePointersValidForFrames
+      1548 |     long MinAvailablePreloadMemory
+      1552 |     long AvailableMemory
+      1556 |     _Bool FreezeGraphics
+      1560 |     class CCountedPointer<class CTextureManager> TextureManager
+      1560 |       class CTextureManager * Data
+      1564 |       CCPPointerInfo * Info
+      1568 |     unsigned char[44] PixelFormats
+      1612 |     CTexture[11] BlankTextures
+      1700 |   class CGraphicDataBank CustomTextureBankFile
+      1700 |     class CBankFileAsync (primary base)
+      1700 |       class CBankFile (primary base)
+      1700 |         class CBaseClassNonCopyable (primary base)
+      1700 |           class CBaseClass (primary base)
+      1700 |             (CBaseClass vftable pointer)
+      1704 |         unsigned long Size
+      1708 |         unsigned char[12] Symbols
+      1720 |         unsigned char[12] Checksums
+      1732 |         unsigned char[12] RuntimeData
+      1744 |         unsigned char[12] UpdateData
+      1756 |         unsigned char[16] PackedDataOffset
+      1772 |         unsigned char[16] PackedDataSize
+      1788 |         unsigned char[16] PackedDataType
+      1804 |         unsigned char[16] PackedValid
+      1820 |         unsigned long OpenFlags
+      1824 |         CDiskFileWin32 * BankFile_Data
+      1828 |         CCPPointerInfo * BankFile_Info
+      1832 |         CWideStringData * Filename_PStringData
+      1836 |         CCharStringData * BankHandle_PStringData
+      1840 |         _Bool RetailMode
+      1841 |         _Bool ReadOnly
+      1842 |         _Bool WrittenToFile
+      1843 |         _Bool Solid
+      1844 |         unsigned long ChangeCount
+      1848 |         _Bool FileValid
+      1849 |         _Bool UpdatingFlag
+      1850 |         unsigned char[2] _pad_0x96
+      1852 |         unsigned long Alignment
+      1856 |         unsigned long BankFormatVersion
+      1860 |         unsigned long HeaderSize
+      1864 |         unsigned long FileInformationSize
+      1868 |         unsigned long FileSize
+      1872 |         unsigned char[12] SymbolIndices
+      1884 |         unsigned char[12] OldSymbolIndices
+      1896 |         unsigned char[12] FilenameIndices
+      1908 |         unsigned char[16] SymbolCRCIndices
+      1924 |         unsigned char[12] BlockOrder
+      1936 |         CProgressCallback * ProgressCallback
+      1940 |         CCharStringData * HeaderEnumerationType_PStringData
+      1944 |         _Bool WarningFlag
+      1945 |         unsigned char[3] _pad_0xf5
+      1948 |         unsigned char[24] ChecksumCache
+      1972 |       class CCountedPointer<class CThreadedFile> ThreadedFile
+      1972 |         class CThreadedFile * Data
+      1976 |         CCPPointerInfo * Info
+      1980 |       class CCountedPointer<class CMovableResourceMemoryPool> LoadingMemoryPool
+      1980 |         class CMovableResourceMemoryPool * Data
+      1984 |         CCPPointerInfo * Info
+      1988 |       class CCountedPointer<class CLoadingMemoryFailureHandler> MemoryFailureHandler
+      1988 |         class CLoadingMemoryFailureHandler * Data
+      1992 |         CCPPointerInfo * Info
+      1996 |       unsigned char[12] AsyncDataInstances
+      2008 |       unsigned char[12] ReadsToRestart
+      2020 |       CBankFileAsyncData * LastRestartingData
+      2024 |       unsigned char[4] DisposalList
+      2028 |       _Bool NonCached
+      2029 |       _Bool DisableAsync
+      2030 |       unsigned char[24] CriticalSection
+      2056 |     class CResourceBank (base)
+      2056 |       class CBaseClassNonCopyable (primary base)
+      2056 |         class CBaseClass (primary base)
+      2056 |           (CBaseClass vftable pointer)
+      2060 |       class CResourceList ResourceList
+      2060 |         class CFailedAllocationHandler (primary base)
+      2060 |           (CFailedAllocationHandler vftable pointer)
+      2064 |         class CResource Head
+      2064 |           class CIVCountedPointeeBase (primary base)
+      2064 |             (CIVCountedPointeeBase vftable pointer)
+      2068 |             unsigned long IVRefCount
+      2072 |           CResourceList * ResourceList
+      2076 |           CResource * PrevResource
+      2080 |           CResource * NextResource
+      2084 |           unsigned long ResourceSize
+      2088 |           unsigned long LastUsedFrame
+      2092 |         unsigned long ResourceCount
+      2096 |         long AllocatedMemory
+      2100 |         long MaximumMemory
+      2104 |         unsigned long CurrentFrame
+      2108 |         unsigned long DebugStatsFrame
+      2112 |         unsigned long UnloadDelay
+      2116 |         unsigned long UnloadedThisFrame
+      2120 |       class CResourceList LoadingQueue
+      2120 |         class CFailedAllocationHandler (primary base)
+      2120 |           (CFailedAllocationHandler vftable pointer)
+      2124 |         class CResource Head
+      2124 |           class CIVCountedPointeeBase (primary base)
+      2124 |             (CIVCountedPointeeBase vftable pointer)
+      2128 |             unsigned long IVRefCount
+      2132 |           CResourceList * ResourceList
+      2136 |           CResource * PrevResource
+      2140 |           CResource * NextResource
+      2144 |           unsigned long ResourceSize
+      2148 |           unsigned long LastUsedFrame
+      2152 |         unsigned long ResourceCount
+      2156 |         long AllocatedMemory
+      2160 |         long MaximumMemory
+      2164 |         unsigned long CurrentFrame
+      2168 |         unsigned long DebugStatsFrame
+      2172 |         unsigned long UnloadDelay
+      2176 |         unsigned long UnloadedThisFrame
+      2180 |     class CArray<class CGraphicInfo> GraphicList
+      2180 |       class std::vector<class CGraphicInfo> (base)
+      2180 |         class std::_Vector_base<class CGraphicInfo, class std::allocator<class CGraphicInfo> > (base)
+      2180 |           class CGraphicInfo * _M_start
+      2184 |           class CGraphicInfo * _M_finish
+      2188 |           class std::_STLP_alloc_proxy<class CGraphicInfo *, class CGraphicInfo, class std::allocator<class CGraphicInfo> > _M_end_of_storage
+      2188 |             class std::allocator<class CGraphicInfo> (base) (empty)
+      2188 |             class CGraphicInfo * _M_data
+      2192 |     class CArray<class CGraphicInfoFrame> GraphicFrameBuffer
+      2192 |       class std::vector<class CGraphicInfoFrame> (base)
+      2192 |         class std::_Vector_base<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > (base)
+      2192 |           class CGraphicInfoFrame * _M_start
+      2196 |           class CGraphicInfoFrame * _M_finish
+      2200 |           class std::_STLP_alloc_proxy<class CGraphicInfoFrame *, class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > _M_end_of_storage
+      2200 |             class std::allocator<class CGraphicInfoFrame> (base) (empty)
+      2200 |             class CGraphicInfoFrame * _M_data
+      2204 |     _Bool Initialised
+      2205 |     unsigned char[100] StateBlock
+      2308 |     long TextureSizeWarningMaxWidth
+      2312 |     long TextureSizeWarningMaxHeight
+      2316 |     unsigned long UnloadFrameDelay
+      2320 |     unsigned long ReduceSizeFrameDelay
+      2324 |     unsigned long TexturePointersValidForFrames
+      2328 |     long MinAvailablePreloadMemory
+      2332 |     long AvailableMemory
+      2336 |     _Bool FreezeGraphics
+      2340 |     class CCountedPointer<class CTextureManager> TextureManager
+      2340 |       class CTextureManager * Data
+      2344 |       CCPPointerInfo * Info
+      2348 |     unsigned char[44] PixelFormats
+      2392 |     CTexture[11] BlankTextures
+      2480 |   class CWideString IntermediateDiskCacheFileName
+      2480 |     CWideStringData * PStringData
+      2484 |   class CWideString CompletedDiskCacheFileName
+      2484 |     CWideStringData * PStringData
+      2488 |   class CWideString CustomTextureBankFileName
+      2488 |     CWideStringData * PStringData
+      2492 |   class std::map<struct std::pair<long, long>, class CEngineTextureMorph> GeneratedMorphs
+      2492 |     class std::_Rb_tree<struct std::pair<long, long>, struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph>, struct std::_Select1st<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> >, struct std::less<struct std::pair<long, long> >, class std::allocator<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > _M_t
+      2492 |       struct std::_Rb_tree_base<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph>, class std::allocator<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > (base)
+      2492 |         class std::_STLP_alloc_proxy<struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > *, struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> >, class std::allocator<struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > > _M_header
+      2492 |           class std::allocator<struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > (base) (empty)
+      2492 |           struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > * _M_data
+      2496 |       size_t _M_node_count
+      2500 |       struct std::less<struct std::pair<long, long> > _M_key_compare (empty)
+      2500 |         struct std::binary_function<struct std::pair<long, long>, struct std::pair<long, long>, _Bool> (base) (empty)
+      2504 |   float DiskCacheTolerance
+      2508 |   float MaxPreloadTime
+      2512 |   unsigned long CurrentFrame
+      2516 |   class CTextureManager TextureManager
+      2516 |     class CBaseClassNonCopyable (primary base)
+      2516 |       class CBaseClass (primary base)
+      2516 |         (CBaseClass vftable pointer)
+      2520 |     unsigned char[1488] Unmodeled_0x004
+      4008 |   class CPixelFormat OpaquePixelFormat
+      4008 |     long FormatIndex
+      4012 |   class CPixelFormat AlphaPixelFormat
+      4012 |     long FormatIndex
+      4016 |   class CPixelFormat CompressedOpaquePixelFormat
+      4016 |     long FormatIndex
+      4020 |   class CPixelFormat CompressedAlphaPixelFormat
+      4020 |     long FormatIndex
+      4024 |   class CVertexShader ScreenCopyVertexShader
+      4024 |     class CShaderBase (primary base)
+      4024 |       (CShaderBase vftable pointer)
+      4028 |     CVertexShaderData * Data
+      4032 |   std::pair<long, long>[4][4] OpaqueTextureHandles
+      4160 |   std::pair<long, long>[4][4] AlphaTextureHandles
+      4288 |   float ReuseTolerance
+      4292 |   float ToleranceFalloffPercent
+      4296 |   long MaxCompositeTextureSize
+      4300 |   unsigned long MinRenderTargetSize
+      4304 |   unsigned long MinMipMapLevels
+      4308 |   _Bool Enable
+      4309 |   _Bool RequiresCopy
+      4312 |   unsigned long CacheSizeBytes
+           | [sizeof=4316, align=4,
+           |  nvsize=4316, nvalign=4]
+
+== NEW
+         0 | class CEngineSurfaceCompositionManager
+         0 |   class CResourceBank (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     class CResourceList ResourceList
+         4 |       class CFailedAllocationHandler (primary base)
+         4 |         (CFailedAllocationHandler vftable pointer)
+         8 |       class CResource Head
+         8 |         class CIVCountedPointeeBase (primary base)
+         8 |           (CIVCountedPointeeBase vftable pointer)
+        12 |           unsigned long IVRefCount
+        16 |         CResourceList * ResourceList
+        20 |         CResource * PrevResource
+        24 |         CResource * NextResource
+        28 |         unsigned long ResourceSize
+        32 |         unsigned long LastUsedFrame
+        36 |       unsigned long ResourceCount
+        40 |       long AllocatedMemory
+        44 |       long MaximumMemory
+        48 |       unsigned long CurrentFrame
+        52 |       unsigned long DebugStatsFrame
+        56 |       unsigned long UnloadDelay
+        60 |       unsigned long UnloadedThisFrame
+        64 |     class CResourceList LoadingQueue
+        64 |       class CFailedAllocationHandler (primary base)
+        64 |         (CFailedAllocationHandler vftable pointer)
+        68 |       class CResource Head
+        68 |         class CIVCountedPointeeBase (primary base)
+        68 |           (CIVCountedPointeeBase vftable pointer)
+        72 |           unsigned long IVRefCount
+        76 |         CResourceList * ResourceList
+        80 |         CResource * PrevResource
+        84 |         CResource * NextResource
+        88 |         unsigned long ResourceSize
+        92 |         unsigned long LastUsedFrame
+        96 |       unsigned long ResourceCount
+       100 |       long AllocatedMemory
+       104 |       long MaximumMemory
+       108 |       unsigned long CurrentFrame
+       112 |       unsigned long DebugStatsFrame
+       116 |       unsigned long UnloadDelay
+       120 |       unsigned long UnloadedThisFrame
+       124 |   class CEngineComponent (base)
+       124 |     (CEngineComponent vftable pointer)
+       128 |     void ** GlobalPointerAddress
+       132 |     _Bool RenderEnabled
+       133 |     unsigned char KeepAlive
+       136 |   class std::list<class CCountedPointer<class CCompositeSurfaceCache> > CachedSurfaces
+       136 |     class std::_List_base<class CCountedPointer<class CCompositeSurfaceCache>, class std::allocator<class CCountedPointer<class CCompositeSurfaceCache> > > (base)
+       136 |       class std::_STLP_alloc_proxy<struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > *, struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> >, class std::allocator<struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > > > _M_node
+       136 |         class std::allocator<struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > > (base) (empty)
+       136 |         struct std::_List_node<class CCountedPointer<class CCompositeSurfaceCache> > * _M_data
+       140 |   class CGraphicDataBank IntermediateBankFile
+       140 |     class CBankFileAsync (primary base)
+       140 |       class CBankFile (primary base)
+       140 |         class CBaseClassNonCopyable (primary base)
+       140 |           class CBaseClass (primary base)
+       140 |             (CBaseClass vftable pointer)
+       144 |         unsigned long Size
+       148 |         unsigned char[12] Symbols
+       160 |         unsigned char[12] Checksums
+       172 |         unsigned char[12] RuntimeData
+       184 |         unsigned char[12] UpdateData
+       196 |         unsigned char[16] PackedDataOffset
+       212 |         unsigned char[16] PackedDataSize
+       228 |         unsigned char[16] PackedDataType
+       244 |         unsigned char[16] PackedValid
+       260 |         unsigned long OpenFlags
+       264 |         CDiskFileWin32 * BankFile_Data
+       268 |         CCPPointerInfo * BankFile_Info
+       272 |         CWideStringData * Filename_PStringData
+       276 |         CCharStringData * BankHandle_PStringData
+       280 |         _Bool RetailMode
+       281 |         _Bool ReadOnly
+       282 |         _Bool WrittenToFile
+       283 |         _Bool Solid
+       284 |         unsigned long ChangeCount
+       288 |         _Bool FileValid
+       289 |         _Bool UpdatingFlag
+       290 |         unsigned char[2] _pad_0x96
+       292 |         unsigned long Alignment
+       296 |         unsigned long BankFormatVersion
+       300 |         unsigned long HeaderSize
+       304 |         unsigned long FileInformationSize
+       308 |         unsigned long FileSize
+       312 |         unsigned char[12] SymbolIndices
+       324 |         unsigned char[12] OldSymbolIndices
+       336 |         unsigned char[12] FilenameIndices
+       348 |         unsigned char[16] SymbolCRCIndices
+       364 |         unsigned char[12] BlockOrder
+       376 |         CProgressCallback * ProgressCallback
+       380 |         CCharStringData * HeaderEnumerationType_PStringData
+       384 |         _Bool WarningFlag
+       385 |         unsigned char[3] _pad_0xf5
+       388 |         unsigned char[24] ChecksumCache
+       412 |       class CCountedPointer<class CThreadedFile> ThreadedFile
+       412 |         class CThreadedFile * Data
+       416 |         CCPPointerInfo * Info
+       420 |       class CCountedPointer<class CMovableResourceMemoryPool> LoadingMemoryPool
+       420 |         class CMovableResourceMemoryPool * Data
+       424 |         CCPPointerInfo * Info
+       428 |       class CCountedPointer<class CLoadingMemoryFailureHandler> MemoryFailureHandler
+       428 |         class CLoadingMemoryFailureHandler * Data
+       432 |         CCPPointerInfo * Info
+       436 |       unsigned char[12] AsyncDataInstances
+       448 |       unsigned char[12] ReadsToRestart
+       460 |       CBankFileAsyncData * LastRestartingData
+       464 |       unsigned char[4] DisposalList
+       468 |       _Bool NonCached
+       469 |       _Bool DisableAsync
+       470 |       unsigned char[24] CriticalSection
+       496 |     class CResourceBank (base)
+       496 |       class CBaseClassNonCopyable (primary base)
+       496 |         class CBaseClass (primary base)
+       496 |           (CBaseClass vftable pointer)
+       500 |       class CResourceList ResourceList
+       500 |         class CFailedAllocationHandler (primary base)
+       500 |           (CFailedAllocationHandler vftable pointer)
+       504 |         class CResource Head
+       504 |           class CIVCountedPointeeBase (primary base)
+       504 |             (CIVCountedPointeeBase vftable pointer)
+       508 |             unsigned long IVRefCount
+       512 |           CResourceList * ResourceList
+       516 |           CResource * PrevResource
+       520 |           CResource * NextResource
+       524 |           unsigned long ResourceSize
+       528 |           unsigned long LastUsedFrame
+       532 |         unsigned long ResourceCount
+       536 |         long AllocatedMemory
+       540 |         long MaximumMemory
+       544 |         unsigned long CurrentFrame
+       548 |         unsigned long DebugStatsFrame
+       552 |         unsigned long UnloadDelay
+       556 |         unsigned long UnloadedThisFrame
+       560 |       class CResourceList LoadingQueue
+       560 |         class CFailedAllocationHandler (primary base)
+       560 |           (CFailedAllocationHandler vftable pointer)
+       564 |         class CResource Head
+       564 |           class CIVCountedPointeeBase (primary base)
+       564 |             (CIVCountedPointeeBase vftable pointer)
+       568 |             unsigned long IVRefCount
+       572 |           CResourceList * ResourceList
+       576 |           CResource * PrevResource
+       580 |           CResource * NextResource
+       584 |           unsigned long ResourceSize
+       588 |           unsigned long LastUsedFrame
+       592 |         unsigned long ResourceCount
+       596 |         long AllocatedMemory
+       600 |         long MaximumMemory
+       604 |         unsigned long CurrentFrame
+       608 |         unsigned long DebugStatsFrame
+       612 |         unsigned long UnloadDelay
+       616 |         unsigned long UnloadedThisFrame
+       620 |     class CArray<class CGraphicInfo> GraphicList
+       620 |       class std::vector<class CGraphicInfo> (base)
+       620 |         class std::_Vector_base<class CGraphicInfo, class std::allocator<class CGraphicInfo> > (base)
+       620 |           class CGraphicInfo * _M_start
+       624 |           class CGraphicInfo * _M_finish
+       628 |           class std::_STLP_alloc_proxy<class CGraphicInfo *, class CGraphicInfo, class std::allocator<class CGraphicInfo> > _M_end_of_storage
+       628 |             class std::allocator<class CGraphicInfo> (base) (empty)
+       628 |             class CGraphicInfo * _M_data
+       632 |     class CArray<class CGraphicInfoFrame> GraphicFrameBuffer
+       632 |       class std::vector<class CGraphicInfoFrame> (base)
+       632 |         class std::_Vector_base<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > (base)
+       632 |           class CGraphicInfoFrame * _M_start
+       636 |           class CGraphicInfoFrame * _M_finish
+       640 |           class std::_STLP_alloc_proxy<class CGraphicInfoFrame *, class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > _M_end_of_storage
+       640 |             class std::allocator<class CGraphicInfoFrame> (base) (empty)
+       640 |             class CGraphicInfoFrame * _M_data
+       644 |     _Bool Initialised
+       645 |     unsigned char[100] StateBlock
+       748 |     long TextureSizeWarningMaxWidth
+       752 |     long TextureSizeWarningMaxHeight
+       756 |     unsigned long UnloadFrameDelay
+       760 |     unsigned long ReduceSizeFrameDelay
+       764 |     unsigned long TexturePointersValidForFrames
+       768 |     long MinAvailablePreloadMemory
+       772 |     long AvailableMemory
+       776 |     _Bool FreezeGraphics
+       780 |     class CCountedPointer<class CTextureManager> TextureManager
+       780 |       class CTextureManager * Data
+       784 |       CCPPointerInfo * Info
+       788 |     unsigned char[44] PixelFormats
+       832 |     CTexture[11] BlankTextures
+       920 |   class CGraphicDataBank CompletedBankFile
+       920 |     class CBankFileAsync (primary base)
+       920 |       class CBankFile (primary base)
+       920 |         class CBaseClassNonCopyable (primary base)
+       920 |           class CBaseClass (primary base)
+       920 |             (CBaseClass vftable pointer)
+       924 |         unsigned long Size
+       928 |         unsigned char[12] Symbols
+       940 |         unsigned char[12] Checksums
+       952 |         unsigned char[12] RuntimeData
+       964 |         unsigned char[12] UpdateData
+       976 |         unsigned char[16] PackedDataOffset
+       992 |         unsigned char[16] PackedDataSize
+      1008 |         unsigned char[16] PackedDataType
+      1024 |         unsigned char[16] PackedValid
+      1040 |         unsigned long OpenFlags
+      1044 |         CDiskFileWin32 * BankFile_Data
+      1048 |         CCPPointerInfo * BankFile_Info
+      1052 |         CWideStringData * Filename_PStringData
+      1056 |         CCharStringData * BankHandle_PStringData
+      1060 |         _Bool RetailMode
+      1061 |         _Bool ReadOnly
+      1062 |         _Bool WrittenToFile
+      1063 |         _Bool Solid
+      1064 |         unsigned long ChangeCount
+      1068 |         _Bool FileValid
+      1069 |         _Bool UpdatingFlag
+      1070 |         unsigned char[2] _pad_0x96
+      1072 |         unsigned long Alignment
+      1076 |         unsigned long BankFormatVersion
+      1080 |         unsigned long HeaderSize
+      1084 |         unsigned long FileInformationSize
+      1088 |         unsigned long FileSize
+      1092 |         unsigned char[12] SymbolIndices
+      1104 |         unsigned char[12] OldSymbolIndices
+      1116 |         unsigned char[12] FilenameIndices
+      1128 |         unsigned char[16] SymbolCRCIndices
+      1144 |         unsigned char[12] BlockOrder
+      1156 |         CProgressCallback * ProgressCallback
+      1160 |         CCharStringData * HeaderEnumerationType_PStringData
+      1164 |         _Bool WarningFlag
+      1165 |         unsigned char[3] _pad_0xf5
+      1168 |         unsigned char[24] ChecksumCache
+      1192 |       class CCountedPointer<class CThreadedFile> ThreadedFile
+      1192 |         class CThreadedFile * Data
+      1196 |         CCPPointerInfo * Info
+      1200 |       class CCountedPointer<class CMovableResourceMemoryPool> LoadingMemoryPool
+      1200 |         class CMovableResourceMemoryPool * Data
+      1204 |         CCPPointerInfo * Info
+      1208 |       class CCountedPointer<class CLoadingMemoryFailureHandler> MemoryFailureHandler
+      1208 |         class CLoadingMemoryFailureHandler * Data
+      1212 |         CCPPointerInfo * Info
+      1216 |       unsigned char[12] AsyncDataInstances
+      1228 |       unsigned char[12] ReadsToRestart
+      1240 |       CBankFileAsyncData * LastRestartingData
+      1244 |       unsigned char[4] DisposalList
+      1248 |       _Bool NonCached
+      1249 |       _Bool DisableAsync
+      1250 |       unsigned char[24] CriticalSection
+      1276 |     class CResourceBank (base)
+      1276 |       class CBaseClassNonCopyable (primary base)
+      1276 |         class CBaseClass (primary base)
+      1276 |           (CBaseClass vftable pointer)
+      1280 |       class CResourceList ResourceList
+      1280 |         class CFailedAllocationHandler (primary base)
+      1280 |           (CFailedAllocationHandler vftable pointer)
+      1284 |         class CResource Head
+      1284 |           class CIVCountedPointeeBase (primary base)
+      1284 |             (CIVCountedPointeeBase vftable pointer)
+      1288 |             unsigned long IVRefCount
+      1292 |           CResourceList * ResourceList
+      1296 |           CResource * PrevResource
+      1300 |           CResource * NextResource
+      1304 |           unsigned long ResourceSize
+      1308 |           unsigned long LastUsedFrame
+      1312 |         unsigned long ResourceCount
+      1316 |         long AllocatedMemory
+      1320 |         long MaximumMemory
+      1324 |         unsigned long CurrentFrame
+      1328 |         unsigned long DebugStatsFrame
+      1332 |         unsigned long UnloadDelay
+      1336 |         unsigned long UnloadedThisFrame
+      1340 |       class CResourceList LoadingQueue
+      1340 |         class CFailedAllocationHandler (primary base)
+      1340 |           (CFailedAllocationHandler vftable pointer)
+      1344 |         class CResource Head
+      1344 |           class CIVCountedPointeeBase (primary base)
+      1344 |             (CIVCountedPointeeBase vftable pointer)
+      1348 |             unsigned long IVRefCount
+      1352 |           CResourceList * ResourceList
+      1356 |           CResource * PrevResource
+      1360 |           CResource * NextResource
+      1364 |           unsigned long ResourceSize
+      1368 |           unsigned long LastUsedFrame
+      1372 |         unsigned long ResourceCount
+      1376 |         long AllocatedMemory
+      1380 |         long MaximumMemory
+      1384 |         unsigned long CurrentFrame
+      1388 |         unsigned long DebugStatsFrame
+      1392 |         unsigned long UnloadDelay
+      1396 |         unsigned long UnloadedThisFrame
+      1400 |     class CArray<class CGraphicInfo> GraphicList
+      1400 |       class std::vector<class CGraphicInfo> (base)
+      1400 |         class std::_Vector_base<class CGraphicInfo, class std::allocator<class CGraphicInfo> > (base)
+      1400 |           class CGraphicInfo * _M_start
+      1404 |           class CGraphicInfo * _M_finish
+      1408 |           class std::_STLP_alloc_proxy<class CGraphicInfo *, class CGraphicInfo, class std::allocator<class CGraphicInfo> > _M_end_of_storage
+      1408 |             class std::allocator<class CGraphicInfo> (base) (empty)
+      1408 |             class CGraphicInfo * _M_data
+      1412 |     class CArray<class CGraphicInfoFrame> GraphicFrameBuffer
+      1412 |       class std::vector<class CGraphicInfoFrame> (base)
+      1412 |         class std::_Vector_base<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > (base)
+      1412 |           class CGraphicInfoFrame * _M_start
+      1416 |           class CGraphicInfoFrame * _M_finish
+      1420 |           class std::_STLP_alloc_proxy<class CGraphicInfoFrame *, class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > _M_end_of_storage
+      1420 |             class std::allocator<class CGraphicInfoFrame> (base) (empty)
+      1420 |             class CGraphicInfoFrame * _M_data
+      1424 |     _Bool Initialised
+      1425 |     unsigned char[100] StateBlock
+      1528 |     long TextureSizeWarningMaxWidth
+      1532 |     long TextureSizeWarningMaxHeight
+      1536 |     unsigned long UnloadFrameDelay
+      1540 |     unsigned long ReduceSizeFrameDelay
+      1544 |     unsigned long TexturePointersValidForFrames
+      1548 |     long MinAvailablePreloadMemory
+      1552 |     long AvailableMemory
+      1556 |     _Bool FreezeGraphics
+      1560 |     class CCountedPointer<class CTextureManager> TextureManager
+      1560 |       class CTextureManager * Data
+      1564 |       CCPPointerInfo * Info
+      1568 |     unsigned char[44] PixelFormats
+      1612 |     CTexture[11] BlankTextures
+      1700 |   class CGraphicDataBank CustomTextureBankFile
+      1700 |     class CBankFileAsync (primary base)
+      1700 |       class CBankFile (primary base)
+      1700 |         class CBaseClassNonCopyable (primary base)
+      1700 |           class CBaseClass (primary base)
+      1700 |             (CBaseClass vftable pointer)
+      1704 |         unsigned long Size
+      1708 |         unsigned char[12] Symbols
+      1720 |         unsigned char[12] Checksums
+      1732 |         unsigned char[12] RuntimeData
+      1744 |         unsigned char[12] UpdateData
+      1756 |         unsigned char[16] PackedDataOffset
+      1772 |         unsigned char[16] PackedDataSize
+      1788 |         unsigned char[16] PackedDataType
+      1804 |         unsigned char[16] PackedValid
+      1820 |         unsigned long OpenFlags
+      1824 |         CDiskFileWin32 * BankFile_Data
+      1828 |         CCPPointerInfo * BankFile_Info
+      1832 |         CWideStringData * Filename_PStringData
+      1836 |         CCharStringData * BankHandle_PStringData
+      1840 |         _Bool RetailMode
+      1841 |         _Bool ReadOnly
+      1842 |         _Bool WrittenToFile
+      1843 |         _Bool Solid
+      1844 |         unsigned long ChangeCount
+      1848 |         _Bool FileValid
+      1849 |         _Bool UpdatingFlag
+      1850 |         unsigned char[2] _pad_0x96
+      1852 |         unsigned long Alignment
+      1856 |         unsigned long BankFormatVersion
+      1860 |         unsigned long HeaderSize
+      1864 |         unsigned long FileInformationSize
+      1868 |         unsigned long FileSize
+      1872 |         unsigned char[12] SymbolIndices
+      1884 |         unsigned char[12] OldSymbolIndices
+      1896 |         unsigned char[12] FilenameIndices
+      1908 |         unsigned char[16] SymbolCRCIndices
+      1924 |         unsigned char[12] BlockOrder
+      1936 |         CProgressCallback * ProgressCallback
+      1940 |         CCharStringData * HeaderEnumerationType_PStringData
+      1944 |         _Bool WarningFlag
+      1945 |         unsigned char[3] _pad_0xf5
+      1948 |         unsigned char[24] ChecksumCache
+      1972 |       class CCountedPointer<class CThreadedFile> ThreadedFile
+      1972 |         class CThreadedFile * Data
+      1976 |         CCPPointerInfo * Info
+      1980 |       class CCountedPointer<class CMovableResourceMemoryPool> LoadingMemoryPool
+      1980 |         class CMovableResourceMemoryPool * Data
+      1984 |         CCPPointerInfo * Info
+      1988 |       class CCountedPointer<class CLoadingMemoryFailureHandler> MemoryFailureHandler
+      1988 |         class CLoadingMemoryFailureHandler * Data
+      1992 |         CCPPointerInfo * Info
+      1996 |       unsigned char[12] AsyncDataInstances
+      2008 |       unsigned char[12] ReadsToRestart
+      2020 |       CBankFileAsyncData * LastRestartingData
+      2024 |       unsigned char[4] DisposalList
+      2028 |       _Bool NonCached
+      2029 |       _Bool DisableAsync
+      2030 |       unsigned char[24] CriticalSection
+      2056 |     class CResourceBank (base)
+      2056 |       class CBaseClassNonCopyable (primary base)
+      2056 |         class CBaseClass (primary base)
+      2056 |           (CBaseClass vftable pointer)
+      2060 |       class CResourceList ResourceList
+      2060 |         class CFailedAllocationHandler (primary base)
+      2060 |           (CFailedAllocationHandler vftable pointer)
+      2064 |         class CResource Head
+      2064 |           class CIVCountedPointeeBase (primary base)
+      2064 |             (CIVCountedPointeeBase vftable pointer)
+      2068 |             unsigned long IVRefCount
+      2072 |           CResourceList * ResourceList
+      2076 |           CResource * PrevResource
+      2080 |           CResource * NextResource
+      2084 |           unsigned long ResourceSize
+      2088 |           unsigned long LastUsedFrame
+      2092 |         unsigned long ResourceCount
+      2096 |         long AllocatedMemory
+      2100 |         long MaximumMemory
+      2104 |         unsigned long CurrentFrame
+      2108 |         unsigned long DebugStatsFrame
+      2112 |         unsigned long UnloadDelay
+      2116 |         unsigned long UnloadedThisFrame
+      2120 |       class CResourceList LoadingQueue
+      2120 |         class CFailedAllocationHandler (primary base)
+      2120 |           (CFailedAllocationHandler vftable pointer)
+      2124 |         class CResource Head
+      2124 |           class CIVCountedPointeeBase (primary base)
+      2124 |             (CIVCountedPointeeBase vftable pointer)
+      2128 |             unsigned long IVRefCount
+      2132 |           CResourceList * ResourceList
+      2136 |           CResource * PrevResource
+      2140 |           CResource * NextResource
+      2144 |           unsigned long ResourceSize
+      2148 |           unsigned long LastUsedFrame
+      2152 |         unsigned long ResourceCount
+      2156 |         long AllocatedMemory
+      2160 |         long MaximumMemory
+      2164 |         unsigned long CurrentFrame
+      2168 |         unsigned long DebugStatsFrame
+      2172 |         unsigned long UnloadDelay
+      2176 |         unsigned long UnloadedThisFrame
+      2180 |     class CArray<class CGraphicInfo> GraphicList
+      2180 |       class std::vector<class CGraphicInfo> (base)
+      2180 |         class std::_Vector_base<class CGraphicInfo, class std::allocator<class CGraphicInfo> > (base)
+      2180 |           class CGraphicInfo * _M_start
+      2184 |           class CGraphicInfo * _M_finish
+      2188 |           class std::_STLP_alloc_proxy<class CGraphicInfo *, class CGraphicInfo, class std::allocator<class CGraphicInfo> > _M_end_of_storage
+      2188 |             class std::allocator<class CGraphicInfo> (base) (empty)
+      2188 |             class CGraphicInfo * _M_data
+      2192 |     class CArray<class CGraphicInfoFrame> GraphicFrameBuffer
+      2192 |       class std::vector<class CGraphicInfoFrame> (base)
+      2192 |         class std::_Vector_base<class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > (base)
+      2192 |           class CGraphicInfoFrame * _M_start
+      2196 |           class CGraphicInfoFrame * _M_finish
+      2200 |           class std::_STLP_alloc_proxy<class CGraphicInfoFrame *, class CGraphicInfoFrame, class std::allocator<class CGraphicInfoFrame> > _M_end_of_storage
+      2200 |             class std::allocator<class CGraphicInfoFrame> (base) (empty)
+      2200 |             class CGraphicInfoFrame * _M_data
+      2204 |     _Bool Initialised
+      2205 |     unsigned char[100] StateBlock
+      2308 |     long TextureSizeWarningMaxWidth
+      2312 |     long TextureSizeWarningMaxHeight
+      2316 |     unsigned long UnloadFrameDelay
+      2320 |     unsigned long ReduceSizeFrameDelay
+      2324 |     unsigned long TexturePointersValidForFrames
+      2328 |     long MinAvailablePreloadMemory
+      2332 |     long AvailableMemory
+      2336 |     _Bool FreezeGraphics
+      2340 |     class CCountedPointer<class CTextureManager> TextureManager
+      2340 |       class CTextureManager * Data
+      2344 |       CCPPointerInfo * Info
+      2348 |     unsigned char[44] PixelFormats
+      2392 |     CTexture[11] BlankTextures
+      2480 |   class CWideString IntermediateDiskCacheFileName
+      2480 |     CWideStringData * PStringData
+      2484 |   class CWideString CompletedDiskCacheFileName
+      2484 |     CWideStringData * PStringData
+      2488 |   class CWideString CustomTextureBankFileName
+      2488 |     CWideStringData * PStringData
+      2492 |   class std::map<struct std::pair<long, long>, class CEngineTextureMorph> GeneratedMorphs
+      2492 |     class std::_Rb_tree<struct std::pair<long, long>, struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph>, struct std::_Select1st<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> >, struct std::less<struct std::pair<long, long> >, class std::allocator<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > _M_t
+      2492 |       struct std::_Rb_tree_base<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph>, class std::allocator<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > (base)
+      2492 |         class std::_STLP_alloc_proxy<struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > *, struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> >, class std::allocator<struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > > _M_header
+      2492 |           class std::allocator<struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > > (base) (empty)
+      2492 |           struct std::_Rb_tree_node<struct std::pair<const struct std::pair<long, long>, class CEngineTextureMorph> > * _M_data
+      2496 |       size_t _M_node_count
+      2500 |       struct std::less<struct std::pair<long, long> > _M_key_compare (empty)
+      2500 |         struct std::binary_function<struct std::pair<long, long>, struct std::pair<long, long>, _Bool> (base) (empty)
+      2504 |   float DiskCacheTolerance
+      2508 |   float MaxPreloadTime
+      2512 |   unsigned long CurrentFrame
+      2516 |   class CTextureManager TextureManager
+      2516 |     class CBaseClassNonCopyable (primary base)
+      2516 |       class CBaseClass (primary base)
+      2516 |         (CBaseClass vftable pointer)
+      2520 |     unsigned char[1488] Unmodeled_0x004
+      4008 |   class CPixelFormat OpaquePixelFormat
+      4008 |     long FormatIndex
+      4012 |   class CPixelFormat AlphaPixelFormat
+      4012 |     long FormatIndex
+      4016 |   class CPixelFormat CompressedOpaquePixelFormat
+      4016 |     long FormatIndex
+      4020 |   class CPixelFormat CompressedAlphaPixelFormat
+      4020 |     long FormatIndex
+      4024 |   class CVertexShader ScreenCopyVertexShader
+      4024 |     class CShaderBase (primary base)
+      4024 |       (CShaderBase vftable pointer)
+      4028 |     CVertexShaderData * Data
+      4032 |   std::pair<long, long>[4][4] OpaqueTextureHandles
+      4160 |   std::pair<long, long>[4][4] AlphaTextureHandles
+      4288 |   float ReuseTolerance
+      4292 |   float ToleranceFalloffPercent
+      4296 |   long MaxCompositeTextureSize
+      4300 |   unsigned long MinRenderTargetSize
+      4304 |   unsigned long MinMipMapLevels
+      4308 |   _Bool Enable
+      4309 |   _Bool RequiresCopy
+      4312 |   unsigned long CacheSizeBytes
+           | [sizeof=4316, align=4,
+           |  nvsize=4316, nvalign=4]
+

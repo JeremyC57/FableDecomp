@@ -1,0 +1,132 @@
+== HEAD CBankFile
+         0 | class CBankFile
+         0 |   (CBankFile vftable pointer)
+         4 |   unsigned long Size
+         8 |   class CArray<class CCharString> Symbols
+         8 |     class CCharString * first
+        12 |     class CCharString * last
+        16 |     class CCharString * end_of_storage
+        20 |   class CArray<unsigned long> Checksums
+        20 |     unsigned long * first
+        24 |     unsigned long * last
+        28 |     unsigned long * end_of_storage
+        32 |   class CArray<struct CRuntimeData> RuntimeData
+        32 |     struct CRuntimeData * first
+        36 |     struct CRuntimeData * last
+        40 |     struct CRuntimeData * end_of_storage
+        44 |   class CArray<class CBankFileEntryUpdateData *> UpdateData
+        44 |     class CBankFileEntryUpdateData ** first
+        48 |     class CBankFileEntryUpdateData ** last
+        52 |     class CBankFileEntryUpdateData ** end_of_storage
+        56 |   struct CPackedUIntArray PackedDataOffset
+        56 |     unsigned long * PackedInts
+        60 |     unsigned long Size
+        64 |     unsigned char Bits
+        68 |     unsigned long Bias
+        72 |   struct CPackedUIntArray PackedDataSize
+        72 |     unsigned long * PackedInts
+        76 |     unsigned long Size
+        80 |     unsigned char Bits
+        84 |     unsigned long Bias
+        88 |   struct CPackedUIntArray PackedDataType
+        88 |     unsigned long * PackedInts
+        92 |     unsigned long Size
+        96 |     unsigned char Bits
+       100 |     unsigned long Bias
+       104 |   struct CPackedUIntArray PackedValid
+       104 |     unsigned long * PackedInts
+       108 |     unsigned long Size
+       112 |     unsigned char Bits
+       116 |     unsigned long Bias
+       120 |   unsigned long OpenFlags
+       124 |   struct CDiskFilePointer BankFile
+       124 |     CDiskFileWin32 * Data
+       128 |     CCPPointerInfo * Info
+       132 |   unsigned char[40] _pad84
+       172 |   struct CSymbolTree SymbolIndices
+       172 |     Node * Head
+       176 |     unsigned long Count
+       180 |     unsigned char Comparator
+       184 |   struct CSymbolTree OldSymbolIndices
+       184 |     Node * Head
+       188 |     unsigned long Count
+       192 |     unsigned char Comparator
+       196 |   struct CSymbolTree FilenameIndices
+       196 |     Node * Head
+       200 |     unsigned long Count
+       204 |     unsigned char Comparator
+       208 |   struct CCRCMap SymbolCRCIndices
+       208 |     SKeyPair * Start
+       212 |     SKeyPair * Finish
+       216 |     SKeyPair * End
+       220 |     unsigned char Comparator
+       221 |     _Bool Dirty
+           | [sizeof=224, align=4,
+           |  nvsize=224, nvalign=4]
+
+== NEW
+         0 | class CBankFile
+         0 |   (CBankFile vftable pointer)
+         4 |   unsigned long Size
+         8 |   class CArray<class CCharString> Symbols
+         8 |     class CCharString * first
+        12 |     class CCharString * last
+        16 |     class CCharString * end_of_storage
+        20 |   class CArray<unsigned long> Checksums
+        20 |     unsigned long * first
+        24 |     unsigned long * last
+        28 |     unsigned long * end_of_storage
+        32 |   class CArray<struct CRuntimeData> RuntimeData
+        32 |     struct CRuntimeData * first
+        36 |     struct CRuntimeData * last
+        40 |     struct CRuntimeData * end_of_storage
+        44 |   class CArray<class CBankFileEntryUpdateData *> UpdateData
+        44 |     class CBankFileEntryUpdateData ** first
+        48 |     class CBankFileEntryUpdateData ** last
+        52 |     class CBankFileEntryUpdateData ** end_of_storage
+        56 |   struct CPackedUIntArray PackedDataOffset
+        56 |     unsigned long * PackedInts
+        60 |     unsigned long Size
+        64 |     unsigned char Bits
+        68 |     unsigned long Bias
+        72 |   struct CPackedUIntArray PackedDataSize
+        72 |     unsigned long * PackedInts
+        76 |     unsigned long Size
+        80 |     unsigned char Bits
+        84 |     unsigned long Bias
+        88 |   struct CPackedUIntArray PackedDataType
+        88 |     unsigned long * PackedInts
+        92 |     unsigned long Size
+        96 |     unsigned char Bits
+       100 |     unsigned long Bias
+       104 |   struct CPackedUIntArray PackedValid
+       104 |     unsigned long * PackedInts
+       108 |     unsigned long Size
+       112 |     unsigned char Bits
+       116 |     unsigned long Bias
+       120 |   unsigned long OpenFlags
+       124 |   struct CDiskFilePointer BankFile
+       124 |     CDiskFileWin32 * Data
+       128 |     CCPPointerInfo * Info
+       132 |   unsigned char[40] _pad84
+       172 |   struct CSymbolTree SymbolIndices
+       172 |     Node * Head
+       176 |     unsigned long Count
+       180 |     unsigned char Comparator
+       184 |   struct CSymbolTree OldSymbolIndices
+       184 |     Node * Head
+       188 |     unsigned long Count
+       192 |     unsigned char Comparator
+       196 |   struct CSymbolTree FilenameIndices
+       196 |     Node * Head
+       200 |     unsigned long Count
+       204 |     unsigned char Comparator
+       208 |   struct CCRCMap SymbolCRCIndices
+       208 |     SKeyPair * Start
+       212 |     SKeyPair * Finish
+       216 |     SKeyPair * End
+       220 |     unsigned char Comparator
+       221 |     _Bool Dirty
+           | [sizeof=224, align=4,
+           |  nvsize=224, nvalign=4]
+

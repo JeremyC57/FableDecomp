@@ -1,7 +1,7 @@
 // NPlayerGui::CStatBar::CStatBar(const CPlayerGuiDef& def) -- stat bar constructor: the CStatBase part, zeroed frame/graphic/effect indices, the stat-bar font from the def, an empty change-text list, five primitive handles and one effect slot
 // Leaf: ??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065431D, 117 bytes, `ret 4`. Size-optimised NPlayerGui TU (frame pointer,
-// `leave`). Vtable 0x0125A738 = NPlayerGui::CStatBar (rtti-vtables: slot 0 0x00646762, 1 ClearGraphics 0x00645F8D, 2
+// `leave`). Vtable 0x0125A738 = NPlayerGui::CStatBar (rtti-vtables: slot 0 0x00646762, 1 ClearPrimitiveHandles 0x00645F8D, 2
 // DrawStatBox 0x00645CE9).
 // Identity: Ego_r.pdb `??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z`. The catalog label "NPlayerGui_CStatBase_CStatBase"
 // (and the landed 0x0064CC11 note calling this "the sibling copy") is wrong: 0x0064CC11 is CStatBase's constructor and
@@ -111,7 +111,7 @@ public:
 
     CStatBar(const CPlayerGuiDef& def);
     virtual ~CStatBar();
-    virtual void ClearGraphics();                             // slot 1 0x00645F8D
+    virtual void ClearPrimitiveHandles();                     // slot 1 0x00645F8D (Ego_r / FableWin; NF538 F536-8, was ClearGraphics)
 
     unsigned long   GraphicFrame;                             // +0x48
     unsigned long   OldGraphicFrame;                          // +0x4C

@@ -1,5 +1,9 @@
 // C3DAnimation2::ReadCompressedFileData(C3DAnimFileObjectChunk* chunk, CSimpleMemoryPool* pool) -- size the sequence arrays from the XSEQ sub-chunk count, then read each XSEQ chunk's compressed sequence through a memory stream
-// Leaf: ReadCompressedFileData
+// Leaf: ?ReadCompressedFileData@C3DAnimation2@@AAEXABVC3DAnimFileObjectChunk@@AAVCSimpleMemoryPool@@@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?ReadCompressedFileData@C3DAnimation2@@AAEXABVC3DAnimFileObjectChunk@@AAVCSimpleMemoryPool@@@Z (private,
+//   the chunk by const reference and the pool by reference), the spelling the landed 0x00A4FE60 binds here; engine/C3DAnimation2.h
+//   declares `private: void ReadCompressedFileData(const C3DAnimFileObjectChunk&,CSimpleMemoryPool&);` (mangles to the new self).
+//   R489-3: neither argument is null-tested, reassigned or indexed. Was ...QAEXPAVC3DAnimFileObjectChunk@@PAVCSimpleMemoryPool@@@Z.
 // NF166 (round 10, q4209): C3DAnimationSequence::ReadCompressedFromFile 0x00A4CDD0 respelled in place to the Ego_r.pdb / FableWin.pdb
 //   ?ReadCompressedFromFile@C3DAnimationSequence@@QAEXAAVCDataInputStream@@KPAVC3DAnimationSequenceData@@AAVCSimpleMemoryPool@@@Z (stream and pool
 //   by reference; was PAV / PAV). Same code.
@@ -75,24 +79,24 @@ class C3DAnimationSequence { public:
 };
 
 class C3DAnimation2 : public C3DAnimation2Donor {
-public:
-    void ReadCompressedFileData(C3DAnimFileObjectChunk* chunk, CSimpleMemoryPool* pool);
+private:
+    void ReadCompressedFileData(const C3DAnimFileObjectChunk& chunk, CSimpleMemoryPool& pool);
 };
 
-void C3DAnimation2::ReadCompressedFileData(C3DAnimFileObjectChunk* chunk, CSimpleMemoryPool* pool)
+void C3DAnimation2::ReadCompressedFileData(const C3DAnimFileObjectChunk& chunk, CSimpleMemoryPool& pool)
 {
-    SequenceCount = chunk->CountSubChunksOfType("XSEQ");
-    Sequences = pool->New<C3DAnimationSequence>(SequenceCount);
+    SequenceCount = chunk.CountSubChunksOfType("XSEQ");
+    Sequences = pool.New<C3DAnimationSequence>(SequenceCount);
     SequenceDataBufferSize = SequenceCount;
-    SequenceDataBuffer = pool->New<C3DAnimationSequenceData>(SequenceDataBufferSize);
+    SequenceDataBuffer = pool.New<C3DAnimationSequenceData>(SequenceDataBufferSize);
     unsigned long index = 0;
     CCountedPointer<C3DAnimFileXSequenceChunk> sequence;
-    sequence = chunk->FindFirstSubChunkOfType("XSEQ");
+    sequence = chunk.FindFirstSubChunkOfType("XSEQ");
     while (sequence.Object) {
         const void* data = sequence->CompressedData.GetData();
         CMemoryDataInputStream stream(data, sequence->CompressedData.size());
-        Sequences[index].ReadCompressedFromFile(stream, sequence->CompressedData.size(), &SequenceDataBuffer[index], *pool);
+        Sequences[index].ReadCompressedFromFile(stream, sequence->CompressedData.size(), &SequenceDataBuffer[index], pool);
         ++index;
-        sequence = chunk->FindNextSubChunkOfType(CCountedPointer<const CChunkedFileChunk>(sequence));
+        sequence = chunk.FindNextSubChunkOfType(CCountedPointer<const CChunkedFileChunk>(sequence));
     }
 }

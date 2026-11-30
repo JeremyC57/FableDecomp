@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0070c590	split_fixable	agree_pdb	2	1	unit:0070c590	?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z (0070e8b0,self)
+SPLIT_CLOSED	00945b10	split_fixable	agree_pdb	2	1	unit:00945b10	?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ (00945bd0,self)
+SPLIT_CLOSED	009cd850	split_fixable	agree_pdb	2	1	unit:009cd850	?CloseEntries@CBankFile@@AAEXXZ (009ce180,self)

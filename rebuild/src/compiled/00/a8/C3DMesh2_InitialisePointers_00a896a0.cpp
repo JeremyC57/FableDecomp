@@ -1,4 +1,8 @@
-// C3DMesh2::InitialisePointers(unsigned long boneCount, bool) -- carve the mesh's pooled block into the bone transforms, keyframes, bones, materials and primitives, constructing the materials and primitives in place
+// C3DMesh2::InitialisePointers(unsigned long boneCount, unsigned long) -- carve the mesh's pooled block into the bone transforms, keyframes, bones, materials and primitives, constructing the materials and primitives in place
+// Leaf: ?InitialisePointers@C3DMesh2@@AAEXKK@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?InitialisePointers@C3DMesh2@@AAEXKK@Z (private; the unused second argument is an unsigned long), the
+//   spelling the landed 0x00A8AD40 binds here; engine/C3DMesh2.h declares `private: void InitialisePointers(unsigned long, unsigned long);`
+//   (the header's declaration mangles to the new self). Was ?InitialisePointers@C3DMesh2@@QAEXK_N@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A896A0, 160 bytes (`ret 8`, the second argument unused). Callees:
 // CHandleBasedMemoryPool::GetPointerFromHandle 0x00A026B0, C3DMeshMaterial::C3DMeshMaterial 0x00ABF7B0,
 // C3DPrimitive2::C3DPrimitive2 0x00A90700.
@@ -64,10 +68,11 @@ class C3DMesh2 : public C3DMeshStats { public:
     bool ClothFlag;                         // +0xE4
     bool LockedFromMemoryRelocation;        // +0xE5
     unsigned long MeshID;                   // +0xE8
-    void InitialisePointers(unsigned long boneCount, bool unused);
+private:
+    void InitialisePointers(unsigned long boneCount, unsigned long unused);
 };
 
-void C3DMesh2::InitialisePointers(unsigned long boneCount, bool unused)
+void C3DMesh2::InitialisePointers(unsigned long boneCount, unsigned long unused)
 {
     unsigned char* p = (unsigned char*)MemoryPool->GetPointerFromHandle(MemoryHandle);
     BoneSpaceTransforms = (CMatrix4x4*)p;

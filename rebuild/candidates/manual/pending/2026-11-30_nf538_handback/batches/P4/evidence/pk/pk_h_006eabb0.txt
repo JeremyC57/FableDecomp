@@ -1,0 +1,1 @@
+# leaf ?UpdateAttackingCombatantSequenceResets@CCombatManager@@QAEXPAUCCombatantInfo@@@Z  source_a=yes  

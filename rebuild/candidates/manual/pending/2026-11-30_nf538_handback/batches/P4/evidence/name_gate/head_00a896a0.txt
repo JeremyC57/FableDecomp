@@ -1,0 +1,16 @@
+00a896a0 C3DMesh2::InitialisePointers RELOCATION_MATCH
+OK   00a026b0 +d     agree_pdb        ?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z
+FAIL 00a896a0 self   split_fixable    ?InitialisePointers@C3DMesh2@@QAEXK_N@Z   [landed: ?InitialisePointers@C3DMesh2@@AAEXKK@Z]
+OK   00a90700 +89    agree_pdb        ??0C3DPrimitive2@@QAE@XZ
+OK   00abf7b0 +67    agree_pdb        ??0C3DMeshMaterial@@QAE@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CHandleBasedMemoryPool: #include "engine/CHandleBasedMemoryPool.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMovableResourceMemoryPool: #include "engine/CMovableResourceMemoryPool.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshStats: #include "engine/C3DMeshStats.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshMaterial: #include "engine/C3DMeshMaterial.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DPrimitive2: #include "engine/C3DPrimitive2.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DBone2: #include "engine/C3DBone2.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DKeyframe: #include "engine/C3DKeyframe.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix4x4: #include "engine/CMatrix4x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMesh2: #include "engine/C3DMesh2.h"
+NAME_GATE FAIL (11)

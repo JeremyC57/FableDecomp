@@ -1,0 +1,7 @@
+NF538 P4 tracker dry run (u_P4 v base1, catalog line first: 0x00AA7950 -> CChunkedFileSuperChunk::FindRegisteredSubChunkType; table adds: the 4
+0x00AA8830 slot pairs), stated before the run:
+- SPLIT_CLOSED split_fixable -> agree_pdb (2 spellings -> 1, the PDB spelling its binder already binds): 0x00643EB2, 0x006EABB0, 0x00A361A0,
+  0x00A4DF10, 0x00A896A0, 0x00AA7950, 0x00B59C70, 0x00B67780, 0x00B81AD0 (9).
+- 0x00AA8830: split_fixable (3 spellings), unchanged: its self is not touched (only its same-TU copy of FindRegisteredSubChunkType goes).
+- 0x00AA8D80 / 0x00AA7740 / 0x00AA77A0 / 0x00AA7830: agree_pdb, CHANGED (+1 witness each: the slot-pair adds), stay agree_pdb.
+- 0 NEW_SPLIT; agree_pdb 32,226 -> 32,235 (P4 alone).

@@ -1,0 +1,151 @@
+00760000	# leaf ?GetBestCameraPosition@CTrack@NShape@@QBE?AVC3DVector@@ABV3@M@Z  source_a=yes  
+00760910	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCShape@NShape@@@@XZ
+00760910	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+00760910	NOADDR	NOADDR	-	-	pickany	41	-	n	n	?GetStartPoint@CShape@NShape@@QBE_NAAVC3DVector@@@Z
+00760bc0	# leaf ?GetBounds@CShape@NShape@@IBEXAAVC2DBoxF@@@Z  source_a=yes  
+00760c40	# leaf ?GetTrackPosAtLengthFraction@CTrack@NShape@@QBE?AVC3DVector@@M@Z  source_a=yes  
+00760da0	# leaf ?GetTrackPosNearest@CTrack@NShape@@QBEXABVC3DVector@@AAV3@AAM@Z  source_a=yes  
+00760e70	# leaf ?GetMinDistanceToTrack@CTrack@NShape@@ABE_NABVC3DVector@@AAM@Z  source_a=yes  
+00761200	# leaf ?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z  source_a=yes  
+00761620	# leaf ?EditorDrawPreparePrimitivesForRendering@CTrack@NShape@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z  source_a=yes  
+00761740	# leaf ?IsPosInShape@CTrack@NShape@@UBE_NABVC3DVector@@@Z  source_a=yes  
+007617a0	# leaf ?EditorDrawHighlightPoints@CShape@NShape@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z  source_a=yes  
+00761980	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00761980	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00761980	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+00761980	NOADDR	NOADDR	-	-	pickany	41	-	n	n	?GetStartPoint@CShape@NShape@@QBE_NAAVC3DVector@@@Z
+00761b50	# leaf ?GetBestTrack@CTCShapeManager@@QBE_NPAPBVCTrack@NShape@@@Z  source_a=yes  
+00761b50	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QBEPBV?$CCountedPointer@VCShape@NShape@@@@XZ
+00761b50	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QBEPBV?$CCountedPointer@VCShape@NShape@@@@XZ
+00761b50	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+00761b50	NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$iterator_category@V?$CCountedPointer@VCShape@NShape@@@@@std@@YA?AUrandom_access_iterator_tag@0@PBV?$CCountedPointer@VCShape@NShape@@@@@Z
+00761b50	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+00761b50	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+00761b50	NEQ	NEQ	007649d0	a,b,c,o	pickany	64	490	y	y	??$__find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YIPBV?$CCountedPointer@VCShape@NShape@@@@PBV1@0VCIsShapeTrack@NShape@@ABUrandom_access_iterator_tag@0@@Z
+00761b50	NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YAPBV?$CCountedPointer@VCShape@NShape@@@@PBV1@0VCIsShapeTrack@NShape@@@Z
+00761bd0	# leaf ??1CShape@NShape@@QAE@XZ  source_a=yes  
+00761bd0	NOADDR	NOADDR	-	-	pickany	63	-	n	n	??_GCShape@NShape@@QAEPAXI@Z
+00761bd0	NOADDR	NOADDR	-	-	strong	45	-	n	n	?Destroy_CShape_00761bd0@@YAXPAVCShape@NShape@@@Z
+00761c00	# leaf ?OnSerialise@CShape@NShape@@UAEXAAVCPersistContext@@JABVC2DCoordI@@@Z  source_a=yes  
+00762010	# leaf ?UpdateDeletePoint@CShape@NShape@@QAE_NXZ  source_a=yes  
+00762090	NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAE@XZ
+00762090	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00762110	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00762110	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+00762110	NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCShape@NShape@@@@QAEPAXI@Z
+00762110	EQ	EQ	00764c40	a,b,o	pickany	76	76	y	y	??$__destroy_aux@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YIXPAV?$CCountedPointer@VCShape@NShape@@@@0ABU__false_type@0@@Z
+00762110	NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCShape@NShape@@@@V1@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@00@Z
+00762110	NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@0@Z
+00762110	NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAE@XZ
+007621c0	# leaf ?UpdateSelectedPoint@CShape@NShape@@QAE_NABVC3DVector@@@Z  source_a=yes  
+007622c0	# leaf ?UpdateSplit@CShape@NShape@@QAE_NXZ  source_a=yes  
+00762440	NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CShape@NShape@@QAE@JABU?$CRetailVector@UC3DVector@NShape@@@@@Z
+00762480	EQ	ADDR_CONFLICT(EQ)	00761bd0	c	pickany	43	43	n	n	??1CShape@NShape@@QAE@XZ
+00762480	EQ	EQ	00765050	c,o	pickany	43	43	n	n	??1CShape@NShape@@QAE@XZ
+007624e0	# leaf ?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z  source_a=yes  
+007624e0	NEQ	NEQ	007642c0	a,b,o	strong	31	103	y	y	?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z
+007624e0	NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+007624e0	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+007624e0	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+00762580	# leaf ?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z  source_a=yes  
+00762580	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CShapeVector@@QBEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00762580	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CShapeVector@@QBEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00762580	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+00762580	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+00762580	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+00762580	NEQ	NEQ	007656d0	a,b,o	strong	41	218	y	y	?_M_insert_overflow@CShapeVector@@QAEXPAV?$CCountedPointer@VCShape@NShape@@@@ABV2@ABU__false_type@@K_N@Z
+00762580	NEQ	NEQ	007658b0	a,b,o	strong	57	247	y	y	?insert@CShapeVector@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV2@ABV2@@Z
+00762580	NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@CShapeVector@@QAEXABV?$CCountedPointer@VCShape@NShape@@@@@Z
+00762ab0	NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CShape@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z
+00762ab0	NEQ	ADDR_CONFLICT(NEQ)	00761bd0	c	pickany	37	43	n	n	??1CShape@NShape@@QAE@XZ
+00762ab0	NEQ	NEQ	00765050	c,o	pickany	37	43	n	n	??1CShape@NShape@@QAE@XZ
+00762ab0	NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0CShapePointer@@QAE@PAVCShape@NShape@@@Z
+00762ba0	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00762ba0	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00762ba0	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QBEIXZ
+00762ba0	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+00762ba0	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+00762ba0	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+00762e10	NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetPoints@CShape@NShape@@QBE?AUCPointVector@@XZ
+00762e10	NEQ	NEQ	00761200	a,b,c,o	strong	27	61	y	y	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z
+00762fd0	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CSelectedPoints@CShape@NShape@@QBEKXZ
+00762fd0	NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACSelectedPoints@CShape@NShape@@QAEAAPAVC3DVector@@K@Z
+007634e0	NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+007634e0	NEQ	NEQ	00764fc0	o	pickany	30	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+00763a10	# leaf ?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z  source_a=yes  
+00763d30	# leaf ?ShareData@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@PAVCCPPointerInfo@@@Z  source_a=yes  
+00763d30	NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShape@NShape@@@@QAEXXZ
+00763eb0	# leaf ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCShape@NShape@@@@IV1@@std@@YAPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@IABV1@ABU__false_type@0@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 47 bytes v retail 46; no single object block of the retail length)
+00763eb0	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+00763eb0	NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$CCountedPointer@VCShape@NShape@@@@V1@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@ABV1@@Z
+007642c0	# leaf ?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z  source_a=yes  
+007642c0	NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShape@NShape@@@@QAEXXZ
+007642c0	NEQ	NEQ	00763a10	a,b,o	pickany	8	11	y	y	?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z
+00764640	# leaf ??$__copy_backward@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+00764640	NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShape@NShape@@@@QAEXXZ
+00764640	EQ	EQ	00763d30	c,o	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@PAVCCPPointerInfo@@@Z
+00764640	EQ	EQ	00764400	b,o	pickany	72	72	n	n	??4?$CCountedPointer@VCShape@NShape@@@@QAEAAV0@ABV0@@Z
+007649d0	# leaf ??$__find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YIPBV?$CCountedPointer@VCShape@NShape@@@@PBV1@0VCIsShapeTrack@NShape@@ABUrandom_access_iterator_tag@0@@Z  source_a=yes  
+007649d0	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+007649d0	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+007649d0	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+007649d0	NOADDR	NOADDR	-	-	pickany	54	-	n	n	??RCIsShapeTrack@NShape@@QBE_NV?$CCountedPointer@VCShape@NShape@@@@@Z
+00764c40	# leaf ??$__destroy_aux@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@0ABU__false_type@0@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 74 bytes v retail 76; no single object block of the retail length)
+00764c40	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+00764c40	NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCShape@NShape@@@@QAEPAXI@Z
+00764c40	NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@@Z
+00764d10	# leaf ?erase@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@@Z  source_a=yes  
+00764d10	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+00764d10	NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z
+00764d10	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+00764d10	NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCShape@NShape@@@@QAEPAXI@Z
+00764d10	NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@@Z
+00764f60	# leaf ?UpdateSubdivisions@CShape@NShape@@UAEXXZ  source_a=yes  
+00764f70	# leaf ??1CShape@NShape@@UAE@XZ  source_a=yes  
+00764f70	EQ	EQ	00764fc0	o	pickany	63	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+00764f70	NOADDR	NOADDR	-	-	strong	45	-	n	n	?EmitCShapeDestructor@?A0x355d082b@@YAXPAVCShape@NShape@@@Z
+00764fc0	# leaf ??_GCShape@NShape@@UAEPAXI@Z  source_a=yes  
+00764fc0	NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CShape@NShape@@QAE@J@Z
+00764fc0	NOADDR	NOADDR	-	-	strong	51	-	n	n	?NewShape@@YAPAVCShape@NShape@@J@Z
+00765050	# leaf ??1CShape@NShape@@QAE@XZ  source_a=yes  
+00765050	NOADDR	NOADDR	-	-	pickany	63	-	n	n	??_GCShape@NShape@@QAEPAXI@Z
+00765050	NOADDR	NOADDR	-	-	strong	45	-	n	n	?Destroy_CShape_00765050@@YAXPAVCShape@NShape@@@Z
+00765080	NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CShape@NShape@@QAE@J@Z
+00765080	EQ	EQ	00764f70	b,c,o	pickany	43	43	n	n	??1CShape@NShape@@UAE@XZ
+00765080	EQ	EQ	00764fc0	o	pickany	63	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+007650c0	# leaf ?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ  source_a=yes  
+007650d0	# leaf ??_GCTrack@NShape@@UAEPAXI@Z  source_a=yes  
+007650d0	NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CTrack@NShape@@UAE@XZ
+007650d0	NOADDR	NOADDR	-	-	strong	15	-	n	n	?DestroyTrack@?A0x3eb8dc69@@YAXPAVCTrack@NShape@@@Z
+00765370	NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CShape@NShape@@QAE@J@Z
+00765370	EQ	EQ	00764f70	b,c,o	pickany	43	43	n	n	??1CShape@NShape@@UAE@XZ
+00765370	EQ	EQ	00764fc0	o	pickany	63	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+007656d0	# leaf ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCShape@NShape@@@@ABV3@ABU__false_type@2@I_N@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 236 bytes v retail 218; no single object block of the retail length)
+007656d0	NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QBEIXZ
+007656d0	NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCShape@NShape@@@@00@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@I@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@QAEXPAV?$CCountedPointer@VCShape@NShape@@@@I@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+007656d0	NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$CCountedPointer@VCShape@NShape@@@@V1@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@ABV1@@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	47	-	y	y	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCShape@NShape@@@@IV1@@std@@YAPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@IABV1@ABU__false_type@0@@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCShape@NShape@@@@QAEPAXI@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	49	-	y	y	??$__uninitialized_copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	74	-	y	y	??$__destroy_aux@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@0ABU__false_type@0@@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCShape@NShape@@@@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@0@Z
+007656d0	NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_M_clear@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@IAEXXZ
+007658b0	# leaf ?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z  source_a=yes  
+007658b0	NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+007658b0	NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+007658b0	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+007658b0	NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+007658b0	NEQ	NEQ	00764400	a,b,o	pickany	71	72	y	y	??4?$CCountedPointer@VCShape@NShape@@@@QAEAAV0@ABV0@@Z
+007658b0	NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Copy_Construct@V?$CCountedPointer@VCShape@NShape@@@@V1@@std@@YAXPAV?$CCountedPointer@VCShape@NShape@@@@ABV1@@Z
+007658b0	NEQ	NEQ	00764640	a,b,o	pickany	55	119	y	y	??$__copy_backward@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+007658b0	NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_backward_ptrs@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z
+0084f280	# leaf ??$for_each@PBV?$CCountedPointer@VCShape@NShape@@@@UCCallShapeSlot1@NShape@@@std@@YI?AUCCallShapeSlot1@NShape@@PBV?$CCountedPointer@VCShape@NShape@@@@0U12@@Z  source_a=yes  
+0084f280	NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShape@NShape@@@@QAE@XZ
+0084f280	NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShape@NShape@@@@QBEPAVCShape@NShape@@XZ
+0084f280	NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCShape@NShape@@@@QAE@ABV0@@Z
+0084f280	NOADDR	NOADDR	-	-	pickany	47	-	n	n	??RCCallShapeSlot1@NShape@@QBE_NV?$CCountedPointer@VCShape@NShape@@@@@Z

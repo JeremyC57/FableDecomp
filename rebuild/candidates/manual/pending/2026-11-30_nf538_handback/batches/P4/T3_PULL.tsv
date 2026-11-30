@@ -1,0 +1,2 @@
+batch	line	tag	address	action	note
+P4	317	T3_PORT_QUEUE (nf294)	0x00AA8830	pull and restore	the line is about 0x00A98AF0 / 0x00AB9C50 binding 0x00AA8830 with other ReadFromFile spellings; P4 only removes 0x00AA8830's same-TU copy of FindRegisteredSubChunkType (unit 00aa7950), which does not answer it (R505-1)

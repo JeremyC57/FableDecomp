@@ -36,15 +36,9 @@ CChunkedFileRawDataChunk::CChunkedFileRawDataChunk(const char* chunktype)
 {
 }
 
-const CChunkedFileChunk* CChunkedFileSuperChunk::FindRegisteredSubChunkType(const char* chunktype) const
-{
-    for (CArray<CCountedPointer<CChunkedFileChunk> >::const_iterator itr = RegisteredSubChunkTypes.begin(); itr != RegisteredSubChunkTypes.end(); ++itr) {
-        const CCountedPointer<CChunkedFileChunk>& clonable_chunk = *itr;
-        if (strcmp(chunktype, clonable_chunk->GetChunkType()) == 0)
-            return clonable_chunk.Get();
-    }
-    return 0;
-}
+// FindRegisteredSubChunkType (NF538): declared by engine/CChunkedFileSuperChunk.h and called out of line; its body is the landed row
+// 0x00AA7950 (retail's same TU), which now defines ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z.
+// This TU no longer carries a second (strong) definition of it.
 
 void CChunkedFileSuperChunk::AddSubChunk(const CCountedPointer<CChunkedFileChunk>& subchunk)
 {

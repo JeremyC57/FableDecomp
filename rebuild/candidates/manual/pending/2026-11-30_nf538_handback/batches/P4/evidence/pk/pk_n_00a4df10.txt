@@ -1,0 +1,12 @@
+# leaf ?ReadCompressedFileData@C3DAnimation2@@AAEXABVC3DAnimFileObjectChunk@@AAVCSimpleMemoryPool@@@Z  source_a=yes  
+NEQ       NEQ                00993b10 b,o      pickany      5 leaf=n reach=n ??1CDataInputStream@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CMemoryDataInputStream@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?size@?$CArray@E@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?GetData@?$CArray@E@@QBEPBXXZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CCountedPointer@VC3DAnimFileXSequenceChunk@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VC3DAnimFileXSequenceChunk@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@VC3DAnimFileXSequenceChunk@@@@QBEPAVC3DAnimFileXSequenceChunk@@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     72 leaf=n reach=n ??$?4VCChunkedFileChunk@@@?$CCountedPointer@VC3DAnimFileXSequenceChunk@@@@QAEAAV0@ABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??$?0VC3DAnimFileXSequenceChunk@@@?$CCountedPointer@$$CBVCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@VC3DAnimFileXSequenceChunk@@@@@Z

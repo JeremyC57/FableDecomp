@@ -1,0 +1,4 @@
+graded False ?UpdateAttackingCombatantSequenceResets@CCombatManager@@QAEXPAUCCombatantInfo@@@Z -> ?UpdateAttackingCombatantSequenceResets@CCombatManager@@AAEXAAUCCombatantInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 146 146
+DEF ?UpdateAttackingCombatantSequenceResets@CCombatManager@@AAEXAAUCCombatantInfo@@@Z - -> strong/code
+DEF ?UpdateAttackingCombatantSequenceResets@CCombatManager@@QAEXPAUCCombatantInfo@@@Z strong/code -> -

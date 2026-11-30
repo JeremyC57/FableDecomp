@@ -1,0 +1,54 @@
+graded False ??0CTrack@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z -> ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 208 208
+DEF ??$_Destroy@PAPAVC3DVector@@@std@@YAXPAPAVC3DVector@@0@Z - -> pickany/code
+DEF ??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z - -> pickany/code
+DEF ??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z - -> pickany/code
+DEF ??$__destroy@PAPAVC3DVector@@PAV1@@std@@YAXPAPAVC3DVector@@00@Z - -> pickany/code
+DEF ??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAPAVC3DVector@@@std@@YAXPAPAVC3DVector@@0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAPAVC3DVector@@PAV1@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@ABV?$allocator@PAVC3DVector@@@1@PAPAVC3DVector@@@Z - -> pickany/code
+DEF ??0?$_Vector_base@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@ABV?$allocator@PAVC3DVector@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@PAVC3DVector@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@PAVC3DVector@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@ABV?$allocator@PAVC3DVector@@@1@@Z - -> pickany/code
+DEF ??0CSelectionVector@@QAE@XZ pickany/code -> -
+DEF ??0CShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z - -> pickany/code
+DEF ??0CShape@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z pickany/code -> -
+DEF ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z - -> strong/code
+DEF ??0CTrack@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z strong/code -> -
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAPAVC3DVector@@PAV1@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@PAVC3DVector@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VC3DVector@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CShape@NShape@@UAE@XZ - -> pickany/code
+DEF ??_GCShape@NShape@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCTrack@NShape@@UAEPAXI@Z - -> pickany/code
+DEF ?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ - -> pickany/code
+DEF ?begin@CPointVector@@QBEPAVC3DVector@@XZ pickany/code -> -
+DEF ?deallocate@?$allocator@PAVC3DVector@@@std@@QAEXPAPAVC3DVector@@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z - -> pickany/code
+DEF ?end@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ - -> pickany/code
+DEF ?end@CPointVector@@QBEPAVC3DVector@@XZ pickany/code -> -
+DEF ?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@CPointVector@@QBEKXZ pickany/code -> -
+UND ??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z - new
+UND ??0CPointVector@@QAE@ABU0@@Z head -
+UND ??3@YAXPAX@Z - new
+UND ??_GCShape@NShape@@UAEPAXI@Z - new
+UND ??_GCTrack@NShape@@UAEPAXI@Z - new
+UND ?EditorDrawPreparePrimitivesForRendering@CTrack@NShape@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z - new
+UND ?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ - new
+UND ?IsPosInShape@CTrack@NShape@@UBE_NABVC3DVector@@@Z - new
+UND ?OnSerialise@CShape@NShape@@UAEXAAVCPersistContext@@JABVC2DCoordI@@@Z - new
+UND ?UpdateSubdivisions@CShape@NShape@@UAEXXZ - new
+UND ?v00@CShape@NShape@@UAEXXZ head -
+UND ?v00@CTrack@NShape@@UAEXXZ head -
+UND __purecall - new
+UND _free - new

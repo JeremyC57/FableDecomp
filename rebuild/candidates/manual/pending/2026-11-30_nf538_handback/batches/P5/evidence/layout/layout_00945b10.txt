@@ -1,0 +1,42 @@
+== HEAD CAIStateGroup_SitForMeal
+         0 | struct CAIStateGroup_SitForMeal
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     CAIBrainSitForMeal * PBrain
+         8 |     long ScriptAIPriority
+        12 |     void * Name_PStringData
+        16 |     _Bool Terminated
+        17 |     unsigned char Priority
+        18 |     _Bool Enabled
+        20 |   unsigned char[32] _base2
+        52 |   class CIntelligentPointer<class CThing> PPot
+        52 |     class CBaseIntelligentPointer (primary base)
+        52 |       (CBaseIntelligentPointer vftable pointer)
+        56 |       CBaseObjectPointer * PData
+        60 |   long ActionPointIndex
+        64 |   _Bool HoldingBowl
+        68 |   long DayLastAte
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+
+== NEW
+         0 | struct CAIStateGroup_SitForMeal
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     CAIBrainSitForMeal * PBrain
+         8 |     long ScriptAIPriority
+        12 |     void * Name_PStringData
+        16 |     _Bool Terminated
+        17 |     unsigned char Priority
+        18 |     _Bool Enabled
+        20 |   unsigned char[32] _base2
+        52 |   class CIntelligentPointer<class CThing> PPot
+        52 |     class CBaseIntelligentPointer (primary base)
+        52 |       (CBaseIntelligentPointer vftable pointer)
+        56 |       CBaseObjectPointer * PData
+        60 |   long ActionPointIndex
+        64 |   _Bool HoldingBowl
+        68 |   long DayLastAte
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+

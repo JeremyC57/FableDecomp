@@ -1,0 +1,12 @@
+00550a70 drectve EQUAL
+00643eb2 drectve EQUAL
+006eabb0 drectve EQUAL
+00945b10 drectve DIFF
+00a361a0 drectve EQUAL
+00a4df10 drectve EQUAL
+00a896a0 drectve EQUAL
+00aa7950 drectve EQUAL
+00aa8830 drectve EQUAL
+00b59c70 drectve EQUAL
+00b67780 drectve EQUAL
+00b81ad0 drectve EQUAL

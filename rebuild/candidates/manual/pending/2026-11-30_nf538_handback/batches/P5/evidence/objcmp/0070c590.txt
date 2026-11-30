@@ -1,0 +1,4 @@
+graded False ?PreloadAnims@CAnimateThing@@QAEXABUCCompleteAnimation@@@Z -> ?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z
+leaf_raw_equal True leaf_masked_equal True 478 478
+DEF ?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z - -> strong/code
+DEF ?PreloadAnims@CAnimateThing@@QAEXABUCCompleteAnimation@@@Z strong/code -> -

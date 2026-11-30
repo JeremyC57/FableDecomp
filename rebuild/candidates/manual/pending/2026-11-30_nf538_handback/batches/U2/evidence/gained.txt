@@ -1,0 +1,1 @@
+00b2ae60.obj GAINED ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z 00b2ae60:binding

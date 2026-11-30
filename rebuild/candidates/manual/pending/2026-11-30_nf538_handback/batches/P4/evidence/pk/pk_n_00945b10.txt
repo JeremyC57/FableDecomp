@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF538/hptools/pk_all.py", line 288, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF538/hptools/pk_all.py", line 278, in main
+    res = check(a[0], a[1], leaf=opt.get('--leaf'), funclet=bool(opt.get('--funclet')), use_leaf_relocs=not opt.get('--no-leaf-relocs'),
+                row_length=int(opt['--row-length']) if opt.get('--row-length') else None,
+                overrides={l.split('\t')[0]: int(l.split('\t')[1], 16) for l in open(opt['--addrs']).read().splitlines() if '\t' in l}
+                if opt.get('--addrs') else None)
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF538/hptools/pk_all.py", line 160, in check
+    syms, secs, raw, relocs = coff(obj)
+                              ~~~~^^^^^
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF538/hptools/pk_all.py", line 66, in coff
+    d = open(path, 'rb').read()
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF538/work/P4/obj_n/00945b10.obj'

@@ -1,0 +1,12 @@
+gns	00550a70 rc=0 00550a70   RELOCATION_MATCH PASS   CEnginePrimitive2DAnimatingMesh
+gns	00643eb2 rc=0 00643eb2   RELOCATION_MATCH PASS   DrawBox
+gns	006eabb0 rc=0 006eabb0   RELOCATION_MATCH PASS   UpdateAttackingCombatantSequenceResets
+gns	00a361a0 rc=0 00a361a0   RELOCATION_MATCH PASS   GetHelperPointPositionStatic
+gns	00a4df10 rc=0 00a4df10   RELOCATION_MATCH PASS   ReadCompressedFileData
+gns	00a896a0 rc=0 00a896a0   RELOCATION_MATCH PASS   InitialisePointers
+gns	00aa7950 rc=0 00aa7950   MATCH            PASS   CountSubChunksOfType
+gns	00aa8830 rc=0 00aa8830   RELOCATION_MATCH PASS   ReadFromFile
+gns	00b59c70 rc=0 00b59c70   RELOCATION_MATCH PASS   RegisterObjectCollectionType
+gns	00b67780 rc=0 00b67780   MATCH            PASS   OnRegistedZSortingPatchRelocation
+gns	00b81ad0 rc=0 00b81ad0   RELOCATION_MATCH PASS   CEngineClothSimulationMeshBase
+gns	ALLDONE

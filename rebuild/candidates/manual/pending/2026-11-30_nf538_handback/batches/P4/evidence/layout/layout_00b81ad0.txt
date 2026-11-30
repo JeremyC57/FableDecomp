@@ -1,0 +1,46 @@
+== HEAD CEngineClothSimulationMeshBase
+         0 | struct CEngineClothSimulationMeshBase
+         0 |   class CEngineSimulationBase (primary base)
+         0 |     struct CBaseClassNonCopyable (primary base)
+         0 |       (CBaseClassNonCopyable vftable pointer)
+         4 |     long m_references
+         8 |     unsigned char m_id
+        12 |   struct SParticleSimArray ParticleSims
+        12 |     CParticleSimulationPointer * _M_start
+        16 |     CParticleSimulationPointer * _M_finish
+        20 |     CParticleSimulationPointer * _M_end_of_storage
+        24 |   class CMatrix3x4 CurrentTransform
+        24 |     float[12] m
+        72 |   class CMatrix3x4 LastTransform
+        72 |     float[12] m
+       120 |   class CMatrix3x4 InverseTransform
+       120 |     float[12] m
+       168 |   C3DMeshInfo * MeshInfo
+       172 |   unsigned long PrimitiveIndex
+       176 |   CEngineInternalPrimitiveMeshBase * Owner
+           | [sizeof=180, align=4,
+           |  nvsize=180, nvalign=4]
+
+== NEW
+         0 | struct CEngineClothSimulationMeshBase
+         0 |   class CEngineSimulationBase (primary base)
+         0 |     struct CBaseClassNonCopyable (primary base)
+         0 |       (CBaseClassNonCopyable vftable pointer)
+         4 |     long m_references
+         8 |     unsigned char m_id
+        12 |   struct SParticleSimArray ParticleSims
+        12 |     CParticleSimulationPointer * _M_start
+        16 |     CParticleSimulationPointer * _M_finish
+        20 |     CParticleSimulationPointer * _M_end_of_storage
+        24 |   class CMatrix3x4 CurrentTransform
+        24 |     float[12] m
+        72 |   class CMatrix3x4 LastTransform
+        72 |     float[12] m
+       120 |   class CMatrix3x4 InverseTransform
+       120 |     float[12] m
+       168 |   const C3DMeshInfo * MeshInfo
+       172 |   unsigned long PrimitiveIndex
+       176 |   CEngineInternalPrimitiveMeshBase * Owner
+           | [sizeof=180, align=4,
+           |  nvsize=180, nvalign=4]
+

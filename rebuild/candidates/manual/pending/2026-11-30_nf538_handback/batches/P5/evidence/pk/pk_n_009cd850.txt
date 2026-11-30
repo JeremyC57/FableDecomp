@@ -1,0 +1,15 @@
+# leaf ?CloseEntries@CBankFile@@AAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     42 leaf=n reach=n ??1CBankFileEntryUpdateData@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ?Reset@CDiskFilePointer@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ?Clear@CSymbolTree@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??_GCBankFileEntryUpdateData@@QAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?capacity@?$CArray@UCRuntimeData@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?capacity@?$CArray@PAVCBankFileEntryUpdateData@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     50 leaf=n reach=n ??$CopyRange@USKeyPair@@@@YAPAUSKeyPair@@PAU0@00@Z
+NOADDR    NOADDR                    - -        pickany     77 leaf=n reach=n ??$CopyRange@UCRuntimeData@@@@YAPAUCRuntimeData@@PAU0@00@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??$Exchange@PAUCRuntimeData@@@@YAPAUCRuntimeData@@AAPAU0@PAU0@@Z
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??$CopyRange@VCBankFileEntryUpdateData@@@@YAPAPAVCBankFileEntryUpdateData@@PAPAV0@00@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??$Exchange@PAPAVCBankFileEntryUpdateData@@@@YAPAPAVCBankFileEntryUpdateData@@AAPAPAV0@PAPAV0@@Z
+NOADDR    NOADDR                    - -        pickany     43 leaf=n reach=n ?Clear@CCRCMap@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany    118 leaf=n reach=n ?DeallocateMemory@?$CArray@UCRuntimeData@@@@QAEXXZ
+EQ        EQ                 009d3160 o        pickany     73 leaf=n reach=n ?DeallocateMemory@?$CArray@PAVCBankFileEntryUpdateData@@@@QAEXXZ

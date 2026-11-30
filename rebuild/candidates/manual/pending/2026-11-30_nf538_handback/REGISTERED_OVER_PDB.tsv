@@ -1,0 +1,41 @@
+address	self	pdb_spelling	rtti	source	note
+# section 1: the specified scan (base1 rec, HEAD cc46e1dde1): 2,100 agree_descriptive records, 0 whose pdb_spelling or rtti field differs from the self (also 0 on NF536's base). It cannot hit by construction: a differing rtti makes the record rtti_identified / rtti_conflict, and pdb_spelling is filled only when it equals the self (0x00645F8D itself has both fields empty). F538-6.
+# section 2: leads (tools/nf538/regscan2.py): agree_descriptive selfs with a PDB-set spelling of the same class scope and signature but another member name that no tracker record binds. NOT proofs: each needs a second source before a respell. 0x00645F8D (F536-8) is the one ported (batches/F3).
+address	registered_self	pdb_leads	source
+004383d0	?UpdateQuestInfoIfHeroAlive@CPlayerGui@@QAEXXZ	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ ?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ ?ResetNormalToSpecialState@CPlayerGui@@QAEXXZ ?SetAutoPickupAsDisplaying@CPlayerGui@@QAEXXZ ?SetExperienceAsDisplaying@CPlayerGui@@QAEXXZ ?SetRenownAsDisplaying@CPlayerGui@@QAEXXZ ?SetStatUpdatesAsDisplaying@CPlayerGui@@QAEXXZ	00/43/CPlayerGui_UpdateQuestInfoIfHeroAlive_004383d0.cpp
+00449cb0	?SwapToHero@CPlayerManager@@QAEXJ@Z	?SwapInPlayerToMainPlayer@CPlayerManager@@QAEXJ@Z ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	00/44/CPlayerManager_SwapToHero_00449cb0.cpp
+00486f60	?AdjustTrajectoryVector@C3DVector@@QAEAAV1@XZ	?Normalise@C3DVector@@QAEAAV1@XZ	00/48/CTCContainerRewardHero_AdjustTrajectoryVector_00486f60.cpp
+004b3060	?InitializeDaySection@CQuestManager@@QAEXXZ	?ActivateDayQuest@CQuestManager@@QAEXXZ ?ActivateNightQuest@CQuestManager@@QAEXXZ ?DeactivateDayQuest@CQuestManager@@QAEXXZ ?DeactivateNightQuest@CQuestManager@@QAEXXZ ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ	00/4b/CQuestManager_InitializeDaySection_004b3060.cpp
+004b3260	?UninitializeDaySection@CQuestManager@@QAEXXZ	?ActivateDayQuest@CQuestManager@@QAEXXZ ?ActivateNightQuest@CQuestManager@@QAEXXZ ?DeactivateDayQuest@CQuestManager@@QAEXXZ ?DeactivateNightQuest@CQuestManager@@QAEXXZ ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ	00/4b/CQuestManager_UninitializeDaySection_004b3260.cpp
+004b33e0	?InitializeNightSection@CQuestManager@@QAEXXZ	?ActivateDayQuest@CQuestManager@@QAEXXZ ?ActivateNightQuest@CQuestManager@@QAEXXZ ?DeactivateDayQuest@CQuestManager@@QAEXXZ ?DeactivateNightQuest@CQuestManager@@QAEXXZ ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ	00/4b/CQuestManager_InitializeNightSection_004b33e0.cpp
+004b35e0	?UninitializeNightSection@CQuestManager@@QAEXXZ	?ActivateDayQuest@CQuestManager@@QAEXXZ ?ActivateNightQuest@CQuestManager@@QAEXXZ ?DeactivateDayQuest@CQuestManager@@QAEXXZ ?DeactivateNightQuest@CQuestManager@@QAEXXZ ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ	00/4b/CQuestManager_UninitializeNightSection_004b35e0.cpp
+00527200	?ReplaceAll@CCharString@@QAEXABV1@0@Z	?Replace@CCharString@@QAEXABV1@0@Z	00/52/CCharString_ReplaceAll_00527200.cpp
+0055a5b0	?OnHovered@CScrollBar@NUISystem@@UAEXXZ	?Initialise@CScrollBar@NUISystem@@UAEXXZ	00/55/NUISystemCScrollBar_OnHovered_0055a5b0.cpp
+0063a760	?IsPassableAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z	00/63/CWorldMap_IsPassableAtBlock_0063a760.cpp
+00645f8d	?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ	?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ	00/64/NPlayerGuiCStatBar_ClearGraphics_00645f8d.cpp
+00661720	?IsFinished@CAnimateThing@@QBE_NXZ	?IsInterruptable@CAnimateThing@@QBE_NXZ ?IsMainAnimFinished@CAnimateThing@@QBE_NXZ ?IsMainAnimLooping@CAnimateThing@@QBE_NXZ ?IsUsingAnimFromFile@CAnimateThing@@QBE_NXZ	00/66/CAnimateThing_IsFinished_00661720.cpp
+00662450	?SetPItemToUnsheatheAfterCutscene@CThingCreatureBase@@QAEXPAVCThing@@@Z	?OnCollisionWithObject@CThingCreatureBase@@QAEXPAVCThing@@@Z	00/66/CThingCreatureBase_SetPItemToUnsheatheAfterCutscene_00662450.cpp
+0069e460	?SetTrackFirstCamPointMode@CGameCameraManager@@QAEXXZ	?PushOrbitGame@CGameCameraManager@@QAEXXZ ?RecentreCamera@CGameCameraManager@@QAEXXZ ?SetNoControlMovement@CGameCameraManager@@QAEXXZ ?SetSingleCut@CGameCameraManager@@QAEXXZ	00/69/CGameCameraManager_SetTrackFirstCamPointMode_0069e460.cpp
+0069e5d0	?SetSnapToFirstCamPointMode@CGameCameraManager@@QAEXXZ	?PushOrbitGame@CGameCameraManager@@QAEXXZ ?RecentreCamera@CGameCameraManager@@QAEXXZ ?SetNoControlMovement@CGameCameraManager@@QAEXXZ ?SetSingleCut@CGameCameraManager@@QAEXXZ	00/69/CGameCameraManager_SetSnapToFirstCamPointMode_0069e5d0.cpp
+006af740	?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ	?EditFrameUpdate@CTCPhysicsBase@@UAEXXZ ?Move@CTCPhysicsBase@@UAEXXZ ?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ ?SetRHSetAsFlushOnGround@CTCPhysicsBase@@UAEXXZ	00/6a/CTCPhysicsBase_UpdateOldPosition_006af740.cpp
+006bc210	?Reset@CRegion@@QAEXXZ	?Initialise@CRegion@@QAEXXZ	00/6b/CRegion_Reset_006bc210.cpp
+006c3b50	?FinalCleanup@CTCFadeOutAndIn@@UAEXXZ	?OnRemove@CTCFadeOutAndIn@@UAEXXZ	00/6c/CTCFadeOutAndIn_FinalCleanup_006c3b50.cpp
+006c59a0	?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	00/6c/CTCHeroOpinionDeedLog_DecriminaliseDeed_006c59a0.cpp
+00723630	?SetPhysicsEnabled@CTCPhysicsStandard@@UAEX_N@Z	?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z	00/72/CTCPhysicsStandard_SetPhysicsEnabled_00723630.cpp
+0077f7e0	?UpdateParticleTeleporter@CTCHeroCentreDoorMarker@@QAEXXZ	?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ	00/77/CTCHeroCentreDoorMarker_UpdateParticleTeleporter_0077f7e0.cpp
+007a7d10	?CancelCharge@CTCBattleCharge@@QAEXXZ	?CancelMove@CTCBattleCharge@@QAEXXZ ?SetFakeCollideWithSomething@CTCBattleCharge@@QAEXXZ	00/7a/CTCBattleCharge_CancelCharge_007a7d10.cpp
+007d7b80	?EndCutFade@CTCTavernGame@@QAEXXZ	?UnRegisterGameMaster@CTCTavernGame@@QAEXXZ	00/7d/CTCTavernGame_EndCutFade_007d7b80.cpp
+007e50c0	?GetBetText@CTCBetting@@QAE?AVCWideString@@XZ	?GetBet@CTCBetting@@QAE?AVCWideString@@XZ	00/7e/CTCBetting_GetBetText_007e50c0.cpp
+00802650	?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp
+0099b240	?GetDataSize@CWideString@@QBEJXZ	?GetByteLength@CWideString@@QBEJXZ	00/99/CWideString_GetDataSize_0099b240.cpp
+009a0b00	?dtor_CInputProcessManager@CInputProcessManager@@QAEXXZ	?StopAllScansAndRemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00/9a/CInputProcessManager_CInputProcessManager_009a0b00.cpp
+009c5110	?FreeBuffers@CFileInstaller@@QAEXXZ	?ClearBuffers@CFileInstaller@@QAEXXZ ?ResetTotalNumberOfBytesWritten@CFileInstaller@@QAEXXZ	00/9c/CFileInstaller_FreeBuffers_009c5110.cpp
+009de2a0	?DrawArc@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z	?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z	00/9d/CRenderManager2D_DrawArc_009de2a0.cpp
+00a901e0	?FreeData@C3DPrimitive2@@QAEXXZ	?Uninitialise@C3DPrimitive2@@QAEXXZ	00/a9/C3DPrimitive2_FreeData_00a901e0.cpp
+00aa49b0	?OnDie_impl@CTCInventoryItem@@QAEXXZ	?AddToInventoryTrade@CTCInventoryItem@@QAEXXZ ?RemoveFromInventoryTrade@CTCInventoryItem@@QAEXXZ	00/aa/CTCInventoryItem_OnDie_00aa49b0.cpp
+00af07a0	?SetDefault@CRightHandedSet@@QAEXXZ	?Normalise@CRightHandedSet@@QAEXXZ ?SetIdentity@CRightHandedSet@@QAEXXZ	00/af/CRightHandedSet_SetDefault_00af07a0.cpp
+00b7f600	?SetupBackgroundShaderConstants@CEngineWaterRenderer@@QAEXXZ	?CreateWaterGenerator@CEngineWaterRenderer@@QAEXXZ ?DestroyWaterGenerator@CEngineWaterRenderer@@QAEXXZ	00/b7/CEngineWaterRenderer_SetupBackgroundShaderConstants_00b7f600.cpp
+00b948e0	?ForEachUpdate@CEngineScene@@QAEXXZ	?ResetStats@CEngineScene@@QAEXXZ	00/b9/CEngineScene_ForEachUpdate_00b948e0.cpp
+00c1c070	?SwapYZ@C3DVector@@QBE?AV1@XZ	?CrossWithUp@C3DVector@@QBE?AV1@XZ ?ToC3DCoordF@C3DVector@@QBE?AV1@XZ ?ToC3DVector@C3DVector@@QBE?AV1@XZ	00/c1/C3DVector_SwapYZ_00c1c070.cpp
+00c1d320	?Invert@CMatrix3x4@@QAEXXZ	?SetIdentity@CMatrix3x4@@QAEXXZ ?Transpose@CMatrix3x4@@QAEXXZ	00/c1/CMatrix3x4_Invert_00c1d320.cpp
+00e84980	?GetChampionName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ ?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	00/e8/NScriptCVFisticuffsClubScript_GetChampionName_00e84980.cpp

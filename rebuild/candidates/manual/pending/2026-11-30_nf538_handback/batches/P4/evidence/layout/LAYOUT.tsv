@@ -1,0 +1,10 @@
+00643eb2	SAME	NPlayerGui::CDrawQuestInfo	40	40	
+006eabb0	SAME	CCombatManager	1	1	
+00a361a0	SAME	C3DMeshObject	64	64	
+00a4df10	SAME	C3DAnimation2	124	124	
+00a896a0	SAME	C3DMesh2	236	236	
+00aa7950	SAME	CChunkedFileSuperChunk	44	44	
+00aa8830	SAME	CChunkedFileSuperChunk	44	44	
+00b59c70	SAME	CEngineLocalDetailGenerator	24	24	
+00b67780	SAME	CEngineLandscapeRenderer	1512	1512	
+00b81ad0	DIFF	CEngineClothSimulationMeshBase	180	180	

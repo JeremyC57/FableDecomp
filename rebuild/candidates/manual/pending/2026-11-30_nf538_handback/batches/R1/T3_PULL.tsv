@@ -1,0 +1,3 @@
+batch	line	tag	address	action	note
+R1	145	HOLDS	0x00761F40	close	HOLDS.tsv line 145 (NF536 R1, NF536-1: "redo with a row-carried inline ~CShape (NF532-1 form)"): answered; the gained ??_GCShape now reads EQ 63 B at 0x00764FC0 and ??1CShape EQ 43 B at 0x00764F70 (evidence/pk/pk_n_00761f40.txt)
+R1	141	HOLDS	0x00761F40	none	HOLDS.tsv line 141 (NF532 I1 / NF532-4) names 0x00761F40 only as the target of 0x007624E0's binding; R1 gives that spelling its definer, nothing to pull

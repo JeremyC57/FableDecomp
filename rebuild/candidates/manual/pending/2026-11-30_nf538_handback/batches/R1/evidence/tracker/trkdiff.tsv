@@ -1,0 +1,3 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00761f40	split_fixable	agree_pdb	2	1	unit:00761f40	??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z (007624e0,self)
+CHANGED	007650d0	agree_pdb	agree_pdb	1	1	-	??_GCTrack@NShape@@UAEPAXI@Z (00761f40,self)

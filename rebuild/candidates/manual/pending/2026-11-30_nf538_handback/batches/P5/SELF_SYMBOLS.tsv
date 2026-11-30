@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+0070c590	?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z	RELOCATION_MATCH	?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z	0070c590 | ?PreloadAnims@CAnimateThing@@QAEXABUCCompleteAnimation@@@Z | RELOCATION_MATCH | PreloadAnims
+00945b10	?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ	RELOCATION_MATCH	?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ	-
+009cd850	?CloseEntries@CBankFile@@AAEXXZ	RELOCATION_MATCH	?CloseEntries@CBankFile@@AAEXXZ	009cd850 | ?InternalClose@CBankFile@@QAEXXZ | RELOCATION_MATCH | InternalClose

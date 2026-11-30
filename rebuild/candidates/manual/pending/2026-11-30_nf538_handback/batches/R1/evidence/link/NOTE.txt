@@ -1,0 +1,7 @@
+Link: unit added 0 (set 0 / set 1: 12 objects, 0 duplicates each); control +1 exactly (the planted strong ctor leaf), as stated in EXPECT_link.txt.
+X = the 10 NShape emitters + binder 0x007624E0 (EMITTERS.tsv) + the gained-self definers (0x00764F70, 0x00764FC0, 0x007650D0: already emitters).
+Census (work/cenR1: 110 landed sources naming NShape / CTCShapeManager, compiled at HEAD cc46e1dde1, pk --addrs, evidence/census/census_hits.tsv):
+  ??_GCShape@NShape@@UAEPAXI@Z: EQ at 0x00764FC0 in 0x00764F70 / 0x00765080 / 0x00765370; NEQ (63 B) in 0x007634E0 (pre-existing landed debt, R525-1:
+  R1 neither makes the name a self nor edits that row; FOLLOWUPS F538-1). ??1CShape@NShape@@UAE@XZ: EQ at 0x00764F70 in 0x00765080 / 0x00765370.
+  The new self ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@...@Z: no census definer (0x007624E0 declares it only).
+  The old self ??0CTrack@NShape@@QAE@PAVCTCShapeManager@@ABUCPointVector@@@Z: no census emitter and no table line.

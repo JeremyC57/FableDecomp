@@ -1,0 +1,15 @@
+00b2b9b0 CEngineSurfaceCompositionManager::GetComposedSurface RELOCATION_MATCH
+OK   009e1bc0 +23    agree_pdb        ?GFGetTime@@YINXZ
+OK   009fbf90 +163   agree_pdb        ?ListInsert@CResource@@AAEXPAV1@0@Z
+OK   009fbfb0 +151   agree_pdb        ?ListRemove@CResource@@AAEXXZ
+OK   009fcba0 +1f3   agree_pdb        ?Uninitialise@CGraphicFrameData@@QAEXXZ
+OK   009fde80 +1d3   agree_pdb        ?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z
+OK   009fe380 +2ce   agree_pdb        ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+OK   00b2ae60 +5b    agree_pdb        ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
+OK   00b2aef0 +37    agree_pdb        ?GetDimensionsAndAdjustMipmapLevel@CEngineSurfaceCompositionManager@@AAEXAAVC2DExtentsI@@PBVCGraphicInfoFrame@@AAK@Z
+OK   00b2b050 +32a   agree_pdb        ?IsNearlyIdentical@CEngineSurfaceCompositionManager@@AAE_NABVCEngineTextureMorph@@0M@Z
+OK   00b2b790 +18    agree_pdb        ?GetGraphicInfo@CEngineSurfaceCompositionManager@@AAEPBVCGraphicInfoFrame@@K@Z
+OK   00b2b9b0 self   agree_pdb        ?GetComposedSurface@CEngineSurfaceCompositionManager@@QAE_NAAVCGraphicFrame@@AAVCCompositeSurfaceInfo@@K_N@Z
+OK   00bfe9bc +212   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +2bf   agree_pdb        ??2@YAPAXI@Z
+NAME_GATE PASS

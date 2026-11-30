@@ -1,0 +1,8 @@
+batch	line	tag	address	action	note
+R1	145	HOLDS	0x00761F40	close	HOLDS.tsv line 145 (NF536 R1, NF536-1: "redo with a row-carried inline ~CShape (NF532-1 form)"): answered; the gained ??_GCShape now reads EQ 63 B at 0x00764FC0 and ??1CShape EQ 43 B at 0x00764F70 (evidence/pk/pk_n_00761f40.txt)
+R1	141	HOLDS	0x00761F40	none	HOLDS.tsv line 141 (NF532 I1 / NF532-4) names 0x00761F40 only as the target of 0x007624E0's binding; R1 gives that spelling its definer, nothing to pull
+U2	148	HOLDS	0x00B2AE60 0x00B2B9B0	close	HOLDS.tsv line 148 (NF536-4): answered in the brief's EQ branch: 0x00B2B9B0's copy (EQ at 0x00B2AE60) becomes a declaration, its leaf stays raw 971/971, and 0x00B2AE60 lands with the strong self (definer link +0)
+F3	795	T3_PORT_QUEUE (nf303)	0x0065431D	pull and restore	the line asks for a port of 0x0065431D's stand-in model (census entry 372); F3 only respells slot 1 of its row-local CStatBar (ClearGraphics -> ClearPrimitiveHandles), which does not answer it (R505-1)
+F3	72	HEADER_QUEUE (F536-7)	0x0065431D	none (stays queued)	names 0x0065431D as the CStatBase stand-in callee of the CAutoPickupBar / CCrimeStatBar ctors; not answered; RULINGS_NEEDED NF538-3
+P4	317	T3_PORT_QUEUE (nf294)	0x00AA8830	pull and restore	the line is about 0x00A98AF0 / 0x00AB9C50 binding 0x00AA8830 with other ReadFromFile spellings; P4 only removes 0x00AA8830's same-TU copy of FindRegisteredSubChunkType (unit 00aa7950), which does not answer it (R505-1)
+P5	-	T3_PORT_QUEUE / HEADER_QUEUE / HOLDS	-	none	no line names 0x00945B10, 0x009CD850 or 0x0070C590 in any column (0x0070E8B0, a binder P5 does not edit, has its own T3 line)

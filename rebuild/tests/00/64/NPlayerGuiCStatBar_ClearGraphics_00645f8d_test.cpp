@@ -1,9 +1,9 @@
-// behaviour test for 0x00645F8D NPlayerGui::CStatBar::ClearGraphics (body verbatim, callees stubbed)
+// behaviour test for 0x00645F8D NPlayerGui::CStatBar::ClearPrimitiveHandles (body verbatim, callees stubbed)
 #include <stdio.h>
-// NPlayerGui::CStatBar::ClearGraphics() -- clears every primitive handle (for_each + mem_fun_ref(&CEnginePrimitiveHandle::Clear)) and kills and forgets every live particle effect
+// NPlayerGui::CStatBar::ClearPrimitiveHandles() -- clears every primitive handle (for_each + mem_fun_ref(&CEnginePrimitiveHandle::Clear)) and kills and forgets every live particle effect
 // Grade: RELOCATION_MATCH -- the null pointer assigned to each killed effect is a NAMED local (`CIntelligentPointer<CParticleEmitter> none(0); *(Effects.begin() + i) = none;`): retail builds it before reloading begin and passes its frame address, and the shared element offset stays in edi (`mov edi,ebx ; shl edi,3`) across the calls instead of being folded into each lea
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00645F8D, length 131 bytes.
-// Leaf: ClearGraphics
+// Leaf: ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ
 // Label: the manifest's "C3DPrimitive2::GetUsedBones" is propagated; the body is virtual slot 1 of
 // NPlayerGui::CStatBar (vtable 0x0125A738, rtti-vtables.tsv) and of three sibling stat-bar vtables
 // (0x0125A748.., absolute references at 0x0125A73C/4C/5C/6C). The method name is descriptive.
@@ -59,13 +59,13 @@ namespace NPlayerGui {
 
 class CStatBar { public:
     virtual void v00();
-    virtual void ClearGraphics();                        // slot 1
+    virtual void ClearPrimitiveHandles();                        // slot 1
     unsigned char                                                       _pad04[0x2c];
     CRetailVector<CEnginePrimitiveHandle>                               PrimitiveHandles;   // +0x30
     CRetailVector<CIntelligentPointer<NParticleEngine::CParticleEmitter> > Effects;         // +0x3c
 };
 
-void CStatBar::ClearGraphics()
+void CStatBar::ClearPrimitiveHandles()
 {
     for_each(PrimitiveHandles.m_pFirst, PrimitiveHandles.m_pLast, CMemFunRefClear(&CEnginePrimitiveHandle::Clear));
     for (unsigned long i = 0; i < Effects.size(); ++i) {
@@ -109,13 +109,13 @@ int main()
     CIntelligentPointer<NParticleEngine::CParticleEmitter> e[4] = { &g_em[0], 0, &g_em[2], &g_em[3] };
     bar.Effects.m_pFirst = e; bar.Effects.m_pLast = e + 4; bar.Effects.m_pEnd = e + 4;
     int d0 = g_dtors;
-    bar.ClearGraphics();
+    bar.ClearPrimitiveHandles();
     check(g_cleared == 3 && h[0].m_handle == 0 && h[2].m_handle == 0, "handles cleared");
     check(g_nk == 3 && g_killed[0] == 0 && g_killed[1] == 2 && g_killed[2] == 3, "live effects killed");
     check(e[0].m_pItem == 0 && e[2].m_pItem == 0 && e[3].m_pItem == 0 && g_dtors - d0 == 3, "effects reset");
     // empty vectors
     bar.PrimitiveHandles.m_pLast = h; bar.Effects.m_pLast = e; g_nk = 0; g_cleared = 0;
-    bar.ClearGraphics();
+    bar.ClearPrimitiveHandles();
     check(g_cleared == 0 && g_nk == 0, "empty");
     if (!fails) printf("00645f8d_TEST PASS\n");
     return fails;

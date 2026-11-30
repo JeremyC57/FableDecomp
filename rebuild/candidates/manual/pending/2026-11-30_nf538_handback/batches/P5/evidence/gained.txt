@@ -1,0 +1,3 @@
+0070c590.obj GAINED ?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z 0070c590:binding
+00945b10.obj GAINED ?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ 00945b10:binding
+009cd850.obj GAINED ?CloseEntries@CBankFile@@AAEXXZ 009cd850:binding

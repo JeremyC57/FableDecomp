@@ -1,0 +1,56 @@
+== HEAD CChunkedFileSuperChunk
+         0 | class CChunkedFileSuperChunk
+         0 |   class CChunkedFileChunk (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     char[5] ChunkType
+        12 |     CChunkedFileSuperChunk * Parent
+        16 |   class CArray<class CCountedPointer<class CChunkedFileChunk> > SubChunks
+        16 |     class std::vector<class CCountedPointer<class CChunkedFileChunk> > (base)
+        16 |       class std::_Vector_base<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > (base)
+        16 |         class CCountedPointer<class CChunkedFileChunk> * _M_start
+        20 |         class CCountedPointer<class CChunkedFileChunk> * _M_finish
+        24 |         class std::_STLP_alloc_proxy<class CCountedPointer<class CChunkedFileChunk> *, class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > _M_end_of_storage
+        24 |           class std::allocator<class CCountedPointer<class CChunkedFileChunk> > (base) (empty)
+        24 |           class CCountedPointer<class CChunkedFileChunk> * _M_data
+        28 |   class CArray<class CCountedPointer<class CChunkedFileChunk> > RegisteredSubChunkTypes
+        28 |     class std::vector<class CCountedPointer<class CChunkedFileChunk> > (base)
+        28 |       class std::_Vector_base<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > (base)
+        28 |         class CCountedPointer<class CChunkedFileChunk> * _M_start
+        32 |         class CCountedPointer<class CChunkedFileChunk> * _M_finish
+        36 |         class std::_STLP_alloc_proxy<class CCountedPointer<class CChunkedFileChunk> *, class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > _M_end_of_storage
+        36 |           class std::allocator<class CCountedPointer<class CChunkedFileChunk> > (base) (empty)
+        36 |           class CCountedPointer<class CChunkedFileChunk> * _M_data
+        40 |   unsigned long CurrentChunkIndex
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+
+== NEW
+         0 | class CChunkedFileSuperChunk
+         0 |   class CChunkedFileChunk (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     char[5] ChunkType
+        12 |     CChunkedFileSuperChunk * Parent
+        16 |   class CArray<class CCountedPointer<class CChunkedFileChunk> > SubChunks
+        16 |     class std::vector<class CCountedPointer<class CChunkedFileChunk> > (base)
+        16 |       class std::_Vector_base<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > (base)
+        16 |         class CCountedPointer<class CChunkedFileChunk> * _M_start
+        20 |         class CCountedPointer<class CChunkedFileChunk> * _M_finish
+        24 |         class std::_STLP_alloc_proxy<class CCountedPointer<class CChunkedFileChunk> *, class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > _M_end_of_storage
+        24 |           class std::allocator<class CCountedPointer<class CChunkedFileChunk> > (base) (empty)
+        24 |           class CCountedPointer<class CChunkedFileChunk> * _M_data
+        28 |   class CArray<class CCountedPointer<class CChunkedFileChunk> > RegisteredSubChunkTypes
+        28 |     class std::vector<class CCountedPointer<class CChunkedFileChunk> > (base)
+        28 |       class std::_Vector_base<class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > (base)
+        28 |         class CCountedPointer<class CChunkedFileChunk> * _M_start
+        32 |         class CCountedPointer<class CChunkedFileChunk> * _M_finish
+        36 |         class std::_STLP_alloc_proxy<class CCountedPointer<class CChunkedFileChunk> *, class CCountedPointer<class CChunkedFileChunk>, class std::allocator<class CCountedPointer<class CChunkedFileChunk> > > _M_end_of_storage
+        36 |           class std::allocator<class CCountedPointer<class CChunkedFileChunk> > (base) (empty)
+        36 |           class CCountedPointer<class CChunkedFileChunk> * _M_data
+        40 |   unsigned long CurrentChunkIndex
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+

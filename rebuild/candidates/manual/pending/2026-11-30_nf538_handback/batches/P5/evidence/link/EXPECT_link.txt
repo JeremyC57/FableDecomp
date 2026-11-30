@@ -1,0 +1,4 @@
+NF538 P5 definer link (RHP8-6 / R504-8), stated before the run:
+- unit: X (HEAD objects of the binders 0x00945BD0, 0x009CE180, 0x009D1090, 0x0070E8B0) + HEAD(3 rows) v X + new(3 rows). Expected: 0 duplicates
+  added (the compiled new-self census, work/cenNS: 109 landed sources naming GetPFreeChair / CloseEntries / PreloadAnims, finds no other definer).
+- control: X + new v X + new + a byte copy of 0x009CD850's new object. Expected: exactly +1 duplicate, the strong ?CloseEntries@CBankFile@@AAEXXZ.

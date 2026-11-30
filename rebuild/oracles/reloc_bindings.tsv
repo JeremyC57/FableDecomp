@@ -39445,7 +39445,7 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ	0062ead0	0066a780
 ?GetMeshesUsed@CAGraphicAppearanceComponent@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	006407b0	00727b40
 ?ClearPrimitivesIfNecessary@CDrawStatUpdates@NPlayerGui@@UAEXXZ	00644393	0064e0a1
-?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ	00645f8d	0065431d
+?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ	00645f8d	0065431d
 ??_ECVillageTaskSecuritySweep@@UAEPAXI@Z	0065dd4a	0065dce8
 ??_E?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	0065e3a3	0093ea00
 ??_ECVillageTaskTorch@@UAEPAXI@Z	0065ed3d	0065ed08
@@ -40801,3 +40801,8 @@ __purecall	00bfea08	00418b7a
 ?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ	007650c0	007650d0
 ?EditorDrawPreparePrimitivesForRendering@CTrack@NShape@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z	00761620	007650d0
 ?IsPosInShape@CTrack@NShape@@UBE_NABVC3DVector@@@Z	00761740	007650d0
+??_ECTrack@NShape@@UAEPAXI@Z	007650d0	00761f40
+??_ECChunkedFileRawDataChunk@@UAEPAXI@Z	00aa8d80	00aa8830
+?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ	00aa7740	00aa8830
+?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa77a0	00aa8830
+?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa7830	00aa8830

@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+00645f8d	?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ	00645f8d | ?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ | RELOCATION_MATCH | ClearGraphics
+0065431d	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	RELOCATION_MATCH	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	-

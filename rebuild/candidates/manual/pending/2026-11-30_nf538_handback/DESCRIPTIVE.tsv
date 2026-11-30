@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00645f8d	?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ	REMOVE	NF538 item 3 (F536-8): remove descriptive_names.tsv line 251 when batches/F3 lands; the self becomes ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ (Ego_r + FableWin; engine/NPlayerGui_CStatBar.h / CStatBase.h slot 1). A registered guess may not stand over a PDB name. Tracker dry run with the line removed: evidence/tracker in batches/F3

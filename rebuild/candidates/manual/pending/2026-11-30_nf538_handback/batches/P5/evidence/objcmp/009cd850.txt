@@ -1,0 +1,4 @@
+graded False ?InternalClose@CBankFile@@QAEXXZ -> ?CloseEntries@CBankFile@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 538 538
+DEF ?CloseEntries@CBankFile@@AAEXXZ - -> strong/code
+DEF ?InternalClose@CBankFile@@QAEXXZ strong/code -> -

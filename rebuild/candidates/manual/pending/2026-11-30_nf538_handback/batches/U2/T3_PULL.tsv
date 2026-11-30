@@ -1,0 +1,2 @@
+batch	line	tag	address	action	note
+U2	148	HOLDS	0x00B2AE60 0x00B2B9B0	close	HOLDS.tsv line 148 (NF536-4): answered in the brief's EQ branch: 0x00B2B9B0's copy (EQ at 0x00B2AE60) becomes a declaration, its leaf stays raw 971/971, and 0x00B2AE60 lands with the strong self (definer link +0)

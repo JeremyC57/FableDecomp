@@ -1,0 +1,4 @@
+g	0070c590 rc=0 0070c590   HEADER_POLICY    -      PreloadAnims
+g	00945b10 rc=0 00945b10   HEADER_POLICY    -      GetPFreeChair
+g	009cd850 rc=0 009cd850   HEADER_POLICY    -      CloseEntries
+g	ALLDONE

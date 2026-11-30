@@ -1,0 +1,5 @@
+## set 0: 10 objects, duplicates 0 
+## set 1: 11 objects, duplicates 1 
+  DUP ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ plant_00645f8d.obj 00645f8d.obj;
+## added by set 1: 1
+  NEWDUP ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ plant_00645f8d.obj 00645f8d.obj;

@@ -1,0 +1,28 @@
+addr       parity           behav  name
+0070c590   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+0070c590   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+0070c590   RELOCATION_MATCH PASS   PreloadAnims
+00945b10   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00945b10   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00945b10   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00945b10   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitForMeal (engine/CAIStateGroup_SitForMeal.h)
+00945b10   RELOCATION_MATCH PASS   GetPFreeChair
+009cd850   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009cd850   WARN SHARED_HEADER_AVAILABLE CBankFileEntryUpdateData (engine/CBankFileEntryUpdateData.h)
+009cd850   WARN SHARED_HEADER_AVAILABLE CPackedUIntArray (engine/CPackedUIntArray.h)
+009cd850   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009cd850   WARN RELOC_NAME: ??1CSmallFilenameVector@@QAE@XZ -> 009d2110 labelled 'CSmallVector<CCharString,8>::Clear'
+009cd850   WARN RELOC_NAME: ?Clear@CPackedUIntArray@@QAEXXZ -> 00a629d0 labelled 'CPackedUIntArray::~CPackedUIntArray'
+009cd850   RELOCATION_MATCH PASS   CloseEntries
+
+WINS: 3
+  0070c590 RELOCATION_MATCH CAnimateThing::?PreloadAnims@CAnimateThing@@AAEXABVCCompleteAnimation@1@@Z
+  00945b10 RELOCATION_MATCH CAIStateGroup_SitForMeal::?GetPFreeChair@CAIStateGroup_SitForMeal@@ABEPAVCThingObject@@XZ
+  009cd850 RELOCATION_MATCH CBankFile::?CloseEntries@CBankFile@@AAEXXZ

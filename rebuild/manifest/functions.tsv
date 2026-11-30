@@ -13831,7 +13831,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00645853	DrawStatBox	NPlayerGui::CStatBar	__fastcall	void	10	CEnginePrimitivePrepareInfo *,vector<CEnginePrimitiveHandle,std::allocator<CEnginePrimitiveHandle>_> *,C2DVector *,long,CWideString *,long,uchar,bool,bool,bool	1	yes	accepted									
 00645ce9	DrawStatBox	NPlayerGui::CStatBar	__thiscall	void	11	CStatBar *,CEnginePrimitivePrepareInfo *,CGraphicDataBank *,C2DVector *,long,long,long,CWideString *,uchar,bool,bool	1	yes	accepted									
 00645f2e	DrawChangeText	NPlayerGui::CStatBar	__thiscall	void	4	CStatBar *,C2DVector *,CWideString *,CRGBColour *	1	yes	accepted									
-00645f8d	ClearGraphics	NPlayerGui::CStatBar	__thiscall	void	2	C3DPrimitive2 *,CArray<bool> *	1	yes	accepted									
+00645f8d	ClearPrimitiveHandles	NPlayerGui::CStatBar	__thiscall	void	2	C3DPrimitive2 *,CArray<bool> *	1	yes	accepted									
 00646010	DrawStatBarOnLeft	NPlayerGui::CCrimeStatBar	__thiscall	void	8	CCrimeStatBar *,CEnginePrimitivePrepareInfo *,CGraphicDataBank *,C2DVector *,C2DVector *,CRGBColour *,uchar,bool	1	yes	accepted									
 0064619f	DrawStatBox	NPlayerGui::CCrimeStatBar	__thiscall	void	11	CCrimeStatBar *,CEnginePrimitivePrepareInfo *,CGraphicDataBank *,C2DVector *,long,long,long,CWideString *,uchar,bool,bool	1	yes	accepted									
 0064639c	RemovePerceivingThing	NPlayerGui::CDrawPerceivers	__thiscall	void	2	CTCBoastingCrowdControl *,CThing *	1	yes	accepted									
@@ -38907,7 +38907,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aa7830	WriteToFile	CChunkedFileRawDataChunk	__thiscall	void	3	CChunkedFileRawDataChunk *,CDataOutputStream &,CChunkedFileSaver &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\CChunkedFileRawDataChunk_WriteToFile_00aa7830.cpp
 00aa7850	CreateNewInstance	CChunkedFileRawDataChunk	__thiscall	CChunkedFileChunk *	1	CChunkedFileRawDataChunk *	1	yes	accepted									
 00aa78c0	WriteToFile	CChunkedFileSuperChunk	__thiscall	void	3	CChunkedFileSuperChunk *,CDataOutputStream *,CChunkedFileSaver *	1	yes	accepted									
-00aa7950	CountSubChunksOfType	CChunkedFileSuperChunk	__thiscall	ulong	2	CChunkedFileSuperChunk *,char *	1	yes	accepted									
+00aa7950	FindRegisteredSubChunkType	CChunkedFileSuperChunk	__thiscall	ulong	2	CChunkedFileSuperChunk *,char *	1	yes	accepted									
 00aa79c0	LoadChunkedFile	CChunkedFileLoader	__thiscall	void	3	CChunkedFileLoader *,CChunkedFile *,CDataInputStream *	1	yes	accepted									
 00aa7c70	SaveChunkedFile	_global	__thiscall	ulong	3	CChunkedFileSaver *,CChunkedFile *,CDataOutputStream *	1	yes	accepted									
 00aa7db0	CChunkedFile	CChunkedFile	__thiscall	undefined	2	CChunkedFile *,CCountedPointer<CChunkedFileSuperChunk> *	0	yes	accepted									

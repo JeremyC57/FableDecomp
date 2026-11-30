@@ -1,0 +1,4 @@
+graded False ?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ -> ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 131 131
+DEF ?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ strong/code -> -
+DEF ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ - -> strong/code

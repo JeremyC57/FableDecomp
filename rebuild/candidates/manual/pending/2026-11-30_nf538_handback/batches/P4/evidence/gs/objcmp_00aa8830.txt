@@ -1,0 +1,8 @@
+graded True ?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+leaf_raw_equal True leaf_masked_equal True 889 889
+DEF ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z strong/code -> -
+DEF ?Get@?$CCountedPointer@VCChunkedFileChunk@@@@QBEPAVCChunkedFileChunk@@XZ pickany/code -> -
+DEF ?GetChunkType@CChunkedFileChunk@@QBEPBDXZ pickany/code -> -
+DEF ?begin@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCChunkedFileChunk@@@@XZ pickany/code -> -
+DEF ?end@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QBEPBV?$CCountedPointer@VCChunkedFileChunk@@@@XZ pickany/code -> -
+UND ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z - new

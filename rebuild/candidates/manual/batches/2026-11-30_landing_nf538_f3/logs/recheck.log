@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00645f8d   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00645f8d   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00645f8d   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00645f8d   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+00645f8d   WARN STANDIN_LEAF ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ (catalog NPlayerGui::CStatBar::ClearGraphics; names another function)
+00645f8d   RELOCATION_MATCH PASS   ClearGraphics
+0065431d   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0065431d   WARN SHARED_HEADER_AVAILABLE CStatBase (engine/NPlayerGui_CStatBase.h)
+0065431d   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+0065431d   RELOCATION_MATCH PASS   CStatBar
+
+WINS: 2
+  00645f8d RELOCATION_MATCH NPlayerGui::CStatBar::?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ
+  0065431d RELOCATION_MATCH NPlayerGui::CStatBar::??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z

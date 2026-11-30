@@ -1,0 +1,4 @@
+NF538 U2 tracker dry run (u_U2 v base1, catalog lines first: none), stated before the run:
+- 0x00B2AE60: split_fixable -> agree_pdb (2 spellings -> 1: ?FindIndexInCompletedBank@...@@ABEKABVCEngineTextureMorph@@@Z (00b2b9b0,self)).
+- 0x00B2B9B0: agree_pdb, unchanged (its self is not touched).
+- 0 NEW_SPLIT; agree_pdb 32,226 -> 32,227.

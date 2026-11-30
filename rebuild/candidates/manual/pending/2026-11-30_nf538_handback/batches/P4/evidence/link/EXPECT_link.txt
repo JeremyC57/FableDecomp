@@ -1,0 +1,8 @@
+NF538 P4 definer link (RHP8-6 / R504-8), stated before the run:
+- unit: X (HEAD objects of every landed binder of a P4 new self: 0x00654438, 0x0064D404, 0x006ED030, 0x0076E2F0, 0x00A4FE60,
+  0x00A8AD40, 0x00BDEDD0, 0x00BE5D80, 0x00B81EA0; 0x00AA8830 is itself a P4 row) + HEAD(10 rows) v X + new(10 rows). Expected: 0 duplicates
+  added. At HEAD 0x00AA8830 defines ?FindRegisteredSubChunkType@...@@ABEPBVCChunkedFileChunk@@PBD@Z strongly and 0x00AA7950 the QBE stand-in;
+  new: 0x00AA7950 defines the ABE spelling and 0x00AA8830 only references it. No binder defines any other new self (source census).
+- control: X + new v X + new + a byte copy of 0x00B67780's new object. Expected: exactly +1 duplicate, the strong
+  ?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z.
+- run 2 (10 rows): 0x00550A70 left P4 (held: 0x005502E0 defines its new self strongly, 0x0064E978 pick-any; new-self census work/cenNS). Run 1 (11 rows, X without 0x005502E0) is kept in run1_11rows/.

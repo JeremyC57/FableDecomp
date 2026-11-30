@@ -1131,17 +1131,17 @@ T3	signature	GFSerialiseVectorBinaryIn	10	11		00412c70 00464d23 00465852 00468f1
 T3	signature	GFSerialiseVectorBinaryOut	8	9		0040fca0 00464ced 0057f109 005c12a1 006724f0 006c7ba0 006d3a30 006dc550
 T3	signature	list	8	9		00479449 004ba550 004cc820 00617230 0067bcc0 00711a10 0075f660 007c5080
 T3	signature	CPersistContext	6	6	engine/CPersistContext.h	009ba9d0 009baa10 009badd0 009bae10 009bae30 009bae50
-T3	signature	CAnimateThing	5	5	engine/CAnimateThing.h	0070c590 0070d0a0 0070d390 0070e650 0070e6a0
 T3	signature	CQuestManager	5	6	engine/CQuestManager.h	004b1960 004b19f0 004b2510 004b3a20 004b4590
 T3	signature	CUserProfileManager	5	5	engine/CUserProfileManager.h	00548590 005485b0 005485d0 005485f0 00548610
 T3	signature	GFSerialiseMapBinaryOut	5	5		00469309 004e910f 004ec85a 00756540 007ad270
-T3	signature	CCombatManager	4	5	engine/CCombatManager.h	006e8730 006e8c30 006eabb0 006ed9e0
+T3	signature	CAnimateThing	4	4	engine/CAnimateThing.h	0070d0a0 0070d390 0070e650 0070e6a0
 T3	signature	CTCGraphicAppearance	4	4		004bd420 004bf9e0 004c0000 004c0240
 T3	signature	CTCHeroStats	4	6	engine/CTCHeroStats.h	0057a6b8 0057ae53 0057bb8d 0057bc6e
 T3	signature	CTCTavernGame	4	4	engine/CTCTavernGame.h	005e9b70 005eadc0 005eaf30 005eb080
 T3	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	006619f0 00661ef0 00662620 00663ba0
 T3	signature	CThingManager	4	5	engine/CThingManager.h	0051ebd0 00521ae0 00522600 00525cd0
 T3	signature	CAIStateGroupBase	3	6	engine/CAIStateGroupBase.h	0097dcb0 009804a0 009812c0
+T3	signature	CCombatManager	3	4	engine/CCombatManager.h	006e8730 006e8c30 006ed9e0
 T3	signature	CCreatureAction_PlayAnimation	3	6	engine/CCreatureAction_PlayAnimation.h	008424f0 00842570 008425e0
 T3	signature	CDefinitionManager	3	4	engine/CDefinitionManager.h	009b02e0 009b0470 009b05f0
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
@@ -1156,10 +1156,8 @@ T3	signature	CTCOpinionSource	3	3	engine/CTCOpinionSource.h	00771620 008640c0 00
 T3	signature	CTCVillage	3	4	engine/CTCVillage.h	00658620 00659c7e 0065ac0e
 T3	signature	TransferVectorOfSubComponents	3	3		00f33b90 00f349f0 00f351f0
 T3	signature	C3DAnimationTransitionState	2	3	engine/C3DAnimationTransitionState.h	007105a0 00a3be70
-T3	signature	C3DMesh2	2	2	engine/C3DMesh2.h	00a896a0 00a8b5f0
 T3	signature	CAIStateGroup_JackDragon	2	2	engine/CAIStateGroup_JackDragon.h	00950a30 00950c30
 T3	signature	CAIStateGroup_MinionReactToPlayerInteraction	2	3	engine/CAIStateGroup_MinionReactToPlayerInteraction.h	0092ecd0 0092ed40
-T3	signature	CChunkedFileSuperChunk	2	2	engine/CChunkedFileSuperChunk.h	00aa7950 00aa8360
 T3	signature	CConsole	2	2	engine/CConsole.h	009eb690 009eb8e0
 T3	signature	CCreatureAction_CastAssassinRush	2	2	engine/CCreatureAction_CastAssassinRush.h	008ce040 008ce100
 T3	signature	CCreatureAction_CastWillEnflameSpell	2	3	engine/CCreatureAction_CastWillEnflameSpell.h	008bb450 008bb500
@@ -1167,8 +1165,6 @@ T3	signature	CCreatureAction_FinishFireballSpell	2	2	engine/CCreatureAction_Fini
 T3	signature	CCreatureAction_SheatheItemToInventory	2	3	engine/CCreatureAction_SheatheItemToInventory.h	0069ef80 0069ffd0
 T3	signature	CDrawMouseCursor	2	2		006571d0 00658240
 T3	signature	CDrawPerceivers	2	2		0064499c 0064ed06
-T3	signature	CDrawQuestInfo	2	2		00643eb2 0064f9a7
-T3	signature	CEngineLocalDetailGenerator	2	2	engine/CEngineLocalDetailGenerator.h	00b59800 00b59c70
 T3	signature	CEnginePrimitive2DSprite	2	3	engine/CEnginePrimitive2DSprite.h	0041bf60 0043fa20
 T3	signature	CEnginePrimitiveManagerRepeatedStaticMeshes	2	2	engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	00b99710 00b99d90
 T3	signature	CEngineTreeFilerBase	2	2		00bf2a10 00bf2ad0
@@ -1201,19 +1197,17 @@ T3	signature	(none)	1	1		0042e3ce
 T3	signature	AddEngineComponent	1	1		00b2a010
 T3	signature	C2DBoxI	1	1	engine/C2DBoxI.h	004fab40
 T3	signature	C2DLineF	1	1	engine/C2DLineF.h	00a57bd0
-T3	signature	C3DAnimation2	1	1	engine/C3DAnimation2.h	00a4df10
 T3	signature	C3DAnimationBlendState	1	2	engine/C3DAnimationBlendState.h	00a3c310
+T3	signature	C3DMesh2	1	1	engine/C3DMesh2.h	00a8b5f0
 T3	signature	C3DMeshFileGroupChunk	1	1	engine/C3DMeshFileGroupChunk.h	00abc370
 T3	signature	C3DMeshInfo	1	1	engine/C3DMeshInfo.h	00a248f0
 T3	signature	C3DMeshMaterial	1	1	engine/C3DMeshMaterial.h	00abf100
-T3	signature	C3DMeshObject	1	1	engine/C3DMeshObject.h	00a361a0
 T3	signature	C3DMeshStats	1	1	engine/C3DMeshStats.h	00a2f190
 T3	signature	C3DMeshVolume	1	1	engine/C3DMeshVolume.h	00a2e9a0
 T3	signature	C3DSkeletalMorph	1	1	engine/C3DSkeletalMorph.h	00a45260
 T3	signature	CAIFilter_ShouldStillBeWorkingInWarehouse	1	1	engine/CAIFilter_ShouldStillBeWorkingInWarehouse.h	00944470
 T3	signature	CAIStateGroup_MoveGoodsBase	1	2	engine/CAIStateGroup_MoveGoodsBase.h	00915890
 T3	signature	CAIStateGroup_OpinionReactionRoot	1	1	engine/CAIStateGroup_OpinionReactionRoot.h	00984a20
-T3	signature	CAIStateGroup_SitForMeal	1	1	engine/CAIStateGroup_SitForMeal.h	00945b10
 T3	signature	CAIStateGroup_StealthSeekEnemy	1	1	engine/CAIStateGroup_StealthSeekEnemy.h	0093c6d0
 T3	signature	CAIStateGroup_UsesSeat	1	2	engine/CAIStateGroup_UsesSeat.h	009387c0
 T3	signature	CANavQuadTreeNode	1	1	engine/CANavQuadTreeNode.h	00a763f0
@@ -1233,6 +1227,7 @@ T3	signature	CBasicString	1	1		009a06b0
 T3	signature	CBlendedParticleEffectSet	1	1		0046944c
 T3	signature	CBrainOutput	1	1		0093e760
 T3	signature	CCharString	1	1		0099ec70
+T3	signature	CChunkedFileSuperChunk	1	1	engine/CChunkedFileSuperChunk.h	00aa8360
 T3	signature	CClassFactory	1	1	engine/CClassFactory.h	00a37360
 T3	signature	CCombatActionBase	1	2	engine/CCombatActionBase.h	00857f30
 T3	signature	CCombatAction_FallStunned	1	1		008eda90
@@ -1307,17 +1302,18 @@ T3	signature	CDrawGuildSeal	1	1		00651904
 T3	signature	CDrawHealth	1	1		0064e1e4
 T3	signature	CDrawMeleeActionButtonEffects	1	1		00654258
 T3	signature	CDrawMoney	1	1		006441f6
+T3	signature	CDrawQuestInfo	1	1		0064f9a7
 T3	signature	CDrawQuickAccessIconsPC	1	1		00657d60
 T3	signature	CDrawRenown	1	1		0064483d
 T3	signature	CDrawScreenFade	1	1		0064e8dc
 T3	signature	CDrawScriptScreenText	1	1		0064560d
 T3	signature	CDrawStamina	1	1		0064e24f
 T3	signature	CDrawTargetInfo	1	1		0064dab4
-T3	signature	CEngineClothSimulationMeshBase	1	1	engine/CEngineClothSimulationMeshBase.h	00b81ad0
 T3	signature	CEngineComponent	1	1	engine/CEngineComponent.h	00b59730
 T3	signature	CEngineInternalPrimitiveAnimatedMesh	1	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00b83750
 T3	signature	CEngineInternalPrimitiveMeshBase	1	1	engine/CEngineInternalPrimitiveMeshBase.h	00bebbb0
 T3	signature	CEngineLandscapeMap	1	1		00bdcbb0
+T3	signature	CEngineLocalDetailGenerator	1	1	engine/CEngineLocalDetailGenerator.h	00b59800
 T3	signature	CEngineLocalDetailObjectDef	1	1	engine/CEngineLocalDetailObjectDef.h	00477964
 T3	signature	CEngineManager	1	1	engine/CEngineManager.h	00640320
 T3	signature	CEngineMeshEffectOutlineSmooth	1	1		004c3000
@@ -1345,7 +1341,6 @@ T3	signature	CEngineSubPrimitiveAnimatedMesh	1	1	engine/CEngineSubPrimitiveAnima
 T3	signature	CEngineSubPrimitiveBase	1	1	engine/CEngineSubPrimitiveBase.h	00b98a50
 T3	signature	CEngineSubPrimitiveRepeatedStaticMesh	1	1	engine/CEngineSubPrimitiveRepeatedStaticMesh.h	00b98bc0
 T3	signature	CEngineSubPrimitiveStaticMesh	1	1	engine/CEngineSubPrimitiveStaticMesh.h	00b9cb10
-T3	signature	CEngineSurfaceCompositionManager	1	1	engine/CEngineSurfaceCompositionManager.h	00b2ae60
 T3	signature	CEngineVertexBufferPool	1	1	engine/CEngineVertexBufferPool.h	00bf3380
 T3	signature	CEngineWeatherRenderer	1	1	engine/CEngineWeatherRenderer.h	00b50c80
 T3	signature	CEngineWorldMap	1	1	engine/CEngineWorldMap.h	00b423f0
@@ -1453,7 +1448,6 @@ T3	signature	CThingFilter_NoiseCanBeHeardFromPosition	1	1		006a8240
 T3	signature	CThingSwitch	1	1	engine/CThingSwitch.h	0083bd80
 T3	signature	CThingTrackNode	1	1	engine/CThingTrackNode.h	00836da0
 T3	signature	CThreadedFileManager	1	1	engine/CThreadedFileManager.h	0098ebc0
-T3	signature	CTrack	1	1		00761f40
 T3	signature	CV_AssassinAttacksScript	1	1	engine/CV_AssassinAttacksScript.h	00e38290
 T3	signature	CV_BookCollectingScript	1	1	engine/CV_BookCollectingScript.h	00e54310
 T3	signature	CV_ChickenKickingScript	1	1		00e62830
@@ -1486,12 +1480,12 @@ T3	other	CTCInventoryTrade	11	12	engine/CTCInventoryTrade.h	0042cd3e 0042cd61 00
 T3	other	CUserProfileManager	11	11	engine/CUserProfileManager.h	00406770 004067b0 00406880 00407360 004075b0 00408360 00548570 00548670 005486b0 005486d0 005486f0
 T3	other	list	10	26		004046b0 0042b636 0042b677 004ba4e0 004db5bb 00655a2e 0065617d 008f9f50 0090b8e0 00a37940
 T3	other	CArray	9	13	engine/CArray.h	00410f30 004d18e0 006fd0b0 007ca160 009e7c70 00a73ae0 00ad5ce0 00ae83d0 00af7210
-T3	other	CBankFile	9	20	engine/CBankFile.h	009cbb80 009cbb90 009cbc20 009cc190 009cc1d0 009cc410 009cd850 009ce360 009cea70
 T3	other	CParticleEmitter	9	12	engine/CParticleEmitter.h	00aecf90 00aed020 00aed050 00aed1b0 00aed220 00aedca0 00aedcd0 00af0610 00af0650
 T3	other	CShaderRenderManager	9	9	engine/CShaderRenderManager.h	00988110 00988190 00988320 00988350 00988a20 00989bf0 0098a760 0098b230 0098b280
 T3	other	CTCInventoryBase	9	24		005bc4c0 005bc6ed 005bcae3 005bcf4c 005bcf51 005bd597 005bdb4d 005bdd39 005be119
 T3	other	Transfer	9	9		00411010 004110b0 00485b44 005806c4 00e257c0 00e75840 00e759f0 00eb65a0 00eb6750
 T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00a7fe70 00ae9970 00bed690
+T3	other	CBankFile	8	19	engine/CBankFile.h	009cbb80 009cbb90 009cbc20 009cc190 009cc1d0 009cc410 009ce360 009cea70
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
 T3	other	GetDef	8	18		0043ff30 005c0c99 006a3060 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
@@ -1726,7 +1720,6 @@ T3	other	CDynamicObjectHeap	1	2	engine/CDynamicObjectHeap.h	00b48e10
 T3	other	CEditBox	1	2		00540dd0
 T3	other	CEngineComponent	1	1	engine/CEngineComponent.h	00b59760
 T3	other	CEngineInternalPrimitiveBase	1	2	engine/CEngineInternalPrimitiveBase.h	00b8fee0
-T3	other	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b67780
 T3	other	CEngineManager	1	2	engine/CEngineManager.h	006404b0
 T3	other	CEngineOcclusionManager	1	3	engine/CEngineOcclusionManager.h	00b8d0b0
 T3	other	CEnginePrimitiveHandle	1	1	engine/CEnginePrimitiveHandle.h	0043f450

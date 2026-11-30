@@ -1,0 +1,20 @@
+== HEAD CEngineLocalDetailGenerator
+         0 | class CEngineLocalDetailGenerator
+         0 |   unsigned char[12] _pad00
+        12 |   struct CRetailVector<class CLocalDetailObjectCollectionType *> m_collectionTypes
+        12 |     class CLocalDetailObjectCollectionType ** first
+        16 |     class CLocalDetailObjectCollectionType ** last
+        20 |     class CLocalDetailObjectCollectionType ** end
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+
+== NEW
+         0 | class CEngineLocalDetailGenerator
+         0 |   unsigned char[12] _pad00
+        12 |   struct CRetailVector<class CLocalDetailObjectCollectionType *> m_collectionTypes
+        12 |     class CLocalDetailObjectCollectionType ** first
+        16 |     class CLocalDetailObjectCollectionType ** last
+        20 |     class CLocalDetailObjectCollectionType ** end
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+

@@ -1,4 +1,8 @@
-// C3DMeshObject::GetHelperPointPositionStatic(const CCharString&,unsigned long) -- transform a named helper's position by the object's matrix.
+// C3DMeshObject::GetHelperPointPositionStatic(const CCharString&,long) const -- transform a named helper's position by the object's matrix.
+// Leaf: ?GetHelperPointPositionStatic@C3DMeshObject@@QBE?AVC3DVector@@ABVCCharString@@J@Z
+// Naming (NF538, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?GetHelperPointPositionStatic@C3DMeshObject@@QBE?AVC3DVector@@ABVCCharString@@J@Z (const, long index),
+//   the spelling the landed 0x0076E2F0 binds here; engine/C3DMeshObject.h declares `C3DVector GetHelperPointPositionStatic(const
+//   CCharString&,long)const;` (mangles to the new self). Was ?GetHelperPointPositionStatic@C3DMeshObject@@QAE?AVC3DVector@@ABVCCharString@@K@Z.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail 0x00A361A0, 193 bytes. CRC(seed=0) 0x004014A0; mesh-stat GetHelperPoint 0x00A2E8C0.
 // PDB PositionMatrix starts +0x10; mesh stats counted pointer Data is +8. Empty string oracle 0x0129AAF4.
@@ -30,9 +34,9 @@ class C3DMeshObject { public:
     void* MeshInfo;
     CMeshPointer Mesh;
     float PositionMatrix[12];
-    C3DVector GetHelperPointPositionStatic(const CCharString&,unsigned long);
+    C3DVector GetHelperPointPositionStatic(const CCharString&,long) const;
 };
-C3DVector C3DMeshObject::GetHelperPointPositionStatic(const CCharString& name,unsigned long index)
+C3DVector C3DMeshObject::GetHelperPointPositionStatic(const CCharString& name,long index) const
 {
     const CCharStringNativeView& text=*reinterpret_cast<const CCharStringNativeView*>(&name);
     const C3DVector& position = Mesh->GetHelperPoint(CCRC::Calc(0,text.c_str(),text.length()),index)->Position;

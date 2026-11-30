@@ -1,0 +1,4 @@
+graded False ??0CEngineClothSimulationMeshBase@@QAE@PAVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z -> ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 236 236
+DEF ??0CEngineClothSimulationMeshBase@@QAE@PAVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z strong/code -> -
+DEF ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z - -> strong/code

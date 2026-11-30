@@ -58,16 +58,8 @@ double FABLE_FASTCALL GFGetTime();
 
 CCharString FABLE_FASTCALL GFIntToCharString(long value);
 
-// FableWin 02D8B9F0 constructs the pair from the two original morph fields.
-#if defined(_MSC_VER)
-__declspec(noinline)
-#endif
-inline unsigned long CEngineSurfaceCompositionManager::FindIndexInCompletedBank(const CEngineTextureMorph& morph) const
-{
-    const std::pair<long, long> key(morph.OriginalTextureIndex, morph.MorphID);
-    const CCharString name = GFIntToCharString(key.first) + "-" + GFIntToCharString(key.second);
-    return CompletedBankFile.FindIndexBySymbol(name);
-}
+// FindIndexInCompletedBank (NF538, NF536-4): declared by engine/CEngineSurfaceCompositionManager.h and called out of line; its body is
+// the landed row 0x00B2AE60 (retail's same TU), which defines it. This TU no longer carries a second (pick-any) copy of it.
 
 // Same-TU helper: native 0x00B2AEF0 and donor 0x02D8D590 prove the stores and scope.
 #if defined(_MSC_VER)

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?ClearGraphics@CStatBar@NPlayerGui@@UAEXXZ -> ?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ	00645f8d	0065431d	NF538 F3 unit 00645f8d (F536-8): slot 1 of ??_7CStatBar@NPlayerGui@@6B@ (retail 0x0125A738) emitted by 0x0065431D, re-derived from the new object (witness501s slots_obj / derive); old-spelling census: no landed object outside the unit emits ?ClearGraphics@CStatBar (17 census objects compiled at HEAD, llvm-nm: evidence/census)

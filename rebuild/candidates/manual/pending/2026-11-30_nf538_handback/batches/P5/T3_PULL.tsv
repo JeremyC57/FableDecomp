@@ -1,0 +1,2 @@
+batch	line	tag	address	action	note
+P5	-	T3_PORT_QUEUE / HEADER_QUEUE / HOLDS	-	none	no line names 0x00945B10, 0x009CD850 or 0x0070C590 in any column (0x0070E8B0, a binder P5 does not edit, has its own T3 line)

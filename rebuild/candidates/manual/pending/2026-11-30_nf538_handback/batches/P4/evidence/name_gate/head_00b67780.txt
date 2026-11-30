@@ -1,0 +1,5 @@
+00b67780 CEngineLandscapeRenderer::OnRegistedZSortingPatchRelocation MATCH
+FAIL 00b67780 self   split_fixable    ?OnReg@CEngineLandscapeRenderer@@QAEXIPAX@Z   [landed: ?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineLandscapeRenderer: #include "engine/CEngineLandscapeRenderer.h"
+FAIL LOCAL_CLASS Slot8: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

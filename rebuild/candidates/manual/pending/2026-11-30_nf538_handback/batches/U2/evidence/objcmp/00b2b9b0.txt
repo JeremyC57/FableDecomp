@@ -1,0 +1,11 @@
+graded True ?GetComposedSurface@CEngineSurfaceCompositionManager@@QAE_NAAVCGraphicFrame@@AAVCCompositeSurfaceInfo@@K_N@Z
+leaf_raw_equal True leaf_masked_equal True 971 971
+DEF ??0?$pair@JJ@std@@QAE@ABJ0@Z pickany/code -> -
+DEF ??_C@_01JOAMLHOP@?9?$AA@ pickany/data -> -
+DEF ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z pickany/code -> -
+UND ??1CCharString@@QAE@XZ head -
+UND ??H@YI?AVCCharString@@ABV0@0@Z head -
+UND ??H@YI?AVCCharString@@ABV0@PBD@Z head -
+UND ?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z head -
+UND ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z - new
+UND ?GFIntToCharString@@YI?AVCCharString@@J@Z head -

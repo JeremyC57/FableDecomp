@@ -1,0 +1,4 @@
+# leaf ?InitialisePointers@C3DMesh2@@AAEXKK@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany     36 leaf=n reach=n ??$ConstructElements@VC3DMeshMaterial@@@@YAXPAVC3DMeshMaterial@@K@Z
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??$ConstructElements@VC3DPrimitive2@@@@YAXPAVC3DPrimitive2@@K@Z

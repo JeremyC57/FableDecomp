@@ -1,0 +1,16 @@
+== HEAD CAnimateThing
+         0 | class CAnimateThing
+         0 |   char[100] _pad0
+       100 |   struct CAnimSetList DelayedCombinationAnims
+       100 |     CAnimSetNode * _M_node
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+
+== NEW
+         0 | class CAnimateThing
+         0 |   char[100] _pad0
+       100 |   struct CAnimSetList DelayedCombinationAnims
+       100 |     CAnimSetNode * _M_node
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+

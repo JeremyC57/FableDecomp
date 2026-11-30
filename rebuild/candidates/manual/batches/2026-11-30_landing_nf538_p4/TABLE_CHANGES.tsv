@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_ECChunkedFileRawDataChunk@@UAEPAXI@Z	00aa8d80	00aa8830	NF538 P4: ??_7CChunkedFileRawDataChunk@@6B@#0 slot pair emitted by 0x00AA8830 (unchanged from HEAD; witness501s slots_obj / derive: self, target agree_pdb), absent from the table (R495-2)
+add	?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ	00aa7740	00aa8830	NF538 P4: ??_7CChunkedFileRawDataChunk@@6B@#4 slot pair emitted by 0x00AA8830 (unchanged from HEAD; witness501s slots_obj / derive: self, target agree_pdb), absent from the table (R495-2)
+add	?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa77a0	00aa8830	NF538 P4: ??_7CChunkedFileRawDataChunk@@6B@#7 slot pair emitted by 0x00AA8830 (unchanged from HEAD; witness501s slots_obj / derive: self, target agree_pdb), absent from the table (R495-2)
+add	?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa7830	00aa8830	NF538 P4: ??_7CChunkedFileRawDataChunk@@6B@#8 slot pair emitted by 0x00AA8830 (unchanged from HEAD; witness501s slots_obj / derive: self, target agree_pdb), absent from the table (R495-2)

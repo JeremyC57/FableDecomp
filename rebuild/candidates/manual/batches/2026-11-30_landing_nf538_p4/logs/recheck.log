@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00643eb2   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00643eb2   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00643eb2   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00643eb2   RELOCATION_MATCH PASS   DrawBox
+006eabb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006eabb0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+006eabb0   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006eabb0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006eabb0   RELOCATION_MATCH PASS   UpdateAttackingCombatantSequenceResets
+00a361a0   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a361a0   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a361a0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00a361a0   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+00a361a0   RELOCATION_MATCH PASS   GetHelperPointPositionStatic
+00a4df10   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE C3DAnimFileObjectChunk (engine/C3DAnimFileObjectChunk.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE C3DAnimFileXSequenceChunk (engine/C3DAnimFileXSequenceChunk.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE CSimpleMemoryPool (engine/CSimpleMemoryPool.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE C3DAnimationSequenceData (engine/C3DAnimationSequenceData.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE C3DAnimationSequence (engine/C3DAnimationSequence.h)
+00a4df10   WARN SHARED_HEADER_AVAILABLE C3DAnimation2 (engine/C3DAnimation2.h)
+00a4df10   RELOCATION_MATCH PASS   ReadCompressedFileData
+00a896a0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE C3DMeshMaterial (engine/C3DMeshMaterial.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE C3DBone2 (engine/C3DBone2.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE C3DKeyframe (engine/C3DKeyframe.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE CMatrix4x4 (engine/CMatrix4x4.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a896a0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a896a0   RELOCATION_MATCH PASS   InitialisePointers
+00aa7950   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00aa7950   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa7950   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa7950   WARN STANDIN_LEAF ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z (catalog CChunkedFileSuperChunk::CountSubChunksOfType; names another function)
+00aa7950   MATCH            PASS   CountSubChunksOfType
+00aa8830   WARN RELOC_NAME: ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z -> 00aa7950 labelled 'CChunkedFileSuperChunk::CountSubChunksOfType'
+00aa8830   RELOCATION_MATCH PASS   ReadFromFile
+00b59c70   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailGenerator (engine/CEngineLocalDetailGenerator.h)
+00b59c70   WARN RELOC_NAME: ?InsertGrow@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEXPAPAVCLocalDetailObjectCollectionType@@ABQAV2@ABUSScalarTag@@K_N@Z -> 00b59f60 labelled 'std::vector::_M_insert_overflow'
+00b59c70   RELOCATION_MATCH PASS   RegisterObjectCollectionType
+00b67780   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00b67780   MATCH            PASS   OnRegistedZSortingPatchRelocation
+00b81ad0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b81ad0   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00b81ad0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b81ad0   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationMeshBase (engine/CEngineClothSimulationMeshBase.h)
+00b81ad0   RELOCATION_MATCH PASS   CEngineClothSimulationMeshBase
+
+WINS: 10
+  00643eb2 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z
+  006eabb0 RELOCATION_MATCH CCombatManager::?UpdateAttackingCombatantSequenceResets@CCombatManager@@AAEXAAUCCombatantInfo@@@Z
+  00a361a0 RELOCATION_MATCH C3DMeshObject::?GetHelperPointPositionStatic@C3DMeshObject@@QBE?AVC3DVector@@ABVCCharString@@J@Z
+  00a4df10 RELOCATION_MATCH C3DAnimation2::?ReadCompressedFileData@C3DAnimation2@@AAEXABVC3DAnimFileObjectChunk@@AAVCSimpleMemoryPool@@@Z
+  00a896a0 RELOCATION_MATCH C3DMesh2::?InitialisePointers@C3DMesh2@@AAEXKK@Z
+  00aa7950 MATCH CChunkedFileSuperChunk::?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z
+  00aa8830 RELOCATION_MATCH CChunkedFileSuperChunk::?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00b59c70 RELOCATION_MATCH CEngineLocalDetailGenerator::?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z
+  00b67780 MATCH CEngineLandscapeRenderer::?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z
+  00b81ad0 RELOCATION_MATCH CEngineClothSimulationMeshBase::??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z

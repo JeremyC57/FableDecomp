@@ -1,0 +1,5 @@
+NF538 R1: the expectation below is NF536's R1 EXPECT, carried unchanged (same row edit plus the inline ~CShape, which adds no binding). NF538 wrote this file AFTER its own u_R1 run (process slip); the run matched it: 0x00761F40 SPLIT_CLOSED -> agree_pdb, 0x007650D0 CHANGED (+1 witness, stays agree_pdb), 0 NEW_SPLIT, 32,226 -> 32,227.
+
+NF536 R1 tracker dry run (u_R1 v base1, same tree), stated before the run: 0x00761F40 split_fixable -> agree_pdb (its new self string-equals the
+spelling binder 0x007624E0 binds); slot target 0x007650D0 stays agree_pdb (+1 witness, ??_E folded to its ??_G self); 0x00764FC0 stays agree_pdb.
+0 NEW_SPLIT. agree_pdb 32,184 -> 32,185 (R1 alone).

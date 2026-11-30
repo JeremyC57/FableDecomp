@@ -1,0 +1,5 @@
+## set 0: 21 objects, duplicates 0 
+## set 1: 22 objects, duplicates 1 
+  DUP ?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z plant_00b67780.obj 00b67780.obj;
+## added by set 1: 1
+  NEWDUP ?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z plant_00b67780.obj 00b67780.obj;

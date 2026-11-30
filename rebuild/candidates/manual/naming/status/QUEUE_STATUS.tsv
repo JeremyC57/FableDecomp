@@ -2892,7 +2892,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3288	c678	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3289	c678	00a358f0	?GetPositionMatrixFromRHSet@C3DMeshObject@@SI?AVCMatrix3x4@@ABVCRightHandedSet@@@Z	partial	?GetMatrixFromRHSet@@YIABVC3DMatrix@@AAV1@ABVCRightHandedSet@@@Z
 3290	c678	00aa7540	??1CChunkedFileLoader@@UAE@XZ	closed	
-3291	c678	009cd850	?CloseEntries@CBankFile@@AAEXXZ	partial	InternalClose
+3291	c678	009cd850	?CloseEntries@CBankFile@@AAEXXZ	closed	
 3292	c678	00a60ce0	??1CChecksumCacheFile@@QAE@XZ	closed	
 3293	c678	00579435	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@@Z	partial	?Erase@CBankSymbolTree@@QAEXPAUNode@1@@Z || ?Erase@CNameToHandleMap@@QAEXPAUCSectionMapNode@@@Z || ?Erase@CRetailTree_009d2d00@@QAEXPAUnode@1@@Z || ?Erase@CRetailTree_erase00579435@@QAEXPAUnode@1@@Z || ?Erase@CSymbolTree@@QAEXPAUNode@1@@Z
 3294	c678	00a62ac0	??1CPackedUIntArray@@QAE@XZ	closed	
