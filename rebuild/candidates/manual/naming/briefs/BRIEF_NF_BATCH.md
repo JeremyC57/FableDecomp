@@ -1517,3 +1517,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     move onto the header.
   - **F535-3:** the three filter classes in shared group headers are declared there with the PDB spellings, so NF533-1's test passes for
     those rows.
+- **NF536 (2026-11-30; coordinator via the advisor):**
+  - **NF536-1: no.** R1 (0x00761F40 with slot 0 as the virtual dtor) holds: its object gains a 30-byte pick-any `??_GCShape` that reads
+    NEQ at 0x00764FC0 (63 bytes), and the NF532-4 rule fails it. How retail compiled the base dtor decides:
+    - **Inline in retail** (`~CShape`: three copies, no Ego_r out-of-line `??1`): the ctor's TU inlined it, so R1 is redone in NF532-1's
+      form (row-carried inline `~CShape`) by NF538.
+    - **Out of line in another TU** (0x0056E2D0 for the camera ctors 0x0056E330 / 0x0069DF80): the calling copy is real and retail's
+      linker discarded it, so no model change removes it. They stay held. Every such ctor port in P7 hits this. It needs a design item
+      before P7: owner-first resolution in the definer link, with a registry line per copy.
+  - **NF536-2: yes.** The CEnginePrimitiveManager ctors' slot pairs to the folded stand-in targets 0x00B38810 / 0x00B38820 stay out of the
+    table (R527-1, RHP25-5). Apply the destructor test before probing that family.
+  - **NF536-3:** three to four spellings at an already-split address is not a new split (NF529-3 concerned an agree_pdb address), but it
+    lands only when a landed object defines the new spelling and pk reads it EQ there (NF530-1). Nothing defines the CDraw ctors'
+    `?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@...` (0x00657037's self is the global,
+    allocator-less spelling). So 0x0064E1E4 / 0x0064E24F hold for 0x00657037's own respell, in one unit (HP28's unit correction).
+  - **NF536-4:** 0x00B2AE60 + 0x00B2B9B0 is one unit (NF538 item 2): pk the owner's copy, R491-6 if NEQ, else demote it or NF535-1's form.
+  - **At landing:** 0x00950A30 holds. R489-3: an enum comes from its engine header or holds, and the row models `EDragonState` locally,
+    although `engine/CAIStateGroup_JackDragon.h` defines it.

@@ -39,3 +39,14 @@ The hand-back is in `pending/2026-11-30_nf535_handback/`, and rulings NF535-1..5
 - **Re-witness (slot reader):** 0 missing pairs; controls 3 of 3, 2 of 2, 2 of 2, 10 of 10.
 - **T3:** none pulled. T3 lines 1448 (nf312) and 1466 (nf314) name G1 rows only in their reason text, and stay open.
 - **Closed:** the E2 HOLDS lines (0x00633BF0 / 0x00633CB0, 0x00A5C5C0, 0x009F2EC0 / 0x009F2F10) and HEADER_QUEUE F533-1 / NF531-3.
+
+## Addendum (coordinator, after landing)
+- **0x00830320's spellings:**
+  - Before: self `?IsAvailableForInteractionType@CThingAICreature@@QAE_NJ@Z`, plus the binder 0x006A7430's
+    `...@@QAE_NW4ECreatureInteractionType@@@Z`.
+  - After: one spelling, `?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z` (Ego_r + FableWin),
+    bound by 0x006A7430 and the self.
+  - What ties the name to the body: the binder 0x006A7430 (CThingFilter_IsAvailableForCreatureInteraction) calls this address. R499-2's
+    callee check failed it until the callee carried the PDB spelling, and both PDB sets have only this one spelling.
+- **T3 read in full:** nf312 (0x006689E0, the strong OverlappingSphere self duplicating 0x00669110's pick-any copy) and nf314 (0x0082D2D0;
+  0x00917A10 needs const plus `CDefPointer<const CSimBuildingDef>`) are not answered by G1's GetBoundingInfo respells. Both stay open.

@@ -142,3 +142,10 @@ nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link c
 00633bf0 00633cb0	NF533 C1h	the inline GetCurrentMode pick-any copy duplicates the landed strong 0x00633BE0 (link +2)	NF535 item 2	NF533 (closed: NF535 landing 2026-11-30)
 0050ef30	NF533 C2h	ten landed objects emit the self as pick-any; four read NEQ at 0x0050EF30: port those first (R491-6)	RHP5-9	NF533
 00a5c5c0	NF533 C2h	the landed 0x00A5C570 emits the self as a pick-any copy (EQ)	NF535 item 2	NF533 (closed: NF535 landing 2026-11-30)
+00761f40	NF536 R1	NF536-1: the ctor object gains a 30-byte pick-any ??_GCShape, NEQ v 63 at 0x00764FC0; redo with a row-carried inline ~CShape (NF532-1 form)	NF538 item 1	NF536-1
+0056e330 0069df80	NF536 item 1	NF536-1: ctor ports whose base dtor is out of line in another TU (0x0056E2D0) gain a base ??_G that retail's linker discarded; 0x0069DF80 also needs 0x0069E6E0 respelled (R527-1)	design item before P7 (owner-first definer-link resolution)	NF536-1
+00a763f0	NF536	bool operator== grades DIFFER 113 v 116 (F536-9)	header / port	NF536
+00b2ae60 00b2b9b0	NF536	NF536-4: 0x00B2B9B0 defines 0x00B2AE60's new self as a pick-any copy, so the strong self adds a link duplicate	NF538 item 2	NF536-4
+006a81f0 006a8240	NF535 F1h	0x00744FB0 emits both PDB selves as NEQ pick-any copies (129 v 79, 238 v 180)	NF537 item 1 (port 0x00744FB0 first, R491-6)	NF535
+0064e1e4 0064e24f	NF536 B1	NF536-3: the ctors bind a resize spelling no landed object defines (0x00657037 self is the global allocator-less spelling)	unit with 0x00657037's respell	NF536-3
+00950a30	NF536 B1	R489-3: the row models EDragonState locally though engine/CAIStateGroup_JackDragon.h defines it	port onto the header	NF536

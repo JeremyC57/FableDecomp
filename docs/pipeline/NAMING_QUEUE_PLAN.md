@@ -143,6 +143,7 @@ checks and rulings. In short:
 | 2026-11-30 | NF533 | naming (P6 / P4, klass >= CF) | 22 | nine CPlayer mode handlers + nine CThingFilter operators + four single-member ports; the easy families at CF and above are used up (452 screened, 363 passed, 22 gated); NF533-1..4 |
 | 2026-11-30 | NF534 | naming (held units, P6 below CF) | 8 | the CCameraPointModeBase unit (0x0056E2D0 drops a size pragma: NF534-1) and the NShape::CTrack unit, both held by NF532, plus 2 P6 retypes; screen 80 of 214 pass, 2 of 4 probes ported |
 | 2026-11-30 | NF535 | naming (explicit list, CF and above) | 39 (30 moves) | 15 filter retypes, three RHP5-9 EQ owner units, six GetBoundingInfo callers, ten PDB renames (10 of 10 probed); NF535-1..5 |
+| 2026-11-30 | NF536 | naming (explicit list, below CF) | 12 | two header ports + ten respells under NF533-1; 3 pulled at landing (resize definer, local enum); R1 and the camera ctors held (NF536-1: ctor ports gain base ??_G copies; P7 design item) |
 | 2026-11-30 | NF525 | naming / 3 | 9 | I2 + I3 (NF524) and P1 (port_onto_header calibration, 4 of 4); PORT_SCREEN: 532 pairs -> 322 candidates, 118 T3, 64 inherited_slot; R525-1..3 |
 | 2026-11-30 | NF527 | P2 (port_onto_header) | 19 | 16 Transferable* slot selves (16 of 28), 0x004B6AA0 / 0x009A6B70 singleton twins, 0x0043B570 opt-in; R527-1..3 |
 | 2026-11-30 | HP31 | header round | 11 | six header opt-ins; 11 of 11 attempted overrides (CTCDoor, CTCStockItem, CMap, CMenuEntry, CFrontEndButton, CTCGuard); HP31-1 / HP31-2 |

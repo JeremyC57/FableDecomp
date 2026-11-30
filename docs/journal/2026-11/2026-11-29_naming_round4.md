@@ -971,3 +971,8 @@ cause was a size-optimisation pragma on the destructor row 0x0056E2D0: without i
 **NF535 landed** (2026-11-30, NF535-1..5): 39 rows, 30 moves; agree_pdb 32,184 -> 32,214. It covered the 16 filter retypes (14 landed),
 three pick-any owner units under RHP5-9's EQ branch, the six GetBoundingInfo callers, and a 10-of-10 rename probe. The `CF` half is not
 exhausted, so NF537 continues it.
+
+**NF536 landed** (2026-11-30, NF536-1..4): 12 rows; agree_pdb 32,214 -> 32,226. Three rows were pulled at landing. A ctor port whose base
+destructor is out of line in another TU gains a base `??_G` copy that retail's linker discarded. The current rule cannot land such a row,
+and P7 needs a design item first: owner-first definer-link resolution. `land_all.sh` now writes `$S/LANDING_IN_PROGRESS`, and agents take
+no tracker base while it exists. NF538 took the slot below `CF`.
