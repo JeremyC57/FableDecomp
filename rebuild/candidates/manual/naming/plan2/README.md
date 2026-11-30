@@ -48,3 +48,12 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
 - **Result:** exactly those 106 moved, with 0 unexpected moves.
   - 1,245 of the 1,355 funclet rows wait on open parents.
   - agree_std 5,235 -> 5,341, and agree_pdb is unchanged at 32,081.
+
+## P0c run (2026-11-30, coordinator)
+- **Closed:** 157 T3 lines of kind port / standin_alias port / self respell / catalog. Each line still matches its tag, none of its
+  addresses is in OPEN.tsv, and none is in PLAN2's wrong-binder set.
+  - They are kept in `naming/T3_CLOSED_P0C.tsv`. The queue goes from 3,606 to 3,449 lines.
+  - Tracker: 0 status moves.
+- **What it freed:** 1 of the 118 T3-screened port_onto_header targets (NF525's screen plus NF527's 7).
+  - So the other 267 stale-candidate lines (debt, pick-any, cluster, identity kinds) are not worth a per-line read now.
+  - A T3 line that reappears as a binder is reopened.
