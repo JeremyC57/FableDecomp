@@ -114,3 +114,8 @@ rulings and applying table lines stay with the coordinator.
   - `witness501s.py`, the slot reader (`RV_A` = its work dir);
   - `relabel_tab.py` (`addr module name`, a catalog relabel);
   - `objeq.sh` (`OBJEQ_WORK` = a scratch dir).
+
+### Landing marker (2026-11-30)
+`land_all.sh` writes `$S/LANDING_IN_PROGRESS` when it starts. Agents take no tracker base while it exists: they read the working tree,
+and a landing changes it before it is committed. The coordinator moves the marker away (never `rm`) after the landing's commit, or after
+reverting a landing that was not committed.

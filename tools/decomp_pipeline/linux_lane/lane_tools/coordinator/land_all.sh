@@ -10,6 +10,9 @@ set -u
 L=$1; CLAIM=$2; BP=$3; BASE=$4; shift 4; RUNS="$@"
 D=tools/decomp_pipeline/linux_lane/lane_tools/coordinator; LC=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/land_check.py; AT=tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_table.py
 stop() { echo "STOPPED: $1"; exit 1; }
+# Marker (2026-11-30, NF533 / NF535): agents read the working tree, so a landing in progress (or one not yet committed or reverted) is
+# visible to them. The marker says "take no tracker base". The coordinator moves it away after the commit or the revert, not this script.
+printf 'landing %s (runs: %s) started %s\n' "$CLAIM" "$RUNS" "$(date -u +%FT%TZ)" > "$S/LANDING_IN_PROGRESS"
 ok() { grep -E "^(OK|NOTE|FAIL)" "$1" | cut -c1-240; grep -q "^STOPPED" "$1" && stop "$2 (see $1)"; return 0; }
 for r in $RUNS; do timeout 3600 python3 $LC pre $L/$r --claim $CLAIM --work $L/pre_$r --handback $L/handback > $L/pre_$r.log 2>&1; echo "== pre $r"; ok $L/pre_$r.log "pre $r"; done
 for r in $RUNS; do lb=$(echo $r | tr A-Z a-z); timeout 7200 python3 $LC land $L/$r ${BP}_$lb ${CLAIM,,}_$lb --work $L/land_$r > $L/land_$r.log 2>&1; echo "== land $r"; ok $L/land_$r.log "land $r"; done
