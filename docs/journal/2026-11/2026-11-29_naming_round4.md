@@ -877,3 +877,6 @@ agree_pdb unchanged at 31,996.
 - **`land_check.py` adopted** (tools commit) after its controls: it stops on a stale orig/, an open claim, a live lock, a changed payload,
   a missing orig/ file, a hex dump and a planted table line. HP27 was its first landing.
 - **HP28 launched.**
+
+**Owner, 2026-11-30:** "actually i liked the plan but not the third agent. decrease to 2 when the next finishes". The next agent to finish
+is not replaced. After that, keep one naming agent and one header agent.
