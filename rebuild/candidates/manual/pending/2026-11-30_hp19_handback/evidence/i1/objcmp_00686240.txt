@@ -1,0 +1,9 @@
+graded True ?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z
+leaf_raw_equal True leaf_masked_equal True 639 639
+DEF ?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ - -> pickany/code
+DEF ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z strong/code -> pickany/code
+UND ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z - new
+UND ?Lookup@CSymbolMap@@QBE_NABVCCharString@@PAJ@Z head -
+UND ?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ - new
+UND ?PeekNextItemType@CStringParser@@QAEJXZ head -
+BODY_DIFF ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z 135 135

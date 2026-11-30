@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf420	0x00686240	port	The row keeps a same-TU strong definition of CPersistTraits<float>::TransferIn 0x0040F7E0 (retail TU-mate, GOTCHAS 24l recipe), so its "Unable to find symbol " literal sits in a non-leaf section of the object; gates415.py accepts it only when the COMDAT SWAP equals retail. Drop the TU-mate copy when the TU is reassembled.

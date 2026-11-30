@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00686240   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00686240   WARN SHARED_HEADER_AVAILABLE CAppearanceModifierGraphics (engine/CAppearanceModifierGraphics.h)
+00686240   RELOCATION_MATCH PASS   TransferIn
+
+WINS: 1
+  00686240 RELOCATION_MATCH CPersistTraits<CAppearanceModifierGraphics::CEntry>::?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z

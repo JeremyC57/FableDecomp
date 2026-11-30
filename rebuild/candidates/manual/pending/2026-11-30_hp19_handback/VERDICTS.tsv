@@ -1,0 +1,6 @@
+address	unit	verdict	note
+00686240	hp19_transferin_686240	LANDED_READY	the float TransferIn copy pick-any EQ at 0x0040F7E0 (was strong NEQ); leaf raw-equal; strict 4 -> 2 lines; link 2 -> 1, added 0; tracker 0 moves; closes T3 nf420 and the RHP18-1 HOLDS line
+0057d8be	hp19_renown_binder	LANDED_READY	LowerBound copy EQ at 0x0040F020 (PASS26 opt-in above the size pragmas) + HP18's AddRenownChange respell; supersedes hp18_renown_binder; tracker 0x00437920 split_fixable -> agree_pdb
+00441b90	hp19_dsu_dtor	LANDED_READY	on CDrawBase IMPLICIT_DTOR + HANDLES and the DSU header; leaf raw-equal; strict HEADER_POLICY -> RELOCATION_MATCH; every copy EQ
+00442cc0	hp19_dsu_dtor	LANDED_READY	self stand-in -> FableWin ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z; catalog relabel; strict HEADER_POLICY -> RELOCATION_MATCH
+0043b570	-	HELD	try 1: every CDrawStatUpdates copy EQ, leaf raw-equal, but 11 sibling DeleteData copies EQ -> NEQ (63 v 23, reach y) on their one-line local models (R502-2)

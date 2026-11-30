@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0057d8be   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057d8be   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057d8be   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0057d8be   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0057d8be   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0057d8be   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057d8be   RELOCATION_MATCH PASS   AddRenown
+
+WINS: 1
+  0057d8be RELOCATION_MATCH CTCHeroStats::?AddRenown@CTCHeroStats@@QAEXJ@Z

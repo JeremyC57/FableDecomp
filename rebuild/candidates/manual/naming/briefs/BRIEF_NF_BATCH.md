@@ -1041,3 +1041,12 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - Read each binder's landed self first: vftable slot 0 suggests `??_G` rows with the destructor inlined, not C3's shape.
     - A one-source class identity (0x008ABAA0) goes last and needs a second source (the vftable its body stores, or its caller's slot
       in rtti-vtables-full.tsv).
+- **HP19 (2026-11-30; coordinator via the advisor):**
+  - **RHP19-1:** a destructor pair may land without a held sibling when the census of every landed emitter of its `??1` / `??_G` names
+    shows no pick-any NEQ copy (RHP5-9 as narrowed by RHP18-1).
+  - **RHP19-2:** a self that is in one PDB set (FableWin `??_GCDrawStatUpdates`) lands under the owner's one-PDB ruling with no
+    descriptive line. Its identity is read from its leaf: 0x00442CC0 calls `??1CDrawStatUpdates` = 0x00441B90.
+  - **RHP19-3:** 0x0043B570 ports on CDrawBase's retail branch (`_IMPLICIT_DTOR` + `_HANDLES`) after the 11 sibling drawers whose local
+    one-line models flip their DeleteData copies to NEQ move onto their real members.
+  - **Side effects of the shared-name rule** (0x00443080 standin -> agree_unverified) are not evidence. Such a row lands with a HOLDS
+    line and is identified on its own.

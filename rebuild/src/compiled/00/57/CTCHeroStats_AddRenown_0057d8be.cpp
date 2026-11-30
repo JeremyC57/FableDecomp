@@ -20,6 +20,15 @@
 // out-parameter GetInterface (the absent arm skips to the GUI call).
 // Layout: retail CTCHeroStats sits 8 bytes below the PDB: RenownLevel +0x70, RenownPointsInLevel +0x78,
 // RenownTotal +0x7C.
+// HP19 (2026-11-30, RHP18-4 / R502-2): CVectorMap.h is included before the size pragmas with the landed opt-in
+//   FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26 (as 0x005CD4C4 / 0x00832260 do): the explicit
+//   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound instance keeps the genuine generic body in the default (speed) mode, so the
+//   pick-any copy the forced-inline GetTC calls is retail 0x0040F020's body instead of a frame-pointer size-mode copy (a template
+//   instance takes the TU's mode at its end).
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26
+#include "engine/CVectorMap.h"
+
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -30,9 +39,6 @@ static inline void ClampMin(long& value, long minimum)
     if (value < minimum)
         value = minimum;
 }
-
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
 
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -66,7 +72,7 @@ public:
     static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
 };
 class CPlayerGui { public:
-    void SetRenownChange_00437920(long renown);      // 0x00437920
+    void AddRenownChange(long change);               // 0x00437920 Ego_r / FableWin ?AddRenownChange@CPlayerGui@@QAEXJ@Z (HP18: was the stand-in SetRenownChange_00437920)
 };
 
 class CTCBase
@@ -105,6 +111,6 @@ void CTCHeroStats::AddRenown(long renown)
         CTCOverheadDisplay* display;
         if (ParentThing->GetTC(TCI_OVERHEAD_DISPLAY, &display))
             display->AddRenownChange((float)renown);
-        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SetRenownChange_00437920(renown);
+        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().AddRenownChange(renown);
     }
 }

@@ -1,0 +1,6 @@
+## set 0: 22 objects, duplicates 2 
+  DUP ??1CCharString@@QAE@XZ 0099eae0.obj 0099f690.obj;
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z head_00686240.obj 00678760.obj;
+## set 1: 22 objects, duplicates 1 
+  DUP ??1CCharString@@QAE@XZ 0099eae0.obj 0099f690.obj;
+## added by set 1: 0

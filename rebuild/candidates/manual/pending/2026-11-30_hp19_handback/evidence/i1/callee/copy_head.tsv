@@ -1,0 +1,7 @@
+copyH	0040f7e0	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+copyH	0040f7e0	??H@YI?AVCCharString@@PBDABV0@@Z	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	closed	SELF
+copyH	0040f7e0	?Lookup@CSymbolMap@@QBE_NABVCCharString@@PAJ@Z	009e5170	-	split_fixable	NO_SELF
+copyH	0040f7e0	?PeekNextItemType@CStringParser@@QAEJXZ	009ba900	?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ	closed	DIFF_AT_LANDED
+copyH	0040f7e0	?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z	009baa90	-	closed	NO_SELF
+copyH	0040f7e0	?ReadAsFloat@CStringParser@@QAEMXZ	009ba650	-	closed	NO_SELF
+copyH	0040f7e0	?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ	009ba6f0	?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ	closed	SELF

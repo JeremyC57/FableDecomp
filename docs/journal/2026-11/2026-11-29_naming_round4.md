@@ -673,3 +673,14 @@ opt-ins; agree_pdb 31,903 -> 31,906.
   1. the CCreatureAction family census (table);
   2. the r449d NEQ count on the 68 rows;
   3. 0x006AFDE0's GetAirResistance `QAE` -> `QBE` respell.
+
+**HP19 landed** (2026-11-30; `batches/2026-11-30_landing_hp19_*`, rulings RHP19-1..3): 4 rows, no header; agree_pdb 31,907 -> 31,909.
+- 0x00686240's TransferIn copy goes pick-any EQ, so the last TransferIn link duplicate and nf420 close.
+- The 0x0057D8BE binder's LowerBound copy is EQ through the landed PASS26 opt-in, so 0x00437920 closes.
+- The CDrawStatUpdates destructor pair 0x00441B90 / 0x00442CC0 lands on the retail CDrawBase branch. 0x00442CC0 becomes the FableWin
+  `??_G`, under the owner's one-PDB ruling.
+- **Held: 0x0043B570.** 11 sibling drawers' DeleteData copies flip NEQ on that branch; HP20 ports them.
+- **HP20 launched** (beside NF513):
+  1. the 11-drawer table;
+  2. the first two drawers on their headers;
+  3. 0x0056FAD7 by the PASS26 LowerBound route.

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00441b90	ACCEPT	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ	HP19 item 3: the implicit-destructor sub-shape on the shared headers (CDrawBase IMPLICIT_DTOR + HANDLES, NPlayerGui_CDrawStatUpdates.h); 0x00442CC0 self -> FableWin ??_GCDrawStatUpdates; every DSU copy EQ
+00442cc0	ACCEPT	?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z	??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z	HP19 item 3: the implicit-destructor sub-shape on the shared headers (CDrawBase IMPLICIT_DTOR + HANDLES, NPlayerGui_CDrawStatUpdates.h); 0x00442CC0 self -> FableWin ??_GCDrawStatUpdates; every DSU copy EQ

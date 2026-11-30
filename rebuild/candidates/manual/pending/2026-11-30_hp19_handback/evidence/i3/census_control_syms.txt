@@ -1,0 +1,3 @@
+0043a570.obj D ??1?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@XZ
+0043a570.obj D ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+0043a570.obj D ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ

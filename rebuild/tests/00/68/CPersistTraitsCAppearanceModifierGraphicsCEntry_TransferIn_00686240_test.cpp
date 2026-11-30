@@ -2,6 +2,7 @@
 // its TU-mate float traits (0x0040F7E0's body) reports an unknown symbol as "Unable to find symbol " (retail 0x0122DFE8) + its name.
 // NF420 (2026-11-25): LINKED test -- it links the row object (the row function is declared here, not defined); the callees are defined
 // under the row's own spellings, so the test asserts the six fields and the error message; a mutated literal fails.
+// HP19 (2026-11-30): the float copy's callees respelled with the row (PeekNextItemType returning EParsedItemType, CSymbolMap::FindSymbol).
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -10,8 +11,9 @@ extern "C" char NF420TrapData[4096] = { 0 };
 template <class T> class CBasicString { public: char* PData; unsigned long StringLength; bool operator==(const char* text) const; };
 class CCharString { public: CBasicString<char>* PStringData; ~CCharString(); bool operator==(const char* text) const; };
 CCharString __fastcall operator+(const char* left, const CCharString& right);
-class CStringParser { public: long PeekNextItemType(); CCharString ReadAsSymbol(); CCharString ReadAsString(); float ReadAsFloat(); };
-class CSymbolMap { public: bool Lookup(const CCharString& name, long* value) const; };
+enum EParsedItemType { PARSED_ITEM_STRING = 2 };
+class CStringParser { public: EParsedItemType PeekNextItemType(); CCharString ReadAsSymbol(); CCharString ReadAsString(); float ReadAsFloat(); };
+class CSymbolMap { public: bool FindSymbol(const CCharString& name, long& value) const; };
 class CPersistContext { public: void* PDefinitionManager; CSymbolMap* PSymbolMap; void PersistError(const CStringParser& parser, const CCharString& message) const; };
 class CPersistTraitsSLONG { public: static void __fastcall TransferIn(CPersistContext& context, CStringParser& parser, long& value); };
 class CAppearanceModifierGraphics { public: struct CEntry { long Long00; float Float04; long Long08; long Long0C; float Float10; long Long14; }; };
@@ -29,10 +31,10 @@ template <> bool CBasicString<char>::operator==(const char* text) const { return
 static const char* kSyms[] = { "(", ",", ",", ",", ",", ",", ")" }; static int g_sym = 0, g_float = 0; static long g_next = 0;
 static CBasicString<char> g_symStr[8], g_nameStr; static char g_name[] = "MISSING";
 CCharString CStringParser::ReadAsSymbol() { CCharString r; g_symStr[g_sym].PData = (char*)kSyms[g_sym]; r.PStringData = &g_symStr[g_sym]; ++g_sym; return r; }
-long CStringParser::PeekNextItemType() { return g_float++ == 0 ? 2 : 0; }    // the first float is an unknown symbol
+EParsedItemType CStringParser::PeekNextItemType() { return (EParsedItemType)(g_float++ == 0 ? 2 : 0); }    // the first float is an unknown symbol
 CCharString CStringParser::ReadAsString() { CCharString r; g_nameStr.PData = g_name; r.PStringData = &g_nameStr; return r; }
 float CStringParser::ReadAsFloat() { return 1.5f; }
-bool CSymbolMap::Lookup(const CCharString&, long*) const { return false; }
+bool CSymbolMap::FindSymbol(const CCharString&, long&) const { return false; }
 void __fastcall CPersistTraitsSLONG::TransferIn(CPersistContext&, CStringParser&, long& value) { value = ++g_next * 10; }
 // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data
 // symbol reads a zeroed buffer.

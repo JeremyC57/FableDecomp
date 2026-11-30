@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?SetRenownChange_00437920@CPlayerGui@@QAEXJ@Z -> ?AddRenownChange@CPlayerGui@@QAEXJ@Z	00437920	0057d8be	HP19 item 2 (unit hp19_renown_binder, supersedes hp18_renown_binder): 0x0057D8BE now binds the PDB self of 0x00437920

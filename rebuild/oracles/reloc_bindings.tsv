@@ -6666,7 +6666,7 @@ __aullshr	00bfecf0	00779340
 ?IsActionListEmpty@CTCScriptedControl@@QBE_NXZ	007122c0	007e76b0
 ?g_pPlayerGui@@3PAVCPlayerGui@@A	013b8790	004a0220
 ?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	0057aad9	0057d8be
-?SetRenownChange_00437920@CPlayerGui@@QAEXJ@Z	00437920	0057d8be
+?AddRenownChange@CPlayerGui@@QAEXJ@Z	00437920	0057d8be
 ?UpgradeRenownLevel@CTCHeroStats@@QAEXXZ	0057cae9	0057d8be
 ?GetAbilityMoralityCostFactor@CTCInventoryAbilities@@QAEMW4EHeroAbility@@@Z	005edff7	005ee6bf
 ??1CThingList@N_004ab4f0@@QAE@XZ	004ab4f0	006c5e90

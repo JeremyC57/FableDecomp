@@ -1,0 +1,3 @@
+00441b90   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00441b90   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00441b90   HEADER_POLICY    -      ~CDrawStatUpdates

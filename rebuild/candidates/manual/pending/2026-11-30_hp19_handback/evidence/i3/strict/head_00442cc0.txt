@@ -1,0 +1,2 @@
+00442cc0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00442cc0   HEADER_POLICY    -      ScalarDeletingDtor_00442cc0

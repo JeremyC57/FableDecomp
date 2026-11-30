@@ -1,0 +1,2 @@
+00686240   RELOCATION_MATCH PASS   TransferIn
+  00686240 RELOCATION_MATCH CPersistTraits<CAppearanceModifierGraphics::CEntry>::?TransferIn@

@@ -1,0 +1,28 @@
+graded False ?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z -> ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??$_Destroy@PAJ@std@@YAXPAJ0@Z - -> pickany/code
+DEF ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z - -> pickany/code
+DEF ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z - -> pickany/code
+DEF ??$__destroy@PAJJ@std@@YAXPAJ00@Z - -> pickany/code
+DEF ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@J@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CDrawBase@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z strong/code -> -
+DEF ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z - -> pickany/code
+DEF ?deallocate@?$allocator@J@std@@QAEXPAJI@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z - -> pickany/code
+UND ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ head -
+UND _free - new

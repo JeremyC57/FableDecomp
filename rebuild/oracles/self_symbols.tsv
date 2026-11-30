@@ -7689,7 +7689,7 @@ address	symbol	status	leaf_given
 00686090	?ClearElements@CPointerVector@@QAEXXZ	MATCH	ClearElements
 006860f0	?_M_fill_assign@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z	RELOCATION_MATCH	?_M_fill_assign@
 00686200	?TransferIn@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableComponent
-00686240	?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z	RELOCATION_MATCH	?TransferIn@
+00686240	?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z
 006864c0	?StdList_InitEmpty_006864c0@@YIXPAUSListHead@@@Z	RELOCATION_MATCH	StdList_InitEmpty_006864c0
 00686690	?GetClassTypeName@CTCCreatureOpinionOfHero@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureOpinionOfHero@@UBE?AVCCharString@@XZ
 006866d0	?CTCCreatureOpinionOfHero_scalar_deleting_destructor@@YIPAXPAVCTCCreatureOpinionOfHero@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -28245,7 +28245,7 @@ address	symbol	status	leaf_given
 0073a9b0	??0CAnimEntryLite@NAnimationEntryBodge@@QAE@ABVCAnimationEntry@@@Z	RELOCATION_MATCH	??0CAnimEntryLite@NAnimationEntryBodge@@QAE@ABVCAnimationEntry@@@Z
 0087cd50	?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ
 00853120	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABVCThing@@0J@Z	RELOCATION_MATCH	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABVCThing@@0J@Z
-00442cc0	?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z	RELOCATION_MATCH	?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z
+00442cc0	??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z
 00443010	?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z	RELOCATION_MATCH	?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z
 00443080	?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z	RELOCATION_MATCH	?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z
 004c3360	?_Dest_val_SymbolPair@@YIXPAUSymbolPair@@0@Z	RELOCATION_MATCH	?_Dest_val_SymbolPair@@YIXPAUSymbolPair@@0@Z
@@ -28643,3 +28643,5 @@ address	symbol	status	leaf_given
 00439070	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 0064dd4d	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 00ca3ef0	@vorbis_invsq2explook@4	RELOCATION_MATCH	@vorbis_invsq2explook@4
+0057d8be	?AddRenown@CTCHeroStats@@QAEXJ@Z	RELOCATION_MATCH	?AddRenown@CTCHeroStats@@QAEXJ@Z
+00441b90	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ

@@ -5370,7 +5370,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00442cc0'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawStatUpdates'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442cc0.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442cc0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00442cc0_TEST PASS'

@@ -1,0 +1,8 @@
+leafH	0057d8be	?AddRenownChange@CTCOverheadDisplay@@QAEXM@Z	007b7cd0	-	closed	NO_SELF
+leafH	0057d8be	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	006869d0	-	closed	NO_SELF
+leafH	0057d8be	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats_Retail@@QBEMXZ	split_fixable	DIFF_AT_LANDED
+leafH	0057d8be	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	-	split_unknown	NO_SELF
+leafH	0057d8be	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	-	split_fixable	NO_SELF
+leafH	0057d8be	?SetRenownChange_00437920@CPlayerGui@@QAEXJ@Z	00437920	?AddRenownChange@CPlayerGui@@QAEXJ@Z	split_fixable	DIFF_AT_LANDED
+leafH	0057d8be	?UpgradeRenownLevel@CTCHeroStats@@QAEXXZ	0057cae9	?UpgradeRenownLevel@CTCHeroStats@@QAEXXZ	closed	SELF
+leafH	0057d8be	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	closed	SELF

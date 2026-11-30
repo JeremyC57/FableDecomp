@@ -1,0 +1,7 @@
+0043b570.obj D ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ
+0043b570.obj D ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z
+0043b570.obj D ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z
+00441b90.obj D ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ
+00441b90.obj D ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z
+00441b90.obj D ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z
+00442cc0.obj U ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ

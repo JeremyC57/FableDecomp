@@ -1,0 +1,2 @@
+address	symbol_old	symbol_new	note
+004437c0	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	landed stand-in (CTCMapwho_OnDie_004437c0.cpp, local T::Cleanup_00441b90); retail 0x004437C0 is the deleter Reset 0x00444590 stores (0x00441B90's identity comment); HP19's DeleteData copies pk EQ 23 v 23 there; Ego_r + FableWin both carry the name. Its binder line ?Destroy_004437c0@@YIXPAX@Z (witness 0x00444590) goes with it. Not edited by HP19

@@ -1,0 +1,159 @@
+ unit_1
+
+ Timestamp is 6b0cc6ba (Mon Nov 30 00:43:38 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 0000308fH .text                   CODE
+ 0002:00000000 000001deH .rdata                  DATA
+ 0002:000001de 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0001:00000000       ??0?$CPersistTraits@M@@QAE@XZ 10001000 f i 0040f7b0.obj
+ 0001:00000010       ?TransferIn@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z 10001010 f i 0040f7b0.obj
+ 0001:00000040       ??A?$CRetailVector@M@@QAEAAMJ@Z 10001040 f i 005663c0.obj
+ 0001:00000050       ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z 10001050 f   005663c0.obj
+ 0001:00000080       ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ 10001080 f i 005dc8b0.obj
+ 0001:00000090       ??1CStringParser@@UAE@XZ   10001090 f i 005dc8b0.obj
+ 0001:000000c0       ?Initialise@CAnimComponentCombatFlourishTargetOffset@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 100010c0 f   005dc8b0.obj
+ 0001:000001c0       ?Initialise@CAnimComponentStrikeSpeedMultiplier@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 100011c0 f   005dca60.obj
+ 0001:00000240       ?TransferIn@CPersistTraitsSLONG@@SIJAAVCPersistContext@@AAVCStringParser@@@Z 10001240 f i 006159a0.obj
+ 0001:00000250       ??0C2DVector@@QAE@MM@Z     10001250 f i 006159a0.obj
+ 0001:00000270       ??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ 10001270 f i 006159a0.obj
+ 0001:000002a0       ??1?$CPersistTraits@VCCharString@@@@QAE@XZ 100012a0 f i 006159a0.obj
+ 0001:000002b0       ??1CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ 100012b0 f i 006159a0.obj
+ 0001:000002c0       ??4CUIMiniMapMarker@CTCInventoryMap@@QAEAAV01@ABV01@@Z 100012c0 f i 006159a0.obj
+ 0001:00000300       ??0?$CPersistTraits@VCCharString@@@@QAE@XZ 10001300 f i 006159a0.obj
+ 0001:00000310       ??0?$CPersistTraits@J@@QAE@XZ 10001310 f i 006159a0.obj
+ 0001:00000320       ?Compare@?$CBasicString@D@@KIJPBD0@Z 10001320 f i 006159a0.obj
+ 0001:00000350       ??8?$CBasicString@D@@QBE_NPBD@Z 10001350 f i 006159a0.obj
+ 0001:00000370       ?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z 10001370 f i 006159a0.obj
+ 0001:00000390       ??8CCharString@@QBE_NPBD@Z 10001390 f i 006159a0.obj
+ 0001:000003d0       ?TransferIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z 100013d0 f   006159a0.obj
+ 0001:00000840       ??2@YAPAXIPAX@Z            10001840 f i 00678760.obj
+ 0001:00000850       ??0__true_type@std@@QAE@XZ 10001850 f i 00678760.obj
+ 0001:00000860       ?__copy_trivial@std@@YAPAXPBX0PAX@Z 10001860 f i 00678760.obj
+ 0001:00000890       ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 10001890 f i 00678760.obj
+ 0001:000008a0       ?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ 100018a0 f i 00678760.obj
+ 0001:000008b0       ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z 100018b0 f i 00678760.obj
+ 0001:00000940       ??0CReactionMatch@@QAE@W4EOpinionReactionType@@@Z 10001940 f i 00678760.obj
+ 0001:00000960       ??_GCReactionMatch@@UAEPAXI@Z 10001960 f i 00678760.obj
+ 0001:00000960       ??_ECReactionMatch@@UAEPAXI@Z 10001960 f i 00678760.obj
+ 0001:00000980       ??A?$CArray@M@@QAEAAMI@Z   10001980 f i 00678760.obj
+ 0001:00000990       ?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ 10001990 f i 00678760.obj
+ 0001:000009a0       ??0?$allocator@M@std@@QAE@XZ 100019a0 f i 00678760.obj
+ 0001:000009b0       ??1?$allocator@M@std@@QAE@XZ 100019b0 f i 00678760.obj
+ 0001:000009c0       ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ 100019c0 f i 00678760.obj
+ 0001:000009d0       ??0?$allocator@M@std@@QAE@ABV01@@Z 100019d0 f i 00678760.obj
+ 0001:000009e0       ?allocate@?$allocator@M@std@@QAEPAMIPBX@Z 100019e0 f i 00678760.obj
+ 0001:00000a00       ?deallocate@?$allocator@M@std@@QAEXPAMI@Z 10001a00 f i 00678760.obj
+ 0001:00000a20       ??0?$_List_iterator@PAVCReactionMatch@@U?$_Nonconst_traits@PAVCReactionMatch@@@std@@@std@@QAE@PAU_List_node_base@1@@Z 10001a20 f i 00678760.obj
+ 0001:00000a30       ?allocate@?$allocator@U?$_List_node@PAVCReactionMatch@@@std@@@std@@QAEPAU?$_List_node@PAVCReactionMatch@@@2@IPBX@Z 10001a30 f i 00678760.obj
+ 0001:00000a50       ?TransferIn@?$CPersistTraits@W4EOpinionReactionType@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EOpinionReactionType@@@Z 10001a50 f i 00678760.obj
+ 0001:00000a70       ?TransferIn@?$CPersistTraits@W4EOpinion@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EOpinion@@@Z 10001a70 f i 00678760.obj
+ 0001:00000a90       ??$__uninitialized_copy@M@std@@YAPAMPBM0PAMABU__true_type@0@@Z 10001a90 f i 00678760.obj
+ 0001:00000ac0       ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z 10001ac0 f i 00678760.obj
+ 0001:00000ad0       ??$fill_n@PAMIM@std@@YAPAMPAMIABM@Z 10001ad0 f i 00678760.obj
+ 0001:00000af0       ??ACOpinionSet@@QAEAAMJ@Z  10001af0 f i 00678760.obj
+ 0001:00000b00       ?get_allocator@?$vector@MV?$allocator@M@std@@@std@@QBE?AV?$allocator@M@2@XZ 10001b00 f i 00678760.obj
+ 0001:00000b10       ??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ 10001b10 f i 00678760.obj
+ 0001:00000b20       ?end@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE?AU?$_List_iterator@PAVCReactionMatch@@U?$_Nonconst_traits@PAVCReactionMatch@@@std@@@2@XZ 10001b20 f i 00678760.obj
+ 0001:00000b30       ??0?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z 10001b30 f i 00678760.obj
+ 0001:00000b40       ?_M_create_node@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@IAEPAU?$_List_node@PAVCReactionMatch@@@2@ABQAVCReactionMatch@@@Z 10001b40 f i 00678760.obj
+ 0001:00000b60       ??$__destroy@PAMM@std@@YAXPAM00@Z 10001b60 f i 00678760.obj
+ 0001:00000b70       ??$__uninitialized_fill_n@PAMIM@std@@YAPAMPAMIABMABU__true_type@0@@Z 10001b70 f i 00678760.obj
+ 0001:00000b90       ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z 10001b90 f i 00678760.obj
+ 0001:00000bd0       ?insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE?AU?$_List_iterator@PAVCReactionMatch@@U?$_Nonconst_traits@PAVCReactionMatch@@@std@@@2@U32@ABQAVCReactionMatch@@@Z 10001bd0 f i 00678760.obj
+ 0001:00000c10       ??$_Destroy@PAM@std@@YAXPAM0@Z 10001c10 f i 00678760.obj
+ 0001:00000c20       ??$uninitialized_fill_n@PAMIM@std@@YAPAMPAMIABM@Z 10001c20 f i 00678760.obj
+ 0001:00000c40       ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV01@@Z 10001c40 f i 00678760.obj
+ 0001:00000ca0       ??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ 10001ca0 f i 00678760.obj
+ 0001:00000cb0       ?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z 10001cb0 f i 00678760.obj
+ 0001:00000ce0       ??0?$vector@MV?$allocator@M@std@@@std@@QAE@IABMABV?$allocator@M@1@@Z 10001ce0 f i 00678760.obj
+ 0001:00000d40       ??1?$CArray@M@@QAE@XZ      10001d40 f i 00678760.obj
+ 0001:00000d50       ??1COpinionSet@@QAE@XZ     10001d50 f i 00678760.obj
+ 0001:00000d60       ??0?$CArray@M@@QAE@ABV0@@Z 10001d60 f i 00678760.obj
+ 0001:00000d80       ??0?$CArray@M@@QAE@I@Z     10001d80 f i 00678760.obj
+ 0001:00000db0       ??0COpinionSet@@QAE@XZ     10001db0 f i 00678760.obj
+ 0001:00000df0       ??0COpinionSet@@QAE@ABV0@@Z 10001df0 f i 00678760.obj
+ 0001:00000e10       ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z 10001e10 f i 00678760.obj
+ 0001:00000e40       ??_GCReactionMatch_Sphere@@UAEPAXI@Z 10001e40 f i 00678760.obj
+ 0001:00000e40       ??_ECReactionMatch_Sphere@@UAEPAXI@Z 10001e40 f i 00678760.obj
+ 0001:00000e60       ??1CReactionMatch_Sphere@@UAE@XZ 10001e60 f i 00678760.obj
+ 0001:00000e80       ?TransferIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z 10001e80 f   00678760.obj
+ 0001:00001c80       ?TransferIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVC2DVector@@@Z 10002c80 f   009e81e0.obj
+ 0001:00001f70       ?TransferIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVC3DVector@@@Z 10002f70 f   009e84d0.obj
+ 0001:00002310       ?ReferenceTransferInFloat@?A0x1474c425@@YAP8?$CPersistTraits@M@@AEXAAVCPersistContext@@AAVCStringParser@@AAM@ZXZ 10003310 f   0040f7e0.obj
+ 0001:00002320       ??0CDefString@@QAE@XZ      10003320 f i 00816000.obj
+ 0001:00002330       ??0?$CPersistTraits@VCDefString@@@@QAE@XZ 10003330 f i 00816000.obj
+ 0001:00002340       ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 10003340 f   00816000.obj
+ 0001:00002490       ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z 10003490 f   00816150.obj
+ 0001:00002630       ?end@CSymbolVectorMap@@QBEPAUSSymbolPair@@XZ 10003630 f i 009e5170.obj
+ 0001:00002640       ?Find@CSymbolVectorMap@@QBEPAUSSymbolPair@@ABVCCharString@@@Z 10003640 f i 009e5170.obj
+ 0001:00002670       ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z 10003670 f   009e5170.obj
+ 0001:000026c0       ??0CParsedItem@@QAE@XZ     100036c0 f i 009ba900.obj
+ 0001:000026d0       ??1CParsedItem@@QAE@XZ     100036d0 f i 009ba900.obj
+ 0001:000026e0       ?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ 100036e0 f   009ba900.obj
+ 0001:00002750       ?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z 10003750 f   009baa90.obj
+ 0001:00002800       ??0CCharStringData@@QAE@PBD@Z 10003800 f i 0099f690.obj
+ 0001:00002820       ??0CCharStringData@@QAE@PBDK@Z 10003820 f i 0099f690.obj
+ 0001:00002850       ??0CCharString@@QAE@ABV0@@Z 10003850 f i 0099f690.obj
+ 0001:00002890       ??1CCharString@@QAE@XZ     10003890 f i 0099f690.obj
+ 0001:000028a0       ?AllocStringData@CCharString@@QAEPAVCCharStringData@@PBDJ@Z 100038a0 f i 0099f690.obj
+ 0001:00002900       ??0CCharString@@QAE@PBDJ@Z 10003900 f i 0099f690.obj
+ 0001:00002940       ??H@YI?AVCCharString@@PBDABV0@@Z 10003940 f   0099f690.obj
+ 0001:000029e0       ?IsFloat@CParsedItem@@QBE_NXZ 100039e0 f i 009ba650.obj
+ 0001:000029f0       ?IsInteger@CParsedItem@@QBE_NXZ 100039f0 f i 009ba650.obj
+ 0001:00002a00       ?GetFloat@CParsedItem@@QBEMXZ 10003a00 f i 009ba650.obj
+ 0001:00002a10       ?GetInteger@CParsedItem@@QBEJXZ 10003a10 f i 009ba650.obj
+ 0001:00002a20       ?ReadAsFloat@CStringParser@@QAEMXZ 10003a20 f   009ba650.obj
+ 0001:00002ac0       ?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ 10003ac0 f   009ba6f0.obj
+ 0001:00002b60       ?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ 10003b60 f   009ba790.obj
+ 0001:00002c00       ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z 10003c00 f   009e2590.obj
+ 0001:00002e10       ?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z 10003e10 f   new_00686240.obj
+ 0002:00000000       ??_C@_01IHBHIGKO@?0?$AA@   10005000     005dc8b0.obj
+ 0002:00000002       ??_C@_00CNPNBAHC@?$AA@     10005002     005dc8b0.obj
+ 0002:00000004       ??_C@_01PKGAHCOL@?$CJ?$AA@ 10005004     006159a0.obj
+ 0002:00000008       ??_C@_01ODHLEDKK@?$CI?$AA@ 10005008     006159a0.obj
+ 0002:0000000c       ??_C@_0BH@MMJLNBA@Unable?5to?5find?5symbol?5?$AA@ 1000500c     00678760.obj
+ 0002:00000024       ??_7CReactionMatch@@6B@    10005024     00678760.obj
+ 0002:00000038       ??_7CReactionMatch_Sphere@@6B@ 10005038     00678760.obj
+ 0002:0000004c       ??_C@_0DA@MAMNFMOD@Unknown?5command?5for?5TOpinionTran@ 1000504c     00678760.obj
+ 0002:0000007c       ??_C@_0BO@PCPGLIOF@was?5not?5expecting?5matchtype?5?8?$AA@ 1000507c     00678760.obj
+ 0002:0000009c       ??_C@_02LBCDGDGL@?8?$CB?$AA@ 1000509c     00678760.obj
+ 0002:000000a0       ??_C@_0BB@MLKDEEMH@SecondaryCentred?$AA@ 100050a0     00678760.obj
+ 0002:000000b4       ??_C@_09PGGKEDN@Secondary?$AA@ 100050b4     00678760.obj
+ 0002:000000c0       ??_C@_07NLGIMFEN@Pyramid?$AA@ 100050c0     00678760.obj
+ 0002:000000c8       ??_C@_06EBIKFLGO@MRBlob?$AA@ 100050c8     00678760.obj
+ 0002:000000d0       ??_C@_06JBMJMGAL@Sphere?$AA@ 100050d0     00678760.obj
+ 0002:000000d8       ??_C@_04CKMLGLIA@?4Add?$AA@ 100050d8     00678760.obj
+ 0002:000000e0       ??_C@_0BO@KIAJPMHB@Unknown?5command?5for?5C2DCoordF?$AA@ 100050e0     009e81e0.obj
+ 0002:00000100       ??_C@_09HLAANOPG@C2DCoordF?$AA@ 10005100     009e81e0.obj
+ 0002:0000010c       ??_C@_0BA@FNGFOCIB@Unknown?5entry?5?8?$AA@ 1000510c     009e81e0.obj
+ 0002:0000011c       ??_C@_0P@FPGABMEM@?8?5in?5C2DCoordF?$AA@ 1000511c     009e81e0.obj
+ 0002:0000012c       ??_C@_01NFFPALBN@Y?$AA@    1000512c     009e81e0.obj
+ 0002:00000130       ??_C@_01MMEEDKFM@X?$AA@    10005130     009e81e0.obj
+ 0002:00000134       ??_C@_01LFCBOECM@?4?$AA@   10005134     009e81e0.obj
+ 0002:00000138       ??_C@_0BO@LPHCOIDC@Unknown?5command?5for?5C3DCoordF?$AA@ 10005138     009e84d0.obj
+ 0002:00000158       ??_C@_09GMHLMKLF@C3DCoordF?$AA@ 10005158     009e84d0.obj
+ 0002:00000164       ??_C@_0O@FNLHEDKL@?5in?5C3DCoordF?$AA@ 10005164     009e84d0.obj
+ 0002:00000174       ??_C@_01POHCFINO@Z?$AA@    10005174     009e84d0.obj
+ 0002:00000178       ??_C@_0M@PMAPIENO@?5?3?5error?5?3?5?$AA@ 10005178     009baa90.obj
+ 0002:00000184       __real@00000000            10005184     009ba650.obj
+ 0002:00000188       ??_C@_0BE@JCONHCEG@Error?5parsing?5float?$AA@ 10005188     009ba650.obj
+ 0002:0000019c       ??_C@_0BF@CDIHJKFC@Error?5parsing?5string?$AA@ 1000519c     009ba6f0.obj
+ 0002:000001b4       ??_C@_0BF@EIJOLNCC@Error?5parsing?5symbol?$AA@ 100051b4     009ba790.obj
+ 0002:000001cc       ??_C@_02GPIOPFAK@?$DO?$DO?$AA@ 100051cc     009e2590.obj
+ 0002:000001d0       ??_C@_02FODMEDOG@?$DM?$DM?$AA@ 100051d0     009e2590.obj
+ 0002:000001d4       ??_C@_01JOAMLHOP@?9?$AA@   100051d4     009e2590.obj
+ 0002:000001d8       ??_C@_01MIFGBAGJ@?$CL?$AA@ 100051d8     009e2590.obj
+ 0002:000001dc       ??_C@_01DNKMNLPK@?$HM?$AA@ 100051dc     009e2590.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

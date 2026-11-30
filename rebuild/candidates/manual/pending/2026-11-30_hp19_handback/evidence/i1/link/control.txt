@@ -1,0 +1,7 @@
+## set 0: 22 objects, duplicates 1 
+  DUP ??1CCharString@@QAE@XZ 0099eae0.obj 0099f690.obj;
+## set 1: 23 objects, duplicates 2 
+  DUP ??1CCharString@@QAE@XZ 0099eae0.obj 0099f690.obj;
+  DUP ?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z 00686240_new_copy.obj new_00686240.obj;
+## added by set 1: 1
+  NEWDUP ?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z 00686240_new_copy.obj new_00686240.obj;

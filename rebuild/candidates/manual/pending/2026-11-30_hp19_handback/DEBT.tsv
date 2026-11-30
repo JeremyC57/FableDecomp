@@ -1,0 +1,6 @@
+class	address	kind	ruling	note
+CPersistTraits<float>	00686240	body_text_copy	RHP7-4	the row carries a text copy of engine/CPersistTraits.h FLOAT_TRANSFERIN_BODY over its local CStringParser / CCharString models (pick-any, EQ at 0x0040F7E0); it goes when the row ports onto CStringParser.h / fable_string.h and takes the header body (the 0x00816000 / 0x00816150 debt line's twin)
+CPersistTraits<CAppearanceModifierGraphics::CEntry>	00686240	strict_header_policy_both	RHP6-1	strict HEADER_POLICY HEAD and new; 4 lines -> 2 (CStringParser, CAppearanceModifierGraphics); the CSymbolMap / CPersistContext lines gone
+CTCHeroStats	0057d8be	strict_header_policy_both	RHP6-1	the same six lines HEAD and new (CHeroStatsDef, CGameDefinitionManager, CTBaseSingletonNoDefaultAlloc, CPlayerGui, CTCBase, CTCHeroStats)
+CThing	0057d8be	neq_pickany_not_leafref	RHP6-4	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z NEQ at 0x004118C0 (12 B), pick-any, not leaf-referenced, identical at HEAD
+NPlayerGui::CDrawStatUpdates	0043b570	neq_pickany_not_leafref	RHP6-4	0x0043B570's HEAD object keeps a 5 B pick-any ??1CDrawStatUpdates copy (NEQ v 0x00441B90's 67 B, reach n); it goes when 0x0043B570 ports (try 1 makes it EQ)

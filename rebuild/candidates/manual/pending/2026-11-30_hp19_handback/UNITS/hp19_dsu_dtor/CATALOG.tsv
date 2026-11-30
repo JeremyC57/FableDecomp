@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00442cc0	NPlayerGui::CDrawStatUpdates::`scalar deleting destructor'	NPlayerGui::CDrawStatUpdates	unit hp19_dsu_dtor: the auto-re-candidates name was _global::ScalarDeletingDtor_00442cc0 and the catalog Module _global (the siblings 0x00442D50 / 0x004430F0 form); the source file keeps its name (RHP6-7)

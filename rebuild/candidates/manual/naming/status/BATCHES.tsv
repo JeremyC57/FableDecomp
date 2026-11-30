@@ -46,7 +46,6 @@ T1	standin_alias	GFSerialiseVectorBinaryIn	4	4		00463f9c 0046caf4 00472123 004e8
 T1	standin_alias	C3DAnimationUtil	3	4		00c56d30 00c573e0 00c72600
 T1	standin_alias	CAIStateGroupBase	3	2	engine/CAIStateGroupBase.h	008fd288 0097d580 0097ec00
 T1	standin_alias	CMesh	3	1		01249f6c 01249f74 01249f9c
-T1	standin_alias	CPlayerGui	3	3	engine/CPlayerGui.h	00437800 00437920 0043a2a0
 T1	standin_alias	CQuestManager	3	1	engine/CQuestManager.h	004af610 004b0c80 004b0d30
 T1	standin_alias	CTCCombat	3	1	engine/CTCCombat.h	007339e0 00736590 00736760
 T1	standin_alias	CTCHeroOpinionDeedLog	3	1	engine/CTCHeroOpinionDeedLog.h	006c5920 006c59e0 006c5f80
@@ -65,6 +64,7 @@ T1	standin_alias	CItem	2	2	engine/CItem.h	005bd82e 005c08e6
 T1	standin_alias	CMap	2	1	engine/CMap.h	01272524 0127252c
 T1	standin_alias	CMapInfo	2	2	engine/CMapInfo.h	005110b0 00513bf0
 T1	standin_alias	CMorphingSprite	2	1	engine/CMorphingSprite.h	0124a46c 0124a49c
+T1	standin_alias	CPlayerGui	2	2	engine/CPlayerGui.h	00437800 0043a2a0
 T1	standin_alias	CTCCarrying	2	2	engine/CTCCarrying.h	006a22d0 006a2520
 T1	standin_alias	CTCDoor	2	1	engine/CTCDoor.h	007308f0 00730f90
 T1	standin_alias	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d8170 006d83b0
@@ -5944,7 +5944,6 @@ T3	shared name (2 addresses)	CConsoleCommand	2	2		006bbee0 009efff0
 T3	shared name (2 addresses)	CDualArrayRecord	2	2		007f3de0 0090ba20
 T3	shared name (2 addresses)	CEngineInternalPrimitive2DStaticMesh	2	2	engine/CEngineInternalPrimitive2DStaticMesh.h	00a606c0 00a60860
 T3	shared name (2 addresses)	CEngineInternalPrimitive2DViewport	2	2	engine/CEngineInternalPrimitive2DViewport.h	00af70d0 00af7170
-T3	shared name (2 addresses)	CLandscapeBackgroundPatch	2	2	engine/CLandscapeBackgroundPatch.h	00442cc0 00443080
 T3	shared name (2 addresses)	CRecordWithEntryList	2	2		00443190 004431c0
 T3	shared name (2 addresses)	CRegion	2	2	engine/CRegion.h	0059ab5f 005b1546
 T3	shared name (2 addresses)	CRetailTree_erase0047c6a0	2	2		0048d6e0 0048d770

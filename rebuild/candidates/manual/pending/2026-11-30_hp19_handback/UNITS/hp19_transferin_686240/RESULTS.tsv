@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00686240	ACCEPT	?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z	?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z	HP19 item 1 (RHP18-1): the same-TU float TransferIn copy on the shared CPersistContext.h / CSymbolMap.h (HP18_DECLS), pick-any and EQ at 0x0040F7E0 (was strong NEQ); leaf raw-equal; the linked test respelled with the row
