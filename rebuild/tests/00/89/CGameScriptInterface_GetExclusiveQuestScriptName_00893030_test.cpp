@@ -14,7 +14,7 @@ public:
 class CQuestManager
 {
 public:
-    const CCharString& GetActiveExclusiveQuestName();
+    const CCharString& GetActiveExclusiveQuestName() const;   // NF558: const, as the row (Ego_r / FableWin QBE)
 
     const CCharString* m_Result;
 };
@@ -33,9 +33,9 @@ template<class T> CCountedPointer<T> CTBaseSingletonNoDefaultAlloc<T>::PClass;
 static CQuestManager* g_ObservedManager;
 static unsigned long g_CallCount;
 
-const CCharString& CQuestManager::GetActiveExclusiveQuestName()
+const CCharString& CQuestManager::GetActiveExclusiveQuestName() const
 {
-    g_ObservedManager = this;
+    g_ObservedManager = const_cast<CQuestManager*>(this);
     ++g_CallCount;
     return *m_Result;
 }

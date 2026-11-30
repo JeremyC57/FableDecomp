@@ -1,0 +1,4 @@
+graded True ?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z
+leaf_raw_equal True leaf_masked_equal True 11 11
+UND ?CopyBackBufferToTexture@CDisplayManager@@QAE_NJ@Z head -
+UND ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z - new

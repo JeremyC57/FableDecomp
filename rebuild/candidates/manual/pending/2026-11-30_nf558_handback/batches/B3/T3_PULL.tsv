@@ -1,0 +1,4 @@
+tag	address	line	action	note
+nf340	0x0040F020	2851	pull_and_restore	names a relocation target of 0x008A0B10 / 0x00895ED0 (LowerBound 0x0040F020, the pair unchanged: callee_diff empty); restore unchanged
+nf435	family	3385	pull_and_restore	names 0x0040F020 (the CThing::Components LowerBound split), an unchanged relocation target of both pilots; restore unchanged
+nf301	0x004498C0	480	pull_and_restore	the binder list names 0x00449970 (CPlayerManager::GetMainPlayer), an unchanged relocation target of 0x00895ED0; restore unchanged

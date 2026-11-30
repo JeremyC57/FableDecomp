@@ -1,0 +1,6 @@
+00893030 CGameScriptInterface::GetExclusiveQuestScriptName RELOCATION_MATCH
+OK   004b0540 +7     split_fixable    ?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ   [landed: ?GetActiveExclusiveQuestName@CQuestManager@@QAEABVCCharString@@XZ]
+OK   00893030 self   agree_pdb        ?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ
+OK   013b89fc +2     split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A   [landed: ?g_pQuestManager@@3PAUCQuestManager_Retail@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CQuestManager: #include "engine/CQuestManager.h"
+NAME_GATE FAIL (1)

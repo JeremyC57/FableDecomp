@@ -99659,7 +99659,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bd890'
-        Module = '_gapscan'
+        Module = 'CMusicManager'
         Source = '00/6b/gapscan_sub006bd890_006bd890.cpp'
         TestSource = '00/6b/gapscan_sub006bd890_006bd890_test.cpp'
         PassPattern = 'PASS_006bd890'

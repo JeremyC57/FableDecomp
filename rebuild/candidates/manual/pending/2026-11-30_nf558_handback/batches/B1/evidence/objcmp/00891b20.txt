@@ -1,0 +1,4 @@
+graded True ?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+UND ?AddCounter_0064f93f@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z head -
+UND ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z - new

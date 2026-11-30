@@ -1,0 +1,5 @@
+008901e0 CGameScriptInterface::DisplacementMonochromeEffectColourFadeOut RELOCATION_MATCH
+DEBT 006b8390 +d     agree_unverified ?Effect_ColourFadeOut@@YIPAXPAX0HHH@Z
+FAIL 008901e0 self   agree_unverified ?CGameScriptInterface_DisplacementMonochromeEffectColourFadeOut@@YIPAXPAX0HHH@Z
+FAIL RELOC_NAME: ?Effect_ColourFadeOut@@YIPAXPAX0HHH@Z -> 006b8390 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+NAME_GATE FAIL (2)

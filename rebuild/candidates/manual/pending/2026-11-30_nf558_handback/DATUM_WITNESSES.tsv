@@ -1,0 +1,2 @@
+row	datum_target	symbol	row_sha1	note
+00892030	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	889b5736ff5b24211b816fdb1243f109cab6eacb	NF558 B1: the new 0x00892030 object reads 0x013B8790 as the tabled PClass spelling (table witness 0x004B0B90; rederive: no NEWPAIR); its old ?g_obj@@3PAUCObj@@A line is deleted (TABLE_CHANGES), so this row is a second witness of the PClass pair (GOTCHAS 2026-11-29 / R501-1); sha1 of batches/B1/rows/00892030.cpp

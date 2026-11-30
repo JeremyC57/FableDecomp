@@ -1,0 +1,7 @@
+00891310 CGameScriptInterface::CacheMusicSet RELOCATION_MATCH
+DEBT 006bd890 +7     agree_unverified ?CacheMusicSet@CMusicTarget@@QAEXW4EMusicSetType@@@Z
+OK   00891310 self   agree_pdb        ?CacheMusicSet@CGameScriptInterface@@UBEXW4EMusicSetType@@@Z
+FAIL RELOC_NAME: ?CacheMusicSet@CMusicTarget@@QAEXW4EMusicSetType@@@Z -> 006bd890 labelled 'sub_006bd890'
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL LOCAL_CLASS CMusicTarget: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

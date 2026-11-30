@@ -1,0 +1,5 @@
+graded True ?CacheMusicSet@CGameScriptInterface@@UBEXW4EMusicSetType@@@Z
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ?GetMusicManager@CWorld@@QAEAAVCMusicManager@@XZ - -> pickany/code
+UND ?CacheMusicSet@CMusicManager@@QAEXJ@Z - new
+UND ?CacheMusicSet@CMusicTarget@@QAEXW4EMusicSetType@@@Z head -

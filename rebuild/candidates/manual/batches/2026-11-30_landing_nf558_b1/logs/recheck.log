@@ -1,0 +1,26 @@
+addr       parity           behav  name
+006bd890   MATCH            PASS   sub_006bd890
+0088e4c0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0088e4c0   WARN RELOC_NAME: ?EndFadeScreen@CGameScriptInterface@@IAEXXZ -> 006e7270 labelled '_global::Forward_EndScreenFadeOut_via0xc_006e7270'
+0088e4c0   RELOCATION_MATCH PASS   FadeScreenIn
+008901e0   WARN RELOC_NAME: ?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z -> 006b8390 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+008901e0   RELOCATION_MATCH PASS   DisplacementMonochromeEffectColourFadeOut
+00891310   WARN RELOC_NAME: ?CacheMusicSet@CMusicManager@@QAEXJ@Z -> 006bd890 labelled 'sub_006bd890'
+00891310   RELOCATION_MATCH PASS   CacheMusicSet
+00891b20   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00891b20   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00891b20   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00891b20   RELOCATION_MATCH PASS   AddQuestInfoTimer
+00892030   WARN RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+00892030   RELOCATION_MATCH PASS   MiniMapRemoveAllMarkers
+00893030   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00893030   RELOCATION_MATCH PASS   GetExclusiveQuestScriptName
+
+WINS: 7
+  006bd890 MATCH _gapscan::?CacheMusicSet@CMusicManager@@QAEXJ@Z
+  0088e4c0 RELOCATION_MATCH CGameScriptInterface::?FadeScreenIn@CGameScriptInterface@@UAEXXZ
+  008901e0 RELOCATION_MATCH CGameScriptInterface::?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z
+  00891310 RELOCATION_MATCH CGameScriptInterface::?CacheMusicSet@CGameScriptInterface@@UBEXW4EMusicSetType@@@Z
+  00891b20 RELOCATION_MATCH CGameScriptInterface::?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z
+  00892030 RELOCATION_MATCH CGameScriptInterface::?MiniMapRemoveAllMarkers@CGameScriptInterface@@UBEXXZ
+  00893030 RELOCATION_MATCH CGameScriptInterface::?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ

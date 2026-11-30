@@ -1,0 +1,16 @@
+HEAD 00893030   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NEW  00893030   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+HEAD 0088e4c0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+NEW  0088e4c0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+HEAD 00891b20   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+HEAD 00891b20   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+HEAD 00891b20   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+NEW  00891b20   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+NEW  00891b20   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+NEW  00891b20   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+HEAD 00892030   WARN RELOC_NAME: ?g_obj@@3PAUCObj@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+NEW  00892030   WARN RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+HEAD 008901e0   WARN RELOC_NAME: ?Effect_ColourFadeOut@@YIPAXPAX0HHH@Z -> 006b8390 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+NEW  008901e0   WARN RELOC_NAME: ?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z -> 006b8390 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+HEAD 00891310   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+NEW  00891310   WARN RELOC_NAME: ?CacheMusicSet@CMusicManager@@QAEXJ@Z -> 006bd890 labelled 'sub_006bd890'

@@ -1,0 +1,7 @@
+00892030 CGameScriptInterface::MiniMapRemoveAllMarkers RELOCATION_MATCH
+OK   00437ce0 +7     split_fixable    ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ   [landed: ?GetMiniMapDisplay@CGameUI@@QAEPAVCMiniMapDisplay@@J@Z,?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ,@get_sub@4]
+OK   0082a300 +e     split_fixable    ?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ   [landed: @sub_method@4]
+OK   00892030 self   agree_pdb        ?MiniMapRemoveAllMarkers@CGameScriptInterface@@UBEXXZ
+OK   013b8790 +2     split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+NAME_GATE FAIL (1)

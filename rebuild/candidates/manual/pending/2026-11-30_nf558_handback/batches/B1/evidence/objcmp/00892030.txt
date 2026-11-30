@@ -1,0 +1,10 @@
+graded True ?MiniMapRemoveAllMarkers@CGameScriptInterface@@UBEXXZ
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ - -> pickany/code
+DEF ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ - -> pickany/code
+UND ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ - new
+UND ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A - new
+UND ?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ - new
+UND ?g_obj@@3PAUCObj@@A head -
+UND @get_sub@4 head -
+UND @sub_method@4 head -

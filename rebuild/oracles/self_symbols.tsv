@@ -8391,7 +8391,7 @@ address	symbol	status	leaf_given
 006bd060	?GetDef_006bd060@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_006bd060
 006bd830	?CTCPhysicsNavigator_EnableNavigator@@YIXPAUCTCPhysicsNavigator@@HD@Z	MATCH	EnableNavigator
 006bd870	?ResetMusicEntriesOffsets@CMusicManager_006bd870@@QAEXXZ	MATCH	ResetMusicEntriesOffsets
-006bd890	?Hook@T@@QAEXH@Z	MATCH	sub_006bd890
+006bd890	?CacheMusicSet@CMusicManager@@QAEXJ@Z	MATCH	?CacheMusicSet@CMusicManager@@QAEXJ@Z
 006be080	?RegisterMusic@CMusicManager@@IAEXXZ	RELOCATION_MATCH	?RegisterMusic@CMusicManager@@IAEXXZ
 006be300	??0CMusicManager@@QAE@XZ	RELOCATION_MATCH	??0CMusicManager
 006be770	??$__uninitialized_fill_n@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@IU12@@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@IABU10@ABU__false_type@@@Z	RELOCATION_MATCH	__uninitialized_fill_n
@@ -13524,7 +13524,7 @@ address	symbol	status	leaf_given
 00890180	?CancelRadialBlurFade@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?CancelRadialBlurFade@CGameScriptInterface@@UBEXXZ
 008901a0	?RadialBlurSetCenterWorldPos@CGameScriptInterface@@UBEXPAXABVC3DVector@@@Z	RELOCATION_MATCH	RadialBlurSetCenterWorldPos
 008901c0	?DisplacementMonochromeEffectColourFadeTo@CGameScriptInterface@@UBEPAXMABVCRGBFloatColour@@@Z	RELOCATION_MATCH	DisplacementMonochromeEffectColourFadeTo@CGameScriptInterface
-008901e0	?CGameScriptInterface_DisplacementMonochromeEffectColourFadeOut@@YIPAXPAX0HHH@Z	RELOCATION_MATCH	DisplacementMonochromeEffectColourFadeOut
+008901e0	?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z	RELOCATION_MATCH	?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z
 00890220	?IsEntityWieldingMeleeWeapon@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	RELOCATION_MATCH	IsEntityWieldingMeleeWeapon
 00890250	?CGameScriptInterface_IsEntityWieldingRangedWeapon@@YG_NPAX@Z	RELOCATION_MATCH	IsEntityWieldingRangedWeapon
 00890280	?IsEntityAbleToAttack@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	RELOCATION_MATCH	IsEntityAbleToAttack
@@ -13541,7 +13541,7 @@ address	symbol	status	leaf_given
 00890690	?EntityAttachToScript@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	EntityAttachToScript
 00890750	?AddLineToConversation@CGameScriptInterface@@UBEXJABVCCharString@@_NABVCScriptThing@@2@Z	RELOCATION_MATCH	?AddLineToConversation@CGameScriptInterface@@UBEXJABVCCharString@@_NABVCScriptThing@@2@Z
 008907c0	?RemoveConversation@CGameScriptInterface@@UBEXJ_N@Z	RELOCATION_MATCH	RemoveConversation
-008907d0	?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z	RELOCATION_MATCH	IsConversationActive
+008907d0	?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z	RELOCATION_MATCH	?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z
 008907e0	?FadeScreenOutUntilNextCallToFadeScreenIn@CGameScriptInterface@@UAEXMM@Z	MATCH	FadeScreenOutUntilNextCallToFadeScreenIn
 00890870	?SetFactionAsAlliedToFaction@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	SetFactionAsAlliedToFaction
 008908c0	?SetFactionAsNeutralToFaction@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	SetFactionAsNeutralToFaction
@@ -13597,7 +13597,7 @@ address	symbol	status	leaf_given
 00891920	?DisplayQuestInfo@CGameScriptInterface@@UBEX_N@Z	RELOCATION_MATCH	DisplayQuestInfo
 00891ac0	?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z	RELOCATION_MATCH	?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z
 00891ad0	?AddQuestInfoBarHealth@CGameScriptInterface@@UBEJABVCScriptThing@@ABVCRGBColour@@ABVCCharString@@M@Z	RELOCATION_MATCH	AddQuestInfoBarHealth
-00891b20	?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z	RELOCATION_MATCH	AddQuestInfoTimer
+00891b20	?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z	RELOCATION_MATCH	?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z
 00891b30	?AddQuestInfoCounter@CGameScriptInterface@@UBEJABVCCounter@@ABVCCharString@@M@Z	RELOCATION_MATCH	AddQuestInfoCounter
 00891b40	?AddQuestInfoCounter@CGameScriptInterface@@UBEJABVCCharString@@JM@Z	RELOCATION_MATCH	AddQuestInfoCounter
 00891b50	?AddQuestInfoCounterList@CGameScriptInterface@@UBEJABVCCharString@@JM@Z	RELOCATION_MATCH	AddQuestInfoCounterList
@@ -13651,7 +13651,7 @@ address	symbol	status	leaf_given
 00892f70	?IsQuestFailed@CGameScriptInterface@@UBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsQuestFailed
 00892f80	?CGameScriptInterface_SetQuestAsCompleted@@YIXPAVCGameScriptInterface@@HHDHH@Z	RELOCATION_MATCH	SetQuestAsCompleted
 00893020	?SetQuestAsPersistent@CGameScriptInterface@@UBEXABVCCharString@@_N@Z	RELOCATION_MATCH	?SetQuestAsPersistent@CGameScriptInterface@@UBEXABVCCharString@@_N@Z
-00893030	?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ	RELOCATION_MATCH	GetExclusiveQuestScriptName
+00893030	?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ	RELOCATION_MATCH	?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ
 00893040	?GetActiveGossipCategoriesSize@CGameScriptInterface@@UAEHXZ	RELOCATION_MATCH	?GetActiveGossipCategoriesSize@CGameScriptInterface@@UAEHXZ
 00893050	?GetIsGossipForPlayerSize@CGameScriptInterface@@UAEHXZ	RELOCATION_MATCH	?GetIsGossipForPlayerSize@CGameScriptInterface@@UAEHXZ
 00893060	?AddBoast@CGameScriptInterface@@UBEXABVCCharString@@JJJ_N0J@Z	RELOCATION_MATCH	AddBoast
@@ -13700,7 +13700,7 @@ address	symbol	status	leaf_given
 00895de0	?CloseDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	CloseDoor
 00895e10	?JamDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	JamDoor
 00895e70	?SetDoorTriggerType@CGameScriptInterface@@UBEXABVCScriptThing@@W4EDoorTriggerType@@@Z	RELOCATION_MATCH	SetDoorTriggerType
-00895ed0	?SetHouseOwnedByPlayer@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@_N1@Z	RELOCATION_MATCH	SetHouseOwnedByPlayer
+00895ed0	?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z	RELOCATION_MATCH	?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z
 00896000	?SetBuyableHouseAsScripted@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	RELOCATION_MATCH	SetBuyableHouseAsScripted
 00896120	?TryToRespawnDefNamed@CGameScriptInterface@@QBE?AVCScriptThing@@ABV2@ABVCCharString@@J@Z	RELOCATION_MATCH	TryToRespawnDefNamed
 00896210	?IsSleepingTime@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	RELOCATION_MATCH	IsSleepingTime
@@ -13799,7 +13799,7 @@ address	symbol	status	leaf_given
 008a03f0	?ClearThingBestEnemyTarget@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@@Z	RELOCATION_MATCH	ClearThingBestEnemyTarget
 008a08a0	?EntityStartScreamerSuperAttackThing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0@Z	RELOCATION_MATCH	EntityStartScreamerSuperAttackThing
 008a0a20	?PlaySoundOnThing@CGameScriptInterfaceMethods@@QBEKABUScriptMethods@@ABVCCharString@@@Z	RELOCATION_MATCH	PlaySoundOnThing
-008a0b10	?SetEntityAsRegionFollowing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0_N@Z	RELOCATION_MATCH	SetEntityAsRegionFollowing
+008a0b10	?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z	RELOCATION_MATCH	?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z
 008a0c60	?DeactivateBoastUi@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?DeactivateBoastUi@CGameScriptInterface@@UBEXXZ
 008a0cb0	?DebugGetAllTextEntriesForTargetedThing@CGameScriptInterface@@QBEXAAUCStringSet@@@Z	RELOCATION_MATCH	DebugGetAllTextEntriesForTargetedThing
 008a0e80	?CGameScriptInterface_IsThingABed@@YG_NPAVCGameScriptInterface@@@Z	MATCH	IsThingABed

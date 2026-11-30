@@ -1,0 +1,8 @@
+00891b20 CGameScriptInterface::AddQuestInfoTimer RELOCATION_MATCH
+OK   0064f93f +c     agree_pdb        ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z
+OK   00891b20 self   agree_pdb        ?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z
+OK   013b8790 +1     split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawQuestInfo: #include "engine/NPlayerGui_CDrawQuestInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+NAME_GATE FAIL (3)

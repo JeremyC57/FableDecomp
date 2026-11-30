@@ -1,0 +1,6 @@
+0088e4c0 CGameScriptInterface::FadeScreenIn RELOCATION_MATCH
+OK   006e7270 +b     split_fixable    ?EndFadeScreen@CGameScriptInterface@@IAEXXZ   [landed: ?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z,?Run@T@@QAEXXZ]
+OK   0088e4c0 self   agree_pdb        ?FadeScreenIn@CGameScriptInterface@@UAEXXZ
+FAIL RELOC_NAME: ?EndFadeScreen@CGameScriptInterface@@IAEXXZ -> 006e7270 labelled '_global::Forward_EndScreenFadeOut_via0xc_006e7270'
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+NAME_GATE FAIL (2)

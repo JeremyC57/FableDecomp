@@ -1,0 +1,3 @@
+# NF558 datums
+- B1 0x00892030: the stand-in ?g_obj@@3PAUCObj@@A read of 0x013B8790 becomes the tabled ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (table witness 0x004B0B90). TABLE_CHANGES deletes the g_obj line; DATUM_WITNESSES.tsv carries the row as a second PClass witness keyed to the new row sha1 (GOTCHAS 2026-11-29: extra witnesses of a tabled datum go in rebuild/oracles/datum_witnesses.tsv, never in the table; R501-1). Not every landed PClass binder has such a line (0x00891B20 has none), so it is offered, not required by a precedent.
+- No other datum changes.

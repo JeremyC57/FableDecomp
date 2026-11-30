@@ -1,0 +1,7 @@
+## set 0: 23 objects, duplicates 1 
+  DUP ?Hook@T@@QAEXH@Z 0044b880.obj 00410090.obj;
+## set 1: 24 objects, duplicates 2 
+  DUP ?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ planted_copy.obj 00893030.obj;
+  DUP ?Hook@T@@QAEXH@Z 0044b880.obj 00410090.obj;
+## added by set 1: 1
+  NEWDUP ?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ planted_copy.obj 00893030.obj;

@@ -1,0 +1,3 @@
+# leaf ?SetHouseOwnedByPlayer@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@_N1@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     64 leaf=n reach=n ??$GetComponent@$0NF@UBuyableHouseMethods@@@@YAPAUBuyableHouseMethods@@PAUCThingNative@@@Z
+NOADDR    NOADDR                    - -        pickany     58 leaf=n reach=n ??$GetComponent@$03UHeroStatsRetail@@@@YAPAUHeroStatsRetail@@PAUCThingNative@@@Z

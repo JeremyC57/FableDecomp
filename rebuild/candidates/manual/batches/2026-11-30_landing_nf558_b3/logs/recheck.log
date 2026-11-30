@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00895ed0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00895ed0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00895ed0   RELOCATION_MATCH PASS   SetHouseOwnedByPlayer
+008a0b10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a0b10   RELOCATION_MATCH PASS   SetEntityAsRegionFollowing
+
+WINS: 2
+  00895ed0 RELOCATION_MATCH CGameScriptInterfaceMethods::?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z
+  008a0b10 RELOCATION_MATCH CGameScriptInterface::?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z

@@ -1,0 +1,4 @@
+graded True ?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 11 11
+UND ?GetActiveExclusiveQuestName@CQuestManager@@QAEABVCCharString@@XZ head -
+UND ?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ - new

@@ -1,0 +1,1 @@
+008907d0	WORSE	head 2	new 2	added ['SHARED_HEADER_AVAILABLE CScriptConversationManager (engine/CScriptConversationManager.h)']	removed_kinds ['SHARED_HEADER_AVAILABLE']

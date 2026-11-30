@@ -1,0 +1,5 @@
+00891310 CGameScriptInterface::CacheMusicSet RELOCATION_MATCH
+OK   006bd890 +7     split_fixable    ?CacheMusicSet@CMusicManager@@QAEXJ@Z   [landed: ?CacheMusicSet@CMusicTarget@@QAEXW4EMusicSetType@@@Z]
+OK   00891310 self   agree_pdb        ?CacheMusicSet@CGameScriptInterface@@UBEXW4EMusicSetType@@@Z
+FAIL RELOC_NAME: ?CacheMusicSet@CMusicManager@@QAEXJ@Z -> 006bd890 labelled 'sub_006bd890'
+NAME_GATE FAIL (1)

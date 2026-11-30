@@ -1,0 +1,2 @@
+# leaf ?CacheMusicSet@CGameScriptInterface@@UBEXW4EMusicSetType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetMusicManager@CWorld@@QAEAAVCMusicManager@@XZ

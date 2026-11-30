@@ -1,0 +1,4 @@
+graded False ?Hook@T@@QAEXH@Z -> ?CacheMusicSet@CMusicManager@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?CacheMusicSet@CMusicManager@@QAEXJ@Z - -> strong/code
+DEF ?Hook@T@@QAEXH@Z strong/code -> -

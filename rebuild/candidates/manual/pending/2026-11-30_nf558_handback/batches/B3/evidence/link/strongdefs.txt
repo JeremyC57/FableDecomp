@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z

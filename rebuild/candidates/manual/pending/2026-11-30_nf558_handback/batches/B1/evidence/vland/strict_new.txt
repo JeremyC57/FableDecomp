@@ -1,0 +1,8 @@
+00893030 rc=0 00893030   HEADER_POLICY    -      GetExclusiveQuestScriptName
+0088e4c0 rc=0 0088e4c0   HEADER_POLICY    -      FadeScreenIn
+00891b20 rc=0 00891b20   HEADER_POLICY    -      AddQuestInfoTimer
+00892030 rc=0 00892030   RELOCATION_MATCH PASS   MiniMapRemoveAllMarkers
+008901e0 rc=0 008901e0   RELOCATION_MATCH PASS   DisplacementMonochromeEffectColourFadeOut
+00891310 rc=0 00891310   RELOCATION_MATCH PASS   CacheMusicSet
+006bd890 rc=0 006bd890   MATCH            PASS   sub_006bd890
+ALLDONE

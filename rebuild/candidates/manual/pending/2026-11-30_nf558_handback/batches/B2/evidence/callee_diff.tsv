@@ -1,0 +1,3 @@
+address	change	symbol	target
+008907d0	gained	?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z	006e5660
+008907d0	lost	?CopyBackBufferToTexture@CDisplayManager@@QAE_NJ@Z	006e5660

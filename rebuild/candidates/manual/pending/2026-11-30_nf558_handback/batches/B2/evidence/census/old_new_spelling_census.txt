@@ -1,0 +1,3 @@
+?CopyBackBufferToTexture@CDisplayManager@@QAE_NJ@Z | none
+?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z | none
+?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z | none

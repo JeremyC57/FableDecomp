@@ -1,0 +1,3 @@
+008a0b10 rc=0 008a0b10   RELOCATION_MATCH PASS   SetEntityAsRegionFollowing
+00895ed0 rc=0 00895ed0   RELOCATION_MATCH PASS   SetHouseOwnedByPlayer
+ALLDONE

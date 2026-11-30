@@ -3090,19 +3090,19 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?SetTimeAsStopped@CGameTimeManager@@QAEX_NAAJ@Z	006bbe30	0088fe80
 ?FastForwardTimeTo@CGameTimeManager@@QAEXMM@Z	006bb720	0088fe90
 ?Callee@@YIXPAUCTarget@@@Z	006b8300	00890180
-?Effect_ColourFadeOut@@YIPAXPAX0HHH@Z	006b8390	008901e0
+?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z	006b8390	008901e0
 ?EntityWieldsRanged@@YI_NPAUEntity@@@Z	006a1620	00890250
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00890370
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008903a0
 ?AddPersonToConversation@CScriptConversationManager_Retail@@QAEXJPAUCThing_Retail@@@Z	006e5800	00890710
-?CopyBackBufferToTexture@CDisplayManager@@QAE_NJ@Z	006e5660	008907d0
+?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z	006e5660	008907d0
 ?g_OpinionAttitudeGraph@@3PAHA	01264b00	00890960
 ?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@JPAPAUCTCOpinionSource_Retail@@@Z	00700820	00890a50
 ?ClearOpinionSource@COpinionReactionManager_Retail@@QAEXPAUCThing_Retail@@_N@Z	007008c0	00890a80
 ?CreatureUnsheathWeapon@CCombatManager_Retail@@QAEXPAUCThing_Retail@@J@Z	006ebdd0	00890ba0
 ?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z	006bdf40	00891220
 ?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z	006bdea0	00891220
-?CacheMusicSet@CMusicTarget@@QAEXW4EMusicSetType@@@Z	006bd890	00891310
+?CacheMusicSet@CMusicManager@@QAEXJ@Z	006bd890	00891310
 ?IsDangerMusicEnabled@CMusicManager@@QBE_NXZ	006bd840	00891330
 ?SetObjectiveAsCompleted@CQuestManager@@QAEXK@Z	004af960	00891800
 ?SetObjectiveAsFailed@CQuestManager@@QAEXK@Z	004af990	00891810
@@ -3123,9 +3123,7 @@ _FableSpellWrap_880200@4	006af630	00880200
 ??8CDefString@@QBE_NABVCCharString@@@Z	004b7980	00891db0
 ?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	00437ce0	00891f50
 ?SetMarkerGraphic@CMiniMapDisplay_Retail@@QAEXPAUCThing_Retail@@J@Z	0082a340	00891fa0
-?g_obj@@3PAUCObj@@A	013b8790	00892030
-@get_sub@4	00437ce0	00892030
-@sub_method@4	0082a300	00892030
+?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ	0082a300	00892030
 ?g_hud@@3PAUCHud@@A	013b8790	00892050
 ?g_cutscene@@3PAUInner@@A	013b8790	008922c0
 ?g_pQuestManager@@3PAUCQuestManager_Retail@@A	013b89fc	00892d80
@@ -14554,7 +14552,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ForceReset@CAIBrain_0088bb60@@QAE_NPAVCBrainOutput@@@Z	0088ba40	0088bb60
 ?FindNextStateGroupToUse@CAIBrain@@QAEPAVCAIStateGroupBase@@J@Z	0088b870	0088bcb0
 ?GetUpdateZone@CAIBrain@@QBEPBVCBrainUpdateZone@@J@Z	0088b910	0088bcb0
-?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z	006e7270	0088e4c0
 ?SetEarthquakeAt@CCamObj@@QAEXPAVC3DVector@@MM_N@Z	00699560	0088ece0
 ?ApplyScriptBrush@CWorldMap_Retail@@QAEXABVCCharString@@J@Z	004fe510	0088f480
 ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAXABVC3DVector@@@Z	006b8310	008901a0
@@ -24628,7 +24625,7 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?Notify@CQuestMgr@@QAEXHDHH@Z	004b1d30	00892f80
 ?Reload@CQuestMgr@@QAEXH@Z	004b0160	00892f80
 ?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z	006e71f0	00892f80
-?GetActiveExclusiveQuestName@CQuestManager@@QAEABVCCharString@@XZ	004b0540	00893030
+?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ	004b0540	00893030
 ?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEABVCCharString@@J@Z	004af3c0	00893610
 ?GetActiveQuestCardFromScriptName@QuestManagerMethods@@QBEPAUCThingNative@@ABVCCharString@@@Z	004b0c80	00896a30
 ?IsQuestCardActive@QuestManagerMethods@@QBE_NABVCCharString@@@Z	004af610	00896a30
@@ -40837,3 +40834,4 @@ __purecall	00bfea08	00418b7a
 ?IsToEvadeAllHits@CCreatureAction_TrollTunnel@@UBE_NXZ	009081c0	00908600
 ?IsMovementUsingPhysics@CCreatureAction_DragonHoverOutOf@@UBE_NXZ	00953590	00953cc0
 ?IsToFaceTarget@CCreatureAction_BriarRoseShotFarInto@@UBE_NXZ	009571f0	009573a0
+?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z	0064f93f	00891b20

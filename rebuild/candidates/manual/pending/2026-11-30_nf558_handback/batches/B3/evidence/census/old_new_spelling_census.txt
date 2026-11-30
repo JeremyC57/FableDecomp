@@ -1,0 +1,4 @@
+?SetEntityAsRegionFollowing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0_N@Z | none
+?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z | none
+?SetHouseOwnedByPlayer@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@_N1@Z | none
+?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z | none

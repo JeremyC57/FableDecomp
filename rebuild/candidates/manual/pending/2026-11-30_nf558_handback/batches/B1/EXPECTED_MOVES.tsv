@@ -1,0 +1,6 @@
+address	from	to
+004b0540	split_unknown	split_fixable
+006b8390	split_unknown	split_fixable
+006bd890	split_unknown	agree_pdb
+0082a300	split_fixable	agree_pdb
+008901e0	rtti_identified	agree_pdb

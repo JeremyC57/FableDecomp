@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+008a0b10	?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z	RELOCATION_MATCH	?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z	008a0b10 | ?SetEntityAsRegionFollowing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0_N@Z | RELOCATION_MATCH | SetEntityAsRegionFollowing
+00895ed0	?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z	RELOCATION_MATCH	?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z	00895ed0 | ?SetHouseOwnedByPlayer@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@_N1@Z | RELOCATION_MATCH | SetHouseOwnedByPlayer

@@ -1,0 +1,13 @@
+008a0b10 CGameScriptInterface::SetEntityAsRegionFollowing RELOCATION_MATCH
+FAIL 0040f020 +74    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   006aeba0 +9d    agree_pdb        ?RemoveFollower@CTCRegionFollower@@QAEXAAVCThing@@@Z
+OK   006aedc0 +93    agree_pdb        ?AddFollower@CTCRegionFollower@@QAEXAAVCThing@@@Z
+FAIL 008a0b10 self   standin          ?SetEntityAsRegionFollowing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0_N@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL LOCAL_CLASS CThingNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseClassNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCPPointerInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CountedScriptImp: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS ScriptMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGameScriptInterfaceMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

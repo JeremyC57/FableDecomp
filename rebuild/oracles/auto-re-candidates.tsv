@@ -15174,7 +15174,7 @@ address	name	length	bytes
 006b13a0	CTCPhysicsBase::FillPhysicsDebugInfoForSelf	3	c20400
 006b13b0	CTCPhysicsBase::GetPhysicsMeshInfo	3	33c0c3
 006b13c0	CTCPhysicsBase::UpdateOldRHSet	1	c3
-006bd890	sub_006bd890	3	c20400
+006bd890	CMusicManager::CMusicManager::CacheMusicSet	3	c20400
 006bf7a0	CTCBuyableHouse::HasFrameUpdate	3	b001c3
 006bf7c0	CTCBuyableHouse::IsComponentSerialisable	3	b001c3
 006c1ad0	CTCBuyableHouse::GetInterfaceType	6	b8d5000000c3

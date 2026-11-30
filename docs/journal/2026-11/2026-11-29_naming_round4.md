@@ -1135,3 +1135,9 @@ sent back (39 pairings, all SAME_OFFSET); 0x0071DE20 was pulled (NF532-4, gained
 two lines from EXPECTED_MOVES (a non-move and 0x0040F0A0, measured without the HAND rewitness). pk stopped by design on the thin rows'
 owner copies and 0x0083F9B0's HEAD-identical copy; witness was run by hand. NF556 departures: two scratch redirections wrote /tmp/x and
 /tmp/x1 (moved to the scratchpad by the coordinator); a read-only `git status` in one command (refused by the harness, did not run).
+
+**NF558 landed** (2026-11-30, NF558-1..5): 10 of 20 rows ported, 10 header lane, every row probed; agree_pdb 32,540 -> 32,545. The
+coordinator tied 0x006B8390, 0x006BD890 and 0x008907D0 with pe.py before landing (the thunk audit took the first call in a fixed window
+and is only a pointer). The two virtual-class-move pilots landed (B3), so NF560 takes the other CGSI family rows on that recipe. Every
+land_all stage passed first time. NF558 departures: two pilots locked before they were named in NOTES; one `sleep 0`; `kill` on two of
+its own hung cl.exe processes (the CMusicManager.h hang, GOTCHAS); one stray stdin `cat` stopped with TaskStop.

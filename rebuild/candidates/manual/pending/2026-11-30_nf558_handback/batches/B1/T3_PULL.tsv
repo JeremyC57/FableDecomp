@@ -1,0 +1,5 @@
+tag	address	line	action	note
+nf309	0x0082A300	1356	close	binder 00892030 (FREE @sub_method@4): B1 ports 0x00892030 onto engine/CMiniMapDisplay.h and its call is now 0x0082A300's own self ?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ; 0x0082A300 closes (split_fixable -> agree_pdb, t_B1)
+nf309	0x00437CE0	1364	pull_and_restore	binders 00891f50 00892030 008b7640: B1 answers 00892030's FREE @get_sub@4 (now ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ, tabled under 0x00603000); 00891f50 / 008b7640 are not in the run; restore with 00892030 struck from the binder list
+nf324	0x008901E0	2444	close	the row's skipped port: B1 defines ?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z on engine/CGameScriptInterface.h (rtti_identified -> agree_pdb)
+nf431	family	3375	pull_and_restore	the residue text names 0x008901E0 ("lands after the 0x006B8390 name fix"): B1 lands it as a narrowing under NF557-1 (0x006B8390's self is header lane F558-7); every other residue item untouched; restore unchanged

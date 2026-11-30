@@ -1,0 +1,14 @@
+00895ed0 CGameScriptInterface::SetHouseOwnedByPlayer RELOCATION_MATCH
+FAIL 0040f020 +45    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00449970 +82    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +89    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   006c1150 +7a    agree_pdb        ?SetRented@CTCBuyableHouse@@QAEX_N@Z
+OK   006c17b0 +6e    agree_pdb        ?SetOwnedByPlayer@CTCBuyableHouse@@QAEX_N@Z
+OK   00895ed0 self   agree_pdb        ?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS HeroStatsRetail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS BuyableHouseMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

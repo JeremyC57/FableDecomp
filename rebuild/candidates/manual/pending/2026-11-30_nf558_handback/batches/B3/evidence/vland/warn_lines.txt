@@ -1,0 +1,6 @@
+HEAD 008a0b10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+NEW  008a0b10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+HEAD 00895ed0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+HEAD 00895ed0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+NEW  00895ed0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+NEW  00895ed0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)

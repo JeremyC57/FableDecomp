@@ -1,0 +1,2 @@
+008a0b10	SAME	head 1	new 1	added []	removed_kinds []
+00895ed0	SAME	head 2	new 2	added []	removed_kinds []

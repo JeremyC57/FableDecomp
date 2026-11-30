@@ -1,0 +1,8 @@
+008907d0 CGameScriptInterface::IsConversationActive RELOCATION_MATCH
+OK   006e5660 +7     split_fixable    ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z   [landed: ?CopyBackBufferToTexture@CDisplayManager@@QAE_NJ@Z]
+OK   008907d0 self   agree_pdb        ?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z
+FAIL RELOC_NAME: ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z -> 006e5660 labelled 'CRetailTree_longkey_006e5660::Contains'
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptConversationManager: #include "engine/CScriptConversationManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameScriptInterface: #include "engine/CGameScriptInterface.h"
+FAIL LOCAL_CLASS CGameSubSystem: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

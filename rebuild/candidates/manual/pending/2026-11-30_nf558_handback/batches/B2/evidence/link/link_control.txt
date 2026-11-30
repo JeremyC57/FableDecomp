@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 0 
+## set 1: 5 objects, duplicates 1 
+  DUP ?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z planted_copy.obj 008907d0.obj;
+## added by set 1: 1
+  NEWDUP ?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z planted_copy.obj 008907d0.obj;

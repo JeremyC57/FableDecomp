@@ -1,0 +1,5 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00891310	CWorld	target_006C	108	CWorld	PMusicManager_Data	108	SAME_OFFSET
+00895ed0	CGameScriptInterface	PlayerManager	20	CGameScriptInterface	PlayerManager	20	SAME_OFFSET
+0088e4c0	CGameScriptInterface	DisplayEngine	12	CGameScriptInterface	DisplayEngine	12	SAME_OFFSET
+008901e0	CWorld	PEnvironment_ptr	24	CWorld	PEnvironment_ptr	24	SAME_OFFSET

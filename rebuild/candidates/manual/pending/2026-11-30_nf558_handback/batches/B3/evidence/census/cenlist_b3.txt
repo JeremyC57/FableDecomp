@@ -1,0 +1,8 @@
+006e7740 00/6e/CGameScriptInterface_CGameScriptInterface_006e7740.cpp
+006e7d50 00/6e/CGameScriptInterface_scalardeletingdestructor_006e7d50.cpp
+006aedc0 00/6a/CTCRegionFollower_AddFollower_006aedc0.cpp
+006aeba0 00/6a/CTCRegionFollower_RemoveFollower_006aeba0.cpp
+006c17b0 00/6c/CTCBuyableHouse_SetOwnedByPlayer_006c17b0.cpp
+006c1150 00/6c/CTCBuyableHouse_SetRented_006c1150.cpp
+00449970 00/44/CPlayerManager_GetMainPlayer_00449970.cpp
+00487dc0 00/48/CPlayer_GetPControlledCreature_00487dc0.cpp

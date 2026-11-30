@@ -1,0 +1,4 @@
+graded True ?FadeScreenIn@CGameScriptInterface@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 15 15
+UND ?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z head -
+UND ?EndFadeScreen@CGameScriptInterface@@IAEXXZ - new

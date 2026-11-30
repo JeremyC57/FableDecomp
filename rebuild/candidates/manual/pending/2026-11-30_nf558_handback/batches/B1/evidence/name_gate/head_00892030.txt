@@ -1,0 +1,7 @@
+00892030 CGameScriptInterface::MiniMapRemoveAllMarkers RELOCATION_MATCH
+FAIL 00437ce0 +7     split_fixable    @get_sub@4   [landed: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ,?GetMiniMapDisplay@CGameUI@@QAEPAVCMiniMapDisplay@@J@Z,?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDispla]
+FAIL 0082a300 +e     split_fixable    @sub_method@4   [landed: ?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ]
+OK   00892030 self   agree_pdb        ?MiniMapRemoveAllMarkers@CGameScriptInterface@@UBEXXZ
+FAIL 013b8790 +2     split_fixable    ?g_obj@@3PAUCObj@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A,?g_GlobalCountedPointer@]
+FAIL RELOC_NAME: ?g_obj@@3PAUCObj@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+NAME_GATE FAIL (4)

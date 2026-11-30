@@ -1,0 +1,3 @@
+address	old	new	where	batch
+006bd890	sub_006bd890	CMusicManager::CacheMusicSet	auto-re-candidates name (Ego_r.pdb / FableWin.pdb ?CacheMusicSet@CMusicManager@@QAEXJ@Z, the row's new self)	B1
+006bd890	sub_006bd890 / _global	CacheMusicSet / CMusicManager	manifest name / module	B1

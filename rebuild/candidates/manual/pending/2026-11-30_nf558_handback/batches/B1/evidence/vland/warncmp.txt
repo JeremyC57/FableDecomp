@@ -1,0 +1,7 @@
+00893030	SAME	head 1	new 1	added []	removed_kinds []
+0088e4c0	SAME	head 1	new 1	added []	removed_kinds []
+00891b20	SAME	head 3	new 3	added []	removed_kinds []
+00892030	WORSE	head 1	new 1	added ["RELOC_NAME ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexB"]	removed_kinds ['RELOC_NAME']
+008901e0	WORSE	head 1	new 1	added ['RELOC_NAME ?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@']	removed_kinds ['RELOC_NAME']
+00891310	WORSE	head 1	new 1	added ["RELOC_NAME ?CacheMusicSet@CMusicManager@@QAEXJ@Z -> 006bd890 labelled 'sub_006bd890'"]	removed_kinds ['SHARED_HEADER_AVAILABLE']
+006bd890	SAME	head 0	new 0	added []	removed_kinds []

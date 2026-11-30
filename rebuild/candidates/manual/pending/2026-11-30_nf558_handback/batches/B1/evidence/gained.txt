@@ -1,0 +1,6 @@
+00892030.obj GAINED ??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ -
+00892030.obj GAINED ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ -
+008901e0.obj GAINED ?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z -
+008901e0.obj GAINED ?GetSpellEffectInterpolator@CEnvironment@@QAEAAVCEnvironmentSpellEffectInterpolator@@XZ -
+00891310.obj GAINED ?GetMusicManager@CWorld@@QAEAAVCMusicManager@@XZ -
+006bd890.obj GAINED ?CacheMusicSet@CMusicManager@@QAEXJ@Z -

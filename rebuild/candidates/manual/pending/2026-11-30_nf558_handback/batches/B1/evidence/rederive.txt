@@ -1,0 +1,19 @@
+00893030 GONE ?GetActiveExclusiveQuestName@CQuestManager@@QAEABVCCharString@@XZ 004b0540
+00893030 NEWPAIR ?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ 004b0540
+00893030 pairs 2
+0088e4c0 GONE ?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z 006e7270
+0088e4c0 pairs 1
+00891b20 NEWPAIR ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z 0064f93f
+00891b20 pairs 2
+00892030 GONE ?g_obj@@3PAUCObj@@A 013b8790
+00892030 GONE @get_sub@4 00437ce0
+00892030 GONE @sub_method@4 0082a300
+00892030 NEWPAIR ?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ 0082a300
+00892030 pairs 3
+008901e0 GONE ?Effect_ColourFadeOut@@YIPAXPAX0HHH@Z 006b8390
+008901e0 NEWPAIR ?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z 006b8390
+008901e0 pairs 1
+00891310 GONE ?CacheMusicSet@CMusicTarget@@QAEXW4EMusicSetType@@@Z 006bd890
+00891310 NEWPAIR ?CacheMusicSet@CMusicManager@@QAEXJ@Z 006bd890
+00891310 pairs 1
+006bd890 pairs 0

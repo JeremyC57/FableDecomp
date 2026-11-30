@@ -1,0 +1,8 @@
+graded False ?CGameScriptInterface_DisplacementMonochromeEffectColourFadeOut@@YIPAXPAX0HHH@Z -> ?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?CGameScriptInterface_DisplacementMonochromeEffectColourFadeOut@@YIPAXPAX0HHH@Z strong/code -> -
+DEF ?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z - -> strong/code
+DEF ?GetSpellEffectInterpolator@CEnvironment@@QAEAAVCEnvironmentSpellEffectInterpolator@@XZ - -> pickany/code
+UND ?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z - new
+UND ?Effect_ColourFadeOut@@YIPAXPAX0HHH@Z head -
+UND __fltused - new

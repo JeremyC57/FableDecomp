@@ -1,0 +1,3 @@
+008907d0 GONE ?CopyBackBufferToTexture@CDisplayManager@@QAE_NJ@Z 006e5660
+008907d0 NEWPAIR ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z 006e5660
+008907d0 pairs 1

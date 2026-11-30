@@ -1,0 +1,3 @@
+# leaf ?GetExclusiveQuestScriptName@CGameScriptInterface@@UBEABVCCharString@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

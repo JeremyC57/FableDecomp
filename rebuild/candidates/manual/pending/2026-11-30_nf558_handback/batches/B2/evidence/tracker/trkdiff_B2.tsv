@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	006e5660	split_unknown	split_fixable	2	2	unit:008907d0	?Contains@CRetailTree_longkey_006e5660@@QAEJJ@Z (self) || ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z (008907d0)

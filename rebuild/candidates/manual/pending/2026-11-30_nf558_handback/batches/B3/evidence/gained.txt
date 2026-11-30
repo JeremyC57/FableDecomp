@@ -1,0 +1,2 @@
+008a0b10.obj GAINED ?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z -
+00895ed0.obj GAINED ?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z -

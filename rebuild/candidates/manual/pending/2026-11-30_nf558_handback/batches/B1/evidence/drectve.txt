@@ -1,0 +1,7 @@
+00893030 drectve EQUAL
+0088e4c0 drectve EQUAL
+00891b20 drectve EQUAL
+00892030 drectve EQUAL
+008901e0 drectve EQUAL
+00891310 drectve EQUAL
+006bd890 drectve EQUAL

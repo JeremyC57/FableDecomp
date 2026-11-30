@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008907d0   WARN SHARED_HEADER_AVAILABLE CScriptConversationManager (engine/CScriptConversationManager.h)
+008907d0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+008907d0   WARN RELOC_NAME: ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z -> 006e5660 labelled 'CRetailTree_longkey_006e5660::Contains'
+008907d0   RELOCATION_MATCH PASS   IsConversationActive
+
+WINS: 1
+  008907d0 RELOCATION_MATCH CGameScriptInterface::?IsConversationActive@CGameScriptInterface@@UBE_NJ@Z

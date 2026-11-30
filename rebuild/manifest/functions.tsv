@@ -16743,7 +16743,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bd830	PauseMusic	CMusicManager	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CTCPhysicsNavigator_EnableNavigator_006bd830.cpp
 006bd840	IsDangerMusicEnabled	CMusicManager	__thiscall	bool	1	CMusicManager *	1	yes	accepted									
 006bd870	ResetMusicEntriesOffsets	CMusicManager	__thiscall	void	1	CMusicManager *	1	yes	accepted									
-006bd890	sub_006bd890	_global	unknown	undefined	0		0			discovered	gapscan							
+006bd890	CMusicManager::CacheMusicSet	CMusicManager	unknown	undefined	0		0			discovered	gapscan							
 006bd8a0	UpdateCurrentMusicOffset	CMusicManager	unknown	undefined	0		0	yes	accepted									
 006bd900	PlayMusic	CMusicManager	unknown	undefined	0		0	yes	accepted									
 006bd9b0	InternalUpdate	CMusicManager	__thiscall	void	0		0	yes	accepted									

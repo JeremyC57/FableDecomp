@@ -1,0 +1,18 @@
+?GetActiveExclusiveQuestName@CQuestManager@@QAEABVCCharString@@XZ | none
+?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ | none
+?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z | none
+?EndFadeScreen@CGameScriptInterface@@IAEXXZ | 0088e520:U
+?AddCounter_0064f93f@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z | none
+?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z | 0064f93f:T
+?g_obj@@3PAUCObj@@A | none
+@get_sub@4 | none
+@sub_method@4 | none
+?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ | 00603000:U
+?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ | 0082a300:T
+?CGameScriptInterface_DisplacementMonochromeEffectColourFadeOut@@YIPAXPAX0HHH@Z | none
+?DisplacementMonochromeEffectColourFadeOut@CGameScriptInterface@@UBEXMPAX@Z | none
+?Effect_ColourFadeOut@@YIPAXPAX0HHH@Z | none
+?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z | none
+?CacheMusicSet@CMusicTarget@@QAEXW4EMusicSetType@@@Z | none
+?CacheMusicSet@CMusicManager@@QAEXJ@Z | none
+?Hook@T@@QAEXH@Z | 00410090:T 0044b880:T
