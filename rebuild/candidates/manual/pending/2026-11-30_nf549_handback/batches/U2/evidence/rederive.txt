@@ -1,0 +1,4 @@
+00744470 pairs 0
+007444a0 pairs 0
+00744ed0 REPRODUCES ??$GetSubDef@VCPerceivedThingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPerceivedThingDef@@@@@Z 00746100
+00744ed0 pairs 4

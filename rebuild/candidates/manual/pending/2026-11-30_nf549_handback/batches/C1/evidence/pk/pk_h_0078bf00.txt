@@ -1,0 +1,4 @@
+# leaf ?SetLevel@CTCBerserk_Methods@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetDef@CTCBerserk_Methods@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ
+EQ        EQ                 004fa9a0 c,o      pickany     58 leaf=n reach=n ?GFFloatToLongCeil@@YIJM@Z

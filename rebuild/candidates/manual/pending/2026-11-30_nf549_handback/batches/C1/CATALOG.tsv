@@ -1,0 +1,3 @@
+batch	address	old_label	new_label	note
+C1	009f2f60	CSurface_Methods::GetPixelFormat	CSurface::GetPixelFormat	auto-re-candidates.tsv label relabel (RHP7-7); the label carried the stand-in class; with the manifest module in relabel.tsv
+C1	009f9d80	CTexture_Methods::GetPixelFormat	CTexture::GetPixelFormat	auto-re-candidates.tsv label relabel (RHP7-7); the label carried the stand-in class; with the manifest module in relabel.tsv

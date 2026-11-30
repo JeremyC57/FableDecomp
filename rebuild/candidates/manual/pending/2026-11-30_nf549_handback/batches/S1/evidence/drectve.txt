@@ -1,0 +1,3 @@
+00a01f50 drectve EQUAL
+00a02020 drectve EQUAL
+00a02df0 drectve EQUAL

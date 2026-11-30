@@ -1,0 +1,4 @@
+# leaf ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?Use@CTCPerceiveThingEmit@?A0x23a30a54@@SAXAAVCTCPerceiveThing@@M@Z

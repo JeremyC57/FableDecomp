@@ -1,0 +1,4 @@
+007e5d00 CTCOracleMinigame::OutputsFiring MATCH
+FAIL 007e5d00 self   split_fixable    ?OutputsFiring@CTCOracleMinigame_Methods@@QAE_NXZ   [landed: ?OutputsFiring@CTCOracleMinigame@@QAE_NXZ]
+FAIL LOCAL_CLASS CTCOracleMinigame_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

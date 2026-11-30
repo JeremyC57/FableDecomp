@@ -1,5 +1,5 @@
 // CTexture::GetPixelFormat()
-// Leaf: ?GetPixelFormat@CTexture_Methods@@QAE?AVCPixelFormat@@XZ
+// Leaf: ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ
 // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
 //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F9D80, oracle length 44 bytes.
@@ -11,37 +11,25 @@
 // surface description (IDirect3DTexture9::GetLevelDesc, COM slot 17) and converts its D3DFORMAT
 // (the first dword of D3DSURFACE_DESC) into a CPixelFormat through the constructor at
 // 0x009E3830, built directly in the caller's hidden result slot.
-enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
+// NF549 (2026-11-30; item 3, class move R522-7): was ?GetPixelFormat@CTexture_Methods@@QAE?AVCPixelFormat@@XZ (a row-local non-const
+//   `_Methods` carrier with row-local IDirect3DTexture9 / D3DSURFACE_DESC / CPixelFormat models); now the const member engine/CTexture.h
+//   declares in its retail branch (FABLE_RETAIL_CTEXTURE + _LEVELBYTELENGTH, as the landed 0x009FB750), on engine/Direct3DTexture9.h
+//   (FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES, as the landed 0x009F9F70) and engine/CPixelFormat.h (FABLE_RETAIL_CPIXELFORMAT: the
+//   CPixelFormat(_D3DFORMAT) constructor calling Initialise 0x009E3830). Ego_r.pdb ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ.
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CTEXTURE_LEVELBYTELENGTH
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+#include "fable_compiler.h"
+#include "engine/Win32Types.h"
+#include "engine/Direct3D9Types.h"
+#include "engine/Direct3DTexture9.h"
+#include "engine/CPixelFormat.h"
 #include "engine/CTexture.h"
 
-struct D3DSURFACE_DESC_Local {
-    _D3DFORMAT Format;              // +0x00 D3DFORMAT
-    unsigned long Type, Usage, Pool, MultiSampleType, MultiSampleQuality, Width, Height;
-};
-
-struct IDirect3DTexture9 {
-    virtual void __stdcall v00(); virtual void __stdcall v04(); virtual void __stdcall v08(); virtual void __stdcall v0c();
-    virtual void __stdcall v10(); virtual void __stdcall v14(); virtual void __stdcall v18(); virtual void __stdcall v1c();
-    virtual void __stdcall v20(); virtual void __stdcall v24(); virtual void __stdcall v28(); virtual void __stdcall v2c();
-    virtual void __stdcall v30(); virtual void __stdcall v34(); virtual void __stdcall v38(); virtual void __stdcall v3c();
-    virtual void __stdcall v40();
-    virtual long __stdcall GetLevelDesc(unsigned long level, D3DSURFACE_DESC_Local* desc);   // slot 17 (+0x44)
-};
-
-// CPixelFormat with its D3DFORMAT constructor (the engine header holds only the layout).
-class CPixelFormat { public:
-    long FormatIndex;                                   // +0x00 (PDB CPixelFormat::FormatIndex)
-    CPixelFormat(_D3DFORMAT d3dFormat) { Initialise(d3dFormat); }
-    void Initialise(_D3DFORMAT d3dFormat);       // 0x009E3830
-};
-
-struct CTexture_Methods : CTexture {
-    CPixelFormat GetPixelFormat();
-};
-
-CPixelFormat CTexture_Methods::GetPixelFormat()
+CPixelFormat CTexture::GetPixelFormat() const
 {
-    D3DSURFACE_DESC_Local desc;
-    reinterpret_cast<IDirect3DTexture9*>(this->PD3DTexture)->GetLevelDesc(0, &desc);
+    _D3DSURFACE_DESC desc;
+    PD3DTexture->GetLevelDesc(0, &desc);
     return CPixelFormat(desc.Format);
 }

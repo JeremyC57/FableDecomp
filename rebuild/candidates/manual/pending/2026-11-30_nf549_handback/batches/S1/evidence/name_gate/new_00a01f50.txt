@@ -1,0 +1,3 @@
+00a01f50 CHandleBasedMemoryPool::FindLargestFreeArea MATCH
+OK   00a01f50 self   agree_pdb        ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+NAME_GATE PASS

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00744470   RELOCATION_MATCH PASS   SetSoundRadius
+007444a0   RELOCATION_MATCH PASS   SetSmellRadius
+00744ed0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 3
+  00744470 RELOCATION_MATCH CTCPerceiveThing::?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z
+  007444a0 RELOCATION_MATCH CTCPerceiveThing::?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z
+  00744ed0 RELOCATION_MATCH CTCPerceiveThing::?OnCreate@CTCPerceiveThing@@UAEXXZ

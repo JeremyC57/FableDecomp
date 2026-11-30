@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00744470	?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z	RELOCATION_MATCH	?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z	-
+007444a0	?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z	RELOCATION_MATCH	?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z	-
+00744ed0	?OnCreate@CTCPerceiveThing@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCPerceiveThing@@UAEXXZ	00744ed0 | ?OnCreate@CTCPerceiveThing@@UAEXXZ | RELOCATION_MATCH | ?OnCreate@CTCPerceiveThing@@UAEXXZ

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a02c00	HOLD	?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	NF549 item 1 thin row; held on calleegate R499-2 (RULINGS_NEEDED NF549-1)

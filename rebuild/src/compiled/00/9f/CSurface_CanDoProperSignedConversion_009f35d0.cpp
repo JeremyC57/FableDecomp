@@ -1,5 +1,5 @@
 // CSurface::CanDoProperSignedConversion(const C2DBoxI* destinationBox, const C2DBoxI* sourceBox, const CPixelFormat& sourceFormat) -- the signed-surface fast copy applies only when one side is signed, both boxes (when given) cover the whole surface, the source is an unsigned 4-byte format and this surface a signed 2-byte one
-// Leaf: CanDoProperSignedConversion
+// Leaf: ?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z
 // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
 //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009F35D0, 271 bytes (+1 int3 padding), `ret 0Ch`. Called from CopyFromSurface
@@ -17,80 +17,40 @@
 //   { ... return true; } return false;`): it keeps the callee-saved pushes at entry and puts the `mov al,1` epilogue
 //   before the shared `xor al,al` one (flat early returns shrink-wrap the first test; a do/while(0) + break form puts
 //   the false exit first).
-enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
-#define CSurface CSurfaceLayout
+// NF549 (2026-11-30; item 3, class move R522-7): was ?CanDoProperSignedConversion@CSurface_Methods@@QAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z
+//   (a row-local `_Methods` carrier with inline helper copies of GetPixelFormat / GetDimensions / GetWidth); now the private member
+//   engine/CSurface.h declares (FABLE_RETAIL_CSURFACE_COPYFROMMEMORY_BODY: GetPixelFormat inline) on the landed 0x009F36E0 preamble.
+//   GetWidth / GetHeight are the out-of-line 0x00415BD0 / 0x00415BF0 (FABLE_RETAIL_CSURFACE_SIZE_OUTOFLINE, declarations: with the
+//   header's inline bodies the object emits pick-any copies that expand GetDimensions, NEQ there, measured); the one expanded first
+//   GetWidth is written as its inline body, GetDimensions().X (GetDimensions inline, _DIMENSIONS_INLINE).
+//   Ego_r.pdb ?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z.
+#define FABLE_RETAIL_C2DEXTENTSI_INITIALISE
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_CPIXELFORMAT_BYTECOLOURDEPTH_OUTOFLINE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY
+#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY_BODY
+#define FABLE_RETAIL_CSURFACE_BITMAP
+#define FABLE_RETAIL_CSURFACE_DIMENSIONS_INLINE
+#define FABLE_RETAIL_CSURFACE_SIZE_OUTOFLINE
+#include <stddef.h>
+#include "engine/Direct3DSurface9.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CPixelFormat.h"
+#include "engine/CSurfaceLockedRect.h"
 #include "engine/CSurface.h"
-#undef CSurface
-class CPixelFormat;
 
-class CSurface : public CSurfaceLayout
+bool CSurface::CanDoProperSignedConversion(const C2DBoxI* destRect, const C2DBoxI* sourceRect, const CPixelFormat& sourceFormat)
 {
-public:
-    unsigned long GetWidth() const; unsigned long GetHeight() const;   // 0x00415BD0 / 0x00415BF0
-    CPixelFormat GetPixelFormat() const;   // 0x009F2F60
-};
-
-struct D3DSURFACE_DESC_Local {                     // D3DSURFACE_DESC, 0x20 bytes
-    _D3DFORMAT Format;                          // +0x00 D3DFORMAT
-    unsigned long Type;                            // +0x04
-    unsigned long Usage;                           // +0x08
-    unsigned long Pool;                            // +0x0c
-    unsigned long MultiSampleType;                 // +0x10
-    unsigned long MultiSampleQuality;              // +0x14
-    unsigned long Width;                           // +0x18
-    unsigned long Height;                          // +0x1c
-};
-
-struct IDirect3DSurface9 {
-    virtual void __stdcall v00(); virtual void __stdcall v04(); virtual void __stdcall v08(); virtual void __stdcall v0c();
-    virtual void __stdcall v10(); virtual void __stdcall v14(); virtual void __stdcall v18(); virtual void __stdcall v1c();
-    virtual void __stdcall v20(); virtual void __stdcall v24(); virtual void __stdcall v28(); virtual void __stdcall v2c();
-    virtual long __stdcall GetDesc(D3DSURFACE_DESC_Local* desc);   // slot 12 (+0x30)
-};
-
-class C2DBoxI { public: long left, top, right, bottom; };
-class C2DExtentsI { public:
-    long X;
-    long Y;
-    C2DExtentsI(long x, long y) : X(x), Y(y) {}
-};
-
-class CPixelFormat { public:
-    long FormatIndex;                              // +0x00
-    CPixelFormat(_D3DFORMAT d3dFormat) { Initialise(d3dFormat); }
-    void Initialise(_D3DFORMAT d3dFormat);         // 0x009E3830
-    bool IsSigned() const;                         // 0x009E3970
-    unsigned long GetByteColourDepth() const;      // 0x009E3800
-};
-
-struct CSurface_Methods : CSurface {
-    // GetWidth 0x00415BD0 is the CSurface member above (NF289; it was declared on this stand-in)
-    // the inline expansions of the first GetPixelFormat() / GetWidth() calls
-    CPixelFormat GetPixelFormatInline() const
-    {
-        D3DSURFACE_DESC_Local desc;
-        PD3DSurface->GetDesc(&desc);
-        return CPixelFormat(desc.Format);
-    }
-    C2DExtentsI GetDimensionsInline() const
-    {
-        D3DSURFACE_DESC_Local desc;
-        PD3DSurface->GetDesc(&desc);
-        return C2DExtentsI(desc.Width, desc.Height);
-    }
-    unsigned long GetWidthInline() const { return GetDimensionsInline().X; }
-    bool CanDoProperSignedConversion(const C2DBoxI* destinationBox, const C2DBoxI* sourceBox, const CPixelFormat& sourceFormat);
-};
-
-bool CSurface_Methods::CanDoProperSignedConversion(const C2DBoxI* destinationBox, const C2DBoxI* sourceBox,
-                                                   const CPixelFormat& sourceFormat)
-{
-    CPixelFormat format = GetPixelFormatInline();
+    CPixelFormat format = GetPixelFormat();
     if (format.IsSigned() || sourceFormat.IsSigned()) {
-        if (!destinationBox || (destinationBox->left == 0 && destinationBox->top == 0
-                                && destinationBox->right == GetWidthInline() && destinationBox->bottom == GetHeight())) {
-            if (!sourceBox || (sourceBox->left == 0 && sourceBox->top == 0
-                               && sourceBox->right == GetWidth() && sourceBox->bottom == GetHeight())) {
+        if (!destRect || (destRect->TLX == 0 && destRect->TLY == 0
+                          && destRect->BRX == GetDimensions().X && destRect->BRY == GetHeight())) {
+            if (!sourceRect || (sourceRect->TLX == 0 && sourceRect->TLY == 0
+                                && sourceRect->BRX == GetWidth() && sourceRect->BRY == GetHeight())) {
                 if (!sourceFormat.IsSigned() && sourceFormat.GetByteColourDepth() == 4
                     && GetPixelFormat().IsSigned() && GetPixelFormat().GetByteColourDepth() == 2)
                     return true;

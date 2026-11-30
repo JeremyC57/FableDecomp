@@ -1,0 +1,4 @@
+007e5d00 CTCOracleMinigame::OutputsFiring MATCH
+OK   007e5d00 self   agree_pdb        ?OutputsFiring@CTCOracleMinigame@@QAE_NXZ
+FAIL LOCAL_CLASS CTCOracleMinigameEmit: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

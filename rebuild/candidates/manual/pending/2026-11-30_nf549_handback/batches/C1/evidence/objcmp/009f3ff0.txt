@@ -1,0 +1,17 @@
+graded False ?Clear@CSurface_Methods@@QAEXABVCRGBColour@@@Z -> ?Clear@CSurface@@QAEXABVCRGBColour@@@Z
+leaf_raw_equal True leaf_masked_equal True 161 161
+DEF ??0C2DExtentsI@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C2DExtentsI@@QAE@JJ@Z - -> pickany/code
+DEF ??0C2DExtentsI@@QAE@XZ - -> pickany/code
+DEF ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z - -> pickany/code
+DEF ??0CSurfaceLockedRect@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CSurfaceLockedRect@@QAE@XZ - -> pickany/code
+DEF ?Clear@CSurface@@QAEXABVCRGBColour@@@Z - -> strong/code
+DEF ?Clear@CSurface_Methods@@QAEXABVCRGBColour@@@Z strong/code -> -
+DEF ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ - -> pickany/code
+DEF ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ - -> pickany/code
+DEF ?Initialise@C2DExtentsI@@QAEXJJ@Z - -> pickany/code
+DEF ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z - -> pickany/code
+DEF ?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z strong/code -> -
+DEF ?Unlock@CSurface@@QBEXXZ - -> pickany/code
+DEF ?Unlock@CSurface_Methods@@QAEXXZ pickany/code -> -

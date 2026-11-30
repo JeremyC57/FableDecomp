@@ -1,0 +1,8 @@
+?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z
+?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+?_M_insert_overflow@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@IAEXPAPAVCHeader@CHandleBasedMemoryPool@@ABQAV34@ABU__true_type@2@I_N@Z
+_free
+_malloc
+_memmove

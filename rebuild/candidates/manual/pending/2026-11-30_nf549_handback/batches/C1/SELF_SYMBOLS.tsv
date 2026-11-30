@@ -1,0 +1,10 @@
+address	symbol	status	leaf_given	current_line
+009f3ff0	?Clear@CSurface@@QAEXABVCRGBColour@@@Z	RELOCATION_MATCH	?Clear@CSurface@@QAEXABVCRGBColour@@@Z	009f3ff0 | ?Clear@CSurface_Methods@@QAEXABVCRGBColour@@@Z | RELOCATION_MATCH | Clear
+009f3470	?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z	RELOCATION_MATCH	?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z	009f3470 | ?CopyFromMemoryAutoSwizzle@CSurface_Methods@@QAEXPAXJ@Z | RELOCATION_MATCH | CopyFromMemoryAutoSwizzle
+009f35d0	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	RELOCATION_MATCH	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	009f35d0 | ?CanDoProperSignedConversion@CSurface_Methods@@QAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z | RELOCATION_MATCH | CanDoProperSignedConversion
+007e5d00	?OutputsFiring@CTCOracleMinigame@@QAE_NXZ	MATCH	?OutputsFiring@CTCOracleMinigame@@QAE_NXZ	007e5d00 | ?OutputsFiring@CTCOracleMinigame_Methods@@QAE_NXZ | MATCH | OutputsFiring
+008023c0	?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z	RELOCATION_MATCH	?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z	008023c0 | ?SetAsTargetNextThingInDirection@CTCTargetingPlayer_Methods@@QAEXJ@Z | RELOCATION_MATCH | SetAsTargetNextThingInDirection
+009f9d80	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	RELOCATION_MATCH	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	-
+009f9db0	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	MATCH	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	009f9db0 | ?GetDimensions@CTexture_Methods@@QAE?AVC2DExtentsI@@K@Z | MATCH | GetDimensions
+009f2f60	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	RELOCATION_MATCH	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	-
+0078bf00	?SetLevel@CTCBerserk@@AAEXXZ	RELOCATION_MATCH	?SetLevel@CTCBerserk@@AAEXXZ	0078bf00 | ?SetLevel@CTCBerserk_Methods@@QAEXXZ | RELOCATION_MATCH | SetLevel

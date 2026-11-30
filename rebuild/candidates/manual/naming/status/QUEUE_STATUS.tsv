@@ -1868,7 +1868,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2139	c625	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	closed	
 2140	c625	004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	closed	
 2141	c625	006c0970	?CreateSignPost@CTCBuyableHouse@@AAEPAVCThing@@ABVCCharString@@_N@Z	closed	
-2142	c625	009f2f60	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	partial	?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ
+2142	c625	009f2f60	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	closed	
 2143	c625	009fa280	?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z	closed	
 2144	c625	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 2145	c625	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	partial	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z || ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@
@@ -10561,7 +10561,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13398	land1123nf304	004b3a20	?DeactivateQuest@CQuestManager@@AAEXV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@K@Z	partial	?DeactivateQuest@CQuestManager@@QAEXV?$CCountedPointer@UCActiveQuest@@@@K@Z || DeactivateQuest
 13399	land1123nf304	009fc5c0	??1CResourceList@@UAE@XZ	partial	??1CResourceList || ??1CResourceList@@QAE@XZ
 13400	land1123nf304	009ba110	?ReadAsStringUntilString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z	closed	
-13401	land1123nf304	009f35d0	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	partial	CanDoProperSignedConversion
+13401	land1123nf304	009f35d0	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	closed	
 13402	land1123nf304	009f36e0	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z	closed	
 13403	land1123nf304	0082e780	??1CScriptedMapBrush@@UAE@XZ	partial	?CScriptedMapBrush_dtor@@YIXPAVCScriptedMapBrush@@@Z
 13405	land1123nf305	0048da30	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	partial	?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ

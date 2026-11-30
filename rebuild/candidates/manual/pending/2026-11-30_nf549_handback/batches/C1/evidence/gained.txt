@@ -1,0 +1,39 @@
+009f3ff0.obj GAINED ??0C2DExtentsI@@QAE@ABV0@@Z -
+009f3ff0.obj GAINED ??0C2DExtentsI@@QAE@JJ@Z -
+009f3ff0.obj GAINED ??0C2DExtentsI@@QAE@XZ -
+009f3ff0.obj GAINED ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z -
+009f3ff0.obj GAINED ??0CSurfaceLockedRect@@QAE@ABV0@@Z -
+009f3ff0.obj GAINED ??0CSurfaceLockedRect@@QAE@XZ -
+009f3ff0.obj GAINED ?Clear@CSurface@@QAEXABVCRGBColour@@@Z 009f3ff0:binding
+009f3ff0.obj GAINED ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f2f90:binding 009f2f90:self_leaf
+009f3ff0.obj GAINED ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60:binding
+009f3ff0.obj GAINED ?Initialise@C2DExtentsI@@QAEXJJ@Z -
+009f3ff0.obj GAINED ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 009f33e0:binding 009f33e0:self_leaf
+009f3ff0.obj GAINED ?Unlock@CSurface@@QBEXXZ 009f2dc0:binding 009f2dc0:self_leaf
+009f3470.obj GAINED ??0C2DExtentsI@@QAE@ABV0@@Z -
+009f3470.obj GAINED ??0C2DExtentsI@@QAE@JJ@Z -
+009f3470.obj GAINED ??0C2DExtentsI@@QAE@XZ -
+009f3470.obj GAINED ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z -
+009f3470.obj GAINED ??0CSurfaceLockedRect@@QAE@ABV0@@Z -
+009f3470.obj GAINED ??0CSurfaceLockedRect@@QAE@XZ -
+009f3470.obj GAINED ?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z 009f3470:binding
+009f3470.obj GAINED ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f2f90:binding 009f2f90:self_leaf
+009f3470.obj GAINED ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60:binding
+009f3470.obj GAINED ?Initialise@C2DExtentsI@@QAEXJJ@Z -
+009f3470.obj GAINED ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 009f33e0:binding 009f33e0:self_leaf
+009f3470.obj GAINED ?Unlock@CSurface@@QBEXXZ 009f2dc0:binding 009f2dc0:self_leaf
+009f35d0.obj GAINED ?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z 009f35d0:binding
+009f35d0.obj GAINED ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f2f90:binding 009f2f90:self_leaf
+009f35d0.obj GAINED ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60:binding
+009f35d0.obj GAINED ?Initialise@C2DExtentsI@@QAEXJJ@Z -
+007e5d00.obj GAINED ?OutputsFiring@CTCOracleMinigame@@QAE_NXZ 007e5d00:binding
+007e5d00.obj GAINED ?Use@CTCOracleMinigameEmit@?A0xe0ff64c9@@SA_NAAVCTCOracleMinigame@@@Z -
+008023c0.obj GAINED ?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z 008023c0:binding
+009f9d80.obj GAINED ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ 009f9d80:binding
+009f9db0.obj GAINED ?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z 009f9db0:binding
+009f2f60.obj GAINED ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60:binding
+0078bf00.obj GAINED ??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z -
+0078bf00.obj GAINED ??C?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ -
+0078bf00.obj GAINED ?Get@?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ -
+0078bf00.obj GAINED ?SetLevel@CTCBerserk@@AAEXXZ 0078bf00:binding
+0078bf00.obj GAINED ?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ -

@@ -1,0 +1,6 @@
+HELD 0x00A02C00 (NF549 item 1, Option S thin row of unit 00a02df0): calleegate R499-2 FAIL (four new callee pairs whose targets keep stand-in
+selves). RULINGS_NEEDED NF549-1. All other gates pass: leaf raw-equal 285 B, strict vland HEADER_POLICY -> RELOCATION_MATCH (STRICT=0
+RELOCATION_MATCH both), .drectve EQUAL, pk: every copy of the owner TU EQ (GrowFreeArea at 0x00A02C00, FindLargestFreeArea, TestIfAreaIsGrowable,
+PartialDefragment), name_gate FAIL (5) -> PASS (R500-3: the owner's verdict decides), v1 definer link (with this row in the unit) added 0,
+control +4. To land with the ruling: add rows/00a02c00.cpp to batches/S1 (UNITS 00a02c00 00a02df0 S), apply TABLE_CHANGES.tsv (4 replace),
+CATALOG(_FIELDS).tsv and relabel.tsv here; the owner comment already lists it.

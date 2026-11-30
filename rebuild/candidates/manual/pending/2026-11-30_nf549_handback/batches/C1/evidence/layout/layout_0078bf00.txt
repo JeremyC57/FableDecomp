@@ -1,0 +1,85 @@
+== HEAD CTCBerserk
+         0 | class CTCBerserk
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad_0x04
+         8 |   unsigned char[4] _pad_0x08
+        12 |   long Timer
+        16 |   long DarkenEnvTimer
+        20 |   float StrengthPercentage
+        24 |   float MaxIncreaseInStrength
+        28 |   float ReleasedAnimationTimer
+        32 |   long AnimTimer
+        36 |   float BerserkDamageToMe
+        40 |   float BerserkDamageToEnemy
+        44 |   float BerserkScale
+        48 |   float RumbleLevel
+        52 |   float RumbleSmoothness
+        56 |   float RumbleAttack
+        60 |   float RumbleDecay
+        64 |   unsigned long BerserkingLoopingSound
+        68 |   long SpellLevel
+        72 |   _Bool JustReleased
+        73 |   _Bool AbilityInitialised
+        74 |   unsigned char[2] _pad_0x4a
+        76 |   unsigned char[12] DependentThings
+        88 |   unsigned char[8] StartUpEffect
+        96 |   unsigned char[8] BerserkBodyEffect
+       104 |   CDefPointeeBase * PDef_Object
+       108 |   void * RadialBlurFadeKey
+       112 |   _Bool Paused
+       113 |   _Bool Pausable
+       114 |   _Bool IsInCutscene
+       115 |   unsigned char[1] _pad_0x73
+           | [sizeof=116, align=1,
+           |  nvsize=116, nvalign=1]
+
+== NEW
+         0 | class CTCBerserk
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   long Timer
+        16 |   long DarkenEnvTimer
+        20 |   float StrengthPercentage
+        24 |   float MaxIncreaseInStrength
+        28 |   float ReleasedAnimationTimer
+        32 |   long AnimTimer
+        36 |   float BerserkDamageToMe
+        40 |   float BerserkDamageToEnemy
+        44 |   float BerserkScale
+        48 |   float RumbleLevel
+        52 |   float RumbleSmoothness
+        56 |   float RumbleAttack
+        60 |   float RumbleDecay
+        64 |   unsigned long BerserkingLoopingSound
+        68 |   long SpellLevel
+        72 |   _Bool JustReleased
+        73 |   _Bool AbilityInitialised
+        76 |   class std::vector<class CIntelligentPointer<class CThing> > DependentThings
+        76 |     class std::_Vector_base<class CIntelligentPointer<class CThing>, class std::allocator<class CIntelligentPointer<class CThing> > > (base)
+        76 |       class CIntelligentPointer<class CThing> * _M_start
+        80 |       class CIntelligentPointer<class CThing> * _M_finish
+        84 |       class std::_STLP_alloc_proxy<class CIntelligentPointer<class CThing> *, class CIntelligentPointer<class CThing>, class std::allocator<class CIntelligentPointer<class CThing> > > _M_end_of_storage
+        84 |         class std::allocator<class CIntelligentPointer<class CThing> > (base) (empty)
+        84 |         class CIntelligentPointer<class CThing> * _M_data
+        88 |   class CIntelligentPointer<class CThing> StartUpEffect
+        88 |     class CBaseIntelligentPointer (primary base)
+        88 |       (CBaseIntelligentPointer vftable pointer)
+        92 |       CBaseObjectPointer * PData
+        96 |   class CIntelligentPointer<class CThing> BerserkBodyEffect
+        96 |     class CBaseIntelligentPointer (primary base)
+        96 |       (CBaseIntelligentPointer vftable pointer)
+       100 |       CBaseObjectPointer * PData
+       104 |   class CDefPointer<const class CSpecialAbilitiesBerserkDef> PDef
+       104 |     CDefPointeeBase * Object
+       108 |   void * RadialBlurFadeKey
+       112 |   _Bool Paused
+       113 |   _Bool Pausable
+       114 |   _Bool IsInCutscene
+           | [sizeof=116, align=4,
+           |  nvsize=116, nvalign=4]
+

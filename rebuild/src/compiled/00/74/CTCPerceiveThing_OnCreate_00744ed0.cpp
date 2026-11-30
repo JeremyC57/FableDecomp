@@ -2,7 +2,10 @@
 // Leaf: ?OnCreate@CTCPerceiveThing@@UAEXXZ
 // NF547 (2026-11-30; unit 00744ed0 with 0x00744500 / 0x00744540): SetSightRadius / SetExtendedSightRadius are now `inline` here: their
 //   rows define the PDB spellings out of line (each row moved off its `_Methods` stand-in onto this header), so this TU keeps the
-//   bodies visible for the expansion without a second strong definition. SetSoundRadius / SetSmellRadius are left as they were.
+//   bodies visible for the expansion without a second strong definition.
+// NF549 (2026-11-30; F547-2, ruling NF547-2, unit 00744ed0 with 0x00744470 / 0x007444A0): SetSoundRadius / SetSmellRadius are now plain
+//   `inline` here too (retail inlined all four setters into OnCreate; the copies go strong -> pick-any), their rows moving off the
+//   renaming-include CTCPerceiveThing views onto this preamble in the same row-carried pick-any form.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00744ED0, 157 bytes (plain `ret`); CTCBase slot 4 override (Ego_r.pdb / FableWin.pdb
 // ?OnCreate@CTCPerceiveThing@@UAEXXZ).
 // Callees: CTCBase::GetDefinitionManager() const @ 0x006869D0, CDefinitionManager::GetDef<CThingBaseDef> @ 0x0042AF3C,
@@ -45,7 +48,7 @@
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCPerceiveThing.h"
 
-void CTCPerceiveThing::SetSoundRadius(float radius)
+inline void CTCPerceiveThing::SetSoundRadius(float radius)
 {
     if (radius != -1.0f)
         SoundRadius = radius;
@@ -53,7 +56,7 @@ void CTCPerceiveThing::SetSoundRadius(float radius)
         SoundRadius = PDef->SoundRadius;
 }
 
-void CTCPerceiveThing::SetSmellRadius(float radius)
+inline void CTCPerceiveThing::SetSmellRadius(float radius)
 {
     if (radius != -1.0f)
         SmellRadius = radius;

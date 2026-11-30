@@ -1,0 +1,2 @@
+batch	address	old_label	new_label	note
+S1	00a02c00	GrowFreeArea	CHandleBasedMemoryPool::GrowFreeArea	auto-re-candidates.tsv label relabel (RHP7-7: applied before the tracker compare); the class was missing from the label; with the manifest module in relabel.tsv

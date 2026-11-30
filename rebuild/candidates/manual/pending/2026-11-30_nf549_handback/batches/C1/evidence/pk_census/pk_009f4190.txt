@@ -1,0 +1,6 @@
+# leaf ?ClearArea@CSurface@@QAEXABVC2DBoxI@@ABVCRGBColour@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+EQ        EQ                 009f2f60 b,o      pickany     43 leaf=n reach=n ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
+NOADDR    NOADDR                    - -        pickany     10 leaf=n reach=n ?Unlock@CSurface@@QAEXXZ
+NEQ       NEQ                00415bd0 b,o      pickany     24 leaf=n reach=n ?GetWidth@CSurface@@QBEKXZ
+NEQ       NEQ                00415bf0 b,o      pickany     24 leaf=n reach=n ?GetHeight@CSurface@@QBEKXZ

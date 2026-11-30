@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+00a02c00	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	RELOCATION_MATCH	?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z	00a02c00 | ?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z | RELOCATION_MATCH | GrowFreeArea

@@ -1,0 +1,4 @@
+address	reason
+00744470	NF549 item 2 (F547-2, ruling NF547-2; unit 00744ed0, port_onto_header R522-7; full gates): the renaming-include CTCPerceiveThing view moves onto engine/CTCPerceiveThing.h in OnCreate 0x00744ED0's preamble (_AWARENESS + _RADII, typed PDef) in the row-carried pick-any form; OnCreate's same-TU copy becomes plain inline (strong -> pick-any). Self unchanged (it was already the PDB spelling, defined strong twice).
+007444a0	NF549 item 2 (as 0x00744470, unit 00744ed0): SetSmellRadius.
+00744ed0	NF549 item 2 (unit 00744ed0, owner): SetSoundRadius / SetSmellRadius plain `inline` (leaf raw-equal 157 B, the two copies strong -> pick-any, EQ at 0x00744470 / 0x007444A0). Self unchanged.

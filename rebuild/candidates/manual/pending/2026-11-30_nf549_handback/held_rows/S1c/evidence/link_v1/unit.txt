@@ -1,0 +1,5 @@
+## set 0: 12 objects, duplicates 1 
+  DUP ?GrowFreeArea@CHandleBasedMemoryPool_012b4098@@QAEHAAPAUCHeader@@@Z 00c28870.obj 00c286f0.obj;
+## set 1: 9 objects, duplicates 1 
+  DUP ?GrowFreeArea@CHandleBasedMemoryPool_012b4098@@QAEHAAPAUCHeader@@@Z 00c28870.obj 00c286f0.obj;
+## added by set 1: 0

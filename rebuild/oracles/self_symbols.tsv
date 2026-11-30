@@ -10845,7 +10845,7 @@ address	symbol	status	leaf_given
 0078be70	?GetSuperRumble@CTCBerserk_Retail@@QAEXAAM000@Z	MATCH	GetSuperRumble
 0078bec0	?IncreaseBerserkDamageToEnemyMultiplier@CTCBerserk_Retail@@QAEXXZ	MATCH	IncreaseBerserkDamageToMeMultiplier
 0078bef0	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	MATCH	CanBeHitByMeleeStrike
-0078bf00	?SetLevel@CTCBerserk_Methods@@QAEXXZ	RELOCATION_MATCH	SetLevel
+0078bf00	?SetLevel@CTCBerserk@@AAEXXZ	RELOCATION_MATCH	?SetLevel@CTCBerserk@@AAEXXZ
 0078bfc0	?ShouldAttackDecapitate@CTCBerserk_Retail@@QAEJXZ	RELOCATION_MATCH	ShouldAttackDecapitate
 0078c4c0	?CreateStartingEffect@CTCBerserk@@QAEXXZ	RELOCATION_MATCH	CreateStartingEffect
 0078c610	?CancelMove@CTCBerserk@@QAEXXZ	RELOCATION_MATCH	CancelMove
@@ -11601,7 +11601,7 @@ address	symbol	status	leaf_given
 007e5b10	?ScalarDeletingDestructor@CTCLifeTimer@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007e5b90	?FrameUpdate@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
 007e5cc0	?FinalCleanup@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ	RELOCATION_MATCH	FinalCleanup
-007e5d00	?OutputsFiring@CTCOracleMinigame_Methods@@QAE_NXZ	MATCH	OutputsFiring
+007e5d00	?OutputsFiring@CTCOracleMinigame@@QAE_NXZ	MATCH	?OutputsFiring@CTCOracleMinigame@@QAE_NXZ
 007e5d20	?PlayGame@CTCOracleMinigame@@QAEXXZ	RELOCATION_MATCH	PlayGame
 007e5f00	??0CTCOracleMinigame@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCOracleMinigame
 007e60f0	?PlaySoundW@CTCOracleMinigame@@QAEKABVCCharString@@@Z	RELOCATION_MATCH	PlaySoundW
@@ -11898,7 +11898,7 @@ address	symbol	status	leaf_given
 008015b0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00801a50	?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ	RELOCATION_MATCH	ChooseNewIdle
 00801be0	?IsPreferredIdle@CTCIdleScheduler@@QAE_NPAVCAIStateGroupBase@@@Z	RELOCATION_MATCH	IsPreferredIdle
-008023c0	?SetAsTargetNextThingInDirection@CTCTargetingPlayer_Methods@@QAEXJ@Z	RELOCATION_MATCH	SetAsTargetNextThingInDirection
+008023c0	?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z	RELOCATION_MATCH	?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z
 00802420	?GetTargetedPos@CTCTargetingPlayer@@QAE_NAAVC3DVector@@M@Z	RELOCATION_MATCH	GetTargetedPos
 008025d0	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ	RELOCATION_MATCH	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ
 00802650	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	RELOCATION_MATCH	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ
@@ -18365,13 +18365,13 @@ address	symbol	status	leaf_given
 009f3310	?InitialiseAsRenderTarget@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N2@Z	RELOCATION_MATCH	InitialiseAsRenderTarget
 009f3390	?GetPitch@CSurface@@QBEKXZ	RELOCATION_MATCH	?GetPitch@CSurface@@QBEKXZ
 009f33e0	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	MATCH	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
-009f3470	?CopyFromMemoryAutoSwizzle@CSurface_Methods@@QAEXPAXJ@Z	RELOCATION_MATCH	CopyFromMemoryAutoSwizzle
+009f3470	?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z	RELOCATION_MATCH	?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z
 009f3520	?CopyToMemoryAutoUnswizzle@CSurface_Methods@@QAEXPAXJ@Z	RELOCATION_MATCH	CopyToMemoryAutoUnswizzle
-009f35d0	?CanDoProperSignedConversion@CSurface_Methods@@QAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	RELOCATION_MATCH	CanDoProperSignedConversion
+009f35d0	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z	RELOCATION_MATCH	?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z
 009f36e0	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z	RELOCATION_MATCH	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z
 009f37e0	?CopyFromSurface@CSurface@@QAEXPBVC2DBoxI@@ABV1@0K@Z	RELOCATION_MATCH	CopyFromSurface
 009f3b00	?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z	RELOCATION_MATCH	?CopyFromMemory@CSurface@@QAEXPBVC2DBoxI@@PBX0J@Z
-009f3ff0	?Clear@CSurface_Methods@@QAEXABVCRGBColour@@@Z	RELOCATION_MATCH	Clear
+009f3ff0	?Clear@CSurface@@QAEXABVCRGBColour@@@Z	RELOCATION_MATCH	?Clear@CSurface@@QAEXABVCRGBColour@@@Z
 009f40a0	?Clear@CSurface@@QAEXXZ	RELOCATION_MATCH	?Clear@CSurface@@QAEXXZ
 009f4190	?ClearArea@CSurface@@QAEXABVC2DBoxI@@ABVCRGBColour@@@Z	RELOCATION_MATCH	ClearArea
 009f4980	?GetRegion@CNavSwitchableLeafNode@@QAE_NPAPAVCNavRegion@@@Z	MATCH	Lock
@@ -18485,7 +18485,7 @@ address	symbol	status	leaf_given
 009f9cd0	??0CRenderTarget@@QAE@XZ	RELOCATION_MATCH	??0CRenderTarget@
 009f9d00	??0CTexture@@QAE@ABV0@@Z	MATCH	??0CTexture@
 009f9d60	?GetRefCount@CTexture@@QAEJXZ	RELOCATION_MATCH	?GetRefCount@CTexture@@QAEJXZ
-009f9db0	?GetDimensions@CTexture_Methods@@QAE?AVC2DExtentsI@@K@Z	MATCH	GetDimensions
+009f9db0	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z	MATCH	?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z
 009f9de0	?Unlock@CTexture@@QAEXK@Z	MATCH	?Unlock@CTexture@@QAEXK@Z
 009f9ee0	?CalcByteLength@CTexturePreallocatedView@@QAEXXZ	NOT_GRADED	CalcByteLength
 009f9fa0	?UnswizzleAll@CTexture@@QAEXJ@Z	RELOCATION_MATCH	UnswizzleAll
@@ -18584,9 +18584,9 @@ address	symbol	status	leaf_given
 00a01da0	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	MATCH	InsertFreeArea
 00a01e40	?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@0@Z	RELOCATION_MATCH	CombineAreas
 00a01ed0	?FindFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@J@Z	MATCH	FindFreeArea
-00a01f50	?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ	MATCH	FindLargestFreeArea
+00a01f50	?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ	MATCH	?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
 00a01f80	?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ	MATCH	?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
-00a02020	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@QAE_NPAUCHeader@@J@Z	MATCH	TestIfAreaIsGrowable
+00a02020	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z	MATCH	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
 00a02120	?MoveResource@CHandleBasedMemoryPool@@MAEXPAXJ00K@Z	RELOCATION_MATCH	?MoveResource@CHandleBasedMemoryPool@@MAEXPAXJ00K@Z
 00a02140	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	RELOCATION_MATCH	BeginCritical
 00a02190	?Uninitialise@CHandleBasedMemoryPool@@QAEXXZ	RELOCATION_MATCH	Uninitialise
@@ -28736,3 +28736,8 @@ address	symbol	status	leaf_given
 006b2bf0	?GetMistStrength@CEnvironment@@QBEMXZ	MATCH	?GetMistStrength@CEnvironment@@QBEMXZ
 0088b6e0	?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ	MATCH	?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ
 004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ	MATCH	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ
+00a02df0	?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z	RELOCATION_MATCH	?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z
+009f2f60	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	RELOCATION_MATCH	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
+009f9d80	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ	RELOCATION_MATCH	?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ
+00744470	?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z	RELOCATION_MATCH	?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z
+007444a0	?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z	RELOCATION_MATCH	?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z

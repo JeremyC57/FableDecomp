@@ -1,0 +1,4 @@
+address	verdict	detail
+00a01f50	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a02020	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a02df0	PASS	HEAD [] new [] expected []; planted control FLAGS

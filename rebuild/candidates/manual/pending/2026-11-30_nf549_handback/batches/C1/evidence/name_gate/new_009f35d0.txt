@@ -1,0 +1,9 @@
+009f35d0 CSurface::CanDoProperSignedConversion RELOCATION_MATCH
+OK   00415bd0 +9e    agree_pdb        ?GetWidth@CSurface@@QBEKXZ
+OK   00415bf0 +7e    agree_pdb        ?GetHeight@CSurface@@QBEKXZ
+OK   009e3800 +c1    split_fixable    ?GetByteColourDepth@CPixelFormat@@QBEKXZ   [landed: ?CPixelFormat_GetByteColourDepth@@YIKPAVCPixelFormat@@@Z]
+OK   009e3830 +20    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+OK   009e3970 +29    agree_pdb        ?IsSigned@CPixelFormat@@QBE_NXZ
+OK   009f2f60 +d2    split_fixable    ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ   [landed: ?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ]
+OK   009f35d0 self   agree_pdb        ?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z
+NAME_GATE PASS

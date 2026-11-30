@@ -1,0 +1,1 @@
+# leaf ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@QAE_NPAUCHeader@@J@Z  source_a=yes  

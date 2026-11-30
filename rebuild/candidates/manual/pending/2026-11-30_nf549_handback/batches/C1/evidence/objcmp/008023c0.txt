@@ -1,0 +1,4 @@
+graded False ?SetAsTargetNextThingInDirection@CTCTargetingPlayer_Methods@@QAEXJ@Z -> ?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z
+leaf_raw_equal True leaf_masked_equal True 26 26
+DEF ?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z - -> strong/code
+DEF ?SetAsTargetNextThingInDirection@CTCTargetingPlayer_Methods@@QAEXJ@Z strong/code -> -

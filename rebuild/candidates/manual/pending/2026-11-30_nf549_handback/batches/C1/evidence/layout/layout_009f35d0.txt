@@ -1,0 +1,19 @@
+== HEAD CSurface
+         0 | class CSurface
+         0 |   class CSurfaceLayout (base)
+         0 |     void * __vftable
+         4 |     IDirect3DSurface9 * PD3DSurface
+         8 |     unsigned long AllocationSource
+        12 |     void * PAllocatedMemory
+           | [sizeof=16, align=1,
+           |  nvsize=16, nvalign=1]
+
+== NEW
+         0 | class CSurface
+         0 |   (CSurface vftable pointer)
+         4 |   IDirect3DSurface9 * PD3DSurface
+         8 |   unsigned long AllocationSource
+        12 |   void * PAllocatedMemory
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

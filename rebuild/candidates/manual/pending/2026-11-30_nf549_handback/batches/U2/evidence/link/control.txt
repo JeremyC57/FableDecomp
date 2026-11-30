@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 0 
+## set 1: 10 objects, duplicates 1 
+  DUP ?Use@CTCPerceiveThingEmit@?A0x23a30a54@@SAXAAVCTCPerceiveThing@@M@Z plant_00744470.obj 00744470.obj;
+## added by set 1: 1
+  NEWDUP ?Use@CTCPerceiveThingEmit@?A0x23a30a54@@SAXAAVCTCPerceiveThing@@M@Z plant_00744470.obj 00744470.obj;

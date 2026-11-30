@@ -1,5 +1,5 @@
 // CSurface::GetPixelFormat() -- ask Direct3D for the surface description (IDirect3DSurface9::GetDesc, COM slot 12) and convert its D3DFORMAT into a CPixelFormat built in the caller's hidden result slot
-// Leaf: ?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ
+// Leaf: ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
 // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
 //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F2F60, length 43 bytes.
@@ -7,55 +7,22 @@
 // Shape: the surface and its vtable fetched before the 0x20-byte D3DSURFACE_DESC frame, the hidden result
 // pointer read into esi after the call and constructed in place, `mov eax,esi`, `ret 4` (the CTexture twin
 // 0x009F9D80 has the same shape). Model: engine/CSurface.h (+4 PD3DSurface) with a methods struct.
-enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
+// NF549 (2026-11-30; item 3, class move R522-7): was ?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ (a row-local `_Methods`
+//   carrier with row-local D3D surface / CPixelFormat models); now the member engine/CSurface.h declares out of line
+//   (FABLE_RETAIL_CSURFACE_PIXELFORMAT, as the landed 0x009F2FC0 / 0x009BEE40), defined strong as retail's out-of-line copy, on
+//   engine/Direct3DSurface9.h and engine/CPixelFormat.h (FABLE_RETAIL_CPIXELFORMAT: CPixelFormat(_D3DFORMAT) = Initialise 0x009E3830).
+//   Ego_r.pdb ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ.
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CSURFACE_PIXELFORMAT
+#include <stddef.h>
+#include "engine/Direct3DSurface9.h"
+#include "engine/CPixelFormat.h"
 #include "engine/CSurface.h"
 
-struct D3DSURFACE_DESC_Local {                     // D3DSURFACE_DESC, 0x20 bytes
-    _D3DFORMAT Format;                          // +0x00 D3DFORMAT
-    unsigned long Type;                            // +0x04
-    unsigned long Usage;                           // +0x08
-    unsigned long Pool;                            // +0x0c
-    unsigned long MultiSampleType;                 // +0x10
-    unsigned long MultiSampleQuality;              // +0x14
-    unsigned long Width;                           // +0x18
-    unsigned long Height;                          // +0x1c
-};
-
-// The COM surface (completes the header's forward declaration): IUnknown + IDirect3DResource9 slots.
-struct IDirect3DSurface9 {
-    virtual long __stdcall QueryInterface(const void* iid, void** object);   // slot 0
-    virtual unsigned long __stdcall AddRef();                                // slot 1 (+0x04)
-    virtual unsigned long __stdcall Release();                               // slot 2 (+0x08)
-    virtual long __stdcall GetDevice(void** device);                         // slot 3
-    virtual long __stdcall SetPrivateData(const void* guid, const void* data, unsigned long size, unsigned long flags);
-    virtual long __stdcall GetPrivateData(const void* guid, void* data, unsigned long* size);
-    virtual long __stdcall FreePrivateData(const void* guid);
-    virtual unsigned long __stdcall SetPriority(unsigned long priority);
-    virtual unsigned long __stdcall GetPriority();
-    virtual void __stdcall PreLoad();
-    virtual long __stdcall GetType();
-    virtual long __stdcall GetContainer(const void* iid, void** container);  // slot 11
-    virtual long __stdcall GetDesc(D3DSURFACE_DESC_Local* desc);             // slot 12 (+0x30)
-    virtual long __stdcall LockRect(void* lockedRect, const void* rect, unsigned long flags);   // slot 13 (+0x34)
-    virtual long __stdcall UnlockRect();                                     // slot 14 (+0x38)
-};
-
-// CPixelFormat with its D3DFORMAT constructor and depth queries (the engine header holds only the layout).
-class CPixelFormat { public:
-    long FormatIndex;                              // +0x00 (PDB CPixelFormat::FormatIndex)
-    CPixelFormat(_D3DFORMAT d3dFormat) { Initialise(d3dFormat); }
-    void Initialise(_D3DFORMAT d3dFormat);  // 0x009E3830 (CPixelFormat::Initialise / constructor)
-    unsigned long GetColourDepth() const;          // 0x009E3820 (bits per pixel)
-    unsigned long GetByteColourDepth() const;      // 0x009E3800 (bytes per pixel)
-};
-
-struct CSurface_Methods : CSurface {
-    CPixelFormat GetPixelFormat() const;
-};
-
-CPixelFormat CSurface_Methods::GetPixelFormat() const
+CPixelFormat CSurface::GetPixelFormat() const
 {
-    D3DSURFACE_DESC_Local desc;
+    _D3DSURFACE_DESC desc;
     PD3DSurface->GetDesc(&desc);
     return CPixelFormat(desc.Format);
 }

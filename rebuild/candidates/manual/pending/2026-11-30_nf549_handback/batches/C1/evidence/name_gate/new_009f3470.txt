@@ -1,0 +1,6 @@
+009f3470 CSurface::CopyFromMemoryAutoSwizzle RELOCATION_MATCH
+OK   009e3800 +37    split_fixable    ?GetByteColourDepth@CPixelFormat@@QBEKXZ   [landed: ?CPixelFormat_GetByteColourDepth@@YIKPAVCPixelFormat@@@Z]
+OK   009e3830 +2e    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+OK   009f33e0 +12    agree_pdb        ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
+OK   009f3470 self   agree_pdb        ?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z
+NAME_GATE PASS

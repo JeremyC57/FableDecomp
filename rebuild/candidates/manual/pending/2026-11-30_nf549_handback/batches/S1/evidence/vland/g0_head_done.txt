@@ -1,0 +1,4 @@
+00a01f50 rc=0 00a01f50   MATCH            PASS   FindLargestFreeArea
+00a02020 rc=0 00a02020   MATCH            PASS   TestIfAreaIsGrowable
+00a02df0 rc=0 00a02df0   RELOCATION_MATCH PASS   PartialDefragment
+ALLDONE

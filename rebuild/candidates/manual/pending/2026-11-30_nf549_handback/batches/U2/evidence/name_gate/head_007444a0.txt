@@ -1,0 +1,4 @@
+007444a0 CTCPerceiveThing::SetSmellRadius RELOCATION_MATCH
+OK   007444a0 self   agree_pdb        ?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPerceiveThing: #include "engine/CTCPerceiveThing.h"
+NAME_GATE FAIL (1)

@@ -1,0 +1,10 @@
+address	verdict	detail
+009f3ff0	PASS	pairs HEAD 4 new 4 added 1; 
+009f3470	PASS	pairs HEAD 3 new 3 added 1; 
+009f35d0	PASS	pairs HEAD 6 new 6 added 0; 
+007e5d00	PASS	pairs HEAD 0 new 0 added 0; 
+008023c0	PASS	pairs HEAD 1 new 1 added 0; 
+009f9d80	PASS	pairs HEAD 1 new 1 added 0; 
+009f9db0	PASS	pairs HEAD 0 new 0 added 0; 
+009f2f60	PASS	pairs HEAD 1 new 1 added 0; 
+0078bf00	PASS	pairs HEAD 1 new 1 added 0; 

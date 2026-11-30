@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+S1	00a02c00	module	_global	CHandleBasedMemoryPool	rebuild/manifest/functions.tsv module (name GrowFreeArea unchanged; relabel.tsv); source file keeps its name

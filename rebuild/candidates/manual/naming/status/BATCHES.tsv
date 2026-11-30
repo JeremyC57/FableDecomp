@@ -910,7 +910,6 @@ T3	standin_alias	CAppearanceModifierGraphics	4	4	engine/CAppearanceModifierGraph
 T3	standin_alias	CConsole	4	4	engine/CConsole.h	009eac80 009eb260 009eb590 009ec710
 T3	standin_alias	CDisplayEngine	4	4	engine/CDisplayEngine.h	00434a00 00434ba0 00434f60 004364c0
 T3	standin_alias	CPersistTraits	4	4	engine/CPersistTraits.h	00632470 006db0f0 00e1e040 00e38eb0
-T3	standin_alias	CSurface	4	4	engine/CSurface.h	009f2f60 009f3470 009f35d0 009f3ff0
 T3	standin_alias	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	005b406d 005b4771 005b4ea8 005b6881
 T3	standin_alias	CWorld	4	4	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200
 T3	standin_alias	(none)	3	5		00401377 00405c10 00864250
@@ -923,7 +922,6 @@ T3	standin_alias	CInputProcessGameBase	3	3	engine/CInputProcessGameBase.h	00687c
 T3	standin_alias	CLandscapeBackgroundTreeNode	3	4	engine/CLandscapeBackgroundTreeNode.h	00bf6130 00bf6160 00bf7370
 T3	standin_alias	CNavigatorManager	3	3	engine/CNavigatorManager.h	00a14e80 00a14eb0 00a15670
 T3	standin_alias	CPlayerGui	3	3	engine/CPlayerGui.h	004378b0 004379f0 00438000
-T3	standin_alias	CTCBerserk	3	3	engine/CTCBerserk.h	0078be70 0078bec0 0078bf00
 T3	standin_alias	CTCCoopSpirit	3	3		0066fae0 0066fb00 0066fb20
 T3	standin_alias	CTCDoor	3	3	engine/CTCDoor.h	007305f0 00730c00 00730dd0
 T3	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edea3 005ee146 005eedcf
@@ -950,13 +948,13 @@ T3	standin_alias	CEngineWorldMap	2	2	engine/CEngineWorldMap.h	00b3edf0 00b3ee80
 T3	standin_alias	CGPUScratchBufferTextureManager	2	2	engine/CGPUScratchBufferTextureManager.h	00f36ee0 00f36f10
 T3	standin_alias	CGameEvent	2	2	engine/CGameEvent.h	004159a0 009f17a0
 T3	standin_alias	CGameEventPackageSet	2	2	engine/CGameEventPackageSet.h	009f1730 009f1750
-T3	standin_alias	CHandleBasedMemoryPool	2	2	engine/CHandleBasedMemoryPool.h	00a01f50 00a026b0
 T3	standin_alias	CMemoryAllocatorVariableSize	2	2	engine/CMemoryAllocatorVariableSize.h	00a646e0 00a64c10
 T3	standin_alias	CQuestManager	2	3	engine/CQuestManager.h	004af3c0 004afdd0
 T3	standin_alias	CRenderManagerCore	2	2	engine/CRenderManagerCore.h	00a0b0a0 00a0b140
 T3	standin_alias	CResource	2	2	engine/CResource.h	009fbf50 009fc450
 T3	standin_alias	CResourceBank	2	3	engine/CResourceBank.h	009fc380 009fc3d0
 T3	standin_alias	CSimpleMemoryPool	2	2	engine/CSimpleMemoryPool.h	00a5c790 00a5c850
+T3	standin_alias	CTCBerserk	2	2	engine/CTCBerserk.h	0078be70 0078bec0
 T3	standin_alias	CTCBulletTime	2	2	engine/CTCBulletTime.h	0079c640 0079c660
 T3	standin_alias	CTCCombat	2	2	engine/CTCCombat.h	007332d0 00734050
 T3	standin_alias	CTCGift	2	2	engine/CTCGift.h	008fa2f0 008fa300
@@ -964,9 +962,7 @@ T3	standin_alias	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d6810 006d8
 T3	standin_alias	CTCHeroOpinionDeedLog	2	2	engine/CTCHeroOpinionDeedLog.h	006c5a50 006c6010
 T3	standin_alias	CTCHeroSpecialMovement	2	2	engine/CTCHeroSpecialMovement.h	007e0670 007e0700
 T3	standin_alias	CTCInventoryExperience	2	2	engine/CTCInventoryExperience.h	00572672 00572689
-T3	standin_alias	CTCTargetingPlayer	2	2	engine/CTCTargetingPlayer.h	00802370 008023c0
 T3	standin_alias	CTattooDef	2	2	engine/CTattooDef.h	0057fc71 0057fc9c
-T3	standin_alias	CTexture	2	2	engine/CTexture.h	009f9d80 009f9db0
 T3	standin_alias	CVirtualKeyboard	2	2	engine/CVirtualKeyboard.h	00851890 00851920
 T3	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a577b0
 T3	standin_alias	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf800
@@ -1037,6 +1033,7 @@ T3	standin_alias	CFishingRodDef	1	1		004e15a0
 T3	standin_alias	CFontDataBank	1	1	engine/CFontDataBank.h	00a635e0
 T3	standin_alias	CFrontendGameComponent	1	1	engine/CFrontendGameComponent.h	00494380
 T3	standin_alias	CGameScriptThingManager	1	1		00704790
+T3	standin_alias	CHandleBasedMemoryPool	1	1	engine/CHandleBasedMemoryPool.h	00a026b0
 T3	standin_alias	CHeroAbilityStatPackage	1	2	engine/CHeroAbilityStatPackage.h	0045324f
 T3	standin_alias	CHeroAbilityStatWeight	1	2	engine/CHeroAbilityStatWeight.h	0045326d
 T3	standin_alias	CHeroSpecialMovementDef	1	1	engine/CHeroSpecialMovementDef.h	004e1367
@@ -1098,13 +1095,13 @@ T3	standin_alias	CTCHeroRangedAttacks	1	1	engine/CTCHeroRangedAttacks.h	00789e60
 T3	standin_alias	CTCInventory	1	1	engine/CTCInventory.h	0041ca3e
 T3	standin_alias	CTCMapwho	1	1	engine/CTCMapwho.h	0071a6d0
 T3	standin_alias	CTCNymph	1	1	engine/CTCNymph.h	0091c080
-T3	standin_alias	CTCOracleMinigame	1	1	engine/CTCOracleMinigame.h	007e5d00
 T3	standin_alias	CTCPerceiveThing	1	1	engine/CTCPerceiveThing.h	00643b3b
 T3	standin_alias	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079dd80
 T3	standin_alias	CTCPhysicsStandard	1	1	engine/CTCPhysicsStandard.h	00724240
 T3	standin_alias	CTCQuestCard	1	1	engine/CTCQuestCard.h	00702560
 T3	standin_alias	CTCShopKeeper	1	1	engine/CTCShopKeeper.h	00799120
 T3	standin_alias	CTCStockItem	1	1	engine/CTCStockItem.h	008abbf0
+T3	standin_alias	CTCTargetingPlayer	1	1	engine/CTCTargetingPlayer.h	00802370
 T3	standin_alias	CTCUserActionPointBase	1	1	engine/CTCUserActionPointBase.h	007fec10
 T3	standin_alias	CTCVolumeContainmentTrackerDef	1	1	engine/CTCVolumeContainmentTrackerDef.h	004e189c
 T3	standin_alias	CTCWeapon	1	1	engine/CTCWeapon.h	005da680
@@ -1157,7 +1154,6 @@ T3	signature	CCreatureAction_SheatheItemToInventory	2	3	engine/CCreatureAction_S
 T3	signature	CDefinitionManager	2	3	engine/CDefinitionManager.h	009b02e0 009b0470
 T3	signature	CEnginePrimitive2DSprite	2	3	engine/CEnginePrimitive2DSprite.h	0041bf60 0043fa20
 T3	signature	CEnginePrimitiveManagerRepeatedStaticMeshes	2	2	engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	00b99710 00b99d90
-T3	signature	CHandleBasedMemoryPool	2	2	engine/CHandleBasedMemoryPool.h	00a02020 00a02c00
 T3	signature	CMultiStatBar	2	2		00647457 006543af
 T3	signature	CNavigatorManager	2	2	engine/CNavigatorManager.h	00a14ee0 00a15470
 T3	signature	COpinionReactionManager	2	2	engine/COpinionReactionManager.h	00681500 007004b0
@@ -1316,6 +1312,7 @@ T3	signature	CEventReceivedItem	1	1		0084ae80
 T3	signature	CFileInstaller	1	2	engine/CFileInstaller.h	009c3a60
 T3	signature	CGameEventPackage	1	1	engine/CGameEventPackage.h	009f1650
 T3	signature	CGraphicInfoFrame	1	1	engine/CGraphicInfoFrame.h	009fe550
+T3	signature	CHandleBasedMemoryPool	1	1	engine/CHandleBasedMemoryPool.h	00a02c00
 T3	signature	CIPhysicsFacesSegmentBase	1	1	engine/CIPhysicsFacesSegmentBase.h	00a86ea0
 T3	signature	CInputEventPackage	1	1	engine/CInputEventPackage.h	009f52a0
 T3	signature	CInputManager	1	3	engine/CInputManager.h	009f4c60

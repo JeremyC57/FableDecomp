@@ -1,0 +1,5 @@
+address	verdict	detail
+00a01f50	PASS	pairs HEAD 0 new 0 added 0; 
+00a02020	PASS	pairs HEAD 0 new 0 added 0; 
+00a02c00	FAIL	pairs HEAD 4 new 4 added 4; ?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z->00a02470 (self ?CombineAdjacentAreas@CHandleBasedMemoryPool_Methods@@QAEXPA); ?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z->00a01e40 (self ?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader); ?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z->00a01ed0 (self ?FindFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@); ?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z->00a028f0 (self ?MoveArea@CHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z)
+00a02df0	PASS	pairs HEAD 8 new 8 added 0; 

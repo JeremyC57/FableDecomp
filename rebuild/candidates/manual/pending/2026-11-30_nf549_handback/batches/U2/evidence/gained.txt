@@ -1,0 +1,6 @@
+00744470.obj GAINED ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ -
+00744470.obj GAINED ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ -
+00744470.obj GAINED ?Use@CTCPerceiveThingEmit@?A0x23a30a54@@SAXAAVCTCPerceiveThing@@M@Z -
+007444a0.obj GAINED ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ -
+007444a0.obj GAINED ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ -
+007444a0.obj GAINED ?Use@CTCPerceiveThingEmit@?A0x63a6d6d9@@SAXAAVCTCPerceiveThing@@M@Z -

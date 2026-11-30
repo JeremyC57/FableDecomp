@@ -1,0 +1,2 @@
+# leaf ?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DExtentsI@@QAE@JJ@Z

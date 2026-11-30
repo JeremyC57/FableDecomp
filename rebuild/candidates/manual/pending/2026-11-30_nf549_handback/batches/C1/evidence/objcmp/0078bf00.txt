@@ -1,0 +1,9 @@
+graded False ?SetLevel@CTCBerserk_Methods@@QAEXXZ -> ?SetLevel@CTCBerserk@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 187 187
+DEF ??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z - -> pickany/code
+DEF ??C?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ - -> pickany/code
+DEF ?GetDef@CTCBerserk_Methods@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ pickany/code -> -
+DEF ?SetLevel@CTCBerserk@@AAEXXZ - -> strong/code
+DEF ?SetLevel@CTCBerserk_Methods@@QAEXXZ strong/code -> -
+DEF ?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ - -> pickany/code

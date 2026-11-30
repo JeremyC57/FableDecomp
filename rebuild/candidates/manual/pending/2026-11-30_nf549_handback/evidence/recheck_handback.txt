@@ -1,0 +1,17 @@
+# recheck on e8ed2de0059baa29edd1903fe7a3b5f8aca14c38 at hand-back: HOLDS.tsv (col 1), HEADER_QUEUE.tsv (cols 1-2), T3_PORT_QUEUE.tsv (cols 2-3 and any column), other agents' live locks
+00a01f50 HOLDS=[00a01f50 00a02020 00a02c00 00a02df0	NF547 F547-3	CHandleBase;] HQ=0 T3c23=0 T3any=[] lock=released
+00a02020 HOLDS=[00a01f50 00a02020 00a02c00 00a02df0	NF547 F547-3	CHandleBase;] HQ=0 T3c23=0 T3any=[] lock=released
+00a02c00 HOLDS=[00a01f50 00a02020 00a02c00 00a02df0	NF547 F547-3	CHandleBase;] HQ=0 T3c23=0 T3any=[] lock=released
+00a02df0 HOLDS=[00a01f50 00a02020 00a02c00 00a02df0	NF547 F547-3	CHandleBase;] HQ=0 T3c23=0 T3any=[] lock=released
+00744470 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+007444a0 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+00744ed0 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+009f3ff0 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+009f3470 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+009f35d0 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+009f2f60 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+007e5d00 HOLDS=[] HQ=0 T3c23=0 T3any=[3294,] lock=released
+008023c0 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+009f9d80 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+009f9db0 HOLDS=[] HQ=0 T3c23=0 T3any=[] lock=released
+0078bf00 HOLDS=[] HQ=0 T3c23=0 T3any=[3294,] lock=released

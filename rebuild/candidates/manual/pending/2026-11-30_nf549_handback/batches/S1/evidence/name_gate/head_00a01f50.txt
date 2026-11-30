@@ -1,0 +1,5 @@
+00a01f50 CHandleBasedMemoryPool::FindLargestFreeArea MATCH
+FAIL 00a01f50 self   split_fixable    ?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ   [landed: ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ]
+FAIL LOCAL_CLASS CHeader: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CHandleBasedMemoryPool_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

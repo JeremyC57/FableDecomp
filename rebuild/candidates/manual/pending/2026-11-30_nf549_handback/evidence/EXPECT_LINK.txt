@@ -1,0 +1,21 @@
+# NF549 definer-link expectations, stated before the runs (R504-8)
+S1 unit (census + HEAD 4 row objects v census + the new owner object only): added 0. The owner TU defines the same symbols as HEAD's
+   owner (comment-only edit) and the thin rows add no TU; the HEAD rows' stand-in selves disappear.
+S1 control (plant = a second copy of the owner TU, thin row 00a01f50's new object): exactly the strong symbols of the owner TU are
+   duplicated: ?PartialDefragment / ?FindLargestFreeArea / ?TestIfAreaIsGrowable / ?GrowFreeArea = +4 (pick-any copies do not count).
+U2 unit: added 0 (the two rows go strong -> pick-any, OnCreate's two copies strong -> pick-any; HEAD's two strong-v-strong duplicates of
+   ?SetSoundRadius / ?SetSmellRadius between the rows and OnCreate disappear: removed 2).
+U2 control (plant = a copy of 00744470's new object): the row's own TU-local helper is static/anonymous; pick-any selves do not
+   collide; so +0 by symbol for pick-any ... the plant duplicates only strong symbols: ?Use@CTCPerceiveThingEmit@?A0x...@@ is TU-local
+   (anonymous namespace, external linkage name unique per TU but identical for the same object) -> +1 expected (the helper).
+C1 unit: added-by-symbol 0 except where HEAD already duplicates the symbol: ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ (HEAD: strong
+   in 0x009F31C0 and 0x009F2FC0, pick-any in 0x009F40A0 / 0x009F3B00): C1's new strong 0x009F2F60 and the pick-any copies of 3FF0 /
+   3470 / 35D0 add lines but no new symbol (NF545-2 RHP29-1 reading). Any other added symbol is a finding.
+C1 control (plant = a copy of 009f3ff0's new object): +1 (?Clear@CSurface@@QAEXABVCRGBColour@@@Z, its strong self).
+C1 v1 (measured): unit added 1 by symbol (?OutputsFiring@CTCOracleMinigame@@QAE_NXZ: the strong 0x007E5D00 v the landed 0x007E6450's
+   pick-any copy) -> 0x007E5D00 redone in the row-carried pick-any form (v2). Control +1 (?Clear@CSurface@@QAEXABVCRGBColour@@@Z) as stated.
+C1 v2 (stated before the run): unit added 0 by symbol (GetPixelFormat / GetWidth / GetHeight lines are symbols HEAD already duplicates;
+   009F35D0 now emits no GetWidth / GetHeight copy); control (plant = 009f3ff0's new object) +1 (?Clear@CSurface@@QAEXABVCRGBColour@@@Z).
+S1 v2 (0x00A02C00 split out to held_rows/S1c, NF549-1; stated before the run): unit = census + HEAD 00a01f50 / 00a02020 / 00a02df0 objects
+   + HEAD 00a02c00 object (stays HEAD in both sets) v census + HEAD 00a02c00 + the new owner object: added 0. Control (plant = thin row
+   00a01f50's new object, a second owner TU): +4 (the four strong PDB-spelled bodies), as v1.

@@ -1,0 +1,7 @@
+# leaf ?SetLevel@CTCBerserk@@AAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?GetConstantFPS@CMainGameComponent@@SIJXZ
+EQ        EQ                 004fa9a0 c,o      pickany     58 leaf=n reach=n ?GFFloatToLongCeil@@YIJM@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ

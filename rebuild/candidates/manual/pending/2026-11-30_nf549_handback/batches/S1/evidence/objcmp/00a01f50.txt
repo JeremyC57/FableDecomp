@@ -1,0 +1,48 @@
+graded False ?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ -> ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+leaf_raw_equal True leaf_masked_equal True 47 47
+DEF ??$_Construct@PAVCHeader@CHandleBasedMemoryPool@@PAV12@@std@@YAXPAPAVCHeader@CHandleBasedMemoryPool@@ABQAV12@@Z - -> pickany/code
+DEF ??$_Destroy@PAPAVCHeader@CHandleBasedMemoryPool@@@std@@YAXPAPAVCHeader@CHandleBasedMemoryPool@@0@Z - -> pickany/code
+DEF ??$__destroy@PAPAVCHeader@CHandleBasedMemoryPool@@PAV12@@std@@YAXPAPAVCHeader@CHandleBasedMemoryPool@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAPAVCHeader@CHandleBasedMemoryPool@@@std@@YAXPAPAVCHeader@CHandleBasedMemoryPool@@0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$fill_n@PAPAVCHeader@CHandleBasedMemoryPool@@IPAV12@@std@@YAPAPAVCHeader@CHandleBasedMemoryPool@@PAPAV12@IABQAV12@@Z - -> pickany/code
+DEF ??$max@I@std@@YAABIABI0@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAPAVCHeader@CHandleBasedMemoryPool@@PAV12@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAE@ABV?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@1@PAPAVCHeader@CHandleBasedMemoryPool@@@Z - -> pickany/code
+DEF ??0?$_Vector_base@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAE@ABV?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAE@ABV?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@1@@Z - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAPAVCHeader@CHandleBasedMemoryPool@@PAV12@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ??A?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAEAAPAVCHeader@CHandleBasedMemoryPool@@I@Z - -> pickany/code
+DEF ?BeginCritical@CHandleBasedMemoryPool@@AAE_N_N@Z - -> pickany/code
+DEF ?EndCritical@CHandleBasedMemoryPool@@AAEXXZ - -> pickany/code
+DEF ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ - -> strong/code
+DEF ?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ strong/code -> -
+DEF ?GetListIndex@CHandleBasedMemoryPool@@ABEKK@Z - -> pickany/code
+DEF ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z - -> strong/code
+DEF ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z - -> strong/code
+DEF ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z - -> strong/code
+DEF ?_M_clear@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@IAEXXZ - -> pickany/code
+DEF ?_M_insert_overflow@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@IAEXPAPAVCHeader@CHandleBasedMemoryPool@@ABQAV34@ABU__true_type@2@I_N@Z - -> pickany/code
+DEF ?_M_set@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@IAEXPAPAVCHeader@CHandleBasedMemoryPool@@00@Z - -> pickany/code
+DEF ?__copy_trivial@std@@YAPAXPBX0PAX@Z - -> pickany/code
+DEF ?allocate@?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@QAEPAPAVCHeader@CHandleBasedMemoryPool@@IPBX@Z - -> pickany/code
+DEF ?begin@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAEPAPAVCHeader@CHandleBasedMemoryPool@@XZ - -> pickany/code
+DEF ?deallocate@?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@QAEXPAPAVCHeader@CHandleBasedMemoryPool@@I@Z - -> pickany/code
+DEF ?push_back@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@CHandleBasedMemoryPool@@@Z - -> pickany/code
+DEF ?size@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QBEIXZ - -> pickany/code
+UND ?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z - new
+UND ?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z - new
+UND ?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z - new
+UND ?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z - new
+UND ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ - new
+UND __imp__EnterCriticalSection@4 - new
+UND __imp__LeaveCriticalSection@4 - new
+UND __imp__TryEnterCriticalSection@4 - new
+UND _free - new
+UND _malloc - new
+UND _memmove - new

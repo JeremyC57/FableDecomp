@@ -1,0 +1,10 @@
+# restored from the v1 run (the same HEAD row objects; held_rows/S1c keeps the 0x00A02C00 lines); S1 v2 rows are 0x00A01F50 / 0x00A02020 / 0x00A02DF0
+# S1 old-spelling census: census objects (HEAD sources naming class + method: 8) + HEAD row objects; exact symbol match (llvm-nm)
+?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ -> obj_h/00a01f50:T
+?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@QAE_NPAUCHeader@@J@Z -> obj_h/00a02020:T
+?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z -> obj_h/00a02c00:T
+?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z -> obj_h/00a02c00:U
+?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z -> obj_h/00a02c00:U
+?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z -> obj_h/00a02c00:U
+?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z -> obj_h/00a02c00:U
+# text census (RHP6-2): sources defining a global `struct Header` (the only way to spell PAUHeader@@): ./00/a0/CHandleBasedMemoryPool_GrowFreeArea_00a02c00.cpp 

@@ -1,0 +1,4 @@
+graded False ?GetDimensions@CTexture_Methods@@QAE?AVC2DExtentsI@@K@Z -> ?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z
+leaf_raw_equal True leaf_masked_equal True 43 43
+DEF ?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z - -> strong/code
+DEF ?GetDimensions@CTexture_Methods@@QAE?AVC2DExtentsI@@K@Z strong/code -> -

@@ -1,0 +1,2 @@
+# leaf ?OutputsFiring@CTCOracleMinigame@@QAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?Use@CTCOracleMinigameEmit@?A0xe0ff64c9@@SA_NAAVCTCOracleMinigame@@@Z

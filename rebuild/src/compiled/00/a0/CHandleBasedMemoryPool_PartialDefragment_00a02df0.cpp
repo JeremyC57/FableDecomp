@@ -13,6 +13,15 @@
 //   `area == triedAreas[i]` gives `cmp esi,[edi+ecx*4]` (0x00A02F37); blocksTried declared before the vector gives retail's store order;
 //   GetListIndex's body is the ternary `(size >> 9) < 0xff ? (size >> 9) : 0xff` (header): VC7.1 then threads the 0xFF arm past the
 //   loop-entry `index >= 0` test into its own `mov [esp+14h],0FFh ; jmp` block (0x00A02F43); the if-assignment form keeps a select.
+// Option S unit (NF549, 2026-11-30; ruling NF547-1): this file is ONE retail translation unit's slice and defines four strong bodies, in
+//   retail address order; each address is graded on its own leaf and keeps its own behaviour test:
+//     0x00A01F50 ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ          47 B  (thin row: its file includes this TU)
+//     0x00A02020 ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z      209 B  (thin row: its file includes this TU)
+//     0x00A02C00 ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z             285 B  (this TU's copy reads EQ there; the address
+//                                                                                                 becomes a thin row of this unit with ruling NF549-1)
+//     0x00A02DF0 ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z                      585 B  (this row)
+//   Both NF540-3 forms (plain `inline`, `__declspec(noinline) inline`) move this row's leaf (NF547 P4 / P5), so the bodies stay strong here
+//   and the thin rows hold no body of their own.
 // Header: overlay engine/CHandleBasedMemoryPool.h FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG (the real class with the PDB members,
 //   CHeader, CHandleInfo, CScopedCritical; hdr/README.md).
 #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG

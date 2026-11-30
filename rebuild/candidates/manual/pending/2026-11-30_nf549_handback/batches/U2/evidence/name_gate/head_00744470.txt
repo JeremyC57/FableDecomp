@@ -1,0 +1,4 @@
+00744470 CTCPerceiveThing::SetSoundRadius RELOCATION_MATCH
+OK   00744470 self   agree_pdb        ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPerceiveThing: #include "engine/CTCPerceiveThing.h"
+NAME_GATE FAIL (1)

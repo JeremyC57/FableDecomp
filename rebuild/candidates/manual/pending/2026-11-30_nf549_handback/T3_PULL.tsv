@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf417	_Methods	3294	pull_and_restore	column 4 (reason text) names CTCBerserk_Methods 0x0078BF00 and CTCOracleMinigame_Methods 0x007E5D00 among the rows still using `_Methods` stand-ins; C1 moves both rows off their carriers (partial answer: the line lists many other rows, so it is restored; the coordinator may drop the two mentions). land_check t3_mentions() reads columns 2 / 3 only and does not hit it (R499-8 any-column match).

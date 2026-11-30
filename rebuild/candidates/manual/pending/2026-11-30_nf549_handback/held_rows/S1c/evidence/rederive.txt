@@ -1,0 +1,17 @@
+00a01f50 pairs 0
+00a02020 pairs 0
+00a02c00 GONE ?CombineAdjacentAreas@CHandleBasedMemoryPool@@QAEXAAPAUHeader@@@Z 00a02470
+00a02c00 GONE ?CombineAreas@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z 00a01e40
+00a02c00 GONE ?FindFreeArea@CHandleBasedMemoryPool@@QAEPAUHeader@@J@Z 00a01ed0
+00a02c00 GONE ?MoveArea@CHandleBasedMemoryPool@@QAEXPAUHeader@@0@Z 00a028f0
+00a02c00 NEWPAIR ?CombineAdjacentAreas@CHandleBasedMemoryPool@@AAEXAAPAVCHeader@1@@Z 00a02470
+00a02c00 NEWPAIR ?CombineAreas@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z 00a01e40
+00a02c00 NEWPAIR ?FindFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z 00a01ed0
+00a02c00 NEWPAIR ?MoveArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z 00a028f0
+00a02c00 pairs 4
+00a02df0 REPRODUCES ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ 00a01f50
+00a02df0 REPRODUCES ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z 00a02c00
+00a02df0 REPRODUCES ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z 00a02020
+00a02df0 REPRODUCES ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ 00a01f80
+00a02df0 REPRODUCES ?push_back@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@CHandleBasedMemoryPool@@@Z 00a038c0
+00a02df0 pairs 8

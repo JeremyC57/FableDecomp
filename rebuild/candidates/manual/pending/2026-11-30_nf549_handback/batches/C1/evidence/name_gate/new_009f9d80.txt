@@ -1,0 +1,4 @@
+009f9d80 CTexture_Methods::GetPixelFormat RELOCATION_MATCH
+OK   009e3830 +1f    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+OK   009f9d80 self   agree_pdb        ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ
+NAME_GATE PASS

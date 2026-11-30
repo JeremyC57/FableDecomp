@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+C1	009f2f60	module	CSurface_Methods	CSurface	rebuild/manifest/functions.tsv module (name GetPixelFormat unchanged; relabel.tsv); source file keeps its name
+C1	009f9d80	module	CTexture_Methods	CTexture	rebuild/manifest/functions.tsv module (name GetPixelFormat unchanged; relabel.tsv); source file keeps its name

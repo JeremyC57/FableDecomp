@@ -1,0 +1,4 @@
+graded False ?GetPixelFormat@CTexture_Methods@@QAE?AVCPixelFormat@@XZ -> ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ
+leaf_raw_equal True leaf_masked_equal True 44 44
+DEF ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ - -> strong/code
+DEF ?GetPixelFormat@CTexture_Methods@@QAE?AVCPixelFormat@@XZ strong/code -> -

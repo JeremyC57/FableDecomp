@@ -1,0 +1,10 @@
+# C1 old-spelling census: census objects (HEAD sources naming class + method, 90) + HEAD / new row objects; exact symbol match (llvm-nm), D = defined
+?Clear@CSurface_Methods@@QAEXABVCRGBColour@@@Z -> obj_h/009f3ff0:T
+?CopyFromMemoryAutoSwizzle@CSurface_Methods@@QAEXPAXJ@Z -> obj_h/009f3470:T
+?CanDoProperSignedConversion@CSurface_Methods@@QAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z -> obj_h/009f35d0:T
+?OutputsFiring@CTCOracleMinigame_Methods@@QAE_NXZ -> obj_h/007e5d00:T
+?SetAsTargetNextThingInDirection@CTCTargetingPlayer_Methods@@QAEXJ@Z -> obj_h/008023c0:T
+?GetPixelFormat@CTexture_Methods@@QAE?AVCPixelFormat@@XZ -> obj_h/009f9d80:T
+?GetDimensions@CTexture_Methods@@QAE?AVC2DExtentsI@@K@Z -> obj_h/009f9db0:T
+?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ -> cen_C1/009f3390:T obj_h/009f2f60:T
+?SetLevel@CTCBerserk_Methods@@QAEXXZ -> obj_h/0078bf00:T

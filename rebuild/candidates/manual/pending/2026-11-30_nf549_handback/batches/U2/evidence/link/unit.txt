@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 2 
+  DUP ?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z 00744ed0.obj 007444a0.obj;
+  DUP ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z 00744ed0.obj 00744470.obj;
+## set 1: 9 objects, duplicates 0 
+## added by set 1: 0

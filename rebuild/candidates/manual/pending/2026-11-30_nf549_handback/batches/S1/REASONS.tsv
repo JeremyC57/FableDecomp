@@ -1,0 +1,4 @@
+address	reason
+00a01f50	NF549 item 1 (ruling NF547-1, Option S unit 00a02df0; full gates): thin row; the one body is the owner PartialDefragment 0x00A02DF0's strong same-TU copy, EQ here (pk); was the row-local stand-in ?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ.
+00a02020	NF549 item 1 (as 0x00A01F50): TestIfAreaIsGrowable; was ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@QAE_NPAUCHeader@@J@Z (row-local class, global CHeader).
+00a02df0	NF549 item 1 (unit owner): comment-only edit (the Option S unit list); object byte- and symbol-identical to HEAD; self unchanged.

@@ -1,0 +1,57 @@
+== HEAD CTCOracleMinigame
+         0 | class CTCOracleMinigame
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad_0x04
+         8 |   unsigned char[4] _pad_0x08
+        12 |   unsigned long CurrentText
+        16 |   long Level
+        20 |   unsigned char[4] Stage
+        24 |   unsigned char[4] PostWaitStage
+        28 |   long WaitTime
+        32 |   float TimeBetweenOutputs
+        36 |   long NumOutputsFired
+        40 |   long[32] Output
+       168 |   _Bool Success
+       169 |   unsigned char[3] _pad_0xa9
+       172 |   long NextOutputFrame
+       176 |   CThing *[4] Symbols
+       192 |   long[4] SymbolsFiring
+       208 |   long[4] FramesFired
+       224 |   unsigned char[4] InputsPending
+       228 |   CThing * SpeechMarker
+       232 |   CDefPointeeBase * PDef_Object
+           | [sizeof=236, align=1,
+           |  nvsize=236, nvalign=1]
+
+== NEW
+         0 | class CTCOracleMinigame
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   unsigned long CurrentText
+        16 |   long Level
+        20 |   long Stage
+        24 |   long PostWaitStage
+        28 |   long WaitTime
+        32 |   float TimeBetweenOutputs
+        36 |   long NumOutputsFired
+        40 |   long[32] Output
+       168 |   _Bool Success
+       172 |   long NextOutputFrame
+       176 |   CThing *[4] Symbols
+       192 |   long[4] SymbolsFiring
+       208 |   long[4] FramesFired
+       224 |   class std::list<enum EOracleMinigameInput> InputsPending
+       224 |     class std::_List_base<enum EOracleMinigameInput, class std::allocator<enum EOracleMinigameInput> > (base)
+       224 |       class std::_STLP_alloc_proxy<struct std::_List_node<enum EOracleMinigameInput> *, struct std::_List_node<enum EOracleMinigameInput>, class std::allocator<struct std::_List_node<enum EOracleMinigameInput> > > _M_node
+       224 |         class std::allocator<struct std::_List_node<enum EOracleMinigameInput> > (base) (empty)
+       224 |         struct std::_List_node<enum EOracleMinigameInput> * _M_data
+       228 |   CThing * SpeechMarker
+       232 |   const COracleMinigameDef * PDef
+           | [sizeof=236, align=4,
+           |  nvsize=236, nvalign=4]
+

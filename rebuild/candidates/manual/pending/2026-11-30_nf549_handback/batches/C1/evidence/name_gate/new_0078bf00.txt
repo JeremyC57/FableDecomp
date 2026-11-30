@@ -1,0 +1,4 @@
+0078bf00 CTCBerserk::SetLevel RELOCATION_MATCH
+OK   0078bf00 self   agree_pdb        ?SetLevel@CTCBerserk@@AAEXXZ
+OK   01375550 +b     split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+NAME_GATE PASS

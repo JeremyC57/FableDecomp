@@ -1,0 +1,7 @@
+009f9db0 CTexture::GetDimensions MATCH
+FAIL 009f9db0 self   split_fixable    ?GetDimensions@CTexture_Methods@@QAE?AVC2DExtentsI@@K@Z   [landed: ?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C2DExtentsI: #include "engine/C2DExtentsI.h"
+FAIL LOCAL_CLASS D3DSURFACE_DESC_Local: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS IDirect3DTexture9: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTexture_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

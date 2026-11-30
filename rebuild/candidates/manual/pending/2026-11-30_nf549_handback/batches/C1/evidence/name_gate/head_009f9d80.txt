@@ -1,0 +1,8 @@
+009f9d80 CTexture_Methods::GetPixelFormat RELOCATION_MATCH
+OK   009e3830 +1f    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+FAIL 009f9d80 self   split_fixable    ?GetPixelFormat@CTexture_Methods@@QAE?AVCPixelFormat@@XZ   [landed: ?GetPixelFormat@CTexture@@QBE?AVCPixelFormat@@XZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CPixelFormat: #include "engine/CPixelFormat.h"
+FAIL LOCAL_CLASS D3DSURFACE_DESC_Local: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS IDirect3DTexture9: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTexture_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

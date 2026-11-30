@@ -1,0 +1,3 @@
+# leaf ?Clear@CSurface_Methods@@QAEXABVCRGBColour@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     10 leaf=n reach=n ?Unlock@CSurface_Methods@@QAEXXZ
+NEQ       NEQ                009f33e0 a        strong     144 leaf=y reach=y ?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z

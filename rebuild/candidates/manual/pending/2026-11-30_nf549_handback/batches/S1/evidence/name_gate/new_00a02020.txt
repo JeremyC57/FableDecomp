@@ -1,0 +1,3 @@
+00a02020 CHandleBasedMemoryPool::TestIfAreaIsGrowable MATCH
+OK   00a02020 self   agree_pdb        ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
+NAME_GATE PASS

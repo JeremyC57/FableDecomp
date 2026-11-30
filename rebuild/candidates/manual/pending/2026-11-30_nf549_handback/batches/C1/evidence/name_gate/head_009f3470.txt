@@ -1,0 +1,14 @@
+009f3470 CSurface::CopyFromMemoryAutoSwizzle RELOCATION_MATCH
+OK   009e3800 +37    split_fixable    ?GetByteColourDepth@CPixelFormat@@QBEKXZ   [landed: ?CPixelFormat_GetByteColourDepth@@YIKPAVCPixelFormat@@@Z]
+OK   009e3830 +2e    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+FAIL 009f33e0 +12    split_fixable    ?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z   [landed: ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z]
+FAIL 009f3470 self   split_fixable    ?CopyFromMemoryAutoSwizzle@CSurface_Methods@@QAEXPAXJ@Z   [landed: ?CopyFromMemoryAutoSwizzle@CSurface@@QAEXPAXJ@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CPixelFormat: #include "engine/CPixelFormat.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DExtentsI: #include "engine/C2DExtentsI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSurfaceLockedRect: #include "engine/CSurfaceLockedRect.h"
+FAIL LOCAL_CLASS D3DSURFACE_DESC_Local: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS IDirect3DSurface9: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSurface_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS D3DLOCKED_RECT_Local: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS RECT_Local: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

@@ -1,0 +1,154 @@
+== HEAD CTCTargetingPlayer
+         0 | class CTCTargetingPlayer
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad_0x04
+         8 |   unsigned char[4] _pad_0x08
+        12 |   unsigned char[4] _pad_0x0c
+        16 |   unsigned char[4] _pad_0x10
+        20 |   unsigned char[4] _pad_0x14
+        24 |   unsigned char[4] _pad_0x18
+        28 |   unsigned char[4] _pad_0x1c
+        32 |   unsigned char[4] _pad_0x20
+        36 |   unsigned char[4] _pad_0x24
+        40 |   unsigned char[4] _pad_0x28
+        44 |   unsigned char[4] _pad_0x2c
+        48 |   unsigned char[4] _pad_0x30
+        52 |   unsigned char[4] _pad_0x34
+        56 |   long ZLockTargetSelectionTimer
+        60 |   _Bool TargetNextThing
+        61 |   _Bool ForcedToHaveNoTarget
+        62 |   unsigned char[2] _pad_0x3e
+        64 |   unsigned char[4] TargetNextThingMethod
+        68 |   long FrameSetAsTargetNextThing
+        72 |   float MaxTargetingDistance
+        76 |   unsigned char[28] TargetedPoint
+       104 |   unsigned char[12] Targets
+       116 |   unsigned char[12] RejectedTargetPoints
+       128 |   long CurrentZTargetIndex
+       132 |   float TargetedPos_X
+       136 |   float TargetedPos_Y
+       140 |   float TargetedPos_Z
+       144 |   float OldTargetedPos_X
+       148 |   float OldTargetedPos_Y
+       152 |   float OldTargetedPos_Z
+       156 |   float TargetedPosOffset3D_X
+       160 |   float TargetedPosOffset3D_Y
+       164 |   float TargetedPosOffset3D_Z
+       168 |   float OldTargetedPosOffset3D_X
+       172 |   float OldTargetedPosOffset3D_Y
+       176 |   float OldTargetedPosOffset3D_Z
+       180 |   float TargetedPosOffset_X
+       184 |   float TargetedPosOffset_Y
+       188 |   float DeltaTargetedPosOffset_X
+       192 |   float DeltaTargetedPosOffset_Y
+       196 |   float DesiredTargetedPosOffset_X
+       200 |   float DesiredTargetedPosOffset_Y
+       204 |   float TargetedPosOffsetSecondOrder_X
+       208 |   float TargetedPosOffsetSecondOrder_Y
+       212 |   unsigned char[8] PLastThreatenedThing
+       220 |   unsigned char[8] PProjectileTargetedThing
+       228 |   unsigned char[8] PTargetLockedThing
+       236 |   unsigned char[8] PTargetOnlyThing
+       244 |   _Bool LockedOntoEnemy
+       245 |   unsigned char[3] _pad_0xf5
+           | [sizeof=248, align=1,
+           |  nvsize=248, nvalign=1]
+
+== NEW
+         0 | class CTCTargetingPlayer
+         0 |   class CTCTargetingBase (primary base)
+         0 |     class CTCBase (primary base)
+         0 |       class CBaseClassNonCopyable (primary base)
+         0 |         class CBaseClass (primary base)
+         0 |           (CBaseClass vftable pointer)
+         4 |       CThing * ParentThing
+         8 |       _Bool ToBeRemoved
+         9 |       _Bool IsInGlobalUpdateTCs
+        12 |     _Bool ScriptOverrideIgnoreEverything
+        13 |     unsigned char[8] PNearestInterestingThing
+        21 |     unsigned char[8] PScriptOverrideInterestingThing
+        29 |     unsigned char[8] PScriptOverrideRangedTarget
+        37 |     unsigned char[8] PTargetedThing
+        48 |     class CDefPointer<const class CTargetingDef> PTargetingDef
+        48 |       CDefPointeeBase * Object
+        52 |     _Bool LookAtCamera
+        56 |   long ZLockTargetSelectionTimer
+        60 |   _Bool TargetNextThing
+        61 |   _Bool ForcedToHaveNoTarget
+        64 |   ETargetNextThingMethod TargetNextThingMethod
+        68 |   long FrameSetAsTargetNextThing
+        72 |   float MaxTargetingDistance
+        76 |   class NPlayerTargeting::CTargetPoint TargetedPoint
+        76 |     class CIntelligentPointer<class CThing> PThing
+        76 |       class CBaseIntelligentPointer (primary base)
+        76 |         (CBaseIntelligentPointer vftable pointer)
+        80 |         CBaseObjectPointer * PData
+        84 |     long Index
+        88 |     class C3DVector TargetingPosition
+        88 |       float X
+        92 |       float Y
+        96 |       float Z
+       100 |     long FrameRejected
+       104 |   class std::vector<class NPlayerTargeting::CTargetPoint> Targets
+       104 |     class std::_Vector_base<class NPlayerTargeting::CTargetPoint, class std::allocator<class NPlayerTargeting::CTargetPoint> > (base)
+       104 |       class NPlayerTargeting::CTargetPoint * _M_start
+       108 |       class NPlayerTargeting::CTargetPoint * _M_finish
+       112 |       class std::_STLP_alloc_proxy<class NPlayerTargeting::CTargetPoint *, class NPlayerTargeting::CTargetPoint, class std::allocator<class NPlayerTargeting::CTargetPoint> > _M_end_of_storage
+       112 |         class std::allocator<class NPlayerTargeting::CTargetPoint> (base) (empty)
+       112 |         class NPlayerTargeting::CTargetPoint * _M_data
+       116 |   class std::vector<class NPlayerTargeting::CTargetPoint> RejectedTargetPoints
+       116 |     class std::_Vector_base<class NPlayerTargeting::CTargetPoint, class std::allocator<class NPlayerTargeting::CTargetPoint> > (base)
+       116 |       class NPlayerTargeting::CTargetPoint * _M_start
+       120 |       class NPlayerTargeting::CTargetPoint * _M_finish
+       124 |       class std::_STLP_alloc_proxy<class NPlayerTargeting::CTargetPoint *, class NPlayerTargeting::CTargetPoint, class std::allocator<class NPlayerTargeting::CTargetPoint> > _M_end_of_storage
+       124 |         class std::allocator<class NPlayerTargeting::CTargetPoint> (base) (empty)
+       124 |         class NPlayerTargeting::CTargetPoint * _M_data
+       128 |   long CurrentZTargetIndex
+       132 |   class C3DVector TargetedPos
+       132 |     float X
+       136 |     float Y
+       140 |     float Z
+       144 |   class C3DVector OldTargetedPos
+       144 |     float X
+       148 |     float Y
+       152 |     float Z
+       156 |   class C3DVector TargetedPosOffset3D
+       156 |     float X
+       160 |     float Y
+       164 |     float Z
+       168 |   class C3DVector OldTargetedPosOffset3D
+       168 |     float X
+       172 |     float Y
+       176 |     float Z
+       180 |   class C2DVector TargetedPosOffset
+       180 |     float X
+       184 |     float Y
+       188 |   class C2DVector DeltaTargetedPosOffset
+       188 |     float X
+       192 |     float Y
+       196 |   class C2DVector DesiredTargetedPosOffset
+       196 |     float X
+       200 |     float Y
+       204 |   class C2DVector TargetedPosOffsetSecondOrder
+       204 |     float X
+       208 |     float Y
+       212 |   class CIntelligentPointer<class CThing> PLastThreatenedThing
+       212 |     class CBaseIntelligentPointer (primary base)
+       212 |       (CBaseIntelligentPointer vftable pointer)
+       216 |       CBaseObjectPointer * PData
+       220 |   class CIntelligentPointer<class CThing> PProjectileTargetedThing
+       220 |     class CBaseIntelligentPointer (primary base)
+       220 |       (CBaseIntelligentPointer vftable pointer)
+       224 |       CBaseObjectPointer * PData
+       228 |   class CIntelligentPointer<class CThing> PTargetLockedThing
+       228 |     class CBaseIntelligentPointer (primary base)
+       228 |       (CBaseIntelligentPointer vftable pointer)
+       232 |       CBaseObjectPointer * PData
+       236 |   class CIntelligentPointer<class CThing> PTargetOnlyThing
+       236 |     class CBaseIntelligentPointer (primary base)
+       236 |       (CBaseIntelligentPointer vftable pointer)
+       240 |       CBaseObjectPointer * PData
+       244 |   _Bool LockedOntoEnemy
+           | [sizeof=248, align=4,
+           |  nvsize=248, nvalign=4]
+

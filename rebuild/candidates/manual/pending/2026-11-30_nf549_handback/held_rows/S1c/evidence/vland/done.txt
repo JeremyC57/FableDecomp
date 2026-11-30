@@ -1,0 +1,4 @@
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF549/work/S1/g/head/done.txt:00a02c00 rc=0 00a02c00   HEADER_POLICY    -      GrowFreeArea
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF549/work/S1/g/new/done.txt:00a02c00 rc=0 00a02c00   RELOCATION_MATCH PASS   GrowFreeArea
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF549/work/S1/g0/head/done.txt:00a02c00 rc=0 00a02c00   RELOCATION_MATCH PASS   GrowFreeArea
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF549/work/S1/g0/new/done.txt:00a02c00 rc=0 00a02c00   RELOCATION_MATCH PASS   GrowFreeArea

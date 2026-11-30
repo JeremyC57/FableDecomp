@@ -1,0 +1,2 @@
+# leaf ?GetPixelFormat@CTexture_Methods@@QAE?AVCPixelFormat@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z

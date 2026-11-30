@@ -1,0 +1,82 @@
+== HEAD CTCPerceiveThing
+         0 | class CTCPerceiveThing
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class CIntelligentPointer<const class CThing> PerceivedThing
+        12 |     class CBaseIntelligentPointer (primary base)
+        12 |       (CBaseIntelligentPointer vftable pointer)
+        16 |       CBaseObjectPointer * PData
+        20 |   float DistanceFromPerceivedThingSquared
+        24 |   float AwarenessTimer
+        28 |   long FramesSinceDirectlyPerceivedThing
+        32 |   class C3DVector LastPerceivedPos
+        32 |     float X
+        36 |     float Y
+        40 |     float Z
+        44 |   _Bool Perceiving
+        45 |   _Bool LineOfSight
+        46 |   _Bool ExtendedLineOfSight
+        47 |   _Bool IgnoreFOVLineOfSight
+        48 |   _Bool DirectAwareness
+        49 |   _Bool Smelt
+        50 |   _Bool Heard
+        51 |   _Bool SearchingForThingToPerceive
+        52 |   class CDefPointer<const class CPerceivedThingDef> PDef
+        52 |     CDefPointeeBase * Object
+        56 |   long UpdateOffset
+        60 |   float SoundRadius
+        64 |   float SightRadius
+        68 |   float ExtendedSightRadius
+        72 |   float SmellRadius
+        76 |   float GiveUpChaseRadius
+        80 |   _Bool PerceptionCombat
+        84 |   long FrameHitByPerceivedThing
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+
+== NEW
+         0 | class CTCPerceiveThing
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class CIntelligentPointer<const class CThing> PerceivedThing
+        12 |     class CBaseIntelligentPointer (primary base)
+        12 |       (CBaseIntelligentPointer vftable pointer)
+        16 |       CBaseObjectPointer * PData
+        20 |   float DistanceFromPerceivedThingSquared
+        24 |   float AwarenessTimer
+        28 |   long FramesSinceDirectlyPerceivedThing
+        32 |   class C3DVector LastPerceivedPos
+        32 |     float X
+        36 |     float Y
+        40 |     float Z
+        44 |   _Bool Perceiving
+        45 |   _Bool LineOfSight
+        46 |   _Bool ExtendedLineOfSight
+        47 |   _Bool IgnoreFOVLineOfSight
+        48 |   _Bool DirectAwareness
+        49 |   _Bool Smelt
+        50 |   _Bool Heard
+        51 |   _Bool SearchingForThingToPerceive
+        52 |   class CDefPointer<const class CPerceivedThingDef> PDef
+        52 |     CDefPointeeBase * Object
+        56 |   long UpdateOffset
+        60 |   float SoundRadius
+        64 |   float SightRadius
+        68 |   float ExtendedSightRadius
+        72 |   float SmellRadius
+        76 |   float GiveUpChaseRadius
+        80 |   _Bool PerceptionCombat
+        84 |   long FrameHitByPerceivedThing
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+

@@ -1,0 +1,5 @@
+008023c0 CTCTargetingPlayer::SetAsTargetNextThingInDirection RELOCATION_MATCH
+OK   0049d870 +f     agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   008023c0 self   agree_pdb        ?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+NAME_GATE FAIL (1)

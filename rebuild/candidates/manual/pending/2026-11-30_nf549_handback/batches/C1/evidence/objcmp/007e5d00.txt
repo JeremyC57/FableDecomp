@@ -1,0 +1,5 @@
+graded False ?OutputsFiring@CTCOracleMinigame_Methods@@QAE_NXZ -> ?OutputsFiring@CTCOracleMinigame@@QAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ?OutputsFiring@CTCOracleMinigame@@QAE_NXZ - -> pickany/code
+DEF ?OutputsFiring@CTCOracleMinigame_Methods@@QAE_NXZ strong/code -> -
+DEF ?Use@CTCOracleMinigameEmit@?A0xe0ff64c9@@SA_NAAVCTCOracleMinigame@@@Z - -> strong/code

@@ -1,0 +1,11 @@
+graded False ?CanDoProperSignedConversion@CSurface_Methods@@QAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z -> ?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z
+leaf_raw_equal True leaf_masked_equal True 271 271
+DEF ?CanDoProperSignedConversion@CSurface@@AAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z - -> strong/code
+DEF ?CanDoProperSignedConversion@CSurface_Methods@@QAE_NPBVC2DBoxI@@0ABVCPixelFormat@@@Z strong/code -> -
+DEF ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ - -> pickany/code
+DEF ?GetDimensionsInline@CSurface_Methods@@QBE?AVC2DExtentsI@@XZ pickany/code -> -
+DEF ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ - -> pickany/code
+DEF ?GetPixelFormatInline@CSurface_Methods@@QBE?AVCPixelFormat@@XZ pickany/code -> -
+DEF ?GetWidthInline@CSurface_Methods@@QBEKXZ pickany/code -> -
+DEF ?Initialise@C2DExtentsI@@QAEXJJ@Z - -> pickany/code
+UND ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ head -

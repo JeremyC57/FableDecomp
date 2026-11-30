@@ -35255,7 +35255,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f2e70	operator=	CSurface	__thiscall	CSurface *	2	CSurface *,CSurface *	1	yes	accepted									
 009f2ec0	InitialiseFromPreallocatedSurface	CSurface	__thiscall	void	3	CSurface *,IDirect3DSurface9 *,bool	1	yes	accepted									
 009f2f10	InitialiseFromTextureMipmap	CSurface	__thiscall	void	2	CSurface *,IDirect3DSurface9 *	1	yes	accepted									
-009f2f60	GetPixelFormat	CSurface_Methods	__thiscall	CPixelFormat	1	CSurface *	1	yes	accepted									
+009f2f60	GetPixelFormat	CSurface	__thiscall	CPixelFormat	1	CSurface *	1	yes	accepted									
 009f2f90	GetDimensions	CSurface	__thiscall	C2DExtentsI	1	CSurface *	1	yes	accepted									
 009f2fc0	GetByteLength	CSurface	__thiscall	ulong	1	CSurface *	1	yes	accepted									
 009f3010	ReadOnlyLock	CSurface	__thiscall	CSurfaceLockedRect	2	CSurface *,ulong	1	yes	accepted									
@@ -35443,7 +35443,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f9d00	CTexture	CTexture	__thiscall	undefined	2	CTexture *,CTexture *	0	yes	accepted									
 009f9d50	ReturnFalse_ret0_009f9d50	_global	__thiscall	bool	2	CThingFilter_IsUnconscious *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CThingFilterIsUnconscious_operator_009f9d50.cpp
 009f9d60	GetRefCount	CTexture	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTexture_GetRefCount_009f9d60.cpp
-009f9d80	GetPixelFormat	CTexture_Methods	__thiscall	CPixelFormat	1	CTexture *	1	yes	accepted									
+009f9d80	GetPixelFormat	CTexture	__thiscall	CPixelFormat	1	CTexture *	1	yes	accepted									
 009f9db0	GetDimensions	CTexture	__thiscall	C2DExtentsI	2	CTexture *,ulong	1	yes	accepted									
 009f9de0	Unlock	CTexture	__thiscall	void	2	CTexture *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CTexture_Unlock_009f9de0.cpp
 009f9df0	GetNoLevels	CTexture	__thiscall	long	1	CTexture *	1	yes	accepted									

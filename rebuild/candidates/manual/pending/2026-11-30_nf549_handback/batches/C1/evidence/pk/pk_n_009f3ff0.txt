@@ -1,0 +1,12 @@
+# leaf ?Clear@CSurface@@QAEXABVCRGBColour@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C2DExtentsI@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0C2DExtentsI@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ?Initialise@C2DExtentsI@@QAEXJJ@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0CSurfaceLockedRect@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0CSurfaceLockedRect@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+EQ        EQ                 009f2dc0 b,c,o    pickany     10 leaf=n reach=n ?Unlock@CSurface@@QBEXXZ
+EQ        EQ                 009f2f60 b,o      pickany     43 leaf=n reach=n ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DExtentsI@@QAE@JJ@Z
+EQ        EQ                 009f2f90 b,o      pickany     39 leaf=n reach=n ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+EQ        EQ                 009f33e0 a,b,c,o  pickany    141 leaf=y reach=y ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z

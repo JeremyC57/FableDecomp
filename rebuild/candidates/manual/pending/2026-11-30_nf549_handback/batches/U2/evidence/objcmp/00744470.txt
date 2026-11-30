@@ -1,0 +1,6 @@
+graded True ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z
+leaf_raw_equal True leaf_masked_equal True 41 41
+DEF ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> pickany/code
+DEF ?Use@CTCPerceiveThingEmit@?A0x23a30a54@@SAXAAVCTCPerceiveThing@@M@Z - -> strong/code

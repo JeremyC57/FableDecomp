@@ -1,0 +1,13 @@
+## set 0: 10 objects, duplicates 1 
+  DUP ?GrowFreeArea@CHandleBasedMemoryPool_012b4098@@QAEHAAPAUCHeader@@@Z 00c28870.obj 00c286f0.obj;
+## set 1: 11 objects, duplicates 5 
+  DUP ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ plant_00a01f50.obj 00a02df0.obj;
+  DUP ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z plant_00a01f50.obj 00a02df0.obj;
+  DUP ?GrowFreeArea@CHandleBasedMemoryPool_012b4098@@QAEHAAPAUCHeader@@@Z 00c28870.obj 00c286f0.obj;
+  DUP ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z plant_00a01f50.obj 00a02df0.obj;
+  DUP ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z plant_00a01f50.obj 00a02df0.obj;
+## added by set 1: 4
+  NEWDUP ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ plant_00a01f50.obj 00a02df0.obj;
+  NEWDUP ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z plant_00a01f50.obj 00a02df0.obj;
+  NEWDUP ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z plant_00a01f50.obj 00a02df0.obj;
+  NEWDUP ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z plant_00a01f50.obj 00a02df0.obj;

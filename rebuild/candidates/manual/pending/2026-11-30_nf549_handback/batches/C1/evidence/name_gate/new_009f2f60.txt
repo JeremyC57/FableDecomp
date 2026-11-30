@@ -1,0 +1,4 @@
+009f2f60 CSurface_Methods::GetPixelFormat RELOCATION_MATCH
+OK   009e3830 +1e    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+OK   009f2f60 self   agree_pdb        ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
+NAME_GATE PASS

@@ -1,0 +1,20 @@
+# leaf ?OnCreate@CTCPerceiveThing@@UAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetDefGlobalIndex@CThing@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@W4ENullDef@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+EQ        EQ                 0042af3c a,b,c,o  pickany     98 leaf=y reach=y ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+EQ        EQ                 00744470 b,o      strong      41 leaf=n reach=n ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z
+EQ        EQ                 007444a0 b,o      strong      41 leaf=n reach=n ?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z
+EQ        EQ                 00744540 b,c,o    pickany     59 leaf=n reach=n ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z
+EQ        EQ                 00744500 b,c,o    pickany     57 leaf=n reach=n ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z

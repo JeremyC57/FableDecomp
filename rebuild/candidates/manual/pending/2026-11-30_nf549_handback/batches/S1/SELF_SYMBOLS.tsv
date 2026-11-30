@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00a01f50	?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ	MATCH	?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ	00a01f50 | ?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ | MATCH | FindLargestFreeArea
+00a02020	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z	MATCH	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z	00a02020 | ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@QAE_NPAUCHeader@@J@Z | MATCH | TestIfAreaIsGrowable
+00a02df0	?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z	RELOCATION_MATCH	?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z	-

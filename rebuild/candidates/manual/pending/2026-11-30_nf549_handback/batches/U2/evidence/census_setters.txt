@@ -1,0 +1,2 @@
+# U2 census: objects (HEAD sources naming CTCPerceiveThing + SetSoundRadius / SetSmellRadius / OnCreate: 6) defining the two setter names
+# (none above = no other landed object defines either name)

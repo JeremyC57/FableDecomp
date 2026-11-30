@@ -1,0 +1,6 @@
+008023c0 CTCTargetingPlayer::SetAsTargetNextThingInDirection RELOCATION_MATCH
+OK   0049d870 +f     agree_pdb        ?GetFrame@CWorld@@SIJXZ
+FAIL 008023c0 self   split_fixable    ?SetAsTargetNextThingInDirection@CTCTargetingPlayer_Methods@@QAEXJ@Z   [landed: ?SetAsTargetNextThingInDirection@CTCTargetingPlayer@@QAEXW4ETargetNextThingMethod@1@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL LOCAL_CLASS CTCTargetingPlayer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

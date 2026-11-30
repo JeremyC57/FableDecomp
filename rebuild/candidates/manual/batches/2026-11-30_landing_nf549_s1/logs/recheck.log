@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00a02df0   RELOCATION_MATCH PASS   PartialDefragment
+
+WINS: 1
+  00a02df0 RELOCATION_MATCH CHandleBasedMemoryPool::?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00a01f50   MATCH            PASS   FindLargestFreeArea
+00a02020   MATCH            PASS   TestIfAreaIsGrowable
+
+WINS: 2
+  00a01f50 MATCH CHandleBasedMemoryPool::?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+  00a02020 MATCH CHandleBasedMemoryPool::?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z

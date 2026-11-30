@@ -1,0 +1,10 @@
+# NF549 tracker expectations (stated before the u_* runs; base1 = FullDecomp c520c13128, agree_pdb 32,431)
+S1: 0x00A01F50 / 0x00A02020 / 0x00A02C00 split_fixable -> agree_pdb (3). 0x00A02DF0 agree_pdb unchanged.
+    0x00A01E40 / 0x00A01ED0 / 0x00A028F0 / 0x00A02470 (split_unknown): the Header-spelled bindings witnessed by 0x00A02C00 are replaced by
+    the PDB CHeader spellings (TABLE_CHANGES delete + add); same spelling count per address (one stand-in out, one PDB in): a narrowing,
+    expected split_unknown -> split_fixable or unchanged; not a new split.
+U2: no address move (0x00744470 / 0x007444A0 / 0x00744ED0 agree_pdb, selves unchanged).
+C1: 0x009F3FF0 / 0x009F3470 / 0x009F35D0 / 0x009F2F60 / 0x007E5D00 / 0x008023C0 / 0x009F9D80 / 0x009F9DB0 / 0x0078BF00 split_fixable ->
+    agree_pdb (9); catalog relabels 0x00A02C00 / 0x009F2F60 / 0x009F9D80 applied first.
+Total: agree_pdb 32,431 -> 32,443 (+12), 0 NEW_SPLIT.
+ADDENDUM (written after the u_* runs, for the record): the 16-row expectation above (+12) was stated before 0x00A02C00 was split out to held_rows/S1c; minus that row it is S1 +2, total +11 (32,431 -> 32,442), which u_ALL measured; u_ALLc (with S1c) measured the stated +12.

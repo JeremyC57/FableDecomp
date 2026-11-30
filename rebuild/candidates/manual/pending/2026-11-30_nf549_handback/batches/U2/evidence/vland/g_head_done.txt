@@ -1,0 +1,4 @@
+00744470 rc=0 00744470   HEADER_POLICY    -      SetSoundRadius
+007444a0 rc=0 007444a0   HEADER_POLICY    -      SetSmellRadius
+00744ed0 rc=0 00744ed0   RELOCATION_MATCH PASS   OnCreate
+ALLDONE

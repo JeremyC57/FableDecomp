@@ -1,0 +1,11 @@
+00a02df0 CHandleBasedMemoryPool::PartialDefragment RELOCATION_MATCH
+OK   00a01f50 +3a    agree_pdb        ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+OK   00a01f80 +20e   agree_pdb        ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
+OK   00a02020 +175   agree_pdb        ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
+OK   00a02c00 +185   agree_pdb        ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+OK   00a02df0 self   agree_pdb        ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z
+OK   00a038c0 +1bb   agree_std        ?push_back@?$vector@PAVCHeader@CHandleBasedMemoryPool@@V?$allocator@PAVCHeader@CHandleBasedMemoryPool@@@std@@@std@@QAEXABQAVCHeader@CHandleBasedMemoryPool@@@Z
+OK   00bfea14 +218   agree_std        _free
+FAIL 0143fe0c +2c    split_unknown    __imp__EnterCriticalSection@4   [landed: ?g_clearFn0@@3P6GXPAX@ZA]
+FAIL 0143fe10 +231   split_unknown    __imp__LeaveCriticalSection@4   [landed: ?g_clearFn1@@3P6GXPAX@ZA]
+NAME_GATE FAIL (2)
