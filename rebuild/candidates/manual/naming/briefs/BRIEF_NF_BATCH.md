@@ -1704,3 +1704,10 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
 - **NF552 (2026-11-30; coordinator via the advisor):** no ruling needed. **Below `CF`, naming is exhausted as of NF552**: 14 rows ported
   and all 33 pool rows have a verdict. The 21 no_time rows are 16 `??0` / `??1` rows (R523-1, the base-dtor design item; not naming-only)
   and 5 method rows, which go to NF553 with NF551's no_time rows.
+- **NF551 / NF553 / NF554 (2026-11-30; coordinator via the advisor):** no ruling needed for NF551 (0x004887C0 under HP31-1: hp31cmp
+  IDENTICAL; 0x00681500 pick-any under NF550-1).
+  - **Correction: below `CF` is NOT exhausted.** NF550 and NF552 were only issued the 49-row F548-1 family. NF548's screen
+    (`pool548.tsv`) still holds 717 rows below `CF` with no verdict, 132 of them `pass_hdr_new`. They go to NF554. The NF550 / NF552
+    "exhausted" lines above are withdrawn.
+  - NF553 takes the 107 no_time method / binder rows of NF551 and NF552. The 30 `??0` / `??1` rows wait for the base-dtor design item
+    (R523-1).

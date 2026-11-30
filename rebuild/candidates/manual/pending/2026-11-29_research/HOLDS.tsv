@@ -180,3 +180,7 @@ F544-1..6 F544-8..11	NF544 item 1	unprobed through NF546, NF548 and NF550 (budge
 00856b10	NF552 held	CCombatActionBase::GetCombatManager(): the body tail-calls 0x00661ED0, whose landed self is the free stand-in ?CThingCreatureBase_GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z (PDB ?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@	callee identity / header first	NF552
 00970760	NF552 held	CAIStateGroup_CreatureUseCoverBase::IsLowCover(const CThing&) const: the body reads CThing +0x70 then +0x5C, but engine/CThing.h puts PhysicsTC at +0x60 (asserted) and +0x70 is PBaseDef (its header comment), so HEAD's "PhysicsTC +0x70 -> Height +0x5C" model is	callee identity / header first	NF552
 00bacdd0	NF552 held	CEnginePrimitiveManager::AddPrimitive(CEngineInternalPrimitiveBase&, unsigned long): a forwarder through this+4 to 0x00B94D30, whose self ?AddPrimitive@CEngineScene@@QAEXPAVCEngineInternalPrimitiveBase@@K@Z is split_unknown (no PDB spelling) and is bound from 	callee identity / header first	NF552
+00687d50	NF551 held		see NF551 FOLLOWUPS (F551-3 / -4 / -5)	NF551
+00a23b00	NF551 held		see NF551 FOLLOWUPS (F551-3 / -4 / -5)	NF551
+009b9530	NF551 held		see NF551 FOLLOWUPS (F551-3 / -4 / -5)	NF551
+005da680	NF551 held		see NF551 FOLLOWUPS (F551-3 / -4 / -5)	NF551

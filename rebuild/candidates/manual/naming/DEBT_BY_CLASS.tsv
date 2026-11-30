@@ -540,3 +540,5 @@ CDataOutputStream	0x00993E50	pick-any self, still split	NF550-1 / NF543-3	CLOSED
 CDisplayEngine	0x004A9210	still split (3 -> 2)	F548-8	CLOSED 2026-11-30 by NF552 B2 (binder respells; one spelling). the non-const QAE stand-in is bound by 0x0064401C / 0x00644179 / 0x006441BE; respell those callers
 CSurface / CTexture	C1 (NF549)	link lines	NF545-2 / NF549-2	extra lines for GetDimensions / GetPixelFormat, all symbols HEAD already duplicates; 0x009F3390 still defines 0x009F2F60 old self (F549-4); 0x009F31C0 / 0x009F2FC0 strong TU-mate copies (F549-3)
 CTargetingPlayer et al.	0x008023C0	strict HEADER_POLICY	NF549 D549-5	stays HEADER_POLICY under strict (not worse; F549-2)
+CPlayer	0x004887C0	leaf-referenced NEQ GetAllThings copy (HP31-1)	HP31-1 / F551-6	object identical HEAD v new but for the self name (hp31cmp IDENTICAL); the GetAllThings stand-in at 0x0048D400 still emitted strong; T3 nf313 0x0048D400 records it
+COpinionReactionManager	0x00681500	pick-any self	NF543-3 / NF550-1 / F551-7	strong once 0x006D18A0 / 0x00960120 move onto the header

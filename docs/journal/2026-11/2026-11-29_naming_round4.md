@@ -1069,3 +1069,9 @@ NF548 / NF550 left split (IsScreenFullyFadedOut, WriteUBYTE, EndLetterBoxMode; o
 pulled and restored; T3 11 closed into T3_CLOSED_NF552.tsv. Below CF is exhausted (14 rows, every pool row given a verdict). NF552
 departures: a hung foreground cl.exe stopped with TaskStop (retry compiled at once); four bare Leaf lines replaced by full selves
 (comment only, regraded); a tracker-only unit to simulate the HAND delete.
+
+**NF551 landed** (2026-11-30): 18 rows; agree_pdb 32,455 -> 32,473 (18 moves). P1's lander stopped on TABLE_CHANGES action `remove`
+(apply_table knows add / delete / replace); the coordinator applied it as `delete` and ran the remaining stages by hand. 0x004887C0
+under HP31-1 (hp31cmp IDENTICAL). **Correction:** below CF is not exhausted; NF550 / NF552 were only issued F548-1's 49 rows, and
+NF548's screen still holds 717 rows without a verdict (NF554). NF553 runs the 107 no_time rows. NF551 departures: one read-only
+`git log` (refused by the harness); a probe wrapper without its outer timeout.
