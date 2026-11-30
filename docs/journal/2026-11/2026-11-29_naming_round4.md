@@ -716,3 +716,10 @@ opt-ins; agree_pdb 31,903 -> 31,906.
 - **DRAWERS.tsv:** the 11-drawer table is in the hand-back. The STC ctor opt-in waits for the 0x0043B570 unit (RHP20-2).
 - **0x00444050:** its leaf-referenced DeleteData<CDrawHealth> copy is NEQ at HEAD. Its source is unchanged since 11-15, so this is not
   a revert. It is in HOLDS and DEBT, and HP21 fixes it with the Health pair.
+
+**r449d NPlayerGui mapping live** (2026-11-30, tools commit): verify_and_land's shared-header check maps a local class X to
+`engine/NPlayerGui_X.h` when no engine/X.h or libpk/X.h exists.
+- **Gate, HEAD v HEAD:** 216 rows grow, 68 flip and 0 lose a line. The set is identical to HP18's count tool on the same tree, and the
+  68 equal LIST68. HP18's 221 predates HP19/HP20: their five destructor rows now include their headers.
+- **Records:** 10 HOLDS lines (24 distinct leaf-referenced NEQ copies) and 29 per-header DEBT lines. name_gate's count is unchanged.
+  No agent-held row flips (0x004437C0 does not).

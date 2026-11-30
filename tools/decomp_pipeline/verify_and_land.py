@@ -237,6 +237,10 @@ def shared_header_redefinitions(src, roots=None):
             if any((r / rel).exists() for r in roots):
                 if rel not in incs and (sn, rel) not in out: out.append((sn, rel))
                 break
+        else:
+            # NPlayerGui's drawer classes live in engine/NPlayerGui_<Class>.h (no engine/<Class>.h): RHP17-3, HP18's count.
+            rel = f"engine/NPlayerGui_{sn}.h"
+            if any((r / rel).exists() for r in roots) and rel not in incs and (sn, rel) not in out: out.append((sn, rel))
     return out
 
 def sanitize(s): return re.sub(r"[^A-Za-z0-9]","",s)

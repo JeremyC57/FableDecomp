@@ -1525,3 +1525,7 @@ under rebuild/include/engine that the patch touched (list in handback/evidence/h
 agree_pdb record a `pdb_sets` field and writes `rebuild/candidates/manual/naming/status/ONE_PDB.tsv` (address, set, witnessed by
 another row, symbol), plus one SUMMARY line; no class changes. 23 descriptive_names lines that only said "in one PDB set" were
 removed (agree_pdb 31,909 -> 31,932). A one-PDB self needs no descriptive line from now on (EXTRA_RULES, CLAUDE.md).
+
+2026-11-30 A->B: verify_and_land.shared_header_redefinitions now also maps a local class X to engine/NPlayerGui_X.h (no engine/X.h or
+libpk/X.h). Strict (LANDVERIFY_STRICT_HEADERS=1): 68 landed rows flip PASS -> HEADER_POLICY, 216 gain a line (research R449D_LIVE.tsv).
+Recompute HEAD-side strict results cached before this commit.

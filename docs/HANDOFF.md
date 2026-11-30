@@ -42,8 +42,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   (two loop macros + portable twin, dual-path test), owner 0x00C6B490 + Option S thin row, retail_asm; purity.py grades a thin row by its owner's
   helper calls when it keeps its own Retail-asm line. NF494 + HP1 hand-backs are in to land next.
 - **hp3 landed** (16 rows, 3 headers; `batches/2026-11-29_landing_hp3/README.md`): agree_pdb 31,473. bgtree_private held (0x00BF8810 DIFFER, never matched). Running: NF497, NF498. Next: HP4 (brief written: 0x00BF8810, 0x0042D9E0 + duplicates, CVolume.h, friend units, 0x004FE2A0, NF491 lines).
+- **r449d NPlayerGui mapping live** (tools commit; GOTCHAS): strict now flags local NPlayerGui drawer models (68 rows flip; 10 HOLDS). Recompute cached HEAD strict results.
 - **hp20 landed** (`batches/2026-11-30_landing_hp20_stamina_dtor/README.md`): agree_pdb 31,934. Stamina + STC dtor pairs; 0x00444050 held for HP21 (Health pair). Running: NF514; next HP21 (0x00724010 opt-in, Health pair, next drawer).
-- **nf513 landed** (`batches/2026-11-30_landing_nf513_g1/README.md`): agree_pdb 31,932. r449d NPlayerGui mapping: 10 of 68 would hold (research R449D_NEQ.tsv); teach it between header agents. Running: HP20, NF514 (CCreatureActionBase slots, 0x004437C0, AddToRenderList identity).
+- **nf513 landed** (`batches/2026-11-30_landing_nf513_g1/README.md`): agree_pdb 31,932. Running: HP20, NF514 (CCreatureActionBase slots, 0x004437C0, AddToRenderList identity).
 - **One PDB (owner, 2026-11-30): "One pdb, use the name but note that it is one".** One-PDB names stay agree_pdb; the tracker notes them (`naming/status/ONE_PDB.tsv`, 9,538 today). 23 one-set descriptive lines removed: agree_pdb 31,932.
 - **hp19 landed** (`batches/2026-11-30_landing_hp19_transferin_686240/README.md`): agree_pdb 31,909. Running: NF513, HP20 (11-drawer table, two drawers, 0x0056FAD7).
 - **nf512 landed** (`batches/2026-11-30_landing_nf512_s2/README.md`): agree_pdb 31,907. Running: HP19, NF513 (CCreatureAction family census, r449d NEQ count, 0x006AFDE0 GetAirResistance respell).

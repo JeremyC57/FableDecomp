@@ -1073,3 +1073,9 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **RHP20-3:** the drawer sort counts local-model rows as a second column. Pick the next drawers by the gate's needs.
   - **A landed row with a leaf-referenced NEQ copy** (0x00444050): read the version before its last change. If that version is NEQ
     too or none exists, it gets HOLDS and DEBT lines; if it was EQ, revert the change (NF506's form).
+- **r449d NPlayerGui mapping live (2026-11-30; coordinator via the advisor):**
+  - verify_and_land's shared-header check maps a local class X to `engine/NPlayerGui_X.h` when no engine/X.h or libpk/X.h exists.
+    HEAD v HEAD: 216 rows gain a line and 68 flip strict PASS -> HEADER_POLICY (research R449D_LIVE.tsv; the 68 equal NF513's LIST68).
+  - Strict "not worse" is HEAD v new, so recompute any HEAD-side strict result cached before the commit.
+  - The 10 flipping rows with leaf-referenced NEQ copies (24 distinct copies; R449D_NEQ.tsv) have HOLDS lines, and each header has a
+    DEBT_BY_CLASS line. name_gate's fail count does not change (a flipped class moves from LOCAL_CLASS to SHARED_HEADER_AVAILABLE).
