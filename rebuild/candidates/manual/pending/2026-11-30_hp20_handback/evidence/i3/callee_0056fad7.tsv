@@ -1,0 +1,10 @@
+d	0056fad7	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	-	closed	NO_SELF
+d	0056fad7	?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	006d6510	-	closed	NO_SELF
+d	0056fad7	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	-	split_unknown	NO_SELF
+d	0056fad7	?OnOpenMenus@CManager@NUISystem@@SIXXZ	0041d122	-	closed	NO_SELF
+d	0056fad7	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	-	split_fixable	NO_SELF
+d	0056fad7	?PSoundManager@@3PAVCASoundManager@@A	013b8394	-	closed	NO_SELF
+d	0056fad7	?PrepareScreen@CTCInventoryExperience@@QAEXXZ	005bc6ed	@Dest_val_pair_music@8	split_fixable	DIFF_AT_LANDED
+d	0056fad7	?clear@CTutorialSoundHandleMap@@QAEXXZ	005795c3	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	split_unknown	DIFF_AT_LANDED
+d	0056fad7	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	closed	SELF
+d	0056fad7	-	-	-	-	pairs_same hard_new=0

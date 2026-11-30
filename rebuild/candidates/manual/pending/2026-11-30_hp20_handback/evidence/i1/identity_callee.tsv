@@ -1,0 +1,67 @@
+## 00443500 len 23 leaf @OnDie@4
+id	00443500	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00443500	?Cleanup@T@@QAEXXZ	00441800	-	closed	NO_SELF
+## 00443520 len 23 leaf @OnDie@4
+id	00443520	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00443520	?Cleanup_00441870@T@@QAEXXZ	00441870	??1CDrawStamina@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 00443820 len 23 leaf @OnDie@4
+id	00443820	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00443820	?Cleanup_00441c20@T@@QAEXXZ	00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 00443890 len 23 leaf @OnDie@4
+id	00443890	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00443890	?Cleanup_00441cb0@T@@QAEXXZ	00441cb0	??1CPrimitiveHandleSet_00441cb0@@QAE@XZ	split_unknown	DIFF_AT_LANDED
+## 004439c0 len 23 leaf @OnDie@4
+id	004439c0	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	004439c0	?Cleanup_00441ee0@T@@QAEXXZ	00441ee0	??1CPrimitiveHandleSet_00441ee0@@QAE@XZ	split_unknown	DIFF_AT_LANDED
+## 00443aa0 len 23 leaf ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+## 00443b00 len 23 leaf @OnDie@4
+id	00443b00	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00443b00	?Cleanup_00442190@T@@QAEXXZ	00442190	-	split_fixable	NO_SELF
+## 00444d70 len 23 leaf ?CTCMapwho_OnDie@@YIXPAVCTCMapwho@@@Z
+id	00444d70	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00444d70	@CTCMapwho_Cleanup@4	00443140	-	split_unknown	NO_SELF
+## 00445350 len 23 leaf @OnDie@4
+id	00445350	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00445350	?Cleanup_00443cf0@T@@QAEXXZ	00443cf0	?ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z	closed	DIFF_AT_LANDED
+## 00445370 len 23 leaf @OnDie@4
+id	00445370	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00445370	?Cleanup_00443d70@T@@QAEXXZ	00443d70	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 004454e0 len 23 leaf @OnDie@4
+id	004454e0	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	004454e0	?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 00442960 len 30 leaf ?VecDel@T@@QAEPAXI@Z
+id	00442960	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00442960	?Dtor_00441800@T@@QAEXXZ	00441800	-	closed	NO_SELF
+## 00442980 len 30 leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+id	00442980	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00442980	?CLandscapeBackgroundPatch_dtor_00441870@@YIXPAVCLandscapeBackgroundPatch@@@Z	00441870	??1CDrawStamina@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 00442d30 len 30 leaf ?VecDel@T@@QAEPAXI@Z
+id	00442d30	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00442d30	?Dtor_00441c20@T@@QAEXXZ	00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 00442da0 len 30 leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+id	00442da0	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00442da0	?CLandscapeBackgroundPatch_dtor_00441cb0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00441cb0	??1CPrimitiveHandleSet_00441cb0@@QAE@XZ	split_unknown	DIFF_AT_LANDED
+## 00442f00 len 30 leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+id	00442f00	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00442f00	?CLandscapeBackgroundPatch_dtor_00441ee0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00441ee0	??1CPrimitiveHandleSet_00441ee0@@QAE@XZ	split_unknown	DIFF_AT_LANDED
+## 00443010 len 30 leaf ?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z
+id	00443010	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	004420d0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	closed	SELF
+id	00443010	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+## 00443080 len 30 leaf ?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z
+id	00443080	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ	00442190	-	split_fixable	NO_SELF
+id	00443080	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+## 00443bb0 len 30 leaf ?VecDel@T@@QAEPAXI@Z
+id	00443bb0	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00443bb0	?Dtor_00443140@T@@QAEXXZ	00443140	-	split_unknown	NO_SELF
+## 00444e90 len 30 leaf ?VecDel@T@@QAEPAXI@Z
+id	00444e90	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00444e90	?Dtor_00443cf0@T@@QAEXXZ	00443cf0	?ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z	closed	DIFF_AT_LANDED
+## 00444eb0 len 30 leaf ?VecDel@T@@QAEPAXI@Z
+id	00444eb0	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00444eb0	?Dtor_00443d70@T@@QAEXXZ	00443d70	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 00445390 len 30 leaf ?VecDel@T@@QAEPAXI@Z
+id	00445390	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF
+id	00445390	?Dtor_00444ed0@T@@QAEXXZ	00444ed0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	closed	DIFF_AT_LANDED
+## 00443aa0 len 23
+id	00443aa0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	004420d0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	closed	SELF
+id	00443aa0	??3@YAXPAX@Z	00bfe9bc	-	closed	NO_SELF

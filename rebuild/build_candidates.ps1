@@ -5363,7 +5363,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00442980'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawStamina'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442980.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442980_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00442980_TEST PASS'
@@ -5398,7 +5398,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443080'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawSpiritTargetingCursor'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00443080.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00443080_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00443080_TEST PASS'

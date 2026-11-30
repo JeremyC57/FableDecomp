@@ -173,7 +173,7 @@ address	set	witnessed_by_other_row	symbol
 0043f960	fablewin	n	??_GCWideString@@QAEPAXI@Z
 0043feb0	fablewin	y	??$GetDef@VCGlobalDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
 00441800	fablewin	n	??1CDrawHealth@NPlayerGui@@QAE@XZ
-00441870	fablewin	n	??1CDrawStamina@NPlayerGui@@QAE@XZ
+00441870	fablewin	y	??1CDrawStamina@NPlayerGui@@QAE@XZ
 00441b90	fablewin	y	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ
 00441c20	fablewin	n	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
 004420d0	fablewin	y	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
@@ -181,9 +181,11 @@ address	set	witnessed_by_other_row	symbol
 00442760	fablewin	y	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ
 004427d0	fablewin	y	??1?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAE@XZ
 00442870	fablewin	y	??1?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAE@XZ
+00442980	fablewin	n	??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z
 00442cc0	fablewin	n	??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z
 00442d50	fablewin	n	??_GCDrawDamage@NPlayerGui@@QAEPAXI@Z
 00442e60	fablewin	n	??_GCDrawHighlightingTargetingCursor@NPlayerGui@@QAEPAXI@Z
+00443080	fablewin	n	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z
 004430f0	fablewin	n	??_GCDrawNPCName@NPlayerGui@@QAEPAXI@Z
 00443580	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@SIXPAX@Z
 00443600	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@SIXPAX@Z

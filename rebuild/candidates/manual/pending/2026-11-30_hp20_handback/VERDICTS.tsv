@@ -1,0 +1,5 @@
+address	unit	verdict	old_self	new_self	note
+00441870	hp20_stamina_dtor	LANDED_READY	??1CDrawStamina@NPlayerGui@@QAE@XZ	??1CDrawStamina@NPlayerGui@@QAE@XZ	header port (CDrawBase IMPLICIT_DTOR + HANDLES, NPlayerGui_CDrawStamina.h); leaf raw-equal; strict HEADER_POLICY -> RELOCATION_MATCH
+00442980	hp20_stamina_dtor	LANDED_READY	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z	FableWin one-PDB self; standin -> agree_pdb
+00442190	hp20_stc_dtor	LANDED_READY	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ	header port; leaf raw-equal; strict HEADER_POLICY -> RELOCATION_MATCH; stays split_fixable (rival stand-in binder 0x00443B00)
+00443080	hp20_stc_dtor	LANDED_READY	?CLandscapeBackgroundPatch_vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z	FableWin one-PDB self, identity from the leaf call (0x00442190); agree_unverified -> agree_pdb

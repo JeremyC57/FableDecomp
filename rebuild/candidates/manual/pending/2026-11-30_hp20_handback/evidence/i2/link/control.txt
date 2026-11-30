@@ -1,0 +1,13 @@
+## set 0: 23 objects, duplicates 3 
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP @OnDie@4 00443b00.obj 00443520.obj;
+## set 1: 24 objects, duplicates 5 
+  DUP ??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ dtor_plant.obj 0043b570.obj;
+  DUP ??1CDrawStamina@NPlayerGui@@QAE@XZ dtor_plant.obj 0043b570.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP @OnDie@4 00443b00.obj 00443520.obj;
+## added by set 1: 2
+  NEWDUP ??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ dtor_plant.obj 0043b570.obj;
+  NEWDUP ??1CDrawStamina@NPlayerGui@@QAE@XZ dtor_plant.obj 0043b570.obj;

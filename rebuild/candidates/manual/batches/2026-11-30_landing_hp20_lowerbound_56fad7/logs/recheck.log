@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056fad7   WARN RELOC_NAME: ?PrepareScreen@CTCInventoryExperience@@QAEXXZ -> 005bc6ed labelled 'CTCInventoryBase::ScreenHook_5bc6ed'
+0056fad7   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+0056fad7   RELOCATION_MATCH PASS   OpenInventory
+
+WINS: 1
+  0056fad7 RELOCATION_MATCH CTCInventoryExperience::?OpenInventory@CTCInventoryExperience@@QAEXXZ

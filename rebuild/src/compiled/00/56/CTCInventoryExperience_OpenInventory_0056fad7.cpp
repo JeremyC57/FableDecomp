@@ -19,13 +19,19 @@
 // word, as in the landed SaveExperienceValuesForCountDown 0x00570161); the map clear sits inside the sound block.
 // Layout (retail; Ego_r.pdb names, the PDB's 16-byte containers are 12 in retail): TutorialSoundHandles +0x134,
 // OrigGeneral..OrigWill +0x1AC..+0x1B8, AccumFadeTime +0x254; CTCHeroExperience GeneralExperience +0x14.
+// HP20 (2026-11-30, R502-2 / research HOLDS 0x0056FAD7): CVectorMap.h is included before the size pragmas with the landed opt-in
+//   FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26 (as 0x0057D8BE / 0x005CD4C4 / 0x00832260 do): the explicit
+//   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound instance keeps the genuine generic body in the default (speed) mode, so the
+//   leaf-referenced pick-any copy at 0x0040F020 is retail's (a template instance otherwise takes the TU's size mode at its end).
+class CThing;
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26
+#include "engine/CVectorMap.h"
+
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
 // NF338: 0x0041D122 is the PDB public static NUISystem::CManager::OnOpenMenus() (?OnOpenMenus@CManager@NUISystem@@SIXXZ), declared below
-class CThing;
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
 class CTCBase;
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"

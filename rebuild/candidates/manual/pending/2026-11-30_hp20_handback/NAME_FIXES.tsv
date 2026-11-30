@@ -1,0 +1,9 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+00443520	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	Reset 0x004440C0 (0x0043B570's table line) stores it; pk EQ 23 v 23 there (0x0043B570 HEAD and the hp20_stamina_dtor objects); Ego_r + FableWin name; it calls 0x00441870 = ??1CDrawStamina	@OnDie@4 (struct T Cleanup_00441870; strong, duplicate of 0x00443B00's)
+00443b00	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	Reset 0x00444C20 stores it; pk EQ 23 v 23 (0x00442190 HEAD/new, 0x0043B570); FableWin 0x01A8B5D0; calls 0x00442190; it is 0x00442190's rival binder (?Cleanup_00442190@T@@QAEXXZ)	@OnDie@4
+004440c0	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	0x0043B570 binds it there (split_fixable)	?Reset@CCountedPointer_00443520@@QAEXPAX@Z
+00444c20	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z	0x0043B570 binds it there (split_fixable)	?Reset@CCountedPointer_00443b00@@QAEXPAX@Z
+00441cb0	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	DeleteData<QAI> 0x00443890 (a2 from Reset 0x00444750, 0x0043B570's table line) and ??_G 0x00442DA0 both call it (reloc_identity); FableWin name	??1CPrimitiveHandleSet_00441cb0@@QAE@XZ
+00441ee0	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	DeleteData<AB> 0x004439C0 and ??_G 0x00442F00 both call it; FableWin name	??1CPrimitiveHandleSet_00441ee0@@QAE@XZ
+00443140	??1CDraw2DText@NPlayerGui@@QAE@XZ	DeleteData<2DText> 0x00444D70 and ??_G 0x00443BB0 both call it; FableWin name	??1CRecordWithVectorAndList@@QAE@XZ
+00443cf0	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	DeleteData<MiniMap> 0x00445350 and ??_G 0x00444E90 both call it; FableWin name	?ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z

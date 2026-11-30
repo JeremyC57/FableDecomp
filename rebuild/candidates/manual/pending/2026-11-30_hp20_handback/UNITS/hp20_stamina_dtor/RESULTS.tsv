@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00441870	ACCEPT	??1CDrawStamina@NPlayerGui@@QAE@XZ	??1CDrawStamina@NPlayerGui@@QAE@XZ	HP20 item 2: the hp19_dsu_dtor form on engine/NPlayerGui_CDrawStamina.h + CDrawBase IMPLICIT_DTOR + HANDLES; 0x00442980 self -> FableWin ??_GCDrawStamina; every Stamina copy EQ
+00442980	ACCEPT	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z	HP20 item 2: the hp19_dsu_dtor form on engine/NPlayerGui_CDrawStamina.h + CDrawBase IMPLICIT_DTOR + HANDLES; 0x00442980 self -> FableWin ??_GCDrawStamina; every Stamina copy EQ

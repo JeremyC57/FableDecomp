@@ -191,6 +191,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | NF512 | 8 / 9 / 12 | 1 | 0x00CA3EF0 lsp.c thin row; 0x0049E740 respelled to CWorld (scoped census R512-1); 0x00693EF0 identity: ~CCreatureActionBase, not a fold (header-lane family) |
 | 2026-11-30 | HP19 | header lane / 3 | 2 | 0x00686240 TransferIn copy pick-any EQ (nf420); 0x0057D8BE LowerBound EQ closes 0x00437920; CDrawStatUpdates dtor pair; 0x0043B570 waits on 11 sibling drawers |
 | 2026-11-30 | NF513 | 8 / 9 / 12 | 0 (+1 narrowing) | GetAirResistance QAE -> QBE with two binders (0x00724010 to HP21); CCreatureAction family census; r449d mapping would hold 10 of 68 |
+| 2026-11-30 | HP20 | header lane / 3 | 2 | Stamina + STC dtor pairs on CDrawBase retail branch; 0x0056FAD7 LowerBound EQ; DRAWERS.tsv 11-drawer table; 0x00444050 DeleteData copy NEQ (HP21) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

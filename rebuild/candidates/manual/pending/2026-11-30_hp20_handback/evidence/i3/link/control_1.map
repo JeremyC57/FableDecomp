@@ -1,0 +1,484 @@
+ control_1
+
+ Timestamp is 6b0cd4e4 (Mon Nov 30 01:44:04 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00005067H .text                   CODE
+ 0002:00000000 000002c8H .rdata                  DATA
+ 0002:000002c8 00000000H .edata                  DATA
+ 0003:00000000 00000008H .bss                    DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0001:00000000       ?__stl_throw_out_of_range@std@@YAXPBD@Z 10001000 f i 00832260.obj
+ 0001:00000020       ?GetCurrentMapNumber@CThing@@QBEJXZ 10001020 f i 00832260.obj
+ 0001:00000030       ?IsDead@CThing@@QBE_NXZ    10001030 f i 00832260.obj
+ 0001:00000040       ?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ 10001040 f i 00832260.obj
+ 0001:00000050       ?GetThingManager@CThing@@IAEAAVCThingManager@@XZ 10001050 f i 00832260.obj
+ 0001:00000060       ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z 10001060 f i 00832260.obj
+ 0001:00000080       ?StatGetInterfaceType@CTCFamilyMember@@SI?AW4ETCInterfaceType@@XZ 10001080 f i 00832260.obj
+ 0001:00000086       ??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@XZ 10001086 f i 00832260.obj
+ 0001:00000098       ??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ 10001098 f i 00832260.obj
+ 0001:000000a0       ??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ 100010a0 f i 00832260.obj
+ 0001:000000b0       ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100010b0 f i 00832260.obj
+ 0001:000000c0       ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 100010c0 f i 00832260.obj
+ 0001:000000d0       ??C?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QBEPAVCRelationshipsInit@CThingAICreature@@XZ 100010d0 f i 00832260.obj
+ 0001:000000e0       ?IsNull@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QBE_NXZ 100010e0 f i 00832260.obj
+ 0001:000000f0       ??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z 100010f0 f i 00832260.obj
+ 0001:00000110       ??4?$CIntelligentPointer@VCThingAICreature@@@@QAEAAV0@ABV0@@Z 10001110 f i 00832260.obj
+ 0001:00000130       ??C?$CCountedPointer@VCAIBrain@@@@QBEPAVCAIBrain@@XZ 10001130 f i 00832260.obj
+ 0001:00000140       ?Get@?$CCountedPointer@VCAIBrain@@@@QBEPAVCAIBrain@@XZ 10001140 f i 00832260.obj
+ 0001:00000150       ?ReleaseData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXXZ 10001150 f i 00832260.obj
+ 0001:00000190       ?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z 10001190 f i 00832260.obj
+ 0001:000001a0       ?SetPointer@?$CIntelligentPointer@VCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z 100011a0 f i 00832260.obj
+ 0001:000001b0       ?GetPointer@?$CIntelligentPointer@VCThingAICreature@@@@ABEPAVCThingAICreature@@XZ 100011b0 f i 00832260.obj
+ 0001:000001c0       ?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z 100011c0 f i 00832260.obj
+ 0001:000001d0       ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z 100011d0 f i 00832260.obj
+ 0001:000001e0       ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z 100011e0 f i 00832260.obj
+ 0001:000001f0       ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z 100011f0 f i 00832260.obj
+ 0001:00000210       ??$GFDebugPDynamicCast@PAVCThing@@PAVCThingBuilding@@@@YIPAVCThingBuilding@@PAVCThing@@PAV0@@Z 10001210 f i 00832260.obj
+ 0001:00000220       ??$GFDebugPDynamicCast@PAVCThing@@PAVCThingAICreature@@@@YIPAVCThingAICreature@@PAVCThing@@PAV0@@Z 10001220 f i 00832260.obj
+ 0001:00000230       ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCFamilyMember@@@@YIPAVCTCFamilyMember@@PAVCTCBase@@PAV0@@Z 10001230 f i 00832260.obj
+ 0001:00000240       ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 10001240 f i 00832260.obj
+ 0001:0000027c       ??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z 1000127c f i 00832260.obj
+ 0001:0000027c       ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z 1000127c f i 00832260.obj
+ 0001:000002a0       ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 100012a0 f i 00832260.obj
+ 0001:000002d0       ?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z 100012d0 f i 00832260.obj
+ 0001:00000340       ??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z 10001340 f i 00832260.obj
+ 0001:00000360       ??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z 10001360 f i 00832260.obj
+ 0001:00000360       ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z 10001360 f i 00832260.obj
+ 0001:00000380       ??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z 10001380 f i 00832260.obj
+ 0001:000003a0       ??D?$CIntelligentPointer@VCThingAICreature@@@@QBEAAVCThingAICreature@@XZ 100013a0 f i 00832260.obj
+ 0001:000003b0       ??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ 100013b0 f i 00832260.obj
+ 0001:000003c0       ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z 100013c0 f i 00832260.obj
+ 0001:000003d0       ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z 100013d0 f i 00832260.obj
+ 0001:000003e0       ?GetTC@CThing@@QAEAAVCTCBase@@W4ETCInterfaceType@@@Z 100013e0 f i 00832260.obj
+ 0001:00000410       ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z 10001410 f i 00832260.obj
+ 0001:00000440       ?test@?$bitset@$0BBC@@std@@QBE_NI@Z 10001440 f i 00832260.obj
+ 0001:00000480       ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z 10001480 f i 00832260.obj
+ 0001:000004c0       ??$GetTC@VCTCFamilyMember@@@CThing@@QAE_NPAPAVCTCFamilyMember@@@Z 100014c0 f i 00832260.obj
+ 0001:00000510       ?InitialActivate@CThingAICreature@@UAEXXZ 10001510 f   00832260.obj
+ 0001:00000950       _fabsf                     10001950 f i 0093ef30.obj
+ 0001:00000960       ?fabs@@YAMM@Z              10001960 f i 0093ef30.obj
+ 0001:00000970       ??0C3DVector@@QAE@MMM@Z    10001970 f i 0093ef30.obj
+ 0001:00000990       ??0C3DVector@@QAE@ABV0@@Z  10001990 f i 0093ef30.obj
+ 0001:000009b0       ??GC3DVector@@QBE?BV0@ABV0@@Z 100019b0 f i 0093ef30.obj
+ 0001:000009e0       ??HC3DVector@@QBE?BV0@ABV0@@Z 100019e0 f i 0093ef30.obj
+ 0001:00000a10       ??DC3DVector@@QBE?BV0@M@Z  10001a10 f i 0093ef30.obj
+ 0001:00000a40       ?GetSquaredMagnitude@C3DVector@@QBEMXZ 10001a40 f i 0093ef30.obj
+ 0001:00000a60       ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 10001a60 f i 0093ef30.obj
+ 0001:00000a70       ?_M_incr@_List_iterator_base@std@@QAEXXZ 10001a70 f i 0093ef30.obj
+ 0001:00000a80       ??9_List_iterator_base@std@@QBE_NABU01@@Z 10001a80 f i 0093ef30.obj
+ 0001:00000aa0       ?IsAlive@CThing@@QBE_NXZ   10001aa0 f i 0093ef30.obj
+ 0001:00000ab0       ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ 10001ab0 f i 0093ef30.obj
+ 0001:00000ac0       ?GetTypeFlags@CThing@@QBEKXZ 10001ac0 f i 0093ef30.obj
+ 0001:00000ad0       ?StatGetTypeFlags@CThing@@SIKXZ 10001ad0 f i 0093ef30.obj
+ 0001:00000ae0       ?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ 10001ae0 f i 0093ef30.obj
+ 0001:00000af0       ?GetUp@CRightHandedSet@@QBEABVC3DVector@@XZ 10001af0 f i 0093ef30.obj
+ 0001:00000b00       ?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ 10001b00 f i 0093ef30.obj
+ 0001:00000b10       ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ 10001b10 f i 0093ef30.obj
+ 0001:00000b20       ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ 10001b20 f i 0093ef30.obj
+ 0001:00000b30       ?StatGetInterfaceType@CTCCreatureNavigation@@SI?AW4ETCInterfaceType@@XZ 10001b30 f i 0093ef30.obj
+ 0001:00000b40       ??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z 10001b40 f i 0093ef30.obj
+ 0001:00000b50       ??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z 10001b50 f i 0093ef30.obj
+ 0001:00000b70       ??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z 10001b70 f i 0093ef30.obj
+ 0001:00000b90       ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z 10001b90 f i 0093ef30.obj
+ 0001:00000c41       ??1?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAE@XZ 10001c41 f i 0093ef30.obj
+ 0001:00000c50       ??0CRightHandedSet@@QAE@ABV0@@Z 10001c50 f i 0093ef30.obj
+ 0001:00000c7b       ?Get@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QBEPBVCThingTrackNode@@XZ 10001c7b f i 0093ef30.obj
+ 0001:00000c80       ??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@XZ 10001c80 f i 0093ef30.obj
+ 0001:00000c92       ??4?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAEAAV0@ABV0@@Z 10001c92 f i 0093ef30.obj
+ 0001:00000cac       ?SetPointer@?$CIntelligentPointer@VCVillageTaskPatrol@@@@AAEXPBVCVillageTaskPatrol@@@Z 10001cac f i 0093ef30.obj
+ 0001:00000cb1       ??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ 10001cb1 f i 0093ef30.obj
+ 0001:00000cb7       ??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ 10001cb7 f i 0093ef30.obj
+ 0001:00000cc0       ?Get@?$CIntelligentPointer@VCVillageTaskPatrol@@@@QBEPAVCVillageTaskPatrol@@XZ 10001cc0 f i 0093ef30.obj
+ 0001:00000cc5       ?GetPointer@?$CIntelligentPointer@VCVillageTaskPatrol@@@@ABEPAVCVillageTaskPatrol@@XZ 10001cc5 f i 0093ef30.obj
+ 0001:00000cca       ??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z 10001cca f i 0093ef30.obj
+ 0001:00000cd5       ??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@QBE_NABVCThing@@@Z 10001cd5 f i 0093ef30.obj
+ 0001:00000d02       ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z 10001d02 f i 0093ef30.obj
+ 0001:00000d17       ??$?9VCVillageTaskPatrol@@@@YI_NABV?$CIntelligentPointer@VCVillageTaskPatrol@@@@H@Z 10001d17 f i 0093ef30.obj
+ 0001:00000d23       ??0?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_HasTC@@ABVCThingFilter_In2DRange@@@Z 10001d23 f i 0093ef30.obj
+ 0001:00000d40       ?IsIncludedInThingScans@CThing@@QBE_NXZ 10001d40 f i 0093ef30.obj
+ 0001:00000d70       ?GetPatrolStart@CVillageTaskPatrol@@QBEPBVCThingTrackNode@@XZ 10001d70 f i 0093ef30.obj
+ 0001:00000d80       ??0?$CIntelligentPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z 10001d80 f i 0093ef30.obj
+ 0001:00000da0       ??_E?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z 10001da0 f i 0093ef30.obj
+ 0001:00000da0       ??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z 10001da0 f i 0093ef30.obj
+ 0001:00000dbc       ??D?$CIntelligentPointer@VCVillageTaskPatrol@@@@QBEAAVCVillageTaskPatrol@@XZ 10001dbc f i 0093ef30.obj
+ 0001:00000dc1       ??C?$CIntelligentPointer@VCVillageTaskPatrol@@@@QBEPAVCVillageTaskPatrol@@XZ 10001dc1 f i 0093ef30.obj
+ 0001:00000dc6       ?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ 10001dc6 f i 0093ef30.obj
+ 0001:00000dd3       ?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ 10001dd3 f i 0093ef30.obj
+ 0001:00000dde       ??$GFFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@YI?AV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@ABVCThingFilter_HasTC@@ABVCThingFilter_In2DRange@@@Z 10001dde f i 0093ef30.obj
+ 0001:00000df0       ??$GetPBestThing@VCThingFilter_In2DRange@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_In2DRange@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z 10001df0 f i 0093ef30.obj
+ 0001:00000e70       ??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z 10001e70 f i 0093ef30.obj
+ 0001:00000eff       ??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z 10001eff f i 0093ef30.obj
+ 0001:00000f45       ??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@@Z 10001f45 f i 0093ef30.obj
+ 0001:00000f90       ?InitCreaturePosition@CAIStateGroup_VillageTaskPatrol@@UAE_NXZ 10001f90 f   0093ef30.obj
+ 0001:00001420       ??2@YAPAXIPAX@Z            10002420 f i 005aceda.obj
+ 0001:00001430       ??0__true_type@std@@QAE@XZ 10002430 f i 005aceda.obj
+ 0001:00001440       ??0__false_type@std@@QAE@XZ 10002440 f i 005aceda.obj
+ 0001:00001450       ??0forward_iterator_tag@std@@QAE@XZ 10002450 f i 005aceda.obj
+ 0001:00001460       ??0bidirectional_iterator_tag@std@@QAE@XZ 10002460 f i 005aceda.obj
+ 0001:00001463       ??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z 10002463 f i 005aceda.obj
+ 0001:0000147a       ?allocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEPAPAVCComponent@NUISystem@@IPBX@Z 1000247a f i 005aceda.obj
+ 0001:000014a0       ?DecRef@CCharStringData@@QAEXXZ 100024a0 f i 005aceda.obj
+ 0001:000014b0       ?GetRefs@CCharStringData@@QBEJXZ 100024b0 f i 005aceda.obj
+ 0001:000014c0       ?AddRef@CIVCountedPointeeBase@@QBEXXZ 100024c0 f i 005aceda.obj
+ 0001:000014d0       ?Release@CIVCountedPointeeBase@@QBEJXZ 100024d0 f i 005aceda.obj
+ 0001:000014e1       ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z 100024e1 f i 005aceda.obj
+ 0001:00001510       ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z 10002510 f i 005aceda.obj
+ 0001:00001520       ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z 10002520 f i 005aceda.obj
+ 0001:00001540       ?StatGetInterfaceType@CTCShop@@SI?AW4ETCInterfaceType@@XZ 10002540 f i 005aceda.obj
+ 0001:00001550       ?StatGetInterfaceType@CTCInventory@@SA?AW4ETCInterfaceType@@XZ 10002550 f i 005aceda.obj
+ 0001:00001560       ?Get@CMainGameComponent@@SIPAV1@XZ 10002560 f i 005aceda.obj
+ 0001:00001570       ?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ 10002570 f i 005aceda.obj
+ 0001:00001580       ?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ 10002580 f i 005aceda.obj
+ 0001:00001584       ??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Const_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ 10002584 f i 005aceda.obj
+ 0001:000015a0       ?InitMemory@CCharString@@SIXXZ 100025a0 f i 005aceda.obj
+ 0001:000015a7       ??$__copy@PAU?$pair@JJ@std@@PAU12@H@std@@YIPAU?$pair@JJ@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z 100025a7 f i 005aceda.obj
+ 0001:000015cc       ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ 100025cc f   005aceda.obj
+ 0001:000015e1       ??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ 100025e1 f i 005aceda.obj
+ 0001:000015f0       ?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ 100025f0 f i 005aceda.obj
+ 0001:00001600       ?_M_set@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@00@Z 10002600 f i 005aceda.obj
+ 0001:00001620       ?empty@?$list@JV?$allocator@J@std@@@std@@QBE_NXZ 10002620 f i 005aceda.obj
+ 0001:00001630       ?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z 10002630 f i 005aceda.obj
+ 0001:00001650       ??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z 10002650 f i 005aceda.obj
+ 0001:00001660       ??0?$CBasicString@D@@QAE@PBDK@Z 10002660 f i 005aceda.obj
+ 0001:000016a0       ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@W4ENullDef@@@Z 100026a0 f i 005aceda.obj
+ 0001:000016b0       ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ 100026b0 f i 005aceda.obj
+ 0001:000016c0       ?clear@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ 100026c0 f i 005aceda.obj
+ 0001:000016d0       ?_M_root@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@XZ 100026d0 f i 005aceda.obj
+ 0001:000016e0       ?_S_left@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@PAU32@@Z 100026e0 f i 005aceda.obj
+ 0001:000016f0       ?_S_right@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@PAU32@@Z 100026f0 f i 005aceda.obj
+ 0001:00001700       ??R?$less@J@std@@QBE_NABJ0@Z 10002700 f i 005aceda.obj
+ 0001:00001720       ?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ 10002720 f i 005aceda.obj
+ 0001:00001730       ?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ 10002730 f i 005aceda.obj
+ 0001:00001740       ?empty@?$vector@JV?$allocator@J@std@@@std@@QBE_NXZ 10002740 f i 005aceda.obj
+ 0001:00001750       ?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ 10002750 f i 005aceda.obj
+ 0001:00001760       ??0?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Const_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@1@@Z 10002760 f i 005aceda.obj
+ 0001:00001770       ??0?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@W4ENullDef@@@Z 10002770 f i 005aceda.obj
+ 0001:00001780       ??0?$pair@$$CBJJ@std@@QAE@ABJ0@Z 10002780 f i 005aceda.obj
+ 0001:000017a0       ??0?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@1@@Z 100027a0 f i 005aceda.obj
+ 0001:000017b0       ??0?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU01@@Z 100027b0 f i 005aceda.obj
+ 0001:000017c0       ??D?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QBEAAU?$pair@$$CBJJ@1@XZ 100027c0 f i 005aceda.obj
+ 0001:000017d0       ??C?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QBEPAU?$pair@$$CBJJ@1@XZ 100027d0 f i 005aceda.obj
+ 0001:000017e0       ?begin@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@XZ 100027e0 f i 005aceda.obj
+ 0001:000017f0       ?begin@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBEPBU?$pair@JJ@2@XZ 100027f0 f i 005aceda.obj
+ 0001:00001800       ?end@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@XZ 10002800 f i 005aceda.obj
+ 0001:00001810       ?end@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBEPBU?$pair@JJ@2@XZ 10002810 f i 005aceda.obj
+ 0001:00001820       ?size@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBEIXZ 10002820 f i 005aceda.obj
+ 0001:00001830       ?empty@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBE_NXZ 10002830 f i 005aceda.obj
+ 0001:00001840       ??A?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEAAU?$pair@JJ@1@I@Z 10002840 f i 005aceda.obj
+ 0001:00001850       ?_M_set@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@00@Z 10002850 f i 005aceda.obj
+ 0001:00001870       ??0?$allocator@U?$pair@JJ@std@@@std@@QAE@XZ 10002870 f i 005aceda.obj
+ 0001:00001880       ??1?$allocator@U?$pair@JJ@std@@@std@@QAE@XZ 10002880 f i 005aceda.obj
+ 0001:00001890       ?allocate@?$allocator@U?$pair@JJ@std@@@std@@QAEPAU?$pair@JJ@2@IPBX@Z 10002890 f i 005aceda.obj
+ 0001:000018b0       ?Get@?$CDefPointer@$$CBVCTattooDef@@@@QBEPBVCTattooDef@@XZ 100028b0 f i 005aceda.obj
+ 0001:000018c0       ??C?$CDefPointer@$$CBVCTattooDef@@@@QBEPBVCTattooDef@@XZ 100028c0 f i 005aceda.obj
+ 0001:000018d0       ?IsNull@?$CDefPointer@$$CBVCTattooDef@@@@QBE_NXZ 100028d0 f i 005aceda.obj
+ 0001:000018e0       ?Get@?$CDefPointer@$$CBVCHairCardDef@@@@QBEPBVCHairCardDef@@XZ 100028e0 f i 005aceda.obj
+ 0001:000018f0       ?IsNull@?$CDefPointer@$$CBVCHairCardDef@@@@QBE_NXZ 100028f0 f i 005aceda.obj
+ 0001:00001900       ?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z 10002900 f i 005aceda.obj
+ 0001:00001920       ?DeallocateData@?$CBasicString@D@@IAEXXZ 10002920 f i 005aceda.obj
+ 0001:00001940       ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 10002940 f i 005aceda.obj
+ 0001:00001950       ??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z 10002950 f i 005aceda.obj
+ 0001:00001970       ?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ 10002970 f i 005aceda.obj
+ 0001:00001990       ?begin@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@XZ 10002990 f i 005aceda.obj
+ 0001:000019a0       ?end@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@XZ 100029a0 f i 005aceda.obj
+ 0001:000019b0       ?_S_value@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@KIAAU?$pair@$$CBJJ@2@PAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z 100029b0 f i 005aceda.obj
+ 0001:000019c0       ?key_comp@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QBE?AU?$less@J@2@XZ 100029c0 f i 005aceda.obj
+ 0001:000019d0       ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ 100029d0 f i 005aceda.obj
+ 0001:000019f0       ??D?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Const_traits@U?$pair@$$CBJJ@std@@@2@@std@@QBEABU?$pair@$$CBJJ@1@XZ 100029f0 f i 005aceda.obj
+ 0001:00001a00       ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ 10002a00 f i 005aceda.obj
+ 0001:00001a20       ?Release@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXXZ 10002a20 f i 005aceda.obj
+ 0001:00001a40       ?deallocate@?$allocator@U?$pair@JJ@std@@@std@@QAEXPAU?$pair@JJ@2@I@Z 10002a40 f i 005aceda.obj
+ 0001:00001a60       ?Release@?$CDefPointer@$$CBVCTattooDef@@@@QAEXXZ 10002a60 f i 005aceda.obj
+ 0001:00001a80       ?Release@?$CDefPointer@$$CBVCHairCardDef@@@@QAEXXZ 10002a80 f i 005aceda.obj
+ 0001:00001aa0       ??R?$_Select1st@U?$pair@$$CBJJ@std@@@std@@QBEABJABU?$pair@$$CBJJ@1@@Z 10002aa0 f i 005aceda.obj
+ 0001:00001ab0       ??1?$_STLP_alloc_proxy@PAU?$pair@JJ@std@@U12@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ 10002ab0 f i 005aceda.obj
+ 0001:00001ac0       ??1?$allocator@J@std@@QAE@XZ 10002ac0 f i 005aceda.obj
+ 0001:00001ad0       ?deallocate@?$allocator@J@std@@QAEXPAJI@Z 10002ad0 f i 005aceda.obj
+ 0001:00001af0       ??0?$allocator@U?$pair@JJ@std@@@std@@QAE@ABV01@@Z 10002af0 f i 005aceda.obj
+ 0001:00001b00       ??$max@I@std@@YAABIABI0@Z  10002b00 f i 005aceda.obj
+ 0001:00001b20       ??$_Construct@PAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@ABQAV12@@Z 10002b20 f i 005aceda.obj
+ 0001:00001b40       ??$_Destroy@U?$pair@JJ@std@@@std@@YAXPAU?$pair@JJ@0@@Z 10002b40 f i 005aceda.obj
+ 0001:00001b50       ??$GFDebugPDynamicCast@PAVCComponent@NUISystem@@PAVCList@2@@@YIPAVCList@NUISystem@@PAVCComponent@1@PAV01@@Z 10002b50 f i 005aceda.obj
+ 0001:00001b60       ??$GFDebugPDynamicCast@PAVCComponent@NUISystem@@PAVCText@2@@@YIPAVCText@NUISystem@@PAVCComponent@1@PAV01@@Z 10002b60 f i 005aceda.obj
+ 0001:00001b70       ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ 10002b70 f i 005aceda.obj
+ 0001:00001b80       ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ 10002b80 f i 005aceda.obj
+ 0001:00001b90       ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ 10002b90 f i 005aceda.obj
+ 0001:00001ba0       ??0?$pair@JJ@std@@QAE@ABJ0@Z 10002ba0 f i 005aceda.obj
+ 0001:00001bc0       ??0?$pair@JJ@std@@QAE@ABU01@@Z 10002bc0 f i 005aceda.obj
+ 0001:00001be0       ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCShop@@@@YIPAVCTCShop@@PAVCTCBase@@PAV0@@Z 10002be0 f i 005aceda.obj
+ 0001:00001bf0       ??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCInventory@@@@YIPBVCTCInventory@@PBVCTCBase@@PBV0@@Z 10002bf0 f i 005aceda.obj
+ 0001:00001c00       ??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCInventoryBase@NInventory@@@@YIPBVCTCInventoryBase@NInventory@@PBVCTCBase@@PBV01@@Z 10002c00 f i 005aceda.obj
+ 0001:00001c10       ??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z 10002c10 f i 005aceda.obj
+ 0001:00001c20       ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z 10002c20 f i 005aceda.obj
+ 0001:00001c30       ??$__destroy_aux@PAU?$pair@JJ@std@@@std@@YAXPAU?$pair@JJ@0@0ABU__false_type@0@@Z 10002c30 f i 005aceda.obj
+ 0001:00001c40       ??0random_access_iterator_tag@std@@QAE@XZ 10002c40 f i 005aceda.obj
+ 0001:00001c43       ?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z 10002c43 f i 005aceda.obj
+ 0001:00001c5d       ?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z 10002c5d f i 005aceda.obj
+ 0001:00001c82       ??$__copy_ptrs@PAU?$pair@JJ@std@@PAU12@@std@@YAPAU?$pair@JJ@0@PAU10@00ABU__false_type@0@@Z 10002c82 f i 005aceda.obj
+ 0001:00001c9c       ?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z 10002c9c f i 005aceda.obj
+ 0001:00001cd0       ?end@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ 10002cd0 f i 005aceda.obj
+ 0001:00001ce0       ??1?$CBasicString@D@@QAE@XZ 10002ce0 f i 005aceda.obj
+ 0001:00001d10       ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ 10002d10 f i 005aceda.obj
+ 0001:00001d30       ?begin@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@XZ 10002d30 f i 005aceda.obj
+ 0001:00001d40       ?end@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@XZ 10002d40 f i 005aceda.obj
+ 0001:00001d50       ?key_comp@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QBE?AU?$less@J@2@XZ 10002d50 f i 005aceda.obj
+ 0001:00001d60       ?_S_key@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@KIABJPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z 10002d60 f i 005aceda.obj
+ 0001:00001d70       ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ 10002d70 f i 005aceda.obj
+ 0001:00001d90       ??C?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Const_traits@U?$pair@$$CBJJ@std@@@2@@std@@QBEPBU?$pair@$$CBJJ@1@XZ 10002d90 f i 005aceda.obj
+ 0001:00001da0       ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ 10002da0 f i 005aceda.obj
+ 0001:00001dc0       ??1?$CDefPointer@$$CBVCHeroTitleDef@@@@QAE@XZ 10002dc0 f i 005aceda.obj
+ 0001:00001de0       ??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ 10002de0 f i 005aceda.obj
+ 0001:00001e00       ??1?$CDefPointer@$$CBVCHairCardDef@@@@QAE@XZ 10002e00 f i 005aceda.obj
+ 0001:00001e20       ??1?$_Vector_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ 10002e20 f i 005aceda.obj
+ 0001:00001e30       ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ 10002e30 f i 005aceda.obj
+ 0001:00001e40       ??0?$_STLP_alloc_proxy@PAU?$pair@JJ@std@@U12@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@PAU?$pair@JJ@1@@Z 10002e40 f i 005aceda.obj
+ 0001:00001e50       ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 10002e50 f i 005aceda.obj
+ 0001:00001e90       ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z 10002e90 f i 005aceda.obj
+ 0001:00001ed0       ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z 10002ed0 f i 005aceda.obj
+ 0001:00001ef0       ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z 10002ef0 f i 005aceda.obj
+ 0001:00001f30       ??$_Construct@U?$pair@JJ@std@@U12@@std@@YAXPAU?$pair@JJ@0@ABU10@@Z 10002f30 f i 005aceda.obj
+ 0001:00001f50       ??$__uninitialized_fill_n@PAU?$pair@JJ@std@@IU12@@std@@YIPAU?$pair@JJ@0@PAU10@IABU10@ABU__false_type@0@@Z 10002f50 f i 005aceda.obj
+ 0001:00001f80       ??$make_pair@JJ@std@@YA?AU?$pair@JJ@0@ABJ0@Z 10002f80 f i 005aceda.obj
+ 0001:00001fa0       ??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z 10002fa0 f i 005aceda.obj
+ 0001:00001fb0       ??$__destroy@PAJJ@std@@YAXPAJ00@Z 10002fb0 f i 005aceda.obj
+ 0001:00001fc0       ??$__destroy@PAU?$pair@JJ@std@@U12@@std@@YAXPAU?$pair@JJ@0@00@Z 10002fc0 f i 005aceda.obj
+ 0001:00001fd0       ??0CCharStringData@@QAE@PBD@Z 10002fd0 f i 005aceda.obj
+ 0001:00001ff0       ??0CCharStringData@@QAE@PBDJ@Z 10002ff0 f i 005aceda.obj
+ 0001:00002040       ??1CCharStringData@@QAE@XZ 10003040 f i 005aceda.obj
+ 0001:0000206c       ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z 1000306c f i 005aceda.obj
+ 0001:000020ce       ??$_M_find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@1@ABJ@Z 100030ce f i 005aceda.obj
+ 0001:00002106       ??$find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@1@ABJ@Z 10003106 f i 005aceda.obj
+ 0001:0000211a       ?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@ABJ@Z 1000311a f i 005aceda.obj
+ 0001:0000213f       ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z 1000313f f i 005aceda.obj
+ 0001:00002160       ?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z 10003160 f   005aceda.obj
+ 0001:000021dc       ??$__uninitialized_copy@PAU?$pair@JJ@std@@PAU12@@std@@YIPAU?$pair@JJ@0@PAU10@00ABU__false_type@0@@Z 100031dc f i 005aceda.obj
+ 0001:00002210       ??_GCCharStringData@@QAEPAXI@Z 10003210 f i 005aceda.obj
+ 0001:00002260       ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 10003260 f i 005aceda.obj
+ 0001:00002290       ?find@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z 10003290 f i 005aceda.obj
+ 0001:000022b0       ?lower_bound@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z 100032b0 f i 005aceda.obj
+ 0001:000022d0       ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ 100032d0 f i 005aceda.obj
+ 0001:000022e0       ??0?$_Vector_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z 100032e0 f i 005aceda.obj
+ 0001:000022f0       ??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z 100032f0 f i 005aceda.obj
+ 0001:00002300       ??$_Destroy@PAJ@std@@YAXPAJ0@Z 10003300 f i 005aceda.obj
+ 0001:00002310       ??$_Destroy@PAU?$pair@JJ@std@@@std@@YAXPAU?$pair@JJ@0@0@Z 10003310 f i 005aceda.obj
+ 0001:00002320       ?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z 10003320 f i 005aceda.obj
+ 0001:00002350       ?UnassignString@CCharString@@IAEXXZ 10003350 f   005aceda.obj
+ 0001:000023b0       ?_M_clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXXZ 100033b0 f i 005aceda.obj
+ 0001:000023c0       ?lower_bound@?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@2@ABJ@Z 100033c0 f i 005aceda.obj
+ 0001:000023e0       ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ 100033e0 f i 005aceda.obj
+ 0001:000023f0       ??0?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z 100033f0 f i 005aceda.obj
+ 0001:00002400       ??1?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ 10003400 f i 005aceda.obj
+ 0001:00002410       ?_M_clear@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXXZ 10003410 f i 005aceda.obj
+ 0001:00002420       ??$GetTC@VCTCShop@@@CThing@@QAE_NPAPAVCTCShop@@@Z 10003420 f i 005aceda.obj
+ 0001:00002470       ??$PeekTC@$$CBVCTCInventory@@@CThing@@QBE_NPAPBVCTCInventory@@@Z 10003470 f i 005aceda.obj
+ 0001:000024c0       ??$PeekTC@$$CBVCTCInventoryBase@NInventory@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCInventoryBase@NInventory@@@Z 100034c0 f i 005aceda.obj
+ 0001:00002530       ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z 10003530 f i 005aceda.obj
+ 0001:000025b9       ?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z 100035b9 f i 005aceda.obj
+ 0001:000025ea       ??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z 100035ea f i 005aceda.obj
+ 0001:00002630       ??1CCharString@@QAE@XZ     10003630 f   005aceda.obj
+ 0001:00002640       ?SetString@CCharString@@IAEXPBDJ@Z 10003640 f i 005aceda.obj
+ 0001:00002670       ??0CCharString@@QAE@PBDJ@Z 10003670 f   005aceda.obj
+ 0001:000026ad       ?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z 100036ad f i 005aceda.obj
+ 0001:00002762       ?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z 10003762 f i 005aceda.obj
+ 0001:0000279b       ?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z 1000379b f   005aceda.obj
+ 0001:00002ce0       ?StatGetTypeName@CHeroTitleDef@@SI?AVCCharString@@XZ 10003ce0 f i 005aceda.obj
+ 0001:00002d2f       ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z 10003d2f f i 005aceda.obj
+ 0001:00002dd1       ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z 10003dd1 f   005aceda.obj
+ 0001:00003166       ?ConstructActualInventoryPC@CTCInventoryTrade@@AAEXXZ 10004166 f   005aceda.obj
+ 0001:000035a0       ?GFIntToWideString@@YI?AVCWideString@@J@Z 100045a0 f i 00625af0.obj
+ 0001:000035de       ??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z 100045de f i 00625af0.obj
+ 0001:000035f0       ??1CActionParam@NUISystem@@UAE@XZ 100045f0 f i 00625af0.obj
+ 0001:000035f7       ??_GCActionParam@NUISystem@@UAEPAXI@Z 100045f7 f i 00625af0.obj
+ 0001:000035f7       ??_ECActionParam@NUISystem@@UAEPAXI@Z 100045f7 f i 00625af0.obj
+ 0001:00003614       ??0CActionParamSLONG@NUISystem@@QAE@J@Z 10004614 f i 00625af0.obj
+ 0001:0000362d       ??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z 1000462d f i 00625af0.obj
+ 0001:0000362d       ??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z 1000462d f i 00625af0.obj
+ 0001:00003650       ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ 10004650 f i 00625af0.obj
+ 0001:00003660       ?StatGetInterfaceType@CTCInventoryAbilities@@SA?AW4ETCInterfaceType@@XZ 10004660 f i 00625af0.obj
+ 0001:00003670       ?StatGetInterfaceType@CTCInventoryExperience@@SI?AW4ETCInterfaceType@@XZ 10004670 f i 00625af0.obj
+ 0001:00003676       ??0?$allocator@W4EHeroAbility@@@std@@QAE@XZ 10004676 f i 00625af0.obj
+ 0001:00003679       ??1?$allocator@W4EHeroAbility@@@std@@QAE@XZ 10004679 f i 00625af0.obj
+ 0001:0000367a       ?empty@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBE_NXZ 1000467a f i 00625af0.obj
+ 0001:00003686       ??D?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@std@@QBEAAW4EHeroAbility@@XZ 10004686 f i 00625af0.obj
+ 0001:0000368c       ??E?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@std@@QAEAAU01@XZ 1000468c f i 00625af0.obj
+ 0001:00003695       ??0?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAE@XZ 10004695 f i 00625af0.obj
+ 0001:0000369f       ??C?$CCountedPointer@VCMenuEntry@NUISystem@@@@QBEPAVCMenuEntry@NUISystem@@XZ 1000469f f i 00625af0.obj
+ 0001:000036a2       ?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ 100046a2 f i 00625af0.obj
+ 0001:000036ce       ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z 100046ce f i 00625af0.obj
+ 0001:000036d9       ??0?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@std@@QAE@PAU_List_node_base@1@@Z 100046d9 f i 00625af0.obj
+ 0001:000036e4       ?ReleaseData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXXZ 100046e4 f i 00625af0.obj
+ 0001:00003710       ??E?$_List_iterator@W4EHeroAbility@@U?$_Const_traits@W4EHeroAbility@@@std@@@std@@QAEAAU01@XZ 10004710 f i 00625af0.obj
+ 0001:00003719       ??0?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@std@@QAE@XZ 10004719 f i 00625af0.obj
+ 0001:0000371c       ??1?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@std@@QAE@XZ 1000471c f i 00625af0.obj
+ 0001:0000371d       ?allocate@?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@std@@QAEPAU?$_List_node@W4EHeroAbility@@@2@IPBX@Z 1000471d f i 00625af0.obj
+ 0001:00003739       ?deallocate@?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@std@@QAEXPAU?$_List_node@W4EHeroAbility@@@2@I@Z 10004739 f i 00625af0.obj
+ 0001:0000374d       ??0?$_List_iterator@W4EHeroAbility@@U?$_Const_traits@W4EHeroAbility@@@std@@@std@@QAE@PAU_List_node_base@1@@Z 1000474d f i 00625af0.obj
+ 0001:00003758       ??0?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@std@@QAE@ABV01@@Z 10004758 f i 00625af0.obj
+ 0001:0000375d       ?ShareData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXPAVCMenuEntry@NUISystem@@PAVCCPPointerInfo@@@Z 1000475d f i 00625af0.obj
+ 0001:00003783       ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z 10004783 f i 00625af0.obj
+ 0001:000037c1       ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ 100047c1 f i 00625af0.obj
+ 0001:000037c6       ?begin@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE?AU?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@2@XZ 100047c6 f i 00625af0.obj
+ 0001:000037d3       ?end@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE?AU?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@2@XZ 100047d3 f i 00625af0.obj
+ 0001:000037de       ??1?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAE@XZ 100047de f i 00625af0.obj
+ 0001:000037e3       ?begin@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBE?AU?$_List_iterator@W4EHeroAbility@@U?$_Const_traits@W4EHeroAbility@@@std@@@2@XZ 100047e3 f i 00625af0.obj
+ 0001:000037f0       ?end@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBE?AU?$_List_iterator@W4EHeroAbility@@U?$_Const_traits@W4EHeroAbility@@@std@@@2@XZ 100047f0 f i 00625af0.obj
+ 0001:000037fb       ??1?$_STLP_alloc_proxy@PAU?$_List_node@W4EHeroAbility@@@std@@U12@V?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@2@@std@@QAE@XZ 100047fb f i 00625af0.obj
+ 0001:000037fc       ?_M_create_node@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEPAU?$_List_node@W4EHeroAbility@@@2@ABW4EHeroAbility@@@Z 100047fc f i 00625af0.obj
+ 0001:00003816       ?clear@?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ 10004816 f i 00625af0.obj
+ 0001:0000383d       ??0?$_STLP_alloc_proxy@PAU?$_List_node@W4EHeroAbility@@@std@@U12@V?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@W4EHeroAbility@@@std@@@1@PAU?$_List_node@W4EHeroAbility@@@1@@Z 1000483d f i 00625af0.obj
+ 0001:00003848       ??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z 10004848 f i 00625af0.obj
+ 0001:00003859       ?size@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEIXZ 10004859 f i 00625af0.obj
+ 0001:00003869       ?insert@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE?AU?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@2@U32@ABW4EHeroAbility@@@Z 10004869 f i 00625af0.obj
+ 0001:0000388e       ??0?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@ABV?$allocator@W4EHeroAbility@@@1@@Z 1000488e f i 00625af0.obj
+ 0001:000038a9       ??1?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ 100048a9 f i 00625af0.obj
+ 0001:000038c0       ??0?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@ABV?$allocator@W4EHeroAbility@@@1@@Z 100048c0 f i 00625af0.obj
+ 0001:000038d2       ??1?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ 100048d2 f i 00625af0.obj
+ 0001:000038d7       ?push_back@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXABW4EHeroAbility@@@Z 100048d7 f i 00625af0.obj
+ 0001:000038f1       ??$GetTC@VCTCInventoryAbilities@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCInventoryAbilities@@@Z 100048f1 f i 00625af0.obj
+ 0001:00003937       ??$GetTC@VCTCInventoryExperience@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCInventoryExperience@@@Z 10004937 f i 00625af0.obj
+ 0001:0000397d       ??$GetTC@VCTCInventoryAbilities@@@CThing@@QAE_NPAPAVCTCInventoryAbilities@@@Z 1000497d f i 00625af0.obj
+ 0001:000039c5       ??$GetTC@VCTCInventoryExperience@@@CThing@@QAE_NPAPAVCTCInventoryExperience@@@Z 100049c5 f i 00625af0.obj
+ 0001:00003a10       ?GetMagicListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@XZ 10004a10 f   00625af0.obj
+ 0001:00003df0       ?StatGetInterfaceType@CTCHeroStats@@SI?AW4ETCInterfaceType@@XZ 10004df0 f i 005cd4c4.obj
+ 0001:00003e00       ?GetExperienceSpentOn@CTCHeroStats@@QAEAAV?$vector@JV?$allocator@J@std@@@std@@XZ 10004e00 f i 005cd4c4.obj
+ 0001:00003e04       ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ 10004e04 f i 005cd4c4.obj
+ 0001:00003e0d       ??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ 10004e0d f i 005cd4c4.obj
+ 0001:00003e10       ??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z 10004e10 f i 005cd4c4.obj
+ 0001:00003e1f       ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroStats@@@Z 10004e1f f i 005cd4c4.obj
+ 0001:00003e68       ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@@Z 10004e68 f i 005cd4c4.obj
+ 0001:00003eb3       ?BuildHeroClass@CTCInventoryStats@@QAE?AVCWideString@@XZ 10004eb3 f   005cd4c4.obj
+ 0001:000040b0       ?StatGetTypeName@CAppearanceDef@@SI?AVCCharString@@XZ 100050b0 f i 005cda50.obj
+ 0001:000040d0       ??0CAnimFilterBase@@QAE@XZ 100050d0 f i 005cda50.obj
+ 0001:000040e0       ??1CAnimFilterBase@@UAE@XZ 100050e0 f i 005cda50.obj
+ 0001:000040f0       ??_ECAnimFilterBase@@UAEPAXI@Z 100050f0 f i 005cda50.obj
+ 0001:000040f0       ??_GCAnimFilterBase@@UAEPAXI@Z 100050f0 f i 005cda50.obj
+ 0001:00004110       ??0CAnimFilterNoGroup@@QAE@XZ 10005110 f i 005cda50.obj
+ 0001:00004120       ??1CAnimFilterNoGroup@@UAE@XZ 10005120 f i 005cda50.obj
+ 0001:00004130       ??_ECAnimFilterNoGroup@@UAEPAXI@Z 10005130 f i 005cda50.obj
+ 0001:00004130       ??_GCAnimFilterNoGroup@@UAEPAXI@Z 10005130 f i 005cda50.obj
+ 0001:00004150       ?IsInventoryOpen@CTCInventoryBase@NInventory@@QBE_NXZ 10005150 f i 005cda50.obj
+ 0001:00004154       ??0CAnimFrameInfo@@QAE@XZ  10005154 f i 005cda50.obj
+ 0001:00004160       ??0CAnimFrameInfo@@QAE@MM@Z 10005160 f i 005cda50.obj
+ 0001:00004172       ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z 10005172 f i 005cda50.obj
+ 0001:000041a3       ?GetFrame@CAnimSet@@QBE?AVCAnimFrameInfo@@XZ 100051a3 f i 005cda50.obj
+ 0001:000041b5       ??0CAnimateThingUpdate@@QAE@MM@Z 100051b5 f i 005cda50.obj
+ 0001:000041cc       ?GetMainAnim@CAnimateThing@@QAEAAVCAnimSet@@XZ 100051cc f i 005cda50.obj
+ 0001:000041cf       ?StatGetInterfaceType@CTCAnimationBase@@SI?AW4ETCInterfaceType@@XZ 100051cf f i 005cda50.obj
+ 0001:000041d3       ?GetConstantFPS@CMainGameComponent@@SIJXZ 100051d3 f i 005cda50.obj
+ 0001:000041d9       ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z 100051d9 f i 005cda50.obj
+ 0001:000041ed       ??0?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@W4ENullDef@@@Z 100051ed f i 005cda50.obj
+ 0001:000041f5       ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ 100051f5 f i 005cda50.obj
+ 0001:000041f8       ?begin@?$vector@FV?$allocator@F@std@@@std@@QBEPBFXZ 100051f8 f i 005cda50.obj
+ 0001:000041fb       ?Get@?$CDefPointer@$$CBVCAppearanceDef@@@@QBEPBVCAppearanceDef@@XZ 100051fb f i 005cda50.obj
+ 0001:000041fe       ?Release@?$CDefPointer@$$CBVCAppearanceDef@@@@QAEXXZ 100051fe f i 005cda50.obj
+ 0001:00004216       ?Assign@?$CDefPointer@$$CBVCAppearanceDef@@@@AAEXPAVCDefPointeeBase@@@Z 10005216 f i 005cda50.obj
+ 0001:00004243       ??A?$vector@FV?$allocator@F@std@@@std@@QBEABFI@Z 10005243 f i 005cda50.obj
+ 0001:0000424f       ??1?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@XZ 1000524f f i 005cda50.obj
+ 0001:00004267       ??C?$CDefPointer@$$CBVCAppearanceDef@@@@QBEPBVCAppearanceDef@@XZ 10005267 f i 005cda50.obj
+ 0001:0000426a       ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z 1000526a f i 005cda50.obj
+ 0001:000042a0       ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ 100052a0 f i 005cda50.obj
+ 0001:000042b3       ?GetMainAnimIndex@CAnimateThing@@QBEJXZ 100052b3 f i 005cda50.obj
+ 0001:000042ba       ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z 100052ba f i 005cda50.obj
+ 0001:0000435c       ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCAnimationComplex@@@Z 1000535c f i 005cda50.obj
+ 0001:000043a5       ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NPAPAVCTCAnimationComplex@@@Z 100053a5 f i 005cda50.obj
+ 0001:000043f0       ?GlobalUpdate@CTCInventoryStats@@UAEX_N@Z 100053f0 f   005cda50.obj
+ 0001:00004560       ?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ 10005560 f i 0079f970.obj
+ 0001:00004570       ??KC3DVector@@QBE?BV0@M@Z  10005570 f i 0079f970.obj
+ 0001:000045a0       ?IsTemporary@CLightningBeam@CTCWillLightning@@QAE_NXZ 100055a0 f i 0079f970.obj
+ 0001:000045b0       ?StatGetInterfaceType@CTCDParticleEmitter@@SI?AW4ETCInterfaceType@@XZ 100055b0 f i 0079f970.obj
+ 0001:000045c0       ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ 100055c0 f i 0079f970.obj
+ 0001:000045d0       ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z 100055d0 f i 0079f970.obj
+ 0001:000045e0       ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCDParticleEmitter@@@@YIPAVCTCDParticleEmitter@@PAVCTCBase@@PAV0@@Z 100055e0 f i 0079f970.obj
+ 0001:000045f0       ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ 100055f0 f i 0079f970.obj
+ 0001:00004600       ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z 10005600 f i 0079f970.obj
+ 0001:00004630       ??$GetTC@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z 10005630 f i 0079f970.obj
+ 0001:00004680       ?UpdatePositions@CLightningBeam@CTCWillLightning@@QAEXXZ 10005680 f   0079f970.obj
+ 0001:00004aa0       ?StatGetInterfaceType@CTCLight@@SI?AW4ETCInterfaceType@@XZ 10005aa0 f i 00659625.obj
+ 0001:00004ab0       ?IsActive@CTCLight@@QBE_NXZ 10005ab0 f i 00659625.obj
+ 0001:00004ac0       ?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ 10005ac0 f i 00659625.obj
+ 0001:00004ac4       ??E?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAU01@XZ 10005ac4 f i 00659625.obj
+ 0001:00004acd       ??1?$CCountedPointer@VCVillageTaskTorch@@@@QAE@XZ 10005acd f i 00659625.obj
+ 0001:00004ad2       ?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ 10005ad2 f i 00659625.obj
+ 0001:00004ad7       ??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z 10005ad7 f i 00659625.obj
+ 0001:00004ae5       ??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ 10005ae5 f i 00659625.obj
+ 0001:00004aeb       ??E?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAU01@XZ 10005aeb f i 00659625.obj
+ 0001:00004af4       ??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z 10005af4 f i 00659625.obj
+ 0001:00004b02       ?begin@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ 10005b02 f i 00659625.obj
+ 0001:00004b12       ?end@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@2@XZ 10005b12 f i 00659625.obj
+ 0001:00004b20       ??C?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEPAV?$CIntelligentPointer@VCThing@@@@XZ 10005b20 f i 00659625.obj
+ 0001:00004b26       ?begin@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ 10005b26 f i 00659625.obj
+ 0001:00004b36       ?end@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ 10005b36 f i 00659625.obj
+ 0001:00004b44       ?size@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEIXZ 10005b44 f i 00659625.obj
+ 0001:00004b54       ??$GetTC@VCTCLight@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCLight@@@Z 10005b54 f i 00659625.obj
+ 0001:00004b9d       ??$GetTC@VCTCLight@@@CThing@@QAE_NPAPAVCTCLight@@@Z 10005b9d f i 00659625.obj
+ 0001:00004be8       ?UpdateTorchTasks@CTCVillage@@AAEXXZ 10005be8 f   00659625.obj
+ 0001:00004dca       ??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ 10005dca f i 0057d8be.obj
+ 0001:00004dcd       ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ 10005dcd f i 0057d8be.obj
+ 0001:00004dd3       ??$GetTC@VCTCOverheadDisplay@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCOverheadDisplay@@@Z 10005dd3 f i 0057d8be.obj
+ 0001:00004e1c       ?AddRenown@CTCHeroStats@@QAEXJ@Z 10005e1c f   0057d8be.obj
+ 0001:00004ef0       ??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 10005ef0 f i 006804c0.obj
+ 0001:00004f08       ??$GetTC@VCTCHeroExperience@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroExperience@@@Z 10005f08 f i 0056fad7.obj
+ 0001:00004f51       ?OpenInventory@CTCInventoryExperience@@QAEXXZ 10005f51 f   0056fad7.obj
+ 0002:00000000       ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ 10007000     00832260.obj
+ 0002:00000004       ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ 10007004     00832260.obj
+ 0002:00000008       ??_C@_06CBNGNPJL@bitset?$AA@ 10007008     00832260.obj
+ 0002:00000010       ??_7?$CIntelligentPointer@VCVillageTaskPatrol@@@@6B@ 10007010     0093ef30.obj
+ 0002:00000014       __real@3ca3d70a            10007014     0093ef30.obj
+ 0002:00000018       __real@00000000            10007018     0093ef30.obj
+ 0002:00000020       __real@3ff8000000000000    10007020     0093ef30.obj
+ 0002:00000028       __real@41000000            10007028     0093ef30.obj
+ 0002:00000030       __real@3fd0000000000000    10007030     0093ef30.obj
+ 0002:00000038       __real@0000000000000000    10007038     0093ef30.obj
+ 0002:00000040       ??_C@_0BH@JMFGNIHB@PC_TRADING_WANTED_TEXT?$AA@ 10007040     005aceda.obj
+ 0002:00000058       ??_C@_0BF@LIPMDFGJ@TEXT_GUI_MENU_WANTED?$AA@ 10007058     005aceda.obj
+ 0002:00000070       ??_C@_0BL@PLBLDEJO@PC_MENU_ENTRY_TRADE_WANTED?$AA@ 10007070     005aceda.obj
+ 0002:0000008c       ??_C@_0BE@NLNIKLND@PC_TRADING_BUY_TEXT?$AA@ 1000708c     005aceda.obj
+ 0002:000000a0       ??_C@_0BC@GNABNGLG@TEXT_GUI_MENU_BUY?$AA@ 100070a0     005aceda.obj
+ 0002:000000b4       ??_C@_0BI@KMFEGIID@PC_MENU_ENTRY_TRADE_BUY?$AA@ 100070b4     005aceda.obj
+ 0002:000000cc       ??_C@_0BF@FLDJOKPJ@PC_TRADING_SELL_TEXT?$AA@ 100070cc     005aceda.obj
+ 0002:000000e4       ??_C@_0BD@GJNHJPFA@TEXT_GUI_MENU_SELL?$AA@ 100070e4     005aceda.obj
+ 0002:000000f8       ??_C@_0BJ@DPKFAOMN@PC_MENU_ENTRY_TRADE_SELL?$AA@ 100070f8     005aceda.obj
+ 0002:00000114       ??_C@_0BI@LMLMDODN@PC_TOP_LEVEL_TRADE_LIST?$AA@ 10007114     005aceda.obj
+ 0002:0000012c       ??_C@_0O@HNFFNLEN@CHeroTitleDef?$AA@ 1000712c     005aceda.obj
+ 0002:0000013c       ??_C@_0BJ@PLCPPODD@PC_TOP_LEVEL_BARBER_LIST?$AA@ 1000713c     005aceda.obj
+ 0002:00000158       __real@43fa0000            10007158     005aceda.obj
+ 0002:0000015c       ??_C@_15KNBIKKIN@?$AA?$CF?$AAd?$AA?$AA@ 1000715c     00625af0.obj
+ 0002:00000164       ??_7CActionParam@NUISystem@@6B@ 10007164     00625af0.obj
+ 0002:00000168       ??_7CActionParamSLONG@NUISystem@@6B@ 10007168     00625af0.obj
+ 0002:0000016c       ??_C@_00CNPNBAHC@?$AA@     1000716c     00625af0.obj
+ 0002:00000170       ??_C@_0BC@NNOGNHJ@PC_BUTTON_BASTARD?$AA@ 10007170     00625af0.obj
+ 0002:00000184       ??_C@_0DG@IPCOIONF@UI_WEAPON_MENU_ENTRY_BRANCH_TEMP@ 10007184     00625af0.obj
+ 0002:000001bc       ??_C@_01CLKCMJKC@?5?$AA@   100071bc     00625af0.obj
+ 0002:000001c0       ??_C@_0CM@JMAJAGDK@UI_LIST_WIELD_AUGMENT_TEMPLATE_Q@ 100071c0     00625af0.obj
+ 0002:000001ec       ??_C@_0BG@HFDIEDDM@UI_LIST_MAGIC_ACTIONS?$AA@ 100071ec     00625af0.obj
+ 0002:00000204       ??_C@_06NFOHJBND@SPELLS?$AA@ 10007204     005cd4c4.obj
+ 0002:0000020c       ??_C@_0L@HPDFCOAA@MAGICPOWER?$AA@ 1000720c     005cd4c4.obj
+ 0002:00000218       ??_C@_05LOABPMGA@GUILE?$AA@ 10007218     005cd4c4.obj
+ 0002:00000220       ??_C@_08CGHDLJMM@ACCURACY?$AA@ 10007220     005cd4c4.obj
+ 0002:0000022c       ??_C@_05LCLKIGOL@SPEED?$AA@ 1000722c     005cd4c4.obj
+ 0002:00000234       ??_C@_06KNKGFFFN@HEALTH?$AA@ 10007234     005cd4c4.obj
+ 0002:0000023c       ??_C@_09GGKFJDGA@TOUGHNESS?$AA@ 1000723c     005cd4c4.obj
+ 0002:00000248       ??_C@_08NKIPMNFC@STRENGTH?$AA@ 10007248     005cd4c4.obj
+ 0002:00000254       ??_C@_04OKGDLNCL@NONE?$AA@ 10007254     005cd4c4.obj
+ 0002:0000025c       ??_C@_06MAHLAMBN@MAGIC_?$AA@ 1000725c     005cd4c4.obj
+ 0002:00000264       ??_C@_06NFLDMBIG@SKILL_?$AA@ 10007264     005cd4c4.obj
+ 0002:0000026c       ??_C@_09MIHANIED@PHYSICAL_?$AA@ 1000726c     005cd4c4.obj
+ 0002:00000278       ??_C@_0BK@LLKGMEMP@TEXT_GUI_STATS_HEROCLASS_?$AA@ 10007278     005cd4c4.obj
+ 0002:00000294       ??_C@_0P@BOGKAFI@CAppearanceDef?$AA@ 10007294     005cda50.obj
+ 0002:000002a4       ??_7CAnimFilterBase@@6B@   100072a4     005cda50.obj
+ 0002:000002b0       ??_7CAnimFilterNoGroup@@6B@ 100072b0     005cda50.obj
+ 0002:000002bc       __real@3f800000            100072bc     005cda50.obj
+ 0002:000002c0       ??_C@_07MGCPDNLD@DEFAULT?$AA@ 100072c0     005cda50.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+
+ 0001:00004dc3       ?ClampMin@@YAXAAJJ@Z       10005dc3 f   0057d8be.obj

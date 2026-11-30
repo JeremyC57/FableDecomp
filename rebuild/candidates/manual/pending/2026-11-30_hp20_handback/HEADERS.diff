@@ -1,0 +1,20 @@
+--- a/rebuild/include/engine/NPlayerGui_CDrawSpiritTargetingCursor.h	2026-11-30 01:25:25.303508963 +0000
++++ b/rebuild/include/engine/NPlayerGui_CDrawSpiritTargetingCursor.h	2026-11-30 01:36:00.313043712 +0000
+@@ -14,10 +14,16 @@
+ namespace NPlayerGui {
+ class CDrawSpiritTargetingCursor : public CDrawBase {
+ public:
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWSPIRITTARGETINGCURSOR_HP20_DECLS
++    // HP20 opt-in (2026-11-30, RHP15-6; for 0x0043B570's `new CDrawSpiritTargetingCursor(gui, illustrators)`): Ego_r.pdb / FableWin.pdb
++    // ??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
++    // (out of line at 0x0064DD4D, landed). Declaration only.
++    CDrawSpiritTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x0064DD4D
++#endif
+     void Draw(const CEnginePrimitivePrepareInfo& info);                  // 0x0064C869 ?Draw@CDrawSpiritTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+ private:
+     std::vector<CIntelligentPointer<CThing> > PTargetedThings;           // +0x28
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawSpiritTargetingCursor) == 0x34);
++FABLE_STATIC_ASSERT_AT(22, sizeof(NPlayerGui::CDrawSpiritTargetingCursor) == 0x34);
+ #endif

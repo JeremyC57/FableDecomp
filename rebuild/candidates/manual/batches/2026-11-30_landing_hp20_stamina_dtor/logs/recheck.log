@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00441870   RELOCATION_MATCH PASS   ~CDrawStamina
+00442980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00441870 RELOCATION_MATCH NPlayerGui::CDrawStamina::??1CDrawStamina@NPlayerGui@@QAE@XZ
+  00442980 RELOCATION_MATCH NPlayerGui::CDrawStamina::??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z

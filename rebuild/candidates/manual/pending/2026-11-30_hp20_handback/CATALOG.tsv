@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+00442980	NPlayerGui::CDrawStamina::`scalar deleting destructor'	NPlayerGui::CDrawStamina	unit hp20_stamina_dtor: the auto-re-candidates name was _global::ScalarDeletingDtor_00442980 and the catalog Module _global (the 0x00442CC0 / 0x00442D50 form); the source file keeps its name (RHP6-7)
+00443080	NPlayerGui::CDrawSpiritTargetingCursor::`scalar deleting destructor'	NPlayerGui::CDrawSpiritTargetingCursor	unit hp20_stc_dtor: the auto-re-candidates name was _global::ScalarDeletingDtor_00443080 and the catalog Module _global (the 0x00442CC0 / 0x00442D50 form); the source file keeps its name (RHP6-7)

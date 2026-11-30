@@ -1,0 +1,5 @@
+## set 0: 12 objects, duplicates 0 
+## set 1: 13 objects, duplicates 1 
+  DUP ?OpenInventory@CTCInventoryExperience@@QAEXXZ 0056fad7_new_copy.obj 0056fad7.obj;
+## added by set 1: 1
+  NEWDUP ?OpenInventory@CTCInventoryExperience@@QAEXXZ 0056fad7_new_copy.obj 0056fad7.obj;

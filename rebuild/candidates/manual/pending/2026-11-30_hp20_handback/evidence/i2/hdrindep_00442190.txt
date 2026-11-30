@@ -1,0 +1,2 @@
+graded True ??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ
+leaf_raw_equal True leaf_masked_equal True 99 99

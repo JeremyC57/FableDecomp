@@ -1063,3 +1063,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     binder's stand-in is unresolved before and after. (0x006AFDE0; 0x00724010 goes to HP21.)
   - **R513-3:** a base class's stand-in slot selves are step 0: they land before any derived class unit. A class that overrides one of
     those slots does not wait on it. (Seven CCreatureActionBase slots, NF514 item 1.)
+- **HP20 (2026-11-30; coordinator via the advisor):**
+  - **RHP19-1 narrowed:** a pick-any NEQ copy holds a unit only for a name the unit newly lands or newly makes pick-any. A HEAD
+    pick-any NEQ copy that goes EQ only on a branch waiting for this unit (0x0043B570's `??1CDraw*` copies) is RHP6-4 debt, not a hold:
+    the hold would be a cycle.
+  - **RHP20-1:** porting a drawer's `??1` + `??_G` pair satisfies RHP19-3 when that drawer's DeleteData, `??1` and `??_G` copies read EQ
+    in a scratch 0x0043B570 on the retail CDrawBase branch. Its ctor and ClearEffects rows are debt.
+  - **RHP20-2:** an opt-in lands with its first definer. HP20's STC ctor declaration waits in pending for the 0x0043B570 unit.
+  - **RHP20-3:** the drawer sort counts local-model rows as a second column. Pick the next drawers by the gate's needs.
+  - **A landed row with a leaf-referenced NEQ copy** (0x00444050): read the version before its last change. If that version is NEQ
+    too or none exists, it gets HOLDS and DEBT lines; if it was EQ, revert the change (NF506's form).

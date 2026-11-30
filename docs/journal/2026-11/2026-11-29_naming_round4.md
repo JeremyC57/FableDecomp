@@ -706,3 +706,13 @@ opt-ins; agree_pdb 31,903 -> 31,906.
   1. the seven base slots;
   2. 0x004437C0's DeleteData self;
   3. the AddToRenderList identity table.
+
+**HP20 landed** (2026-11-30; `batches/2026-11-30_landing_hp20_*`, rulings RHP20-1..3): 5 rows, no header; agree_pdb 31,932 -> 31,934.
+- **Destructor pairs:** CDrawStamina 0x00441870 / 0x00442980 and CDrawSpiritTargetingCursor 0x00442190 / 0x00443080, on their headers
+  plus the retail CDrawBase branch. Both `??_G` rows become their FableWin names (one PDB).
+  - The re-witness found 1 missing table line (`??1CDrawStamina` -> 0x00441870), which is now added.
+  - 0x00442190 stays split_fixable while 0x00443B00 binds its stand-in (NF515).
+- **0x0056FAD7:** its LowerBound copy is EQ through PASS26, with no move. Its held letter respell goes to NF515.
+- **DRAWERS.tsv:** the 11-drawer table is in the hand-back. The STC ctor opt-in waits for the 0x0043B570 unit (RHP20-2).
+- **0x00444050:** its leaf-referenced DeleteData<CDrawHealth> copy is NEQ at HEAD. Its source is unchanged since 11-15, so this is not
+  a revert. It is in HOLDS and DEBT, and HP21 fixes it with the Health pair.

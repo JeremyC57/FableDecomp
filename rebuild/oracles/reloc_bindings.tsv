@@ -38774,3 +38774,4 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?OnEventAttack@CDrawTargetInfo@NPlayerGui@@QAEXXZ	00644587	004379b0
 ?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z	0064d92a	00437a10
 ?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ	00657240	00437a00
+??1CDrawStamina@NPlayerGui@@QAE@XZ	00441870	00442980

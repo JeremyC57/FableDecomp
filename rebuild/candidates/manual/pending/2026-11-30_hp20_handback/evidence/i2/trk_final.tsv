@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00441870	agree_pdb	agree_pdb	1	1	unit:00441870,unit:00442980	??1CDrawStamina@NPlayerGui@@QAE@XZ (00442980,self)
+CHANGED	00442980	standin	agree_pdb	1	1	unit:00442980	??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z (self)
+CHANGED	00443080	agree_unverified	agree_pdb	1	1	unit:00443080	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z (self)

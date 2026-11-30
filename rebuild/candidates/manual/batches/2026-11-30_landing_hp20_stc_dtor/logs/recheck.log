@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00442190   RELOCATION_MATCH PASS   ~CDrawSpiritTargetingCursor
+00443080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00442190 RELOCATION_MATCH NPlayerGui::CDrawSpiritTargetingCursor::??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ
+  00443080 RELOCATION_MATCH NPlayerGui::CDrawSpiritTargetingCursor::??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z
