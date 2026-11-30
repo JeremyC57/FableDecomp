@@ -1779,3 +1779,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     points. A leaf with no calls needs a slot neighbour with a different N that also matches, or it holds.
   - **The virtual class moves are per-class ports, not respells** (NF555 F555-9): NF557 pilots 0x008A03F0; the other 26 (NF553's 16,
     NF555's other 10 incl. CWorldMap 0x004FF490; NF553's 0x00B2B820 also needs a callee check) wait for the pilot.
+- **NF557 (2026-11-30; coordinator via the advisor), three rulings, each on one coordinator check:**
+  - **NF557-1: 0x00891AC0 / 0x00891BB0 land as narrowings (R513-2) while their callees' own selves wait** (F557-1 / F557-2). R499-2
+    governs the spelling the row binds, and after B1 both rows bind the PDB name; it does not reach the callee's self. Holding would
+    keep one name on two addresses (each row defined a neighbour's proven self). Check: both new callee spellings are character for
+    character in Ego_r and FableWin.
+  - **NF557-2: 0x00643F79 (UpdateTimer) is header lane:** `engine/NPlayerGui_CDrawQuestInfo.h` declares neither UpdateTimer nor AddBar,
+    so 0x0064F7FC (F557-2) is header lane too.
+  - **NF557-3: the B2 rows keep HEAD's row-local helper-class models.** A naming port's scope is the self's class; strict vland reads
+    FEWER on all 16. Check on two rows: 0x00B44EB0's remaining name_gate lines are all HEAD's; 0x00BD27F0's swap a local
+    `CRetailVector_dword` model for a local `CEnginePrimitiveTypeList` model (no header exists), like for like and fewer in total.
+  - **Coordinator checks before landing:** the NEQ pick-any `push_back` copy at 0x00485FF3 is defined by its landed row (NF532-4 rider
+    met; R524-1 leafref n / reach n); NF542-2 reproduced with pe.py on 0x00BAA820 (operator new + the base ctor, as Ego_r 0x00A61050)
+    and leaf 0x00B24000 (`ret` 0, as Ego_r 0x009AE3D0; slot neighbours 78 / 80 match at N 4).
+  - **Thunk-callee audit (coordinator):** comparing each CGameScriptInterface tail-jump slot's bound callee spelling, the target's self
+    and the Ego_r twin's target found 9 more slot rows binding a wrong callee and 7 more targets with a wrong landed self
+    (`pending/2026-11-30_nf553_1_control/thunk_audit.tsv`). They are NF558's pool. Placeholder spellings (`_<8 hex>@`) remain in
+    up to 3,081 reloc_bindings lines and 4,263 self_symbols lines (a raw `_[0-9a-f]{8}@` count; not yet sorted from legitimate names).
