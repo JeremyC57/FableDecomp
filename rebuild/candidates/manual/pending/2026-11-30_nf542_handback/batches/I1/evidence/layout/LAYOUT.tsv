@@ -1,0 +1,6 @@
+007412b0	SAME	NCreatureMode::CModeScreamerAggressive	132	132	
+00741390	SAME	NCreatureMode::CModeScreamerAggressive	132	132	
+00873a10	SAME	NCameraModes::CSimplePointBase	204	204	
+00873930	SAME	NCameraModes::CLookAtFront::CLookAtFrontInit	4	4	
+008d8120	SAME	NCreatureMode::CModeScorpionKingVulnerable	184	184	
+008e3a20	SAME	NCreatureMode::CModeScorpionKingVulnerable	184	184	

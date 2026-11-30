@@ -1,0 +1,36 @@
+== HEAD CThingSwitch
+         0 | class CThingSwitch
+         0 |   class CThingGameObject (base)
+         0 |     unsigned char[176] _pad_0x00
+       176 |     float MaxHealth
+       180 |     float Health
+       184 |     unsigned char[24] _pad_0xb8
+       208 |   float TriggerRadius
+       212 |   class CCharString EnvironmentDef
+       212 |     void * PStringData
+       216 |   float TimeToChangeEnvironmentDef
+       220 |   _Bool Triggered
+       224 |   class CCharString TriggerableObjectScriptName
+       224 |     void * PStringData
+       228 |   long TimesTriggered
+           | [sizeof=232, align=4,
+           |  nvsize=232, nvalign=4]
+
+== NEW
+         0 | class CThingSwitch
+         0 |   class CThingGameObject (base)
+         0 |     unsigned char[176] _pad_0x00
+       176 |     float MaxHealth
+       180 |     float Health
+       184 |     unsigned char[24] _pad_0xb8
+       208 |   float TriggerRadius
+       212 |   class CCharString EnvironmentDef
+       212 |     void * PStringData
+       216 |   float TimeToChangeEnvironmentDef
+       220 |   _Bool Triggered
+       224 |   class CCharString TriggerableObjectScriptName
+       224 |     void * PStringData
+       228 |   long TimesTriggered
+           | [sizeof=232, align=4,
+           |  nvsize=232, nvalign=4]
+

@@ -1,0 +1,6 @@
+009c5110 nm_under_rename EQUAL nontext_sections EQUAL
+009c5310 nm_under_rename EQUAL nontext_sections EQUAL
+00449cb0 nm_under_rename EQUAL nontext_sections EQUAL
+0066ff20 nm_under_rename EQUAL nontext_sections EQUAL
+006c59a0 nm_under_rename EQUAL nontext_sections EQUAL
+00684050 nm_under_rename EQUAL nontext_sections EQUAL

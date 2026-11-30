@@ -1,0 +1,6 @@
+009c5110 drectve EQUAL
+009c5310 drectve EQUAL
+00449cb0 drectve EQUAL
+0066ff20 drectve EQUAL
+006c59a0 drectve EQUAL
+00684050 drectve EQUAL

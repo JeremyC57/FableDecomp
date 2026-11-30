@@ -1,5 +1,10 @@
 // NCreatureMode::CModeScorpionKingVulnerable::CModeScorpionKingVulnerable(CThing*) -- CModeStandBase(thing), the "VULNERABLE" group filter, empty target, obstruction list and eye / sting emitters, PCreature = the owner
-// Leaf: ??0CModeScorpionKingVulnerable
+// Leaf: ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@PAVCThing@@@Z respelled to the PDB spelling ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z (the one the
+//   table binds here; engine/NCreatureMode_CModeScorpionKingVulnerable.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
+// NF542 (2026-11-30; item 1, F539-7, unit 008d8120): the landed 0x008E3A20 (the implicit destructor row) also defines this self (retail's own body, EQ) for its vtable; both
+//   copies become pick-any (NF535-1 / NF537-3 form): the definition is row-carried `inline` with an anonymous-namespace inline_depth(0)
+//   use below, so this object emits the self pick-any (leaf raw-equal) and the unit link removes HEAD's strong duplicate.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D8120, 201 bytes (`ret 4`). Vtable 0x0128582C (NCreatureMode::CModeScorpionKingVulnerable).
 // Callees: CModeStandBase::CModeStandBase(CThing*) 0x00861E00; CCharString(const char*, long) 0x0099EBF0,
@@ -87,6 +92,7 @@ template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 
 };
 
 #include "engine/C3DVector.h"
+#include <new>                                         // placement new (the scaffolding use below)
 
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
@@ -116,14 +122,24 @@ class CModeScorpionKingVulnerable : public CModeStandBase { public:   // vtable 
     float                              CollisionRadius;   // +0xb0
     bool                               TailCurlFinished;  // +0xb4
     virtual void v00();
-    CModeScorpionKingVulnerable(CThing* thing);
+    CModeScorpionKingVulnerable(CThing& thing);
 };
 
-CModeScorpionKingVulnerable::CModeScorpionKingVulnerable(CThing* thing)
-    : CModeStandBase(thing)
+inline CModeScorpionKingVulnerable::CModeScorpionKingVulnerable(CThing& thing)
+    : CModeStandBase(&thing)
     , Filter("VULNERABLE")
 {
-    PCreature = (CThingCreatureBase*)thing;
+    PCreature = (CThingCreatureBase*)&thing;
 }
 
+}
+namespace {
+// Fidelity: scaffolding, not retail (NF542; the NF535-1 / NF537-3 / NF540 W3 form, as 0x00550A70): this internal, never-called use makes
+//   VC7.1 emit the constructor as a pick-any COMDAT, so the copies are one symbol at link. That retail compiled it inline is not proven (DEBT).
+#pragma inline_depth(0)
+void EmitCModeScorpionKingVulnerableConstructor(void* where, CThing& thing)
+{
+    new (where) NCreatureMode::CModeScorpionKingVulnerable(thing);
+}
+#pragma inline_depth()
 }

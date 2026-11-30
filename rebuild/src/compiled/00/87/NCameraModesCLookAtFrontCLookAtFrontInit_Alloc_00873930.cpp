@@ -1,5 +1,9 @@
 // NCameraModes::CLookAtFront::CLookAtFrontInit::Alloc
 // Leaf: ?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+// NF542 (2026-11-30; item 1, F539-7): this TU also emits retail's own CSimplePointBase ctor (0x00873A10) for the vtable it needs. That body was
+//   STRONG (EQ, 102 B, leaf-referenced: Alloc calls it through the inline CLookAtFront ctor); it becomes `__declspec(noinline) inline` (NF540-3 / NF535-1: pick-any), kept emitted by this leaf's own call so the copy is pick-any and
+//   reads EQ at 0x00873A10, beside the self row's own pick-any copy (unit 00873a10). The demote form (NF538-1) was probed: declaration-only also drops ??_7 / ??_G / ??_E CSimplePointBase and two C3DVector ctors,
+//   so it changes more than the one symbol; the pick-any form changes only that symbol strong -> pick-any (objcmp, leaf raw-equal).
 // Flags:
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
@@ -59,7 +63,7 @@ inline NCameraModes::CLookAtFront::CLookAtFront(CGameCameraManager& cam_man,
 {}
 
 // Same-TU constructor at 00873A10. Its visible body keeps the temporary vector slots reusable.
-NCameraModes::CSimplePointBase::CSimplePointBase(CGameCameraManager& cam_man,
+__declspec(noinline) inline NCameraModes::CSimplePointBase::CSimplePointBase(CGameCameraManager& cam_man,
         const CDefPointer<const CCameraModeDef>& cam_mode_def,
         const C3DVector& start_pos, const C3DVector& look_at, bool allow_look_around)
     : CBase(cam_man, cam_mode_def), Position(start_pos), LookAtPos(look_at),

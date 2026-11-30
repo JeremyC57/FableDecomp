@@ -1,0 +1,22 @@
+addr       parity           behav  name
+007412b0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+007412b0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+007412b0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+007412b0   RELOCATION_MATCH PASS   CModeScreamerAggressive
+00741390   RELOCATION_MATCH PASS   ~CModeScreamerAggressive
+00873930   RELOCATION_MATCH PASS   Alloc
+00873a10   RELOCATION_MATCH PASS   CSimplePointBase
+008d8120   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d8120   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d8120   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d8120   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008d8120   RELOCATION_MATCH PASS   CModeScorpionKingVulnerable
+008e3a20   RELOCATION_MATCH PASS   ~CModeScorpionKingVulnerable
+
+WINS: 6
+  007412b0 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z
+  00741390 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ
+  00873930 RELOCATION_MATCH NCameraModes::CLookAtFront::CLookAtFrontInit::?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+  00873a10 RELOCATION_MATCH NCameraModes::CSimplePointBase::??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+  008d8120 RELOCATION_MATCH NCreatureMode::CModeScorpionKingVulnerable::??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+  008e3a20 RELOCATION_MATCH NCreatureMode::CModeScorpionKingVulnerable::??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ

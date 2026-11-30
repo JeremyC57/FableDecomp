@@ -1,0 +1,4 @@
+SAME ?ClearAllPrimitives@CTCGraphicAppearance@NGraphicAppearance@@IAEXXZ
+SAME ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
+SAME ?clear@?$list@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXXZ
+# {'SAME': 3}

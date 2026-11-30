@@ -1,0 +1,6 @@
+007412b0 drectve EQUAL
+00741390 drectve EQUAL
+00873a10 drectve EQUAL
+00873930 drectve EQUAL
+008d8120 drectve EQUAL
+008e3a20 drectve EQUAL

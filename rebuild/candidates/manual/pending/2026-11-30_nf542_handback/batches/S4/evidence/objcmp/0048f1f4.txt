@@ -1,0 +1,4 @@
+graded False ?Draw2DText@CSubtitleRenderer@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@_NMM4@Z -> ?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z
+leaf_raw_equal True leaf_masked_equal True 60 60
+DEF ?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z - -> strong/code
+DEF ?Draw2DText@CSubtitleRenderer@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@_NMM4@Z strong/code -> -

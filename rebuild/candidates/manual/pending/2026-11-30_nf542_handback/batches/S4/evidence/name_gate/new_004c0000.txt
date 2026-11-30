@@ -1,0 +1,28 @@
+004c0000 NGraphicAppearance::CTCGraphicAppearance::UnregisterComponent RELOCATION_MATCH
+OK   0049d870 +28    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   004c0000 self   agree_pdb        ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
+DEBT 004c3460 +40    agree_unverified ?remove@CComponentListObject@@QAEXABQAVCAGraphicAppearanceComponent@NGraphicAppearance@@@Z
+FAIL 004c5690 +23    split_unknown    ?clear@?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXXZ   [landed: ?CActiveFile_BaseReadDone@@YIXPAX@Z,?CActiveFile_base_004c5690@@YIXPAUCActiveFile@@@Z,?clear@CPrimitiveListObject@@QAEXXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePersistentPrimitiveBase: #include "engine/CEnginePersistentPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineGraphic: #include "engine/CEngineGraphic.h"
+FAIL LOCAL_CLASS CPrimitive: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPrimitiveListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPrimitiveList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAGraphicAppearanceComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _STLP_alloc_proxy: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_iterator_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Nonconst_traits: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS list: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentListObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (23)

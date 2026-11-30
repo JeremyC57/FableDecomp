@@ -1,0 +1,6 @@
+007bba50 CTCOnHeroPush::IsAngry RELOCATION_MATCH
+FAIL 007bba50 self   split_fixable    ?IsAngry@CTCOnHeroPush@@QBEJXZ   [landed: ?IsAngry@CTCOnHeroPush@@QBE_NXZ]
+DEBT 01383744 +5     agree_unverified ?g_angryPushDistance@@3MA
+FAIL SHARED_HEADER_AVAILABLE (row) CTCOnHeroPush: #include "engine/CTCOnHeroPush.h"
+FAIL LOCAL_CLASS CTCBase_007bba50: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

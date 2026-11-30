@@ -1,0 +1,7 @@
+008e5750.obj GAINED ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z 008e5750:binding
+008802b0.obj GAINED ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z 008802b0:binding
+0083bd80.obj GAINED ?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z 0083bd80:binding
+008006d0.obj GAINED ?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z 008006d0:binding
+00723ac0.obj GAINED ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z 00723ac0:binding
+004c0000.obj GAINED ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z 004c0000:binding
+0048f1f4.obj GAINED ?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z 0048f1f4:binding

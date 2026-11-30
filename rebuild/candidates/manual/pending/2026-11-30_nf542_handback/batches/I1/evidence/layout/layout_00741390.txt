@@ -1,0 +1,104 @@
+== HEAD NCreatureMode::CModeScreamerAggressive
+         0 | class NCreatureMode::CModeScreamerAggressive
+         0 |   class CModeStandBase (primary base)
+         0 |     class CTCCreatureModeManager::CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThing & ParentThing
+         8 |       unsigned char[12] WeaponBasedFilter
+        20 |       long FramesBeforeRemovingSelf
+        24 |       _Bool Active
+        28 |     long IdleCounter
+        32 |     long FramesToKeepUpdatingMovement
+        36 |     _Bool ForceAddNewAnims
+        40 |     float MaxRunSpeed
+        44 |     float MaxJogSpeed
+        48 |     float MaxWalkSpeed
+        52 |     class CCharString PoseAnimName
+        52 |       CCharStringData * PStringData
+        56 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PStandAnimation
+        56 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        60 |       CCPPointerInfo * Info
+        64 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PSlowWalkAnimation
+        64 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        68 |       CCPPointerInfo * Info
+        72 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PWalkAnimation
+        72 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        76 |       CCPPointerInfo * Info
+        80 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PJogAnimation
+        80 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        84 |       CCPPointerInfo * Info
+        88 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PRunAnimation
+        88 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        92 |       CCPPointerInfo * Info
+        96 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PSprintAnimation
+        96 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+       100 |       CCPPointerInfo * Info
+       104 |   class CAnimFilterOfGroup Filter
+       104 |     class CAnimFilterBase (primary base)
+       104 |       (CAnimFilterBase vftable pointer)
+       108 |     class CCharString Group
+       108 |       CCharStringData * PStringData
+       112 |     unsigned long GroupCRC
+       116 |   class CIntelligentPointer<class CThing> PEffect
+       116 |     class CBaseIntelligentPointer (primary base)
+       116 |       (CBaseIntelligentPointer vftable pointer)
+       120 |       CBaseObjectPointer * PData
+       124 |   class CIntelligentPointer<class CThing> PTarget
+       124 |     class CBaseIntelligentPointer (primary base)
+       124 |       (CBaseIntelligentPointer vftable pointer)
+       128 |       CBaseObjectPointer * PData
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+
+== NEW
+         0 | class NCreatureMode::CModeScreamerAggressive
+         0 |   class CModeStandBase (primary base)
+         0 |     class CTCCreatureModeManager::CModeBase (primary base)
+         0 |       (CModeBase vftable pointer)
+         4 |       CThing & ParentThing
+         8 |       unsigned char[12] WeaponBasedFilter
+        20 |       long FramesBeforeRemovingSelf
+        24 |       _Bool Active
+        28 |     long IdleCounter
+        32 |     long FramesToKeepUpdatingMovement
+        36 |     _Bool ForceAddNewAnims
+        40 |     float MaxRunSpeed
+        44 |     float MaxJogSpeed
+        48 |     float MaxWalkSpeed
+        52 |     class CCharString PoseAnimName
+        52 |       CCharStringData * PStringData
+        56 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PStandAnimation
+        56 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        60 |       CCPPointerInfo * Info
+        64 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PSlowWalkAnimation
+        64 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        68 |       CCPPointerInfo * Info
+        72 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PWalkAnimation
+        72 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        76 |       CCPPointerInfo * Info
+        80 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PJogAnimation
+        80 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        84 |       CCPPointerInfo * Info
+        88 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PRunAnimation
+        88 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+        92 |       CCPPointerInfo * Info
+        96 |     class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PSprintAnimation
+        96 |       class NAnimationEntryBodge::CAnimEntryLite * Data
+       100 |       CCPPointerInfo * Info
+       104 |   class CAnimFilterOfGroup Filter
+       104 |     class CAnimFilterBase (primary base)
+       104 |       (CAnimFilterBase vftable pointer)
+       108 |     class CCharString Group
+       108 |       CCharStringData * PStringData
+       112 |     unsigned long GroupCRC
+       116 |   class CIntelligentPointer<class CThing> PEffect
+       116 |     class CBaseIntelligentPointer (primary base)
+       116 |       (CBaseIntelligentPointer vftable pointer)
+       120 |       CBaseObjectPointer * PData
+       124 |   class CIntelligentPointer<class CThing> PTarget
+       124 |     class CBaseIntelligentPointer (primary base)
+       124 |       (CBaseIntelligentPointer vftable pointer)
+       128 |       CBaseObjectPointer * PData
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+

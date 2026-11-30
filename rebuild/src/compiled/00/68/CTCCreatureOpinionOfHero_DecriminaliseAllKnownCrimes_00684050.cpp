@@ -44,7 +44,7 @@ class COpinionDeed { public:
 };
 class CTCHeroOpinionDeedLog { public:
     const COpinionDeed* GetDeedFromHandle(long handle) const;   // 0x006C58F0
-    void DecriminaliseDeed(long handle);            // 0x006C59A0
+    void Decriminalise(long handle);                // 0x006C59A0
 };
 
 struct SListNode {
@@ -77,10 +77,10 @@ FABLE_FORCEINLINE void DecriminaliseList(CTCHeroOpinionDeedLog* log, CLongList& 
                 if (linked != -1) {
                     long first = handle;
                     handle = linked;
-                    log->DecriminaliseDeed(first);
+                    log->Decriminalise(first);
                 }
             }
-            log->DecriminaliseDeed(handle);
+            log->Decriminalise(handle);
         }
     }
 }

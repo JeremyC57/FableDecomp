@@ -1,0 +1,2 @@
+SAME ?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z
+# {'SAME': 1}

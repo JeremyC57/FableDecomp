@@ -1,0 +1,9 @@
+0083bd80 NEWPAIR DUP_OTHER_WITNESS ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z 008388d0
+0083bd80 LOSTPAIR ?ConstructFromParams@CThingGameObject@@QAE_NJPBVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z 008388d0
+008006d0 REPRODUCES ??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z 00405a60
+008006d0 REPRODUCES ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z 00800b90
+008006d0 REPRODUCES ?CalculateRouteFromTo@CTCPreCalculatedNavigationRoute@@ABEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z 00800540
+008006d0 REPRODUCES ?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC2DVector@@JABV2@@Z 004fc330
+004c0000 REPRODUCES ?remove@CComponentListObject@@QAEXABQAVCAGraphicAppearanceComponent@NGraphicAppearance@@@Z 004c3460
+0048f1f4 REPRODUCES ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z 00438010
+0048f1f4 REPRODUCES ?g_pGameUI@@3PAUCPlayerGui@@A 013b8790

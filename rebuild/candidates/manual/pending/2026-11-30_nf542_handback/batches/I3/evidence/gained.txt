@@ -1,0 +1,3 @@
+009c5110.obj GAINED ?ClearBuffers@CFileInstaller@@QAEXXZ -
+00449cb0.obj GAINED ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z -
+006c59a0.obj GAINED ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z -

@@ -1,5 +1,7 @@
 // CTCPhysicsStandard::UpdateCollisionGameInteractions(CThing* other, CPhysicsCollideResponse* response) -- tell both things about a thing-thing collision: the parent thing when this component interacts with things, and the other thing when its physics component interacts with things and it is not dead
-// Leaf: UpdateCollisionGameInteractions
+// Leaf: ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z
+// NF542 (2026-11-30; item 4, NF533-1 screen): the self ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@QAEXPAVCThing@@PAVCPhysicsCollideResponse@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z (protected; `CThing*` -> `CThing&`, `CPhysicsCollideResponse*` -> `const CPhysicsCollideResponse&`; R489-3: never null-tested, reassigned or indexed); engine/CTCPhysicsStandard.h declares it so (NF533-1). Old spelling bound by this row only (tracker rec).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00723AC0, 98 bytes.
 // Callees: CTCPhysicsBase virtual slot 60 (+0xf0, GetInteractsWithThings: the CTCPhysicsStandard override 0x00724CC0 reads
@@ -44,13 +46,14 @@ class CTCPhysicsBase { public:
     CThing* ParentThing;                        // +0x04
 };
 struct CTCPhysicsStandard : CTCPhysicsBase {
-    void UpdateCollisionGameInteractions(CThing* other, CPhysicsCollideResponse* response);
+protected:
+    void UpdateCollisionGameInteractions(CThing& other, const CPhysicsCollideResponse& response);
 };
 
-void CTCPhysicsStandard::UpdateCollisionGameInteractions(CThing* other, CPhysicsCollideResponse* response)
+void CTCPhysicsStandard::UpdateCollisionGameInteractions(CThing& other, const CPhysicsCollideResponse& response)
 {
     if (GetInteractsWithThings())
-        ParentThing->OnCollision(1, &response->CollidePos, &response->CollideNormal, other);
-    if (other->PPhysics->GetInteractsWithThings() && ((unsigned char)~other->Flags91 & 1))
-        other->OnCollision(1, &response->CollidePos, &response->CollideNormal, ParentThing);
+        ParentThing->OnCollision(1, &response.CollidePos, &response.CollideNormal, &other);
+    if (other.PPhysics->GetInteractsWithThings() && ((unsigned char)~other.Flags91 & 1))
+        other.OnCollision(1, &response.CollidePos, &response.CollideNormal, ParentThing);
 }

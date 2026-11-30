@@ -1,0 +1,19 @@
+009c5110 REPRODUCES ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z 00a62920
+009c5110 REPRODUCES ??1CCriticalSectionLock@@QAE@XZ 00a629a0
+009c5110 REPRODUCES ?DeallocateMemory@CBufferChunkArray@@QAEXXZ 009c76d0
+009c5310 GONE ?FreeBuffers@CFileInstaller@@QAEXXZ 009c5110
+009c5310 REPRODUCES ?Resize@CBufferChunkArray@@QAEXK@Z 009c7850
+009c5310 REPRODUCES __imp__GlobalAlloc@8 0143fdd4
+009c5310 NEWPAIR MISSING ?ClearBuffers@CFileInstaller@@QAEXXZ 009c5110
+009c5310 LOSTPAIR ?FreeBuffers@CFileInstaller@@QAEXXZ 009c5110
+00449cb0 REPRODUCES ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ 00487dc0
+00449cb0 GONE ?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z 004498c0
+00449cb0 REPRODUCES ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z 004888c0
+0066ff20 NEWPAIR MISSING ?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z 00449730
+0066ff20 NEWPAIR MISSING ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z 00449cb0
+0066ff20 LOSTPAIR ?GetSpiritDefName@CPlayerManager@@QAE?AVCCharString@@J@Z 00449730
+0066ff20 LOSTPAIR ?SwapToHero@CPlayerManager@@QAEXJ@Z 00449cb0
+006c59a0 REPRODUCES ?find@CDeedMap@@QAE?AUiterator@1@ABJ@Z 006c77e0
+00684050 GONE ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z 006c59a0
+00684050 NEWPAIR MISSING ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z 006c59a0
+00684050 LOSTPAIR ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z 006c59a0

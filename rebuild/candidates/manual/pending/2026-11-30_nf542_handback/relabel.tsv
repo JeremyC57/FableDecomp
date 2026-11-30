@@ -1,0 +1,3 @@
+009c5110	CFileInstaller	CFileInstaller::ClearBuffers
+00449cb0	CPlayerManager	CPlayerManager::UpgradePlayerToMainPlayer
+006c59a0	CTCHeroOpinionDeedLog	CTCHeroOpinionDeedLog::Decriminalise

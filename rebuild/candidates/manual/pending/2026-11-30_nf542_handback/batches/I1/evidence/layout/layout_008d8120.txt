@@ -1,0 +1,80 @@
+== HEAD NCreatureMode::CModeScorpionKingVulnerable
+         0 | class NCreatureMode::CModeScorpionKingVulnerable
+         0 |   struct CModeStandBase (primary base)
+         0 |     (CModeStandBase vftable pointer)
+         4 |     unsigned char[100] _body
+       104 |   long RecoveryCount
+       108 |   class CAnimFilterOfGroup Filter
+       108 |     (CAnimFilterOfGroup vftable pointer)
+       112 |     class CCharString Group
+       112 |       CCharStringData * m_pData
+       116 |     unsigned long GroupCRC
+       120 |   CThingCreatureBase * PCreature
+       124 |   _Bool bRecovering
+       125 |   struct CIntelligentPointerCreature PTarget
+       125 |     struct CBaseIntelligentPointer (primary base)
+       125 |       (CBaseIntelligentPointer vftable pointer)
+       129 |       CBaseObject * PItem
+       136 |   struct CVector<struct CIntelligentPointerThing> Obstructions
+       136 |     struct CVectorBase<struct CIntelligentPointerThing> (base)
+       136 |       struct CIntelligentPointerThing * _M_start
+       140 |       struct CIntelligentPointerThing * _M_finish
+       144 |       struct CAllocProxy<struct CIntelligentPointerThing> _M_end_of_storage
+       144 |         struct CAllocator<struct CIntelligentPointerThing> (base) (empty)
+       144 |         struct CIntelligentPointerThing * m_data
+       148 |   struct CIntelligentPointerThing PEyeEmitter
+       148 |     struct CBaseIntelligentPointer (primary base)
+       148 |       (CBaseIntelligentPointer vftable pointer)
+       152 |       CBaseObject * PItem
+       156 |   struct CIntelligentPointerThing PStingEmitter
+       156 |     struct CBaseIntelligentPointer (primary base)
+       156 |       (CBaseIntelligentPointer vftable pointer)
+       160 |       CBaseObject * PItem
+       164 |   long FrameCount
+       168 |   _Bool EffectsDone
+       172 |   long TailEffectIndex
+       176 |   float CollisionRadius
+       180 |   _Bool TailCurlFinished
+           | [sizeof=184, align=4,
+           |  nvsize=184, nvalign=4]
+
+== NEW
+         0 | class NCreatureMode::CModeScorpionKingVulnerable
+         0 |   struct CModeStandBase (primary base)
+         0 |     (CModeStandBase vftable pointer)
+         4 |     unsigned char[100] _body
+       104 |   long RecoveryCount
+       108 |   class CAnimFilterOfGroup Filter
+       108 |     (CAnimFilterOfGroup vftable pointer)
+       112 |     class CCharString Group
+       112 |       CCharStringData * m_pData
+       116 |     unsigned long GroupCRC
+       120 |   CThingCreatureBase * PCreature
+       124 |   _Bool bRecovering
+       125 |   struct CIntelligentPointerCreature PTarget
+       125 |     struct CBaseIntelligentPointer (primary base)
+       125 |       (CBaseIntelligentPointer vftable pointer)
+       129 |       CBaseObject * PItem
+       136 |   struct CVector<struct CIntelligentPointerThing> Obstructions
+       136 |     struct CVectorBase<struct CIntelligentPointerThing> (base)
+       136 |       struct CIntelligentPointerThing * _M_start
+       140 |       struct CIntelligentPointerThing * _M_finish
+       144 |       struct CAllocProxy<struct CIntelligentPointerThing> _M_end_of_storage
+       144 |         struct CAllocator<struct CIntelligentPointerThing> (base) (empty)
+       144 |         struct CIntelligentPointerThing * m_data
+       148 |   struct CIntelligentPointerThing PEyeEmitter
+       148 |     struct CBaseIntelligentPointer (primary base)
+       148 |       (CBaseIntelligentPointer vftable pointer)
+       152 |       CBaseObject * PItem
+       156 |   struct CIntelligentPointerThing PStingEmitter
+       156 |     struct CBaseIntelligentPointer (primary base)
+       156 |       (CBaseIntelligentPointer vftable pointer)
+       160 |       CBaseObject * PItem
+       164 |   long FrameCount
+       168 |   _Bool EffectsDone
+       172 |   long TailEffectIndex
+       176 |   float CollisionRadius
+       180 |   _Bool TailCurlFinished
+           | [sizeof=184, align=4,
+           |  nvsize=184, nvalign=4]
+

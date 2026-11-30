@@ -1,0 +1,6 @@
+graded False ?ConstructFromParams@CThingSwitch@@QAE_NJPBVC3DVector@@MVCCharString@@@Z -> ?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 158 158
+DEF ?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z - -> strong/code
+DEF ?ConstructFromParams@CThingSwitch@@QAE_NJPBVC3DVector@@MVCCharString@@@Z strong/code -> -
+UND ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z - new
+UND ?ConstructFromParams@CThingGameObject@@QAE_NJPBVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z head -

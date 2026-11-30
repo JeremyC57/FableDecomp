@@ -1,0 +1,10 @@
+0083bd80 CThingSwitch::ConstructFromParams RELOCATION_MATCH
+FAIL 008388d0 +31    split_fixable    ?ConstructFromParams@CThingGameObject@@QAE_NJPBVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z   [landed: ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z]
+FAIL 0083bd80 self   split_fixable    ?ConstructFromParams@CThingSwitch@@QAE_NJPBVC3DVector@@MVCCharString@@@Z   [landed: ?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z]
+OK   0099eae0 +3c    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +11    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099efb0 +61    split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingGameObject: #include "engine/CThingGameObject.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingSwitch: #include "engine/CThingSwitch.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

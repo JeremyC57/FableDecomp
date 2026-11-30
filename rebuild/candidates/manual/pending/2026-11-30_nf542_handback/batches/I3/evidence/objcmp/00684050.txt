@@ -1,0 +1,4 @@
+graded True ?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 442 442
+UND ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z - new
+UND ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z head -

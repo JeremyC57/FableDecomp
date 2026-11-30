@@ -1,0 +1,8 @@
+address	verdict	detail
+008e5750	PASS	pairs HEAD 2 new 2 added 0; 
+008802b0	PASS	pairs HEAD 1 new 1 added 0; 
+0083bd80	PASS	pairs HEAD 4 new 4 added 1; 
+008006d0	PASS	pairs HEAD 13 new 13 added 0; 
+00723ac0	PASS	pairs HEAD 0 new 0 added 0; 
+004c0000	PASS	pairs HEAD 3 new 3 added 0; 
+0048f1f4	PASS	pairs HEAD 2 new 2 added 0; 

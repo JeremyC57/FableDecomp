@@ -1,0 +1,4 @@
+address	symbol	basis	note
+009c5110	?FreeBuffers@CFileInstaller@@QAEXXZ	REMOVE	NF542 item 3 (batches/I3): remove descriptive_names.tsv line 392 when I3 lands; the self becomes ?ClearBuffers@CFileInstaller@@QAEXXZ (Ego_r + FableWin); NF539-1 tie broken by the call target (evidence/call_targets.txt). Tracker dry run u_I3 with the line removed.
+00449cb0	?SwapToHero@CPlayerManager@@QAEXJ@Z	REMOVE	NF542 item 3 (batches/I3): remove descriptive_names.tsv line 199 when I3 lands; the self becomes ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z (Ego_r + FableWin; NOT NF539's SwapInPlayerToMainPlayer). Call target + callee shape.
+006c59a0	?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	REMOVE	NF542 item 3 (batches/I3): remove descriptive_names.tsv line 258 when I3 lands; the self becomes ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z (Ego_r + FableWin). Call target.

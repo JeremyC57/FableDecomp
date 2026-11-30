@@ -1,0 +1,9 @@
+00873930 NCameraModes::CLookAtFront::CLookAtFrontInit::Alloc RELOCATION_MATCH
+OK   004c10e0 +95    agree_pdb        ?GetStaticFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@XZ
+OK   004c73d0 +5a    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00873930 self   agree_pdb        ?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+OK   00873a10 +bd    agree_pdb        ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+OK   00a01b50 +11    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea1a +9f    agree_pdb        ??2@YAPAXI@Z
+OK   01277714 +c4    agree_pdb        ??_7CLookAtFront@NCameraModes@@6B@
+NAME_GATE PASS

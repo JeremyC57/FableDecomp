@@ -1,0 +1,4 @@
+graded False ?find@CDeedMap@@QAE?AUiterator@1@ABJ@Z -> ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+leaf_raw_equal False leaf_masked_equal False 71 60
+DEF ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z - -> strong/code
+DEF ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z strong/code -> -

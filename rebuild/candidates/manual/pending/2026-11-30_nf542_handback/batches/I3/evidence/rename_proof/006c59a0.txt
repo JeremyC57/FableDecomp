@@ -1,0 +1,7 @@
+SAME ??0iterator@CDeedMap@@QAE@PAUSDeedNode@@@Z
+SAME ??9iterator@CDeedMap@@QBE_NABU01@@Z
+SAME ??Citerator@CDeedMap@@QBEPAUSDeedNode@@XZ
+SAME ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+SAME ?end@CDeedMap@@QAE?AUiterator@1@XZ
+SAME ?find@CDeedMap@@QAE?AUiterator@1@ABJ@Z
+# {'SAME': 6}

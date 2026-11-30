@@ -1,0 +1,2 @@
+SAME ?IsAngry@CTCOnHeroPush@@QBE_NXZ
+# {'SAME': 1}

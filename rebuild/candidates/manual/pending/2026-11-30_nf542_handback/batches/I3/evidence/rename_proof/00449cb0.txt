@@ -1,0 +1,2 @@
+SAME ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+# {'SAME': 1}

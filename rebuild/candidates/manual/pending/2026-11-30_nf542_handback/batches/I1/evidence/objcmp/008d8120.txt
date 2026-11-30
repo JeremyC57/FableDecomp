@@ -1,0 +1,6 @@
+graded False ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@PAVCThing@@@Z -> ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 203 203
+DEF ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z - -> pickany/code
+DEF ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@PAVCThing@@@Z strong/code -> -
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ?EmitCModeScorpionKingVulnerableConstructor@?A0x915df1aa@@YAXPAXAAVCThing@@@Z - -> strong/code

@@ -1,0 +1,4 @@
+graded False ?IsAngry@CTCOnHeroPush@@QBEJXZ -> ?IsAngry@CTCOnHeroPush@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?IsAngry@CTCOnHeroPush@@QBEJXZ strong/code -> -
+DEF ?IsAngry@CTCOnHeroPush@@QBE_NXZ - -> strong/code

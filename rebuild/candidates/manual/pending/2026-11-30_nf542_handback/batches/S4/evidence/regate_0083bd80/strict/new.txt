@@ -1,0 +1,3 @@
+0083bd80   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0083bd80   WARN SHARED_HEADER_AVAILABLE CThingSwitch (engine/CThingSwitch.h)
+0083bd80   HEADER_POLICY    -      ConstructFromParams

@@ -1,0 +1,4 @@
+graded False ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@QAEXPAVCThing@@PAVCPhysicsCollideResponse@@@Z -> ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z
+leaf_raw_equal True leaf_masked_equal True 98 98
+DEF ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z - -> strong/code
+DEF ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@QAEXPAVCThing@@PAVCPhysicsCollideResponse@@@Z strong/code -> -

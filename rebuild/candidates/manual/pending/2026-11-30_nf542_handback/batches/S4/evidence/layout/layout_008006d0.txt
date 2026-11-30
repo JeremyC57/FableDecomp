@@ -1,0 +1,42 @@
+== HEAD CTCPreCalculatedNavigationRoute
+         0 | class CTCPreCalculatedNavigationRoute
+         0 |   class CTCBase (base)
+         0 |     void * vtable
+         4 |     CThing * Owner
+         8 |     unsigned char[4] _pad08
+        12 |   class CIntelligentPointer<class CThing> PThingToCalculateRouteTo
+        12 |     class CBaseIntelligentPointer (primary base)
+        12 |       (CBaseIntelligentPointer vftable pointer)
+        16 |       CBaseObjectPointer * PData
+        24 |   unsigned long long ThingToCalculateRouteToUID
+        32 |   class std::vector<struct std::pair<class C2DVector, unsigned char> > Route
+        32 |     class std::_Vector_base<struct std::pair<class C2DVector, unsigned char>, class std::allocator<struct std::pair<class C2DVector, unsigned char> > > (base)
+        32 |       struct std::pair<class C2DVector, unsigned char> * _M_start
+        36 |       struct std::pair<class C2DVector, unsigned char> * _M_finish
+        40 |       class std::_STLP_alloc_proxy<struct std::pair<class C2DVector, unsigned char> *, struct std::pair<class C2DVector, unsigned char>, class std::allocator<struct std::pair<class C2DVector, unsigned char> > > _M_end_of_storage
+        40 |         class std::allocator<struct std::pair<class C2DVector, unsigned char> > (base) (empty)
+        40 |         struct std::pair<class C2DVector, unsigned char> * _M_data
+           | [sizeof=48, align=8,
+           |  nvsize=48, nvalign=8]
+
+== NEW
+         0 | class CTCPreCalculatedNavigationRoute
+         0 |   class CTCBase (base)
+         0 |     void * vtable
+         4 |     CThing * Owner
+         8 |     unsigned char[4] _pad08
+        12 |   class CIntelligentPointer<class CThing> PThingToCalculateRouteTo
+        12 |     class CBaseIntelligentPointer (primary base)
+        12 |       (CBaseIntelligentPointer vftable pointer)
+        16 |       CBaseObjectPointer * PData
+        24 |   unsigned long long ThingToCalculateRouteToUID
+        32 |   class std::vector<struct std::pair<class C2DVector, unsigned char> > Route
+        32 |     class std::_Vector_base<struct std::pair<class C2DVector, unsigned char>, class std::allocator<struct std::pair<class C2DVector, unsigned char> > > (base)
+        32 |       struct std::pair<class C2DVector, unsigned char> * _M_start
+        36 |       struct std::pair<class C2DVector, unsigned char> * _M_finish
+        40 |       class std::_STLP_alloc_proxy<struct std::pair<class C2DVector, unsigned char> *, struct std::pair<class C2DVector, unsigned char>, class std::allocator<struct std::pair<class C2DVector, unsigned char> > > _M_end_of_storage
+        40 |         class std::allocator<struct std::pair<class C2DVector, unsigned char> > (base) (empty)
+        40 |         struct std::pair<class C2DVector, unsigned char> * _M_data
+           | [sizeof=48, align=8,
+           |  nvsize=48, nvalign=8]
+

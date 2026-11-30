@@ -1,5 +1,7 @@
 // CSubtitleRenderer::Draw2DText(const C2DVector&, const CWideString&, CFontBank*, const CRGBColour&, bool, float, float, bool) -- draws text through the game UI on layer 0x43 (0x40 with display flag 0x800), one layer higher when asked
-// Leaf: Draw2DText
+// Leaf: ?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z
+// NF542 (2026-11-30; item 4, NF533-1 screen): the self ?Draw2DText@CSubtitleRenderer@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@_NMM4@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z (private; `CFontBank*` -> `const CFontBank&`, passed on unchanged; R489-3); engine/CSubtitleRenderer.h declares it so (NF533-1). Old spelling bound by this row only (tracker rec).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0048F1F4, 60 bytes. Callee: CPlayerGui::Draw2DText @ 0x00438010 (forwards to
 // CDraw2DText::AddText through +0x238). Global: the game UI pointer @ 0x013B8790. The sixth argument is unused.
 // Layout: engine/CSubtitleRenderer.h is the PDB view (Ego_r: 16-byte vectors, a 0x18-byte deque); retail has the VC6
@@ -75,7 +77,8 @@ public:
     bool               UpdateTimer;                // +0xE7
     CFadeInFadeOutBase SkipCutsceneTimer;          // +0xE8
     CFadeInFadeOutBase ButtonPulseTimer;           // +0x104
-    void Draw2DText(const C2DVector& pos, const CWideString& text, CFontBank* font, const CRGBColour& colour,
+private:
+    void Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                     bool flag, float unused, float scale, bool raiseLayer);
 };
 
@@ -87,7 +90,7 @@ struct CPlayerGui {                                // the game UI object; Ego_r 
 };
 extern CPlayerGui* g_pGameUI;                         // 0x013B8790
 
-void CSubtitleRenderer::Draw2DText(const C2DVector& pos, const CWideString& text, CFontBank* font, const CRGBColour& colour,
+void CSubtitleRenderer::Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                                    bool flag, float unused, float scale, bool raiseLayer)
 {
     long layer = 0x43;
@@ -95,5 +98,5 @@ void CSubtitleRenderer::Draw2DText(const C2DVector& pos, const CWideString& text
         layer = 0x40;
     if (raiseLayer)
         --layer;
-    g_pGameUI->Draw2DText(pos, text, *font, colour, scale, (EEngine2DLayer)layer, flag);
+    g_pGameUI->Draw2DText(pos, text, font, colour, scale, (EEngine2DLayer)layer, flag);
 }

@@ -1,0 +1,2 @@
+NF542 I2 definer link (stated before the run). X = census objects 0x0092B800 / 0x00C25DE0 / 0x00C384E0 (the other IsAngry texts) + the unit object.
+unit: added 0. control: + a second copy of the new 0x007BBA50 object: exactly +1 duplicate, ?IsAngry@CTCOnHeroPush@@QBE_NXZ.

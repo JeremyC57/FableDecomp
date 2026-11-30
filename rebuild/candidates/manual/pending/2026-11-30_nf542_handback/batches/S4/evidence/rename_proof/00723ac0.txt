@@ -1,0 +1,2 @@
+SAME ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z
+# {'SAME': 1}

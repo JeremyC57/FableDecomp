@@ -1,0 +1,7 @@
+00873a10 NCameraModes::CSimplePointBase::CSimplePointBase RELOCATION_MATCH
+FAIL 0084e420 +10    split_fixable    ??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z   [landed: ??0CBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z,??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABUCCameraModeDef]
+OK   00873a10 self   agree_pdb        ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+OK   01277644 +1a    agree_pdb        ??_7CSimplePointBase@NCameraModes@@6B@
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSimplePointBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

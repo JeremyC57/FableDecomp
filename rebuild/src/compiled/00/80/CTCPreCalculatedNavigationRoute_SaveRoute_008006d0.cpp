@@ -1,5 +1,7 @@
 // CTCPreCalculatedNavigationRoute::SaveRoute(CPersistContext* context) -- when the target thing exists and is alive, recompute the owner->target route and save its step count, then each step's local position and nav layer; otherwise save a step count of 0
-// Leaf: ?SaveRoute@CTCPreCalculatedNavigationRoute@@QAEXPAVCPersistContext@@@Z
+// Leaf: ?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z
+// NF542 (2026-11-30; item 4, NF533-1 screen): the self ?SaveRoute@CTCPreCalculatedNavigationRoute@@QAEXPAVCPersistContext@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z (private const, `CPersistContext*` -> `CPersistContext&`; R489-3: never null-tested, reassigned or indexed (SaveValue takes its address)); engine/CTCPreCalculatedNavigationRoute.h declares it so (NF533-1). Old spelling bound by this row only (tracker rec).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe @ 0x008006D0, 480 bytes (`ret 4`).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::GetPos 0x004C73D0, CalculateRouteFromTo 0x00800540,
@@ -60,8 +62,8 @@ class CTCPreCalculatedNavigationRoute : public CTCBase { public:
     CIntelligentPointer<CThing> PThingToCalculateRouteTo;   // +0x0c
     unsigned __int64        ThingToCalculateRouteToUID; // +0x18
     std::vector<std::pair<C2DVector, unsigned char>, std::allocator<std::pair<C2DVector, unsigned char> > > Route;   // +0x20
-    void SaveRoute(CPersistContext* context);
 private:
+    void SaveRoute(CPersistContext& context) const;
     void CalculateRouteFromTo(const C3DVector& from, const C3DVector& to, std::vector<std::pair<C2DVector, unsigned char>, std::allocator<std::pair<C2DVector, unsigned char> > >& route) const;   // 0x00800540
 };
 
@@ -71,7 +73,7 @@ FABLE_FORCEINLINE void SaveValue(CPersistContext* context, const char* name, T& 
     context->Transfer(name, value, defaultValue);
 }
 
-void CTCPreCalculatedNavigationRoute::SaveRoute(CPersistContext* context)
+void CTCPreCalculatedNavigationRoute::SaveRoute(CPersistContext& context) const
 {
     if (PThingToCalculateRouteTo.GetPItem() && !PThingToCalculateRouteTo.GetPItem()->IsDead())
     {
@@ -81,7 +83,7 @@ void CTCPreCalculatedNavigationRoute::SaveRoute(CPersistContext* context)
         CalculateRouteFromTo(owner->GetPos(), PThingToCalculateRouteTo.GetPItem()->GetPos(),
                              route);
         long steps = route.size();
-        context->Transfer<long>("NumberOfStepsOnRoute", steps, 0);
+        context.Transfer<long>("NumberOfStepsOnRoute", steps, 0);
         long i = 0;
         if (i < steps)
         {
@@ -90,15 +92,15 @@ void CTCPreCalculatedNavigationRoute::SaveRoute(CPersistContext* context)
         do
         {
             C2DVector pos = PeekWorldMap().ConvertWorldMapCoordsToLocalCoords(region, route[i].first);
-            SaveValue(context, (const char*)("NavPosition" + GFIntToCharString(i)), pos, defaultPos);
+            SaveValue(&context, (const char*)("NavPosition" + GFIntToCharString(i)), pos, defaultPos);
             unsigned char layer = route[i].second;
-            SaveValue(context, (const char*)("NavLayer" + GFIntToCharString(i)), layer, defaultLayer);
+            SaveValue(&context, (const char*)("NavLayer" + GFIntToCharString(i)), layer, defaultLayer);
         } while (++i < steps);
         }
     }
     else
     {
         long steps = 0;
-        context->Transfer<long>("NumberOfStepsOnRoute", steps, 0);
+        context.Transfer<long>("NumberOfStepsOnRoute", steps, 0);
     }
 }

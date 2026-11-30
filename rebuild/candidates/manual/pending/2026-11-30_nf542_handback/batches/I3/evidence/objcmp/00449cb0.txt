@@ -1,0 +1,4 @@
+graded False ?SwapToHero@CPlayerManager@@QAEXJ@Z -> ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 99 99
+DEF ?SwapToHero@CPlayerManager@@QAEXJ@Z strong/code -> -
+DEF ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z - -> strong/code

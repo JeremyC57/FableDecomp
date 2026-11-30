@@ -1,0 +1,3 @@
+008c4990 U new ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+0096dbc0 U new ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z
+# objects 36

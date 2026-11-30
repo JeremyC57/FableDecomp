@@ -1,0 +1,12 @@
+00449cb0 CPlayerManager::SwapToHero RELOCATION_MATCH
+OK   00449880 +a     agree_pdb        ?IsPlayer@CPlayerManager@@QBE_NJ@Z
+OK   004498c0 +17    split_fixable    ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z   [landed: ?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z,?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z,?sub_4498c0@@YIXPAX@Z]
+OK   00449cb0 self   agree_pdb        ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+OK   00487dc0 +45    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   004888c0 +34    agree_pdb        ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z
+OK   004c9b80 +59    split_fixable    ?Kill@CThing@@QAEX_N@Z   [landed: ?Kill@CThing@NCreatureMode@@QAEX_N@Z,?Kill@CThing@X_006e11f0@@QAEX_N@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerManager: #include "engine/CPlayerManager.h"
+FAIL LOCAL_CLASS CThingCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

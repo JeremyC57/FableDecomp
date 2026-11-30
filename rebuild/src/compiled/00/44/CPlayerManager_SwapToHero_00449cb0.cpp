@@ -1,5 +1,11 @@
-// CPlayerManager::SwapToHero(long player) -- make the given player the main player by swapping characters with the current main player (falling back to the old main player when the swap fails), then kill the old main player's hero thing
-// Leaf: ?SwapToHero@CPlayerManager@@QAEXJ@Z
+// CPlayerManager::UpgradePlayerToMainPlayer(long player) -- make the given player the main player by swapping characters with the current main player (falling back to the old main player when the swap fails), then kill the old main player's hero thing
+// Leaf: ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+// NF542 (2026-11-30; item 3, NF539-1 tie-break): the registered descriptive self ?SwapToHero@CPlayerManager@@QAEXJ@Z respelled to Ego_r.pdb /
+//   FableWin.pdb ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z (not SwapInPlayerToMainPlayer, NF539's pulled spelling). Call target:
+//   the agree_pdb caller 0x0066FF20 CTCCoopSpirit::SwapToHero calls this address between GetPos and GetSpiritDefName; its Ego_r.exe twin
+//   (0x00677640) and FableWin.exe twin (0x020D73C0) call ?UpgradePlayerToMainPlayer at that point, with the same callee sequence. Callee
+//   shape: this body calls SwitchPlayerCharactersWith, GetPControlledCreature twice and CThing::Kill, as Ego_r's UpgradePlayerToMainPlayer
+//   (0x004455D0) does; Ego_r's SwapInPlayerToMainPlayer (0x00445560) calls only GetPlayer / GetMainPlayer / SwitchPlayerCharactersWith.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00449CB0, length 99 bytes.
 // Callees: CPlayerManager::IsPlayer @ 0x00449880, GetPlayer @ 0x004498C0 (twice), CPlayer::SwitchPlayerCharactersWith
 // @ 0x004888C0, CPlayer::GetHeroThing @ 0x00487DC0 (twice; manifest label is STL noise, see GOTCHAS chunk 140),
@@ -33,10 +39,10 @@ class CPlayerManager { public:
     long          MainPlayer;                               // +0x1c
     bool IsPlayer(long player) const;                             // 0x00449880
     CPlayer& GetPlayer(long);                  // 0x004498C0
-    void SwapToHero(long player);
+    void UpgradePlayerToMainPlayer(long player);
 };
 
-void CPlayerManager::SwapToHero(long player)
+void CPlayerManager::UpgradePlayerToMainPlayer(long player)
 {
     if (IsPlayer(player)) {
         CPlayer* newPlayer = (&GetPlayer(player));

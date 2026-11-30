@@ -1,0 +1,6 @@
+graded False ??0CModeScreamerAggressive@NCreatureMode@@QAE@PAVCThing@@@Z -> ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 146 146
+DEF ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z - -> pickany/code
+DEF ??0CModeScreamerAggressive@NCreatureMode@@QAE@PAVCThing@@@Z strong/code -> -
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ?EmitCModeScreamerAggressiveConstructor@?A0xba48db2b@@YAXPAXAAVCThing@@@Z - -> strong/code

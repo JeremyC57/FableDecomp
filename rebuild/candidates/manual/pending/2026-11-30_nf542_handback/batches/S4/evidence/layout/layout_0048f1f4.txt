@@ -1,0 +1,212 @@
+== HEAD CSubtitleRenderer
+         0 | class CSubtitleRenderer
+         0 |   void * __vftable
+         4 |   class C2DBoxF VWindow
+         4 |     float TLX
+         8 |     float TLY
+        12 |     float BRX
+        16 |     float BRY
+        20 |   class C2DBoxF VTelevisionWindow
+        20 |     float TLX
+        24 |     float TLY
+        28 |     float BRX
+        32 |     float BRY
+        36 |   long TextCharactersShowing
+        40 |   _Bool TextGroupHasEntriesRemaining
+        44 |   long TextGroupIndex
+        48 |   class CWideString TextGroupTag
+        48 |     void * PStringData
+        52 |   unsigned char[40] TextInfoQueue
+        92 |   class CWideString Text
+        92 |     void * PStringData
+        96 |   class CWideString NameText
+        96 |     void * PStringData
+       100 |   class CWideString Button1Text
+       100 |     void * PStringData
+       104 |   class CWideString Button2Text
+       104 |     void * PStringData
+       108 |   class CWideString Button3Text
+       108 |     void * PStringData
+       112 |   class CWideString Button1OverrideText
+       112 |     void * PStringData
+       116 |   class CWideString Button2OverrideText
+       116 |     void * PStringData
+       120 |   unsigned char Button1Alpha
+       121 |   unsigned char Button2Alpha
+       124 |   unsigned long DisplayFlags
+       128 |   CFontBank * PFont
+       132 |   CGraphicDataBank * Graphics
+       136 |   float MaxDisplayTime
+       140 |   float TextTimer
+       144 |   long PlayerModeAdded
+       148 |   struct CRetailVector PrimitiveHandles
+       148 |     void * m_pFirst
+       152 |     void * m_pLast
+       156 |     void * m_pEnd
+       160 |   struct CRetailVector ButtonPrimitiveHandles
+       160 |     void * m_pFirst
+       164 |     void * m_pLast
+       168 |     void * m_pEnd
+       172 |   struct CRetailVector EmbeddedPrimitiveHandles
+       172 |     void * m_pFirst
+       176 |     void * m_pLast
+       180 |     void * m_pEnd
+       184 |   struct CRetailVector EmbeddedGraphics
+       184 |     void * m_pFirst
+       188 |     void * m_pLast
+       192 |     void * m_pEnd
+       196 |   struct CRetailVector EmbeddedHighlights
+       196 |     void * m_pFirst
+       200 |     void * m_pLast
+       204 |     void * m_pEnd
+       208 |   struct CRetailVector EmbeddedHighlightActionNames
+       208 |     void * m_pFirst
+       212 |     void * m_pLast
+       216 |     void * m_pEnd
+       220 |   _Bool PausedGame
+       221 |   _Bool AllCharactersDisplayed
+       222 |   _Bool InCutscene
+       223 |   _Bool CutsceneSkipped
+       224 |   _Bool CutsceneSkippable
+       225 |   _Bool CutsceneSkippableWhilePaused
+       226 |   _Bool CutsceneActionMode
+       227 |   _Bool Button1TextOverridden
+       228 |   _Bool Button2TextOverridden
+       229 |   _Bool DisplayingText
+       230 |   _Bool UpdateWhilePaused
+       231 |   _Bool UpdateTimer
+       232 |   class CFadeInFadeOutBase SkipCutsceneTimer
+       232 |     _Bool Active
+       236 |     float FadeInTime
+       240 |     float FadeOutTime
+       244 |     _Bool Closing
+       245 |     _Bool Opening
+       248 |     float OpenTimer
+       252 |     float CloseTimer
+       256 |     class CRGBColour ToColour
+       256 |       unsigned char B
+       257 |       unsigned char G
+       258 |       unsigned char R
+       259 |       unsigned char A
+       260 |   class CFadeInFadeOutBase ButtonPulseTimer
+       260 |     _Bool Active
+       264 |     float FadeInTime
+       268 |     float FadeOutTime
+       272 |     _Bool Closing
+       273 |     _Bool Opening
+       276 |     float OpenTimer
+       280 |     float CloseTimer
+       284 |     class CRGBColour ToColour
+       284 |       unsigned char B
+       285 |       unsigned char G
+       286 |       unsigned char R
+       287 |       unsigned char A
+           | [sizeof=288, align=4,
+           |  nvsize=288, nvalign=4]
+
+== NEW
+         0 | class CSubtitleRenderer
+         0 |   void * __vftable
+         4 |   class C2DBoxF VWindow
+         4 |     float TLX
+         8 |     float TLY
+        12 |     float BRX
+        16 |     float BRY
+        20 |   class C2DBoxF VTelevisionWindow
+        20 |     float TLX
+        24 |     float TLY
+        28 |     float BRX
+        32 |     float BRY
+        36 |   long TextCharactersShowing
+        40 |   _Bool TextGroupHasEntriesRemaining
+        44 |   long TextGroupIndex
+        48 |   class CWideString TextGroupTag
+        48 |     void * PStringData
+        52 |   unsigned char[40] TextInfoQueue
+        92 |   class CWideString Text
+        92 |     void * PStringData
+        96 |   class CWideString NameText
+        96 |     void * PStringData
+       100 |   class CWideString Button1Text
+       100 |     void * PStringData
+       104 |   class CWideString Button2Text
+       104 |     void * PStringData
+       108 |   class CWideString Button3Text
+       108 |     void * PStringData
+       112 |   class CWideString Button1OverrideText
+       112 |     void * PStringData
+       116 |   class CWideString Button2OverrideText
+       116 |     void * PStringData
+       120 |   unsigned char Button1Alpha
+       121 |   unsigned char Button2Alpha
+       124 |   unsigned long DisplayFlags
+       128 |   CFontBank * PFont
+       132 |   CGraphicDataBank * Graphics
+       136 |   float MaxDisplayTime
+       140 |   float TextTimer
+       144 |   long PlayerModeAdded
+       148 |   struct CRetailVector PrimitiveHandles
+       148 |     void * m_pFirst
+       152 |     void * m_pLast
+       156 |     void * m_pEnd
+       160 |   struct CRetailVector ButtonPrimitiveHandles
+       160 |     void * m_pFirst
+       164 |     void * m_pLast
+       168 |     void * m_pEnd
+       172 |   struct CRetailVector EmbeddedPrimitiveHandles
+       172 |     void * m_pFirst
+       176 |     void * m_pLast
+       180 |     void * m_pEnd
+       184 |   struct CRetailVector EmbeddedGraphics
+       184 |     void * m_pFirst
+       188 |     void * m_pLast
+       192 |     void * m_pEnd
+       196 |   struct CRetailVector EmbeddedHighlights
+       196 |     void * m_pFirst
+       200 |     void * m_pLast
+       204 |     void * m_pEnd
+       208 |   struct CRetailVector EmbeddedHighlightActionNames
+       208 |     void * m_pFirst
+       212 |     void * m_pLast
+       216 |     void * m_pEnd
+       220 |   _Bool PausedGame
+       221 |   _Bool AllCharactersDisplayed
+       222 |   _Bool InCutscene
+       223 |   _Bool CutsceneSkipped
+       224 |   _Bool CutsceneSkippable
+       225 |   _Bool CutsceneSkippableWhilePaused
+       226 |   _Bool CutsceneActionMode
+       227 |   _Bool Button1TextOverridden
+       228 |   _Bool Button2TextOverridden
+       229 |   _Bool DisplayingText
+       230 |   _Bool UpdateWhilePaused
+       231 |   _Bool UpdateTimer
+       232 |   class CFadeInFadeOutBase SkipCutsceneTimer
+       232 |     _Bool Active
+       236 |     float FadeInTime
+       240 |     float FadeOutTime
+       244 |     _Bool Closing
+       245 |     _Bool Opening
+       248 |     float OpenTimer
+       252 |     float CloseTimer
+       256 |     class CRGBColour ToColour
+       256 |       unsigned char B
+       257 |       unsigned char G
+       258 |       unsigned char R
+       259 |       unsigned char A
+       260 |   class CFadeInFadeOutBase ButtonPulseTimer
+       260 |     _Bool Active
+       264 |     float FadeInTime
+       268 |     float FadeOutTime
+       272 |     _Bool Closing
+       273 |     _Bool Opening
+       276 |     float OpenTimer
+       280 |     float CloseTimer
+       284 |     class CRGBColour ToColour
+       284 |       unsigned char B
+       285 |       unsigned char G
+       286 |       unsigned char R
+       287 |       unsigned char A
+           | [sizeof=288, align=4,
+           |  nvsize=288, nvalign=4]
+

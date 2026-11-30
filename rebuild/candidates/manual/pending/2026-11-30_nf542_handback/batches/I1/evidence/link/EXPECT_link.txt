@@ -1,0 +1,10 @@
+NF542 I1 definer link (stated before the run, R504-8 / RHP8-6). X = census objects (HEAD sources) 0x0096DBC0 / 0x008C4990 (the only other
+objects referencing the new ctor selfs; the compiled census of 36 sources finds no other definer of either spelling).
+unit: HEAD set (X + six HEAD objects) v new set (X + six new objects): at HEAD the self rows define the POINTER spellings and the owners the
+  reference spellings, so no duplicate on these symbols either side; new: every copy pick-any. Added by the new set: 0.
+control 1 (plant): new set + a second copy of the new 0x007412B0 object: exactly +1, the anonymous-namespace helper
+  ?EmitCModeScreamerAggressiveConstructor@?A0x...@@ (strong, same TU hash); the pick-any self adds 0.
+control 2 (real): new set + HEAD's 0x00873930 object (strong reference-form CSimplePointBase ctor): exactly +1 on
+  ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z (strong v pick-any),
+  plus HEAD 0x00873930's other strong definitions that the new 0x00873930 object also defines strong (the Alloc leaf): stated as +2
+  (the ctor and ?Alloc@CLookAtFrontInit...), nothing else.

@@ -1,0 +1,16 @@
+== HEAD CTCPhysicsStandard
+         0 | struct CTCPhysicsStandard
+         0 |   class CTCPhysicsBase (primary base)
+         0 |     (CTCPhysicsBase vftable pointer)
+         4 |     CThing * ParentThing
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | struct CTCPhysicsStandard
+         0 |   class CTCPhysicsBase (primary base)
+         0 |     (CTCPhysicsBase vftable pointer)
+         4 |     CThing * ParentThing
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

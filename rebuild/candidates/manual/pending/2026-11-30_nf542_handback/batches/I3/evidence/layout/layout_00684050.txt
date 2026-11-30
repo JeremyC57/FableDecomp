@@ -1,0 +1,26 @@
+== HEAD CTCCreatureOpinionOfHero
+         0 | class CTCCreatureOpinionOfHero
+         0 |   class CTCBase (base) (empty)
+         0 |   void * __vftable
+         4 |   CThing * Thing
+         8 |   unsigned char[76] _pad08
+        84 |   struct CLongList PendingDeeds
+        84 |     SListNode * _M_node
+        88 |   long[92] LastFrameAppliedDeedEffect
+       456 |   CLongList[92] KnownDeeds
+           | [sizeof=824, align=4,
+           |  nvsize=824, nvalign=4]
+
+== NEW
+         0 | class CTCCreatureOpinionOfHero
+         0 |   class CTCBase (base) (empty)
+         0 |   void * __vftable
+         4 |   CThing * Thing
+         8 |   unsigned char[76] _pad08
+        84 |   struct CLongList PendingDeeds
+        84 |     SListNode * _M_node
+        88 |   long[92] LastFrameAppliedDeedEffect
+       456 |   CLongList[92] KnownDeeds
+           | [sizeof=824, align=4,
+           |  nvsize=824, nvalign=4]
+

@@ -1,4 +1,7 @@
 // CTCPhysicsBase::HasSphereCylinderCollidedAt(const CTCPhysicsBase* other, const C3DVector& pos, CPhysicsCollideResponse* response) const -- this body's sphere placed at pos against other's vertical cylinder; on contact fill the response with the horizontal unit normal and the contact position
+// Leaf: ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+// NF542 (2026-11-30; item 4, NF533-1 screen): the self ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@QBE_NPBV1@ABVC3DVector@@PAVCPhysicsCollideResponse@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z (protected; both pointers -> references; R489-3: never null-tested, reassigned or indexed); engine/CTCPhysicsBase.h declares it so (NF533-1). Old spelling bound by this row only (tracker rec).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local Normalise replaced by the header Normalise (same computation).
 // Naming wave 18: g_InvSqrtMantissaTable is GFastOneOverSqrtTable (?GFastOneOverSqrtTable@@3PAKA); ChatGPT pass 10 audit, raw Ego_r public.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008802B0, length 291 bytes (+ int3 padding), `ret 0Ch`.
@@ -33,18 +36,19 @@ class CTCPhysicsBase { public:
     long      OldPositionLastFrameSet;         // +0x24
     C3DVector Velocity;                        // +0x28
     float     Radius;                          // +0x34
-    bool HasSphereCylinderCollidedAt(const CTCPhysicsBase* other, const C3DVector& pos, CPhysicsCollideResponse* response) const;
+protected:
+    bool HasSphereCylinderCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const;
 };
 
-bool CTCPhysicsBase::HasSphereCylinderCollidedAt(const CTCPhysicsBase* other, const C3DVector& pos, CPhysicsCollideResponse* response) const
+bool CTCPhysicsBase::HasSphereCylinderCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const
 {
-    C3DVector d = pos - other->Position;
-    float radii = other->Radius + Radius;
+    C3DVector d = pos - other.Position;
+    float radii = other.Radius + Radius;
     if (d.X * d.X + d.Y * d.Y < radii * radii && fabsf(d.Z) < 1.6f) {
         d.Z = 0.0f;
         d.Normalise();
-        response->CollideNormal = d;
-        response->CollidePos = pos;
+        response.CollideNormal = d;
+        response.CollidePos = pos;
         return true;
     }
     return false;

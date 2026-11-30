@@ -1,0 +1,9 @@
+008e5750 CTCPhysicsStandard::IsCollisionWithThingToCauseResponse RELOCATION_MATCH
+FAIL 004365b0 +4e    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00770de0 +6d    agree_pdb        ?IsSolidToThing@CTCSolidToThing@@QBE_NPBVCThing@@@Z
+FAIL 008e5750 self   split_fixable    ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@QAE_NPAVCTCPhysicsBase@@@Z   [landed: ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSolidToThing: #include "engine/CTCSolidToThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+NAME_GATE FAIL (6)

@@ -1,0 +1,24 @@
+inventory: /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF540/input/INVENTORY.tsv
+P4/P6 klass>=CF                                              585
+t3 empty                                                     452
+hold empty                                                   445
+in_flight empty                                              444
+still in status/OPEN.tsv                                     352
+not in HOLDS.tsv                                             346
+not in HEADER_QUEUE                                          344
+not in T3_PORT_QUEUE cols 2/3                                339
+not under a live lock                                        339
+not handed back by NF539/NF540                               339
+not locked by NF541                                          339
+not probed/held/written up (tier A)                          275
+not in any NF533/537/539 screen listing (tier B, literal)    0
+
+verdicts (tier A pool):
+  hold_header_acc      7
+  manual               2
+  manual_hdr_other     32
+  pass_hdr_new         169
+  pass_nodecl          60
+  pass_noheader        5
+
+verdicts (tier B pool, literal exclusion):

@@ -1,0 +1,6 @@
+008802b0 CTCPhysicsBase::HasSphereCylinderCollidedAt RELOCATION_MATCH
+FAIL 008802b0 self   split_fixable    ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@QBE_NPBV1@ABVC3DVector@@PAVCPhysicsCollideResponse@@@Z   [landed: ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z]
+OK   013ce558 +95    agree_pdb        ?GFastOneOverSqrtTable@@3PAKA
+FAIL SHARED_HEADER_AVAILABLE (row) CPhysicsCollideResponse: #include "engine/CPhysicsCollideResponse.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+NAME_GATE FAIL (3)

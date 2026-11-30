@@ -1913,7 +1913,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00449bf0	GetMainPlayerHeroCreature	CPlayerManager	unknown	undefined	0		0			discovered	boundary							
 00449c10	GetMainPlayerHeroCreatureB	CPlayerManager	unknown	undefined	0		0			discovered	boundary							
 00449c30	PrepareForLoad	CPlayerManager	__thiscall	void	1	CPlayerManager *	1	yes	accepted									
-00449cb0	SwapToHero	CPlayerManager	unknown	undefined	0		0	yes	accepted									
+00449cb0	UpgradePlayerToMainPlayer	CPlayerManager	unknown	undefined	0		0	yes	accepted									
 00449d20	IsMultiplayerGameActive	CPlayerManager	__thiscall	bool	1	CPlayerManager *	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00449D20_CPlayerManager_IsMultiplayerGameActive.cpp	PASS	PASS	DIFFER	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CPlayerManager_IsMultiplayerGameActive_00449d20.cpp
 00449d90	InitPlayerCharacter	CPlayerManager	__thiscall	void	2	CPlayerManager *,bool	1	yes	accepted									
 00449e60	LoadGameState	CPlayerManager	__thiscall	void	2	CPlayerManager *,CPersistContext *	1	yes	accepted									
@@ -16906,7 +16906,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006c5800	FindCriminalDeed	CTCHeroOpinionDeedLog	unknown	undefined	0		0	yes	accepted									
 006c58f0	GetDeedFromHandle	CTCHeroOpinionDeedLog	__thiscall	COpinionDeed *	2	CTCHeroOpinionDeedLog *,long	1	yes	accepted									
 006c5920	RemoveDeedStillSearchingForWitnesses	CTCHeroOpinionDeedLog	__thiscall	void	2	CTCHeroOpinionDeedLog *,long	1	yes	accepted									
-006c59a0	DecriminaliseDeed	CTCHeroOpinionDeedLog	__thiscall	void	3	CScreenEffectPriorityStack *,void *,ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION	1	yes	accepted									
+006c59a0	Decriminalise	CTCHeroOpinionDeedLog	__thiscall	void	3	CScreenEffectPriorityStack *,void *,ENVIRONMENT_RADIAL_BLUR_TRACK_POSITION	1	yes	accepted									
 006c59e0	RemoveDeed	CTCHeroOpinionDeedLog	unknown	undefined	0		0	yes	accepted									
 006c5a50	SetCrimeDeedReportedToVillage	CTCHeroOpinionDeedLog	__thiscall	void	2	CTCHeroOpinionDeedLog *,long	1	yes	accepted									
 006c5a80	CTCHeroOpinionDeedLog	CTCHeroOpinionDeedLog	__thiscall	undefined	2	CTCHeroOpinionDeedLog *,CThing *	0	yes	accepted									
@@ -34345,7 +34345,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009c46b0	IsCompressedFilename	CFileInstaller	__thiscall	bool	3	CFileInstaller *,CWideString *,CWideString *	1	yes	accepted									
 009c47a0	AddFile	CFileInstaller	unknown	undefined	0		0	yes	accepted									
 009c4f20	ProcessAlways	CFileInstaller	__thiscall	void	1	CFileInstaller *	1	yes	accepted									
-009c5110	FreeBuffers	CFileInstaller	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
+009c5110	ClearBuffers	CFileInstaller	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 009c5170	CPatchTesselationEdgeStrip_DestructorHelper	_global	unknown	undefined	0		0	yes	accepted									
 009c5310	InitBuffers	CFileInstaller	__thiscall	void	3	CFileInstaller *,ulong,ulong	1	yes	accepted									
 009c53a0	ProcessReads	CFileInstaller	__thiscall	void	1	CFileInstaller *	1	yes	accepted									

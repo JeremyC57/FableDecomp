@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007bba50	ACCEPT	?IsAngry@CTCOnHeroPush@@QBEJXZ	?IsAngry@CTCOnHeroPush@@QBE_NXZ	NF542 item 2 (F539-4): self ?IsAngry@CTCOnHeroPush@@QBEJXZ -> Ego_r / FableWin ?IsAngry@CTCOnHeroPush@@QBE_NXZ (the spelling the table binds at 0x007BBA50, witness 0x0092B800); body `return DistPushed > limit;` emits the retail mov eax,1 / xor eax,eax bytes (object rename-only)

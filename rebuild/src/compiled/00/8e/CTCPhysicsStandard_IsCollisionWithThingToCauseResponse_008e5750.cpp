@@ -1,5 +1,8 @@
 // CTCPhysicsStandard::IsCollisionWithThingToCauseResponse(CTCPhysicsBase* other) -- a thing-thing collision causes a physical response only when this component collides with things (two-way or one-way) and the other does too; a parent with a collision-filter component (interface 0x4D) gets the final say for the other's thing
-// Leaf: IsCollisionWithThingToCauseResponse
+// Leaf: ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z
+// NF542 (2026-11-30; item 4, NF533-1 screen): the self ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@QAE_NPAVCTCPhysicsBase@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z (protected const, `CTCPhysicsBase*` -> `const CTCPhysicsBase&`; R489-3: never null-tested, reassigned or indexed; the row-local slots 57 / 58 read
+//   const (vtable calls: no symbol)); engine/CTCPhysicsStandard.h declares it so (NF533-1). Old spelling bound by this row only (tracker rec).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E5750, 127 bytes.
 // Callees: virtual slots 57 (+0xe4, GetCollidesWithThings: the override 0x00724C90 reads +0x84 bit 7) and 58 (+0xe8,
@@ -46,22 +49,23 @@ class CTCPhysicsBase { public:
     virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
     virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053();
     virtual void v054(); virtual void v055(); virtual void v056();
-    virtual bool GetCollidesWithThings();   // slot 57 (+0xe4)
-    virtual bool GetCollidesWithThingsOneWay();   // slot 58 (+0xe8)
+    virtual bool GetCollidesWithThings() const;   // slot 57 (+0xe4)
+    virtual bool GetCollidesWithThingsOneWay() const;   // slot 58 (+0xe8)
     CThing* ParentThing;                        // +0x04
     CThing* GetParentThing_rb() const { return ParentThing; }
 };
 struct CTCPhysicsStandard : CTCPhysicsBase {
-    bool IsCollisionWithThingToCauseResponse(CTCPhysicsBase* other);
+protected:
+    bool IsCollisionWithThingToCauseResponse(const CTCPhysicsBase& other) const;
 };
 
-bool CTCPhysicsStandard::IsCollisionWithThingToCauseResponse(CTCPhysicsBase* other)
+bool CTCPhysicsStandard::IsCollisionWithThingToCauseResponse(const CTCPhysicsBase& other) const
 {
     if (GetCollidesWithThings() || GetCollidesWithThingsOneWay()) {
-        if (other->GetCollidesWithThings()) {
+        if (other.GetCollidesWithThings()) {
             if (ParentThing->HasTC(0x4d)) {
                 CTCSolidToThing* filter = (CTCSolidToThing*)ParentThing->GetTC(0x4d);
-                return filter->IsSolidToThing(other->GetParentThing_rb());
+                return filter->IsSolidToThing(other.GetParentThing_rb());
             }
             return true;
         }

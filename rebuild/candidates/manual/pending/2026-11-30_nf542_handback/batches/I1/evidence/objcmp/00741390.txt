@@ -1,0 +1,8 @@
+graded True ??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ
+leaf_raw_equal True leaf_masked_equal True 42 42
+DEF ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z strong/code -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ??_C@_0BE@CONIBNKC@SCREAMER_AGGRESSIVE?$AA@ - -> pickany/data
+DEF ?EmitCModeScreamerAggressiveConstructor@?A0x573066f8@@YAXPAXAAVCThing@@@Z - -> strong/code
+UND ??0CCharString@@QAE@PBDJ@Z - new
+BODY_DIFF ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z 86 146

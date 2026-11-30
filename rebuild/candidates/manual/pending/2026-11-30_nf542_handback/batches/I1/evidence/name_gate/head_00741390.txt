@@ -1,0 +1,7 @@
+00741390 NCreatureMode::CModeScreamerAggressive::~CModeScreamerAggressive RELOCATION_MATCH
+OK   0073d860 +26    agree_pdb        ??1CModeStandBase@@UAE@XZ
+OK   00741390 self   agree_pdb        ??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ
+OK   0099eae0 +17    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   00a01c10 +7     split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   0122ffcc +1e    split_fixable    ??_7CAnimFilterBase@@6B@   [landed: ??_7CAnimFilter@@6B@]
+NAME_GATE PASS

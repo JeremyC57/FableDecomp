@@ -187,7 +187,6 @@ fpair_00a03bb0	00a03bb0	00445920
 ?CGuiVarTransferBool_Sink@@YIXPAXHE@Z	004495d0	00449630
 ?InnerActivate@@YIXPAUCInner@@PAXE@Z	004495d0	00449650
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00449cb0
-?GetPlayer@CPlayerManager@@QAEPAUCPlayer@@J@Z	004498c0	00449cb0
 ??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	0044a5a0
 ??_7CIntelligentPointer@@6B@	01231c4c	00487b80
 ??_7CPhysicsDef@@6B@	01231e34	0044c146
@@ -24374,7 +24373,7 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59e0	0065c146
 ?erase@CCrimeSet@@QAEKABJ@Z	00639590	0065c146
 ?GFFloatRandom@@YIMMPAK@Z	004978a0	00662040
-?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59a0	00684050
+?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59a0	00684050
 ??$GetDef@$$CBVCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0056d0c0	0069a010
 ??$__copy@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCCameraModeDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0069cb80	0069a010
 ?Initialise@CCreatureActionBase@@UAEXXZ	00694d10	0069f480
@@ -34784,7 +34783,7 @@ __imp__SetPriorityClass@8	0143fd70	009a59a0
 ?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A	0129ba40	009bfb30
 __TI1?AUCD3DFailure@@	013692f8	009bfb30
 ??0CCreateDeviceParameters@CDisplayManager@@QAE@ABU01@@Z	009c11a0	009c00c0
-?FreeBuffers@CFileInstaller@@QAEXXZ	009c5110	009c5310
+?ClearBuffers@CFileInstaller@@QAEXXZ	009c5110	009c5310
 ?Resize@CBufferChunkArray@@QAEXK@Z	009c7850	009c5310
 __imp__GlobalAlloc@8	0143fdd4	009c5310
 ?_M_insert_overflow@?$CRetailVector@UCScratchPool@CGPUScratchBufferTextureManager@@@@QAEXPAUCScratchPool@CGPUScratchBufferTextureManager@@ABU23@ABU__true_type@@K_N@Z	00f380e0	00f370c0
@@ -40806,3 +40805,6 @@ __purecall	00bfea08	00418b7a
 ?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa7830	00aa8830
 ?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	00550880	005502e0
 ?Validate@C3DAnimationState@@UAEXXZ	00a3be10	005502e0
+?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	00449cb0	0066ff20
+?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z	00449730	0066ff20
+?InitialisePlayerCharacterAs@CPlayerManager@@QAEXJABVCCharString@@@Z	00449b20	0066ff20

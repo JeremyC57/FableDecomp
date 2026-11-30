@@ -1,0 +1,46 @@
+addr       parity           behav  name
+0048f1f4   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048f1f4   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0048f1f4   WARN RELOC_NAME: ?g_pGameUI@@3PAUCPlayerGui@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+0048f1f4   RELOCATION_MATCH PASS   Draw2DText
+004c0000   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c0000   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+004c0000   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+004c0000   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004c0000   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004c0000   RELOCATION_MATCH PASS   UnregisterComponent
+00723ac0   WARN SHARED_HEADER_AVAILABLE CPhysicsCollideResponse (engine/CPhysicsCollideResponse.h)
+00723ac0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00723ac0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00723ac0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+00723ac0   MATCH            PASS   UpdateCollisionGameInteractions
+008006d0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008006d0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+008006d0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+008006d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+008006d0   WARN SHARED_HEADER_AVAILABLE CTCPreCalculatedNavigationRoute (engine/CTCPreCalculatedNavigationRoute.h)
+008006d0   RELOCATION_MATCH PASS   SaveRoute
+0083bd80   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0083bd80   WARN SHARED_HEADER_AVAILABLE CThingSwitch (engine/CThingSwitch.h)
+0083bd80   RELOCATION_MATCH PASS   ConstructFromParams
+008802b0   WARN SHARED_HEADER_AVAILABLE CPhysicsCollideResponse (engine/CPhysicsCollideResponse.h)
+008802b0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008802b0   RELOCATION_MATCH PASS   HasSphereCylinderCollidedAt
+008e5750   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e5750   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+008e5750   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e5750   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+008e5750   RELOCATION_MATCH PASS   IsCollisionWithThingToCauseResponse
+
+WINS: 7
+  0048f1f4 RELOCATION_MATCH CSubtitleRenderer::?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z
+  004c0000 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
+  00723ac0 MATCH CTCPhysicsStandard::?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z
+  008006d0 RELOCATION_MATCH CTCPreCalculatedNavigationRoute::?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z
+  0083bd80 RELOCATION_MATCH CThingSwitch::?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z
+  008802b0 RELOCATION_MATCH CTCPhysicsBase::?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+  008e5750 RELOCATION_MATCH CTCPhysicsStandard::?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z

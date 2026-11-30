@@ -1,0 +1,4 @@
+graded False ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPBVCAGraphicAppearanceComponent@2@@Z -> ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
+leaf_raw_equal True leaf_masked_equal True 74 74
+DEF ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z - -> strong/code
+DEF ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPBVCAGraphicAppearanceComponent@2@@Z strong/code -> -

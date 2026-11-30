@@ -1,0 +1,22 @@
+008006d0 CTCPreCalculatedNavigationRoute::SaveRoute RELOCATION_MATCH
+OK   00405a60 +172   split_fixable    ??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z   [landed: ?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z]
+OK   00410be0 +1d1   agree_pdb        ??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+OK   004c73d0 +64    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004fc330 +ee    agree_pdb        ?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC2DVector@@JABV2@@Z
+OK   00686d20 +e7    agree_pdb        ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ
+OK   00800540 +74    agree_pdb        ?CalculateRouteFromTo@CTCPreCalculatedNavigationRoute@@ABEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z
+FAIL 008006d0 self   split_fixable    ?SaveRoute@CTCPreCalculatedNavigationRoute@@QAEXPAVCPersistContext@@@Z   [landed: ?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z]
+OK   00800b90 +121   split_fixable    ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z   [landed: ?Transfer@CPersistContext@@QAEXPBDAAVC2DVector@@ABV2@@Z]
+OK   0099e4c0 +10f   agree_pdb        ??BCCharString@@QBEPBDXZ
+OK   0099eae0 +12a   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f690 +108   agree_pdb        ??H@YI?AVCCharString@@PBDABV0@@Z
+OK   0099f830 +14a   agree_pdb        ?GFIntToCharString@@YI?AVCCharString@@J@Z
+OK   00a01b50 +18    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea14 +1a4   agree_std        _free
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPreCalculatedNavigationRoute: #include "engine/CTCPreCalculatedNavigationRoute.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

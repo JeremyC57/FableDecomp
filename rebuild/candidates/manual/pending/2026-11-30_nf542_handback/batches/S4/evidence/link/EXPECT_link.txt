@@ -1,0 +1,3 @@
+NF542 S4 definer link (stated before the run). X = the 24 census objects (HEAD sources naming the seven members or binding the new selfs).
+unit: the seven objects are rename-only and no census object defines a new self (census_compiled.txt): added 0.
+control: new set + a second copy of the new 0x008E5750 object: exactly +1, ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z.

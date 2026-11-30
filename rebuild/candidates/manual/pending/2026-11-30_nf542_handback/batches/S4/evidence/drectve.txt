@@ -1,0 +1,7 @@
+008e5750 drectve EQUAL
+008802b0 drectve EQUAL
+0083bd80 drectve EQUAL
+008006d0 drectve EQUAL
+00723ac0 drectve EQUAL
+004c0000 drectve EQUAL
+0048f1f4 drectve EQUAL

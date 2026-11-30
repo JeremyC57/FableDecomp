@@ -1,0 +1,22 @@
+== HEAD CPlayerManager
+         0 | class CPlayerManager
+         0 |   void * __vftable
+         4 |   void * Component
+         8 |   void * DefinitionManager
+        12 |   void *[3] Players
+        24 |   long PlayerNeutral
+        28 |   long MainPlayer
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+== NEW
+         0 | class CPlayerManager
+         0 |   void * __vftable
+         4 |   void * Component
+         8 |   void * DefinitionManager
+        12 |   void *[3] Players
+        24 |   long PlayerNeutral
+        28 |   long MainPlayer
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

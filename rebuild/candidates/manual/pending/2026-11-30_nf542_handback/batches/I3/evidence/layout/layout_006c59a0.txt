@@ -1,0 +1,22 @@
+== HEAD CTCHeroOpinionDeedLog
+         0 | class CTCHeroOpinionDeedLog
+         0 |   (CTCHeroOpinionDeedLog vftable pointer)
+         4 |   unsigned char[8] _base
+        12 |   struct CDeedMap OpinionDeedMap
+        12 |     SDeedNode * _M_header
+        16 |     unsigned long _M_node_count
+        20 |     unsigned long _M_key_compare
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+
+== NEW
+         0 | class CTCHeroOpinionDeedLog
+         0 |   (CTCHeroOpinionDeedLog vftable pointer)
+         4 |   unsigned char[8] _base
+        12 |   struct CDeedMap OpinionDeedMap
+        12 |     SDeedNode * _M_header
+        16 |     unsigned long _M_node_count
+        20 |     unsigned long _M_key_compare
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+

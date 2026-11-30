@@ -1,0 +1,6 @@
+addr       parity           behav  name
+007bba50   WARN SHARED_HEADER_AVAILABLE CTCOnHeroPush (engine/CTCOnHeroPush.h)
+007bba50   RELOCATION_MATCH PASS   IsAngry
+
+WINS: 1
+  007bba50 RELOCATION_MATCH CTCOnHeroPush::?IsAngry@CTCOnHeroPush@@QBE_NXZ

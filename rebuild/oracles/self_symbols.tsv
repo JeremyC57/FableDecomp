@@ -2129,7 +2129,7 @@ address	symbol	status	leaf_given
 0048e012	?GetCharWidthW@CSubtitleRenderer@@SIIG@Z	RELOCATION_MATCH	GetCharWidthW
 0048e062	?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z	RELOCATION_MATCH	operator_new
 0048e072	?IsTextReadyForClickPast@CSubtitleRenderer@@QBE_NXZ	RELOCATION_MATCH	IsTextReadyForClickPast
-0048f1f4	?Draw2DText@CSubtitleRenderer@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@_NMM4@Z	RELOCATION_MATCH	Draw2DText
+0048f1f4	?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z	RELOCATION_MATCH	?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z
 0048f230	?DrawTextEmbeddedGraphics@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z	RELOCATION_MATCH	?DrawTextEmbeddedGraphics@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z
 0048f50c	?FormatTextForVWindow@CSubtitleRenderer@@ABEXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z	RELOCATION_MATCH	?FormatTextForVWindow@CSubtitleRenderer@@ABEXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
 0048f6bd	?GetTextFromTextTag@CSubtitleRenderer@@AAE_NABVCWideString@@AAV2@@Z	RELOCATION_MATCH	GetTextFromTextTag
@@ -2647,7 +2647,7 @@ address	symbol	status	leaf_given
 004bfe20	?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z	RELOCATION_MATCH	ClearMeshEffect
 004bffc0	_Forward	RELOCATION_MATCH	_Forward
 004bffd0	?SetActivePersistenceFlags@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	RELOCATION_MATCH	SetActivePersistenceFlags
-004c0000	?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPBVCAGraphicAppearanceComponent@2@@Z	RELOCATION_MATCH	UnregisterComponent
+004c0000	?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z	RELOCATION_MATCH	?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
 004c0050	?AddPersistentPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEPAVCPrimitive@2@ABV32@@Z	RELOCATION_MATCH	AddPersistentPrimitive
 004c0240	?SetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXV?$CIVCountedPointer@VCEngineMeshEffect@@@@_N11W4EAppearanceMeshEffectPriority@@PAX@Z	RELOCATION_MATCH	SetPMeshEffect
 004c0430	?InheritMeshEffectsFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXPBV12@@Z	RELOCATION_MATCH	InheritMeshEffectsFromCarrier
@@ -8475,7 +8475,7 @@ address	symbol	status	leaf_given
 006c54c0	??0COpinionDeed@@QAE@JJABVC3DVector@@PBVCThing@@_N2J@Z	RELOCATION_MATCH	??0COpinionDeed
 006c5680	?OnInitialActivate@CTCHeroOpinionDeedLog@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 006c5920	?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z	RELOCATION_MATCH	RemoveDeedStillSearchingForWitnesses
-006c59a0	?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	RELOCATION_MATCH	?DecriminaliseDeed@CTCHeroOpinionDeedLog
+006c59a0	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	RELOCATION_MATCH	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
 006c5a50	?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog_Retail@@QAEXJ@Z	RELOCATION_MATCH	SetCrimeDeedReportedToVillage
 006c5e90	?IsDeedWitnessed@CTCHeroOpinionDeedLog@@QAE_NJ_N@Z	RELOCATION_MATCH	IsDeedWitnessed
 006c5f80	?RemoveCrimeFromVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z	RELOCATION_MATCH	RemoveCrimeFromVillage
@@ -9582,7 +9582,7 @@ address	symbol	status	leaf_given
 00723980	?ResetRHSet@CTCPhysicsStandard@@UAEXABVCRightHandedSet@@@Z	MATCH	ResetRHSet
 007239c0	?SetRHSet@CTCPhysicsStandard@@UAEXABVCRightHandedSet@@@Z	RELOCATION_MATCH	SetRHSet
 00723a60	?CTCPhysicsStandard_IsOnAnyStationarySurface@@YI_NPAUCTCPhysicsStandard@@@Z	MATCH	IsOnAnyStationarySurface
-00723ac0	?UpdateCollisionGameInteractions@CTCPhysicsStandard@@QAEXPAVCThing@@PAVCPhysicsCollideResponse@@@Z	MATCH	UpdateCollisionGameInteractions
+00723ac0	?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z	MATCH	?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z
 00723c20	?GetFacingVector@CTCPhysicsStandard@@QAE?AVC3DVector@@M@Z	MATCH	GetFacingVector
 00723c80	?GetRHSet@CTCPhysicsStandard@@QBE?AVCRightHandedSet@@M@Z	RELOCATION_MATCH	GetRHSet
 00723fd0	??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCPhysicsStandard
@@ -9956,7 +9956,7 @@ address	symbol	status	leaf_given
 007411b0	?CModeDrunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007411e0	??0CModeArmsOffTable@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeArmsOffTable@
 00741280	?CModeArmsOffTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeScreamerAggressive
+007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z
 00741370	?CModeScreamerAggressive_scalar_deleting_destructor@@YIPAXPAUCModeScreamerAggressive@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 007413c0	??0CModeDrained@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeDrained
 00741480	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@@QAE_NXZ	MATCH	IsAllowingPlayerSpecialMovementMoves
@@ -11232,7 +11232,7 @@ address	symbol	status	leaf_given
 007bb800	??0CTCDrunkenness@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCDrunkenness
 007bb9f0	?GetClassTypeName@CTCDrunkenness@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDrunkenness@@UBE?AVCCharString@@XZ
 007bba30	?CTCDrunkenness_scalar_deleting_destructor@@YIPAXPAVCTCDrunkenness@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007bba50	?IsAngry@CTCOnHeroPush@@QBEJXZ	RELOCATION_MATCH	IsAngry
+007bba50	?IsAngry@CTCOnHeroPush@@QBE_NXZ	RELOCATION_MATCH	?IsAngry@CTCOnHeroPush@@QBE_NXZ
 007bbb35	?UpdateMovement@CTCShotDefinitionNymphFun@@QAEXXZ	MATCH	UpdateMovement
 007bbc65	??0CTCShotDefinitionMultiArrow@NThingShot@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCShotDefinitionMultiArrow
 007bbdca	?UpdateMovement@CTCShotDefinitionTearInGround@NThingShot@@QAEXXZ	RELOCATION_MATCH	UpdateMovement
@@ -12485,7 +12485,7 @@ address	symbol	status	leaf_given
 0083bb40	?SerialiseGameState@CThingHolySite@@UAE_NAAVCPersistContext@@@Z	RELOCATION_MATCH	?SerialiseGameState@CThingHolySite@@UAE_NAAVCPersistContext@@@Z
 0083bba0	?ConstructFromLevelScript@CThingHolySite@@UAE_NPBD@Z	RELOCATION_MATCH	?ConstructFromLevelScript@CThingHolySite@@UAE_NPBD@Z
 0083bd10	?GetDef_0083bd10@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingHolySiteDef>
-0083bd80	?ConstructFromParams@CThingSwitch@@QAE_NJPBVC3DVector@@MVCCharString@@@Z	RELOCATION_MATCH	ConstructFromParams
+0083bd80	?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z	RELOCATION_MATCH	?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z
 0083be20	?vfunc_8@CThingSwitch@@UAE_NXZ	RELOCATION_MATCH	OnCreate
 0083be30	?DrawPreparePrimitivesForRendering@CThingSwitch@@QAE_NH@Z	MATCH	DrawPreparePrimitivesForRendering
 0083be40	?DrawGetEditDrawInfo@CThingSwitch@@QAE_NHH@Z	MATCH	DrawGetEditDrawInfo
@@ -13155,7 +13155,7 @@ address	symbol	status	leaf_given
 00873490	?CZTargetNew_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008734c0	??_GCStringAndCageBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 008735d0	?OnInit@CFirstPerson@NCameraModes@@UAEXXZ	RELOCATION_MATCH	OnInit
-00873a10	??0CSimplePointBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z	RELOCATION_MATCH	??0CSimplePointBase
+00873a10	??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z	RELOCATION_MATCH	??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
 00873b20	?CSimplePointBase_scalar_deleting_destructor@@YIPAXPAUCSimplePointBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00873b40	?CFirstPerson_scalar_deleting_destructor@@YIPAXPAUCFirstPerson@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00873b60	?ScalarDeletingDestructor@CLookAtFront@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -13251,7 +13251,7 @@ address	symbol	status	leaf_given
 008801c0	??0CCombatAction_StabThing@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCombatAction_StabThing@
 00880200	?AddChild@CSpellContainerList@@QAEXPAX@Z	RELOCATION_MATCH	AddChild
 00880220	?HasCollidedWithLandscapeAt@CTCPhysicsBase@@UBE_NABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	HasCollidedWithLandscapeAt
-008802b0	?HasSphereCylinderCollidedAt@CTCPhysicsBase@@QBE_NPBV1@ABVC3DVector@@PAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	HasSphereCylinderCollidedAt
+008802b0	?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
 008803e0	?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NPBV1@ABVC3DVector@@PAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	HasSphereSphereCollidedAt
 00880510	?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	HasSphereSphereCollidedAt
 00880640	?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	RELOCATION_MATCH	?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
@@ -15179,7 +15179,7 @@ address	symbol	status	leaf_given
 008d7d60	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCreatureIsProjectile@
 008d7de0	??0CModeRockTrollVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	CModeRockTrollVulnerable
 008d7e60	??0CModeJackOfBladesFlash@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesFlash
-008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeScorpionKingVulnerable
+008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
 008d81f0	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeScorpionKingTailPlunge
 008d82b0	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	CModeScorpionKingExhausted
 008d8330	?OnActivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnActivate
@@ -15313,7 +15313,7 @@ address	symbol	status	leaf_given
 008e5480	?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	RELOCATION_MATCH	GetOnSurfaceParameters
 008e55e0	?UpdateOnSurface@CTCPhysicsStandard@@QAEXABUCThingVector@@ABVC3DVector@@@Z	RELOCATION_MATCH	UpdateOnSurface
 008e5670	?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
-008e5750	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@QAE_NPAVCTCPhysicsBase@@@Z	RELOCATION_MATCH	IsCollisionWithThingToCauseResponse
+008e5750	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z	RELOCATION_MATCH	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z
 008e5f00	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ
 008e5fb0	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ
 008e6030	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??$?RVCThing@@@?$CFilter_Bind3@
@@ -17913,7 +17913,7 @@ address	symbol	status	leaf_given
 009c3ae0	?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	RELOCATION_MATCH	?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
 009c42f0	?ProcessFileReadCompletion@CFileInstaller@@IAEXXZ	RELOCATION_MATCH	?ProcessFileReadCompletion@CFileInstaller@@IAEXXZ
 009c4330	??0CActiveFile@@QAE@ABUCFileInfoPointer@@@Z	RELOCATION_MATCH	??0CActiveFile
-009c5110	?FreeBuffers@CFileInstaller@@QAEXXZ	RELOCATION_MATCH	FreeBuffers
+009c5110	?ClearBuffers@CFileInstaller@@QAEXXZ	RELOCATION_MATCH	?ClearBuffers@CFileInstaller@@QAEXXZ
 009c5310	?InitBuffers@CFileInstaller@@IAEXKK@Z	RELOCATION_MATCH	?InitBuffers@CFileInstaller@@IAEXKK@Z
 009c53a0	?ProcessReads@CFileInstaller@@IAEXXZ	RELOCATION_MATCH	?ProcessReads@CFileInstaller@@IAEXXZ
 009c5650	?SetBuffers@CFileInstaller@@QAEXPAXJ@Z	RELOCATION_MATCH	SetBuffers
@@ -28715,3 +28715,10 @@ address	symbol	status	leaf_given
 009de2a0	?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z	RELOCATION_MATCH	?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z
 00785c80	?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z
 00ae1600	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z	RELOCATION_MATCH	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z
+00741390	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ
+00873930	?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	RELOCATION_MATCH	?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+008e3a20	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ
+008006d0	?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z
+00449cb0	?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	RELOCATION_MATCH	?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+0066ff20	?SwapToHero@CTCCoopSpirit@@AAEXXZ	RELOCATION_MATCH	?SwapToHero@CTCCoopSpirit@@AAEXXZ
+00684050	?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ	RELOCATION_MATCH	?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ

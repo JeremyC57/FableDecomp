@@ -1,6 +1,14 @@
-// CTCHeroOpinionDeedLog::DecriminaliseDeed(long handle) -- looks the deed up in OpinionDeedMap and, when it exists, clears IsCrime and resets ExtraData to -1
+// CTCHeroOpinionDeedLog::Decriminalise(long handle) -- looks the deed up in OpinionDeedMap and, when it exists, clears IsCrime and resets ExtraData to -1
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C59A0, length 60 bytes.
-// Leaf: ?DecriminaliseDeed@CTCHeroOpinionDeedLog
+// Leaf: ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+// NF539 (2026-11-30; item 5): the registered descriptive self ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z respelled to Ego_r.pdb /
+//   FableWin.pdb ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z (the only same-signature PDB member no record binds). Second source:
+//   the body clears the deed's Ego_r COpinionDeed +0x23 IsCrime and resets +0x24 ExtraData; Ego_r tc_hero_opinion_deed_log.obj #11,
+//   57 B v 60 here. Caller 0x00684050 (DecriminaliseAllKnownCrimes) respelled with it.
+// NF542 (2026-11-30; item 3, NF539-1 tie-break, call target): the agree_pdb 0x00684050 DecriminaliseAllKnownCrimes calls two
+//   CTCHeroOpinionDeedLog members, GetDeedFromHandle 0x006C58F0 and this address; its Ego_r.exe twin (0x00591D30) calls
+//   GetDeedFromHandle (0x006FCC20) and ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z (0x006FCE50) and nothing else of the class, and
+//   FableWin.exe's (0x01F48B90) calls the same two (ILT 0x0183BCC4 / 0x01806132). The other four QAEXJ addresses are not called there.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail bytes: push ecx ; push esi ; lea esi,[ecx+0Ch] ; lea eax,[esp+0Ch] ; push eax ; lea ecx,[esp+8] ; push ecx ; mov ecx,esi ; call find ;
 //               mov ecx,[esi] ; mov eax,[esp+4] ; cmp eax,ecx ; pop esi ; je E ; mov ecx,[eax+14h] ; test ecx,ecx ; je E ; mov edx,ecx ;
@@ -10,7 +18,7 @@
 // propagated: the callers are CTCHeroOpinionDeedLog code (DecriminaliseAllKnownCrimes area, 0x0068416A..0x006841F7: for a
 // crime deed that is not yet reported, the linked deed in ExtraData and then the deed itself are passed here), the map is
 // OpinionDeedMap at +0xc (PDB) and the touched fields are COpinionDeed::IsCrime (+0x23) and ExtraData (+0x24). The leaf
-// name is descriptive. STLport map node = {color, parent, left, right, key +0x10, value +0x14}.
+// name is the PDB's (NF539). STLport map node = {color, parent, left, right, key +0x10, value +0x14}.
 // Shape: the node's value is read once for the null test, then re-read for the second store (the byte store through it
 // may alias the node); the key is a `long` bound directly to the map's `const long&` (no conversion temporary).
 #include "engine/C3DVector.h"
@@ -70,10 +78,10 @@ class CTCHeroOpinionDeedLog { public:                 // vtable 0x0125EA44
     virtual void v00();
     unsigned char _base[0x08];                 // +0x04 rest of the thing-component base
     CDeedMap      OpinionDeedMap;              // +0x0c
-    void DecriminaliseDeed(long handle);
+    void Decriminalise(long handle);
 };
 
-void CTCHeroOpinionDeedLog::DecriminaliseDeed(long handle)
+void CTCHeroOpinionDeedLog::Decriminalise(long handle)
 {
     CDeedMap::iterator it = OpinionDeedMap.find(handle);
     if (it != OpinionDeedMap.end()) {

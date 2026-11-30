@@ -1,4 +1,7 @@
 // NGraphicAppearance::CTCGraphicAppearance::UnregisterComponent(const CAGraphicAppearanceComponent* component) -- drop every primitive (ClearAllPrimitives inlined: each component's slot 1, the primitive list cleared, the rendered-frame stamp moved past the current frame), then remove the component from the list
+// Leaf: ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
+// NF542 (2026-11-30; item 4, NF533-1 screen): the self ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPBVCAGraphicAppearanceComponent@2@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z (`const CAGraphicAppearanceComponent*` -> `CAGraphicAppearanceComponent&` (the pushed address is the same; the const_cast goes); R489-3); engine/NGraphicAppearance_CTCGraphicAppearance.h declares it so (NF533-1). Old spelling bound by this row only (tracker rec).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 31 (family c703): Primitives is the STLport std::list<CPrimitive>: its clear 0x004C5690 binds
 //   ?clear@?$_List_base@VCPrimitive@NGraphicAppearance@@V?$allocator@VCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXXZ (the 0x004BF8F0
@@ -192,13 +195,13 @@ protected:
         FrameUpdatedWasRenderedFlag = CWorld::GetFrame() + 1;
     }
 public:
-    void UnregisterComponent(const CAGraphicAppearanceComponent* component);
+    void UnregisterComponent(CAGraphicAppearanceComponent& component);
 };
 
-void CTCGraphicAppearance::UnregisterComponent(const CAGraphicAppearanceComponent* component)
+void CTCGraphicAppearance::UnregisterComponent(CAGraphicAppearanceComponent& component)
 {
     ClearAllPrimitives();
-    Components.remove(const_cast<CAGraphicAppearanceComponent*>(component));
+    Components.remove(&component);
 }
 
 }

@@ -1,0 +1,4 @@
+NF542 I3 definer link (stated before the run, R504-8 / RHP8-6). Sets: X = census objects (HEAD sources) 0x00670710 (calls CTCCoopSpirit::SwapToHero),
+0x006C77E0 (?find@CDeedMap, the leaf-referenced copy owner), 0x0092B800 (IsAngry binder, for I2) + the unit objects (HEAD v new).
+unit: duplicates new = HEAD's (the objects are rename-only; no new self is defined anywhere else: text census), added 0.
+control: new set + a second copy of the new 0x009C5110 object: exactly +1 duplicate, ?ClearBuffers@CFileInstaller@@QAEXXZ (its only strong code definition besides HEAD-shared pick-any helpers).

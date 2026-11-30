@@ -1,0 +1,7 @@
+address	verdict	detail
+009c5110	PASS	pairs HEAD 4 new 4 added 0; 
+009c5310	PASS	pairs HEAD 8 new 8 added 1; 
+00449cb0	PASS	pairs HEAD 5 new 5 added 0; 
+0066ff20	PASS	pairs HEAD 9 new 9 added 2; 
+006c59a0	PASS	pairs HEAD 1 new 1 added 0; 
+00684050	PASS	pairs HEAD 7 new 7 added 1; 

@@ -1,0 +1,6 @@
+graded False ??0CSimplePointBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z -> ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+leaf_raw_equal True leaf_masked_equal True 102 102
+DEF ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z - -> pickany/code
+DEF ??0CSimplePointBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z strong/code -> -
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ?EmitCSimplePointBaseConstructor@?A0x25e5bb67@@YAXPAXAAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@3_N@Z - -> strong/code

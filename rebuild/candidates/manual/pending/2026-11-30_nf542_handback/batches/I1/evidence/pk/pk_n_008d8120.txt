@@ -1,0 +1,13 @@
+# leaf ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?GetLength@CCharString@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GetPString@CCharString@@QBEPBDXZ
+EQ        EQ                 0073e8f0 b,c,o    pickany     80 leaf=n reach=n ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CIntelligentPointerThing@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CIntelligentPointerCreature@@QAE@XZ
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$CAllocator@UCIntelligentPointerThing@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CAllocProxy@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@PAUCIntelligentPointerThing@@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$CVectorBase@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CVector@UCIntelligentPointerThing@@@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      35 leaf=n reach=n ?EmitCModeScorpionKingVulnerableConstructor@?A0x915df1aa@@YAXPAXAAVCThing@@@Z

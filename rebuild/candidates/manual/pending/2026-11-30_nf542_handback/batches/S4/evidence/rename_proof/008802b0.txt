@@ -1,0 +1,8 @@
+SAME ??0C3DVector@@QAE@MMM@Z
+SAME ??GC3DVector@@QBE?BV0@ABV0@@Z
+SAME ?GFFastOneOverSqrt@@YIMM@Z
+SAME ?GetSquaredMagnitude@C3DVector@@QBEMXZ
+SAME ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+SAME ?Normalise@C3DVector@@QAEAAV1@XZ
+SAME _fabsf
+# {'SAME': 7}

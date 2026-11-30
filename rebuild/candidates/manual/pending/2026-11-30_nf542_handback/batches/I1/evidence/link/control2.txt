@@ -1,0 +1,7 @@
+## set 0: 8 objects, duplicates 0 
+## set 1: 9 objects, duplicates 2 
+  DUP ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z head_00873930.obj 00873a10.obj;
+  DUP ?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z head_00873930.obj 00873930.obj;
+## added by set 1: 2
+  NEWDUP ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z head_00873930.obj 00873a10.obj;
+  NEWDUP ?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z head_00873930.obj 00873930.obj;

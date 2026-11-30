@@ -1,0 +1,7 @@
+00723ac0 CTCPhysicsStandard::UpdateCollisionGameInteractions MATCH
+OK   00723ac0 self   agree_pdb        ?UpdateCollisionGameInteractions@CTCPhysicsStandard@@IAEXAAVCThing@@ABVCPhysicsCollideResponse@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPhysicsCollideResponse: #include "engine/CPhysicsCollideResponse.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+NAME_GATE FAIL (4)

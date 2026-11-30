@@ -1,0 +1,2 @@
+SAME ?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z
+# {'SAME': 1}

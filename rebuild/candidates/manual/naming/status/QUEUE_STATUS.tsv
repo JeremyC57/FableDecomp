@@ -301,7 +301,7 @@ line	tag	address	correct_symbol	status	other_spellings
 303	527	0042d131	??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z	partial	??A?$map
 304	527	009cbe10	?ConvertPathToFilename@CBankFile@@ABE?AVCCharString@@ABV2@@Z	closed	
 305	527	00a1aec0	?GetMyNodeAt@CNavigatorAStar@@ABEPBVCANavQuadTreeNode@@ABVC3DVector@@@Z	open	GetMyNodeAt
-306	527	009c5110	?ClearBuffers@CFileInstaller@@QAEXXZ	open	?FreeBuffers@CFileInstaller@@QAEXXZ || FreeBuffers
+306	527	009c5110	?ClearBuffers@CFileInstaller@@QAEXXZ	closed	
 307	527	004014a0	?Calc@CCRC@@SIKKPBXK@Z	closed	
 308	527	00a1ad40	?GetPosInDirection@CNavigatorAStar@@ABE?AVC3DVector@@ABV2@ABVC2DVector@@M@Z	closed	
 309	528	00a43b20	?_M_insert_overflow@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@IAEXPAVCLipSyncDataBankEntry@@ABV3@ABU__false_type@2@I_N@Z	open	_M_insert_overflow
@@ -1624,7 +1624,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1821	c607	0082a890	?AddMarker@CMiniMapDisplay@@QAEXABVCThing@@J@Z	closed	
 1826	c609	009e1e10	?GFVXToAX@@YIMM@Z	closed	
 1827	c609	009e1e40	?GFVYToAY@@YIMM@Z	closed	
-1828	c609	0048f1f4	?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z	partial	Draw2DText
+1828	c609	0048f1f4	?Draw2DText@CSubtitleRenderer@@AAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NMM4@Z	closed	
 1829	c609	00438570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	partial	?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ || ?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ || ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ || ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ || PeekGuiDef
 1830	c609	0056ff3d	?GetTCHeroExperience@CTCInventoryExperience@@AAEPAVCTCHeroExperience@@XZ	partial	?GetTCHeroExperience@CTCInventoryExperience_Methods@@QAEPAUCTCHeroExperience_Calls@@XZ
 1831	c609	0056ffc5	?GetTCInventoryAbilities@CTCInventoryExperience@@AAEPAVCTCInventoryAbilities@@XZ	partial	?GetTCInventoryAbilities@CTCInventoryExperience_Methods@@QAEPAUCTCInventoryAbilities_Calls@@XZ
@@ -7911,7 +7911,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10017	land1115gb	00813d00	?FrameUpdate@CTCBoastingPodium@@UAEXXZ	closed	
 10018	land1115gb	00842c70	??0CCreatureAction_ShopkeeperGetOut@@QAE@AAVCThingCreatureBase@@PAVCTCShop@@ABVC3DVector@@ABVCRightHandedSet@@J@Z	closed	
 10019	land1115gb	00843670	??0CCreatureAction_ShopkeeperPutAway@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	closed	
-10020	land1115gb	008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	partial	??0CModeScorpionKingVulnerable
+10020	land1115gb	008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	closed	
 10021	land1115gb	0090ebe0	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsValidGossipee@@@@@@@Z	closed	
 10022	land1115gb	00927dd0	??1CCreatureAction_ShopkeeperPutAway@@UAE@XZ	partial	?DestVal_A8_D@@YIXPAUObj@@PAX@Z
 10023	land1115gb	00988290	?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	closed	
@@ -10203,7 +10203,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12934	land1122nf247	008d6a30	?OnActivate@CModeDragonHover@NCreatureMode@@UAEXXZ	no_binding	
 12935	land1122nf247	0073a9f0	?IsHoldWeaponWithBothHands@CModeBase@CTCCreatureModeManager@@UBE_NXZ	partial	IsHoldWeaponWithBothHands
 12936	land1122nf247	00741b60	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z	open	??0CModeDragonHover || ??0CModeDragonHover@@QAE@ABU0@@Z || ??0CModeDragonHover@NCreatureMode@@QAE@PAVCThing@@@Z
-12937	land1122nf247	007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	partial	??0CModeScreamerAggressive
+12937	land1122nf247	007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	closed	
 12939	land1122nf247	006648d0	?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z	closed	
 12946	land1122nf249	00890c80	?EntityUnsheatheMeleeWeapon@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	closed	
 12949	land1122nf249	00b23750	??0CIEngine@@IAE@XZ	closed	

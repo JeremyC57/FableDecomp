@@ -1,0 +1,17 @@
+# leaf ?Alloc@CLookAtFrontInit@CLookAtFront@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??DC3DVector@@QBE?BV0@M@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CSimplePointBase@NCameraModes@@UAE@XZ
+EQ        EQ                 00873a10 a,b,o    strong     102 leaf=y reach=y ??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCCameraModeDef@@@@QBEPBVCCameraModeDef@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@ABEPBVCThingGameObject@@XZ
+NOADDR    NOADDR                    - -        pickany     47 leaf=n reach=n ??0CLookAtFront@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCLookAtFront@NCameraModes@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?GetObservedThing@CGameCameraManager@@QBEPBVCThingGameObject@@XZ

@@ -47,7 +47,7 @@ class CFileInstaller { public:
     unsigned char          _pad34[0x30];
     unsigned long          BufferChunkSize;        // +0x64
     unsigned long          NoBufferChunks;         // +0x68
-    void FreeBuffers();                            // 0x009C5110
+    void ClearBuffers();                           // 0x009C5110
     protected:
     void InitBuffers(unsigned long chunkSize, unsigned long chunkCount);
     public:
@@ -57,7 +57,7 @@ void CFileInstaller::InitBuffers(unsigned long chunkSize, unsigned long chunkCou
 {
     BufferChunkSize = chunkSize;
     NoBufferChunks = chunkCount;
-    FreeBuffers();
+    ClearBuffers();
     BufferChunks.Resize(chunkCount);
     for (unsigned long i = 0; i < chunkCount; ++i)
         BufferChunks.m_pFirst[i].Mem = (unsigned char*)CMemoryAllocator::Allocate(chunkSize, 0);

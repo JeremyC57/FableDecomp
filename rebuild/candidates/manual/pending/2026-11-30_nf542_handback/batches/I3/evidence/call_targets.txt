@@ -1,0 +1,137 @@
+# NF542 item 3 tie-break evidence: call targets of the PDB-build twins (llvm-objdump call lines resolved against ghidra_out/naming_stragglers/<exe>.signatures.tsv, the PDB-named function table of each build). Addresses and names only.
+
+## ego_r.exe 00591d30 DecriminaliseAllKnownCrimes: calls in order
+  0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+  007e8250 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+  007e8250 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+  006b2140 ?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ
+  004450a0 ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ
+  00493650 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+  0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+  006fcc20 ?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+  006fce50 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  006fce50 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  006fcc20 ?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+  006fce50 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  006fce50 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+
+## FableWin.exe 01f48b90 DecriminaliseAllKnownCrimes: calls in order
+  0178fd48 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+  0182238c ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+  01859ce2 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+  01859ce2 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+  018070be ?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ
+  017c8c10 ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ
+  017c1717 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+  017bcd3e ??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NPAPAVCTCHeroOpinionDeedLog@@@Z
+  017f059e ??0CWideString@@QAE@PB_W@Z
+  0181c126 ??0CCharString@@QAE@PBDJ@Z
+  0181c126 ??0CCharString@@QAE@PBDJ@Z
+  01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+  0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+  01822233 ??1CCharString@@QAE@XZ
+  01822233 ??1CCharString@@QAE@XZ
+  01822233 ??1CCharString@@QAE@XZ
+  017ea333 ??1CWideString@@QAE@XZ
+  017e8380 ?begin@?$list@JV?$allocator@J@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@2@XZ
+  0181be1f ??0?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@ABV01@@Z
+  018262a7 ??1?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@XZ
+  0183f374 ?end@?$list@JV?$allocator@J@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@2@XZ
+  0181be1f ??0?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@ABV01@@Z
+  018262a7 ??1?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@XZ
+  0179c75a ??E?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAEAAV01@XZ
+  01829d12 ??9?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QBE_NABV01@@Z
+  01845d87 ??D?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QBEABJXZ
+  0183bcc4 ?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+  017f2236 ??RCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@QBE_NABVCOpinionDeed@@@Z
+  01806132 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  01806132 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  017f1935 ??1?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@XZ
+  017f1935 ??1?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@XZ
+  017e8380 ?begin@?$list@JV?$allocator@J@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@2@XZ
+  0183f374 ?end@?$list@JV?$allocator@J@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@2@XZ
+  017b2ccb ??E?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAEAAV01@XZ
+  01829d12 ??9?$_List_const_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QBE_NABV01@@Z
+  0183d448 ??D?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QBEAAJXZ
+  0183bcc4 ?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+  017f2236 ??RCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@QBE_NABVCOpinionDeed@@@Z
+  01806132 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  01806132 ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  018262a7 ??1?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@XZ
+  018262a7 ??1?$_List_iterator@V?$_List_val@JV?$allocator@J@std@@@std@@@std@@QAE@XZ
+
+## ego_r.exe 00677640 CTCCoopSpirit::SwapToHero: calls in order
+  006b2130 ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  00444ee0 ?GetMainPlayerNumber@CPlayerManager@@QBEJXZ
+  004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+  006b2130 ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  004455d0 ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+  006b2130 ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  00444f10 ?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z
+  006b2130 ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  004453e0 ?InitialisePlayerCharacterAs@CPlayerManager@@QAEXJABVCCharString@@@Z
+  00afa3f0 ??1CCharString@@QAE@XZ
+  006b2130 ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  00444fe0 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+  00493650 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+
+## FableWin.exe 020d73c0 CTCCoopSpirit::SwapToHero: calls in order
+  01795eeb ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  017ac5ec ?GetMainPlayerNumber@CPlayerManager@@QBEJXZ
+  0178fd48 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+  01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+  01811064 ??0C3DVector@@QAE@ABV0@@Z
+  0178fd48 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+  01797d13 ?GetPlayerNumber@CThing@@QBEKXZ
+  01795eeb ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  0182f72b ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+  01795eeb ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  018563fd ?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z
+  01795eeb ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  017e8d71 ?InitialisePlayerCharacterAs@CPlayerManager@@QAEXJABVCCharString@@@Z
+  01822233 ??1CCharString@@QAE@XZ
+  01795eeb ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+  017f0616 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+  017c1717 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+  017df690 ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+  0178fd48 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+  017e6cec ??$GFDebugPDynamicCast@PAVCThing@@PAVCThingPlayerCreature@@@@YIPAVCThingPlayerCreature@@PAVCThing@@PAV0@@Z
+  0179b99a ?GetMaxHealth@CThingPhysical@@QBEMXZ
+  0184b525 ?SetHealth@CThingCreatureBase@@QAEXM@Z
+
+## ego_r.exe 00445560 CPlayerManager::SwapInPlayerToMainPlayer: calls in order
+  00444fe0 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+  004450f0 ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+  00495420 ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z
+
+## ego_r.exe 004455d0 CPlayerManager::UpgradePlayerToMainPlayer: calls in order
+  00444fe0 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z
+  004450f0 ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+  00495420 ?SwitchPlayerCharactersWith@CPlayer@@QAE_NAAV1@@Z
+  00493650 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+  00493650 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+  004cb630 ?Kill@CThing@@QAEX_N@Z
+
+## FableWin.exe 030475e0 CFileInstaller::InitBuffers: calls in order
+  0182a681 ?ClearBuffers@CFileInstaller@@QAEXXZ
+  0184259c ?resize@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEXI@Z
+  01831dc8 ?Allocate@CMemoryAllocator@@SIPAXKK@Z
+  01834177 ??A?$CArray@VCBufferChunk@CFileInstaller@@@@QAEAAVCBufferChunk@CFileInstaller@@I@Z
+
+## ego_r.exe 00b13f30 CFileInstaller::InitBuffers: calls in order
+  00c014b0 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+  00b155f0 ?DeallocateMemory@?$CArray@VCBufferChunk@CFileInstaller@@@@QAEXXZ
+  00c01530 ??1CCriticalSectionLock@@QAE@XZ
+  00b15470 ?resize@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEXI@Z
+  00b463c0 ?Create@CMemoryAllocator@@KIXXZ
+  00b45b80 ?EnterSynchronisation@CMemoryAllocator@@KIXXZ
+  00b467f0 ?InternalAllocate@CMemoryAllocator@@IAEPAXJK_N@Z
+  00b45b90 ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ
+
+## retail (Fable.exe) callers, from rebuild/oracles/reloc_bindings.tsv witnesses (HEAD):
+?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59a0	00684050
+?FreeBuffers@CFileInstaller@@QAEXXZ	009c5110	009c5310
+?Resize@CBufferChunkArray@@QAEXK@Z	009c7850	009c5310
+__imp__GlobalAlloc@8	0143fdd4	009c5310
+  0x0066FF20 has no table line for 0x00449CB0 (untabled; its source calls GetMainPlayerNumber, GetPos, [0x00449CB0], GetSpiritDefName, InitialisePlayerCharacterAs, ~CCharString, GetPlayer, GetPControlledCreature)
+## retail sizes (Fable.exe.signatures.tsv) v Ego_r: 0x009C5110 85 B = Ego_r ClearBuffers 85 B (ResetTotalNumberOfBytesWritten 23 B); 0x00449CB0 99 B (Ego_r Swap 97 / Upgrade 124); 0x006C59A0 60 B (Ego_r Decriminalise 57)

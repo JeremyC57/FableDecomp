@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 0 
+## set 1: 10 objects, duplicates 1 
+  DUP ?ClearBuffers@CFileInstaller@@QAEXXZ plant_009c5110.obj 009c5110.obj;
+## added by set 1: 1
+  NEWDUP ?ClearBuffers@CFileInstaller@@QAEXXZ plant_009c5110.obj 009c5110.obj;

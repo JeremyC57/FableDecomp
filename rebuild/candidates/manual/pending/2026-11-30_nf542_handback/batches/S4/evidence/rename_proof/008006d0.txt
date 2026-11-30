@@ -1,0 +1,26 @@
+SAME ??$SaveValue@E@@YAXPAVCPersistContext@@PBDAAEABE@Z
+SAME ??$SaveValue@VC2DVector@@@@YAXPAVCPersistContext@@PBDAAVC2DVector@@ABV1@@Z
+SAME ??$_Destroy@PAU?$pair@VC2DVector@@E@std@@@std@@YAXPAU?$pair@VC2DVector@@E@0@0@Z
+SAME ??$_Destroy@U?$pair@VC2DVector@@E@std@@@std@@YAXPAU?$pair@VC2DVector@@E@0@@Z
+SAME ??$__destroy@PAU?$pair@VC2DVector@@E@std@@U12@@std@@YAXPAU?$pair@VC2DVector@@E@0@00@Z
+SAME ??$__destroy_aux@PAU?$pair@VC2DVector@@E@std@@@std@@YAXPAU?$pair@VC2DVector@@E@0@0ABU__false_type@0@@Z
+SAME ??0?$_STLP_alloc_proxy@PAU?$pair@VC2DVector@@E@std@@U12@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VC2DVector@@E@std@@@1@PAU?$pair@VC2DVector@@E@1@@Z
+SAME ??0?$_Vector_base@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VC2DVector@@E@std@@@1@@Z
+SAME ??0?$allocator@U?$pair@VC2DVector@@E@std@@@std@@QAE@ABV01@@Z
+SAME ??0?$allocator@U?$pair@VC2DVector@@E@std@@@std@@QAE@XZ
+SAME ??0?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VC2DVector@@E@std@@@1@@Z
+SAME ??0C2DVector@@QAE@MM@Z
+SAME ??0__false_type@std@@QAE@XZ
+SAME ??1?$_STLP_alloc_proxy@PAU?$pair@VC2DVector@@E@std@@U12@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAE@XZ
+SAME ??1?$_Vector_base@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAE@XZ
+SAME ??1?$allocator@U?$pair@VC2DVector@@E@std@@@std@@QAE@XZ
+SAME ??1?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAE@XZ
+SAME ??A?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAEAAU?$pair@VC2DVector@@E@1@I@Z
+SAME ?GetCurrentMapNumber@CThing@@QBEJXZ
+SAME ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+SAME ?IsDead@CThing@@QBE_NXZ
+SAME ?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z
+SAME ?begin@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QAEPAU?$pair@VC2DVector@@E@2@XZ
+SAME ?deallocate@?$allocator@U?$pair@VC2DVector@@E@std@@@std@@QAEXPAU?$pair@VC2DVector@@E@2@I@Z
+SAME ?size@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@QBEIXZ
+# {'SAME': 25}

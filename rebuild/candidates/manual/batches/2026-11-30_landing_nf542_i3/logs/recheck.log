@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00449cb0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00449cb0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00449cb0   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00449cb0   WARN STANDIN_LEAF ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z (catalog CPlayerManager::SwapToHero; names another function)
+00449cb0   RELOCATION_MATCH PASS   SwapToHero
+0066ff20   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0066ff20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0066ff20   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0066ff20   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0066ff20   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0066ff20   WARN RELOC_NAME: ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z -> 00449cb0 labelled 'CPlayerManager::SwapToHero'
+0066ff20   WARN RELOC_NAME: ?InitialisePlayerCharacterAs@CPlayerManager@@QAEXJABVCCharString@@@Z -> 00449b20 labelled 'NUISystem::CSpellContainerList::AddChild'
+0066ff20   RELOCATION_MATCH PASS   SwapToHero
+00684050   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00684050   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00684050   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00684050   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+00684050   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+00684050   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00684050   WARN SHARED_HEADER_AVAILABLE CTCCreatureOpinionOfHero (engine/CTCCreatureOpinionOfHero.h)
+00684050   RELOCATION_MATCH PASS   DecriminaliseAllKnownCrimes
+006c59a0   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+006c59a0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+006c59a0   WARN STANDIN_LEAF ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z (catalog CTCHeroOpinionDeedLog::DecriminaliseDeed; names another function)
+006c59a0   RELOCATION_MATCH PASS   DecriminaliseDeed
+009c5110   WARN SHARED_HEADER_AVAILABLE CCriticalSectionLock (engine/CCriticalSectionLock.h)
+009c5110   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+009c5110   WARN STANDIN_LEAF ?ClearBuffers@CFileInstaller@@QAEXXZ (catalog CFileInstaller::FreeBuffers; names another function)
+009c5110   RELOCATION_MATCH PASS   FreeBuffers
+009c5310   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+009c5310   WARN RELOC_NAME: ?ClearBuffers@CFileInstaller@@QAEXXZ -> 009c5110 labelled 'CFileInstaller::FreeBuffers'
+009c5310   RELOCATION_MATCH PASS   InitBuffers
+
+WINS: 6
+  00449cb0 RELOCATION_MATCH CPlayerManager::?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z
+  0066ff20 RELOCATION_MATCH CTCCoopSpirit::?SwapToHero@CTCCoopSpirit@@AAEXXZ
+  00684050 RELOCATION_MATCH CTCCreatureOpinionOfHero::?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ
+  006c59a0 RELOCATION_MATCH CTCHeroOpinionDeedLog::?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z
+  009c5110 RELOCATION_MATCH CFileInstaller::?ClearBuffers@CFileInstaller@@QAEXXZ
+  009c5310 RELOCATION_MATCH CFileInstaller::?InitBuffers@CFileInstaller@@IAEXKK@Z

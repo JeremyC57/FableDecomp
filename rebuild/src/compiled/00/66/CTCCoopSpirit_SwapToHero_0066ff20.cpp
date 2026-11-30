@@ -2,6 +2,11 @@
 // position, swap the spirit's player slot to the hero, re-initialise the main player's character as its spirit def, put the
 // main player's creature at the spirit's position (physics ResetPosition) and refill the spirit thing's health to its maximum.
 // Leaf: ?SwapToHero@CTCCoopSpirit@@AAEXXZ
+// NF542 (2026-11-30; item 3): binder of 0x00449CB0 (an untabled reference the compiled census found): the row-local
+//   CPlayerManager::SwapToHero(long) respelled to the PDB self ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z with 0x00449CB0 (Ego_r /
+//   FableWin SwapToHero call UpgradePlayerToMainPlayer here; this row's own ?SwapToHero@CTCCoopSpirit@@AAEXXZ is unchanged). Its
+//   GetSpiritDefName declaration takes the PDB `const` (?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z, the agree_pdb self of
+//   0x00449730; a qualifier respell in the row-local model, R522-7): recording this row's pairs must not split 0x00449730 (NF539).
 // Identity: Ego_r.pdb 0x00677640 + FableWin.pdb 0x020D73C0 (?SwapToHero@CTCCoopSpirit@@AAEXXZ, private).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066FF20, length 175 bytes, plain `ret`, 0x10-byte frame (position, the
 //   GetSpiritDefName CCharString temporary).
@@ -45,8 +50,8 @@ class CPlayer { public:
 };
 class CPlayerManager { public:
     long        GetMainPlayerNumber() const;                // 0x00449700
-    void        SwapToHero(long playerNumber);              // 0x00449CB0
-    CCharString GetSpiritDefName(long playerNumber);        // 0x00449730
+    void        UpgradePlayerToMainPlayer(long playerNumber);   // 0x00449CB0
+    CCharString GetSpiritDefName(long playerNumber) const;  // 0x00449730
     void        InitialisePlayerCharacterAs(long playerNumber, const CCharString& defName);   // 0x00449B20
     CPlayer&    GetPlayer(long playerNumber);               // 0x004498C0
 };
@@ -59,7 +64,7 @@ void CTCCoopSpirit::SwapToHero()
 {
     long mainPlayer = GetPlayerManager().GetMainPlayerNumber();
     C3DVector position = ParentThing->GetPos();
-    GetPlayerManager().SwapToHero(GetParentThing().PlayerNumber);
+    GetPlayerManager().UpgradePlayerToMainPlayer(GetParentThing().PlayerNumber);
     GetPlayerManager().InitialisePlayerCharacterAs(mainPlayer, GetPlayerManager().GetSpiritDefName(mainPlayer));
     CThingPlayerCreature* hero = GetPlayerManager().GetPlayer(mainPlayer).GetPControlledCreature();
     hero->PhysicsTC->ResetPosition(position);

@@ -1,0 +1,5 @@
+## set 0: 31 objects, duplicates 0 
+## set 1: 32 objects, duplicates 1 
+  DUP ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z plant_008e5750.obj 008e5750.obj;
+## added by set 1: 1
+  NEWDUP ?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@IBE_NABVCTCPhysicsBase@@@Z plant_008e5750.obj 008e5750.obj;

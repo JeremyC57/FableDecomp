@@ -2827,6 +2827,7 @@ address	set	witnessed_by_other_row	symbol
 00873460	fablewin	n	?IsAutoGoBehind@CSACCombat@NCameraModes@@MBE_NXZ
 00873470	fablewin	n	?GetAutoGoBehindTime@CSACCombat@NCameraModes@@MBEMXZ
 00873480	fablewin	n	?IsDriftToMaxStringLength@CSACCombat@NCameraModes@@MBE_NXZ
+00873a10	fablewin	y	??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
 00873a80	fablewin	y	?IsUseRightStickLookAround@CSimplePointBase@NCameraModes@@UBE_NXZ
 00873ac0	fablewin	n	?GetModeType@CFirstPerson@NCameraModes@@UBE?AW4EMode@2@XZ
 00873ad0	fablewin	n	?IsRaiseUpOnHeroNearby@CFirstPerson@NCameraModes@@UBE_NXZ

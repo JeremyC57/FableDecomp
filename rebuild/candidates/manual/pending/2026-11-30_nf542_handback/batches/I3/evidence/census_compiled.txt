@@ -1,0 +1,6 @@
+== cen_I3
+0092b800 U new ?IsAngry@CTCOnHeroPush@@QBE_NXZ
+# objects 3
+== cen_I2
+0092b800 U new ?IsAngry@CTCOnHeroPush@@QBE_NXZ
+# objects 3

@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given	current_line
+009c5110	?ClearBuffers@CFileInstaller@@QAEXXZ	RELOCATION_MATCH	?ClearBuffers@CFileInstaller@@QAEXXZ	009c5110 | ?FreeBuffers@CFileInstaller@@QAEXXZ | RELOCATION_MATCH | FreeBuffers
+009c5310	?InitBuffers@CFileInstaller@@IAEXKK@Z	RELOCATION_MATCH	?InitBuffers@CFileInstaller@@IAEXKK@Z	009c5310 | ?InitBuffers@CFileInstaller@@IAEXKK@Z | RELOCATION_MATCH | ?InitBuffers@CFileInstaller@@IAEXKK@Z
+00449cb0	?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	RELOCATION_MATCH	?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	-
+0066ff20	?SwapToHero@CTCCoopSpirit@@AAEXXZ	RELOCATION_MATCH	?SwapToHero@CTCCoopSpirit@@AAEXXZ	-
+006c59a0	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	RELOCATION_MATCH	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59a0 | ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z | RELOCATION_MATCH | ?DecriminaliseDeed@CTCHeroOpinionDeedLog
+00684050	?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ	RELOCATION_MATCH	?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ	-

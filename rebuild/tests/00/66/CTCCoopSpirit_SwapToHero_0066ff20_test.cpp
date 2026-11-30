@@ -30,12 +30,12 @@ CThingPlayerCreature* CPlayer::GetPControlledCreature() const { Log("Creature;")
 static CPlayer g_player;
 static long g_swapped = -99, g_initPlayer = -99, g_getPlayer = -99;
 class CPlayerManager { public:
-    long GetMainPlayerNumber() const; void SwapToHero(long n); CCharString GetSpiritDefName(long n);
+    long GetMainPlayerNumber() const; void UpgradePlayerToMainPlayer(long n); CCharString GetSpiritDefName(long n) const;
     void InitialisePlayerCharacterAs(long n, const CCharString& s); CPlayer& GetPlayer(long n);
 };
 long CPlayerManager::GetMainPlayerNumber() const { Log("Main;"); return 2; }
-void CPlayerManager::SwapToHero(long n) { Log("Swap;"); g_swapped = n; }
-CCharString CPlayerManager::GetSpiritDefName(long n) { Log("Name;"); return CCharString(n + 100); }
+void CPlayerManager::UpgradePlayerToMainPlayer(long n) { Log("Swap;"); g_swapped = n; }   // NF542: 0x00449CB0 respelled (item 3)
+CCharString CPlayerManager::GetSpiritDefName(long n) const { Log("Name;"); return CCharString(n + 100); }
 void CPlayerManager::InitialisePlayerCharacterAs(long n, const CCharString& s) { Log("Init;"); g_initPlayer = n + 1000 * ((long)s.PStringData == 102); }
 CPlayer& CPlayerManager::GetPlayer(long n) { Log("Player;"); g_getPlayer = n; return g_player; }
 static CPlayerManager g_manager;

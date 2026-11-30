@@ -1,0 +1,22 @@
+== HEAD CTCOnHeroPush
+         0 | class CTCOnHeroPush
+         0 |   struct CTCBase_007bba50 (primary base)
+         0 |     (CTCBase_007bba50 vftable pointer)
+         4 |     unsigned char[8] _pad04
+        12 |   float DistPushed
+        16 |   float[3] PushDir
+        28 |   long FrameSincePushed
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+== NEW
+         0 | class CTCOnHeroPush
+         0 |   struct CTCBase_007bba50 (primary base)
+         0 |     (CTCBase_007bba50 vftable pointer)
+         4 |     unsigned char[8] _pad04
+        12 |   float DistPushed
+        16 |   float[3] PushDir
+        28 |   long FrameSincePushed
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

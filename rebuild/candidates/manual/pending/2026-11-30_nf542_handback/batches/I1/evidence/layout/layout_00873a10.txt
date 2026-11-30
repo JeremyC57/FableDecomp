@@ -1,0 +1,42 @@
+== HEAD NCameraModes::CSimplePointBase
+         0 | struct NCameraModes::CSimplePointBase
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[160] _body
+       164 |   class C3DVector StartPos
+       164 |     float X
+       168 |     float Y
+       172 |     float Z
+       176 |   class C3DVector Position
+       176 |     float X
+       180 |     float Y
+       184 |     float Z
+       188 |   class C3DVector LookAtPos
+       188 |     float X
+       192 |     float Y
+       196 |     float Z
+       200 |   _Bool AllowLookAround
+           | [sizeof=204, align=4,
+           |  nvsize=204, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CSimplePointBase
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[160] _body
+       164 |   class C3DVector StartPos
+       164 |     float X
+       168 |     float Y
+       172 |     float Z
+       176 |   class C3DVector Position
+       176 |     float X
+       180 |     float Y
+       184 |     float Z
+       188 |   class C3DVector LookAtPos
+       188 |     float X
+       192 |     float Y
+       196 |     float Z
+       200 |   _Bool AllowLookAround
+           | [sizeof=204, align=4,
+           |  nvsize=204, nvalign=4]
+

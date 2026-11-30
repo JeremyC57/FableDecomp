@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 0 
+## set 1: 5 objects, duplicates 1 
+  DUP ?IsAngry@CTCOnHeroPush@@QBE_NXZ plant_007bba50.obj 007bba50.obj;
+## added by set 1: 1
+  NEWDUP ?IsAngry@CTCOnHeroPush@@QBE_NXZ plant_007bba50.obj 007bba50.obj;
