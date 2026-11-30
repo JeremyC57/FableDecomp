@@ -1534,3 +1534,25 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **NF536-4:** 0x00B2AE60 + 0x00B2B9B0 is one unit (NF538 item 2): pk the owner's copy, R491-6 if NEQ, else demote it or NF535-1's form.
   - **At landing:** 0x00950A30 holds. R489-3: an enum comes from its engine header or holds, and the row models `EDragonState` locally,
     although `engine/CAIStateGroup_JackDragon.h` defines it.
+- **NF537 (2026-11-30; coordinator via the advisor):**
+  - **NF537-1: hold, not blocking.** 0x00809210's PDB name `??RCThingFilter_ShotFiredByThing@?A0x<hash>@@QBE_NABVCThing@@@Z` exists and is
+    table-bound, so neither a descriptive name nor an invented named namespace may replace it. Design item (HEADER_QUEUE): measure what
+    cl 13.10.3077 hashes into `?A0x` by compiling a two-line TU at two paths, two basenames and two contents. If the hash follows the
+    path alone, it is a build-layout question, not a row.
+  - **NF537-2: no.** Header changes are add-only; removing the two inline `operator()` bodies of `engine/CThingNoiseFilters.h` goes to the
+    header lane as an opt-in (F537-1), even with one includer (HP29's tempbuf header had one and still took an opt-in).
+  - **NF537-3: yes.** 0x0050EF30 lands in NF535-1's row-carried pick-any form with its four emitters as one unit: all ten emitters read EQ at
+    0x0050EF30 after G2, and a strong owner adds exactly the self as a duplicate (G2 control 2).
+- **NF538 (2026-11-30; coordinator via the advisor):**
+  - **NF538-1: accepted, on two checks.** NF536-4's demote form applies to a strong same-TU copy too (a strong duplicate forces the unit):
+    the owner's object (graded with its catalog flags, `/GS` for 0x00AA8830) differs from HEAD only by that symbol going from defined to
+    undefined, and no T3 line's reason is the removed body (T3 317 concerns 0x00A98AF0's ReadFromFile: pull and restore).
+  - **NF538-2: R1 lands.** NF532-3's test: R1 neither makes `??_GCShape@NShape@@UAEPAXI@Z` a self nor edits 0x007634E0, whose NEQ copy is
+    HEAD debt (DEBT line; F538-1 goes to the next agent below `CF`).
+  - **NF538-3: F3 lands.** `engine/NPlayerGui_CStatBar.h` declares `ClearPrimitiveHandles`, so the respell of 0x0065431D's row-local slot 1
+    is the header's spelling. T3 795 is pulled and restored; HEADER_QUEUE 72 (F536-7) stays queued, with a note.
+  - **0x00B59C70 lands under HP31-1:** the leaf-referenced NEQ InsertGrow copy is HEAD's own and identical HEAD v new; the pk stop is checked
+    by hand, as in HP31's tc_overrides landing. The same rule decides 0x0055EF00 (NF537 held it under R502-2): it goes to the next agent at
+    `CF` and above, to hand back if its copy passes HP31-1.
+  - **Disk-full gates:** both agents ran gates while the disk was at 0 MB, and a census compile that failed to write reads as "no definer".
+    The coordinator re-runs the censuses behind a table change or a new pick-any self before landing.
