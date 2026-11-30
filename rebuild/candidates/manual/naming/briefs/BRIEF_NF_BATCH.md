@@ -1728,3 +1728,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     allowed. Rows a third agent leaves unprobed go to HOLDS (the F539-5 precedent).
   - **B1 (0x0084CF60):** named by NF539-1's elimination test and by (b): the proven SetRightStickLookAround writes RightStickVector at
     +0x90, and Ego_r's layout places LeftStickVector right after it, which is where the row writes (+0x98).
+  - **NF553-1 slot-label control (coordinator, 2026-11-30): run on CGameScriptInterface's vftable 0x01260F0C (918 slots).**
+    - **Whole table:** of the 851 slots whose target is agree_pdb, 850 carry a label equal to the target's name. The one exception is
+      slot 0's `??_E` / `??_G` twin, which the tracker treats as equal. So the label table is not shifted as a whole.
+    - **The three rtti_conflict rows (0x00890040, 0x00891AC0, 0x00891BB0):** each defines a name that is already the proven self of a
+      neighbouring slot's target (0x0088FF30, 0x00891B20, 0x00891BF0), so their current names break one address, one name.
+    - **The labels are contradicted locally by the bodies.** 0x00891AC0 takes (CTimer, CCharString, float) like its neighbour
+      AddQuestInfoTimer, while its label AddQuestInfoBar takes seven parameters (FSE manifest and PDB). So neither name is proven.
+    - **Ruling:** a vftable slot label is not a second source on its own; most of the 850 agreeing slots were named from those labels.
+      - A slot-named row (an rtti_identified self with no other evidence) needs a body or signature check as well: argument bytes
+        (`ret N`), the FSE manifest's parameters, or a callee.
+      - The three rows go to identity research (HOLDS).
+      - NF553's 16 `_Methods` virtual class moves stay held until each has that second check.
