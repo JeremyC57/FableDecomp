@@ -982,3 +982,9 @@ the scratch volume was full (0 MB); the coordinator re-ran their table-change an
 cleared the `work/` dirs of 130 landed agents with `clean.py` (21 GB -> 37 GB free). T3 lines 349 / 376 / 1199 were pulled and restored.
 Departures recorded: NF537 one `cp` to /dev/stdout, one `sleep 0`, one shell `&` chain; NF538 one read-only `pgrep -f`. NF539 (`CF` and
 above) and NF540 (below `CF`) started, screening until HEAD moves.
+
+**NF538 landed** (2026-11-30, NF538-1..3): 18 rows; agree_pdb 32,241 -> 32,256 (exactly 15 moves). Strong same-TU owner copies are
+demoted to the header declaration when the owner's object loses only that definition (0x00AA8830, checked with `/GS`). 0x00B59C70 landed
+under HP31-1 after an objdump compare; P4's witness was run by hand. 0x00645F8D's registered guess gave way to its PDB name
+(descriptive_names line 251 removed). NF538's scan shows the tracker cannot flag a registered guess over a PDB name; its 37 leads went to
+NF539 / NF540.
