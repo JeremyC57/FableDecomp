@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0049e740	ACCEPT	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ	?DeleteCheckPointSave@CWorld@@SIXXZ	R1 NF512 F511-1: self respell, the stand-in CWorld_Methods scope replaced by engine/CWorld.h CWorld (retail branch FABLE_RETAIL_CWORLD + the landed opt-in FABLE_RETAIL_CWORLD_QUEST_COMPLETION_SAVE_PASS26, which declares the public static FABLE_FASTCALL member; Ego_r + FableWin ?DeleteCheckPointSave@CWorld@@SIXXZ); the local CWideString / operator+ copies go for fable_string.h (same out-of-line spellings); objgate ALL_EQ under the rename

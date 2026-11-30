@@ -1,0 +1,1 @@
+R1: NF512 F511-1: 0x0049E740's self moves from the stand-in CWorld_Methods scope onto engine/CWorld.h's CWorld (retail branch + the landed PASS26 opt-in declaration), ?DeleteCheckPointSave@CWorld@@SIXXZ (Ego_r + FableWin)

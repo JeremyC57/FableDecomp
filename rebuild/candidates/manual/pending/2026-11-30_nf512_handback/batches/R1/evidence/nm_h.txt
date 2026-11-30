@@ -1,0 +1,13 @@
+         U ??1CWideString@@QAE@XZ
+00000000 T ??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ
+         U ??H@YI?AVCWideString@@ABV0@PBG@Z
+00000000 R ??_C@_17OLAMNCLH@?$AA?4?$AAh?$AAs?$AA?$AA@
+00000000 T ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
+         U ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+00000000 T ?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ
+         U ?Get@CUserProfileManager@@SIAAV1@XZ
+         U ?GetAutoSaveCheckPointPathName@CUserProfileManager@@QBE?AVCWideString@@XZ
+         U ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+         U ?PathExists@CAFile@@SI_NABVCWideString@@@Z
+00600c05 a @comp.id
+00000001 a @feat.00

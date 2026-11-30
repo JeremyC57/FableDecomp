@@ -1,0 +1,6 @@
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00ca3ef0   RELOCATION_MATCH PASS   vorbis_invsq2explook
+
+WINS: 1
+  00ca3ef0 RELOCATION_MATCH libvorbis::@vorbis_invsq2explook@4

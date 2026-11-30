@@ -188,6 +188,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-29 | HP17 | header lane / 3 | 1 (+4 rows no move) | GetSubDef pilot lands (0x007086F0 closes); NPlayerGui_CDrawStatUpdates.h + 3 rows; TransferIn held on shared-header debt (RHP17-2, HP18) |
 | 2026-11-30 | NF511 | 8 / 9 / 12 | 0 (6 rows landed) | 0x0049E740 datum read; lsp.c vorbis_ftoi Option S unit (4 thin rows, driver retired); destructor census: no no-header class, destructor letters move to the header lane |
 | 2026-11-30 | HP18 | header lane / 3 | 3 (+1 narrowing) | TransferIn<float> on shared headers with the owner respell (3 close); CDrawStatUpdates 0x00439070 + 0x0064DD4D slot; AddRenownChange narrows (binder held, RHP18-4); CCreatureDef owner waits on 34 NEQ copies |
+| 2026-11-30 | NF512 | 8 / 9 / 12 | 1 | 0x00CA3EF0 lsp.c thin row; 0x0049E740 respelled to CWorld (scoped census R512-1); 0x00693EF0 identity: ~CCreatureActionBase, not a fold (header-lane family) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

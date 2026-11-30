@@ -1,0 +1,1 @@
+S2 expected tracker move, stated before the run: 0 status changes, 0 changed recs, 0 new splits (0x00CA3EF0's self is unchanged and already one spelling).

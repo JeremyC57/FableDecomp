@@ -1,0 +1,8 @@
+address	verdict	symbol	target	other_witnesses
+0049e740	REPRODUCED	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4bc0	
+0049e740	REPRODUCED	?GetAutoSaveCheckPointPathName@CUserProfileManager@@QBE?AVCWideString@@XZ	00408040	
+0049e740	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+0049e740	sidecar	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
+0049e740	sidecar	?Get@CUserProfileManager@@SIAAV1@XZ	0040d2a0	005963db
+0049e740	sidecar	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	013caa28	004a5a40
+0049e740	sidecar	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230	0049d4e0

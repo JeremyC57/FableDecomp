@@ -1,0 +1,1 @@
+S2: NF512 item 2 (R511-5): 0x00CA3EF0 vorbis_invsq2explook joins the landed lsp.c Option S unit (owner 0x00CA4570) as its fifth thin row; the owner already defines the body (HEAD LNK4006 duplicate), so the owner is not edited

@@ -1,5 +1,5 @@
 // CWorld::DeleteCheckPointSave() -- delete the check-point auto-save: when the profile's check-point save path exists, delete it through the drive manager, then delete its ".hs" companion file when that exists too (static)
-// Leaf: ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
+// Leaf: ?DeleteCheckPointSave@CWorld@@SIXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0049E740, 114 bytes, plain `ret` (static __fastcall, no arguments).
 //   PDB name ?DeleteCheckPointSave@CWorld@@SIXXZ.
@@ -15,15 +15,13 @@
 // Shape: two named CWideString locals (the path, then path + L".hs" in the inner scope, destroyed before the path);
 //   the counted pointer's object is read per call (`mov ecx,[13CAA28h]`), the path argument pushed around it.
 // Label correction: catalogued as `_global::DeleteCheckPointSave`; the PDB places it on CWorld (static).
+// NF512 (F511-1): the self is defined on the shared header's CWorld (the retail branch's landed PASS26 opt-in declares
+//   `static void FABLE_FASTCALL DeleteCheckPointSave();`, Ego_r.pdb / FableWin.pdb ?DeleteCheckPointSave@CWorld@@SIXXZ), so the
+//   stand-in CWorld_Methods scope goes; that branch brings fable_string.h, whose CWideString / operator+(const CWideString&,
+//   const wchar_t*) replace the row's local copies (the same out-of-line 0x0099B510 / 0x0099BF30 spellings).
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_QUEST_COMPLETION_SAVE_PASS26
 #include "engine/CWorld.h"
-
-typedef unsigned short wchar16;                    // wchar_t under the era defaults
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);         // 0x0099B720
-    ~CWideString();                                // 0x0099B510
-};
-CWideString __fastcall operator+(const CWideString& left, const wchar16* right);       // 0x0099BF30
 
 class CAFile { public:
     static bool __fastcall PathExists(const CWideString& path);                        // 0x00999230
@@ -47,16 +45,12 @@ class CDriveManager { public:
 
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"   // CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass 0x013CAA28
 
-struct CWorld_Methods : CWorld {
-    static void __fastcall DeleteCheckPointSave();
-};
-
-void __fastcall CWorld_Methods::DeleteCheckPointSave()
+void FABLE_FASTCALL CWorld::DeleteCheckPointSave()
 {
     CWideString path = CUserProfileManager::Get().GetAutoSaveCheckPointPathName();
     if (CAFile::PathExists(path)) {
         CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFileW(path);
-        CWideString hsPath = path + (const wchar16*)L".hs";
+        CWideString hsPath = path + L".hs";
         if (CAFile::PathExists(hsPath))
             CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFileW(hsPath);
     }

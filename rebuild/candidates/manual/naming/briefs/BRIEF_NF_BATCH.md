@@ -1027,3 +1027,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     is HEAD-identical. Its unit lands as a narrowing.
   - **RHP18-5:** RHP13-2's "identical" means no linkage-visible difference. An llvm-nm diff where only `$L<digits>` names differ, at
     the same section, value and class, counts as identical.
+- **NF512 (2026-11-30; coordinator via the advisor):**
+  - **R512-1:** a respell's new-spelling census may be scoped to the member's text namers (RHP14-5) on a recall control:
+    - rebuild/include has declarations only, with no inline body and no macro that calls the member;
+    - the coordinator's own grep over rebuild/src and rebuild/tests gives exactly the namer list;
+    - every reloc_bindings witness of either spelling is in that list.
+
+    A miss means R508-2's census.
+  - **R512-2:** a static member (`SI`, no `this`) that moves from a flat branch to the shared header's retail branch passes the layout
+    gate when its object is ALL_EQ. Count the fields that exist in one branch only, in the README.
+  - **R512-3:** the 0x00693EF0 family is header-lane work, one destructor class per unit, under the existing destructor gates
+    (R507-2, R508-3, R511-2), so `??_7` emission needs no new ruling.
+    - Read each binder's landed self first: vftable slot 0 suggests `??_G` rows with the destructor inlined, not C3's shape.
+    - A one-source class identity (0x008ABAA0) goes last and needs a second source (the vftable its body stores, or its caller's slot
+      in rtti-vtables-full.tsv).

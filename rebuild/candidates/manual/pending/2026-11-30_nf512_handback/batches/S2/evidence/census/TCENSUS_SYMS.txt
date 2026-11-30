@@ -1,0 +1,6 @@
+_vorbis_ftoi@8
+@vorbis_coslook@4
+@vorbis_invsqlook@4
+@vorbis_invsq2explook@4
+@vorbis_fromdBlook@4
+@vorbis_lsp_to_curve@32

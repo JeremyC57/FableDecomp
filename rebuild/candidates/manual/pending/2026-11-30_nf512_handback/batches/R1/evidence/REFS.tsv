@@ -1,0 +1,3 @@
+symbol	status	addresses	locked_not_compiled
+?DeleteCheckPointSave@CWorld_Methods@@SIXXZ	NONE		
+?DeleteCheckPointSave@CWorld@@SIXXZ	REFS	004a0cd0,004b1d30	

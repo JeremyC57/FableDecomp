@@ -1,0 +1,10 @@
+S2 definer link (RHP8-6 / R509-1 gate), stated before the run (NF512, 2026-11-30), one object per TU (deflink504 explicit set, F511-4):
+- HEAD set (6): the owner TU 0x00CA4570 (HEAD object; at HEAD the four thin rows are the same TU, so one object stands for them), the
+  standalone 0x00CA3EF0 row, the floor0 callers 0x00CA36E0 / 0x00CA39C0, the vorbisfile owners 0x00C8BB20 / 0x00C8BEE0. This is NF511
+  L1's new-side set, so HEAD duplicates are expected = L1's measured 9: 0x00CA3EF0's `@vorbis_invsq2explook@4` LNK4006 against the
+  owner + the eight HEAD ov_* duplicates between the two vorbisfile rows.
+- New set (5): the new 0x00CA3EF0 thin object (= the whole owner TU, objsec OTHER_SAME v the owner) + the same four. Expected 8
+  duplicates: exactly the `@vorbis_invsq2explook@4` line goes; no unresolved or definer change (`@vorbis_lsp_to_curve@32` resolves to
+  the TU object on both sides; `_vorbis_ftoi@8` external in the TU only, `t` in the vorbisfile owners).
+- Plant (R504-8): the HEAD owner object beside the new set. Its strong external definitions: 6 (`_vorbis_ftoi@8`, `@vorbis_coslook@4`,
+  `@vorbis_invsqlook@4`, `@vorbis_invsq2explook@4`, `@vorbis_fromdBlook@4`, `@vorbis_lsp_to_curve@32`). Expected 8 -> 14.

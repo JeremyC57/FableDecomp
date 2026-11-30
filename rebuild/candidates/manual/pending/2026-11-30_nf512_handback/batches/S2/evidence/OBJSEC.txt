@@ -1,0 +1,47 @@
+## thin 00ca3ef0 (new) v owner 00ca4570 (HEAD, unchanged)
+LEAF A @vorbis_invsq2explook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 8}
+LEAF B @vorbis_invsq2explook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 8}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0
+## HEAD standalone 00ca3ef0 v new thin 00ca3ef0
+LEAF A @vorbis_invsq2explook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 8}
+LEAF B @vorbis_invsq2explook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 8}
+ADDED   ('COMDAT', '@vorbis_coslook@4', '.text') size=71
+ADDED   ('COMDAT', '@vorbis_fromdBlook@4', '.text') size=81
+ADDED   ('COMDAT', '@vorbis_invsqlook@4', '.text') size=77
+ADDED   ('COMDAT', '@vorbis_lsp_to_curve@32', '.text') size=398
+ADDED   ('COMDAT', '__real@00000000', '.rdata') size=4
+ADDED   ('COMDAT', '__real@3f000000', '.rdata') size=4
+ADDED   ('COMDAT', '__real@3f800000', '.rdata') size=4
+ADDED   ('COMDAT', '__real@3fe0000000000000', '.rdata') size=8
+ADDED   ('COMDAT', '__real@40445f3071e2c65e', '.rdata') size=8
+ADDED   ('COMDAT', '__real@40490fdb', '.rdata') size=4
+ADDED   ('COMDAT', '__real@42000000', '.rdata') size=4
+ADDED   ('COMDAT', '__real@42800000', '.rdata') size=4
+ADDED   ('COMDAT', '__real@c1000000', '.rdata') size=4
+ADDED   ('COMDAT', '_vorbis_ftoi@8', '.text') size=15
+ADDED   ('SEC', '.text', 1) size=1
+ADDED   ('SEC', '.text', 2) size=1
+DRECTVE - [] + []
+SYM+ DEF @vorbis_coslook@4
+SYM+ DEF @vorbis_fromdBlook@4
+SYM+ DEF @vorbis_invsqlook@4
+SYM+ DEF @vorbis_lsp_to_curve@32
+SYM+ DEF __real@00000000
+SYM+ DEF __real@3f000000
+SYM+ DEF __real@3f800000
+SYM+ DEF __real@3fe0000000000000
+SYM+ DEF __real@40445f3071e2c65e
+SYM+ DEF __real@40490fdb
+SYM+ DEF __real@42000000
+SYM+ DEF __real@42800000
+SYM+ DEF __real@c1000000
+SYM+ DEF _vorbis_ftoi@8
+SYM+ UND _COS_LOOKUP
+SYM+ UND _FROMdB2_LOOKUP
+SYM+ UND _FROMdB_LOOKUP
+SYM+ UND _INVSQ_LOOKUP
+SYM+ UND __imp__frexp
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_DIFF n=16 symdelta=19

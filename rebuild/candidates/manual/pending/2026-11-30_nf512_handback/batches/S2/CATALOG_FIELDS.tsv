@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+S2	00ca3ef0	CompilerFlags	-	/O2 /Oy /W3 /O2 /Oy /QIfist	Option S thin member: one object, one flag set (the owner 0x00CA4570 flags, character for character; s_unit_check); Module already libvorbis

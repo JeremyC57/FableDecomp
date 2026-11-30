@@ -1,0 +1,12 @@
+R1 definer link (RHP8-6), stated before the run (NF512, 2026-11-30):
+- Set, one object per TU: the unit's row (HEAD: the HEAD 0x0049E740 object; new: the new object) + the two landed binders of the new
+  spelling 0x004A0CD0 / 0x004B1D30 (HEAD objects from the census tc_R1c, unchanged on both sides). No other landed row's Leaf is
+  ?DeleteCheckPointSave@CWorld@@SIXXZ (grep of every row's Leaf line: 0), and the new object gains no other symbol (symbol diff: the
+  self only), so no further definer row is owed.
+- HEAD: ?DeleteCheckPointSave@CWorld@@SIXXZ unresolved (the two binders' UND; nothing in the set defines it); the HEAD self defines
+  the stand-in ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ, which nothing references. Duplicates 0.
+- New: ?DeleteCheckPointSave@CWorld@@SIXXZ resolves to the new 0x0049E740 object; unresolved list shrinks by exactly that symbol;
+  duplicates 0 (0 over HEAD).
+- Plant (R504-8): a second copy of the new 0x0049E740 object. Its strong external definitions: 1 (the self; its other definitions are
+  two pick-any COMDAT functions and one string-literal COMDAT). Expected: duplicates 0 -> 1, the one line naming
+  ?DeleteCheckPointSave@CWorld@@SIXXZ.

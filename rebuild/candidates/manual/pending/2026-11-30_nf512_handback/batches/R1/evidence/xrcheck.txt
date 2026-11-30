@@ -1,0 +1,1 @@
+0049e740	BAD	?DeleteCheckPointSave@CWorld@@SIXXZ -> none	0049e740	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

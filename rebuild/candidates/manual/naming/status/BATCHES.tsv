@@ -911,7 +911,6 @@ T3	standin_alias	CGamePlayerInterface	5	5	engine/CGamePlayerInterface.h	00445920
 T3	standin_alias	CManager	5	5	engine/CManager.h	0041cd89 0041cf1f 0041cf33 0041cf40 006f9b20
 T3	standin_alias	CTCPerceiveThing	5	5	engine/CTCPerceiveThing.h	00643b3b 00744500 00744540 007448b0 00744950
 T3	standin_alias	CUserProfileManager	5	5	engine/CUserProfileManager.h	00548630 00548650 00548690 00548740 0054a570
-T3	standin_alias	CWorld	5	5	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200 0049e740
 T3	standin_alias	GetPBestLeafThing	5	5		0048cb50 0048cbd0 007461c0 00939af0 00982450
 T3	standin_alias	pair	5	8		004d6902 005bc277 00a7faf0 00cb9c20 00cd27b4
 T3	standin_alias	sort_heap	5	5		004cd130 00680e00 0088cea0 009b5bb0 009b5c10
@@ -920,6 +919,7 @@ T3	standin_alias	CConsole	4	4	engine/CConsole.h	009eac80 009eb260 009eb590 009ec
 T3	standin_alias	CPersistTraits	4	4	engine/CPersistTraits.h	00632470 006db0f0 00e1e040 00e38eb0
 T3	standin_alias	CTCHeroRangedAttacks	4	4	engine/CTCHeroRangedAttacks.h	007899e0 00789b00 00789c90 00789e60
 T3	standin_alias	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	005b406d 005b4771 005b4ea8 005b6881
+T3	standin_alias	CWorld	4	4	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200
 T3	standin_alias	(none)	3	5		00401377 00405c10 00864250
 T3	standin_alias	CBusyResourceManager	3	3	engine/CBusyResourceManager.h	00a61880 00a61a80 00a61b10
 T3	standin_alias	CClickable	3	3		0055ac90 0055acf0 0055af60

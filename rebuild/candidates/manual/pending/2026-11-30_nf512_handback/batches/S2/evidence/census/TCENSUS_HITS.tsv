@@ -1,0 +1,10 @@
+00ca4570	sec=7	_vorbis_ftoi@8
+00ca4570	sec=9	@vorbis_coslook@4
+00ca4570	sec=13	@vorbis_invsqlook@4
+00ca4570	sec=17	@vorbis_invsq2explook@4
+00ca4570	sec=19	@vorbis_fromdBlook@4
+00ca4570	sec=25	@vorbis_lsp_to_curve@32
+00ca36e0	sec=0	@vorbis_lsp_to_curve@32
+00ca39c0	sec=0	@vorbis_lsp_to_curve@32
+00c8bb20	sec=36	_vorbis_ftoi@8
+00c8bee0	sec=36	_vorbis_ftoi@8

@@ -1,0 +1,2 @@
+##### 0049e740 ALL_EQ sections=5 renames=?DeleteCheckPointSave@CWorld_Methods@@SIXXZ -> ?DeleteCheckPointSave@CWorld@@SIXXZ
+

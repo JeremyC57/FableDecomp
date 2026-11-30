@@ -1,0 +1,6 @@
+00ca3ef0 genuine genuine SAME
+00ca4570 retail_asm retail_asm SAME (unchanged text; the unit row set gains 0x00CA3EF0 only)
+00ca3b10 retail_asm retail_asm SAME (unchanged text; the unit row set gains 0x00CA3EF0 only)
+00ca3e50 genuine genuine SAME (unchanged text; the unit row set gains 0x00CA3EF0 only)
+00ca3ea0 genuine genuine SAME (unchanged text; the unit row set gains 0x00CA3EF0 only)
+00ca3f00 genuine genuine SAME (unchanged text; the unit row set gains 0x00CA3EF0 only)

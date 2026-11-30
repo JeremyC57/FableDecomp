@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00ca3ef0	ACCEPT	@vorbis_invsq2explook@4	@vorbis_invsq2explook@4	S2 NF512 R511-5: Option S thin row of 0x00CA4570 (kind S), the fifth thin member of the landed lsp.c unit; the row includes the owner TU (which already defines the body: the HEAD LNK4006 duplicate goes), self unchanged; CatalogFields CompilerFlags = the owner's

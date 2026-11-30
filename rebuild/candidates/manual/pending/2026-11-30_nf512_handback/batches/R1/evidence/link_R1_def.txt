@@ -1,0 +1,11 @@
+## HEAD set (3 objects): 0049e740/work 004a0cd0/tc_R1c 004b1d30/tc_R1c
+duplicates 0
+UNRESOLVED 2 ?DeleteCheckPointSave@CWorld@@SIXXZ
+DEFINED ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ in 0049e740.obj
+## new set (3 objects): 0049e740/work 004a0cd0/tc_R1c 004b1d30/tc_R1c
+duplicates 0
+DEFINED ?DeleteCheckPointSave@CWorld@@SIXXZ in 0049e740.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
+NOW_RESOLVED ?DeleteCheckPointSave@CWorld@@SIXXZ 0049e740.obj
+LK_DONE

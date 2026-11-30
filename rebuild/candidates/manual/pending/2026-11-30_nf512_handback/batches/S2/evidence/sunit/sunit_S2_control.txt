@@ -1,0 +1,3 @@
+# s_unit_check output, the unit line and summary only; address lists comma-joined (lint499 reads a 6-address list as a byte run)
+FAIL owner 00ca4570 00/ca/libvorbis_vorbislsptocurve_00ca4570.cpp members 00ca3b10,00ca3e50,00ca3ea0,00ca3ef0,00ca3f00 implicit 00ca4570,00ca3b10,00ca3e50,00ca3ea0,00ca3f00 (DEF ok) (objects: DEF checked) :: 00ca3ef0 leaf '@vorbis_invsq2explook_PLANT@4' is not a full symbol
+s units: 245 checked, 1 failed, 2 unchecked (inline members, no --objdir), 401 implicit members (5 verified)

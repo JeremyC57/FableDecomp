@@ -349444,6 +349444,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_vorbisinvsq2explook_00ca3ef0.cpp'
         TestSource = '00/ca/libvorbis_vorbisinvsq2explook_00ca3ef0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /QIfist'
         PassPattern = '00ca3ef0_TEST PASS'
     }
     [pscustomobject]@{

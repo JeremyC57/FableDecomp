@@ -2266,7 +2266,7 @@ address	symbol	status	leaf_given
 0049e350	?DrawGetEnvironment@CWorld@@QAEPBVCIDrawEnvironment@@XZ	MATCH	DrawGetEnvironment
 0049e370	?UpdateEnvironmentCameraPos@CWorld@@IAEXABVC3DVector@@@Z	RELOCATION_MATCH	?UpdateEnvironmentCameraPos@CWorld@@IAEXABVC3DVector@@@Z
 0049e620	?InitMeshBank@CWorld@@IAE_NXZ	RELOCATION_MATCH	?InitMeshBank@CWorld@@IAE_NXZ
-0049e740	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ	RELOCATION_MATCH	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
+0049e740	?DeleteCheckPointSave@CWorld@@SIXXZ	RELOCATION_MATCH	?DeleteCheckPointSave@CWorld@@SIXXZ
 0049e7c0	?AutoSave_StartProgress@@YAXXZ	RELOCATION_MATCH	AutoSave_StartProgress
 0049e9f0	?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ	RELOCATION_MATCH	IsDisplayingMiniMapOnRegionLoad
 0049ea40	?IsCreatureGenerationEnabled@CWorld@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	IsCreatureGenerationEnabled
@@ -28642,3 +28642,4 @@ address	symbol	status	leaf_given
 00ca4570	@vorbis_lsp_to_curve@32	RELOCATION_MATCH	@vorbis_lsp_to_curve@32
 00439070	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 0064dd4d	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+00ca3ef0	@vorbis_invsq2explook@4	RELOCATION_MATCH	@vorbis_invsq2explook@4

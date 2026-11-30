@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+0049e740	10	7	FAIL X self   split_fixable    ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ   [landed: ?DeleteCheckPointSave@CWorld@@SIXXZ] | FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CWorld_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE

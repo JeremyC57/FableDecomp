@@ -1,0 +1,9 @@
+changed recs 1
+0049e740 fix 'standin_alias' -> 'other'
+0049e740 n_spellings 2 -> 1
+0049e740 names ['?DeleteCheckPointSave@CWorld@@SIXXZ', '?DeleteCheckPointSave@CWorld_Methods@@SIXXZ'] -> ['?DeleteCheckPointSave@CWorld@@SIXXZ']
+0049e740 self_leaf '?DeleteCheckPointSave@CWorld_Methods@@SIXXZ' -> '?DeleteCheckPointSave@CWorld@@SIXXZ'
+0049e740 spellings '?DeleteCheckPointSave@CWorld@@SIXXZ (004a0cd0) || ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ (self)' -> '?DeleteCheckPointSave@CWorld@@SIXXZ (004a0cd0,self)'
+0049e740 status 'split_fixable' -> 'agree_pdb'
+0049e740 tier 'T3' -> ''
+013caa28 split_fixable 2 | split_fixable 2 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A (004a5a40) || ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A (009a60d0)

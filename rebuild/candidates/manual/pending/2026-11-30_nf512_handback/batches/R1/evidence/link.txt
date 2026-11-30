@@ -1,0 +1,9 @@
+## HEAD set (1 objects): 0049e740/work
+duplicates 0
+DEFINED ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ in 0049e740.obj
+## new set (1 objects): 0049e740/work
+duplicates 0
+DEFINED ?DeleteCheckPointSave@CWorld@@SIXXZ in 0049e740.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
+LK_DONE

@@ -1,0 +1,42 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/41/CMainGameComponent_AddGameEvent_0041649c.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_IsDiskSpaceForSaveGame_0049d4b0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_EventIsWorldEvent_0049d8c0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_PostLoadInit_0049d970.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_ProcessEvent_0049d980.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_ConvertWorldToStaticMapPath_0049ddd0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_ConvertWorldToISMThingyPath_0049dec0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_DrawGetWorldMap_0049e1a0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_GetThingManager_0049e1b0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_PeekThingManager_0049e1c0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_ReceiveLocalEvent_0049e1d0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_GetChecksum_0049e200.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_LoadWorldFromFile_0049e220.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_DeleteCheckPointSave_0049e740.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_ConsoleSetFreeCameraPos_0049ed30.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CWorld_GetWorldMap_004ae8b0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CWorld_PeekWorldMap_004ae8c0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/91/CAIStateGroupKidWanderNearKids_IsRunnable_00914c60.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4a/CWorld_AutoSaveQuestStart_004a0cd0.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/4b/CQuestManager_SetQuestAsCompleted_004b1d30.cpp
+PRE_DONE
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/49/CWorld_ConvertWorldToQuestPath_0049d770.cpp
+PRE_DONE

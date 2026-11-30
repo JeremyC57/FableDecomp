@@ -661,3 +661,15 @@ opt-ins; agree_pdb 31,903 -> 31,906.
   1. 0x00686240's copy;
   2. the 0x0057D8BE LowerBound copy and binder unit;
   3. 0x0043B570 with the implicit-destructor rows.
+
+**NF512 landed** (2026-11-30; `batches/2026-11-30_landing_nf512_{s2,r1}/`, rulings R512-1..3): 2 rows; agree_pdb 31,906 -> 31,907.
+- **S2:** 0x00CA3EF0 is the lsp.c unit's fifth thin row. s_unit_check reads 245 / 0 failed / 0 unchecked, and purity has 0 moves.
+- **R1:** 0x0049E740's self is respelled to `?DeleteCheckPointSave@CWorld@@SIXXZ` (both PDB sets) under R512-1's scoped census with a
+  recall control. 0x0049E740 closes.
+- **Identity table:** 0x00693EF0 is `??1CCreatureActionBase@@UAE@XZ`, not a fold, and its 9 binders are base-destructor calls. The
+  family is header-lane work, one destructor class per unit (R512-3).
+- **F512-3:** the `@floor0_inverse2@16` link duplicate (0x00CA36E0 v 0x00CA39C0) predates NF511 and gets a HOLDS line.
+- **NF513 launched** (beside HP19):
+  1. the CCreatureAction family census (table);
+  2. the r449d NEQ count on the 68 rows;
+  3. 0x006AFDE0's GetAirResistance `QAE` -> `QBE` respell.

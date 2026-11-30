@@ -1,0 +1,4 @@
+# leaf ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
+# leaf ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ

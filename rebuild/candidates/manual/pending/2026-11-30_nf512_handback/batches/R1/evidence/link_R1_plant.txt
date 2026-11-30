@@ -1,0 +1,9 @@
+## HEAD set (3 objects): 0049e740/work 004a0cd0/tc_R1c 004b1d30/tc_R1c
+duplicates 0
+DEFINED ?DeleteCheckPointSave@CWorld@@SIXXZ in 0049e740.obj
+## new set (4 objects): 0049e740/work 004a0cd0/tc_R1c 004b1d30/tc_R1c d/plant_R1
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: static void __fastcall CWorld::DeleteCheckPointSave(void)" (?DeleteCheckPointSave@CWorld@@SIXXZ) already defined in 0049e740.obj; second definition ignored
+DEFINED ?DeleteCheckPointSave@CWorld@@SIXXZ in 0049e740.obj
+## diff HEAD -> new
+LK_DONE
