@@ -1,0 +1,21 @@
+graded False ?IsMember@CTCCreatureGroup@@QBE_NPBVCThing@@@Z -> ?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+leaf_raw_equal True leaf_masked_equal True 76 76
+DEF ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@AB_K@Z - -> pickany/code
+DEF ??$find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@1@AB_K@Z - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z - -> pickany/code
+DEF ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??R?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@QBEAB_KABU?$pair@$$CB_KVCGroupMemberData@@@1@@Z - -> pickany/code
+DEF ??R?$less@_K@std@@QBE_NAB_K0@Z - -> pickany/code
+DEF ?GetUniqueID@CThing@@QBE_KXZ - -> pickany/code
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+DEF ?IsMember@CTCCreatureGroup@@QBE_NPBVCThing@@@Z strong/code -> -
+DEF ?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z - -> strong/code
+DEF ?_M_root@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@XZ - -> pickany/code
+DEF ?_S_key@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAB_KPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z - -> pickany/code
+DEF ?_S_left@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_right@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_value@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAU?$pair@$$CB_KVCGroupMemberData@@@2@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z - -> pickany/code
+DEF ?end@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ - -> pickany/code
+DEF ?find@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@AB_K@Z - -> pickany/code
+UND ?FindNode@CGroupMemberMap@@QBEPAUSMemberNode@@AB_K@Z head -

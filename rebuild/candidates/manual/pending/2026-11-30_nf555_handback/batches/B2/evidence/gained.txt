@@ -1,0 +1,26 @@
+006d4db0.obj GAINED ??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z -
+006d4db0.obj GAINED ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 0041c780:binding 0041c780:self_leaf
+006d4db0.obj GAINED ??9_List_iterator_base@std@@QBE_NABU01@@Z 0041c7c0:binding 0041c7c0:self_leaf
+006d4db0.obj GAINED ??D?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThingAICreature@@@@XZ -
+006d4db0.obj GAINED ??E?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAU01@XZ -
+006d4db0.obj GAINED ?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z 006d4db0:binding
+006d4db0.obj GAINED ?_M_incr@_List_iterator_base@std@@QAEXXZ 0041c7a0:binding 0041c7a0:self_leaf
+006d4db0.obj GAINED ?begin@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ -
+006d4db0.obj GAINED ?end@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ -
+00812f20.obj GAINED ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@AB_K@Z 00812790:binding
+00812f20.obj GAINED ??$find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@1@AB_K@Z -
+00812f20.obj GAINED ??0?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z -
+00812f20.obj GAINED ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z 0041c830:binding
+00812f20.obj GAINED ??R?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@QBEAB_KABU?$pair@$$CB_KVCGroupMemberData@@@1@@Z -
+00812f20.obj GAINED ??R?$less@_K@std@@QBE_NAB_K0@Z 00526120:binding 00526120:self_leaf
+00812f20.obj GAINED ?GetUniqueID@CThing@@QBE_KXZ -
+00812f20.obj GAINED ?IsDead@CThing@@QBE_NXZ -
+00812f20.obj GAINED ?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z 00812f20:binding
+00812f20.obj GAINED ?_M_root@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@XZ -
+00812f20.obj GAINED ?_S_key@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAB_KPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z -
+00812f20.obj GAINED ?_S_left@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z -
+00812f20.obj GAINED ?_S_right@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@PAU32@@Z -
+00812f20.obj GAINED ?_S_value@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@KIAAU?$pair@$$CB_KVCGroupMemberData@@@2@PAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@Z -
+00812f20.obj GAINED ?end@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ -
+00812f20.obj GAINED ?end@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@XZ -
+00812f20.obj GAINED ?find@?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Const_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@2@AB_K@Z -

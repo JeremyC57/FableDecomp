@@ -1,0 +1,6 @@
+graded False ?CreateScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVC2DBoxI@@@Z -> ?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z
+leaf_raw_equal True leaf_masked_equal True 142 142
+DEF ?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z - -> strong/code
+DEF ?CreateScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVC2DBoxI@@@Z strong/code -> -
+UND ??0CScriptedMapBrush@@QAE@ABVC2DBoxI@@@Z head -
+UND ??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z - new

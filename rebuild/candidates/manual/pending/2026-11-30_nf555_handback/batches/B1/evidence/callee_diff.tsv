@@ -1,0 +1,5 @@
+address	change	symbol	target
+0066ea46	gained	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840
+0066ea46	lost	?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z	00434840
+00820f80	gained	??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z	0082e600
+00820f80	lost	??0CScriptedMapBrush@@QAE@ABVC2DBoxI@@@Z	0082e600

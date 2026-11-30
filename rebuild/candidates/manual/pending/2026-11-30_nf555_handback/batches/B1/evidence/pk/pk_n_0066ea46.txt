@@ -1,0 +1,2 @@
+# leaf ?Open@CManager@NHeroInformationScreens@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CRGBColour@@QAE@EEEE@Z

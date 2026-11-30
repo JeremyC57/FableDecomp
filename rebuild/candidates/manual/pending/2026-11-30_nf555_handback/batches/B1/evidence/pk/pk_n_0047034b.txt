@@ -1,0 +1,10 @@
+# leaf ?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?size@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QBEPBU?$pair@KVCSoundPair@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QBEPBU?$pair@KVCDefString@@@2@XZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QBEABU?$pair@KVCSoundPair@@@1@I@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QBEABU?$pair@KVCDefString@@@1@I@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CArray@U?$pair@KVCSoundPair@@@std@@@@QBEABU?$pair@KVCSoundPair@@@std@@I@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CArray@U?$pair@KVCDefString@@@std@@@@QBEABU?$pair@KVCDefString@@@std@@I@Z

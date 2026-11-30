@@ -1,0 +1,6 @@
+0066ea46	?Open@CManager@NHeroInformationScreens@@QAEXXZ	?Open@CManager@NHeroInformationScreens@@QAEXXZ
+009b9570	?CalcInQuotes@CStringParser@@QAI_NPAX_NPAD2@Z	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z
+0041d03c	?RenderErrorMessage@CManager@NUISystem@@QAEXPAUCRenderContext@@@Z	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
+0042dbfa	?UpdateInterpolation@CNewFrontendGameComponent@@QAEXPAUFrontendInterpOut@@@Z	?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z
+00820f80	?CreateScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVC2DBoxI@@@Z	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z
+0047034b	?TransferBinaryOut@CSoundMap@@QAEXAAUCDataOutputStreamMethods@@@Z	?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z

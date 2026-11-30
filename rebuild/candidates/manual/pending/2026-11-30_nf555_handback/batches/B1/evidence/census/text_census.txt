@@ -1,0 +1,73 @@
+== CalcInQuotes (files also naming CStringParser)
+./00/9b/CStringParser_CalcInQuotes_009b9570.cpp
+./00/9b/CStringParser_ReadAsUHUGE_009ba5b0.cpp
+./00/9b/CStringParser_ReadNextItemAsQuotedString_009ba1d0.cpp
+./00/9b/CStringParser_ReadNextNumber_009b9ee0.cpp
+./00/9b/CStringParser_ReadNextString_009b9fc0.cpp
+./00/9b/CStringParser_ReadNextSymbol_009b99c0.cpp
+./00/9b/CStringParser_SetStringPos_009b9940.cpp
+./00/9b/CStringParser_SkipPastNewline_009b9d70.cpp
+./00/9b/CStringParser_SkipPastString_009b9ba0.cpp
+./00/9b/CStringParser_SkipPastWholeString_009b9c00.cpp
+./00/9b/CStringParser_SkipUntilString_009b9a20.cpp
+./00/9b/CStringParser_SkipUntilWhitespace_009b9ce0.cpp
+./00/9b/CStringParser_SkipUntilWholeString_009b9aa0.cpp
+./00/9b/CStringParser_SkipWhitespace_009b9c60.cpp
+== RenderErrorMessage (files also naming NUISystem)
+./00/41/NUISystemCManager_RenderErrorMessage_0041d03c.cpp
+./00/41/NUISystemCManager_SetMetaLayer_0041e1cd.cpp
+./00/42/CNewFrontendGameComponent_Draw_0042df9e.cpp
+./00/43/CDisplayEngine_DoRender_00435530.cpp
+== UpdateInterpolation (files also naming CNewFrontendGameComponent)
+./00/42/CNewFrontendGameComponent_Run_0042ec7c.cpp
+./00/42/CNewFrontendGameComponent_UpdateInterpolation_0042dbfa.cpp
+== CreateScriptedMapBrush (files also naming CMap)
+./00/4f/CWorldMap_ShowPassabilityOverlay_004ff570.cpp
+./00/66/CRegionMinimap_SetRegionMapExtents_0066c630.cpp
+./00/82/CMap_CreateScriptedMapBrush_00820f80.cpp
+./00/82/CMap_LoadBrushesFromFile_00821010.cpp
+./00/82/CScriptedMapBrush_CScriptedMapBrush_0082e780.cpp
+== TransferBinaryOut (files also naming CSoundMap)
+./00/47/CPersistContext_Transfer_00470301.cpp
+./00/47/CSoundMap_TransferBinaryOut_0047034b.cpp
+./00/47/std_uninitializedfilln_004708ef.cpp
+== CFadeInFadeOutBase_Methods (files also naming Open)
+./00/48/CFadeInFadeOutBase_IsOpen_0048da30.cpp
+./00/66/NHeroInformationScreensCManager_Open_0066ea46.cpp
+== Open (files also naming CFadeInFadeOutBase)
+./00/43/CDisplayEngine_SetAboutToRun_00434cd0.cpp
+./00/43/CDisplayEngine_StartLetterBoxMode_00434ba0.cpp
+./00/43/CDisplayEngine_StartScreenFadeOut_00434c00.cpp
+./00/43/CFadeInFadeOutBase_Open_00434840.cpp
+./00/48/CSubtitleRenderer_DrawButtonGraphics_0048e78e.cpp
+./00/49/CSubtitleRenderer_SetAsInCutscene_0049319c.cpp
+./00/59/CTCInventory_UpdateContextSensitiveItems_00591b7f.cpp
+./00/64/NPlayerGuiCDrawMiniMap_ToggleCentering_0064e019.cpp
+./00/64/NPlayerGuiCDrawMiniMap_Update_0064401c.cpp
+./00/64/NPlayerGuiCDrawTargetInfo_OnEventAttack_00644587.cpp
+./00/64/NPlayerGuiCDrawTargetInfo_OnEventUnsheatheWeapon_00644526.cpp
+./00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp
+./00/66/NHeroInformationScreensCManager_Open_0066ea46.cpp
+./00/78/CTCTrapBase_SetTransitionParams_00787c35.cpp
+./00/82/CMiniMapDisplay_DrawMarkers_0082b7e0.cpp
+== CScriptedMapBrush (files also naming C2DBoxI)
+./00/4f/CWorldMap_ApplyScriptedMapBrush_004fe550.cpp
+./00/4f/CWorldMap_DeregisterScriptedMapBrush_004fe5b0.cpp
+./00/82/CMap_ApplyScriptedMapBrushUpdate_008203a0.cpp
+./00/82/CMap_ApplyScriptedMapBrush_00820b80.cpp
+./00/82/CMap_CMap_00820cc0.cpp
+./00/82/CMap_CMap_008224e0.cpp
+./00/82/CMap_CreateScriptedMapBrush_00820f80.cpp
+./00/82/CMap_vectordeletingdestructor_00827880.cpp
+./00/82/CScriptedMapBrush_CScriptedMapBrush_00827040.cpp
+./00/82/CScriptedMapBrush_CScriptedMapBrush_0082e600.cpp
+./00/82/CScriptedMapBrush_CScriptedMapBrush_0082e6e0.cpp
+./00/82/CScriptedMapBrush_CScriptedMapBrush_0082e780.cpp
+./00/82/CScriptedMapBrush_GetGameHeight_0082e290.cpp
+./00/82/CScriptedMapBrush_GetTheme_0082e330.cpp
+./00/82/CScriptedMapBrush_GetThingsToAdd_0082e9c0.cpp
+./00/82/CScriptedMapBrush_GetThingsToDelete_0082e910.cpp
+./00/82/CScriptedMapBrush_GetThingsToMove_0082e860.cpp
+./00/82/CScriptedMapBrush_RemoveThing_0082e500.cpp
+./00/82/CScriptedMapBrush_SetGameHeight_0082e2e0.cpp
+./00/82/CScriptedMapBrush_SetTheme_0082e380.cpp

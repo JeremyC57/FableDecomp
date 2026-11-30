@@ -1,0 +1,8 @@
+0066ea46 NHeroInformationScreens::CManager::Open RELOCATION_MATCH
+OK   00434840 +2a    split_fixable    ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z   [landed: ?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z]
+FAIL 0066e9e9 +39    split_fixable    ?GetAllRegisteredInventoryScreens@CManager@NHeroInformationScreens@@ABEXAAV?$CVector@PBVCBase@NHeroInformationScreens@@@2@@Z   [landed: ?GetAllRegisteredInventoryScreens@CManager@NHeroInformationScreens@@ABEXAAV?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScre]
+OK   0066ea46 self   agree_pdb        ?Open@CManager@NHeroInformationScreens@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL LOCAL_CLASS CVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

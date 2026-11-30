@@ -1,0 +1,2 @@
+nf287	0x00434840	entry 62: binder(s) opened (tri3): stand-in class token ?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z [0066ea46 defines CFadeInFadeOutBase_Methods]. A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header): T3	NF287 skipped-port
+nf304	0x0082E600	port	binder 0x00820F80 line 19 constructs CScriptedMapBrush from a C2DBoxI (the stand-in parameter type; PDB ctor takes const CScriptedMapBrushInit&, no such model in the TU): T3. Not compiled

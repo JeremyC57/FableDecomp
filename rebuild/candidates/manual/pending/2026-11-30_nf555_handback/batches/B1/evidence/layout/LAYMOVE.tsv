@@ -1,0 +1,9 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0042dbfa	CNewFrontendGameComponent	m_StartTime	184	CNewFrontendGameComponent	m_fLastUpdateTime	184	SAME_OFFSET
+0042dbfa	CNewFrontendGameComponent	m_cc	204	CNewFrontendGameComponent	m_LastInterp	204	SAME_OFFSET
+0042dbfa	FrontendInterpOut	a	0	CEngineInterpolationInfo	Current	0	SAME_OFFSET
+0042dbfa	FrontendInterpOut	b	12	CEngineInterpolationInfo	Last	12	SAME_OFFSET
+0042dbfa	FrontendInterpOut	c	24	CEngineInterpolationInfo	PausedCurrent	24	SAME_OFFSET
+0042dbfa	FrontendInterpOut	d	36	CEngineInterpolationInfo	PausedLast	36	SAME_OFFSET
+0047034b	CSoundMap	SoundMap	0	CSoundMap	SoundMap	0	SAME_OFFSET
+0047034b	CSoundMap	CriteriaMap	16	CSoundMap	CriteriaMap	16	SAME_OFFSET

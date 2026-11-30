@@ -1,0 +1,6 @@
+0066ea46: layout541 reads FIELD_MOVED only for "base dropped CFadeInFadeOutBase": the member ScreenEffectFade +0x38 was the row-local
+CFadeInFadeOutBase_Methods (a member-less derivation of the header class) and is now the header class itself. The dumps
+(work/lay_B1/layout490_0066ea46.txt, both sides) put every CManager member at the same offset (World 0 .. OpenFlag 52, ScreenEffectFade 56)
+and every CFadeInFadeOutBase field at the same absolute offset (Active 56, FadeInTime 60, FadeOutTime 64, Closing 68, Opening 69,
+OpenTimer 72, CloseTimer 76, ToColour 80); sizeof equal (see the sizeof lines). R522-7: the wrapper class carried only the Open
+declaration, so no member moves.

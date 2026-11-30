@@ -1,0 +1,5 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+006d4db0	CTCFollowed	AIFollowers	16	CTCFollowed	AIFollowers	16	SAME_OFFSET
+006d4db0	CTCFollowed	Followers	12	CTCFollowed	Followers	12	SAME_OFFSET
+00812f20	CTCCreatureGroup	Members	24	CTCCreatureGroup	Members	24	SAME_OFFSET
+00812f20	CThing	UniqueID	24	CThing	UniqueID	24	SAME_OFFSET

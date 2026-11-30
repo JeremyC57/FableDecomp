@@ -1,0 +1,6 @@
+0066ea46 NHeroInformationScreensCManager_Open_0066ea46.cpp: 
+009b9570 CStringParser_CalcInQuotes_009b9570.cpp: 
+0041d03c NUISystemCManager_RenderErrorMessage_0041d03c.cpp: 
+0042dbfa CNewFrontendGameComponent_UpdateInterpolation_0042dbfa.cpp: 
+00820f80 CMap_CreateScriptedMapBrush_00820f80.cpp: 
+0047034b CSoundMap_TransferBinaryOut_0047034b.cpp: 

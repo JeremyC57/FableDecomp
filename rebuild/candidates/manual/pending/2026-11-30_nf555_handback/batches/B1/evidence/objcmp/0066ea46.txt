@@ -1,0 +1,4 @@
+graded True ?Open@CManager@NHeroInformationScreens@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 63 63
+UND ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z - new
+UND ?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z head -

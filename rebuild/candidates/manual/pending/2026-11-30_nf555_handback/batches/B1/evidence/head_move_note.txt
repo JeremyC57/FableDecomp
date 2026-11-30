@@ -1,0 +1,1 @@
+FullDecomp dc376d0fba (base1) -> 776f3c0129 at 20:54:55 before the orig copies; find -newer work/setup.done over rebuild/include src tests oracles build_candidates.ps1 candidates/manual/naming tools/decomp_pipeline lists only rebuild/candidates/manual/naming/briefs/BRIEF_NF_BATCH.md (the NF553 rulings); no gate input changed

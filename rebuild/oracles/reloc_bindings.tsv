@@ -2755,7 +2755,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CEventShownItem@@6B@	012723d8	008116d0
 ??_7CEventHitBase@NEntityEvents@@6B@	01272344	00811be0
 ?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z	00812790	00812e20
-?FindNode@CGroupMemberMap@@QBEPAUSMemberNode@@AB_K@Z	00812790	00812f20
 ?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z	00812790	00812f70
 ?erase@CMemberMap@@QAEKAB_K@Z	00813640	00813100
 ?InsertionSort_008183e0@@YIXPAUSElement32@@0USCompare@@@Z	008183e0	00818c20
@@ -7526,7 +7525,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?erase@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEPAPBVCBase@NHeroInformationScreens@@PAPBV34@0@Z	0066ece6	0066e9e9
 ?push_back@?$vector@PBVCBase@NHeroInformationScreens@@V?$allocator@PBVCBase@NHeroInformationScreens@@@std@@@std@@QAEXABQBVCBase@NHeroInformationScreens@@@Z	0066eda6	0066e9e9
 ?GetAllRegisteredInventoryScreens@CManager@NHeroInformationScreens@@ABEXAAV?$CVector@PBVCBase@NHeroInformationScreens@@@2@@Z	0066e9e9	0066ea46
-?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z	00434840	0066ea46
 ?InitialiseScrollBarIndices@CManager@NHeroInformationScreens@@QAEXJ@Z	0066ea85	0066eb11
 ?_M_insert_overflow@?$vector@PBVCBase@NHeroInformationScreens@@@std@@QAEXPAPBVCBase@NHeroInformationScreens@@ABQBV34@ABU__true_type@2@I_N@Z	0066ed1d	0066eda6
 ?GetKey@CInputEvent@@QBE?AW4EInputKey@@XZ	00a03b70	0066ee20
@@ -14463,7 +14461,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetBrushName@CScriptedMapBrush@@QBEABVCCharString@@XZ	0082e250	00820b80
 ?GetGameArea@CScriptedMapBrush@@QBEABVC2DBoxI@@XZ	0082e280	00820b80
 ??0CScriptedMapBrush@@QAE@ABV0@@Z	00827040	00820f80
-??0CScriptedMapBrush@@QAE@ABVC2DBoxI@@@Z	0082e600	00820f80
+??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z	0082e600	00820f80
 ?RegisterScriptedMapBrush@CWorldMap@@QAEXJPAVCScriptedMapBrush@@@Z	004ff900	00820f80
 ?PrepareForDraw@CTCGraphicAppearance@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	004be4e0	0082d080
 ?ForceReset@CAIBrain@@QAE_NPAVCBrainOutput@@@Z	0088ba40	008326a0

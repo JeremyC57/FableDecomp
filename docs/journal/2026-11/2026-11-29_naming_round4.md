@@ -1095,3 +1095,12 @@ Coordinator slip: land_all was given the batch prefix as a full path, so the bat
 `batches/` before commit (nothing referenced the nested path). NF554 departures: one command with a stray `cp <files> /dev/null`
 (refused by the harness, did not run); an `inc_head` symlink to the tree's include dir (RHP26-4), replaced by mkinc.py's mirror before
 any grade.
+
+**NF555 landed** (2026-11-30, NF555-1..5 accepted, each on one coordinator check): 8 rows; agree_pdb 32,488 -> 32,497 (9 moves: the
+7 rows that close plus callees 0x00434840 and 0x0082E600). T3 nf287 94 and nf304 1030 closed into T3_CLOSED_NF555.tsv; nf300 528
+pulled and restored. NF555 probed 20 of 41: its 21 "held: not reached" rows are `no_time` renamed. They go to HOLDS as pointer lines
+(10 multi-class type-model ports, third agent; 10 virtual class moves behind NF557's pilot). Pools shrink to 20-24 rows. The advisor
+corrected NF554-1: `ret N` has no power in a class whose slots share one N (52 of 159 classes), so slot-named rows also need the
+NF542-2 callee check. NF555 departures: screening compiles ran under NF554's landing marker (no base, copy or lock; regraded after
+"HEAD moved"); HEAD was read from `.git/refs/heads/FullDecomp` as a file (briefs now forbid reading `.git/`); name_gate ran without `-I`.
+NF557 launched (22 rows: three CGSI NAME_FIXES, the virtual-class-move pilot 0x008A03F0, 18 slot-named engine rows).

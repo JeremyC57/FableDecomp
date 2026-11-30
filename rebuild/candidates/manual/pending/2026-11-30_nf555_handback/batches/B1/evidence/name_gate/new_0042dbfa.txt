@@ -1,0 +1,5 @@
+0042dbfa CNewFrontendGameComponent::UpdateInterpolation RELOCATION_MATCH
+OK   0042dbfa self   agree_pdb        ?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z
+OK   009e1bc0 +16    agree_pdb        ?GFGetTime@@YINXZ
+FAIL 01230c38 +2a    standin          ?g_FrontendInterpScale_0042dbfa@@3MA
+NAME_GATE FAIL (1)

@@ -1,0 +1,10 @@
+family	rows	ported	held	header_lane	note
+binder respell (F553-1)	1	1	0	0	0x0066EA46 via the landed DECLS opt-in
+param / ret / qualifier retype, row-local model (R489-3 / NF553-2)	2	2	0	0	0x0041D03C, 0x00820F80
+retype onto an existing header declaration (type-model port)	5	5	0	0	0x009B9570, 0x0042DBFA, 0x0047034B, 0x006D4DB0, 0x00812F20 (each 1-4 compiled forms)
+retype where the callee has no proven name (R491-2)	2	0	2	0	0x004387F0, 0x00829D90
+retype needing a header declaration or layout fix	5	0	0	5	0x00A15470, 0x00881820, 0x004C74B0, 0x00A646E0, 0x007509D0 (0x00B819E0 / 0x00A87580 counted under virtual)
+by-value class retype (R489-3)	2	0	2	0	0x00798D90, 0x0073ACC0
+void-return retype with a byte difference	1	0	1	0	0x0056E5DE (3 compiled forms, all 16 v 14 bytes)
+multi-class type-model port (reach-in, not compile-probed)	10	0	10	0	0x009FE550, 0x009E4470, 0x006BC510, 0x007AA9E0, 0x00783380, 0x0079D020, 0x0074A260, 0x0057BB8D, 0x00789E60, 0x0065AC0E (10 with 0x0065AC0E)
+virtual class move, rtti_identified (R520-2 / NF553-1)	13	0	11	2	10 CGameScriptInterface + 0x004FF490 held; 0x00B819E0 / 0x00A87580 header_lane; NF553-1 ret-N / FSE second check done for all

@@ -1,0 +1,7 @@
+0042dbfa CNewFrontendGameComponent::UpdateInterpolation RELOCATION_MATCH
+FAIL 0042dbfa self   split_fixable    ?UpdateInterpolation@CNewFrontendGameComponent@@QAEXPAUFrontendInterpOut@@@Z   [landed: ?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z]
+OK   009e1bc0 +16    agree_pdb        ?GFGetTime@@YINXZ
+FAIL 01230c38 +2a    standin          ?g_FrontendInterpScale_0042dbfa@@3MA
+FAIL SHARED_HEADER_AVAILABLE (row) CNewFrontendGameComponent: #include "engine/CNewFrontendGameComponent.h"
+FAIL LOCAL_CLASS FrontendInterpOut: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

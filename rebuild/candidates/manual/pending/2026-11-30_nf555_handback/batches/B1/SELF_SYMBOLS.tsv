@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given	current_line
+0066ea46	?Open@CManager@NHeroInformationScreens@@QAEXXZ	RELOCATION_MATCH	?Open@CManager@NHeroInformationScreens@@QAEXXZ	-
+009b9570	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z	MATCH	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z	009b9570 | ?CalcInQuotes@CStringParser@@QAI_NPAX_NPAD2@Z | MATCH | CalcInQuotes
+0041d03c	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z	RELOCATION_MATCH	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z	0041d03c | ?RenderErrorMessage@CManager@NUISystem@@QAEXPAUCRenderContext@@@Z | RELOCATION_MATCH | RenderErrorMessage
+0042dbfa	?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z	RELOCATION_MATCH	?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z	0042dbfa | ?UpdateInterpolation@CNewFrontendGameComponent@@QAEXPAUFrontendInterpOut@@@Z | RELOCATION_MATCH | UpdateInterpolation
+00820f80	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z	RELOCATION_MATCH	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z	00820f80 | ?CreateScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVC2DBoxI@@@Z | RELOCATION_MATCH | CreateScriptedMapBrush
+0047034b	?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z	0047034b | ?TransferBinaryOut@CSoundMap@@QAEXAAUCDataOutputStreamMethods@@@Z | RELOCATION_MATCH | TransferBinaryOut

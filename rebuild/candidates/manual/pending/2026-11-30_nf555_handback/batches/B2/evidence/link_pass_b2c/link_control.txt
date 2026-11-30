@@ -1,0 +1,13 @@
+## set 0: 48 objects, duplicates 4 
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00812840.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813010.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813280.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 008132d0.obj 008126b0.obj;
+## set 1: 49 objects, duplicates 5 
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00812840.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813010.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813280.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 008132d0.obj 008126b0.obj;
+  DUP ?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z planted_copy.obj 006d4db0.obj;
+## added by set 1: 1
+  NEWDUP ?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z planted_copy.obj 006d4db0.obj;

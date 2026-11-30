@@ -1,7 +1,14 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Name fix (agentNF6 2026-11-10): GFGetTime 0x009E1BC0 is ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb: global __fastcall, double, no arguments); the (float) narrowing is free on x87 without /Op.
-#pragma optimize("s",on)
 // CNewFrontendGameComponent::UpdateInterpolation @ retail 0x0042dbfa (98 bytes)
+// Leaf: ?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z
+// NF555 (2026-11-30; type-model port onto the engine header, NF531-2): Ego_r.pdb / FableWin.pdb
+//   ?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z (private), as engine/CNewFrontendGameComponent.h
+//   declares it; the row-local view (start time +0xb8, cached vector +0xcc) and the four-vector out record become the header's
+//   m_fLastUpdateTime +0xB8 / m_LastInterp +0xCC (CEngineInterpolationInfoSet) and CEngineInterpolationInfo Current / Last /
+//   PausedCurrent / PausedLast (+0x00 / +0x0C / +0x18 / +0x24); the X / Y / Z of the old C3DVector local are the set's
+//   GTPredictedRenderAt / GTPredictedTimeSinceLastRenderFrame / WFInterpolate (the preamble of the landed ctor 0x0042EA8F, without
+//   the set's zeroing ctor opt-in: retail stores only the two zeros). The comment block below keeps HEAD's description.
 //
 // Genuine C++ decompilation, real statements only. The retail routine is a
 // __fastcall member (this in ecx, one stack out-param, `ret 4`). It builds a
@@ -31,39 +38,34 @@
 // the compiler lowers to the 3x movsd copies. `g_FrontendInterpScale` is a plain
 // global float multiplicand -> `fmul ds:0x...`.
 
-#include "engine/C3DVector.h"
-
-struct FrontendInterpOut {
-    C3DVector a;   // +0x00
-    C3DVector b;   // +0x0c
-    C3DVector c;   // +0x18
-    C3DVector d;   // +0x24
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_CENGINEINTERPOLATIONINFO_NESTED_SET
+#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_RUN
+#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_FILENAMES_FILETIMES
+#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_CTOR_DTOR
+#include "engine/CGameComponent.h"
+#include "engine/CStopWatch.h"
+#include "engine/CEngineInterpolationInfo.h"
+#include "engine/CNewFrontendGameComponent.h"
+#pragma optimize("s",on)                                  // after the includes (F519-3)
 
 // Masked externs: call rel32 / abs ds operand are relocation-masked in parity.
 double __fastcall GFGetTime();                             // 0x009E1BC0 ?GFGetTime@@YINXZ
 extern float g_FrontendInterpScale_0042dbfa;              // ds:0x1230c38
 
-class CNewFrontendGameComponent { public:
-    unsigned char m_Pad0000[0xb8];
-    float         m_StartTime;                 // +0xb8
-    unsigned char m_Padbc[0xcc - 0xbc];
-    C3DVector     m_cc;                         // +0xcc
-
-    void UpdateInterpolation(FrontendInterpOut* out);
-};
-
-void CNewFrontendGameComponent::UpdateInterpolation(FrontendInterpOut* out)
+void CNewFrontendGameComponent::UpdateInterpolation(CEngineInterpolationInfo& info)
 {
-    C3DVector v;
-    v.X = 0.0f;
-    v.Y = 0.0f;
-    v.Z = ((float)GFGetTime() - this->m_StartTime)
+    CEngineInterpolationInfoSet set;
+    set.GTPredictedRenderAt = 0.0f;
+    set.GTPredictedTimeSinceLastRenderFrame = 0.0f;
+    set.WFInterpolate = ((float)GFGetTime() - m_fLastUpdateTime)
           * g_FrontendInterpScale_0042dbfa;
 
-    out->a = v;
-    out->b = this->m_cc;
-    out->c = v;
-    out->d = this->m_cc;
-    this->m_cc = v;
+    info.Current = set;
+    info.Last = m_LastInterp;
+    info.PausedCurrent = set;
+    info.PausedLast = m_LastInterp;
+    m_LastInterp = set;
 }

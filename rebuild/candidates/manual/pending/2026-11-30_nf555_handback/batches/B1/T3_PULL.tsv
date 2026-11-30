@@ -1,0 +1,4 @@
+tag	address	line	action	note
+nf287	0x00434840	94	close	the line is the _Methods stand-in binder 0x0066EA46 of 0x00434840; B1 respells it to the landed self ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z and deletes the stand-in table line, so 0x00434840 closes (unit 00434840)
+nf304	0x0082E600	1030	close	binder 0x00820F80 constructed CScriptedMapBrush from the stand-in C2DBoxI; B1 respells the call to the landed self ??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z (forward declaration, R499-2) and replaces the table line, so 0x0082E600 closes
+nf300	0x0066E9E9	528	pull_and_restore	the note column names binder 0x0066EA46 (column 2 is 0x0066E9E9; line numbers re-checked at f0e42a8108) (its CVector<const CBase*> stand-in argument to GetAllRegisteredInventoryScreens); B1 edits 0x0066EA46 but not that call (the CVector model and the 0x0066E9E9 table line reproduce unchanged); restore unchanged (FOLLOWUP F555-1)

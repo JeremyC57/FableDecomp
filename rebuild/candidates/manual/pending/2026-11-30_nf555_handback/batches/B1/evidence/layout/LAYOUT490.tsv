@@ -1,0 +1,4 @@
+address	class	verdict	detail
+0066ea46	NHeroInformationScreens::CManager	FIELD_MOVED	base dropped CFadeInFadeOutBase
+0041d03c	NUISystem::CManager	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 176; vfptr [('', 0)] -> [('', 0)]
+00820f80	CMap	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 7468; vfptr - -> -

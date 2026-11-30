@@ -1,0 +1,69 @@
+Q NHeroInformationScreens::CManager
+verdict FIELD_MOVED: base dropped CFadeInFadeOutBase
+--- HEAD
+         0 | class NHeroInformationScreens::CManager
+         0 |   CWorld * World
+         4 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> Screens
+         4 |     const class NHeroInformationScreens::CBase ** _M_start
+         8 |     const class NHeroInformationScreens::CBase ** _M_finish
+        12 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        16 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> InventoryScreens
+        16 |     const class NHeroInformationScreens::CBase ** _M_start
+        20 |     const class NHeroInformationScreens::CBase ** _M_finish
+        24 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        28 |   class NHeroInformationScreens::CVector<long> ScrollBarIndices
+        28 |     long * _M_start
+        32 |     long * _M_finish
+        36 |     long * _M_end_of_storage
+        40 |   long CurrentScreen
+        44 |   long LastScreen
+        48 |   long HighlightedScreen
+        52 |   _Bool OpenFlag
+        53 |   unsigned char[3] _pad35
+        56 |   struct CFadeInFadeOutBase_Methods ScreenEffectFade
+        56 |     class CFadeInFadeOutBase (base)
+        56 |       _Bool Active
+        57 |       unsigned char[3] _pad_0x01
+        60 |       float FadeInTime
+        64 |       float FadeOutTime
+        68 |       _Bool Closing
+        69 |       _Bool Opening
+        70 |       unsigned char[2] _pad_0x0e
+        72 |       float OpenTimer
+        76 |       float CloseTimer
+        80 |       unsigned char[4] ToColour
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]
+--- NEW
+         0 | class NHeroInformationScreens::CManager
+         0 |   CWorld * World
+         4 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> Screens
+         4 |     const class NHeroInformationScreens::CBase ** _M_start
+         8 |     const class NHeroInformationScreens::CBase ** _M_finish
+        12 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        16 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> InventoryScreens
+        16 |     const class NHeroInformationScreens::CBase ** _M_start
+        20 |     const class NHeroInformationScreens::CBase ** _M_finish
+        24 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        28 |   class NHeroInformationScreens::CVector<long> ScrollBarIndices
+        28 |     long * _M_start
+        32 |     long * _M_finish
+        36 |     long * _M_end_of_storage
+        40 |   long CurrentScreen
+        44 |   long LastScreen
+        48 |   long HighlightedScreen
+        52 |   _Bool OpenFlag
+        53 |   unsigned char[3] _pad35
+        56 |   class CFadeInFadeOutBase ScreenEffectFade
+        56 |     _Bool Active
+        57 |     unsigned char[3] _pad_0x01
+        60 |     float FadeInTime
+        64 |     float FadeOutTime
+        68 |     _Bool Closing
+        69 |     _Bool Opening
+        70 |     unsigned char[2] _pad_0x0e
+        72 |     float OpenTimer
+        76 |     float CloseTimer
+        80 |     unsigned char[4] ToColour
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]

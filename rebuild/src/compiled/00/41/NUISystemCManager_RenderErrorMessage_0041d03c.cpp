@@ -1,5 +1,9 @@
-// NUISystem::CManager::RenderErrorMessage(CRenderContext* context) -- advance the error-message animation by the real time since the last call, then render the error-message component one meta layer above the current one and restore the layer
-// Leaf: RenderErrorMessage
+// NUISystem::CManager::RenderErrorMessage(CIEngine& engine) -- advance the error-message animation by the real time since the last call, then render the error-message component one meta layer above the current one and restore the layer
+// Leaf: ?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
+// NF555 (2026-11-30; R489-3 pointer -> reference with NF553-2's class-type respell, R522-7 inside the row-local model): Ego_r.pdb /
+//   FableWin.pdb ?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z (engine/NUISystem_CManager.h line 87 declares it so); the
+//   engine is only passed on to the error component's slot 2 (a virtual call, no symbol), never dereferenced, tested or sized. Was the
+//   stand-in CRenderContext*. Bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0041D03C, length 108 bytes. Frame-pointer size TU: `#pragma optimize("y", off)` + `("s", on)`.
 // Callees: GFGetTime @ 0x009E1BC0 (`__fastcall`, double; twice), CManager::UpdateErrorMessage(float) @ 0x0041CE9D, own virtual slots
 //   35 GetMetaLayer (+0x8c) and 34 SetMetaLayer (+0x88) (vtable 0x01230134), the error component's virtual slot 2 (+0x08) with four zeros.
@@ -10,11 +14,11 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 double __fastcall GFGetTime();                     // 0x009E1BC0
-struct CRenderContext;
+class CIEngine;
 namespace NUISystem {
 class CComponent { public:
     virtual void v00(); virtual void v01();
-    virtual void Render(CRenderContext* context, long x, long y, long flags, long alpha);   // slot 2 (+0x08)
+    virtual void Render(CIEngine& engine, long x, long y, long flags, long alpha);   // slot 2 (+0x08)
 };
 #pragma pack(push, 4)
 class CManager { public:
@@ -30,17 +34,17 @@ class CManager { public:
     unsigned char _pada4[4];
     double        m_lastErrorUpdateTime;           // +0xa8
     void UpdateErrorMessage(float deltaTime);      // 0x0041CE9D
-    void RenderErrorMessage(CRenderContext* context);
+    void RenderErrorMessage(CIEngine& engine);
 };
 #pragma pack(pop)
-void CManager::RenderErrorMessage(CRenderContext* context)
+void CManager::RenderErrorMessage(CIEngine& engine)
 {
     float deltaTime = GFGetTime() - m_lastErrorUpdateTime;
     m_lastErrorUpdateTime = GFGetTime();
     UpdateErrorMessage(deltaTime);
     long layer = GetMetaLayer();
     SetMetaLayer(layer + 1);
-    m_pErrorMessage->Render(context, 0, 0, 0, 0);
+    m_pErrorMessage->Render(engine, 0, 0, 0, 0);
     SetMetaLayer(layer);
 }
 }

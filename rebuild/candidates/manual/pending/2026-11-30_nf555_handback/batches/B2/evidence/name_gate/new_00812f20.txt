@@ -1,0 +1,4 @@
+00812f20 CTCCreatureGroup::IsMember RELOCATION_MATCH
+FAIL 00812790 +36    split_unknown    ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@AB_K@Z   [landed: ?FindNode@CGroupMemberMap@@QBEPAUSMemberNode@@AB_K@Z,?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@]
+OK   00812f20 self   agree_pdb        ?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+NAME_GATE FAIL (1)

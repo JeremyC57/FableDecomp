@@ -1,0 +1,6 @@
+006d4db0 FEWER ['SHARED_HEADER_AVAILABLE', 'SHARED_HEADER_AVAILABLE'] -> []
+   - SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+   - SHARED_HEADER_AVAILABLE CTCFollowed (engine/CTCFollowed.h)
+00812f20 FEWER ['SHARED_HEADER_AVAILABLE', 'SHARED_HEADER_AVAILABLE'] -> []
+   - SHARED_HEADER_AVAILABLE CTCCreatureGroup (engine/CTCCreatureGroup.h)
+   - SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)

@@ -9,8 +9,10 @@
 // engine/CFadeInFadeOutBase.h.
 // Shape: CRGBColour has a user copy constructor, so the by-value colour is built straight in its argument slot.
 // Opt: size TU (unaligned entry).
+// NF555 (2026-11-30; F553-1 binder respell, R522-7 rename): the 0x00434840 call is CFadeInFadeOutBase::Open, the landed self
+//   ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z (Ego_r.pdb / FableWin.pdb), declared by the header's FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+//   opt-in (the includer supplies CRGBColour, as at 0x00652FA4); was the row-local stand-in CFadeInFadeOutBase_Methods::Open. Bytes unchanged.
 #pragma optimize("s", on)
-#include "engine/CFadeInFadeOutBase.h"
 class CRGBColour {                                      // Ego_r.pdb: 4 bytes, one anonymous union (CRGBColour_u_0)
 public:
     union {
@@ -25,9 +27,8 @@ public:
     CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
     CRGBColour(const CRGBColour& c) : Colour(c.Colour) {}
 };
-struct CFadeInFadeOutBase_Methods : CFadeInFadeOutBase {
-    void Open(float fade_in_time, float fade_out_time, CRGBColour to_colour);   // 0x00434840
-};
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS                 // Open(float, float, CRGBColour) 0x00434840, declaration only
+#include "engine/CFadeInFadeOutBase.h"
 class CWorld;
 namespace NHeroInformationScreens {
 class CBase;
@@ -48,7 +49,7 @@ public:
     long                          HighlightedScreen;     // +0x30
     bool                          OpenFlag;              // +0x34
     unsigned char                 _pad35[3];             // +0x35 (engine/CFadeInFadeOutBase.h is pack(1))
-    CFadeInFadeOutBase_Methods    ScreenEffectFade;      // +0x38
+    CFadeInFadeOutBase            ScreenEffectFade;      // +0x38
     void Open();
 private:
     void GetAllRegisteredInventoryScreens(CVector<const CBase*>& screens) const;   // 0x0066E9E9

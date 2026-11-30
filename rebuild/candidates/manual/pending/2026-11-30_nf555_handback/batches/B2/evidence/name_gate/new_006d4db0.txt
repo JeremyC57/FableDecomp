@@ -1,0 +1,4 @@
+006d4db0 CTCFollowed::IsAIFollower RELOCATION_MATCH
+OK   006d4db0 self   agree_pdb        ?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z
+OK   00a01b50 +16    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

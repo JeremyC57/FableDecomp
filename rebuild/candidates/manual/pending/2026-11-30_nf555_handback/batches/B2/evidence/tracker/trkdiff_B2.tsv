@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	006d4db0	split_fixable	agree_pdb	2	1	unit:006d4db0	?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z (006d56e0,self)
+SPLIT_NARROWED	00812790	split_unknown	split_unknown	5	4	unit:00812f20	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB (00813010) || ?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCG (self) || ?find@CGroupMemberMap@@QAEPAUSGroupMemberNode@@AB_K@Z (00812f70) || ?find@CMemberMap@@QAEPAUCMemberNode@@AB_K@Z (00812e20)
+SPLIT_CLOSED	00812f20	split_fixable	agree_pdb	2	1	unit:00812f20	?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z (00682810,self)

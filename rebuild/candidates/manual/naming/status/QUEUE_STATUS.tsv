@@ -783,7 +783,7 @@ line	tag	address	correct_symbol	status	other_spellings
 789	561	0122f5ac	??_7CSprite@NUISystem@@6BCObserver@1@@	partial	??_7CSprite@NUISystem@@6BCDrawableInterface@1@@
 790	561	0122f5d4	??_7CSprite@NUISystem@@6BCUIInterface@1@@	partial	??_7CSprite@NUISystem@@6BCComponentInterface@1@@
 791	561	013b8a24	?TCsToBeRemoved@CThing@@2V?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@A	open	?TCsToBeRemoved@CThing@@0V?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@A
-792	561	00434840	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	partial	?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z
+792	561	00434840	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	closed	
 793	561	009d8240	?StartProfile@NProfileTimer@@YIXABVCCharString@@J@Z	closed	
 794	561	00a37160	?Unregister@CClass@@QAEXAAVCClassFactory@@@Z	closed	
 795	562	0051ecc0	?RemoveFromUpdateList@CThingManager@@QAEXAAVCThing@@@Z	partial	RemoveFromUpdateList

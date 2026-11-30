@@ -1,0 +1,6 @@
+0066ea46 drectve EQUAL
+009b9570 drectve EQUAL
+0041d03c drectve EQUAL
+0042dbfa drectve EQUAL
+00820f80 drectve EQUAL
+0047034b drectve EQUAL

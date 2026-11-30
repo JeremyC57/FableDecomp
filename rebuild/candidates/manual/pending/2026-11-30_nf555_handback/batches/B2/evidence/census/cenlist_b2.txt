@@ -1,0 +1,13 @@
+00682810 00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp
+006d50c0 00/6d/CTCFollowed_AddFollower_006d50c0.cpp
+006d4d70 00/6d/CTCFollowed_IsFollower_006d4d70.cpp
+006d56e0 00/6d/CTCFollowed_QuitAIFollower_006d56e0.cpp
+006d5180 00/6d/CTCFollowed_RemoveFollower_006d5180.cpp
+0072a910 00/72/CTCSpecialAbilities_GetUndeadFollower_0072a910.cpp
+0072a8d0 00/72/CTCSpecialAbilities_IsUndeadFollower_0072a8d0.cpp
+0076cfe0 00/76/CTCEnemy_CalculateEnemyTC_0076cfe0.cpp
+007f6170 00/7f/CTCTargetingAI_IsThingAttackable_007f6170.cpp
+00812790 00/81/stdRbtreeunsignedint64stdpairconstunsignedint64CGroupMemberData_Mfind_00812790.cpp
+00846dd0 00/84/CCreatureActionPerformExpression_FinishAction_00846dd0.cpp
+008955c0 00/89/CGameScriptInterface_IsEntityFollowingHero_008955c0.cpp
+00958840 00/95/CAIStateGroupMinionReactToCrime_Update_00958840.cpp

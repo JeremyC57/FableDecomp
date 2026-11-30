@@ -1,0 +1,5 @@
+## set 0: 15 objects, duplicates 0 
+## set 1: 16 objects, duplicates 1 
+  DUP ?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z planted_copy.obj 006d4db0.obj;
+## added by set 1: 1
+  NEWDUP ?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z planted_copy.obj 006d4db0.obj;

@@ -1,0 +1,16 @@
+00820f80 CMap::CreateScriptedMapBrush RELOCATION_MATCH
+DEBT 004ff900 +77    split_unknown    ?RegisterScriptedMapBrush@CWorldMap@@QAEXJPAVCScriptedMapBrush@@@Z   [landed: ?CWorldMap_RegisterScriptedMapBrush@@YIXPAVCWorldMap@@HPAVCScriptedMapBrush@@J@Z]
+OK   00820f80 self   agree_pdb        ?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z
+OK   00827040 +31    agree_pdb        ??0CScriptedMapBrush@@QAE@ABV0@@Z
+OK   0082e600 +13    split_fixable    ??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z   [landed: ??0CScriptedMapBrush@@QAE@ABVC2DBoxI@@@Z]
+OK   0082e780 +47    split_fixable    ??1CScriptedMapBrush@@UAE@XZ   [landed: ?CScriptedMapBrush_dtor@@YIXPAVCScriptedMapBrush@@@Z]
+OK   00bfea0e +1f    agree_std        _malloc
+FAIL SHARED_HEADER_AVAILABLE (row) C2DCoordI: #include "engine/C2DCoordI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptedMapBrush: #include "engine/CScriptedMapBrush.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMap: #include "engine/CMap.h"
+FAIL LOCAL_CLASS SBrushNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBrushList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMapRegistry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

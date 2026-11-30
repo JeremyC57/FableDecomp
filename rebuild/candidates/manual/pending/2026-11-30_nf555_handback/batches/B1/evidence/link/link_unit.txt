@@ -1,0 +1,23 @@
+## set 0: 62 objects, duplicates 7 
+  DUP ??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z 00827880.obj 008224e0.obj;
+  DUP ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z 00820b80.obj 008203a0.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009ba5b0.obj 009b9940.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 00434c00.obj 00434840.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 00434cd0.obj 00434840.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 0048e78e.obj 00434840.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 0082b7e0.obj 00434840.obj;
+## set 1: 62 objects, duplicates 13 
+  DUP ??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z 00827880.obj 008224e0.obj;
+  DUP ?ApplyScriptedMapBrushUpdate@CMap@@QAEXMPAVCScriptedMapBrush@@@Z 00820b80.obj 008203a0.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009b9940.obj 009b9570.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009b99c0.obj 009b9570.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009b9c60.obj 009b9570.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009b9ce0.obj 009b9570.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009b9d70.obj 009b9570.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009ba1d0.obj 009b9570.obj;
+  DUP ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z 009ba5b0.obj 009b9570.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 00434c00.obj 00434840.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 00434cd0.obj 00434840.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 0048e78e.obj 00434840.obj;
+  DUP ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z 0082b7e0.obj 00434840.obj;
+## added by set 1: 0

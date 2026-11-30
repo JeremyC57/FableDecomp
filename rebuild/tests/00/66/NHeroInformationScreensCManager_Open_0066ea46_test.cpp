@@ -1,5 +1,4 @@
 #include <cstdio>
-#include "engine/CFadeInFadeOutBase.h"
 class CRGBColour {                                      // Ego_r.pdb: 4 bytes, one anonymous union (CRGBColour_u_0)
 public:
     union {
@@ -14,9 +13,8 @@ public:
     CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
     CRGBColour(const CRGBColour& c) : Colour(c.Colour) {}
 };
-struct CFadeInFadeOutBase_Methods : CFadeInFadeOutBase {
-    void Open(float fade_in_time, float fade_out_time, CRGBColour to_colour);   // 0x00434840
-};
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+#include "engine/CFadeInFadeOutBase.h"
 class CWorld;
 namespace NHeroInformationScreens {
 class CBase;
@@ -37,7 +35,7 @@ public:
     long                          HighlightedScreen;     // +0x30
     bool                          OpenFlag;              // +0x34
     unsigned char                 _pad35[3];             // +0x35 (engine/CFadeInFadeOutBase.h is pack(1))
-    CFadeInFadeOutBase_Methods    ScreenEffectFade;      // +0x38
+    CFadeInFadeOutBase            ScreenEffectFade;      // +0x38
     void Open();
 private:
     void GetAllRegisteredInventoryScreens(CVector<const CBase*>& screens) const;   // 0x0066E9E9
@@ -53,7 +51,7 @@ void CManager::Open()
 }
 
 static int g_opens = 0, g_collects = 0; static float g_in = -1, g_out = -1; static unsigned long g_col = 0;
-void CFadeInFadeOutBase_Methods::Open(float fade_in_time, float fade_out_time, CRGBColour to_colour)
+void CFadeInFadeOutBase::Open(float fade_in_time, float fade_out_time, CRGBColour to_colour)
 { ++g_opens; g_in = fade_in_time; g_out = fade_out_time; g_col = to_colour.Colour; }
 namespace NHeroInformationScreens {
 void CManager::GetAllRegisteredInventoryScreens(CVector<const CBase*>& screens) const { if (&screens == &InventoryScreens) ++g_collects; }

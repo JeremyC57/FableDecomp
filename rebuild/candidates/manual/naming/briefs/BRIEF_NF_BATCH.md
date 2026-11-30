@@ -1759,3 +1759,23 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     SetEnvironmentThemeWeightAllInternals (calls the proven `CEnvironment::SetThemeWeight` 0x006B3600, as Ego_r's does). **The landed
     rows are misnamed: NAME_FIXES** (respell each self to its label; fix the `AddCounter` line bound to 0x0064F7FC, the
     `UpdateTick_00643f79` placeholder and the junk `?Hook@T@@QAEXHH@Z` self at 0x00643F79 with them). Not identity research.
+- **NF555 (2026-11-30; coordinator via the advisor), five rulings, each on one coordinator check:**
+  - **NF555-1 (0x0041D03C): accepted.** NF553-2 (class-type respell) and R489-3 (pointer -> reference) combine in one step when the
+    parameter is only forwarded. Check: the row includes no header and only forward-declares `CIEngine`, so it compiles against an
+    incomplete type and cannot reach into it.
+  - **NF555-2 (0x00820F80): accepted on the same test.** The forward-declared `CScriptedMapBrushInit` comes from 0x0082E600's landed
+    self `??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z`, which is in Ego_r and FableWin.
+  - **NF555-3 (0x0066EA46): accepted.** A landed header opt-in (FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS) beats copying a row-local form.
+  - **NF555-4 (0x0047034B): accepted as debt.** Borrowing FABLE_RETAIL_CCREATUREDEF_TRANSFER: the row's include closure (21 headers,
+    every branch) holds none of the other five headers the macro gates. HEADER_QUEUE: CDefString.h gets its own opt-in as an OR
+    alternative; DEBT line.
+  - **NF555-5 (0x00812F20): accepted.** The row reaches 0x00812790 by the std member-template `??$_M_find@_K@...` spelling, character
+    for character the line 0x00813010 already binds to 0x00812790. Follow-up (non-blocking): 0x00812790's self is the non-template
+    `_M_find`; neither PDB signature set lists a CGroupMemberData `_M_find`, so which form retail used is open.
+  - **"held: not reached" is `no_time` renamed.** NF555 probed 20 of 41. Pools are now 20-24 rows (NF557: 22).
+  - **NF554-1 amended:** the `ret N` compare has power only where N varies along the class's slots (CGameScriptInterface). In a class
+    whose matching slots all share one N, a shifted label table is invisible: 52 of the 159 classes, holding 57 of NF554's held rows.
+    **Every slot-named row also needs the NF542-2 check:** its Ego_r (or FableWin) twin calls the same named callees at the same
+    points. A leaf with no calls needs a slot neighbour with a different N that also matches, or it holds.
+  - **The virtual class moves are per-class ports, not respells** (NF555 F555-9): NF557 pilots 0x008A03F0; the other 26 (NF553's 16,
+    NF555's other 10 incl. CWorldMap 0x004FF490; NF553's 0x00B2B820 also needs a callee check) wait for the pilot.

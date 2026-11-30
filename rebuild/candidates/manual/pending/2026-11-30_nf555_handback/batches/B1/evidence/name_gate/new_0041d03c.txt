@@ -1,0 +1,7 @@
+0041d03c NUISystem::CManager::RenderErrorMessage RELOCATION_MATCH
+OK   0041ce9d +29    agree_pdb        ?UpdateErrorMessage@CManager@NUISystem@@QAEXM@Z
+OK   0041d03c self   agree_pdb        ?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
+OK   009e1bc0 +19    agree_pdb        ?GFGetTime@@YINXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

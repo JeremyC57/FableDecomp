@@ -1,0 +1,1 @@
+B2 pass 1 (MFIND_DECL form of 0x00812F20): .drectve DIFF (an /alternatename ??$_M_find@_K@...=?_M_find@... whose right-hand side is 0x00812790's landed self; NF531-1 refuses it). Pass 1 outputs cleared with clean.py; pass 2 uses MFIND_NOINLINE (probe work/probe/p11: leaf raw-equal, .drectve only the DEFAULTLIB lines, the _M_find copy EQ at 0x00812790).

@@ -1,0 +1,12 @@
+0047034b CSoundMap::TransferBinaryOut RELOCATION_MATCH
+FAIL 0047034b self   split_fixable    ?TransferBinaryOut@CSoundMap@@QAEXAAUCDataOutputStreamMethods@@@Z   [landed: ?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z]
+OK   00993ea0 +19    agree_pdb        ?WriteULONG@CDataOutputStream@@QAEXK@Z
+OK   00993eb0 +aa    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefString: #include "engine/CDefString.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundMap: #include "engine/CSoundMap.h"
+FAIL LOCAL_CLASS CDataOutputStreamMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMapEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSoundVectorMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

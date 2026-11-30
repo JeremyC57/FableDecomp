@@ -1,0 +1,16 @@
+?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z: 
+?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z: 00434cd0:T 00434c00:T 00434840:T 0048e78e:T 0049319c:U 00591b7f:U 0064e019:U 0064401c:U 00644587:U 00644526:U 00652fa4:U 00787c35:U 0082b7e0:T 
+?CalcInQuotes@CStringParser@@QAI_NPAX_NPAD2@Z: 
+?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z: 009ba5b0:T 009ba1d0:T 009b9ee0:U 009b9fc0:U 009b99c0:T 009b9940:T 009b9d70:T 009b9ba0:U 009b9c00:U 009b9a20:U 009b9ce0:T 009b9aa0:U 009b9c60:T 
+?RenderErrorMessage@CManager@NUISystem@@QAEXPAUCRenderContext@@@Z: 
+?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z: 0042df9e:U 00435530:U 
+?UpdateInterpolation@CNewFrontendGameComponent@@QAEXPAUFrontendInterpOut@@@Z: 
+?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z: 0042ec7c:U 
+?CreateScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVC2DBoxI@@@Z: 
+?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z: 00821010:U 
+??0CScriptedMapBrush@@QAE@ABVC2DBoxI@@@Z: 
+??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z: 0082e600:T 
+?TransferBinaryOut@CSoundMap@@QAEXAAUCDataOutputStreamMethods@@@Z: 
+?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z: 00470301:U 
+?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z: 
+??A?$CArray@U?$pair@KVCSoundPair@@@std@@@@QBEABU?$pair@KVCSoundPair@@@std@@I@Z: 

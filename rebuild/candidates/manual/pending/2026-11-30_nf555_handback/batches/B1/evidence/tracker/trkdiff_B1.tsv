@@ -1,0 +1,8 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0041d03c	split_fixable	agree_pdb	2	1	unit:0041d03c	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z (00435530,self)
+SPLIT_CLOSED	0042dbfa	split_fixable	agree_pdb	2	1	unit:0042dbfa	?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z (0042ec7c,self)
+SPLIT_CLOSED	00434840	split_fixable	agree_pdb	2	1	unit:0066ea46	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z (00787c35,self)
+SPLIT_CLOSED	0047034b	split_fixable	agree_pdb	2	1	unit:0047034b	?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z (00470301,self)
+SPLIT_CLOSED	00820f80	split_fixable	agree_pdb	2	1	unit:00820f80	?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z (00821010,self)
+SPLIT_CLOSED	0082e600	split_fixable	agree_pdb	2	1	unit:00820f80	??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z (00820f80,self)
+SPLIT_CLOSED	009b9570	split_fixable	agree_pdb	2	1	unit:009b9570	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z (009b9ee0,self)

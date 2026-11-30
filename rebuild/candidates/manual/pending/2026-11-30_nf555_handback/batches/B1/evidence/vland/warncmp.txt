@@ -1,0 +1,13 @@
+0066ea46 SAME head {'SHARED_HEADER_AVAILABLE': 2} new {'SHARED_HEADER_AVAILABLE': 2}
+009b9570 FEWER head {'SHARED_HEADER_AVAILABLE': 1} new {}
+   - SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+0041d03c SAME head {'SHARED_HEADER_AVAILABLE': 1} new {'SHARED_HEADER_AVAILABLE': 1}
+0042dbfa FEWER head {'SHARED_HEADER_AVAILABLE': 1} new {}
+   - SHARED_HEADER_AVAILABLE CNewFrontendGameComponent (engine/CNewFrontendGameComponent.h)
+00820f80 FEWER head {'SHARED_HEADER_AVAILABLE': 6} new {'SHARED_HEADER_AVAILABLE': 5}
+   - SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0047034b FEWER head {'SHARED_HEADER_AVAILABLE': 4} new {}
+   - SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+   - SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+   - SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+   - SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)

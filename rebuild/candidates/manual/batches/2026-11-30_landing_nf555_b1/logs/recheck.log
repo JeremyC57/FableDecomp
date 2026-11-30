@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0041d03c   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041d03c   RELOCATION_MATCH PASS   RenderErrorMessage
+0042dbfa   RELOCATION_MATCH PASS   UpdateInterpolation
+0047034b   RELOCATION_MATCH PASS   TransferBinaryOut
+0066ea46   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0066ea46   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0066ea46   RELOCATION_MATCH PASS   Open
+00820f80   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+00820f80   WARN SHARED_HEADER_AVAILABLE CScriptedMapBrush (engine/CScriptedMapBrush.h)
+00820f80   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00820f80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00820f80   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+00820f80   RELOCATION_MATCH PASS   CreateScriptedMapBrush
+009b9570   MATCH            PASS   CalcInQuotes
+
+WINS: 6
+  0041d03c RELOCATION_MATCH NUISystem::CManager::?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
+  0042dbfa RELOCATION_MATCH CNewFrontendGameComponent::?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z
+  0047034b RELOCATION_MATCH CSoundMap::?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z
+  0066ea46 RELOCATION_MATCH NHeroInformationScreens::CManager::?Open@CManager@NHeroInformationScreens@@QAEXXZ
+  00820f80 RELOCATION_MATCH CMap::?CreateScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCScriptedMapBrushInit@@@Z
+  009b9570 MATCH CStringParser::?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z

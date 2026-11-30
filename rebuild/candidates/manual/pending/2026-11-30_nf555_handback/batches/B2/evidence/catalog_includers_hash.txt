@@ -1,0 +1,2 @@
+006d4db0 module[CTCFollowed] label[CTCFollowed::IsAIFollower] includers[] hashkeyed[]
+00812f20 module[CTCCreatureGroup] label[CTCCreatureGroup::IsMember] includers[] hashkeyed[]

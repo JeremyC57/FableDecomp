@@ -1,0 +1,4 @@
+graded False ?RenderErrorMessage@CManager@NUISystem@@QAEXPAUCRenderContext@@@Z -> ?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
+leaf_raw_equal True leaf_masked_equal True 108 108
+DEF ?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z - -> strong/code
+DEF ?RenderErrorMessage@CManager@NUISystem@@QAEXPAUCRenderContext@@@Z strong/code -> -

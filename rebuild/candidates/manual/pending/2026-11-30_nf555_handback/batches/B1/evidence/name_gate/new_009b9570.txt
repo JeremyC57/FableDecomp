@@ -1,0 +1,3 @@
+009b9570 CStringParser::CalcInQuotes MATCH
+OK   009b9570 self   agree_pdb        ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z
+NAME_GATE PASS

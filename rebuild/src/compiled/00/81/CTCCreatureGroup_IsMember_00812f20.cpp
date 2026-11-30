@@ -1,4 +1,4 @@
-// CTCCreatureGroup::IsMember(const CThing*) const -- false for a null or dead thing; otherwise whether its unique id is a key of the Members map
+// CTCCreatureGroup::IsMember(const CThingAICreature*) const -- false for a null or dead thing; otherwise whether its unique id is a key of the Members map
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00812F20, length 76 bytes (+ int3 padding).
 // Callees: map<unsigned __int64, CGroupMemberData> node lookup @ 0x00812790 (STLport _M_find: the node or
 // the header; manifest "Faction_FindMemberIndex" is propagated).
@@ -9,45 +9,37 @@
 // after the second test (the `||` form or a nested success block places it at the end); the 64-bit id is
 // copied into the 8-byte frame (low word first) and passed by const reference; `find(id) != end()` reads
 // the header after the call and becomes the full-register `xor edx,edx ; setne dl ; mov al,dl` bool.
-class CThing { public:
-    unsigned char    _pad0[0x18];
-    unsigned __int64 UniqueID;                              // +0x18
-    unsigned char    _pad20[0x71];                          // +0x20
-    unsigned char    Dead                        : 1;       // +0x91 bit 0
-    unsigned char    CreatedByOwnerThingCreation : 1;
-    unsigned char    IncludeInThingScans         : 1;
-    unsigned char    Activated                   : 1;
-    unsigned char    GloballyLoaded              : 1;
-    unsigned char    InLimbo                     : 1;
-    unsigned char    KillLocked                  : 1;
-    unsigned char    CreatedBySerialisation      : 1;
-};
+// Leaf: ?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z
+// NF555 (2026-11-30; type-model port onto the engine header, NF531-2): Ego_r.pdb / FableWin.pdb
+//   ?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z, as engine/CTCCreatureGroup.h declares it; the row-local CThing /
+//   CGroupMemberMap / CTCCreatureGroup view becomes the header classes (the preamble of the landed sibling AddNewMember 0x00813010):
+//   the member's Dead bit / UniqueID through CThing::IsDead / GetUniqueID, the lookup through the STLport map's const find (inline), whose
+//   out-of-line _M_find is 0x00812790 (the std-scoped spelling the table already binds from 0x00813010).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY     // the const find body visible (inline)
+#define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE             // _M_find body visible, out of line: 0x00812790 (the declaration-only form adds an /alternatename line)
+#include "engine/CThingAICreature.h"
+#include "engine/CGroupMemberData.h"
+#include "engine/CTCCreatureGroup.h"
 
-struct SMemberNode;                                         // STLport _Rb_tree_node<pair<const u64, CGroupMemberData> >
-
-struct CGroupMemberMap {                                    // STLport map<unsigned __int64, CGroupMemberData>
-    SMemberNode*  Header;                                   // +0x00
-    unsigned long Count;                                    // +0x04
-    unsigned char Compare[4];                               // +0x08
-    SMemberNode* FindNode(const unsigned __int64& key) const;   // 0x00812790
-};
-
-class CTCCreatureGroup { public:
-    void*           __vftable;                              // +0x00
-    unsigned char   _pad04[8];                              // +0x04 CTCBase
-    unsigned long   MemberCount;                            // +0x0c
-    unsigned long   ActiveMemberCount;                      // +0x10
-    bool            ShutdownOnEmpty;                        // +0x14
-    CGroupMemberMap Members;                                // +0x18
-    bool IsMember(const CThing* thing) const;
-};
-
-bool CTCCreatureGroup::IsMember(const CThing* thing) const
+bool CTCCreatureGroup::IsMember(const CThingAICreature* member) const
 {
-    if (thing == 0)
+    if (member == 0)
         return false;
-    if (thing->Dead)
+    if (member->IsDead())
         return false;
-    unsigned __int64 id = thing->UniqueID;
-    return Members.FindNode(id) != Members.Header;
+    std::map<unsigned __int64, CGroupMemberData>::const_iterator it = Members.find(member->GetUniqueID());
+    return it != Members.end();                     // end() read after the call (retail reloads the header node)
 }

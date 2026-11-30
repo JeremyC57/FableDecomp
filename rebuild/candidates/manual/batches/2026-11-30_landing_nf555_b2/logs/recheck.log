@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006d4db0   RELOCATION_MATCH PASS   IsAIFollower
+00812f20   RELOCATION_MATCH PASS   IsMember
+
+WINS: 2
+  006d4db0 RELOCATION_MATCH CTCFollowed::?IsAIFollower@CTCFollowed@@QBE_NPBVCThingAICreature@@@Z
+  00812f20 RELOCATION_MATCH CTCCreatureGroup::?IsMember@CTCCreatureGroup@@QBE_NPBVCThingAICreature@@@Z

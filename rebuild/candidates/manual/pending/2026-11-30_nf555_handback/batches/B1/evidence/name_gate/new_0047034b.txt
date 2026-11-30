@@ -1,0 +1,5 @@
+0047034b CSoundMap::TransferBinaryOut RELOCATION_MATCH
+OK   0047034b self   agree_pdb        ?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z
+OK   00993ea0 +19    agree_pdb        ?WriteULONG@CDataOutputStream@@QAEXK@Z
+OK   00993eb0 +aa    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+NAME_GATE PASS

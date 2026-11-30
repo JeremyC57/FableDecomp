@@ -1,0 +1,6 @@
+# leaf ?CreateScriptedMapBrush@CMap@@QAEPAVCScriptedMapBrush@@ABVC2DBoxI@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany     36 leaf=n reach=n ?_M_create_node@CBrushList@@QAEPAUSBrushNode@@ABVCScriptedMapBrush@@@Z
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ?insert@CBrushList@@QAEXPAUSBrushNode@@ABVCScriptedMapBrush@@@Z
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ?push_back@CBrushList@@QAEXABVCScriptedMapBrush@@@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?back@CBrushList@@QAEAAVCScriptedMapBrush@@XZ

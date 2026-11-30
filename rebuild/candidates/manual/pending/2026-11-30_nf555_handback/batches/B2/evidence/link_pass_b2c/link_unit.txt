@@ -1,0 +1,11 @@
+## set 0: 48 objects, duplicates 4 
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00812840.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813010.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813280.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 008132d0.obj 008126b0.obj;
+## set 1: 48 objects, duplicates 4 
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00812840.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813010.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 00813280.obj 008126b0.obj;
+  DUP ??0CGroupMemberData@@QAE@ABV0@@Z 008132d0.obj 008126b0.obj;
+## added by set 1: 0

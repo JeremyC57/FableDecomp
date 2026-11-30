@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?FindNode@CGroupMemberMap@@QBEPAUSMemberNode@@AB_K@Z	00812790	00812f20	NF555 B2 (unit 00812f20): the new 0x00812F20 object reaches 0x00812790 as ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@...@@ABEPAU?$_Rb_tree_node@...@1@AB_K@Z (std-scoped; its own pick-any copy, EQ at 0x00812790), a pair already tabled under witness 00813010 (NF517); rederive GONE; old-spelling census: no other landed object emits FindNode (work/cen_b2d, 51 objects)

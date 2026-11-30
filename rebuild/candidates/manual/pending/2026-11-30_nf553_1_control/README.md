@@ -25,6 +25,11 @@ by value from `struct_layouts_egor.tsv`, +4 for a class returned by value). No r
 0, 4 or 8 bytes. A slot-named row is issuable when its own `ret N` matches (with the slot label, that is the label plus a signature
 check, NF553-1); an unresolved row needs a callee or FSE check instead.
 
+**Amended (NF555, 2026-11-30):** the compare has power only where `ret N` varies along a class's slots. 52 of the 159
+classes have one N across every matching slot (`single_n_classes.txt`); a shift there is invisible. Every slot-named row therefore also
+needs the NF542-2 callee check (its PDB-build twin calls the same named callees at the same points); a leaf with no calls needs a
+slot neighbour with a different N, or it holds.
+
 ## The three rtti_conflict rows: the labels are right, the landed rows are misnamed
 The first control's "labels contradicted by the bodies" read the landed rows' stand-in callee spellings, not retail. Retail:
 - **0x00891AC0 = AddQuestInfoBar** (slot 324): tail-jumps to 0x0064F7FC, whose self is `NPlayerGui::CDrawQuestInfo::AddBar`, `ret 28`

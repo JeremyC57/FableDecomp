@@ -1,0 +1,3 @@
+address	change	symbol	target
+00812f20	gained	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@AB_K@Z	00812790
+00812f20	lost	?FindNode@CGroupMemberMap@@QBEPAUSMemberNode@@AB_K@Z	00812790

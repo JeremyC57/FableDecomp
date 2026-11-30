@@ -1,0 +1,5 @@
+# leaf ?TransferBinaryOut@CSoundMap@@QAEXAAUCDataOutputStreamMethods@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?size@?$CSoundVectorMap@VCSoundPair@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CSoundVectorMap@VCSoundPair@@@@QAEAAU?$CMapEntry@VCSoundPair@@@@K@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$CSoundVectorMap@VCDefString@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CSoundVectorMap@VCDefString@@@@QAEAAU?$CMapEntry@VCDefString@@@@K@Z

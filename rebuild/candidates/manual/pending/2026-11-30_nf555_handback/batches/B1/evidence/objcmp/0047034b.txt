@@ -1,0 +1,17 @@
+graded False ?TransferBinaryOut@CSoundMap@@QAEXAAUCDataOutputStreamMethods@@@Z -> ?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z
+leaf_raw_equal True leaf_masked_equal True 195 195
+DEF ??A?$CArray@U?$pair@KVCDefString@@@std@@@@QBEABU?$pair@KVCDefString@@@std@@I@Z - -> pickany/code
+DEF ??A?$CArray@U?$pair@KVCSoundPair@@@std@@@@QBEABU?$pair@KVCSoundPair@@@std@@I@Z - -> pickany/code
+DEF ??A?$CSoundVectorMap@VCDefString@@@@QAEAAU?$CMapEntry@VCDefString@@@@K@Z pickany/code -> -
+DEF ??A?$CSoundVectorMap@VCSoundPair@@@@QAEAAU?$CMapEntry@VCSoundPair@@@@K@Z pickany/code -> -
+DEF ??A?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QBEABU?$pair@KVCDefString@@@1@I@Z - -> pickany/code
+DEF ??A?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QBEABU?$pair@KVCSoundPair@@@1@I@Z - -> pickany/code
+DEF ?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z - -> pickany/code
+DEF ?TransferBinaryOut@CSoundMap@@QAEXAAUCDataOutputStreamMethods@@@Z strong/code -> -
+DEF ?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z - -> strong/code
+DEF ?begin@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QBEPBU?$pair@KVCDefString@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QBEPBU?$pair@KVCSoundPair@@@2@XZ - -> pickany/code
+DEF ?size@?$CSoundVectorMap@VCDefString@@@@QBEKXZ pickany/code -> -
+DEF ?size@?$CSoundVectorMap@VCSoundPair@@@@QBEKXZ pickany/code -> -
+DEF ?size@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QBEIXZ - -> pickany/code

@@ -1,0 +1,4 @@
+009b9570 CStringParser::CalcInQuotes MATCH
+FAIL 009b9570 self   split_fixable    ?CalcInQuotes@CStringParser@@QAI_NPAX_NPAD2@Z   [landed: ?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CStringParser: #include "engine/CStringParser.h"
+NAME_GATE FAIL (2)

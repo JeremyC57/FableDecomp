@@ -1,0 +1,5 @@
+graded False ?UpdateInterpolation@CNewFrontendGameComponent@@QAEXPAUFrontendInterpOut@@@Z -> ?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 98 98
+DEF ??0C3DVector@@QAE@XZ pickany/code -> -
+DEF ?UpdateInterpolation@CNewFrontendGameComponent@@AAEXAAVCEngineInterpolationInfo@@@Z - -> strong/code
+DEF ?UpdateInterpolation@CNewFrontendGameComponent@@QAEXPAUFrontendInterpOut@@@Z strong/code -> -

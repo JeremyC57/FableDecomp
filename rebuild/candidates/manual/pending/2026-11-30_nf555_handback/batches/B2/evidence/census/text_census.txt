@@ -1,0 +1,19 @@
+== IsAIFollower (files also naming CTCFollowed)
+./00/6d/CTCFollowed_AddFollower_006d50c0.cpp
+./00/6d/CTCFollowed_IsAIFollower_006d4db0.cpp
+./00/6d/CTCFollowed_IsFollower_006d4d70.cpp
+./00/6d/CTCFollowed_QuitAIFollower_006d56e0.cpp
+./00/6d/CTCFollowed_RemoveFollower_006d5180.cpp
+./00/72/CTCSpecialAbilities_GetUndeadFollower_0072a910.cpp
+./00/72/CTCSpecialAbilities_IsUndeadFollower_0072a8d0.cpp
+./00/76/CTCEnemy_CalculateEnemyTC_0076cfe0.cpp
+./00/7f/CTCTargetingAI_IsThingAttackable_007f6170.cpp
+./00/84/CCreatureActionPerformExpression_FinishAction_00846dd0.cpp
+./00/89/CGameScriptInterface_IsEntityFollowingHero_008955c0.cpp
+./00/95/CAIStateGroupMinionReactToCrime_Update_00958840.cpp
+== IsMember (files also naming CTCCreatureGroup)
+./00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp
+./00/81/CTCCreatureGroup_IsMember_00812f20.cpp
+./00/81/stdRbtreeunsignedint64stdpairconstunsignedint64CGroupMemberData_Mfind_00812790.cpp
+== FindNode (files also naming CGroupMemberMap)
+./00/81/CTCCreatureGroup_IsMember_00812f20.cpp
