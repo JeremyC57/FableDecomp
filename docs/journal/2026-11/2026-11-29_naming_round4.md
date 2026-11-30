@@ -967,3 +967,7 @@ that reads NEQ at a table address (NF532-4).
 **NF534 landed** (2026-11-30, NF534-1): 8 rows; agree_pdb 32,178 -> 32,184. Both units NF532 held came back fixed. The camera case's root
 cause was a size-optimisation pragma on the destructor row 0x0056E2D0: without it, the file emits the 49-byte `??_G` retail has at
 0x0056E2F0. The CTrack unit's harness now only destroys, so it emits no ctor copy. NF536 took the slot below `CF` on an explicit list.
+
+**NF535 landed** (2026-11-30, NF535-1..5): 39 rows, 30 moves; agree_pdb 32,184 -> 32,214. It covered the 16 filter retypes (14 landed),
+three pick-any owner units under RHP5-9's EQ branch, the six GetBoundingInfo callers, and a 10-of-10 rename probe. The `CF` half is not
+exhausted, so NF537 continues it.

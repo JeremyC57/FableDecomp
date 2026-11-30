@@ -1500,3 +1500,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     inlining it.
   - **The NF532-4 fix:** 0x007650D0's harness only destroys (a qualified `p->X::~X()` in an anonymous namespace), so no ctor copy is
     emitted. The two NF529 rows use the same helper, which also removes HEAD's two strong `MakeOne` duplicates.
+- **NF535 (2026-11-30; coordinator via the advisor):**
+  - **NF535-1:** E2 lands under RHP5-9's EQ branch (RHP1-3), in NF532-1's form: 0x00633BE0 and 0x00A5C5C0 define their self inline in the
+    row plus an anonymous-namespace `inline_depth(0)` use, so each owner emits its self pick-any. 0x009F2E20 uses CSurface.h's existing
+    PASS26 inline body.
+    - Checks: every landed definer of each name reads EQ at the owner (0x00A5C570's SetCapacity copy EQ, 19 bytes); no other row sets
+      PASS26; only the thin 0x009F2E70 includes an owner's file; the pragma sits after the includes in all three.
+    - DEBT: the two row-carried bodies. That retail compiled GetCurrentMode / SetCapacity inline is unproven. F535-4 (header inline
+      bodies) is queued.
+  - **NF535-2:** no hand line for 0x0050EF30's GetBoundingInfo stand-in (as NF529-3); it goes with that row's own port (NF537 item 2).
+  - **NF535-3:** moving 0x006AF180 / 0x006AF280's event class onto `engine/CMessageEvent.h`, with Ego_r's member names, lands: it is the
+    shared-header rule, and NF530-5 covers the layout.
+  - **NF535-4:** 0x00830320 lands with its unit 006a7430 (R499-2: the callee check failed 0x006A7430 without it).
+  - **NF535-5:** Ego_r's layout decides a row-local member's type. CTCRandomAppearanceMorph has `ulong Seed` at +0x18, so 0x00728460's
+    `void*` -> `unsigned long` lands. The engine header declares Seed but not SetAppearanceSeed; the declaration is queued so the row can
+    move onto the header.
+  - **F535-3:** the three filter classes in shared group headers are declared there with the PDB spellings, so NF533-1's test passes for
+    those rows.
