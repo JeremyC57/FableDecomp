@@ -1,0 +1,10 @@
+class	address	kind	ruling	note
+NHitLocations::CPhysicalPrimitiveSphere / Cylinder	00816000 00816150	strict_header_policy_both	RHP6-1	strict HEADER_POLICY HEAD and new with the same three lines (CStringParser, CDefString, CPersistTraits); the CPersistContext / CSymbolMap lines HP17's units added do not occur
+CPersistTraits<float>	00816000 00816150	body_text_copy	RHP7-4	the rows carry a second text of engine/CPersistTraits.h FLOAT_TRANSFERIN_BODY over their local CStringParser / CCharString models (pick-any, EQ at 0x0040F7E0); it goes when the rows port onto CStringParser.h / fable_string.h and take the header body
+std::list<CStringParserCommentBoundaries>	00816000 00816150	neq_pickany_not_leafref	RHP6-4	~list NEQ at 0x004046B0 (5 v 62 B), pick-any, not leaf-referenced, identical at HEAD
+NHitLocations::CPhysicalPrimitiveSphere / Cylinder	00816000 00816150	tests_keep_flat_standin	RHP11-3	the landed tests are self-contained flat copies with their own stand-in TransferIn; unchanged
+CPersistTraits<float>	00686240	strong_neq_copy_of_pdb_self	R495-1 / RHP5-9	strong NEQ copy of ?TransferIn@?$CPersistTraits@M@@QAE..AAM@Z (HEAD debt, nf420 T3 line); RULINGS_NEEDED HP18-1
+CPlayerGui	0064dd4d	strict_header_policy_both	RHP6-1	strict HEADER_POLICY HEAD and new, the same CIntelligentPointer line; local CDrawBase / vector models remain
+CPlayerGui	0057d8be	strict_header_policy_both	RHP6-1	strict HEADER_POLICY HEAD and new, the same lines; its local CPlayerGui model now declares the PDB AddRenownChange
+NPlayerGui::CDrawStatUpdates	0043b570	implicit_dtor_inlines	RHP2-2	on the shared header the implicit ~CDrawStatUpdates inlines into DeleteData<CDrawStatUpdates> (41 v retail 23 B at 0x004437C0, reach y); ports with the 0x00441B90 / 0x00442CC0 sub-shape
+CTCHeroStats	0057d8be	tests_keep_flat_standin	RHP11-3	the landed test is a flat copy with its own SetRenownChange_00437920 model; unchanged

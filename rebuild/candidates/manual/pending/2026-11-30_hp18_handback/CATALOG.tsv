@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00437920	CPlayerGui::AddRenownChange	CPlayerGui	unit hp18_renown: the auto-re-candidates name was CPlayerGui::AddMoralityChange (0x00437930 is AddMoralityChange; Ego_r / FableWin object order); module unchanged; the source file keeps its name (RHP6-7)

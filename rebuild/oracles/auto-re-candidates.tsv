@@ -10937,7 +10937,7 @@ address	name	length	bytes
 0041cf1f	_global::SetMember_byte0xc8_0041cf1f	13	8a4424048881c8000000c20400
 0042d930	CIVCountedPointeeBase::Delete	11	85c974068b016a01ff10c3
 00437650	CPlayerGui::SetFlourishEffect	16	8b81200200008b4c2404894840c20400
-00437920	CPlayerGui::AddMoralityChange	16	8b81a80100008b4c2404894828c20400
+00437920	CPlayerGui::AddRenownChange	16	8b81a80100008b4c2404894828c20400
 00437930	CPlayerGui::AddMoralityChange	16	8b81a80100008b4c240489482cc20400
 004374f0	CPlayerGui::IsOpen	15	8b919402000033c083fa010f95c0c3
 0043211d	std::vector<std::pair<unsigned long,CDefClassBase::CSubDefInfo>,std::allocator<std::pair<unsigned long,CDefClassBase::CSubDefInfo>>>::_M_clear	14	8b0185c0740750e8ebc87c0059c3

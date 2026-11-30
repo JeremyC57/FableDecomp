@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0057d8be	ACCEPT	?AddRenown@CTCHeroStats@@QAEXJ@Z	?AddRenown@CTCHeroStats@@QAEXJ@Z	HP18 item 3: 0x0057D8BE's local CPlayerGui stand-in SetRenownChange_00437920 -> the PDB AddRenownChange (binder of 0x00437920); HELD R502-2 (LowerBound copy NEQ leaf-referenced, HEAD-identical)

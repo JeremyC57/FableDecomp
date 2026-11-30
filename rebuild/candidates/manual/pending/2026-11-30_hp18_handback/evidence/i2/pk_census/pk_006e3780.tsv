@@ -1,0 +1,7 @@
+# leaf ?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseDef@CDefPointeeBase@@QAEXXZ
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z
+NEQ	NEQ	0042bef2	b	pickany	21	20	n	n	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z

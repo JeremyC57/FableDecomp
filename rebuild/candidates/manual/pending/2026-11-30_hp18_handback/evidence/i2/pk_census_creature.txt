@@ -1,0 +1,94 @@
+## 0047d60d (self_symbols) # leaf ?OnCreate@CTCInGameMenu@@QAEXXZ  source_a=yes  
+
+## 00485815 (leaf) # leaf ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef
+
+## 0057713f (self_symbols) # leaf ?OnCreate@CTCInventoryExperience@@UAEXXZ  source_a=yes  
+
+## 00582944 (leaf) # leaf ?OnCreate@CTCInventory@@QAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	27	162	y	y 
+## 0059c8f2 (self_symbols) # leaf ?OnCreate@CTCInventoryTrade@@UAEXXZ  source_a=yes  
+
+## 005b36e9 (leaf) # leaf ?OnCreate@CTCInventoryClothing@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	26	162	y	y 
+## 005b3aef (leaf) # leaf ?OnInitialActivate@CTCInventoryClothing@@UAEXXZ  source_a=yes  
+EQ	EQ	00485815	a,b	pickany	162	162	y	y 
+## 005c3057 (self_symbols) # leaf ?OnCreate@CTCInventoryWeapons@@UAEXXZ  source_a=yes  
+
+## 005cd33f (self_symbols) # leaf ?OnCreate@CTCInventoryStats@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	139	162	y	y 
+## 005d66ba (self_symbols) # leaf ?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	pickany	27	162	y	y 
+## 005f4a86 (self_symbols) # leaf ?OnCreate@CTCInventoryAbilities@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	27	162	y	y 
+## 00602e30 (leaf) # leaf ?OnCreate@CTCInventoryMap@@UAEXXZ  source_a=yes  
+
+## 0061a6a0 (leaf) # leaf ?OnCreate@CTCInventoryQuests@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	182	162	y	y 
+## 00664ba0 (leaf) # leaf ?GetCurrentMeshRadius@CThingCreatureBase@@QBEMXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	pickany	182	162	y	y 
+## 00665e90 (leaf) # leaf ?IsPickPocketable@CThingCreatureBase@@QBE_NXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 00666310 (leaf) # leaf ?OnCreate@CThingCreatureBase@@MAE_NXZ  source_a=yes  
+EQ	EQ	00485815	a,b	pickany	162	162	y	y 
+## 00666850 (self_symbols) # leaf ?vfunc_71@CThingPlayerCreature@@QAEPAXJ@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 00667d30 (leaf) # leaf ?OnHit@CThingCreatureBase@@UAEXAAVCHitParameters@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	182	162	y	y 
+## 006aebf0 (leaf) # leaf ?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVec
+NEQ	NEQ	00485815	a,b	strong	193	162	y	y 
+## 006aeea0 (leaf) # leaf ?IsCreatureFollowingHeroAcrossRegions@CTCRegionFollower@@QBE_NABVCThingAICreature@@
+NEQ	NEQ	00485815	a,b	strong	161	162	y	y 
+## 006de8c0 (leaf) # leaf ?OnShowTrophyPerformAction@CTCTrophy@@QAEXAAVCThing@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	pickany	182	162	y	y 
+## 006e2c00 (leaf) # leaf ?OnCreate@CTCTalk@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	182	162	y	y 
+## 006e3780 (leaf) # leaf ?GetPhonemeAnim@CTCTalk@@ABEKABVCCharString@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 007079e0 (self_symbols) # leaf ?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 007280c0 (leaf) # leaf ?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ  source_a=yes  
+EQ	EQ	00485815	a,b	pickany	162	162	y	y 
+## 00729410 (self_symbols) # leaf ?SetExpression@CTCCreatureExpression@@QAEXJM@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 007294a0 (self_symbols) # leaf ?FrameUpdate@CTCCreatureExpression@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 0072dc70 (self_symbols) # leaf ?OnCreate@CTCInventoryMagic@@UAEXXZ  source_a=yes  
+
+## 0072f170 (leaf) # leaf ?SetupFromData@CTCDummyVillager@@QAEXKPAVCThingBuilding@@0_N@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	pickany	182	162	y	y 
+## 0074af50 (leaf) # leaf ?CreateCreaturesUndead@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z  source_
+NEQ	NEQ	00485815	a,b	pickany	182	162	y	y 
+## 00757b30 (self_symbols) # leaf ?AddWound@CTCWound@@QAEXW4EBodyLocation@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y 
+## 00757c90 (self_symbols) # leaf ?OnSerialise@CTCWound@@QAEXAAVCPersistContext@@_N@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y 
+## 007f6d70 (self_symbols) # leaf ??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vecto
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 007f6df0 (self_symbols) # leaf ??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	29	162	y	y 
+## 008077b0 (self_symbols) # leaf ??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 00811190 (leaf) # leaf ??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	120	162	y	y 
+## 00811470 (self_symbols) # leaf ?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	139	162	y	y 
+## 008115a0 (self_symbols) # leaf ?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	139	162	y	y 
+## 008329b0 (leaf) # leaf ?OnHit@CThingAICreature@@UAEXAAVCHitParameters@@@Z  source_a=yes  
+EQ	EQ	00485815	a,b	pickany	162	162	y	y 
+## 00839420 (leaf) # leaf ?CreateEffectOnHit@NThingHelpers@@YIXABVCThing@@ABVCHitParameters@@ABVCWorldMap@@M@
+EQ	EQ	00485815	a,b	pickany	162	162	y	y 
+## 00839940 (leaf) # leaf ?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z  source_a=yes  
+EQ	EQ	00485815	a,b	pickany	162	162	y	y 
+## 008648a0 (leaf) # leaf ?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z  sourc
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y 
+## 00864b30 (leaf) # leaf ?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y 
+## 008af850 (leaf) # leaf ?PlayBattleCry@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@@Z  source_a=yes 
+NEQ	NEQ	00485815	a,b	pickany	182	162	y	y 
+## 008b7350 (self_symbols) # leaf ?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y 
+## 00962c10 (leaf) # leaf ?IsRunnable@CAIStateGroup_VersusRockTroll@@MAE_NXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y 
+## 00963640 (leaf) # leaf ?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y 

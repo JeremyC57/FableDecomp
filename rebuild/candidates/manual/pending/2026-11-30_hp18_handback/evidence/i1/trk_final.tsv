@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0040f7e0	split_fixable	agree_pdb	3	1	unit:0040f7e0,unit:00816000,unit:00816150	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z (0040f7b0,self)
+CHANGED	00816000	agree_unverified	agree_pdb	1	1	unit:00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z (self)
+CHANGED	00816150	agree_unverified	agree_pdb	1	1	unit:00816150	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z (self)

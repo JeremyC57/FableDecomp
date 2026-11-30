@@ -1,0 +1,6 @@
+# leaf ?TransferIn@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVC2DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ
+EQ	EQ	0040f7e0	a,b	pickany	135	135	y	y	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+EQ	EQ	00411570	b	pickany	40	40	n	n	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	004115a0	a,b	pickany	88	88	y	y	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z

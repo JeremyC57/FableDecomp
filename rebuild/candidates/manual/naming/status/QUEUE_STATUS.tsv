@@ -4586,7 +4586,7 @@ line	tag	address	correct_symbol	status	other_spellings
 5195	land0411zh	009e84d0	?TransferIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVC3DVector@@@Z	closed	
 5196	land0411zh	006159a0	?TransferIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z	closed	
 5197	land0411zh	009e8c10	?TransferIn@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCRGBColour@@@Z	closed	
-5198	land0411zh	0040f7e0	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	partial	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z
+5198	land0411zh	0040f7e0	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	closed	
 5199	land0411zh	004c79d0	?GetWorldMap@CThing@@IAEAAVCWorldMap@@XZ	partial	?GetWorldMap@CThingPhysical@@QAEPAVCWorldMap@@XZ
 5200	land0411zh	00838930	?ConstructFromLevelScript@CThingGameObject@@UAE_NPBD@Z	closed	
 5201	land0411zh	005c04bf	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ	partial	?ReleaseData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXXZ
@@ -6386,7 +6386,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8385	land1011cf	005e9820	?Resize@?$CPersistContext_TransferableVector@K@@EAEXJ@Z	closed	
 8386	land1011cf	00814bc0	?GetClosestPointToPos2D@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z	closed	
 8387	land1011cf	00815070	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z	closed	
-8388	land1011cf	00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	no_binding	
+8388	land1011cf	00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	closed	
 8389	land1011cf	008fcb50	?DoThingEvasion@CPhysicsForceModelGotoOutsideSimple@NCameraModes@@UAE?AVC3DVector@@XZ	closed	
 8390	land1011cf	008fcb70	?DoThemeEvasion@CPhysicsForceModelGotoOutsideSimple@NCameraModes@@UAE?AVC3DVector@@XZ	closed	
 8391	land1011cf	008fcb90	?DoGroundEvasion@CPhysicsForceModelGotoOutsideSimple@NCameraModes@@UAE?AVC3DVector@@XZ	closed	
@@ -9385,7 +9385,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11622	land1120nf110	00937690	??$GetPBestThingInRoughArea@V?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z	partial	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z
 11623	land1120nf110	0093cdb0	??$GetPBestThingInRoughArea@VCThingFilter_HasTrackName@@VCThingCompare_Nearest@@VCThingTrackNode@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z	partial	?GetPBestThingInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTrackName@@ABVCThingCompare_Nearest@@PAPAVCThingTrackNode@@@Z
 11624	land1120nf112	007e3820	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z	partial	TransferIn
-11625	land1120nf112	00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	no_binding	
+11625	land1120nf112	00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	closed	
 11626	land1120nf112	013b8768	?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA	closed	
 11627	land1120nf112	013b876c	?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	closed	
 11628	land1120nf112	013b8770	?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA	closed	

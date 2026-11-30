@@ -1,0 +1,42 @@
+--- a/rebuild/include/engine/CSymbolMap.h
++++ b/rebuild/include/engine/CSymbolMap.h
+@@ -19,6 +19,9 @@
+ // std::set<CCharString,std::less<CCharString>,std::allocator<CCharString> > (STLport 4.6 _set.h, 12 bytes in retail).
+ #include "stlport/fable_map.h"
+ #endif
++#ifdef FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS
++class CCharString;                                               // HP18 opt-in: FindSymbol's parameter type (declaration only)
++#endif
+ class CSymbolMap : public CBaseClassNonCopyable {
+ public:
+ #ifdef FABLE_RETAIL_SYMBOLMAP_ENUM_PASS29
+@@ -42,6 +45,13 @@
+     static CWideString CurrentFilename;                                  // 0x013CAA34
+ public:
+ #endif
++#if defined(FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS) && !(defined(FABLE_RETAIL_CSYMBOLMAP) && defined(FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL))
++    // HP18 opt-in (2026-11-29; rows 0x00816000 / 0x00816150 / 0x0040F7E0, CPersistTraits<float>::TransferIn): the FindSymbol
++    // declaration of FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL (Ego_r.pdb / FableWin.pdb ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z,
++    // retail 0x009E5170, called out of line at 0x0040F810) without FABLE_RETAIL_CSYMBOLMAP, whose fable_string.h include clashes with
++    // a row-local CCharString model. Declaration only: no layout change. Not combined with the FINDSYMBOL branch (that one wins).
++    bool FindSymbol(const CCharString& name, long& value) const;
++#endif
+ #ifdef FABLE_RETAIL_CSYMBOLMAP
+     // Chunk 740 (row 0x00B027D0 CPSCRenderMesh::DatabaseSerialise): the nested symbol record (Ego_r TPI CSymbolMap::CSymbolInfo,
+     // 12 bytes: GroupName +0, EntryName +4, Val +8; FableWin.pdb mangles it `VCSymbolInfo@1@`, nested and class-keyed) and the
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -407,6 +407,13 @@
+     // then the drawer's LastMoralityChange +0x2c). No other opt-in of this header declares it. Declaration only.
+     void AddMoralityChange(long);                                        // 0x00437930
+ #endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_HP18_DECLS
++    // HP18 opt-in (2026-11-29; RHP15-6: a new opt-in, not HP16_DECLS, which landed 0x00437930 defines): Ego_r.pdb 0x0044A5C0 /
++    // FableWin.pdb 0x01A800E0 ?AddRenownChange@CPlayerGui@@QAEXJ@Z (public, non-virtual), out of line in retail at 0x00437920
++    // (`mov eax,[ecx+1a8h]` PDrawStatUpdates, then the drawer's LastRenownChange +0x28). No other opt-in of this header declares it.
++    // Declaration only.
++    void AddRenownChange(long);                                          // 0x00437920
++#endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_MINIMAPDRAWING
+     // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw): Ego_r.pdb 0x0044A510 / FableWin.pdb 0x01A7F700
+     // ?IsMiniMapDrawing@CPlayerGui@@QBE_NXZ, out of line in retail at 0x00437870 (reads PDrawMiniMap +0x160 -> CDrawBase::Drawing +0x18).

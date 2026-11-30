@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00437920	split_unknown	agree_pdb	2	1	unit:00437920,unit:0057d8be	?AddRenownChange@CPlayerGui@@QAEXJ@Z (0057d8be,self)

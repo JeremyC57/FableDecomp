@@ -1,0 +1,10 @@
+# vt7 (??_7 / ??_R definers) + ??_G definitions over the six unit objects HEAD v new; then the plant 0x0067FDB0 census object (must list)
+## head 00816000: ??_7/??_R defined 0; ??_G defined 0
+## head 00816150: ??_7/??_R defined 0; ??_G defined 0
+## head 0040f7e0: ??_7/??_R defined 0; ??_G defined 0
+## new 00816000: ??_7/??_R defined 0; ??_G defined 0
+## new 00816150: ??_7/??_R defined 0; ??_G defined 0
+## new 0040f7e0: ??_7/??_R defined 0; ??_G defined 0
+## plant 0067fdb0:
+0067fdb0.obj ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@
+0067fdb0.obj ??_7CPhysicalPrimitiveSphere@NHitLocations@@6B@

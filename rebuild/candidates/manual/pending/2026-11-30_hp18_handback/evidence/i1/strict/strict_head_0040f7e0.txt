@@ -1,0 +1,5 @@
+0040f7e0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+0040f7e0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+0040f7e0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0040f7e0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0040f7e0   HEADER_POLICY    -      TransferIn

@@ -1,0 +1,15 @@
+graded False ?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z -> ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 324 324
+DEF ??_C@_0BH@MMJLNBA@Unable?5to?5find?5symbol?5?$AA@ - -> pickany/data
+DEF ?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z strong/code -> -
+DEF ?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z - -> strong/code
+DEF ?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ - -> pickany/code
+DEF ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z - -> pickany/code
+DEF ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z strong/code -> -
+UND ??H@YI?AVCCharString@@PBDABV0@@Z - new
+UND ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z - new
+UND ?ParseFloatItem_X@@YAMAAVCPersistContext@@AAVCStringParser@@@Z head -
+UND ?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ - new
+UND ?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z - new
+UND ?ReadAsFloat@CStringParser@@QAEMXZ - new
+UND ?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ - new

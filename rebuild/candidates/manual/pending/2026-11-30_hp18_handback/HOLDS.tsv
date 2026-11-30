@@ -1,0 +1,8 @@
+address	item	reason	route	ruling
+# answered by hp18_transferin (coordinator applies): research HOLDS lines 33 / 34 (0x00816000 / 0x00816150 R506-4), 59 (HP17 item 2 RHP17-2), the TransferIn part of 47; HP17 HOLDS 0040f7e0 follow-on; HP17 RULINGS_NEEDED HP17-1 / HP17-2; HP17 NAME_FIXES 0x0040F7E0 (applied in the unit)
+00582944 00757c90	2 (GetSubDef<CCreatureDef>)	the copy needs the genuine size-mode body on the shared headers (header port); 0x00582944 also needs its OnCreate letter QAE -> UAE (both PDB sets; CTCInventory.h virtual)	NOTES item 2; 0x005B3AEF prelude (CThing.h + CDEFPOINTER_RELEASE_POINTEE + size pragma) / CREATURE_OWNER_SIZE_PASS26; owner stays strong (HP18-3)	R502-2 / RHP5-9
+006a2540 007f1930 008e7a00 007498e0	2 (not attempted)	budget	HP17 NOTES routes (CCarryingDef / CRumbleDef need T headers first; CSpecialEffectsDef census 78 namers; CThingNoiseDef GetDef)	R502-2
+00485815	2 (owner)	34 NEQ landed copies of its PDB name (28 strong)	family port by size group first (HP18-3)	RHP5-9
+0057d8be	3 (binder of 0x00437920)	R502-2: strict-debt row whose new object keeps a leaf-referenced NEQ copy (?LowerBound@?$CVectorMap@W4ETCInterfaceType@@... 64 v 60 at 0x0040F020; identical pk HEAD v new); the object differs from HEAD only by the respelled UND	unit UNITS/hp18_renown_binder is ready (table replace); lands on HP18-4 or after the LowerBound family port (research HOLDS line 47)	R502-2 / RHP13-2
+0043b570	3	the DSU header makes DeleteData<CDrawStatUpdates> NEQ (EQ at HEAD, reach y)	port with the implicit-dtor sub-shape (0x00441B90 / 0x00442CC0)	R502-2 / RHP6-4
+00644393 00644334 0064a060 00441b90 00442cc0 00439f20 0043a380 00439e00	3 (rest)	not attempted (budget)	HP17 DEBT.tsv sub-shapes	RHP16-2

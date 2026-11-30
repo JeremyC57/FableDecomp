@@ -1,0 +1,10 @@
+# leaf ??0CThingFilter_IsValidAttackTargetForCreature@@QAE@PAVCThingAICreature@@PAU?$vector@PBVCThing@@@@_N@Z  source_a=yes  
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_IsAICreatureWillingToAttack@@QAE@PAVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_IsAICreatureAwareOfMoreGenerous@@QAE@PAVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_IsNot@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_EnemyCreature@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThingFilter_IsNotList@@QAE@PAU?$vector@PBVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPAVCCreatureDef@@XZ

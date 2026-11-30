@@ -1,0 +1,63 @@
+push   ecx
+push   esi
+push   edi
+push   
+mov    esi,ecx
+push   
+lea    ecx,[esp+]
+call   
+mov    eax,DWORD PTR [esi]
+lea    ecx,[esp+]
+push   ecx
+mov    ecx,esi
+call   DWORD PTR [eax+]
+lea    ecx,[esp+]
+mov    edi,eax
+call   
+test   edi,edi
+je     
+mov    edx,DWORD PTR [edi]
+mov    ecx,DWORD PTR [esi+]
+push   edx
+lea    eax,[esp+]
+push   eax
+call   
+mov    esi,DWORD PTR [esp+]
+mov    eax,DWORD PTR [esi]
+mov    ecx,DWORD PTR [esp+]
+cmp    eax,ecx
+je     
+test   eax,eax
+je     
+dec    DWORD PTR [eax+]
+mov    ecx,DWORD PTR [esi]
+mov    eax,DWORD PTR [ecx+]
+test   eax,eax
+jne    
+mov    edx,DWORD PTR [ecx]
+call   DWORD PTR [edx+]
+mov    ecx,DWORD PTR [esp+]
+mov    DWORD PTR [esi],
+test   ecx,ecx
+mov    DWORD PTR [esi],ecx
+je     
+inc    DWORD PTR [ecx+]
+mov    ecx,DWORD PTR [esp+]
+test   ecx,ecx
+je     
+dec    DWORD PTR [ecx+]
+jne    
+mov    ecx,DWORD PTR [esp+]
+mov    eax,DWORD PTR [ecx]
+call   DWORD PTR [eax+]
+pop    edi
+mov    al,
+pop    esi
+pop    ecx
+ret    
+pop    edi
+xor    al,al
+pop    esi
+pop    ecx
+ret    
+Disassembly of section .text:

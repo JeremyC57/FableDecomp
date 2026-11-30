@@ -1,0 +1,8 @@
+# leaf ?Init@CPhysicalPrimitiveCylinder@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+EQ	EQ	0042d9d0	b	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NEQ	NEQ	0040f7e0	a,b	strong	27	135	y	y	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+NEQ	NEQ	004046b0	b	pickany	5	62	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00437920   MATCH            PASS   AddRenownChange
+
+WINS: 1
+  00437920 MATCH CPlayerGui::?AddRenownChange@CPlayerGui@@QAEXJ@Z

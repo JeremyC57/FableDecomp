@@ -1,0 +1,7 @@
+graded True ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+leaf_raw_equal True leaf_masked_equal True 3661 3661
+UND ?GUI_FONT_NAME@?A0x4ddb559f@@3VCCharString@@A - new
+UND ?GUI_FONT_NAME@?A0x518b8d1b@@3VCCharString@@A head -
+BODY_DIFF ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ 5 27
+BODY_DIFF ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z 30 48
+BODY_DIFF ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z 23 41

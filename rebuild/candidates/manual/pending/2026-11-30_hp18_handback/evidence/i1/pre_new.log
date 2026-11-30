@@ -1,0 +1,5 @@
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP18/rows/i1/00816000.cpp
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP18/rows/i1/00816150.cpp
+FAIL /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP18/rows/i1/0040f7e0.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP18/work/inc_new/engine/CPersistTraits.h:320:91: error: member access into incomplete type 'CDataOutputStream'
+PASS /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP18/rows/i1/0040f7e0_test.cpp
+PRE_DONE

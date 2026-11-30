@@ -1,0 +1,6 @@
+graded False ?Set@T@@QAEXH@Z -> ?AddRenownChange@CPlayerGui@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ??C?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ - -> pickany/code
+DEF ?AddRenownChange@CPlayerGui@@QAEXJ@Z - -> strong/code
+DEF ?Set@T@@QAEXH@Z strong/code -> -
+DEF ?SetRenownChange@CDrawStatUpdates@NPlayerGui@@QAEXJ@Z - -> pickany/code

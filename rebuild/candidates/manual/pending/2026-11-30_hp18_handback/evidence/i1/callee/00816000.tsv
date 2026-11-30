@@ -1,0 +1,10 @@
+00816000	00816000	??0CCharString@@QAE@PBDJ@Z	0099ebf0	??0CCharString@@QAE@PBDJ@Z	split_fixable	SELF
+00816000	00816000	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720	-	closed	NO_SELF
+00816000	00816000	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	-	split_fixable	NO_SELF
+00816000	00816000	??1CBaseClass@@UAE@XZ	0099a2e0	-	split_fixable	NO_SELF
+00816000	00816000	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+00816000	00816000	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	-	split_fixable	NO_SELF
+00816000	00816000	?SkipPastNextItemIfIs@CStringParser@@QAE_NABVCCharString@@@Z	009b9e00	-	closed	NO_SELF
+00816000	00816000	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	0040f7e0	?TransferIn@?$CPersistTraits@M@@QBEXAAVCPersistContext@@AAVCStringParser@@PAM@Z	split_fixable	DIFF_AT_LANDED
+00816000	00816000	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCDefString@@@Z	007e3820	?TransferIn@?$CPersistTraits@VCDefString@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCDefString@@@Z	split_fixable	DIFF_AT_LANDED
+00816000	00816000	-	-	-	-	pairs_differ hard_new=0

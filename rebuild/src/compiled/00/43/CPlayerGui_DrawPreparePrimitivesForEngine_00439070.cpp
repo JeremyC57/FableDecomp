@@ -128,6 +128,8 @@
 #include "engine/NPlayerGui_CDrawHighlightingTargetingCursor.h"
 #include "engine/NPlayerGui_CDrawSpiritTargetingCursor.h"
 #include "engine/CDrawMiniMap.h"
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES               // HP18 (RHP16-2): the class from its shared header (was a one-line local model)
+#include "engine/NPlayerGui_CDrawStatUpdates.h"
 
 // Ego_r.pdb / FableWin.pdb ?GFVXToAX@@YIMM@Z / ?GFVYToAY@@YIMM@Z (retail 0x009E1E10 / 0x009E1E40, landed) and the virtual screen
 // size doubles (0x013961E8 / 0x013961F0, rebuild/oracles/reloc_bindings.tsv VIRTUAL_SCREEN_WIDTH / VIRTUAL_SCREEN_HEIGHT).
@@ -151,7 +153,6 @@ class CDrawExperience : public CDrawBase { public: void Draw(const CEnginePrimit
 class CDrawCrime : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };                       // 0x006442AE
 class CDrawReceivedItems : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };               // 0x0064E978
 class CDrawFishingGame : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };                 // 0x00649E8B
-class CDrawStatUpdates : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };                 // 0x00644334
 class CDrawAutoPickups : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };                 // 0x006443AC
 class CDrawPerceivers : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };                  // 0x0064499C
 class CDrawGuildSeal : public CDrawBase { public: void Draw(const CEnginePrimitivePrepareInfo& info); };                   // 0x0064A639

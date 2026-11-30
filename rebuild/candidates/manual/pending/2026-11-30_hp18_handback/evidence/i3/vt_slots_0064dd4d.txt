@@ -1,0 +1,10 @@
+== head
+SLOTS 2 max 1
+0 ?ClearPrimitivesIfNecessary@CDrawSpiritTargetingCursor@NPlayerGui@@UAEXXZ
+1 ?EmptyVirtual_00442760@CDrawBase@NPlayerGui@@UAEXXZ
+0064dd4d.obj ??_7CDrawSpiritTargetingCursor@NPlayerGui@@6B@
+== new
+SLOTS 2 max 1
+0 ?ClearPrimitivesIfNecessary@CDrawSpiritTargetingCursor@NPlayerGui@@UAEXXZ
+1 ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ
+0064dd4d.obj ??_7CDrawSpiritTargetingCursor@NPlayerGui@@6B@

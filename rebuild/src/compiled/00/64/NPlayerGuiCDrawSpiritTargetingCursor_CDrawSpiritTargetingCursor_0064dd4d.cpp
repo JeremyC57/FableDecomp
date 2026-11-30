@@ -39,7 +39,7 @@ class CDrawBase {
 public:
     CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawers);   // 0x0064CC65
     virtual void ClearPrimitivesIfNecessary();     // slot 0
-    virtual void EmptyVirtual_00442760();          // slot 1: a folded empty `ret` body (descriptive; never called by name here)
+    virtual void ClearPrimitives();                // slot 1: 0x00442760, its landed self ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ (HP18, RHP16-1)
     unsigned char _base[0x28 - 4];
 };
 }

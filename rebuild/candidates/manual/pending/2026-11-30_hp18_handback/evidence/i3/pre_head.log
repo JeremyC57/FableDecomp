@@ -1,0 +1,5 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+TOOLCHAIN_ONLY /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_CPlayerGui_0043b570_test.cpp /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71/include/ostream:51:16: error: invalid operands to binary expression ('fmtflags' (aka 'int') and 'ios_base
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
+PRE_DONE

@@ -643,3 +643,21 @@ agree_pdb stays 31,903.
   1. 0x0049E740's respell to CWorld;
   2. 0x00CA3EF0 as L1's fourth thin row;
   3. the 0x00693EF0 identity table.
+
+**HP18 landed** (2026-11-30; `batches/2026-11-30_landing_hp18_{transferin,dsu,renown}/`, rulings RHP18-1..5): 6 rows plus two add-only
+opt-ins; agree_pdb 31,903 -> 31,906.
+- **TransferIn<float>:** it is on the shared headers. The owner 0x0040F7E0 is respelled to its PDB name and goes pick-any, and both
+  rows close. It replaces HP17's held units.
+  - RHP18-1 narrows RHP5-9 to pick-any NEQ copies. 0x00686240's strong NEQ copy is HEAD debt with its own HOLDS line (HP19 item 1).
+- **CDrawStatUpdates:** 0x00439070 is on the header. 0x0064DD4D's slot 1 is `CDrawBase::ClearPrimitives`, so the made-up
+  `EmptyVirtual_00442760` is gone.
+- **0x00437920 AddRenownChange:** it narrows to split_fixable. Its binder 0x0057D8BE holds on a leaf-referenced NEQ LowerBound copy
+  (RHP18-4).
+- **Not taken:** the GetSubDef family rest. CCreatureDef's owner has 34 NEQ copies of its PDB name, so its rows port by size group
+  first (RHP18-3).
+- **r449d count only (RHP17-3):** mapping `NPlayerGui_<Class>.h` would give 221 landed rows a line, and flip 68 from clean to
+  HEADER_POLICY. Next, count the leaf-referenced NEQ copies on those 68 before teaching it.
+- **HP19 launched** (beside NF512):
+  1. 0x00686240's copy;
+  2. the 0x0057D8BE LowerBound copy and binder unit;
+  3. 0x0043B570 with the implicit-destructor rows.

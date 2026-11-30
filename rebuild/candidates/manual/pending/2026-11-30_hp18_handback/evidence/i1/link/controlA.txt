@@ -1,0 +1,6 @@
+## set 0: 21 objects, duplicates 1 
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z 00686240.obj 00678760.obj;
+## set 1: 22 objects, duplicates 2 
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z 00686240.obj 00678760.obj;
+  DUP ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z plant_aam.obj 00678760.obj;
+## added by set 1: 0

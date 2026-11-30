@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00437920	ACCEPT	?Set@T@@QAEXH@Z	?AddRenownChange@CPlayerGui@@QAEXJ@Z	HP18 item 3: 0x00437920 T::Set stand-in -> ?AddRenownChange@CPlayerGui@@QAEXJ@Z on CPlayerGui.h HP18_DECLS + the DSU header (HP16 template, twin 0x00437930); needs HEADERS/ CPlayerGui.h

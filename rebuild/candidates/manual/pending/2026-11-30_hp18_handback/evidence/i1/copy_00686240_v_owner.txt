@@ -1,0 +1,37 @@
+# 0x00686240's strong copy v the new owner's pick-any copy of ?TransferIn@?$CPersistTraits@M@@QAE..AAM@Z (no bytes)
+# sizes: 48 v 48 instructions (135 v 135 B, pk)
+# relocation symbols that differ (0x00686240 < > owner):
+1c1
+< ?PeekNextItemType@CStringParser@@QAEJXZ
+---
+> ?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ
+3c3
+< ?Lookup@CSymbolMap@@QBE_NABVCCharString@@PAJ@Z
+---
+> ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z
+# mnemonic diff (operands' offsets dropped):
+14,15d13
+< lea    ecx,[esp+]
+< push   ecx
+18a17,18
+> lea    eax,[esp+]
+> push   eax
+22,23c22,23
+< lea    eax,[esp+]
+< push   eax
+---
+> lea    ecx,[esp+]
+> push   ecx
+34,35c34
+< mov    ecx,DWORD PTR [esp+]
+< fstp   DWORD PTR [ecx]
+---
+> mov    edx,DWORD PTR [esp+]
+36a36
+> fstp   DWORD PTR [edx]
+43,44c43,44
+< mov    edx,DWORD PTR [esp+]
+< fstp   DWORD PTR [edx]
+---
+> mov    eax,DWORD PTR [esp+]
+> fstp   DWORD PTR [eax]

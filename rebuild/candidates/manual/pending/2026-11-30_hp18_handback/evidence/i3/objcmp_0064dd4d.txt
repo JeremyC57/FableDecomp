@@ -1,0 +1,4 @@
+graded True ??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 77 77
+UND ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?EmptyVirtual_00442760@CDrawBase@NPlayerGui@@UAEXXZ head -

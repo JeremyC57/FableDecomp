@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00439070   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00439070   RELOCATION_MATCH PASS   DrawPreparePrimitivesForEngine
+0064dd4d   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0064dd4d   WARN RELOC_NAME: ?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCThing@@@@@Z -> 00656d20 labelled 'CArray<std::pair<long,long>_>::push_back'
+0064dd4d   RELOCATION_MATCH PASS   CDrawSpiritTargetingCursor
+
+WINS: 2
+  00439070 RELOCATION_MATCH CPlayerGui::?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0064dd4d RELOCATION_MATCH NPlayerGui::CDrawSpiritTargetingCursor::??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

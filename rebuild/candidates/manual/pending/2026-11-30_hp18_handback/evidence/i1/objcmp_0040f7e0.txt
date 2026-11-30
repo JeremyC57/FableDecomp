@@ -1,0 +1,7 @@
+graded False ?TransferIn@?$CPersistTraits@M@@QBEXAAVCPersistContext@@AAVCStringParser@@PAM@Z -> ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+leaf_raw_equal True leaf_masked_equal True 135 135
+DEF ?GetSymbolMap@CPersistContext@@QBEPAVCSymbolMap@@XZ pickany/code -> -
+DEF ?PeekPSymbolMap@CPersistContext@@QBEPBVCSymbolMap@@XZ - -> pickany/code
+DEF ?ReferenceTransferInFloat@?A0x68ae409b@@YAP8?$CPersistTraits@M@@AEXAAVCPersistContext@@AAVCStringParser@@AAM@ZXZ - -> strong/code
+DEF ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z - -> pickany/code
+DEF ?TransferIn@?$CPersistTraits@M@@QBEXAAVCPersistContext@@AAVCStringParser@@PAM@Z strong/code -> -

@@ -1,0 +1,4 @@
+graded True ?AddRenown@CTCHeroStats@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 210 210
+UND ?AddRenownChange@CPlayerGui@@QAEXJ@Z - new
+UND ?SetRenownChange_00437920@CPlayerGui@@QAEXJ@Z head -

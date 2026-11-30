@@ -1,0 +1,5 @@
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/64/NPlayerGuiCDrawSpiritTargetingCursor_CDrawSpiritTargetingCursor_0064dd4d.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/64/NPlayerGuiCDrawSpiritTargetingCursor_CDrawSpiritTargetingCursor_0064dd4d_test.cpp
+PASS /home/user/FableDecomp/rebuild/src/compiled/00/43/CPlayerGui_AddMoralityChange_00437920.cpp
+PASS /home/user/FableDecomp/rebuild/tests/00/43/CPlayerGui_AddMoralityChange_00437920_test.cpp
+PRE_DONE

@@ -1,0 +1,7 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 9 objects, duplicates 2 
+  DUP ??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z 0064dd4d_new_copy.obj 0064dd4d.obj;
+  DUP ?AddRenownChange@CPlayerGui@@QAEXJ@Z 00437920_new_copy.obj 00437920.obj;
+## added by set 1: 2
+  NEWDUP ??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z 0064dd4d_new_copy.obj 0064dd4d.obj;
+  NEWDUP ?AddRenownChange@CPlayerGui@@QAEXJ@Z 00437920_new_copy.obj 00437920.obj;

@@ -1,0 +1,4 @@
+??_C@_0N@IFBGKOGI@CCreatureDef?$AA@
+??0CCharString@@QAE@PBDJ@Z
+??1CCharString@@QAE@XZ
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z

@@ -1014,3 +1014,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R511-7 (and R510-2's third condition, reworded):** a row driver retires when portable_twins_check shows it failing on the owner's
     unresolved callees after the landing, and the helper's dual-path test passes in both runs. No row loses `retail_asm`, and a row that
     gains it carries its citation line.
+- **HP18 (2026-11-30; coordinator via the advisor):**
+  - **RHP18-1 (scope of RHP5-9):** RHP5-9 holds a self when a census row emits a **pick-any** NEQ copy of its name, because the linker
+    could choose it silently. A **strong** NEQ copy in another row is HEAD debt that the link already reports, and it gets its own
+    HOLDS line (0x00686240). The owner may land when pk_all shows that row's copy strong with col 8 = y, the census shows no other NEQ
+    emitter, and the link names that row as the only duplicate left.
+  - **RHP18-2:** a scoped census (a clang screen confirmed by VC7.1 on the hits) is accepted with a recall control. Every
+    reloc_bindings witness of the spellings must be in the hit list, and every header defining the template must be in the closure seed.
+  - **RHP18-3:** an owner whose landed census has NEQ copies of its PDB name stays as it is until that census reads 0 NEQ. Port the rows
+    by size group first (CCreatureDef, 0x00485815).
+  - **RHP18-4:** a pure callee respell of a row whose object keeps a leaf-referenced NEQ copy stays held (R502-2), even when the copy
+    is HEAD-identical. Its unit lands as a narrowing.
+  - **RHP18-5:** RHP13-2's "identical" means no linkage-visible difference. An llvm-nm diff where only `$L<digits>` names differ, at
+    the same section, value and class, counts as identical.

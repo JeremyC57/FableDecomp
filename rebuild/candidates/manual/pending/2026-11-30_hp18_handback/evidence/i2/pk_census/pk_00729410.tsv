@@ -1,0 +1,7 @@
+# leaf ?SetExpression@CTCCreatureExpression@@QAEXJM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CExpressionStateList@@QBE_NXZ
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPAVCCreatureDef@@XZ

@@ -1,0 +1,19 @@
+# leaf ?AddWound@CTCWound@@QAEXW4EBodyLocation@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??8CEntry@CWoundMorphs@@QBE_NABV01@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0CWound@CTCWound@@QAE@ABVCEntry@CWoundMorphs@@J@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??4?$CDefPointer@$$CBVCCreatureDef@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$CRetailList@VCWound@CTCWound@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?pop_back@?$CRetailList@VCWound@CTCWound@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$CListIterator@VCWound@CTCWound@@@@QBEPAVCWound@CTCWound@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$CListIterator@VCWound@CTCWound@@@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$CListIterator@VCWound@CTCWound@@@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CListIterator@VCWound@CTCWound@@@@QAE@PAU?$SListNode@VCWound@CTCWound@@@@@Z
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@XZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?insert@?$CRetailList@VCWound@CTCWound@@@@QAE?AU?$CListIterator@VCWound@CTCWound@@@@U2@ABVCWound@CTCWound@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?push_front@?$CRetailList@VCWound@CTCWound@@@@QAEXABVCWound@CTCWound@@@Z

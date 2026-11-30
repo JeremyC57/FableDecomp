@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@PAM@Z	0040f7e0	00816000	HP18 item 1 (unit hp18_transferin): 0x00816000 now binds the PDB self ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z at 0x0040F7E0 (already a line, witness 0x0040F7B0); no landed object binds the QAE..PAM stand-in any more

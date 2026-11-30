@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00437920	split_unknown	split_fixable	2	2	unit:00437920	?AddRenownChange@CPlayerGui@@QAEXJ@Z (self) || ?SetRenownChange_00437920@CPlayerGui@@QAEXJ@Z (0057d8be)

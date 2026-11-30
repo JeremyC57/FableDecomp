@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0040f7e0   RELOCATION_MATCH PASS   TransferIn
+00816000   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00816000   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00816000   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00816000   RELOCATION_MATCH PASS   vfunc_4
+00816150   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00816150   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00816150   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00816150   RELOCATION_MATCH PASS   Init
+
+WINS: 3
+  0040f7e0 RELOCATION_MATCH CPersistTraits<float>::?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+  00816000 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+  00816150 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z

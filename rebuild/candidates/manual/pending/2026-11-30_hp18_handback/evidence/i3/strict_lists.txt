@@ -1,0 +1,21 @@
+== 0043b570 head
+0043b570   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+0043b570   HEADER_POLICY    -      CPlayerGui
+== 0043b570 new
+0043b570   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+0043b570   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+0043b570   HEADER_POLICY    -      CPlayerGui
+== 0064dd4d head
+0064dd4d   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0064dd4d   HEADER_POLICY    -      CDrawSpiritTargetingCursor
+== 0064dd4d new
+0064dd4d   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0064dd4d   HEADER_POLICY    -      CDrawSpiritTargetingCursor
+== 00437920 head
+00437920   WARN GENERIC_STRUCT module=CPlayerGui (use engine/CPlayerGui.h)
+00437920   WARN GENERIC_STRUCT module=CPlayerGui (use engine/CPlayerGui.h)
+00437920   HEADER_POLICY    -      AddMoralityChange
+== 00437920 new
+00437920   WARN STANDIN_LEAF ?AddRenownChange@CPlayerGui@@QAEXJ@Z (catalog CPlayerGui::AddMoralityChange; names another function)
+00437920   MATCH            PASS   AddMoralityChange

@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "00437920",
+    "module": "CPlayerGui",
+    "name": "AddMoralityChange",
+    "source_cpp": "// Store a stack arg into a field of the sub-object POINTER at this+0x1a8\n// (field at sub+0x28). __fastcall this=ecx (ret 4).\n#pragma pack(push,1)\nstruct Sub {\n    char pad[0x28];\n    int field;\n};\nstruct T {\n    char pad[0x1a8];\n    Sub* sub;\n    void Set(int value);\n};\n#pragma pack(pop)\nvoid T::Set(int value) { this->sub->field = value; }",
+    "test_cpp": "#include <stdio.h>\nint main(void){ printf(\"PASS_00437920\\n\"); return 0; }",
+    "pass_pattern": "PASS_00437920",
+    "leaf": "AddMoralityChange"
+   }
+  ]
+ }
+}

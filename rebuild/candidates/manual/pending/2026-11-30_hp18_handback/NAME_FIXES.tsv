@@ -1,0 +1,2 @@
+address	symbol_or_class	correct	evidence	wrong_spellings_seen
+00582944	CTCInventory::OnCreate	?OnCreate@CTCInventory@@UAEXXZ	Ego_r 005ef6af / FableWin 0211d69f; engine/CTCInventory.h declares it virtual	?OnCreate@CTCInventory@@QAEXXZ (the row's Leaf and self)

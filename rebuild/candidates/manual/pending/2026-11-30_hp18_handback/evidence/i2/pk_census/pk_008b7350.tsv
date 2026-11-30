@@ -1,0 +1,9 @@
+# leaf ?Initialise@CCreatureAction_FodderPrimaryAttack@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABUCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPAVCCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??4?$CDefPointer@$$CBVCCreatureDef@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00485815	a,b	strong	156	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z

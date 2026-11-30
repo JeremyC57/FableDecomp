@@ -134,7 +134,7 @@ address	symbol	status	leaf_given
 0040f560	?PopFrontAux@CRetailDeque_0040f560@@QAEXXZ	RELOCATION_MATCH	PopFrontAux
 0040f5b0	?Fill_n@@YIPAKPAKIK@Z	RELOCATION_MATCH	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>
 0040f6b0	?_M_insert_overflow@?$vector@D@std@@QAEXPADABDABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@D
-0040f7e0	?TransferIn@?$CPersistTraits@M@@QBEXAAVCPersistContext@@AAVCStringParser@@PAM@Z	RELOCATION_MATCH	TransferIn
+0040f7e0	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
 0040f870	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	TransferOut
 0040f9d0	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	RELOCATION_MATCH	TransferOut
 0040fa20	?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@VCActionInputControl@@
@@ -536,7 +536,7 @@ address	symbol	status	leaf_given
 00437500	?CPlayerGui_UpdateTimer_00437500@@YGXPBMMMPAHPAM@Z	RELOCATION_MATCH	UpdateTimer
 00437770	?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ	MATCH	SetCrimeAsDisplaying
 00437820	?GetGuildSealAlpha@CPlayerGui@@QBEMXZ	RELOCATION_MATCH	CEntry>_const&>
-00437920	?Set@T@@QAEXH@Z	MATCH	AddMoralityChange
+00437920	?AddRenownChange@CPlayerGui@@QAEXJ@Z	MATCH	?AddRenownChange@CPlayerGui@@QAEXJ@Z
 00437930	?AddMoralityChange@CPlayerGui@@QAEXJ@Z	MATCH	?AddMoralityChange@CPlayerGui@@QAEXJ@Z
 00437940	?AddDamageChange@CPlayerGui@@QAEXM_N@Z	RELOCATION_MATCH	CEntry>_const&>
 00437950	?OnHeroHit@CPlayerGui@@QAEXM@Z	RELOCATION_MATCH	OnHeroHit@CPlayerGui
@@ -12108,8 +12108,8 @@ address	symbol	status	leaf_given
 00815c40	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z	RELOCATION_MATCH	GetFirstIntersectionWithTriangle
 00815ce0	?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z	RELOCATION_MATCH	?IsPosInside@CPhysicalPrimitiveCylinder@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@@Z
 00815f00	?GetPBestHitLocationFromList@?A0x32c1ed83@@YIPAVCHitLocation@NHitLocations@@PBUTHitLocationIntersectionElement@1@KABVC3DVector@@AAV5@2@Z	RELOCATION_MATCH	?GetPBestHitLocationFromList@
-00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	RELOCATION_MATCH	vfunc_4
-00816150	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@QAE_NAAVCPersistContext@@ABVCCharString@@@Z	RELOCATION_MATCH	?Init@CPhysicalPrimitiveCylinder@
+00816000	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	RELOCATION_MATCH	?Init@CPhysicalPrimitiveSphere@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+00816150	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z	RELOCATION_MATCH	?Init@CPhysicalPrimitiveCylinder@NHitLocations@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
 00816390	?SetEnabled@CHitLocation@NHitLocations@@QAEX_N@Z	RELOCATION_MATCH	SetEnabled
 008168b0	?GetPCombatFirstHitLocationIntersectionWithFiniteLine@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@0PAV4@1J@Z	RELOCATION_MATCH	GetPCombatFirstHitLocationIntersectionWithFiniteLine
 008169b0	?GetPCombatFirstHitLocationIntersectionWithTriangle@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABUCTriangle@@PAVC3DVector@@1J@Z	RELOCATION_MATCH	GetPCombatFirstHitLocationIntersectionWithTriangle
@@ -28640,3 +28640,5 @@ address	symbol	status	leaf_given
 00ca3ea0	@vorbis_invsqlook@4	RELOCATION_MATCH	@vorbis_invsqlook@4
 00ca3f00	@vorbis_fromdBlook@4	RELOCATION_MATCH	@vorbis_fromdBlook@4
 00ca4570	@vorbis_lsp_to_curve@32	RELOCATION_MATCH	@vorbis_lsp_to_curve@32
+00439070	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+0064dd4d	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

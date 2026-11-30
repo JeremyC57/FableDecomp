@@ -1,0 +1,88 @@
+{
+ "units": [
+  {
+   "addr": "00437920",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP18/rows/i3/00437920.cpp",
+   "relpairs_old": [],
+   "relpairs_new": []
+  },
+  {
+   "addr": "0057d8be",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP18/rows/i3/0057d8be.cpp",
+   "relpairs_old": [
+    [
+     "?AddRenownChange@CTCOverheadDisplay@@QAEXM@Z",
+     "007b7cd0"
+    ],
+    [
+     "?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ",
+     "006869d0"
+    ],
+    [
+     "?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ",
+     "0057aad9"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A",
+     "013b8790"
+    ],
+    [
+     "?SetRenownChange_00437920@CPlayerGui@@QAEXJ@Z",
+     "00437920"
+    ],
+    [
+     "?UpgradeRenownLevel@CTCHeroStats@@QAEXXZ",
+     "0057cae9"
+    ],
+    [
+     "?test@?$bitset@$0BBC@@std@@QBE_NI@Z",
+     "00410de0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?AddRenownChange@CPlayerGui@@QAEXJ@Z",
+     "00437920"
+    ],
+    [
+     "?AddRenownChange@CTCOverheadDisplay@@QAEXM@Z",
+     "007b7cd0"
+    ],
+    [
+     "?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ",
+     "006869d0"
+    ],
+    [
+     "?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ",
+     "0057aad9"
+    ],
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A",
+     "013b8790"
+    ],
+    [
+     "?UpgradeRenownLevel@CTCHeroStats@@QAEXXZ",
+     "0057cae9"
+    ],
+    [
+     "?test@?$bitset@$0BBC@@std@@QBE_NI@Z",
+     "00410de0"
+    ]
+   ]
+  }
+ ],
+ "catalog": [
+  [
+   "00437920",
+   "CPlayerGui::AddRenownChange"
+  ]
+ ]
+}
