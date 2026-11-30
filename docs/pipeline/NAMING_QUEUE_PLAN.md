@@ -204,7 +204,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | HP25 | header lane / 3 | 1 (net 0 after the R495-2 split) | 0x0043B570 on all twelve drawer headers (VSLOTS, COUNTREF dropped; 13 DEBT lines and HOLDS 68 close); QuestInfo pair; slot-derive pilot (count only, RHP25-5) |
 | 2026-11-30 | NF519 | 8 / 9 / 12 | 3 | Melee / MiniMap DeleteData + Reset (0x00443CF0 split closes, T3 nf334 / 0x004420D0 closes); 0x006541D1 on the 2DText header (0x00440770 4 -> 3 spellings); item 2 moved to HP26 |
 | running | HP26 | header lane / 3 | - | witness501 vftable-slot reader (controls: the known R495-2 slot lines); MiniMap typed-class overrides + ctor 0x0064E83F (+ 0x00643DE5 / 0x00644660 selves, F519-1) (v00 hand line goes); Damage / HTC drawers (retail DeleteData 76 B), then the four stat-bar copies |
-| next | NF520 | 8 / 9 / 12 | - | QuestInfo DeleteData / Reset 0x00445370 / 0x00445470 (Cleanup_00443d70 line goes) and ctor 0x0064F659; first batch of the 752 PDB-name slot respells (SLOT_NAME_FIXES.tsv, each with its own slot line) |
+| running | NF520 | 8 / 9 / 12 | - | QuestInfo DeleteData / Reset 0x00445370 / 0x00445470 (Cleanup_00443d70 line goes) and ctor 0x0064F659; first batch of same_scope PDB-name slot respells (69; folded-address and header-needing targets go to SLOT_QUEUE.tsv) (SLOT_NAME_FIXES.tsv, each with its own slot line) |
 | later | slot apply | tools | - | after the slot reader: SELF_SAME + alias pairs (0 NEW_SPLIT proof incl. alias-only targets), then group (a) / base-name pairs from a full witness pass with before / after in HANDOFF (pilot: -1,230); classify the 235 unassigned (b) pairs |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved

@@ -28,6 +28,9 @@ The hand-back is in `pending/2026-11-30_nf519_handback/`. No rulings were needed
   recheck.py payload. No T3 line names a unit row in columns 2 / 3.
 - **Lander:** 4 + 1 landed, 0 held. Multi-target lines: 21 -> 21.
 - **pk_all `--leaf`** on all five landed objects: 0 NEQ, and each `# leaf` line names the row's self.
+  - The two Reset objects carry no copies, so pk says nothing about them. The coordinator therefore reran pk_all `--leaf` on the
+    HP25-landed 0x0043B570 object against the new table: 107 EQ / 6 NEQ (the same six RHP25-2 debt copies). All four NF519 names read
+    EQ there: DeleteData<Melee> / <MiniMap> 23 v 23, and Reset<Melee> / <MiniMap> 103 v 103, leaf-referenced.
 - **Old spellings:** 0 code hits for `Cleanup_00443cf0`, `CCountedPointer_00445350`, `Destroy_00445350` and `CRetailTextList`.
 - **Tracker** against the post-HP25 base (31,982): exactly 3 moves, 0 new splits.
   - 0x00443CF0 and 0x00445400: split_fixable -> agree_pdb.
