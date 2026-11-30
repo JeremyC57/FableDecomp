@@ -1390,3 +1390,11 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     passes (R524-1), as does a COMDAT reorder. The pk stage stops on it by design; witness runs by hand.
   - **HP31-2:** a port whose callee spelling is already in the table, bound by another landed row, may land while the callee's own
     self is still a stand-in. No line is added, and the callee's respell goes to the next naming agent (0x00730C00 `Open`, NF529).
+- **NF528 (2026-11-30; coordinator via the advisor):**
+  - **NF528-1:** NF526-1's four conditions are tests on each row's own object, so they apply per row, not per family. 0x00A0A920 lands.
+  - **NF528-2:** the implicit copy-ctor `??_G` harness is accepted for the 13 classes. Run 1's duplicate is still a finding: `delete new
+    T` defined `??0T` because, on that config, the header gives the class an inline or implicit default ctor where the landed row has
+    it out of line. It is queued in HEADER_QUEUE (the CBossDef pattern); the harness sidesteps it but does not fix it.
+  - **NF528-3:** the 71 other-spelling slot pairs are not added (R527-1). They are NF530's pool: self respells of the targets.
+  - **Measured:** P1's opt-in pool gave 15 rows from 161 pairs, against PLAN2's 64 to 129, and the pool is exhausted. The misses: 69
+    header-lane, 47 waiting on ctor ports (P7), 4 leaf differs, 2 pk holds, 5 timeouts.

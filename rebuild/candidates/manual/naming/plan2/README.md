@@ -61,3 +61,5 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
 ## Owner override (2026-11-30)
 - Two naming agents at all times. Header rounds (package H) run only when the owner asks. HEADER_QUEUE items wait until then. A naming
   agent that finds a needed header change writes it to FOLLOWUPS, and the coordinator queues it.
+- **P1 opt-in pairs (NF528):** 15 rows from 161 pairs (the plan priced 64 to 129), and the pool is exhausted. The remainder needs
+  header work (69) or ctor ports (47). The naming-only pools are thinning; the largest left is NF530's slot-named self respells.
