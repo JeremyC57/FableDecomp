@@ -1,0 +1,4 @@
+# leaf ?GetEntryDataType@CBankFile@@QBEKK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetSize@CPackedUIntArray@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?UseGetEntryDataType@?A0xdd9f3037@@YAKABVCBankFile@@K@Z

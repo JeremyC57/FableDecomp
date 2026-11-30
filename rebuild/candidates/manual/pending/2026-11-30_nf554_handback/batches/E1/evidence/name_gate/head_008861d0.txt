@@ -1,0 +1,6 @@
+008861d0 CEnvironmentThemePriorityStackEntry::StartThemeTransition RELOCATION_MATCH
+DEBT 00886160 +22    agree_unverified ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z
+FAIL 008861d0 self   split_fixable    ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@@QAEXJJ@Z   [landed: ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z]
+OK   009e1bc0 +10    agree_pdb        ?GFGetTime@@YINXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CEnvironmentThemePriorityStackEntry: #include "engine/CEnvironmentThemePriorityStackEntry.h"
+NAME_GATE FAIL (2)

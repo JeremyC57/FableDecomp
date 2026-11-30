@@ -1,0 +1,3 @@
+address	verdict	detail
+00e403d0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00e72f00	PASS	HEAD [] new [] expected []; planted control FLAGS

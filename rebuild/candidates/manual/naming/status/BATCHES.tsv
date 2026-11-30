@@ -892,9 +892,9 @@ T3	standin_alias	GetPFirstThing	10	10		00512ed0 00512f60 00615750 006d3fb0 00777
 T3	standin_alias	CTCInventoryBase	9	9		005bc4b6 005bc4df 005bc505 005bc6b3 005bc9c8 005bca87 005bccf1 005bce49 005c024a
 T3	standin_alias	CWorldMap	7	7	engine/CWorldMap.h	004fb310 004fb330 004fb4d0 004fcbb0 004fcfc0 004fe630 004ff390
 T3	standin_alias	fill	7	7		00526d70 00819280 008192b0 0086a3f0 0086a4f0 0086ef60 009fff90
-T3	standin_alias	CBankFile	6	7	engine/CBankFile.h	009cbe10 009cc210 009cc350 009ccb20 009cccd0 009d0380
 T3	standin_alias	GetAllLeafThings	6	6		00516830 00617970 006186f0 00618790 006d4600 00947780
 T3	standin_alias	GetEvent	6	6		006c7f30 0094f890 00953000 00953090 0095d920 0096bb70
+T3	standin_alias	CBankFile	5	6	engine/CBankFile.h	009cbe10 009cc350 009ccb20 009cccd0 009d0380
 T3	standin_alias	CCategory	5	7	engine/CCategory.h	005bc934 005bcf61 005bdec1 005bf2c6 005bfcd9
 T3	standin_alias	CManager	5	5	engine/CManager.h	0041cd89 0041cf1f 0041cf33 0041cf40 006f9b20
 T3	standin_alias	CUserProfileManager	5	5	engine/CUserProfileManager.h	00548630 00548650 00548690 00548740 0054a570
@@ -1436,7 +1436,6 @@ T3	other	CScriptGameResourceObjectScriptedThingBase	5	6	engine/CScriptGameResour
 T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c972 0041c994 005ede7f 005edeeb
 T3	other	CThingAICreature	5	9	engine/CThingAICreature.h	00512210 00512260 008300d0 008300e0 008300f0
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
-T3	other	CCombatRing	4	5		006e8790 006e87d0 006e8b60 006ebee0
 T3	other	CDefinitionManager	4	5	engine/CDefinitionManager.h	009acca0 009ad2e0 009ad9e0 009ada10
 T3	other	CDisplayManager	4	4	engine/CDisplayManager.h	009be800 009be8f0 009bf160 009bf220
 T3	other	CEdgeStipVertexArray	4	4	engine/CEdgeStipVertexArray.h	00bfbe40 00bfbf40 00bfc040 00bfc140
@@ -1451,7 +1450,7 @@ T3	other	CTCInventoryStats	4	4	engine/CTCInventoryStats.h	004d2fdc 005cc862 005c
 T3	other	CTCTargeted	4	4	engine/CTCTargeted.h	007ea280 007ea290 007ea2b0 007ea2d0
 T3	other	CThingPhysical	4	5	engine/CThingPhysical.h	006a4b80 006a4cf0 006a4d10 006a4df0
 T3	other	IS_THING_ALIVE	4	9		0048c740 004a88f0 004ab8f0 00655d04
-T3	other	CCombatWheel	3	4		006e8520 006e8560 006ec7d0
+T3	other	CCombatRing	3	4		006e8790 006e8b60 006ebee0
 T3	other	CComponent	3	5		0052e830 005303f0 00535c10
 T3	other	CCreatureActionBase	3	11	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
 T3	other	CDrawQuestInfo	3	5		006463f0 0064f6dc 00654593
@@ -1486,6 +1485,7 @@ T3	other	CBase	2	4		0066e734 0084d8b0
 T3	other	CBasicString	2	6		009a0390 009a0590
 T3	other	CCombatAbilityData	2	7	engine/CCombatAbilityData.h	0044c3ee 00453f18
 T3	other	CCombatActionBase	2	4	engine/CCombatActionBase.h	00856b10 00857e40
+T3	other	CCombatWheel	2	3		006e8520 006ec7d0
 T3	other	CCreatureAction_ReloadMissileWeapon	2	4		00718710 00929e60
 T3	other	CDiskFileWin32	2	4	engine/CDiskFileWin32.h	0099a960 0099aa90
 T3	other	CDisplayEngine	2	2	engine/CDisplayEngine.h	00434ad0 00434dc0
@@ -1496,7 +1496,6 @@ T3	other	CEngineLandscapeMap	2	2		00bdc040 00bdc060
 T3	other	CEngineLandscapeMemoryManager	2	5	engine/CEngineLandscapeMemoryManager.h	00bd9ac0 00bd9af0
 T3	other	CEngineResourceManager	2	2	engine/CEngineResourceManager.h	00b3b0c0 00b3b6d0
 T3	other	CEngineScreenEffectOutlineGlow	2	2	engine/CEngineScreenEffectOutlineGlow.h	00b89140 00b89a20
-T3	other	CEnvironmentThemePriorityStackEntry	2	3	engine/CEnvironmentThemePriorityStackEntry.h	008861d0 00886400
 T3	other	CEventHitBase	2	2		00810f00 00810f10
 T3	other	CFH_Prisoner	2	2		00d3a9b0 00d3ace0
 T3	other	CFirePoint	2	3		00781200 007813d0
@@ -1595,7 +1594,6 @@ T3	other	CAnimationSet	1	2	engine/CAnimationSet.h	00461f3b
 T3	other	CBS_Teacher	1	1		00e57530
 T3	other	CBankFileAsync	1	2	engine/CBankFileAsync.h	009d67e0
 T3	other	CBenTestScriptsScript	1	1	engine/CBenTestScriptsScript.h	00efe9f0
-T3	other	CBordelloLady	1	1		00e403d0
 T3	other	CBriarRose	1	1		00da2a20
 T3	other	CBufferChunk	1	1		009c6020
 T3	other	CBuyHouseDef	1	1	engine/CBuyHouseDef.h	004d7b5b
@@ -1626,7 +1624,6 @@ T3	other	CCreatureAction_StrafeForward	1	3	engine/CCreatureAction_StrafeForward.
 T3	other	CCreatureAction_SummonerLightningOrbInto	1	1	engine/CCreatureAction_SummonerLightningOrbInto.h	00719c30
 T3	other	CCreatureAction_UnsheatheItemFromInventory	1	3	engine/CCreatureAction_UnsheatheItemFromInventory.h	005cc091
 T3	other	CCreatureInteraction	1	1	engine/CCreatureInteraction.h	008631b0
-T3	other	CDF_ThreeSuits	1	1		00e72f00
 T3	other	CDataBank	1	2		009cb840
 T3	other	CDateAndTime	1	3	engine/CDateAndTime.h	009e9ab0
 T3	other	CDefString	1	1	engine/CDefString.h	0042d9d0
@@ -1661,6 +1658,7 @@ T3	other	CEngineTreeFilerBase	1	3		00bf29e0
 T3	other	CEngineWaterBackgroundSubPatch	1	1	engine/CEngineWaterBackgroundSubPatch.h	00bfd3b0
 T3	other	CEntityRuntimePersistence	1	1		0052c4b0
 T3	other	CEnvironmentGameTickState	1	1		006b63c0
+T3	other	CEnvironmentThemePriorityStackEntry	1	2	engine/CEnvironmentThemePriorityStackEntry.h	00886400
 T3	other	CEvent	1	1		006f8aa0
 T3	other	CEventHitBy	1	1		0083af30
 T3	other	CExplosionDef	1	1	engine/CExplosionDef.h	004e3096
@@ -4280,7 +4278,6 @@ T3	-	CEnginePrimitiveManagerOcclusionBase	2	3	engine/CEnginePrimitiveManagerOccl
 T3	-	CEnginePrimitiveManagerRepeatedZSpritesMethods	2	4		00baa6a0 00baba70
 T3	-	CEnginePrimitiveRenderer	2	4	engine/CEnginePrimitiveRenderer.h	00b32f70 00c16580
 T3	-	CEntryList	2	3		00c34b80 012b4fec
-T3	-	CEnvironmentThemePriorityStackEntry	2	5	engine/CEnvironmentThemePriorityStackEntry.h	00886160 00887330
 T3	-	CEventSubscription_00c239b0	2	3		00c239b0 012b3a94
 T3	-	CEventSubscription_00c23e00	2	3		00c23e00 012b3a9c
 T3	-	CEventSubscription_00c24050	2	3		00c24050 012b3aa4
@@ -4826,6 +4823,7 @@ T3	-	CEnvironmentNativeView	1	2		006b3350
 T3	-	CEnvironmentSpellEffectInterface	1	2	engine/CEnvironmentSpellEffectInterface.h	00884f90
 T3	-	CEnvironmentSpellEffectInterpolator	1	2	engine/CEnvironmentSpellEffectInterpolator.h	006b84e0
 T3	-	CEnvironmentThemeDefVector	1	2		00472eda
+T3	-	CEnvironmentThemePriorityStackEntry	1	3	engine/CEnvironmentThemePriorityStackEntry.h	00887330
 T3	-	CEventContainer	1	2		012b46b8
 T3	-	CEventQueue_00c08940	1	3		00c08940
 T3	-	CEventQueue_00c08a00	1	2		00c08a00

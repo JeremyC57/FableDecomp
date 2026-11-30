@@ -1,0 +1,3 @@
+# leaf ?GetEntryDataType@CBankFile_Retail@@QBEKK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?IsPacked@CPackedUIntArray@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CArray@UCRuntimeData@@@@QBEABUCRuntimeData@@I@Z

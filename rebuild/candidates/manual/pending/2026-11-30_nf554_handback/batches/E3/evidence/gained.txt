@@ -1,0 +1,2 @@
+00e403d0.obj GAINED ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z 00e403d0:binding
+00e72f00.obj GAINED ?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ 00e72f00:binding

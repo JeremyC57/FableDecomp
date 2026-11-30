@@ -1,0 +1,5 @@
+# leaf ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEPBVCProng@CDefendingCombatantInfo@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEPBVCProng@CDefendingCombatantInfo@@XZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QBEPAVCThingCreatureBase@@XZ

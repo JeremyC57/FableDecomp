@@ -3027,7 +3027,7 @@ _FableSpellWrap_880200@4	006af630	00880200
 ??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z	00885a80	008857e0
 ?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurParams@@MABU2@0@Z	008854a0	008857e0
 ?InterpolateRadialBlurPositionParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurPositionParams@@MABU2@0@Z	00885680	008857e0
-?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z	00886160	008861d0
+?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z	00886160	008861d0
 ?RebalanceWeights@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ	00886200	00887a30
 ?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ	00887380	00887a30
 ?SetOnlyTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z	00887330	00887a30

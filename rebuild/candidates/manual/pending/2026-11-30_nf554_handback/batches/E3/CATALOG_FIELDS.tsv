@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+E3	00e403d0	module	CBordelloLady	NScript::CV_BordelloScript::CBordelloLady	rebuild/manifest/functions.tsv module and build_candidates.ps1 Module (both read CBordelloLady; name unchanged; relabel.tsv), the form the landed same-class rows use; source file keeps its name
+E3	00e72f00	module	CDF_ThreeSuits	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	rebuild/manifest/functions.tsv module and build_candidates.ps1 Module (both read CDF_ThreeSuits; name unchanged; relabel.tsv), the form the landed same-class rows use; source file keeps its name

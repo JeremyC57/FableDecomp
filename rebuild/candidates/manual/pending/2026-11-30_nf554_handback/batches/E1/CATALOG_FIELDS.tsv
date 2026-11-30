@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+E1	008861d0	module	CEnvironmentThemePriorityStackEntry	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	rebuild/manifest/functions.tsv module and build_candidates.ps1 Module (name StartThemeTransition unchanged; relabel.tsv), as the landed sibling 0x00886D70 (both fields NEnvironmentInternal::CEnvironmentThemePriorityStackEntry); source file keeps its name
+E1	00886160	module	CEnvironmentThemePriorityStackEntry	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	as 0x008861D0 (name GetThemeWeight unchanged)

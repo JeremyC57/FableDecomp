@@ -1,0 +1,4 @@
+008861d0.obj GAINED ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z 008861d0:binding
+00886160.obj GAINED ??A?$CArray@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAEAAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@I@Z -
+00886160.obj GAINED ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z -
+00886160.obj GAINED ?size@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QBEIXZ -

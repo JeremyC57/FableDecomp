@@ -1,0 +1,20 @@
+# leaf ?UpdateEntryInfoOnly@CBankFile@@QAEXKAAVCDataInputStream@@K@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     57 leaf=n reach=n ?uninitialized_fill_n@std@@YAPADPADIABD@Z
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR    NOADDR                    - -        pickany    112 leaf=n reach=n ?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?IsPacked@CPackedUIntArray@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CPlainArray@UCRuntimeData@@@@QBEAAUCRuntimeData@@K@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CPlainArray@PAVCBankFileEntryUpdateData@@@@QBEAAPAVCBankFileEntryUpdateData@@K@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?GetZeroSizeArray@?$CArray@D@@AAEPADXZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??A?$vector@DV?$allocator@D@std@@@std@@QAEAADI@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PADV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?allocate@?$allocator@D@std@@QAEPADI@Z
+EQ        EQ                 009cc210 b,o      pickany     38 leaf=n reach=n ?GetEntryDataType@CBankFile@@QBEKK@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?GetAsCArray@?$CArray@D@@QAEPADXZ
+NOADDR    NOADDR                    - -        pickany     48 leaf=n reach=n ??0?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@IABV?$allocator@D@1@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$CArray@D@@QAE@XZ
+EQ        EQ                 00411910 b,o      pickany     77 leaf=n reach=n ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+EQ        EQ                 00410f30 b,o      pickany     77 leaf=n reach=n ??0?$CArray@D@@QAE@I@Z

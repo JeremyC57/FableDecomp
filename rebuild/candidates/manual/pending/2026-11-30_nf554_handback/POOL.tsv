@@ -1,0 +1,718 @@
+address	klass	screen_verdict	status	pdb_target
+00921270	CAIStateGroup_MinionFollowThing	pass_hdr_new	rtti_identified	?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00961790	CAIStateGroup_BanditKingCharge	pass_hdr_new	rtti_identified	?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ
+00928e20	CAIStateGroup_BanditPlayDice	pass_hdr_new	rtti_identified	?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ
+00929220	CAIStateGroup_BanditPlayDice	pass_hdr_new	rtti_identified	?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ
+009292b0	CAIStateGroup_BanditPlot	pass_hdr_new	rtti_identified	?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ
+0091eb60	CAIStateGroup_CreatureRangedCombat2	pass_hdr_new	rtti_identified	?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ
+00918ac0	CAIStateGroup_Gaze	pass_hdr_new	rtti_identified	?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ
+00941210	CAIStateGroup_KidWatchHopscotch	pass_hdr_new	rtti_identified	?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ
+009212c0	CAIStateGroup_MinionFollowThing	pass_hdr_new	rtti_identified	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ
+009681e0	CAIStateGroup_TavernKeeper	pass_hdr_new	rtti_identified	?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ
+009635c0	CAIStateGroup_VersusScorpionKing	pass_hdr_new	rtti_identified	?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ
+0096a7a0	CAIStateGroup_WhisperRetreat	pass_hdr_new	rtti_identified	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ
+009cbc50	CBankFile	pass_hdr_new	rtti_identified	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+008565d0	CCombatActionBase	pass_hdr_new	rtti_identified	?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ
+00970600	CAIStateGroup_CreatureUseCoverBase	pass_hdr_new	rtti_identified	?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
+00aa7690	CChunkedFileChunk	pass_hdr_new	rtti_identified	?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+00917330	CAIStateGroup_IdleAtHome	pass_hdr_new	rtti_identified	?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ
+009681a0	CAIStateGroup_TavernKeeper	pass_hdr_new	rtti_identified	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ
+0091d7f0	CAIStateGroup_HoverMovementBase	pass_hdr_new	rtti_identified	?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType@@@Z
+00922fa0	CAIStateGroup_ServeFood	pass_hdr_new	rtti_identified	?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+006e8560	CCombatWheel	pass_hdr_new	split_fixable	?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+006ec7d0	CCombatWheel	pass_hdr_new	split_fixable	?AddRing@CCombatWheel@CDefendingCombatantInfo@@QAEAAVCCombatRing@2@ABVCCombatTypeDef@@@Z
+006b63c0	CEnvironmentGameTickState	pass_hdr_new	split_fixable	??4CEnvironmentGameTickState@CEnvironment@@QAEAAV01@ABV01@@Z
+00e57530	CBS_Teacher	pass_hdr_new	split_fixable	?LookForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXXZ
+00e403d0	CBordelloLady	pass_hdr_new	split_fixable	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z
+00da2a20	CBriarRose	pass_hdr_new	split_fixable	?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ
+006ebee0	CCombatRing	pass_hdr_new	split_fixable	?AssignAttackerToProng@CCombatRing@CDefendingCombatantInfo@@AAEXPAVCProng@2@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z
+00e72f00	CDF_ThreeSuits	pass_hdr_new	split_fixable	?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ
+00beaa50	CEngineLandscapePatch	pass_hdr_new	rtti_identified	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z
+00a76290	C00a76290	pass_hdr_new	rtti_identified	?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z
+008861d0	CEnvironmentThemePriorityStackEntry	pass_hdr_new	split_fixable	?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z
+00906330	CCombatSequence_BanditUnblockableAttack_Retail	pass_hdr_new	rtti_identified	?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ
+009096e0	CCombatSequence_WillEnflame_Retail	pass_hdr_new	rtti_identified	?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ
+00909640	CCombatSequence_WillLightning_Retail	pass_hdr_new	rtti_identified	?IsValid@CCombatSequence_WillLightning@@UBE_NXZ
+00909830	CCombatSequence_WillPhysicalShieldNonMelee_Retail	pass_hdr_new	rtti_identified	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
+00909780	CCombatSequence_WillPhysicalShield_Retail	pass_hdr_new	rtti_identified	?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ
+006e87d0	CCombatRing	pass_hdr_new	split_fixable	?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z
+004df6f4	CContextSensitiveItemDef	pass_hdr_new	rtti_identified	?Transfer@CFireheartMinigameDef@@UAEXAAVCPersistContext@@@Z
+006cb5f0	C	pass_hdr_new	rtti_identified	?IsPlayer@CGroundNavigatorExternalInterface@@UBE_NXZ
+006b7320	C006b7320	pass_hdr_new	rtti_identified	?PeekWindSpeed@CEnvironment@@UBEMXZ
+0084d8b0	CBase	pass_hdr_new	split_fixable	?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
+00a0d400	C00a0d400	pass_hdr_new	rtti_identified	?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z
+0092bf30	C	pass_hdr_new	rtti_identified	?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ
+00a00940	C	pass_hdr_new	rtti_identified	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
+00bcfcb0	CEngineInternalPrimitiveAnimatedMesh_Methods	pass_hdr_new	rtti_identified	?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh@@UAEXPBVC3DMeshInfo@@ABVC3DMesh2@@@Z
+009705d0	CAIStateGroup_CreatureUseCoverBase	pass_hdr_new	rtti_identified	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00957bb0	CAIStateGroup_MinionBehaviourCrowdBase	pass_hdr_new	rtti_identified	?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00babf70	CEnginePrimitiveManagerRepeatedZSprites	pass_hdr_new	rtti_identified	?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+00bcb800	CEnginePrimitiveManagerSpriteTrails	pass_hdr_new	rtti_identified	?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+008492b0	CCreatureAction_DeclarePlayerACriminal	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ
+00979260	CAIStateGroup_CreatureAdvanceInCover	pass_hdr_new	rtti_identified	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+0097aae0	CAIStateGroup_CreatureTakeCover	pass_hdr_new	rtti_identified	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+009365e0	CAIStateGroup_MinionWatchFires	pass_hdr_new	rtti_identified	?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+0096f730	CAIStateGroup_SummonerCharge	pass_hdr_new	rtti_identified	?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+0096f6f0	CAIStateGroup_SummonerLightningAttack	pass_hdr_new	rtti_identified	?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+00a4e150	C3DAnimation2	pass_hdr_new	rtti_identified	?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z
+00abcf40	C3DMeshFilePrimitiveChunk	pass_hdr_new	rtti_identified	?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+00960760	CAIStateGroup_DeedReactionRoot	pass_hdr_new	rtti_identified	?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ
+0092d7c0	CAIStateGroup_GoToBed	pass_hdr_new	rtti_identified	?Update@CAIStateGroup_GoToBed@@UAEXXZ
+00977770	CAIStateGroup_Guildmaster	pass_hdr_new	rtti_identified	?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ
+00977a30	CAIStateGroup_Guildmaster	pass_hdr_new	rtti_identified	?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
+009500a0	CAIStateGroup_JackDragon	pass_hdr_new	rtti_identified	?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ
+00954900	CAIStateGroup_MazeShieldedChase	pass_hdr_new	rtti_identified	?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+00956460	CAIStateGroup_MazeTutorialBattleUseShield	pass_hdr_new	rtti_identified	?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ
+00932990	CAIStateGroup_MinionGuardReactToCriminal	pass_hdr_new	rtti_identified	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ
+00934920	CAIStateGroup_MinionKidGroupTag	pass_hdr_new	rtti_identified	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ
+00927ea0	CAIStateGroup_SetupWares	pass_hdr_new	rtti_identified	?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ
+00946f30	CAIStateGroup_WanderAroundShops	pass_hdr_new	rtti_identified	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+00a5b260	CCachedFile	pass_hdr_new	rtti_identified	?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+0087ebd0	CCombatAction_KickThingOnGround	pass_hdr_new	rtti_identified	?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ
+00909ba0	CCombatSequenceWhisperAdvance	pass_hdr_new	rtti_identified	?OnCreate@CCombatSequenceWhisperAdvance@@UAEXXZ
+009064b0	CCombatSequence_NonInterruptableBoxStrafe	pass_hdr_new	rtti_identified	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@UAEXXZ
+008c8080	CCreatureAction_BanditKingAttack	pass_hdr_new	rtti_identified	?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ
+008c8180	CCreatureAction_BanditKingLunge	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ
+008c80e0	CCreatureAction_BanditKingStuck	pass_hdr_new	rtti_identified	?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ
+008c8f70	CCreatureAction_BanditKingStuck	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ
+008c8130	CCreatureAction_BanditKingUnstuck	pass_hdr_new	rtti_identified	?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
+008cd820	CCreatureAction_BattleChargeImpact	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+008cda30	CCreatureAction_BattleChargeMiss	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+008f47e0	CCreatureAction_DragonTakeOffIntoFlying	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
+008bac40	CCreatureAction_FinishFireballSpell	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+00848db0	CCreatureAction_GetInBed	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+0087c8b0	CCreatureAction_InterruptableMidAttackAutoTurn	pass_hdr_new	rtti_identified	?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
+0087cd50	CCreatureAction_InterruptableMidAttackAutoTurn	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+008c0fb0	CCreatureAction_JackFloatUp	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
+008448e0	CCreatureAction_OpenChest	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
+00848730	CCreatureAction_PickUpGoods	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+0084a350	CCreatureAction_PickUpJugToFill	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+00845900	CCreatureAction_PlayerInteractionGreet	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ
+0084a4a0	CCreatureAction_PutDownJugFromFilling	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+008c55b0	CCreatureAction_ScorpionCharge	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ
+0069f4f0	CCreatureAction_SheatheItemToInventory	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+008f5060	CCreatureAction_SnapDragon	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ
+008f5220	CCreatureAction_SnapDragonFast	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
+008cafa0	CCreatureAction_SummonerFlameSlice	pass_hdr_new	rtti_identified	?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
+008cf610	CCreatureAction_TentacleRise	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
+008cf700	CCreatureAction_TentacleStrikeInto	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
+008c67a0	CCreatureAction_TrollThrowProjectile	pass_hdr_new	rtti_identified	?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
+008ec700	CCreatureAction_UndeadReturnToEarth	pass_hdr_new	rtti_identified	?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+004e1225	CDecapitationDef	pass_hdr_new	rtti_identified	?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z
+00401690	CDiskFileWin32	pass_hdr_new	rtti_identified	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+00bcbc00	CEngineInternalPrimitiveSpriteTrail	pass_hdr_new	rtti_identified	?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z
+004e10a8	CCoinGameObstacleDef	pass_hdr_new	rtti_identified	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
+00b24000	CEngine	pass_hdr_new	rtti_identified	?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ
+0069c1b0	CAIGameCameraBase	pass_hdr_new	rtti_identified	?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
+008565b0	CCombatActionBase	pass_hdr_new	rtti_identified	?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+00b806c0	CEngineSimulationBase	pass_hdr_new	rtti_identified	?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+00bd27f0	CEnginePrimitiveManagerAnimatedMeshesBase	pass_hdr_new	rtti_identified	?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+00ba6ef0	CEnginePrimitiveManagerStaticMeshesBase	pass_hdr_new	rtti_identified	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+009d5440	CBankFileAsyncData	pass_hdr_new	rtti_identified	?OnFileReadBegin@CBankFileAsyncData@@UAE_NPAPAXW4EThreadedFilePriority@@@Z
+00b90390	CEngineInternalPrimitiveOcclusionBase	pass_hdr_new	rtti_identified	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z
+00b44eb0	CEngineLightingManager	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bd6b90	CEnginePrimitiveManager2DAnimatedMeshes	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bd7a00	CEnginePrimitiveManager2DAnimatedMeshes	pass_hdr_new	rtti_identified	?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+00b9e8c0	CEnginePrimitiveManager2DStaticMeshes	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bd6df0	CEnginePrimitiveManagerAnimatedMeshesBase	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bcdf50	CEnginePrimitiveManagerFlareSprites	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bbceb0	CEnginePrimitiveManagerParticleGroup	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00baa820	CEnginePrimitiveManagerRepeatedZSprites	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bca8b0	CEnginePrimitiveManagerSpriteTrails	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bacf90	CEnginePrimitiveManagerSprites	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00ba7820	CEnginePrimitiveManagerStaticMeshesBase	pass_hdr_new	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+00bbbf00	CEngineInternalPrimitiveParticleGroup	pass_hdr_new	rtti_identified	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@UAE_NJ@Z
+00bbc430	CEngineInternalPrimitiveParticleGroup	pass_hdr_new	rtti_identified	?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+00b481e0	CEngineLightingManager	pass_hdr_new	rtti_identified	?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+00b23d00	CEngine	pass_hdr_new	rtti_identified	?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ
+005dbf50	CAnimComponentStrikeResponseAnim	pass_hdr_new	rtti_identified	?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z
+005dbee0	CAnimComponentStrikeSpeedMultiplier	pass_hdr_new	rtti_identified	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+0067cdb0	CBlurredAttitudesDef	pass_hdr_new	rtti_identified	?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z
+00b23ec0	CEngine	pass_hdr_new	rtti_identified	?SetScreenColourFilter@CEngine@@UAEXABVCEngineColourFilterSettings@@@Z
+00b24030	CEngine	pass_hdr_new	rtti_identified	?WorldFrameUpdate@CEngine@@UAEX_N@Z
+00bb6d70	CEngineInternalPrimitiveParticleDecalGroup	pass_hdr_new	rtti_identified	?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z
+00a577b0	C2DLineF	manual_both	split_fixable	?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z
+0044f969	CContextSensitiveItemDef	manual_hdr_other	split_fixable	?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ
+009cbc20	CBankFile	manual_hdr_other	split_fixable	?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+009ff8b0	C	manual_hdr_other	rtti_identified	?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+0070d100	CAnimateThing	manual_hdr_other	split_fixable	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
+00a5aca0	CCachedVolumes	manual_hdr_other	split_fixable	?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z
+006e8790	CCombatRing	manual_hdr_other	split_fixable	?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QAEPAVCProng@2@ABVCThingCreatureBase@@@Z
+00ba8010	CEngineInternalPrimitiveMeshBase	manual_hdr_other	rtti_identified	?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z
+008edbd0	CCreatureAction_Die	manual_hdr_other	rtti_identified	?Clone@CCreatureAction_Die@@UBEPAVCCreatureActionBase@@XZ
+00bec8b0	CEngineInternalPrimitiveMeshBase	manual_hdr_other	rtti_identified	?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+0069f740		manual_undemangled	rtti_identified	?PerformAction@CCreatureAction_SheatheItemToInventory_ForEnflame@@UAEXXZ
+0069f7f0		manual_undemangled	rtti_identified	?PerformAction@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEXXZ
+0069f8a0		manual_undemangled	rtti_identified	?PerformAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ
+00739a50		manual_undemangled	rtti_identified	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
+0074db90		manual_undemangled	rtti_identified	?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ
+0074dd70		manual_undemangled	rtti_identified	?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ
+008b6520		manual_undemangled	rtti_identified	?Initialise@CCreatureAction_ProjectileCrouch@@UAEXXZ
+008b76a0		manual_undemangled	rtti_identified	?PerformAction@CCreatureAction_RiseUp@@UAEXXZ
+008e4540		manual_undemangled	rtti_identified	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ
+008ec210		manual_undemangled	rtti_identified	?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ
+00900216		manual_undemangled	rtti_identified	?IsStateGroupStillValid@CAIStateGroup_SitInPub@@MBE_NXZ
+00906fe0		manual_undemangled	rtti_identified	?OnCreate@CCombatSequence_KingScorpionTailPlunge@@UAEXXZ
+009352b0		manual_undemangled	rtti_identified	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ
+00946630		manual_undemangled	rtti_identified	?ShouldBeLit@CAIStateGroup_LightWorkCandle@@MBE_NXZ
+00a23c20		manual_undemangled	rtti_identified	?CanAbortResourceLoad@C3DMeshLODInfo@@UBE_NJ@Z
+00aa49d0		manual_undemangled	rtti_identified	?GetChunkDescription@C3DAnimFileXSequenceChunk@@UBE?BVCCharString@@XZ
+00b4b880		manual_undemangled	rtti_identified	?OnReleaseDefaultPoolResources@CEngineShadowRenderer@@UAEXXZ
+00bb6dc0		manual_undemangled	rtti_identified	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleDecalGroup@@UAE_NJ@Z
+0055ac90	CClickable	manual_undemangled	split_fixable	?Initialise@CClickable@NUISystem@@UAEXXZ
+00917af0	CAIStateGroup_CleanHouse	pass_nodecl	rtti_identified	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+00918b50	CAIStateGroup_GazeAtWork	pass_nodecl	rtti_identified	?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ
+009454b0	CAIStateGroup_SitForMeal	pass_nodecl	rtti_identified	?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+00945cb0	CAIStateGroup_SitForMeal	pass_nodecl	rtti_identified	?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ
+008c3c10	CCombatAction_StrikeResponseJackOfBladesIntoRush	pass_nodecl	rtti_identified	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ
+006f8500	CCombatAction_StrikeResponseScorpionKing	pass_nodecl	rtti_identified	?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ
+006a0c90	CCreatureAction_SheatheItemToInventory_ForEnflame	pass_nodecl	rtti_identified	?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionBase@@XZ
+006a0ef0	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	pass_nodecl	rtti_identified	?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatureActionBase@@XZ
+00966a90	CAIStateGroup_TavernServer	pass_nodecl	rtti_identified	?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ
+009429c0	CAIStateGroup_WorkAtSchool	pass_nodecl	rtti_identified	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ
+00a4cd70	C3DAnimationSequenceData	pass_nodecl	split_fixable	?RelocateData@C3DAnimationSequenceData@@QAEXPAX0@Z
+00ac41d0	C3DGroup2	pass_nodecl	split_fixable	?Resize@C3DGroup2@@QAEXK@Z
+009cc210	CBankFile	pass_nodecl	split_fixable	?GetEntryDataType@CBankFile@@QBEKK@Z
+009cc350	CBankFile	pass_nodecl	split_fixable	?GetMaxEntryIndex@CBankFile@@QBEJXZ
+009cccd0	CBankFile	pass_nodecl	split_fixable	?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z
+00a61a80	CBusyResourceManager	pass_nodecl	split_fixable	?ClearAllQueries@CBusyResourceManager@@QAEXXZ
+008b0640	CCombatSequenceBase	pass_nodecl	split_fixable	?Stop@CCombatSequenceBase@@QAEXXZ
+008b0780	CCombatSequenceBase	pass_nodecl	split_fixable	?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ
+009ec710	CConsole	pass_nodecl	split_fixable	?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z
+0064f6dc	CDrawQuestInfo	pass_nodecl	split_fixable	?DrawOracleSymbols@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00b2ad90	CEngineSurfaceCompositionManager	pass_nodecl	split_fixable	?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z
+00f079d0	CAT_BanditAlly	pass_nodecl	split_fixable	?SwitchBanditAllegience@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@AAEXXZ
+009cbe10	CBankFile	pass_nodecl	split_fixable	?ConvertPathToFilename@CBankFile@@ABE?AVCCharString@@ABV2@@Z
+009d0380	CBankFile	pass_nodecl	split_fixable	?ReadRecoveryFile@CBankFile@@AAE_NK@Z
+009eac80	CConsole	pass_nodecl	split_fixable	?ResetHistory@CConsole@@AAEXXZ
+00810f10	CEventHitBase	pass_nodecl	split_fixable	?IsDecapitate@CEventHitBase@NEntityEvents@@QBE_NXZ
+009ea530	CConsole	pass_nodecl	split_fixable	?ProcessInput@CConsole@@QAE_NABVCInputEvent@@@Z
+00434ad0	CDisplayEngine	pass_nodecl	split_fixable	?PrepareForLoad@CDisplayEngine@@QAEXXZ
+0064da5c	CDrawQuickAccessIcons	pass_nodecl	split_fixable	?OnHeroHit@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+00bd9ac0	CEngineLandscapeMemoryManager	pass_nodecl	split_fixable	?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ
+00b94a30	CEngineScene	pass_nodecl	split_fixable	?FrameEnd@CEngineScene@@QAEXXZ
+009be800	CDisplayManager	pass_nodecl	split_fixable	?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ
+00b8fee0	CEngineInternalPrimitiveBase	pass_nodecl	split_fixable	?ClearPrimitiveList@CEngineInternalPrimitiveBase@@SIXPAV1@@Z
+004d7b5b	CBuyHouseDef	pass_nodecl	split_fixable	?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ
+004d9465	CCameraCollisionDef	pass_nodecl	split_fixable	?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ
+004d92b0	CCarriedReadableDef	pass_nodecl	split_fixable	?Alloc@CCarriedReadableDef@@SIPAVCDefClassBase@@XZ
+004d805c	CChestDef	pass_nodecl	split_fixable	?Alloc@CChestDef@@SIPAVCDefClassBase@@XZ
+004e3096	CExplosionDef	pass_nodecl	split_fixable	?Alloc@CExplosionDef@@SIPAVCDefClassBase@@XZ
+004545ee		pass_nodecl	rtti_identified	??_GCDegradableDef@@UAEPAXI@Z
+004588c6		pass_nodecl	rtti_identified	??_GCCombatSequenceDef@@UAEPAXI@Z
+004d7b7f		pass_nodecl	rtti_identified	??_ECBuyHouseDef@@UAEPAXI@Z
+004d7c0b		pass_nodecl	rtti_identified	??_ECDoorDef@@UAEPAXI@Z
+004d80c2		pass_nodecl	rtti_identified	??_ECExplodingObjectDef@@UAEPAXI@Z
+004d837e		pass_nodecl	rtti_identified	??_ECEnemyDef@@UAEPAXI@Z
+004d883c		pass_nodecl	rtti_identified	??_GCExpressionSubDef@@UAEPAXI@Z
+004d8a48		pass_nodecl	rtti_identified	??_GCActivateQuestDef@@UAEPAXI@Z
+004d8a8e		pass_nodecl	rtti_identified	??_GCCrateStackDef@@UAEPAXI@Z
+004d8f2f		pass_nodecl	rtti_identified	??_GCCoinGameObstacleDef@@UAEPAXI@Z
+004d906b		pass_nodecl	rtti_identified	??_ECDecapitationDef@@UAEPAXI@Z
+004d928e		pass_nodecl	rtti_identified	??_ECAICreatureWillPowerIndicatorDef@@UAEPAXI@Z
+004d92c6		pass_nodecl	rtti_identified	??_ECCarriedReadableDef@@UAEPAXI@Z
+004d9489		pass_nodecl	rtti_identified	??_GCCameraCollisionDef@@UAEPAXI@Z
+004d9701		pass_nodecl	rtti_identified	??_ECBettingDef@@UAEPAXI@Z
+004da78b		pass_nodecl	rtti_identified	??_GCCarryableDef@@UAEPAXI@Z
+004da809		pass_nodecl	rtti_identified	??_ECBedDef@@UAEPAXI@Z
+004da895		pass_nodecl	rtti_identified	??_ECCreatureNavigationDef@@UAEPAXI@Z
+004e015e		pass_nodecl	rtti_identified	??_ECBuyableHouseDef@@UAEPAXI@Z
+004e30ac		pass_nodecl	rtti_identified	??_GCExplosionDef@@UAEPAXI@Z
+004e3c97		pass_nodecl	rtti_identified	??_ECContainerRewardHeroDef@@UAEPAXI@Z
+004eba84		pass_nodecl	rtti_identified	??_ECAnimatingObjectDef@@UAEPAXI@Z
+004ec0d4		pass_nodecl	rtti_identified	??_GCCardDef@@UAEPAXI@Z
+0062db90		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayerInteractionGreet@@UAEPAXI@Z
+0062dc70		pass_nodecl	rtti_identified	??_ECCreatureAction_PlayerInteractionInsult@@UAEPAXI@Z
+0062dd50		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayerInteractionThreaten@@UAEPAXI@Z
+0062de30		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayerInteractionBribe@@UAEPAXI@Z
+0062df10		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayerInteractionFlirt@@UAEPAXI@Z
+0062dff0		pass_nodecl	rtti_identified	??_GCCreatureAction_TavernGameMasterInteraction@@UAEPAXI@Z
+0062f6f0		pass_nodecl	rtti_identified	??_GCCombatActionBase@@UAEPAXI@Z
+0066a710		pass_nodecl	rtti_identified	??_GCCombatAction_GenericResponseToDecapitation@@UAEPAXI@Z
+0066a730		pass_nodecl	rtti_identified	??_ECCombatAction_GenericResponseToExplosion@@UAEPAXI@Z
+0066a760		pass_nodecl	rtti_identified	??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z
+006768d0		pass_nodecl	rtti_identified	??_ECCreatureDef@@UAEPAXI@Z
+006a0880		pass_nodecl	rtti_identified	??_GCCreatureAction_UseObject@@UAEPAXI@Z
+006a08d0		pass_nodecl	rtti_identified	??_ECCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z
+006a0970		pass_nodecl	rtti_identified	??_GCCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEPAXI@Z
+006b7360		pass_nodecl	rtti_identified	??_GCEnvironment@@UAEPAXI@Z
+006f1750		pass_nodecl	rtti_identified	??_GCCombatSequenceGeneric@@UAEPAXI@Z
+006f7e40		pass_nodecl	rtti_identified	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+006f7f00		pass_nodecl	rtti_identified	??_GCCombatAction_StrikeResponseScorpionKing@@UAEPAXI@Z
+006f7fb0		pass_nodecl	rtti_identified	??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z
+006f7fd0		pass_nodecl	rtti_identified	??_GCCreatureAction_LeapBack@@UAEPAXI@Z
+006f8030		pass_nodecl	rtti_identified	??_ECCreatureAction_CombatBoast@@UAEPAXI@Z
+006f80f0		pass_nodecl	rtti_identified	??_ECCreatureAction_BanditKingGetHit@@UAEPAXI@Z
+006f8160		pass_nodecl	rtti_identified	??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z
+006f8180		pass_nodecl	rtti_identified	??_ECCreatureAction_NymphGetHitDie@@UAEPAXI@Z
+006f81a0		pass_nodecl	rtti_identified	??_ECCreatureAction_SummonerFlameSlice@@UAEPAXI@Z
+006f84a0		pass_nodecl	rtti_identified	??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z
+007186e0		pass_nodecl	rtti_identified	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z
+0074ddd0		pass_nodecl	rtti_identified	??_ECCreatureAction_RiseUp@@UAEPAXI@Z
+0074ddf0		pass_nodecl	rtti_identified	??_GCCreatureAction_OnGenerate@@UAEPAXI@Z
+0074de30		pass_nodecl	rtti_identified	??_GCCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z
+007acaa0		pass_nodecl	rtti_identified	??_GCAIScratchpadDef@@UAEPAXI@Z
+007eb0e0		pass_nodecl	rtti_identified	??_GCCreatureAction_PickupGameObject@@UAEPAXI@Z
+007eb540		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayerInteractionViewQuests@@UAEPAXI@Z
+007ee870		pass_nodecl	rtti_identified	??_GCCreatureAction_OpenChest@@UAEPAXI@Z
+007f06b0		pass_nodecl	rtti_identified	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z
+0084aac0		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z
+0084ac40		pass_nodecl	rtti_identified	??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z
+0084b240		pass_nodecl	rtti_identified	??_GCCreatureAction_BlowHorn@@UAEPAXI@Z
+0084b300		pass_nodecl	rtti_identified	??_ECCreatureAction_UseLamp@@UAEPAXI@Z
+0084b330		pass_nodecl	rtti_identified	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z
+0084b360		pass_nodecl	rtti_identified	??_GCCreatureAction_ShopkeeperPutAway@@UAEPAXI@Z
+0084b3b0		pass_nodecl	rtti_identified	??_ECCreatureAction_PickUpGenericBox@@UAEPAXI@Z
+0084b430		pass_nodecl	rtti_identified	??_ECCreatureAction_FillBucket@@UAEPAXI@Z
+0084b460		pass_nodecl	rtti_identified	??_GCCreatureAction_ShowLove@@UAEPAXI@Z
+0084b4d0		pass_nodecl	rtti_identified	??_GCCreatureAction_Hammer@@UAEPAXI@Z
+0084b570		pass_nodecl	rtti_identified	??_GCCreatureAction_PickUpJugToFill@@UAEPAXI@Z
+0084b5a0		pass_nodecl	rtti_identified	??_GCCreatureAction_PutDownJugFromFilling@@UAEPAXI@Z
+008550c0		pass_nodecl	rtti_identified	??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z
+00855d20		pass_nodecl	rtti_identified	??_ECCreatureAction_BlockBase@@UAEPAXI@Z
+00855d90		pass_nodecl	rtti_identified	??_ECCreatureAction_BlockRespond@@UAEPAXI@Z
+00855db0		pass_nodecl	rtti_identified	??_ECCreatureAction_BlockCounter@@UAEPAXI@Z
+0085bc40		pass_nodecl	rtti_identified	??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z
+0085c310		pass_nodecl	rtti_identified	??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z
+00860100		pass_nodecl	rtti_identified	??_GCCreatureAction_GetOutOfBed@@UAEPAXI@Z
+00868330		pass_nodecl	rtti_identified	??_ECCombatAction_GenericStrikeResponse@@UAEPAXI@Z
+00880080		pass_nodecl	rtti_identified	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z
+008800a0		pass_nodecl	rtti_identified	??_GCCombatAction_StabThing@@UAEPAXI@Z
+0088cf00		pass_nodecl	rtti_identified	??_ECAIBrain@@UAEPAXI@Z
+008b5530		pass_nodecl	rtti_identified	??_ECCombatSequence_WillPhysicalShieldNonMelee@@UAEPAXI@Z
+008b8700		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayCombatAnimation@@UAEPAXI@Z
+008b8720		pass_nodecl	rtti_identified	??_GCCreatureAction_PlayCombatAnimationWithLooking@@UAEPAXI@Z
+008b8740		pass_nodecl	rtti_identified	??_ECCreatureAction_LeapLong@@UAEPAXI@Z
+008b8760		pass_nodecl	rtti_identified	??_ECCreatureAction_MidAttackSide@@UAEPAXI@Z
+008b8780		pass_nodecl	rtti_identified	??_GCCreatureAction_GoUnderground@@UAEPAXI@Z
+008b87c0		pass_nodecl	rtti_identified	??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z
+008b87e0		pass_nodecl	rtti_identified	??_ECCreatureAction_Charge@@UAEPAXI@Z
+008b8820		pass_nodecl	rtti_identified	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
+008bdd00		pass_nodecl	rtti_identified	??_ECCreatureAction_CastWillForceSpell@@UAEPAXI@Z
+008bdd60		pass_nodecl	rtti_identified	??_GCCreatureAction_CastWillEnflameSpell@@UAEPAXI@Z
+008bddc0		pass_nodecl	rtti_identified	??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z
+008bde00		pass_nodecl	rtti_identified	??_GCCreatureAction_ReleasePhysicalShieldSpell@@UAEPAXI@Z
+008bdf40		pass_nodecl	rtti_identified	??_GCCreatureAction_CastWillGhostSwordSpell@@UAEPAXI@Z
+008be010		pass_nodecl	rtti_identified	??_ECCreatureAction_CastWillSummonSpell@@UAEPAXI@Z
+008be070		pass_nodecl	rtti_identified	??_GCCreatureAction_CastWillLightningSpell@@UAEPAXI@Z
+008be0d0		pass_nodecl	rtti_identified	??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z
+008be110		pass_nodecl	rtti_identified	??_GCCreatureAction_FinishFireballSpell@@UAEPAXI@Z
+008be130		pass_nodecl	rtti_identified	??_ECCreatureAction_TeleportOut@@UAEPAXI@Z
+008be150		pass_nodecl	rtti_identified	??_ECCreatureAction_TeleportIn@@UAEPAXI@Z
+008be170		pass_nodecl	rtti_identified	??_ECCreatureAction_BeingForcePushed@@UAEPAXI@Z
+008be1f0		pass_nodecl	rtti_identified	??_ECCreatureAction_ReleaseAndLoopDivineWrathSpell@@UAEPAXI@Z
+008be270		pass_nodecl	rtti_identified	??_ECCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEPAXI@Z
+008bffc0		pass_nodecl	rtti_identified	??_GCCreatureAction_GenericAimProjectileWeapon@@UAEPAXI@Z
+008bffe0		pass_nodecl	rtti_identified	??_ECCreatureAction_GenericLoadProjectileWeapon@@UAEPAXI@Z
+008c0000		pass_nodecl	rtti_identified	??_GCCreatureAction_GenericFireProjectileWeapon@@UAEPAXI@Z
+008c0020		pass_nodecl	rtti_identified	??_GCCreatureAction_GenericLeaderCommand@@UAEPAXI@Z
+008c0040		pass_nodecl	rtti_identified	??_ECCreatureAction_UnblockableMidAttack@@UAEPAXI@Z
+008c0060		pass_nodecl	rtti_identified	??_GCCreatureAction_DiagonalStrafeBL@@UAEPAXI@Z
+008c0080		pass_nodecl	rtti_identified	??_ECCreatureAction_DiagonalStrafeBR@@UAEPAXI@Z
+008c00a0		pass_nodecl	rtti_identified	??_ECCreatureAction_StrafeForward@@UAEPAXI@Z
+008c00c0		pass_nodecl	rtti_identified	??_GCCreatureAction_StrafeBackward@@UAEPAXI@Z
+008c00e0		pass_nodecl	rtti_identified	??_ECCreatureAction_Ambush@@UAEPAXI@Z
+008c0100		pass_nodecl	rtti_identified	??_GCCreatureAction_BodgeSideStrike@@UAEPAXI@Z
+008c3b10		pass_nodecl	rtti_identified	??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z
+008c3b90		pass_nodecl	rtti_identified	??_GCCreatureAction_BriarRoseShotFarOutof@@UAEPAXI@Z
+008c5c90		pass_nodecl	rtti_identified	??_ECCreatureAction_ScorpionCharge@@UAEPAXI@Z
+008c5cb0		pass_nodecl	rtti_identified	??_ECCreatureAction_ScorpionChargeStrike@@UAEPAXI@Z
+008c5cf0		pass_nodecl	rtti_identified	??_GCCreatureAction_WaspQueenDiveAttack@@UAEPAXI@Z
+008c7d00		pass_nodecl	rtti_identified	??_GCCreatureAction_TrollThrowProjectile@@UAEPAXI@Z
+008c93e0		pass_nodecl	rtti_identified	??_ECCreatureAction_BanditKingThrowWeapons@@UAEPAXI@Z
+008c9670		pass_nodecl	rtti_identified	??_ECCreatureAction_BanditKingAttack@@UAEPAXI@Z
+008c96d0		pass_nodecl	rtti_identified	??_ECCreatureAction_BanditKingUnstuck@@UAEPAXI@Z
+008c9d70		pass_nodecl	rtti_identified	??_GCCreatureAction_HobbeLungeAttack@@UAEPAXI@Z
+008ca960		pass_nodecl	rtti_identified	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+008ca980		pass_nodecl	rtti_identified	??_ECCreatureAction_NymphSummonInto@@UAEPAXI@Z
+008caa00		pass_nodecl	rtti_identified	??_GCCreatureAction_NymphShot@@UAEPAXI@Z
+008caa20		pass_nodecl	rtti_identified	??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z
+008cc450		pass_nodecl	rtti_identified	??_ECCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z
+008cc4c0		pass_nodecl	rtti_identified	??_ECCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z
+008cd2a0		pass_nodecl	rtti_identified	??_ECCreatureAction_BalverineLungeAttack@@UAEPAXI@Z
+008cd2c0		pass_nodecl	rtti_identified	??_GCCreatureAction_BalverineBreakOffFromCombat@@UAEPAXI@Z
+008cd2e0		pass_nodecl	rtti_identified	??_ECCreatureAction_BalverineBreakOffFromCombatLong@@UAEPAXI@Z
+008cecc0		pass_nodecl	rtti_identified	??_GCCreatureAction_CastTimeSpell@@UAEPAXI@Z
+008ced00		pass_nodecl	rtti_identified	??_GCCreatureAction_ReleaseTimeSpell@@UAEPAXI@Z
+008ced20		pass_nodecl	rtti_identified	??_ECCreatureAction_CastAssassinRush@@UAEPAXI@Z
+008ced50		pass_nodecl	rtti_identified	??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z
+008ced70		pass_nodecl	rtti_identified	??_ECCreatureAction_BuildUpBattleCharge@@UAEPAXI@Z
+008cfb20		pass_nodecl	rtti_identified	??_GCCreatureAction_TentacleStrikeGetHit@@UAEPAXI@Z
+008e4c40		pass_nodecl	rtti_identified	??_GCCreatureAction_IceTrollIcicleAssaultLoop@@UAEPAXI@Z
+008e4c80		pass_nodecl	rtti_identified	??_ECCreatureAction_ScorpionTailWithdraw@@UAEPAXI@Z
+008e4cc0		pass_nodecl	rtti_identified	??_GCCreatureAction_ScorpionSummon@@UAEPAXI@Z
+008e4ce0		pass_nodecl	rtti_identified	??_GCCreatureAction_ScorpionRecover@@UAEPAXI@Z
+008e4d00		pass_nodecl	rtti_identified	??_ECCreatureAction_ForcePushOutOf@@UAEPAXI@Z
+008e4dc0		pass_nodecl	rtti_identified	??_GCCreatureAction_DragonStrafeOutOf@@UAEPAXI@Z
+008e6e30		pass_nodecl	rtti_identified	??_GCCreatureAction_CastStrengthBerserk@@UAEPAXI@Z
+008e6e70		pass_nodecl	rtti_identified	??_ECCreatureAction_CastStrengthMultiStrike@@UAEPAXI@Z
+008e6e90		pass_nodecl	rtti_identified	??_GCCreatureAction_CastStrengthMultiStrikeProper@@UAEPAXI@Z
+008e8cd0		pass_nodecl	rtti_identified	??_GCCreatureAction_BriarRoseConcentrateInto@@UAEPAXI@Z
+008ec790		pass_nodecl	rtti_identified	??_ECCreatureAction_UndeadReturnToEarth@@UAEPAXI@Z
+008edb90		pass_nodecl	rtti_identified	??_GCCreatureAction_Die@@UAEPAXI@Z
+008f56a0		pass_nodecl	rtti_identified	??_ECCreatureAction_DragonFlight@@UAEPAXI@Z
+008f56e0		pass_nodecl	rtti_identified	??_ECCreatureAction_DragonSwoop@@UAEPAXI@Z
+008fe105		pass_nodecl	rtti_identified	??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z
+008fe62d		pass_nodecl	rtti_identified	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
+008feb4f		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionWander@@UAEPAXI@Z
+008fec05		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionWorkInInn@@UAEPAXI@Z
+008fed2b		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z
+008fed75		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z
+008fee2d		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionGossip@@UAEPAXI@Z
+008fee6d		pass_nodecl	rtti_identified	??_GCAIStateGroup_BanditGossip@@UAEPAXI@Z
+008feef7		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionKidAnnoy@@UAEPAXI@Z
+008fef2f		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionKidGroupTag@@UAEPAXI@Z
+008fef9d		pass_nodecl	rtti_identified	??_GCAIStateGroup_PerformAction@@UAEPAXI@Z
+008ff074		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionWatchFires@@UAEPAXI@Z
+008ff2d0		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionSitAtInn@@UAEPAXI@Z
+008ff3b2		pass_nodecl	rtti_identified	??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z
+008ff3fc		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z
+008ff486		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionGuardReactToBodyFoundMessage@@UAEPAXI@Z
+008ff514		pass_nodecl	rtti_identified	??_ECAIStateGroup_SeekEnemy@@UAEPAXI@Z
+008ff562		pass_nodecl	rtti_identified	??_GCAIStateGroup_SeekScriptTarget@@UAEPAXI@Z
+008ff5b0		pass_nodecl	rtti_identified	??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z
+008ff932		pass_nodecl	rtti_identified	??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z
+008ff9a4		pass_nodecl	rtti_identified	??_ECAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z
+008ff9d6		pass_nodecl	rtti_identified	??_ECAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z
+008ffaf4		pass_nodecl	rtti_identified	??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z
+008ffcd4		pass_nodecl	rtti_identified	??_ECAIStateGroup_WorkAtSchool@@UAEPAXI@Z
+008ffd1e		pass_nodecl	rtti_identified	??_ECAIStateGroup_MoveGoodsBase@@UAEPAXI@Z
+008ffda8		pass_nodecl	rtti_identified	??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z
+008ffdf2		pass_nodecl	rtti_identified	??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z
+008ffe7c		pass_nodecl	rtti_identified	??_ECAIStateGroup_ThrowLogsOnFire@@UAEPAXI@Z
+008ffebc		pass_nodecl	rtti_identified	??_ECAIStateGroup_IdleAtHome@@UAEPAXI@Z
+008fff18		pass_nodecl	rtti_identified	??_ECAIStateGroup_CleanHouse@@UAEPAXI@Z
+008fffe2		pass_nodecl	rtti_identified	??_ECAIStateGroup_PrepareMeal@@UAEPAXI@Z
+0090002f		pass_nodecl	rtti_identified	??_ECAIStateGroup_LightHomeCandle@@UAEPAXI@Z
+00900060		pass_nodecl	rtti_identified	??_ECAIStateGroup_LightWorkCandle@@UAEPAXI@Z
+0090021b		pass_nodecl	rtti_identified	??_ECAIStateGroup_SitInPub@@UAEPAXI@Z
+00900313		pass_nodecl	rtti_identified	??_ECAIStateGroup_HandyMan@@UAEPAXI@Z
+00900384		pass_nodecl	rtti_identified	??_GCAIStateGroup_TrollBase@@UAEPAXI@Z
+009003b6		pass_nodecl	rtti_identified	??_ECAIStateGroup_EarthTroll@@UAEPAXI@Z
+0090043a		pass_nodecl	rtti_identified	??_GCAIStateGroup_FollowPlayer@@UAEPAXI@Z
+00900576		pass_nodecl	rtti_identified	??_GCAIStateGroup_BalverineJumpAtFleeingEnemy@@UAEPAXI@Z
+0090062b		pass_nodecl	rtti_identified	??_GCAIStateGroup_NymphAttack@@UAEPAXI@Z
+00900744		pass_nodecl	rtti_identified	??_ECAIStateGroup_MazeBase@@UAEPAXI@Z
+00900776		pass_nodecl	rtti_identified	??_ECAIStateGroup_MazeRangedCombat@@UAEPAXI@Z
+009007ab		pass_nodecl	rtti_identified	??_GCAIStateGroup_MazeDefensiveMeleeCombat@@UAEPAXI@Z
+009007dd		pass_nodecl	rtti_identified	??_ECAIStateGroup_MazeShieldedChase@@UAEPAXI@Z
+0090080f		pass_nodecl	rtti_identified	??_GCAIStateGroup_MazeTutorialBattle@@UAEPAXI@Z
+00900841		pass_nodecl	rtti_identified	??_GCAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z
+00900873		pass_nodecl	rtti_identified	??_ECAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEPAXI@Z
+009008a5		pass_nodecl	rtti_identified	??_ECAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z
+00900937		pass_nodecl	rtti_identified	??_ECAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z
+009009ce		pass_nodecl	rtti_identified	??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z
+00900a51		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z
+00900adb		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z
+00900b25		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionReactToNoise@@UAEPAXI@Z
+00900c19		pass_nodecl	rtti_identified	??_ECAIStateGroup_HoverWander@@UAEPAXI@Z
+00900c54		pass_nodecl	rtti_identified	??_ECAIStateGroup_HoverAttack@@UAEPAXI@Z
+00900c8f		pass_nodecl	rtti_identified	??_ECAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z
+00900d06		pass_nodecl	rtti_identified	??_GCAIStateGroup_HoverKeepInArea@@UAEPAXI@Z
+00900d41		pass_nodecl	rtti_identified	??_ECAIStateGroup_HoverAttackArea@@UAEPAXI@Z
+00900d7c		pass_nodecl	rtti_identified	??_ECAIStateGroup_HoverHornetQueenTakeDamage@@UAEPAXI@Z
+00900dc2		pass_nodecl	rtti_identified	??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z
+00900e46		pass_nodecl	rtti_identified	??_GCAIStateGroup_CreatureRangedCombat2@@UAEPAXI@Z
+00900f86		pass_nodecl	rtti_identified	??_GCAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z
+00900fd4		pass_nodecl	rtti_identified	??_GCAIStateGroup_ReactToDeadLeader@@UAEPAXI@Z
+00901152		pass_nodecl	rtti_identified	??_ECAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z
+0090120a		pass_nodecl	rtti_identified	??_GCAIStateGroup_BeetleToggleHover@@UAEPAXI@Z
+0090124e		pass_nodecl	rtti_identified	??_ECAIStateGroup_BanditKingCharge@@UAEPAXI@Z
+0090129c		pass_nodecl	rtti_identified	??_ECAIStateGroup_BanditKingLunge@@UAEPAXI@Z
+009012ea		pass_nodecl	rtti_identified	??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z
+00901338		pass_nodecl	rtti_identified	??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
+00901386		pass_nodecl	rtti_identified	??_ECAIStateGroup_IceTrollPoundGroundAttack@@UAEPAXI@Z
+009013d4		pass_nodecl	rtti_identified	??_GCAIStateGroup_IceTrollIcicleAssault@@UAEPAXI@Z
+00901422		pass_nodecl	rtti_identified	??_ECAIStateGroup_VersusEnemyBase@@UAEPAXI@Z
+00901466		pass_nodecl	rtti_identified	??_ECAIStateGroup_VersusScorpionKing@@UAEPAXI@Z
+009014b4		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionFollowThing@@UAEPAXI@Z
+0090157a		pass_nodecl	rtti_identified	??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z
+00901619		pass_nodecl	rtti_identified	??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z
+0090169a		pass_nodecl	rtti_identified	??_GCAIStateGroup_CarryCrateAndFollow@@UAEPAXI@Z
+00901734		pass_nodecl	rtti_identified	??_ECAIStateGroup_TavernServer@@UAEPAXI@Z
+009017d6		pass_nodecl	rtti_identified	??_ECAIStateGroup_TavernKeeper@@UAEPAXI@Z
+00901892		pass_nodecl	rtti_identified	??_GCAIStateGroup_WhisperRetreat@@UAEPAXI@Z
+009018f3		pass_nodecl	rtti_identified	??_ECAIStateGroup_Thunder@@UAEPAXI@Z
+00901a2d		pass_nodecl	rtti_identified	??_GCAIStateGroup_ServeFoodAtHome@@UAEPAXI@Z
+00901a6d		pass_nodecl	rtti_identified	??_ECAIStateGroup_ServeFoodAtTavern@@UAEPAXI@Z
+00901c77		pass_nodecl	rtti_identified	??_GCAIStateGroup_SetupWares@@UAEPAXI@Z
+00901cb7		pass_nodecl	rtti_identified	??_GCAIStateGroup_BanditPlayDice@@UAEPAXI@Z
+00901cf7		pass_nodecl	rtti_identified	??_GCAIStateGroup_BanditPlot@@UAEPAXI@Z
+00901da9		pass_nodecl	rtti_identified	??_ECAIStateGroup_ApprenticeHero@@UAEPAXI@Z
+00901e29		pass_nodecl	rtti_identified	??_GCAIStateGroup_OnHeroPush@@UAEPAXI@Z
+00901e69		pass_nodecl	rtti_identified	??_GCAIStateGroup_AvoidRegionExit@@UAEPAXI@Z
+00901ead		pass_nodecl	rtti_identified	??_GCAIStateGroup_SummonerSummon@@UAEPAXI@Z
+00902140		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionSitOnSeat@@UAEPAXI@Z
+009021dd		pass_nodecl	rtti_identified	??_ECAIStateGroup_MinionSitOutside@@UAEPAXI@Z
+00902604		pass_nodecl	rtti_identified	??_ECAIStateGroup_RockTroll@@UAEPAXI@Z
+009026cb		pass_nodecl	rtti_identified	??_ECAIStateGroup_MazeTeleport@@UAEPAXI@Z
+00902c67		pass_nodecl	rtti_identified	??_GCAIStateGroup_EatAtHome@@UAEPAXI@Z
+00902ed3		pass_nodecl	rtti_identified	??_ECAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z
+00902f2d		pass_nodecl	rtti_identified	??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z
+00902f9d		pass_nodecl	rtti_identified	??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z
+00903079		pass_nodecl	rtti_identified	??_GCAIStateGroup_JackOfBladesBase@@UAEPAXI@Z
+009031fa		pass_nodecl	rtti_identified	??_ECAIStateGroup_CreatureFindCover@@UAEPAXI@Z
+00903296		pass_nodecl	rtti_identified	??_GCAIStateGroup_JackOfBladesStage2@@UAEPAXI@Z
+009032e0		pass_nodecl	rtti_identified	??_ECAIStateGroup_JackOfBladesStage3@@UAEPAXI@Z
+00903312		pass_nodecl	rtti_identified	??_ECAIStateGroup_Guildmaster@@UAEPAXI@Z
+009033c8		pass_nodecl	rtti_identified	??_GCAIStateGroup_CreatureAdvanceInCover@@UAEPAXI@Z
+00903408		pass_nodecl	rtti_identified	??_GCAIStateGroup_CreatureTakeCover@@UAEPAXI@Z
+0090343a		pass_nodecl	rtti_identified	??_ECAIStateGroup_ScorpionKing@@UAEPAXI@Z
+0090348f		pass_nodecl	rtti_identified	??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z
+00906f00		pass_nodecl	rtti_identified	??_GCCreatureAction_BanditKingAdvance@@UAEPAXI@Z
+00906f20		pass_nodecl	rtti_identified	??_GCCreatureAction_BanditKingBackOff@@UAEPAXI@Z
+00907590		pass_nodecl	rtti_identified	??_ECCreatureAction_FodderIdle@@UAEPAXI@Z
+00908460		pass_nodecl	rtti_identified	??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z
+00908480		pass_nodecl	rtti_identified	??_ECCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z
+009084a0		pass_nodecl	rtti_identified	??_GCCreatureAction_TrollProjectileAttack@@UAEPAXI@Z
+009084d0		pass_nodecl	rtti_identified	??_GCCreatureAction_TrollTunnel@@UAEPAXI@Z
+009084f0		pass_nodecl	rtti_identified	??_GCCreatureAction_TrollSwipe@@UAEPAXI@Z
+00908590		pass_nodecl	rtti_identified	??_GCCreatureAction_WalkInto@@UAEPAXI@Z
+00910c90		pass_nodecl	rtti_identified	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z
+00916610		pass_nodecl	rtti_identified	??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z
+00918ee0		pass_nodecl	rtti_identified	??_GCAIStateGroup_Gaze@@UAEPAXI@Z
+00918f30		pass_nodecl	rtti_identified	??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z
+00918f70		pass_nodecl	rtti_identified	??_ECAIStateGroup_GazeAtHome@@UAEPAXI@Z
+00918f90		pass_nodecl	rtti_identified	??_ECAIStateGroup_GazeAtWork@@UAEPAXI@Z
+00933fa0		pass_nodecl	rtti_identified	??_GCCreatureAction_KickCreature@@UAEPAXI@Z
+00940680		pass_nodecl	rtti_identified	??_GCCreatureAction_PickCrop@@UAEPAXI@Z
+00945d20		pass_nodecl	rtti_identified	??_ECCreatureAction_GetItemOutOfPocket@@UAEPAXI@Z
+009538b0		pass_nodecl	rtti_identified	??_GCCreatureAction_DragonRearUpFull@@UAEPAXI@Z
+009538e0		pass_nodecl	rtti_identified	??_GCCreatureAction_SnapDragon@@UAEPAXI@Z
+00953900		pass_nodecl	rtti_identified	??_GCCreatureAction_SnapDragonFast@@UAEPAXI@Z
+00953920		pass_nodecl	rtti_identified	??_ECCreatureAction_DragonRoar@@UAEPAXI@Z
+00953940		pass_nodecl	rtti_identified	??_ECCreatureAction_DragonLand@@UAEPAXI@Z
+00953960		pass_nodecl	rtti_identified	??_ECCreatureAction_DragonTakeOffIntoFlying@@UAEPAXI@Z
+009539e0		pass_nodecl	rtti_identified	??_GCCreatureAction_DragonFireBlastBase@@UAEPAXI@Z
+00953a20		pass_nodecl	rtti_identified	??_GCCreatureAction_DragonFireBlastLeft@@UAEPAXI@Z
+00956900		pass_nodecl	rtti_identified	??_ECCombatAction_WillShieldInto@@UAEPAXI@Z
+00956920		pass_nodecl	rtti_identified	??_ECCombatAction_WillEnflameInto@@UAEPAXI@Z
+00957340		pass_nodecl	rtti_identified	??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z
+0095cc40		pass_nodecl	rtti_identified	??_GCCreatureAction_WaspQueenPrimaryAttack@@UAEPAXI@Z
+0095cc80		pass_nodecl	rtti_identified	??_GCCreatureAction_QueenHornetShootBabies@@UAEPAXI@Z
+0096c760		pass_nodecl	rtti_identified	??_ECCreatureAction_ThunderLightningStorm@@UAEPAXI@Z
+00971820		pass_nodecl	rtti_identified	??_ECCreatureAction_DuckAndCover@@UAEPAXI@Z
+009773c0		pass_nodecl	rtti_identified	??_GCCreatureAction_JackFlash@@UAEPAXI@Z
+009773e0		pass_nodecl	rtti_identified	??_GCCreatureAction_JackShotFloat@@UAEPAXI@Z
+00977400		pass_nodecl	rtti_identified	??_ECCreatureAction_JackShotNear@@UAEPAXI@Z
+00977420		pass_nodecl	rtti_identified	??_ECCreatureAction_JackShotFar@@UAEPAXI@Z
+009774a0		pass_nodecl	rtti_identified	??_ECCreatureAction_JackDeathInto@@UAEPAXI@Z
+009774c0		pass_nodecl	rtti_identified	??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z
+009774e0		pass_nodecl	rtti_identified	??_ECCreatureAction_JackFall@@UAEPAXI@Z
+0097c9c0		pass_nodecl	rtti_identified	??_GCCreatureAction_ScorpionUnblockableLeftTurnAttack@@UAEPAXI@Z
+0097c9e0		pass_nodecl	rtti_identified	??_ECCreatureAction_ScorpionUnblockableRightTurnAttack@@UAEPAXI@Z
+0097ca00		pass_nodecl	rtti_identified	??_ECCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z
+0097d130		pass_nodecl	rtti_identified	??_ECCreatureAction_VillagerAttackKnockdown@@UAEPAXI@Z
+0097d150		pass_nodecl	rtti_identified	??_ECCreatureAction_VillagerAdvance@@UAEPAXI@Z
+0097d170		pass_nodecl	rtti_identified	??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z
+009a6e80		pass_nodecl	rtti_identified	??_GCDriveManager@@UAEPAXI@Z
+00a2b6b0		pass_nodecl	rtti_identified	??_EC3DMeshInfo@@UAEPAXI@Z
+00a379e0		pass_nodecl	rtti_identified	??_ECClass@@UAEPAXI@Z
+00aab110		pass_nodecl	rtti_identified	??_GC3DMeshFileHelpersChunk@@UAEPAXI@Z
+00aaee70		pass_nodecl	rtti_identified	??_EC3DAnimFileHelpersChunk@@UAEPAXI@Z
+00aaeeb0		pass_nodecl	rtti_identified	??_EC3DAnimFileMovementVectorChunk@@UAEPAXI@Z
+00ab0a10		pass_nodecl	rtti_identified	??_EC3DAnimFileObjectChunk@@UAEPAXI@Z
+00ac1900		pass_nodecl	rtti_identified	??_GC3DMeshFileMaterialListChunk@@UAEPAXI@Z
+00ac3960		pass_nodecl	rtti_identified	??_GC3DMeshFilePartitionChunk@@UAEPAXI@Z
+00ac6290		pass_nodecl	rtti_identified	??_GC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z
+00b2faf0		pass_nodecl	rtti_identified	??_ECEnginePrimitiveOcclusionManager@@UAEPAXI@Z
+00b4a4a0		pass_nodecl	rtti_identified	??_GCEngineLightingManager@@UAEPAXI@Z
+00b9c6f0		pass_nodecl	rtti_identified	??_ECEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+00bb18b0		pass_nodecl	rtti_identified	??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z
+00bc67d0		pass_nodecl	rtti_identified	??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z
+00bcc320		pass_nodecl	rtti_identified	??_ECEngineInternalPrimitiveSpriteTrail@@UAEPAXI@Z
+00bd94c0		pass_nodecl	rtti_identified	??_ECEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
+00bd96f0		pass_nodecl	rtti_identified	??_ECEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z
+00bd9920		pass_nodecl	rtti_identified	??_ECEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z
+00bdaf60		pass_nodecl	rtti_identified	??_ECEngineLandscapeMemoryManager@@UAEPAXI@Z
+00bdb060		pass_nodecl	rtti_identified	??_ECEngineVSConstantLayoutParticles@@UAEPAXI@Z
+00be25d0		pass_nodecl	rtti_identified	??_ECEnginePrimitive2DViewportManager@@UAEPAXI@Z
+00a5ee40	C	pass_nodecl	rtti_identified	?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00a632f0	C	pass_nodecl	rtti_identified	?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+00434dc0	CDisplayEngine	pass_nodecl	split_fixable	?ChangeTextureColourDepth@CDisplayEngine@@QAEXJ@Z
+008b0750	CCombatSequenceBase	pass_nodecl	split_fixable	?IsNextActionInSequenceStrikeAction@CCombatSequenceBase@@QBE_NXZ
+00a4c1c0	C3DAnimation2	pass_nodecl	split_fixable	?Sizeof@C3DAnimation2@@QBEKXZ
+00ac40a0	C3DGroup2	pass_nodecl	split_fixable	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ
+009cc410	CBankFile	pass_nodecl	split_fixable	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
+00a2e700	C3DMeshVolume	pass_nodecl	split_fixable	?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z
+00a2e730	C3DMeshVolume	pass_nodecl	split_fixable	?IsContainingPartOfSphere@C3DMeshVolume@@QBE_NABVC3DVector@@M@Z
+0046fe8a	CAppearanceModifierGraphics	pass_nodecl	split_fixable	?TransferBinaryOut@CAppearanceModifierGraphics@@QBEXAAVCDataOutputStream@@@Z
+00efe9f0	CBenTestScriptsScript	pass_nodecl	split_fixable	?FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z
+00ac4080	C3DGroup2	pass_nodecl	split_fixable	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ
+00710600	C3DAnimationBlendState	pass_nodecl	split_fixable	??4C3DAnimationBlendState@@QAEAAV0@ABV0@@Z
+0045389e	CActionUseDef	pass_nodecl	split_fixable	??4CActionUseDef@@QAEAAV0@ABV0@@Z
+00471832	CAnimationSet	pass_nodecl	split_fixable	??4CAnimationSet@@QAEAAV0@ABV0@@Z
+0045cc79	CAppearanceModifierGraphics	pass_nodecl	split_fixable	??4CAppearanceModifierGraphics@@QAEAAV0@ABV0@@Z
+004dffc3	CBedDef	pass_nodecl	split_fixable	??4CBedDef@@QAEAAV0@ABV0@@Z
+0045d57d	CCameraManagerSetDef	pass_nodecl	split_fixable	??4CCameraManagerSetDef@@QAEAAV0@ABV0@@Z
+00453815	CCarrySlotDef	pass_nodecl	split_fixable	??4CCarrySlotDef@@QAEAAV0@ABV0@@Z
+00af6690	CComponentInstance	pass_nodecl	split_fixable	??4CComponentInstance@NParticleEngine@@QAEAAV01@ABV01@@Z
+00453c20	CContextSensitiveItemDef	pass_nodecl	split_fixable	??4CContextSensitiveItemDef@@QAEAAV0@ABV0@@Z
+004e001a	CCreatureNavigationDef	pass_nodecl	split_fixable	??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z
+004936ec	CEmbeddedHighlight	pass_nodecl	split_fixable	??4CEmbeddedHighlight@CSubtitleRenderer@@QAEAAV01@ABV01@@Z
+006b8370	CEnvironmentSpellEffectInterpolator	pass_nodecl	split_fixable	?DisplacementMonochromeEffectColourFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVCRGBFloatColour@@@Z
+004e05ad	CExplodingObjectDef	pass_nodecl	split_fixable	??4CExplodingObjectDef@@QAEAAV0@ABV0@@Z
+0070d900	CAnimateThing	pass_nodecl	split_fixable	?RemoveAllAnimsWithTypeFlags@CAnimateThing@@QAEXK@Z
+0046fee9	CAppearanceModifierGraphics	pass_nodecl	split_fixable	?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z
+009eb590	CConsole	pass_nodecl	split_fixable	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+00731aa0	C00731aa0	pass_nodecl	rtti_identified	?OnAppearanceClear@CTCSpotLight@@UAEXXZ
+00a8ca00	C3DMesh2_Retail	pass_nodecl	rtti_identified	?CanRelocateData@C3DMesh2@@UBE_NJ@Z
+00810f00	CEventHitBase	pass_nodecl	split_fixable	?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ
+00b9e570	C	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitiveMorphedStaticMesh@@UAEXABVCEnginePrimitive@@K@Z
+00bd2b70	C	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z
+00bd2d50	C	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@K@Z
+00be8db0	C00be8db0	pass_nodecl	rtti_identified	?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTreeNode@@@Z
+00463bdb	CCombatAbilityFlourishCounterAttackDef	pass_nodecl	rtti_identified	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z
+00a254a0	C3DMeshLODInfo_Methods	pass_nodecl	rtti_identified	?OnResourceLoadAborted@C3DMeshLODInfo@@UAEXXZ
+00953fe0	CAIStateGroup_MazeTutorialBattleTeleport	pass_nodecl	rtti_identified	?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00bc6130	CEngineInternalPrimitiveGroup	pass_nodecl	rtti_identified	?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z
+00aafff0	C3DAnimFileSequenceChunk	pass_nodecl	rtti_identified	??_EC3DAnimFileSequenceChunk@@UAEPAXI@Z
+00ac69d0	C3DMeshFileClothChunk	pass_nodecl	rtti_identified	??_GC3DMeshFileClothChunk@@UAEPAXI@Z
+00aab1a0	C3DMeshFileDummyObjectChunk	pass_nodecl	rtti_identified	??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z
+00abeeb0	C3DMeshFilePrimitiveChunk	pass_nodecl	rtti_identified	??_EC3DMeshFilePrimitiveChunk@@UAEPAXI@Z
+00aa7160	C3DMeshFileXBoundingBoxChunk	pass_nodecl	rtti_identified	??_GC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z
+00a353f0	C3DMeshStats	pass_nodecl	rtti_identified	??_EC3DMeshStats@@UAEPAXI@Z
+0091a570	CAIStateGroup_BuyFromSeller	pass_nodecl	rtti_identified	??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z
+0044f7c3	CActionUseDef	pass_nodecl	rtti_identified	??_GCActionUseDef@@UAEPAXI@Z
+004563fe	CAppearanceModifierDef	pass_nodecl	rtti_identified	??_ECAppearanceModifierDef@@UAEPAXI@Z
+0044ff31	CAugmentationDef	pass_nodecl	rtti_identified	??_GCAugmentationDef@@UAEPAXI@Z
+009d81a0	CBankFileAsync	pass_nodecl	rtti_identified	??_ECBankFileAsync@@UAEPAXI@Z
+0044f9d3	CBonusItemDef	pass_nodecl	rtti_identified	??_GCBonusItemDef@@UAEPAXI@Z
+00450003	CBriarRoseDef	pass_nodecl	rtti_identified	??_ECBriarRoseDef@@UAEPAXI@Z
+004549ce	CCombatAbilityBlockDefBase	pass_nodecl	rtti_identified	??_ECCombatAbilityBlockDefBase@@UAEPAXI@Z
+008b4f50	CCombatSequence2StrikeCombo	pass_nodecl	rtti_identified	??_ECCombatSequence2StrikeCombo@@UAEPAXI@Z
+008b4ed0	CCombatSequenceJacksCombo	pass_nodecl	rtti_identified	??_ECCombatSequenceJacksCombo@@UAEPAXI@Z
+008b5050	CCombatSequenceNonInterruptable2StrikeCombo	pass_nodecl	rtti_identified	??_ECCombatSequenceNonInterruptable2StrikeCombo@@UAEPAXI@Z
+008b4fd0	CCombatSequenceUnblockableFacing	pass_nodecl	rtti_identified	??_GCCombatSequenceUnblockableFacing@@UAEPAXI@Z
+008b49e0	CCombatSequenceWhisperAdvance	pass_nodecl	rtti_identified	??_GCCombatSequenceWhisperAdvance@@UAEPAXI@Z
+008b4b60	CCombatSequenceWhisperAttack360	pass_nodecl	rtti_identified	??_ECCombatSequenceWhisperAttack360@@UAEPAXI@Z
+008b4ae0	CCombatSequenceWhisperAttackBigCombo	pass_nodecl	rtti_identified	??_GCCombatSequenceWhisperAttackBigCombo@@UAEPAXI@Z
+008b4a60	CCombatSequenceWhisperAttackCombo	pass_nodecl	rtti_identified	??_ECCombatSequenceWhisperAttackCombo@@UAEPAXI@Z
+008b4ce0	CCombatSequenceWhisperBoast	pass_nodecl	rtti_identified	??_ECCombatSequenceWhisperBoast@@UAEPAXI@Z
+008b4e50	CCombatSequenceWhisperIdles	pass_nodecl	rtti_identified	??_GCCombatSequenceWhisperIdles@@UAEPAXI@Z
+008b4960	CCombatSequenceWhisperLunge	pass_nodecl	rtti_identified	??_GCCombatSequenceWhisperLunge@@UAEPAXI@Z
+008b4d50	CCombatSequenceWhisperSortYourselfOut	pass_nodecl	rtti_identified	??_ECCombatSequenceWhisperSortYourselfOut@@UAEPAXI@Z
+008b4dd0	CCombatSequenceWhisperStrafeAround	pass_nodecl	rtti_identified	??_GCCombatSequenceWhisperStrafeAround@@UAEPAXI@Z
+008b4be0	CCombatSequenceWhisperStrikeStrafeBack	pass_nodecl	rtti_identified	??_ECCombatSequenceWhisperStrikeStrafeBack@@UAEPAXI@Z
+008b4c60	CCombatSequenceWhisperTooCloseLeapBack	pass_nodecl	rtti_identified	??_ECCombatSequenceWhisperTooCloseLeapBack@@UAEPAXI@Z
+008b36d0	CCombatSequence_BanditAdvanceFar	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditAdvanceFar@@UAEPAXI@Z
+008b3750	CCombatSequence_BanditAttackFar	pass_nodecl	rtti_identified	??_GCCombatSequence_BanditAttackFar@@UAEPAXI@Z
+008b37d0	CCombatSequence_BanditAttackMiddle	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditAttackMiddle@@UAEPAXI@Z
+008b38d0	CCombatSequence_BanditAttackNear	pass_nodecl	rtti_identified	??_GCCombatSequence_BanditAttackNear@@UAEPAXI@Z
+008b3850	CCombatSequence_BanditAttackSide	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditAttackSide@@UAEPAXI@Z
+008b3a30	CCombatSequence_BanditBoast	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditBoast@@UAEPAXI@Z
+008b39b0	CCombatSequence_BanditIdleMiddle	pass_nodecl	rtti_identified	??_GCCombatSequence_BanditIdleMiddle@@UAEPAXI@Z
+008b3940	CCombatSequence_BanditIdleNear	pass_nodecl	rtti_identified	??_GCCombatSequence_BanditIdleNear@@UAEPAXI@Z
+008b3b40	CCombatSequence_BanditKingAdvance	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditKingAdvance@@UAEPAXI@Z
+008b3ac0	CCombatSequence_BanditKingAttack	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditKingAttack@@UAEPAXI@Z
+008b3bc0	CCombatSequence_BanditKingBackOff	pass_nodecl	rtti_identified	??_GCCombatSequence_BanditKingBackOff@@UAEPAXI@Z
+008b3c40	CCombatSequence_BanditKingSpinAround	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditKingSpinAround@@UAEPAXI@Z
+008b35f0	CCombatSequence_BanditUnblockableAttack	pass_nodecl	rtti_identified	??_ECCombatSequence_BanditUnblockableAttack@@UAEPAXI@Z
+008b50e0	CCombatSequence_BattleCharge	pass_nodecl	rtti_identified	??_ECCombatSequence_BattleCharge@@UAEPAXI@Z
+008b3e60	CCombatSequence_FodderCombatIdle	pass_nodecl	rtti_identified	??_GCCombatSequence_FodderCombatIdle@@UAEPAXI@Z
+008b3cc0	CCombatSequence_FodderMainAttack	pass_nodecl	rtti_identified	??_GCCombatSequence_FodderMainAttack@@UAEPAXI@Z
+008b3dc0	CCombatSequence_FodderSecondaryAttack	pass_nodecl	rtti_identified	??_ECCombatSequence_FodderSecondaryAttack@@UAEPAXI@Z
+008b3d40	CCombatSequence_FodderUnblockableMainAttack	pass_nodecl	rtti_identified	??_GCCombatSequence_FodderUnblockableMainAttack@@UAEPAXI@Z
+008b3570	CCombatSequence_GenericLeader	pass_nodecl	rtti_identified	??_GCCombatSequence_GenericLeader@@UAEPAXI@Z
+008b3500	CCombatSequence_GenericRangedAttack	pass_nodecl	rtti_identified	??_ECCombatSequence_GenericRangedAttack@@UAEPAXI@Z
+008b3fb0	CCombatSequence_KingScorpionTailPlunge	pass_nodecl	rtti_identified	??_ECCombatSequence_KingScorpionTailPlunge@@UAEPAXI@Z
+008b3660	CCombatSequence_NonInterruptableBoxStrafe	pass_nodecl	rtti_identified	??_GCCombatSequence_NonInterruptableBoxStrafe@@UAEPAXI@Z
+008b3f10	CCombatSequence_ScorpionLungeAttack	pass_nodecl	rtti_identified	??_GCCombatSequence_ScorpionLungeAttack@@UAEPAXI@Z
+008b4230	CCombatSequence_TrollBurrowPursue	pass_nodecl	rtti_identified	??_GCCombatSequence_TrollBurrowPursue@@UAEPAXI@Z
+008b42a0	CCombatSequence_TrollBurrowPursueNoZone	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollBurrowPursueNoZone@@UAEPAXI@Z
+008b4030	CCombatSequence_TrollDoubleSwipe	pass_nodecl	rtti_identified	??_GCCombatSequence_TrollDoubleSwipe@@UAEPAXI@Z
+008b40b0	CCombatSequence_TrollDoubleSwipeNonMelee	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollDoubleSwipeNonMelee@@UAEPAXI@Z
+008b4140	CCombatSequence_TrollOpeningGroundPound	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollOpeningGroundPound@@UAEPAXI@Z
+008b41c0	CCombatSequence_TrollProjectileAttack	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollProjectileAttack@@UAEPAXI@Z
+008b4400	CCombatSequence_TrollRockAdvance	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollRockAdvance@@UAEPAXI@Z
+008b4500	CCombatSequence_TrollRockIdle	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollRockIdle@@UAEPAXI@Z
+008b4310	CCombatSequence_TrollRockPursue	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollRockPursue@@UAEPAXI@Z
+008b4390	CCombatSequence_TrollRockPursueNoZone	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollRockPursueNoZone@@UAEPAXI@Z
+008b4570	CCombatSequence_TrollRockShuffleBack	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollRockShuffleBack@@UAEPAXI@Z
+008b4490	CCombatSequence_TrollRockThrowRock	pass_nodecl	rtti_identified	??_ECCombatSequence_TrollRockThrowRock@@UAEPAXI@Z
+008b4760	CCombatSequence_VillagerAdvance	pass_nodecl	rtti_identified	??_ECCombatSequence_VillagerAdvance@@UAEPAXI@Z
+008b45f0	CCombatSequence_VillagerAttack	pass_nodecl	rtti_identified	??_GCCombatSequence_VillagerAttack@@UAEPAXI@Z
+008b4660	CCombatSequence_VillagerBackOff	pass_nodecl	rtti_identified	??_ECCombatSequence_VillagerBackOff@@UAEPAXI@Z
+008b47e0	CCombatSequence_VillagerCombo	pass_nodecl	rtti_identified	??_GCCombatSequence_VillagerCombo@@UAEPAXI@Z
+008b4860	CCombatSequence_VillagerComboUnblockable	pass_nodecl	rtti_identified	??_ECCombatSequence_VillagerComboUnblockable@@UAEPAXI@Z
+008b48e0	CCombatSequence_VillagerNearAttack	pass_nodecl	rtti_identified	??_GCCombatSequence_VillagerNearAttack@@UAEPAXI@Z
+008b46e0	CCombatSequence_VillagerStepIn	pass_nodecl	rtti_identified	??_GCCombatSequence_VillagerStepIn@@UAEPAXI@Z
+008b5250	CCombatSequence_WillEnflame	pass_nodecl	rtti_identified	??_GCCombatSequence_WillEnflame@@UAEPAXI@Z
+008b5310	CCombatSequence_WillForcePush	pass_nodecl	rtti_identified	??_ECCombatSequence_WillForcePush@@UAEPAXI@Z
+008b53d0	CCombatSequence_WillForcePushLongRange	pass_nodecl	rtti_identified	??_ECCombatSequence_WillForcePushLongRange@@UAEPAXI@Z
+008b5190	CCombatSequence_WillLightning	pass_nodecl	rtti_identified	??_GCCombatSequence_WillLightning@@UAEPAXI@Z
+008b5480	CCombatSequence_WillPhysicalShield	pass_nodecl	rtti_identified	??_ECCombatSequence_WillPhysicalShield@@UAEPAXI@Z
+00455de3	CCombatTypeDef	pass_nodecl	rtti_identified	??_ECCombatTypeDef@@UAEPAXI@Z
+00a758e0	CContainmentVolume	pass_nodecl	rtti_identified	??_GCContainmentVolume@@UAEPAXI@Z
+0044f98d	CContextSensitiveItemDef	pass_nodecl	rtti_identified	??_ECContextSensitiveItemDef@@UAEPAXI@Z
+00739cc0	CCreatureAction_BlockBroken	pass_nodecl	rtti_identified	??_ECCreatureAction_BlockBroken@@UAEPAXI@Z
+0084ac70	CCreatureAction_PlayAnimationWithLookTurning	pass_nodecl	rtti_identified	??_ECCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z
+006a0990	CCreatureAction_SheatheItemToInventory_ForUnholyPower	pass_nodecl	rtti_identified	??_ECCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEPAXI@Z
+0044f90f	CCreatureStatsDef	pass_nodecl	rtti_identified	??_ECCreatureStatsDef@@UAEPAXI@Z
+0044fe5f	CDragonActionSwoopDef	pass_nodecl	rtti_identified	??_ECDragonActionSwoopDef@@UAEPAXI@Z
+00b31c70	CEngineCamera	pass_nodecl	rtti_identified	??_GCEngineCamera@@UAEPAXI@Z
+00b8cfd0	CEngineEnvironment	pass_nodecl	rtti_identified	??_ECEngineEnvironment@@UAEPAXI@Z
+00b9c710	CEngineInternalPrimitiveRepeatedStaticMesh	pass_nodecl	rtti_identified	??_ECEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+00bac6e0	CEngineInternalPrimitiveRepeatedZSprite	pass_nodecl	rtti_identified	??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z
+00ba80f0	CEngineInternalPrimitiveStaticMesh	pass_nodecl	rtti_identified	??_ECEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z
+00ba8210	CEngineInternalPrimitiveStaticMeshFromFile	pass_nodecl	rtti_identified	??_ECEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z
+00bd86a0	CEnginePrimitiveManager2DAnimatedMeshes	pass_nodecl	rtti_identified	??_GCEnginePrimitiveManager2DAnimatedMeshes@@UAEPAXI@Z
+00beda90	CEnginePrimitiveManagerMeshBase	pass_nodecl	rtti_identified	??_ECEnginePrimitiveManagerMeshBase@@UAEPAXI@Z
+00b28cf0	CEngineStateBlocks	pass_nodecl	rtti_identified	??_GCEngineStateBlocks@@UAEPAXI@Z
+00bd7cb0	CEngineSubPrimitiveAnimatedMesh	pass_nodecl	rtti_identified	??_GCEngineSubPrimitiveAnimatedMesh@@UAEPAXI@Z
+00bdbf20	CEngineVSConstantLayoutBasic	pass_nodecl	rtti_identified	??_ECEngineVSConstantLayoutBasic@@UAEPAXI@Z
+00bdb5a0	CEngineVSConstantLayoutLights	pass_nodecl	rtti_identified	??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z
+00bdb310	CEngineVSConstantLayoutLightsBones	pass_nodecl	rtti_identified	??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z
+00bdb220	CEngineVSConstantLayoutRepeatedMesh	pass_nodecl	rtti_identified	??_ECEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z
+00bea760	CEngineWaterSettings	pass_nodecl	rtti_identified	??_ECEngineWaterSettings@@UAEPAXI@Z
+00b44440	CEngineWorldMap	pass_nodecl	rtti_identified	??_GCEngineWorldMap@@UAEPAXI@Z
+0045011b	CExplosiveTrailDef	pass_nodecl	rtti_identified	??_ECExplosiveTrailDef@@UAEPAXI@Z
+00abbe90	C3DMeshFileTrianglesChunk	pass_nodecl	rtti_identified	?GetChunkInfo@C3DMeshFileTrianglesChunk@@UBE?BVCCharString@@XZ
+0093afc0	CAIStateGroup_BanditSitRoundCampfire	pass_nodecl	rtti_identified	?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ
+00956ce0	CAIStateGroup_BriarRoseWillUse	pass_nodecl	rtti_identified	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ
+0095c1f0	CAIStateGroup_HoverHornetQueen	pass_nodecl	rtti_identified	?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ
+00954470	CAIStateGroup_MazeRangedCombat	pass_nodecl	rtti_identified	?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+009357f0	CAIStateGroup_MinionFaceHero	pass_nodecl	rtti_identified	?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ
+00931010	CAIStateGroup_MinionReactToCriminal	pass_nodecl	rtti_identified	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ
+00945620	CAIStateGroup_SitForMeal	pass_nodecl	rtti_identified	?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ
+004ebbf2	CAnimatingObjectDef	pass_nodecl	rtti_identified	?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z
+00461b98	CCombatAbilityBlockLightWeaponAttackDef	pass_nodecl	rtti_identified	?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+00461d2c	CCombatAbilityBlockProjectileWeaponAttackDef	pass_nodecl	rtti_identified	?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+00865e70	CCombatAction_GenericStrikeResponseBase	pass_nodecl	rtti_identified	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ
+008ca310	CCreatureAction_NymphGetHit	pass_nodecl	rtti_identified	?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ
+008c9f40	CCreatureAction_NymphGetHitDie	pass_nodecl	rtti_identified	?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ
+00842bc0	CCreatureAction_OpenChest	pass_nodecl	rtti_identified	?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ
+008ec470	CCreatureAction_UndeadRiseUp	pass_nodecl	rtti_identified	?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ
+00bad8a0	CEngineInternalPrimitive2DSprite	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitive2DSprite@@UAEXABVCEnginePrimitive@@K@Z
+00be2310	CEngineInternalPrimitive2DViewport	pass_nodecl	rtti_identified	?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEKABVCEnginePrimitive@@K@Z
+00be23f0	CEngineInternalPrimitive2DViewport	pass_nodecl	rtti_identified	?SetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEXKABVCEnginePrimitive@@K@Z
+00bc65d0	CEngineInternalPrimitiveGroup	pass_nodecl	rtti_identified	?SetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEXKABVCEnginePrimitive@@K@Z
+00bacbd0	CEngineInternalPrimitiveOcclusionGroup	pass_nodecl	rtti_identified	?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVCMatrix3x4@@@Z
+00bbf360	CEngineInternalPrimitiveParticleSpriteGroup	pass_nodecl	rtti_identified	?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleSpriteGroup@@UAE_NJ@Z
+00865b30	CCombatAction_GenericStrikeResponseKnockdownRecoverBase	pass_nodecl	rtti_identified	?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
+006f8830	CCreatureAction_BanditKingGetHit	pass_nodecl	rtti_identified	?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ
+006f8980	CCreatureAction_NymphGetHitDie	pass_nodecl	rtti_identified	?Clone@CCreatureAction_NymphGetHitDie@@UBEPAVCCreatureActionBase@@XZ
+008b88a0	CCreatureAction_PlayCombatAnimationWithLooking	pass_nodecl	rtti_identified	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase@@XZ
+0074db70	CCreatureAction_RiseUp	pass_nodecl	rtti_identified	?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ
+0074df80	CCreatureAction_UndeadRiseUp	pass_nodecl	rtti_identified	?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ
+00bd93c0	CEngineInternalPrimitiveAnimatedMesh	pass_nodecl	rtti_identified	?PeekRenderInfoMeshBase@CEngineInternalPrimitiveAnimatedMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ
+00ba8070	CEngineInternalPrimitiveMeshBase	pass_nodecl	rtti_identified	?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+00be1a80	CEnginePrimitiveManager2DParticleGroup	pass_nodecl	rtti_identified	?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+00bc68b0	CEnginePrimitiveManagerText	pass_nodecl	rtti_identified	?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+004e8987	CContainerRewardHeroDef	pass_nodecl	rtti_identified	?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z
+007f06d0	CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath	pass_nodecl	rtti_identified	?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ
+00434280	CConfigOptionsDefaultsDef	pass_nodecl	rtti_identified	?GetSizeofClass@CConfigOptionsDefaultsDef@@UAEKXZ
+00be1df0	CEngineInternalPrimitive2DViewport	pass_nodecl	rtti_identified	?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+00bc61c0	CEngineInternalPrimitiveGroup	pass_nodecl	rtti_identified	?GetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+00bbf300	CEngineInternalPrimitiveParticleSprite	pass_nodecl	rtti_identified	?GetWorldPosition@CEngineInternalPrimitiveParticleSprite@@UAE_NAAVC3DVector@@@Z
+00bb16e0	CEngineInternalPrimitiveSprite	pass_nodecl	rtti_identified	?GetWorldPosition@CEngineInternalPrimitiveSprite@@UAE_NAAVC3DVector@@@Z
+00453f3f	CCombatAbilityGetHitCounterAttackDef	pass_nodecl	rtti_identified	?Copy@CCombatAbilityGetHitCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+006f5720	CCombatAction_GenericStrikeResponseBase	pass_nodecl	rtti_identified	?SetHitter@CCombatAction_GenericStrikeResponseBase@@UAEXABVCThing@@@Z
+004e249b	CContainerRewardHeroDef	pass_nodecl	rtti_identified	?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z
+00bcfc50	CEngineInternalPrimitiveAnimatedMesh	pass_nodecl	rtti_identified	?SetAnimation@CEngineInternalPrimitiveAnimatedMesh@@UAEXABVCEnginePrimitiveAnimation@@@Z
+00bb6ce0	CEngineInternalPrimitiveParticleDecal	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitiveParticleDecal@@UAEXABVCEnginePrimitive@@K@Z
+00bc2400	CEngineInternalPrimitiveParticleMeshGroup	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitiveParticleMeshGroup@@UAEXABVCEnginePrimitive@@K@Z
+00bbf2b0	CEngineInternalPrimitiveParticleSprite	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitiveParticleSprite@@UAEXABVCEnginePrimitive@@K@Z
+00bbf320	CEngineInternalPrimitiveParticleSpriteGroup	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitiveParticleSpriteGroup@@UAEXABVCEnginePrimitive@@K@Z
+00bc6810	CEngineInternalPrimitiveText	pass_nodecl	rtti_identified	?Update@CEngineInternalPrimitiveText@@UAEXABVCEnginePrimitive@@K@Z
+00b619b0	CEngineScreenEffectGlowRenderer	pass_nodecl	rtti_identified	?Render@CEngineScreenEffectGlowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z

@@ -1,0 +1,3 @@
+006e8560 CCombatWheel::Update MATCH
+OK   006e8560 self   agree_pdb        ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+NAME_GATE PASS

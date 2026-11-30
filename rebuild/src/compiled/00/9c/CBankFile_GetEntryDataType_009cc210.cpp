@@ -1,64 +1,29 @@
-// CBankFile::GetEntryDataType(unsigned long) -- the entry's data type from the packed array or the runtime record
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC210.
+// CBankFile::GetEntryDataType(unsigned long index) const -- the entry's data type from the packed array or the 1-based runtime record
+// Leaf: ?GetEntryDataType@CBankFile@@QBEKK@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC210 (38 bytes, `ret 4` / tail jump).
 // Callees: CPackedUIntArray::operator[] @ 0x00A629F0 (tail jump, the argument slot rewritten to index-1).
-//
-// Retail bytes:  mov eax,[ecx+5Ch] ; test eax,eax ; mov eax,[esp+4] ; je R ; dec eax ; mov [esp+4],eax ; add ecx,58h ; jmp operator[] ; R: lea edx,[eax+eax*2] ; mov eax,[ecx+20h] ; movzx eax,byte ptr [eax+edx*4+8] ; ret 4
-// Packed banks forward to PackedDataType[index-1] as a sibling call (same one-argument __fastcall
-// shape, so VC7.1 rewrites the argument slot and jumps); unpacked banks widen the 1-based runtime
-// record's DataType byte (movzx: an unsigned char member returned as unsigned long).
-// Retail CBankFile layout (see the landed CBankFile::Align @ 0x009CBB90): in the shipped binary every
-// CArray / std::vector / map is 4 bytes smaller than in Ego_r.pdb (engine/CBankFile.h), so from +0x38
-// on each member sits 0x10 lower than the PDB offset.  The PDB member names are kept at their retail
-// offsets; the header itself cannot be included because its offsets disagree with the bytes.
-struct CDiskFileCalls;
-class CBankFileEntryUpdateData;
+// Shape: packed banks forward to PackedDataType[index-1] as a sibling call (the one-argument thiscall shape lets VC7.1 rewrite the
+//   argument slot and jump); unpacked banks widen the runtime record's DataType byte (movzx).
+// Header port (NF554, 2026-11-30; NF524 port_onto_header / R522-7, as NF550's 0x009CC3B0): the CBankFile_Retail stand-in view replaced
+//   by the shared engine/CBankFile.h (retail layout, sizeof 0x110 asserted; PackedDataType +0x58, RuntimeData +0x20) with the switches of
+//   the landed 0x009CC3B0. Ego_r.pdb / FableWin.pdb ?GetEntryDataType@CBankFile@@QBEKK@Z, which the table already binds to this address
+//   (witness 0x009C9070). Was ?GetEntryDataType@CBankFile_Retail@@QBEKK@Z.
+// Row-carried pick-any form (NF535-1 / NF543-3, accepted as NF550-1): engine/CBankFile.h (FABLE_RETAIL_CBANKFILE_FILENAMEINDICES) defines
+//   the body inline in the class, and the landed census objects 0x009CC8B0 / 0x009CCEF0 / 0x009CDA70 / 0x009CEC60 / 0x009CF3A0 already
+//   emit it pick-any; a strong out-of-line definition (the PASS31 owner switch) adds a duplicate with 0x009CC8B0 (evidence/v1_strong).
+//   A TU-local user compiled with inline_depth(0) emits the header's body as this row's COMDAT copy.
+#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CBankFile.h"
 
-struct CRuntimeData {                   // CBankFile::CRuntimeData, 12 bytes, RuntimeData[0] is unused
-    unsigned long DataOffset;           // +0x00
-    unsigned long DataSize;             // +0x04
-    unsigned char DataType;             // +0x08
-    bool          Valid;                // +0x09
-    unsigned char _pad[2];
-};
-
-struct CPackedUIntArray {               // 16 bytes; m_pData == 0 means "not packed, use RuntimeData"
-    unsigned long  m_bitsPerValue;      // +0x00
-    unsigned long* m_pData;             // +0x04
-    unsigned long  m_count;             // +0x08
-    unsigned long  m_capacity;          // +0x0c
-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
-    bool IsPacked() const { return m_pData != 0; }
-};
-
-#include "engine/CArray.h"
-
-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
-    void*                     __vftable;            // +0x00
-    unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
-    unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
-    unsigned char             Checksums[0x0c];      // +0x14 CArray<unsigned long>
-    CArray<CRuntimeData>      RuntimeData;          // +0x20 1-based: entry i is RuntimeData[i]
-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c 0-based
-    CPackedUIntArray          PackedDataOffset;     // +0x38 0-based: entry i is [i-1]
-    CPackedUIntArray          PackedDataSize;       // +0x48
-    CPackedUIntArray          PackedDataType;       // +0x58
-    CPackedUIntArray          PackedValid;          // +0x68
-    unsigned long             OpenFlags;            // +0x78
-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
-    void*                     BankFile_Info;        // +0x80
-    void*                     Filename_PStringData; // +0x84 CWideString
-    void*                     BankHandle_PStringData; // +0x88 CCharString
-    bool                      RetailMode;           // +0x8c
-    bool                      ReadOnly;             // +0x8d
-    bool                      WrittenToFile;        // +0x8e
-    bool                      Solid;                // +0x8f
-    unsigned long GetEntryDataType(unsigned long index) const;   // 0x009CC210
-};
-
-unsigned long CBankFile_Retail::GetEntryDataType(unsigned long index) const
+namespace {
+#pragma inline_depth(0)
+unsigned long UseGetEntryDataType(const CBankFile& bank, unsigned long index)
 {
-    if (PackedDataType.IsPacked())
-        return PackedDataType[index - 1];
-    return RuntimeData[index].DataType;
+    return bank.GetEntryDataType(index);
+}
+#pragma inline_depth()
 }

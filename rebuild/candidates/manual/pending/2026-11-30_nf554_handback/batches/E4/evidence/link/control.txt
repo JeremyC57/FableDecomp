@@ -1,0 +1,25 @@
+## set 0: 33 objects, duplicates 10 
+  DUP ?BeginLoadingGroup@CDataBank@NGameText@@QBEXK@Z 009c8890.obj 009c8220.obj;
+  DUP ?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z 009c9070.obj 009c8630.obj;
+  DUP ?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z 009c9170.obj 009c8630.obj;
+  DUP ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z 009c9170.obj 009c9070.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c8630.obj 009c7d00.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c8990.obj 009c7d00.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9070.obj 009c7d00.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9170.obj 009c7d00.obj;
+  DUP ?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ 009c9170.obj 009c9070.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 006e5a00.obj 0066ba80.obj;
+## set 1: 34 objects, duplicates 11 
+  DUP ?BeginLoadingGroup@CDataBank@NGameText@@QBEXK@Z 009c8890.obj 009c8220.obj;
+  DUP ?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z 009c9070.obj 009c8630.obj;
+  DUP ?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z 009c9170.obj 009c8630.obj;
+  DUP ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z 009c9170.obj 009c9070.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c8630.obj 009c7d00.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c8990.obj 009c7d00.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9070.obj 009c7d00.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9170.obj 009c7d00.obj;
+  DUP ?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ 009c9170.obj 009c9070.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 006e5a00.obj 0066ba80.obj;
+  DUP ?UseGetEntryDataType@?A0xdd9f3037@@YAKABVCBankFile@@K@Z plant_009cc210.obj 009cc210.obj;
+## added by set 1: 1
+  NEWDUP ?UseGetEntryDataType@?A0xdd9f3037@@YAKABVCBankFile@@K@Z plant_009cc210.obj 009cc210.obj;

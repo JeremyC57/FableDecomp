@@ -1,0 +1,5 @@
+008861d0 CEnvironmentThemePriorityStackEntry::StartThemeTransition RELOCATION_MATCH
+OK   00886160 +22    split_fixable    ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z   [landed: ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z]
+OK   008861d0 self   agree_pdb        ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z
+OK   009e1bc0 +10    agree_pdb        ?GFGetTime@@YINXZ
+NAME_GATE PASS

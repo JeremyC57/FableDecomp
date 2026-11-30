@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009cc210   RELOCATION_MATCH PASS   GetEntryDataType
+
+WINS: 1
+  009cc210 RELOCATION_MATCH CBankFile::?GetEntryDataType@CBankFile@@QBEKK@Z

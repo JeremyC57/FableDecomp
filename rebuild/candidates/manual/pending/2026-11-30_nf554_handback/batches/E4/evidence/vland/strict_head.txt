@@ -1,0 +1,2 @@
+009cc210 rc=0 009cc210   HEADER_POLICY    -      GetEntryDataType
+ALLDONE

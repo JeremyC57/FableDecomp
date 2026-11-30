@@ -1,0 +1,9 @@
+graded False ?GetEntryDataType@CBankFile_Retail@@QBEKK@Z -> ?GetEntryDataType@CBankFile@@QBEKK@Z
+leaf_raw_equal True leaf_masked_equal True 38 38
+DEF ??A?$CArray@UCRuntimeData@@@@QBEABUCRuntimeData@@I@Z pickany/code -> -
+DEF ??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z - -> pickany/code
+DEF ?GetEntryDataType@CBankFile@@QBEKK@Z - -> pickany/code
+DEF ?GetEntryDataType@CBankFile_Retail@@QBEKK@Z strong/code -> -
+DEF ?GetSize@CPackedUIntArray@@QBEKXZ - -> pickany/code
+DEF ?IsPacked@CPackedUIntArray@@QBE_NXZ pickany/code -> -
+DEF ?UseGetEntryDataType@?A0xdd9f3037@@YAKABVCBankFile@@K@Z - -> strong/code

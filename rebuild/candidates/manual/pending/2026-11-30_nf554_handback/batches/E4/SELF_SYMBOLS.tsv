@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+009cc210	?GetEntryDataType@CBankFile@@QBEKK@Z	RELOCATION_MATCH	?GetEntryDataType@CBankFile@@QBEKK@Z	009cc210 | ?GetEntryDataType@CBankFile_Retail@@QBEKK@Z | RELOCATION_MATCH | GetEntryDataType

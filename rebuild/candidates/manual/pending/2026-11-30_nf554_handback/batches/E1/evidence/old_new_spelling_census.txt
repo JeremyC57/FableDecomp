@@ -1,0 +1,15 @@
+# E1 old/new spelling census (llvm-nm). Census objects = HEAD sources that name GetThemeWeight / StartThemeTransition / the class (text census of rebuild/src + rebuild/tests: work/cen_E1_all.txt) + the unit's HEAD/new objects
+## ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@@QAEXJJ@Z
+E1/obj_h/008861d0.obj T 
+## ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QBEMJ@Z
+E1/obj_h/00886160.obj T 
+## ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z
+E1/obj_h/008861d0.obj U 
+## ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z
+cen_E1/006b37a0.obj U 
+cen_E1/006b3800.obj U 
+cen_E1/006b38d0.obj U 
+E1/obj_n/008861d0.obj T 
+## ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z
+E1/obj_n/00886160.obj T 
+E1/obj_n/008861d0.obj U 

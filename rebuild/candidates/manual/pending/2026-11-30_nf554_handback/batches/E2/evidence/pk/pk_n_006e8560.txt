@@ -1,0 +1,5 @@
+# leaf ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCCombatRing@CDefendingCombatantInfo@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCCombatRing@CDefendingCombatantInfo@@XZ

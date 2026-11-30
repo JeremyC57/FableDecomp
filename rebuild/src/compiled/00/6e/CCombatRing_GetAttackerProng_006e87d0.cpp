@@ -1,57 +1,34 @@
-// CCombatRing::GetAttackerProng(CThing*) -- the prong occupied by the given attacker, or null
+// CDefendingCombatantInfo::CCombatRing::GetAttackerProng(const CThingCreatureBase& attacker) const -- the prong the attacker occupies, or null
+// Leaf: ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E87D0, length 55 bytes (+ int3 padding).
+// Identity: Ego_r.pdb / FableWin.pdb ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z;
+//   engine/CDefendingCombatantInfo.h (WHEEL opt-in) declares it at 0x006E87D0 and the landed caller 0x006E89B0 binds it. Was the local
+//   CCombatRing / CProng model spelling GetAttackerProng(CThing*) (NF554, 2026-11-30: ported onto the header with the landed sibling
+//   0x006F2C00's CThing / CThingCreatureBase include set, so the occupier compare is the header's typed CProng::GetPOccupyingAttacker()
+//   (COMBAT_PRONG_OCCUPIER_PASS26: POccupier.Get(), the out-of-line CBaseIntelligentPointer::GetPItem)).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (on each prong's POccupier at +0x14).
-// Layout from the Ego_r PDB (CDefendingCombatantInfo::CCombatRing / CProng): Prongs is a std::vector
-// of 28-byte prongs at +0x10 (retail 12-byte vector), each with the occupier intelligent pointer at
-// +0x14. The vector's `last` is re-read after every call (the out-of-line GetPItem may alias it).
-// Retail std::vector is {first, last, end_of_storage} (12 bytes, no allocator slot; the Ego_r
-// PDB layouts carry a 16-byte vector, so every member after one sits 4 bytes lower in retail).
-template<class T> struct CRetailVector {
-    T* first;
-    T* last;
-    T* end_of_storage;
-    unsigned long size() const { return (unsigned long)(last - first); }
-};
-class CThing;
+// Layout (engine header, PDB; CProng 28 bytes asserted): Prongs is the retail 12-byte std::vector at +0x10 of 28-byte prongs, each with
+//   the occupier intelligent pointer at +0x14. The vector's end is re-read after every call (the out-of-line GetPItem may alias it).
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
+#define FABLE_RETAIL_COMBAT_PRONG_OCCUPIER_PASS26
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_compiler.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CDefendingCombatantInfo.h"
 
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-struct CProng {                                // CDefendingCombatantInfo::CProng, 28 bytes (PDB)
-    bool  Blocked;                             // +0x00
-    float Prong_X, Prong_Y, Prong_Z;           // +0x04 C3DVector Prong (PDB +1, packed)
-    long  ProngBlockageTimer;                  // +0x10
-    CIntelligentPointer<CThing> POccupier;         // +0x14 CIntelligentPointer<CThingCreatureBase>
-};
-
-struct CCombatRing {                           // CDefendingCombatantInfo::CCombatRing, 28 bytes in retail (PDB 32)
-    float RotationAngle;                       // +0x00
-    float DeltaRotation;                       // +0x04
-    long  Index;                               // +0x08
-    float RingThickness;                       // +0x0c
-    CRetailVector<CProng> Prongs;              // +0x10
-    CProng* GetAttackerProng(CThing* attacker);
-};
-
-CProng* CCombatRing::GetAttackerProng(CThing* attacker)
+const CDefendingCombatantInfo::CProng* CDefendingCombatantInfo::CCombatRing::GetAttackerProng(const CThingCreatureBase& attacker) const
 {
-    for (CProng* prong = Prongs.first; prong != Prongs.last; ++prong) {
-        if (prong->POccupier.GetPItem() == attacker)
-            return prong;
+    for (std::vector<CProng>::const_iterator it = Prongs.begin(); it != Prongs.end(); ++it) {
+        if (it->GetPOccupyingAttacker() == &attacker)
+            return &*it;
     }
     return 0;
 }

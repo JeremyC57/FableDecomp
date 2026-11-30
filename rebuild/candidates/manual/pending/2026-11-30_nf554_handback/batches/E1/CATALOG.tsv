@@ -1,0 +1,3 @@
+batch	address	old_label	new_label	note
+E1	008861d0	CEnvironmentThemePriorityStackEntry::StartThemeTransition	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::StartThemeTransition	auto-re-candidates.tsv label relabel (RHP7-7): the label lacked the namespace; the row now defines ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z (Ego_r + FableWin); same form as the landed siblings 0x00886D70 / 0x008884D0 / 0x008886E0
+E1	00886160	CEnvironmentThemePriorityStackEntry::GetThemeWeight	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::GetThemeWeight	auto-re-candidates.tsv label relabel (RHP7-7), as 0x008861D0; the row now defines ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z (Ego_r)

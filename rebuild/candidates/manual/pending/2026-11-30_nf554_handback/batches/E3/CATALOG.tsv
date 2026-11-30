@@ -1,0 +1,3 @@
+batch	address	old_label	new_label	note
+E3	00e403d0	CBordelloLady::GetLHTSTag	NScript::CV_BordelloScript::CBordelloLady::GetLHTSTag	auto-re-candidates.tsv label relabel (RHP7-7): the label lacked the PDB scope; the row now defines ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z (Ego_r + FableWin)
+E3	00e72f00	CDF_ThreeSuits::DressedAsBandit	NScript::CV_DemonDoorsScript::CDF_ThreeSuits::DressedAsBandit	auto-re-candidates.tsv label relabel (RHP7-7): the label lacked the PDB scope; the row now defines ?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ (Ego_r + FableWin)

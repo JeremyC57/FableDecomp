@@ -1,0 +1,7 @@
+009cc210 CBankFile::GetEntryDataType RELOCATION_MATCH
+FAIL 009cc210 self   split_fixable    ?GetEntryDataType@CBankFile_Retail@@QBEKK@Z   [landed: ?GetEntryDataType@CBankFile@@QBEKK@Z]
+OK   00a629f0 +14    agree_pdb        ??ACPackedUIntArray@@QBEKK@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPackedUIntArray: #include "engine/CPackedUIntArray.h"
+FAIL LOCAL_CLASS CRuntimeData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBankFile_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

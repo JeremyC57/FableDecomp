@@ -1,0 +1,4 @@
+008861d0 GONE ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z 00886160
+008861d0 NEWPAIR ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z 00886160
+008861d0 pairs 2
+00886160 pairs 0

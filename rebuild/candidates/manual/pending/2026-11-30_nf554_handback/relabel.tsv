@@ -1,0 +1,6 @@
+008861d0	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	StartThemeTransition
+00886160	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	GetThemeWeight
+006e87d0	CDefendingCombatantInfo::CCombatRing	GetAttackerProng
+006e8560	CDefendingCombatantInfo::CCombatWheel	Update
+00e403d0	NScript::CV_BordelloScript::CBordelloLady	GetLHTSTag
+00e72f00	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	DressedAsBandit

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006e8560   MATCH            PASS   Update
+006e87d0   RELOCATION_MATCH PASS   GetAttackerProng
+
+WINS: 2
+  006e8560 MATCH CCombatWheel::?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+  006e87d0 RELOCATION_MATCH CCombatRing::?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00886160   RELOCATION_MATCH PASS   GetThemeWeight
+008861d0   RELOCATION_MATCH PASS   StartThemeTransition
+
+WINS: 2
+  00886160 RELOCATION_MATCH CEnvironmentThemePriorityStackEntry::?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z
+  008861d0 RELOCATION_MATCH CEnvironmentThemePriorityStackEntry::?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z

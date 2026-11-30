@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+E2	006e87d0	module	CCombatRing	CDefendingCombatantInfo::CCombatRing	rebuild/manifest/functions.tsv module and build_candidates.ps1 Module (both read CCombatRing; name unchanged; relabel.tsv), the form the landed same-class rows use; source file keeps its name
+E2	006e8560	module	CCombatWheel	CDefendingCombatantInfo::CCombatWheel	rebuild/manifest/functions.tsv module and build_candidates.ps1 Module (both read CCombatWheel; name unchanged; relabel.tsv), the form the landed same-class rows use; source file keeps its name

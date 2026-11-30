@@ -1,0 +1,3 @@
+00886160 CEnvironmentThemePriorityStackEntry::GetThemeWeight RELOCATION_MATCH
+OK   00886160 self   split_fixable    ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z   [landed: ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z]
+NAME_GATE PASS

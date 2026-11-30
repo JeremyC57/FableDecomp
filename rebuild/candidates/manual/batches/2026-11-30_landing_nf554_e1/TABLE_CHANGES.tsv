@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z -> ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z	00886160	008861d0	NF554 E1 (unit 008861d0): the new 0x008861D0 object calls 0x00886160 as ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z (Ego_r.pdb; the callee's new self in the same unit), re-derived from the new grade (rederive.txt: GONE + NEWPAIR); no other landed object emits the old spelling (census: only HEAD 0x008861D0, U)

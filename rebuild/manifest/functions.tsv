@@ -17628,12 +17628,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006e84a0	IsCombatRingOuterRing	CCombatWheel	__thiscall	bool	3	CCombatWheel *,CCombatTypeDef *,long	1	yes	accepted									
 006e84e0	GetRing	CCombatWheel	__thiscall	CCombatRing *	2	CCombatWheel *,long	1	yes	accepted									
 006e8520	GetRing	CCombatWheel	__thiscall	CCombatRing *	2	CCombatWheel *,long	1	yes	accepted									
-006e8560	Update	CCombatWheel	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
+006e8560	Update	CDefendingCombatantInfo::CCombatWheel	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 006e8600	IncrementDefenderAttackPattern	CCombatManager	__thiscall	void	2	CCombatManager *,CCombatantInfo *	1	yes	accepted									
 006e86a0	UpdateDefenderAttackInstruction	CCombatManager	__thiscall	void	2	CCombatManager *,CCombatantInfo *	1	yes	accepted									
 006e8730	PickBestSequenceFromIndexList	CCombatManager	__thiscall	long	2	CCombatManager *,vector<long,std::allocator<long>_> *	1	yes	accepted									
 006e8790	GetAttackerProng	CCombatRing	__thiscall	CProng *	2	CCombatRing *,CThingCreatureBase *	1	yes	accepted									
-006e87d0	GetAttackerProng	CCombatRing	__thiscall	CProng *	2	CCombatRing *,CThingCreatureBase *	1	yes	accepted									
+006e87d0	GetAttackerProng	CDefendingCombatantInfo::CCombatRing	__thiscall	CProng *	2	CCombatRing *,CThingCreatureBase *	1	yes	accepted									
 006e8810	GetAttackerProngVector	CDefendingCombatantInfo::CCombatRing	__thiscall	void	2	CGuiControlComboBox *,CWideString *	1	yes	accepted									
 006e8850	GetRingRadius	CDefendingCombatantInfo::CCombatWheel	unknown	undefined	0		0	yes	accepted									
 006e89b0	GetAttackerPlacementVector	CDefendingCombatantInfo::CCombatWheel	unknown	undefined	0		0	yes	accepted									
@@ -26466,8 +26466,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00885ed0	Copy_SElement12_00885ed0	_global	__fastcall	CGenerationPos *	4	CGenerationPos *,CGenerationPos *,CGenerationPos *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00885f50	CEnvironmentLookupTexture	NEnvironmentInternal::CEnvironmentLookupTexture	__thiscall	undefined	2	CEnvironmentLookupTexture *,CWideString	0	yes	accepted									
 008860d0	LookupFloatColour	CEnvironmentLookupTexture	__thiscall	CRGBFloatColour	3	CEnvironmentLookupTexture *,long,long	1	yes	accepted									
-00886160	GetThemeWeight	CEnvironmentThemePriorityStackEntry	__thiscall	float	2	CEnvironmentThemePriorityStackEntry *,long	1	yes	accepted									
-008861d0	StartThemeTransition	CEnvironmentThemePriorityStackEntry	__thiscall	void	3	CEnvironmentThemePriorityStackEntry *,long,float	1	yes	accepted									
+00886160	GetThemeWeight	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	__thiscall	float	2	CEnvironmentThemePriorityStackEntry *,long	1	yes	accepted									
+008861d0	StartThemeTransition	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	__thiscall	void	3	CEnvironmentThemePriorityStackEntry *,long,float	1	yes	accepted									
 00886200	RebalanceWeights	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	__thiscall	void	1	CEnvironmentThemePriorityStackEntry *	1	yes	accepted									
 00886400	TransitionToDefaultTheme	CEnvironmentThemePriorityStackEntry	__thiscall	void	2	CEnvironmentThemePriorityStackEntry *,float	1	yes	accepted									
 00886430	SetDefaultThemeWeight	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	unknown	undefined	0		0			discovered	gapscan							
@@ -52778,7 +52778,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e3e6b0	GetHeroStatusTextTag	NScript::CV_BordelloScript	__thiscall	CCharString	1	CV_BordelloScript *	1	yes	accepted									
 00e3e720	PlayCutscene	NScript::CV_BordelloScript	__thiscall	void	3	CV_BordelloScript *,CCharString,bool	1	yes	accepted									
 00e3eb10	Main	NScript::CV_BordelloScript::CBordelloLady	unknown	undefined	0		0			discovered	gapscan							
-00e403d0	GetLHTSTag	CBordelloLady	__thiscall	CCharString	2	CBordelloLady *,CCharString *	1	yes	accepted									
+00e403d0	GetLHTSTag	NScript::CV_BordelloScript::CBordelloLady	__thiscall	CCharString	2	CBordelloLady *,CCharString *	1	yes	accepted									
 00e40420	Main	NScript::CV_BordelloScript::CBordelloGuard	unknown	undefined	0		0			discovered	gapscan							
 00e40e80	Main	NScript::CV_BordelloScript::CMagicman	unknown	undefined	0		0			discovered	gapscan							
 00e44980	WatchForHeroLeavingRegionWithBeer	NScript::CV_BordelloScript	unknown	undefined	0		0			discovered	boundary							
@@ -53155,7 +53155,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e72600	GetParentScript	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	unknown	undefined	0		0			discovered	gapscan							
 00e72610	`scalar deleting destructor'	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e7\CLandscapeBackgroundPatch_vectordeletingdestructor_00e72610.cpp
 00e72630	Main	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	unknown	undefined	0		0			discovered	gapscan							
-00e72f00	DressedAsBandit	CDF_ThreeSuits	__thiscall	bool	1	CDF_ThreeSuits *	1	yes	accepted									
+00e72f00	DressedAsBandit	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	__thiscall	bool	1	CDF_ThreeSuits *	1	yes	accepted									
 00e730a0	DressedAsGoodKnight	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	__thiscall	bool	1	CDF_ThreeSuits *	1	yes	accepted									
 00e731f0	DressedAsEvilMage	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	__thiscall	bool	1	CDF_ThreeSuits *	1	yes	accepted									
 00e73340	Alloc	NScript::CV_DemonDoorsScript::CDF_MarryLadyGrey	__thiscall	undefined	1	CTriangleList *	0	yes	accepted									

@@ -1,0 +1,8 @@
+graded False ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QBEMJ@Z -> ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z
+leaf_raw_equal True leaf_masked_equal True 111 111
+DEF ??A?$CArray@UCThemeWeight@@@@QBEABUCThemeWeight@@K@Z pickany/code -> -
+DEF ??A?$CArray@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAEAAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@I@Z - -> pickany/code
+DEF ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QBEMJ@Z strong/code -> -
+DEF ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z - -> strong/code
+DEF ?Size@?$CArray@UCThemeWeight@@@@QBEKXZ pickany/code -> -
+DEF ?size@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QBEIXZ - -> pickany/code

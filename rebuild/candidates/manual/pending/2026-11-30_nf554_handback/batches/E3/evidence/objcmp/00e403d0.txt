@@ -1,0 +1,4 @@
+graded False ?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z -> ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z
+leaf_raw_equal True leaf_masked_equal True 79 79
+DEF ?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z strong/code -> -
+DEF ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z - -> strong/code

@@ -1,0 +1,26 @@
+# E2 old/new spelling census (llvm-nm) over work/cen_E2 (HEAD sources naming the members: work/cen_E2_all.txt) + the unit's HEAD/new objects
+## ?GetAttackerProng@CCombatRing@@QAEPAUCProng@@PAVCThing@@@Z
+E2/obj_h/006e87d0.obj T 
+## ?Update@CCombatWheel@@QAEXXZ
+E2/obj_h/006e8560.obj T 
+## ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z
+cen_E2/006e8810.obj U 
+cen_E2/006e89b0.obj U 
+cen_E2/006e94d0.obj U 
+E2/obj_n/006e87d0.obj T 
+## ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+cen_E2/006ecea0.obj U 
+E2/obj_n/006e8560.obj T 
+## ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+cen_E2/006e8790.obj U 
+cen_E2/006f2b30.obj U 
+cen_E2/006f2c00.obj U 
+E2/obj_h/006e87d0.obj U 
+E2/obj_n/006e87d0.obj U 
+## ?GetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QBEPAVCThingCreatureBase@@XZ
+cen_E2/006f2b30.obj T 
+cen_E2/006f2c00.obj T 
+E2/obj_n/006e87d0.obj T 
+## ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+cen_E2/006f2c00.obj T 
+E2/obj_n/006e87d0.obj T 

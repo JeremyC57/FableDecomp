@@ -1,0 +1,5 @@
+## set 0: 6 objects, duplicates 0 
+## set 1: 7 objects, duplicates 1 
+  DUP ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z plant_00e403d0.obj 00e403d0.obj;
+## added by set 1: 1
+  NEWDUP ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z plant_00e403d0.obj 00e403d0.obj;

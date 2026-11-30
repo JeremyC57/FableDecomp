@@ -1,0 +1,3 @@
+batch	address	old_label	new_label	note
+E2	006e87d0	CCombatRing::GetAttackerProng	CDefendingCombatantInfo::CCombatRing::GetAttackerProng	auto-re-candidates.tsv label relabel (RHP7-7): the label lacked the PDB scope; the row now defines ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z (Ego_r + FableWin)
+E2	006e8560	CCombatWheel::Update	CDefendingCombatantInfo::CCombatWheel::Update	auto-re-candidates.tsv label relabel (RHP7-7): the label lacked the PDB scope; the row now defines ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ (Ego_r + FableWin)

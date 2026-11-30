@@ -1,0 +1,8 @@
+graded False ?Update@CCombatWheel@@QAEXXZ -> ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 71 71
+DEF ?Update@CCombatWheel@@QAEXXZ strong/code -> -
+DEF ?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ - -> strong/code
+DEF ?begin@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCCombatRing@CDefendingCombatantInfo@@XZ - -> pickany/code
+DEF ?begin@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@XZ - -> pickany/code
+DEF ?end@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCCombatRing@CDefendingCombatantInfo@@XZ - -> pickany/code
+DEF ?end@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAEPAVCProng@CDefendingCombatantInfo@@XZ - -> pickany/code

@@ -192781,7 +192781,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e403d0'
-        Module = 'CBordelloLady'
+        Module = 'NScript::CV_BordelloScript::CBordelloLady'
         Source = '00/e4/CBordelloLady_GetLHTSTag_00e403d0.cpp'
         TestSource = '00/e4/CBordelloLady_GetLHTSTag_00e403d0_test.cpp'
         PassPattern = '00e403d0_TEST PASS'
@@ -194572,7 +194572,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e87d0'
-        Module = 'CCombatRing'
+        Module = 'CDefendingCombatantInfo::CCombatRing'
         Source = '00/6e/CCombatRing_GetAttackerProng_006e87d0.cpp'
         TestSource = '00/6e/CCombatRing_GetAttackerProng_006e87d0_test.cpp'
         PassPattern = '006e87d0_TEST PASS'
@@ -194747,7 +194747,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e8560'
-        Module = 'CCombatWheel'
+        Module = 'CDefendingCombatantInfo::CCombatWheel'
         Source = '00/6e/CCombatWheel_Update_006e8560.cpp'
         TestSource = '00/6e/CCombatWheel_Update_006e8560_test.cpp'
         PassPattern = '006e8560_TEST PASS'
@@ -201335,7 +201335,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008861d0'
-        Module = 'CEnvironmentThemePriorityStackEntry'
+        Module = 'NEnvironmentInternal::CEnvironmentThemePriorityStackEntry'
         Source = '00/88/CEnvironmentThemePriorityStackEntry_StartThemeTransition_008861d0.cpp'
         TestSource = '00/88/CEnvironmentThemePriorityStackEntry_StartThemeTransition_008861d0_test.cpp'
         PassPattern = '008861d0_TEST PASS'
@@ -225808,7 +225808,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00886160'
-        Module = 'CEnvironmentThemePriorityStackEntry'
+        Module = 'NEnvironmentInternal::CEnvironmentThemePriorityStackEntry'
         Source = '00/88/CEnvironmentThemePriorityStackEntry_GetThemeWeight_00886160.cpp'
         TestSource = '00/88/CEnvironmentThemePriorityStackEntry_GetThemeWeight_00886160_test.cpp'
         PassPattern = '00886160_TEST PASS'
@@ -258264,7 +258264,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e72f00'
-        Module = 'CDF_ThreeSuits'
+        Module = 'NScript::CV_DemonDoorsScript::CDF_ThreeSuits'
         Source = '00/e7/CDFThreeSuits_DressedAsBandit_00e72f00.cpp'
         TestSource = '00/e7/CDFThreeSuits_DressedAsBandit_00e72f00_test.cpp'
         PassPattern = '00e72f00_TEST PASS'

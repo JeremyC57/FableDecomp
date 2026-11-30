@@ -1,0 +1,4 @@
+009cc210.obj GAINED ??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z -
+009cc210.obj GAINED ?GetEntryDataType@CBankFile@@QBEKK@Z 009cc210:binding
+009cc210.obj GAINED ?GetSize@CPackedUIntArray@@QBEKXZ -
+009cc210.obj GAINED ?UseGetEntryDataType@?A0xdd9f3037@@YAKABVCBankFile@@K@Z -

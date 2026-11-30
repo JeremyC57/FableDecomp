@@ -1,0 +1,9 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+006e87d0	CCombatRing	Prongs	16	CDefendingCombatantInfo::CCombatRing	Prongs	16	SAME_OFFSET
+006e87d0	CProng	POccupier	20	CDefendingCombatantInfo::CProng	POccupier	20	SAME_OFFSET
+006e8560	CCombatRing	RotationAngle	0	CDefendingCombatantInfo::CCombatRing	RotationAngle	0	SAME_OFFSET
+006e8560	CCombatRing	DeltaRotation	4	CDefendingCombatantInfo::CCombatRing	DeltaRotation	4	SAME_OFFSET
+006e8560	CCombatRing	Prongs	16	CDefendingCombatantInfo::CCombatRing	Prongs	16	SAME_OFFSET
+006e8560	CProng	ProngBlockageTimer	16	CDefendingCombatantInfo::CProng	ProngBlockageTimer	16	SAME_OFFSET
+006e8560	CProng	Blocked	0	CDefendingCombatantInfo::CProng	Blocked	0	SAME_OFFSET
+006e8560	CCombatWheel	CombatRings	0	CDefendingCombatantInfo::CCombatWheel	CombatRings	0	SAME_OFFSET

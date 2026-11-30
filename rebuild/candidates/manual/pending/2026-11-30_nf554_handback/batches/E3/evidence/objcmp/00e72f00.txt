@@ -1,0 +1,4 @@
+graded False ?DressedAsBandit@CDF_ThreeSuits@@QAE_NXZ -> ?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 402 402
+DEF ?DressedAsBandit@CDF_ThreeSuits@@QAE_NXZ strong/code -> -
+DEF ?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ - -> strong/code

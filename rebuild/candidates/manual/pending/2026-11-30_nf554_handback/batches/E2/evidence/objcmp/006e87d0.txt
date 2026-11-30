@@ -1,0 +1,9 @@
+graded False ?GetAttackerProng@CCombatRing@@QAEPAUCProng@@PAVCThing@@@Z -> ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 55 55
+DEF ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?GetAttackerProng@CCombatRing@@QAEPAUCProng@@PAVCThing@@@Z strong/code -> -
+DEF ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z - -> strong/code
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?GetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?begin@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEPBVCProng@CDefendingCombatantInfo@@XZ - -> pickany/code
+DEF ?end@?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QBEPBVCProng@CDefendingCombatantInfo@@XZ - -> pickany/code

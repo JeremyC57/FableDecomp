@@ -1,0 +1,3 @@
+id	address	note
+D554-1	0x009CC210	pick-any self (NF550-1 form): retail's shape is a strong self; the row goes strong (FABLE_RETAIL_PASS31_CBANKFILE_ENTRY_TYPE_OWNER, the v1 in work/E4_v1) when the five census emitters 0x009CC8B0 / 0x009CCEF0 / 0x009CDA70 / 0x009CEC60 / 0x009CF3A0 stop emitting the header's inline body (they read EQ at 0x009CC210 today). 0x009D1320 still emits the old ?GetEntryDataType@CBankFile_Retail@@QBEKK@Z pick-any (EQ at 0x009CC210, no table line): its own row-local debt, unchanged.
+D554-2	0x00E403D0	the HEAD test linked the row's old spelling; tests/00e403d0_test.cpp gives the model the PDB scope / access through a friend accessor (TestAccess).

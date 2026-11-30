@@ -1,0 +1,4 @@
+009cc210 CBankFile::GetEntryDataType RELOCATION_MATCH
+OK   009cc210 self   agree_pdb        ?GetEntryDataType@CBankFile@@QBEKK@Z
+OK   00a629f0 +14    agree_pdb        ??ACPackedUIntArray@@QBEKK@Z
+NAME_GATE PASS

@@ -1,0 +1,15 @@
+family	rows	probed	gated	ported	held	header_lane	no_time	not_naming	note
+deleting dtors (??_G / ??_E), pass_nodecl	430	0	0	0	430	0	0	0	held = NF553-1 (slot-named rtti_identified)
+other, pass_nodecl	78	0	0	0	39	35	4	0	held = NF553-1 (slot-named rtti_identified)
+CAIStateGroup / CCreatureAction / CCombatSequence / CCombatAction members, pass_hdr_new	73	0	0	0	73	0	0	0	held = NF553-1 (slot-named rtti_identified)
+other, pass_hdr_new	43	0	0	0	38	1	4	0	held = NF553-1 (slot-named rtti_identified)
+CAIStateGroup / CCreatureAction / CCombatSequence / CCombatAction members, pass_nodecl	34	0	0	0	31	3	0	0	held = NF553-1 (slot-named rtti_identified)
+other, manual_undemangled	19	0	0	0	18	0	1	0	held = NF553-1 (slot-named rtti_identified)
+implicit operator=, pass_nodecl	12	0	0	0	0	0	12	0	
+CEnginePrimitiveManager*::CreateInternalPrimitive, pass_hdr_new	10	0	0	0	10	0	0	0	held = NF553-1 (slot-named rtti_identified)
+other, manual_hdr_other	8	0	0	0	3	1	4	0	held = NF553-1 (slot-named rtti_identified)
+table-bound / header-declared class moves (E1..E4)	7	7	7	7	0	0	0	0	
+implicit operator=, pass_hdr_new	1	0	0	0	0	0	1	0	
+other, manual_both	1	0	0	0	0	0	1	0	
+CAIStateGroup / CCreatureAction / CCombatSequence / CCombatAction members, manual_hdr_other	1	0	0	0	1	0	0	0	held = NF553-1 (slot-named rtti_identified)
+CEnginePrimitiveManager*::CreateInternalPrimitive, pass_nodecl	1	0	0	0	1	0	0	0	held = NF553-1 (slot-named rtti_identified)

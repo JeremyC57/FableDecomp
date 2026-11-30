@@ -1,0 +1,15 @@
+## set 0: 11 objects, duplicates 5 
+  DUP ?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z 006e89b0.obj 006e8810.obj;
+  DUP ?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z 006e94d0.obj 006e8810.obj;
+  DUP ?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z 006e94d0.obj 006e89b0.obj;
+  DUP ?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z 006e94d0.obj 006e89b0.obj;
+  DUP ?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z 006f2c00.obj 006e89b0.obj;
+## set 1: 12 objects, duplicates 6 
+  DUP ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z plant_006e87d0.obj 006e87d0.obj;
+  DUP ?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z 006e89b0.obj 006e8810.obj;
+  DUP ?GetAttackerProngVector@CCombatRing@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@@Z 006e94d0.obj 006e8810.obj;
+  DUP ?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z 006e94d0.obj 006e89b0.obj;
+  DUP ?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z 006e94d0.obj 006e89b0.obj;
+  DUP ?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z 006f2c00.obj 006e89b0.obj;
+## added by set 1: 1
+  NEWDUP ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z plant_006e87d0.obj 006e87d0.obj;

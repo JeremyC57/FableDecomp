@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 1 
+  DUP ?SetAsWeightedBlendOfThemes@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABV?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@ABV?$CArray@M@@@Z 008886e0.obj 008884d0.obj;
+## set 1: 9 objects, duplicates 1 
+  DUP ?SetAsWeightedBlendOfThemes@CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEXABV?$CArray@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@@ABV?$CArray@M@@@Z 008886e0.obj 008884d0.obj;
+## added by set 1: 0

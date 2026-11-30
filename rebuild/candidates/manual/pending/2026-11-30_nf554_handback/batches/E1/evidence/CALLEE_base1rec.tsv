@@ -1,0 +1,3 @@
+address	verdict	detail
+008861d0	FAIL	pairs HEAD 2 new 2 added 1; ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z->00886160 (self ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QBEMJ@Z)
+00886160	PASS	pairs HEAD 0 new 0 added 0; 

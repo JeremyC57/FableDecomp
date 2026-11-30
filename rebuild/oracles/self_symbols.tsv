@@ -8820,12 +8820,12 @@ address	symbol	status	leaf_given
 006e84a0	?IsCombatRingOuterRing@CCombatWheel@@QAE_NPBUCCombatTypeDef_Retail@@K@Z	MATCH	IsCombatRingOuterRing
 006e84e0	?GetRing@CCombatWheel@@QAEPAUCCombatRing@@J@Z	MATCH	GetRing
 006e8520	?GetRing@CCombatWheel@@QBEPBUCCombatRing@@J@Z	MATCH	GetRing
-006e8560	?Update@CCombatWheel@@QAEXXZ	MATCH	Update
+006e8560	?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ	MATCH	?Update@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
 006e8600	?IncrementDefenderAttackPattern@CCombatManager@@AAEXAAUCCombatantInfo@@@Z	RELOCATION_MATCH	?IncrementDefenderAttackPattern@CCombatManager@@AAEXAAUCCombatantInfo@@@Z
 006e86a0	?UpdateDefenderAttackInstruction@CCombatManager@@AAEXAAUCCombatantInfo@@@Z	RELOCATION_MATCH	?UpdateDefenderAttackInstruction@CCombatManager@@AAEXAAUCCombatantInfo@@@Z
 006e8730	?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z	RELOCATION_MATCH	?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z
 006e8790	?GetAttackerProng@CCombatRing@@QAEPAUCProng@@PBVCThing@@@Z	RELOCATION_MATCH	GetAttackerProng
-006e87d0	?GetAttackerProng@CCombatRing@@QAEPAUCProng@@PAVCThing@@@Z	RELOCATION_MATCH	GetAttackerProng
+006e87d0	?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z	RELOCATION_MATCH	?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QBEPBVCProng@2@ABVCThingCreatureBase@@@Z
 006e8b60	?Reset@CCombatRing@@QAEXXZ	RELOCATION_MATCH	Reset
 006e8bd0	?ResetRings@CCombatWheel@@QAEXXZ	RELOCATION_MATCH	ResetRings
 006e8c30	?ResetDefenderAttackPattern@CCombatManager@@QAEXAAUCCombatantInfo@@V?$CDefPointer@VCAttackPatternDef@@@@@Z	RELOCATION_MATCH	ResetDefenderAttackPattern
@@ -13340,8 +13340,8 @@ address	symbol	status	leaf_given
 00885ed0	?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement12_00885ed0
 00885f50	??0CEnvironmentLookupTexture@NEnvironmentInternal@@QAE@VCWideString@@@Z	RELOCATION_MATCH	??0CEnvironmentLookupTexture
 008860d0	?LookupFloatColour@CEnvironmentLookupTexture@@QBE?AVCRGBFloatColour@@JJ@Z	RELOCATION_MATCH	LookupFloatColour
-00886160	?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QBEMJ@Z	RELOCATION_MATCH	GetThemeWeight
-008861d0	?StartThemeTransition@CEnvironmentThemePriorityStackEntry@@QAEXJJ@Z	RELOCATION_MATCH	StartThemeTransition
+00886160	?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z	RELOCATION_MATCH	?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z
+008861d0	?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z	RELOCATION_MATCH	?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z
 00886200	?RebalanceWeights@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ	RELOCATION_MATCH	RebalanceWeights
 00886400	?TransitionToDefaultTheme@CEnvironmentThemePriorityStackEntry@@QAEXJ@Z	RELOCATION_MATCH	TransitionToDefaultTheme
 008864a0	??0CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@XZ	MATCH	CBlendedEnvironmentTheme
@@ -17995,7 +17995,7 @@ address	symbol	status	leaf_given
 009cc0b0	?GetRandomValidationValue@CBankFile@@AAEKXZ	RELOCATION_MATCH	?GetRandomValidationValue@CBankFile@@AAEKXZ
 009cc190	?EntryExists@CBankFile_Retail@@QBE_NK@Z	RELOCATION_MATCH	EntryExists
 009cc1d0	?GetEntrySymbol@CBankFile_Retail@@QBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEntrySymbol
-009cc210	?GetEntryDataType@CBankFile_Retail@@QBEKK@Z	RELOCATION_MATCH	GetEntryDataType
+009cc210	?GetEntryDataType@CBankFile@@QBEKK@Z	RELOCATION_MATCH	?GetEntryDataType@CBankFile@@QBEKK@Z
 009cc300	?EntrySetUpdate@CBankFile_Retail@@QAE_NK_N@Z	MATCH	EntrySetUpdate
 009cc350	?GetMaxEntryIndex@CBankFile_Retail@@QBEJXZ	RELOCATION_MATCH	GetMaxEntryIndex
 009cc3b0	?CountEntries@CBankFile@@QBEKXZ	RELOCATION_MATCH	?CountEntries@CBankFile@@QBEKXZ
@@ -25705,7 +25705,7 @@ address	symbol	status	leaf_given
 00e3e320	?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ	RELOCATION_MATCH	IsHeroDressedAsLady
 00e3e6b0	?GetHeroStatusTextTag@CV_BordelloScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetHeroStatusTextTag
 00e3e720	?PlayCutscene@CV_BordelloScript@NScript@@QAEXVCCharString@@_N@Z	RELOCATION_MATCH	PlayCutscene
-00e403d0	?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z	RELOCATION_MATCH	GetLHTSTag
+00e403d0	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z	RELOCATION_MATCH	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z
 00e44a40	?IsHeroWearingBeard@CV_BordelloScript@@QAE_NXZ	RELOCATION_MATCH	IsHeroWearingBeard
 00e44cc0	?IsHeroWearingTash@CV_BordelloScript@@QAE_NXZ	RELOCATION_MATCH	IsHeroWearingTash
 00e46d00	?PersistTransfer_OverheardBanditConversation_00e46d00@CPersistable_00e46d00@@UAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	OnPersist
@@ -25774,7 +25774,7 @@ address	symbol	status	leaf_given
 00e6e120	?GetVictimIsBandit@CV_ChapelOfEvilScript@NScript@@QAE_NVCCharString@@@Z	RELOCATION_MATCH	GetVictimIsBandit
 00e6e1b0	?GetVictimIsTrader@CV_ChapelOfEvilScript@NScript@@QAE_NVCCharString@@@Z	RELOCATION_MATCH	GetVictimIsTrader
 00e6f040	?FadeOutFaceAndOpenDoor@CV_DemonDoorsScript@NScript@@QAEXABVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	FadeOutFaceAndOpenDoor
-00e72f00	?DressedAsBandit@CDF_ThreeSuits@@QAE_NXZ	RELOCATION_MATCH	DressedAsBandit
+00e72f00	?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ	RELOCATION_MATCH	?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ
 00e74bc0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_DemonDoorsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_DemonDoorsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00e74d40	??_G?$CActiveEntityScript@VCV_DemonDoorsScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_DemonDoorsScript@NScript@@@@UAEPAXI@Z
 00e75840	??$Transfer@W4EStageNumber@@@CPersistContext@@QAEXPBDAAW4EStageNumber@@ABW41@@Z	RELOCATION_MATCH	Transfer

@@ -1,0 +1,3 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00e403d0	CBordelloLady	Name	40	NScript::CV_BordelloScript::CBordelloLady	Name	40	SAME_OFFSET
+00e72f00	CDF_ThreeSuits	m_pGame	4	NScript::CV_DemonDoorsScript::CDF_ThreeSuits	Game	4	SAME_OFFSET

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00e403d0   RELOCATION_MATCH PASS   GetLHTSTag
+00e72f00   RELOCATION_MATCH PASS   DressedAsBandit
+
+WINS: 2
+  00e403d0 RELOCATION_MATCH CBordelloLady::?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z
+  00e72f00 RELOCATION_MATCH CDF_ThreeSuits::?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ

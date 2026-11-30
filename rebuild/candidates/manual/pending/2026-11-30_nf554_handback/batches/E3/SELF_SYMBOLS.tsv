@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+00e403d0	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z	RELOCATION_MATCH	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z	00e403d0 | ?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z | RELOCATION_MATCH | GetLHTSTag
+00e72f00	?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ	RELOCATION_MATCH	?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ	00e72f00 | ?DressedAsBandit@CDF_ThreeSuits@@QAE_NXZ | RELOCATION_MATCH | DressedAsBandit

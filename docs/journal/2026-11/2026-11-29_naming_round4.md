@@ -1081,3 +1081,17 @@ NF548's screen still holds 717 rows without a verdict (NF554). NF553 runs the 10
 class moves are held for the NF553-1 slot-label control. T3 94 / 529 pulled and restored; 749 / 931 closed into T3_CLOSED_NF553.tsv.
 NF553 departures: three foreground compiles (each alone, under timeout 900); a no-op clean.py on a missing path; one tracker sandbox
 scratch dir cleared by mistake and recreated (no gate read it).
+
+**NF554 landed** (2026-11-30, no ruling asked): 7 rows; agree_pdb 32,481 -> 32,488 (7 moves). E1's GetThemeWeight 0x00886160 checked
+by NF542-2 (retail, Ego_r and FableWin StartThemeTransition all call GFGetTime then GetThemeWeight; the caller is table-bound from
+0x006B37A0); E2's const GetAttackerProng is bound to 0x006E87D0 by the landed caller 0x006E89B0; E4's five pick-any emitters read EQ
+at 0x009CC210 on the coordinator's own pk (DEBT D554-1); E3's test keeps a test-local model with a friend accessor (D554-2).
+**Correction:** the "717" below-CF rows were not 717 naming rows: my recount dropped `??0` / `??1` but not `??_G` / `??_E`, so 430 are
+deleting destructors, and the 644 rows NF554 held were parked unprobed by my "control first" message. Re-binned (HELD_BINS.tsv; one
+pointer line per bin in HOLDS / HEADER_QUEUE): 430 deleting dtors and 13 implicit operator= (deleting-dtor lane, R523-1 / R507-2 /
+R509-3), 121 slot-named pass_hdr_new rows (the next below-CF pool, behind the NF553-1 control), 71 pass_nodecl (header lane), 22 manual.
+NF556 takes NF553's 35 remaining retype rows (third agent: leftovers go to HOLDS), 9 split_fixable rows and 4 CBankFile rows.
+Coordinator slip: land_all was given the batch prefix as a full path, so the batch dirs landed under `batches/rebuild/...`; moved to
+`batches/` before commit (nothing referenced the nested path). NF554 departures: one command with a stray `cp <files> /dev/null`
+(refused by the harness, did not run); an `inc_head` symlink to the tree's include dir (RHP26-4), replaced by mkinc.py's mirror before
+any grade.

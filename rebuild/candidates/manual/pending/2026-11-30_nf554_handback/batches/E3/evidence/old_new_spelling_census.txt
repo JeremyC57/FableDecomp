@@ -1,0 +1,11 @@
+# E3 old/new spelling census (llvm-nm) over work/cen_E3 (HEAD sources naming the members: work/cen_E3_all.txt) + the unit's HEAD/new objects
+## ?GetLHTSTag@CBordelloLady@@QAE?AVCCharString@@ABV2@@Z
+E3/obj_h/00e403d0.obj T 
+## ?DressedAsBandit@CDF_ThreeSuits@@QAE_NXZ
+E3/obj_h/00e72f00.obj T 
+## ?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z
+cen_E3/00e3eb10.obj U 
+E3/obj_n/00e403d0.obj T 
+## ?DressedAsBandit@CDF_ThreeSuits@CV_DemonDoorsScript@NScript@@AAE_NXZ
+cen_E3/00e72630.obj U 
+E3/obj_n/00e72f00.obj T 

@@ -1,0 +1,6 @@
+graded False ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@@QAEXJJ@Z -> ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@@QAEXJJ@Z strong/code -> -
+DEF ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z - -> strong/code
+UND ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@@QAEMJ@Z head -
+UND ?GetThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEMJ@Z - new
