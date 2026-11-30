@@ -134,6 +134,9 @@ def stage_results(rep, run):
     bad += [f"{a}: {c[a]} lines" for a in A if c[a] != 1]
     bad += [f"{x[0]}: not in rows.txt" for x in ls[1:] if x[0].lower() not in A and x[0] != "address"]
     bad += [f"{x[0]}: ACCEPT with an empty new symbol" for x in ls[1:] if len(x) > 3 and x[1] == "ACCEPT" and not x[3].strip()]
+    # an edited test must be in <run>/tests/: land_scripted ignores rows/<addr>_test.cpp and rechecks the HEAD test (NF526: LINK_FAIL)
+    bad += [f"{a}: rows/{a}_test.cpp exists but tests/{a}_test.cpp does not (move it: the lander reads only tests/)" for a in A
+            if Path(run, "rows", f"{a}_test.cpp").exists() and not Path(run, "tests", f"{a}_test.cpp").exists()]
     if bad: rep.bad(f"results: RESULTS.tsv malformed ({len(bad)} finding(s))", bad)
     rep.ok(f"results: RESULTS.tsv has one header and one line per row ({len(A)})")
 
@@ -253,7 +256,14 @@ def stage_rename(rep, run, batch, hw, rec):
     mp = [l.split("\t") for l in open(f"{run}/RENAME_MAP.tsv").read().splitlines()[1:] if l.strip()]
     by = collections.defaultdict(list)
     for b, t, old, new in (x[:4] for x in mp): by[b.lower()].append((t.lower(), old, new))
-    for a in results(run): by.setdefault(a, [])     # a landed row with no map line must be object-equal under the empty map
+    # a row whose own self changes (RESULTS old != new: a full-gate port or self respell) is not rename-only and is skipped here; a landed
+    # row with no map line and an unchanged self must be object-equal under the empty map (NF525 / NF526: self respells failed this stage)
+    rs = [l.split("\t") for l in open(f"{run}/RESULTS.tsv").read().splitlines()[1:] if l.strip()]
+    selfchg = {x[0].lower() for x in rs if len(x) > 3 and x[2].strip() and x[2] != x[3]}
+    for a in results(run):
+        if a not in selfchg: by.setdefault(a, [])
+    for a in selfchg: by.pop(a, None)
+    if selfchg: rep.note(f"rename-only: {len(selfchg)} row(s) change their own self (full gates, not rename-only): " + " ".join(sorted(selfchg)))
     bad = []
     for b, ls in by.items():
         ho = glob.glob(f"{hw}/headwd/**/{b}.obj", recursive=True); no = landed_obj(batch, b)
@@ -332,7 +342,11 @@ def stage_witness(rep, run, work, rec_path, extra, table=None):
     tail = [l for l in c.stdout.splitlines() if l.startswith("{")]
     if c.returncode or not tail: rep.bad(f"re-witness control: exit {c.returncode}, no summary line", c.stderr.splitlines()[-5:])
     tot = ast.literal_eval(tail[-1]); nrep, nnot, ntab = tot.get("reproduced", 0), tot.get("not_reproduced", 0), tot.get("table_lines", 0)
-    if nrep < 1: rep.bad("re-witness control: 0 table lines reproduced (a vacuous control)")
+    if ntab == 0 and not nnot:
+        # the table holds no line witnessed by these rows (NF526 A3: its two deletes removed the only lines): nothing to reproduce. The
+        # missing-pair derive above still ran on every row, so this is stated, not passed silently.
+        rep.note("re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)")
+    elif nrep < 1: rep.bad("re-witness control: 0 table lines reproduced (a vacuous control)")
     adds = sorted(glob.glob(str(dd / "*TABLE_CHANGES_*.tsv"))); dry = []
     for f in adds:
         r = sh(["python3", f"{LT}/naming_batch/apply_table.py", f, "--dry"]); dry.append(f"{Path(f).name}: {r.stdout.strip()[:200]}")

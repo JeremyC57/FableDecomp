@@ -82,6 +82,14 @@ then NA107 onward. The owner paused in-house chunk launches on 2026-11-02 after 
 a row that defines a stand-in body for a reserved function is held back.
 
 ## Landing checks (2026-11-30)
+`land_all.sh <L> <CLAIM> <BATCH_PREFIX> <BASE_REC.json> <RUN>...` runs the whole landing sequence as one stop-on-fail command. The
+sequence is: pre (every run), land (every run), HAND_TABLE_CHANGES (`--dry` first), relabel (`<L>/relabel.tsv`), one tracker run
+against the base dump with `<L>/EXPECTED_MOVES.tsv`, then pk and witness per run, with the HAND witnesses as extras. The coordinator
+still does the checks the gates do not cover first: names in a PDB set, the old-spelling census, units from the UND sets, and the tests.
+land_check fixes (2026-11-30):
+- the rename-only stage skips rows whose own self changes, which are full-gate rows;
+- the control is stated, not failed, when the table holds no line the rows witness;
+- pre refuses a test left in `rows/`.
 `land_check.py` runs a land_scripted run dir's landing checks as fixed stages. It stops at the first failure and fixes nothing. Git,
 rulings and applying table lines stay with the coordinator.
 - `pre <run> --claim TAG --work DIR [--handback DIR]`:
