@@ -1,0 +1,9 @@
+NF528 B2 tracker dry run, stated before the run. Base: work/trk/base2 (HEAD 3be1abd775 tree, REPO_STABLE): agree_pdb 32,081, rtti_identified 2,165.
+Spec: 15 units (rows/ sources, relpairs from grade_src h_B2 / g_B2), catalog = CATALOG.tsv (15 relabels to `scalar deleting destructor'),
+table_add_file = TABLE_CHANGES adds (16 slot lines, target self = that spelling) + HAND_TABLE_CHANGES adds (15 ??_E<T> slot-0 lines
+witnessed by the emitters). The replace at 0x00458C66 is carried by the unit's relpairs (old line witnessed by 0x00458C4A removed, the new
+??1CMeleeCombatAbilityDef pair recorded).
+Expected moves: the 15 rows rtti_identified -> agree_pdb (self = the RTTI / PDB ??_G spelling; the ??_E slot line folds onto it: 1 -> 1
+spelling). The 16 slot-add targets stay at their status (already agree_pdb, the added line names their self: CHANGED for the witness only).
+0x00458C66 stays a 2-spelling split (stand-in -> PDB spelling for the binding; it may move split_unknown -> split_fixable, a narrowing, R513-2).
+agree_pdb 32,081 -> 32,096 (+15); rtti_identified 2,165 -> 2,150. 0 NEW_SPLIT.

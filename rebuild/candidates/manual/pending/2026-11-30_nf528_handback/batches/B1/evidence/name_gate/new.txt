@@ -1,0 +1,4 @@
+004784e4 CAppearanceModifierScalingDef::Transfer RELOCATION_MATCH
+DEBT 00431061 +1a    split_unknown    ??$Transfer@M@CPersistContext@@QAEXAAM@Z   [landed: ?Transfer@CPersistContext@@QAEXAAM@Z]
+OK   004784e4 self   agree_pdb        ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z
+NAME_GATE PASS

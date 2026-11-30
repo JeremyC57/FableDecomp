@@ -1,0 +1,7 @@
+0045896b CLightningDef::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00430300 +4     split_fixable    ?Dtor@CLightningDef@@QAEXXZ   [landed: ??1CParentDefClassBase@@UAE@XZ]
+FAIL 0045896b self   agree_unverified ?ScalarDeletingDestructor@CLightningDef@@QAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL RELOC_NAME: ?Dtor@CLightningDef@@QAEXXZ -> 00430300 labelled 'CParentDefClassBase::~CParentDefClassBase'
+FAIL SHARED_HEADER_AVAILABLE (row) CLightningDef: #include "engine/CLightningDef.h"
+NAME_GATE FAIL (4)

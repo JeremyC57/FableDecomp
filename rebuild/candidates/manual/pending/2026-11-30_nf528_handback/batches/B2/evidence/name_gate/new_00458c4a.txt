@@ -1,0 +1,5 @@
+00458c4a CMeleeCombatAbilityDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   00458c4a self   agree_pdb        ??_GCMeleeCombatAbilityDef@@UAEPAXI@Z
+OK   00458c66 +4     split_fixable    ??1CMeleeCombatAbilityDef@@UAE@XZ   [landed: ?CMeleeCombatAbilityDef_Destruct@@YIXPAX@Z]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

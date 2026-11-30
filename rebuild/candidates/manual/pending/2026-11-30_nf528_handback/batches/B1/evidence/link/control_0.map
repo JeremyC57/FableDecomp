@@ -1,0 +1,41 @@
+ control_0
+
+ Timestamp is 6b0d4949 (Mon Nov 30 10:00:41 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 0000037fH .text                   CODE
+ 0002:00000000 00000064H .rdata                  DATA
+ 0002:00000064 00000000H .edata                  DATA
+
+  Address         Publics by Value              Rva+Base     Lib:Object
+
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0001:00000000       ??0CAppearanceModifierScalingDef@@QAE@XZ 10001000 f i 00478512.obj
+ 0001:00000012       ?EmitCAppearanceModifierScalingDefDeletingDestructor@?A0x75a5c75c@@YAXXZ 10001012 f   00478512.obj
+ 0001:00000040       ??_ECAppearanceModifierScalingDef@@UAEPAXI@Z 10001040 f i 00478512.obj
+ 0001:00000040       ??_GCAppearanceModifierScalingDef@@UAEPAXI@Z 10001040 f i 00478512.obj
+ 0001:0000005c       ??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z 1000105c f   004784b3.obj
+ 0001:00000089       ?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ 10001089 f   004784e0.obj
+ 0001:00000090       ?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z 10001090 f   0047852e.obj
+ 0001:00000095       ??2@YAPAXIPAX@Z            10001095 f i 00478533.obj
+ 0001:0000009a       ??0__false_type@std@@QAE@XZ 1000109a f i 00478533.obj
+ 0001:0000009d       ?allocate@?$allocator@VCAppearanceModifierScalingDef@@@std@@QAEPAVCAppearanceModifierScalingDef@@I@Z 1000109d f i 00478533.obj
+ 0001:000000b9       ??$_Construct@VCAppearanceModifierScalingDef@@V1@@std@@YAXPAVCAppearanceModifierScalingDef@@ABV1@@Z 100010b9 f i 00478533.obj
+ 0001:000000cb       ??$__uninitialized_copy@PBVCAppearanceModifierScalingDef@@PAV1@@std@@YAPAVCAppearanceModifierScalingDef@@PBV1@0PAV1@ABU__false_type@0@@Z 100010cb f i 00478533.obj
+ 0001:000000f4       ??$_M_allocate_and_copy@PBVCAppearanceModifierScalingDef@@@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEPAVCAppearanceModifierScalingDef@@IPBV2@0@Z 100010f4 f i 00478533.obj
+ 0001:0000013e       ??1CAppearanceModifierScalingDef@@UAE@XZ 1000113e f i 0047a08c.obj
+ 0001:00000143       ??$fill@PAVCAppearanceModifierScalingDef@@V1@@std@@YAXPAVCAppearanceModifierScalingDef@@0ABV1@@Z 10001143 f i 0047a08c.obj
+ 0001:00000161       ??$__copy_backward@PAVCAppearanceModifierScalingDef@@PAV1@H@std@@YAPAVCAppearanceModifierScalingDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z 10001161 f i 0047a08c.obj
+ 0001:00000193       ??$__uninitialized_copy@PAVCAppearanceModifierScalingDef@@PAV1@@std@@YAPAVCAppearanceModifierScalingDef@@PAV1@00ABU__false_type@0@@Z 10001193 f i 0047a08c.obj
+ 0001:000001bd       ??$__copy_backward_ptrs@PAVCAppearanceModifierScalingDef@@PAV1@@std@@YAPAVCAppearanceModifierScalingDef@@PAV1@00ABU__false_type@0@@Z 100011bd f i 0047a08c.obj
+ 0001:000001f4       ?_M_fill_insert@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXPAVCAppearanceModifierScalingDef@@IABV3@@Z 100011f4 f i 0047a08c.obj
+ 0001:00000351       ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z 10001351 f   004784e4.obj
+ 0002:00000000       ??_7CAppearanceModifierScalingDef@@6B@ 10002000     00478512.obj
+
+ entry point at        0000:00000000
+
+ Static symbols
+

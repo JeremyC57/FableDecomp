@@ -1,0 +1,25 @@
+         0 | class CAppearanceModifierScalingDef
+         0 |   class CParentDefClassBase (primary base)
+         0 |     class CDefClassBase (primary base)
+         0 |       class CDefPointeeBase (primary base)
+         0 |         class CResource (primary base)
+         0 |           class CIVCountedPointeeBase (primary base)
+         0 |             (CIVCountedPointeeBase vftable pointer)
+         4 |             unsigned long IVRefCount
+         8 |           CResourceList * ResourceList
+        12 |           CResource * PrevResource
+        16 |           CResource * NextResource
+        20 |           unsigned long ResourceSize
+        24 |           unsigned long LastUsedFrame
+        28 |       CDefinitionManager * PDefManager
+        32 |       unsigned long GlobalIndex
+    36:0-0 |       unsigned char Setup
+    36:1-1 |       unsigned char Template
+    36:2-2 |       unsigned char DefaultValsApplied
+        37 |     long InstantiationName_TablePos
+        41 |     unsigned char[16] SubDefInfoMap
+        60 |   float Attractiveness
+        64 |   float Scariness
+        68 |   float Goodstrength
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]

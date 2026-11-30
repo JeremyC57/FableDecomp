@@ -1,0 +1,5 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 8 objects, duplicates 1 
+  DUP ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z plant_004784e4.obj 004784e4.obj;
+## added by set 1: 1
+  NEWDUP ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z plant_004784e4.obj 004784e4.obj;

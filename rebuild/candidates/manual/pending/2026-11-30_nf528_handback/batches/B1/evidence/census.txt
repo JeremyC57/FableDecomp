@@ -1,0 +1,15 @@
+# old spelling ?CAppearanceModifierScalingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z (grep of the name stem, rebuild/src + rebuild/tests + oracles tables)
+rebuild/src/compiled/00/47/CAppearanceModifierScalingDef_Transfer_004784e4.cpp
+rebuild/tests/00/47/CAppearanceModifierScalingDef_Transfer_004784e4_test.cpp
+rebuild/oracles/reloc_bindings.tsv:0
+rebuild/oracles/self_symbols.tsv:0
+rebuild/oracles/descriptive_names.tsv:0
+# new spelling ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z: sources naming it (R508-2, sources only)
+rebuild/src/compiled/00/47/stdvectorCAppearanceModifierScalingDef_Mfillinsert_0047a08c.cpp
+rebuild/src/compiled/00/47/CAppearanceModifierScalingDef_Transfer_004784e4.cpp
+rebuild/src/compiled/00/47/stdvector_Mallocateandcopy_00478533.cpp
+# header declaring it
+rebuild/include/engine/CAppearanceModifierScalingDef.h
+# HEAD objects reading slot 18 (witness501s derive, cen1_w + cen1_x):
+00478512 ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z missing
+004784b3 __purecall missing

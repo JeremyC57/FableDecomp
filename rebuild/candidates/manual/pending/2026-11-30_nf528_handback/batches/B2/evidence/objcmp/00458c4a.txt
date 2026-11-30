@@ -1,0 +1,76 @@
+graded False ?CMeleeCombatAbilityDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCMeleeCombatAbilityDef@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??$_Construct@W4EWeaponClass@@W41@@std@@YAXPAW4EWeaponClass@@ABW41@@Z - -> pickany/code
+DEF ??$_Destroy@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@YAXPAU?$pair@$$CBW4EHeroTrainableStatType@@J@0@@Z - -> pickany/code
+DEF ??$_Destroy@W4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@@Z - -> pickany/code
+DEF ??$__destroy@PAW4EWeaponClass@@W41@@std@@YAXPAW4EWeaponClass@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PBW4EWeaponClass@@PAW41@@std@@YAPAW4EWeaponClass@@PBW41@0PAW41@ABU__false_type@0@@Z - -> pickany/code
+DEF ??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@2@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAW4EWeaponClass@@W41@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV?$allocator@W4EWeaponClass@@@1@PAW4EWeaponClass@@@Z - -> pickany/code
+DEF ??0?$_Vector_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@IABV?$allocator@W4EWeaponClass@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@W4EWeaponClass@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CHeroAbilityStatPackage@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CMeleeCombatAbilityDef@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAW4EWeaponClass@@W41@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@W4EWeaponClass@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CHeroAbilityStatPackage@@QAE@XZ - -> pickany/code
+DEF ??1CMeleeCombatAbilityDef@@UAE@XZ - -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ??_7CMeleeCombatAbilityDef@@6B@ - -> pickany/data
+DEF ??_GCMeleeCombatAbilityDef@@UAEPAXI@Z - -> pickany/code
+DEF ?CMeleeCombatAbilityDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCMeleeCombatAbilityDefDeletingDestructor@?A0x05d6b91a@@YAXPBVCMeleeCombatAbilityDef@@@Z - -> strong/code
+DEF ?_M_erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@Z - -> pickany/code
+DEF ?allocate@?$allocator@W4EWeaponClass@@@std@@QAEPAW4EWeaponClass@@IPBX@Z - -> pickany/code
+DEF ?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAEXXZ - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@W4EWeaponClass@@@std@@QAEXPAW4EWeaponClass@@I@Z - -> pickany/code
+DEF ?get_allocator@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QBE?AV?$allocator@W4EWeaponClass@@@2@XZ - -> pickany/code
+DEF ?size@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QBEIXZ - -> pickany/code
+UND ??0CParentDefClassBase@@QAE@ABV0@@Z - new
+UND ??1CParentDefClassBase@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCMeleeCombatAbilityDef@@UAEPAXI@Z - new
+UND ?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CMeleeCombatAbilityDef_Destruct@@YIXPAX@Z head -
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Copy@CMeleeCombatAbilityDef@@UAEXPBVCDefClassBase@@@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CParentDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?Transfer@CMeleeCombatAbilityDef@@UAEXAAVCPersistContext@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new
+UND __fltused - new
+UND _free - new
+UND _malloc - new

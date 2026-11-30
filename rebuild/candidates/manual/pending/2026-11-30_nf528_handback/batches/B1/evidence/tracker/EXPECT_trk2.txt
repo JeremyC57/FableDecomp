@@ -1,0 +1,2 @@
+NF528 B1 tracker dry run 2 (HEAD moved to 3be1abd775), stated before the run: base2 v u2 on the same tree, the same spec (spec_b1.json).
+Expected: exactly 0x004784E4 rtti_identified -> agree_pdb (spellings 1 -> 1); 0 NEW_SPLIT; agree_pdb 32,081 -> 32,082.

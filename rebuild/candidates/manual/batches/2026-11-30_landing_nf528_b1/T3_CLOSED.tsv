@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf324	0x004784E4	port	004784e4 skipped-port ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z triage (-): this: the body uses def typed `CVillagerInteractionsDef*` (another class)

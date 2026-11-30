@@ -1,0 +1,18 @@
+graded False ?CSystemFont_scalar_deleting_destructor@@YIPAXPAUCSystemFont@@HI@Z -> ??_GCSystemFont@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CInitBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CSystemFont@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_7CInitBaseClass@@6B@ - -> pickany/data
+DEF ??_7CSystemFont@@6B@ - -> pickany/data
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCInitBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCSystemFont@@UAEPAXI@Z - -> pickany/code
+DEF ?CSystemFont_scalar_deleting_destructor@@YIPAXPAUCSystemFont@@HI@Z strong/code -> -
+DEF ?EmitCSystemFontDeletingDestructor@?A0x5403f573@@YAXPBVCSystemFont@@@Z - -> strong/code
+UND ??1CBaseClass@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND ??_GCInitBaseClass@@UAEPAXI@Z - new
+UND ??_GCSystemFont@@UAEPAXI@Z - new

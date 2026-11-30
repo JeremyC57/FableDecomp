@@ -1,0 +1,115 @@
+macro	pairs	probed	gated	held	miss_reasons
+FABLE_RETAIL_DEF_CLASS_BASE	18	18	3	0	abstract_optin_insufficient (error C2259: X : cannot instantiate abstract class) 7; abstract_no_optin (no own-header opt-in declares the overrides) 5; no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 2; abstract_optin_compile_timeout (rescreen > 600 s) 1
+FABLE_RETAIL_CTCBASE	18	18	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 10; no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 5; abstract_optin_insufficient (error C2259: X : cannot instantiate abstract class) 2; abstract_optin_compile_timeout (rescreen > 600 s) 1
+FABLE_RETAIL_ASSERT_DEAD_ARM+FABLE_RETAIL_C3DVECTOR+FABLE_RE...(82 macros)	6	6	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 2; header_config_compile_error (error C2065: X : undeclared identifier) 2; header_config_compile_error (error C2653: X : is not a class or namespace name) 1; header_config_compile_error (error C2079: X uses undefined class X) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_DEF_CLASS_BASE	5	5	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 2; abstract_optin_insufficient (error C2259: X : cannot instantiate abstract class) 2; abstract_optin_insufficient (error C2143: syntax error : missing X before X) 1
+FABLE_RETAIL_CAISTATEGROUPBASE	4	4	3	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA+FABLE_RETAIL_CCOMBAT...(5 macros)	4	4	0	0	abstract_no_optin (no own-header opt-in declares the overrides) 4
+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_CDEFSTRINGTABLE+FABLE_RETAIL_CCHARSTRING	3	2	0	0	abstract_optin_insufficient (error C2512: X : no appropriate default constructor availabl) 1; excluded:T3 1; pk_hold 1
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS+FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS	2	2	2	0	
+FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_DEF_CLASS_BASE	2	2	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 2
+FABLE_RETAIL_CCHUNKEDFILECHUNK+FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK	1	0	0	0	excluded:T3 1
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS+FABLE_RETAIL_CAISTATEGROUP_DEEDREACTIONROOT	1	1	0	1	held:vland new DIFFER(38v28) on the screen config (pk read source_a=yes) 1
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUP_GOTOPUB	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_ASSERT_DEAD_ARM+FABLE_RETAIL_BASE_OBJECT+FABLE_...(74 macros)	1	1	0	0	pk_hold 1
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CTHINGAICREATURE...(4 macros)	1	1	1	0	
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUPBAS...(5 macros)	1	1	1	0	
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS+FABLE_RETAIL_CAISTATEGROUP_MINIONFACEHERO	1	1	0	0	abstract_optin_insufficient (error C2259: X : cannot instantiate abstract class) 1
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CINTELLIGENTPOIN...(5 macros)	1	1	1	0	
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS	1	1	1	0	
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE	1	1	0	0	header_config_compile_error (error C2065: X : undeclared identifier) 1
+FABLE_RETAIL_C3DVECTOR+FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D+FA...(60 macros)	1	1	0	0	header_config_compile_error (error C2504: X : base class undefined) 1
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUPBAS...(4 macros)	1	1	0	0	header_config_compile_error (error C2061: syntax error : identifier X) 1
+FABLE_RETAIL_CCAMERAMODEDEF_CYLINDER+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides) 1
+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR+FABLE_RETAIL_CCREATUREACTIONBASE	1	1	0	0	header_config_compile_error (error C2118: negative subscript) 1
+FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CCREATUREACTIONBASE+FABLE_RETAIL_CDEFSTRINGTABLE+FABLE_RETAIL_CCHARSTRING	1	1	0	0	header_config_compile_error (error C2118: negative subscript) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_CCREATUREACTIONBASE+FA...(4 macros)	1	0	0	0	excluded:T3 1
+FABLE_RETAIL_CCREATUREACTIONBASE+FABLE_RETAIL_CCREATUREACTIO...(4 macros)	1	1	0	0	header_config_compile_error (error C2118: negative subscript) 1
+FABLE_RETAIL_CCREATUREACTIONBASE+FABLE_RETAIL_CCREATUREACTIO...(3 macros)	1	1	0	0	header_config_compile_error (error C2118: negative subscript) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_CCREATUREACTIONBASE+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CCREATUREACTIONBASE+FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CCREATUREACTIONBASE+FABLE_RETAIL_CTHINGCREATUREBASE+FABLE_RETAIL_CTHINGPHYSICAL	1	1	0	0	header_config_compile_error (error C2143: syntax error : missing X before X) 1
+FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED+FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED	1	1	0	0	no_default_ctor (out-of-line user ctor): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31+FABLE_RETAIL_PASS22_WATER_PATCH_LOAD	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides) 1
+FABLE_RETAIL_CEXPERIENCEDEF_PASS22+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides) 1
+FABLE_RETAIL_CFRONTENDDEF_HP28_DECLS	1	0	0	0	excluded:already_pdb 1
+FABLE_RETAIL_CGRAPHICDATABANK_SURFACECOMPOSITION	1	1	0	0	leaf_differs (header class body differs from retail: ??_G length) 1
+FABLE_RETAIL_INPUTPROCESS	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_INPUTPROCESS+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27+FABL...(4 macros)	1	1	1	0	
+FABLE_RETAIL_COBJECTFAMILYDEF_HP29_DECLS+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_REWARD_PICKUP_PASS27	1	0	0	0	excluded:already_pdb 1
+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_REWARD_PICKUP_PASS27	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides) 1
+FABLE_RETAIL_COBJECTFAMILYDEF_HP28_DECLS+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_REWARD_PICKUP_PASS27	1	0	0	0	excluded:already_pdb 1
+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_OPINION_REACTION_MASK_PASS29	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides) 1
+FABLE_RETAIL_CPSCSPLINEBASE_PASS23	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_optin_insufficient (error C2259: X : cannot instantiate abstract class) 1
+FABLE_RETAIL_CDRAINLIFEDEF_PASS22+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_optin_insufficient (error C2259: X : cannot instantiate abstract class) 1
+FABLE_RETAIL_CTCHEALLIFE_START_ORIGINAL+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides) 1
+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CTCBASE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C2DCOORDI+FABLE_RETAIL...(59 macros)	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_ANIMCOMPONENT+FABLE_RETAIL_BASE_OBJECT+FABLE_RE...(77 macros)	1	1	0	0	header_config_compile_error (error C2146: syntax error : missing X before identifier X) 1
+FABLE_RETAIL_AVOID_REGION_FRAME_PASS29+FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE+FABLE_RETAIL_CTCBASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CBETTINGDEF+FABLE_RETAIL_CCHARSTRING+FABLE_RETA...(6 macros)	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_BOAST_AREA_PASS27+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_STLP_VECTOR+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	header_config_compile_error (error C2146: syntax error : missing X before identifier X) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTC_BURNT_EFFECT_FLASH_PASS30	1	1	0	0	compile_timeout (VC7.1 > 60 s; rescreen > 600 s or not reached) 1
+FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C3DVECTOR+FABLE_RETAIL...(53 macros)	1	1	0	0	header_config_compile_error (error C2065: X : undeclared identifier) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_EXPLOSIVE_TRAIL_UPDATE_PASS28+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CQUESTMANAGER_SECTIONNAMES_PASS29+FABLE_RETAIL_CTCBASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CDEFSTRINGTABLE+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CINTELLIGENTPOINTER+FABLE_RETAIL_CTCBASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCEXCLUSIVEUSE+FABLE_RETAIL_STLP_LIST	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCEXPLODINGOBJECT_PASS22+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_PDCB_TYPED_MEMBERS+FABLE_RETAIL_BASE_OBJECT+FABLE_RETA...(45 macros)	1	1	0	0	header_config_compile_error (error C2079: X uses undefined class X) 1
+FABLE_RETAIL_AI_RELATIONSHIPS_PASS29+FABLE_RETAIL_BASE_OBJEC...(41 macros)	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCFIREBALLSPELL	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE+FABLE_RETAIL_CFI...(4 macros)	1	1	0	0	header_config_compile_error (error C2118: negative subscript) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C2DBOXF+FABLE_RETAIL_C...(53 macros)	1	1	0	0	header_config_compile_error (error C2143: syntax error : missing X before X) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C3DVECTOR+FABLE_RETAIL...(41 macros)	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCHASNAME_NPCSHORTNAME	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_CCREATUREACTIONBASE+FABLE_RETAIL_CTCBASE	1	1	0	0	header_config_compile_error (error C2118: negative subscript) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_optin_insufficient (error C2504: X : base class undefined) 1
+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CTCHEROREMEMBERCRIMES	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_C2DVECTOR+FABLE_RETAIL_CACTION_INLINE_CTOR+FABL...(92 macros)	1	1	0	0	header_config_compile_error (error C2065: X : undeclared identifier) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C2DVECTOR+FABLE_RETAIL...(50 macros)	1	1	0	0	header_config_compile_error (error C2061: syntax error : identifier X) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCKRAKENTENTACLE_TRACK_PASS26	1	1	0	0	compile_timeout (VC7.1 > 60 s; rescreen > 600 s or not reached) 1
+FABLE_RETAIL_CTCTRAPBASE+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_CDEFSTRINGTABLE+FABLE_RETAIL_CCHARSTRING	1	1	0	0	header_config_compile_error (error C2065: X : undeclared identifier) 1
+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CTCBASE+FABLE_RE...(6 macros)	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_C2DVECTOR+FABLE_RETAIL_C3DVECTOR+FABLE_RETAIL_C...(55 macros)	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CCREATUREDEF_TRANSFER+FABLE_RETAIL_CENGINETEXTU...(8 macros)	1	1	0	0	header_config_compile_error (error C2039: X : is not a member of X) 1
+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CDEFINITIONMANAGER+FAB...(8 macros)	1	1	0	0	header_config_compile_error (error C2146: syntax error : missing X before identifier X) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C2DVECTOR+FABLE_RETAIL...(56 macros)	1	1	0	0	header_config_compile_error (error C2065: X : undeclared identifier) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C3DVECTOR+FABLE_RETAIL...(45 macros)	1	1	0	0	header_config_compile_error (error C2079: X uses undefined class X) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCSHAPEMANAGER_VSLOTS	1	1	0	0	no_default_ctor (out-of-line user ctor): waits for P7 1
+FABLE_RETAIL_CTCSLEEP+FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE	1	1	0	0	header_config_compile_error (error C2143: syntax error : missing X before X) 1
+FABLE_RETAIL_CTCSOLIDTOTHING	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_C3DVECTOR+FABLE_RETAIL_C3DVECTOR_PACKED+FABLE_R...(57 macros)	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCTRESPASSABLE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCTRESPASSER+FABLE_RETAIL_CTCTRESPASSER_FRAMEUPDATE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+FABLE_RETAIL_CTCUSERACTIONPOINTBASE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCWEATHERVANE_PASS30	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): waits for P7 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCWOBBLE_PASS22	1	1	0	0	abstract_optin_insufficient (error C2259: X : cannot instantiate abstract class) 1
+FABLE_RETAIL_CTHINGGAMEOBJECT+FABLE_RETAIL_CTHINGPHYSICAL	1	1	0	0	leaf_differs (header class body differs from retail: ??_G length) 1
+FABLE_RETAIL_CDEFINITIONMANAGER+FABLE_RETAIL_CGAMEDEFINITION...(6 macros)	1	1	0	0	leaf_differs (header class body differs from retail: ??_G length) 1
+FABLE_RETAIL_CDEFINITIONMANAGER+FABLE_RETAIL_CGAMEDEFINITION...(7 macros)	1	1	0	0	leaf_differs (header class body differs from retail: ??_G length) 1
+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CTHINGCREATUREBASE+FABLE_RETAIL_CTHINGPHYSICAL	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_ANIMCOMPONENT+FABLE_RETAIL_C3DVECTOR+FABLE_RETA...(41 macros)	1	1	1	0	
+FABLE_RETAIL_D3DVERTEXELEMENT9	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_CREATE_VILLAGER_PASS27+FABLE_RETAIL_CTCBASE+FAB...(5 macros)	1	1	0	0	compile_timeout (VC7.1 > 60 s; rescreen > 600 s or not reached) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C2DVECTOR+FABLE_RETAIL...(65 macros)	1	1	0	0	header_config_compile_error (error C2143: syntax error : missing X before X) 1
+FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER+FABLE_RETAIL_NCAMERAMODES_LOOKATFRONT_PASS27+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	no_vftable_emission (out-of-line user ctor; `p->T::~T()` harness emits no ??_7 / ??_G): copy-constructor harness (NF526-1 form) UNTRIED for this row, so "waits for P7" is unmeasured 1
+FABLE_RETAIL_ANIMCOMPONENT+FABLE_RETAIL_BASE_OBJECT+FABLE_RE...(60 macros)	1	1	0	0	header_config_compile_error (error C2065: X : undeclared identifier) 1
+FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_C2DVECTOR+FABLE_RETAIL...(46 macros)	1	1	0	0	header_config_compile_error (error C2440: X : cannot convert from X to X) 1
+FABLE_RETAIL_C3DVECTOR+FABLE_RETAIL_C3DVECTOR_ANGLE_BODIES+F...(48 macros)	1	1	0	0	header_config_compile_error (error C2065: X : undeclared identifier) 1
+FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE+FABLE_RETAIL_NSCRIPT	1	1	0	0	header_config_compile_error (error C2143: syntax error : missing X before X) 1
+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT+FABLE_RETAIL_DEF_CLASS_BASE	1	1	0	0	abstract_no_optin (no own-header opt-in declares the overrides); TC class: also needs its ctor (P7) 1
+# family roll-up (a pair counts once, first match of CTCBASE / DEF_CLASS_BASE / CAISTATEGROUPBASE in its macro set)
+FAMILY CTCBASE	74	74	1	0	excluded 0; screened out 73
+FAMILY DEF_CLASS_BASE	44	41	4	0	excluded 3; screened out 37
+FAMILY CAISTATEGROUPBASE	15	15	9	1	excluded 0; screened out 5
+FAMILY other	28	25	0	0	excluded 3; screened out 25
+# gating basis: of the 14 item 3 rows gated in B2, 13 use the copy-constructor harness (rests on RULINGS_NEEDED NF528-2) and 1 (0x00478855) the plain `delete new` harness; item 2's 0x00A0A920 rests on NF528-1

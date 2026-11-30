@@ -1,0 +1,2 @@
+source	address	unit	action	note
+nf324	0x004784E4	port	close	answered by B1: the row is ported onto engine/CAppearanceModifierScalingDef.h (the body no longer uses CVillagerInteractionsDef); the only queue line naming 0x004784E4: land with --release-t3 nf324

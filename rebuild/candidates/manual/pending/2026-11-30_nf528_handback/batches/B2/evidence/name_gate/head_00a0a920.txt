@@ -1,0 +1,7 @@
+00a0a920 CSystemFont::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   0099a410 +4     split_fixable    ??1CInitBaseClass@@UAE@XZ   [landed: ??1CInitBaseClass@@QAE@XZ,?Release_0099a410@Part@@QAEXXZ,?dtor_CInitBaseClass@CInitBaseClass@@QAEXXZ,?outer@FableDestVal_004e0a1f_t@@QAIXXZ]
+FAIL 00a0a920 self   agree_unverified ?CSystemFont_scalar_deleting_destructor@@YIPAXPAUCSystemFont@@HI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CInitBaseClass: #include "engine/CInitBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSystemFont: #include "engine/CSystemFont.h"
+NAME_GATE FAIL (3)

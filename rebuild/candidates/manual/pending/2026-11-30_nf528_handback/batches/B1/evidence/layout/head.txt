@@ -1,0 +1,7 @@
+         0 | class CVillagerInteractionsDef
+         0 |   char[60] pad
+        60 |   int fieldA
+        64 |   int fieldB
+        68 |   int fieldC
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]

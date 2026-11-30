@@ -1,0 +1,48 @@
+addr       parity           behav  name
+00456851   WARN STANDIN_LEAF ??_GCCameraManagerSetDef@@UAEPAXI@Z (catalog CCameraManagerSetDef::`scalar_deleting_destructor'; names another function)
+00456851   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0045896b   WARN STANDIN_LEAF ??_GCLightningDef@@UAEPAXI@Z (catalog CLightningDef::`scalar_deleting_destructor'; names another function)
+0045896b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00458c4a   WARN STANDIN_LEAF ??_GCMeleeCombatAbilityDef@@UAEPAXI@Z (catalog CMeleeCombatAbilityDef::`scalar_deleting_destructor'; names another function)
+00458c4a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00478855   WARN STANDIN_LEAF ??_GCAbilityTrackLevelDef@@UAEPAXI@Z (catalog CAbilityTrackLevelDef::`scalar_deleting_destructor'; names another function)
+00478855   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e3bf2   WARN STANDIN_LEAF ??_GCTrollBattleDef@@UAEPAXI@Z (catalog CTrollBattleDef::`scalar_deleting_destructor'; names another function)
+004e3bf2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fec45   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z (catalog CAIStateGroup_MinionFindPersonalSpace::`scalar_deleting_destructor'; names another function)
+008fec45   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff027   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z (catalog CAIStateGroup_MinionPutOutFires::`scalar_deleting_destructor'; names another function)
+008ff027   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff0be   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToCorpse::`scalar_deleting_destructor'; names another function)
+008ff0be   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff4c6   WARN STANDIN_LEAF ??_GCAIStateGroup_BanditSitRoundCampfire@@UAEPAXI@Z (catalog CAIStateGroup_BanditSitRoundCampfire::`scalar_deleting_destructor'; names another function)
+008ff4c6   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffbc8   WARN STANDIN_LEAF ??_GCAIStateGroup_KidWatchHopscotch@@UAEPAXI@Z (catalog CAIStateGroup_KidWatchHopscotch::`scalar_deleting_destructor'; names another function)
+008ffbc8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ffc9c   WARN STANDIN_LEAF ??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z (catalog CAIStateGroup_KidReactToBlockage::`scalar_deleting_destructor'; names another function)
+008ffc9c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009002c9   WARN STANDIN_LEAF ??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z (catalog CAIStateGroup_SellToBuyer::`scalar_deleting_destructor'; names another function)
+009002c9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090109e   WARN STANDIN_LEAF ??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z (catalog CAIStateGroup_CreatureSeekEnemyUnderground::`scalar_deleting_destructor'; names another function)
+0090109e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00901aad   WARN STANDIN_LEAF ??_GCAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z (catalog CAIStateGroup_ScreamerPursueTarget::`scalar_deleting_destructor'; names another function)
+00901aad   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a0a920   WARN STANDIN_LEAF ??_GCSystemFont@@UAEPAXI@Z (catalog CSystemFont::`scalar_deleting_destructor'; names another function)
+00a0a920   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  00456851 RELOCATION_MATCH CCameraManagerSetDef::??_GCCameraManagerSetDef@@UAEPAXI@Z
+  0045896b RELOCATION_MATCH CLightningDef::??_GCLightningDef@@UAEPAXI@Z
+  00458c4a RELOCATION_MATCH CMeleeCombatAbilityDef::??_GCMeleeCombatAbilityDef@@UAEPAXI@Z
+  00478855 RELOCATION_MATCH CAbilityTrackLevelDef::??_GCAbilityTrackLevelDef@@UAEPAXI@Z
+  004e3bf2 RELOCATION_MATCH CTrollBattleDef::??_GCTrollBattleDef@@UAEPAXI@Z
+  008fec45 RELOCATION_MATCH CAIStateGroup_MinionFindPersonalSpace::??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z
+  008ff027 RELOCATION_MATCH CAIStateGroup_MinionPutOutFires::??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z
+  008ff0be RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z
+  008ff4c6 RELOCATION_MATCH CAIStateGroup_BanditSitRoundCampfire::??_GCAIStateGroup_BanditSitRoundCampfire@@UAEPAXI@Z
+  008ffbc8 RELOCATION_MATCH CAIStateGroup_KidWatchHopscotch::??_GCAIStateGroup_KidWatchHopscotch@@UAEPAXI@Z
+  008ffc9c RELOCATION_MATCH CAIStateGroup_KidReactToBlockage::??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z
+  009002c9 RELOCATION_MATCH CAIStateGroup_SellToBuyer::??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z
+  0090109e RELOCATION_MATCH CAIStateGroup_CreatureSeekEnemyUnderground::??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z
+  00901aad RELOCATION_MATCH CAIStateGroup_ScreamerPursueTarget::??_GCAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z
+  00a0a920 RELOCATION_MATCH CSystemFont::??_GCSystemFont@@UAEPAXI@Z

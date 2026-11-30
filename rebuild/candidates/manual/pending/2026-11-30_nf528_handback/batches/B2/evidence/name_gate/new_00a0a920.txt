@@ -1,0 +1,5 @@
+00a0a920 CSystemFont::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   0099a410 +4     split_fixable    ??1CInitBaseClass@@UAE@XZ   [landed: ??1CInitBaseClass@@QAE@XZ,?Release_0099a410@Part@@QAEXXZ,?dtor_CInitBaseClass@CInitBaseClass@@QAEXXZ,?outer@FableDestVal_004e0a1f_t@@QAIXXZ]
+OK   00a0a920 self   agree_pdb        ??_GCSystemFont@@UAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

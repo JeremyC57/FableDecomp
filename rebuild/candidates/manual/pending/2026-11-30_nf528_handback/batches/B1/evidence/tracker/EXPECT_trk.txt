@@ -1,0 +1,5 @@
+NF528 B1 tracker dry run, stated before the run. Base: work/trk/base1 (HEAD c977677ff3 tree, REPO_STABLE), agree_pdb 32,062.
+Unit: 0x004784E4 source replaced by batches/B1/rows/004784e4.cpp (relpairs old = new: ??$Transfer@M@CPersistContext@@QAEXAAM@Z -> 0x00431061 x3),
+table_add_file = the B1 HAND add (?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z -> 004784e4, witness 00478512). No catalog line.
+Expected moves: 0x004784E4 rtti_identified -> agree_pdb (self = its RTTI / PDB spelling; spellings 1 -> 1: the table line and the self are the same
+spelling). No other address changes status. agree_pdb 32,062 -> 32,063 (+1), rtti_identified 2,165 -> 2,164. 0 NEW_SPLIT.

@@ -1,0 +1,7 @@
+## set 0: 60 objects, duplicates 1 
+  DUP ?EmitIntelligentPointerDeletingDestructor@@YAXXZ 0050f3a0.obj 0048a4f0.obj;
+## set 1: 61 objects, duplicates 2 
+  DUP ?EmitCCameraManagerSetDefDeletingDestructor@?A0x6fa18e5b@@YAXPBVCCameraManagerSetDef@@@Z plant_00456851.obj 00456851.obj;
+  DUP ?EmitIntelligentPointerDeletingDestructor@@YAXXZ 0050f3a0.obj 0048a4f0.obj;
+## added by set 1: 1
+  NEWDUP ?EmitCCameraManagerSetDefDeletingDestructor@?A0x6fa18e5b@@YAXPBVCCameraManagerSetDef@@@Z plant_00456851.obj 00456851.obj;

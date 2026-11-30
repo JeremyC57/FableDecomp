@@ -1,0 +1,16 @@
+# leaf ??_GCAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 008fd288 a,a2,b,c,o pickany     19 leaf=y reach=y ??1CAIStateGroupBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c        pickany     28 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                00a01c50 o        pickany     28 leaf=n reach=n ??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??0CAIStateGroupBase@@QAE@ABV0@@Z
+EQ        EQ                 008fd29b o        pickany     28 leaf=n reach=n ??_GCAIStateGroupBase@@UAEPAXI@Z
+NEQ_AMBIG NEQ                004a9730 b,c      pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                006a2ba0 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                0080dec0 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                0080e1a0 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ       NEQ                004a9710 o        pickany     28 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??0CAIStateGroup_ScreamerPursueTarget@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      40 leaf=n reach=n ?EmitCAIStateGroup_ScreamerPursueTargetDeletingDestructor@?A0xe7cdd9dc@@YAXPBVCAIStateGroup_ScreamerPursueTarget@@@Z

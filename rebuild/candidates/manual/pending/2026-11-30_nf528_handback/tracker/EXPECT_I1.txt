@@ -1,0 +1,10 @@
+# NF526 batch I1 tracker expectations (written before the A/B run; A = working tree, B = I1 overlay: CATALOG lines first, rows, HAND slot lines)
+- Selves to the PDB spelling, one spelling each -> agree_pdb (13):
+  rtti_identified -> agree_pdb: 0x00463923, 0x00477288, 0x004AB000, 0x004EBEBC, 0x005DB3B0, 0x005DB410, 0x005DB480, 0x005DB4A0
+  agree_unverified -> agree_pdb: 0x0052E750, 0x0052E7A0, 0x0052E860, 0x0052E990, 0x0053FC90
+- 0x00686900 split_unknown -> split_fixable (self now the PDB name; the stand-in binder ?dv_h2_00686900@@YIXPAX@Z of 0x00744F80 stays).
+- Callee targets (the stand-in binding lines GONE with the respell):
+  0x004537E9 split_fixable -> agree_pdb (??4CTCNoiseDef only); 0x004772A7 split_fixable -> agree (vector<CEngineLocalDetailLayerDef>::operator= only);
+  0x00463950 narrows 4 -> 3 (stays split_fixable); 0x0046EABD narrows 3 -> 2 (stays split_fixable); 0x00431ED0 narrows by
+  ?BaseCopy@CCardPositionsDef (stays split_fixable).
+- 0 new splits. agree_pdb +14 (or +15 if 0x004772A7 reads agree_pdb rather than agree_std).

@@ -1,0 +1,4 @@
+graded False ?CAppearanceModifierScalingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z -> ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ?CAppearanceModifierScalingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z strong/code -> -
+DEF ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z - -> strong/code

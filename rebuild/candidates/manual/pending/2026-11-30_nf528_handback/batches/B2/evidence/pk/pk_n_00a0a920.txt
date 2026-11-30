@@ -1,0 +1,7 @@
+# leaf ??_GCSystemFont@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c        pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??0CInitBaseClass@@QAE@ABV0@@Z
+NEQ       NEQ                0099a490 o        pickany     30 leaf=n reach=n ??_GCInitBaseClass@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??0CSystemFont@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      45 leaf=n reach=n ?EmitCSystemFontDeletingDestructor@?A0x5403f573@@YAXPBVCSystemFont@@@Z

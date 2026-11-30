@@ -1,0 +1,5 @@
+00478855 CAbilityTrackLevelDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   00430300 +4     agree_pdb        ??1CParentDefClassBase@@UAE@XZ
+FAIL 00478855 self   agree_unverified ?CAbilityTrackLevelDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE FAIL (1)

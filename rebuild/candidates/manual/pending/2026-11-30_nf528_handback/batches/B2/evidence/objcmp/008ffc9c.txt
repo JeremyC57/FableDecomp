@@ -1,0 +1,36 @@
+graded False ?CAIStateGroup_KidReactToBlockage_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 38 38
+DEF ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CAIStateGroupBase@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CAIStateGroup_KidReactToBlockage@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseIntelligentPointer@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ - -> pickany/code
+DEF ??1CAIStateGroupBase@@UAE@XZ - -> pickany/code
+DEF ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ - -> pickany/data
+DEF ??_7CAIStateGroupBase@@6B@ - -> pickany/data
+DEF ??_7CAIStateGroup_KidReactToBlockage@@6B@ - -> pickany/data
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_7CBaseIntelligentPointer@@6B@ - -> pickany/data
+DEF ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCAIStateGroupBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseIntelligentPointer@@UAEPAXI@Z - -> pickany/code
+DEF ?CAIStateGroup_KidReactToBlockage_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCAIStateGroup_KidReactToBlockageDeletingDestructor@?A0xcb604cb9@@YAXPBVCAIStateGroup_KidReactToBlockage@@@Z - -> strong/code
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ??1CAIStateGroupBase@@UAE@XZ head -
+UND ??1CBaseClass@@UAE@XZ - new
+UND ??1CCharString@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z - new
+UND ??_GCAIStateGroupBase@@UAEPAXI@Z - new
+UND ??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND ??_GCBaseIntelligentPointer@@UAEPAXI@Z - new
+UND ?InitStateGroup@CAIStateGroup_KidReactToBlockage@@UAEXABVCWorld@@AAVCThingAICreature@@@Z - new
+UND ?IsRunnable@CAIStateGroup_KidReactToBlockage@@UAE_NXZ - new
+UND ?OnReplace@CAIStateGroup_KidReactToBlockage@@UAEXXZ - new
+UND ?Update@CAIStateGroup_KidReactToBlockage@@UAEXXZ - new
+UND __fltused - new

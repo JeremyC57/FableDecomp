@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004784e4   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  004784e4 RELOCATION_MATCH CAppearanceModifierScalingDef::?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z

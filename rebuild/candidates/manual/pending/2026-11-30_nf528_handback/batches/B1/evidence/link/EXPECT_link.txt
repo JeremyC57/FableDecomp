@@ -1,0 +1,7 @@
+NF528 B1 definer link, stated before the rerun (R504-8). X = HEAD objects of 0x00478512 (the witness, ??_7CAppearanceModifierScalingDef emitter)
++ 0x0047A08C, 0x00478533, 0x004784B3, 0x0047852E, 0x004784E0 (the class's other landed rows; two declare Transfer in row-local models).
+unit:    X + HEAD 0x004784E4 v X + new 0x004784E4: duplicates 0 -> 0 (the new strong ?Transfer@CAppearanceModifierScalingDef... is defined by no
+         other landed row; self_symbols / Leaf grep 0).
+control: X + new v X + new + a byte copy of the new object: exactly +1, the strong ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z
+         (not vacuous: the plant's only strong DEF is that symbol).
+(A first run, before this file was written, read the same; this rerun is the stated one.)

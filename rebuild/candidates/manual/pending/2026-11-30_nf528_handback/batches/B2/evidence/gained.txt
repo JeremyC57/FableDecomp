@@ -1,0 +1,235 @@
+00456851.obj GAINED ??0CCameraManagerSetDef@@QAE@ABV0@@Z -
+00456851.obj GAINED ??_7CCameraManagerSetDef@@6B@ 01233c4c:binding
+00456851.obj GAINED ??_GCCameraManagerSetDef@@UAEPAXI@Z -
+00456851.obj GAINED ?EmitCCameraManagerSetDefDeletingDestructor@?A0x6fa18e5b@@YAXPBVCCameraManagerSetDef@@@Z -
+004e3bf2.obj GAINED ??0CTrollBattleDef@@QAE@ABV0@@Z -
+004e3bf2.obj GAINED ??_7CTrollBattleDef@@6B@ 01242f0c:binding
+004e3bf2.obj GAINED ??_GCTrollBattleDef@@UAEPAXI@Z -
+004e3bf2.obj GAINED ?EmitCTrollBattleDefDeletingDestructor@?A0xcc6d23d6@@YAXPBVCTrollBattleDef@@@Z -
+008fec45.obj GAINED ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z 006ef410:binding 006ef410:self_leaf 0078e5b0:binding 0078e5b0:self_leaf
+008fec45.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+008fec45.obj GAINED ??0CAIStateGroup_MinionFindPersonalSpace@@QAE@ABV0@@Z -
+008fec45.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+008fec45.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+008fec45.obj GAINED ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ -
+008fec45.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+008fec45.obj GAINED ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ 0123e7d8:binding
+008fec45.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+008fec45.obj GAINED ??_7CAIStateGroup_MinionFindPersonalSpace@@6B@ 0128b17c:binding
+008fec45.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+008fec45.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+008fec45.obj GAINED ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z 004d6915:binding 004d6915:self_leaf
+008fec45.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+008fec45.obj GAINED ??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z -
+008fec45.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+008fec45.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+008fec45.obj GAINED ?EmitCAIStateGroup_MinionFindPersonalSpaceDeletingDestructor@?A0x49edfa56@@YAXPBVCAIStateGroup_MinionFindPersonalSpace@@@Z -
+008ff0be.obj GAINED ??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@ABV0@@Z -
+008ff0be.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+008ff0be.obj GAINED ??0CAIStateGroup_MinionReactToCorpse@@QAE@ABV0@@Z -
+008ff0be.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+008ff0be.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+008ff0be.obj GAINED ??1?$CIntelligentPointer@VCThingDeadCreature@@@@UAE@XZ -
+008ff0be.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+008ff0be.obj GAINED ??_7?$CIntelligentPointer@VCThingDeadCreature@@@@6B@ 0128b080:binding
+008ff0be.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+008ff0be.obj GAINED ??_7CAIStateGroup_MinionReactToCorpse@@6B@ 0128b488:binding
+008ff0be.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+008ff0be.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+008ff0be.obj GAINED ??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z 008fea41:binding 008fea41:self_leaf
+008ff0be.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+008ff0be.obj GAINED ??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z -
+008ff0be.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+008ff0be.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+008ff0be.obj GAINED ?EmitCAIStateGroup_MinionReactToCorpseDeletingDestructor@?A0xe742e6cc@@YAXPBVCAIStateGroup_MinionReactToCorpse@@@Z -
+008ff4c6.obj GAINED ??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z 0065d795:binding 0065d795:self_leaf
+008ff4c6.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+008ff4c6.obj GAINED ??0CAIStateGroup_BanditSitRoundCampfire@@QAE@ABV0@@Z -
+008ff4c6.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+008ff4c6.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+008ff4c6.obj GAINED ??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ -
+008ff4c6.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+008ff4c6.obj GAINED ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ 0125a858:binding
+008ff4c6.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+008ff4c6.obj GAINED ??_7CAIStateGroup_BanditSitRoundCampfire@@6B@ 0128b78c:binding
+008ff4c6.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+008ff4c6.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+008ff4c6.obj GAINED ??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z 0065d7ba:binding 0065d7ba:self_leaf
+008ff4c6.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+008ff4c6.obj GAINED ??_GCAIStateGroup_BanditSitRoundCampfire@@UAEPAXI@Z -
+008ff4c6.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+008ff4c6.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+008ff4c6.obj GAINED ?EmitCAIStateGroup_BanditSitRoundCampfireDeletingDestructor@?A0x4f6599db@@YAXPBVCAIStateGroup_BanditSitRoundCampfire@@@Z -
+0090109e.obj GAINED ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z 00654d58:binding 00654d58:self_leaf 007c2930:binding 007c2930:self_leaf 0090dea0:binding 0090dea0:self_leaf 00910bb0:binding 00910bb0:self_leaf 00911600:binding 00911600:self_leaf 00926660:binding 00926660:self_leaf 00930d20:binding 00930d20:self_leaf 00935500:binding 00935500:self_leaf 00935a40:binding 00935a40:self_leaf 00936860:binding 00936860:self_leaf
+0090109e.obj GAINED ??0C3DVector@@QAE@ABV0@@Z -
+0090109e.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+0090109e.obj GAINED ??0CAIStateGroup_CreatureSeekEnemyUnderground@@QAE@ABV0@@Z -
+0090109e.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+0090109e.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+0090109e.obj GAINED ??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ -
+0090109e.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+0090109e.obj GAINED ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ 01237f1c:binding
+0090109e.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+0090109e.obj GAINED ??_7CAIStateGroup_CreatureSeekEnemyUnderground@@6B@ 0128c90c:binding
+0090109e.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+0090109e.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+0090109e.obj GAINED ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z 0048a4f0:binding 0048a4f0:self_leaf
+0090109e.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+0090109e.obj GAINED ??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z -
+0090109e.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+0090109e.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+0090109e.obj GAINED ?EmitCAIStateGroup_CreatureSeekEnemyUndergroundDeletingDestructor@?A0xa5275ef1@@YAXPBVCAIStateGroup_CreatureSeekEnemyUnderground@@@Z -
+00901aad.obj GAINED ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z 004a9730:binding 004a9730:self_leaf 006a2ba0:binding 006a2ba0:self_leaf 0080dec0:binding 0080dec0:self_leaf 0080e1a0:binding 0080e1a0:self_leaf
+00901aad.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+00901aad.obj GAINED ??0CAIStateGroup_ScreamerPursueTarget@@QAE@ABV0@@Z -
+00901aad.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+00901aad.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+00901aad.obj GAINED ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ -
+00901aad.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+00901aad.obj GAINED ??_7?$CIntelligentPointer@VCThing@@@@6B@ 01238c6c:binding
+00901aad.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+00901aad.obj GAINED ??_7CAIStateGroup_ScreamerPursueTarget@@6B@ 0128cf44:binding
+00901aad.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+00901aad.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+00901aad.obj GAINED ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z 004a9710:binding 004a9710:self_leaf
+00901aad.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+00901aad.obj GAINED ??_GCAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z -
+00901aad.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+00901aad.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+00901aad.obj GAINED ?EmitCAIStateGroup_ScreamerPursueTargetDeletingDestructor@?A0xe7cdd9dc@@YAXPBVCAIStateGroup_ScreamerPursueTarget@@@Z -
+009002c9.obj GAINED ??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@ABV0@@Z -
+009002c9.obj GAINED ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z 006ef410:binding 006ef410:self_leaf 0078e5b0:binding 0078e5b0:self_leaf
+009002c9.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+009002c9.obj GAINED ??0CAIStateGroup_SellToBuyer@@QAE@ABV0@@Z -
+009002c9.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+009002c9.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+009002c9.obj GAINED ??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ -
+009002c9.obj GAINED ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ -
+009002c9.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+009002c9.obj GAINED ??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@ -
+009002c9.obj GAINED ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ 0123e7d8:binding
+009002c9.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+009002c9.obj GAINED ??_7CAIStateGroup_SellToBuyer@@6B@ 0128bf84:binding
+009002c9.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+009002c9.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+009002c9.obj GAINED ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z -
+009002c9.obj GAINED ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z 004d6915:binding 004d6915:self_leaf
+009002c9.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+009002c9.obj GAINED ??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z -
+009002c9.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+009002c9.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+009002c9.obj GAINED ?EmitCAIStateGroup_SellToBuyerDeletingDestructor@?A0x0c9033ba@@YAXPBVCAIStateGroup_SellToBuyer@@@Z -
+008ffbc8.obj GAINED ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z 004a9730:binding 004a9730:self_leaf 006a2ba0:binding 006a2ba0:self_leaf 0080dec0:binding 0080dec0:self_leaf 0080e1a0:binding 0080e1a0:self_leaf
+008ffbc8.obj GAINED ??0C3DVector@@QAE@ABV0@@Z -
+008ffbc8.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+008ffbc8.obj GAINED ??0CAIStateGroup_KidWatchHopscotch@@QAE@ABV0@@Z -
+008ffbc8.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+008ffbc8.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+008ffbc8.obj GAINED ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ -
+008ffbc8.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+008ffbc8.obj GAINED ??_7?$CIntelligentPointer@VCThing@@@@6B@ 01238c6c:binding
+008ffbc8.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+008ffbc8.obj GAINED ??_7CAIStateGroup_KidWatchHopscotch@@6B@ 0128bb54:binding
+008ffbc8.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+008ffbc8.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+008ffbc8.obj GAINED ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z 004a9710:binding 004a9710:self_leaf
+008ffbc8.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+008ffbc8.obj GAINED ??_GCAIStateGroup_KidWatchHopscotch@@UAEPAXI@Z -
+008ffbc8.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+008ffbc8.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+008ffbc8.obj GAINED ?EmitCAIStateGroup_KidWatchHopscotchDeletingDestructor@?A0xe62602ea@@YAXPBVCAIStateGroup_KidWatchHopscotch@@@Z -
+008ff027.obj GAINED ??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z 0065d7d6:binding 0065d7d6:self_leaf
+008ff027.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+008ff027.obj GAINED ??0CAIStateGroup_MinionPutOutFires@@QAE@ABV0@@Z -
+008ff027.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+008ff027.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+008ff027.obj GAINED ??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ -
+008ff027.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+008ff027.obj GAINED ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ 01244344:binding
+008ff027.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+008ff027.obj GAINED ??_7CAIStateGroup_MinionPutOutFires@@6B@ 0128b410:binding
+008ff027.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+008ff027.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+008ff027.obj GAINED ??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z 0050f3a0:binding 0050f3a0:self_leaf
+008ff027.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+008ff027.obj GAINED ??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z -
+008ff027.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+008ff027.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+008ff027.obj GAINED ?EmitCAIStateGroup_MinionPutOutFiresDeletingDestructor@?A0x85d1a687@@YAXPBVCAIStateGroup_MinionPutOutFires@@@Z -
+008ffc9c.obj GAINED ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z 006ef410:binding 006ef410:self_leaf 0078e5b0:binding 0078e5b0:self_leaf
+008ffc9c.obj GAINED ??0CAIStateGroupBase@@QAE@ABV0@@Z -
+008ffc9c.obj GAINED ??0CAIStateGroup_KidReactToBlockage@@QAE@ABV0@@Z -
+008ffc9c.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+008ffc9c.obj GAINED ??0CBaseIntelligentPointer@@QAE@ABV0@@Z -
+008ffc9c.obj GAINED ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ -
+008ffc9c.obj GAINED ??1CAIStateGroupBase@@UAE@XZ 008fd288:binding 008fd288:self_leaf
+008ffc9c.obj GAINED ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ 0123e7d8:binding
+008ffc9c.obj GAINED ??_7CAIStateGroupBase@@6B@ 01288c60:binding
+008ffc9c.obj GAINED ??_7CAIStateGroup_KidReactToBlockage@@6B@ 0128bbcc:binding
+008ffc9c.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+008ffc9c.obj GAINED ??_7CBaseIntelligentPointer@@6B@ 0129c95c:binding
+008ffc9c.obj GAINED ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z 004d6915:binding 004d6915:self_leaf
+008ffc9c.obj GAINED ??_GCAIStateGroupBase@@UAEPAXI@Z -
+008ffc9c.obj GAINED ??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z -
+008ffc9c.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+008ffc9c.obj GAINED ??_GCBaseIntelligentPointer@@UAEPAXI@Z 00a01c50:binding 00a01c50:self_leaf
+008ffc9c.obj GAINED ?EmitCAIStateGroup_KidReactToBlockageDeletingDestructor@?A0xcb604cb9@@YAXPBVCAIStateGroup_KidReactToBlockage@@@Z -
+00458c4a.obj GAINED ??$_Construct@W4EWeaponClass@@W41@@std@@YAXPAW4EWeaponClass@@ABW41@@Z -
+00458c4a.obj GAINED ??$_Destroy@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0@Z -
+00458c4a.obj GAINED ??$_Destroy@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@YAXPAU?$pair@$$CBW4EHeroTrainableStatType@@J@0@@Z -
+00458c4a.obj GAINED ??$_Destroy@W4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@@Z -
+00458c4a.obj GAINED ??$__destroy@PAW4EWeaponClass@@W41@@std@@YAXPAW4EWeaponClass@@00@Z -
+00458c4a.obj GAINED ??$__destroy_aux@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0ABU__false_type@0@@Z -
+00458c4a.obj GAINED ??$__uninitialized_copy@PBW4EWeaponClass@@PAW41@@std@@YAPAW4EWeaponClass@@PBW41@0PAW41@ABU__false_type@0@@Z -
+00458c4a.obj GAINED ??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABV01@@Z -
+00458c4a.obj GAINED ??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABU01@@Z -
+00458c4a.obj GAINED ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@2@@std@@QAE@ABV01@@Z -
+00458c4a.obj GAINED ??0?$_STLP_alloc_proxy@PAW4EWeaponClass@@W41@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV?$allocator@W4EWeaponClass@@@1@PAW4EWeaponClass@@@Z -
+00458c4a.obj GAINED ??0?$_Vector_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@IABV?$allocator@W4EWeaponClass@@@1@@Z -
+00458c4a.obj GAINED ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAE@ABV01@@Z -
+00458c4a.obj GAINED ??0?$allocator@W4EWeaponClass@@@std@@QAE@ABV01@@Z -
+00458c4a.obj GAINED ??0?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABV01@@Z -
+00458c4a.obj GAINED ??0?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV01@@Z -
+00458c4a.obj GAINED ??0CHeroAbilityStatPackage@@QAE@ABV0@@Z -
+00458c4a.obj GAINED ??0CMeleeCombatAbilityDef@@QAE@ABV0@@Z -
+00458c4a.obj GAINED ??0__false_type@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@2@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$_STLP_alloc_proxy@PAW4EWeaponClass@@W41@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$_Vector_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$allocator@W4EWeaponClass@@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ -
+00458c4a.obj GAINED ??1CHeroAbilityStatPackage@@QAE@XZ 00451763:binding
+00458c4a.obj GAINED ??1CMeleeCombatAbilityDef@@UAE@XZ -
+00458c4a.obj GAINED ??2@YAPAXIPAX@Z 00405c10:binding
+00458c4a.obj GAINED ??_7CMeleeCombatAbilityDef@@6B@ 01234d5c:binding
+00458c4a.obj GAINED ??_GCMeleeCombatAbilityDef@@UAEPAXI@Z -
+00458c4a.obj GAINED ?EmitCMeleeCombatAbilityDefDeletingDestructor@?A0x05d6b91a@@YAXPBVCMeleeCombatAbilityDef@@@Z -
+00458c4a.obj GAINED ?_M_erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@Z -
+00458c4a.obj GAINED ?allocate@?$allocator@W4EWeaponClass@@@std@@QAEPAW4EWeaponClass@@IPBX@Z -
+00458c4a.obj GAINED ?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAEXXZ 00450e92:binding
+00458c4a.obj GAINED ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@I@Z -
+00458c4a.obj GAINED ?deallocate@?$allocator@W4EWeaponClass@@@std@@QAEXPAW4EWeaponClass@@I@Z -
+00458c4a.obj GAINED ?get_allocator@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QBE?AV?$allocator@W4EWeaponClass@@@2@XZ -
+00458c4a.obj GAINED ?size@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QBEIXZ -
+00a0a920.obj GAINED ??0CBaseClass@@QAE@ABV0@@Z -
+00a0a920.obj GAINED ??0CInitBaseClass@@QAE@ABV0@@Z -
+00a0a920.obj GAINED ??0CSystemFont@@QAE@ABV0@@Z -
+00a0a920.obj GAINED ??_7CBaseClass@@6B@ 01231710:binding
+00a0a920.obj GAINED ??_7CInitBaseClass@@6B@ 0129a7cc:binding
+00a0a920.obj GAINED ??_7CSystemFont@@6B@ 0129c998:binding
+00a0a920.obj GAINED ??_GCBaseClass@@UAEPAXI@Z 0099a470:binding 0099a470:self_leaf
+00a0a920.obj GAINED ??_GCInitBaseClass@@UAEPAXI@Z 0099a490:binding 0099a490:self_leaf
+00a0a920.obj GAINED ??_GCSystemFont@@UAEPAXI@Z -
+00a0a920.obj GAINED ?EmitCSystemFontDeletingDestructor@?A0x5403f573@@YAXPBVCSystemFont@@@Z -
+0045896b.obj GAINED ??0CLightningDef@@QAE@ABV0@@Z -
+0045896b.obj GAINED ??_7CLightningDef@@6B@ 01234c24:binding
+0045896b.obj GAINED ??_GCLightningDef@@UAEPAXI@Z -
+0045896b.obj GAINED ?EmitCLightningDefDeletingDestructor@?A0xd03b3593@@YAXPBVCLightningDef@@@Z -
+00478855.obj GAINED ??0CAbilityTrackLevelDef@@QAE@XZ -
+00478855.obj GAINED ??_7CAbilityTrackLevelDef@@6B@ 01236504:binding
+00478855.obj GAINED ??_GCAbilityTrackLevelDef@@UAEPAXI@Z -
+00478855.obj GAINED ?EmitCAbilityTrackLevelDefDeletingDestructor@?A0x3807c7e2@@YAXXZ -

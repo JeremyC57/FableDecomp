@@ -1,0 +1,37 @@
+graded False ?ScalarDeletingDestructor@CLightningDef@@QAEPAXI@Z -> ??_GCLightningDef@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??0CLightningDef@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CLightningDef@@6B@ - -> pickany/data
+DEF ??_GCLightningDef@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCLightningDefDeletingDestructor@?A0xd03b3593@@YAXPBVCLightningDef@@@Z - -> strong/code
+DEF ?ScalarDeletingDestructor@CLightningDef@@QAEPAXI@Z strong/code -> -
+UND ??0CParentDefClassBase@@QAE@ABV0@@Z - new
+UND ??1CParentDefClassBase@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCLightningDef@@UAEPAXI@Z - new
+UND ?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Copy@CLightningDef@@UAEXPBVCDefClassBase@@@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?Dtor@CLightningDef@@QAEXXZ head -
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetSizeofClass@CLightningDef@@UAEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CParentDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?Transfer@CLightningDef@@UAEXAAVCPersistContext@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new
+UND __fltused - new

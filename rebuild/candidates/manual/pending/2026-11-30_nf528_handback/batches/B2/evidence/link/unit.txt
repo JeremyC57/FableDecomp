@@ -1,0 +1,5 @@
+## set 0: 60 objects, duplicates 1 
+  DUP ?EmitIntelligentPointerDeletingDestructor@@YAXXZ 0050f3a0.obj 0048a4f0.obj;
+## set 1: 60 objects, duplicates 1 
+  DUP ?EmitIntelligentPointerDeletingDestructor@@YAXXZ 0050f3a0.obj 0048a4f0.obj;
+## added by set 1: 0

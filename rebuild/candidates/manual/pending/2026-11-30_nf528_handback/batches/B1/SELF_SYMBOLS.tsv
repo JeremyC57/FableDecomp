@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+004784e4	?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z	004784e4 | ?CAppearanceModifierScalingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z | RELOCATION_MATCH | CAppearanceModifierScalingDef::Transfer

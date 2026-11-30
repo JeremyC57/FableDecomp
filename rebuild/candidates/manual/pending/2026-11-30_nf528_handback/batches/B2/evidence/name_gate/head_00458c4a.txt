@@ -1,0 +1,5 @@
+00458c4a CMeleeCombatAbilityDef::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00458c4a self   agree_unverified ?CMeleeCombatAbilityDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+DEBT 00458c66 +4     agree_unverified ?CMeleeCombatAbilityDef_Destruct@@YIXPAX@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE FAIL (1)

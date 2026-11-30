@@ -1,0 +1,10 @@
+NF528 B2 definer link, run 2 (13 rows on the copy-constructor harness, 0x00A0A920 copy, 0x00478855 `delete new`), stated before the run.
+Run 1 (work/B2_run1/evidence/link): the `delete new T` harness gained pick-any ??0<T>@@QAE@XZ that each class's landed ctor row (the emitter)
+defines strong, and ??0CBaseIntelligentPointer@@QAE@XZ (strong at 0x00A01B10): one duplicate per row for 13 rows (and run 1's X listed some
+emitters twice; fixed in job_link.sh: each object once).
+X = HEAD objects of the 17 emitters (EMITTERS.tsv) + HEAD objects of every landed row whose self / self_leaf is a symbol a B2 object gains
+(evidence/gained.txt `:self` hits), each once.
+unit:    X + HEAD rows v X + new rows: duplicates added 0. The gained copies are now implicit copy ctors (??0<T>@@QAE@ABV0@@Z and the
+         base / member copy ctors), compiler-generated ??_G / ??_7 and pick-any inline members; no landed row names an implicit copy ctor
+         as its self (addrs.tsv lookup: none of the six read). Any strong definer would show as +1 and hold that row.
+control: X + new v X + new + a byte copy of the new 0x00456851 object: exactly +1, the strong harness ?EmitCCameraManagerSetDefDeletingDestructor@?A0x...

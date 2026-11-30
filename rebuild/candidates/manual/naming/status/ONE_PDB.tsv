@@ -374,7 +374,7 @@ address	set	witnessed_by_other_row	symbol
 0045654c	fablewin	n	??0CCameraModeDef@@QAE@XZ
 004567bb	fablewin	y	?GetSizeofClass@CCameraManagerDef@@UAEKXZ
 00456802	fablewin	n	??0CCameraManagerSetDef@@QAE@XZ
-00456814	fablewin	n	?GetSizeofClass@CCameraManagerSetDef@@UAEKXZ
+00456814	fablewin	y	?GetSizeofClass@CCameraManagerSetDef@@UAEKXZ
 0045686d	fablewin	n	??0CHeroPostcardGeneratorDef@@QAE@XZ
 0045687f	fablewin	n	?GetSizeofClass@CHeroPostcardGeneratorDef@@UAEKXZ
 004569a1	fablewin	n	?GetSizeofClass@CExpressionDef@@UAEKXZ
@@ -409,7 +409,7 @@ address	set	witnessed_by_other_row	symbol
 004587d0	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHitLocationCodelet@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHitLocationCodelet@@@Z
 004588c2	fablewin	y	?GetSizeofClass@CCombatSequenceDef@@UAEKXZ
 004588fb	fablewin	n	??0CLightningDef@@QAE@XZ
-0045890d	fablewin	n	?GetSizeofClass@CLightningDef@@UAEKXZ
+0045890d	fablewin	y	?GetSizeofClass@CLightningDef@@UAEKXZ
 00458c87	fablewin	n	??0CMeleeCombatKnockdownEffects@@QAE@XZ
 00458c99	fablewin	n	?GetSizeofClass@CMeleeCombatKnockdownEffects@@UAEKXZ
 00458d69	fablewin	y	?GetSizeofClass@CThingShotDef@@UAEKXZ
@@ -490,7 +490,7 @@ address	set	witnessed_by_other_row	symbol
 0047852e	fablewin	y	?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z
 00478702	fablewin	n	?GetSizeofClass@CAbilityTrackDef@@UAEKXZ
 00478722	fablewin	y	??1CAbilityTrackDef@@UAE@XZ
-00478823	fablewin	n	?GetSizeofClass@CAbilityTrackLevelDef@@UAEKXZ
+00478823	fablewin	y	?GetSizeofClass@CAbilityTrackLevelDef@@UAEKXZ
 00478876	fablewin	y	??4CAbilityTrackLevelDef@@QAEAAV0@ABV0@@Z
 004791c8	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EDialogueLayer@NSpeechGainManager@@@@QAEXAAVCMemoryDataInputStream@@AAW4EDialogueLayer@NSpeechGainManager@@@Z
 0047926c	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECrimeSeverity@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECrimeSeverity@@@Z
@@ -1256,7 +1256,7 @@ address	set	witnessed_by_other_row	symbol
 004e3aca	fablewin	n	??0CScorpionKingBattleDef@@QAE@XZ
 004e3adc	fablewin	n	?GetSizeofClass@CScorpionKingBattleDef@@UAEKXZ
 004e3b6c	fablewin	n	??0CTrollBattleDef@@QAE@XZ
-004e3b7e	fablewin	n	?GetSizeofClass@CTrollBattleDef@@UAEKXZ
+004e3b7e	fablewin	y	?GetSizeofClass@CTrollBattleDef@@UAEKXZ
 004e3c0e	fablewin	n	??0CBalverineBattleDef@@QAE@XZ
 004e3c20	fablewin	n	?GetSizeofClass@CBalverineBattleDef@@UAEKXZ
 004e3cb3	fablewin	y	??1CContainerRewardHeroDef@@UAE@XZ

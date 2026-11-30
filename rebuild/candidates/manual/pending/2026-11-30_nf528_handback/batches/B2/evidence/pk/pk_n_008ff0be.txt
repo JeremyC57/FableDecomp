@@ -1,0 +1,13 @@
+# leaf ??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 008fd288 a,a2,b,c,o pickany     19 leaf=y reach=y ??1CAIStateGroupBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThingDeadCreature@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c        pickany     28 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                00a01c50 o        pickany     28 leaf=n reach=n ??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??0CAIStateGroupBase@@QAE@ABV0@@Z
+EQ        EQ                 008fd29b o        pickany     28 leaf=n reach=n ??_GCAIStateGroupBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@ABV0@@Z
+EQ        EQ                 008fea41 c,o      pickany     28 leaf=n reach=n ??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     47 leaf=n reach=n ??0CAIStateGroup_MinionReactToCorpse@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      40 leaf=n reach=n ?EmitCAIStateGroup_MinionReactToCorpseDeletingDestructor@?A0xe742e6cc@@YAXPBVCAIStateGroup_MinionReactToCorpse@@@Z

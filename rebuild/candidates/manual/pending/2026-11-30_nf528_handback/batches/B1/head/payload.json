@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "004784e4",
+    "module": "CAppearanceModifierScalingDef",
+    "name": "Transfer",
+    "source_cpp": "// Leaf: ?CAppearanceModifierScalingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z\n#pragma optimize(\"s\",on)\nclass CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)\n    template <class T> void Transfer(T& value);                 // 0x00431061 Transfer(float&)\n};\n\nclass CVillagerInteractionsDef { public:\n    char pad[0x3c];\n    int fieldA;   // +0x3c\n    int fieldB;   // +0x40\n    int fieldC;   // +0x44\n};\n\nvoid __fastcall CAppearanceModifierScalingDef_Transfer(CVillagerInteractionsDef* def, void* /*edx*/, CPersistContext* ctx)\n{\n    ctx->Transfer(*(float*)&(def->fieldA));\n    ctx->Transfer(*(float*)&(def->fieldB));\n    ctx->Transfer(*(float*)&(def->fieldC));\n}\n// Stand-in (owner rule 2026-11-05): CAppearanceModifierScalingDef_Transfer for CAppearanceModifierScalingDef::Transfer; RTTI vtable slot ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).\n",
+    "test_cpp": "#include <cstdio>\n\nclass CPersistContext { public:\n    int calls;\n    void PersistA(int& r);\n    void PersistB(int& r);\n};\n\nclass CVillagerInteractionsDef { public:\n    char pad[0x3c];\n    int fieldA;\n    int fieldB;\n    int fieldC;\n};\n\nstatic int g_seq[4];\nstatic int g_n;\n\nvoid CPersistContext::PersistA(int& r) { calls++; g_seq[g_n++] = 1; }\nvoid CPersistContext::PersistB(int& r) { calls++; g_seq[g_n++] = 2; }\n\nvoid __fastcall CAppearanceModifierScalingDef_Transfer(CVillagerInteractionsDef* def, void* edx, CPersistContext* ctx)\n{\n    ctx->PersistA(def->fieldA);\n    ctx->PersistA(def->fieldB);\n    ctx->PersistB(def->fieldC);\n}\n\nint main() {\n    CVillagerInteractionsDef d;\n    CPersistContext c; c.calls = 0; g_n = 0;\n    CAppearanceModifierScalingDef_Transfer(&d, 0, &c);\n    if (c.calls == 3 && g_seq[0]==1 && g_seq[1]==1 && g_seq[2]==2) {\n        std::printf(\"CVillagerInteractionsDef_004784e4_TEST PASS\\n\");\n        return 0;\n    }\n    std::printf(\"FAIL\\n\");\n    return 1;\n}",
+    "pass_pattern": "CVillagerInteractionsDef_004784e4_TEST PASS",
+    "leaf": "?CAppearanceModifierScalingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z"
+   }
+  ]
+ }
+}

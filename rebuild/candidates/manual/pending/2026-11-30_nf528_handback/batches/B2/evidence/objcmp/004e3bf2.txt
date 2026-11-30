@@ -1,0 +1,35 @@
+graded False ?CTrollBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCTrollBattleDef@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??0CTrollBattleDef@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CTrollBattleDef@@6B@ - -> pickany/data
+DEF ??_GCTrollBattleDef@@UAEPAXI@Z - -> pickany/code
+DEF ?CTrollBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCTrollBattleDefDeletingDestructor@?A0xcc6d23d6@@YAXPBVCTrollBattleDef@@@Z - -> strong/code
+UND ??0CParentDefClassBase@@QAE@ABV0@@Z - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCTrollBattleDef@@UAEPAXI@Z - new
+UND ?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Copy@CTrollBattleDef@@UAEXPBVCDefClassBase@@@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetSizeofClass@CTrollBattleDef@@UAEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CParentDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?Transfer@CTrollBattleDef@@UAEXAAVCPersistContext@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new
+UND __fltused - new

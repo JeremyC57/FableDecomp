@@ -1,0 +1,23 @@
+# leaf ??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+EQ        EQ                 008fd288 a,a2,b,c,o pickany     19 leaf=y reach=y ??1CAIStateGroupBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c        pickany     28 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                00a01c50 o        pickany     28 leaf=n reach=n ??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??0CAIStateGroupBase@@QAE@ABV0@@Z
+EQ        EQ                 008fd29b o        pickany     28 leaf=n reach=n ??_GCAIStateGroupBase@@UAEPAXI@Z
+NEQ_AMBIG NEQ                00654d58 b,c      pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                007c2930 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                0090dea0 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                00910bb0 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                00911600 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                00926660 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                00930d20 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                00935500 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                00935a40 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG NEQ                00936860 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+NEQ       NEQ                0048a4f0 o        pickany     28 leaf=n reach=n ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     65 leaf=n reach=n ??0CAIStateGroup_CreatureSeekEnemyUnderground@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      40 leaf=n reach=n ?EmitCAIStateGroup_CreatureSeekEnemyUndergroundDeletingDestructor@?A0xa5275ef1@@YAXPBVCAIStateGroup_CreatureSeekEnemyUnderground@@@Z

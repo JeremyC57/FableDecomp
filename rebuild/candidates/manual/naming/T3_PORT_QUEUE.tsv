@@ -2296,7 +2296,6 @@ nf324	0x004611A1	port	004611a1 skipped-port ?Copy@CAttackPatternDef@@UAEXPBVCDef
 nf324	0x00461D0D	port	00461d0d skipped-port ?Copy@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z triage (-): params: used parameter src is `const CCombatAbilityBlockHeavyWeaponAttackDef*`, the PDB type is `const class CDefClassBase*
 nf324	0x0046244C	port	0046244c skipped-port ?Copy@CMeleeCombatAbilityDef@@UAEXPBVCDefClassBase@@@Z triage (-): unit: the row's own test calls CMeleeCombatAbilityDef_Copy
 nf324	0x00462888	port	00462888 skipped-port ?Copy@CPlayerDef@@UAEXPBVCDefClassBase@@@Z triage (-): params: the edx parameter edx_ is used
-nf324	0x004784E4	port	004784e4 skipped-port ?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z triage (-): this: the body uses def typed `CVillagerInteractionsDef*` (another class)
 nf324	0x00478827	port	00478827 skipped-port ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z triage (-): this: the body uses def typed `CVillagerInteractionsDef*` (another class)
 nf324	0x00497850	held	00497850 skipped-held ?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z work/exp_b2 SKIP: identity: engine/CAProgressDisplay.h defines InitialiseTextures inline in some branch: a strong self would collide with its pick-any copies 
 nf324	0x00497860	held	00497860 skipped-held ?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z work/exp_b2 SKIP: identity: engine/CAProgressDisplay.h defines SetToDisplayText inline in some branch: a strong self would collide with its pick-any copies (nf86

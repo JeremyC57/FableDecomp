@@ -1,0 +1,2 @@
+prop: 31 of 31 added pairs read; by table class {('same_witness', 'self_target'): 15, ('same_witness',): 16}; missing []
+plant: 31 of 31 added pairs read; by table class {('missing', 'self_target'): 2, ('same_witness',): 16, ('same_witness', 'self_target'): 13}; missing [('??_ECCameraManagerSetDef@@UAEPAXI@Z', '00456851'), ('??_ECLightningDef@@UAEPAXI@Z', '0045896b')]

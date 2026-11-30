@@ -1,0 +1,6 @@
+00901aad CAIStateGroup_ScreamerPursueTarget::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   008fd288 +e     split_fixable    ??1CAIStateGroupBase@@UAE@XZ   [landed: _ForwardTarget_008fd288]
+OK   00901aad self   agree_pdb        ??_GCAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z
+OK   00a01c10 +7     split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   00bfe9bc +1b    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

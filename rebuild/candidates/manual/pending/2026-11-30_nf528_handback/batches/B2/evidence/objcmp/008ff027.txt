@@ -1,0 +1,31 @@
+graded False ?CAIStateGroup_MinionPutOutFires_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 38 38
+DEF ??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CAIStateGroupBase@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CAIStateGroup_MinionPutOutFires@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseIntelligentPointer@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ - -> pickany/code
+DEF ??1CAIStateGroupBase@@UAE@XZ - -> pickany/code
+DEF ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ - -> pickany/data
+DEF ??_7CAIStateGroupBase@@6B@ - -> pickany/data
+DEF ??_7CAIStateGroup_MinionPutOutFires@@6B@ - -> pickany/data
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_7CBaseIntelligentPointer@@6B@ - -> pickany/data
+DEF ??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCAIStateGroupBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseIntelligentPointer@@UAEPAXI@Z - -> pickany/code
+DEF ?CAIStateGroup_MinionPutOutFires_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCAIStateGroup_MinionPutOutFiresDeletingDestructor@?A0x85d1a687@@YAXPBVCAIStateGroup_MinionPutOutFires@@@Z - -> strong/code
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ??1CAIStateGroupBase@@UAE@XZ head -
+UND ??1CBaseClass@@UAE@XZ - new
+UND ??1CCharString@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z - new
+UND ??_GCAIStateGroupBase@@UAEPAXI@Z - new
+UND ??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND ??_GCBaseIntelligentPointer@@UAEPAXI@Z - new

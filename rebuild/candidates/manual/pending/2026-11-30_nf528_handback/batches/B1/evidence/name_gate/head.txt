@@ -1,0 +1,6 @@
+004784e4 CAppearanceModifierScalingDef::Transfer RELOCATION_MATCH
+DEBT 00431061 +1a    split_unknown    ??$Transfer@M@CPersistContext@@QAEXAAM@Z   [landed: ?Transfer@CPersistContext@@QAEXAAM@Z]
+FAIL 004784e4 self   agree_unverified ?CAppearanceModifierScalingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL LOCAL_CLASS CVillagerInteractionsDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

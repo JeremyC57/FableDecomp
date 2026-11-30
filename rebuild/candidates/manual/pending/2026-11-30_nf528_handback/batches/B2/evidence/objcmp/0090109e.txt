@@ -1,0 +1,47 @@
+graded False ?CAIStateGroup_CreatureSeekEnemyUnderground_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 38 38
+DEF ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C3DVector@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CAIStateGroupBase@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CAIStateGroup_CreatureSeekEnemyUnderground@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseIntelligentPointer@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ - -> pickany/code
+DEF ??1CAIStateGroupBase@@UAE@XZ - -> pickany/code
+DEF ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ - -> pickany/data
+DEF ??_7CAIStateGroupBase@@6B@ - -> pickany/data
+DEF ??_7CAIStateGroup_CreatureSeekEnemyUnderground@@6B@ - -> pickany/data
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_7CBaseIntelligentPointer@@6B@ - -> pickany/data
+DEF ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCAIStateGroupBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseIntelligentPointer@@UAEPAXI@Z - -> pickany/code
+DEF ?CAIStateGroup_CreatureSeekEnemyUnderground_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCAIStateGroup_CreatureSeekEnemyUndergroundDeletingDestructor@?A0xa5275ef1@@YAXPBVCAIStateGroup_CreatureSeekEnemyUnderground@@@Z - -> strong/code
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ??1CAIStateGroupBase@@UAE@XZ head -
+UND ??1CBaseClass@@UAE@XZ - new
+UND ??1CCharString@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z - new
+UND ??_GCAIStateGroupBase@@UAEPAXI@Z - new
+UND ??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND ??_GCBaseIntelligentPointer@@UAEPAXI@Z - new
+UND ?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ - new
+UND ?Cleanup@CAIStateGroupBase@@MAEXXZ - new
+UND ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ - new
+UND ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ - new
+UND ?InitCreaturePosition@CAIStateGroupBase@@UAE_NXZ - new
+UND ?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z - new
+UND ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z - new
+UND ?IsRunnable@CAIStateGroupBase@@MAE_NXZ - new
+UND ?IsStillValid@CAIStateGroupBase@@UBE_NXZ - new
+UND ?IsTimingCritical@CAIStateGroupBase@@UBE_NXZ - new
+UND ?OnActivate@CAIStateGroupBase@@UAEXXZ - new
+UND ?OnReplace@CAIStateGroupBase@@MAEXXZ - new
+UND ?Update@CAIStateGroup_CreatureSeekEnemyUnderground@@MAEXXZ - new
+UND __fltused - new
+UND __purecall - new

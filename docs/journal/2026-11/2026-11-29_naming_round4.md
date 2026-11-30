@@ -935,3 +935,6 @@ round) replaced NF527.
 
 **HP31 landed** (2026-11-30, HP31-1 / HP31-2): 11 of 11 attempted rows; agree_pdb 32,081 -> 32,092. This was the first run of `land_all.sh`.
 The owner restated the rule: two naming agents. HP32 was stopped at its start and NF529 took the slot. Header items wait in HEADER_QUEUE.
+
+**NF528 landed** (2026-11-30, NF528-1..3): 16 rows; agree_pdb 32,092 -> 32,108, with land_all.sh run end to end. P1's opt-in pool gave
+15 of 161 and is exhausted. NF530 replaced NF528 on the slot-named self respells.
