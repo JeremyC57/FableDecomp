@@ -122,3 +122,5 @@ HP21_DECLS	HP21 HEADERS_WAITING (RHP20-2)	the CDrawHealth ctor declaration opt-i
 0054eca0 0055ad30 00686900 00686910 006d8ca0 0073e940 0073e9a0 008350d0 008562d0	header_queue pairs with no PDB-named derived override (HP31)	nothing to declare: no PDB set names the derived override	R527-3 RTTI test (a retail vftable of the slot class points at the target, and it is the only one), then register or route	HP31
 0090119c	??_G harness row (HP30 opt-in pair)	pk read the leaf OK but vland grades DIFFER(38v28) on the screen config	the header class body differs from retail: read the retail ??_G and route to HEADER_QUEUE or a row fix	NF528
 005455f0	??_G copy-ctor harness row (NF526-1 item 2)	leaf-referenced NEQ copy of ??1CSpellContainerList in the new object (R502-2)	port the CSpellContainerList dtor first	NF528
+nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link collisions (3), DIFFER from an inlined implicit dtor (0x008FF22B), leaf-referenced NEQ copies (3), no compile (4)	HEADER_QUEUE items above, then retry	NF530
+00940bd0	slot conflict	tracker conflict on the slot-named spelling (NF530 SCREEN)	read RTTI and the PDB sets by hand	NF530

@@ -35,3 +35,8 @@ TransferableVector<CItem> + Resize rows (F527-10 / F527-11)	005c0e41 005c20d8 00
 GetSubDef<CStockItemDef> body (HP31-1)	007f4e80	the shared header needs the inline body retail used, so 0x007F4E80 can drop its row-local strong stand-in (declaration-only grades DIFFER 79v68)	HP31 RULINGS_NEEDED.tsv	queued
 NF528 i3_header_lane (69)	NF528 FOLLOWUPS.tsv i3_header_lane	HP30-screen opt-in pairs that VC7.1 rejects on the clang config or that are abstract without the overrides	pending NF528 hand-back FOLLOWUPS.tsv	queued
 NF528-2 implicit default ctor v landed out-of-line ctor (13 classes)	NF528 B2 copy-harness rows	on the screen config these headers give the class an inline / implicit default ctor where the landed ctor row defines it out of line, so `delete new T` duplicates ??0T (the CBossDef pattern); declare the ctor out of line under the opt-in	NF528 NOTES.md run 1	queued
+CAIStateGroupBase out-of-line dtor	008fd29b 008ff22b	declare ~CAIStateGroupBase out of line so the implicit dtor is not inlined into the derived ??_G (NF530 F530)	NF530 FOLLOWUPS.tsv	queued
+CAIStateGroup_CreatureIdleUnderground header	0090105e	the class has no engine header	NF530 FOLLOWUPS.tsv	queued
+CBaseClass inline dtor	0099a410 0099a470	inline ~CBaseClass (or an Option S fold) so the pick-any ??_GCBaseClass copies read EQ at 0x0099A470 (NF528 pk: 28 v 31)	NF530 FOLLOWUPS.tsv; NF528 pk	queued
+CIVCountedPointeeBase.h include	-	add the missing `rebuild_abi.h` include so the header compiles alone	NF530 FOLLOWUPS.tsv	queued
+out-of-line copy ctors (NF530-6)	0062ebc0 0049cf80	the copy harness gains copy ctors these landed rows define strong: declare them out of line in their headers so the harness rows can land	NF530 HOLDS.tsv	queued

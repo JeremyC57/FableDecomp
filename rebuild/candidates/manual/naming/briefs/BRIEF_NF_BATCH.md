@@ -1404,3 +1404,18 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   1. header rounds from `naming/HEADER_QUEUE.tsv`, largest unblock first;
   2. ctor ports (PLAN2 P7), which the copy-harness rows wait on;
   3. the remaining PLAN2 packages.
+- **NF530 (2026-11-30; coordinator via the advisor):**
+  - **NF530-1:** a callee respelled to a non-PDB template spelling lands only if the new object defines that copy and pk reads it EQ at
+    the target. 0x00458C66's `_Rb_tree` dtor copy reads EQ (23 bytes) at 0x00451763, so I3 lands. 0x00451763 keeps 3 spellings.
+  - **NF530-2:** an explicit "not yours" list beats the overlap tie-break.
+  - **NF530-3:** the T3-held targets of a screen go first in the next brief. A line is pulled and closed only when the respell answers
+    its own text (R504-3).
+  - **NF530-4:** no sidecar line, unless a hash-keyed list already names the row.
+  - **NF530-5:** a layout DIFF only in member names and types is the port itself. R484-1 guards size and offsets.
+  - **NF530-6:** a copy harness whose gained copy ctor collides with a landed strong ctor is held (the link must add 0). The landed
+    ctor rows go to HEADER_QUEUE.
+  - **NF530-7:** a symbol entering the table must be in a PDB set, std-scoped, or registered with its basis. 0x009B2130 / 0x009B20D0's
+    `CVectorMap<...>::LowerBound` spellings are registered (best-evidence: template instance, pk EQ).
+  - **Finding:** the tracker's `is_std` treats any spelling containing `@std@@` as std, including one where std appears only in a
+    template argument (`?LowerBound@?$CVectorMap@...@std@@...`). agree_std is overcounted by an unmeasured amount. A registered line
+    wins over that test (the registry is read first).
