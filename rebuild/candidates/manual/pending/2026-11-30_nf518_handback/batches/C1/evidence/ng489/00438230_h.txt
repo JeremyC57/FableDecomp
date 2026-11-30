@@ -1,0 +1,25 @@
+00438230 CPlayerGui::ClearGui RELOCATION_MATCH
+OK   00438230 self   agree_pdb        ?ClearGui@CPlayerGui@@QAEXXZ
+OK   0043e420 +6a    agree_std        ??_9@$BA@AE
+FAIL 0043f310 +74    split_unknown    ??$for_each@PAPAVCDrawBase@NPlayerGui@@V?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@@@YI?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@PAPAVCDrawBase@NPlayerGui@@0V0@@Z   [landed: ??$for_each@PAPAVCDrawBase@NPlayerGui@@V?$mem_fun_t@XVCDrawBase@NPlayerGui@@@std@@@std@@YI?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@0@PAPAVCDrawBase@NPlayerGui@@0]
+OK   00492bab +7e    agree_pdb        ?Clear@CSubtitleRenderer@@QAEX_N@Z
+OK   00644644 +b     agree_pdb        ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ
+OK   0064464c +16    agree_pdb        ?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ
+OK   0064528a +21    agree_pdb        ?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ
+OK   00645605 +2c    agree_pdb        ?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+OK   00645821 +37    agree_pdb        ?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
+FAIL RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawHealth: #include "engine/NPlayerGui_CDrawHealth.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawStamina: #include "engine/NPlayerGui_CDrawStamina.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawAbilityButtons: #include "engine/NPlayerGui_CDrawAbilityButtons.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawQuickAccessIcons: #include "engine/NPlayerGui_CDrawQuickAccessIcons.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawMeleeActionButtonEffects: #include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawMiniMap: #include "engine/CDrawMiniMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawQuestInfo: #include "engine/NPlayerGui_CDrawQuestInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawGuildSeal: #include "engine/NPlayerGui_CDrawGuildSeal.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSubtitleRenderer: #include "engine/CSubtitleRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL LOCAL_CLASS mem_fun_t: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIllustratorVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

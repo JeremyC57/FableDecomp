@@ -1,0 +1,1 @@
+C1: 2 rows + 0 definers; duplicates HEAD 1 -> new 1; NEW_UNRESOLVED 0; new names defined 0/0; HEAD unresolved stand-ins 0 -> new 0; PASS

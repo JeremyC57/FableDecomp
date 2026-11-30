@@ -1,0 +1,11 @@
+address	symbol	target	class	target_self
+004439c0	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	00441ee0	SELF	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ
+004439c0	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444980	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00444980	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444980	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z	004439c0	SELF	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z
+004454e0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	00444ed0	SELF	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ
+004454e0	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445520	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00445520	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445520	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	004454e0	SELF	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z

@@ -1,0 +1,7 @@
+00444980 CCountedPointer<NPlayerGui::CDrawAbilityButtons>::Reset RELOCATION_MATCH
+OK   004439c0 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_004439c0@@YIXPAX@Z]
+OK   00444980 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z -> 004439c0 labelled '_global::DeleteObject_004439c0'
+NAME_GATE FAIL (1)

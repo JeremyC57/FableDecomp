@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+00655b4e	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	00655b4e | ?std_list_allocate_sentinel_0x34@@YIPAPAXPAPAXPAX1@Z | RELOCATION_MATCH | std_list_allocate_sentinel_0x34

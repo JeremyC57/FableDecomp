@@ -1,0 +1,23 @@
+## HEAD set (6 objects): 00438230/work 0043e420/work 00439070/tc_defC1 00c0a010/tc_defC1 00c24d10/tc_defC1 00c24e70/tc_defC1
+duplicates 1
+  DUP 0043e420.obj : warning LNK4006: "public: void __thiscall CPlayerGui::ClearGui(void)" (?ClearGui@CPlayerGui@@QAEXXZ) already defined in 00438230.obj; second definition ignored
+UNRESOLVED 1 ?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+DEFINED ??_9@$BA@AE in 00438230.obj
+DEFINED ?ClearGui@CPlayerGui@@QAEXXZ in 00438230.obj
+DEFINED ?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 00439070.obj
+DEFINED ?Equal@?$CUnprovenCompare_00c0a010@VCUnprovenObject_00c0a010@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c0a010@@0@Z in 00c0a010.obj
+DEFINED ?Equal@?$CUnprovenCompare_00c24d10@VCUnprovenObject_00c24d10@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c24d10@@0@Z in 00c24d10.obj
+DEFINED ?Equal@?$CUnprovenCompare_00c24e70@VCUnprovenObject_00c24e70@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c24e70@@0@Z in 00c24e70.obj
+DEFINED ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ in 00439070.obj
+## new set (5 objects): 00438230/work 00439070/tc_defC1 00c0a010/tc_defC1 00c24d10/tc_defC1 00c24e70/tc_defC1
+duplicates 0
+UNRESOLVED 1 ?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+DEFINED ??_9@$BA@AE in 00438230.obj
+DEFINED ?ClearGui@CPlayerGui@@QAEXXZ in 00438230.obj
+DEFINED ?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 00439070.obj
+DEFINED ?Equal@?$CUnprovenCompare_00c0a010@VCUnprovenObject_00c0a010@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c0a010@@0@Z in 00c0a010.obj
+DEFINED ?Equal@?$CUnprovenCompare_00c24d10@VCUnprovenObject_00c24d10@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c24d10@@0@Z in 00c24d10.obj
+DEFINED ?Equal@?$CUnprovenCompare_00c24e70@VCUnprovenObject_00c24e70@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c24e70@@0@Z in 00c24e70.obj
+DEFINED ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ in 00439070.obj
+## diff HEAD -> new
+LK_DONE

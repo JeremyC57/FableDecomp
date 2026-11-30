@@ -1,0 +1,1 @@
+00440770	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ

@@ -1,0 +1,1 @@
+00440770	BAD	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ -> none	00440770	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

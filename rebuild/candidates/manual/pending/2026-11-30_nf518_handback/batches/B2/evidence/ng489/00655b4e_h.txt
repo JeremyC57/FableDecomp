@@ -1,0 +1,5 @@
+00655b4e std_list_allocate_sentinel_0x34 RELOCATION_MATCH
+FAIL 00655b4e self   split_unknown    ?std_list_allocate_sentinel_0x34@@YIPAPAXPAPAXPAX1@Z   [landed: ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z]
+OK   00bfea0e +9     agree_std        _malloc
+FAIL LOCAL_CLASS CircularNode_00655b4e: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00440770	ACCEPT	?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	NF518 B1 (HOLDS 89): stand-in self -> the STLport explicit instantiation of _List_base<CEnginePrimitive2DText>::clear, the spelling 0x00443140 / 0x00646567 already bind here; a narrowing (0x006541D1 CRetailTextList and the two unprovable list_T binders stay: HOLDS); R518-1 for the like-for-like ??_G rename

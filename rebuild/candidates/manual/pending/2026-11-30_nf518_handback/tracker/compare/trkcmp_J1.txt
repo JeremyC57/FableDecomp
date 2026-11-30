@@ -1,0 +1,5 @@
+full rec diff: changed recs 4
+  00443890 split_unknown -> agree_pdb | ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z (00444750,self)
+  00444750 split_fixable -> agree_pdb | ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z (0043b570,self)
+  00444d70 split_fixable -> agree_pdb | ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z (00445120,self)
+  00445120 split_fixable -> agree_pdb | ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z (0043b570,self)

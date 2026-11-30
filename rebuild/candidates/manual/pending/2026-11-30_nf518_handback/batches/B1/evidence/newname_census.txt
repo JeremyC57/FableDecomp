@@ -1,0 +1,2 @@
+conflicts=0 of 1; includers=0
+00440770	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	UNREAD 3776 sources

@@ -1,0 +1,9 @@
+C1 definer link (RHP8-6), stated before the run (NF518).
+Set: HEAD = the HEAD owner 0x00438230 object + the HEAD 0x0043E420 object (at HEAD a separate TU: a copy of the owner text) + every other
+landed definer / binder of the unit's symbols: 0x00439070 (pushes the thunk; defines it pick-any), the libpk comparators 0x00C0A010 /
+0x00C24D10 / 0x00C24E70 (call it; define it pick-any) (work/tc_defC1, 4 / 4 RELOCATION_MATCH). New = one object per TU: the new owner object
+stands for the thin row too (the thin row's object IS the owner TU), + the same 4 objects.
+strongdefs505: owner 1 (?ClearGui@CPlayerGui@@QAEXXZ) both sides; HEAD 0x0043E420 1 (the same ?ClearGui); 0x00439070 2
+(DrawPreparePrimitivesForEngine, PeekGuiDef); the comparators 0.
+Expected: HEAD 1 duplicate (?ClearGui@CPlayerGui@@QAEXXZ, 0x0043E420's copy v the owner: F516-2) -> new 0; ??_9@$BA@AE is pick-any in
+every object (no LNK4006); no unresolved-name change. Plant (a copy of the NEW owner object, strongdefs505 = 1): exactly +1, on ?ClearGui.

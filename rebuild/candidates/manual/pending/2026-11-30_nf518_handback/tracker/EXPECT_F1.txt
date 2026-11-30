@@ -1,0 +1,8 @@
+NF516 F1 tracker expectation (stated before the run). A = tree (ns512.py, no overlay); B = overlay via tracker/mkovl515.py: the batch
+CATALOG.tsv / CATALOG_FIELDS.tsv lines first (0x00443820 Module + name relabel), then the three rows, SELF_SYMBOLS.tsv, TABLE_CHANGES.tsv.
+Expected moves (3), all to agree_pdb:
+- 0x00443500 split_fixable -> agree_pdb (self @OnDie@4 -> DeleteData<CDrawHealth>; its binder 0x00444050 already binds that spelling).
+- 0x00443820 split_unknown -> agree_pdb (catalog relabel gives the pdb_spelling; self -> DeleteData<CDrawPerceivers>; the 0x00444670
+  table line replaced to the same spelling).
+- 0x00444670 split_fixable -> agree_pdb (self -> Reset<CDrawPerceivers>, which 0x0043B570 already binds).
+No other rec changes and 0 new splits. agree_pdb 31,953 -> 31,956.

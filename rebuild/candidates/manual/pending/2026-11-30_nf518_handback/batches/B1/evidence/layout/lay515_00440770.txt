@@ -1,0 +1,3 @@
+00440770 std::_List_base<CListRecordWithWideStringAt24> -> std::_List_base<CEnginePrimitive2DText, std::allocator<CEnginePrimitive2DText> >: HEAD sizeof 4 vfptr False fields 1 | new sizeof 4 vfptr False fields 1 
+common named fields 1, moved 0: 
+  _M_node                         0 ->    0

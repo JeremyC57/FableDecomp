@@ -1,0 +1,27 @@
+## HEAD set (4 objects): 004439c0/work 00444980/work 004454e0/work 00445520/work
+duplicates 1
+  DUP 004454e0.obj : warning LNK4006: @OnDie@4 already defined in 004439c0.obj; second definition ignored
+UNRESOLVED 1 ?Cleanup_00441ee0@T@@QAEXXZ
+UNRESOLVED 1 ?Cleanup_00444ed0@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_004439c0@@YIXPAX@Z
+UNRESOLVED 1 ?Destroy_004454e0@@YIXPAX@Z
+DEFINED ?Reset@CCountedPointer_004439c0@@QAEXPAX@Z in 00444980.obj
+DEFINED ?Reset@CCountedPointer_004454e0@@QAEXPAX@Z in 00445520.obj
+DEFINED @OnDie@4 in 004439c0.obj
+## new set (4 objects): 004439c0/work 00444980/work 004454e0/work 00445520/work
+duplicates 0
+DEFINED ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ in 004439c0.obj
+DEFINED ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ in 004454e0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z in 004439c0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z in 004454e0.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z in 00444980.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z in 00445520.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_004439c0@@QAEXPAX@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_004454e0@@QAEXPAX@Z
+RESOLVED_TO_GONE @OnDie@4
+GONE_UNRESOLVED ?Cleanup_00441ee0@T@@QAEXXZ 
+GONE_UNRESOLVED ?Cleanup_00444ed0@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_004439c0@@YIXPAX@Z 
+GONE_UNRESOLVED ?Destroy_004454e0@@YIXPAX@Z 
+LK_DONE

@@ -805,3 +805,12 @@ add-only header opt-in; agree_pdb 31,973 -> 31,976.
   - 0x00445350's `Cleanup_` stand-in: 0x00443CF0 split until NF519.
 - **Census:** partial (1,200 of 3,551 rows). It shows the table never recorded vftable slots; a mechanical slot derive is now a plan item.
 - **NF518 launched:** AB/GS DeleteData + Reset, the two std list self respells, and 0x0043E420.
+
+**NF518 landed** (2026-11-30; `batches/2026-11-30_landing_nf518_{a1,b1,b2,c1}/`, rulings R518-1 / R518-2): 8 rows; agree_pdb 31,976 ->
+31,982, agree_std +1.
+- **A1:** the AbilityButtons and GuildSeal DeleteData / Reset rows. Both drawer `??1` rows close, and the two `Cleanup_` hand lines go.
+- **B1:** 0x00440770's std self, as a narrowing (two unprovable `list_T_` binders keep it split, R518-2).
+- **B2:** 0x00655B4E goes to agree_std.
+- **C1:** 0x0043E420 becomes an Option S thin row of 0x00438230 (the ClearGui duplicate closes).
+- **Lander:** the first run held B1, B2 and C1 on the open NF518 claim (GOTCHAS line added).
+- **NF519 launched:** the Melee / MiniMap DeleteData and Reset rows, and the MiniMap ctor; then 0x006541D1 once B1 is committed.

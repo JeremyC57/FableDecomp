@@ -1,0 +1,5 @@
+# leaf ?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ
+# leaf ?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CListRecordWithWideStringAt24@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCListRecordWithWideStringAt24@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@UCListRecordWithWideStringAt24@@@std@@YAXPAUCListRecordWithWideStringAt24@@@Z

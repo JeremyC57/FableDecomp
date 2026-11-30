@@ -1,0 +1,12 @@
+NF518 A1 tracker expectation (stated before the run). A = fresh base (post-HP24 tree), B = overlay with CATALOG.tsv first, the 4 rows,
+SELF_SYMBOLS, TABLE_CHANGES (2 replaces, 2 deletes) and HAND_TABLE_CHANGES (1 add).
+Moves (6, all into agree_pdb):
+- 0x004439C0 split_unknown -> agree_pdb (self DeleteData<CDrawAbilityButtons>; the Destroy_004439c0 line replaced by the same name)
+- 0x004454E0 split_unknown -> agree_pdb (DeleteData<CDrawGuildSeal>)
+- 0x00444980 split_fixable -> agree_pdb (Reset<CDrawAbilityButtons>)
+- 0x00445520 split_fixable -> agree_pdb (Reset<CDrawGuildSeal>)
+- 0x00441EE0 split_fixable -> agree_pdb (the Cleanup_00441ee0 hand line deleted)
+- 0x00444ED0 split_fixable -> agree_pdb (the Cleanup_00444ed0 hand line deleted)
+No other rec changes. 0x0041C500 stays agree_pdb (the ??_E hand line is its ??_G twin, R500-4). No other @OnDie@4 row moves (the shared
+stand-in name loses two of its definers; any such move is a shared-name side effect, not evidence: HOLDS line). 0 new splits.
+agree_pdb +6.

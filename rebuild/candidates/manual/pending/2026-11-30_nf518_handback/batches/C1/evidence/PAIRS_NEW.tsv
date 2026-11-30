@@ -1,0 +1,9 @@
+address	symbol	target	class	target_self
+00438230	??$for_each@PAPAVCDrawBase@NPlayerGui@@V?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@@@YI?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@PAPAVCDrawBase@NPlayerGui@@0V0@@Z	0043f310	DEBT	??$for_each@PAPAVCGuiControl@@V?$mem_fun_t@XVCGuiControl@@@std@@@std@@YI?AV?$mem_fun_t@XVCGuiControl@@@0@PAPAVCGuiControl@@0V10@@Z
+00438230	??_9@$BA@AE	0043e420	SELF	??_9@$BA@AE
+00438230	?Clear@CSubtitleRenderer@@QAEX_N@Z	00492bab	SELF	?Clear@CSubtitleRenderer@@QAEX_N@Z
+00438230	?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ	0064528a	SELF	?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ
+00438230	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	00644644	SELF	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ
+00438230	?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ	00645821	SELF	?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
+00438230	?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	00645605	SELF	?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+00438230	?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ	0064464c	SELF	?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ

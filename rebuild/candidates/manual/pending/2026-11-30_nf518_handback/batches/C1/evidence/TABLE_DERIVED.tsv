@@ -1,0 +1,9 @@
+address	verdict	symbol	target	other_witnesses
+00438230	REPRODUCED	??$for_each@PAPAVCDrawBase@NPlayerGui@@V?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@@@YI?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@PAPAVCDrawBase@NPlayerGui@@0V0@@Z	0043f310	
+00438230	REPRODUCED	??_9@$BA@AE	0043e420	
+00438230	REPRODUCED	?Clear@CSubtitleRenderer@@QAEX_N@Z	00492bab	
+00438230	REPRODUCED	?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ	0064528a	
+00438230	REPRODUCED	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	00644644	
+00438230	REPRODUCED	?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ	00645821	
+00438230	REPRODUCED	?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	00645605	
+00438230	REPRODUCED	?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ	0064464c	

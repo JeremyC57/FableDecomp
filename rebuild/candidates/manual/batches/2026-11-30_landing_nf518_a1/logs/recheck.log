@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004439c0   RELOCATION_MATCH PASS   DeleteObject_004439c0
+00444980   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z -> 004439c0 labelled '_global::DeleteObject_004439c0'
+00444980   RELOCATION_MATCH PASS   Reset
+004454e0   RELOCATION_MATCH PASS   DeleteObject_004454e0
+00445520   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z -> 004454e0 labelled '_global::DeleteObject_004454e0'
+00445520   RELOCATION_MATCH PASS   Reset
+
+WINS: 4
+  004439c0 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z
+  00444980 RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawAbilityButtons>::?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z
+  004454e0 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z
+  00445520 RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawGuildSeal>::?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z

@@ -1,0 +1,64 @@
+## HEAD set (10 objects): 00440770/work 00655b4e/work 00443140/tc_cenB 00443bb0/tc_cenB 00444d70/tc_cenB 00646567/tc_cenB 0064da8a/tc_cenB 00440ec0/tc_cenB 004422f0/tc_cenB 006541d1/tc_cenB
+duplicates 0
+UNRESOLVED 1 ??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+UNRESOLVED 5 ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ
+UNRESOLVED 1 ?clear@CRetailTextList@NPlayerGui@@QAEXXZ
+UNRESOLVED 1 ?clear@list_T_00440ec0@std@@QAEXXZ
+UNRESOLVED 1 ?clear@list_T_004422f0@std@@QAEXXZ
+DEFINED ??$_Destroy@UCListRecordWithWideStringAt24@@@std@@YAXPAUCListRecordWithWideStringAt24@@@Z in 00440770.obj
+DEFINED ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z in 0064da8a.obj
+DEFINED ??0?$_STLP_alloc_proxy@PAU?$_List_node@VCEnginePrimitive2DText@@@std@@U12@V?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@1@PAU?$_List_node@VCEnginePrimitive2DText@@@1@@Z in 0064da8a.obj
+DEFINED ??0?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV01@@Z in 0064da8a.obj
+DEFINED ??0?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 0064da8a.obj
+DEFINED ??0?$allocator@VCEnginePrimitive2DText@@@std@@QAE@XZ in 0064da8a.obj
+DEFINED ??0?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z in 0064da8a.obj
+DEFINED ??1?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 00443140.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCEnginePrimitive2DText@@@std@@U12@V?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@2@@std@@QAE@XZ in 00443140.obj
+DEFINED ??1?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 00443140.obj
+DEFINED ??1?$allocator@VCEnginePrimitive2DText@@@std@@QAE@XZ in 0064da8a.obj
+DEFINED ??1?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 00443140.obj
+DEFINED ??1CEnginePrimitive2DText@@QAE@XZ in 006541d1.obj
+DEFINED ??1CListRecordWithWideStringAt24@@QAE@XZ in 00440770.obj
+DEFINED ??1list_T_00440ec0@std@@QAE@XZ in 00440ec0.obj
+DEFINED ??1list_T_004422f0@std@@QAE@XZ in 004422f0.obj
+DEFINED ??_GCListRecordWithWideStringAt24@@QAEPAXI@Z in 00440770.obj
+DEFINED ?allocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@IPBX@Z in 0064da8a.obj
+DEFINED ?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ in 00440770.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimitive2DText@@@2@I@Z in 00443140.obj
+DEFINED ?empty@CRetailTextList@NPlayerGui@@QBE_NXZ in 006541d1.obj
+DEFINED ?size@CRetailTextList@NPlayerGui@@QBEKXZ in 006541d1.obj
+DEFINED ?std_list_allocate_sentinel_0x34@@YIPAPAXPAPAXPAX1@Z in 00655b4e.obj
+## new set (10 objects): 00440770/work 00655b4e/work 00443140/tc_cenB 00443bb0/tc_cenB 00444d70/tc_cenB 00646567/tc_cenB 0064da8a/tc_cenB 00440ec0/tc_cenB 004422f0/tc_cenB 006541d1/tc_cenB
+duplicates 0
+UNRESOLVED 1 ??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+UNRESOLVED 1 ?clear@CRetailTextList@NPlayerGui@@QAEXXZ
+UNRESOLVED 1 ?clear@list_T_00440ec0@std@@QAEXXZ
+UNRESOLVED 1 ?clear@list_T_004422f0@std@@QAEXXZ
+DEFINED ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z in 00655b4e.obj
+DEFINED ??0?$_STLP_alloc_proxy@PAU?$_List_node@VCEnginePrimitive2DText@@@std@@U12@V?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@1@PAU?$_List_node@VCEnginePrimitive2DText@@@1@@Z in 00655b4e.obj
+DEFINED ??0?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV01@@Z in 00655b4e.obj
+DEFINED ??0?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 00655b4e.obj
+DEFINED ??0?$allocator@VCEnginePrimitive2DText@@@std@@QAE@XZ in 0064da8a.obj
+DEFINED ??0?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z in 0064da8a.obj
+DEFINED ??1?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 00443140.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCEnginePrimitive2DText@@@std@@U12@V?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@2@@std@@QAE@XZ in 00655b4e.obj
+DEFINED ??1?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 00655b4e.obj
+DEFINED ??1?$allocator@VCEnginePrimitive2DText@@@std@@QAE@XZ in 0064da8a.obj
+DEFINED ??1?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ in 00443140.obj
+DEFINED ??1CEnginePrimitive2DText@@QAE@XZ in 00440770.obj
+DEFINED ??1list_T_00440ec0@std@@QAE@XZ in 00440ec0.obj
+DEFINED ??1list_T_004422f0@std@@QAE@XZ in 004422f0.obj
+DEFINED ??_GCEnginePrimitive2DText@@QAEPAXI@Z in 00440770.obj
+DEFINED ?allocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@IPBX@Z in 00655b4e.obj
+DEFINED ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ in 00440770.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimitive2DText@@@2@I@Z in 00440770.obj
+DEFINED ?empty@CRetailTextList@NPlayerGui@@QBE_NXZ in 006541d1.obj
+DEFINED ?size@CRetailTextList@NPlayerGui@@QBEKXZ in 006541d1.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??$_Destroy@UCListRecordWithWideStringAt24@@@std@@YAXPAUCListRecordWithWideStringAt24@@@Z
+RESOLVED_TO_GONE ??1CListRecordWithWideStringAt24@@QAE@XZ
+RESOLVED_TO_GONE ??_GCListRecordWithWideStringAt24@@QAEPAXI@Z
+RESOLVED_TO_GONE ?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ
+RESOLVED_TO_GONE ?std_list_allocate_sentinel_0x34@@YIPAPAXPAPAXPAX1@Z
+NOW_RESOLVED ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ 00440770.obj
+LK_DONE

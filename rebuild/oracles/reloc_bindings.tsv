@@ -161,7 +161,7 @@ _helper_5b155a	0042a8bd	0042b44a
 ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890	00444750
 ?Destroy_004438b0@@YIXPAX@Z	004438b0	004447c0
 ?Destroy_00443980@@YIXPAX@Z	00443980	00444910
-?Destroy_004439c0@@YIXPAX@Z	004439c0	00444980
+?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z	004439c0	00444980
 ?Destroy_004439e0@@YIXPAX@Z	004439e0	004449f0
 ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z	00443aa0	00444b40
 ?Destroy_00443ac0@@YIXPAX@Z	00443ac0	00444bb0
@@ -174,7 +174,7 @@ _helper_5b155a	0042a8bd	0042b44a
 ?Destroy_00444e50@@YIXPAX@Z	00444e50	004452e0
 ?Destroy_00445350@@YIXPAX@Z	00445350	00445400
 ?Destroy_00445370@@YIXPAX@Z	00445370	00445470
-?Destroy_004454e0@@YIXPAX@Z	004454e0	00445520
+?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	004454e0	00445520
 ??_7CInputTypeBase@@6B@	01231784	004455d0
 fpair_00a03bb0	00a03bb0	00445920
 ?LowerBound@CControlsMap@@QAEPAUSControlEntry@@PBJ@Z	00447c80	00445c30
@@ -38777,10 +38777,11 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00443bb0
 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	00856240	00908a20
 ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	00444ed0	00445390
-?Cleanup_00441ee0@T@@QAEXXZ	00441ee0	004439c0
-?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	004454e0
 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0	008c74f0
 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567	0064da8a
 ??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0	00444e90
 ?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f
 ?Cleanup_00443cf0@T@@QAEXXZ	00443cf0	00445350
+??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	004439c0
+?clear@list_T_00440ec0@std@@QAEXXZ	00440770	00440ec0
+?clear@list_T_004422f0@std@@QAEXXZ	00440770	004422f0

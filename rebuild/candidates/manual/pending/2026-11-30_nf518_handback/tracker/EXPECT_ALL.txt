@@ -1,0 +1,4 @@
+NF518 combined tracker expectation (all four batches, final table form incl. HAND_TABLE_CHANGES, CATALOG.tsv first), stated before the run:
+exactly the union of EXPECT_A1 / EXPECT_B / EXPECT_C1: 6 moves into agree_pdb (0x004439C0, 0x004454E0, 0x00444980, 0x00445520,
+0x00441EE0, 0x00444ED0), 0x00655B4E split_unknown -> agree_std, 0x00440770 split_unknown with 4 spellings, 0x0041C500 a witness only;
+no other rec; 0 new splits; agree_pdb 31,976 -> 31,982, agree_std +1.

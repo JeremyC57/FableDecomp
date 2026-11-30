@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	004439c0	NF518 A1 (R495-2 / brief vftable rule): the new 0x004439C0 object emits ??_7CEnginePrimitiveHandle@@6B@ (pick-any, the table line 21029 -> 0x0122F598 already records the vftable) whose .rdata DIR32 slot 0 binds ??_E (VC7.1 weak alias of ??_G); retail 0x0122F598 slot 0 = 0x0041C500 (rtti-vtables-full.tsv); no table line records this (symbol, target) pair

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?clear@list_T_00440ec0@std@@QAEXXZ	00440770	00440ec0	NF518 B1 (R495-2 table repair): the landed row 00440ec0 binds 0x00440770 through its own stand-in (UND in its HEAD object, RELOCATION_MATCH at the retail call 0x00440ec3), which no line recorded; its element type is not provable (HOLDS), so the binding stays and the split shows
+add	?clear@list_T_004422f0@std@@QAEXXZ	00440770	004422f0	NF518 B1 (R495-2 table repair): the landed row 004422f0 binds 0x00440770 through its own stand-in (UND in its HEAD object, RELOCATION_MATCH at the retail call 0x004422f3), which no line recorded; its element type is not provable (HOLDS), so the binding stays and the split shows

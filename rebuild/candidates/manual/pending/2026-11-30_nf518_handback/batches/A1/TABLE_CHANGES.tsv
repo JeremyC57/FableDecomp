@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+replace	?Destroy_004439c0@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z	004439c0	00444980	NF518 A1: Reset<CDrawAbilityButtons> in the landed NF428 form stores the PDB DeleteData (DELETEDATA_DECL_ONLY; re-derived from the new object)
+replace	?Destroy_004454e0@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	004454e0	00445520	NF518 A1: Reset<CDrawGuildSeal> in the landed NF428 form stores the PDB DeleteData (re-derived from the new object)
+delete	?Cleanup_00441ee0@T@@QAEXXZ	00441ee0	004439c0	NF518 A1 (RHP23-1): the R495-2 hand line; the new 0x004439C0 object calls the landed ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ (re-derived GONE)
+delete	?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	004454e0	NF518 A1 (RHP23-1): the R495-2 hand line; the new 0x004454E0 object calls the landed ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ (re-derived GONE)

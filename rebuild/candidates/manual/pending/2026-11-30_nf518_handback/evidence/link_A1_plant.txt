@@ -1,0 +1,88 @@
+## HEAD set (13 objects): 004439c0/work 00444980/work 004454e0/work 00445520/work 00441ee0/tc_cenA1 00442f00/tc_cenA1 00444ed0/tc_cenA1 00445390/tc_cenA1 0043b570/tc_cenA1 004432b0/tc_defA1 0041be70/tc_defA1 0041c4a0/tc_defA1 0041c500/tc_defA1
+duplicates 2
+  DUP 0041be70.obj : warning LNK4006: "public: void __thiscall CEnginePrimitiveHandle::Clear(void)" (?Clear@CEnginePrimitiveHandle@@QAEXXZ) already defined in 004439c0.obj; second definition ignored
+  DUP 0041c4a0.obj : warning LNK4006: "public: virtual __thiscall CEnginePrimitiveHandle::~CEnginePrimitiveHandle(void)" (??1CEnginePrimitiveHandle@@UAE@XZ) already defined in 004439c0.obj; second definition ignored
+UNRESOLVED 1 ??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+DEFINED ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z in 004439c0.obj
+DEFINED ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z in 004439c0.obj
+DEFINED ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z in 004439c0.obj
+DEFINED ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z in 004439c0.obj
+DEFINED ??0?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@PAVCEnginePrimitiveHandle@@@Z in 0043b570.obj
+DEFINED ??0?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@ABV01@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0CEnginePrimitiveHandle@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ in 004439c0.obj
+DEFINED ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ in 004454e0.obj
+DEFINED ??1CEnginePrimitiveHandle@@UAE@XZ in 004439c0.obj
+DEFINED ??_7CEnginePrimitiveHandle@@6B@ in 004439c0.obj
+DEFINED ??_ECEnginePrimitiveHandle@@UAEPAXI@Z in 004439c0.obj
+DEFINED ??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z in 004439c0.obj
+DEFINED ??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z in 004454e0.obj
+DEFINED ??_GCEnginePrimitiveHandle@@UAEPAXI@Z in 004439c0.obj
+DEFINED ?Clear@CEnginePrimitiveHandle@@QAEXXZ in 004439c0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z in 004439c0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z in 004454e0.obj
+DEFINED ?MakeOne@@YAPAXXZ in 0041c500.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXXZ in 00444980.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXXZ in 00445520.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z in 00444980.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z in 00445520.obj
+DEFINED ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z in 004439c0.obj
+## new set (14 objects): 004439c0/work 00444980/work 004454e0/work 00445520/work 00441ee0/tc_cenA1 00442f00/tc_cenA1 00444ed0/tc_cenA1 00445390/tc_cenA1 0043b570/tc_cenA1 004432b0/tc_defA1 0041be70/tc_defA1 0041c4a0/tc_defA1 0041c500/tc_defA1 d/plant_A1
+duplicates 6
+  DUP 0041be70.obj : warning LNK4006: "public: void __thiscall CEnginePrimitiveHandle::Clear(void)" (?Clear@CEnginePrimitiveHandle@@QAEXXZ) already defined in 004439c0.obj; second definition ignored
+  DUP 0041c4a0.obj : warning LNK4006: "public: virtual __thiscall CEnginePrimitiveHandle::~CEnginePrimitiveHandle(void)" (??1CEnginePrimitiveHandle@@UAE@XZ) already defined in 004439c0.obj; second definition ignored
+  DUP  warning LNK4006: "public: static void __fastcall CCountedPointer<class NPlayerGui::CDrawAbilityButtons>::DeleteData(void *)" (?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z) already defined in 004439c0.obj; second definition ignored
+  DUP copy.obj : warning LNK4006: "public: static void __fastcall CCountedPointer<class NPlayerGui::CDrawGuildSeal>::DeleteData(void *)" (?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z) already defined in 004454e0.obj; second definition ignored
+  DUP edPointer<class NPlayerGui::CDrawAbilityButtons>::Reset(class NPlayerGui::CDrawAbilityButtons *)" (?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z) already defined in 00444980.obj; second definition ignored
+  DUP id __thiscall CCountedPointer<class NPlayerGui::CDrawGuildSeal>::Reset(class NPlayerGui::CDrawGuildSeal *)" (?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z) already defined in 00445520.obj; second definition ignored
+UNRESOLVED 1 ??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+DEFINED ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z in 004439c0.obj
+DEFINED ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z in 004439c0.obj
+DEFINED ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z in 004439c0.obj
+DEFINED ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z in 004439c0.obj
+DEFINED ??0?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@PAVCEnginePrimitiveHandle@@@Z in 0043b570.obj
+DEFINED ??0?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@ABV01@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0CEnginePrimitiveHandle@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 004439c0.obj
+DEFINED ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ in 004439c0.obj
+DEFINED ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ in 004454e0.obj
+DEFINED ??1CEnginePrimitiveHandle@@UAE@XZ in 004439c0.obj
+DEFINED ??_7CEnginePrimitiveHandle@@6B@ in 004439c0.obj
+DEFINED ??_ECEnginePrimitiveHandle@@UAEPAXI@Z in 004439c0.obj
+DEFINED ??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z in 004439c0.obj
+DEFINED ??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z in 004454e0.obj
+DEFINED ??_GCEnginePrimitiveHandle@@UAEPAXI@Z in 004439c0.obj
+DEFINED ?Clear@CEnginePrimitiveHandle@@QAEXXZ in 004439c0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z in 004439c0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z in 004454e0.obj
+DEFINED ?MakeOne@@YAPAXXZ in 0041c500.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXXZ in 00444980.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXXZ in 00445520.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z in 00444980.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z in 00445520.obj
+DEFINED ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z in 004439c0.obj
+## diff HEAD -> new
+LK_DONE

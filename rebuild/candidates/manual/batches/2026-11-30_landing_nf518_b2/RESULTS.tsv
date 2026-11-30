@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00655b4e	ACCEPT	?std_list_allocate_sentinel_0x34@@YIPAPAXPAPAXPAX1@Z	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	NF518 B2 (F517-2): stand-in self -> the STLport explicit instantiation of the _List_base<CEnginePrimitive2DText> ctor, the spelling 0x0064DA8A binds here (its pick-any copy EQ 27); agree_std

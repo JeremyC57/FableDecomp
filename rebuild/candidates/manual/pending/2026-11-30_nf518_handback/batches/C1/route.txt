@@ -1,0 +1,3 @@
+C1 (NF518 item 3, F516-2 / HOLDS line 88): 0x0043E420 (??_9@$BA@AE, the vcall{0} thunk) becomes an Option S thin row of 0x00438230
+(CPlayerGui::ClearGui, player_gui.obj); the owner gains only comment lines (a full // Leaf: line, which s_unit_check needs, and the owner
+note). Run with OVL_INC=work/ovl_C1/include (the new owner at ../src/compiled/...) on the new-side vland / strict / strict-leaf only.

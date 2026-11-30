@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00438230	ACCEPT	?ClearGui@CPlayerGui@@QAEXXZ	?ClearGui@CPlayerGui@@QAEXXZ	C1 Option S owner (self unchanged): comment-only edit, a full // Leaf: line (s_unit_check needs it) and the owner note; object identical HEAD v new
+0043e420	ACCEPT	??_9@$BA@AE	??_9@$BA@AE	C1 Option S thin row of 0x00438230 (kind S; F516-2 / HOLDS 88): the copy of the owner TU text replaced by its include; leaf the vcall{0} thunk; the ?ClearGui link duplicate goes

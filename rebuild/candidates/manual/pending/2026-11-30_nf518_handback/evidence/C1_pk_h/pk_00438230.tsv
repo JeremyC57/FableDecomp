@@ -1,0 +1,4 @@
+# leaf ?ClearGui@CPlayerGui@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@QAE@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+EQ	EQ	0043e420	a,b,o	pickany	4	4	y	y	??_9@$BA@AE
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$mem_fun@XVCDrawBase@NPlayerGui@@@@YA?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@P8CDrawBase@NPlayerGui@@AEXXZ@Z

@@ -1,0 +1,5 @@
+004439c0 _global::DeleteObject_004439c0 RELOCATION_MATCH
+OK   00441ee0 +8     split_fixable    ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ   [landed: ?Cleanup_00441ee0@T@@QAEXXZ]
+OK   004439c0 self   split_fixable    ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_004439c0@@YIXPAX@Z]
+OK   00bfe9bc +e     agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

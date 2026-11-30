@@ -1,0 +1,11 @@
+NF518 B1 / B2 tracker expectation (stated before the run). A = the post-HP24 base, B = overlay with each batch's CATALOG.tsv first, the row,
+SELF_SYMBOLS and HAND_TABLE_CHANGES.
+- B2 (0x00655B4E): split_unknown (2 spellings) -> agree_std (1 spelling: the STLport ctor, self + 0x0064DA8A's line). No other rec.
+- B1 (0x00440770): a NARROWING, not agree_std. The stand-in self spelling goes; 0x006541D1 still binds ?clear@CRetailTextList@NPlayerGui@@
+  (its row-local list model; a port, not this unit). With the two R495-2 hand lines (0x00440EC0 / 0x004422F0 bind 0x00440770 through
+  their own stand-ins ?clear@list_T_00440ec0@std@@QAEXXZ / ?clear@list_T_004422f0@std@@QAEXXZ, element type unprovable: HOLDS), the
+  address stays split_unknown, its spellings {std clear (self, 0x00443140, 0x00646567), CRetailTextList (0x006541D1), list_T_00440ec0,
+  list_T_004422f0}: 3 -> 4, the stand-in self replaced by the std name and two hidden binders made visible. Without the hand lines
+  (control run): split_unknown, 3 -> 2 spellings.
+- 0x00440EC0 / 0x004422F0 / 0x006541D1 recs: no status change (the hand lines are their callee bindings, not their selves).
+- 0 new splits (no address moves from agree_* to split). agree_pdb unchanged; agree_std +1 (0x00655B4E).

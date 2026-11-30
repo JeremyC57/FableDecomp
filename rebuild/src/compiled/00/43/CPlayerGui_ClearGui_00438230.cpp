@@ -1,4 +1,7 @@
 // CPlayerGui::ClearGui() -- clear the health, stamina, ability-button, quick-access and melee-effect displays, stop every illustrator drawing and clear it, then clear the subtitles
+// Leaf: ?ClearGui@CPlayerGui@@QAEXXZ
+// Option S owner (NF518, F516-2): this TU also emits the CDrawBase::Clear vcall thunk ??_9@$BA@AE, retail 0x0043E420, whose thin row
+//   00/43/NPlayerGuiCDrawBase_vcall0_0043e420.cpp includes this file.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438230, length 133 bytes.
 // Callees: the five draw classes' clear methods (0x00644644, 0x0064464C, 0x0064528A, 0x00645605, 0x00645821: ecx-adjusting
 // thunks, manifest labels are STL noise), for_each<CDrawBase**, mem_fun_t> @ 0x0043F310 (`__fastcall`, functor result in

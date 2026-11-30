@@ -1,0 +1,1 @@
+00655b4e	BAD	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z -> none	00655b4e	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

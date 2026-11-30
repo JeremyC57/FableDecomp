@@ -1,0 +1,15 @@
+ <??_GX@@QAEPAXI@Z>:
+ pushl %esi
+ movl %ecx, %esi
+ leal 0x24(%esi), %ecx
+ calll 0xb <??_GX@@QAEPAXI@Z+0xb>
+ IMAGE_REL_I386_REL32 ??1CWideString@@QAE@XZ
+ testb $0x1, 0x8(%esp)
+ je 0x1b <??_GX@@QAEPAXI@Z+0x1b>
+ pushl %esi
+ calll 0x18 <??_GX@@QAEPAXI@Z+0x18>
+ IMAGE_REL_I386_REL32 ??3@YAXPAX@Z
+ addl $0x4, %esp
+ movl %esi, %eax
+ popl %esi
+ retl $0x4

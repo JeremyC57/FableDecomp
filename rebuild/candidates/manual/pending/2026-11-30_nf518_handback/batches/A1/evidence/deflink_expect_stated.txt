@@ -1,0 +1,16 @@
+A1 definer link (RHP8-6), stated before the run (NF518, 2026-11-30).
+Set (one object per TU, unchanged on both sides except the 4 unit objects): the 4 unit objects (HEAD work/wd_A1h, new work/wd_A1n) +
+the landed definers of every landed self the new objects gain (0x0041BE70 ?Clear@CEnginePrimitiveHandle, 0x0041C4A0 ??1CEnginePrimitiveHandle,
+0x0041C500 ??_GCEnginePrimitiveHandle, 0x00441EE0 ??1CDrawAbilityButtons, 0x00442F00 ??_GCDrawAbilityButtons, 0x00444ED0 ??1CDrawGuildSeal,
+0x00445390 ??_GCDrawGuildSeal) + the census emitters of the new names (0x0043B570; the four drawer-pair rows again) + 0x004432B0 (the
+~deque the GuildSeal DeleteData binds as UND). Census objects: work/tc_cenA1/wd, work/tc_defA1/wd.
+strongdefs505: HEAD unit objects 1 each (@OnDie@4 twice: 0x004439C0 and 0x004454E0; the two stand-in Resets); new 0 each (explicit
+instantiations are pick-any); 0x0041BE70 / 0x0041C4A0 1 each (Clear, ??1CEnginePrimitiveHandle), 0x0041C500 1 (?MakeOne@@YAPAXXZ),
+0x0043B570 2 (its ctor, PeekGuiDef), the others 0.
+Expected duplicated names: HEAD {@OnDie@4 (strong v strong), ?Clear@CEnginePrimitiveHandle, ??1CEnginePrimitiveHandle (strong landed rows v
+the pick-any copies 0x00441EE0 / 0x00442F00 / 0x0043B570 carry: HEAD debt, as J1)} -> new {?Clear@CEnginePrimitiveHandle,
+??1CEnginePrimitiveHandle} (0x004439C0's new object adds one more pick-any copy of each, so their LNK4006 count may rise by the
+link-order artifact J1 described, but no new NAME is duplicated). @OnDie@4 RESOLVED_TO_GONE; the 6 stand-in UNDs (Cleanup_00441ee0 /
+_00444ed0, Destroy_004439c0 / _004454e0 -- the last two were defined at HEAD, so they go) gone; no new unresolved name.
+Plant (work/plantA1/plant_a1.obj: four strong explicit specializations, strongdefs505 = 4, clang PASS first): exactly +4 duplicates, on
+DeleteData<AB>, DeleteData<GS>, Reset<AB>, Reset<GS>.

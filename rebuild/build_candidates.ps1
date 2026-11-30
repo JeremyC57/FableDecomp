@@ -93075,7 +93075,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004454e0'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CDrawGuildSeal>'
         Source = '00/44/CTCMapwho_OnDie_004454e0.cpp'
         TestSource = '00/44/CTCMapwho_OnDie_004454e0_test.cpp'
         PassPattern = 'PASS_004454e0'
@@ -93258,7 +93258,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004439c0'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CDrawAbilityButtons>'
         Source = '00/44/CTCMapwho_OnDie_004439c0.cpp'
         TestSource = '00/44/CTCMapwho_OnDie_004439c0_test.cpp'
         PassPattern = 'PASS_004439c0'
@@ -125870,7 +125870,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655b4e'
-        Module = '_global'
+        Module = 'std::_List_base<CEnginePrimitive2DText>'
         Source = '00/65/global_stdlistallocatesentinel0x34_00655b4e.cpp'
         TestSource = '00/65/global_stdlistallocatesentinel0x34_00655b4e_test.cpp'
         PassPattern = 'CIRCULARINIT_00655b4e_PASS'
@@ -260240,7 +260240,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440770'
-        Module = 'std::_List_base<CListRecordWithWideStringAt24>'
+        Module = 'std::_List_base<CEnginePrimitive2DText>'
         Source = '00/44/stdListbaseCListRecordWithWideStringAt24_clear_00440770.cpp'
         TestSource = '00/44/stdListbaseCListRecordWithWideStringAt24_clear_00440770_test.cpp'
         PassPattern = '00440770_TEST PASS'

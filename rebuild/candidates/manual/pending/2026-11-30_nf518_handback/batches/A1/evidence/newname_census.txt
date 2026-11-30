@@ -1,0 +1,5 @@
+conflicts=0 of 4; includers=0
+004439c0	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z	UNREAD 2539 sources
+00444980	?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z	UNREAD 1661 sources
+004454e0	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	UNREAD 2539 sources
+00445520	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z	UNREAD 1661 sources

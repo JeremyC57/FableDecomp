@@ -1,0 +1,4 @@
+E3 tracker dry run, expectation written before the run (A = tree after HP21, B = overlay with batches/E3):
+- exactly 1 move: 0x0056FAD7 agree_unverified -> agree_pdb (self ?OpenInventory@CTCInventoryExperience@@UAEXXZ, Ego_r + FableWin).
+- 0x00859EF0 does not move: the UAE line is rewitnessed to the held 0x008C74F0 (still binds it), and the oal_sub / FableBase stand-in
+  binders remain. 0x00906380 / 0x00908A20 / 0x00908B50 selves are unchanged. 0 new splits; agree_pdb 31,942 -> 31,943.

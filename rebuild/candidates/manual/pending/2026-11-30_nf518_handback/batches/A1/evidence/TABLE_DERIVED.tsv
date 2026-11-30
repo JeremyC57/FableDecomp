@@ -1,0 +1,15 @@
+address	verdict	symbol	target	other_witnesses
+004439c0	GONE	?Cleanup_00441ee0@T@@QAEXXZ	00441ee0	
+004439c0	sidecar	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	00441ee0	00442f00
+004439c0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444980	GONE	?Destroy_004439c0@@YIXPAX@Z	004439c0	
+00444980	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00444980	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444980	add	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z	004439c0	
+004454e0	GONE	?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	
+004454e0	sidecar	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	00444ed0	00445390
+004454e0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445520	GONE	?Destroy_004454e0@@YIXPAX@Z	004454e0	
+00445520	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00445520	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445520	add	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	004454e0	

@@ -1,0 +1,4 @@
+004439c0	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z
+00444980	?Reset@CCountedPointer_004439c0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z
+004454e0	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z
+00445520	?Reset@CCountedPointer_004454e0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z

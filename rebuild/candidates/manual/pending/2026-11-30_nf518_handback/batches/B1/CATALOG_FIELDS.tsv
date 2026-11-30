@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+B1	00440770	Module	std::_List_base<CListRecordWithWideStringAt24>	std::_List_base<CEnginePrimitive2DText>	RHP6-7 relabel to the real instantiation; source file keeps its name

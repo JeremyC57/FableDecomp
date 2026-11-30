@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+00655b4e	2	0	FAIL X self   split_unknown    ?std_list_allocate_sentinel_X@@YIPAPAXPAPAXPAX1@Z   [landed: ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimit | FAIL LOCAL_CLASS CircularNode_00655b4e: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE

@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawStamina (engine/NPlayerGui_CDrawStamina.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawAbilityButtons (engine/NPlayerGui_CDrawAbilityButtons.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawMeleeActionButtonEffects (engine/NPlayerGui_CDrawMeleeActionButtonEffects.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+00438230   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00438230   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00438230   RELOCATION_MATCH PASS   ClearGui
+
+WINS: 1
+  00438230 RELOCATION_MATCH CPlayerGui::?ClearGui@CPlayerGui@@QAEXXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0043e420   WARN STANDIN_LEAF ??_9@$BA@AE (catalog NPlayerGui::CDrawBase::vcall{0}; names another function)
+0043e420   MATCH            PASS   vcall{0}
+
+WINS: 1
+  0043e420 MATCH NPlayerGui::CDrawBase::??_9@$BA@AE

@@ -1,0 +1,7 @@
+status changes: {('split_fixable', 'agree_pdb'): 2}
+   006923a0 split_fixable -> agree_pdb
+   00856240 split_fixable -> agree_pdb
+full rec diff: changed recs 3
+  006923a0 split_fixable -> agree_pdb | ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ (008c74f0,self)
+  00856240 split_fixable -> agree_pdb | ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ (00908a20,self)
+  00859ef0 split_fixable -> split_fixable | ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ (00923cd0,self) || ?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z (008bedc0) || @FableBas

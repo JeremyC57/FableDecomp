@@ -1,0 +1,3 @@
+line	address	note
+88	0043e420 00438230	NF518 C1: 0x0043E420 is now an Option S thin row of 0x00438230; the ?ClearGui link duplicate goes 1 -> 0
+89	00440770	NF518 B1 NARROWS it (the stand-in self is now the std spelling); keep the line, reworded to the remaining binders (0x006541D1, F518-1; 0x00440EC0 / 0x004422F0, HOLDS.tsv), not closed

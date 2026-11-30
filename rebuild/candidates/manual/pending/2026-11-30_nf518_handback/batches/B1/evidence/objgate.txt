@@ -1,0 +1,8 @@
+##### 00440770 NOT_EQ sections=5 renames=?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ -> ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ
+  DROPPED ('COMDAT', '??$_Destroy@UCListRecordWithWideStringAt24@@@std@@YAXPAUCListRecordWithWideStringAt24@@@Z', '.text')
+  ADDED ('COMDAT', '??1CEnginePrimitive2DText@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??1CListRecordWithWideStringAt24@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??_GCEnginePrimitive2DText@@QAEPAXI@Z', '.text')
+  DROPPED ('COMDAT', '??_GCListRecordWithWideStringAt24@@QAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '?deallocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimitive2DText@@@2@I@Z', '.text')
+  DEF delta -['??$_Destroy@UCListRecordWithWideStringAt24@@@std@@YAXPAUCListRecordWithWideStringAt24@@@Z', '??1CListRecordWithWideStringAt24@@QAE@XZ', '??_GCListRecordWithWideStringAt24@@QAEPAXI@Z'] +['??1CEnginePrimitive2DText@@QAE@XZ', '??_GCEnginePrimitive2DText@@QAEPAXI@Z', '?deallocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimitive2DText@@@2@I@Z']

@@ -1,0 +1,9 @@
+## HEAD set (1 objects): 00440770/work
+duplicates 0
+DEFINED ?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ in 00440770.obj
+## new set (1 objects): 00440770/work
+duplicates 0
+DEFINED ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ in 00440770.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ
+LK_DONE

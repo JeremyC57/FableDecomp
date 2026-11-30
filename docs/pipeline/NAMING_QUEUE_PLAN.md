@@ -200,7 +200,8 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | HP23 | header lane / 3 | 3 (net, after two R495-2 splits) | CTCPhysicsStandard force helpers (F514-5); AbilityButtons + GuildSeal pairs on implicit-dtor opt-ins; row-local ~deque declaration (RHP23-2) |
 | 2026-11-30 | NF517 | 8 / 9 / 12 | 9 | 0x008C74F0 GetTrollBattle copy EQ (route b) + Option S letters (RHP18-4 lifted, R517-1 debt); CDraw2DText ctor on its header; 2DText / QAI DeleteData + Reset |
 | 2026-11-30 | HP24 | header lane / 3 | 3 (net, after the R495-2 repairs) | CDrawMeleeActionButtonEffects pair (HP24 opt-in); MiniMap pair on CDrawMiniMap.h _TYPED_PASS26 (RHP24-2), 0x00442610 closes; `??_7` census partial (1,200 rows) |
-| next | NF519 | 8 / 9 / 12 | - | Melee / MiniMap DeleteData + Reset (0x00443AA0, 0x00445350, 0x00445400, Melee Reset); 0x0064E83F ctor onto _TYPED_PASS26 (both slots), delete the v00 and Cleanup_ hand lines |
+| 2026-11-30 | NF518 | 8 / 9 / 12 | 6 (+1 agree_std, +1 narrowing) | AbilityButtons / GuildSeal DeleteData + Reset (both drawer `??1` close); 0x00440770 std self (R518-1 / R518-2); 0x00655B4E agree_std; 0x0043E420 Option S thin row of 0x00438230 |
+| running | NF519 | 8 / 9 / 12 | - | Melee / MiniMap DeleteData + Reset (0x00443AA0, 0x00445350, 0x00445400, Melee Reset); 0x0064E83F ctor onto _TYPED_PASS26 (both slots), delete the v00 and Cleanup_ hand lines |
 | next | slot derive | tools | - | mechanical `??_7` slot derive in the witness tool (RHP24 census: the table never recorded vftable slots), piloted on HP24's 1,200 objects; state the before / after agree_pdb in HANDOFF before applying; 4,676 slots name a symbol other than the target's self |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved

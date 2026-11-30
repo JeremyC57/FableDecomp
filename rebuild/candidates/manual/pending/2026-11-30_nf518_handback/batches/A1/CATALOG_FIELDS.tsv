@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+A1	004439c0	Module	_global	CCountedPointer<NPlayerGui::CDrawAbilityButtons>	RHP6-7 relabel to the real class (as 0x00443890 / 0x00443520 / 0x00443820); source file keeps its name
+A1	004454e0	Module	_global	CCountedPointer<NPlayerGui::CDrawGuildSeal>	RHP6-7 relabel to the real class (as 0x00443890 / 0x00443520 / 0x00443820); source file keeps its name

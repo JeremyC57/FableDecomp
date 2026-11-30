@@ -1,0 +1,5 @@
+NF518 C1 tracker expectation (stated before the run). A = the post-HP24 base (work/trk_A1_A), B = overlay with the two C1 rows (no
+catalog line, no table change, no SELF_SYMBOLS change: both selves unchanged).
+- 0 status moves: 0x00438230 stays agree_pdb (?ClearGui@CPlayerGui@@QAEXXZ), 0x0043E420 stays agree_std (??_9@$BA@AE, witness 0x00438230 +
+  self). No rec changes at all (no hash-keyed list names either row, so the changed row_sha1 moves nothing). 0 new splits.
+The unit's gain is link hygiene (the ?ClearGui duplicate), not a tracker move.

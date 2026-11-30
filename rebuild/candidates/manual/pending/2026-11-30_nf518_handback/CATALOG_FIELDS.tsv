@@ -1,0 +1,5 @@
+batch	address	field	catalog_now	catalog_new	note
+A1	004439c0	Module	_global	CCountedPointer<NPlayerGui::CDrawAbilityButtons>	RHP6-7 relabel to the real class (as 0x00443890 / 0x00443520 / 0x00443820); source file keeps its name
+A1	004454e0	Module	_global	CCountedPointer<NPlayerGui::CDrawGuildSeal>	RHP6-7 relabel to the real class (as 0x00443890 / 0x00443520 / 0x00443820); source file keeps its name
+B1	00440770	Module	std::_List_base<CListRecordWithWideStringAt24>	std::_List_base<CEnginePrimitive2DText>	RHP6-7 relabel to the real instantiation; source file keeps its name
+B2	00655b4e	Module	_global	std::_List_base<CEnginePrimitive2DText>	RHP6-7 relabel to the real instantiation; source file keeps its name

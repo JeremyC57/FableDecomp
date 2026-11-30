@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00440770   WARN STANDIN_LEAF ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ (catalog CGuiControlTreePane::SortTreeRecursively; names another function)
+00440770   RELOCATION_MATCH PASS   SortTreeRecursively
+
+WINS: 1
+  00440770 RELOCATION_MATCH std::_List_base<CListRecordWithWideStringAt24>::?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ

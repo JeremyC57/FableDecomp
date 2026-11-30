@@ -1,0 +1,3 @@
+batch	address	old_label	new_label	note
+A1	004439c0	_global::DeleteObject_004439c0	CCountedPointer<NPlayerGui::CDrawAbilityButtons>::DeleteData	auto-re-candidates.tsv name relabel (RHP7-7: applied before the tracker compare), the NF517 J1 0x00443890 form; with the Module relabel in CATALOG_FIELDS.tsv
+A1	004454e0	_global::DeleteObject_004454e0	CCountedPointer<NPlayerGui::CDrawGuildSeal>::DeleteData	auto-re-candidates.tsv name relabel (RHP7-7: applied before the tracker compare), the NF517 J1 0x00443890 form; with the Module relabel in CATALOG_FIELDS.tsv

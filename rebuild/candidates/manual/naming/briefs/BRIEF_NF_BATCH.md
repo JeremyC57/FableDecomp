@@ -1169,3 +1169,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     The plan item is a mechanical slot derive in the witness tool, piloted on HP24's 1,200 objects. The before / after agree_pdb count
     goes in HANDOFF before it is applied, because the 4,676 slots whose symbol differs from the target's self are splits the tracker
     cannot see today.
+- **NF518 (2026-11-30; coordinator via the advisor):**
+  - **R518-1:** a compiler-generated pick-any helper (`??_G<element>`, `??1<element>`) that follows its element class's rename in a
+    self respell is not a new definer, and is accepted with a DEBT line. Check first how the PDB sets spell the element's destructor.
+    If a PDB spells it virtual, or a known retail address reads the copy NEQ and leaf-referenced, the row is a hold. NOADDR means
+    unchecked, not clean. (0x00440770's `??_GCEnginePrimitive2DText`; FableWin spells `??1CEnginePrimitive2DText@@QAE@XZ`.)
+  - **R518-2:** a binding that landed objects already carry but the table never recorded gets its R495-2 hand line, even when it raises
+    a split's spelling count. The README states both counts (the respell alone, and with the repair). (0x00440EC0 / 0x004422F0's
+    `list_T_` clear -> 0x00440770: 4 spellings, split_unknown either way.)
+  - **land_scripted holds a row whose address appears in an open COORDINATION_CLAIMS line.** Set the agent's claim to done before
+    running the lander. (B1, B2 and C1 held "open claim" on the first run; A1's addresses were not in the claim text.)

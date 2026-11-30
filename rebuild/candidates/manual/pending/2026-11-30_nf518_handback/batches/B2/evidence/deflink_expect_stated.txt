@@ -1,0 +1,11 @@
+B1 + B2 definer link (RHP8-6), stated before the run (NF518). One link per side over both units (they share the class and every binder).
+Set: the two unit objects (HEAD work/wd_B1h / wd_B2h, new wd_B1n / wd_B2n) + every landed row that names / binds a new self (census
+work/tc_cenB: 0x00443140, 0x00443BB0, 0x00444D70, 0x00646567, 0x0064DA8A) + the other binders of the two addresses (0x00440EC0, 0x004422F0,
+0x006541D1). No new self is a landed Leaf elsewhere (rec dump).
+strongdefs505: HEAD 0x00440770 0 (its stand-in clear is an explicit instantiation, pick-any), HEAD 0x00655B4E 1 (the stand-in
+std_list_allocate_sentinel_0x34); new 0 / 0 (explicit instantiations, pick-any); 0x00646567 / 0x0064DA8A / 0x00440EC0 / 0x004422F0 /
+0x006541D1 1 each (their own selves, all distinct), the other three 0.
+Expected: HEAD 0 duplicates -> new 0 (0x0064DA8A's pick-any EQ copy of the std ctor and the new 0x00655B4E's pick-any definition are both
+pick-any: no LNK4006); the std clear and ctor UNDs of the binders resolve on the new side (clear was unresolved at HEAD in this set:
+0x00440770's HEAD object defines only the stand-in); no new unresolved name. Plant (work/plantB/plant_b.cpp: a full class specialization with two out-of-class (strong) member definitions; a first try with member
+specializations emitted nothing (strongdefs 0) and was replaced before the run; strongdefs505 = 2, clang PASS first): exactly +2 duplicates, on the std clear and the std ctor.

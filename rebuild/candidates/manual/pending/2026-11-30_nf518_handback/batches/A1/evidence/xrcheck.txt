@@ -1,0 +1,8 @@
+004439c0	BAD	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z -> none	004439c0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004439c0	OK	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ -> 00441ee0	00441ee0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444980	BAD	?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z -> none	00444980	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444980	OK	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z -> 004439c0	004439c0
+004454e0	BAD	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z -> none	004454e0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004454e0	OK	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ -> 00444ed0	00444ed0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445520	BAD	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z -> none	00445520	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445520	OK	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z -> 004454e0	004454e0

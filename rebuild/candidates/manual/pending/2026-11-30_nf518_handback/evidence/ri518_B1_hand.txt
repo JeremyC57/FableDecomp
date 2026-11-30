@@ -1,0 +1,6 @@
+00440ec0 leaf ??1list_T_00440ec0@std@@ hard 0 warn 1
+  DISP32 ?clear@list_T_00440ec0@std@@QAEXXZ -> 00440770
+  DISP32 _free -> 00bfea14
+004422f0 leaf ??1list_T_004422f0@std@@ hard 0 warn 1
+  DISP32 ?clear@list_T_004422f0@std@@QAEXXZ -> 00440770
+  DISP32 _free -> 00bfea14

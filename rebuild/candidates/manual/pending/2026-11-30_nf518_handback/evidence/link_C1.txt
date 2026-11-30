@@ -1,0 +1,8 @@
+## HEAD set (2 objects): 00438230/work 0043e420/work
+duplicates 1
+  DUP 0043e420.obj : warning LNK4006: "public: void __thiscall CPlayerGui::ClearGui(void)" (?ClearGui@CPlayerGui@@QAEXXZ) already defined in 00438230.obj; second definition ignored
+## new set (2 objects): 00438230/work 0043e420/work
+duplicates 1
+  DUP 0043e420.obj : warning LNK4006: "public: void __thiscall CPlayerGui::ClearGui(void)" (?ClearGui@CPlayerGui@@QAEXXZ) already defined in 00438230.obj; second definition ignored
+## diff HEAD -> new
+LK_DONE

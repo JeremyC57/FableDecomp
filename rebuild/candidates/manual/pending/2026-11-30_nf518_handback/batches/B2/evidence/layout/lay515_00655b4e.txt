@@ -1,0 +1,2 @@
+00655b4e CircularNode_00655b4e -> std::_List_base<CEnginePrimitive2DText, std::allocator<CEnginePrimitive2DText> >: HEAD sizeof 8 vfptr False fields 2 | new sizeof 4 vfptr False fields 1 
+common named fields 0, moved 0: 

@@ -1,0 +1,3 @@
+NF518 locks (2026-11-30): claimed 004439c0 00444980 004454e0 00445520 (A1), 00440770 00655b4e (B1 / B2), 00438230 0043e420 (C1).
+All eight RELEASED at hand-back (lock.sh NF518 <addr> release). No other lock taken; no COORD / HP24 / HP25 row touched (0x0043B570 only
+compiled read-only for the A1 census and definer link).

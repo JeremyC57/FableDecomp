@@ -1,0 +1,1 @@
+00440770	NOT_EQ	DROPPED ('COMDAT', '??$_Destroy@UCListRecordWithWideStringAt24@@@std@@YAXPAUCListRecordWithWideStringAt24@@@Z', '.text'); ADDED ('COMDAT', '??1CEnginePrimitive2DText@@QAE@XZ', '.text'); DROPPED ('COMDAT', '??1CListRecordWithWideStringAt24@@QAE@XZ', '.text'); ADDED ('COMDAT', '??_GCEnginePrimitive2DT

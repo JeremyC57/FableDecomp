@@ -1,0 +1,14 @@
+symbol	status	addresses	locked_not_compiled
+?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z	TOO_MANY	2539 sources	
+?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	TOO_MANY	2539 sources	
+?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z	TOO_MANY	1661 sources	
+?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z	TOO_MANY	1661 sources	
+@OnDie@4	TOO_MANY	223 sources	
+??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	REFS	00442f00,00441ee0,0043b570	
+??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	REFS	00445390,00444ed0,0043b570	
+?Cleanup_00441ee0@T@@QAEXXZ	REFS	004439c0	
+?Cleanup_00444ed0@T@@QAEXXZ	REFS	004454e0	
+?Destroy_004439c0@@YIXPAX@Z	REFS	00444980	
+?Destroy_004454e0@@YIXPAX@Z	REFS	00445520	
+?Reset@CCountedPointer_004439c0@@QAEXPAX@Z	REFS	00444980	
+?Reset@CCountedPointer_004454e0@@QAEXPAX@Z	REFS	00445520	
