@@ -1,0 +1,4 @@
+graded False ?GetAddr@T@@QAEPAUSub@@XZ -> ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?GetAddr@T@@QAEPAUSub@@XZ strong/code -> -
+DEF ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - -> strong/code

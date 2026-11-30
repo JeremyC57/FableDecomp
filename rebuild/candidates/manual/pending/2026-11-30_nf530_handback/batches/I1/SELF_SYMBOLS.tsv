@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	current_line
+0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	MATCH	?Delete@CIVCountedPointeeBase@@UBEXXZ	-
+004303e0	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	MATCH	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	004303e0 | ?GetAddr@T@@QAEPAUSub@@XZ | MATCH | GetPSubDefInfoMap
+009ad4a0	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	009ad4a0 | ?GetPSubDefInfo@CParentDefClassBase@@QBEPBUCSubDefInfo@@ABVCCharString@@@Z | RELOCATION_MATCH | GetPSubDefInfo
+009ad510	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	009ad510 | ?GetPSubDefInfo@CParentDefClassBase@@QAEPAUCSubDefInfo@@ABVCCharString@@@Z | RELOCATION_MATCH | GetPSubDefInfo

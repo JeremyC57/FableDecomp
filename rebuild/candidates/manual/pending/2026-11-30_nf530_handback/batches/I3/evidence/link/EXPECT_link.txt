@@ -1,0 +1,7 @@
+NF530 I3 definer link, stated before the run (RHP8-6, R504-8).
+X = the emitter HEAD object 0x00458C4A (??_GCMeleeCombatAbilityDef; it already defines ??1CMeleeCombatAbilityDef@@UAE@XZ pick-any, pk EQ
+0x00458C66). gained.txt has no :self hit (no landed row's self is a symbol the I3 object gains), so X has no further object.
+unit: X + HEAD object v X + new object: expected added duplicates 0 (the leaf and every gained STL copy are pick-any COMDATs).
+control: X + new v X + new + a byte copy of 0x00458C66's new object: expected exactly +1 duplicate, the strong anonymous-namespace
+harness ?EmitCMeleeCombatAbilityDefDestructor@?A0x...@@YAXPAVCMeleeCombatAbilityDef@@@Z (the leaf itself is pick-any, so the plant
+proves the link reads this object's strong symbols, not the leaf).

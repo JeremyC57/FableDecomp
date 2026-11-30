@@ -403,7 +403,7 @@ _FreeThing@4	00451b82	00453630
 ??_7CHeroCombatDef@@6B@	01234cf4	00458aa7
 ??1CHeroAbilityStatPackage@@QAE@XZ	00451763	00458b9d
 ??1CHeroAbilityStatWeight@@QAE@XZ	004517a4	00458b9d
-@AssassinRush_Sub0x68_Method@4	00451763	00458c66
+??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ	00451763	00458c66
 ??_7CMeleeCombatKnockdownEffects@@6B@	01234dc4	00458c87
 ??_7CThingShotDef@@6B@	01234e2c	00458d3f
 ??_7CCreatureAbilityDef@@6B@	01234f24	0045933d
@@ -3980,8 +3980,8 @@ __imp__GetForegroundWindow@0	01440378	009a57b0
 ?Erase@CRetailTree_erase009aa830@@QAEXPAUnode@1@@Z	009aa830	009a7b70
 ?Erase@CRetailTree_erase009aa880@@QAEXPAUnode@1@@Z	009aa880	009ab7c0
 ?LowerBound@CFactionMap@@QAEPAUSEntry@1@PBK@Z	009b2290	009ad2e0
-?LowerBound@CSubDefInfoMap@@QBEPBUCSubDefPair@@PBK@Z	009b2130	009ad4a0
-?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z	009b20d0	009ad510
+?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z	009b2130	009ad4a0
+?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z	009b20d0	009b0170
 ?LinearInsert_009b46b0@@YIXPAUSElement8@@0U1@USCompare@@@Z	009b46b0	009b56f0
 ??$__copy@PAUSElement12@@PAU1@H@std@@YIPAUSElement12@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z	009b1620	009b5f30
 ?Erase@CRetailTree_erase009b40f0@@QAEXPAUnode@1@@Z	009b40f0	009b6010
@@ -40726,3 +40726,8 @@ __purecall	00bfea08	00418b7a
 ??_ECAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z	0090109e	0090107a
 ??_ECAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z	00901aad	00901a89
 ??_ECSystemFont@@UAEPAXI@Z	00a0a920	00a0afe0
+?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z	009b20d0	009ad510
+?Delete@CIVCountedPointeeBase@@UBEXXZ	0042d930	00456851
+?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	004303e0	00456851
+?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	009ad4a0	00456851
+?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	009ad510	00456851

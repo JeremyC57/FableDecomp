@@ -1,0 +1,14 @@
+== HEAD CIVCountedPointeeBase
+         0 | class CIVCountedPointeeBase
+         0 |   void * __vftable
+         4 |   unsigned long IVRefCount
+           | [sizeof=8, align=1,
+           |  nvsize=8, nvalign=1]
+
+== NEW
+         0 | class CIVCountedPointeeBase
+         0 |   (CIVCountedPointeeBase vftable pointer)
+         4 |   unsigned long IVRefCount
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0042d930   MATCH            PASS   Delete
+004303e0   MATCH            PASS   GetPSubDefInfoMap
+009ad4a0   RELOCATION_MATCH PASS   GetPSubDefInfo
+009ad510   RELOCATION_MATCH PASS   GetPSubDefInfo
+
+WINS: 4
+  0042d930 MATCH CIVCountedPointeeBase::?Delete@CIVCountedPointeeBase@@UBEXXZ
+  004303e0 MATCH CParentDefClassBase::?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+  009ad4a0 RELOCATION_MATCH CParentDefClassBase::?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+  009ad510 RELOCATION_MATCH CParentDefClassBase::?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z

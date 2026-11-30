@@ -1,0 +1,58 @@
+== HEAD CMeleeCombatAbilityDef
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF530/batches/I3/evidence/layout/_lay_00458c66_H.cpp:41:39: error: use of undeclared identifier 'CMeleeCombatAbilityDef'
+== NEW
+         0 | class CMeleeCombatAbilityDef
+         0 |   class CParentDefClassBase (primary base)
+         0 |     class CDefClassBase (primary base)
+         0 |       class CDefPointeeBase (primary base)
+         0 |         class CResource (primary base)
+         0 |           class CIVCountedPointeeBase (primary base)
+         0 |             (CIVCountedPointeeBase vftable pointer)
+         4 |             unsigned long IVRefCount
+         8 |           CResourceList * ResourceList
+        12 |           CResource * PrevResource
+        16 |           CResource * NextResource
+        20 |           unsigned long ResourceSize
+        24 |           unsigned long LastUsedFrame
+        28 |       CDefinitionManager * PDefManager
+        32 |       unsigned long GlobalIndex
+    36:0-0 |       unsigned char Setup
+    36:1-1 |       unsigned char Template
+    36:2-2 |       unsigned char DefaultValsApplied
+        37 |     long InstantiationName_TablePos
+        41 |     unsigned char[16] SubDefInfoMap
+        60 |   class CDefString FlourishAnimName
+        60 |     long TablePos
+        64 |   class CDefString FlourishResponseAnimName
+        64 |     long TablePos
+        68 |   float DamageMultiplier
+        72 |   _Bool Flourish
+        73 |   _Bool BlockCounter
+        76 |   long AbilityButtonGraphicOverride
+        80 |   class std::vector<enum EWeaponClass> ValidWeaponClasses
+        80 |     class std::_Vector_base<enum EWeaponClass, class std::allocator<enum EWeaponClass> > (base)
+        80 |       enum EWeaponClass * _M_start
+        84 |       enum EWeaponClass * _M_finish
+        88 |       class std::_STLP_alloc_proxy<enum EWeaponClass *, enum EWeaponClass, class std::allocator<enum EWeaponClass> > _M_end_of_storage
+        88 |         class std::allocator<enum EWeaponClass> (base) (empty)
+        88 |         enum EWeaponClass * _M_data
+        92 |   _Bool Decapitate
+        96 |   long KnockDownEffects
+       100 |   _Bool EvadeAllHits
+       101 |   _Bool CauseRecoil
+       104 |   class CHeroAbilityStatPackage StatsNeeded
+       104 |     class std::map<enum EHeroTrainableStatType, long> StatThresholds
+       104 |       class std::_Rb_tree<enum EHeroTrainableStatType, struct std::pair<const enum EHeroTrainableStatType, long>, struct std::_Select1st<struct std::pair<const enum EHeroTrainableStatType, long> >, struct std::less<enum EHeroTrainableStatType>, class std::allocator<struct std::pair<const enum EHeroTrainableStatType, long> > > _M_t
+       104 |         struct std::_Rb_tree_base<struct std::pair<const enum EHeroTrainableStatType, long>, class std::allocator<struct std::pair<const enum EHeroTrainableStatType, long> > > (base)
+       104 |           class std::_STLP_alloc_proxy<struct std::_Rb_tree_node<struct std::pair<const enum EHeroTrainableStatType, long> > *, struct std::_Rb_tree_node<struct std::pair<const enum EHeroTrainableStatType, long> >, class std::allocator<struct std::_Rb_tree_node<struct std::pair<const enum EHeroTrainableStatType, long> > > > _M_header
+       104 |             class std::allocator<struct std::_Rb_tree_node<struct std::pair<const enum EHeroTrainableStatType, long> > > (base) (empty)
+       104 |             struct std::_Rb_tree_node<struct std::pair<const enum EHeroTrainableStatType, long> > * _M_data
+       108 |         size_t _M_node_count
+       112 |         struct std::less<enum EHeroTrainableStatType> _M_key_compare (empty)
+       112 |           struct std::binary_function<enum EHeroTrainableStatType, enum EHeroTrainableStatType, _Bool> (base) (empty)
+       116 |   long ComboMultiplierLowerBound
+       120 |   long ComboMultiplierUpperBound
+           | [sizeof=124, align=4,
+           |  nvsize=124, nvalign=4]
+

@@ -116,6 +116,7 @@ address	set	witnessed_by_other_row	symbol
 0042d246	fablewin	y	??A?$map@JW4EEngine2DLayer@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJW4EEngine2DLayer@@@std@@@3@@std@@QAEAAW4EEngine2DLayer@@ABJ@Z
 0042d28b	fablewin	y	??0?$map@VCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAE@XZ
 0042d910	fablewin	n	??0CDefPointeeBase@@QAE@XZ
+0042d930	fablewin	y	?Delete@CIVCountedPointeeBase@@UBEXXZ
 0042d940	fablewin	y	?UnloadResource@CResource@@UAE_NXZ
 0042d950	fablewin	y	?IsResourceLoaded@CResource@@UBE_NXZ
 0042d960	fablewin	y	?OnResourceLoaded@CResource@@UAEXXZ

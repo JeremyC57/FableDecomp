@@ -1,0 +1,6 @@
+009ad4a0 CParentDefClassBase::GetPSubDefInfo RELOCATION_MATCH
+OK   004014a0 +29    agree_pdb        ?Calc@CCRC@@SIKKPBXK@Z
+OK   009ad4a0 self   agree_pdb        ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+FAIL 009b2130 +3e    split_unknown    ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z   [landed: ?LowerBound@CSubDefInfoMap@@QBEPBUCSubDefPair@@PBK@Z]
+OK   0129aaf4 +1b    split_fixable    ?NullChar@CCharString@@1DB   [landed: ?CUnprovenGlobal_0129aaf4@@3QBDB,?Empty@NErase005dcf70@@3QBDB,?EmptyString@@3PADA,?EmptyString@X_009eb590@@3QBDB,?NullChar@CCharString@@2DB,?g_CCharStringEmptyT]
+NAME_GATE FAIL (1)

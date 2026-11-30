@@ -1,0 +1,9 @@
+address	from	to
+0042d930	rtti_identified (@CIVCountedPointeeBase_Delete@4, 1 spelling)	agree_pdb (?Delete@CIVCountedPointeeBase@@UBEXXZ, 1 spelling; FableWin.pdb only: one-PDB name)
+004303e0	rtti_identified (?GetAddr@T@@QAEPAUSub@@XZ, 1 spelling)	agree_pdb (?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@...@@XZ, 1 spelling)
+009ad4a0	rtti_identified (stand-in QBE self, 1 spelling)	agree_pdb (?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z, 1 spelling)
+009ad510	rtti_identified (stand-in QAE self, 1 spelling)	agree_pdb (?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z, 1 spelling)
+009b2130	split_unknown (2 spellings: self + the 0x009AD4A0 stand-in binding)	1 spelling (the self, now also the 0x009AD4A0 binding): leaves the split statuses (its STLport pointer-iterator spelling is in no PDB set, so not agree_pdb)
+009b20d0	split_unknown (2 spellings)	split_unknown (2 spellings: self, also bound by 0x009AD510 now; the stand-in kept by 0x009B0170): CHANGED witnesses only
+00458c66	split_fixable (2 spellings: stand-in self + ??1CMeleeCombatAbilityDef bound by 0x00458C4A)	agree_pdb (??1CMeleeCombatAbilityDef@@UAE@XZ, 1 spelling)
+00451763	split_fixable (3 spellings)	split_fixable (3 spellings: @AssassinRush_Sub0x68_Method@4 replaced by the STLport _Rb_tree destructor spelling; RULINGS_NEEDED NF530-1)

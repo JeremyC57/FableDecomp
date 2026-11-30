@@ -1,0 +1,19 @@
+graded False ?GetPSubDefInfo@CParentDefClassBase@@QAEPAUCSubDefInfo@@ABVCCharString@@@Z -> ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 98 98
+DEF ??_C@_00CNPNBAHC@?$AA@ pickany/data -> -
+DEF ?Find@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z - -> pickany/code
+DEF ?Find@CSubDefInfoMap@@QAEPAUCSubDefPair@@K@Z pickany/code -> -
+DEF ?GetAsCharArray@CCharString@@QBEPBDXZ - -> pickany/code
+DEF ?GetLength@?$CBasicString@D@@QBEKXZ - -> pickany/code
+DEF ?GetLength@CCharString@@QBEJXZ - -> pickany/code
+DEF ?GetLength@CCharString@@QBEKXZ pickany/code -> -
+DEF ?GetPString@CCharString@@QBEPBDXZ pickany/code -> -
+DEF ?GetPSubDefInfo@CParentDefClassBase@@QAEPAUCSubDefInfo@@ABVCCharString@@@Z strong/code -> -
+DEF ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - -> strong/code
+DEF ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z - -> pickany/code
+DEF ?PeekData@?$CBasicString@D@@QBEPBDXZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ - -> pickany/code
+DEF ?end@CSubDefInfoMap@@QAEPAUCSubDefPair@@XZ pickany/code -> -
+UND ?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z head -
+UND ?NullChar@CCharString@@1DB - new

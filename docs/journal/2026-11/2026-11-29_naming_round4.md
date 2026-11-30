@@ -938,3 +938,6 @@ The owner restated the rule: two naming agents. HP32 was stopped at its start an
 
 **NF528 landed** (2026-11-30, NF528-1..3): 16 rows; agree_pdb 32,092 -> 32,108, with land_all.sh run end to end. P1's opt-in pool gave
 15 of 161 and is exhausted. NF530 replaced NF528 on the slot-named self respells.
+
+**NF530 landed** (2026-11-30, NF530-1..7): 5 rows from about 49 screened; agree_pdb 32,108 -> 32,113. Item 2 (copy harness) gave 0.
+The owner's order: "once naming only work is done, do the rest".

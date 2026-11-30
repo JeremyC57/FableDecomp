@@ -1,0 +1,8 @@
+NF530 I3 table re-derive: grade_src (witness501s, reloc_identity differential + absolute, data included) HEAD (h_I3) v new (g_I3)
+== 00458c66  HEAD RELOCATION_MATCH ?CTCAssassinRush_FinishMove@@YIXPAVCTCAssassinRush@@@Z  ->  NEW RELOCATION_MATCH ??1CMeleeCombatAbilityDef@@UAE@XZ
+  HEAD pair ??1CParentDefClassBase@@UAE@XZ -> 00430300 : table witness 004573fd
+  HEAD pair @AssassinRush_Sub0x68_Method@4 -> 00451763 : table witness 00458c66
+  HEAD pair _free -> 00bfea14 : table witness 00408900
+  NEW pair ??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ -> 00451763 : table MISSING
+  NEW pair ??1CParentDefClassBase@@UAE@XZ -> 00430300 : table witness 004573fd
+  NEW pair _free -> 00bfea14 : table witness 00408900

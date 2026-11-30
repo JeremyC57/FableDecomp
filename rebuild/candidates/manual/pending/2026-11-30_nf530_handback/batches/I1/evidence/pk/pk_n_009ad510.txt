@@ -1,0 +1,9 @@
+# leaf ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ
+EQ        EQ                 00403a00 b,o      pickany     11 leaf=n reach=n ?GetLength@CCharString@@QBEJXZ
+EQ        EQ                 00403a10 b,o      pickany     15 leaf=n reach=n ?GetAsCharArray@CCharString@@QBEPBDXZ
+EQ        EQ                 009b20d0 a,o      pickany     82 leaf=y reach=y ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ?Find@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z

@@ -1,0 +1,11 @@
+NF530 I1 old-spelling census (R522-6 / R522-8 / NF514; sources and fresh HEAD objects)
+- @CIVCountedPointeeBase_Delete@4 (0x0042D930 self): named by its own source only (rebuild/src, rebuild/tests, rebuild/oracles); no table, self_symbols or descriptive line.
+- ?GetAddr@T@@QAEPAUSub@@XZ (0x004303E0 self): a shared generic stand-in, the own self of 20+ other landed gapscan rows at their own addresses
+  (self_symbols); no reloc_bindings line names it. The respell drops only 0x004303E0's self_symbols line (replaced in SELF_SYMBOLS.tsv).
+- ?GetPSubDefInfo@CParentDefClassBase@@QBE.../QAE...@@ABVCCharString@@@Z (0x009AD4A0 / 0x009AD510 selves): own sources only; no table line.
+- ?LowerBound@CSubDefInfoMap@@QBEPBUCSubDefPair@@PBK@Z (0x009B2130 stand-in): every landed source naming CSubDefInfoMap (12, unbounded grep)
+  compiled fresh (work/cen_I1, VC7.1): no object other than 0x009AD4A0's emits it -> TABLE replace.
+- ?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z (0x009B20D0 stand-in): still emitted (U) by 0x009B0170 (RemoveSubDef) -> kept,
+  rewitnessed to 0x009B0170 (HAND). pk_all --leaf on that object: census/pk_009b0170.txt (leaf source_a=yes; the stand-in is undefined there, no copy).
+- New spellings (R508-2, sources): ?Delete@CIVCountedPointeeBase@@UBEXXZ / ?GetPSubDefInfoMap@... / ?GetPSubDefInfo@...UBE / UAE are declared by
+  engine/CIVCountedPointeeBase.h / engine/CParentDefClassBase.h; definer link: no other object defines them (unit 0 duplicates).

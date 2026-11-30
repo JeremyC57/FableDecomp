@@ -1,0 +1,11 @@
+NF530 I1 proposed-table slot check (witness501s derive on the fresh HEAD 0x00456851 slots, rv/work/cw_I1/xr):
+prop (table = the u_I1 tracker sandbox's reloc_bindings, i.e. HEAD + TABLE_CHANGES + HAND; rec = u_I1): every I1 pair same_witness, self:
+  0042d930 same_witness self
+  009ad4a0 same_witness self
+  009ad510 same_witness self
+  004303e0 same_witness self
+plant (the same table with the 0x0042D930 and 0x009AD4A0 lines' symbols replaced by ?PLANT_NF530_n@@3HA; rec = base1): exactly those 2 read missing:
+  0042d930 missing other_spelling
+  009ad4a0 missing other_spelling
+  009ad510 same_witness other_spelling
+  004303e0 same_witness other_spelling

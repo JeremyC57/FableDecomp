@@ -1,0 +1,15 @@
+009ad4a0 CParentDefClassBase::GetPSubDefInfo RELOCATION_MATCH
+OK   004014a0 +29    agree_pdb        ?Calc@CCRC@@SIKKPBXK@Z
+FAIL 009ad4a0 self   agree_unverified ?GetPSubDefInfo@CParentDefClassBase@@QBEPBUCSubDefInfo@@ABVCCharString@@@Z
+FAIL 009b2130 +3e    split_unknown    ?LowerBound@CSubDefInfoMap@@QBEPBUCSubDefPair@@PBK@Z   [landed: ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@AB]
+FAIL SHARED_HEADER_AVAILABLE (row) CCRC: #include "engine/CCRC.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParentDefClassBase: #include "engine/CParentDefClassBase.h"
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSubDefInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSubDefPair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CKeyPairCompareLess: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS __true_type: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS random_access_iterator_tag: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSubDefInfoMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

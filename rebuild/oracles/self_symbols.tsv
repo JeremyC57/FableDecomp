@@ -456,7 +456,7 @@ address	symbol	status	leaf_given
 004303b0	?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ	MATCH	GetInstantiationName
 004303c0	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z	MATCH	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z
 004303d0	?IsParentDef@CParentDefClassBase@@UBE_NXZ	MATCH	?IsParentDef@CParentDefClassBase@@UBE_NXZ
-004303e0	?GetAddr@T@@QAEPAUSub@@XZ	MATCH	GetPSubDefInfoMap
+004303e0	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	MATCH	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
 004303f0	?CMemoryBlock_Destructor@CMemoryBlockOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CMemoryBlock_Destructor
 00430480	?ScalarDeletingDestructor@CControlsDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004308f0	?GetSizeofClass@CUIMiscThingsDef@@QAEHXZ	MATCH	GetSizeofClass
@@ -1329,7 +1329,7 @@ address	symbol	status	leaf_given
 00458c19	??0CMeleeCombatAbilityDef@@QAE@XZ	RELOCATION_MATCH	??0CMeleeCombatAbilityDef
 00458c46	?CMeleeCombatAbilityDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 00458c4a	??_GCMeleeCombatAbilityDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMeleeCombatAbilityDef@@UAEPAXI@Z
-00458c66	?CTCAssassinRush_FinishMove@@YIXPAVCTCAssassinRush@@@Z	RELOCATION_MATCH	FinishMove
+00458c66	??1CMeleeCombatAbilityDef@@UAE@XZ	RELOCATION_MATCH	??1CMeleeCombatAbilityDef@@UAE@XZ
 00458c99	?CMeleeCombatKnockdownEffects_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 00458d23	?CMeleeCombatKnockdownEffects_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00458d3f	??0CThingShotDef@@QAE@XZ	RELOCATION_MATCH	??0CThingShotDef@
@@ -17687,8 +17687,8 @@ address	symbol	status	leaf_given
 009ad2e0	?FindFactionBySymbolName@CFactionDatabase@@QAEPAUCCountedPointer_CFaction@@ABVCCharString@@@Z	RELOCATION_MATCH	FindFactionBySymbolName
 009ad350	?FindMapValueAt78@CUnattributed_009ad350@@QAEPAXK@Z	RELOCATION_MATCH	FindMapValueAt78
 009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetDefGlobalIndexFromName
-009ad4a0	?GetPSubDefInfo@CParentDefClassBase@@QBEPBUCSubDefInfo@@ABVCCharString@@@Z	RELOCATION_MATCH	GetPSubDefInfo
-009ad510	?GetPSubDefInfo@CParentDefClassBase@@QAEPAUCSubDefInfo@@ABVCCharString@@@Z	RELOCATION_MATCH	GetPSubDefInfo
+009ad4a0	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+009ad510	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
 009ad580	?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPDefClassInfo@CDefinitionManager@@
 009ad9e0	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	RELOCATION_MATCH	GetPDefFromGlobalIndex
 009ada10	?GetPDefFromGlobalIndex_b@CDefinitionManager@@QAE?AUCDefPointer_CDefClassBase@@J@Z	RELOCATION_MATCH	GetPDefFromGlobalIndex
@@ -28689,3 +28689,4 @@ address	symbol	status	leaf_given
 004b6aa0	??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
 009a6b70	??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
 004784e4	?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z
+0042d930	?Delete@CIVCountedPointeeBase@@UBEXXZ	MATCH	?Delete@CIVCountedPointeeBase@@UBEXXZ

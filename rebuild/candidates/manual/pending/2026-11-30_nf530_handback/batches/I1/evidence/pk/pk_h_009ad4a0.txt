@@ -1,0 +1,5 @@
+# leaf ?GetPSubDefInfo@CParentDefClassBase@@QBEPBUCSubDefInfo@@ABVCCharString@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?GetLength@CCharString@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GetPString@CCharString@@QBEPBDXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CSubDefInfoMap@@QBEPBUCSubDefPair@@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?Find@CSubDefInfoMap@@QBEPBUCSubDefPair@@K@Z

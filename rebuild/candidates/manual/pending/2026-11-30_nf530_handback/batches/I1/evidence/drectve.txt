@@ -1,0 +1,4 @@
+0042d930 drectve EQUAL
+004303e0 drectve EQUAL
+009ad4a0 drectve EQUAL
+009ad510 drectve EQUAL

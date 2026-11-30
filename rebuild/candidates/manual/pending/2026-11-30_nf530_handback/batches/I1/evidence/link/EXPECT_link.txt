@@ -1,0 +1,10 @@
+NF530 I1 definer link (run 3; run 2 failed to compile: CCRC undeclared without the GETCRC opt-in, engine/CCRC.h now included), stated before the run (RHP8-6, R504-8).
+Run 1 (work/I1_run1_evidence/link) read 2 added duplicates: ?GetCRC@CCharString@@QBEKXZ, pick-any in 0x009AD4A0 / 0x009AD510's objects
+(FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE) v strong in the landed 0x00404310. Run 3 writes the CRC out (CCRC::Calc(0, GetAsCharArray(),
+GetLength())), so no I1 object defines GetCRC.
+X = the emitter HEAD object 0x00456851 + the HEAD objects of every landed row whose self / self_leaf is a symbol an I1 object gains
+(gained.txt :self hits; expected 0x009B2130 and 0x009B20D0, the CVectorMap LowerBound explicit-instantiation rows), each once.
+unit: X + HEAD objects of the 4 rows v X + new objects: expected added duplicates 0 (run 1 showed the LowerBound explicit
+instantiations link beside the rows' pick-any copies with no duplicate).
+control: X + new v X + new + a byte copy of 0x009AD4A0's new object: expected exactly +1 duplicate, the strong
+?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z.

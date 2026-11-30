@@ -1,0 +1,4 @@
+graded False @CIVCountedPointeeBase_Delete@4 -> ?Delete@CIVCountedPointeeBase@@UBEXXZ
+leaf_raw_equal True leaf_masked_equal True 11 11
+DEF ?Delete@CIVCountedPointeeBase@@UBEXXZ - -> strong/code
+DEF @CIVCountedPointeeBase_Delete@4 strong/code -> -

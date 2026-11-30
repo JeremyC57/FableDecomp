@@ -1,0 +1,5 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 8 objects, duplicates 1 
+  DUP ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z plant_009ad4a0.obj 009ad4a0.obj;
+## added by set 1: 1
+  NEWDUP ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z plant_009ad4a0.obj 009ad4a0.obj;

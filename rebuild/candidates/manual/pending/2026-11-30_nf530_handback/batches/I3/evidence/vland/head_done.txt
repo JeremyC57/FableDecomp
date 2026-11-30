@@ -1,0 +1,2 @@
+00458c66 rc=0 00458c66   HEADER_POLICY    -      ~CMeleeCombatAbilityDef
+ALLDONE

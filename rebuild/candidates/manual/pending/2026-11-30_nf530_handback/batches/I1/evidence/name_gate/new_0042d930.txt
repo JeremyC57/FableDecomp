@@ -1,0 +1,3 @@
+0042d930 CIVCountedPointeeBase::Delete MATCH
+OK   0042d930 self   agree_pdb        ?Delete@CIVCountedPointeeBase@@UBEXXZ
+NAME_GATE PASS

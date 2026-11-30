@@ -1,0 +1,7 @@
+00458c66 CMeleeCombatAbilityDef::~CMeleeCombatAbilityDef RELOCATION_MATCH
+OK   00430300 +1d    agree_pdb        ??1CParentDefClassBase@@UAE@XZ
+FAIL 00451763 +7     split_fixable    @AssassinRush_Sub0x68_Method@4   [landed: ??1CHeroAbilityStatPackage@@QAE@XZ]
+FAIL 00458c66 self   split_fixable    ?CTCAssassinRush_FinishMove@@YIXPAVCTCAssassinRush@@@Z   [landed: ??1CMeleeCombatAbilityDef@@UAE@XZ]
+OK   00bfea14 +14    agree_std        _free
+FAIL SHARED_HEADER_AVAILABLE (row) CTCAssassinRush: #include "engine/CTCAssassinRush.h"
+NAME_GATE FAIL (3)

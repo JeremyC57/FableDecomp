@@ -1,0 +1,7 @@
+NF530 I3 old-spelling census (R522-6 / R522-8 / NF514)
+- ?CTCAssassinRush_FinishMove@@YIXPAVCTCAssassinRush@@@Z (0x00458C66 self): its own source, its own HEAD test (replaced by tests/00458c66_test.cpp)
+  and its self_symbols line (replaced); rebuild/tests/00/45/CTCAssassinRush_FinishMove_00455dff_test.cpp is 0x00455DFF's own self-contained test
+  (it defines its own function of that name; not linked with this row). No reloc_bindings line names it.
+- @AssassinRush_Sub0x68_Method@4 (callee stand-in -> 0x00451763, witness 00458c66): named by this row's source and its table line only -> TABLE replace.
+- New self ??1CMeleeCombatAbilityDef@@UAE@XZ: already bound by the landed 0x00458C4A (table) whose object defines the same pick-any copy (pk EQ
+  0x00458C66); definer link X = that object: 0 duplicates.

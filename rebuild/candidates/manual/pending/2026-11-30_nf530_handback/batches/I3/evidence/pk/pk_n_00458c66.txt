@@ -1,0 +1,22 @@
+# leaf ??1CMeleeCombatAbilityDef@@UAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__false_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@I@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@W4EWeaponClass@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ?deallocate@?$allocator@W4EWeaponClass@@@std@@QAEXPAW4EWeaponClass@@I@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@YAXPAU?$pair@$$CBW4EHeroTrainableStatType@@J@0@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@W4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@std@@@2@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAW4EWeaponClass@@W41@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ
+EQ        EQ                 004506c0 a2       pickany     45 leaf=n reach=y ?_M_erase@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0ABU__false_type@0@@Z
+EQ        EQ                 00450e92 a2,b,o   pickany     41 leaf=n reach=y ?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Vector_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAW4EWeaponClass@@W41@@std@@YAXPAW4EWeaponClass@@00@Z
+EQ        EQ                 00451763 a        pickany     23 leaf=y reach=y ??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAW4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@0@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ
+NEQ       NEQ                00451763 b,o      pickany      5 leaf=n reach=n ??1CHeroAbilityStatPackage@@QAE@XZ
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?EmitCMeleeCombatAbilityDefDestructor@?A0xf1063790@@YAXPAVCMeleeCombatAbilityDef@@@Z

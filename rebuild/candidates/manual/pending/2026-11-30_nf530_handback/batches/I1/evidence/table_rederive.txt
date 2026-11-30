@@ -1,0 +1,15 @@
+NF530 I1 table re-derive: grade_src (witness501s, reloc_identity differential + absolute, data included) HEAD (h_I1) v new (g_I1)
+== 0042d930  HEAD MATCH @CIVCountedPointeeBase_Delete@4  ->  NEW MATCH ?Delete@CIVCountedPointeeBase@@UBEXXZ
+== 004303e0  HEAD MATCH ?GetAddr@T@@QAEPAUSub@@XZ  ->  NEW MATCH ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+== 009ad4a0  HEAD RELOCATION_MATCH ?GetPSubDefInfo@CParentDefClassBase@@QBEPBUCSubDefInfo@@ABVCCharString@@@Z  ->  NEW RELOCATION_MATCH ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+  HEAD pair ?Calc@CCRC@@SIKKPBXK@Z -> 004014a0 : table witness 004023f0
+  HEAD pair ?LowerBound@CSubDefInfoMap@@QBEPBUCSubDefPair@@PBK@Z -> 009b2130 : table witness 009ad4a0
+  NEW pair ?Calc@CCRC@@SIKKPBXK@Z -> 004014a0 : table witness 004023f0
+  NEW pair ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z -> 009b2130 : table MISSING
+  NEW pair ?NullChar@CCharString@@1DB -> 0129aaf4 : table witness 00ae8d50
+== 009ad510  HEAD RELOCATION_MATCH ?GetPSubDefInfo@CParentDefClassBase@@QAEPAUCSubDefInfo@@ABVCCharString@@@Z  ->  NEW RELOCATION_MATCH ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
+  HEAD pair ?Calc@CCRC@@SIKKPBXK@Z -> 004014a0 : table witness 004023f0
+  HEAD pair ?LowerBound@CSubDefInfoMap@@QAEPAUCSubDefPair@@PBK@Z -> 009b20d0 : table witness 009ad510
+  NEW pair ?Calc@CCRC@@SIKKPBXK@Z -> 004014a0 : table witness 004023f0
+  NEW pair ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z -> 009b20d0 : table MISSING
+  NEW pair ?NullChar@CCharString@@1DB -> 0129aaf4 : table witness 00ae8d50

@@ -1,0 +1,20 @@
+0042d930.obj GAINED ?Delete@CIVCountedPointeeBase@@UBEXXZ -
+004303e0.obj GAINED ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ -
+009ad4a0.obj GAINED ?Find@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z -
+009ad4a0.obj GAINED ?GetAsCharArray@CCharString@@QBEPBDXZ 00403a10:binding
+009ad4a0.obj GAINED ?GetLength@?$CBasicString@D@@QBEKXZ -
+009ad4a0.obj GAINED ?GetLength@CCharString@@QBEJXZ 00403a00:binding
+009ad4a0.obj GAINED ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z -
+009ad4a0.obj GAINED ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z 009b2130:binding 009b2130:self_leaf
+009ad4a0.obj GAINED ?PeekData@?$CBasicString@D@@QBEPBDXZ -
+009ad4a0.obj GAINED ?begin@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ -
+009ad4a0.obj GAINED ?end@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QBEPBU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ -
+009ad510.obj GAINED ?Find@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z -
+009ad510.obj GAINED ?GetAsCharArray@CCharString@@QBEPBDXZ 00403a10:binding
+009ad510.obj GAINED ?GetLength@?$CBasicString@D@@QBEKXZ -
+009ad510.obj GAINED ?GetLength@CCharString@@QBEJXZ 00403a00:binding
+009ad510.obj GAINED ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z -
+009ad510.obj GAINED ?LowerBound@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ABK@Z 009b20d0:binding 009b20d0:self_leaf
+009ad510.obj GAINED ?PeekData@?$CBasicString@D@@QBEPBDXZ -
+009ad510.obj GAINED ?begin@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ -
+009ad510.obj GAINED ?end@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@XZ -

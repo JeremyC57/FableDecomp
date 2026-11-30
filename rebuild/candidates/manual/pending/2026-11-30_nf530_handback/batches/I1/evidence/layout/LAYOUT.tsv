@@ -1,0 +1,4 @@
+0042d930	DIFF	CIVCountedPointeeBase	8	8	
+004303e0	NO_DUMP	CParentDefClassBase	?	57	a32d96bb1c2d/scratchpad/w22/agentNF530/batches/I1/evidence/layout/_lay_004303e0_H.cpp:11:39: error: use of undeclared identifier 'CParentDefClassBase'
+009ad4a0	DIFF	CParentDefClassBase	57	57	
+009ad510	DIFF	CParentDefClassBase	57	57	

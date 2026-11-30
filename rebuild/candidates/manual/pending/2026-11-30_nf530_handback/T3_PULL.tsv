@@ -1,0 +1,2 @@
+source	address	unit	action	note
+nf298	0x00451763	00458c66	close	answered by I3 (subject to RULINGS_NEEDED NF530-1): the queue line flags the free extern "C" @AssassinRush_Sub0x68_Method@4 stand-in for the ~CHeroAbilityStatPackage member call; I3 drops that stand-in (TABLE replace): the row now calls the StatsNeeded member destructor through the header class, spelled as VC7.1 emits it (??1?$_Rb_tree<EHeroTrainableStatType,...>, pk EQ 0x00451763). If NF530-1 holds I3, restore the line (R505-1).
