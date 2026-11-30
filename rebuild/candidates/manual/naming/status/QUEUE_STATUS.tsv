@@ -1091,7 +1091,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1099	mig2	0067c980	?Copy@CBlurredAttitudesDef@@QAEXPBVCDefClassBase@@@Z	no_binding	
 1100	mig2	00430370	??0CDefClassBase@@QAE@XZ	partial	??0CParentDefClassBase@@QAE@XZ
 1101	mig2	00430300	??1CParentDefClassBase@@QAE@XZ	open	??1CParentDefClassBase@@UAE@XZ
-1102	mig2	00431ed0	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z;	open	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z || ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z || ?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z || ?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z || ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z || @BaseCopy@12
+1102	mig2	00431ed0	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z;	open	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z || ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z || ?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z || ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z || @BaseCopy@12
 1103	mig2	0046ee98	??0CParentDefClassBase@N004ebdf1@@QAE@ABU01@@Z	partial	??0CParentDefClassBase || ??0CParentDefClassBase@@QAE@ABV0@@Z
 1107	582	00d7c470	?PlayCutscene@CQ_HeroSoulsThunderScript@NScript@@QAEXVCCharString@@@Z	closed	
 1108	582	00d872d0	?PlayCutscene@CQ_HeroSoulsGuildmasterScript@NScript@@QAEXVCCharString@@@Z	closed	
@@ -10748,7 +10748,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13598	nf351	00e1a870	?Init@CQ_WizardBattleScript@NScript@@UAEXXZ	no_binding	
 13602	nf355	00454b4c	??1CThingBaseDef@@UAE@XZ	partial	?CThingBuildingDef_Destruct@@YIXPAX@Z || ?CThingMarkerDef_Destruct@@YIXPAX@Z || ?CThingPhysicalSwitchDef_Destruct@@YIXPAX@Z || ?Dest_val@@YIXPAUPair@@@Z
 13603	nf355	00455ef0	??0CThingNoiseDef@@QAE@XZ	closed	
-13604	nf355	00463923	?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z	no_binding	
+13604	nf355	00463923	?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z	closed	
 13605	nf355	0045c5c1	?Alloc@CThingNoiseDef@@SIPAVCDefClassBase@@XZ	closed	
 13606	nf355	0044c1bb	??0CTCNoiseDef@@QAE@XZ	closed	
 13611	nf366	00447d90	?Reset@?$CCountedPointer@$$CBVCInputTypeBase@@@@QAEXPBVCInputTypeBase@@@Z	closed	

@@ -1,0 +1,4 @@
+0052e860 NUISystem::CComponent::SetPosition MATCH
+OK   0052e860 self   agree_pdb        ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+NAME_GATE FAIL (1)

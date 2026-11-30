@@ -1,0 +1,2 @@
+008db030	H copies=18 neq=1 | N copies=18 neq=1	OK	leaf ??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z
+00991c10	H copies=14 neq=0 | N copies=14 neq=0	OK	leaf ?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z

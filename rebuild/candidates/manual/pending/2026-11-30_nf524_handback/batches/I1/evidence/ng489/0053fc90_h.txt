@@ -1,0 +1,10 @@
+0053fc90 NUISystem::CViewport::ClearHandle MATCH
+FAIL 0053fc90 self   agree_unverified ?ClearHandle@CViewport@NUISystem@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePersistentPrimitiveBase: #include "engine/CEnginePersistentPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePersistentPrimitiveBase: #include "engine/CEnginePersistentPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL LOCAL_CLASS CViewport: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

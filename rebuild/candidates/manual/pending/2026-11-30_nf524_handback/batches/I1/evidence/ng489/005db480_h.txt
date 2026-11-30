@@ -1,0 +1,8 @@
+005db480 CAnimComponentStrikeSpeedMultiplier::TransferBinaryOut RELOCATION_MATCH
+FAIL 005db480 self   agree_unverified ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@QAEXPAVCDataOutputStream@@@Z
+FAIL 00993ee0 +9     split_fixable    ?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z   [landed: ?WriteFloat@CDataOutputStream@@QAEXM@Z]
+FAIL RELOC_NAME: ?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z -> 00993ee0 labelled 'CDataOutputStream::WriteFloat'
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentStrikeSpeedMultiplier: #include "engine/CAnimComponentStrikeSpeedMultiplier.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDataOutputStream: #include "engine/CDataOutputStream.h"
+NAME_GATE FAIL (6)

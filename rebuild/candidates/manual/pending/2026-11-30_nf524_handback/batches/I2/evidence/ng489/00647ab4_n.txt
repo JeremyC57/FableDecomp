@@ -1,0 +1,53 @@
+00647ab4 NPlayerGui::CDrawHealth::Draw RELOCATION_MATCH
+OK   00405f00 +449   agree_pdb        ?GFIntToWideString@@YI?AVCWideString@@J@Z
+OK   00410de0 +177   agree_pdb        ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+OK   0041beb0 +5e2   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z
+OK   00434840 +13c   split_fixable    ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z   [landed: ?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z]
+OK   00434870 +15e   agree_pdb        ?Update@CFadeInFadeOutBase@@QAEXM@Z
+FAIL 004365b0 +1c1   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00438010 +456   split_fixable    ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z   [landed: ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z]
+OK   00438570 +37    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0043dbf0 +26    agree_pdb        ??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z
+OK   00449970 +12    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487050 +29a   agree_pdb        ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+OK   00487dc0 +19    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00493ac2 +4cf   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+OK   005bdf08 +3af   agree_pdb        ?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z
+OK   00643d5d +3f6   agree_pdb        ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+OK   006445ba +326   agree_pdb        ?ClearEffects@CDrawBase@NPlayerGui@@SIXAAV?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@Z
+OK   00647ab4 self   agree_pdb        ?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00655318 +2bb   agree_pdb        ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+OK   0065533c +2ca   agree_pdb        ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+OK   006a4e40 +20b   agree_pdb        ?GetHealthPercentage@CThingPhysical@@QBEMXZ
+OK   007fffb0 +1e7   split_fixable    ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ   [landed: ?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ]
+OK   0099b510 +45e   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099eae0 +39a   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +380   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009ad410 +38f   split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+OK   009e1da0 +420   agree_pdb        ?GFAXToVX@@YIMM@Z
+OK   009e1dd0 +411   agree_pdb        ?GFAYToVY@@YIMM@Z
+OK   00a01b50 +24d   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01c10 +2d2   split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   00aeaaf0 +2ab   agree_pdb        ?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ
+OK   00aeb790 +2b2   agree_pdb        ?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z
+OK   00aee8c0 +2f5   agree_pdb        ?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DExtentsF: #include "engine/C2DExtentsF.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CFontBank: #include "engine/CFontBank.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCHeroStats: #include "engine/CTCHeroStats.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCHaste: #include "engine/CTCHaste.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCInventory: #include "engine/CTCInventory.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerGuiDef: #include "engine/CPlayerGuiDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CGraphicDataBank: #include "engine/CGraphicDataBank.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CParticleEmitter: #include "engine/CParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitive2DSprite: #include "engine/CEnginePrimitive2DSprite.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitivePrepareInfo: #include "engine/CEnginePrimitivePrepareInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDrawHealth: #include "engine/NPlayerGui_CDrawHealth.h"
+NAME_GATE FAIL (20)

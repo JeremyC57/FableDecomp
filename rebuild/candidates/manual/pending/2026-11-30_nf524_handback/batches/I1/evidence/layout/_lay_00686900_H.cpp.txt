@@ -1,0 +1,4 @@
+// Empty member hook. __fastcall this=ecx.
+class CTCBase { public: void OnLevelUnload(); };
+void CTCBase::OnLevelUnload() {}
+typedef char z488_layout_probe[sizeof(CTCBase)];

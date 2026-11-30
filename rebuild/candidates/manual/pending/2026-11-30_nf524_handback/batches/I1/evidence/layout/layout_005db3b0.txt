@@ -1,0 +1,24 @@
+== HEAD CAnimComponentCombatFlourishTargetOffset
+         0 | class CAnimComponentCombatFlourishTargetOffset
+         0 |   class CAnimComponentBase (primary base)
+         0 |     (CAnimComponentBase vftable pointer)
+         4 |     int f4
+         8 |     char f8
+         9 |     int f9
+        13 |     int fd
+           | [sizeof=17, align=1,
+           |  nvsize=17, nvalign=1]
+
+== NEW
+         0 | class CAnimComponentCombatFlourishTargetOffset
+         0 |   class CAnimComponentBase (primary base)
+         0 |     class CIVCountedPointeeBase (primary base)
+         0 |       (CIVCountedPointeeBase vftable pointer)
+         4 |       unsigned long IVRefCount
+         8 |   _Bool TargetOffset
+         9 |   class C2DVector TargetOffsetVector
+         9 |     float X
+        13 |     float Y
+           | [sizeof=17, align=1,
+           |  nvsize=17, nvalign=1]
+

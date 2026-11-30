@@ -1,0 +1,4 @@
+batch	t3_line	tag	address_col2	action	note
+I1	3121	nf374	0x00431ED0	pull_restore	the reason names binder 0x004EBEBC (stand-in ?BaseCopy@CCardPositionsDef): I1 answers that binder (it now calls ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z); restore the line with binders 0x0045BDB6 and 0x0046311F left
+I3	1534	nf314	0x0099EBF0	pull_restore	census line for the target of T1 order 1866; I3 drops binder 0x008DB030's stand-in ??0CCharString@@QAE@PBDH@Z (the other stand-in binders stay): restore unchanged
+I3	1316	nf311	0x0099EFB0	none	names 0x008DB030 in column 4 only (operator= return type; its model already declares `CCharString const& operator=`); I3 changes 0x008DB030's ctor spelling, not this binding; 0x00991C10's operator= respell (T1 1328) is not this line's binder. No lander hold (columns 2 / 3 do not name a batch row)

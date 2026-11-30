@@ -1,0 +1,11 @@
+# leaf ?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ
+# leaf ?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?AsComponent@CHoverable@NUISystem@@QAEPAVCComponent@2@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$list@PAVCComponent@NUISystem@@@std@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$list@PAVCComponent@NUISystem@@@std@@QAE@PAU_List_node_base@2@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$list@PAVCComponent@NUISystem@@@std@@QBEAAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$list@PAVCComponent@NUISystem@@@std@@QAEAAU012@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCComponent@NUISystem@@@std@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCComponent@NUISystem@@@std@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$list@PAVCComponent@NUISystem@@@std@@QAE?AUiterator@12@U312@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$find@Uiterator@?$list@PAVCComponent@NUISystem@@@std@@PAVCComponent@NUISystem@@@std@@YA?AUiterator@?$list@PAVCComponent@NUISystem@@@0@U120@0ABQAVCComponent@NUISystem@@@Z

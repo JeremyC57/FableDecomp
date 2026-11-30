@@ -1,0 +1,18 @@
+## HEAD set (2 objects): 008db030/work 00991c10/work
+duplicates 0
+UNRESOLVED 1 ??0CCharString@@QAE@PBDH@Z
+UNRESOLVED 1 ??0CCharString@@QAE@PBDJ@Z
+UNRESOLVED 1 ??4CCharString@@QAEAAV0@ABV0@@Z
+UNRESOLVED 1 ??4CCharString@@QAEABV0@ABV0@@Z
+UNRESOLVED 1 ?ConvertToCharString@CWideString@@QBE?AVCCharString@@XZ
+## new set (2 objects): 008db030/work 00991c10/work
+duplicates 0
+UNRESOLVED 2 ??0CCharString@@QAE@PBDJ@Z
+UNRESOLVED 2 ??4CCharString@@QAEABV0@ABV0@@Z
+UNRESOLVED 1 ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+## diff HEAD -> new
+NEW_UNRESOLVED ?ToCharString@CWideString@@QBE?AVCCharString@@XZ (not at HEAD)
+GONE_UNRESOLVED ??0CCharString@@QAE@PBDH@Z 
+GONE_UNRESOLVED ??4CCharString@@QAEAAV0@ABV0@@Z 
+GONE_UNRESOLVED ?ConvertToCharString@CWideString@@QBE?AVCCharString@@XZ 
+LK_DONE

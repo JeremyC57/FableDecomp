@@ -1,0 +1,4 @@
+0052e7a0 NUISystem::CComponent::SetColour MATCH
+OK   0052e7a0 self   agree_pdb        ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z
+FAIL SHARED_HEADER_AVAILABLE (test) CRGBColour: #include "engine/CRGBColour.h"
+NAME_GATE FAIL (1)

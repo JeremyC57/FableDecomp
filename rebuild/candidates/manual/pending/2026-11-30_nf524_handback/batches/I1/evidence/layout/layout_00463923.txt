@@ -1,0 +1,88 @@
+== HEAD CThingNoiseDef
+         0 | class CThingNoiseDef
+         0 |   struct CBaseNoiseDef (base)
+         0 |     char[112] pad
+       112 |     struct SubMember member
+       112 |       char[4] pad
+           | [sizeof=116, align=1,
+           |  nvsize=116, nvalign=1]
+
+== NEW
+         0 | class CThingNoiseDef
+         0 |   class CThingBaseDef (primary base)
+         0 |     class CParentDefClassBase (primary base)
+         0 |       class CDefClassBase (primary base)
+         0 |         class CDefPointeeBase (primary base)
+         0 |           class CResource (primary base)
+         0 |             class CIVCountedPointeeBase (primary base)
+         0 |               (CIVCountedPointeeBase vftable pointer)
+         4 |               unsigned long IVRefCount
+         8 |             CResourceList * ResourceList
+        12 |             CResource * PrevResource
+        16 |             CResource * NextResource
+        20 |             unsigned long ResourceSize
+        24 |             unsigned long LastUsedFrame
+        28 |         CDefinitionManager * PDefManager
+        32 |         unsigned long GlobalIndex
+    36:0-0 |         unsigned char Setup
+    36:1-1 |         unsigned char Template
+    36:2-2 |         unsigned char DefaultValsApplied
+        37 |       long InstantiationName_TablePos
+        41 |       unsigned char[16] SubDefInfoMap
+        57 |     unsigned char[8] Components
+    65:0-0 |     _Bool AvailableInEditor
+    65:1-1 |     _Bool AlwaysFrameUpdate
+    65:2-2 |     _Bool StartKillLocked
+    65:3-3 |     _Bool LevelLess
+    65:4-4 |     _Bool IsDrawable
+    65:5-5 |     _Bool IsDrawableInEditor
+    65:6-6 |     _Bool ForceNoSerialise
+    65:7-7 |     _Bool InMapSearches
+    66:0-0 |     _Bool IsLoadableGlobal
+    66:1-1 |     _Bool GameStatePersisted
+    66:2-2 |     _Bool CanComeBetweenCameraAndObservedThing
+    66:3-3 |     _Bool DrawWeaponTrails
+    66:4-4 |     _Bool DrawProjectileWeaponTrails
+    66:5-5 |     _Bool IsVulnerableToMelee
+    66:6-6 |     _Bool Damageable
+    66:7-7 |     _Bool AlwaysIncludeInObjectStrikeScans
+    67:0-0 |     _Bool DisableOcclusionTesting
+    67:1-1 |     _Bool DrawAfterWater
+    67:2-2 |     _Bool ForceRenderedLastFrameOverride
+    67:3-3 |     _Bool AddToComboMultiplierOnHit
+    67:4-4 |     _Bool GiveHeroStatChangesOnBeingHit
+        68 |     long GroupDef
+        72 |     float RenderFadeDistance
+        76 |     long PersistenceFlags
+        80 |     float Health
+        84 |     float MinHealth
+        88 |     float MeshHeightOffset
+        92 |     float MeshHeight
+        96 |     float MeshRadius
+       100 |     float ApproxMaxMeshHeight
+       104 |     unsigned char[4] DefaultScriptName
+       108 |     unsigned char[4] DefaultScriptData
+       112 |   class CTCNoiseDef Noise
+       112 |     class CSubDefClassBase (primary base)
+       112 |       class CDefClassBase (primary base)
+       112 |         class CDefPointeeBase (primary base)
+       112 |           class CResource (primary base)
+       112 |             class CIVCountedPointeeBase (primary base)
+       112 |               (CIVCountedPointeeBase vftable pointer)
+       116 |               unsigned long IVRefCount
+       120 |             CResourceList * ResourceList
+       124 |             CResource * PrevResource
+       128 |             CResource * NextResource
+       132 |             unsigned long ResourceSize
+       136 |             unsigned long LastUsedFrame
+       140 |         CDefinitionManager * PDefManager
+       144 |         unsigned long GlobalIndex
+   148:0-0 |         unsigned char Setup
+   148:1-1 |         unsigned char Template
+   148:2-2 |         unsigned char DefaultValsApplied
+       152 |     ENoiseType Type
+       156 |     float LifeTime
+       160 |     float DistanceCanBeHeardFrom
+           | [sizeof=164, align=4,
+           |  nvsize=164, nvalign=4]
+

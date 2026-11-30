@@ -1,0 +1,74 @@
+## HEAD set (14 objects): 00463923/work 00477288/work 004ab000/work 004ebebc/work 0052e750/work 0052e7a0/work 0052e860/work 0052e990/work 0053fc90/work 005db3b0/work 005db410/work 005db480/work 005db4a0/work 00686900/work
+duplicates 0
+UNRESOLVED 1 ?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z
+UNRESOLVED 1 ?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z
+UNRESOLVED 1 ?Copy@MemberSub@@QAEXPBU1@@Z
+UNRESOLVED 1 ?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z
+UNRESOLVED 1 ?CopySub@SubMember@@QAEXPBX@Z
+UNRESOLVED 1 ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z
+UNRESOLVED 1 ?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z
+DEFINED ?ClearHandle@CViewport@NUISystem@@QAEXXZ in 0053fc90.obj
+DEFINED ?Clone@CAnimComponentCombatFlourishTargetOffset@@QBEPAVCAnimComponentBase@@XZ in 005db3b0.obj
+DEFINED ?Clone@CAnimComponentStrikeResponseAnim@@QBEPAVCAnimComponentBase@@XZ in 005db4a0.obj
+DEFINED ?Copy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z in 004ebebc.obj
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?Copy@CThingNoiseDef@@QAEXPBVCDefClassBase@@@Z in 00463923.obj
+DEFINED ?IsOpenDoor@CScriptThing@@QAEDXZ in 004ab000.obj
+DEFINED ?OnLevelUnload@CTCBase@@QAEXXZ in 00686900.obj
+DEFINED ?SetColour@CComponent@NUISystem@@QAEXABVCRGBColour@@@Z in 0052e7a0.obj
+DEFINED ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@QAEXXZ in 005db410.obj
+DEFINED ?SetPosition@CComponent@NUISystem@@QAEXABVC2DVector@@@Z in 0052e860.obj
+DEFINED ?SetRenderZoom@CComponent@NUISystem@@QAEXAAVC2DVector@@@Z in 0052e990.obj
+DEFINED ?SetZoom@CComponent@NUISystem@@QAEXABVC2DVector@@@Z in 0052e750.obj
+DEFINED ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@QAEXPAVCDataOutputStream@@@Z in 005db480.obj
+## new set (14 objects): 00463923/work 00477288/work 004ab000/work 004ebebc/work 0052e750/work 0052e7a0/work 0052e860/work 0052e990/work 0053fc90/work 005db3b0/work 005db410/work 005db480/work 005db4a0/work 00686900/work
+duplicates 0
+UNRESOLVED 1 ??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+UNRESOLVED 1 ??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+UNRESOLVED 2 ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+UNRESOLVED 1 ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z
+UNRESOLVED 1 ??4CThingBaseDef@@QAEAAV0@ABV0@@Z
+UNRESOLVED 1 ?WriteFloat@CDataOutputStream@@QAEXM@Z
+DEFINED ?ClearHandle@CViewport@NUISystem@@UAEXXZ in 0053fc90.obj
+DEFINED ?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ in 005db3b0.obj
+DEFINED ?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ in 005db4a0.obj
+DEFINED ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z in 004ebebc.obj
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z in 00463923.obj
+DEFINED ?IsOpenDoor@CScriptThing@@UBE_NXZ in 004ab000.obj
+DEFINED ?OnLevelUnload@CTCBase@@UAEXXZ in 00686900.obj
+DEFINED ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z in 0052e7a0.obj
+DEFINED ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ in 005db410.obj
+DEFINED ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z in 0052e860.obj
+DEFINED ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z in 0052e990.obj
+DEFINED ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z in 0052e750.obj
+DEFINED ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z in 005db480.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?ClearHandle@CViewport@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?Clone@CAnimComponentCombatFlourishTargetOffset@@QBEPAVCAnimComponentBase@@XZ
+RESOLVED_TO_GONE ?Clone@CAnimComponentStrikeResponseAnim@@QBEPAVCAnimComponentBase@@XZ
+RESOLVED_TO_GONE ?Copy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z
+RESOLVED_TO_GONE ?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z
+RESOLVED_TO_GONE ?Copy@CThingNoiseDef@@QAEXPBVCDefClassBase@@@Z
+RESOLVED_TO_GONE ?IsOpenDoor@CScriptThing@@QAEDXZ
+RESOLVED_TO_GONE ?OnLevelUnload@CTCBase@@QAEXXZ
+RESOLVED_TO_GONE ?SetColour@CComponent@NUISystem@@QAEXABVCRGBColour@@@Z
+RESOLVED_TO_GONE ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@QAEXXZ
+RESOLVED_TO_GONE ?SetPosition@CComponent@NUISystem@@QAEXABVC2DVector@@@Z
+RESOLVED_TO_GONE ?SetRenderZoom@CComponent@NUISystem@@QAEXAAVC2DVector@@@Z
+RESOLVED_TO_GONE ?SetZoom@CComponent@NUISystem@@QAEXABVC2DVector@@@Z
+RESOLVED_TO_GONE ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@QAEXPAVCDataOutputStream@@@Z
+NEW_UNRESOLVED ??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z (not at HEAD)
+NEW_UNRESOLVED ??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z (not at HEAD)
+NEW_UNRESOLVED ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z (not at HEAD)
+NEW_UNRESOLVED ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z (not at HEAD)
+NEW_UNRESOLVED ??4CThingBaseDef@@QAEAAV0@ABV0@@Z (not at HEAD)
+NEW_UNRESOLVED ?WriteFloat@CDataOutputStream@@QAEXM@Z (not at HEAD)
+GONE_UNRESOLVED ?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z 
+GONE_UNRESOLVED ?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z 
+GONE_UNRESOLVED ?Copy@MemberSub@@QAEXPBU1@@Z 
+GONE_UNRESOLVED ?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z 
+GONE_UNRESOLVED ?CopySub@SubMember@@QAEXPBX@Z 
+GONE_UNRESOLVED ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z 
+GONE_UNRESOLVED ?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z 
+LK_DONE

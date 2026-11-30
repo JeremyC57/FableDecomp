@@ -1,0 +1,4 @@
+004ab000 CScriptThing::IsOpenDoor MATCH
+OK   004ab000 self   agree_pdb        ?IsOpenDoor@CScriptThing@@UBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (test) CScriptThing: #include "engine/CScriptThing.h"
+NAME_GATE FAIL (1)

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ	007fffb0	00647ab4	NF524 I2 (T1 563): the binder now calls the PDB ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ, recorded under witness 0x006655A0 (NF517 duplicate); census: no landed object outside the run emits QAEMXZ (ref_scan NONE; the identifier is in 3 sources: the self row, 0x007FFFA0 (comment only), 0x006655A0)

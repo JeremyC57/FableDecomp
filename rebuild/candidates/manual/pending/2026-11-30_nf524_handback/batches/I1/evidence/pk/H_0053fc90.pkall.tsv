@@ -1,0 +1,8 @@
+# leaf ?ClearHandle@CViewport@NUISystem@@QAEXXZ
+# leaf ?ClearHandle@CViewport@NUISystem@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsUnique@CIVCountedPointer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?ReleaseRef@CIVCountedPointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??4CIVCountedPointer@@QAEAAV0@H@Z
+EQ	EQ	0041be70	b	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ

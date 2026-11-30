@@ -1,0 +1,6 @@
+0052e860 NUISystem::CComponent::SetPosition MATCH
+FAIL 0052e860 self   agree_unverified ?SetPosition@CComponent@NUISystem@@QAEXABVC2DVector@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

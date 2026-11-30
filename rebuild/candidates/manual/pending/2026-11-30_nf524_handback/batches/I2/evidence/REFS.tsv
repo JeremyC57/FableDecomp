@@ -1,0 +1,13 @@
+symbol	status	addresses	locked_not_compiled
+??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@	TOO_MANY	no identifier	
+??_7CTBaseSingletonNoDefaultAlloc@@6B@	TOO_MANY	354 sources	0043cb60
+??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	TOO_MANY	no identifier	
+??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	TOO_MANY	354 sources	0043cb60
+?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ	NONE		00647ab4
+?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ	REFS	007fffb0,006655a0	00647ab4
+?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	NONE		0055bde0
+?OnDeactivate@CHoverable@NUISystem@@QAEXXZ	NONE		0055bde0
+?OnHovered@CHoverable@NUISystem@@MAEXXZ	REFS	0055aeb0	0055bae0
+?OnHovered@CHoverable@NUISystem@@UAEXXZ	NONE		0055bae0
+?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ	NONE		0055bbf0
+?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	NONE		0055bbf0

@@ -1,0 +1,6 @@
+0053fc90 NUISystem::CViewport::ClearHandle MATCH
+OK   0053fc90 self   agree_pdb        ?ClearHandle@CViewport@NUISystem@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePersistentPrimitiveBase: #include "engine/CEnginePersistentPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+NAME_GATE FAIL (3)

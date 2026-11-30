@@ -1,0 +1,4 @@
+0043cb60	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+0055bae0	?OnHovered@CHoverable@NUISystem@@UAEXXZ	?OnHovered@CHoverable@NUISystem@@MAEXXZ
+0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
+0055bde0	?OnDeactivate@CHoverable@NUISystem@@QAEXXZ	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ

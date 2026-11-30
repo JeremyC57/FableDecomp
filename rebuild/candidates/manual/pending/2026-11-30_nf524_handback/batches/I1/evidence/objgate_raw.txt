@@ -1,0 +1,14 @@
+00463923	NOT_EQ	ADDED ('COMDAT', '??4CThingNoiseDef@@QAEAAV0@ABV0@@Z', '.text'); DEF delta -[] +['??4CThingNoiseDef@@QAEAAV0@ABV0@@Z']
+00477288	NOT_EQ	ADDED ('COMDAT', '??4CEngineLocalDetailGeneratorDef@@QAEAAV0@ABV0@@Z', '.text'); DEF delta -[] +['??4CEngineLocalDetailGeneratorDef@@QAEAAV0@ABV0@@Z']
+004ab000	ALL_EQ	
+004ebebc	NOT_EQ	ADDED ('COMDAT', '??4CCardPositionsDef@@QAEAAV0@ABV0@@Z', '.text'); DEF delta -[] +['??4CCardPositionsDef@@QAEAAV0@ABV0@@Z']
+0052e750	ALL_EQ	
+0052e7a0	NOT_EQ	ADDED ('COMDAT', '??0CRGBColour@@QAE@XZ', '.text'); DEF delta -[] +['??0CRGBColour@@QAE@XZ']
+0052e860	ALL_EQ	
+0052e990	ALL_EQ	
+0053fc90	NOT_EQ	DROPPED ('COMDAT', '??4CIVCountedPointer@@QAEAAV0@H@Z', '.text'); ADDED ('COMDAT', '??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ', '.text'); DROPPED ('COMDAT', '??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ', '.text'); ADDED ('CO
+005db3b0	ALL_EQ	
+005db410	NOT_EQ	UND delta -[] +['__fltused'] (expected -[] +[])
+005db480	NOT_EQ	UND delta -['?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z'] +['?WriteFloat@CDataOutputStream@@QAEXM@Z', '__fltused'] (expected -['?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z'] +['?WriteFloat@CDataOutputStream@@QAEXM@Z'])
+005db4a0	ALL_EQ	
+00686900	ALL_EQ	

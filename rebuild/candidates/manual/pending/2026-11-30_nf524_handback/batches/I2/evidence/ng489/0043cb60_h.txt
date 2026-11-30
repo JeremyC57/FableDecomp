@@ -1,0 +1,6 @@
+0043cb60 CTBaseSingletonNoDefaultAlloc<CPlayerGui>::`scalar deleting destructor' RELOCATION_MATCH
+FAIL 0043cb60 self   split_fixable    ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z   [landed: ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z]
+OK   00bfe9bc +12    agree_pdb        ??3@YAXPAX@Z
+FAIL 01231720 +a     split_fixable    ??_7CTBaseSingletonNoDefaultAlloc@@6B@   [landed: ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@]
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+NAME_GATE FAIL (3)

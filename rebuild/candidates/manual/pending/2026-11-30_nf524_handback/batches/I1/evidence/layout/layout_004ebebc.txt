@@ -1,0 +1,38 @@
+== HEAD CCardPositionsDef
+         0 | class CCardPositionsDef
+         0 |   char[60] pad
+        60 |   struct SubMember sub (empty)
+           | [sizeof=61, align=1,
+           |  nvsize=61, nvalign=1]
+
+== NEW
+         0 | class CCardPositionsDef
+         0 |   class CParentDefClassBase (primary base)
+         0 |     class CDefClassBase (primary base)
+         0 |       class CDefPointeeBase (primary base)
+         0 |         class CResource (primary base)
+         0 |           class CIVCountedPointeeBase (primary base)
+         0 |             (CIVCountedPointeeBase vftable pointer)
+         4 |             unsigned long IVRefCount
+         8 |           CResourceList * ResourceList
+        12 |           CResource * PrevResource
+        16 |           CResource * NextResource
+        20 |           unsigned long ResourceSize
+        24 |           unsigned long LastUsedFrame
+        28 |       CDefinitionManager * PDefManager
+        32 |       unsigned long GlobalIndex
+    36:0-0 |       unsigned char Setup
+    36:1-1 |       unsigned char Template
+    36:2-2 |       unsigned char DefaultValsApplied
+        37 |     long InstantiationName_TablePos
+        41 |     unsigned char[16] SubDefInfoMap
+        60 |   class std::vector<class C2DVector> Offset
+        60 |     class std::_Vector_base<class C2DVector, class std::allocator<class C2DVector> > (base)
+        60 |       class C2DVector * _M_start
+        64 |       class C2DVector * _M_finish
+        68 |       class std::_STLP_alloc_proxy<class C2DVector *, class C2DVector, class std::allocator<class C2DVector> > _M_end_of_storage
+        68 |         class std::allocator<class C2DVector> (base) (empty)
+        68 |         class C2DVector * _M_data
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+

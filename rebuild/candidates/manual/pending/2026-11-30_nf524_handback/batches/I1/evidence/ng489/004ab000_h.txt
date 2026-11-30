@@ -1,0 +1,6 @@
+004ab000 CScriptThing::IsOpenDoor MATCH
+FAIL 004ab000 self   agree_unverified ?IsOpenDoor@CScriptThing@@QAEDXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptThing: #include "engine/CScriptThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CScriptThing: #include "engine/CScriptThing.h"
+FAIL LOCAL_CLASS P: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

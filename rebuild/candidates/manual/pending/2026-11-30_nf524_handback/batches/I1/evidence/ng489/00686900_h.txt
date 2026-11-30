@@ -1,0 +1,4 @@
+00686900 CTCBase::OnLevelUnload MATCH
+FAIL 00686900 self   split_unknown    ?OnLevelUnload@CTCBase@@QAEXXZ   [landed: ?dv_h2_00686900@@YIXPAX@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+NAME_GATE FAIL (2)

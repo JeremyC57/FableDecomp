@@ -1,0 +1,5 @@
+0043cb60	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+0055bae0	H copies=3 neq=0 | N copies=3 neq=0	OK	leaf ?OnHovered@CHoverable@NUISystem@@MAEXXZ
+0055bbf0	H copies=9 neq=0 | N copies=9 neq=0	OK	leaf ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
+0055bde0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?OnDeactivate@CHoverable@NUISystem@@MAEXXZ
+00647ab4	H copies=50 neq=1 | N copies=50 neq=1	OK	leaf ?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

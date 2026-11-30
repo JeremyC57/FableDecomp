@@ -1,0 +1,2 @@
+00991c10 CASoundManager::RegisterAtmosSoundBank LEAF_MISMATCH(?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@))

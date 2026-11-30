@@ -1,0 +1,9 @@
+address	symbol	target	class	target_self
+00463923	??4CTCNoiseDef@@QAEAAV0@ABV0@@Z	004537e9	SELF	??4CTCNoiseDef@@QAEAAV0@ABV0@@Z
+00463923	??4CThingBaseDef@@QAEAAV0@ABV0@@Z	00463950	SELF	??4CThingBaseDef@@QAEAAV0@ABV0@@Z
+00477288	??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004772a7	SELF	??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+00477288	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	SELF	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+004ebebc	??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	0046eabd	SELF	??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+004ebebc	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	SELF	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+005db480	?WriteFloat@CDataOutputStream@@QAEXM@Z	00993ee0	SELF	?WriteFloat@CDataOutputStream@@QAEXM@Z
+005db4a0	??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	SELF	??4CCharString@@QAEABV0@ABV0@@Z

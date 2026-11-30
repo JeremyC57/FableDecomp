@@ -1,0 +1,5 @@
+0043cb60	NOT_EQ	ADDED ('COMDAT', '??0?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@QAE@XZ', '.text'); DROPPED ('COMDAT', '??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ', '.text'); RELOC ('COMDAT', '??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@', '.rdata'); DEF delta -['??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ'
+0055bae0	ALL_EQ	
+0055bbf0	ALL_EQ	
+0055bde0	ALL_EQ	
+00647ab4	ALL_EQ	

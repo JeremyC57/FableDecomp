@@ -1,0 +1,10 @@
+004ebebc CCardPositionsDef::Copy RELOCATION_MATCH
+FAIL 00431ed0 +a     split_fixable    ?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z   [landed: ??4CBase_00431ed0@@QAEAAU0@ABU0@@Z,??4CParentDefClassBase@@QAEAAV0@ABV0@@Z,?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z,?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z]
+FAIL 0046eabd +16    split_fixable    ?CopySub@SubMember@@QAEXPBX@Z   [landed: ??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z,??4C2DVectorVector@@QAEAAU0@ABU0@@Z]
+FAIL 004ebebc self   agree_unverified ?Copy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z
+FAIL RELOC_NAME: ?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z -> 00431ed0 labelled 'CParentDefClassBase::operator='
+FAIL RELOC_NAME: ?CopySub@SubMember@@QAEXPBX@Z -> 0046eabd labelled 'std::vector<C2DVector, std::allocator<C2DVector>>::operator='
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCardPositionsDef: #include "engine/CCardPositionsDef.h"
+FAIL LOCAL_CLASS SubMember: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

@@ -1,0 +1,16 @@
+== HEAD NUISystem::CHoverable
+         0 | class NUISystem::CHoverable
+         0 |   (CHoverable vftable pointer)
+         4 |   char[348] nativeBase
+       352 |   _Bool Dragging
+           | [sizeof=356, align=4,
+           |  nvsize=356, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CHoverable
+         0 |   (CHoverable vftable pointer)
+         4 |   char[348] nativeBase
+       352 |   _Bool Dragging
+           | [sizeof=356, align=4,
+           |  nvsize=356, nvalign=4]
+

@@ -1,0 +1,4 @@
+005db410 CAnimComponentStrikeSpeedMultiplier::SetDefaultValue MATCH
+FAIL 005db410 self   agree_unverified ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentStrikeSpeedMultiplier: #include "engine/CAnimComponentStrikeSpeedMultiplier.h"
+NAME_GATE FAIL (2)

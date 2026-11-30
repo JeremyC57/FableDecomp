@@ -1,0 +1,42 @@
+symbol	status	addresses	locked_not_compiled
+??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	TOO_MANY	no identifier	
+??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z	TOO_MANY	no identifier	
+??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	TOO_MANY	600 sources	
+??4CThingBaseDef@@QAEAAV0@ABV0@@Z	TOO_MANY	572 sources	
+?Clone@CAnimComponentCombatFlourishTargetOffset@@QBEPAVCAnimComponentBase@@XZ	TOO_MANY	892 sources	005db3b0,005db4a0
+?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ	TOO_MANY	892 sources	005db3b0,005db4a0
+?Clone@CAnimComponentStrikeResponseAnim@@QBEPAVCAnimComponentBase@@XZ	TOO_MANY	892 sources	005db3b0,005db4a0
+?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ	TOO_MANY	892 sources	005db3b0,005db4a0
+?Copy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z	TOO_MANY	1216 sources	00463923,00477288,004ebebc
+?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z	TOO_MANY	1216 sources	00463923,00477288,004ebebc
+?Copy@CThingNoiseDef@@QAEXPBVCDefClassBase@@@Z	TOO_MANY	1216 sources	00463923,00477288,004ebebc
+?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z	TOO_MANY	1216 sources	00463923,00477288,004ebebc
+?SetPosition@CComponent@NUISystem@@QAEXABVC2DVector@@@Z	TOO_MANY	304 sources	0052e7a0,0052e860
+?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	TOO_MANY	304 sources	0052e7a0,0052e860
+?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@QAEXPAVCDataOutputStream@@@Z	TOO_MANY	259 sources	005db480
+?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z	TOO_MANY	259 sources	005db480
+?WriteFloat@CDataOutputStream@@QAEXM@Z	TOO_MANY	163 sources	
+??4CTCNoiseDef@@QAEAAV0@ABV0@@Z	REFS	004537e4,004537e9,007498e0	
+?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z	NONE		004ebebc
+?ClearHandle@CViewport@NUISystem@@QAEXXZ	NONE		0053fc90
+?ClearHandle@CViewport@NUISystem@@UAEXXZ	NONE		0053fc90
+?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z	NONE		00463923
+?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z	NONE		00477288
+?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	REFS	00455c8a	00477288
+?Copy@MemberSub@@QAEXPBU1@@Z	NONE		00477288
+?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z	NONE		00463923,004ebebc
+?CopySub@SubMember@@QAEXPBX@Z	NONE		004ebebc
+?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z	REFS	0046311f	00477288
+?IsOpenDoor@CScriptThing@@QAEDXZ	NONE		004ab000
+?IsOpenDoor@CScriptThing@@UBE_NXZ	REFS	00da6740,00e33b00,00d129c0	004ab000
+?OnLevelUnload@CTCBase@@QAEXXZ	NONE		00686900
+?OnLevelUnload@CTCBase@@UAEXXZ	NONE		00686900
+?SetColour@CComponent@NUISystem@@QAEXABVCRGBColour@@@Z	NONE		0052e7a0
+?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z	NONE		0052e7a0
+?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@QAEXXZ	NONE		005db410
+?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ	REFS	005dd670	005db410
+?SetRenderZoom@CComponent@NUISystem@@QAEXAAVC2DVector@@@Z	NONE		0052e990
+?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z	NONE		0052e990
+?SetZoom@CComponent@NUISystem@@QAEXABVC2DVector@@@Z	NONE		0052e750,0052e7a0
+?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	NONE		0052e750,0052e7a0
+?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z	NONE		005db480

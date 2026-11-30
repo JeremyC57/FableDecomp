@@ -1,0 +1,9 @@
+005db4a0 CAnimComponentStrikeResponseAnim::Clone RELOCATION_MATCH
+FAIL 005db4a0 self   agree_unverified ?Clone@CAnimComponentStrikeResponseAnim@@QBEPAVCAnimComponentBase@@XZ
+OK   0099efb0 +13    split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4CCharString@@QAEAAV0@ABV0@@Z,??4SymbolString@@QAEAAU0@ABU0@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentBase: #include "engine/CAnimComponentBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentStrikeResponseAnim: #include "engine/CAnimComponentStrikeResponseAnim.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAnimComponentBase: #include "engine/CAnimComponentBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAnimComponentStrikeResponseAnim: #include "engine/CAnimComponentStrikeResponseAnim.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,12 @@
+NF524 I1 definer link (RHP8-6), stated BEFORE the run (R504-8).
+HEAD = the 14 HEAD I1 objects; new = the 14 new I1 objects. Extras on both sides (fresh HEAD compiles, unchanged): the landed rows whose
+  `// Leaf:` is a name the unit now references or gains: 0x00463950 (??4CThingBaseDef), 0x004537E9 (??4CTCNoiseDef), 0x00431ED0
+  (??4CParentDefClassBase), 0x004772A7 (vector<CEngineLocalDetailLayerDef>::operator=), 0x0046EABD (vector<C2DVector>::operator=),
+  0x00993EE0 (CDataOutputStream::WriteFloat), 0x0099EFB0 (CCharString::operator=), 0x0041BE70 (CEnginePrimitiveHandle::Clear).
+  No landed row has a Leaf equal to a new self (grep of `// Leaf:` and self_symbols.tsv: 0), nor to the gained implicit operator= /
+  ??0CRGBColour / CIVCountedPointeeBase helper COMDATs.
+Expected: duplicates HEAD = new (0 new duplicates; the gained copies are pick-any COMDATs, the selves strong and defined once);
+  the 14 new selves resolve, the 14 old selves are gone; the HEAD-unresolved stand-in callees (?Copy@CBaseNoiseDef, ?Copy@SubMember,
+  ?Copy_00431ed0@CDefClassBase, ?Copy@MemberSub, ?BaseCopy@CCardPositionsDef, ?CopySub@SubMember, ?Write_00993ee0) go; their PDB
+  spellings resolve to the extras' objects.
+Plant: a second copy of the new 0x004AB000 object (one strong definition, ?IsOpenDoor@CScriptThing@@UBE_NXZ; strongdefs505 = 1): +1 exactly.

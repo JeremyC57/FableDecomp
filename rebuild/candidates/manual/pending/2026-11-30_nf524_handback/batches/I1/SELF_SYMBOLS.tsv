@@ -1,0 +1,15 @@
+address	symbol	status	leaf_given	current_line
+00463923	?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z	00463923 | ?Copy@CThingNoiseDef@@QAEXPBVCDefClassBase@@@Z | RELOCATION_MATCH | Copy
+00477288	?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	00477288 | ?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z | RELOCATION_MATCH | Copy
+004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	MATCH	?IsOpenDoor@CScriptThing@@UBE_NXZ	004ab000 | ?IsOpenDoor@CScriptThing@@QAEDXZ | MATCH | IsOpenDoor
+004ebebc	?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z	004ebebc | ?Copy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z | RELOCATION_MATCH | Copy
+0052e750	?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	MATCH	?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	0052e750 | ?SetZoom@CComponent@NUISystem@@QAEXABVC2DVector@@@Z | MATCH | SetZoom
+0052e7a0	?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z	MATCH	?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z	0052e7a0 | ?SetColour@CComponent@NUISystem@@QAEXABVCRGBColour@@@Z | MATCH | SetColour
+0052e860	?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	MATCH	?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	0052e860 | ?SetPosition@CComponent@NUISystem@@QAEXABVC2DVector@@@Z | MATCH | SetPosition
+0052e990	?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z	MATCH	?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z	0052e990 | ?SetRenderZoom@CComponent@NUISystem@@QAEXAAVC2DVector@@@Z | MATCH | SetRenderZoom
+0053fc90	?ClearHandle@CViewport@NUISystem@@UAEXXZ	MATCH	?ClearHandle@CViewport@NUISystem@@UAEXXZ	0053fc90 | ?ClearHandle@CViewport@NUISystem@@QAEXXZ | MATCH | ClearHandle
+005db3b0	?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ	MATCH	?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ	005db3b0 | ?Clone@CAnimComponentCombatFlourishTargetOffset@@QBEPAVCAnimComponentBase@@XZ | MATCH | Clone
+005db410	?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ	MATCH	?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ	-
+005db480	?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z	-
+005db4a0	?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ	RELOCATION_MATCH	?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ	005db4a0 | ?Clone@CAnimComponentStrikeResponseAnim@@QBEPAVCAnimComponentBase@@XZ | RELOCATION_MATCH | Clone
+00686900	?OnLevelUnload@CTCBase@@UAEXXZ	MATCH	?OnLevelUnload@CTCBase@@UAEXXZ	00686900 | ?OnLevelUnload@CTCBase@@QAEXXZ | MATCH | OnLevelUnload

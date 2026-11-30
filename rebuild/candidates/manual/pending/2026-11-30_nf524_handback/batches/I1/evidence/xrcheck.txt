@@ -1,0 +1,21 @@
+00463923	BAD	?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z -> none	00463923	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00477288	BAD	?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z -> none	00477288	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004ab000	BAD	?IsOpenDoor@CScriptThing@@UBE_NXZ -> none	004ab000	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004ebebc	BAD	?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z -> none	004ebebc	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0052e750	BAD	?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z -> none	0052e750	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0052e7a0	BAD	?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z -> none	0052e7a0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0052e860	BAD	?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z -> none	0052e860	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0052e990	BAD	?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z -> none	0052e990	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0053fc90	BAD	?ClearHandle@CViewport@NUISystem@@UAEXXZ -> none	0053fc90	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+005db3b0	BAD	?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ -> none	005db3b0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+005db410	BAD	?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ -> none	005db410	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+005db480	BAD	?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z -> none	005db480	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+005db4a0	BAD	?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ -> none	005db4a0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00686900	BAD	?OnLevelUnload@CTCBase@@UAEXXZ -> none	00686900	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00463923	OK	??4CThingBaseDef@@QAEAAV0@ABV0@@Z -> 00463950	00463950
+00463923	OK	??4CTCNoiseDef@@QAEAAV0@ABV0@@Z -> 004537e9	004537e9
+00477288	OK	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z -> 00431ed0	00431ed0
+00477288	OK	??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z -> 004772a7	004772a7
+004ebebc	OK	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z -> 00431ed0	00431ed0
+004ebebc	OK	??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z -> 0046eabd	0046eabd
+005db480	OK	?WriteFloat@CDataOutputStream@@QAEXM@Z -> 00993ee0	00993ee0

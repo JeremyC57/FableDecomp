@@ -1,0 +1,6 @@
+00477288 CEngineLocalDetailGeneratorDef::Copy RELOCATION_MATCH
+OK   00431ed0 +a     split_fixable    ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z   [landed: ??4CBase_00431ed0@@QAEAAU0@ABU0@@Z,?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z,?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z,?Copy_00431ed0@CDefClassBas]
+OK   00477288 self   agree_pdb        ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z
+OK   004772a7 +16    split_fixable    ??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z   [landed: ?Copy@MemberSub@@QAEXPBU1@@Z]
+FAIL LOCAL_CLASS CEngineLocalDetailGeneratorDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

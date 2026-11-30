@@ -1,0 +1,4 @@
+0052e990 NUISystem::CComponent::SetRenderZoom MATCH
+OK   0052e990 self   agree_pdb        ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+NAME_GATE FAIL (1)

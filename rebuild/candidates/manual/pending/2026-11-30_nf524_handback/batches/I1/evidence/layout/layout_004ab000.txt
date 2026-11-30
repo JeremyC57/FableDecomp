@@ -1,0 +1,17 @@
+== HEAD CScriptThing
+         0 | class CScriptThing
+         0 |   char[4] pad
+         4 |   P * f4
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CScriptThing
+         0 |   class CBaseClass (primary base)
+         0 |     (CBaseClass vftable pointer)
+         4 |   class CCountedPointer<class CScriptThing> PImp
+         4 |     class CScriptThing * Data
+         8 |     CCPPointerInfo * Info
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+

@@ -1,0 +1,25 @@
+## HEAD set (5 objects): 0043cb60/work 0055bae0/work 0055bbf0/work 0055bde0/work 00647ab4/work
+duplicates 0
+UNRESOLVED 1 ?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ
+DEFINED ??_7CTBaseSingletonNoDefaultAlloc@@6B@ in 0043cb60.obj
+DEFINED ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z in 0043cb60.obj
+DEFINED ?OnDeactivate@CHoverable@NUISystem@@QAEXXZ in 0055bde0.obj
+DEFINED ?OnHovered@CHoverable@NUISystem@@UAEXXZ in 0055bae0.obj
+DEFINED ?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ in 0055bbf0.obj
+## new set (5 objects): 0043cb60/work 0055bae0/work 0055bbf0/work 0055bde0/work 00647ab4/work
+duplicates 0
+UNRESOLVED 1 ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ
+DEFINED ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@ in 0043cb60.obj
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z in 0043cb60.obj
+DEFINED ?OnDeactivate@CHoverable@NUISystem@@MAEXXZ in 0055bde0.obj
+DEFINED ?OnHovered@CHoverable@NUISystem@@MAEXXZ in 0055bae0.obj
+DEFINED ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ in 0055bbf0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??_7CTBaseSingletonNoDefaultAlloc@@6B@
+RESOLVED_TO_GONE ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+RESOLVED_TO_GONE ?OnDeactivate@CHoverable@NUISystem@@QAEXXZ
+RESOLVED_TO_GONE ?OnHovered@CHoverable@NUISystem@@UAEXXZ
+RESOLVED_TO_GONE ?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ
+NEW_UNRESOLVED ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ (not at HEAD)
+GONE_UNRESOLVED ?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ 
+LK_DONE

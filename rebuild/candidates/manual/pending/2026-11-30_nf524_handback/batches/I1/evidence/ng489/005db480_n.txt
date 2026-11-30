@@ -1,0 +1,5 @@
+005db480 CAnimComponentStrikeSpeedMultiplier::TransferBinaryOut RELOCATION_MATCH
+OK   005db480 self   agree_pdb        ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z
+OK   00993ee0 +9     agree_pdb        ?WriteFloat@CDataOutputStream@@QAEXM@Z
+FAIL SHARED_HEADER_AVAILABLE (test) CDataOutputStream: #include "engine/CDataOutputStream.h"
+NAME_GATE FAIL (1)

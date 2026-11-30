@@ -1,0 +1,14 @@
+00463923	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z
+00477288	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z
+004ab000	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?IsOpenDoor@CScriptThing@@UBE_NXZ
+004ebebc	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z
+0052e750	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+0052e7a0	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z
+0052e860	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+0052e990	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+0053fc90	H copies=6 neq=0 | N copies=8 neq=0	COPIES 6->8	leaf ?ClearHandle@CViewport@NUISystem@@UAEXXZ
+005db3b0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ
+005db410	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ
+005db480	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z
+005db4a0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ
+00686900	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?OnLevelUnload@CTCBase@@UAEXXZ

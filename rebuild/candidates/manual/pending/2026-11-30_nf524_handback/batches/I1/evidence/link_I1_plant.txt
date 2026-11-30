@@ -1,0 +1,57 @@
+## HEAD set (22 objects): 00463923/work 00477288/work 004ab000/work 004ebebc/work 0052e750/work 0052e7a0/work 0052e860/work 0052e990/work 0053fc90/work 005db3b0/work 005db410/work 005db480/work 005db4a0/work 00686900/work 00463950/work 004537e9/work 00431ed0/work 004772a7/work 0046eabd/work 00993ee0/work 0099efb0/work 0041be70/work
+duplicates 1
+  DUP 0041be70.obj : warning LNK4006: "public: void __thiscall CEnginePrimitiveHandle::Clear(void)" (?Clear@CEnginePrimitiveHandle@@QAEXXZ) already defined in 0053fc90.obj; second definition ignored
+DEFINED ??4CCardPositionsDef@@QAEAAV0@ABV0@@Z in 004ebebc.obj
+DEFINED ??4CEngineLocalDetailGeneratorDef@@QAEAAV0@ABV0@@Z in 00477288.obj
+DEFINED ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z in 00431ed0.obj
+DEFINED ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z in 004537e9.obj
+DEFINED ??4CThingBaseDef@@QAEAAV0@ABV0@@Z in 00463950.obj
+DEFINED ??4CThingNoiseDef@@QAEAAV0@ABV0@@Z in 00463923.obj
+DEFINED ?AssignCParentDefClassBase@@YAXAAVCParentDefClassBase@@ABV1@@Z in 00431ed0.obj
+DEFINED ?AssignThingBaseDef@@YAXAAVCThingBaseDef@@ABV1@@Z in 00463950.obj
+DEFINED ?ClearHandle@CViewport@NUISystem@@UAEXXZ in 0053fc90.obj
+DEFINED ?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ in 005db3b0.obj
+DEFINED ?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ in 005db4a0.obj
+DEFINED ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z in 004ebebc.obj
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?Copy@CTCNoiseDef@@UAEXPBVCDefClassBase@@@Z in 004537e9.obj
+DEFINED ?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z in 00463923.obj
+DEFINED ?IsOpenDoor@CScriptThing@@UBE_NXZ in 004ab000.obj
+DEFINED ?OnLevelUnload@CTCBase@@UAEXXZ in 00686900.obj
+DEFINED ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z in 0052e7a0.obj
+DEFINED ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ in 005db410.obj
+DEFINED ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z in 0052e860.obj
+DEFINED ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z in 0052e990.obj
+DEFINED ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z in 0052e750.obj
+DEFINED ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z in 005db480.obj
+DEFINED ?WriteFloat@CDataOutputStream@@QAEXM@Z in 00993ee0.obj
+## new set (23 objects): 00463923/work 00477288/work 004ab000/work 004ebebc/work 0052e750/work 0052e7a0/work 0052e860/work 0052e990/work 0053fc90/work 005db3b0/work 005db410/work 005db480/work 005db4a0/work 00686900/work 00463950/work 004537e9/work 00431ed0/work 004772a7/work 0046eabd/work 00993ee0/work 0099efb0/work 0041be70/work d/plant_I1
+duplicates 2
+  DUP 0041be70.obj : warning LNK4006: "public: void __thiscall CEnginePrimitiveHandle::Clear(void)" (?Clear@CEnginePrimitiveHandle@@QAEXXZ) already defined in 0053fc90.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "public: virtual bool __thiscall CScriptThing::IsOpenDoor(void)const " (?IsOpenDoor@CScriptThing@@UBE_NXZ) already defined in 004ab000.obj; second definition ignored
+DEFINED ??4CCardPositionsDef@@QAEAAV0@ABV0@@Z in 004ebebc.obj
+DEFINED ??4CEngineLocalDetailGeneratorDef@@QAEAAV0@ABV0@@Z in 00477288.obj
+DEFINED ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z in 00431ed0.obj
+DEFINED ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z in 004537e9.obj
+DEFINED ??4CThingBaseDef@@QAEAAV0@ABV0@@Z in 00463950.obj
+DEFINED ??4CThingNoiseDef@@QAEAAV0@ABV0@@Z in 00463923.obj
+DEFINED ?AssignCParentDefClassBase@@YAXAAVCParentDefClassBase@@ABV1@@Z in 00431ed0.obj
+DEFINED ?AssignThingBaseDef@@YAXAAVCThingBaseDef@@ABV1@@Z in 00463950.obj
+DEFINED ?ClearHandle@CViewport@NUISystem@@UAEXXZ in 0053fc90.obj
+DEFINED ?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ in 005db3b0.obj
+DEFINED ?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ in 005db4a0.obj
+DEFINED ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z in 004ebebc.obj
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?Copy@CTCNoiseDef@@UAEXPBVCDefClassBase@@@Z in 004537e9.obj
+DEFINED ?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z in 00463923.obj
+DEFINED ?IsOpenDoor@CScriptThing@@UBE_NXZ in 004ab000.obj
+DEFINED ?OnLevelUnload@CTCBase@@UAEXXZ in 00686900.obj
+DEFINED ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z in 0052e7a0.obj
+DEFINED ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ in 005db410.obj
+DEFINED ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z in 0052e860.obj
+DEFINED ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z in 0052e990.obj
+DEFINED ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z in 0052e750.obj
+DEFINED ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z in 005db480.obj
+DEFINED ?WriteFloat@CDataOutputStream@@QAEXM@Z in 00993ee0.obj
+## diff HEAD -> new
+LK_DONE

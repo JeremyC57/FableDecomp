@@ -1,0 +1,25 @@
+# NF524 locks (owner NF524), taken 2026-11-30
+00463923	released at hand-back	I1 (item 1)
+00477288	released at hand-back	I1 (item 1)
+004ab000	released at hand-back	I1 (item 1)
+004ebebc	released at hand-back	I1 (item 1)
+0052e750	released at hand-back	I1 (item 1)
+0052e7a0	released at hand-back	I1 (item 1)
+0052e860	released at hand-back	I1 (item 1)
+0052e990	released at hand-back	I1 (item 1)
+0053fc90	released at hand-back	I1 (item 1)
+005db3b0	released at hand-back	I1 (item 1)
+005db410	released at hand-back	I1 (item 1)
+005db480	released at hand-back	I1 (item 1)
+005db4a0	released at hand-back	I1 (item 1)
+00686900	released at hand-back	I1 (item 1)
+0043cb60	released at hand-back	I2
+0055bae0	released at hand-back	I2
+0055bbf0	released at hand-back	I2
+0055bde0	released at hand-back	I2
+00647ab4	released at hand-back	I2
+0056e3e0	released at hand-back	I3
+0069df50	released at hand-back	I3
+007650d0	released at hand-back	I3
+008db030	released at hand-back	I3
+00991c10	released at hand-back	I3

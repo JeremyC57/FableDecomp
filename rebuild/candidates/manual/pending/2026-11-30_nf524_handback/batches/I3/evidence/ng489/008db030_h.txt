@@ -1,0 +1,33 @@
+008db030 NCreatureMode::CModeGuildmasterPowerUpHeal::CModeGuildmasterPowerUpHeal RELOCATION_MATCH
+OK   004014a0 +5f    agree_pdb        ?Calc@CCRC@@SIKKPBXK@Z
+OK   00861e00 +a     split_fixable    ??0CModeStandBase@@QAE@AAVCThing@@@Z   [landed: ??0CBase_00861e00@@QAE@PAVCThing@@@Z,??0CModeBase_00861e00@@QAE@PAVCThing@@@Z,??0CModeStandBase@@QAE@PAVCThing@@@Z]
+OK   008db030 self   agree_pdb        ??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z
+OK   0099e4b0 +31    split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   0099eae0 +6b    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+FAIL 0099ebf0 +20    split_fixable    ??0CCharString@@QAE@PBDH@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDJ@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099efb0 +3d    split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4CCharString@@QAEAAV0@ABV0@@Z,??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   00bfea70 +98    agree_pdb        __ftol2
+OK   01267568 +2c    agree_pdb        ??_7CAnimFilterOfGroup@@6B@
+OK   012685bc +1b    agree_pdb        ??_7CModeGuildmasterPowerUpHeal@NCreatureMode@@6B@
+OK   01375550 +8f    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCRC: #include "engine/CCRC.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimFilterBase: #include "engine/CAnimFilterBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimFilterOfGroup: #include "engine/CAnimFilterOfGroup.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CModeStandBase: #include "engine/CModeStandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCRC: #include "engine/CCRC.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAnimFilterBase: #include "engine/CAnimFilterBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAnimFilterOfGroup: #include "engine/CAnimFilterOfGroup.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CModeStandBase: #include "engine/CModeStandBase.h"
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _STLP_alloc_proxy: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Vector_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeGuildmasterPowerUpHeal: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (21)

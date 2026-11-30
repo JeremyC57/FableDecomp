@@ -1,0 +1,10 @@
+00463923 CThingNoiseDef::Copy RELOCATION_MATCH
+FAIL 004537e9 +16    split_fixable    ?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z   [landed: ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z]
+FAIL 00463923 self   agree_unverified ?Copy@CThingNoiseDef@@QAEXPBVCDefClassBase@@@Z
+FAIL 00463950 +a     split_fixable    ?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z   [landed: ??4CThingBaseDef@@QAEAAV0@ABV0@@Z,?CopyBase@CThingBaseDef@@QAEXPBVCDefClassBase@@@Z,?base_clone@CThingSwitchDef@@QAEXPBVCDefClassBase@@@Z]
+FAIL RELOC_NAME: ?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z -> 00463950 labelled 'CThingBaseDef::operator='
+FAIL RELOC_NAME: ?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z -> 004537e9 labelled 'CTCNoiseDef::operator='
+FAIL SHARED_HEADER_AVAILABLE (row) CThingNoiseDef: #include "engine/CThingNoiseDef.h"
+FAIL LOCAL_CLASS SubMember: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseNoiseDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

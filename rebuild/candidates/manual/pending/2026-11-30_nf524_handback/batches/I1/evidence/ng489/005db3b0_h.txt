@@ -1,0 +1,7 @@
+005db3b0 CAnimComponentCombatFlourishTargetOffset::Clone MATCH
+FAIL 005db3b0 self   agree_unverified ?Clone@CAnimComponentCombatFlourishTargetOffset@@QBEPAVCAnimComponentBase@@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentBase: #include "engine/CAnimComponentBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentCombatFlourishTargetOffset: #include "engine/CAnimComponentCombatFlourishTargetOffset.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAnimComponentBase: #include "engine/CAnimComponentBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAnimComponentCombatFlourishTargetOffset: #include "engine/CAnimComponentCombatFlourishTargetOffset.h"
+NAME_GATE FAIL (5)

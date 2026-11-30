@@ -1,0 +1,25 @@
+address	verdict	symbol	target	other_witnesses
+008db030	GONE	??0CCharString@@QAE@PBDH@Z	0099ebf0	
+008db030	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+008db030	sidecar	??0CCharString@@QAE@XZ	0099e4b0	00404720
+008db030	sidecar	??0CModeStandBase@@QAE@AAVCThing@@@Z	00861e00	0073e320
+008db030	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,00443cf0,008fd2ca
+008db030	sidecar	??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	0049b180
+008db030	sidecar	??_7CAnimFilterOfGroup@@6B@	01267568	0073e8f0
+008db030	sidecar	??_7CModeGuildmasterPowerUpHeal@NCreatureMode@@6B@	012685bc	00742ce0
+008db030	sidecar	?Calc@CCRC@@SIKKPBXK@Z	004014a0	004023f0
+008db030	sidecar	?ConstantFPS@CMainGameComponent@@1JA	01375550	008e72d0
+008db030	sidecar	__ftol2	00bfea70	00405f40
+00991c10	REPRODUCED	??$sort@PAU?$pair@JVCSoundBankRecord@@@std@@VCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0VCSoundBankEntryLess@@@Z	009939b0	
+00991c10	GONE	??4CCharString@@QAEAAV0@ABV0@@Z	0099efb0	
+00991c10	GONE	?ConvertToCharString@CWideString@@QBE?AVCCharString@@XZ	0099b2c0	
+00991c10	REPRODUCED	?DisplayProgress@@YIXABVCCharString@@M_N1@Z	009e9f40	
+00991c10	REPRODUCED	?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABV__false_type@2@I_N@Z	00993310	
+00991c10	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+00991c10	sidecar	??0CCharString@@QAE@XZ	0099e4b0	00404720
+00991c10	sidecar	??0CSoundBankRecord@@QAE@ABV0@@Z	009922f0	009930c0
+00991c10	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,00443cf0,008fd2ca
+00991c10	sidecar	??1CSoundBankRecord@@QAE@XZ	00992510	009928f0
+00991c10	sidecar	??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	0049b180
+00991c10	sidecar	?Reset@?$CCountedPointer@VCASoundBank@@@@QAEXPAVCASoundBank@@@Z	0042fd6f	0042e17c
+00991c10	sidecar	?ToCharString@CWideString@@QBE?AVCCharString@@XZ	0099b2c0	005cc772

@@ -1,0 +1,14 @@
+address	verdict	symbol	target	other_witnesses
+00463923	GONE	?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z	00463950	
+00463923	GONE	?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z	004537e9	
+00463923	sidecar	??4CTCNoiseDef@@QAEAAV0@ABV0@@Z	004537e9	004537e4
+00463923	sidecar	??4CThingBaseDef@@QAEAAV0@ABV0@@Z	00463950	004642fa
+00477288	GONE	?Copy@MemberSub@@QAEXPBU1@@Z	004772a7	
+00477288	add	??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004772a7	
+00477288	sidecar	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	00471e17
+004ebebc	GONE	?CopySub@SubMember@@QAEXPBX@Z	0046eabd	
+004ebebc	GONE	?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z	00431ed0	
+004ebebc	sidecar	??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z	0046eabd	004f9db7
+004ebebc	sidecar	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	00471e17
+005db480	sidecar	?WriteFloat@CDataOutputStream@@QAEXM@Z	00993ee0	00458f2b
+005db4a0	sidecar	??4CCharString@@QAEABV0@ABV0@@Z	0099efb0	0049b180

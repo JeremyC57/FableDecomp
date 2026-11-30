@@ -1,0 +1,38 @@
+address	verdict	symbol	target	other_witnesses
+0043cb60	GONE	??_7CTBaseSingletonNoDefaultAlloc@@6B@	01231720	
+0043cb60	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+0043cb60	sidecar	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@	01231720	0043a570
+0055bbf0	REPRODUCED	?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A	013b8ad4	
+0055bbf0	sidecar	_free	00bfea14	00408900
+00647ab4	GONE	?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ	007fffb0	
+00647ab4	sidecar	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	0043dbf0	0064a568,0065196c
+00647ab4	sidecar	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	00655318	00645f8d
+00647ab4	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
+00647ab4	sidecar	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z	0041beb0	006509f8
+00647ab4	sidecar	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	00493ac2	0064f6dc
+00647ab4	sidecar	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	00487050	00645ce9
+00647ab4	sidecar	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	00692f30,008fd2ca,008fd544,008fd769
+00647ab4	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,00443cf0,008fd2ca
+00647ab4	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+00647ab4	sidecar	??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z	0065533c	006557fb
+00647ab4	sidecar	?ClearEffects@CDrawBase@NPlayerGui@@SIXAAV?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@Z	006445ba	00646580
+00647ab4	sidecar	?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z	00aeb790	006451dd
+00647ab4	sidecar	?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	0048f1f4,00644424,00646010,006572a0
+00647ab4	sidecar	?GFAXToVX@@YIMM@Z	009e1da0	00646a46
+00647ab4	sidecar	?GFAYToVY@@YIMM@Z	009e1dd0	0041a980,009de140
+00647ab4	sidecar	?GFIntToWideString@@YI?AVCWideString@@J@Z	00405f00	00558170
+00647ab4	sidecar	?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ	007fffb0	006655a0
+00647ab4	sidecar	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	009ad410	00449d90
+00647ab4	sidecar	?GetHealthPercentage@CThingPhysical@@QBEMXZ	006a4e40	00830cb0
+00647ab4	sidecar	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970	008995d0
+00647ab4	sidecar	?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z	005bdf08	005be284
+00647ab4	sidecar	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070,00438cb0,00449cb0,004c5ea0,0051fba0,00522880,005eb4b0,005eb510,00633f10,00635d70,0065ac0e,0083be90,0088fc60,0088fc90,0088fcc0,00890370,008903a0,008903d0,008953a0,00896d20,00896df0,008970f0,008987e0,00898bb0,008995d0,00899ba0,00899c10,00899c90,0089a210,0089a270,0089b330,0089c8a0,008a1300,008d7510,0095aa60
+00647ab4	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+00647ab4	sidecar	?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ	00aeaaf0	00afb7c0
+00647ab4	sidecar	?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ	00aee8c0	006e0a60
+00647ab4	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
+00647ab4	sidecar	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840	00787c35
+00647ab4	sidecar	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	00438570	0066e742
+00647ab4	sidecar	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	00643d5d	00645099
+00647ab4	sidecar	?Update@CFadeInFadeOutBase@@QAEXM@Z	00434870	007888b4
+00647ab4	sidecar	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	005943a2

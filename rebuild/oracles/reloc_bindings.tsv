@@ -504,7 +504,7 @@ _FreeThing@4	00451b82	00453630
 ??4Elem@@QAEAAU0@K@Z	0046ee2d	00476505
 ?_Insert_n@CArrayPair196@@QAEXPAUPair196@@IABU2@@Z	00476ff7	00476f4f
 ?erase@CArrayPair196@@QAEXPAUPair196@@0@Z	00476f9b	00476f4f
-?Copy@MemberSub@@QAEXPBU1@@Z	004772a7	00477288
+??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z	004772a7	00477288
 ??0CRetailLayerVector_00477428@@QAE@ABU0@@Z	00477428	004773f1
 ??0CRetailObjectDefVector_004774d6@@QAE@ABU0@@Z	004774d6	004773f1
 ??_7CEngineLocalDetailLayerDef@@6B@	012362e4	004773f1
@@ -1077,7 +1077,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CHeroExperienceDef@@6B@	0124390c	004eb9e8
 ??4CCardDefVector@@QAEAAU0@ABU0@@Z	004ebf32	004ebc16
 ??4CCardPositionsVector@@QAEAAU0@ABU0@@Z	004ebca9	004ebc16
-?CopySub@SubMember@@QAEXPBX@Z	0046eabd	004ebebc
 ??1CAugmentationParticleMap@@QAE@XZ	004eb98f	004ecafd
 ??1CAugmentationSoundMap@@QAE@XZ	004dd32b	004ecafd
 ??0CShopItemDef@@QAE@XZ	004d405a	004ed04d
@@ -13245,8 +13244,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z	00431ed0	0046311f
 ?clear@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEXXZ	0043027a	00463732
 ?insert@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAE?AU_Rb_tree_iterator@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	004636cf	00463732
-?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z	00463950	00463923
-?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z	004537e9	00463923
 ?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXK@Z	00463b30	00463ae0
 ??4CEntitySoundDef@@QAEAAV0@ABV0@@Z	00463ba2	00463b9d
 ??4CSoundMap@@QAEAAV0@ABV0@@Z	0045cfad	00463ba2
@@ -13595,7 +13592,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GFSerialiseVectorBinaryOut_CExplosionRin_004eb1a8@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	004eb1a8	004eb17a
 ?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	00431f10	004ebbf2
 ??0?$_Vector_base@VC2DVector@@@std@@QAE@IABU?$allocator@VC2DVector@@@1@@Z	004ebe62	004ebe1a
-?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z	00431ed0	004ebebc
 ?FindLastUnblockedGroundPositionAndReportCollision@CWorldMap@@QBE_NABVC3DVector@@0AAV2@@Z	0063d960	004fb290
 ?FindLastUnblockedThemePositionAndReportCollision@CWorldMap@@QBE_NABVC3DVector@@0AAV2@@Z	0063db30	004fb2a0
 ?WritePresizedString@CDataOutputStream@@QAEXABVCCharString@@@Z	00995a80	004fb3e0
@@ -40654,3 +40650,17 @@ __purecall	00bfea08	00418b7a
 ??_E?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z	00945d60	009456a0
 ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ	0045853a	0045851d
 ?GetSizeofClass@CThingBaseDef@@UAEKXZ	00677350	006772d0
+?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z	00463923	0044c1bb
+?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	00477288	00455c8a
+?IsOpenDoor@CScriptThing@@UBE_NXZ	004ab000	004ab170
+?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z	004ebebc	004f9d15
+?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	0052e750	0053e4e0
+?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z	0052e7a0	0053e4e0
+?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	0052e860	0053e4e0
+?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z	0052e990	0053e4e0
+?ClearHandle@CViewport@NUISystem@@UAEXXZ	0053fc90	0053e950
+?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ	005db3b0	005dd670
+?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ	005db410	005dd670
+?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z	005db480	005dd670
+?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ	005db4a0	005dd670
+?OnLevelUnload@CTCBase@@UAEXXZ	00686900	004d2b2a

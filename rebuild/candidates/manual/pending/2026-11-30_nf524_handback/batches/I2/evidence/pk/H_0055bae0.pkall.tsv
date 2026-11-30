@@ -1,0 +1,5 @@
+# leaf ?OnHovered@CHoverable@NUISystem@@UAEXXZ
+# leaf ?OnHovered@CHoverable@NUISystem@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?DecRef@CUIDef@NUISystem@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ

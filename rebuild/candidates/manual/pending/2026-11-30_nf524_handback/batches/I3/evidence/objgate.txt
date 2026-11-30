@@ -1,0 +1,31 @@
+##### 0056e3e0 NOT_EQ sections=7 renames=??_GCSnapToPoint@@UAEPAXI@Z -> ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+  DROPPED ('COMDAT', '??0CSnapToPoint@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??0CSnapToPoint@NCameraModes@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??_7CSnapToPoint@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_7CSnapToPoint@NCameraModes@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z', '.text')
+  RELOC ('COMDAT', '?MakeOne@@YAPAXXZ', '.text')
+  DEF delta -['??0CSnapToPoint@@QAE@XZ', '??_7CSnapToPoint@@6B@'] +['??0CSnapToPoint@NCameraModes@@QAE@XZ', '??_7CSnapToPoint@NCameraModes@@6B@']
+  UND delta -['??_GCSnapToPoint@@UAEPAXI@Z'] +['??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z'] (expected -[] +[])
+##### 0069df50 NOT_EQ sections=7 renames=??_GCFixedDolly@@UAEPAXI@Z -> ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z
+  DROPPED ('COMDAT', '??0CFixedDolly@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??0CFixedDolly@NCameraModes@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??_7CFixedDolly@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_7CFixedDolly@NCameraModes@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_GCFixedDolly@NCameraModes@@UAEPAXI@Z', '.text')
+  RELOC ('COMDAT', '?MakeOne@@YAPAXXZ', '.text')
+  DEF delta -['??0CFixedDolly@@QAE@XZ', '??_7CFixedDolly@@6B@'] +['??0CFixedDolly@NCameraModes@@QAE@XZ', '??_7CFixedDolly@NCameraModes@@6B@']
+  UND delta -['??_GCFixedDolly@@UAEPAXI@Z'] +['??_GCFixedDolly@NCameraModes@@UAEPAXI@Z'] (expected -[] +[])
+##### 007650d0 NOT_EQ sections=7 renames=??_GCTrack@@UAEPAXI@Z -> ??_GCTrack@NShape@@UAEPAXI@Z
+  DROPPED ('COMDAT', '??0CTrack@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??0CTrack@NShape@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??_7CTrack@@6B@', '.rdata')
+  ADDED ('COMDAT', '??_7CTrack@NShape@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_GCTrack@NShape@@UAEPAXI@Z', '.text')
+  RELOC ('COMDAT', '?MakeOne@@YAPAXXZ', '.text')
+  DEF delta -['??0CTrack@@QAE@XZ', '??_7CTrack@@6B@'] +['??0CTrack@NShape@@QAE@XZ', '??_7CTrack@NShape@@6B@']
+  UND delta -['??_GCTrack@@UAEPAXI@Z'] +['??_GCTrack@NShape@@UAEPAXI@Z'] (expected -[] +[])
+##### 008db030 ALL_EQ sections=25 renames=??0CCharString@@QAE@PBDH@Z -> ??0CCharString@@QAE@PBDJ@Z
+
+##### 00991c10 ALL_EQ sections=17 renames=?ConvertToCharString@CWideString@@QBE?AVCCharString@@XZ -> ?ToCharString@CWideString@@QBE?AVCCharString@@XZ | ??4CCharString@@QAEAAV0@ABV0@@Z -> ??4CCharString@@QAEABV0@ABV0@@Z
+

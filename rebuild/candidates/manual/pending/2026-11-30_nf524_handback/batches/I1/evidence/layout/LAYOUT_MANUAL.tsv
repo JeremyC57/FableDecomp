@@ -1,0 +1,15 @@
+address	class_head	class_new	fields_the_body_uses (HEAD offset -> new offset)	sizeof HEAD -> new	verdict
+00463923	CThingNoiseDef : CBaseNoiseDef (local, member +0x70)	CThingNoiseDef : CThingBaseDef (header VIRTUAL_MODEL)	base subobject +0x0 -> +0x0; member / Noise +0x70 -> +0x70 (FABLE_STATIC_ASSERT offsetof Noise == 0x70)	0x74 -> 0xa4 (header asserts retail 0xa4)	SAME offsets used; leaf RAW_EQUAL
+00477288	CEngineLocalDetailGeneratorDef : local CDefClassBase (base_storage 0x3c), sub +0x3c	: CParentDefClassBase (header), Layers +0x3c	base +0x0 -> +0x0; sub / Layers +0x3c -> +0x3c	0x44 -> 0x48	SAME offsets used; leaf RAW_EQUAL
+004ab000	CScriptThing {pad[4], P* f4}	CScriptThing (NSCRIPT, PImp.Data +0x04)	f4 +0x04 -> PImp.Data +0x04	0x8 -> 0xc (header asserts 0xc)	SAME
+004ebebc	CCardPositionsDef {pad[0x3c], sub}	CCardPositionsDef : CParentDefClassBase, Offset +0x3c	sub +0x3c -> Offset +0x3c	0x40 -> 0x48 (header asserts 0x48)	SAME
+0052e750	NUISystem::CComponent pad model	header CComponent	Zoom +0x5c, TargetZoom +0x64, InitialZoom +0x6c -> same (header comments +5c/+64/+6c)	0x74 -> 0x134	SAME
+0052e7a0	pad model	header CComponent	Colour +0x84, TargetColour +0x88, InitialColour +0x8c -> same	0x90 -> 0x134	SAME
+0052e860	pad model	header CComponent	Position +0x34, TargetPosition +0x3c, InitialPosition +0x44 -> same	0x4c -> 0x134	SAME
+0052e990	pad model	header CComponent	RenderZoom +0x7c -> +0x7c	0x84 -> 0x134	SAME
+0053fc90	NUISystem::CViewport {vfptr, pad, Handle +0x15c}	header CViewport : CChangingStateComponent, Handle +0x15c	Handle +0x15c -> +0x15c; Handle.Data +0x4 -> +0x4	0x164 -> 0x174 (header asserts 0x174)	SAME
+005db3b0	local CAnimComponentBase (packed, f8 +0x8, f9 +0x9, fd +0xd)	header (packed) TargetOffset +0x08, TargetOffsetVector +0x09	+0x8 / +0x9 / +0xd -> same	0x11 -> 0x11	SAME
+005db410	{pad[8], f +0x8}	header AnimationSpeedMultiplier +0x08	+0x8 -> +0x8	0xc -> 0xc	SAME
+005db480	{pad[8], f8 +0x8}	header AnimationSpeedMultiplier +0x08	+0x8 -> +0x8	0xc -> 0xc	SAME
+005db4a0	local base {vfptr, pad[4], sub +0x8}	header ResponseAnimName +0x08	+0x8 -> +0x8	0xc -> 0xc	SAME
+00686900	empty CTCBase	header CTCBase (FABLE_RETAIL_CTCBASE)	none (empty body)	1 -> 0xc	SAME (no field used)

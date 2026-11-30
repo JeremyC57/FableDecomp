@@ -1,0 +1,5 @@
+00463923 CThingNoiseDef::Copy RELOCATION_MATCH
+OK   004537e9 +16    split_fixable    ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z   [landed: ?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z]
+OK   00463923 self   agree_pdb        ?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z
+OK   00463950 +a     split_fixable    ??4CThingBaseDef@@QAEAAV0@ABV0@@Z   [landed: ?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z,?CopyBase@CThingBaseDef@@QAEXPBVCDefClassBase@@@Z,?base_clone@CThingSwitchDef@@QAEXPBVCDefClassBase@@@Z]
+NAME_GATE PASS

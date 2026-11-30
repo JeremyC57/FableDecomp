@@ -1,0 +1,5 @@
+0056e3e0	NOT_EQ	DROPPED ('COMDAT', '??0CSnapToPoint@@QAE@XZ', '.text'); ADDED ('COMDAT', '??0CSnapToPoint@NCameraModes@@QAE@XZ', '.text'); DROPPED ('COMDAT', '??_7CSnapToPoint@@6B@', '.rdata'); ADDED ('COMDAT', '??_7CSnapToPoint@NCameraModes@@6B@', '.rdata'); RELOC ('COMDAT', '??_GCSnapToPoint@NCameraModes@@UAEPAXI
+0069df50	NOT_EQ	DROPPED ('COMDAT', '??0CFixedDolly@@QAE@XZ', '.text'); ADDED ('COMDAT', '??0CFixedDolly@NCameraModes@@QAE@XZ', '.text'); DROPPED ('COMDAT', '??_7CFixedDolly@@6B@', '.rdata'); ADDED ('COMDAT', '??_7CFixedDolly@NCameraModes@@6B@', '.rdata'); RELOC ('COMDAT', '??_GCFixedDolly@NCameraModes@@UAEPAXI@Z', 
+007650d0	NOT_EQ	DROPPED ('COMDAT', '??0CTrack@@QAE@XZ', '.text'); ADDED ('COMDAT', '??0CTrack@NShape@@QAE@XZ', '.text'); DROPPED ('COMDAT', '??_7CTrack@@6B@', '.rdata'); ADDED ('COMDAT', '??_7CTrack@NShape@@6B@', '.rdata'); RELOC ('COMDAT', '??_GCTrack@NShape@@UAEPAXI@Z', '.text'); RELOC ('COMDAT', '?MakeOne@@YAPAX
+008db030	ALL_EQ	
+00991c10	ALL_EQ	

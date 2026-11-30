@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	0055bbf0	0053e4e0	NF524 I2 slot line (R495-2 / RHP25-5): the fresh HEAD object of the vftable emitter 0x0053E4E0 binds the PDB name at ??_7CMenuEntry@NUISystem@@6BCUIInterface@1@@#133 (retail slot 0x0055BBF0, rtti-vtables-full.tsv); repo witness501s.py slot reader (I1 run, work/slots_I1_derive/PAIRS.tsv); no table line records the pair

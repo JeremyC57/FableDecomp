@@ -1,0 +1,6 @@
+address	head_fail	new_fail	gone	added	verdict
+0043cb60	3	0	FAIL X self   split_fixable    ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z   [landed: ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z] | FAIL X +a     split_fixable    ??_7CTBaseSingletonNoDefaultAlloc@@6B@   [landed: ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@] | FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAll		NO_WORSE
+0055bae0	9	8	FAIL X self   split_unknown    ?OnHovered@CHoverable@NUISystem@@UAEXXZ   [landed: ?OnHovered@CHoverable_Retail@@QAEXXZ]		NO_WORSE
+0055bbf0	9	8	FAIL X self   agree_unverified ?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ		NO_WORSE
+0055bde0	3	2	FAIL X self   split_unknown    ?OnDeactivate@CHoverable@NUISystem@@QAEXXZ   [landed: ?OnDeactivate@CHoverable_Retail@@QAEXXZ]		NO_WORSE
+00647ab4	21	20	FAIL X +1e7   split_fixable    ?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ   [landed: ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ]		NO_WORSE

@@ -1,0 +1,14 @@
+00463923	?Copy@CThingNoiseDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z
+00477288	?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z
+004ab000	?IsOpenDoor@CScriptThing@@QAEDXZ	?IsOpenDoor@CScriptThing@@UBE_NXZ
+004ebebc	?Copy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z
+0052e750	?SetZoom@CComponent@NUISystem@@QAEXABVC2DVector@@@Z	?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+0052e7a0	?SetColour@CComponent@NUISystem@@QAEXABVCRGBColour@@@Z	?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z
+0052e860	?SetPosition@CComponent@NUISystem@@QAEXABVC2DVector@@@Z	?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+0052e990	?SetRenderZoom@CComponent@NUISystem@@QAEXAAVC2DVector@@@Z	?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+0053fc90	?ClearHandle@CViewport@NUISystem@@QAEXXZ	?ClearHandle@CViewport@NUISystem@@UAEXXZ
+005db3b0	?Clone@CAnimComponentCombatFlourishTargetOffset@@QBEPAVCAnimComponentBase@@XZ	?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ
+005db410	?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@QAEXXZ	?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ
+005db480	?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@QAEXPAVCDataOutputStream@@@Z	?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z
+005db4a0	?Clone@CAnimComponentStrikeResponseAnim@@QBEPAVCAnimComponentBase@@XZ	?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ
+00686900	?OnLevelUnload@CTCBase@@QAEXXZ	?OnLevelUnload@CTCBase@@UAEXXZ

@@ -1,0 +1,7 @@
+id	item	note
+F524-1	0x0052EEC0	GetTargetRelativeRenderPosition: two header-form probes (the twin 0x0052ECC0 form; the parent selected by if/else) give 288 v 285 bytes; held_probes/0052eec0.cpp is the starting point (diff the HEAD and probe objects instruction by instruction)
+F524-2	0x00548790	header lane: engine/CUserProfileManager.h class CUserProfileManager needs 14 accessor declarations (ITEM1_YIELD.tsv); two (GetOption17, Option78) are stand-in names to resolve first
+F524-3	0x0069B790 / 0x008571A0	not attempted: their header models need engine/CIntelligentPointer.h, HP29's header in edit; attempt after HP29 lands
+F524-4	the other anim Clone rows	0x005DB1D0 .. 0x005DB470 Clone siblings are free-function stand-ins (e.g. ?CAnimComponentCombatMisc_Clone@@YIPAX...); I1's 0x005DB3B0 / 0x005DB4A0 form (`(T*)Alloc()` then the member copy, FABLE_RETAIL_ANIMCOMPONENT) is the recipe; not ported here
+F524-5	namespace rows 0x0056E3E0 / 0x0069DF50 / 0x007650D0	held: the row-local base keeps `virtual void v00()` at slot 0, so the moved class's vftable puts the PDB-shaped ??_E...@NCameraModes / @NShape at slot 1, a wrong (symbol, target) pair; take NF522's 0x00BDE860 form (base dtor virtual, v00 gone, vfptr unchanged) under the R507-2 / R509-3 destructor-unit gates. Sources in held_probes/
+F524-6	the 8 slot-spelling-wrong ??_E rows	not started (scope)

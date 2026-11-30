@@ -1,0 +1,2 @@
+address	class	debt
+00477288	CEngineLocalDetailGeneratorDef	no engine header for the class: the derived class stays row-local (Copy + Layers) over the header base CParentDefClassBase (R520-2 (ii) answered for the vfptr)

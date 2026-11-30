@@ -1,0 +1,21 @@
+== HEAD CAnimComponentStrikeResponseAnim
+         0 | class CAnimComponentStrikeResponseAnim
+         0 |   class CAnimComponentBase (primary base)
+         0 |     (CAnimComponentBase vftable pointer)
+         4 |     char[4] pad
+         8 |     class CCharString sub
+         8 |       void * Data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CAnimComponentStrikeResponseAnim
+         0 |   class CAnimComponentBase (primary base)
+         0 |     class CIVCountedPointeeBase (primary base)
+         0 |       (CIVCountedPointeeBase vftable pointer)
+         4 |       unsigned long IVRefCount
+         8 |   class CCharString ResponseAnimName
+         8 |     CCharStringData * PStringData
+           | [sizeof=12, align=1,
+           |  nvsize=12, nvalign=1]
+

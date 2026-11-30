@@ -1,0 +1,44 @@
+##### 00463923 NOT_EQ sections=3 renames=?Copy@CThingNoiseDef@@QAEXPBVCDefClassBase@@@Z -> ?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z | ?Copy@CBaseNoiseDef@@QAEXPBVCDefClassBase@@@Z -> ??4CThingBaseDef@@QAEAAV0@ABV0@@Z | ?Copy@SubMember@@QAEXPBVCDefClassBase@@@Z -> ??4CTCNoiseDef@@QAEAAV0@ABV0@@Z
+  ADDED ('COMDAT', '??4CThingNoiseDef@@QAEAAV0@ABV0@@Z', '.text')
+  DEF delta -[] +['??4CThingNoiseDef@@QAEAAV0@ABV0@@Z']
+##### 00477288 NOT_EQ sections=3 renames=?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z -> ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z | ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z -> ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z | ?Copy@MemberSub@@QAEXPBU1@@Z -> ??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  ADDED ('COMDAT', '??4CEngineLocalDetailGeneratorDef@@QAEAAV0@ABV0@@Z', '.text')
+  DEF delta -[] +['??4CEngineLocalDetailGeneratorDef@@QAEAAV0@ABV0@@Z']
+##### 004ab000 ALL_EQ sections=2 renames=?IsOpenDoor@CScriptThing@@QAEDXZ -> ?IsOpenDoor@CScriptThing@@UBE_NXZ
+
+##### 004ebebc NOT_EQ sections=3 renames=?Copy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z -> ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z | ?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z -> ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z | ?CopySub@SubMember@@QAEXPBX@Z -> ??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+  ADDED ('COMDAT', '??4CCardPositionsDef@@QAEAAV0@ABV0@@Z', '.text')
+  DEF delta -[] +['??4CCardPositionsDef@@QAEAAV0@ABV0@@Z']
+##### 0052e750 ALL_EQ sections=2 renames=?SetZoom@CComponent@NUISystem@@QAEXABVC2DVector@@@Z -> ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+
+##### 0052e7a0 NOT_EQ sections=3 renames=?SetColour@CComponent@NUISystem@@QAEXABVCRGBColour@@@Z -> ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z
+  ADDED ('COMDAT', '??0CRGBColour@@QAE@XZ', '.text')
+  DEF delta -[] +['??0CRGBColour@@QAE@XZ']
+##### 0052e860 ALL_EQ sections=2 renames=?SetPosition@CComponent@NUISystem@@QAEXABVC2DVector@@@Z -> ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+
+##### 0052e990 ALL_EQ sections=2 renames=?SetRenderZoom@CComponent@NUISystem@@QAEXAAVC2DVector@@@Z -> ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+
+##### 0053fc90 NOT_EQ sections=10 renames=?ClearHandle@CViewport@NUISystem@@QAEXXZ -> ?ClearHandle@CViewport@NUISystem@@UAEXXZ
+  DROPPED ('COMDAT', '??4CIVCountedPointer@@QAEAAV0@H@Z', '.text')
+  ADDED ('COMDAT', '??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ', '.text')
+  DROPPED ('COMDAT', '??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ', '.text')
+  ADDED ('COMDAT', '?AddRef@CIVCountedPointeeBase@@QBEXXZ', '.text')
+  ADDED ('COMDAT', '?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ', '.text')
+  ADDED ('COMDAT', '?GetRefCount@CIVCountedPointeeBase@@QBEJXZ', '.text')
+  DROPPED ('COMDAT', '?IsUnique@CIVCountedPointer@@QBE_NXZ', '.text')
+  ADDED ('COMDAT', '?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ', '.text')
+  DROPPED ('COMDAT', '?Release@CEnginePersistentPrimitiveBase@@QAEXXZ', '.text')
+  ADDED ('COMDAT', '?Release@CIVCountedPointeeBase@@QBEJXZ', '.text')
+  DROPPED ('COMDAT', '?ReleaseRef@CIVCountedPointer@@QAEXXZ', '.text')
+  ADDED ('COMDAT', '?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z', '.text')
+  DEF delta -['??4CIVCountedPointer@@QAEAAV0@H@Z', '??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ', '?IsUnique@CIVCountedPointer@@QBE_NXZ', '?Release@CEnginePersistentPrimitiveBase@@QAEXXZ', '?ReleaseRef@CIVCountedPointer@@QAEXXZ'] +['??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ', '?AddRef@CIVCountedPointeeBase@@QBEXXZ', '?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ', '?GetRefCount@CIVCountedPointeeBase@@QBEJXZ', '?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ', '?Release@CIVCountedPointeeBase@@QBEJXZ', '?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z']
+##### 005db3b0 ALL_EQ sections=2 renames=?Clone@CAnimComponentCombatFlourishTargetOffset@@QBEPAVCAnimComponentBase@@XZ -> ?Clone@CAnimComponentCombatFlourishTargetOffset@@UBEPAVCAnimComponentBase@@XZ
+
+##### 005db410 NOT_EQ sections=2 renames=?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@QAEXXZ -> ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ
+  UND delta -[] +['__fltused'] (expected -[] +[])
+##### 005db480 NOT_EQ sections=2 renames=?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@QAEXPAVCDataOutputStream@@@Z -> ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z | ?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z -> ?WriteFloat@CDataOutputStream@@QAEXM@Z
+  UND delta -['?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z'] +['?WriteFloat@CDataOutputStream@@QAEXM@Z', '__fltused'] (expected -['?Write_00993ee0@CDataOutputStream@@QAEXPAX@Z'] +['?WriteFloat@CDataOutputStream@@QAEXM@Z'])
+##### 005db4a0 ALL_EQ sections=2 renames=?Clone@CAnimComponentStrikeResponseAnim@@QBEPAVCAnimComponentBase@@XZ -> ?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ
+
+##### 00686900 ALL_EQ sections=2 renames=?OnLevelUnload@CTCBase@@QAEXXZ -> ?OnLevelUnload@CTCBase@@UAEXXZ
+

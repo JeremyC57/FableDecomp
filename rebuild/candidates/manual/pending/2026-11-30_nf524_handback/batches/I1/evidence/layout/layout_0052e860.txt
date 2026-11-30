@@ -1,0 +1,160 @@
+== HEAD NUISystem::CComponent
+         0 | class NUISystem::CComponent
+         0 |   unsigned char[52] _pad00
+        52 |   class C2DVector Position
+        52 |     float X
+        56 |     float Y
+        60 |   class C2DVector TargetPosition
+        60 |     float X
+        64 |     float Y
+        68 |   class C2DVector InitialPosition
+        68 |     float X
+        72 |     float Y
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CComponent
+         0 |   class NUISystem::CUIInterface (primary base)
+         0 |     (CUIInterface vftable pointer)
+         4 |   class NUISystem::CObserver (base)
+         4 |     (CObserver vftable pointer)
+         8 |     unsigned char[12] EventsToObserve
+        20 |     _Bool PreventObservation
+        24 |   class NUISystem::CActionParam (base)
+        24 |     (CActionParam vftable pointer)
+        28 |     EActionParamType ActionParamType
+        32 |   class CCharString Name
+        32 |     CCharStringData * storage_
+        36 |   unsigned char[12] States
+        48 |   float Time
+        52 |   class C2DVector Position
+        52 |     float X
+        56 |     float Y
+        60 |   class C2DVector TargetPosition
+        60 |     float X
+        64 |     float Y
+        68 |   class C2DVector InitialPosition
+        68 |     float X
+        72 |     float Y
+        76 |   class C2DVector ParentPosition
+        76 |     float X
+        80 |     float Y
+        84 |   class C2DVector RenderPosition
+        84 |     float X
+        88 |     float Y
+        92 |   class C2DVector Zoom
+        92 |     float X
+        96 |     float Y
+       100 |   class C2DVector TargetZoom
+       100 |     float X
+       104 |     float Y
+       108 |   class C2DVector InitialZoom
+       108 |     float X
+       112 |     float Y
+       116 |   class C2DVector ParentZoom
+       116 |     float X
+       120 |     float Y
+       124 |   class C2DVector RenderZoom
+       124 |     float X
+       128 |     float Y
+       132 |   class CRGBColour Colour
+       132 |     union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5) 
+       132 |       struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+       132 |         unsigned char B
+       133 |         unsigned char G
+       134 |         unsigned char R
+       135 |         unsigned char A
+       132 |       unsigned long IntValue
+       136 |   class CRGBColour TargetColour
+       136 |     union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5) 
+       136 |       struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+       136 |         unsigned char B
+       137 |         unsigned char G
+       138 |         unsigned char R
+       139 |         unsigned char A
+       136 |       unsigned long IntValue
+       140 |   class CRGBColour InitialColour
+       140 |     union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5) 
+       140 |       struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+       140 |         unsigned char B
+       141 |         unsigned char G
+       142 |         unsigned char R
+       143 |         unsigned char A
+       140 |       unsigned long IntValue
+       144 |   class CRGBColour ParentColour
+       144 |     union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5) 
+       144 |       struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+       144 |         unsigned char B
+       145 |         unsigned char G
+       146 |         unsigned char R
+       147 |         unsigned char A
+       144 |       unsigned long IntValue
+       148 |   class CRGBColour RenderColour
+       148 |     union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5) 
+       148 |       struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+       148 |         unsigned char B
+       149 |         unsigned char G
+       150 |         unsigned char R
+       151 |         unsigned char A
+       148 |       unsigned long IntValue
+       152 |   float PositionTimeElapsed
+       156 |   float PositionTime
+       160 |   float ZoomTimeElapsed
+       164 |   float ZoomTime
+       168 |   float ColourTimeElapsed
+       172 |   float ColourTime
+       176 |   class std::vector<class CCountedPointer<class NUISystem::CComponent> > Children
+       176 |     class std::_Vector_base<class CCountedPointer<class NUISystem::CComponent>, class std::allocator<class CCountedPointer<class NUISystem::CComponent> > > (base)
+       176 |       class CCountedPointer<class NUISystem::CComponent> * _M_start
+       180 |       class CCountedPointer<class NUISystem::CComponent> * _M_finish
+       184 |       class std::_STLP_alloc_proxy<class CCountedPointer<class NUISystem::CComponent> *, class CCountedPointer<class NUISystem::CComponent>, class std::allocator<class CCountedPointer<class NUISystem::CComponent> > > _M_end_of_storage
+       184 |         class std::allocator<class CCountedPointer<class NUISystem::CComponent> > (base) (empty)
+       184 |         class CCountedPointer<class NUISystem::CComponent> * _M_data
+       188 |   class std::vector<class CCountedPointer<class NUISystem::CComponent> > ChildrenToDelete
+       188 |     class std::_Vector_base<class CCountedPointer<class NUISystem::CComponent>, class std::allocator<class CCountedPointer<class NUISystem::CComponent> > > (base)
+       188 |       class CCountedPointer<class NUISystem::CComponent> * _M_start
+       192 |       class CCountedPointer<class NUISystem::CComponent> * _M_finish
+       196 |       class std::_STLP_alloc_proxy<class CCountedPointer<class NUISystem::CComponent> *, class CCountedPointer<class NUISystem::CComponent>, class std::allocator<class CCountedPointer<class NUISystem::CComponent> > > _M_end_of_storage
+       196 |         class std::allocator<class CCountedPointer<class NUISystem::CComponent> > (base) (empty)
+       196 |         class CCountedPointer<class NUISystem::CComponent> * _M_data
+       200 |   NUISystem::CComponent * PParent
+       204 |   class C2DVector Size
+       204 |     float X
+       208 |     float Y
+       212 |   unsigned char[8] Deletion
+       220 |   NUISystem::CComponent * PParentViewport
+       224 |   unsigned char[4] ActionsIAmParamOf
+       228 |   class std::vector<unsigned long> ShapeChildren
+       228 |     class std::_Vector_base<unsigned long, class std::allocator<unsigned long> > (base)
+       228 |       unsigned long * _M_start
+       232 |       unsigned long * _M_finish
+       236 |       class std::_STLP_alloc_proxy<unsigned long *, unsigned long, class std::allocator<unsigned long> > _M_end_of_storage
+       236 |         class std::allocator<unsigned long> (base) (empty)
+       236 |         unsigned long * _M_data
+       240 |   class C2DVector RenderPositionSave
+       240 |     float X
+       244 |     float Y
+       248 |   class C2DVector RelativeRenderPosition
+       248 |     float X
+       252 |     float Y
+       256 |   class C2DVector RelativeParentPosition
+       256 |     float X
+       260 |     float Y
+       264 |   class C2DVector RelativeRenderZoom
+       264 |     float X
+       268 |     float Y
+       272 |   class C2DVector RelativeParentZoom
+       272 |     float X
+       276 |     float Y
+       280 |   NUISystem::CComponent * PPositionParent
+       284 |   unsigned char[12] PositionChildren
+       296 |   std::list<CCountedPointer<NUISystem::CAction>, std::allocator<CCountedPointer<NUISystem::CAction> > > * PActionsOnDestruction
+       300 |   unsigned char Flags
+       301 |   unsigned char Type
+       302 |   unsigned char FlagsSetTwo
+       303 |   char Layer
+       304 |   long DefIndex
+           | [sizeof=308, align=4,
+           |  nvsize=308, nvalign=4]
+

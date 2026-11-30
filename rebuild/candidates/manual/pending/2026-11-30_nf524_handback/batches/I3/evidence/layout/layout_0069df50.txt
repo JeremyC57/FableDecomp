@@ -1,0 +1,6 @@
+== HEAD 
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF524/batches/I3/evidence/layout/_lay_0069df50_H.cpp:27:39: error: expected expression
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF524/batches/I3/evidence/layout/_lay_0069df50_N.cpp:34:39: error: expected expression

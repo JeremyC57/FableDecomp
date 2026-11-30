@@ -1,0 +1,3 @@
+005db410 CAnimComponentStrikeSpeedMultiplier::SetDefaultValue MATCH
+OK   005db410 self   agree_pdb        ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ
+NAME_GATE PASS

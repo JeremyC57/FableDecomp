@@ -1,0 +1,5 @@
+004ebebc CCardPositionsDef::Copy RELOCATION_MATCH
+OK   00431ed0 +a     split_fixable    ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z   [landed: ??4CBase_00431ed0@@QAEAAU0@ABU0@@Z,?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z,?BaseCopy@CCardPositionsDef@@QAEXPBVCDefClassBase@@@Z,?Copy_00431ed0@CDefClassBas]
+OK   0046eabd +16    split_fixable    ??4?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEAAV01@ABV01@@Z   [landed: ??4C2DVectorVector@@QAEAAU0@ABU0@@Z,?CopySub@SubMember@@QAEXPBX@Z]
+OK   004ebebc self   agree_pdb        ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z
+NAME_GATE PASS

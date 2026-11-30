@@ -1,0 +1,19 @@
+address	queue_n	verdict	header	objgate	detail
+00463923	3	ported_I1	engine/CThingNoiseDef.h	NOT_EQ (R524-1 a)	VIRTUAL_MODEL + CThingBaseDef COPY_DECLS; leaf graded (probe); implicit operator= expands in place (calls ??4CThingBaseDef 0x00463950, ??4CTCNoiseDef 0x004537E9); HP29 overlap: includes engine/CThingBaseDef.h (on HP29's *Def list, add-only)
+00477288	(B1)	ported_I1	engine/CParentDefClassBase.h (over CDefClassBase.h)	NOT_EQ (R524-1 a)	R520-2 (ii): base from the header (RTTI base CParentDefClassBase); derived stays local (no header; DEBT); Layers vector<CEngineLocalDetailLayerDef> FABLE_RETAIL_STLP_VECTOR_ASSIGN; leaf graded
+004ab000	8	ported_I1	engine/CScriptThing.h	ALL_EQ	FABLE_RETAIL_NSCRIPT, HP5 form of 0x004AB020; leaf graded
+004ebebc	17	ported_I1	engine/CCardPositionsDef.h	NOT_EQ (R524-1 a)	FABLE_RETAIL_DEF_CLASS_BASE + FABLE_RETAIL_STLP_VECTOR_ASSIGN; leaf graded (without the vector opt-in: 41 v 31)
+0052e750	18	ported_I1	engine/NUISystem_CComponent.h	ALL_EQ	0x0052E9B0 form; leaf graded
+0052e7a0	19	ported_I1	engine/NUISystem_CComponent.h	NOT_EQ (R524-1 a)	leaf graded with `CRGBColour value; value = colour;` (copy-ctor form 56 v 27); gains a pick-any ??0CRGBColour@@QAE@XZ copy, EQ at 0x004048E0
+0052e860	20	ported_I1	engine/NUISystem_CComponent.h	ALL_EQ	leaf graded
+0052e990	21	ported_I1	engine/NUISystem_CComponent.h	ALL_EQ	leaf graded
+0052eec0	22	held	engine/NUISystem_CComponent.h	-	two probe variants (twin 0x0052ECC0 form; parent select as if/else) give 288 v 285 bytes; probe source in held_probes/0052eec0.cpp
+0053fc90	27	ported_I1	engine/NUISystem_CViewport.h	NOT_EQ (R524-1 c)	FABLE_RETAIL_CENGINEPRIMITIVEHANDLE + FABLE_RETAIL_CIVCOUNTEDPOINTER (0x00BE2120 preamble); leaf graded; gains pick-any CIVCountedPointer / Clear copies (Clear EQ 0x0041BE70, the rest NOADDR, none leaf-referenced)
+00548790	28	needs_header_declaration	engine/CUserProfileManager.h	-	class CUserProfileManager lacks 14 accessors the body calls (GetAntialiasing, GetMaxAntialiasing, GetMaxRefreshRate, GetMaxResolution, GetOption17 (stand-in), GetRefreshRate, GetResolution, GetScreenAspectRatio, IsGuildMasterEnabled, IsShowingBuddyNames, IsUsingHeadPhones, IsVerticalSyncEnabled, IsVibrationEnabled, member Option78 (stand-in)); the CTextSlider members exist (SelectedChild +0x15c .. PDefAction +0x188)
+005db3b0	35	ported_I1	engine/CAnimComponentCombatFlourishTargetOffset.h	ALL_EQ	FABLE_RETAIL_ANIMCOMPONENT; leaf graded
+005db410	36	ported_I1	engine/CAnimComponentStrikeSpeedMultiplier.h	NOT_EQ (R524-1 b)	leaf graded
+005db480	37	ported_I1	engine/CAnimComponentStrikeSpeedMultiplier.h	NOT_EQ (R524-1 b)	callee ?WriteFloat@CDataOutputStream@@QAEXM@Z (table pair 0x00993EE0, witness 0x00458F2B); leaf graded
+005db4a0	38	ported_I1	engine/CAnimComponentStrikeResponseAnim.h	ALL_EQ	callee ??4CCharString@@QAEABV0@ABV0@@Z 0x0099EFB0 (same spelling as HEAD); leaf graded
+00686900	43	ported_I1	engine/CTCBase.h	ALL_EQ	FABLE_RETAIL_CTCBASE, 0x006868B0 form; leaf graded; row stays split (?dv_h2_00686900 binder 0x00744F80)
+0069b790	47	not_attempted	engine/CGameCameraManager.h	-	FABLE_RETAIL_CGAMECAMERAMANAGER_FULL models PObservedThing as CIntelligentPointer<const CThingGameObject> (+0x100): engine/CIntelligentPointer.h is HP29's header in edit; not probed; not a hard block (0x00463923 and 0x00647AB4 went ahead with a transitive HP29 header): attempt after HP29 lands CIntelligentPointer.h
+008571a0	61	not_attempted	engine/CCombatActionBase.h	-	every branch declaring the virtual GetAnimationTransitionInTime (MELEE / SCREAMER_VTABLE_PASS27 / JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27) needs engine/CIntelligentPointer.h (HP29's header in edit) in its preamble; not probed; not a hard block (0x00463923 and 0x00647AB4 went ahead with a transitive HP29 header): attempt after HP29 lands CIntelligentPointer.h

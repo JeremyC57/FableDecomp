@@ -1,0 +1,4 @@
+address	class	debt
+0055bae0	NUISystem::CHoverable	row-local CHoverable model (RHP28-2): engine/CHoverable.h is a flat global struct with no virtuals
+0055bbf0	NUISystem::CHoverable	the same; the empty local model takes a vfptr (sizeof 1 -> 4, no offsets)
+0055bde0	NUISystem::CHoverable	the same; slot placeholders slot1..slot132 and the UnregisterDrag stand-in (slot 133) stay
