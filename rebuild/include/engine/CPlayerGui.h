@@ -407,6 +407,13 @@ public:
     // then the drawer's LastMoralityChange +0x2c). No other opt-in of this header declares it. Declaration only.
     void AddMoralityChange(long);                                        // 0x00437930
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_HP18_DECLS
+    // HP18 opt-in (2026-11-29; RHP15-6: a new opt-in, not HP16_DECLS, which landed 0x00437930 defines): Ego_r.pdb 0x0044A5C0 /
+    // FableWin.pdb 0x01A800E0 ?AddRenownChange@CPlayerGui@@QAEXJ@Z (public, non-virtual), out of line in retail at 0x00437920
+    // (`mov eax,[ecx+1a8h]` PDrawStatUpdates, then the drawer's LastRenownChange +0x28). No other opt-in of this header declares it.
+    // Declaration only.
+    void AddRenownChange(long);                                          // 0x00437920
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_MINIMAPDRAWING
     // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw): Ego_r.pdb 0x0044A510 / FableWin.pdb 0x01A7F700
     // ?IsMiniMapDrawing@CPlayerGui@@QBE_NXZ, out of line in retail at 0x00437870 (reads PDrawMiniMap +0x160 -> CDrawBase::Drawing +0x18).

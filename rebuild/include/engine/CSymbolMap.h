@@ -19,6 +19,9 @@ template<class V> class CCompareString { };
 // std::set<CCharString,std::less<CCharString>,std::allocator<CCharString> > (STLport 4.6 _set.h, 12 bytes in retail).
 #include "stlport/fable_map.h"
 #endif
+#ifdef FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS
+class CCharString;                                               // HP18 opt-in: FindSymbol's parameter type (declaration only)
+#endif
 class CSymbolMap : public CBaseClassNonCopyable {
 public:
 #ifdef FABLE_RETAIL_SYMBOLMAP_ENUM_PASS29
@@ -41,6 +44,13 @@ public:
 protected:
     static CWideString CurrentFilename;                                  // 0x013CAA34
 public:
+#endif
+#if defined(FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS) && !(defined(FABLE_RETAIL_CSYMBOLMAP) && defined(FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL))
+    // HP18 opt-in (2026-11-29; rows 0x00816000 / 0x00816150 / 0x0040F7E0, CPersistTraits<float>::TransferIn): the FindSymbol
+    // declaration of FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL (Ego_r.pdb / FableWin.pdb ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z,
+    // retail 0x009E5170, called out of line at 0x0040F810) without FABLE_RETAIL_CSYMBOLMAP, whose fable_string.h include clashes with
+    // a row-local CCharString model. Declaration only: no layout change. Not combined with the FINDSYMBOL branch (that one wins).
+    bool FindSymbol(const CCharString& name, long& value) const;
 #endif
 #ifdef FABLE_RETAIL_CSYMBOLMAP
     // Chunk 740 (row 0x00B027D0 CPSCRenderMesh::DatabaseSerialise): the nested symbol record (Ego_r TPI CSymbolMap::CSymbolInfo,
