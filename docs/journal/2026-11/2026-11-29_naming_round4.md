@@ -1015,3 +1015,8 @@ the below-`CF` half is not exhausted (the 40-row screen line is withdrawn for th
 existing headers. The coordinator now writes the landing marker by hand before pre-landing edits (NF541 caught NF542's descriptive edit
 with no marker). NF541's P6 payload was over the screen's 400 KB limit, so P6 landed as three runs. Departures recorded for NF541: a
 queued `rm -f` stopped before it ran, `sleep 0`, a shell `&`.
+
+**NF543 landed** (2026-11-30, NF543-1..3): 24 rows; agree_pdb 32,329 -> 32,352 (23 moves). 0x00449B40 is RemovePlayerCharacter, so the
+SwapInPlayerToMainPlayer candidate drawn from NF539-1's leftover address is withdrawn (the elimination test does not name a leftover
+address). NF543 also showed the `?A0x` anonymous-namespace hash does not follow file content (NF537-1 narrows to path / basename).
+NF545 (P5a class moves at `CF` and above) and NF546 (P5a below `CF`) started; both halves have hundreds of header-test passes left.
