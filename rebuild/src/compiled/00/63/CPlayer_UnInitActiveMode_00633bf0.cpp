@@ -1,4 +1,5 @@
 // CPlayer::UnInitActiveMode(EPlayerMode mode) -- run the current player mode's uninit handler from the static mode table with a fresh CProcessedInput and queue that input on the player interface when the handler produced an event
+// Leaf: ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00633BF0, length 192 bytes, `ret 4`; /GS frame (cookie 0x0139C8A8,
 // __security_check_cookie 0x00BFE9F9).
@@ -17,7 +18,7 @@
 // constructors (unrolled, `or al,0FFh` / `bl`) before Clear(). The member pointers are called through
 // {function, delta} only, so the TU declares `pointers_to_members(full_generality, multiple_inheritance)` (8-byte pmf) and each 16-byte PDB
 // slot keeps 8 pad bytes (a pmf of unspecified inheritance is copied whole to the frame before the call).
-typedef long EPlayerMode;
+#include "engine/EPlayerMode.h"   // NF533: was `typedef long EPlayerMode` (the landed 0x00635B30 form; Ego_r / FableWin ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z)
 typedef long EProcessedEventType;
 typedef long EGameEventPriority;
 
@@ -73,7 +74,8 @@ class CPlayer { public:
     SModeListNode*        PlayerModes;                  // +0x210 list<EPlayerMode> (sentinel)
     static CPlayerModeInfo PlayerModeInfo[];            // 0x013B8C88
     EPlayerMode GetCurrentMode() const { return PlayerModes->Prev->Value; }
-    void UnInitActiveMode(EPlayerMode mode);
+private:
+    void UnInitActiveMode(EPlayerMode mode);   // private: Ego_r / FableWin ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z (NF533)
 };
 
 void CPlayer::UnInitActiveMode(EPlayerMode mode)

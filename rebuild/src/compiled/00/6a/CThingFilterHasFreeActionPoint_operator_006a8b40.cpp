@@ -1,5 +1,7 @@
-// CThingFilter_HasFreeActionPoint::operator()(CThing* thing) -- true when the thing has a user-action-point component (interface 0x2D) whose action point is free
-// Leaf: ??RCThingFilter_HasFreeActionPoint
+// CThingFilter_HasFreeActionPoint::operator()(const CThing& thing) const -- true when the thing has a user-action-point component (interface 0x2D) whose action point is free
+// Leaf: ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z
+// NF535 (2026-11-30; NF533-2, R489-3): the parameter retyped `T*` -> `const T&` (operator() const) inside the row-local
+//   filter model (the filter class has no engine header; DEBT); the self is now its Ego_r.pdb + FableWin.pdb spelling.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A8B40, length 76 bytes.
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0 (the thing's interface map at +0x44),
@@ -21,11 +23,11 @@ struct CTCUserActionPointBase {
 };
 
 class CThingFilter_HasFreeActionPoint { public:
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_HasFreeActionPoint::operator()(CThing* thing) const
+bool CThingFilter_HasFreeActionPoint::operator()(const CThing& thing) const
 {
     const CTCUserActionPointBase* actionPoint;
-    return thing->PeekTC(TCI_SINGLE_USER_ACTION_POINTS, &actionPoint) && actionPoint->IsActionPointFree();
+    return thing.PeekTC(TCI_SINGLE_USER_ACTION_POINTS, &actionPoint) && actionPoint->IsActionPointFree();
 }

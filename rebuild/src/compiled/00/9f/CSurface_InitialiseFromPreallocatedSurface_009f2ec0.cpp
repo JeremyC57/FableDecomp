@@ -4,32 +4,27 @@
 // Shape: the inlined Uninitialise (0x009F2E20), then both arguments loaded together, `xor edx,edx ; test eax,eax ;
 // setne dl` for `surface != 0` stored as the source word, `pop esi` before the flag branch, and the AddRef on the
 // ARGUMENT register with no null test (`if (addRef) surface->AddRef();`), `ret 8`.
-#include "engine/CSurface.h"
-
-// The COM surface (completes the header's forward declaration): the IUnknown slots.
+// Leaf: ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z
+// Name (NF531, 2026-11-30, PLAN2 P4 E2): the self moves from the row-local scope CSurface_Methods (a derived view of the header class) to
+//   the header class CSurface itself, whose declaration gives the PDB spelling ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z; body unchanged.
+#define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CSURFACE_PREALLOCATED
+#define FABLE_RETAIL_CSURFACE_COPYTOMEMORY_PASS26   // the header's inline Uninitialise (0x009F2E20 is landed strong; retail inlines it here)
+#include "rebuild_abi.h"
+// The COM surface (completes the header's forward declaration before the include: the header's inline Uninitialise calls Release): the IUnknown slots.
 struct IDirect3DSurface9 {
     virtual long __stdcall QueryInterface(const void* iid, void** object);   // slot 0
     virtual unsigned long __stdcall AddRef();                                // slot 1 (+0x04)
     virtual unsigned long __stdcall Release();                               // slot 2 (+0x08)
 };
+#include "engine/CSurface.h"
+
 
 // engine/CSurface.h (+4 PD3DSurface, +8 AllocationSource, +0xc PAllocatedMemory) with the methods this TU
-// defines; Uninitialise (0x009F2E20) is defined in the same TU and auto-inlined (/Ob2), as in retail.
-struct CSurface_Methods : CSurface {
-    void Uninitialise();
-    void InitialiseFromPreallocatedSurface(IDirect3DSurface9* surface, bool addRef);
-};
+// defines; Uninitialise (0x009F2E20) comes inline from the header (FABLE_RETAIL_CSURFACE_COPYTOMEMORY_PASS26), as retail inlines it.
 
-void CSurface_Methods::Uninitialise()
-{
-    if (PD3DSurface) {
-        PD3DSurface->Release();
-        PD3DSurface = 0;
-        AllocationSource = 0;
-    }
-}
 
-void CSurface_Methods::InitialiseFromPreallocatedSurface(IDirect3DSurface9* surface, bool addRef)
+void CSurface::InitialiseFromPreallocatedSurface(IDirect3DSurface9* surface, bool addRef)
 {
     Uninitialise();
     PD3DSurface = surface;

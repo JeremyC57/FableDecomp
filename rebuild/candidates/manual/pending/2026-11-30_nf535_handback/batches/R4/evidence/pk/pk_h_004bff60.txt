@@ -1,0 +1,2 @@
+# leaf ?ClearAllMeshEffects@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     70 leaf=n reach=n ?Increment@CMeshEffectMapIterator@@QAEXXZ

@@ -1,0 +1,14 @@
+== HEAD CThingFilter_IsAvailableForCreatureInteraction
+         0 | class CThingFilter_IsAvailableForCreatureInteraction
+         0 |   CThingAICreature * SourceThing
+         4 |   ECreatureInteractionType Type
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsAvailableForCreatureInteraction
+         0 |   CThingAICreature * SourceThing
+         4 |   ECreatureInteractionType Type
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

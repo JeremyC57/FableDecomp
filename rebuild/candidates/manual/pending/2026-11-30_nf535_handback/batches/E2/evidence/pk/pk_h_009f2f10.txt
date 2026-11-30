@@ -1,0 +1,2 @@
+# leaf ?InitialiseFromTextureMipmap@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        strong      32 leaf=n reach=n ?Uninitialise@CSurface_Methods@@QAEXXZ

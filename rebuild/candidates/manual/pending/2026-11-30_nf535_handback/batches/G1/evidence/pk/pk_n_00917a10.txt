@@ -1,0 +1,5 @@
+# leaf ?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?ReleaseTemporary@CSimBuildingDef@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??1?$CDefPointer@VCSimBuildingDef@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@VCSimBuildingDef@@@@QBEPAVCSimBuildingDef@@XZ

@@ -1,5 +1,7 @@
-// CThingFilter_IsInSameVolumeContextAsThing::operator()(CThing* thing) const -- a thing passes when the override is set, or when it and the filter's reference thing agree on being inside a live volume (the building it is inside, else its owner)
-// Leaf: ??RCThingFilter_IsInSameVolumeContextAsThing
+// CThingFilter_IsInSameVolumeContextAsThing::operator()(const CThing& thing) const -- a thing passes when the override is set, or when it and the filter's reference thing agree on being inside a live volume (the building it is inside, else its owner)
+// Leaf: ??RCThingFilter_IsInSameVolumeContextAsThing@@QBE_NABVCThing@@@Z
+// NF535 (2026-11-30; NF533-2, R489-3): the parameter retyped `T*` -> `const T&` (operator() const) inside the row-local
+//   filter model (the filter class has no engine header; DEBT); the self is now its Ego_r.pdb + FableWin.pdb spelling.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A8C60, length 193 bytes, `ret 4`, bool in al.
 // Callees: CInterfaceMap::LowerBound const @ 0x004365B0 (TC 0x75: the inside-building component, TC 0x33: the owned-entity
@@ -59,18 +61,18 @@ inline bool IS_THING_ALIVE(const CThing* thing) { return thing && !thing->Dead; 
 class CThingFilter_IsInSameVolumeContextAsThing { public:
     CThing* PThingInside;                       // +0x00
     bool Override;                              // +0x04
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_IsInSameVolumeContextAsThing::operator()(CThing* thing) const
+bool CThingFilter_IsInSameVolumeContextAsThing::operator()(const CThing& thing) const
 {
     if (Override)
         return true;
     CThing* volume = 0;
-    if (thing->HasTC(0x75))
-        volume = thing->GetTC<CTCInsideBuilding>(0x75)->PBuilding.GetThing();
-    else if (thing->HasTC(0x33))
-        volume = thing->GetTC<CTCOwnedEntity>(0x33)->POwner.GetThing();
+    if (thing.HasTC(0x75))
+        volume = thing.GetTC<CTCInsideBuilding>(0x75)->PBuilding.GetThing();
+    else if (thing.HasTC(0x33))
+        volume = thing.GetTC<CTCOwnedEntity>(0x33)->POwner.GetThing();
     bool thingInVolume = IS_THING_ALIVE(volume);
     bool referenceInVolume = IS_THING_ALIVE(PThingInside);
     if ((!thingInVolume && !referenceInVolume) || (thingInVolume && referenceInVolume))

@@ -1,0 +1,4 @@
+graded False ??RCThingFilter_MarkerHasProperty@@QAE_NPAVCThingMarker@@@Z -> ??RCThingFilter_MarkerHasProperty@@QBE_NABVCThingMarker@@@Z
+leaf_raw_equal True leaf_masked_equal True 27 27
+DEF ??RCThingFilter_MarkerHasProperty@@QAE_NPAVCThingMarker@@@Z strong/code -> -
+DEF ??RCThingFilter_MarkerHasProperty@@QBE_NABVCThingMarker@@@Z - -> strong/code

@@ -1,0 +1,4 @@
+graded False ?ResumeForCutscene@CModeThunderLightningStorm@NCreatureMode@@QAEXXZ -> ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 135 135
+DEF ?ResumeForCutscene@CModeThunderLightningStorm@NCreatureMode@@QAEXXZ strong/code -> -
+DEF ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ - -> strong/code

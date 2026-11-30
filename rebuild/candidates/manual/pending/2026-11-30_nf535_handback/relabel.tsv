@@ -1,0 +1,10 @@
+004933e6	CSubtitleRenderer	CSubtitleRenderer::PrepareForLoad
+004bff60	NGraphicAppearance::CTCGraphicAppearance	NGraphicAppearance::CTCGraphicAppearance::RemoveAllMeshEffectsInheritedFromCarrier
+005819f2	CTCInventory	CTCInventory::GetQuickAccessIndexFromButtonIndex
+00637a10	NThingMap::CThingMapManager	NThingMap::CThingMapManager::RemoveThing
+00662040	CThingCreatureBase	CThingCreatureBase::GetStunnedTimeSeconds
+00687e70	CInputProcessMain	CInputProcessMain::AddUnbindCameraEvent
+00728460	CTCRandomAppearanceMorph	CTCRandomAppearanceMorph::SetAppearanceSeed
+007e92d0	CTCAvoidRegionExit	CTCAvoidRegionExit::UpdateMarkers
+00829d20	CMiniMapDisplay	CMiniMapDisplay::IsThingAsPosBeingDrawn
+008da990	NCreatureMode::CModeThunderLightningStorm	NCreatureMode::CModeThunderLightningStorm::StartLoopingSound

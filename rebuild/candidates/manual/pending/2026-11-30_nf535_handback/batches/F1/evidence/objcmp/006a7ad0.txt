@@ -1,0 +1,4 @@
+graded False ??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 72 72
+DEF ??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NPAVCThing@@@Z strong/code -> -

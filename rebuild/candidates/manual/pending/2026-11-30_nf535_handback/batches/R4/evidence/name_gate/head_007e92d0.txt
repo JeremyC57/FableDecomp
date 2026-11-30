@@ -1,0 +1,19 @@
+007e92d0 CTCAvoidRegionExit::RebuildStaticThingLists RELOCATION_MATCH
+FAIL 004b8050 +17    split_unknown    ?clear@CThingList@@QAEXXZ   [landed: ?ClearList@@YIXPAX@Z,?clear@?$CSTLList@UCQuestCard@@@@QAEXXZ,?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@]
+OK   004fb150 +25    agree_pdb        ?GetLoadedRegion@CWorldMap@@QBEJXZ
+OK   00686d20 +1e    agree_pdb        ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ
+OK   00686d90 +5f    agree_pdb        ?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ
+FAIL 007e92d0 self   split_fixable    ?RebuildStaticThingLists@CTCAvoidRegionExit@@QAEXXZ   [landed: ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ]
+DEBT 007ea040 +66    agree_unverified ?GetAllThings@CThingSearchTools@@QBEXABUCFilter_Bind2@@AAUCThingList@@@Z
+DEBT 007ea0e0 +86    agree_unverified ?GetAllThings@CThingSearchTools@@QBEXABUCThingFilter_HasTCOfLeafType@@AAUCThingList@@@Z
+FAIL 013baef8 +12    split_unknown    ?g_ScriptedHookThings@@3UCThingList@@A   [landed: ?ExitMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A,?g_List_013baef8@@3UCRe]
+FAIL 013baefc +3b    split_unknown    ?g_AvoidRegionThings@@3UCThingList@@A   [landed: ?EntranceMarkers@CTCAvoidRegionExit@@0V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A,?g_List_013baefc@@3]
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_HasTC: #include "engine/CThingFilter_HasTC.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_InMap: #include "engine/CThingFilter_InMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFilter_Bind2: #include "engine/CFilter_Bind2.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_HasTCOfLeafType: #include "engine/CThingFilter_HasTCOfLeafType.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingSearchTools: #include "engine/CThingSearchTools.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCAvoidRegionExit: #include "engine/CTCAvoidRegionExit.h"
+FAIL LOCAL_CLASS CThingList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

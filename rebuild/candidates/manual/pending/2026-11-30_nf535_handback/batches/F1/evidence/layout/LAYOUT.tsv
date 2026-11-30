@@ -1,0 +1,14 @@
+006a7020	SAME	CThingFilter_IsWithinZRange	8	8	
+006a7430	SAME	CThingFilter_IsAvailableForCreatureInteraction	8	8	
+006a75b0	SAME	CThingFilter_MarkerHasProperty	4	4	
+006a7700	SAME	CThingFilter_In2DRangeLimit	20	20	
+006a7960	SAME	CThingFilter_InRegion	8	8	
+006a7990	SAME	CThingFilter_InArea	16	16	
+006a7ad0	SAME	CThingFilter_MakesLineWithPosInDirectionOfLine	24	24	
+006a8370	SAME	CThingFilter_CanCollideOrInteractWithThing	8	8	
+006a8630	SAME	CThingFilter_IsAwareOfThing	4	4	
+006a8b40	SAME	CThingFilter_HasFreeActionPoint	1	1	
+006a8c00	SAME	CThingFilter_IsInSameVolumeContextAsThing	8	8	
+006a8c60	SAME	CThingFilter_IsInSameVolumeContextAsThing	8	8	
+006af180	DIFF	CMessageEventFilter_OccuredBetween	8	8	
+006af280	DIFF	CMessageEventFilter_MessageIDGreaterThan	4	4	

@@ -1,0 +1,2 @@
+# leaf ??RCThingFilter_InRegion@@QBE_NPAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetCurrentMapNumber@CThing@@QBEJXZ

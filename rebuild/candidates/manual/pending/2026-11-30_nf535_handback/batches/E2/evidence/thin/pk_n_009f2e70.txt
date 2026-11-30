@@ -1,0 +1,3 @@
+# leaf ??4CSurface@@QAEAAV0@ABV0@@Z  source_a=yes  
+EQ        EQ                 009f2e20 b,c,o    pickany     32 leaf=n reach=n ?Uninitialise@CSurface@@QAEXXZ
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?UseUninitialise@?A0x1ceef364@@YAXAAVCSurface@@@Z

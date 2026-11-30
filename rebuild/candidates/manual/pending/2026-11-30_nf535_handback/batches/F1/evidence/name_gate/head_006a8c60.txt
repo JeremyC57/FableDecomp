@@ -1,0 +1,10 @@
+006a8c60 CThingFilter_IsInSameVolumeContextAsThing::operator() RELOCATION_MATCH
+FAIL 004365b0 +2f    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+FAIL 006a8c60 self   split_fixable    ??RCThingFilter_IsInSameVolumeContextAsThing@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_IsInSameVolumeContextAsThing@@QBE_NABVCThing@@@Z]
+OK   00a01b50 +7e    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCOwnedEntity: #include "engine/CTCOwnedEntity.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInsideBuilding: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingFilter_IsInSameVolumeContextAsThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

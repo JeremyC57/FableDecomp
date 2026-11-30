@@ -4126,7 +4126,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004930d7	Update	CSubtitleRenderer	__thiscall	void	2	CSubtitleRenderer *,bool	1	yes	accepted									
 0049319c	SetAsInCutscene	CSubtitleRenderer	__thiscall	void	2	CSubtitleRenderer *,bool	1	yes	accepted									
 00493281	ClickPast	CSubtitleRenderer	__thiscall	bool	1	CSubtitleRenderer *	1	yes	accepted									
-004933e6	ResetCutsceneState	CSubtitleRenderer	__thiscall	void	1	CAIStateGroup_MinionBehaviourSad *	1	yes	accepted									
+004933e6	PrepareForLoad	CSubtitleRenderer	__thiscall	void	1	CAIStateGroup_MinionBehaviourSad *	1	yes	accepted									
 00493503	allocate	CRetailAllocator_20	unknown	undefined	0		0	yes	accepted									
 004935a7	CSetTextInfo	CSubtitleRenderer::CSetTextInfo	__thiscall	undefined	2	CSetTextInfo *,CSetTextInfo *	0	yes	accepted									
 004935f8	CEmbeddedGraphic	CSubtitleRenderer::CEmbeddedGraphic	__fastcall	C2DBoxF	1	C2DBoxF *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\49\global_GFToScreen_004935f8.cpp
@@ -10864,7 +10864,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005819a7	Nop_ret4_005819a7	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\global_E2_005819a7.cpp
 005819aa	OnItemHighlighted	CTCInventory	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005819dd	ConstructItemDescription	CTCInventory	__thiscall	void	3	CTCInventory *,CWideString *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\58\CTCInventory_ConstructItemDescription_005819dd.cpp
-005819f2	ValidateIndex	CTCInventory	__thiscall	undefined	1	CPersistContextReadSection *	0	yes	accepted									
+005819f2	GetQuickAccessIndexFromButtonIndex	CTCInventory	__thiscall	undefined	1	CPersistContextReadSection *	0	yes	accepted									
 00581a0d	GetPlayerMode	CTCInventory	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00581a11	GetScreenType	CTCInventory	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00581a14	SetQuickAccessAssign	CTCInventory	__thiscall	void	2	CTCInventory *,bool	1	yes	accepted									
@@ -13568,7 +13568,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006378e0	GetThingMapwhoLevel	NThingMap::CThingMapManager	__thiscall	uchar	2	CThingMapManager *,float	1	yes	accepted									
 00637980	RemoveMapwhoNodeFromCell	NThingMap::CThingMapManager	__thiscall	void	3	CThingMapManager *,CThingMapCell *,CMapwhoNode *	1	yes	accepted									
 006379d0	InitLayerInfo	NThingMap	__fastcall	void	0		1	yes	accepted									
-00637a10	DestroyMapwhoNode	NThingMap::CThingMapManager	unknown	undefined	0		0	yes	accepted									
+00637a10	RemoveThing	NThingMap::CThingMapManager	unknown	undefined	0		0	yes	accepted									
 00637a80	GetThingMapAt	NThingMap::CThingMapManager	__thiscall	CThingMap *	2	CThingMapManager *,C2DCoordI *	1	yes	accepted									
 00637ae0	GetMapsMemoryFootprint	CThingMapManager	__thiscall	long	1	CThingMapManager *	1	yes	accepted									
 00637b10	GetCellsForThingLayerCellPositions	CThingMapManager	__thiscall	void	2	CThingMapManager *,CMapCellPosInfoGroup *	1	yes	accepted									
@@ -14597,7 +14597,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00662010	GetProperty	CThingCreatureBase	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPixelShader_CountReferences_00662010.cpp
 00662020	Getter_FieldE0_FC	_global	__fastcall	ulong	1	Getter_FieldE0_FC_OuterOverlay const *	1	unmeasured	review-low	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\66\0x00662020_global_Getter_FieldE0_FC.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\Global_GetterFieldE0FC_00662020.cpp
 00662030	GetStunnedHealthThreshold	CThingCreatureBase	__thiscall	float	1	CTCPhysicsBase *	1	yes	accepted			matching	D:\Documents\FableTLC\lift\proofs\src\air_resistance.cpp					
-00662040	GetStunTimeSeconds	CThingCreatureBase	__thiscall	float	1	CThingCreatureBase *	1	yes	accepted									
+00662040	GetStunnedTimeSeconds	CThingCreatureBase	__thiscall	float	1	CThingCreatureBase *	1	yes	accepted									
 00662090	GetDazedHealthThreshold	CThingCreatureBase	__thiscall	float	1	CThingCreatureBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingCreatureBase_GetDazedHealthThreshold_00662090.cpp
 006620a0	GetDazedTimeSeconds	CThingCreatureBase	__thiscall	float	1	CThingCreatureBase *	1	yes	accepted									
 006620e0	GetDefHoverSlowSpeed	CThingCreatureBase	__thiscall	float	1	CTCPhysicsBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CTCPhysicsBase_GetAirResistance_006620e0.cpp
@@ -15473,7 +15473,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00687db0	IsInputEventToBeSentToThisInputProcess	CInputProcessGameBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00687df0	`scalar_deleting_destructor'	CInputProcessGameBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\68\CLandscapeBackgroundPatch_vectordeletingdestructor_00687df0.cpp
 00687e10	AddManualCameraEvent	CInputProcessMain	__fastcall	void	2	uchar,CProcessedInput *	1	yes	accepted									
-00687e70	AddFreeCameraEvent	CInputProcessMain	__fastcall	void	2	uchar,CProcessedInput *	1	yes	accepted									
+00687e70	AddUnbindCameraEvent	CInputProcessMain	__fastcall	void	2	uchar,CProcessedInput *	1	yes	accepted									
 00687ed0	HandleDebugCameraAction	CInputProcessMain	__thiscall	void	2	CInputProcessMain *,CProcessedInput *	1	yes	accepted									
 00687f80	ProcessInput	CInputProcessConsole	__thiscall	void	3	CInputProcessConsole *,CInputEvent const &,CProcessedInput &	1	yes	accepted									
 00687fd0	ProcessInput	CInputProcessMain	__thiscall	void	3	CInputProcessMain *,CInputEvent *,CProcessedInput *	1	yes	accepted									
@@ -19002,7 +19002,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007280c0	UpdateMorphSet	CTCRandomAppearanceMorph	__thiscall	void	1	CTCRandomAppearanceMorph *	1	yes	accepted									
 007283f0	UpdateMorphSet	CTCRandomAppearanceMorph	__thiscall	void	1	CTCRandomAppearanceMorph *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\72\CTCRandomAppearanceMorph_UpdateMorphSet_007283f0.cpp
 00728400	Copy	CTCRandomAppearanceMorph	__thiscall	void	2	CTCRandomAppearanceMorph *,CTCBase *	1	yes	accepted									
-00728460	AddToInterface	_global	__thiscall	bool	2	CInputProcessGameBase *,CInputProcessManager *	1	yes	accepted									
+00728460	SetAppearanceSeed	CTCRandomAppearanceMorph	__thiscall	bool	2	CInputProcessGameBase *,CInputProcessManager *	1	yes	accepted									
 00728470	OnCreate	CTCRandomAppearanceMorph	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007284c0	GetClassTypeName	CTCRandomAppearanceMorph	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 007284e0	IsComponentSerialisable	CTCRandomAppearanceMorph	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -23282,7 +23282,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e9130	_Rb_tree_base	std::_Rb_tree_base<node0x18_007e9130>	unknown	undefined	0		0	yes	accepted									
 007e9160	Remove_007e9160	_unattributed	unknown	undefined	0		0	yes	accepted									
 007e9250	UpdateBestDist	CTCAvoidRegionExit	unknown	undefined	0		0	yes	accepted									
-007e92d0	RebuildStaticThingLists	CTCAvoidRegionExit	__thiscall	void	1	CCreatureAction_UnsheatheToShowToSheatheTrophy *	1	yes	accepted									
+007e92d0	UpdateMarkers	CTCAvoidRegionExit	__thiscall	void	1	CCreatureAction_UnsheatheToShowToSheatheTrophy *	1	yes	accepted									
 007e9360	OnSetInLimbo	CTCAvoidRegionExit	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007e93c0	OnRemove	CTCAvoidRegionExit	__thiscall	void	1	CTCAvoidRegionExit *	1	yes	accepted									
 007e9410	OnKill	CTCAvoidRegionExit	__thiscall	void	1	CTCAvoidRegionExit *	1	yes	accepted									
@@ -24536,7 +24536,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00829a30	ConstructMinimapFilename	CMiniMapDisplay	__thiscall	CWideString	4	CMiniMapDisplay *,CWideString *,CWorldMap *,long	1	yes	accepted									
 00829c70	GetRelativeMapSize	CMiniMapDisplay	__thiscall	void	2	CMiniMapDisplay *,C2DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\CMiniMapDisplay_GetRelativeMapSize_00829c70.cpp
 00829ce0	GetRelativePosOnMap	CMiniMapDisplay	__thiscall	void	3	CMiniMapDisplay *,C3DVector *,C2DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\CMiniMapDisplay_GetRelativePosOnMap_00829ce0.cpp
-00829d20	IsPositionInsideClipEdges	CMiniMapDisplay	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
+00829d20	IsThingAsPosBeingDrawn	CMiniMapDisplay	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 00829d90	InitialiseMiniMapFileLoading_Region	CMiniMapDisplay	__thiscall	void	4	CMiniMapDisplay *,CRegion *,CCharString *,bool	1	yes	accepted									
 0082a020	GetDrawPosition	CMiniMapDisplay	__thiscall	C2DVector	3	CMiniMapDisplay *,C3DVector *,C2DBoxF *	1	yes	accepted									
 0082a180	InitialiseOnRegionLoad	CMiniMapDisplay	__thiscall	void	2	CMiniMapDisplay *,CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\CMiniMapDisplay_InitialiseOnRegionLoad_0082a180.cpp
@@ -29290,7 +29290,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008da690	OnDeactivate	NCreatureMode::CModeScreamerAggressive	__thiscall	void	1	CModeScreamerAggressive *	1	yes	accepted									
 008da7a0	OnDeactivate	NCreatureMode::CModeDrained	__thiscall	void	1	CModeDrained *	1	yes	accepted									
 008da890	FrameUpdate	NCreatureMode::CModeDrained	__thiscall	void	1	CModeDrained *	1	yes	accepted									
-008da990	ResumeForCutscene	NCreatureMode::CModeThunderLightningStorm	__thiscall	void	1	CTCPhysicalShieldSpell *	1	yes	accepted									
+008da990	StartLoopingSound	NCreatureMode::CModeThunderLightningStorm	__thiscall	void	1	CTCPhysicalShieldSpell *	1	yes	accepted									
 008daa80	CreateSkyBeam	NCreatureMode::CModeThunderLightningStorm	__thiscall	void	1	CModeThunderLightningStorm *	1	yes	accepted									
 008dacb0	CreateHandGlow	NCreatureMode::CModeThunderLightningStorm	__thiscall	void	1	CModeThunderLightningStorm *	1	yes	accepted									
 008dae10	OnActivate	NCreatureMode::CModeSummonerLightningOrb	__thiscall	void	1	CModeSummonerLightningOrb *	1	yes	accepted									

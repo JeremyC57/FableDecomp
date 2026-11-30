@@ -1,0 +1,28 @@
+== 00633be0
+  NEW_DEF ?UseGetCurrentMode@?A0x14451b5f@@YA?AW4EPlayerMode@@ABVCPlayer@@@Z
+== 00633bf0
+  NEW_DEF ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ
+  OLD_DEF ?GetCurrentMode@CPlayer@@QBEJXZ
+  NEW_DEF ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z
+  OLD_DEF ?UnInitActiveMode@CPlayer@@QAEXJ@Z
+== 00633cb0
+  NEW_DEF ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ
+  OLD_DEF ?GetCurrentMode@CPlayer@@QBEJXZ
+  NEW_DEF ?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z
+  OLD_DEF ?InitActiveMode@CPlayer@@QAEXJ@Z
+== 009f2e20
+  NEW_DEF ?UseUninitialise@?A0x234c68f6@@YAXAAVCSurface@@@Z
+== 009f2ec0
+  NEW_DEF ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z
+  OLD_DEF ?InitialiseFromPreallocatedSurface@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@_N@Z
+  NEW_DEF ?Uninitialise@CSurface@@QAEXXZ
+  OLD_DEF ?Uninitialise@CSurface_Methods@@QAEXXZ
+== 009f2f10
+  NEW_DEF ?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z
+  OLD_DEF ?InitialiseFromTextureMipmap@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@@Z
+  NEW_DEF ?Uninitialise@CSurface@@QAEXXZ
+  OLD_DEF ?Uninitialise@CSurface_Methods@@QAEXXZ
+== 00a5c5c0
+  OLD_DEF ?SetCapacity@CSimpleMemoryPool@@QAEXI@Z
+  NEW_DEF ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+  NEW_DEF ?UseSetCapacity@?A0x06bf2d2c@@YAXAAVCSimpleMemoryPool@@K@Z

@@ -1,0 +1,4 @@
+graded False ?GetStunTimeSeconds@CThingCreatureBase@@QAEMXZ -> ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 59 59
+DEF ?GetStunTimeSeconds@CThingCreatureBase@@QAEMXZ strong/code -> -
+DEF ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ - -> strong/code

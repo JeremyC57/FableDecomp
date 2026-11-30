@@ -1,0 +1,5 @@
+## set 0: 20 objects, duplicates 0 
+## set 1: 21 objects, duplicates 1 
+  DUP ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ plant_00662040.obj 00662040.obj;
+## added by set 1: 1
+  NEWDUP ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ plant_00662040.obj 00662040.obj;

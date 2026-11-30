@@ -1,0 +1,13 @@
+008da990 NCreatureMode::CModeThunderLightningStorm::ResumeForCutscene RELOCATION_MATCH
+FAIL 0040f020 +32    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   0066bd00 +70    agree_pdb        ?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z
+OK   008da990 self   agree_pdb        ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+OK   0099eae0 +7f    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009d49b0 +5c    split_fixable    ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z   [landed: ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z]
+DEBT 0129d25c +c     split_unknown    ?g_InvalidSoundHandle@@3KA   [landed: ?INVALID_SAMPLE_ID@@3KB,?g_InvalidSoundHandle@@3KB]
+OK   013ca828 +57    split_fixable    ?GDefStringTable@@3VCDefStringTable@@A   [landed: ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefStringTable: #include "engine/CDefStringTable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSoundPlayer: #include "engine/CTCSoundPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSpecialAbilitiesThunderLightningStormDef: #include "engine/CSpecialAbilitiesThunderLightningStormDef.h"
+FAIL LOCAL_CLASS CModeThunderLightningStorm: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

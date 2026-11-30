@@ -1,0 +1,5 @@
+006a7700 CThingFilter_In2DRangeLimit::operator MATCH
+FAIL 006a7700 self   split_fixable    ??RCThingFilter_In2DRangeLimit@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_In2DRangeLimit@@QBE_NABVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL LOCAL_CLASS CThingFilter_In2DRangeLimit: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

@@ -1,0 +1,12 @@
+== HEAD CMessageEventFilter_MessageIDGreaterThan
+         0 | class CMessageEventFilter_MessageIDGreaterThan
+         0 |   unsigned long MessageID
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class CMessageEventFilter_MessageIDGreaterThan
+         0 |   unsigned long MessgeID
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

@@ -1,0 +1,9 @@
+00637a10 NThingMap::CThingMapManager::DestroyMapwhoNode RELOCATION_MATCH
+OK   004c7e30 +c     agree_pdb        ?IsLocal@CThing@@QBE_NXZ
+DEBT 00637980 +23    agree_unverified ?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@QAEXPAUCThingMapCell@@PAUCMapwhoNode@@@Z
+OK   00637a10 self   agree_pdb        ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCMapwho: #include "engine/CTCMapwho.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingMapManager: #include "engine/CThingMapManager.h"
+FAIL LOCAL_CLASS CMapwhoNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

@@ -1,0 +1,22 @@
+== HEAD CSimpleMemoryPool
+         0 | class CSimpleMemoryPool
+         0 |   char[8] pad00
+         8 |   unsigned int capacity
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CSimpleMemoryPool
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+         4 |   CMemoryBlock * FirstMemoryBlock
+         8 |   unsigned long Capacity
+        12 |   unsigned long GrowthGranularity
+        16 |   class CSimpleMemoryPool::CArea Root
+        16 |     unsigned long Size
+        20 |     CArea * NextFreeArea
+        24 |     EAreaStatus Status
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

@@ -1,0 +1,14 @@
+006a7020	?x@CThingFilter_IsWithinZRange@@
+006a7430	?x@CThingFilter_IsAvailableForCreatureInteraction@@
+006a75b0	?x@CThingFilter_MarkerHasProperty@@
+006a7700	?x@CThingFilter_In2DRangeLimit@@
+006a7960	?x@CThingFilter_InRegion@@
+006a7990	?x@CThingFilter_InArea@@
+006a7ad0	?x@CThingFilter_MakesLineWithPosInDirectionOfLine@@
+006a8370	?x@CThingFilter_CanCollideOrInteractWithThing@@
+006a8630	?x@CThingFilter_IsAwareOfThing@@
+006a8b40	?x@CThingFilter_HasFreeActionPoint@@
+006a8c00	?x@CThingFilter_IsInSameVolumeContextAsThing@@
+006a8c60	?x@CThingFilter_IsInSameVolumeContextAsThing@@
+006af180	?x@CMessageEventFilter_OccuredBetween@@
+006af280	?x@CMessageEventFilter_MessageIDGreaterThan@@

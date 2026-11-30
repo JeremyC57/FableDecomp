@@ -1,0 +1,10 @@
+004933e6 drectve EQUAL
+004bff60 drectve EQUAL
+005819f2 drectve EQUAL
+00637a10 drectve EQUAL
+00662040 drectve EQUAL
+00687e70 drectve EQUAL
+00728460 drectve EQUAL
+007e92d0 drectve EQUAL
+00829d20 drectve EQUAL
+008da990 drectve EQUAL

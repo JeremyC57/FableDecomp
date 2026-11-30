@@ -1,5 +1,7 @@
-// NCreatureMode::CModeThunderLightningStorm::ResumeForCutscene() -- when no looping sound is playing, restart the storm's looping sound through the owner's sound component (interface 16)
-// Leaf: ResumeForCutscene
+// NCreatureMode::CModeThunderLightningStorm::StartLoopingSound() -- when no looping sound is playing, restart the storm's looping sound through the owner's sound component (interface 16)
+// Leaf: ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+// NF535 item 4 probe (2026-11-30; F532-10 pattern): the self respelled from the made-up ResumeForCutscene (in no PDB name set) to its own
+//   class's PDB name ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ (private) (Ego_r.pdb + FableWin.pdb), the spelling the table binds at this address. Binder 0x008DD6E0.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008DA990, 135 bytes. Catalog: "CTCPhysicalShieldSpell::CancelForCutscene" (propagated over the
 //   same shape as 0x007A0400); this body sits between CModeDrained::FrameUpdate 0x008DA890 and
@@ -41,11 +43,13 @@ struct CModeThunderLightningStorm {
     const CSpecialAbilitiesThunderLightningStormDef* PLightningStormDef;   // +0xa4 CDefPointer
     unsigned char _pada8[0x1c];
     unsigned long LoopingSound;                 // +0xc4
-    void ResumeForCutscene();
+private:
+    void StartLoopingSound();
+public:
 };
 }
 
-void NCreatureMode::CModeThunderLightningStorm::ResumeForCutscene()
+void NCreatureMode::CModeThunderLightningStorm::StartLoopingSound()
 {
     if (LoopingSound == g_InvalidSoundHandle) {
         CTCSoundPlayer* sound;

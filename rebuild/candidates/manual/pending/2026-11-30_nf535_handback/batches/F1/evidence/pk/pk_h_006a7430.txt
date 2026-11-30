@@ -1,0 +1,2 @@
+# leaf ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NPAVCThingAICreature@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetUniqueID@CThing@@QBE_KXZ

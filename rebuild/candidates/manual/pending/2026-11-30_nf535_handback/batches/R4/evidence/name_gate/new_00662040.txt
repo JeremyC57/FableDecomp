@@ -1,0 +1,11 @@
+00662040 CThingCreatureBase::GetStunTimeSeconds RELOCATION_MATCH
+OK   004978a0 +30    split_fixable    ?GFFloatRandom@@YIMMPAK@Z   [landed: ?FloatRandom@@YIMMPAUCQuakeRandom@@@Z]
+OK   0049d810 +1e    split_fixable    ?GetWorldSeed@CWorld@@QBEPAKXZ   [landed: ?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ]
+OK   004c7ab0 +17    split_fixable    ?PeekWorld@CThing@@IBEABVCWorld@@XZ   [landed: ?CThingCreatureBase_GetCombatManagerHelper@@YIPAUCThingCreatureHelperResult@@PAX@Z,?Call_004c7ab0@CThingCreatureBase_Calls@@QAEPAXXZ,?GFGetDisplayEngine@@YAPAUC]
+OK   00662040 self   agree_pdb        ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFloatRange: #include "engine/CFloatRange.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureDef: #include "engine/CThingCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+NAME_GATE FAIL (5)

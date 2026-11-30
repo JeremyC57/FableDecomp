@@ -1,0 +1,14 @@
+== HEAD CThingCreatureBase
+         0 | class CThingCreatureBase
+         0 |   unsigned char[224] _pad000
+       224 |   const CThingCreatureDef * PDef
+           | [sizeof=228, align=4,
+           |  nvsize=228, nvalign=4]
+
+== NEW
+         0 | class CThingCreatureBase
+         0 |   unsigned char[224] _pad000
+       224 |   const CThingCreatureDef * PDef
+           | [sizeof=228, align=4,
+           |  nvsize=228, nvalign=4]
+

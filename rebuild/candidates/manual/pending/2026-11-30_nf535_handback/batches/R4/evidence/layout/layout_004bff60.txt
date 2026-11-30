@@ -1,0 +1,88 @@
+== HEAD NGraphicAppearance::CTCGraphicAppearance
+         0 | class NGraphicAppearance::CTCGraphicAppearance
+         0 |   void * __vftable
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        12 |   struct CMeshEffectMap MeshEffects
+        12 |     SMeshEffectNode * m_header
+        16 |     unsigned long m_reserved
+        20 |     unsigned long m_count
+        24 |   unsigned char[12] TintColours
+        36 |   CTCAnimationBase * PTCAnimation
+        40 |   class C3DVector CachedStaticFocalPosOffset
+        40 |     float X
+        44 |     float Y
+        48 |     float Z
+        52 |   float Scale
+        56 |   struct CPrimitiveList Primitives
+        56 |     CPrimitiveListNode * m_head
+        60 |   struct CComponentList Components
+        60 |     CComponentListNode * m_head
+        64 |   unsigned long LightingChannel
+        68 |   class CEngineGraphic MainGraphic
+        68 |     unsigned long BankIndex
+        72 |     float AnimStep
+        76 |     float RenderSizeX
+        80 |     _Bool AdditiveAlpha
+        81 |     unsigned char Type
+        82 |   unsigned short ActivePersistenceFlags
+        84 |   long FrameUpdatedWasRenderedFlag
+        88 |   unsigned char UpdatePrimitiveReasons
+    89:0-0 |   unsigned char SelfIlluminating
+    89:1-1 |   unsigned char ForceResendEveryRenderFrame
+    89:2-2 |   unsigned char ResendPrimsEveryRenderFrame
+    89:3-3 |   unsigned char DisableOcclusionTesting
+    89:4-4 |   unsigned char DrawAfterWater
+    89:5-5 |   unsigned char CachedStaticFocalPos
+    89:6-6 |   unsigned char RenderedLastFrame
+    89:7-7 |   unsigned char PrimitivesDrawn
+        90 |   unsigned char Alpha
+        91 |   signed char ByPassColorFilter
+           | [sizeof=92, align=4,
+           |  nvsize=92, nvalign=4]
+
+== NEW
+         0 | class NGraphicAppearance::CTCGraphicAppearance
+         0 |   void * __vftable
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        12 |   struct CMeshEffectMap MeshEffects
+        12 |     SMeshEffectNode * m_header
+        16 |     unsigned long m_reserved
+        20 |     unsigned long m_count
+        24 |   unsigned char[12] TintColours
+        36 |   CTCAnimationBase * PTCAnimation
+        40 |   class C3DVector CachedStaticFocalPosOffset
+        40 |     float X
+        44 |     float Y
+        48 |     float Z
+        52 |   float Scale
+        56 |   struct CPrimitiveList Primitives
+        56 |     CPrimitiveListNode * m_head
+        60 |   struct CComponentList Components
+        60 |     CComponentListNode * m_head
+        64 |   unsigned long LightingChannel
+        68 |   class CEngineGraphic MainGraphic
+        68 |     unsigned long BankIndex
+        72 |     float AnimStep
+        76 |     float RenderSizeX
+        80 |     _Bool AdditiveAlpha
+        81 |     unsigned char Type
+        82 |   unsigned short ActivePersistenceFlags
+        84 |   long FrameUpdatedWasRenderedFlag
+        88 |   unsigned char UpdatePrimitiveReasons
+    89:0-0 |   unsigned char SelfIlluminating
+    89:1-1 |   unsigned char ForceResendEveryRenderFrame
+    89:2-2 |   unsigned char ResendPrimsEveryRenderFrame
+    89:3-3 |   unsigned char DisableOcclusionTesting
+    89:4-4 |   unsigned char DrawAfterWater
+    89:5-5 |   unsigned char CachedStaticFocalPos
+    89:6-6 |   unsigned char RenderedLastFrame
+    89:7-7 |   unsigned char PrimitivesDrawn
+        90 |   unsigned char Alpha
+        91 |   signed char ByPassColorFilter
+           | [sizeof=92, align=4,
+           |  nvsize=92, nvalign=4]
+

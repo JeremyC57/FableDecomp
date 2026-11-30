@@ -1,0 +1,25 @@
+NF535 tracker dry runs, stated before the runs. Base: base2 = the tree at 2494821bee (NF534 landed; coordinator agree_pdb 32,184; base2 reads 32,184, REPO_STABLE).
+u_F1 (14 rows): each row split_fixable (2 spellings: the row's pointer / non-const stand-in self + the PDB spelling its table witness binds) ->
+  agree_pdb (1 spelling) = 14 SPLIT_CLOSED. 0x00830320 (callee respelled by 0x006A7430): split_unknown with 2 spellings (self QAE_NJ + the QAE_NW4E
+  stand-in) -> 2 spellings (self QAE_NJ + the PDB QBE_NW4E): a narrowing (same count, stand-in -> PDB), expected split_unknown -> split_fixable or
+  unchanged; not a new split. 0 NEW_SPLIT. agree_pdb 32,184 -> 32,198 (+14).
+u_G1 (6 rows, callee respell only; the pointer stand-in had no table line): 0 status changes. 0x006AF640 stays agree_pdb (1 spelling; the PDB pair
+  is already in the table under witness 0x006A7050, NF517). 0 NEW_SPLIT. agree_pdb +0.
+u_E2 (7 rows): 0x00633BF0 / 0x00633CB0 / 0x009F2EC0 / 0x009F2F10 / 0x00A5C5C0 split_fixable (2) -> agree_pdb (1) = 5 SPLIT_CLOSED; 0x00633BE0 /
+  0x009F2E20 stay agree_pdb (selfs unchanged; now pick-any). 0 NEW_SPLIT. agree_pdb +5.
+u_ALL (F1 + G1 + E2): the union of the above, agree_pdb 32,184 -> 32,203 (+19), 0 NEW_SPLIT.
+(Results of the four runs above, read after: u_F1 14 SPLIT_CLOSED + 0x00830320 CHANGED split_unknown -> split_fixable, 32,198; u_G1 no change, 32,184;
+u_E2 5 SPLIT_CLOSED, 32,189; u_ALL 19 SPLIT_CLOSED + the one CHANGED, 32,203; 0 NEW_SPLIT in each; every stable stamp REPO_STABLE. As stated.)
+Stated before the R4 runs (item 4 batch): u_R4 (10 rows): each split_fixable (2 spellings: the made-up self + the PDB spelling its table witness
+binds) -> agree_pdb (1) = 10 SPLIT_CLOSED; 0 NEW_SPLIT; 32,184 -> 32,194. u_ALL2 (F1 + G1 + E2 + R4): 29 SPLIT_CLOSED + 0x00830320 CHANGED; 0
+NEW_SPLIT; 32,184 -> 32,213.
+(R4 / ALL2 read after: u_R4 10 SPLIT_CLOSED, 32,194; u_ALL2 29 SPLIT_CLOSED + 1 CHANGED, 32,213; 0 NEW_SPLIT; REPO_STABLE. As stated.)
+Stated before the F1 re-run (the callee gate R499-2 failed 0x006A7430: its new pair names 0x00830320, whose self was the stand-in
+?IsAvailableForInteractionType@CThingAICreature@@QAE_NJ@Z, so 0x00830320's self row joins F1 as unit 006a7430): u_F1b (15 rows): the 14
+SPLIT_CLOSED as before, and 0x00830320 split_unknown (2) -> agree_pdb (1: self = the binder's PDB spelling); 0 NEW_SPLIT; 32,184 -> 32,199.
+u_ALL3 (F1b + G1 + E2 + R4): 30 rows close (29 SPLIT_CLOSED + 0x00830320), 0 NEW_SPLIT; 32,184 -> 32,214.
+(F1b / ALL3b read after: u_F1b 15 SPLIT_CLOSED, 32,199; u_ALL3b 30 SPLIT_CLOSED (29 split_fixable + 0x00830320 split_unknown -> agree_pdb), 32,214; 0 NEW_SPLIT; REPO_STABLE. As stated. u_ALL3 itself failed to start: its spec named a moved file; rerun as u_ALL3b.)
+Stated before the catalog re-runs (advisor: R4 catalog relabels, catalog lines first): u_R4c (R4 + its 10 CATALOG lines): the same 10 SPLIT_CLOSED,
+32,184 -> 32,194, 0 NEW_SPLIT (a catalog name moves no status here: each self already equals the PDB binder after the respell). u_ALL4 (F1 + G1 +
+E2 + R4 with R4's catalog lines): the same 30 moves, 32,214, 0 NEW_SPLIT.
+(R4c / ALL4 read after: u_R4c 10 SPLIT_CLOSED, 32,194, catalog names applied; u_ALL4 the same 30 moves as u_ALL3b, 32,214; 0 NEW_SPLIT; REPO_STABLE. As stated.)

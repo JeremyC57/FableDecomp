@@ -1,5 +1,7 @@
-// CTCInventory::ValidateIndex(long) -- evaluates the main player's 8-byte-record count (a check whose result is dropped) and returns the index unchanged
-// Leaf: ValidateIndex
+// CTCInventory::GetQuickAccessIndexFromButtonIndex(long) const -- evaluates the main player's 8-byte-record count (a check whose result is dropped) and returns the index unchanged
+// Leaf: ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
+// NF535 item 4 probe (2026-11-30; F532-10 pattern): the self respelled from the made-up ValidateIndex (in no PDB name set) to its own
+//   class's PDB name ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z (const) (Ego_r.pdb + FableWin.pdb), the spelling the table binds at this address. Binder 0x00591B7F.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005819F2, 27 bytes.
 // Callees: 0x00686D50 CTCBase::PeekPlayerManager (`return g_pGame->m_30;`, 0x013B8A1C), 0x00449960
 // CPlayerManager::GetMainPlayer() const (`return GetPlayer(m_1c);`), 0x00445950 CGamePlayerInterface::GetNumberOfQuickAccessItemButtons (
@@ -30,10 +32,10 @@ class CTCBase { protected:
 };
 
 class CTCInventory : public CTCBase { public:
-    long ValidateIndex(long index);
+    long GetQuickAccessIndexFromButtonIndex(long index) const;
 };
 
-long CTCInventory::ValidateIndex(long index)
+long CTCInventory::GetQuickAccessIndexFromButtonIndex(long index) const
 {
     PeekPlayerManager().GetMainPlayer().PlayerInterface->GetNumberOfQuickAccessItemButtons();
     return index;

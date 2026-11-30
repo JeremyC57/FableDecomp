@@ -1,0 +1,18 @@
+006698d0 CThingSearchTools::GetPFirstLeafThing<CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>, CThingBuilding> RELOCATION_MATCH
+FAIL 0049c780 +a     split_fixable    ?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z   [landed: ?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z,?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z]
+FAIL 006698d0 self   split_fixable    ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@PAPAVCThingBuilding@@@Z   [landed: ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@VCThingBuilding@@@CThingSearchTools@@QBE_NABV?$C]
+OK   006a7b20 +9c    agree_pdb        ??RCThingFilter_PosInContainmentVolume@@QBE_NABVCThing@@@Z
+FAIL 006af640 +53    split_fixable    ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z   [landed: ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingBuilding: #include "engine/CThingBuilding.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_OverlappingSphere: #include "engine/CThingFilter_OverlappingSphere.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_PosInContainmentVolume: #include "engine/CThingFilter_PosInContainmentVolume.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFilter_Bind2: #include "engine/CFilter_Bind2.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFilter_Bind3: #include "engine/CFilter_Bind3.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCompare_Nearest: #include "engine/CThingCompare_Nearest.h"
+FAIL LOCAL_CLASS CThingList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingSearchToolsMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

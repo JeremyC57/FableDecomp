@@ -1,0 +1,11 @@
+address	catalog_name	module	note
+004933e6	CSubtitleRenderer::PrepareForLoad	CSubtitleRenderer	was CSubtitleRenderer::ResetCutsceneState (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+004bff60	NGraphicAppearance::CTCGraphicAppearance::RemoveAllMeshEffectsInheritedFromCarrier	NGraphicAppearance::CTCGraphicAppearance	was NGraphicAppearance::CTCGraphicAppearance::ClearAllMeshEffects (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+005819f2	CTCInventory::GetQuickAccessIndexFromButtonIndex	CTCInventory	was CTCInventory::ValidateIndex (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+00637a10	NThingMap::CThingMapManager::RemoveThing	NThingMap::CThingMapManager	was NThingMap::CThingMapManager::DestroyMapwhoNode (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+00662040	CThingCreatureBase::GetStunnedTimeSeconds	CThingCreatureBase	was CThingCreatureBase::GetStunTimeSeconds (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+00687e70	CInputProcessMain::AddUnbindCameraEvent	CInputProcessMain	was CInputProcessMain::AddFreeCameraEvent (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+00728460	CTCRandomAppearanceMorph::SetAppearanceSeed	CTCRandomAppearanceMorph	was CTCRandomAppearanceMorph::AddToInterface (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+007e92d0	CTCAvoidRegionExit::UpdateMarkers	CTCAvoidRegionExit	was CTCAvoidRegionExit::RebuildStaticThingLists (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+00829d20	CMiniMapDisplay::IsThingAsPosBeingDrawn	CMiniMapDisplay	was CMiniMapDisplay::IsPositionInsideClipEdges (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)
+008da990	NCreatureMode::CModeThunderLightningStorm::StartLoopingSound	NCreatureMode::CModeThunderLightningStorm	was NCreatureMode::CModeThunderLightningStorm::ResumeForCutscene (made-up, in no PDB name set); the self respelled to the class PDB name (NF535 R4)

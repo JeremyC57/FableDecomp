@@ -1,0 +1,12 @@
+== HEAD CThingFilter_IsAwareOfThing
+         0 | class CThingFilter_IsAwareOfThing
+         0 |   CThing * PThingToBeAwareOf
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsAwareOfThing
+         0 |   CThing * PThingToBeAwareOf
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

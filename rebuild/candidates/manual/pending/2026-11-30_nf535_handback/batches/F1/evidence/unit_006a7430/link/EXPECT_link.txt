@@ -1,0 +1,4 @@
+NF535 F1 unit 006a7430 (0x006A7430 + 0x00830320) definer link, stated before the run: X = HEAD 0x006A7430 (emitter) for the slot/ X step; the
+unit link is run by hand: HEAD {0x006A7430, 0x00830320} v new {0x006A7430, 0x00830320}: 0 duplicates either side, added 0 (each object trades one
+strong self for its PDB strong self; nothing else defines either new self). Control: new + a byte copy of the new 0x00830320 object (strong
+?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z): exactly +1.

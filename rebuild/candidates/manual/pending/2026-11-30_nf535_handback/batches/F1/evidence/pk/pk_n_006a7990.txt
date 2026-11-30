@@ -1,0 +1,4 @@
+# leaf ??RCThingFilter_InArea@@QBE_NABVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DVector@@QAE@MM@Z
+NOADDR    NOADDR                    - -        pickany     66 leaf=n reach=n ?Contains@C2DBoxF@@QBE_NABVC2DVector@@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ

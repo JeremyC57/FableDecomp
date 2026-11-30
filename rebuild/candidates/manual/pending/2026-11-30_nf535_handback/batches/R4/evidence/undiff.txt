@@ -1,0 +1,30 @@
+== 004933e6
+  NEW_DEF ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ
+  OLD_DEF ?ResetCutsceneState@CSubtitleRenderer@@QAEXXZ
+== 004bff60
+  OLD_DEF ?ClearAllMeshEffects@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
+  NEW_DEF ?RemoveAllMeshEffectsInheritedFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
+== 005819f2
+  NEW_DEF ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
+  OLD_DEF ?ValidateIndex@CTCInventory@@QAEJJ@Z
+== 00637a10
+  OLD_DEF ?DestroyMapwhoNode@CThingMapManager@NThingMap@@QAEXPAVCTCMapwho@@@Z
+  NEW_DEF ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+== 00662040
+  OLD_DEF ?GetStunTimeSeconds@CThingCreatureBase@@QAEMXZ
+  NEW_DEF ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ
+== 00687e70
+  OLD_DEF ?AddFreeCameraEvent@CInputProcessMain@@SIXEAAVCProcessedInput@@@Z
+  NEW_DEF ?AddUnbindCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z
+== 00728460
+  OLD_DEF ?AddToInterface@CTCRandomAppearanceMorph@@QAEXPAX@Z
+  NEW_DEF ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
+== 007e92d0
+  OLD_DEF ?RebuildStaticThingLists@CTCAvoidRegionExit@@QAEXXZ
+  NEW_DEF ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ
+== 00829d20
+  OLD_DEF ?IsPositionInsideClipEdges@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+  NEW_DEF ?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+== 008da990
+  OLD_DEF ?ResumeForCutscene@CModeThunderLightningStorm@NCreatureMode@@QAEXXZ
+  NEW_DEF ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ

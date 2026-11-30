@@ -1,0 +1,24 @@
+== HEAD CPlayer
+         0 | class CPlayer
+         0 |   void * __vftable
+         4 |   unsigned char[8] _pad04
+        12 |   CGamePlayerInterface * PlayerInterface
+        16 |   unsigned char[24] _pad10
+        40 |   long Number
+        44 |   unsigned char[484] _pad2c
+       528 |   SModeListNode * PlayerModes
+           | [sizeof=532, align=4,
+           |  nvsize=532, nvalign=4]
+
+== NEW
+         0 | class CPlayer
+         0 |   void * __vftable
+         4 |   unsigned char[8] _pad04
+        12 |   CGamePlayerInterface * PlayerInterface
+        16 |   unsigned char[24] _pad10
+        40 |   long Number
+        44 |   unsigned char[484] _pad2c
+       528 |   SModeListNode * PlayerModes
+           | [sizeof=532, align=4,
+           |  nvsize=532, nvalign=4]
+

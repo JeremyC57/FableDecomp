@@ -1,0 +1,4 @@
+00a5c5c0 rc=0 00a5c5c0   MATCH            PASS   SetCapacity
+00633be0 rc=0 00633be0   MATCH            PASS   GetCurrentMode
+009f2e20 rc=0 009f2e20   MATCH            PASS   Uninitialise
+ALLDONE

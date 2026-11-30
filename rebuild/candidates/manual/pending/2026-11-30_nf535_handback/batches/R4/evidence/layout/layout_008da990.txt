@@ -1,0 +1,22 @@
+== HEAD NCreatureMode::CModeThunderLightningStorm
+         0 | struct NCreatureMode::CModeThunderLightningStorm
+         0 |   void * __vftable
+         4 |   CThing * Owner
+         8 |   unsigned char[156] _pad08
+       164 |   const CSpecialAbilitiesThunderLightningStormDef * PLightningStormDef
+       168 |   unsigned char[28] _pada8
+       196 |   unsigned long LoopingSound
+           | [sizeof=200, align=4,
+           |  nvsize=200, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeThunderLightningStorm
+         0 |   void * __vftable
+         4 |   CThing * Owner
+         8 |   unsigned char[156] _pad08
+       164 |   const CSpecialAbilitiesThunderLightningStormDef * PLightningStormDef
+       168 |   unsigned char[28] _pada8
+       196 |   unsigned long LoopingSound
+           | [sizeof=200, align=4,
+           |  nvsize=200, nvalign=4]
+

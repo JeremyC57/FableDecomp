@@ -1,0 +1,14 @@
+== HEAD CThingFilter_IsInSameVolumeContextAsThing
+         0 | class CThingFilter_IsInSameVolumeContextAsThing
+         0 |   CThing * PThingInside
+         4 |   _Bool Override
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsInSameVolumeContextAsThing
+         0 |   CThing * PThingInside
+         4 |   _Bool Override
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

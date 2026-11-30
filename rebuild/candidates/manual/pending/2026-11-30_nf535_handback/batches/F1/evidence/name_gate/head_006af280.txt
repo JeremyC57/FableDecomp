@@ -1,0 +1,5 @@
+006af280 operator() MATCH
+FAIL 006af280 self   split_fixable    ??RCMessageEventFilter_MessageIDGreaterThan@@QAE_NPAUCMessageEventCalls@@@Z   [landed: ??RCMessageEventFilter_MessageIDGreaterThan@@QBE_NABVCMessageEvent@@@Z]
+FAIL LOCAL_CLASS CMessageEventCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMessageEventFilter_MessageIDGreaterThan: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

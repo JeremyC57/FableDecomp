@@ -1,0 +1,8 @@
+006a7990 CThingFilter_InArea::operator() MATCH
+FAIL 006a7990 self   split_fixable    ??RCThingFilter_InArea@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_InArea@@QBE_NABVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL LOCAL_CLASS CThingFilter_InArea: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

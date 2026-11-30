@@ -1,5 +1,7 @@
-// NGraphicAppearance::CTCGraphicAppearance::ClearAllMeshEffects() -- walk the mesh-effect map and clear every effect that was inherited from a carrier
-// Leaf: ?ClearAllMeshEffects@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
+// NGraphicAppearance::CTCGraphicAppearance::RemoveAllMeshEffectsInheritedFromCarrier() -- walk the mesh-effect map and clear every effect that was inherited from a carrier
+// Leaf: ?RemoveAllMeshEffectsInheritedFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
+// NF535 item 4 probe (2026-11-30; F532-10 pattern): the self respelled from the made-up ClearAllMeshEffects (in no PDB name set) to its own
+//   class's PDB name ?RemoveAllMeshEffectsInheritedFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ (Ego_r.pdb + FableWin.pdb), the spelling the table binds at this address. Binder 0x00705D40.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004BFF60, length 96 bytes. Callees: CTCGraphicAppearance::ClearMeshEffect(void* key)
 // @ 0x004BFE20 (it erases the entry, so the iterator is advanced first).
@@ -150,10 +152,10 @@ class CTCGraphicAppearance { public:
     unsigned char  Alpha;                               // +0x5a
     signed char    ByPassColorFilter;                   // +0x5b
     void ClearMeshEffect(void* key);                    // 0x004BFE20
-    void ClearAllMeshEffects();
+    void RemoveAllMeshEffectsInheritedFromCarrier();
 };
 
-void CTCGraphicAppearance::ClearAllMeshEffects()
+void CTCGraphicAppearance::RemoveAllMeshEffectsInheritedFromCarrier()
 {
     SMeshEffectNode* cur = MeshEffects.m_header->m_left;
     CMeshEffectMapIterator it;

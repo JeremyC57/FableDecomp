@@ -1,0 +1,4 @@
+graded True ??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z
+leaf_raw_equal True leaf_masked_equal True 134 134
+UND ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z head -
+UND ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z - new

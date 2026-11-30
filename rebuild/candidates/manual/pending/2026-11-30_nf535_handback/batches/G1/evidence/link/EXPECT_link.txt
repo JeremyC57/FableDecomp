@@ -1,0 +1,3 @@
+NF535 G1 definer link, stated before the run. The six rows only respell a callee declaration (GetBoundingInfo 0x006AF640): their defined sets do not
+change. X = gained-self hits (none expected). Unit: 0 duplicates added. Control: + a byte copy of the new 0x00917A10 object (strong
+?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ): exactly +1.

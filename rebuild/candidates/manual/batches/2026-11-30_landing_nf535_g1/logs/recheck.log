@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00669110   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00669110   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00669110   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00669110   WARN SHARED_HEADER_AVAILABLE CThingFilter_OverlappingSphere (engine/CThingFilter_OverlappingSphere.h)
+00669110   WARN SHARED_HEADER_AVAILABLE CThingFilter_PosInContainmentVolume (engine/CThingFilter_PosInContainmentVolume.h)
+00669110   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00669110   RELOCATION_MATCH PASS   operator()<CThingBuilding>
+006698d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006698d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006698d0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+006698d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_OverlappingSphere (engine/CThingFilter_OverlappingSphere.h)
+006698d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_PosInContainmentVolume (engine/CThingFilter_PosInContainmentVolume.h)
+006698d0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+006698d0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+006698d0   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+006698d0   RELOCATION_MATCH PASS   GetPFirstLeafThing<CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>, CThingBuilding>
+00815200   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00815200   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00815200   RELOCATION_MATCH PASS   GetBoundingSphere
+00917520   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00917520   WARN SHARED_HEADER_AVAILABLE CMaterialDef (engine/CMaterialDef.h)
+00917520   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00917520   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00917520   RELOCATION_MATCH PASS   OnActivate
+009175e0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+009175e0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+009175e0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+009175e0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+009175e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009175e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+009175e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009175e0   RELOCATION_MATCH PASS   Update
+00917a10   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00917a10   WARN SHARED_HEADER_AVAILABLE CSimBuildingDef (engine/CSimBuildingDef.h)
+00917a10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00917a10   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00917a10   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 6
+  00669110 RELOCATION_MATCH CFilter_Bind2::??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z
+  006698d0 RELOCATION_MATCH CThingSearchTools::??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@PAPAVCThingBuilding@@@Z
+  00815200 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveMesh::?GetBoundingSphere@CPhysicalPrimitiveMesh@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z
+  00917520 RELOCATION_MATCH CAIStateGroup_Clean::?OnActivate@CAIStateGroup_Clean@@MAEXXZ
+  009175e0 RELOCATION_MATCH CAIStateGroup_Clean::?Update@CAIStateGroup_Clean@@MAEXXZ
+  00917a10 RELOCATION_MATCH CAIStateGroup_Clean::?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ

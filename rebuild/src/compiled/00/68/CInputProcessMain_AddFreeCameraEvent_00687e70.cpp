@@ -1,5 +1,7 @@
-// CInputProcessMain::AddFreeCameraEvent(unsigned char on, CProcessedInput& input) -- queue game event 0x0C (the free-camera toggle) carrying the one-byte on/off flag
-// Leaf: ?AddFreeCameraEvent@CInputProcessMain@@
+// CInputProcessMain::AddUnbindCameraEvent(unsigned char on, CProcessedInput& input) -- queue game event 0x0C (the free-camera toggle) carrying the one-byte on/off flag
+// Leaf: ?AddUnbindCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z
+// NF535 item 4 probe (2026-11-30; F532-10 pattern): the self respelled from the made-up AddFreeCameraEvent (in no PDB name set) to its own
+//   class's PDB name ?AddUnbindCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z (private static) (Ego_r.pdb + FableWin.pdb), the spelling the table binds at this address. Binder 0x00687ED0.
 // Flags: /GS
 //
 // Retail 0x00687E70, 89 bytes (+ int3 padding to 96), plain `ret` (private static __fastcall: the flag in cl, the input in
@@ -45,10 +47,12 @@ public:
 
 class CInputProcessMain {
 public:
-    static void __fastcall AddFreeCameraEvent(unsigned char on, CProcessedInput& input);
+private:
+    static void __fastcall AddUnbindCameraEvent(unsigned char on, CProcessedInput& input);
+public:
 };
 
-void __fastcall CInputProcessMain::AddFreeCameraEvent(unsigned char on, CProcessedInput& input)
+void __fastcall CInputProcessMain::AddUnbindCameraEvent(unsigned char on, CProcessedInput& input)
 {
     CGameEventBuilder event(0x0C);
     event.AddUBYTE(on);

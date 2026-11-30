@@ -1,0 +1,4 @@
+graded True ??4CSurface@@QAEAAV0@ABV0@@Z
+leaf_raw_equal True leaf_masked_equal True 76 76
+DEF ?Uninitialise@CSurface@@QAEXXZ strong/code -> pickany/code
+DEF ?UseUninitialise@?A0x1ceef364@@YAXAAVCSurface@@@Z - -> strong/code

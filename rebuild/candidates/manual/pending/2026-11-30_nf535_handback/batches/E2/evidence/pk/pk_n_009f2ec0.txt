@@ -1,0 +1,2 @@
+# leaf ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z  source_a=yes  
+EQ        EQ                 009f2e20 b,c,o    pickany     32 leaf=n reach=n ?Uninitialise@CSurface@@QAEXXZ

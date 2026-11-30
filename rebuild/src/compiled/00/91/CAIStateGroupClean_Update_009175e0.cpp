@@ -1,4 +1,6 @@
 // Leaf: ?Update@CAIStateGroup_Clean@@MAEXXZ
+// NF535 (2026-11-30; F533-5, R518-2 / R520-3): the callee GetBoundingInfo 0x006AF640 respelled from the unrecorded pointer stand-in
+//   ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z to its agree_pdb self (const, references), as engine/CTCPhysicsBase.h declares it.
 // CAIStateGroup_Clean::Update() -- wash the building's floor: 5..8 times pick a point a random distance (up to min(radius, 1.4)) and direction away from the last one, starting from a random point (up to min(radius, 4)) around the building's bounding centre at floor height; while the point is inside the building walk to it and play the wash-floor into / 1..2 loops / out-of animations; any failure terminates the group (a point outside idles first)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009175E0, 1064 bytes, plain ret, 8-aligned ebp frame.
 // Callees: GetPWorldSeed 0x008FCFD0, GFROR13 0x00497890, own virtual slot 14 (+0x38, the building), CTCPhysicsBase::
@@ -20,7 +22,7 @@ private: public:
     FABLE_FORCEINLINE C3DVector& operator+=(const C3DVector& v) { X += v.X; Y += v.Y; Z += v.Z; return *this; }
 };
 class CTCPhysicsBase { public:
-    void GetBoundingInfo(C3DVector* centre, float* radius);    // 0x006AF640
+    void GetBoundingInfo(C3DVector& centre, float& radius) const;    // 0x006AF640 Ego_r / FableWin ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z (NF535)
 };
 class CThingBuilding { public:
     unsigned char _pad00[0x60];
@@ -105,7 +107,7 @@ void CAIStateGroup_Clean::Update()
     C3DVector centre;
     float radius;
     CTCPhysicsBase* physics = GetBuilding()->Physics;
-    physics->GetBoundingInfo(&centre, &radius);
+    physics->GetBoundingInfo(centre, radius);
     centre.Z = FloorHeight;
     float range = 4.0f < radius ? 4.0f : radius;
     C3DVector offset(GFFloatRandom(range, GetPWorldSeed()) + 0.0001f, 0.0f, 0.0f);

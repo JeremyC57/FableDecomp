@@ -1,0 +1,4 @@
+graded True ?GetBoundingSphere@CPhysicalPrimitiveMesh@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z
+leaf_raw_equal True leaf_masked_equal True 25 25
+UND ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z head -
+UND ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z - new

@@ -1,5 +1,7 @@
-// CThingFilter_In2DRangeLimit::operator()(CThing* thing) -- true when the thing has a physics component and its XY distance from Pos is at least MinRange and below MaxRange
-// Leaf: ??RCThingFilter_In2DRangeLimit
+// CThingFilter_In2DRangeLimit::operator()(const CThing& thing) const -- true when the thing has a physics component and its XY distance from Pos is at least MinRange and below MaxRange
+// Leaf: ??RCThingFilter_In2DRangeLimit@@QBE_NABVCThing@@@Z
+// NF535 (2026-11-30; NF533-2, R489-3): the parameter retyped `T*` -> `const T&` (operator() const) inside the row-local
+//   filter model (the filter class has no engine header; DEBT); the self is now its Ego_r.pdb + FableWin.pdb spelling. The const CThing::GetPhysicsTC() const returns the component as const.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A7700, length 115 bytes (+ int3 padding).
 // Callees: none (x87 only).
@@ -23,7 +25,7 @@ class CThingFilter_In2DRangeLimit { public:
     C3DVector Pos;                                  // +0x00
     float     MinRange;                             // +0x0c
     float     MaxRange;                             // +0x10
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
 static inline bool In2DRange(const C3DVector& a, const C3DVector& b, float range)
@@ -33,9 +35,9 @@ static inline bool In2DRange(const C3DVector& a, const C3DVector& b, float range
     return dx * dx + dy * dy < range * range;
 }
 
-bool CThingFilter_In2DRangeLimit::operator()(CThing* thing) const
+bool CThingFilter_In2DRangeLimit::operator()(const CThing& thing) const
 {
-    CTCPhysicsBase* physics = thing->GetPhysicsTC();
+    const CTCPhysicsBase* physics = thing.GetPhysicsTC();
     if (physics) {
         return !In2DRange(Pos, physics->m_position, MinRange) && In2DRange(Pos, physics->m_position, MaxRange);
     }

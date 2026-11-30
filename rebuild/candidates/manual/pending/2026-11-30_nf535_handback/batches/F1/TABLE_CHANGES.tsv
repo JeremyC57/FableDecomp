@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?IsAvailableForInteractionType@CThingAICreature@@QAE_NW4ECreatureInteractionType@@@Z -> ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z	00830320	006a7430	leaf callee re-derived from the new 0x006A7430 object (grade_src g_F1): Ego_r.pdb + FableWin.pdb const spelling; the QAE stand-in is emitted by no other landed object (object census, evidence/census_objects.txt) and has no other witness

@@ -1,0 +1,5 @@
+# leaf ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_HasTC@@QAE@J@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CThingFilter_InMap@@QAE@ABVCWorldMap@@J@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CFilter_Bind2@@QAE@ABVCThingFilter_HasTC@@ABVCThingFilter_InMap@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_HasTCOfLeafType@@QAE@J@Z

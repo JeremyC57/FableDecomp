@@ -1,0 +1,22 @@
+== HEAD CSubtitleRenderer
+         0 | class CSubtitleRenderer
+         0 |   unsigned char[224] _pad
+       224 |   _Bool m_visible
+       225 |   _Bool m_fading
+       226 |   _Bool m_queued
+       227 |   unsigned char[3] _pade3
+       230 |   _Bool m_forced
+           | [sizeof=231, align=1,
+           |  nvsize=231, nvalign=1]
+
+== NEW
+         0 | class CSubtitleRenderer
+         0 |   unsigned char[224] _pad
+       224 |   _Bool m_visible
+       225 |   _Bool m_fading
+       226 |   _Bool m_queued
+       227 |   unsigned char[3] _pade3
+       230 |   _Bool m_forced
+           | [sizeof=231, align=1,
+           |  nvsize=231, nvalign=1]
+

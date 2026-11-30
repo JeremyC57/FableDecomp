@@ -1,5 +1,7 @@
 // NThingMap::CThingMapManager::DestroyMapwhoNode(CTCMapwho* mapwho) -- unless the thing's type is exempt, unlinks the four corner nodes of the mapwho component from their cells, clears InMapwho and drops the thing count
-// Leaf: DestroyMapwhoNode
+// Leaf: ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+// NF535 item 4 probe (2026-11-30; F532-10 pattern): the self respelled from the made-up DestroyMapwhoNode (in no PDB name set) to its own
+//   class's PDB name ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z (reference) (Ego_r.pdb + FableWin.pdb), the spelling the table binds at this address. Binder 0x0071A790.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00637A10, length 107 bytes (`ret 4`, + int3 padding).
 // Callees: a CThing type-info flag getter @ 0x004C7E30 (reads byte +9 of the thing's 20-byte type record; manifest "CThing::GetTypeName"
 // is a propagated label), CThingMapManager::RemoveMapwhoNodeFromCell(CThingMapCell*, CMapwhoNode*) @ 0x00637980 (landed).
@@ -40,22 +42,22 @@ namespace NThingMap {
 class CThingMapManager : public CThingMapManagerDonor {
  public:
     void RemoveMapwhoNodeFromCell(CThingMapCell* cell, CMapwhoNode* node);   // 0x00637980
-    void DestroyMapwhoNode(CTCMapwho* mapwho);
+    void RemoveThing(CTCMapwho& mapwho);
 };
 
-void CThingMapManager::DestroyMapwhoNode(CTCMapwho* mapwho)
+void CThingMapManager::RemoveThing(CTCMapwho& mapwho)
 {
-    if (mapwho->ParentThing->IsLocal())
+    if (mapwho.ParentThing->IsLocal())
         return;
-    if (mapwho->TLNode.PCell)
-        RemoveMapwhoNodeFromCell(mapwho->TLNode.PCell, &mapwho->TLNode);
-    if (mapwho->TRNode.PCell)
-        RemoveMapwhoNodeFromCell(mapwho->TRNode.PCell, &mapwho->TRNode);
-    if (mapwho->BRNode.PCell)
-        RemoveMapwhoNodeFromCell(mapwho->BRNode.PCell, &mapwho->BRNode);
-    if (mapwho->BLNode.PCell)
-        RemoveMapwhoNodeFromCell(mapwho->BLNode.PCell, &mapwho->BLNode);
-    mapwho->InMapwho = false;
+    if (mapwho.TLNode.PCell)
+        RemoveMapwhoNodeFromCell(mapwho.TLNode.PCell, &mapwho.TLNode);
+    if (mapwho.TRNode.PCell)
+        RemoveMapwhoNodeFromCell(mapwho.TRNode.PCell, &mapwho.TRNode);
+    if (mapwho.BRNode.PCell)
+        RemoveMapwhoNodeFromCell(mapwho.BRNode.PCell, &mapwho.BRNode);
+    if (mapwho.BLNode.PCell)
+        RemoveMapwhoNodeFromCell(mapwho.BLNode.PCell, &mapwho.BLNode);
+    mapwho.InMapwho = false;
     --NoThings;
 }
 }

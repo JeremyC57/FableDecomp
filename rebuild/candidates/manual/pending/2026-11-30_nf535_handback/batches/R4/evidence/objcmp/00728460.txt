@@ -1,0 +1,4 @@
+graded False ?AddToInterface@CTCRandomAppearanceMorph@@QAEXPAX@Z -> ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?AddToInterface@CTCRandomAppearanceMorph@@QAEXPAX@Z strong/code -> -
+DEF ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z - -> strong/code

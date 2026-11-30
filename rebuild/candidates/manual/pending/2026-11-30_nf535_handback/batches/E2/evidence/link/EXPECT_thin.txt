@@ -1,0 +1,6 @@
+NF535 E2 thin-row link, stated before the run: HEAD {0x009F2E20, 0x009F2E70} v new {0x009F2E20, 0x009F2E70 (the copy that includes the new owner)}.
+HEAD: 1 duplicate (?Uninitialise@CSurface@@QAEXXZ strong in both objects: the thin row includes the owner's file; the Option S pair's known
+form); new: 0 (both copies pick-any; the two ?UseUninitialise@?A0x...@@ scaffolding functions carry different per-file namespace hashes). Added 0.
+Read after: HEAD 2 duplicates (Uninitialise and ??4CSurface@@QAEAAV0@ABV0@@Z), new 1 (??4CSurface only), added 0. The statement missed the ??4
+duplicate: both objects of an Option S pair define the thin row's operator= strong (the thin file includes the owner's file whole), in HEAD
+and new alike; the unit removes the Uninitialise duplicate and adds none.

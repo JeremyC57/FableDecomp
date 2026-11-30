@@ -1,0 +1,1 @@
+# leaf ?GetStunTimeSeconds@CThingCreatureBase@@QAEMXZ  source_a=yes  

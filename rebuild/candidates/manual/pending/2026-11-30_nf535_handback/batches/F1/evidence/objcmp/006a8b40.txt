@@ -1,0 +1,4 @@
+graded False ??$PeekTC@$$CBUCTCUserActionPointBase@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCUserActionPointBase@@@Z -> ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z
+leaf_raw_equal False leaf_masked_equal False 112 76
+DEF ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_HasFreeActionPoint@@QBE_NPAVCThing@@@Z strong/code -> -

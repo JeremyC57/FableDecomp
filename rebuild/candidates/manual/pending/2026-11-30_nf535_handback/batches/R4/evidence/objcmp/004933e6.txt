@@ -1,0 +1,4 @@
+graded False ?ResetCutsceneState@CSubtitleRenderer@@QAEXXZ -> ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 40 40
+DEF ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ - -> strong/code
+DEF ?ResetCutsceneState@CSubtitleRenderer@@QAEXXZ strong/code -> -

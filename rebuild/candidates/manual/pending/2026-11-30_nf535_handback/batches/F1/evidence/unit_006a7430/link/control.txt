@@ -1,0 +1,5 @@
+## set 0: 2 objects, duplicates 0 
+## set 1: 3 objects, duplicates 1 
+  DUP ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z plant_00830320.obj 00830320.obj;
+## added by set 1: 1
+  NEWDUP ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z plant_00830320.obj 00830320.obj;

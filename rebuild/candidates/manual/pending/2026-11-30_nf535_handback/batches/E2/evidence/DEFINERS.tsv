@@ -1,0 +1,9 @@
+address	verdict	detail
+00633be0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00633bf0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00633cb0	PASS	HEAD [] new [] expected []; planted control FLAGS
+009f2e20	PASS	HEAD [] new [] expected []; planted control FLAGS
+009f2e70	FAIL	object missing
+009f2ec0	PASS	HEAD [] new [] expected []; planted control FLAGS
+009f2f10	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a5c5c0	PASS	HEAD [] new [] expected []; planted control FLAGS

@@ -1,0 +1,6 @@
+graded False ?InitialiseFromPreallocatedSurface@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@_N@Z -> ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 65 65
+DEF ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z - -> strong/code
+DEF ?InitialiseFromPreallocatedSurface@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@_N@Z strong/code -> -
+DEF ?Uninitialise@CSurface@@QAEXXZ - -> pickany/code
+DEF ?Uninitialise@CSurface_Methods@@QAEXXZ strong/code -> -

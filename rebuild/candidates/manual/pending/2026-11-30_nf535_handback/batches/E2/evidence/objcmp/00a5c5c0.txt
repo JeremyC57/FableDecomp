@@ -1,0 +1,5 @@
+graded False ?SetCapacity@CSimpleMemoryPool@@QAEXI@Z -> ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+leaf_raw_equal True leaf_masked_equal True 19 19
+DEF ?SetCapacity@CSimpleMemoryPool@@QAEXI@Z strong/code -> -
+DEF ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z - -> pickany/code
+DEF ?UseSetCapacity@?A0x06bf2d2c@@YAXAAVCSimpleMemoryPool@@K@Z - -> strong/code

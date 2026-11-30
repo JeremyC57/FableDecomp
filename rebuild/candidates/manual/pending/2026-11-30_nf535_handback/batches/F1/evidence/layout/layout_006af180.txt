@@ -1,0 +1,14 @@
+== HEAD CMessageEventFilter_OccuredBetween
+         0 | class CMessageEventFilter_OccuredBetween
+         0 |   int minTime
+         4 |   int maxTime
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CMessageEventFilter_OccuredBetween
+         0 |   long MinFrame
+         4 |   long MaxFrame
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

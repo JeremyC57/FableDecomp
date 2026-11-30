@@ -2037,7 +2037,7 @@ _JR_Helper@8	00687d50	006a40b0
 ?BuildCollisionLines@CPhysicsMeshObject@@QAEXPAUSCollisionLineList@@J@Z	00a12d20	006a4f60
 ??_7CPhysicsMeshObject@@6B@	0125d084	006a6b80
 ?Call@Inner@@QAEXPAXE@Z	00665190	006a73c0
-?IsAvailableForInteractionType@CThingAICreature@@QAE_NW4ECreatureInteractionType@@@Z	00830320	006a7430
+?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z	00830320	006a7430
 ?IsChild@CThingCreatureBase@@QBE_NXZ	00661f70	006a7430
 @Real_Cons_val_pair_morph_d@4	0085fbc0	006a7580
 @helper_4b7980@4	004b7980	006a7c00

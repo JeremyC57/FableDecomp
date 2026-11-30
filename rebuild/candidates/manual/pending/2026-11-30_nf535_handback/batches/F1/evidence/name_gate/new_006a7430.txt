@@ -1,0 +1,8 @@
+006a7430 CThingFilter_IsAvailableForCreatureInteraction::operator RELOCATION_MATCH
+OK   00661f70 +16    agree_pdb        ?IsChild@CThingCreatureBase@@QBE_NXZ
+OK   006a7430 self   agree_pdb        ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z
+OK   00830320 +4d    split_fixable    ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z   [landed: ?IsAvailableForInteractionType@CThingAICreature@@QAE_NW4ECreatureInteractionType@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL LOCAL_CLASS CThingFilter_IsAvailableForCreatureInteraction: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

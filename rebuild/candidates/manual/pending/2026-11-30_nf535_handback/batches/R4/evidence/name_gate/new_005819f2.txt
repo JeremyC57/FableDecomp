@@ -1,0 +1,8 @@
+005819f2 CTCInventory::ValidateIndex RELOCATION_MATCH
+OK   00445950 +10    agree_pdb        ?GetNumberOfQuickAccessItemButtons@CGamePlayerInterface@@QBEJXZ
+OK   00449960 +8     split_fixable    ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ   [landed: ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ]
+OK   005819f2 self   agree_pdb        ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
+OK   00686d50 +1     agree_pdb        ?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventory: #include "engine/CTCInventory.h"
+NAME_GATE FAIL (2)

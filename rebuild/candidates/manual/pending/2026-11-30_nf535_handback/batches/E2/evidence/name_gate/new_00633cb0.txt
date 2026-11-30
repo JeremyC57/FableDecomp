@@ -1,0 +1,2 @@
+00633cb0 CPlayer::InitActiveMode DIFFER(176v200)
+NAME_GATE FAIL (row does not match: DIFFER(176v200))

@@ -1,0 +1,4 @@
+graded False ?IsAvailableForInteractionType@CThingAICreature@@QAE_NJ@Z -> ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z
+leaf_raw_equal True leaf_masked_equal True 41 41
+DEF ?IsAvailableForInteractionType@CThingAICreature@@QAE_NJ@Z strong/code -> -
+DEF ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z - -> strong/code

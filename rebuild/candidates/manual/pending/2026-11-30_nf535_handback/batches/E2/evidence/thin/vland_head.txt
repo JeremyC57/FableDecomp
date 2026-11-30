@@ -1,0 +1,2 @@
+009f2e70 rc=0 009f2e70   MATCH            PASS   operator=
+ALLDONE

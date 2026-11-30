@@ -1,0 +1,12 @@
+00633be0.obj GAINED ?UseGetCurrentMode@?A0x14451b5f@@YA?AW4EPlayerMode@@ABVCPlayer@@@Z -
+00633bf0.obj GAINED ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633be0:binding 00633be0:self_leaf
+00633bf0.obj GAINED ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z 00633bf0:binding
+00633cb0.obj GAINED ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ 00633be0:binding 00633be0:self_leaf
+00633cb0.obj GAINED ?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z 00633cb0:binding
+009f2e20.obj GAINED ?UseUninitialise@?A0x234c68f6@@YAXAAVCSurface@@@Z -
+009f2ec0.obj GAINED ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z 009f2ec0:binding
+009f2ec0.obj GAINED ?Uninitialise@CSurface@@QAEXXZ 009f2e20:binding 009f2e20:self_leaf
+009f2f10.obj GAINED ?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z 009f2f10:binding
+009f2f10.obj GAINED ?Uninitialise@CSurface@@QAEXXZ 009f2e20:binding 009f2e20:self_leaf
+00a5c5c0.obj GAINED ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z 00a5c5c0:binding
+00a5c5c0.obj GAINED ?UseSetCapacity@?A0x06bf2d2c@@YAXAAVCSimpleMemoryPool@@K@Z -

@@ -1,0 +1,5 @@
+00830320 CThingAICreature::IsAvailableForInteractionType MATCH
+OK   00830320 self   split_fixable    ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z   [landed: ?IsAvailableForInteractionType@CThingAICreature@@QAE_NW4ECreatureInteractionType@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureDef: #include "engine/CCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+NAME_GATE FAIL (2)

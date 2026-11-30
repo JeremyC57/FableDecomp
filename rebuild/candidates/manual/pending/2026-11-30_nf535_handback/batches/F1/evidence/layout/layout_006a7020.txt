@@ -1,0 +1,14 @@
+== HEAD CThingFilter_IsWithinZRange
+         0 | class CThingFilter_IsWithinZRange
+         0 |   float Z
+         4 |   float Range
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsWithinZRange
+         0 |   float Z
+         4 |   float Range
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

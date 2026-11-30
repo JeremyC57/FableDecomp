@@ -1,0 +1,3 @@
+# leaf ?Uninitialise@CSurface@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?UseUninitialise@?A0x234c68f6@@YAXAAVCSurface@@@Z
+EQ        EQ                 009f2e70 b,c,o    strong      76 leaf=n reach=n ??4CSurface@@QAEAAV0@ABV0@@Z

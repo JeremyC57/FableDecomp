@@ -1,0 +1,6 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00633bf0	split_fixable	agree_pdb	2	1	unit:00633bf0	?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z (006345c0,self)
+SPLIT_CLOSED	00633cb0	split_fixable	agree_pdb	2	1	unit:00633cb0	?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z (006345c0,self)
+SPLIT_CLOSED	009f2ec0	split_fixable	agree_pdb	2	1	unit:009f2ec0	?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z (009bfb30,self)
+SPLIT_CLOSED	009f2f10	split_fixable	agree_pdb	2	1	unit:009f2f10	?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z (009f9e00,self)
+SPLIT_CLOSED	00a5c5c0	split_fixable	agree_pdb	2	1	unit:00a5c5c0	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z (00a4fe60,self)

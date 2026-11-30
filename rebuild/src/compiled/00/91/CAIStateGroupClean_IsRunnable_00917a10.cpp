@@ -1,9 +1,11 @@
 // CAIStateGroup_Clean::IsRunnable() -- runnable when there is a building whose sim definition is cleanable (flag 0x20 clear), which has physics, and whose bounding centre lies inside it
-// Leaf: IsRunnable@CAIStateGroup_Clean
+// Leaf: ?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ
+// NF535 (2026-11-30; F533-5, R518-2 / R520-3): the callee GetBoundingInfo 0x006AF640 respelled from the unrecorded pointer stand-in
+//   ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z to its agree_pdb self (const, references), as engine/CTCPhysicsBase.h declares it.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00917A10, length 184 bytes (+ int3 padding).
 // Callees: own virtual slot 14 (+0x38, the building), CThingBuilding::PeekPSimDefinition @ 0x0082D2D0 (landed; CDefPointer
-// <CSimBuildingDef> by value), CTCPhysicsBase::GetBoundingInfo(C3DVector*, float*) @ 0x006AF640, CThingBuilding::IsPointInside
+// <CSimBuildingDef> by value), CTCPhysicsBase::GetBoundingInfo(C3DVector&, float&) const @ 0x006AF640, CThingBuilding::IsPointInside
 // @ 0x0082D000.
 // Shape: the def CDefPointer local is released inline on every exit (null test, then the def's inline
 // ReleaseTemporary() through the ref-count base at +4 in the `if (--Count == 0) Destroy()` form: `add eax,4 ; dec ;
@@ -13,7 +15,7 @@
 
 class CTCPhysicsBase
 { public:
-    void GetBoundingInfo(C3DVector* centre, float* radius);    // 0x006AF640
+    void GetBoundingInfo(C3DVector& centre, float& radius) const;    // 0x006AF640 Ego_r / FableWin ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z (NF535)
 };
 
 struct CRefCounted                                  // reference count base at +4 of a def
@@ -75,6 +77,6 @@ bool CAIStateGroup_Clean::IsRunnable()
     float radius;
     C3DVector pos;
     CThingBuilding* building = GetBuilding();
-    building->Physics->GetBoundingInfo(&pos, &radius);
+    building->Physics->GetBoundingInfo(pos, radius);
     return GetBuilding()->IsPointInside(pos);
 }

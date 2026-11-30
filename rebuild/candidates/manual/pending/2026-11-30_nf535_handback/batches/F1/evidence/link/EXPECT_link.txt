@@ -1,0 +1,4 @@
+NF535 F1 definer link, stated before the run (RHP8-6, R504-8). X = HEAD objects of the table witnesses (EMITTERS.tsv) + any landed row whose
+self / binding a new object gains (gained.txt :self hits). Unit X+HEAD v X+new: 0 duplicates added (each row trades its old strong self for its
+PDB strong self; the object census shows no other landed definer of any of the 14 new selfs). Control: X+new + a byte copy of the new 0x006A7960
+object (strong ??RCThingFilter_InRegion@@QBE_NABVCThing@@@Z): exactly +1 over X+new. The plant is not vacuous: that symbol is defined once in X+new.

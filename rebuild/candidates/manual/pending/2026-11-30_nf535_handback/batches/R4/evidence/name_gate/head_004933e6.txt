@@ -1,0 +1,5 @@
+004933e6 CSubtitleRenderer::ResetCutsceneState RELOCATION_MATCH
+OK   0049319c +6     agree_pdb        ?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z
+FAIL 004933e6 self   split_fixable    ?ResetCutsceneState@CSubtitleRenderer@@QAEXXZ   [landed: ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CSubtitleRenderer: #include "engine/CSubtitleRenderer.h"
+NAME_GATE FAIL (2)

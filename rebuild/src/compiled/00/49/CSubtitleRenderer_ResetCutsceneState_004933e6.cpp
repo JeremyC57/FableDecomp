@@ -1,4 +1,7 @@
-// CSubtitleRenderer::ResetCutsceneState() -- leave cutscene mode and reset the four display flags.
+// CSubtitleRenderer::PrepareForLoad() -- leave cutscene mode and reset the four display flags.
+// Leaf: ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ
+// NF535 item 4 probe (2026-11-30; F532-10 pattern): the self respelled from the made-up ResetCutsceneState (in no PDB name set) to its own
+//   class's PDB name ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ (Ego_r.pdb + FableWin.pdb), the spelling the table binds at this address. Binder 0x00438460.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004933E6, length 40 bytes.
 // Callee: CSubtitleRenderer::SetAsInCutscene(bool) @ 0x0049319C with `false` (the manifest labels the callee
 // CSubtitleRenderer and this body "CAIStateGroup_MinionBehaviourSad::CleanupLeaf", a propagated AI label --
@@ -13,10 +16,10 @@ class CSubtitleRenderer { public:
     unsigned char _pade3[3];                // +0xe3
     bool m_forced;                          // +0xe6
     void SetAsInCutscene(bool inCutscene);  // 0x0049319C
-    void ResetCutsceneState();
+    void PrepareForLoad();
 };
 
-void CSubtitleRenderer::ResetCutsceneState()
+void CSubtitleRenderer::PrepareForLoad()
 {
     SetAsInCutscene(false);
     m_visible = true;

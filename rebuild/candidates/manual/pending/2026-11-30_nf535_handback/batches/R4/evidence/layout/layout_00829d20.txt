@@ -1,0 +1,20 @@
+== HEAD CMiniMapDisplay
+         0 | class CMiniMapDisplay
+         0 |   unsigned char[64] _pad00
+        64 |   _Bool m_clipAboveZ
+        65 |   _Bool m_clipBelowZ
+        66 |   _Bool m_clipBelowY
+        67 |   _Bool m_clipAboveY
+           | [sizeof=68, align=1,
+           |  nvsize=68, nvalign=1]
+
+== NEW
+         0 | class CMiniMapDisplay
+         0 |   unsigned char[64] _pad00
+        64 |   _Bool m_clipAboveZ
+        65 |   _Bool m_clipBelowZ
+        66 |   _Bool m_clipBelowY
+        67 |   _Bool m_clipAboveY
+           | [sizeof=68, align=1,
+           |  nvsize=68, nvalign=1]
+

@@ -1,0 +1,6 @@
+graded False ?InitialiseFromTextureMipmap@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@@Z -> ?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z
+leaf_raw_equal True leaf_masked_equal True 66 66
+DEF ?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z - -> strong/code
+DEF ?InitialiseFromTextureMipmap@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@@Z strong/code -> -
+DEF ?Uninitialise@CSurface@@QAEXXZ - -> pickany/code
+DEF ?Uninitialise@CSurface_Methods@@QAEXXZ strong/code -> -

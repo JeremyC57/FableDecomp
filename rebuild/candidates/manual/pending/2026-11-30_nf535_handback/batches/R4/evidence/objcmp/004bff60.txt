@@ -1,0 +1,4 @@
+graded False ?ClearAllMeshEffects@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ -> ?RemoveAllMeshEffectsInheritedFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 96 96
+DEF ?ClearAllMeshEffects@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ strong/code -> -
+DEF ?RemoveAllMeshEffectsInheritedFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ - -> strong/code

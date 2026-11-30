@@ -1,0 +1,4 @@
+graded False ?RebuildStaticThingLists@CTCAvoidRegionExit@@QAEXXZ -> ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 144 144
+DEF ?RebuildStaticThingLists@CTCAvoidRegionExit@@QAEXXZ strong/code -> -
+DEF ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ - -> strong/code

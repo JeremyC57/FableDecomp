@@ -1,0 +1,18 @@
+== 00669110
+  OLD_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z
+  NEW_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+== 006698d0
+  OLD_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z
+  NEW_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+== 00815200
+  OLD_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z
+  NEW_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+== 00917520
+  OLD_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z
+  NEW_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+== 009175e0
+  OLD_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z
+  NEW_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+== 00917a10
+  OLD_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z
+  NEW_UNDEF ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z

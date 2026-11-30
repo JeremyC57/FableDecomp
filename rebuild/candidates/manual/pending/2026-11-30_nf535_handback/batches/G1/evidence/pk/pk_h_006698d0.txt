@@ -1,0 +1,11 @@
+# leaf ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@PAPAVCThingBuilding@@@Z  source_a=yes  
+NEQ       NEQ                0048bc40 b,o      pickany     33 leaf=n reach=n ?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+EQ        EQ                 006689e0 b,o      pickany    109 leaf=n reach=n ??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z
+EQ        EQ                 00669110 o        pickany    134 leaf=n reach=n ??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z

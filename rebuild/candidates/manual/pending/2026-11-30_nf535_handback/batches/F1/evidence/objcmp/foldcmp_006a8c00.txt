@@ -1,0 +1,7 @@
+A ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@PAVCThing@@_N@Z 87 2ce2734b474b
+B ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@ABVCThing@@_N@Z 87 2ce2734b474b
+A_reloc 49 20 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 004365b0
+A_reloc 74 20 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ 00a01b50
+B_reloc 49 20 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 004365b0
+B_reloc 74 20 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ 00a01b50
+VERDICT EQUAL

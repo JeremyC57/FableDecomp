@@ -1,0 +1,2 @@
+NF535 E2 control 2 (advisor), stated before the run: X+new plus HEAD's 0x00633BE0 object (the strong ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ):
+exactly +1 over X+new (the strong copy against the unit's pick-any copies), proving the unit's 0 is not vacuous for the symbol the unit fixes.

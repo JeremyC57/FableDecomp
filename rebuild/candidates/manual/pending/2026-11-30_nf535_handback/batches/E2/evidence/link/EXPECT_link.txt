@@ -1,0 +1,5 @@
+NF535 E2 definer link, stated before the run. X = HEAD 0x00A5C570 (pick-any ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z). HEAD side: one duplicate
+(?Uninitialise@CSurface_Methods@@QAEXXZ strong in both 0x009F2EC0 and 0x009F2F10); new side: 0 (every copy of ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z,
+?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ and ?Uninitialise@CSurface@@QAEXXZ is pick-any, the owners included): added 0, HEAD's 1 removed.
+Control: X+new + a byte copy of the new 0x00633BF0 object (strong ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z): exactly +1 (its pick-any
+GetCurrentMode copy adds nothing). The thin row 0x009F2E70 is linked separately: evidence/link/EXPECT_thin.txt, thin.txt.

@@ -1,0 +1,5 @@
+## set 0: 8 objects, duplicates 0 
+## set 1: 9 objects, duplicates 1 
+  DUP ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z plant_00633bf0.obj 00633bf0.obj;
+## added by set 1: 1
+  NEWDUP ?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z plant_00633bf0.obj 00633bf0.obj;

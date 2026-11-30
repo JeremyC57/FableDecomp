@@ -1,0 +1,2 @@
+00687e70 CInputProcessMain::AddFreeCameraEvent DIFFER(71v89)
+NAME_GATE FAIL (row does not match: DIFFER(71v89))

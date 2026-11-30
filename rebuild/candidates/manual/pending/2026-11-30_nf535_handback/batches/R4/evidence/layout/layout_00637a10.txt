@@ -1,0 +1,28 @@
+== HEAD NThingMap::CThingMapManager
+         0 | class NThingMap::CThingMapManager
+         0 |   struct CThingMapManagerDonor (base)
+         0 |     void * __vftable
+         4 |     CWorld * PWorld
+         8 |     unsigned char[12] ThingMaps
+        20 |     unsigned char[12] ActiveThingMaps
+        32 |     unsigned char[12] ActiveGameMaps
+        44 |     long NoThings
+        48 |     long Dimensions_X
+        52 |     long Dimensions_Y
+           | [sizeof=56, align=1,
+           |  nvsize=56, nvalign=1]
+
+== NEW
+         0 | class NThingMap::CThingMapManager
+         0 |   struct CThingMapManagerDonor (base)
+         0 |     void * __vftable
+         4 |     CWorld * PWorld
+         8 |     unsigned char[12] ThingMaps
+        20 |     unsigned char[12] ActiveThingMaps
+        32 |     unsigned char[12] ActiveGameMaps
+        44 |     long NoThings
+        48 |     long Dimensions_X
+        52 |     long Dimensions_Y
+           | [sizeof=56, align=1,
+           |  nvsize=56, nvalign=1]
+

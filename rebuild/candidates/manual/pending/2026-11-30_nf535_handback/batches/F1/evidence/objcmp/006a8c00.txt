@@ -1,0 +1,4 @@
+graded False ??$PeekTC@$$CBUCTCInterface75@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCInterface75@@@Z -> ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@ABVCThing@@_N@Z
+leaf_raw_equal False leaf_masked_equal False 112 87
+DEF ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@ABVCThing@@_N@Z - -> strong/code
+DEF ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@PAVCThing@@_N@Z strong/code -> -

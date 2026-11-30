@@ -1,0 +1,11 @@
+00917520 CAIStateGroup_Clean::OnActivate RELOCATION_MATCH
+OK   006af640 +3a    agree_pdb        ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+OK   0082d000 +4d    agree_pdb        ?IsPointInside@CThingBuilding@@QBE_NABVC3DVector@@@Z
+OK   00917520 self   agree_pdb        ?OnActivate@CAIStateGroup_Clean@@MAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMaterialDef: #include "engine/CMaterialDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingBuilding: #include "engine/CThingBuilding.h"
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroup_Clean: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

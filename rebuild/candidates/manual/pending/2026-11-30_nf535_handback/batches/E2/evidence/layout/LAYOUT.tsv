@@ -1,0 +1,7 @@
+00633be0	SAME	CPlayer	556	556	
+00633bf0	SAME	CPlayer	532	532	
+00633cb0	SAME	CPlayer	536	536	
+009f2e20	SAME	CSurface	16	16	
+009f2ec0	DIFF	CSurface	16	16	
+009f2f10	DIFF	CSurface	16	16	
+00a5c5c0	DIFF	CSimpleMemoryPool	12	28	

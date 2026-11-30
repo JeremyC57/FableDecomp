@@ -1,0 +1,10 @@
+004933e6	SAME	CSubtitleRenderer	231	231	
+004bff60	SAME	NGraphicAppearance::CTCGraphicAppearance	92	92	
+005819f2	SAME	CTCInventory	1	1	
+00637a10	SAME	NThingMap::CThingMapManager	56	56	
+00662040	SAME	CThingCreatureBase	228	228	
+00687e70	SAME	CInputProcessMain	1	1	
+00728460	DIFF	CTCRandomAppearanceMorph	28	28	
+007e92d0	SAME	CTCAvoidRegionExit	12	12	
+00829d20	SAME	CMiniMapDisplay	68	68	
+008da990	SAME	NCreatureMode::CModeThunderLightningStorm	200	200	

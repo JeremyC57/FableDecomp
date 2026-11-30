@@ -1,5 +1,7 @@
-// CThingFilter_CanCollideOrInteractWithThing::operator()(CThing* thing) const -- a thing passes when (creatures allowed or it is not a creature) both sides' solid-to-thing components accept each other, and it has a different physics component that collides or interacts with things
-// Leaf: ??RCThingFilter_CanCollideOrInteractWithThing
+// CThingFilter_CanCollideOrInteractWithThing::operator()(const CThing& thing) const -- a thing passes when (creatures allowed or it is not a creature) both sides' solid-to-thing components accept each other, and it has a different physics component that collides or interacts with things
+// Leaf: ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z
+// NF535 (2026-11-30; NF533-2, R489-3): the parameter retyped `T*` -> `const T&` (operator() const) inside the row-local
+//   filter model (the filter class has no engine header; DEBT); the self is now its Ego_r.pdb + FableWin.pdb spelling.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the interface lookup written as the ternary entry pick (`((it == last || type < it->type) ? last : it)->component`, the landed 0x00584157 idiom): the component loads straight into ecx
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A8370, length 222 bytes, `ret 4`, bool in al.
@@ -65,20 +67,20 @@ public:
 class CThingFilter_CanCollideOrInteractWithThing { public:
     CTCPhysicsBase* TCPhysics;                  // +0x00
     bool ExcludeCreatures;                      // +0x04
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_CanCollideOrInteractWithThing::operator()(CThing* thing) const
+bool CThingFilter_CanCollideOrInteractWithThing::operator()(const CThing& thing) const
 {
-    CTCPhysicsBase* physics = thing->PhysicsTC;
-    if (ExcludeCreatures && (thing->ThingTypeFlags & 8))
+    CTCPhysicsBase* physics = thing.PhysicsTC;
+    if (ExcludeCreatures && (thing.ThingTypeFlags & 8))
         return false;
     if (TCPhysics->ParentThing->HasTC(0x4d)) {
-        if (!TCPhysics->ParentThing->GetTC<CTCSolidToThing>(0x4d)->IsSolidToThing(thing))
+        if (!TCPhysics->ParentThing->GetTC<CTCSolidToThing>(0x4d)->IsSolidToThing(&thing))
             return false;
     }
-    if (thing->HasTC(0x4d)) {
-        CTCSolidToThing* solid = thing->GetTC<CTCSolidToThing>(0x4d);
+    if (thing.HasTC(0x4d)) {
+        CTCSolidToThing* solid = thing.GetTC<CTCSolidToThing>(0x4d);
         CThing* parent = TCPhysics->ParentThing;
         if (!solid->IsSolidToThing(parent))
             return false;

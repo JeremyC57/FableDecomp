@@ -1,0 +1,11 @@
+00669110 CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>::operator()<CThingBuilding> RELOCATION_MATCH
+OK   00669110 self   agree_pdb        ??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z
+OK   006a7b20 +65    agree_pdb        ??RCThingFilter_PosInContainmentVolume@@QBE_NABVCThing@@@Z
+FAIL 006af640 +1c    split_fixable    ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z   [landed: ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingBuilding: #include "engine/CThingBuilding.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_OverlappingSphere: #include "engine/CThingFilter_OverlappingSphere.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_PosInContainmentVolume: #include "engine/CThingFilter_PosInContainmentVolume.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFilter_Bind2: #include "engine/CFilter_Bind2.h"
+NAME_GATE FAIL (7)

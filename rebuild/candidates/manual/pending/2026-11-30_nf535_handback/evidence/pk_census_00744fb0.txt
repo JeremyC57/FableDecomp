@@ -1,0 +1,15 @@
+# leaf ?UpdateHearing@CTCPerceiveThing@@AAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?StatGetType@CThingNoise@@SIJXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_NoiseCameFromThing@@QAE@ABVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CThingFilter_NoiseCanBeHeardFromPosition@@QAE@ABVC3DVector@@M@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??$IS_THING_ALIVE@PAVCThingNoise@@@@YI_NABQAVCThingNoise@@@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@QAE@ABVCThingFilter_NoiseCameFromThing@@ABVCThingFilter_NoiseCanBeHeardFromPosition@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCNoise@@@@YIPBVCTCNoise@@PBVCTCBase@@PBV0@@Z
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ??$IS_THING_DEAD@PAVCThingNoise@@@@YI_NABQAVCThingNoise@@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??$GFFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@YI?AV?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@ABVCThingFilter_NoiseCameFromThing@@ABVCThingFilter_NoiseCanBeHeardFromPosition@@@Z
+NOADDR    NOADDR                    - -        pickany     62 leaf=n reach=n ??$?RVCThingNoise@@@CThingCompare_GetMostRecentlyCreatedThing@@QBEPAVCThingNoise@@PAV1@0@Z
+NOADDR    NOADDR                    - -        pickany    119 leaf=n reach=n ??$PeekTC@$$CBVCTCNoise@@@CThing@@QBE_NPAPBVCTCNoise@@@Z
+NEQ       NEQ                006a81f0 b,o      pickany    129 leaf=n reach=y ??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z
+NEQ       NEQ                006a8240 b,o      pickany    238 leaf=n reach=y ??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     50 leaf=n reach=n ??$?RVCThingNoise@@@?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@QBE_NABVCThingNoise@@@Z
+NEQ       NEQ                007461c0 a,b,o    pickany    145 leaf=y reach=y ??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@VCThingCompare_GetMostRecentlyCreatedThing@@VCThingNoise@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@ABVCThingCompare_GetMostRecentlyCreatedThing@@PAPAVCThingNoise@@@Z

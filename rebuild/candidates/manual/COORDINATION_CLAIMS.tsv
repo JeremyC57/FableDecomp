@@ -774,5 +774,6 @@ date	account	item	kind	status	note
 2026-11-30	A	NF532 naming-only: NF529 neighbours (0x00764F70, 0x007650D0, 0x0056E2F0, CGenericVar Init 0x009EA190-0x009EA210); P3 fold sample (NF529-3 rows first); NF529 slot pairs; PLAN2 P6 / P4 klass < CF	naming	done	agent NF532
 2026-11-30	A	NF533 naming-only: PLAN2 P6 / P4 klass >= CF after NF531 (sibling-on-header families first; not _Methods, not NF531 rows)	naming	done	agent NF533
 2026-11-30	A	NF534 naming-only: the CCameraPointModeBase unit (0x0056E2F0 + 0x0056E3E0 + 0x0069DF50); PLAN2 P6 retypes klass < CF on sibling-on-header families (not the NF532 ctor family, not _Methods)	naming	done	agent NF534
-2026-11-30	A	NF535 naming-only explicit list: 16 filter retypes (F533-2), RHP5-9 EQ units (0x00A5C5C0, 0x00633BF0/CB0, 0x009F2EC0/F10), F533-5 binders, different-name probe	naming	claimed	agent NF535
+2026-11-30	A	NF535 naming-only explicit list: 16 filter retypes (F533-2), RHP5-9 EQ units (0x00A5C5C0, 0x00633BF0/CB0, 0x009F2EC0/F10), F533-5 binders, different-name probe	naming	done	agent NF535
 2026-11-30	A	NF536 naming-only explicit list below CF: F534-1 / F534-2 (0x0056E330, 0x0069DF80, 0x00761F40), NPlayerGui and CEnginePrimitiveManager ctors, F534-4, NF534 screen singles	naming	claimed	agent NF536
+2026-11-30	A	NF537 naming-only explicit list at CF and above: F535-1 (0x00744FB0 unit), 0x0050EF30 + its NEQ emitters, F535-5, NF535 P6 candidates, NF533-1 retype screen	naming	claimed	agent NF537

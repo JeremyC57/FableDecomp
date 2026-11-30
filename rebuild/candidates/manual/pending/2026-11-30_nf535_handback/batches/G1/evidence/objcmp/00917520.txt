@@ -1,0 +1,4 @@
+graded True ?OnActivate@CAIStateGroup_Clean@@MAEXXZ
+leaf_raw_equal True leaf_masked_equal True 185 185
+UND ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z head -
+UND ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z - new

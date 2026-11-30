@@ -1,0 +1,14 @@
+006a7020 drectve EQUAL
+006a7430 drectve EQUAL
+006a75b0 drectve EQUAL
+006a7700 drectve EQUAL
+006a7960 drectve EQUAL
+006a7990 drectve EQUAL
+006a7ad0 drectve EQUAL
+006a8370 drectve EQUAL
+006a8630 drectve EQUAL
+006a8b40 drectve EQUAL
+006a8c00 drectve EQUAL
+006a8c60 drectve EQUAL
+006af180 drectve EQUAL
+006af280 drectve EQUAL

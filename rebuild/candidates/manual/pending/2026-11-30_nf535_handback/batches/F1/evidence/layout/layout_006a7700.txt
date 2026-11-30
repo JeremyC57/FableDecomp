@@ -1,0 +1,22 @@
+== HEAD CThingFilter_In2DRangeLimit
+         0 | class CThingFilter_In2DRangeLimit
+         0 |   class C3DVector Pos
+         0 |     float X
+         4 |     float Y
+         8 |     float Z
+        12 |   float MinRange
+        16 |   float MaxRange
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_In2DRangeLimit
+         0 |   class C3DVector Pos
+         0 |     float X
+         4 |     float Y
+         8 |     float Z
+        12 |   float MinRange
+        16 |   float MaxRange
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

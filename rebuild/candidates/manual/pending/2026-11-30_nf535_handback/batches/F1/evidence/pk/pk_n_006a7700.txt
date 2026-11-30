@@ -1,0 +1,3 @@
+# leaf ??RCThingFilter_In2DRangeLimit@@QBE_NABVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+NOADDR    NOADDR                    - -        static      50 leaf=n reach=n ?In2DRange@@YA_NABVC3DVector@@0M@Z

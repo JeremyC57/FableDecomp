@@ -1,11 +1,13 @@
 // CFilter_Bind2::operator()(const CThingBuilding& thing) -- a building passes when its physics bounding sphere overlaps the sphere filter and the position filter says it contains the point
 // Leaf: ??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z
+// NF535 (2026-11-30; F533-5, R518-2 / R520-3): the callee GetBoundingInfo 0x006AF640 respelled from the unrecorded pointer stand-in
+//   ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z to its agree_pdb self (const, references), as engine/CTCPhysicsBase.h declares it.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00669110, 134 bytes (+ int3 padding), thiscall `ret 4`, bool in eax.
 // Full name (Ego_r.pdb name set): CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>
 //   ::operator()<CThingBuilding>(const CThingBuilding&) const -- `??$?RVCThingBuilding@@@?$CFilter_Bind2@...`.
 //   No call or address reference reaches it in retail (an out-of-line instance; GetPFirstLeafThing 0x006698D0 inlines it).
-// Callees: CTCPhysicsBase::GetBoundingInfo(C3DVector*, float*) @ 0x006AF640 (landed),
+// Callees: CTCPhysicsBase::GetBoundingInfo(C3DVector&, float&) const @ 0x006AF640 (landed),
 //   CThingFilter_PosInContainmentVolume::operator() @ 0x006A7B20 (landed, out of line).
 // Label correction: the catalog "CThingFilter_BoundingBox_Test" is descriptive.
 // Layout: Ego_r.pdb CFilter_Bind2 { F1 +0, F2 +4 } (filter pointers); CThingFilter_OverlappingSphere { SpherePos +0,
@@ -16,7 +18,7 @@
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 class CTCPhysicsBase { public:
-    void GetBoundingInfo(C3DVector* centre, float* radius);   // 0x006AF640
+    void GetBoundingInfo(C3DVector& centre, float& radius) const;   // 0x006AF640 Ego_r / FableWin ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z (NF535)
 };
 class CThing {
 public:
@@ -33,7 +35,7 @@ public:
     {
         C3DVector centre;
         float boundRadius;
-        thing.PhysicsTC->GetBoundingInfo(&centre, &boundRadius);
+        thing.PhysicsTC->GetBoundingInfo(centre, boundRadius);
         float dx = centre.X - SpherePos.X;
         float dy = centre.Y - SpherePos.Y;
         float dz = centre.Z - SpherePos.Z;

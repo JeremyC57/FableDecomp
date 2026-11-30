@@ -1,0 +1,9 @@
+address	verdict	detail
+00633be0	PASS	pairs HEAD 0 new 0 added 0; 
+00633bf0	PASS	pairs HEAD 7 new 7 added 0; 
+00633cb0	PASS	pairs HEAD 7 new 7 added 0; 
+009f2e20	PASS	pairs HEAD 0 new 0 added 0; 
+009f2e70	FAIL	object missing
+009f2ec0	PASS	pairs HEAD 0 new 0 added 0; 
+009f2f10	PASS	pairs HEAD 0 new 0 added 0; 
+00a5c5c0	PASS	pairs HEAD 0 new 0 added 0; 

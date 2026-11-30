@@ -1,0 +1,2 @@
+# leaf ??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NPAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ

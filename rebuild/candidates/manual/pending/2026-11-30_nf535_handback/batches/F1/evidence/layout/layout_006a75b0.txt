@@ -1,0 +1,12 @@
+== HEAD CThingFilter_MarkerHasProperty
+         0 | class CThingFilter_MarkerHasProperty
+         0 |   int m_mask
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_MarkerHasProperty
+         0 |   int m_mask
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

@@ -1,8 +1,10 @@
 // CThingSearchTools::GetPFirstLeafThing<CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>, CThingBuilding>(const CFilter_Bind2<...>&, CThingBuilding**) -- first scan-visible building whose physics bound overlaps the sphere and that contains the position
-// Leaf: GetPFirstLeafThing
+// Leaf: ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@PAPAVCThingBuilding@@@Z
+// NF535 (2026-11-30; F533-5, R518-2 / R520-3): the callee GetBoundingInfo 0x006AF640 respelled from the unrecorded pointer stand-in
+//   ?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z to its agree_pdb self (const, references), as engine/CTCPhysicsBase.h declares it.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006698D0, length 206 bytes (`ret 8`; 208 with padding).
-// Callees: PeekTypeList(long) 0x0049C780 (type list 3 = buildings), CTCPhysicsBase::GetBoundingInfo(C3DVector*, float*)
+// Callees: PeekTypeList(long) 0x0049C780 (type list 3 = buildings), CTCPhysicsBase::GetBoundingInfo(C3DVector&, float&) const
 // 0x006AF640 (landed) behind the inlined CThingFilter_OverlappingSphere::operator() (landed out of line at 0x006689E0),
 // CThingFilter_PosInContainmentVolume::operator() 0x006A7B20 (out of line).
 // Model: the landed CThingSearchTools template family (0x009223A0, 0x005C0D9D); CThing local retail layout with
@@ -63,7 +65,7 @@ struct CThingList {
 
 #include "engine/C3DVector.h"
 class CTCPhysicsBase { public:
-    void GetBoundingInfo(C3DVector* centre, float* radius);   // 0x006AF640
+    void GetBoundingInfo(C3DVector& centre, float& radius) const;   // 0x006AF640 Ego_r / FableWin ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z (NF535)
 };
 class CThingBuilding : public CThing { public: enum { ThingListType = 3 }; };
 
@@ -74,7 +76,7 @@ class CThingFilter_OverlappingSphere { public:
     {
         C3DVector centre;
         float boundRadius;
-        thing.PhysicsTC->GetBoundingInfo(&centre, &boundRadius);
+        thing.PhysicsTC->GetBoundingInfo(centre, boundRadius);
         float dx = centre.X - SpherePos.X;
         float dy = centre.Y - SpherePos.Y;
         float dz = centre.Z - SpherePos.Z;

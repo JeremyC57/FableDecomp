@@ -1,0 +1,7 @@
+A ??RCThingFilter_HasFreeActionPoint@@QBE_NPAVCThing@@@Z 76 2802b4502007
+B ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z 76 2802b4502007
+A_reloc 32 20 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 004365b0
+A_reloc 54 20 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ 007febf0
+B_reloc 32 20 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 004365b0
+B_reloc 54 20 ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ 007febf0
+VERDICT EQUAL

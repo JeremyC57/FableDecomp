@@ -1,0 +1,4 @@
+graded False ?ValidateIndex@CTCInventory@@QAEJJ@Z -> ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
+leaf_raw_equal True leaf_masked_equal True 27 27
+DEF ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z - -> strong/code
+DEF ?ValidateIndex@CTCInventory@@QAEJJ@Z strong/code -> -

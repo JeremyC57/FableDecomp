@@ -1,0 +1,1 @@
+# leaf ?IsAvailableForInteractionType@CThingAICreature@@QAE_NJ@Z  source_a=yes  

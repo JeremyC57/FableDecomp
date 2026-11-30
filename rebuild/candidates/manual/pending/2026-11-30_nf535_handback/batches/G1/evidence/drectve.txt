@@ -1,0 +1,6 @@
+00669110 drectve EQUAL
+006698d0 drectve EQUAL
+00815200 drectve EQUAL
+00917520 drectve EQUAL
+009175e0 drectve EQUAL
+00917a10 drectve EQUAL

@@ -1,0 +1,5 @@
+00728460 AddToInterface RELOCATION_MATCH
+OK   007280c0 +8     agree_pdb        ?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ
+OK   00728460 self   agree_pdb        ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCRandomAppearanceMorph: #include "engine/CTCRandomAppearanceMorph.h"
+NAME_GATE FAIL (1)

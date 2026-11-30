@@ -1,0 +1,7 @@
+006a8b40 CThingFilter_HasFreeActionPoint::operator() RELOCATION_MATCH
+FAIL 004365b0 +20    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+FAIL 006a8b40 self   split_fixable    ??RCThingFilter_HasFreeActionPoint@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z]
+OK   007febf0 +36    agree_pdb        ?IsActionPointFree@CTCUserActionPointBase@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCUserActionPointBase: #include "engine/CTCUserActionPointBase.h"
+FAIL LOCAL_CLASS CThingFilter_HasFreeActionPoint: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

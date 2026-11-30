@@ -1,0 +1,4 @@
+00a5c5c0 CSimpleMemoryPool::SetCapacity MATCH
+FAIL 00a5c5c0 self   split_fixable    ?SetCapacity@CSimpleMemoryPool@@QAEXI@Z   [landed: ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CSimpleMemoryPool: #include "engine/CSimpleMemoryPool.h"
+NAME_GATE FAIL (2)

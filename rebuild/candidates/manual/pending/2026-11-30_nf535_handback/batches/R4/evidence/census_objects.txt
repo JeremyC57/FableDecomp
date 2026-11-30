@@ -1,0 +1,17 @@
+00438460 UND ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ
+00591b7f UND ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
+00648820 UND ?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+00687ed0 UND ?AddUnbindCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z
+00705d40 UND ?RemoveAllMeshEffectsInheritedFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
+0071a730 UND ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+0071a750 UND ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+0071a790 UND ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+0071a7c0 UND ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+0071a810 UND ?DestroyMapwhoNode@CThingMapManager@@QAEXPAVCTCMapwho@@@Z
+007e9460 UND ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ
+0082a570 UND ?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+008a0200 UND ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
+008a0bc0 UND ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
+008bc1a0 UND ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
+008d6680 UND ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ
+008dd6e0 UND ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ

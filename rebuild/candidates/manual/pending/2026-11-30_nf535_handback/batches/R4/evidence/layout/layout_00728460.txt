@@ -1,0 +1,14 @@
+== HEAD CTCRandomAppearanceMorph
+         0 | class CTCRandomAppearanceMorph
+         0 |   char[24] m_leading
+        24 |   void * m_pInterface
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CTCRandomAppearanceMorph
+         0 |   char[24] m_leading
+        24 |   unsigned long AppearanceSeed
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

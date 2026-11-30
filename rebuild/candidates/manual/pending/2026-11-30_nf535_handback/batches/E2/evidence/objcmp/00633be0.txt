@@ -1,0 +1,4 @@
+graded True ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ
+leaf_raw_equal True leaf_masked_equal True 13 13
+DEF ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ strong/code -> pickany/code
+DEF ?UseGetCurrentMode@?A0x14451b5f@@YA?AW4EPlayerMode@@ABVCPlayer@@@Z - -> strong/code

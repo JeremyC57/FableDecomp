@@ -1,4 +1,7 @@
 // CThingFilter_MarkerHasProperty::operator() @ 006a75b0
+// Leaf: ??RCThingFilter_MarkerHasProperty@@QBE_NABVCThingMarker@@@Z
+// NF535 (2026-11-30; NF533-2, R489-3): the parameter retyped `T*` -> `const T&` (operator() const) inside the row-local
+//   filter model (the filter class has no engine header; DEBT); the self is now its Ego_r.pdb + FableWin.pdb spelling. The row-local slot 48 read as const (a vtable call, no symbol).
 // return (marker->virt48() & this->m_mask) != 0;
 
 class CThingMarker { public:
@@ -14,16 +17,16 @@ class CThingMarker { public:
     virtual int v36();  virtual int v37();  virtual int v38();  virtual int v39();
     virtual int v40();  virtual int v41();  virtual int v42();  virtual int v43();
     virtual int v44();  virtual int v45();  virtual int v46();  virtual int v47();
-    virtual int GetProperties(); // slot 48 -> [vtbl+0xc0]
+    virtual int GetProperties() const; // slot 48 -> [vtbl+0xc0]
 };
 
 class CThingFilter_MarkerHasProperty { public:
     int m_mask;   // +0x00
-    bool operator()(CThingMarker* marker);
+    bool operator()(const CThingMarker& marker) const;
 };
 
-bool CThingFilter_MarkerHasProperty::operator()(CThingMarker* marker)
+bool CThingFilter_MarkerHasProperty::operator()(const CThingMarker& marker) const
 {
     int mask = this->m_mask;
-    return (marker->GetProperties() & mask) != 0;
+    return (marker.GetProperties() & mask) != 0;
 }

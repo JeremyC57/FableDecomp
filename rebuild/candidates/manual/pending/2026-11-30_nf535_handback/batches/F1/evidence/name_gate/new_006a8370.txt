@@ -1,0 +1,9 @@
+006a8370 CThingFilter_CanCollideOrInteractWithThing::operator RELOCATION_MATCH
+FAIL 004365b0 +42    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   006a8370 self   agree_pdb        ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z
+OK   00770de0 +5b    agree_pdb        ?IsSolidToThing@CTCSolidToThing@@QBE_NPBVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSolidToThing: #include "engine/CTCSolidToThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL LOCAL_CLASS CThingFilter_CanCollideOrInteractWithThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

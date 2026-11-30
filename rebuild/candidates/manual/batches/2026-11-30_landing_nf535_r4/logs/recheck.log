@@ -1,0 +1,61 @@
+addr       parity           behav  name
+004933e6   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+004933e6   WARN STANDIN_LEAF ?PrepareForLoad@CSubtitleRenderer@@QAEXXZ (catalog CSubtitleRenderer::ResetCutsceneState; names another function)
+004933e6   RELOCATION_MATCH PASS   ResetCutsceneState
+004bff60   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+004bff60   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+004bff60   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004bff60   RELOCATION_MATCH PASS   RemoveAllMeshEffectsInheritedFromCarrier
+005819f2   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005819f2   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+005819f2   WARN STANDIN_LEAF ?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z (catalog CTCInventory::ValidateIndex; names another function)
+005819f2   RELOCATION_MATCH PASS   ValidateIndex
+00637a10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00637a10   WARN SHARED_HEADER_AVAILABLE CTCMapwho (engine/CTCMapwho.h)
+00637a10   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00637a10   WARN STANDIN_LEAF ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z (catalog NThingMap::CThingMapManager::DestroyMapwhoNode; names another function)
+00637a10   RELOCATION_MATCH PASS   DestroyMapwhoNode
+00662040   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00662040   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+00662040   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00662040   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00662040   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00662040   WARN STANDIN_LEAF ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ (catalog CThingCreatureBase::GetStunTimeSeconds; names another function)
+00662040   RELOCATION_MATCH PASS   GetStunTimeSeconds
+00687e70   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00687e70   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00687e70   WARN SHARED_HEADER_AVAILABLE CInputProcessMain (engine/CInputProcessMain.h)
+00687e70   WARN STANDIN_LEAF ?AddUnbindCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z (catalog CInputProcessMain::AddFreeCameraEvent; names another function)
+00687e70   RELOCATION_MATCH PASS   AddFreeCameraEvent
+00728460   WARN SHARED_HEADER_AVAILABLE CTCRandomAppearanceMorph (engine/CTCRandomAppearanceMorph.h)
+00728460   WARN STANDIN_LEAF ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z (catalog AddToInterface; names another function)
+00728460   RELOCATION_MATCH PASS   AddToInterface
+007e92d0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+007e92d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+007e92d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_InMap (engine/CThingFilter_InMap.h)
+007e92d0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+007e92d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTCOfLeafType (engine/CThingFilter_HasTCOfLeafType.h)
+007e92d0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+007e92d0   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+007e92d0   WARN STANDIN_LEAF ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ (catalog CTCAvoidRegionExit::RebuildStaticThingLists; names another function)
+007e92d0   RELOCATION_MATCH PASS   RebuildStaticThingLists
+00829d20   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00829d20   WARN STANDIN_LEAF ?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z (catalog CMiniMapDisplay::IsPositionInsideClipEdges; names another function)
+00829d20   RELOCATION_MATCH PASS   IsPositionInsideClipEdges
+008da990   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008da990   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008da990   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesThunderLightningStormDef (engine/CSpecialAbilitiesThunderLightningStormDef.h)
+008da990   WARN STANDIN_LEAF ?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ (catalog NCreatureMode::CModeThunderLightningStorm::ResumeForCutscene; names another function)
+008da990   RELOCATION_MATCH PASS   ResumeForCutscene
+
+WINS: 10
+  004933e6 RELOCATION_MATCH CSubtitleRenderer::?PrepareForLoad@CSubtitleRenderer@@QAEXXZ
+  004bff60 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?RemoveAllMeshEffectsInheritedFromCarrier@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
+  005819f2 RELOCATION_MATCH CTCInventory::?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
+  00637a10 RELOCATION_MATCH NThingMap::CThingMapManager::?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+  00662040 RELOCATION_MATCH CThingCreatureBase::?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ
+  00687e70 RELOCATION_MATCH CInputProcessMain::?AddUnbindCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z
+  00728460 RELOCATION_MATCH CTCRandomAppearanceMorph::?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
+  007e92d0 RELOCATION_MATCH CTCAvoidRegionExit::?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ
+  00829d20 RELOCATION_MATCH CMiniMapDisplay::?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z
+  008da990 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::?StartLoopingSound@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ

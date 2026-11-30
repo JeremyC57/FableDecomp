@@ -1,0 +1,15 @@
+address	param	null_test	reassign	index	body_uses
+006a7020	const CThing& thing	no	no	no	thing.GetPhysicsTC
+006a7430	const CThingAICreature& thing	no	no	no	thing.GetUniqueID thing.IsAvailableForInteractionType thing.IsChild
+006a75b0	const CThingMarker& marker	no	no	no	marker.GetProperties
+006a7700	const CThing& thing	no	no	no	thing.GetPhysicsTC
+006a7960	const CThing& thing	no	no	no	thing.GetCurrentMapNumber
+006a7990	const CThing& thing	no	no	no	thing.GetPhysicsTC
+006a7ad0	const CThing& thing	no	no	no	thing.GetPos
+006a8370	const CThing& thing	no	no	no	&thing thing.GetTC thing.HasTC thing.PhysicsTC thing.ThingTypeFlags
+006a8630	const CThing& thing	no	no	no	thing.GetTC thing.HasTC
+006a8b40	const CThing& thing	no	no	no	thing.PeekTC
+006a8c00	const CThing& thing	no	no	no	thing.PeekTC
+006a8c60	const CThing& thing	no	no	no	thing.GetTC thing.HasTC
+006af180	const CMessageEvent& event	no	no	no	event.TimeStamp
+006af280	const CMessageEvent& event	no	no	no	event.MessageID

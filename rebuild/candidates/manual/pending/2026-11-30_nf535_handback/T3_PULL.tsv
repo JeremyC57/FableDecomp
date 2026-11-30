@@ -1,0 +1,12 @@
+batch	line	tag	address	action	note
+G1	1448	T3_PORT_QUEUE	0x006689E0	stays	nf312 names G1's 0x00669110 in its reason column only (the strong OverlappingSphere self 0x006689E0 v the pick-any copy 0x00669110 emits): G1 changes only 0x00669110's GetBoundingInfo callee declaration; its OverlappingSphere copy stays pick-any and pk EQ at 0x006689E0 (evidence/pk). Not answered; columns 2 / 3 do not name a G1 row (no hold). Pull and restore unchanged.
+G1	1466	T3_PORT_QUEUE	0x0082D2D0	stays	nf314 names G1's 0x00917A10 in its reason column only (the PeekPSimDefinition const / CDefPointer<const CSimBuildingDef> port): G1 changes only the GetBoundingInfo declaration; the PeekPSimDefinition binding (table line, witness 0x00917A10) re-derives unchanged. Not answered; pull and restore unchanged.
+F1	-	T3_PORT_QUEUE	-	none	no T3_PORT_QUEUE line names any F1 row or the callee target 0x00830320 in any column
+E2	-	T3_PORT_QUEUE	-	none	no T3_PORT_QUEUE line names any E2 row (0x00633BE0 / BF0 / CB0, 0x009F2E20 / 2E70 / 2EC0 / 2F10, 0x00A5C5C0) or 0x00A5C570
+R4	-	T3_PORT_QUEUE	-	none	no T3_PORT_QUEUE, HEADER_QUEUE or HOLDS line names any R4 row
+E2	134	HOLDS	0x009F2EC0 0x009F2F10	close	HOLDS.tsv line 134 (NF531 P4m, the pick-any Uninitialise v the landed strong 0x009F2E20): answered by unit 009f2e20 (the owner and its thin row now emit the header's inline Uninitialise pick-any; link unit HEAD 1 -> 0, added 0)
+E2	142	HOLDS	0x00633BF0 0x00633CB0	close	HOLDS.tsv line 142 (NF533 C1h): answered by unit 00633be0 (0x00633BE0 is now the pick-any emitter; pk EQ for both copies; link added 0, control 2 +1)
+E2	144	HOLDS	0x00A5C5C0	close	HOLDS.tsv line 144 (NF533 C2h): answered by unit 00a5c5c0 (the row emits SetCapacity pick-any; 0x00A5C570's copy pk EQ at 0x00A5C5C0)
+E2	53	HEADER_QUEUE	0x009F2EC0 0x009F2F10 0x009F2E20	close	NF531-3 open question answered yes: 0x009F2E20 emits the header's inline Uninitialise (FABLE_RETAIL_CSURFACE_COPYTOMEMORY_PASS26) pick-any, EQ, MATCH (strict leaf too)
+E2	59	HEADER_QUEUE	0x00633BF0 0x00633CB0 0x00633BE0	close	F533-1: 0x00633BE0 became the pick-any emitter (row-carried inline; RULINGS_NEEDED NF535-1 asks whether a header body is wanted instead)
+F1	60	HEADER_QUEUE	14 of 16 F533-2 rows	narrow	F533-2 filter retypes: 14 land as row-local retypes (NF533-2); 0x006A81F0 / 0x006A8240 stay (HOLDS / F535-1)

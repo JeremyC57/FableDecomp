@@ -1,0 +1,6 @@
+00829d20 CMiniMapDisplay::IsPositionInsideClipEdges RELOCATION_MATCH
+FAIL 00829d20 self   split_fixable    ?IsPositionInsideClipEdges@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z   [landed: ?IsThingAsPosBeingDrawn@CMiniMapDisplay@@QBE_NABVC3DVector@@@Z]
+DEBT 01272580 +10    agree_unverified ?g_miniMapEdgeZ@@3MB
+DEBT 01272584 +3e    agree_unverified ?g_miniMapEdgeY@@3MB
+FAIL SHARED_HEADER_AVAILABLE (row) CMiniMapDisplay: #include "engine/CMiniMapDisplay.h"
+NAME_GATE FAIL (2)

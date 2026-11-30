@@ -1,0 +1,12 @@
+00917a10 CAIStateGroup_Clean::IsRunnable RELOCATION_MATCH
+OK   006af640 +79    agree_pdb        ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+OK   0082d000 +8c    agree_pdb        ?IsPointInside@CThingBuilding@@QBE_NABVC3DVector@@@Z
+FAIL 0082d2d0 +1e    split_fixable    ?PeekPSimDefinition@CThingBuilding@@QAE?AV?$CDefPointer@VCSimBuildingDef@@@@XZ   [landed: ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ,?PeekPMaterial@CThingBuilding@@QAE?AV?$CDefPointer@VCMaterialDef@@@@XZ,?PeekPSimDefinit]
+FAIL 00917a10 self   agree_unverified ?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSimBuildingDef: #include "engine/CSimBuildingDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingBuilding: #include "engine/CThingBuilding.h"
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroup_Clean: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

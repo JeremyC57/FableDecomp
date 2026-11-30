@@ -1,0 +1,4 @@
+006af180 CMessageEventFilter_OccuredBetween::operator() MATCH
+OK   006af180 self   agree_pdb        ??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z
+FAIL LOCAL_CLASS CMessageEventFilter_OccuredBetween: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

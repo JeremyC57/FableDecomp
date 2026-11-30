@@ -1,0 +1,6 @@
+graded False ??RCThingFilter_InArea@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_InArea@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 100 100
+DEF ??RCThingFilter_InArea@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_InArea@@QBE_NPAVCThing@@@Z strong/code -> -
+DEF ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ pickany/code -> -
+DEF ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ - -> pickany/code

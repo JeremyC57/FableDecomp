@@ -1,0 +1,6 @@
+006a7960 CThingFilter_InRegion::operator() RELOCATION_MATCH
+OK   004fc190 +12    agree_pdb        ?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+FAIL 006a7960 self   split_fixable    ??RCThingFilter_InRegion@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_InRegion@@QBE_NABVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL LOCAL_CLASS CThingFilter_InRegion: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

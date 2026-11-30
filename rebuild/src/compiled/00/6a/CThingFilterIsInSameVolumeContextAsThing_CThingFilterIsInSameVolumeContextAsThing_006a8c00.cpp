@@ -1,5 +1,7 @@
-// CThingFilter_IsInSameVolumeContextAsThing::CThingFilter_IsInSameVolumeContextAsThing(CThing* thing, bool override) -- constructor: Override from the argument, PThingInside = the thing's interface-0x75 component's intelligent-pointer item (+0x0C), else null
-// Leaf: ??0CThingFilter_IsInSameVolumeContextAsThing
+// CThingFilter_IsInSameVolumeContextAsThing::CThingFilter_IsInSameVolumeContextAsThing(const CThing& thing, bool override) -- constructor: Override from the argument, PThingInside = the thing's interface-0x75 component's intelligent-pointer item (+0x0C), else null
+// Leaf: ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@ABVCThing@@_N@Z
+// NF535 (2026-11-30; NF533-2, R489-3): the parameter retyped `CThing*` -> `const CThing&` inside the row-local filter model (the
+//   filter class has no engine header; DEBT); the self is now its Ego_r.pdb + FableWin.pdb spelling.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A8C00, length 87 bytes (+ int3 padding).
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0, CBaseIntelligentPointer::GetPItem @ 0x00A01B50.
@@ -29,14 +31,14 @@ struct CTCInterface75 {                             // interface 0x75 component 
 class CThingFilter_IsInSameVolumeContextAsThing { public:
     CThing* PThingInside;                           // +0x00
     bool    Override;                               // +0x04
-    CThingFilter_IsInSameVolumeContextAsThing(CThing* thing, bool override);
+    CThingFilter_IsInSameVolumeContextAsThing(const CThing& thing, bool override);
 };
 
-CThingFilter_IsInSameVolumeContextAsThing::CThingFilter_IsInSameVolumeContextAsThing(CThing* thing, bool override)
+CThingFilter_IsInSameVolumeContextAsThing::CThingFilter_IsInSameVolumeContextAsThing(const CThing& thing, bool override)
     : Override(override)
 {
     PThingInside = 0;
     const CTCInterface75* component;
-    if (thing->PeekTC(TCI_VOLUME_CONTAINMENT_TRACKER, &component))
+    if (thing.PeekTC(TCI_VOLUME_CONTAINMENT_TRACKER, &component))
         PThingInside = component->m_inside.Get();
 }

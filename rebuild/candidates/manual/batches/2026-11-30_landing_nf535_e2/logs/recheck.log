@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00633be0   MATCH            PASS   GetCurrentMode
+00633bf0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CPlayerModeInfo (engine/CPlayerModeInfo.h)
+00633bf0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633bf0   RELOCATION_MATCH PASS   UnInitActiveMode
+00633cb0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CPlayerModeInfo (engine/CPlayerModeInfo.h)
+00633cb0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00633cb0   RELOCATION_MATCH PASS   InitActiveMode
+009f2e20   MATCH            PASS   Uninitialise
+009f2ec0   MATCH            PASS   InitialiseFromPreallocatedSurface
+009f2f10   MATCH            PASS   InitialiseFromTextureMipmap
+00a5c5c0   MATCH            PASS   SetCapacity
+
+WINS: 7
+  00633be0 MATCH CPlayer::?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ
+  00633bf0 RELOCATION_MATCH CPlayer::?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z
+  00633cb0 RELOCATION_MATCH CPlayer::?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z
+  009f2e20 MATCH CSurface::?Uninitialise@CSurface@@QAEXXZ
+  009f2ec0 MATCH CSurface::?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z
+  009f2f10 MATCH CSurface::?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z
+  00a5c5c0 MATCH CSimpleMemoryPool::?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+009f2e70   MATCH            PASS   operator=
+
+WINS: 1
+  009f2e70 MATCH CSurface::??4CSurface@@QAEAAV0@ABV0@@Z

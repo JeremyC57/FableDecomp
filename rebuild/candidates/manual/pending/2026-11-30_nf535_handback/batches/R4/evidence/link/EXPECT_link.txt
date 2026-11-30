@@ -1,0 +1,4 @@
+NF535 R4 definer link, stated before the run. X = HEAD objects of the table witnesses (EMITTERS.tsv) + gained-self hits (none expected: each row
+trades its made-up strong self for the PDB strong self, and no other landed object defines any of the ten new selfs; text census). Unit: 0
+duplicates added. Control: X+new + a byte copy of the new 0x00662040 object (strong ?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ):
+exactly +1.

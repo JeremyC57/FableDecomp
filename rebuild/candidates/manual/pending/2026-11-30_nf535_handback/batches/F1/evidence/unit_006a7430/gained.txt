@@ -1,0 +1,1 @@
+00830320.obj GAINED ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z -

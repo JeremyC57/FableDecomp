@@ -1,0 +1,6 @@
+graded False ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NPAVCThingAICreature@@@Z -> ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z
+leaf_raw_equal True leaf_masked_equal True 102 102
+DEF ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z - -> strong/code
+DEF ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NPAVCThingAICreature@@@Z strong/code -> -
+UND ?IsAvailableForInteractionType@CThingAICreature@@QAE_NW4ECreatureInteractionType@@@Z head -
+UND ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z - new

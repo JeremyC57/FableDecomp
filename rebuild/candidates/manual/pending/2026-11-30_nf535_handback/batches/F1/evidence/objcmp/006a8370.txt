@@ -1,0 +1,4 @@
+graded False ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 224 224
+DEF ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z strong/code -> -

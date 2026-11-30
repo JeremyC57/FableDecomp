@@ -1,0 +1,14 @@
+== HEAD CThingFilter_InRegion
+         0 | class CThingFilter_InRegion
+         0 |   CWorldMap * WorldMap
+         4 |   long RegionID
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_InRegion
+         0 |   CWorldMap * WorldMap
+         4 |   long RegionID
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

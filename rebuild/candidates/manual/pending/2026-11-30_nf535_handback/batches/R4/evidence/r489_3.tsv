@@ -1,0 +1,2 @@
+address	param	null_test	reassign	index	body_uses
+00637a10	CTCMapwho& mapwho	no	no	no	mapwho.ParentThing mapwho.TLNode mapwho.TRNode mapwho.BRNode mapwho.BLNode &mapwho.<node> mapwho.InMapwho (R489-3: the pointer became a reference; the body never null-tests, reassigns or indexes it)

@@ -1,0 +1,5 @@
+009f2ec0 CSurface::InitialiseFromPreallocatedSurface MATCH
+FAIL 009f2ec0 self   split_fixable    ?InitialiseFromPreallocatedSurface@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@_N@Z   [landed: ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z]
+FAIL LOCAL_CLASS IDirect3DSurface9: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSurface_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

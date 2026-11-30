@@ -1,0 +1,2 @@
+# leaf ?SetCapacity@CSimpleMemoryPool@@QAEXK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?UseSetCapacity@?A0x06bf2d2c@@YAXAAVCSimpleMemoryPool@@K@Z

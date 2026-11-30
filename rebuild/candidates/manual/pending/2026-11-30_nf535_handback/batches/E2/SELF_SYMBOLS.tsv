@@ -1,0 +1,9 @@
+address	symbol	status	leaf_given	current_line
+00633be0	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	MATCH	?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	-
+00633bf0	?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z	RELOCATION_MATCH	?UnInitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z	00633bf0 | ?UnInitActiveMode@CPlayer@@QAEXJ@Z | RELOCATION_MATCH | UnInitActiveMode
+00633cb0	?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z	RELOCATION_MATCH	?InitActiveMode@CPlayer@@AAEXW4EPlayerMode@@@Z	00633cb0 | ?InitActiveMode@CPlayer@@QAEXJ@Z | RELOCATION_MATCH | InitActiveMode
+009f2e20	?Uninitialise@CSurface@@QAEXXZ	MATCH	?Uninitialise@CSurface@@QAEXXZ	009f2e20 | ?Uninitialise@CSurface@@QAEXXZ | MATCH | Uninitialise
+009f2e70	??4CSurface@@QAEAAV0@ABV0@@Z	MATCH	??4CSurface@@QAEAAV0@ABV0@@Z	009f2e70 | ??4CSurface@@QAEAAV0@ABV0@@Z | MATCH | ??4CSurface@@QAEAAV0@ABV0@@Z
+009f2ec0	?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z	MATCH	?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z	009f2ec0 | ?InitialiseFromPreallocatedSurface@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@_N@Z | MATCH | InitialiseFromPreallocatedSurface
+009f2f10	?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z	MATCH	?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z	009f2f10 | ?InitialiseFromTextureMipmap@CSurface_Methods@@QAEXPAUIDirect3DSurface9@@@Z | MATCH | InitialiseFromTextureMipmap
+00a5c5c0	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	MATCH	?SetCapacity@CSimpleMemoryPool@@QAEXK@Z	00a5c5c0 | ?SetCapacity@CSimpleMemoryPool@@QAEXI@Z | MATCH | SetCapacity

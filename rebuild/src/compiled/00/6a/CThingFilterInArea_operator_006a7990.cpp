@@ -1,5 +1,7 @@
-// CThingFilter_InArea::operator()(CThing* thing) -- true when the thing has a physics component whose XY position lies inside the box Area (TL inclusive, BR exclusive)
-// Leaf: ??RCThingFilter_InArea
+// CThingFilter_InArea::operator()(const CThing& thing) const -- true when the thing has a physics component whose XY position lies inside the box Area (TL inclusive, BR exclusive)
+// Leaf: ??RCThingFilter_InArea@@QBE_NABVCThing@@@Z
+// NF535 (2026-11-30; NF533-2, R489-3): the parameter retyped `T*` -> `const T&` (operator() const) inside the row-local
+//   filter model (the filter class has no engine header; DEBT); the self is now its Ego_r.pdb + FableWin.pdb spelling. The const CThing::GetPhysicsTC() const returns the component as const.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A7990, length 100 bytes.
 // Callees: none (x87 only).
 // Layout: PDB CThingFilter_InArea { C2DBoxF Area; } with C2DBoxF { TLX, TLY, BRX, BRY } (16 bytes); retail CThing
@@ -34,12 +36,12 @@ class CTCPhysicsBase { public:
 
 class CThingFilter_InArea { public:
     C2DBoxF Area;                                   // +0x00
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_InArea::operator()(CThing* thing) const
+bool CThingFilter_InArea::operator()(const CThing& thing) const
 {
-    CTCPhysicsBase* physics = thing->GetPhysicsTC();
+    const CTCPhysicsBase* physics = thing.GetPhysicsTC();
     if (physics)
         return Area.Contains(C2DVector(physics->m_position.x, physics->m_position.y));
     return false;

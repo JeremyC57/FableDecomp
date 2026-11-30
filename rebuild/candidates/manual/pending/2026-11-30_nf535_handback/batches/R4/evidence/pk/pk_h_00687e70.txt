@@ -1,0 +1,3 @@
+# leaf ?AddFreeCameraEvent@CInputProcessMain@@SIXEAAVCProcessedInput@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 71 bytes v retail 89; no single object block of the retail length)
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??0CGameEventBuilder@@QAE@J@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?AddUBYTE@CGameEventBuilder@@QAEXE@Z

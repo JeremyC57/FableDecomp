@@ -1,6 +1,8 @@
-// CTCAvoidRegionExit::RebuildStaticThingLists() -- clear the two static thing lists, then refill them from the thing search tools: every thing with TC type 99 in the current map, and every thing carrying a CTCActionUseScriptedHook (TC type 100)
+// CTCAvoidRegionExit::UpdateMarkers() -- clear the two static thing lists, then refill them from the thing search tools: every thing with TC type 99 in the current map, and every thing carrying a CTCActionUseScriptedHook (TC type 100)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E92D0, length 144 bytes.
-// Leaf: RebuildStaticThingLists
+// Leaf: ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ
+// NF535 item 4 probe (2026-11-30; F532-10 pattern): the self respelled from the made-up RebuildStaticThingLists (in no PDB name set) to its own
+//   class's PDB name ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ (Ego_r.pdb + FableWin.pdb), the spelling the table binds at this address. Binder 0x007E9460; engine/CTCAvoidRegionExit.h declares UpdateMarkers.
 // Label correction: the manifest's "CCreatureAction_UnsheatheToShowToSheatheTrophy::FinishAction" is propagated; the only
 // callers are CTCAvoidRegionExit::vfunc_9 @ 0x007E9460 (behind the one-shot static flag 0x013BAEF0) and 0x007E9913, both
 // with a CTCAvoidRegionExit in ecx, so this is a CTCAvoidRegionExit member that builds its class-static lists.
@@ -57,10 +59,10 @@ extern CThingList g_ScriptedHookThings;     // 0x013BAEF8 (CTCAvoidRegionExit st
 #include "engine/CTCBase.h"
 
 class CTCAvoidRegionExit : public CTCBase { public:
-    void RebuildStaticThingLists();
+    void UpdateMarkers();
 };
 
-void CTCAvoidRegionExit::RebuildStaticThingLists()
+void CTCAvoidRegionExit::UpdateMarkers()
 {
     g_AvoidRegionThings.clear();
     g_ScriptedHookThings.clear();

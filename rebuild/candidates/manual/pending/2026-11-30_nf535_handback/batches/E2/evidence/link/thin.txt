@@ -1,0 +1,6 @@
+## set 0: 2 objects, duplicates 2 
+  DUP ??4CSurface@@QAEAAV0@ABV0@@Z 009f2e70.obj 009f2e20.obj;
+  DUP ?Uninitialise@CSurface@@QAEXXZ 009f2e70.obj 009f2e20.obj;
+## set 1: 2 objects, duplicates 1 
+  DUP ??4CSurface@@QAEAAV0@ABV0@@Z 009f2e70.obj 009f2e20.obj;
+## added by set 1: 0

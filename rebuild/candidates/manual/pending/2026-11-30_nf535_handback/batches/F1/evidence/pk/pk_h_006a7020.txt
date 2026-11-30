@@ -1,0 +1,4 @@
+# leaf ??RCThingFilter_IsWithinZRange@@QBE_NPAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _fabsf
+EQ        EQ                 00415a10 o        pickany      7 leaf=n reach=n ?fabs@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ

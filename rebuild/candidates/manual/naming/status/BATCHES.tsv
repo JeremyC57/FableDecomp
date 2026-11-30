@@ -895,7 +895,6 @@ T3	standin_alias	CTCInventoryBase	9	9		005bc4b6 005bc4df 005bc505 005bc6b3 005bc
 T3	standin_alias	CBankFile	8	9	engine/CBankFile.h	009cbe10 009cbf10 009cc210 009cc350 009cc3b0 009ccb20 009cccd0 009d0380
 T3	standin_alias	CWorldMap	7	7	engine/CWorldMap.h	004fb310 004fb330 004fb4d0 004fcbb0 004fcfc0 004fe630 004ff390
 T3	standin_alias	fill	7	7		00526d70 00819280 008192b0 0086a3f0 0086a4f0 0086ef60 009fff90
-T3	standin_alias	CSurface	6	6	engine/CSurface.h	009f2ec0 009f2f10 009f2f60 009f3470 009f35d0 009f3ff0
 T3	standin_alias	CTCPhysicsBase	6	6	engine/CTCPhysicsBase.h	006af790 006afcb0 006afe20 006aff00 006b0130 006b0210
 T3	standin_alias	GetAllLeafThings	6	6		00516830 00617970 006186f0 00618790 006d4600 00947780
 T3	standin_alias	GetEvent	6	6		006c7f30 0094f890 00953000 00953090 0095d920 0096bb70
@@ -911,6 +910,7 @@ T3	standin_alias	sort_heap	5	5		004cd130 00680e00 0088cea0 009b5bb0 009b5c10
 T3	standin_alias	CAppearanceModifierGraphics	4	4	engine/CAppearanceModifierGraphics.h	0045cc79 0046fe8a 0046fedb 0046fee9
 T3	standin_alias	CConsole	4	4	engine/CConsole.h	009eac80 009eb260 009eb590 009ec710
 T3	standin_alias	CPersistTraits	4	4	engine/CPersistTraits.h	00632470 006db0f0 00e1e040 00e38eb0
+T3	standin_alias	CSurface	4	4	engine/CSurface.h	009f2f60 009f3470 009f35d0 009f3ff0
 T3	standin_alias	CTCHeroRangedAttacks	4	4	engine/CTCHeroRangedAttacks.h	007899e0 00789b00 00789c90 00789e60
 T3	standin_alias	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	005b406d 005b4771 005b4ea8 005b6881
 T3	standin_alias	CWorld	4	4	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200
@@ -1148,7 +1148,6 @@ T3	signature	CDefinitionManager	3	4	engine/CDefinitionManager.h	009b02e0 009b047
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
 T3	signature	CHitParameters	3	3	engine/CHitParameters.h	00789238 00868640 0087ff60
 T3	signature	CMiniMapDisplay	3	3	engine/CMiniMapDisplay.h	00829d90 0082a390 0082ba00
-T3	signature	CPlayer	3	3	engine/CPlayer.h	00488b20 00633bf0 00633cb0
 T3	signature	CPlayerGui	3	3	engine/CPlayerGui.h	004387f0 00438cb0 00438ff0
 T3	signature	CStringParser	3	3	engine/CStringParser.h	009b9530 009b9570 009ba110
 T3	signature	CSubtitleRenderer	3	3	engine/CSubtitleRenderer.h	0048dba6 0048f1f4 0049166e
@@ -1200,7 +1199,6 @@ T3	signature	CTCShop	2	3	engine/CTCShop.h	00773aa0 00773c00
 T3	signature	CTCShopKeeper	2	2	engine/CTCShopKeeper.h	00798d90 00798dd0
 T3	signature	CTCTalk	2	3	engine/CTCTalk.h	006e3180 006e3b60
 T3	signature	CThingCompare_BestForTargeting2	2	4	engine/CThingCompare_BestForTargeting2.h	007f9e70 007f9f00
-T3	signature	CThingFilter_IsInSameVolumeContextAsThing	2	2		006a8c00 006a8c60
 T3	signature	CWorldMap	2	2	engine/CWorldMap.h	0063e3c0 0063e950
 T3	signature	LHHttp2	2	2	engine/LHHttp2.h	0083eaa0 0083f9b0
 T3	signature	(none)	1	1		0042e3ce
@@ -1382,8 +1380,6 @@ T3	signature	CMap	1	1	engine/CMap.h	00820f80
 T3	signature	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a64e70
 T3	signature	CMeshBankStateBlock	1	1	engine/CMeshBankStateBlock.h	00a2d710
 T3	signature	CMeshDataBank	1	1	engine/CMeshDataBank.h	00a23b00
-T3	signature	CMessageEventFilter_MessageIDGreaterThan	1	1		006af280
-T3	signature	CMessageEventFilter_OccuredBetween	1	1		006af180
 T3	signature	CModeConversation	1	1		008d92c0
 T3	signature	CModeScorpionKingVulnerable	1	1		008d8120
 T3	signature	CModeStandBase	1	1	engine/CModeStandBase.h	0073d860
@@ -1398,6 +1394,7 @@ T3	signature	COpinionDeed	1	1	engine/COpinionDeed.h	006c54c0
 T3	signature	CParticleSimulation	1	1	engine/CParticleSimulation.h	00adf760
 T3	signature	CParticleSystem	1	1	engine/CParticleSystem.h	00af4530
 T3	signature	CPhysicsMeshObject	1	2	engine/CPhysicsMeshObject.h	00a12cc0
+T3	signature	CPlayer	1	1	engine/CPlayer.h	00488b20
 T3	signature	CPreallocTexturePool	1	1	engine/CPreallocTexturePool.h	00a6a540
 T3	signature	CQ_HangingTreeEvilScript	1	1	engine/CQ_HangingTreeEvilScript.h	00d68f00
 T3	signature	CQ_HeroSoulsArenaScript	1	1	engine/CQ_HeroSoulsArenaScript.h	00d80ba0
@@ -1415,7 +1412,6 @@ T3	signature	CScriptModuleGoToLookAt	1	1		00852d10
 T3	signature	CScriptModuleTransitionBetweenPoints	1	1		00852d90
 T3	signature	CShaderRenderManager	1	2	engine/CShaderRenderManager.h	00989b50
 T3	signature	CSimVoice	1	1		00680950
-T3	signature	CSimpleMemoryPool	1	1	engine/CSimpleMemoryPool.h	00a5c5c0
 T3	signature	CSimplePointBase	1	1		00873a10
 T3	signature	CSmallVector	1	1	engine/CSmallVector.h	009d21d0
 T3	signature	CSplineRandomOffsetData	1	2		00b21dd0
@@ -1459,19 +1455,9 @@ T3	signature	CTCWife	1	1	engine/CTCWife.h	006cf900
 T3	signature	CTestQuestNameCompare	1	1		006238a0
 T3	signature	CTextureManager	1	1	engine/CTextureManager.h	00a6aaa0
 T3	signature	CThing	1	1	engine/CThing.h	004c74b0
-T3	signature	CThingFilter_CanCollideOrInteractWithThing	1	1		006a8370
-T3	signature	CThingFilter_HasFreeActionPoint	1	1		006a8b40
-T3	signature	CThingFilter_In2DRangeLimit	1	1		006a7700
-T3	signature	CThingFilter_InArea	1	1		006a7990
-T3	signature	CThingFilter_InRegion	1	1		006a7960
-T3	signature	CThingFilter_IsAvailableForCreatureInteraction	1	1		006a7430
-T3	signature	CThingFilter_IsAwareOfThing	1	1		006a8630
 T3	signature	CThingFilter_IsEligibleWitness	1	1	engine/CThingFilter_IsEligibleWitness.h	006c8de0
 T3	signature	CThingFilter_IsNotList	1	2	engine/CThingFilter_IsNotList.h	006a7eb0
 T3	signature	CThingFilter_IsPerceptible	1	1		006a8450
-T3	signature	CThingFilter_IsWithinZRange	1	1		006a7020
-T3	signature	CThingFilter_MakesLineWithPosInDirectionOfLine	1	1		006a7ad0
-T3	signature	CThingFilter_MarkerHasProperty	1	1		006a75b0
 T3	signature	CThingFilter_NoiseCameFromThing	1	1		006a81f0
 T3	signature	CThingFilter_NoiseCanBeHeardFromPosition	1	1		006a8240
 T3	signature	CThingFilter_OverlappingArea	1	1	engine/CThingFilter_OverlappingArea.h	0050ef30
@@ -1505,7 +1491,7 @@ T3	other	vector	56	94		0040f110 0040f220 00411980 00411b90 00412880 00432ee9 004
 T3	other	CCountedPointer	40	53	engine/CCountedPointer.h	00403e40 0041bd80 0042913a 0042943a 004da6f7 00535fbe 005669c0 0056c880 00578c2a 005c053d 005c058f 005c077f 005c1981 005c281c 00641eb0 006570fa 00657176 0067f650 00694ef0 0069c2f0 0069c380 006ee3d0 007180c0 007222f0 00763a20 00764400 007a4120 007f3f00 0098ba10 00a110d0 00a31640 00a99fd0 00a99fe0 00a9a000 00a9cb20 00a9cb50 00acf440 00b2e340 00b8ebc0 00b94f90
 T3	other	map	17	32		00430345 00453554 004c6e00 004dd470 004df81d 004df8e9 004df956 004dfa89 00519230 0052b8b0 0056a680 0056e4e0 005812df 009f1470 00ad64c0 00cdbf70 00cdbfb0
 T3	other	sort_heap	17	17		00624fc0 0067f040 006ba830 006bf0e0 007a3b60 007fa980 0080b9f0 008182e0 0086c950 009b8ca0 009e7950 00a466f0 00a83600 00bee990 00bef350 00cb6f10 00cbc580
-T3	other	CThingCreatureBase	14	29	engine/CThingCreatureBase.h	00661a60 00661cc0 00661e70 00661ec0 00661ed0 00661ff0 00662040 00662170 006621a0 006625c0 006625e0 00662600 00665190 00666d10
+T3	other	CThingCreatureBase	13	28	engine/CThingCreatureBase.h	00661a60 00661cc0 00661e70 00661ec0 00661ed0 00661ff0 00662170 006621a0 006625c0 006625e0 00662600 00665190 00666d10
 T3	other	CThing	12	29	engine/CThing.h	0048bc40 004c74f0 004c7770 004c7820 004c7930 004c79a0 004c7a70 004c7a80 004c7aa0 004c7d90 004c7e10 004c9030
 T3	other	(none)	11	18		00401296 004012bc 0040135c 00401400 00402130 004038c0 0041e61b 00698a30 008c9a40 00961ab0 00bfeed8
 T3	other	CTCInventoryTrade	11	12	engine/CTCInventoryTrade.h	0042cd3e 0042cd61 004d3075 0059b6bc 0059b6c2 0059b6c8 0059b6ce 0059b6d4 0059b6da 0059d9ad 005ac0ee
@@ -1520,9 +1506,9 @@ T3	other	Transfer	9	9		00411010 004110b0 00485b44 005806c4 00e257c0 00e75840 00e
 T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00a7fe70 00ae9970 00bed690
 T3	other	CInputEvent	8	11	engine/CInputEvent.h	00a03b60 00a03b90 00a03ba0 00a03bb0 00a03bf0 00a03c20 00a04000 00a040d0
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
-T3	other	CTCInventory	8	8	engine/CTCInventory.h	0041ca31 0041ca52 00581995 0058199b 005819a1 005819f2 00581bfe 0058a724
 T3	other	GetDef	8	18		0043ff30 005c0c99 006a3060 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
+T3	other	CTCInventory	7	7	engine/CTCInventory.h	0041ca31 0041ca52 00581995 0058199b 005819a1 00581bfe 0058a724
 T3	other	GFSerialiseVectorBinaryOut	7	8		0046486f 00465820 00466a75 00468ee2 00469728 00475dc7 004e85dc
 T3	other	LSocket	7	10	engine/LSocket.h	008f8210 008f82e0 008f8440 008f8870 008f8c70 008f8ea0 008f9780
 T3	other	pair	7	9		0056c820 0056c840 00695d90 006f5260 00a825d0 00cba520 00cd22c0
@@ -1538,7 +1524,6 @@ T3	other	CDisplayManager	5	5	engine/CDisplayManager.h	009be800 009be8f0 009bef50
 T3	other	CEnvironmentSpellEffectInterpolator	5	6	engine/CEnvironmentSpellEffectInterpolator.h	006b8310 006b8350 006b8370 006b8550 006b8730
 T3	other	CScriptBase	5	23	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d60 00cb7e50
 T3	other	CScriptGameResourceObjectScriptedThingBase	5	6	engine/CScriptGameResourceObjectScriptedThingBase.h	007e7310 007e7400 007e7430 007e7440 007e7460
-T3	other	CTCGraphicAppearance	5	7		004bbfc0 004bc180 004bfae0 004bff60 004bffc0
 T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c972 0041c994 005ede7f 005edeeb
 T3	other	CThingAICreature	5	9	engine/CThingAICreature.h	00512210 00512260 008300d0 008300e0 008300f0
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
@@ -1550,6 +1535,7 @@ T3	other	CIntelligentPointer	4	6	engine/CIntelligentPointer.h	0050f3d0 00655180 
 T3	other	CManager	4	6	engine/CManager.h	0041ce6a 0066e73d 006f9720 006f9790
 T3	other	CParticleEmitterDatabase	4	6	engine/CParticleEmitterDatabase.h	00ae85b0 00ae8980 00ae89e0 00ae8bf0
 T3	other	CQuestManager	4	5	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004b14f0
+T3	other	CTCGraphicAppearance	4	6		004bbfc0 004bc180 004bfae0 004bffc0
 T3	other	CTCInventoryStats	4	4	engine/CTCInventoryStats.h	004d2fdc 005cc862 005cc9ad 005ccbbd
 T3	other	CTCTargeted	4	4	engine/CTCTargeted.h	007ea280 007ea290 007ea2b0 007ea2d0
 T3	other	CThingPhysical	4	5	engine/CThingPhysical.h	006a4b80 006a4cf0 006a4d10 006a4df0
@@ -1573,7 +1559,6 @@ T3	other	CTCMultiStrike	3	3	engine/CTCMultiStrike.h	004d5896 007cc9b0 007cca80
 T3	other	CTCQuestCard	3	3	engine/CTCQuestCard.h	004d2e44 00702280 007022e0
 T3	other	CTextureMorphs	3	3		004e786c 004e787c 0081ace0
 T3	other	CThingManager	3	3	engine/CThingManager.h	0051df60 0051df70 0051dff0
-T3	other	CThingMapManager	3	3	engine/CThingMapManager.h	00637a10 00637b10 00637e70
 T3	other	CTools	3	3		008751d0 00875550 00877160
 T3	other	CVectorMap	3	3	engine/CVectorMap.h	004e34ec 004ebace 0086d240
 T3	other	CViewBase	3	4		00640000 00640020 00640030
@@ -1621,8 +1606,6 @@ T3	other	CKeyRedefiner	2	2		00557840 00557940
 T3	other	CMap	2	3	engine/CMap.h	0081e810 008278b0
 T3	other	CMatrix4x4	2	2	engine/CMatrix4x4.h	00a5cab0 00a5cb00
 T3	other	CMessageEventFilter_IsTargettedAtThing	2	3		006af1e0 006af290
-T3	other	CMiniMapDisplay	2	2	engine/CMiniMapDisplay.h	00829d20 0082c060
-T3	other	CModeThunderLightningStorm	2	2		007428e0 008da990
 T3	other	CMultiStatBar	2	2		00646d90 00646da7
 T3	other	CNetworkClient	2	2	engine/CNetworkClient.h	00419352 004ae9d0
 T3	other	CPhysicsForceModelBase	2	2		00850410 008fa7e0
@@ -1649,7 +1632,6 @@ T3	other	CTCHitLocations	2	2	engine/CTCHitLocations.h	00814be0 00815870
 T3	other	CTCInventoryItem	2	4	engine/CTCInventoryItem.h	005d9050 005d92d0
 T3	other	CTCPhysicalShieldSpell	2	2	engine/CTCPhysicalShieldSpell.h	004d4c88 0079e500
 T3	other	CTCPhysicsBase	2	2	engine/CTCPhysicsBase.h	006afd30 006b0170
-T3	other	CTCRandomAppearanceMorph	2	2	engine/CTCRandomAppearanceMorph.h	007283f0 00728460
 T3	other	CTCShotDefinitionBase	2	3		007bee20 007c21a0
 T3	other	CTCShotDefinitionProjectile	2	3	engine/CTCShotDefinitionProjectile.h	004dc991 004dea57
 T3	other	CTCTavernGame	2	3	engine/CTCTavernGame.h	005e9aa0 005e9c30
@@ -1659,6 +1641,7 @@ T3	other	CTexture	2	2	engine/CTexture.h	009f9e60 009fa230
 T3	other	CThemeChannel	2	2		006b5fb0 006b6180
 T3	other	CThingBuilding	2	2	engine/CThingBuilding.h	0082dd90 0082de20
 T3	other	CThingGameObject	2	6	engine/CThingGameObject.h	008389c0 00838ba0
+T3	other	CThingMapManager	2	2	engine/CThingMapManager.h	00637b10 00637e70
 T3	other	CUIState	2	3		00429e29 0052f440
 T3	other	CUIStateDef	2	4		006250b0 00630350
 T3	other	CXMVPlayer	2	2	engine/CXMVPlayer.h	009bc890 009bc8a0
@@ -1804,7 +1787,6 @@ T3	other	CIcicleData	1	3		008e2fc0
 T3	other	CIndexBuffer	1	1	engine/CIndexBuffer.h	00ac1f30
 T3	other	CInitBaseClass	1	4	engine/CInitBaseClass.h	0099a410
 T3	other	CInputProcessGameBase	1	4	engine/CInputProcessGameBase.h	00687d50
-T3	other	CInputProcessMain	1	1	engine/CInputProcessMain.h	00687e70
 T3	other	CInputProcessManager	1	2	engine/CInputProcessManager.h	00a0d780
 T3	other	CInterestingToVillagersDef	1	1	engine/CInterestingToVillagersDef.h	004d89b4
 T3	other	CIsHitEventBlocked	1	1		00810f50
@@ -1826,6 +1808,7 @@ T3	other	CMemoryAllocator	1	1	engine/CMemoryAllocator.h	009f26b0
 T3	other	CMemoryDataOutputStream	1	1	engine/CMemoryDataOutputStream.h	009945b0
 T3	other	CMesh	1	2		00550c30
 T3	other	CMeshData	1	1		00a25d20
+T3	other	CMiniMapDisplay	1	1	engine/CMiniMapDisplay.h	0082c060
 T3	other	CModeAttracted	1	1		00742550
 T3	other	CModeBase	1	3		0073eac0
 T3	other	CModeBerserk	1	1		00742a80
@@ -1846,6 +1829,7 @@ T3	other	CModeSitFloor	1	1		008ac3c0
 T3	other	CModeSitTavernStool	1	1		0094b530
 T3	other	CModeStandBase	1	4	engine/CModeStandBase.h	00861e00
 T3	other	CModeSummonerDie	1	1		00742c80
+T3	other	CModeThunderLightningStorm	1	1		007428e0
 T3	other	CModeUnderwater	1	1		007426b0
 T3	other	CMouse	1	1	engine/CMouse.h	00a66b10
 T3	other	CMovie	1	2	engine/CMovie.h	00548550
@@ -1909,7 +1893,6 @@ T3	other	CSpellContainer	1	2		005460a0
 T3	other	CSprite	1	2	engine/CSprite.h	0041c760
 T3	other	CStaticBlock	1	1		00a8ea70
 T3	other	CStockItemDef	1	1	engine/CStockItemDef.h	004d8482
-T3	other	CSubtitleRenderer	1	1	engine/CSubtitleRenderer.h	004933e6
 T3	other	CSummonableCreatureDef	1	1		004d885e
 T3	other	CSymbolMap	1	3	engine/CSymbolMap.h	006fd040
 T3	other	CSystemManager	1	1	engine/CSystemManager.h	009a52c0
@@ -1918,7 +1901,6 @@ T3	other	CTBaseSingleton	1	1	engine/CTBaseSingleton.h	00414ce0
 T3	other	CTCActivationReceptorBase	1	2	engine/CTCActivationReceptorBase.h	007f76e0
 T3	other	CTCAppearanceMorphBase	1	3	engine/CTCAppearanceMorphBase.h	006ca7f0
 T3	other	CTCAtmosPlayer	1	1		007e35f0
-T3	other	CTCAvoidRegionExit	1	1	engine/CTCAvoidRegionExit.h	007e92d0
 T3	other	CTCBase	1	1	engine/CTCBase.h	00686aa0
 T3	other	CTCBed	1	1	engine/CTCBed.h	00746810
 T3	other	CTCBoastingCrowdControl	1	1	engine/CTCBoastingCrowdControl.h	004d4759
@@ -1964,6 +1946,7 @@ T3	other	CTCMultiArrow	1	1	engine/CTCMultiArrow.h	007cbee0
 T3	other	CTCPhysicsNavigator	1	1	engine/CTCPhysicsNavigator.h	004d29e1
 T3	other	CTCPreCalculatedNavigationRoute	1	2	engine/CTCPreCalculatedNavigationRoute.h	00800500
 T3	other	CTCQuestCompletionUI	1	1	engine/CTCQuestCompletionUI.h	005e3e70
+T3	other	CTCRandomAppearanceMorph	1	1	engine/CTCRandomAppearanceMorph.h	007283f0
 T3	other	CTCShotDefinitionDragonFireball	1	1		004d8e50
 T3	other	CTCShotDefinitionFireballSpell	1	1		004deb83
 T3	other	CTCShotDefinitionNymphFun	1	1		004deacf
@@ -5453,7 +5436,6 @@ T3	-	CTexture	1	3	engine/CTexture.h	009f9ee0
 T3	-	CTextureOwner_00c40800	1	2		00c40800
 T3	-	CTextureVector	1	3		0049b3b0
 T3	-	CThemeDisplay_00c21a20	1	2		00c21a20
-T3	-	CThingAICreature	1	2	engine/CThingAICreature.h	00830320
 T3	-	CThingComponentSet	1	2	engine/CThingComponentSet.h	00870480
 T3	-	CThingFilter_IsAffectedByObstructions	1	2		0080e480
 T3	-	CThingFilter_IsAffectedByTraps	1	2		007892ea

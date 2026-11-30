@@ -1,0 +1,57 @@
+addr       parity           behav  name
+006a7020   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a7020   MATCH            PASS   operator()
+006a7430   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006a7430   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+006a7430   WARN STANDIN_LEAF ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z (catalog CThingFilter_IsAvailableForCreatureInteraction::operator; names another function)
+006a7430   RELOCATION_MATCH PASS   operator
+006a75b0   WARN SHARED_HEADER_AVAILABLE CThingMarker (engine/CThingMarker.h)
+006a75b0   MATCH            PASS   operator()
+006a7700   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a7700   WARN STANDIN_LEAF ??RCThingFilter_In2DRangeLimit@@QBE_NABVCThing@@@Z (catalog CThingFilter_In2DRangeLimit::operator; names another function)
+006a7700   MATCH            PASS   operator
+006a7960   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+006a7960   RELOCATION_MATCH PASS   operator()
+006a7990   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006a7990   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+006a7990   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+006a7990   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a7990   MATCH            PASS   operator()
+006a7ad0   RELOCATION_MATCH PASS   operator()
+006a8370   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006a8370   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+006a8370   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a8370   WARN STANDIN_LEAF ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z (catalog CThingFilter_CanCollideOrInteractWithThing::operator; names another function)
+006a8370   RELOCATION_MATCH PASS   operator
+006a8630   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a8630   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+006a8630   WARN STANDIN_LEAF ??RCThingFilter_IsAwareOfThing@@QBE_NABVCThing@@@Z (catalog CThingFilter_IsAwareOfThing::operator; names another function)
+006a8630   RELOCATION_MATCH PASS   operator
+006a8b40   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+006a8b40   RELOCATION_MATCH PASS   operator()
+006a8c00   RELOCATION_MATCH PASS   CThingFilter_IsInSameVolumeContextAsThing
+006a8c60   WARN SHARED_HEADER_AVAILABLE CTCOwnedEntity (engine/CTCOwnedEntity.h)
+006a8c60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006a8c60   RELOCATION_MATCH PASS   operator()
+006af180   MATCH            PASS   operator()
+006af280   MATCH            PASS   operator()
+00830320   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00830320   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00830320   MATCH            PASS   IsAvailableForInteractionType
+
+WINS: 15
+  006a7020 MATCH CThingFilter_IsWithinZRange::??RCThingFilter_IsWithinZRange@@QBE_NABVCThing@@@Z
+  006a7430 RELOCATION_MATCH CThingFilter_IsAvailableForCreatureInteraction::??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z
+  006a75b0 MATCH CThingFilter_MarkerHasProperty::??RCThingFilter_MarkerHasProperty@@QBE_NABVCThingMarker@@@Z
+  006a7700 MATCH CThingFilter_In2DRangeLimit::??RCThingFilter_In2DRangeLimit@@QBE_NABVCThing@@@Z
+  006a7960 RELOCATION_MATCH CThingFilter_InRegion::??RCThingFilter_InRegion@@QBE_NABVCThing@@@Z
+  006a7990 MATCH CThingFilter_InArea::??RCThingFilter_InArea@@QBE_NABVCThing@@@Z
+  006a7ad0 RELOCATION_MATCH CThingFilter_MakesLineWithPosInDirectionOfLine::??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NABVCThing@@@Z
+  006a8370 RELOCATION_MATCH CThingFilter_CanCollideOrInteractWithThing::??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z
+  006a8630 RELOCATION_MATCH CThingFilter_IsAwareOfThing::??RCThingFilter_IsAwareOfThing@@QBE_NABVCThing@@@Z
+  006a8b40 RELOCATION_MATCH CThingFilter_HasFreeActionPoint::??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z
+  006a8c00 RELOCATION_MATCH CThingFilter_IsInSameVolumeContextAsThing::??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@ABVCThing@@_N@Z
+  006a8c60 RELOCATION_MATCH CThingFilter_IsInSameVolumeContextAsThing::??RCThingFilter_IsInSameVolumeContextAsThing@@QBE_NABVCThing@@@Z
+  006af180 MATCH CMessageEventFilter_OccuredBetween::??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z
+  006af280 MATCH CMessageEventFilter_MessageIDGreaterThan::??RCMessageEventFilter_MessageIDGreaterThan@@QBE_NABVCMessageEvent@@@Z
+  00830320 MATCH CThingAICreature::?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z

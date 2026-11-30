@@ -1,0 +1,52 @@
+== 006a7020
+  NEW_DEF ??RCThingFilter_IsWithinZRange@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_IsWithinZRange@@QBE_NPAVCThing@@@Z
+  OLD_DEF ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+  NEW_DEF ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+== 006a7430
+  OLD_UNDEF ?IsAvailableForInteractionType@CThingAICreature@@QAE_NW4ECreatureInteractionType@@@Z
+  NEW_UNDEF ?IsAvailableForInteractionType@CThingAICreature@@QBE_NW4ECreatureInteractionType@@@Z
+  NEW_DEF ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NABVCThingAICreature@@@Z
+  OLD_DEF ??RCThingFilter_IsAvailableForCreatureInteraction@@QBE_NPAVCThingAICreature@@@Z
+== 006a75b0
+  OLD_DEF ??RCThingFilter_MarkerHasProperty@@QAE_NPAVCThingMarker@@@Z
+  NEW_DEF ??RCThingFilter_MarkerHasProperty@@QBE_NABVCThingMarker@@@Z
+== 006a7700
+  NEW_DEF ??RCThingFilter_In2DRangeLimit@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_In2DRangeLimit@@QBE_NPAVCThing@@@Z
+  OLD_DEF ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+  NEW_DEF ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+== 006a7960
+  NEW_DEF ??RCThingFilter_InRegion@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_InRegion@@QBE_NPAVCThing@@@Z
+== 006a7990
+  NEW_DEF ??RCThingFilter_InArea@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_InArea@@QBE_NPAVCThing@@@Z
+  OLD_DEF ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+  NEW_DEF ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+== 006a7ad0
+  NEW_DEF ??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_MakesLineWithPosInDirectionOfLine@@QBE_NPAVCThing@@@Z
+== 006a8370
+  NEW_DEF ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_CanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z
+== 006a8630
+  NEW_DEF ??RCThingFilter_IsAwareOfThing@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_IsAwareOfThing@@QBE_NPAVCThing@@@Z
+  OLD_DEF ?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+  NEW_DEF ?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+== 006a8b40
+  NEW_DEF ??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_HasFreeActionPoint@@QBE_NPAVCThing@@@Z
+== 006a8c00
+  NEW_DEF ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@ABVCThing@@_N@Z
+  OLD_DEF ??0CThingFilter_IsInSameVolumeContextAsThing@@QAE@PAVCThing@@_N@Z
+== 006a8c60
+  NEW_DEF ??RCThingFilter_IsInSameVolumeContextAsThing@@QBE_NABVCThing@@@Z
+  OLD_DEF ??RCThingFilter_IsInSameVolumeContextAsThing@@QBE_NPAVCThing@@@Z
+== 006af180
+  OLD_DEF ??RCMessageEventFilter_OccuredBetween@@QAEHPAVCMessageEvent@@@Z
+  NEW_DEF ??RCMessageEventFilter_OccuredBetween@@QBE_NABVCMessageEvent@@@Z
+== 006af280
+  OLD_DEF ??RCMessageEventFilter_MessageIDGreaterThan@@QAE_NPAUCMessageEventCalls@@@Z
+  NEW_DEF ??RCMessageEventFilter_MessageIDGreaterThan@@QBE_NABVCMessageEvent@@@Z

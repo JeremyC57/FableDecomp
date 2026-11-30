@@ -1,0 +1,4 @@
+graded False ?DestroyMapwhoNode@CThingMapManager@NThingMap@@QAEXPAVCTCMapwho@@@Z -> ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+leaf_raw_equal True leaf_masked_equal True 108 108
+DEF ?DestroyMapwhoNode@CThingMapManager@NThingMap@@QAEXPAVCTCMapwho@@@Z strong/code -> -
+DEF ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z - -> strong/code
