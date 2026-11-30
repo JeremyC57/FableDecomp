@@ -1,0 +1,5 @@
+graded False ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHHHH@Z -> ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ - -> pickany/code
+DEF ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHHHH@Z strong/code -> -
+DEF ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z - -> strong/code

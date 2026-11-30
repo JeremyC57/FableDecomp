@@ -6384,7 +6384,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?member_dtor@@YIXPAX@Z	00451a03	00456fd8
 ?CSub_dtor@@YIXPAUCSub@@@Z	00414ea0	0045720a
 ??0SubObj@@QAE@J@Z	00471c9a	00471c79
-?Transfer_00452e01@CPersistContext@@QAEXAAH@Z	00452e01	00478827
 ?Helper_004dba86@@YIXPAUCActiveFile@@@Z	004dba86	004dd3ee
 ?Transfer_004ddecb@CPersistContext@@QAEXPAUCMember@@@Z	004ddecb	004ddeaa
 ?Transfer_004522f4@CPersistContext@@QAEXPAX@Z	004522f4	004de36b
@@ -40783,3 +40782,7 @@ __purecall	00bfea08	00418b7a
 ??_ECEnginePrimitiveOcclusionInfo@@UAEPAXI@Z	00b2fb10	00b2fa90
 ??_ECEngineInternalAttachedPrimitive@@UAEPAXI@Z	00b3acd0	00b3a910
 ??_ECEngineResourceManager@@UAEPAXI@Z	00b3eca0	00b3b8e0
+?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ	00458c46	00458c4a
+?GetUnloadableMemory@CResource@@UBEKXZ	009fbef0	00456851
+?GetDebugMemoryInUse@CResource@@UBEKXZ	009fbf00	00456851
+?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z	00478827	00478855

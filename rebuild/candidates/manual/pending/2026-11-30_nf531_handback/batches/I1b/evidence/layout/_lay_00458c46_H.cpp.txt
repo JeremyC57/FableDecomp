@@ -1,0 +1,6 @@
+#pragma optimize("s",on)
+int __fastcall CMeleeCombatAbilityDef_GetSizeofClass()
+{
+    return 124;
+}
+typedef char z488_layout_probe[sizeof(CMeleeCombatAbilityDef)];

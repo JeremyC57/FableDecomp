@@ -1,0 +1,11 @@
+NF531 P6a table re-derive: grade_src HEAD (rv/work/h_P6a) v new (rv/work/g_P6a); table at a83ec69c6a
+007e72d0 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e7300 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e7320 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e7330 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e7340 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e73c0 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e73e0 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e73f0 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+007e7420 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+No leaf relocation pairs either side (each forwarder is a vtable tail call); the rows witness no reloc_bindings line. Emitter 0x007E7640 slot pairs for these targets: other_witness (the NScript callers' lines), none missing (rv/work/cw_P6a/derive/PAIRS.tsv). The derive's 19 other missing pairs (other targets of 0x007E7640's tables) are not this batch's (R527-1) and are not added.

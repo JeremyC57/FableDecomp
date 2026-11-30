@@ -2284,7 +2284,6 @@ nf324	0x00454AB2	port	00454ab2 skipped-port ?Copy@CCombatAbilityBlockCounterAtta
 nf324	0x0045655E	held	0045655e skipped-held ?GetSizeofClass@CCameraModeDef@@UAEKXZ identity: NCameraModesCBase_GetDefaultFOV_0084d790.cpp defines CCameraModeDef::GetSizeofClass in-class on a local model (pick-any COMDAT v this strong self: duplicate d
 nf324	0x00457829	port	00457829 skipped-port ?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ triage (header): model: engine/CSpecialAbilitiesPhysicalShieldDef.h does not declare GetSizeofClass (add-only opt-in)
 nf324	0x0045859D	port	0045859d skipped-port ?GetSizeofClass@CArmourDef@@UAEKXZ triage (header): model: engine/CArmourDef.h does not declare GetSizeofClass (add-only opt-in)
-nf324	0x00458C46	held	00458c46 skipped-held ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ triage (switch): model: engine/CMeleeCombatAbilityDef.h declares GetSizeofClass only under #if FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27 (no lande
 nf324	0x00459704	port	00459704 skipped-port ?Transfer@CSimBuildingDef@@UAEXAAVCPersistContext@@@Z triage (-): this: the body uses def typed `CVillagerInteractionsDef*` (another class)
 nf324	0x00459A9E	port	00459a9e skipped-port ?GetSizeofClass@CBrainDef@@UAEKXZ triage (header): model: engine/CBrainDef.h does not declare GetSizeofClass (add-only opt-in)
 nf324	0x0045C549	port	0045c549 skipped-port ?Copy@CSoundThemeDef@@UAEXPBVCDefClassBase@@@Z triage (-): unit: the row's own test calls CSoundThemeDef_Copy
@@ -2295,7 +2294,6 @@ nf324	0x004611A1	port	004611a1 skipped-port ?Copy@CAttackPatternDef@@UAEXPBVCDef
 nf324	0x00461D0D	port	00461d0d skipped-port ?Copy@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z triage (-): params: used parameter src is `const CCombatAbilityBlockHeavyWeaponAttackDef*`, the PDB type is `const class CDefClassBase*
 nf324	0x0046244C	port	0046244c skipped-port ?Copy@CMeleeCombatAbilityDef@@UAEXPBVCDefClassBase@@@Z triage (-): unit: the row's own test calls CMeleeCombatAbilityDef_Copy
 nf324	0x00462888	port	00462888 skipped-port ?Copy@CPlayerDef@@UAEXPBVCDefClassBase@@@Z triage (-): params: the edx parameter edx_ is used
-nf324	0x00478827	port	00478827 skipped-port ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z triage (-): this: the body uses def typed `CVillagerInteractionsDef*` (another class)
 nf324	0x00497850	held	00497850 skipped-held ?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z work/exp_b2 SKIP: identity: engine/CAProgressDisplay.h defines InitialiseTextures inline in some branch: a strong self would collide with its pick-any copies 
 nf324	0x00497860	held	00497860 skipped-held ?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z work/exp_b2 SKIP: identity: engine/CAProgressDisplay.h defines SetToDisplayText inline in some branch: a strong self would collide with its pick-any copies (nf86
 nf324	0x004AA890	held	004aa890 skipped-held ?IsDead@CScriptThing@@UBE_NXZ triage (-): identity: another landed source defines CScriptThing::IsDead: NScriptCQSummoningTheShipScriptCSTSBriarRose_Main_00df1830.cpp (duplicate strong definition unit)
@@ -2513,8 +2511,6 @@ nf324	0x009CBBF0	port	009cbbf0 skipped-port ?NotifyBankSize@CBankFile@@MAEXKABV?
 nf324	0x009CBC10	port	009cbc10 skipped-port ?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z triage (-): signature: template type (T3)
 nf324	0x009D5100	held	009d5100 skipped-held ?Verify@CMovableResource@@UBEKXZ identity: five landed rows (0x00BE8E60, 0x00BFBD80, 0x00AE04E0, 0x00AE0540, 0x00AE05A0) define CMovableResource::Verify in-class on local models (pick-any COMDAT of ?Verify@C
 nf324	0x009E97F0	port	009e97f0 skipped-port ?Clone@CMemoryFile@@UBEPAVCAFile@@XZ work/exp_b4pre SKIP: precheck: new source fails clang where HEAD passes: /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF3
-nf324	0x009FBEF0	port	009fbef0 skipped-port ?GetUnloadableMemory@CResource@@UBEKXZ triage (-): this: the body uses resource typed `const unsigned char*` (another class)
-nf324	0x009FBF00	port	009fbf00 skipped-port ?GetDebugMemoryInUse@CResource@@UBEKXZ triage (-): this: the body uses resource typed `const unsigned char*` (another class)
 nf324	0x009FD990	port	009fd990 skipped-port ?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z triage (-): params: __fastcall self has 9 parameters, the member 
 nf324	0x00A18F20	port	00a18f20 skipped-port ?CalculateRouteFromTo@CNavigatorFlyer@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z triage (-): signature: template type (T3)
 nf324	0x00A18F30	port	00a18f30 skipped-port ?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z triage (-): signature: template type (T3)

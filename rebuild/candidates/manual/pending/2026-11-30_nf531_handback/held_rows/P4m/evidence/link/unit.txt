@@ -1,0 +1,8 @@
+## set 0: 7 objects, duplicates 1 
+  DUP ?Uninitialise@CSurface_Methods@@QAEXXZ 009f2f10.obj 009f2ec0.obj;
+## set 1: 7 objects, duplicates 2 
+  DUP ?Uninitialise@CSurface@@QAEXXZ 009f2ec0.obj 009f2e20.obj;
+  DUP ?Uninitialise@CSurface@@QAEXXZ 009f2f10.obj 009f2e20.obj;
+## added by set 1: 2
+  NEWDUP ?Uninitialise@CSurface@@QAEXXZ 009f2ec0.obj 009f2e20.obj;
+  NEWDUP ?Uninitialise@CSurface@@QAEXXZ 009f2f10.obj 009f2e20.obj;

@@ -1,0 +1,5 @@
+graded False ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@QAEXH@Z -> ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ - -> pickany/code
+DEF ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@QAEXH@Z strong/code -> -
+DEF ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z - -> strong/code

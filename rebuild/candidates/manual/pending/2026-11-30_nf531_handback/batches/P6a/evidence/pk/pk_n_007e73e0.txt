@@ -1,0 +1,2 @@
+# leaf ?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z	00478827	00478855	R495-2 slot line (witnessed outside the run; NF526-3 / R527-1: lands with this respell): ??_7CAbilityTrackLevelDef@@6B@ slot 18 emitted by landed row 00478855 (other_spelling; target rtti_identified) (witness501s slots_obj on a fresh HEAD object, rv/work/cw_I1; derive v base1 rec: missing, other_spelling); now the target's self, so the target stays at 1 spelling

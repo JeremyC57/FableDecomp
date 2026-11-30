@@ -1,0 +1,3 @@
+009fbf00 CResource::GetDebugMemoryInUse MATCH
+OK   009fbf00 self   agree_pdb        ?GetDebugMemoryInUse@CResource@@UBEKXZ
+NAME_GATE PASS

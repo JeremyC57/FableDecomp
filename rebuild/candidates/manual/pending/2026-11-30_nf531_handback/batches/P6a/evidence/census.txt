@@ -1,0 +1,29 @@
+NF531 P6a old-spelling census (R522-6 / R522-8 / NF514; text at a83ec69c6a, sources + tests + oracles)
+== 007e72d0 ?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@QAEXH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining SummonerLightningOrbAttackTarget on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_SummonerLightningOrbAttackTarget_007e72d0.cpp 
+== 007e7300 ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining MoveToThing on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_MoveToThing_007e7300.cpp 
+== 007e7320 ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@QAEXHHH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining FollowThing on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_FollowThing_007e7320.cpp 
+== 007e7330 ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@QAEXH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining StopFollowingThing on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_StopFollowingThing_007e7330.cpp 
+== 007e7340 ?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@QAEDH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining IsFollowActionRunning on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_IsFollowActionRunning_007e7340.cpp 
+== 007e73c0 ?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@QAEXHH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining PerformExpression on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_PerformExpression_007e73c0.cpp 
+== 007e73e0 ?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining PlayCombatAnimation on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_PlayCombatAnimation_007e73e0.cpp 
+== 007e73f0 ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHHHH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining PlayLoopingAnimation on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_PlayLoopingAnimation_007e73f0.cpp 
+== 007e7420 ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@QAEXHHH@Z
+  reloc_bindings lines: 0; self_symbols lines: 1
+  sources defining MoveToAndPickUpGenericBox on a row-local CScriptGameResourceObjectScriptedThingBase with int params: CScriptGameResourceObjectScriptedThingBase_MoveToAndPickUpGenericBox_007e7420.cpp 
+Result: each old (int-parameter) spelling is defined only by its own row and its self-contained test; no landed object binds it (no reloc_bindings line). No rewitness needed.

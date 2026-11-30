@@ -1,0 +1,6 @@
+NF531 I1 definer link (RHP8-6, R504-8), stated before the run.
+X = HEAD objects of the emitters 0x00456851, 0x00458C4A, 0x00478855 (EMITTERS.tsv); no row's gained.txt has a `:self` hit (each object gains only
+its own new self), so no other landed row's object joins X.
+unit: X + HEAD rows v X + new rows: 0 new duplicate symbols (expected 0 -> 0).
+control: X + new rows v X + new rows + a byte copy of 0x009FBEF0's new object: exactly +1, the planted strong ?GetUnloadableMemory@CResource@@UBEKXZ
+(not vacuous: the plant defines the symbol strong, and the unit side defines it once).

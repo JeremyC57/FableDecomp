@@ -1,0 +1,3 @@
+009fbef0 CResource::GetUnloadableMemory MATCH
+FAIL 009fbef0 self   agree_unverified ?CResource_GetUnloadableMemory@@YIHPBE@Z
+NAME_GATE FAIL (1)

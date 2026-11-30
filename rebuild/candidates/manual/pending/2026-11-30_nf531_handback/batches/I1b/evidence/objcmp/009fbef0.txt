@@ -1,0 +1,4 @@
+graded False ?CResource_GetUnloadableMemory@@YIHPBE@Z -> ?GetUnloadableMemory@CResource@@UBEKXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?CResource_GetUnloadableMemory@@YIHPBE@Z strong/code -> -
+DEF ?GetUnloadableMemory@CResource@@UBEKXZ - -> strong/code

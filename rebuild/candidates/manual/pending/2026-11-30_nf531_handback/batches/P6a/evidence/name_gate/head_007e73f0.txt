@@ -1,0 +1,5 @@
+007e73f0 CScriptGameResourceObjectScriptedThingBase::PlayLoopingAnimation MATCH
+FAIL 007e73f0 self   split_fixable    ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHHHH@Z   [landed: ?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptGameResourceObjectScriptedThingBase: #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+FAIL LOCAL_CLASS Inner: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

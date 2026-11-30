@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00458c46	rtti_identified	agree_pdb	1	1	unit:00458c46	?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ (00458c4a,self)
+CHANGED	009fbef0	rtti_identified	agree_pdb	1	1	unit:009fbef0	?GetUnloadableMemory@CResource@@UBEKXZ (00456851,self)
+CHANGED	009fbf00	rtti_identified	agree_pdb	1	1	unit:009fbf00	?GetDebugMemoryInUse@CResource@@UBEKXZ (00456851,self)

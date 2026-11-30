@@ -1,0 +1,4 @@
+graded False ?CResource_GetDebugMemoryInUse@@YIHPBE@Z -> ?GetDebugMemoryInUse@CResource@@UBEKXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?CResource_GetDebugMemoryInUse@@YIHPBE@Z strong/code -> -
+DEF ?GetDebugMemoryInUse@CResource@@UBEKXZ - -> strong/code

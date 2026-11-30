@@ -1,0 +1,3 @@
+009fbf00 CResource::GetDebugMemoryInUse MATCH
+FAIL 009fbf00 self   agree_unverified ?CResource_GetDebugMemoryInUse@@YIHPBE@Z
+NAME_GATE FAIL (1)

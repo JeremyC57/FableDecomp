@@ -1,0 +1,3 @@
+007e7300 CScriptGameResourceObjectScriptedThingBase::MoveToThing MATCH
+OK   007e7300 self   agree_pdb        ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z
+NAME_GATE PASS

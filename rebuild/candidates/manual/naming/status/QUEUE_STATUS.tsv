@@ -6105,7 +6105,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8099	land1011by	004526f7	??$Transfer@W4EContextSensitiveType@@@CPersistContext@@QAEXAAW4EContextSensitiveType@@@Z	partial	?PersistA_004526f7@CPersistContext@@QAEXPAX@Z
 8100	land1011by	0045290a	??$Transfer@W4EHeroTitle@@@CPersistContext@@QAEXAAW4EHeroTitle@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EHeroTitle@@@Z
 8101	land1011by	00452a60	??$Transfer@W4ECompositeBlendType@@@CPersistContext@@QAEXAAW4ECompositeBlendType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4ECompositeBlendType@@@Z
-8102	land1011by	00452e01	??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z	partial	?Accept@CTransferData@@QAEXPAX@Z || ?Transfer_00452e01@CPersistContext@@QAEXAAH@Z
+8102	land1011by	00452e01	??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z	partial	?Accept@CTransferData@@QAEXPAX@Z
 8103	land1011by	00454cfa	??$Transfer@W4EReverbEnvironmentType@@@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z
 8104	land1011by	004555f8	??$Transfer@W4EInventoryCategoryIdentifier@NInventory@@@CPersistContext@@QAEXAAW4EInventoryCategoryIdentifier@NInventory@@@Z	partial	??$Transfer@W4EInventoryCategoryIdentifier@@@CPersistContext@@QAEXAAW4EInventoryCategoryIdentifier@@@Z
 8105	land1011by	00455712	??$Transfer@W4EMessageEventType@@@CPersistContext@@QAEXAAW4EMessageEventType@@@Z	partial	?TransferB_00455712@CPersistContext@@QAEXPAX@Z

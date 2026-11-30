@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Transfer_00452e01@CPersistContext@@QAEXAAH@Z	00452e01	00478827	re-derive (grade_src g_I1): 0x00478827's new object binds the callee row 0x00452E01's own self ??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z, a pair the table already records under witness 00469ab3 (NF517: a duplicate, not missing); the stand-in spelling is emitted by no other landed object (evidence/census.txt): 0x00452E01 split_unknown 3 -> 2 spellings

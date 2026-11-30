@@ -1,0 +1,4 @@
+009fbef0 drectve EQUAL
+009fbf00 drectve EQUAL
+00458c46 drectve EQUAL
+00478827 drectve DIFF

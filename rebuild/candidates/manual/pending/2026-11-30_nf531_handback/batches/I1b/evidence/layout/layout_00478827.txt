@@ -1,0 +1,30 @@
+== HEAD CAbilityTrackLevelDef
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF531/batches/I1/evidence/layout/_lay_00478827_H.cpp:23:39: error: use of undeclared identifier 'CAbilityTrackLevelDef'
+== NEW
+         0 | class CAbilityTrackLevelDef
+         0 |   class CParentDefClassBase (primary base)
+         0 |     class CDefClassBase (primary base)
+         0 |       class CDefPointeeBase (primary base)
+         0 |         class CResource (primary base)
+         0 |           class CIVCountedPointeeBase (primary base)
+         0 |             (CIVCountedPointeeBase vftable pointer)
+         4 |             unsigned long IVRefCount
+         8 |           CResourceList * ResourceList
+        12 |           CResource * PrevResource
+        16 |           CResource * NextResource
+        20 |           unsigned long ResourceSize
+        24 |           unsigned long LastUsedFrame
+        28 |       CDefinitionManager * PDefManager
+        32 |       unsigned long GlobalIndex
+    36:0-0 |       unsigned char Setup
+    36:1-1 |       unsigned char Template
+    36:2-2 |       unsigned char DefaultValsApplied
+        37 |     long InstantiationName_TablePos
+        41 |     unsigned char[16] SubDefInfoMap
+        60 |   long ExperienceCost
+        64 |   EHeroAbility AbilityUnlocked
+        68 |   long Description
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+

@@ -1,0 +1,3 @@
+00458c46 CMeleeCombatAbilityDef::GetSizeofClass MATCH
+OK   00458c46 self   agree_pdb        ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ
+NAME_GATE PASS

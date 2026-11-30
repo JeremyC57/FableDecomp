@@ -1,0 +1,10 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	007e72d0	split_fixable	agree_pdb	2	1	unit:007e72d0	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z (00df2380,self)
+SPLIT_CLOSED	007e7300	split_fixable	agree_pdb	2	1	unit:007e7300	?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z (00ef3aa0,self)
+SPLIT_CLOSED	007e7320	split_fixable	agree_pdb	2	1	unit:007e7320	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z (00e10bf0,self)
+SPLIT_CLOSED	007e7330	split_fixable	agree_pdb	2	1	unit:007e7330	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z (00e1ee30,self)
+SPLIT_CLOSED	007e7340	split_fixable	agree_pdb	2	1	unit:007e7340	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z (00e2c100,self)
+SPLIT_CLOSED	007e73c0	split_fixable	agree_pdb	2	1	unit:007e73c0	?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z (00cdd6b0,self)
+SPLIT_CLOSED	007e73e0	split_fixable	agree_pdb	2	1	unit:007e73e0	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z (00efeb60,self)
+SPLIT_CLOSED	007e73f0	split_fixable	agree_pdb	2	1	unit:007e73f0	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z (00d9f6c0,self)
+SPLIT_CLOSED	007e7420	split_fixable	agree_pdb	2	1	unit:007e7420	?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z (00ef8d30,self)

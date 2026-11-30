@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00458c46   MATCH            PASS   GetSizeofClass
+009fbef0   MATCH            PASS   GetUnloadableMemory
+009fbf00   MATCH            PASS   GetDebugMemoryInUse
+
+WINS: 3
+  00458c46 MATCH CMeleeCombatAbilityDef::?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ
+  009fbef0 MATCH CResource::?GetUnloadableMemory@CResource@@UBEKXZ
+  009fbf00 MATCH CResource::?GetDebugMemoryInUse@CResource@@UBEKXZ

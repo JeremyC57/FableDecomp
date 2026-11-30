@@ -1,0 +1,3 @@
+007e73e0 CScriptGameResourceObjectScriptedThingBase::PlayCombatAnimation MATCH
+OK   007e73e0 self   agree_pdb        ?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z
+NAME_GATE PASS

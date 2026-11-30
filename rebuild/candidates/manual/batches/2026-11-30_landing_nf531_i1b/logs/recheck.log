@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00478827   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  00478827 RELOCATION_MATCH CAbilityTrackLevelDef::?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z

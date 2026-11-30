@@ -1,0 +1,6 @@
+graded False ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@QAEXHHH@Z -> ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@QAEXHHH@Z strong/code -> -
+DEF ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z - -> strong/code
+DEF ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ - -> pickany/code
+UND __fltused - new

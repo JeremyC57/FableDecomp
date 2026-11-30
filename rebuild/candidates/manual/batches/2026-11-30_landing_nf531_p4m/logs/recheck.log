@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009f9de0   MATCH            PASS   Unlock
+
+WINS: 1
+  009f9de0 MATCH CTexture::?Unlock@CTexture@@QAEXK@Z

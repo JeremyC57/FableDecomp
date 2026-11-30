@@ -1,0 +1,9 @@
+007e72d0 drectve EQUAL
+007e7300 drectve EQUAL
+007e7320 drectve EQUAL
+007e7330 drectve EQUAL
+007e7340 drectve EQUAL
+007e73c0 drectve EQUAL
+007e73e0 drectve EQUAL
+007e73f0 drectve EQUAL
+007e7420 drectve EQUAL

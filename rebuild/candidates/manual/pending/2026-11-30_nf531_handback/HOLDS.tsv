@@ -1,0 +1,3 @@
+address	batch	reason	evidence
+0x009F2EC0	P4m	definer link: the header inline Uninitialise (FABLE_RETAIL_CSURFACE_COPYTOMEMORY_PASS26) is emitted as a pick-any copy (EQ at 0x009F2E20, leaf n reach n) that duplicates the landed strong 0x009F2E20 (unit +2 with 0x009F2F10; HEAD had its own dup ?Uninitialise@CSurface_Methods between the two rows). Otherwise gated: vland MATCH, leaf raw-equal 65 B, .drectve equal, pk source_a=yes. RULINGS_NEEDED NF531-3	held_rows/P4m
+0x009F2F10	P4m	same as 0x009F2EC0 (leaf raw-equal 66 B)	held_rows/P4m

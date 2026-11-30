@@ -1,0 +1,4 @@
+graded False ?CMeleeCombatAbilityDef_GetSizeofClass@@YIHXZ -> ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?CMeleeCombatAbilityDef_GetSizeofClass@@YIHXZ strong/code -> -
+DEF ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ - -> strong/code

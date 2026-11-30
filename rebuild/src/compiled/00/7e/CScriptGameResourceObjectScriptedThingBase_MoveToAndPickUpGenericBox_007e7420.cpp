@@ -1,3 +1,19 @@
-struct Inner { virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5();virtual void d6();virtual void d7();virtual void d8();virtual void d9();virtual void d10();virtual void d11();virtual void d12();virtual void d13();virtual void d14();virtual void d15();virtual void d16();virtual void d17();virtual void d18();virtual void d19();virtual void d20();virtual void d21();virtual void d22(); virtual void V(int scriptThing,int a1,int a2); };
-class CScriptGameResourceObjectScriptedThingBase { public: char pad[8]; Inner* f8; void MoveToAndPickUpGenericBox(int scriptThing,int a1,int a2); };
-void CScriptGameResourceObjectScriptedThingBase::MoveToAndPickUpGenericBox(int scriptThing,int a1,int a2){ Inner* p = this->f8; if(p) p->V(scriptThing,a1,a2); }
+// CScriptGameResourceObjectScriptedThingBase::MoveToAndPickUpGenericBox -- vtable slot 23: forward to the implementation (PImp) when there is one
+// Leaf: ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E7420: the family's slot forwarder, a null-checked tail call through slot 23 of the implementation PImp.Data (leaf raw-equal).
+// Name (NF531, 2026-11-30, PLAN2 P6 E1): Ego_r.pdb + FableWin.pdb ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z, slot 23 of vtable 0x0127094C
+//   (engine/CScriptGameResourceObjectScriptedThingBase.h declares it so; the landed callers bind this spelling). Was ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@QAEXHHH@Z over an `Inner` vtable view on a
+//   row-local class model.
+// Layout: the shared retail header (FABLE_RETAIL_BASE_OBJECT): PImp CCountedPointer<CScriptGameResourceObjectScriptedThingBase> +0x08 (the recipe of the landed slot rows
+//   0x007E72F0 MoveToPosition / 0x007E7390 Speak / 0x007E7450 IsPerformingScriptTask).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+
+void CScriptGameResourceObjectScriptedThingBase::MoveToAndPickUpGenericBox(CScriptThing& box, EScriptEntityMoveType moveType, bool flag)
+{
+    CScriptGameResourceObjectScriptedThingBase* imp = PImp.Get();
+    if (imp)
+        imp->MoveToAndPickUpGenericBox(box, moveType, flag);
+}

@@ -1,0 +1,16 @@
+address	from	to
+009fbef0	rtti_identified	agree_pdb
+009fbf00	rtti_identified	agree_pdb
+00458c46	rtti_identified	agree_pdb
+00478827	rtti_identified	agree_pdb
+00452e01	split_unknown (3 spellings)	split_unknown (2 spellings; the stand-in ?Transfer_00452e01 line deleted)
+007e72d0	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e7300	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e7320	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e7330	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e7340	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e73c0	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e73e0	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e73f0	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+007e7420	split_fixable (2 spellings)	agree_pdb (1: the NScript caller witness)
+009f9de0	split_fixable (2 spellings)	agree_pdb (1: the caller 0x00A68910 witness)

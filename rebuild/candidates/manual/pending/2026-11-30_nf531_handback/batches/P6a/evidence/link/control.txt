@@ -1,0 +1,5 @@
+## set 0: 10 objects, duplicates 0 
+## set 1: 11 objects, duplicates 1 
+  DUP ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z plant_007e7300.obj 007e7300.obj;
+## added by set 1: 1
+  NEWDUP ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z plant_007e7300.obj 007e7300.obj;

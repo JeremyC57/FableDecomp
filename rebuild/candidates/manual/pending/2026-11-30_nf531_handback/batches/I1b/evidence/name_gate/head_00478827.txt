@@ -1,0 +1,8 @@
+00478827 CAbilityTrackLevelDef::Transfer RELOCATION_MATCH
+DEBT 00431102 +25    agree_unverified ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+FAIL 00452e01 +1a    split_unknown    ?Transfer_00452e01@CPersistContext@@QAEXAAH@Z   [landed: ??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z,?Accept@CTransferData@@QAEXPAX@Z]
+FAIL 00478827 self   agree_unverified ?CAbilityTrackLevelDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
+FAIL RELOC_NAME: ?Transfer_00452e01@CPersistContext@@QAEXAAH@Z -> 00452e01 labelled 'CPersistContext::Transfer<EHeroAbility>'
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL LOCAL_CLASS CVillagerInteractionsDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

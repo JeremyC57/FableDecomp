@@ -1,0 +1,16 @@
+== HEAD CTexture
+         0 | class CTexture
+         0 |   IDirect3DTexture9 * PD3DTexture
+         4 |   unsigned char[3] ByteLength
+         7 |   unsigned char[1] AllocationSource
+           | [sizeof=8, align=1,
+           |  nvsize=8, nvalign=1]
+
+== NEW
+         0 | class CTexture
+         0 |   IDirect3DTexture9 * PD3DTexture
+    4:0-27 |   unsigned long ByteLength
+     7:4-7 |   unsigned long AllocationSource
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

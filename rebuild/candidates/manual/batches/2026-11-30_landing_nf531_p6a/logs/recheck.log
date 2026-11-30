@@ -1,0 +1,21 @@
+addr       parity           behav  name
+007e72d0   MATCH            PASS   SummonerLightningOrbAttackTarget
+007e7300   MATCH            PASS   MoveToThing
+007e7320   MATCH            PASS   FollowThing
+007e7330   MATCH            PASS   StopFollowingThing
+007e7340   MATCH            PASS   IsFollowActionRunning
+007e73c0   MATCH            PASS   PerformExpression
+007e73e0   MATCH            PASS   PlayCombatAnimation
+007e73f0   MATCH            PASS   PlayLoopingAnimation
+007e7420   MATCH            PASS   MoveToAndPickUpGenericBox
+
+WINS: 9
+  007e72d0 MATCH CScriptGameResourceObjectScriptedThingBase::?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  007e7300 MATCH CScriptGameResourceObjectScriptedThingBase::?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z
+  007e7320 MATCH CScriptGameResourceObjectScriptedThingBase::?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z
+  007e7330 MATCH CScriptGameResourceObjectScriptedThingBase::?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  007e7340 MATCH CScriptGameResourceObjectScriptedThingBase::?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z
+  007e73c0 MATCH CScriptGameResourceObjectScriptedThingBase::?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z
+  007e73e0 MATCH CScriptGameResourceObjectScriptedThingBase::?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z
+  007e73f0 MATCH CScriptGameResourceObjectScriptedThingBase::?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z
+  007e7420 MATCH CScriptGameResourceObjectScriptedThingBase::?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z

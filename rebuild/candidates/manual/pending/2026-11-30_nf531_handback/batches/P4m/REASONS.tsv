@@ -1,0 +1,1 @@
+009f9de0	NF531 item 2 (PLAN2 P4 E2, family CTexture): the row-local view CTexture_Methods : CTexture removed; the member defined on engine/CTexture.h itself (FABLE_RETAIL_CTEXTURE + FABLE_RETAIL_CTEXTURE_LOCK, the header declaration ?Unlock@CTexture@@QAEXK@Z, Ego_r.pdb), the spelling the caller 0x00A68910 already binds; body unchanged; MATCH, leaf raw-equal 16 B, no gained copy

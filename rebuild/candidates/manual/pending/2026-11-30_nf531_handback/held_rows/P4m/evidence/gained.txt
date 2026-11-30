@@ -1,0 +1,4 @@
+009f2ec0.obj GAINED ?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z 009f2ec0:binding
+009f2ec0.obj GAINED ?Uninitialise@CSurface@@QAEXXZ 009f2e20:binding 009f2e20:self_leaf
+009f2f10.obj GAINED ?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z 009f2f10:binding
+009f2f10.obj GAINED ?Uninitialise@CSurface@@QAEXXZ 009f2e20:binding 009f2e20:self_leaf

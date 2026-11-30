@@ -1,0 +1,5 @@
+009f9de0 CTexture::Unlock MATCH
+FAIL 009f9de0 self   split_fixable    ?Unlock@CTexture_Methods@@QAEXK@Z   [landed: ?Unlock@CTexture@@QAEXK@Z]
+FAIL LOCAL_CLASS IDirect3DTexture9: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTexture_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

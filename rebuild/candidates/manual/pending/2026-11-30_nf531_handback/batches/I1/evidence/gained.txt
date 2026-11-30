@@ -1,0 +1,4 @@
+009fbef0.obj GAINED ?GetUnloadableMemory@CResource@@UBEKXZ -
+009fbf00.obj GAINED ?GetDebugMemoryInUse@CResource@@UBEKXZ -
+00458c46.obj GAINED ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ -
+00478827.obj GAINED ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z -

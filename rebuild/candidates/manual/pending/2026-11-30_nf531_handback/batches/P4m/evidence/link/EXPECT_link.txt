@@ -1,0 +1,12 @@
+NF531 P4m definer link (RHP8-6, R504-8), stated before the run.
+X = HEAD objects of the binder rows 0x009BFB30, 0x009F9E00, 0x00A68910 (EMITTERS.tsv: the callers that bind the PDB spellings) + every landed
+row whose self a new object gains (gained.txt `:self`): expected 0x009F2E20 (?Uninitialise@CSurface@@QAEXXZ, landed strong), gained as a
+pick-any copy by 0x009F2EC0 and 0x009F2F10 (the header's inline Uninitialise, EQ at 0x009F2E20, leaf n reach n).
+unit: X + HEAD rows v X + new rows. Expected: 0x009F9DE0 adds 0. The two CSurface rows: if the lane linker counts a pick-any copy against
+a strong definition (NF530's GetCRC case), exactly +1 symbol ?Uninitialise@CSurface@@QAEXXZ (pick-any copies v 0x009F2E20's strong) -> those
+two rows are held; otherwise 0.
+control: X + new rows v X + new rows + a byte copy of 0x009F9DE0's new object: exactly +1 more, the planted strong ?Unlock@CTexture@@QAEXK@Z.
+
+Run 2 (rows.txt = 0x009F9DE0 only, after the two CSurface rows were held on run 1's +2: held_rows/P4m/evidence/link): X as run 1 (the
+gained.txt `:self` scan still adds 0x009F2E20, harmless). unit: expected 0 new duplicates. control: exactly +1, the planted strong
+?Unlock@CTexture@@QAEXK@Z.

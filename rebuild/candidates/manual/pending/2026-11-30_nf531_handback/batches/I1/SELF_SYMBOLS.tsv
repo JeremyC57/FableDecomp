@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+009fbef0	?GetUnloadableMemory@CResource@@UBEKXZ	MATCH	?GetUnloadableMemory@CResource@@UBEKXZ	009fbef0 | ?CResource_GetUnloadableMemory@@YIHPBE@Z | MATCH | GetUnloadableMemory
+009fbf00	?GetDebugMemoryInUse@CResource@@UBEKXZ	MATCH	?GetDebugMemoryInUse@CResource@@UBEKXZ	009fbf00 | ?CResource_GetDebugMemoryInUse@@YIHPBE@Z | MATCH | GetDebugMemoryInUse
+00458c46	?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ	MATCH	?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ	00458c46 | ?CMeleeCombatAbilityDef_GetSizeofClass@@YIHXZ | MATCH | GetSizeofClass

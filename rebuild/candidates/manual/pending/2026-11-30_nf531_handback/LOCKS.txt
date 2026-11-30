@@ -1,0 +1,65 @@
+# NF531 locks (owner NF531), 2026-11-30
+LOCKED 009fbef0
+LOCKED 009fbf00
+LOCKED 00458c46
+LOCKED 00478827
+LOCKED 0046244c
+RELEASED 0046244c (not edited: needs a header declaration, FOLLOWUPS F531-1)
+LOCKED 007e72d0
+LOCKED 007e7300
+LOCKED 007e7320
+LOCKED 007e7330
+LOCKED 007e7340
+LOCKED 007e73c0
+LOCKED 007e73e0
+LOCKED 007e73f0
+LOCKED 007e7420
+LOCKED 0049ddd0
+LOCKED 0049dec0
+LOCKED 006b0130
+LOCKED 007899e0
+LOCKED 00789c90
+LOCKED 008389a0
+LOCKED 009046a0
+LOCKED 00904780
+LOCKED 00994570
+LOCKED 009f2ec0
+LOCKED 009f2f10
+LOCKED 009f2f60
+LOCKED 009f3470
+LOCKED 009f3ff0
+LOCKED 009f9de0
+LOCKED 00a01f80
+LOCKED 00a0aa30
+LOCKED 00a0b480
+RELEASED 009f3470 (not edited: the row-local view carries an inline Unlock helper the header does not give inline; FAMILY_YIELD CSurface)
+RELEASED 009f3ff0 (not edited: the row-local view carries an inline Unlock helper the header does not give inline; FAMILY_YIELD CSurface)
+RELEASED 0049ddd0 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 0049dec0 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 006b0130 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 007899e0 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 00789c90 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 008389a0 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 009046a0 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 00904780 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 00994570 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 009f2f60 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 00a01f80 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 00a0aa30 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 00a0b480 (not edited: P4m token move fails to compile; FAMILY_YIELD)
+RELEASED 009fbef0 (hand-back)
+RELEASED 009fbf00 (hand-back)
+RELEASED 00458c46 (hand-back)
+RELEASED 00478827 (hand-back)
+RELEASED 007e72d0 (hand-back)
+RELEASED 007e7300 (hand-back)
+RELEASED 007e7320 (hand-back)
+RELEASED 007e7330 (hand-back)
+RELEASED 007e7340 (hand-back)
+RELEASED 007e73c0 (hand-back)
+RELEASED 007e73e0 (hand-back)
+RELEASED 007e73f0 (hand-back)
+RELEASED 007e7420 (hand-back)
+RELEASED 009f2ec0 (hand-back)
+RELEASED 009f2f10 (hand-back)
+RELEASED 009f9de0 (hand-back)

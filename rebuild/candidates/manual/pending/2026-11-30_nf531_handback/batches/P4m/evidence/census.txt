@@ -1,0 +1,4 @@
+NF531 P4m old-spelling census (text at 4dcead7a1bc324788b3c612de446867dd5323274)
+?Unlock@CTexture_Methods@@QAEXK@Z / CTexture_Methods: CDisplayManager_BlitRenderTargetSurfaceToTexture_009bf350.cpp CTexture_Unlock_009f9de0.cpp CTexture_GetDimensions_009f9db0.cpp CTexture_GetPixelFormat_009f9d80.cpp CTexture_GetRefCount_009f9d60.cpp CDisplayManager_BlitRenderTargetSurfaceToTexture_009bf350_test.cpp 
+reloc_bindings lines: 0; self_symbols: 2
+Result: the other files naming CTexture_Methods (0x009BF350 comment only; 0x009F9DB0 / 0x009F9D80 / 0x009F9D60 their own selves) never name Unlock; the old spelling ?Unlock@CTexture_Methods@@QAEXK@Z is emitted only by this row; no table line binds it. No rewitness.

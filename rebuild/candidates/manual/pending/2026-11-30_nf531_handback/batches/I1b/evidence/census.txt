@@ -1,0 +1,22 @@
+NF531 I1 old-spelling census (R522-6 / R522-8 / NF514; text, sources + tests + oracles at a83ec69c6a)
+== CResource_GetUnloadableMemory
+rebuild/src/compiled/00/9f/CResource_GetUnloadableMemory_009fbef0.cpp
+rebuild/tests/00/9f/CResource_GetUnloadableMemory_009fbef0_test.cpp
+  reloc_bindings lines: 0; self_symbols lines: 1
+== CResource_GetDebugMemoryInUse
+rebuild/src/compiled/00/9f/CResource_GetDebugMemoryInUse_009fbf00.cpp
+rebuild/tests/00/9f/CResource_GetDebugMemoryInUse_009fbf00_test.cpp
+  reloc_bindings lines: 0; self_symbols lines: 1
+== CMeleeCombatAbilityDef_GetSizeofClass
+rebuild/src/compiled/00/45/CMeleeCombatAbilityDef_GetSizeofClass_00458c46.cpp
+rebuild/tests/00/45/CMeleeCombatAbilityDef_GetSizeofClass_00458c46_test.cpp
+  reloc_bindings lines: 0; self_symbols lines: 1
+== CAbilityTrackLevelDef_Transfer
+rebuild/src/compiled/00/47/CAbilityTrackLevelDef_Transfer_00478827.cpp
+rebuild/tests/00/47/CAbilityTrackLevelDef_Transfer_00478827_test.cpp
+  reloc_bindings lines: 0; self_symbols lines: 0
+== Transfer_00452e01
+rebuild/src/compiled/00/47/CAbilityTrackLevelDef_Transfer_00478827.cpp
+  reloc_bindings lines: 1; self_symbols lines: 0
+Result: each old spelling appears only in its own row source and that row's self-contained test (the test defines its own copy and never links the row object by that name); ?Transfer_00452e01 only in 0x00478827 (its one table line is the TABLE_CHANGES delete). No other landed object emits any old spelling: no rewitness needed.
+New-spelling census (R508-2, sources only): the four PDB spellings are defined by no landed source (gained.txt: no :self hit).

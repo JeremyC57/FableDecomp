@@ -1,0 +1,3 @@
+007e7320 CScriptGameResourceObjectScriptedThingBase::FollowThing MATCH
+OK   007e7320 self   agree_pdb        ?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z
+NAME_GATE PASS

@@ -1,0 +1,3 @@
+00458c46 CMeleeCombatAbilityDef::GetSizeofClass MATCH
+FAIL 00458c46 self   agree_unverified ?CMeleeCombatAbilityDef_GetSizeofClass@@YIHXZ
+NAME_GATE FAIL (1)

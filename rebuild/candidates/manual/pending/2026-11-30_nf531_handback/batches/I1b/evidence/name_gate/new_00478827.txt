@@ -1,0 +1,5 @@
+00478827 CAbilityTrackLevelDef::Transfer RELOCATION_MATCH
+DEBT 00431102 +25    agree_unverified ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+DEBT 00452e01 +1a    split_unknown    ??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z   [landed: ?Accept@CTransferData@@QAEXPAX@Z,?Transfer_00452e01@CPersistContext@@QAEXAAH@Z]
+OK   00478827 self   agree_pdb        ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z
+NAME_GATE PASS

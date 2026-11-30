@@ -1,0 +1,5 @@
+NF531 I1 table re-derive: grade_src (witness501s, reloc_identity differential + absolute, data included) HEAD (rv/work/h_I1) v new (rv/work/g_I1); table at a83ec69c6a
+009fbef0 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+009fbf00 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+00458c46 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+00478827 status h=RELOCATION_MATCH n=RELOCATION_MATCH leafpairs old=[('??$Transfer@J@CPersistContext@@QAEXAAJ@Z', '00431102'), ('?Transfer_00452e01@CPersistContext@@QAEXAAH@Z', '00452e01')] new=[('??$Transfer@J@CPersistContext@@QAEXAAJ@Z', '00431102'), ('??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z', '00452e01')] witnessed_lines=[('?Transfer_00452e01@CPersistContext@@QAEXAAH@Z', '00452e01')] not_reproduced=[('?Transfer_00452e01@CPersistContext@@QAEXAAH@Z', '00452e01')] new_pairs_not_in_table=[]

@@ -1,21 +1,19 @@
-// Leaf: ?CAbilityTrackLevelDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
-#pragma optimize("s",on)
-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
-    template <class T> void Transfer(T& value);                  // 0x00431102 Transfer(long&)
-    void Transfer_00452e01(int& value);             // 0x00452E01 per-type transfer instantiation, element type not attributed
-};
-
-class CVillagerInteractionsDef { public:
-    char pad[0x3c];
-    int fieldA;   // +0x3c
-    int fieldB;   // +0x40
-    int fieldC;   // +0x44
-};
-
-void __fastcall CAbilityTrackLevelDef_Transfer(CVillagerInteractionsDef* def, void* /*edx*/, CPersistContext* ctx)
+// CAbilityTrackLevelDef::Transfer(CPersistContext&) -- the def's virtual transfer: ExperienceCost, AbilityUnlocked, Description in order
+// Leaf: ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00478827, slot 18 of the CAbilityTrackLevelDef vtable 0x01236504 (engine/CAbilityTrackLevelDef.h;
+//   Ego_r.pdb + FableWin.pdb ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z). Callees: CPersistContext::Transfer<long> 0x00431102
+//   (twice) and CPersistContext::Transfer<EHeroAbility> 0x00452E01, the header template's out-of-line instances.
+// Name (NF531, 2026-11-30, NF530-3 I1): was ?CAbilityTrackLevelDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z on a
+//   row-local CVillagerInteractionsDef model; now the header member under the landed includers' opt-in set (0x00478AE5 / 0x00478823).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
+#include "engine/CAbilityTrackLevelDef.h"
+#include "stlport/fable_containers.h"
+#include "engine/CPersistContext.h"
+#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+void CAbilityTrackLevelDef::Transfer(CPersistContext& context)
 {
-    ctx->Transfer(*(long*)&(def->fieldA));
-    ctx->Transfer_00452e01(def->fieldB);
-    ctx->Transfer(*(long*)&(def->fieldC));
+    context.Transfer(ExperienceCost);
+    context.Transfer(AbilityUnlocked);
+    context.Transfer(Description);
 }
-// Stand-in (owner rule 2026-11-05): CAbilityTrackLevelDef_Transfer for CAbilityTrackLevelDef::Transfer; RTTI vtable slot ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).

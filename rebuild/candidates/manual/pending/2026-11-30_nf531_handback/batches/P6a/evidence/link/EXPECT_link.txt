@@ -1,0 +1,7 @@
+NF531 P6a definer link (RHP8-6, R504-8), stated before the run.
+X = HEAD object of the ??_7CScriptGameResourceObjectScriptedThingBase emitter 0x007E7640 (EMITTERS.tsv). No gained.txt `:self` hit: each new object
+gains its own new self (a `binding` hit: the NScript callers bind that spelling) and the pick-any ?Get@?$CCountedPointer<..ScriptedThingBase>
+(NOADDR, no landed row defines it as self), so no other landed object joins X.
+unit: X + HEAD rows v X + new rows: 0 new duplicates (pick-any Get copies across the nine objects fold; expected 0 -> 0).
+control: X + new rows v X + new rows + a byte copy of 0x007E7300's new object: exactly +1, the planted strong
+?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z (its pick-any Get does not count).

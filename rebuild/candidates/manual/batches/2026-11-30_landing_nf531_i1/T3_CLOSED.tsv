@@ -1,0 +1,5 @@
+source	address	fix	reason
+nf324	0x00458C46	held	00458c46 skipped-held ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ triage (switch): model: engine/CMeleeCombatAbilityDef.h declares GetSizeofClass only under #if FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27 (no lande
+nf324	0x00478827	port	00478827 skipped-port ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z triage (-): this: the body uses def typed `CVillagerInteractionsDef*` (another class)
+nf324	0x009FBEF0	port	009fbef0 skipped-port ?GetUnloadableMemory@CResource@@UBEKXZ triage (-): this: the body uses resource typed `const unsigned char*` (another class)
+nf324	0x009FBF00	port	009fbf00 skipped-port ?GetDebugMemoryInUse@CResource@@UBEKXZ triage (-): this: the body uses resource typed `const unsigned char*` (another class)

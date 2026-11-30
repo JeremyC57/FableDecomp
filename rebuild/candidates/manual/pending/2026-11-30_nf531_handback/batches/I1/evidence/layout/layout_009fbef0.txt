@@ -1,0 +1,16 @@
+== HEAD CResource
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF531/batches/I1/evidence/layout/_lay_009fbef0_H.cpp:5:39: error: use of undeclared identifier 'CResource'
+== NEW
+         0 | class CResource
+         0 |   class CIVCountedPointeeBase (primary base)
+         0 |     (CIVCountedPointeeBase vftable pointer)
+         4 |     unsigned long IVRefCount
+         8 |   CResourceList * ResourceList
+        12 |   CResource * PrevResource
+        16 |   CResource * NextResource
+        20 |   unsigned long ResourceSize
+        24 |   unsigned long LastUsedFrame
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

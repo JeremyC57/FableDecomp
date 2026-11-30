@@ -1,0 +1,3 @@
+007e7340 CScriptGameResourceObjectScriptedThingBase::IsFollowActionRunning MATCH
+OK   007e7340 self   agree_pdb        ?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z
+NAME_GATE PASS

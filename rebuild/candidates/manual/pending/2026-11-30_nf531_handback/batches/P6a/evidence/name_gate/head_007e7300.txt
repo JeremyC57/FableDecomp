@@ -1,0 +1,5 @@
+007e7300 CScriptGameResourceObjectScriptedThingBase::MoveToThing MATCH
+FAIL 007e7300 self   split_fixable    ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHH@Z   [landed: ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptGameResourceObjectScriptedThingBase: #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+FAIL LOCAL_CLASS Inner: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

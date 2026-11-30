@@ -770,5 +770,6 @@ date	account	item	kind	status	note
 2026-11-30	A	HP32 header round continued: HP31 unreached header_queue pairs (16), CItem ctor + Resize rows, 0x00730C00 Open respell, GetSubDef<CStockItemDef>, HEADER_QUEUE (not the NUISystem branch) [stopped at start by the coordinator: owner, two naming agents; no locks]	header	released	agent HP32
 2026-11-30	A	NF529 carried rows (8 ??_E rows, 0x0069B790 0x008571A0, namespace rows 0x0056E3E0 0x0069DF50 0x007650D0, 0x00B1DB00); ??_E / ??_G port_onto_header candidates (NF528 B2 recipe)	naming	done	agent NF529
 2026-11-30	A	NF530 self respells of targets named by a landed vftable slot (NF528 NOT_ADDED 71 + R527-1 8); NF528 i3_copy_untried (17); 0x00458C66	naming	done	agent NF530
-2026-11-30	A	NF531 naming-only: NF530 T3-held slot targets (7); PLAN2 P6 then P4 by class family, klass >= CF (hdr_declares y, no T3)	naming	claimed	agent NF531
+2026-11-30	A	NF531 naming-only: NF530 T3-held slot targets (7); PLAN2 P6 then P4 by class family, klass >= CF (hdr_declares y, no T3)	naming	done	agent NF531
 2026-11-30	A	NF532 naming-only: NF529 neighbours (0x00764F70, 0x007650D0, 0x0056E2F0, CGenericVar Init 0x009EA190-0x009EA210); P3 fold sample (NF529-3 rows first); NF529 slot pairs; PLAN2 P6 / P4 klass < CF	naming	claimed	agent NF532
+2026-11-30	A	NF533 naming-only: PLAN2 P6 / P4 klass >= CF after NF531 (sibling-on-header families first; not _Methods, not NF531 rows)	naming	claimed	agent NF533

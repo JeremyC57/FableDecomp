@@ -1,0 +1,5 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 1 
+  DUP ?Unlock@CTexture@@QAEXK@Z plant_009f9de0.obj 009f9de0.obj;
+## added by set 1: 1
+  NEWDUP ?Unlock@CTexture@@QAEXK@Z plant_009f9de0.obj 009f9de0.obj;

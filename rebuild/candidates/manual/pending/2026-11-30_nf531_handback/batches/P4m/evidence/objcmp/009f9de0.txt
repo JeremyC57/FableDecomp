@@ -1,0 +1,4 @@
+graded False ?Unlock@CTexture_Methods@@QAEXK@Z -> ?Unlock@CTexture@@QAEXK@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ?Unlock@CTexture@@QAEXK@Z - -> strong/code
+DEF ?Unlock@CTexture_Methods@@QAEXK@Z strong/code -> -

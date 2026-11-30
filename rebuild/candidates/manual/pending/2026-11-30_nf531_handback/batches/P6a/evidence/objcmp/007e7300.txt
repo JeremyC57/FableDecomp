@@ -1,0 +1,6 @@
+graded False ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHH@Z -> ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ - -> pickany/code
+DEF ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@QAEXHHHHHHH@Z strong/code -> -
+DEF ?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z - -> strong/code
+UND __fltused - new

@@ -1,0 +1,20 @@
+== HEAD CScriptGameResourceObjectScriptedThingBase
+         0 | class CScriptGameResourceObjectScriptedThingBase
+         0 |   char[8] pad
+         8 |   P * fp
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CScriptGameResourceObjectScriptedThingBase
+         0 |   class CScriptGameResourceObjectBase (primary base)
+         0 |     class CBaseObject (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |       CBaseObjectPointer * IntelligentPointer
+         8 |   class CCountedPointer<class CScriptGameResourceObjectScriptedThingBase> PImp
+         8 |     class CScriptGameResourceObjectScriptedThingBase * Data
+        12 |     CCPPointerInfo * Info
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

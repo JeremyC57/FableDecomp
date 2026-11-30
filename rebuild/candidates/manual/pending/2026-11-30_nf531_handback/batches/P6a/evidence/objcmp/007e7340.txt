@@ -1,0 +1,5 @@
+graded False ?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@QAEDH@Z -> ?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ - -> pickany/code
+DEF ?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@QAEDH@Z strong/code -> -
+DEF ?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z - -> strong/code

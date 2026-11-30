@@ -1,0 +1,3 @@
+007e7330 CScriptGameResourceObjectScriptedThingBase::StopFollowingThing MATCH
+OK   007e7330 self   agree_pdb        ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+NAME_GATE PASS

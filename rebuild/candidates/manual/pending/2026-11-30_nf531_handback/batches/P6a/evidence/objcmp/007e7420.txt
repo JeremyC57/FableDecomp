@@ -1,0 +1,5 @@
+graded False ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@QAEXHHH@Z -> ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?Get@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QBEPAVCScriptGameResourceObjectScriptedThingBase@@XZ - -> pickany/code
+DEF ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@QAEXHHH@Z strong/code -> -
+DEF ?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z - -> strong/code

@@ -1,0 +1,1 @@
+Run note: batches/I1 and batches/I1b were graded as one run of four rows (work/I1, rv/work/h_I1 / g_I1 / cw_I1 / cn_I1); I1b (0x00478827) was split off afterwards because it rests on RULINGS_NEEDED NF531-1 (.drectve). Per-row files (objcmp/, pk/, name_gate/, layout/) carry the row address; link unit / control cover the four rows together (0 new duplicates).
