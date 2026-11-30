@@ -1,0 +1,1 @@
+EQ        EQ                 00b2ae60 a,b,o    pickany    128 leaf=y reach=y ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z

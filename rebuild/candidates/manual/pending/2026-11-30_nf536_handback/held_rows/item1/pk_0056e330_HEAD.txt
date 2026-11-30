@@ -1,0 +1,8 @@
+rc 0
+NCameraModesCSnapToPoint_CSnapToPoint_0056e330.cpp
+
+# leaf ??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@PBVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CIntelligentPointer@@QAE@PBVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     65 leaf=n reach=n ??0CCameraPointModeBase@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@PBVCThing@@@Z
+PROBEDONE

@@ -1,0 +1,3 @@
+00b38db0	CEngineInternalAttachedPrimitive	CEngineInternalAttachedPrimitive::UndoMatrixConversion
+00957750	CAIStateGroupBehaviourBase	CAIStateGroupBehaviourBase::UpdateFocusAttentionOnThingPassive
+00f25f10	CArenaCreatureDef	CArenaCreatureDef::operator=

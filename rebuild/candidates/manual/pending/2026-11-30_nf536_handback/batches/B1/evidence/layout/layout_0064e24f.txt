@@ -1,0 +1,74 @@
+== HEAD NPlayerGui::CDrawStamina
+         0 | class NPlayerGui::CDrawStamina
+         0 |   class NPlayerGui::CDrawBase (primary base)
+         0 |     (CDrawBase vftable pointer)
+         4 |     unsigned char[24] _body
+        28 |     class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        28 |       class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        28 |         class CEnginePrimitiveHandle * _M_start
+        32 |         class CEnginePrimitiveHandle * _M_finish
+        36 |         class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        36 |           class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        36 |           class CEnginePrimitiveHandle * _M_data
+        40 |   struct NPlayerGui::CRetailEmitterVector Effects
+        40 |     void * m_pFirst
+        44 |     void * m_pLast
+        48 |     void * m_pEnd
+        52 |   struct NPlayerGui::CRetailEmitterVector IncreaseEffects
+        52 |     void * m_pFirst
+        56 |     void * m_pLast
+        60 |     void * m_pEnd
+        64 |   long PreviousStamina
+        68 |   long PreviousMaxStamina
+        72 |   struct NPlayerGui::CFadeInFadeOutBase StaminaIncreaseFade
+        72 |     unsigned char[28] _body
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+
+== NEW
+         0 | class NPlayerGui::CDrawStamina
+         0 |   class NPlayerGui::CDrawBase (primary base)
+         0 |     (CDrawBase vftable pointer)
+         4 |     CPlayerGui * PlayerGui
+         8 |     CPlayerManager * PlayerManager
+        12 |     CWorld * World
+        16 |     CMainGameComponent * Component
+        20 |     CGraphicDataBank * Bank
+        24 |     _Bool Drawing
+        28 |     class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        28 |       class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        28 |         class CEnginePrimitiveHandle * _M_start
+        32 |         class CEnginePrimitiveHandle * _M_finish
+        36 |         class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        36 |           class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        36 |           class CEnginePrimitiveHandle * _M_data
+        40 |   class std::vector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > Effects
+        40 |     class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > (base)
+        40 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+        44 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+        48 |       class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+        48 |         class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+        48 |         class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+        52 |   class std::vector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > IncreaseEffects
+        52 |     class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > (base)
+        52 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+        56 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+        60 |       class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+        60 |         class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+        60 |         class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+        64 |   long PreviousStamina
+        68 |   long PreviousMaxStamina
+        72 |   class CFadeInFadeOutBase StaminaIncreaseFade
+        72 |     _Bool Active
+        73 |     unsigned char[3] _pad_0x01
+        76 |     float FadeInTime
+        80 |     float FadeOutTime
+        84 |     _Bool Closing
+        85 |     _Bool Opening
+        86 |     unsigned char[2] _pad_0x0e
+        88 |     float OpenTimer
+        92 |     float CloseTimer
+        96 |     unsigned char[4] ToColour
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+

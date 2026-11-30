@@ -1,0 +1,17 @@
+0044c503 rc=0 0044c503   HEADER_POLICY    -      CCombatAbilityAttackBase
+00453e2d rc=0 00453e2d   HEADER_POLICY    -      CCombatAbilityBlockDefBase
+006403a0 rc=0 006403a0   MATCH            PASS   AddMap
+0064e1e4 rc=0 0064e1e4   RELOCATION_MATCH PASS   CDrawHealth
+0064e24f rc=0 0064e24f   RELOCATION_MATCH PASS   CDrawStamina
+00950a30 rc=0 00950a30   HEADER_POLICY    -      ChooseIntoGroundState
+00957750 rc=0 00957750   HEADER_POLICY    -      TurnToFace
+009708a0 rc=0 009708a0   HEADER_POLICY    -      RemoveThingFromCoverList
+0097d980 rc=0 0097d980   HEADER_POLICY    -      AIAction_PumpCombatActions
+00a2e920 rc=0 00a2e920   HEADER_POLICY    -      GetDummyObject
+00a36e70 rc=0 00a36e70   HEADER_POLICY    -      C3DMeshObject
+00a5afa0 rc=0 00a5afa0   MATCH            PASS   Close
+00b2ae60 rc=0 00b2ae60   HEADER_POLICY    -      FindIndexInCompletedBank
+00b38db0 rc=0 00b38db0   HEADER_POLICY    -      RedoMatrixConversion
+00bd9c40 rc=0 00bd9c40   HEADER_POLICY    -      AllocVirtualAligned
+00f25f10 rc=0 00f25f10   HEADER_POLICY    -      Copy
+ALLDONE

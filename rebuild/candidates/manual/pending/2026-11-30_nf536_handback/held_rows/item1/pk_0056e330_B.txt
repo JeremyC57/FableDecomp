@@ -1,0 +1,12 @@
+rc 0
+0056e330_B.cpp
+
+# leaf ??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@PBVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CIntelligentPointer@@QAE@PBVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NEQ       NEQ                00a01c10 b,o      pickany      5 leaf=n reach=n ??1CIntelligentPointer@@QAE@XZ
+EQ        EQ                 0056e2d0 a2,b,c,o pickany     28 leaf=n reach=n ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+NOADDR    NOADDR                    - -        pickany     65 leaf=n reach=n ??0CCameraPointModeBase@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@PBVCThing@@@Z
+EQ        EQ                 0056e2f0 c,o      pickany     49 leaf=n reach=n ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+EQ        EQ                 0056e3e0 c,o      pickany     36 leaf=n reach=n ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+PROBEDONE

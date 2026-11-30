@@ -1,0 +1,73 @@
+== HEAD NPlayerGui::CDrawHealth
+         0 | class NPlayerGui::CDrawHealth
+         0 |   class NPlayerGui::CDrawBase (primary base)
+         0 |     (CDrawBase vftable pointer)
+         4 |     unsigned char[24] _body
+        28 |     class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        28 |       class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        28 |         class CEnginePrimitiveHandle * _M_start
+        32 |         class CEnginePrimitiveHandle * _M_finish
+        36 |         class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        36 |           class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        36 |           class CEnginePrimitiveHandle * _M_data
+        40 |   struct NPlayerGui::CRetailEmitterVector Effects
+        40 |     void * m_pFirst
+        44 |     void * m_pLast
+        48 |     void * m_pEnd
+        52 |   float PreviousHealth
+        56 |   struct NPlayerGui::CFadeInFadeOutBase HealthIncreaseFade
+        56 |     unsigned char[28] _body
+        84 |   float HealthReduction
+        88 |   float HealthReductionAlpha
+        92 |   float HealthFlashTimer
+        96 |   float LowHealthPulseScale
+       100 |   float LowHealthPulseDirection
+       104 |   long PreviousEffect
+           | [sizeof=108, align=4,
+           |  nvsize=108, nvalign=4]
+
+== NEW
+         0 | class NPlayerGui::CDrawHealth
+         0 |   class NPlayerGui::CDrawBase (primary base)
+         0 |     (CDrawBase vftable pointer)
+         4 |     CPlayerGui * PlayerGui
+         8 |     CPlayerManager * PlayerManager
+        12 |     CWorld * World
+        16 |     CMainGameComponent * Component
+        20 |     CGraphicDataBank * Bank
+        24 |     _Bool Drawing
+        28 |     class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        28 |       class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        28 |         class CEnginePrimitiveHandle * _M_start
+        32 |         class CEnginePrimitiveHandle * _M_finish
+        36 |         class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        36 |           class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        36 |           class CEnginePrimitiveHandle * _M_data
+        40 |   class std::vector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > Effects
+        40 |     class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > (base)
+        40 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+        44 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+        48 |       class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+        48 |         class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+        48 |         class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+        52 |   float PreviousHealth
+        56 |   class CFadeInFadeOutBase HealthIncreaseFade
+        56 |     _Bool Active
+        57 |     unsigned char[3] _pad_0x01
+        60 |     float FadeInTime
+        64 |     float FadeOutTime
+        68 |     _Bool Closing
+        69 |     _Bool Opening
+        70 |     unsigned char[2] _pad_0x0e
+        72 |     float OpenTimer
+        76 |     float CloseTimer
+        80 |     unsigned char[4] ToColour
+        84 |   float HealthReduction
+        88 |   float HealthReductionAlpha
+        92 |   float HealthFlashTimer
+        96 |   float LowHealthPulseScale
+       100 |   float LowHealthPulseDirection
+       104 |   long PreviousEffect
+           | [sizeof=108, align=4,
+           |  nvsize=108, nvalign=4]
+

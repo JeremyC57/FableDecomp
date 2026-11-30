@@ -1,0 +1,4 @@
+graded False ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@QAEXPAVCThing@@@Z -> ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 143 143
+DEF ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z - -> strong/code
+DEF ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@QAEXPAVCThing@@@Z strong/code -> -

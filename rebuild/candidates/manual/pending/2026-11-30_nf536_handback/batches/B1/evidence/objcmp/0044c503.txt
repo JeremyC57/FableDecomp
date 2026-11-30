@@ -1,0 +1,4 @@
+graded False ??0CCombatAbilityAttackBase@@QAE@J@Z -> ??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z
+leaf_raw_equal True leaf_masked_equal True 32 32
+DEF ??0CCombatAbilityAttackBase@@QAE@J@Z strong/code -> -
+DEF ??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z - -> strong/code

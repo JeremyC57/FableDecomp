@@ -1,0 +1,4 @@
+graded False ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@QAEJXZ -> ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ
+leaf_raw_equal True leaf_masked_equal True 239 239
+DEF ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ - -> strong/code
+DEF ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@QAEJXZ strong/code -> -

@@ -1,0 +1,9 @@
+00a2e920 C3DMeshStats::GetDummyObject RELOCATION_MATCH
+OK   00a2e920 self   agree_pdb        ?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z
+DEBT 00a31790 +c     split_unknown    ?LowerBound@CDummyObjectMap@@QBEPAUSDummyObjectEntry@@ABK@Z   [landed: ?LowerBound@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@ABK@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DDummyObject: #include "engine/C3DDummyObject.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshStats: #include "engine/C3DMeshStats.h"
+FAIL LOCAL_CLASS SDummyObjectEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDummyObjectMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

@@ -1,0 +1,3 @@
+00651a7e          U ?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z
+00652f0a          U ?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z
+0065431d          U ?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z

@@ -1,0 +1,8 @@
+graded False ?GetDummyObject@C3DMeshStats@@QAEPAVC3DDummyObject@@KK@Z -> ?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z
+leaf_raw_equal True leaf_masked_equal True 59 59
+DEF ?End@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@XZ pickany/code -> -
+DEF ?End@CDummyObjectMap@@QBEPAUSDummyObjectEntry@@XZ - -> pickany/code
+DEF ?GetDummyObject@C3DMeshStats@@QAEPAVC3DDummyObject@@KK@Z strong/code -> -
+DEF ?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z - -> strong/code
+UND ?LowerBound@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@ABK@Z head -
+UND ?LowerBound@CDummyObjectMap@@QBEPAUSDummyObjectEntry@@ABK@Z - new

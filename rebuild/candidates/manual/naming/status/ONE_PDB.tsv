@@ -6444,6 +6444,7 @@ address	set	witnessed_by_other_row	symbol
 00f25b70	fablewin	y	??1?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAE@XZ
 00f25ca0	fablewin	n	?GetSizeofClass@CArenaWaveDef@@UAEKXZ
 00f25dd0	fablewin	y	??0CArenaCreatureDef@@QAE@ABV0@@Z
+00f25f10	fablewin	y	??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z
 00f25f60	fablewin	y	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
 00f263d0	fablewin	y	??0CArenaCreatureDef@@QAE@XZ
 00f26e20	fablewin	y	??1?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@XZ

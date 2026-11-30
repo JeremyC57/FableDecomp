@@ -1,0 +1,11 @@
+00a36e70 C3DMeshObject::C3DMeshObject RELOCATION_MATCH
+OK   0099a2d0 +4     split_fixable    ??0CBaseClass@@QAE@XZ   [landed: ??0CBase@N_0099a2d0@@QAE@XZ,??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ,??0CBaseClass@NFoot008f7bd0@@QAE@XZ,??0CBaseNative@@QAE@XZ]
+OK   00a357b0 +3e    agree_pdb        ?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z
+OK   00a36010 +28    agree_pdb        ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z
+FAIL 00a36e70 self   split_fixable    ??0C3DMeshObject@@QAE@PAVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z   [landed: ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z]
+OK   01239860 +10    agree_pdb        ??_7C3DMeshObject@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshObject: #include "engine/C3DMeshObject.h"
+NAME_GATE FAIL (5)

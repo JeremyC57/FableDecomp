@@ -1,4 +1,9 @@
-// CAIStateGroupBehaviourBase::TurnToFace() -- one look-at-thing step at PTargetThing; true once facing it.
+// CAIStateGroupBehaviourBase::UpdateFocusAttentionOnThingPassive() -- one look-at-thing step at PTargetThing; true once facing it.
+// Leaf: ?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ
+// Naming (NF536, 2026-11-30): Ego_r.pdb / FableWin.pdb ?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ (protected), the spelling
+//   the landed 0x009578A0 binds here; engine/CAIStateGroupBehaviourBase.h declares it `protected: bool UpdateFocusAttentionOnThingPassive();`
+//   (NF533-1: the header's declaration mangles to the new self; the row-local model is respelled: name and access). The body (one look-at step at
+//   PTargetThing, true once facing it) is the passive focus update. Was self ?TurnToFace@CAIStateGroupBehaviourBase@@QAE_NXZ (a descriptive name).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00957750, length 63 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem
 // @ 0x00A01B90 (the by-value CIntelligentPointer<const CThing> argument, vtable 0x01237F1C, copy-constructed in
@@ -40,10 +45,11 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroupBehaviourBase : CAIStateGroupBase {
     CIntelligentPointer<const CThing> PTargetThing; // +0x14
-    bool TurnToFace();
+protected:
+    bool UpdateFocusAttentionOnThingPassive();
 };
 
-bool CAIStateGroupBehaviourBase::TurnToFace()
+bool CAIStateGroupBehaviourBase::UpdateFocusAttentionOnThingPassive()
 {
     return AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PTargetThing, 0x23, 0.0027777f) == 2 ? true : false;
 }

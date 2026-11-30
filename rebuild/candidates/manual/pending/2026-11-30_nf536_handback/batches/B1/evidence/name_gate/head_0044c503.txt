@@ -1,0 +1,10 @@
+0044c503 CCombatAbilityAttackBase::CCombatAbilityAttackBase RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+DEBT 0044c47b +16    agree_unverified ??0CCombatAbilityMeleeAttackData@@QAE@J@Z
+FAIL 0044c503 self   split_fixable    ??0CCombatAbilityAttackBase@@QAE@J@Z   [landed: ??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z]
+OK   012324d4 +11    agree_pdb        ??_7CCombatAbilityAttackBase@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CSubDefClassBase: #include "engine/CSubDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatAbilityData: #include "engine/CCombatAbilityData.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatAbilityMeleeAttackData: #include "engine/CCombatAbilityMeleeAttackData.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatAbilityAttackBase: #include "engine/CCombatAbilityAttackBase.h"
+NAME_GATE FAIL (5)

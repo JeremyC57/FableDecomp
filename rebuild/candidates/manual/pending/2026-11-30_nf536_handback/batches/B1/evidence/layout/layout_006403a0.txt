@@ -1,0 +1,26 @@
+== HEAD CEngineManager
+         0 | class CEngineManager
+         0 |   unsigned char[4] _pad
+         4 |   SComponentNode * m_pComponents
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CEngineManager
+         0 |   class CTBaseSingleton<class CEngineManager> (primary base)
+         0 |     (CTBaseSingleton vftable pointer)
+         4 |   class std::list<class CIEngine *> Engines
+         4 |     class std::_List_base<class CIEngine *, class std::allocator<class CIEngine *> > (base)
+         4 |       class std::_STLP_alloc_proxy<struct std::_List_node<class CIEngine *> *, struct std::_List_node<class CIEngine *>, class std::allocator<struct std::_List_node<class CIEngine *> > > _M_node
+         4 |         class std::allocator<struct std::_List_node<class CIEngine *> > (base) (empty)
+         4 |         struct std::_List_node<class CIEngine *> * _M_data
+         8 |   class std::vector<class C2DBoxI> ChangedAreas
+         8 |     class std::_Vector_base<class C2DBoxI, class std::allocator<class C2DBoxI> > (base)
+         8 |       class C2DBoxI * _M_start
+        12 |       class C2DBoxI * _M_finish
+        16 |       class std::_STLP_alloc_proxy<class C2DBoxI *, class C2DBoxI, class std::allocator<class C2DBoxI> > _M_end_of_storage
+        16 |         class std::allocator<class C2DBoxI> (base) (empty)
+        16 |         class C2DBoxI * _M_data
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

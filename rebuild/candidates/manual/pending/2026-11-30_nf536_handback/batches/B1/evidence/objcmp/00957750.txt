@@ -1,0 +1,4 @@
+graded False ?TurnToFace@CAIStateGroupBehaviourBase@@QAE_NXZ -> ?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 63 63
+DEF ?TurnToFace@CAIStateGroupBehaviourBase@@QAE_NXZ strong/code -> -
+DEF ?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ - -> strong/code

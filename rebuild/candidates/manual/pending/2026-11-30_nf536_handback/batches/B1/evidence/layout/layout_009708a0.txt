@@ -1,0 +1,48 @@
+== HEAD CAIStateGroup_CreatureUseCoverBase
+         0 | struct CAIStateGroup_CreatureUseCoverBase
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     void * PBrain
+         8 |     long ScriptAIPriority
+        12 |     void * Name_PStringData
+        16 |     unsigned char Terminated
+        17 |     unsigned char Priority
+        18 |     unsigned char Enabled
+        19 |     unsigned char _pad_0x13
+        20 |   unsigned char[8] _pad_0x14
+        28 |   _Bool HasDiveAnim
+        29 |   _Bool HasJumpOutAnims
+        30 |   _Bool TimingCritical
+        31 |   unsigned char _pad_0x1f
+        32 |   unsigned char[8] PCoverThing
+        40 |   struct CCoverThingVector CoverList
+        40 |     CIntelligentPointerThing * _M_start
+        44 |     CIntelligentPointerThing * _M_finish
+        48 |     CIntelligentPointerThing * _M_end_of_storage
+           | [sizeof=52, align=4,
+           |  nvsize=52, nvalign=4]
+
+== NEW
+         0 | struct CAIStateGroup_CreatureUseCoverBase
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     void * PBrain
+         8 |     long ScriptAIPriority
+        12 |     void * Name_PStringData
+        16 |     unsigned char Terminated
+        17 |     unsigned char Priority
+        18 |     unsigned char Enabled
+        19 |     unsigned char _pad_0x13
+        20 |   unsigned char[8] _pad_0x14
+        28 |   _Bool HasDiveAnim
+        29 |   _Bool HasJumpOutAnims
+        30 |   _Bool TimingCritical
+        31 |   unsigned char _pad_0x1f
+        32 |   unsigned char[8] PCoverThing
+        40 |   struct CCoverThingVector CoverList
+        40 |     CIntelligentPointerThing * _M_start
+        44 |     CIntelligentPointerThing * _M_finish
+        48 |     CIntelligentPointerThing * _M_end_of_storage
+           | [sizeof=52, align=4,
+           |  nvsize=52, nvalign=4]
+

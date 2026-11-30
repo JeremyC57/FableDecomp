@@ -1,0 +1,4 @@
+graded False ?Clear@CCachedFile@@QAEXXZ -> ?Close@CCachedFile@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 9 9
+DEF ?Clear@CCachedFile@@QAEXXZ strong/code -> -
+DEF ?Close@CCachedFile@@UAEXXZ - -> strong/code

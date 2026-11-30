@@ -1,0 +1,4 @@
+00a5afa0 CCachedFile::Close MATCH
+FAIL 00a5afa0 self   split_fixable    ?Clear@CCachedFile@@QAEXXZ   [landed: ?Close@CCachedFile@@UAEXXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CCachedFile: #include "engine/CCachedFile.h"
+NAME_GATE FAIL (2)

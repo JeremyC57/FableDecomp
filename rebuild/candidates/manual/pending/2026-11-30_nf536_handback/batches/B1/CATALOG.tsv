@@ -1,0 +1,4 @@
+address	catalog_name	module	note
+00b38db0	CEngineInternalAttachedPrimitive::UndoMatrixConversion	CEngineInternalAttachedPrimitive	was CEngineInternalAttachedPrimitive::RedoMatrixConversion (the twin 0x00B38E30 is Redo): Ego_r / FableWin ?UndoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z, bound here by 0x00B396E0
+00957750	CAIStateGroupBehaviourBase::UpdateFocusAttentionOnThingPassive	CAIStateGroupBehaviourBase	was CAIStateGroupBehaviourBase::TurnToFace (descriptive): Ego_r / FableWin ?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ, bound here by 0x009578A0
+00f25f10	CArenaCreatureDef::operator=	CArenaCreatureDef	was CArenaCreatureDef::Copy: FableWin ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z (one PDB set), bound here by 0x00F26500

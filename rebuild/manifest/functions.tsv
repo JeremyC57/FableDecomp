@@ -32337,7 +32337,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009575c0	IsRunnable	CAIStateGroup_MinionBehaviourGreetCreature	__thiscall	bool	1	CAIStateGroup_MinionBehaviourGreetCreature *	1	yes	accepted									
 009576c0	OnActivate	CAIStateGroupBehaviourBase	__thiscall	void	1	CAIStateGroupBehaviourBase *	1	yes	accepted									
 009576d0	IsTargetSeenWithinCloseRange	CAIStateGroupBehaviourBase	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
-00957750	TurnToFace	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
+00957750	UpdateFocusAttentionOnThingPassive	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroup_OpinionReactionRoot *	1	yes	accepted									
 00957790	Cleanup	CAIStateGroupBehaviourBase	__thiscall	void	1	CAIStateGroupBehaviourBase *	1	yes	accepted									
 009577e0	IsRunnable	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroupBehaviourBase *	1	yes	accepted									
 009578a0	UpdateFocusAttentionOnThingActive	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroupBehaviourBase *	1	yes	accepted									
@@ -41305,7 +41305,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b38cb0	PeekSceneFilterFlags	CEnginePrimitiveRenderer	__thiscall	ulong	1	CEnginePrimitiveRenderer *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CEnginePrimitiveRenderer_PeekSceneFilterFlags_00b38cb0.cpp
 00b38cc0	Override_00b38d10	_unattributed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00b38d10	`scalar deleting destructor'	CEnginePrimitiveRenderer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CLandscapeBackgroundPatch_vectordeletingdestructor_00b38d10.cpp
-00b38db0	RedoMatrixConversion	CEngineInternalAttachedPrimitive	__thiscall	void	2	CEngineInternalAttachedPrimitive *,CMatrix3x4 *	1	yes	accepted									
+00b38db0	UndoMatrixConversion	CEngineInternalAttachedPrimitive	__thiscall	void	2	CEngineInternalAttachedPrimitive *,CMatrix3x4 *	1	yes	accepted									
 00b38e30	RedoMatrixConversion	CEngineInternalAttachedPrimitive	__thiscall	void	2	CEngineInternalAttachedPrimitive *,CMatrix3x4 *	1	yes	accepted									
 00b38ed0	IsVisible	CEnginePrimitiveAttachmentManager	__thiscall	bool	4	CEnginePrimitiveAttachmentManager *,C3DBoundingSphere *,float,CArray<CEngineCamera*> *	1	yes	accepted									
 00b39080	GetParentTransformAnimatedMesh	CEngineInternalAttachedPrimitive	__thiscall	bool	3	CEngineInternalAttachedPrimitive *,CMatrix3x4 *,float	1	yes	accepted									
@@ -55231,7 +55231,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f25e40	~CArenaCreatureDef	CArenaCreatureDef	__thiscall	void	1	CAIStateGroup_HoverHornetQueen *	1	yes	accepted									
 00f25e70	Transfer	CArenaCreatureDef	unknown	undefined	0		0			discovered	gapscan							
 00f25f00	Copy	CArenaCreatureDef	unknown	undefined	0		0			discovered	gapscan							
-00f25f10	Copy	CArenaCreatureDef	__thiscall	void	2	CArenaCreatureDef *,CDefClassBase *	1	yes	accepted									
+00f25f10	operator=	CArenaCreatureDef	__thiscall	void	2	CArenaCreatureDef *,CDefClassBase *	1	yes	accepted									
 00f25f50	Copy	CArenaWaveDef	unknown	undefined	0		0			discovered	gapscan							
 00f25f60	operator=	CArenaWaveDef	__thiscall	CParentDefClassBase *	2	CParentDefClassBase *,CParentDefClassBase *	1	yes	accepted									
 00f25f90	operator=	std::vector<CArenaCreatureDef, std::allocator<CArenaCreatureDef>>	unknown	undefined	0		0	yes	accepted									

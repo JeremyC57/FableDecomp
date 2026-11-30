@@ -1,0 +1,34 @@
+== HEAD C3DMeshObject
+         0 | class C3DMeshObject
+         0 |   class CBaseClass (primary base)
+         0 |     (CBaseClass vftable pointer)
+         4 |   C3DMeshInfo * MeshInfo
+         8 |   struct CCountedPointer Mesh
+         8 |     void * m_pObject
+        12 |     void * m_pCount
+        16 |   class CMatrix3x4 PositionMatrix
+        16 |     float[12] m
+        64 |   _Bool InversePositionMatrixSetup
+        68 |   class CMatrix3x4 InversePositionMatrix
+        68 |     float[12] m
+       116 |   float Scale
+           | [sizeof=120, align=4,
+           |  nvsize=120, nvalign=4]
+
+== NEW
+         0 | class C3DMeshObject
+         0 |   class CBaseClass (primary base)
+         0 |     (CBaseClass vftable pointer)
+         4 |   C3DMeshInfo * MeshInfo
+         8 |   struct CCountedPointer Mesh
+         8 |     void * m_pObject
+        12 |     void * m_pCount
+        16 |   class CMatrix3x4 PositionMatrix
+        16 |     float[12] m
+        64 |   _Bool InversePositionMatrixSetup
+        68 |   class CMatrix3x4 InversePositionMatrix
+        68 |     float[12] m
+       116 |   float Scale
+           | [sizeof=120, align=4,
+           |  nvsize=120, nvalign=4]
+

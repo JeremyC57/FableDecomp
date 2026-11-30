@@ -1,0 +1,10 @@
+00453e2d CCombatAbilityBlockDefBase::CCombatAbilityBlockDefBase RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+DEBT 00453de0 +1a    agree_unverified ??0CCombatAbilityBlockingData_Calls@@QAE@JJ@Z
+FAIL 00453e2d self   split_fixable    ??0CCombatAbilityBlockDefBase@@QAE@JJ@Z   [landed: ??0CCombatAbilityBlockDefBase@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z]
+OK   01232e04 +15    agree_pdb        ??_7CCombatAbilityBlockDefBase@@6B@
+FAIL RELOC_NAME: ??0CCombatAbilityBlockingData_Calls@@QAE@JJ@Z -> 00453de0 labelled 'CCombatAbilityBlockingData::CCombatAbilityBlockingData'
+FAIL SHARED_HEADER_AVAILABLE (row) CSubDefClassBase: #include "engine/CSubDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatAbilityBlockDefBase: #include "engine/CCombatAbilityBlockDefBase.h"
+FAIL LOCAL_CLASS CCombatAbilityBlockingData_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

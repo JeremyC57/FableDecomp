@@ -1,0 +1,34 @@
+00950a30 CAIStateGroup_JackDragon::ChooseIntoGroundState RELOCATION_MATCH
+FAIL 0040f020 +44    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00497890 +93    split_fixable    ?GFROR13@@YIJK@Z   [landed: ?GFROR13@@YIKK@Z]
+OK   0049d810 +7c    split_fixable    ?GetWorldSeed@CWorld@@QBEPAKXZ   [landed: ?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ]
+OK   007aed10 +65    agree_pdb        ?GetBossPhase@CTCBoss@@QBEJXZ
+FAIL 008e3300 +1f    split_fixable    ?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z   [landed: ??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z]
+OK   008fcfc0 +75    agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+FAIL 00950a30 self   split_fixable    ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@QAEJXZ   [landed: ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFilter_Bind2: #include "engine/CFilter_Bind2.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFilter_Bind3: #include "engine/CFilter_Bind3.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_JackDragon: #include "engine/CAIStateGroup_JackDragon.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBoss: #include "engine/CTCBoss.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIntelligentPointerThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMessageEventFilter_IsOfType: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMessageEventFilter_HasExtraData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMessageEventFilter_IsForThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMessageEventFilter_IsOriginatedByThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroupBaseW: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRefCounted: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefPointerBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSubDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingAICreatureDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWorldSeed: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (28)

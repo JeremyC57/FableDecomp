@@ -1,0 +1,1 @@
+B1 evidence: drectve.txt, gained.txt, rederive.txt, layout/, vland/ and name_gate/SUMMARY.txt are from run 1 (16 rows) and also list 0x00B2AE60, held after the binder census (held_rows/b1_00b2ae60). link/ and tracker/ are run 2 (15 rows); run 1's are in */run1_16rows.

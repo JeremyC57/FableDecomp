@@ -1,0 +1,82 @@
+== HEAD CAIStateGroup_JackDragon
+         0 | struct CAIStateGroup_JackDragon
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     CAIBrain * PBrain
+         8 |     long ScriptAIPriority
+        12 |     void * Name_PStringData
+        16 |     unsigned char Terminated
+        17 |     unsigned char Priority
+        18 |     unsigned char Enabled
+        19 |     unsigned char _pad_0x13
+        20 |   struct CBaseIntelligentPointer PEnemy
+        20 |     (CBaseIntelligentPointer vftable pointer)
+        24 |     CThing * m_pItem
+        28 |   struct CBaseIntelligentPointer PLandedMarker
+        28 |     (CBaseIntelligentPointer vftable pointer)
+        32 |     CThing * m_pItem
+        36 |   struct CBaseIntelligentPointer PHoverMarker1
+        36 |     (CBaseIntelligentPointer vftable pointer)
+        40 |     CThing * m_pItem
+        44 |   struct CBaseIntelligentPointer PHoverMarker2
+        44 |     (CBaseIntelligentPointer vftable pointer)
+        48 |     CThing * m_pItem
+        52 |   struct CBaseIntelligentPointer PStrafeMarker1
+        52 |     (CBaseIntelligentPointer vftable pointer)
+        56 |     CThing * m_pItem
+        60 |   struct CBaseIntelligentPointer PStrafeMarker2
+        60 |     (CBaseIntelligentPointer vftable pointer)
+        64 |     CThing * m_pItem
+        68 |   struct CBaseIntelligentPointer PInvisibleBodgeCreature
+        68 |     (CBaseIntelligentPointer vftable pointer)
+        72 |     CThing * m_pItem
+        76 |   long FrameOfLastSlam
+        80 |   long FrameWhenLastInRange
+        84 |   long FrameWhenLanded
+        88 |   long FramesInSnapRange
+        92 |   long CurrentState
+        96 |   long GoLeft
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+
+== NEW
+         0 | struct CAIStateGroup_JackDragon
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     CAIBrain * PBrain
+         8 |     long ScriptAIPriority
+        12 |     void * Name_PStringData
+        16 |     unsigned char Terminated
+        17 |     unsigned char Priority
+        18 |     unsigned char Enabled
+        19 |     unsigned char _pad_0x13
+        20 |   struct CBaseIntelligentPointer PEnemy
+        20 |     (CBaseIntelligentPointer vftable pointer)
+        24 |     CThing * m_pItem
+        28 |   struct CBaseIntelligentPointer PLandedMarker
+        28 |     (CBaseIntelligentPointer vftable pointer)
+        32 |     CThing * m_pItem
+        36 |   struct CBaseIntelligentPointer PHoverMarker1
+        36 |     (CBaseIntelligentPointer vftable pointer)
+        40 |     CThing * m_pItem
+        44 |   struct CBaseIntelligentPointer PHoverMarker2
+        44 |     (CBaseIntelligentPointer vftable pointer)
+        48 |     CThing * m_pItem
+        52 |   struct CBaseIntelligentPointer PStrafeMarker1
+        52 |     (CBaseIntelligentPointer vftable pointer)
+        56 |     CThing * m_pItem
+        60 |   struct CBaseIntelligentPointer PStrafeMarker2
+        60 |     (CBaseIntelligentPointer vftable pointer)
+        64 |     CThing * m_pItem
+        68 |   struct CBaseIntelligentPointer PInvisibleBodgeCreature
+        68 |     (CBaseIntelligentPointer vftable pointer)
+        72 |     CThing * m_pItem
+        76 |   long FrameOfLastSlam
+        80 |   long FrameWhenLastInRange
+        84 |   long FrameWhenLanded
+        88 |   long FramesInSnapRange
+        92 |   long CurrentState
+        96 |   long GoLeft
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+

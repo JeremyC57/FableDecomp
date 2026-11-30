@@ -1,0 +1,2 @@
+# leaf ?GetDummyObject@C3DMeshStats@@QAEPAVC3DDummyObject@@KK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?End@CDummyObjectMap@@QAEPAUSDummyObjectEntry@@XZ

@@ -1,0 +1,2 @@
+# leaf ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJJPAVCMovableResource@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ?Allocate@CMemoryAllocator@@SIPAXKK@Z

@@ -1,0 +1,4 @@
+graded False ??0C3DMeshObject@@QAE@PAVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z -> ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
+leaf_raw_equal True leaf_masked_equal True 72 72
+DEF ??0C3DMeshObject@@QAE@PAVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z strong/code -> -
+DEF ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z - -> strong/code

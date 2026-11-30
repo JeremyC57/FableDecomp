@@ -1,0 +1,3 @@
+00761f40 BAD bad=1 debt=0 gained_noaddr_notes=27
+    gained not-EQ at address ??_GCShape@NShape@@UAEPAXI@Z 00764fc0
+TOTAL_BAD 1

@@ -1,4 +1,8 @@
 // CArenaCreatureDef::Copy(const CArenaCreatureDef&) -- copy assignment: the 0x28-byte def base is copied by its own
+// Leaf: ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z
+// Naming (NF536, 2026-11-30): FableWin.pdb ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z (one PDB set; the landed 0x00F26500 binds it here): the copy assignment
+//   operator, not a Copy member (the class's Copy is the virtual slot 19 ?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z 0x00F25F00).
+//   engine/CArenaCreatureDef.h declares no operator=, so the row-local model is respelled (NF533-1). Was self ?Copy@CArenaCreatureDef@@QAEAAV1@ABV1@@Z.
 // out-of-line Copy, then CreatureType, NumCreatures, HUDType and DeathScore memberwise; returns *this.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F25F10, length 57 bytes.
 // Callees: CDefBase::Copy 0x00431F10 (the base assignment, labelled CThingBuildingDef::operator= by propagation),
@@ -19,13 +23,13 @@ class CArenaCreatureDef : public CDefClassBase { public:
     long NumCreatures;                                   // +0x2c
     CCharString HUDType;                                 // +0x30
     long DeathScore;                                     // +0x34
-    CArenaCreatureDef& Copy(const CArenaCreatureDef& o);
+    CArenaCreatureDef& operator=(const CArenaCreatureDef& o);
     virtual void Transfer(CPersistContext& context);         // slot 18 0x00F25E70
     virtual void Copy(const CDefClassBase* other);           // slot 19 0x00F25F00
     virtual unsigned long GetSizeofClass();                  // slot 20 0x00F25E10
 };
 
-CArenaCreatureDef& CArenaCreatureDef::Copy(const CArenaCreatureDef& o)
+CArenaCreatureDef& CArenaCreatureDef::operator=(const CArenaCreatureDef& o)
 {
     CDefClassBase::operator=((const CDefClassBase&)(o));
     CreatureType = o.CreatureType;

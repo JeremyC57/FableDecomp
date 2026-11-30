@@ -1,0 +1,4 @@
+batch	line	tag	address	action	note
+B1	-	T3_PORT_QUEUE / HEADER_QUEUE / HOLDS	-	none	no T3_PORT_QUEUE, HEADER_QUEUE or HOLDS line names any of the 15 B1 addresses (or 0x00657037) in any column (grep by address, 2494821bee)
+R1	141	HOLDS	0x00761F40	none	HOLDS.tsv line 141 (NF532 I1 / NF532-4, closed by NF534) names 0x00761F40 only as the target of 0x007624E0 binding; R1 gives that spelling its definer, nothing to pull
+-	1391	T3_PORT_QUEUE (nf313)	0x0056E330	none	nf313 0x0084E420 port line names 0x0056E330 in its reason column; 0x0056E330 is held (F536-1 / F536-2), not edited

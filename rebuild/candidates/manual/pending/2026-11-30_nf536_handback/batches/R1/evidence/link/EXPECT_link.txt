@@ -1,0 +1,6 @@
+NF536 R1 definer link (RHP8-6 / R504-8), stated before the run:
+- unit: X (the NShape emitters 0x00761BD0, 0x00762440, 0x00762480, 0x00762AB0, 0x00764F70, 0x00764FC0, 0x00765050, 0x00765080, 0x007650D0, 0x00765370,
+  binder 0x007624E0, + definers of gained self names) + HEAD v X + new. Expected: 0 duplicates added (the new strong leaf
+  ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@...@Z is defined by no landed object today: 0x007624E0 declares it only, and NF534 removed
+  0x007650D0's harness copy; the gained ??_GCShape / ??_GCTrack / vector copies are pick-any).
+- control: X + new v X + new + a byte copy of 0x00761F40's new object. Expected: exactly +1 duplicate, the strong ctor leaf.

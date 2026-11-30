@@ -1,0 +1,5 @@
+00b38db0 CEngineInternalAttachedPrimitive::RedoMatrixConversion RELOCATION_MATCH
+OK   00b38db0 self   agree_pdb        ?UndoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalAttachedPrimitive: #include "engine/CEngineInternalAttachedPrimitive.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,4 @@
+graded False ??0CCombatAbilityBlockDefBase@@QAE@JJ@Z -> ??0CCombatAbilityBlockDefBase@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ??0CCombatAbilityBlockDefBase@@QAE@JJ@Z strong/code -> -
+DEF ??0CCombatAbilityBlockDefBase@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z - -> strong/code

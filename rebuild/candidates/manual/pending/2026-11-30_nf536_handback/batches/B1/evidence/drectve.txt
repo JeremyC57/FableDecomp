@@ -1,0 +1,16 @@
+0044c503 drectve EQUAL
+00453e2d drectve EQUAL
+006403a0 drectve EQUAL
+0064e1e4 drectve EQUAL
+0064e24f drectve EQUAL
+00950a30 drectve EQUAL
+00957750 drectve EQUAL
+009708a0 drectve EQUAL
+0097d980 drectve EQUAL
+00a2e920 drectve EQUAL
+00a36e70 drectve EQUAL
+00a5afa0 drectve EQUAL
+00b2ae60 drectve EQUAL
+00b38db0 drectve EQUAL
+00bd9c40 drectve EQUAL
+00f25f10 drectve EQUAL

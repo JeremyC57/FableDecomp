@@ -1,0 +1,54 @@
+== HEAD CArenaCreatureDef
+         0 | class CArenaCreatureDef
+         0 |   class CDefClassBase (primary base)
+         0 |     class CDefPointeeBase (primary base)
+         0 |       class CResource (primary base)
+         0 |         class CIVCountedPointeeBase (primary base)
+         0 |           (CIVCountedPointeeBase vftable pointer)
+         4 |           unsigned long IVRefCount
+         8 |         CResourceList * ResourceList
+        12 |         CResource * PrevResource
+        16 |         CResource * NextResource
+        20 |         unsigned long ResourceSize
+        24 |         unsigned long LastUsedFrame
+        28 |     CDefinitionManager * PDefManager
+        32 |     unsigned long GlobalIndex
+    36:0-0 |     unsigned char Setup
+    36:1-1 |     unsigned char Template
+    36:2-2 |     unsigned char DefaultValsApplied
+        40 |   class CCharString CreatureType
+        40 |     void * PStringData
+        44 |   long NumCreatures
+        48 |   class CCharString HUDType
+        48 |     void * PStringData
+        52 |   long DeathScore
+           | [sizeof=56, align=4,
+           |  nvsize=56, nvalign=4]
+
+== NEW
+         0 | class CArenaCreatureDef
+         0 |   class CDefClassBase (primary base)
+         0 |     class CDefPointeeBase (primary base)
+         0 |       class CResource (primary base)
+         0 |         class CIVCountedPointeeBase (primary base)
+         0 |           (CIVCountedPointeeBase vftable pointer)
+         4 |           unsigned long IVRefCount
+         8 |         CResourceList * ResourceList
+        12 |         CResource * PrevResource
+        16 |         CResource * NextResource
+        20 |         unsigned long ResourceSize
+        24 |         unsigned long LastUsedFrame
+        28 |     CDefinitionManager * PDefManager
+        32 |     unsigned long GlobalIndex
+    36:0-0 |     unsigned char Setup
+    36:1-1 |     unsigned char Template
+    36:2-2 |     unsigned char DefaultValsApplied
+        40 |   class CCharString CreatureType
+        40 |     void * PStringData
+        44 |   long NumCreatures
+        48 |   class CCharString HUDType
+        48 |     void * PStringData
+        52 |   long DeathScore
+           | [sizeof=56, align=4,
+           |  nvsize=56, nvalign=4]
+

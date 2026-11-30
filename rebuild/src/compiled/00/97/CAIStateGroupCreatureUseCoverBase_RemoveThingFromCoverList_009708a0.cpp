@@ -1,4 +1,9 @@
-// CAIStateGroup_CreatureUseCoverBase::RemoveThingFromCoverList(CThing* thing) -- erases every cover-list entry that points at the thing
+// CAIStateGroup_CreatureUseCoverBase::RemoveThingFromCoverList(const CThing* thing) -- erases every cover-list entry that points at the thing
+// Leaf: ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z
+// Naming (NF536, 2026-11-30): Ego_r.pdb / FableWin.pdb ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z (protected, a const
+//   CThing*); engine/CAIStateGroup_CreatureUseCoverBase.h declares `void RemoveThingFromCoverList(const CThing* thing);` protected (NF533-1: the header's
+//   declaration mangles to the new self; the row-local model is respelled: access and a parameter qualifier; the thing is only compared).
+//   Was self ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@QAEXPAVCThing@@@Z.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009708A0, length 141 bytes (+ int3 padding), `ret 4`.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, ::SetPItem @ 0x00A01B90, the element's virtual
@@ -70,10 +75,11 @@ struct CAIStateGroup_CreatureUseCoverBase : CAIStateGroupBase {
     unsigned char _pad_0x1f;
     unsigned char PCoverThing[8];                   // +0x20 CIntelligentPointer<CThing>
     CCoverThingVector CoverList;                    // +0x28
-    void RemoveThingFromCoverList(CThing* thing);
+protected:
+    void RemoveThingFromCoverList(const CThing* thing);
 };
 
-void CAIStateGroup_CreatureUseCoverBase::RemoveThingFromCoverList(CThing* thing)
+void CAIStateGroup_CreatureUseCoverBase::RemoveThingFromCoverList(const CThing* thing)
 {
     for (CIntelligentPointerThing* it = CoverList.begin(); it != CoverList.end(); ) {
         if (((CThing*)it->GetPItem()) == thing)

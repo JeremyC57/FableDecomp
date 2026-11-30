@@ -1,0 +1,17 @@
+# leaf ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?DecRef@CRefCounted@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?Release@CDefBase@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??1CDefPointerBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0CDefPointer@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??0CDefPointer@@QAE@ABUCDefPointerBase@@@Z
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??1CDefPointer@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??4CDefPointer@@QAEAAU0@ABU0@@Z
+EQ        EQ                 008e3300 a,b,o    strong     182 leaf=y reach=y ?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z
+NOADDR    NOADDR                    - -        pickany     47 leaf=n reach=n ?WorldRandomRange@@YAKAAKK@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ        EQ                 0040f020 a,b      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ        EQ                 006804c0 c,o      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@J@Z

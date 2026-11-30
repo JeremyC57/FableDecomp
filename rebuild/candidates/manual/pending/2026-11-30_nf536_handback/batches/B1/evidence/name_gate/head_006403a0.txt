@@ -1,0 +1,6 @@
+006403a0 CEngineManager::AddMap MATCH
+FAIL 006403a0 self   split_fixable    ?AddMap@CEngineManager@@QAEXPAX@Z   [landed: ?AddMap@CEngineManager@@QAEXJ@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineManager: #include "engine/CEngineManager.h"
+FAIL LOCAL_CLASS CEngineComponent_00640320: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SComponentNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

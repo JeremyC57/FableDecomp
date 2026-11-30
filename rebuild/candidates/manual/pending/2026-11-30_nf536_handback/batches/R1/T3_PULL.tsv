@@ -1,0 +1,2 @@
+batch	line	tag	address	action	note
+R1	141	HOLDS	0x00761F40	none	HOLDS.tsv line 141 (NF532 I1 / NF532-4, closed by NF534) names 0x00761F40 only as the target of 0x007624E0 binding; R1 gives that spelling its definer, nothing to pull

@@ -1,0 +1,18 @@
+address	from	to
+0044c503	split_fixable	agree_pdb
+00453e2d	split_fixable	agree_pdb
+006403a0	split_fixable	agree_pdb
+0064e1e4	split_fixable	agree_pdb
+0064e24f	split_fixable	agree_pdb
+00950a30	split_fixable	agree_pdb
+00957750	split_fixable	agree_pdb
+009708a0	split_fixable	agree_pdb
+0097d980	split_fixable	agree_pdb
+00a2e920	split_fixable	agree_pdb
+00a36e70	split_fixable	agree_pdb
+00a5afa0	split_fixable	agree_pdb
+00b38db0	split_fixable	agree_pdb
+00bd9c40	split_fixable	agree_pdb
+00f25f10	split_fixable	agree_pdb
+00657037	split_unknown	split_fixable
+00761f40	split_fixable	agree_pdb	(R1: only on a yes to NF536-1)

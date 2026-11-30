@@ -1,0 +1,34 @@
+== HEAD CCachedFile
+         0 | class CCachedFile
+         0 |   char[36] pad_0
+        36 |   _Bool flag_a
+        37 |   _Bool flag_b
+           | [sizeof=38, align=1,
+           |  nvsize=38, nvalign=1]
+
+== NEW
+         0 | class CCachedFile
+         0 |   class CAFile (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |   long Position
+         8 |   long BufferStartPosition
+        12 |   class CArray<unsigned char> DataBuffer
+        12 |     class std::vector<unsigned char> (base)
+        12 |       class std::_Vector_base<unsigned char, class std::allocator<unsigned char> > (base)
+        12 |         unsigned char * _M_start
+        16 |         unsigned char * _M_finish
+        20 |         class std::_STLP_alloc_proxy<unsigned char *, unsigned char, class std::allocator<unsigned char> > _M_end_of_storage
+        20 |           class std::allocator<unsigned char> (base) (empty)
+        20 |           unsigned char * _M_data
+        24 |   class CWideString Pathname
+        24 |     CWideStringData * storage_
+        28 |   class CCountedPointer<class CAFile> PDiskFile
+        28 |     class CAFile * Data
+        32 |     CCPPointerInfo * Info
+        36 |   _Bool Opened
+        37 |   _Bool BufferValid
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+

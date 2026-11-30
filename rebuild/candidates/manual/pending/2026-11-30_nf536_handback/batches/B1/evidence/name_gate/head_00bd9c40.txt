@@ -1,0 +1,9 @@
+00bd9c40 CEngineLandscapeMemoryManager::AllocVirtualAligned RELOCATION_MATCH
+OK   009f2000 +11    agree_pdb        ?EnterSynchronisation@CMemoryAllocator@@KIXXZ
+OK   009f2010 +34    agree_pdb        ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ
+OK   009f2870 +a     agree_pdb        ?Create@CMemoryAllocator@@KIXXZ
+OK   009f2a40 +2d    agree_pdb        ?InternalAllocate@CMemoryAllocator@@IAEPAXJK_N@Z
+FAIL 00bd9c40 self   split_fixable    ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJKJ@Z   [landed: ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJJPAVCMovableResource@@@Z]
+OK   013caa90 +1     agree_pdb        ?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineLandscapeMemoryManager: #include "engine/CEngineLandscapeMemoryManager.h"
+NAME_GATE FAIL (2)

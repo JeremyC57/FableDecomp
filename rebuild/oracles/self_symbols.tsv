@@ -848,7 +848,7 @@ address	symbol	status	leaf_given
 0044c41e	?TransferBinaryOut@CCombatAbilityData@@UBEXAAVCDataOutputStream@@ABV1@@Z	RELOCATION_MATCH	?TransferBinaryOut@CCombatAbilityData@@UBEXAAVCDataOutputStream@@ABV1@@Z
 0044c45b	?CCombatAbilityData_GetCombatAbilityDataType@@YI?AW4ECombatAbilityDataType@@PAVCCombatAbilityData@@@Z	MATCH	GetCombatAbilityDataType
 0044c47b	??0CCombatAbilityMeleeAttackData@@QAE@J@Z	RELOCATION_MATCH	??0CCombatAbilityMeleeAttackData
-0044c503	??0CCombatAbilityAttackBase@@QAE@J@Z	RELOCATION_MATCH	??0CCombatAbilityAttackBase
+0044c503	??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z	RELOCATION_MATCH	??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z
 0044c549	?CCombatAbilityBlockCounterAttackDef_GetSizeofClass@@YIKPBVCCombatAbilityBlockCounterAttackDef@@@Z	MATCH	GetSizeofClass
 0044c561	?CCombatAbilityFlourishCounterAttackDef_GetSizeofClass@@YIKPAX@Z	MATCH	GetSizeofClass
 0044c579	?GetSizeofClass@CCombatAbilityGetHitCounterAttackDef@@UAEKXZ	MATCH	?GetSizeofClass@CCombatAbilityGetHitCounterAttackDef@@UAEKXZ
@@ -1085,7 +1085,7 @@ address	symbol	status	leaf_given
 00453d46	??4CTattooDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CTattooDef
 00453dc7	?CHairCardDef_Copy@@YIXPAVCHairCardDef@@H0@Z	RELOCATION_MATCH	Copy
 00453de0	??0CCombatAbilityBlockingData@@QAE@JJ@Z	RELOCATION_MATCH	??0CCombatAbilityBlockingData
-00453e2d	??0CCombatAbilityBlockDefBase@@QAE@JJ@Z	RELOCATION_MATCH	??0CCombatAbilityBlockDefBase@
+00453e2d	??0CCombatAbilityBlockDefBase@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z	RELOCATION_MATCH	??0CCombatAbilityBlockDefBase@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
 00453e80	?CCombatAbilityBlockUnarmedAttackDef_GetSizeofClass@@YIKPAX@Z	MATCH	GetSizeofClass
 00453e9a	?CCombatAbilityBlockLightWeaponAttackDef_GetSizeofClass@@YIKPAX@Z	MATCH	GetSizeofClass
 00453eb4	?CCombatAbilityBlockHeavyWeaponAttackDef_GetSizeofClass@@YIKPBVCCombatAbilityBlockHeavyWeaponAttackDef@@@Z	MATCH	GetSizeofClass
@@ -6807,7 +6807,7 @@ address	symbol	status	leaf_given
 00640260	?UninitFillN_00640260@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_00640260
 00640320	?OnUpdate@CEngineManager@@QAEXPAX@Z	MATCH	OnUpdate
 00640360	?OnPausedUpdate@CEngineManager@@QAEXXZ	MATCH	OnPausedUpdate
-006403a0	?AddMap@CEngineManager@@QAEXPAX@Z	MATCH	AddMap
+006403a0	?AddMap@CEngineManager@@QAEXJ@Z	MATCH	?AddMap@CEngineManager@@QAEXJ@Z
 00640460	?InterruptAll@CComponentListOwner_00640460@@QAEXXZ	MATCH	InterruptAll
 00640490	?Cleanup@CEngineManager@@QAEXXZ	MATCH	Cleanup
 006404b0	?AddLearnedExpression@@YIXPAVCTCInventoryAbilities@@PAXJ@Z	RELOCATION_MATCH	AddLearnedExpression
@@ -16899,7 +16899,7 @@ address	symbol	status	leaf_given
 009574d0	?Update@CAIStateGroup_MinionBehaviourGreetCreature@@QAEXXZ	RELOCATION_MATCH	Update
 009575c0	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 009576c0	?OnActivate@CAIStateGroupBehaviourBase@@UAEXXZ	MATCH	OnActivate
-00957750	?TurnToFace@CAIStateGroupBehaviourBase@@QAE_NXZ	RELOCATION_MATCH	TurnToFace
+00957750	?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ	RELOCATION_MATCH	?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ
 00957790	?Cleanup@CAIStateGroupBehaviourBase@@UAEXXZ	RELOCATION_MATCH	Cleanup
 009577e0	?IsRunnable@CBehaviourMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
 00957940	?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	RELOCATION_MATCH	Initialise@CAIStateGroupBehaviourBase
@@ -17113,7 +17113,7 @@ address	symbol	status	leaf_given
 00970610	?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ	RELOCATION_MATCH	OnActivate
 00970760	?IsLowCover@CAIStateGroup_CreatureUseCoverBase_Methods@@QAE_NPAUCThingCalls@@@Z	RELOCATION_MATCH	IsLowCover
 00970790	?CanSeeTarget@CAIStateGroup_CreatureUseCoverBase@@IAE_NXZ	RELOCATION_MATCH	?CanSeeTarget@CAIStateGroup_CreatureUseCoverBase@@IAE_NXZ
-009708a0	?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	RemoveThingFromCoverList
+009708a0	?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z	RELOCATION_MATCH	?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z
 00970930	?GetHiddenCoverPos@CAIStateGroupCreatureUseCoverBaseMethods@@QAE_NAAVC3DVector@@PAVCThing@@@Z	RELOCATION_MATCH	GetHiddenCoverPos
 00970ab0	?IsRunnable@CAIStateGroup_CreatureUseCoverBase@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_CreatureUseCoverBase@@MAE_NXZ
 00971820	?CCreatureAction_DuckAndCover_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DuckAndCover@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -17241,7 +17241,7 @@ address	symbol	status	leaf_given
 0097d280	?DestroyMembers@CCreatureAction_0097d280@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 0097d360	?AIAction_WaitForMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EMessageEventType@@PBVCThingCreatureBase@@J@Z	RELOCATION_MATCH	AIAction_WaitForMessage
 0097d580	?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z	RELOCATION_MATCH	AIAction_LookAtPos
-0097d980	?AIAction_PumpCombatActions@CAIStateGroupBase@@QAEJXZ	RELOCATION_MATCH	AIAction_PumpCombatActions
+0097d980	?AIAction_PumpCombatActions@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	RELOCATION_MATCH	?AIAction_PumpCombatActions@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ
 0097da40	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z	RELOCATION_MATCH	AIAction_CombatPerformActionAndWait
 0097db70	?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z	RELOCATION_MATCH	AIAction_PerformActionAndWait
 0097dcb0	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@UCIntelligentPointerConstThing@@_N@Z	RELOCATION_MATCH	AIAction_PerformActionTargetFaceAndWait
@@ -19019,7 +19019,7 @@ address	symbol	status	leaf_given
 00a2e820	?RelocateData@C3DMeshStats@@UAEXJPAX0J@Z	MATCH	RelocateData
 00a2e860	?LoadBinary@C3DMeshVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	LoadBinary
 00a2e8c0	?GetHelperPoint@C3DMeshStats@@QBEPBVC3DHelperPoint@@KK@Z	RELOCATION_MATCH	GetHelperPoint
-00a2e920	?GetDummyObject@C3DMeshStats@@QAEPAVC3DDummyObject@@KK@Z	RELOCATION_MATCH	GetDummyObject
+00a2e920	?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z	RELOCATION_MATCH	?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z
 00a2e9a0	??0C3DMeshVolume@@QAE@ABUC3DMeshFileVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	??0C3DMeshVolume
 00a2ea60	?HasDummyObject@C3DMeshStats@@QBE_NK@Z	RELOCATION_MATCH	HasDummyObject
 00a2eaa0	?SaveBinary@C3DMeshStats@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?SaveBinary@C3DMeshStats@@QAEXAAVCDataOutputStream@@@Z
@@ -19095,7 +19095,7 @@ address	symbol	status	leaf_given
 00a36430	?HasDummyObject@C3DMeshObject@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	HasDummyObject
 00a36480	?GetNoDummyObjects@C3DMeshObject@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetNoDummyObjects
 00a36df0	?GetEventTime@C3DMeshObject@@QAEMJPBUSAnimationRef@@PBUSAnimationSource@@@Z	RELOCATION_MATCH	GetEventTime
-00a36e70	??0C3DMeshObject@@QAE@PAVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z	RELOCATION_MATCH	??0C3DMeshObject@
+00a36e70	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z	RELOCATION_MATCH	??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
 00a36fe0	?Validate@CClassFactory@@QAEXXZ	MATCH	CallAll
 00a37060	?GetClassNumberFromName@CClassFactory@@IBEJABVCCharString@@@Z	RELOCATION_MATCH	?GetClassNumberFromName@CClassFactory@@IBEJABVCCharString@@@Z
 00a37130	?DeleteAllClasses@CClassFactory_Retail@@QAEXXZ	MATCH	DeleteAllClasses
@@ -19442,7 +19442,7 @@ address	symbol	status	leaf_given
 00a5aba0	?Sort_SElement4_00a5aba0@@YIXPAUSElement4@@0USCompare@@@Z	RELOCATION_MATCH	Sort_SElement4_00a5aba0
 00a5aca0	?Copy@CBuyHouseDef@@QAEXPAVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 00a5ad80	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
-00a5afa0	?Clear@CCachedFile@@QAEXXZ	MATCH	Close
+00a5afa0	?Close@CCachedFile@@UAEXXZ	MATCH	?Close@CCachedFile@@UAEXXZ
 00a5b0a0	?MovePosition@CCachedFile@@UAEXJ@Z	RELOCATION_MATCH	MovePosition
 00a5b260	?Open@CCachedFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	RELOCATION_MATCH	?Open@CCachedFile
 00a5b590	??0CCachedFile@@QAE@J@Z	RELOCATION_MATCH	??0CCachedFile@
@@ -21304,7 +21304,7 @@ address	symbol	status	leaf_given
 00b38cb0	?PeekSceneFilterFlags@CEnginePrimitiveRenderer@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEnginePrimitiveRenderer@@UBEKXZ
 00b38cc0	?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ	RELOCATION_MATCH	Override_00b38d10
 00b38d10	??_GCEnginePrimitiveRenderer@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00b38db0	?RedoMatrixConversion@CEngineInternalAttachedPrimitive@@QAEXPAVCMatrix3x4@@@Z	RELOCATION_MATCH	RedoMatrixConversion
+00b38db0	?UndoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z	RELOCATION_MATCH	?UndoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z
 00b38e30	?RedoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z	RELOCATION_MATCH	RedoMatrixConversion
 00b38ed0	?IsVisible@CEnginePrimitiveAttachmentManager@@ABE_NABVC3DBoundingSphere@@MABV?$CArray@PAVCEngineCamera@@@@@Z	MATCH	IsVisible
 00b393d0	?GetChildInverseTransformStaticMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVCMatrix3x4@@@Z	RELOCATION_MATCH	GetChildInverseTransformStaticMesh
@@ -22105,7 +22105,7 @@ address	symbol	status	leaf_given
 00bd9b30	?HandleFailedAllocation@CEngineLandscapeMemoryManager@@EAE_NK@Z	MATCH	?HandleFailedAllocation@CEngineLandscapeMemoryManager@@EAE_NK@Z
 00bd9b70	?RelocateData@CEngineLandscapeMemoryManager@@EAEXJPAX0J@Z	MATCH	?RelocateData@CEngineLandscapeMemoryManager@@EAEXJPAX0J@Z
 00bd9b80	?CanRelocateData@CEngineLandscapeMemoryManager@@EBE_NJ@Z	MATCH	?CanRelocateData@CEngineLandscapeMemoryManager@@EBE_NJ@Z
-00bd9c40	?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJKJ@Z	RELOCATION_MATCH	AllocVirtualAligned
+00bd9c40	?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJJPAVCMovableResource@@@Z	RELOCATION_MATCH	?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJJPAVCMovableResource@@@Z
 00bd9fd0	??0CEngineLandscapeMemoryManager@@QAE@ABVCEngineMemoryInit@@@Z	RELOCATION_MATCH	??0CEngineLandscapeMemoryManager
 00bda070	?EnablePoolAllocation@CEngineLandscapeMemoryManager@@QAEX_N@Z	RELOCATION_MATCH	EnablePoolAllocation
 00bda470	?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@KABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z	RELOCATION_MATCH	AllocateTexture
@@ -26074,7 +26074,7 @@ address	symbol	status	leaf_given
 00f25e10	?Get@T@@QAEHXZ	MATCH	GetSizeofClass
 00f25e20	??_GCArenaCreatureDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCArenaCreatureDef@@UAEPAXI@Z
 00f25f00	_Forward	RELOCATION_MATCH	Copy
-00f25f10	?Copy@CArenaCreatureDef@@QAEAAV1@ABV1@@Z	RELOCATION_MATCH	Copy
+00f25f10	??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z
 00f25f60	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CArenaWaveDef
 00f26110	??1CRetailVector_poly0x38@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_poly0x38@
 00f26250	??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@

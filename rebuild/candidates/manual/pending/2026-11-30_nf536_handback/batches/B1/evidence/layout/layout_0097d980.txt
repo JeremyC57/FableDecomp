@@ -1,0 +1,16 @@
+== HEAD CAIStateGroupBase
+         0 | class CAIStateGroupBase
+         0 |   (CAIStateGroupBase vftable pointer)
+         4 |   CAIBrain * PBrain
+         8 |   unsigned char[12] _pad08
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+
+== NEW
+         0 | class CAIStateGroupBase
+         0 |   (CAIStateGroupBase vftable pointer)
+         4 |   CAIBrain * PBrain
+         8 |   unsigned char[12] _pad08
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

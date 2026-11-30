@@ -1,0 +1,3 @@
+NF536 R1 tracker dry run (u_R1 v base1, same tree), stated before the run: 0x00761F40 split_fixable -> agree_pdb (its new self string-equals the
+spelling binder 0x007624E0 binds); slot target 0x007650D0 stays agree_pdb (+1 witness, ??_E folded to its ??_G self); 0x00764FC0 stays agree_pdb.
+0 NEW_SPLIT. agree_pdb 32,184 -> 32,185 (R1 alone).

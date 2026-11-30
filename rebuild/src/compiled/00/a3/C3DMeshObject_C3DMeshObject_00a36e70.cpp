@@ -1,4 +1,8 @@
-// C3DMeshObject::C3DMeshObject(C3DMeshInfo*, const C3DVector&, const CRightHandedSet&, float) -- CBase(), empty Mesh pointer, Scale, then SetMesh + SetPositionMatrix
+// C3DMeshObject::C3DMeshObject(const C3DMeshInfo*, const C3DVector&, const CRightHandedSet&, float) -- CBase(), empty Mesh pointer, Scale, then SetMesh + SetPositionMatrix
+// Leaf: ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
+// Naming (NF536, 2026-11-30): Ego_r.pdb / FableWin.pdb ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z (the mesh info is a const
+//   pointer, as SetMesh's); engine/C3DMeshObject.h declares no such constructor (only the default one), so the row-local model is respelled (NF533-1:
+//   a parameter qualifier). Was self ??0C3DMeshObject@@QAE@PAVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A36E70, oracle length 72 bytes.
 // Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (landed), C3DMeshObject::SetMesh @ 0x00A36010,
@@ -34,12 +38,12 @@ class C3DMeshObject : public CBaseClass { public:
     CMatrix3x4      InversePositionMatrix; // +0x44
     float           Scale;                 // +0x74
 
-    C3DMeshObject(C3DMeshInfo* pMeshInfo, const C3DVector& position, const CRightHandedSet& orientation, float scale);
+    C3DMeshObject(const C3DMeshInfo* pMeshInfo, const C3DVector& position, const CRightHandedSet& orientation, float scale);
     void SetMesh(const C3DMeshInfo* pMeshInfo);                                                        // 0x00A36010
     void SetPositionMatrix(const C3DVector& position, const CRightHandedSet& orientation, float scale); // 0x00A357B0
 };
 
-C3DMeshObject::C3DMeshObject(C3DMeshInfo* pMeshInfo, const C3DVector& position, const CRightHandedSet& orientation, float scale)
+C3DMeshObject::C3DMeshObject(const C3DMeshInfo* pMeshInfo, const C3DVector& position, const CRightHandedSet& orientation, float scale)
     : CBaseClass(), Mesh(), InversePositionMatrixSetup(false), Scale(scale)
 {
     SetMesh(pMeshInfo);

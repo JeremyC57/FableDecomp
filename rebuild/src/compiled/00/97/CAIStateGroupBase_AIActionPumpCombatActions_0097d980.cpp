@@ -1,4 +1,9 @@
 // CAIStateGroupBase::AIAction_PumpCombatActions() -- unless stopping, post a brain output with the pump-combat-actions flag (0x20), yield once, and report 1 (stopping) or 4 (pumped)
+// Leaf: ?AIAction_PumpCombatActions@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ
+// Naming (NF536, 2026-11-30): Ego_r.pdb / FableWin.pdb ?AIAction_PumpCombatActions@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ (protected, an
+//   EAIActionReturn result); engine/CAIStateGroupBase.h declares `EAIActionReturn AIAction_PumpCombatActions();` protected (NF533-1: the header's
+//   declaration mangles to the new self; the row-local model is respelled: access and the result type from engine/EAIAction.h, 1 =
+//   AI_ACTION_TERMINATE_PROCESS, 4 = AI_ACTION_IN_PROGRESS). Was self ?AIAction_PumpCombatActions@CAIStateGroupBase@@QAEJXZ.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0097D980, length 177 bytes (+ int3 padding).
 // Callees: CAIStateGroupBase::IsStopping @ 0x008FD010 (twice), CBrainOutput::CBrainOutput @ 0x00835620,
@@ -11,6 +16,7 @@ class CThing;
 
 class CBaseObject;
 class CBaseObjectPointer;
+#include "engine/EAIAction.h"
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
@@ -69,19 +75,18 @@ class CAIStateGroupBase
     unsigned char _pad08[0x0c];                     // +0x08
 protected:
     bool IsStopping() const;                              // 0x008FD010 (Ego_r.pdb protected const)
-public:
-    long AIAction_PumpCombatActions();
+    EAIActionReturn AIAction_PumpCombatActions();
 };
 
-long CAIStateGroupBase::AIAction_PumpCombatActions()
+EAIActionReturn CAIStateGroupBase::AIAction_PumpCombatActions()
 {
     if (IsStopping())
-        return 1;
+        return AI_ACTION_TERMINATE_PROCESS;
     CBrainOutput output;
     output.Flags |= 0x20;
     PBrain->SetOutput(output);
     PBrain->SuspendSuspendableProcess();
     if (IsStopping())
-        return 1;
-    return 4;
+        return AI_ACTION_TERMINATE_PROCESS;
+    return AI_ACTION_IN_PROGRESS;
 }

@@ -1,0 +1,4 @@
+graded False ?Copy@CArenaCreatureDef@@QAEAAV1@ABV1@@Z -> ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z
+leaf_raw_equal True leaf_masked_equal True 57 57
+DEF ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z - -> strong/code
+DEF ?Copy@CArenaCreatureDef@@QAEAAV1@ABV1@@Z strong/code -> -

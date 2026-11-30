@@ -1,0 +1,5 @@
+## set 0: 12 objects, duplicates 0 
+## set 1: 13 objects, duplicates 1 
+  DUP ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z plant_00761f40.obj 00761f40.obj;
+## added by set 1: 1
+  NEWDUP ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z plant_00761f40.obj 00761f40.obj;

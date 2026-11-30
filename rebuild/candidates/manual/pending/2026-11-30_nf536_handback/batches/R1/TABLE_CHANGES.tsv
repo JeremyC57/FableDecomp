@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_ECTrack@NShape@@UAEPAXI@Z	007650d0	00761f40	NF536 R1 (F534-2): slot 0 of ??_7CTrack@NShape@@6B@ (retail 0x0126A288) emitted by the new 0x00761F40 object, read with witness501s slots_obj / derive (self; target agree_pdb); was ?v00@CTrack@NShape@@UAEXXZ (emitter-model placeholder, never added)

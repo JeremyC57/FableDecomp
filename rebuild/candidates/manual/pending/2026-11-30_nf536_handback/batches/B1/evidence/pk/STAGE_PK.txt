@@ -1,0 +1,19 @@
+0044c503 OK bad=0 debt=0 gained_noaddr_notes=0
+00453e2d OK bad=0 debt=0 gained_noaddr_notes=0
+006403a0 OK bad=0 debt=0 gained_noaddr_notes=5
+0064e1e4 OK bad=0 debt=1 gained_noaddr_notes=14
+    reach-only NEQ also in HEAD ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE 00440c40
+0064e24f OK bad=0 debt=1 gained_noaddr_notes=14
+    reach-only NEQ also in HEAD ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE 00440c40
+00950a30 OK bad=0 debt=0 gained_noaddr_notes=0
+00957750 OK bad=0 debt=0 gained_noaddr_notes=0
+009708a0 OK bad=0 debt=0 gained_noaddr_notes=0
+0097d980 OK bad=0 debt=0 gained_noaddr_notes=0
+00a2e920 OK bad=0 debt=0 gained_noaddr_notes=1
+00a36e70 OK bad=0 debt=1 gained_noaddr_notes=0
+    reach-only NEQ also in HEAD ??_GC3DMeshObject@@UAEPAXI@Z 004c3250
+00a5afa0 OK bad=0 debt=0 gained_noaddr_notes=0
+00b38db0 OK bad=0 debt=0 gained_noaddr_notes=0
+00bd9c40 OK bad=0 debt=0 gained_noaddr_notes=0
+00f25f10 OK bad=0 debt=0 gained_noaddr_notes=0
+TOTAL_BAD 0

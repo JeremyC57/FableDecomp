@@ -1,0 +1,17 @@
+0043b570          U ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0043b570          U ??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0044c535          U ??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z
+00453e6a          U ??0CCombatAbilityBlockDefBase@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+004bc4f0          U ??0C3DMeshObject@@QAE@PBVC3DMeshInfo@@ABVC3DVector@@ABVCRightHandedSet@@M@Z
+00506f30          U ?AddMap@CEngineManager@@QAEXJ@Z
+007624e0          U ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+00826380          U ?Close@CCachedFile@@UAEXXZ
+00950cf0          U ?ChooseIntoGroundState@CAIStateGroup_JackDragon@@AAE?AW4EDragonState@1@XZ
+009578a0          U ?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ
+009790f0          U ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z
+0097bda0          U ?AIAction_PumpCombatActions@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ
+00b2b9b0 00000000 T ?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
+00b393d0          U ?GetDummyObject@C3DMeshStats@@QBEPBVC3DDummyObject@@KK@Z
+00b396e0          U ?UndoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z
+00bfb810          U ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJJPAVCMovableResource@@@Z
+00f26500          U ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z

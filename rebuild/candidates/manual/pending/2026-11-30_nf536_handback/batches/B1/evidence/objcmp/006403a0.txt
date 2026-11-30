@@ -1,0 +1,12 @@
+graded False ?AddMap@CEngineManager@@QAEXPAX@Z -> ?AddMap@CEngineManager@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 45 45
+DEF ??0?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??D?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@std@@QBEAAPAVCIEngine@@XZ - -> pickany/code
+DEF ??E?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ?AddMap@CEngineManager@@QAEXJ@Z - -> strong/code
+DEF ?AddMap@CEngineManager@@QAEXPAX@Z strong/code -> -
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?begin@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@2@XZ - -> pickany/code

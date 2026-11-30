@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	00651a7e	NF536 B1 (R522-6 / R522-8): 0x0064E1E4 no longer emits this stand-in spelling; the landed 0x00651A7E (and 0x00652F0A, 0x0065431D) still do (llvm-nm U, evidence/census/oldspell_objects.txt): rewitnessed 0064e1e4 -> 00651a7e, not deleted (the table holds the line twice; both rewitness)

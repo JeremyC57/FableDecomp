@@ -1,0 +1,4 @@
+graded False ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJKJ@Z -> ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJJPAVCMovableResource@@@Z
+leaf_raw_equal True leaf_masked_equal True 88 88
+DEF ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJJPAVCMovableResource@@@Z - -> strong/code
+DEF ?AllocVirtualAligned@CEngineLandscapeMemoryManager@@QAEPAXJKJ@Z strong/code -> -

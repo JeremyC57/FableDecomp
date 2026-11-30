@@ -1,0 +1,15 @@
+0044c503	?X@CCombatAbilityAttackBase@@
+00453e2d	?X@CCombatAbilityBlockDefBase@@
+006403a0	?X@CEngineManager@@
+0064e1e4	?X@CDrawHealth@NPlayerGui@@
+0064e24f	?X@CDrawStamina@NPlayerGui@@
+00950a30	?X@CAIStateGroup_JackDragon@@
+00957750	?X@CAIStateGroupBehaviourBase@@
+009708a0	?X@CAIStateGroup_CreatureUseCoverBase@@
+0097d980	?X@CAIStateGroupBase@@
+00a2e920	?X@C3DMeshStats@@
+00a36e70	?X@C3DMeshObject@@
+00a5afa0	?X@CCachedFile@@
+00b38db0	?X@CEngineInternalAttachedPrimitive@@
+00bd9c40	?X@CEngineLandscapeMemoryManager@@
+00f25f10	?X@CArenaCreatureDef@@

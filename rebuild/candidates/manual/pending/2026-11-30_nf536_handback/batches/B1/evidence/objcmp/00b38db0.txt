@@ -1,0 +1,4 @@
+graded False ?RedoMatrixConversion@CEngineInternalAttachedPrimitive@@QAEXPAVCMatrix3x4@@@Z -> ?UndoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z
+leaf_raw_equal True leaf_masked_equal True 113 113
+DEF ?RedoMatrixConversion@CEngineInternalAttachedPrimitive@@QAEXPAVCMatrix3x4@@@Z strong/code -> -
+DEF ?UndoMatrixConversion@CEngineInternalAttachedPrimitive@@QBEXAAVCMatrix3x4@@@Z - -> strong/code

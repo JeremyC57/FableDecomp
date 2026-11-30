@@ -1,0 +1,6 @@
+# leaf ?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ??4CIntelligentPointerThing@@QAEAAU0@ABU0@@Z
+NOADDR    NOADDR                    - -        pickany     68 leaf=n reach=n ?CopyRange@@YAPAUCIntelligentPointerThing@@PAU1@00@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CCoverThingVector@@QAEPAUCIntelligentPointerThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CCoverThingVector@@QAEPAUCIntelligentPointerThing@@XZ
+NOADDR    NOADDR                    - -        pickany     85 leaf=n reach=n ?erase@CCoverThingVector@@QAEPAUCIntelligentPointerThing@@PAU2@@Z

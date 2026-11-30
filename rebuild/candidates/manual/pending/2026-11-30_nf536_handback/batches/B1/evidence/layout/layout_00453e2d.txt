@@ -1,0 +1,22 @@
+== HEAD CCombatAbilityBlockDefBase
+         0 | class CCombatAbilityBlockDefBase
+         0 |   class CSubDefClassBase (primary base)
+         0 |     (CSubDefClassBase vftable pointer)
+         4 |     unsigned char[36] _body
+        40 |   struct CCombatAbilityBlockingData_Calls CombatAbility
+        40 |     (CCombatAbilityBlockingData_Calls vftable pointer)
+        44 |     unsigned char[44] _body
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+
+== NEW
+         0 | class CCombatAbilityBlockDefBase
+         0 |   class CSubDefClassBase (primary base)
+         0 |     (CSubDefClassBase vftable pointer)
+         4 |     unsigned char[36] _body
+        40 |   struct CCombatAbilityBlockingData_Calls CombatAbility
+        40 |     (CCombatAbilityBlockingData_Calls vftable pointer)
+        44 |     unsigned char[44] _body
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+

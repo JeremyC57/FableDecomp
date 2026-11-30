@@ -1,0 +1,3 @@
+00a5afa0 CCachedFile::Close MATCH
+OK   00a5afa0 self   agree_pdb        ?Close@CCachedFile@@UAEXXZ
+NAME_GATE PASS

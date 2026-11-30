@@ -1,0 +1,24 @@
+== HEAD CAIStateGroupBehaviourBase
+         0 | struct CAIStateGroupBehaviourBase
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     unsigned char[16] _pad
+        20 |   class CIntelligentPointer<const class CThing> PTargetThing
+        20 |     class CBaseIntelligentPointer (primary base)
+        20 |       (CBaseIntelligentPointer vftable pointer)
+        24 |       CBaseObjectPointer * PData
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | struct CAIStateGroupBehaviourBase
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     unsigned char[16] _pad
+        20 |   class CIntelligentPointer<const class CThing> PTargetThing
+        20 |     class CBaseIntelligentPointer (primary base)
+        20 |       (CBaseIntelligentPointer vftable pointer)
+        24 |       CBaseObjectPointer * PData
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

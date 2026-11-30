@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z	00657037	0064e1e4	NF536 B1: 0x0064E1E4 (and 0x0064E24F) on the STLport header call the one-argument resize (Ego_r / FableWin spelling) of Effects at 0x00657037; re-derived from the new objects (evidence/rederive.txt)

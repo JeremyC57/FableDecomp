@@ -1,4 +1,8 @@
 // CCombatAbilityAttackBase::CCombatAbilityAttackBase(ECombatAbilityInterfaceType interfaceType) -- def base, this class's vtable, then the embedded melee-attack data built for the interface type
+// Leaf: ??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z
+// Naming (NF536, 2026-11-30): Ego_r.pdb / FableWin.pdb ??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z: the argument is the enum
+//   ECombatAbilityInterfaceType (forward-declared, as the engine headers do); no engine header declares this constructor, so the row-local model is
+//   respelled (NF533-1: a parameter type). The member constructor 0x0044C47B keeps its landed spelling. Was self ??0CCombatAbilityAttackBase@@QAE@J@Z.
 // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CCombatAbilityAttackBase : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C503, length 32 bytes.
 // Leaf: ??0CCombatAbilityAttackBase
@@ -34,13 +38,14 @@ class CCombatAbilityMeleeAttackData : public CCombatAbilityData { public:   // v
     CCombatAbilityMeleeAttackData(long interfaceType);        // 0x0044C47B
 };
 
+enum ECombatAbilityInterfaceType;
 class CCombatAbilityAttackBase : public CSubDefClassBase { public:   // vtable 0x012324D4
     CCombatAbilityMeleeAttackData CombatAbility;              // +0x28
     virtual void v00();
-    CCombatAbilityAttackBase(long interfaceType);
+    CCombatAbilityAttackBase(ECombatAbilityInterfaceType interfaceType);
 };
 
-CCombatAbilityAttackBase::CCombatAbilityAttackBase(long interfaceType)
+CCombatAbilityAttackBase::CCombatAbilityAttackBase(ECombatAbilityInterfaceType interfaceType)
     : CombatAbility(interfaceType)
 {
 }

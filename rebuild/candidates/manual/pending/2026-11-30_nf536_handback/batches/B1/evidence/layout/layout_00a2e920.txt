@@ -1,0 +1,24 @@
+== HEAD C3DMeshStats
+         0 | class C3DMeshStats
+         0 |   (C3DMeshStats vftable pointer)
+         4 |   unsigned char[68] _pad_0x04
+        72 |   struct CDummyObjectMap DummyObjects
+        72 |     _Bool Compare
+        76 |     SDummyObjectEntry * Elements
+        80 |     unsigned long Size
+        84 |     _Bool Dirty
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+
+== NEW
+         0 | class C3DMeshStats
+         0 |   (C3DMeshStats vftable pointer)
+         4 |   unsigned char[68] _pad_0x04
+        72 |   struct CDummyObjectMap DummyObjects
+        72 |     _Bool Compare
+        76 |     SDummyObjectEntry * Elements
+        80 |     unsigned long Size
+        84 |     _Bool Dirty
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+

@@ -1,0 +1,7 @@
+NF536 B1 definer link, run 2 (15 rows, after 0x00B2AE60 was held), stated before the run (RHP8-6 / R504-8):
+- X = the 32 CDraw emitters + the definers of gained self names (0x0041C780 / 0x0041C7A0 / 0x0041C7C0) + XTRA: the HEAD objects of every binder of a
+  new self (0x0043B570, 0x0044C535, 0x00453E6A, 0x004BC4F0, 0x00506F30, 0x00826380, 0x00950CF0, 0x009578A0, 0x009790F0, 0x0097BDA0, 0x00B393D0,
+  0x00B396E0, 0x00BFB810, 0x00F26500) and 0x00B2B9B0 (its pick-any FindIndexInCompletedBank copy is what held 0x00B2AE60; it stays in X as a control
+  that the 15 rows add nothing against it).
+- unit: X + HEAD objects v X + new objects. Expected: 0 duplicates added over HEAD (pre-existing duplicates among X unchanged).
+- control: X + new v X + new + a byte copy of 0x006403A0's new object. Expected: exactly +1, the strong ?AddMap@CEngineManager@@QAEXJ@Z.

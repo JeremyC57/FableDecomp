@@ -1,0 +1,1 @@
+00a763f0 rc=0 00a763f0   DIFFER(113v116)  PASS   operator==

@@ -1,0 +1,15 @@
+# leaf ?UpdateFocusAttentionOnThingPassive@CAIStateGroupBehaviourBase@@IAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?SetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QAEXPBVCThing@@@Z
+EQ        ADDR_CONFLICT(EQ)  00654d58 b,c      pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  007c2930 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  0090dea0 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  00910bb0 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  00911600 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  00926660 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  00930d20 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  00935500 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        ADDR_CONFLICT(EQ)  00935a40 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        EQ                 00936860 c,o      pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ        EQ                 0048a4f0 o        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z

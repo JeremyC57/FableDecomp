@@ -1,0 +1,38 @@
+== HEAD CCombatAbilityAttackBase
+         0 | class CCombatAbilityAttackBase
+         0 |   class CSubDefClassBase (primary base)
+         0 |     (CSubDefClassBase vftable pointer)
+         4 |     unsigned char[36] _body
+        40 |   class CCombatAbilityMeleeAttackData CombatAbility
+        40 |     class CCombatAbilityData (primary base)
+        40 |       (CCombatAbilityData vftable pointer)
+        44 |       long PercentageChance
+        48 |       float SecondsDuration
+        52 |       float SecondsToWaitBeforeRepeat
+        56 |       long Anim
+        60 |       long InterfaceType
+        64 |     _Bool Blockable
+        65 |     _Bool Knockdown
+        68 |     float Damage
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+
+== NEW
+         0 | class CCombatAbilityAttackBase
+         0 |   class CSubDefClassBase (primary base)
+         0 |     (CSubDefClassBase vftable pointer)
+         4 |     unsigned char[36] _body
+        40 |   class CCombatAbilityMeleeAttackData CombatAbility
+        40 |     class CCombatAbilityData (primary base)
+        40 |       (CCombatAbilityData vftable pointer)
+        44 |       long PercentageChance
+        48 |       float SecondsDuration
+        52 |       float SecondsToWaitBeforeRepeat
+        56 |       long Anim
+        60 |       long InterfaceType
+        64 |     _Bool Blockable
+        65 |     _Bool Knockdown
+        68 |     float Damage
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+
