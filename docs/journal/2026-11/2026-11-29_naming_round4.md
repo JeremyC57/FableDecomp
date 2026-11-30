@@ -958,3 +958,8 @@ naming lane. Two units were held at landing because a pick-any copy would have c
 - 0x00764F70 + 0x007650D0: the harness ctor copy would be the only definer of a spelling 0x007624E0 binds.
 The first run of the second unit landed and was reverted before commit; the advisor timed out on it, so NF532-4 is the coordinator's call.
 NF534 took the second slot: those units first, then P6 retypes below `CF` (about 85 unprobed).
+
+**NF533 landed** (2026-11-30, NF533-1..4): 22 rows; agree_pdb 32,156 -> 32,178. The easy families at `CF` and above are used up (452
+screened, 363 passed the screen, 22 gated). NF535 runs one more naming round on an explicit list (16 filter retypes, RHP5-9 EQ units,
+F533-5's binders, a different-name probe); under 15 rows, that half goes to header rounds. land_check's pk stage now fails a gained copy
+that reads NEQ at a table address (NF532-4).
