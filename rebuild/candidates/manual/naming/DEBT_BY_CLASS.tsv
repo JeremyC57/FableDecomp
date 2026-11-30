@@ -538,3 +538,5 @@ CRenderManagerCore	0x00A0ABE0 0x00A0ACA0	link lines	NF545-2	pick-any AttachTextu
 CDisplayEngine / CBankFile	0x004349D0 0x009CBB80	still split (3 -> 2)	F548-5	each keeps a stand-in table line witnessed outside the run that landed objects still emit (?EndLetterBox@CDisplayEngine@@QAEXXZ: rewitness from 0x006E7290, then respell 0x007795A0 / 0x007796B0; ?GetAlignment@CBankFileAsync@@QBEKXZ via 0x009D6100)
 CDataOutputStream	0x00993E50	pick-any self, still split	NF550-1 / NF543-3	retail shape is a strong self; goes strong when 0x00996BE0 moves onto engine/CDataOutputStream.h; WriteUChar line (witness 0x00A8E710) keeps 2 spellings
 CDisplayEngine	0x004A9210	still split (3 -> 2)	F548-8	the non-const QAE stand-in is bound by 0x0064401C / 0x00644179 / 0x006441BE; respell those callers
+CSurface / CTexture	C1 (NF549)	link lines	NF545-2 / NF549-2	extra lines for GetDimensions / GetPixelFormat, all symbols HEAD already duplicates; 0x009F3390 still defines 0x009F2F60 old self (F549-4); 0x009F31C0 / 0x009F2FC0 strong TU-mate copies (F549-3)
+CTargetingPlayer et al.	0x008023C0	strict HEADER_POLICY	NF549 D549-5	stays HEADER_POLICY under strict (not worse; F549-2)

@@ -1688,7 +1688,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     object reads its WriteUBYTE copy EQ at 0x00993E50 (15 / 15). The compiled census shows no other definer (NF532-3), and the link adds 0
     by symbol (the strong form added 1).
     - DEBT: retail's shape is a strong self. The row goes strong when 0x00996BE0 moves onto `engine/CDataOutputStream.h`.
-  - **Below `CF` is exhausted** by the owner's test: NF550 ported 8 rows.
-    - F548-1's family: 19 of 49 looked at; the other 30 are unvisited and listed in the plan.
+  - **The below-`CF` screen is exhausted**, not the half: NF550 ported 8 rows. Correction (advisor, same day): the 30 F548-1 rows nobody
+    gave a verdict are unissued naming work and go to NF552.
+    - F548-1's family: 19 of 49 looked at; the 33 without a verdict are NF552's pool.
     - F544-1..6 / 8..11 went unprobed through three agents. They go to HOLDS and are not re-issued (the F539-5 precedent).
     - F544-7 (the CDraw ctors) is HEADER_QUEUE F550-10.
+  - **NF549-1: 0x00A02C00 stays held.** It is the shape of 0x009FC4F0 (R499-2): its four callee pairs are PDB CHeader spellings whose
+    targets keep stand-in selves, and the hand-back's own tracker run shows that landing it moves four other addresses. Route: F549-1
+    (the DEFRAG branch declares InsertFreeArea / ResizeArea / RemoveFreeArea), then one unit with the four callees.
+  - **NF549-2: accepted; 0x009F2F60 lands strong.** It is the name's own address, so a strong self is retail's shape, and the link adds 0
+    by symbol (NF545-2). The coordinator's `llvm-nm` on HEAD's 0x009F3390 object shows it still *defines* the old self, so no object is
+    left with an unresolved reference. The two TU-mate strong definers (F549-3) and 0x009F3390's old self (F549-4) are debt, issued to NF552.
+  - **Agent briefs from NF551 on** drop the count: every pool row gets a verdict in VERDICTS.tsv, and the coordinator applies the
+    owner's under-15 test. NF547, NF548 and NF549 each handed back exactly 15 rows with rows left unprobed.

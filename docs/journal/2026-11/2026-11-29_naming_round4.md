@@ -1055,3 +1055,11 @@ IsScreenFullyFadedOut copy, so 0x004A9210 lands (HOLDS 175 closed); WriteUBYTE l
 (stale: HP18 put it on the header). Below CF is exhausted by the owner's test (8 < 15). NF550 departures: one clang tool (laymove548.py)
 run beside a background compile; the marker was checked before base / orig / tracker but not before each lock; its own grader for the
 /d2inlT63 row (witness501s does read catalog flags, so land_check's witness stage covered it).
+
+**NF549 landed** (2026-11-30, NF549-1 / NF549-2): 15 rows; agree_pdb 32,436 -> 32,447 (11 moves). Option S unit for the
+CHandleBasedMemoryPool thin rows (owner unchanged); 0x009F2F60 strong (NF549-2); 0x00A02C00 held (NF549-1). The coordinator's includer
+grep found five includers the hand-back did not list (one only by a comment mention); all graded HEAD v new, unchanged. T3 3294 pulled
+and restored. NF549 departures: one `sed -i` line named /dev/null as its file (sed refused; /dev/null still a character device); an outer
+`timeout 1800` around a probe wrapper (each compile under 900); the +11 tracker expectation written after the runs and labelled so.
+Below CF: the screen is exhausted, not the half; NF552 takes F548-1's 33 rows without a verdict. NF551 / NF552 briefs ask for a verdict
+per pool row instead of a count.
