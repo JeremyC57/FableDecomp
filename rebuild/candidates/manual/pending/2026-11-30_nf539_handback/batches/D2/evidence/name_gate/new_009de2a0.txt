@@ -1,0 +1,14 @@
+009de2a0 CRenderManager2D::DrawArc RELOCATION_MATCH
+OK   009dd960 +12b   agree_pdb        ?Draw2DLine@CRenderManager2D@@QAE_NABVC2DVector@@0ABVCRGBColour@@K@Z
+OK   009de2a0 self   agree_pdb        ?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z
+OK   009e1da0 +106   agree_pdb        ?GFAXToVX@@YIMM@Z
+OK   009e1dd0 +ad    agree_pdb        ?GFAYToVY@@YIMM@Z
+OK   009e1e10 +15    agree_pdb        ?GFVXToAX@@YIMM@Z
+OK   009e1e40 +22    agree_pdb        ?GFVYToAY@@YIMM@Z
+OK   00bfea70 +53    agree_pdb        __ftol2
+OK   00bfedc4 +3e    agree_std        __CIasin
+FAIL RELOC_ALIAS: __CIasin -> 00bfedc4 is the import thunk 'MSVCR71.DLL::_CIasin'
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderManager2D: #include "engine/CRenderManager2D.h"
+NAME_GATE FAIL (4)

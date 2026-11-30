@@ -1,0 +1,12 @@
+SAME ??0CMemoryDataInputStream@@QAE@XZ
+SAME ??1CDataInputStream@@UAE@XZ
+SAME ??1CMemoryDataInputStream@@UAE@XZ
+SAME ??4CDefPointer@@QAEAAU0@PAVCDefClassBase@@@Z
+SAME ??CCDefPointer@@QBEPAVCDefClassBase@@XZ
+SAME ??_GCMemoryDataInputStream@@UAEPAXI@Z
+SAME ?GetLength@CDataInputStream@@QBEKXZ
+SAME ?GetPosition@CDataInputStream@@UBEKXZ
+SAME ?LoadDef@CDefinitionManager@@IBEXK@Z
+SAME ?Release@CDefClassBase@@QAEXXZ
+SAME ?Touch@CResource@@QAEXXZ
+# {'SAME': 11}

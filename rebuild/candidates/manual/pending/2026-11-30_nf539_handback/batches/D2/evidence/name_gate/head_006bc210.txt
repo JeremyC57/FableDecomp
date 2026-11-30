@@ -1,0 +1,9 @@
+006bc210 CRegion::Reset RELOCATION_MATCH
+FAIL 006bc210 self   agree_unverified ?Reset@CRegion@@QAEXXZ
+OK   0099efe0 +2f    split_fixable    ??4CCharString@@QAEABV0@PBD@Z   [landed: ?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z,?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z,?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z]
+OK   00bfeae6 +19    agree_std        _memmove
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRegion: #include "engine/CRegion.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CLongVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

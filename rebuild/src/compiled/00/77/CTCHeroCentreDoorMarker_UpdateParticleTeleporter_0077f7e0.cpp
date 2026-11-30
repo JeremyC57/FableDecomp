@@ -1,11 +1,16 @@
-// CTCHeroCentreDoorMarker::UpdateParticleTeleporter() -- keep the "MARKTELEPORTER" particle on the door marker in step with the world flag at +0xd7: kill it when the flag is clear, create and attach it when the flag is set and no live particle exists
-// Leaf: UpdateParticleTeleporter
+// CTCHeroCentreDoorMarker::UpdateParticleSaveLoad() -- keep the "MARKTELEPORTER" particle on the door marker in step with the world flag at +0xd7: kill it when the flag is clear, create and attach it when the flag is set and no live particle exists
+// Leaf: ?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ
+// NF539 (2026-11-30; item 5): the registered descriptive self ?UpdateParticleTeleporter@CTCHeroCentreDoorMarker@@QAEXXZ respelled to
+//   Ego_r.pdb / FableWin.pdb ?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ. Second source: the world flag it keys on, retail
+//   +0xd7, is Ego_r CWorld +0xe3 SavingEnabled (the twin 0x0077F970 UpdateParticleExperience reads +0xd6 = PDB +0xe2
+//   ExperienceSpendingEnabled, the same -0xC shift); Ego_r tc_hero_centre_door_marker.obj #8, directly before
+//   UpdateParticleExperience #9 (422 B each in Ego_r, 395 B each here). "MARKTELEPORTER" is only the effect def's name.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 //
-// Retail 0x0077F7E0, 395 bytes (+5 int3 padding). No direct callers (Ego_r.pdb names only UpdateParticleExperience for this class;
+// Retail 0x0077F7E0, 395 bytes (+5 int3 padding). No direct callers (Ego_r.pdb / FableWin.pdb name UpdateParticleSaveLoad and UpdateParticleExperience for this class;
 // the catalog label is propagated from the twin 0x0077F970, which differs only in the world flag +0xd6 and the "EXPERIENCE_SPEND"
-// literal). The name here is descriptive.
+// literal). The name is Ego_r.pdb / FableWin.pdb's (NF539 respell; second source the SavingEnabled flag read below).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CTCBase::PeekWorld @ 0x00686A80 (twice, one per arm), CThing::Kill(bool)
 // @ 0x004C9B80, CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10, CCharString(const char*, long)
 // @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0, CThing::GetPos @ 0x004C73D0, the `__fastcall` effect factory
@@ -15,7 +20,7 @@
 // temporary (no user dtor on CIntelligentPointer); `T* emitter = 0; if (HasTC) emitter = GetTC;` gives the `xor edi,edi` preload,
 // HasTC returns the raw masked word (`test ch,8` on +0x28).
 // Layout (packed, landed 0x0077F5C0): PParticle +0x15; retail CWorld flags +0xd6 ExperienceSpendingEnabled (PDB +0xe2) and +0xd7
-// (PDB +0xe3 SavingEnabled by the same -0xC shift of three 16-byte PDB vectors; unproven, kept descriptive); CThing interface bitset +0x20, interface map +0x44, dead bit 0 of +0x91.
+// (PDB +0xe3 SavingEnabled by the -0xC shift; pinned by engine/CWorld.h IsSavingEnabled +0xd7, landed 0x0088F950); CThing interface bitset +0x20, interface map +0x44, dead bit 0 of +0x91.
 #include "engine/C3DVector.h"
 class CTCBase;
 #define FABLE_RETAIL_CTHING
@@ -55,7 +60,7 @@ template <class P> inline bool IS_THING_ALIVE(const P& p) { return p.GetPItem() 
 class CWorld { public:
     unsigned char _pad00[0xd6];
     bool ExperienceSpendingEnabled;                     // +0xd6
-    bool WorldFlagD7;                                   // +0xd7 (PDB SavingEnabled by offset; unproven)
+    bool WorldFlagD7;                                   // +0xd7 (PDB SavingEnabled; engine/CWorld.h)
 };
 class CTCBase {
 public:
@@ -74,11 +79,11 @@ public:
     bool  HeroInsideRadius;                             // +0x14
     CIntelligentPointer<CThing> PParticle;              // +0x15
     CIntelligentPointer<CThing> PHeroCentre;            // +0x1d
-    void UpdateParticleTeleporter();
+    void UpdateParticleSaveLoad();
 };
 #pragma pack(pop)
 
-void CTCHeroCentreDoorMarker::UpdateParticleTeleporter()
+void CTCHeroCentreDoorMarker::UpdateParticleSaveLoad()
 {
     if (IS_THING_ALIVE(PParticle)) {
         if (!PeekWorld().WorldFlagD7) {

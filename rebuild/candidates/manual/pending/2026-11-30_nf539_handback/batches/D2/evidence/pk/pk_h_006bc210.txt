@@ -1,0 +1,7 @@
+# leaf ?Reset@CRegion@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CLongVector@@QAEPAJXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CLongVector@@QAEPAJXZ
+NOADDR    NOADDR                    - -        pickany     58 leaf=n reach=n ?erase@CLongVector@@QAEPAJPAJ0@Z
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?clear@CLongVector@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ?Set@C2DVector@@QAEXMM@Z

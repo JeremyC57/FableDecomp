@@ -1,0 +1,12 @@
+# leaf ??$__partial_sort@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@000VCTestQuestNameCompare@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?PeekData@?$CBasicString@D@@QBEPBDXZ
+EQ        EQ                 00411570 b,o      pickany     40 leaf=n reach=n ?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ        EQ                 004a89d0 b,c,o    pickany     87 leaf=n reach=n ??0CTestQuest@@QAE@ABV0@@Z
+EQ        EQ                 004a7750 o        pickany     51 leaf=n reach=n ??1CTestQuest@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??$__distance_type@VCTestQuest@@@std@@YAPAHPBVCTestQuest@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??$__value_type@VCTestQuest@@@std@@YAPAVCTestQuest@@PBV1@@Z
+EQ        EQ                 00403a10 b,o      pickany     15 leaf=n reach=n ?GetAsCharArray@CCharString@@QBEPBDXZ
+EQ        EQ                 004115a0 a2,b,o   pickany     88 leaf=n reach=y ??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR    NOADDR                    - -        pickany     23 leaf=n reach=n ??$make_heap@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YAXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??8CCharString@@QBE_NPBD@Z
+EQ        EQ                 006238a0 a,b,o    pickany    225 leaf=y reach=y ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z

@@ -1,0 +1,10 @@
+0066eab7	SAME	NHeroInformationScreens::CManager	96	96	
+0096dd10	SAME	NCreatureMode::CModeScreamerAggressive	132	132	
+00741fe0	SAME	NCreatureMode::CModeStrafe	112	112	
+00ae1600	SAME	CParticleProgram	276	276	
+009bae10	SAME	CPersistContext	44	44	
+009bae30	SAME	CPersistContext	44	44	
+009bae50	SAME	CPersistContext	44	44	
+00903710	SAME	CScriptGameResourceObjectScriptedThing	40	40	
+00785c80	SAME	CTCVolumeContainmentTracker	36	36	
+00757990	SAME	CWoundMorphs	16	16	

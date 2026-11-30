@@ -1,0 +1,2 @@
+SAME ?ReadNullTerminatedWString@CMemoryDataInputStream@@UAE?AVCWideString@@XZ
+# {'SAME': 1}

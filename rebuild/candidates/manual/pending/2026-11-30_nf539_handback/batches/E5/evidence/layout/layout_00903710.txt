@@ -1,0 +1,42 @@
+== HEAD CScriptGameResourceObjectScriptedThing
+         0 | class CScriptGameResourceObjectScriptedThing
+         0 |   class CScriptGameResourceObjectScriptedThingBase (primary base)
+         0 |     class CBaseObject (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |       CBaseObjectPointer * IntelligentPointer
+         8 |     struct CCountedPointer_ScriptedThingBase PImp
+         8 |       CScriptGameResourceObjectScriptedThingBase * Data
+        12 |       CCPPointerInfo * Info
+        16 |   CGameScriptInterface * ScriptInterface
+        20 |   class CIntelligentPointer<class CThing> PThing
+        20 |     class CBaseIntelligentPointer (primary base)
+        20 |       (CBaseIntelligentPointer vftable pointer)
+        24 |       CBaseObjectPointer * PData
+        28 |   long ScriptID
+        32 |   _Bool NullResource
+        36 |   long ActionPriority
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+
+== NEW
+         0 | class CScriptGameResourceObjectScriptedThing
+         0 |   class CScriptGameResourceObjectScriptedThingBase (primary base)
+         0 |     class CBaseObject (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |       CBaseObjectPointer * IntelligentPointer
+         8 |     struct CCountedPointer_ScriptedThingBase PImp
+         8 |       CScriptGameResourceObjectScriptedThingBase * Data
+        12 |       CCPPointerInfo * Info
+        16 |   CGameScriptInterface * ScriptInterface
+        20 |   class CIntelligentPointer<class CThing> PThing
+        20 |     class CBaseIntelligentPointer (primary base)
+        20 |       (CBaseIntelligentPointer vftable pointer)
+        24 |       CBaseObjectPointer * PData
+        28 |   long ScriptID
+        32 |   _Bool NullResource
+        36 |   long ActionPriority
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+

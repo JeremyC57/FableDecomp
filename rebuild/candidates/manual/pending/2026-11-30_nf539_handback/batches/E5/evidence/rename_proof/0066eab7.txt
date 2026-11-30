@@ -1,0 +1,6 @@
+SAME ??0?$CVector@J@NHeroInformationScreens@@QAE@XZ
+SAME ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z
+SAME ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@XZ
+SAME ??0CAllocator@NHeroInformationScreens@@QAE@XZ
+SAME ??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+# {'SAME': 5}

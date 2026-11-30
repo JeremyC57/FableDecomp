@@ -1,0 +1,7 @@
+# leaf ?DeactivateNightQuest@CQuestManager@@QAEXXZ  source_a=yes  
+EQ        EQ                 00411570 a,b,o    strong      40 leaf=y reach=y ?Compare_00411570@@YIJPBD0@Z
+NOADDR    NOADDR                    - -        pickany     37 leaf=n reach=n ?SameText@CCharString@@QBE_NABVCCharStringData@@@Z
+NOADDR    NOADDR                    - -        pickany     56 leaf=n reach=n ??8CCharString@@QBE_NABV0@@Z
+EQ        EQ                 004ad460 b,o      pickany     54 leaf=n reach=n ??0CSectionSet@@QAE@XZ
+EQ        EQ                 004ad4a0 b,o      pickany     66 leaf=n reach=n ??1CSectionSet@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ?Increment@CSectionSet@@SAPAUCSectionNode@@PAU2@@Z

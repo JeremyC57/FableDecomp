@@ -1,0 +1,14 @@
+00757990 CWoundMorphs::TransferBinaryIn RELOCATION_MATCH
+OK   00757990 self   agree_pdb        ?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z
+FAIL 007595f0 +9e    split_unknown    ?resize@CEntryVector@CWoundMorphs@@QAEXKABUCEntryPair@2@@Z   [landed: ?resize@?$vector@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$allocator@U?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@@2@@std@@QAEXIABU?$pair@]
+FAIL 007597c0 +132   split_unknown    ?SortEntries@@YIXPAUCEntryPair@CWoundMorphs@@0UCCompare@2@@Z   [landed: ?Helper_7597C0@@YIXPAXHE@Z,?sort@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z]
+OK   00993ca0 +11d   agree_pdb        ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+FAIL RELOC_NAME: ?SortEntries@@YIXPAUCEntryPair@CWoundMorphs@@0UCCompare@2@@Z -> 007597c0 labelled 'CWoundMorphs::SortMap'
+FAIL SHARED_HEADER_AVAILABLE (row) CDataInputStream: #include "engine/CDataInputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMemoryDataInputStream: #include "engine/CMemoryDataInputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWoundMorphs: #include "engine/CWoundMorphs.h"
+FAIL LOCAL_CLASS CEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEntryPair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCompare: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEntryVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

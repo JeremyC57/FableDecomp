@@ -1,4 +1,9 @@
 // CPhysicsMeshData::BuildMesh() -- build the physics mesh from the loaded file data and register the resource
+// Leaf: ?BuildMesh@CPhysicsMeshData@@QAEXXZ
+// NF539 (2026-11-30; item 3, F537-7): the row-local CResourceList::AddResource respelled from the untabled pointer stand-in
+//   ?AddResource@CResourceList@@QAEXPAVCResource@@@Z to its self, Ego_r.pdb / FableWin.pdb ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+//   (engine/CResourceList.h; agree_pdb 0x009FBFE0, witness 0x00A6A670), as NF537 S4 did for 0x00A6A540: the same pushed address.
+//   The row had no Leaf line: added with its unchanged self.
 // Shape: the pool for the loader call is a named local read before the size and loader locals (retail loads pool, FileData, size, then the Owner->Manager->MeshFileLoader chain in ebx); the CPhysicsMesh ctor re-reads it inside the new-expression (`pool = manager->MemoryPool`) so it lands in the dying manager register edi
 // Name fix (agentNF6 2026-11-10): CResource::RemoveFromResourceList 0x009FC440 (?RemoveFromResourceList@CResource@@QAEXXZ, Ego_r.pdb / FableWin.pdb; body: if the resource is in a list (+8), the list unlinks it, call 0x009FC020).
 void operator delete(void* p);                     // 0x00BFE9BC
@@ -72,7 +77,7 @@ struct C3DMeshFileLoader {
 class CResource;
 class CResourceList { public:
     bool MakeFreeSpace(unsigned long size);        // 0x009FC4F0
-    void AddResource(CResource* resource);         // 0x009FBFE0
+    void AddResource(CResource& resource);         // 0x009FBFE0
 };
 struct CPhysicsMeshManager {
     unsigned char               _pad000[0x164];
@@ -112,6 +117,6 @@ void CPhysicsMeshData::BuildMesh()
     FileData.Reset();
     SetResourceSize(0x2c + Mesh.Sizeof() + FileData.Sizeof());
     RemoveFromResourceList();
-    resources.AddResource(this);
+    resources.AddResource(*this);
     resources.MakeFreeSpace(0);
 }

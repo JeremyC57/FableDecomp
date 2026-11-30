@@ -1,0 +1,22 @@
+== HEAD CWoundMorphs
+         0 | class CWoundMorphs
+         0 |   struct CWoundMorphs::CEntryVector Morphs
+         0 |     CEntryPair * _M_start
+         4 |     CEntryPair * _M_finish
+         8 |     CEntryPair * _M_end_of_storage
+        12 |   struct CWoundMorphs::CCompare Compare (empty)
+        13 |   _Bool Dirty
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+== NEW
+         0 | class CWoundMorphs
+         0 |   struct CWoundMorphs::CEntryVector Morphs
+         0 |     CEntryPair * _M_start
+         4 |     CEntryPair * _M_finish
+         8 |     CEntryPair * _M_end_of_storage
+        12 |   struct CWoundMorphs::CCompare Compare (empty)
+        13 |   _Bool Dirty
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

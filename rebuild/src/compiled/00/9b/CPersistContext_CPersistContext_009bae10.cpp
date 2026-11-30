@@ -1,5 +1,7 @@
 // CPersistContext::CPersistContext(CCharString* stringToSaveTo) -- text-save context: Mode 1, the target string, no definition manager, CRC check off
-// Leaf: ??0CPersistContext
+// Leaf: ??0CPersistContext@@QAE@AAVCCharString@@@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CPersistContext@@QAE@PAVCCharString@@@Z respelled to the PDB spelling ??0CPersistContext@@QAE@AAVCCharString@@@Z (the one the
+//   table binds here; engine/CPersistContext.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BAE10, length 29 bytes (+ int3 padding).
 // Callees: none -- the out-of-line Init(CCharString*, CDefinitionManager*) @ 0x009BAA10 (same four stores, `ret 8`) is
 // inlined with a null definition manager.
@@ -37,10 +39,10 @@ class CPersistContext { public:
         PDefinitionManager = definitionManager;
         UseCRCCheck = false;
     }
-    CPersistContext(CCharString* stringToSaveTo);
+    CPersistContext(CCharString& stringToSaveTo);
 };
 
-CPersistContext::CPersistContext(CCharString* stringToSaveTo)
+CPersistContext::CPersistContext(CCharString& stringToSaveTo)
 {
-    Init(stringToSaveTo, 0);
+    Init(&stringToSaveTo, 0);
 }

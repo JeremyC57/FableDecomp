@@ -1,0 +1,33 @@
+addr       parity           behav  name
+009ad6e0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+009ad6e0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+009ad6e0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009ad6e0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009ad6e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+009ad6e0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+009ad6e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ad6e0   WARN RELOC_NAME: ?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z -> 009ad2e0 labelled 'CFactionDatabase::FindFactionBySymbolName'
+009ad6e0   RELOCATION_MATCH PASS   LoadDef
+00a25d20   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE C3DMeshFileLoader (engine/C3DMeshFileLoader.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a25d20   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a25d20   WARN RELOC_NAME: ?RemoveFromResourceList@CResource@@QAEXXZ -> 009fc440 labelled 'CTCActivationTrigger::OnKill'
+00a25d20   RELOCATION_MATCH PASS   BuildMesh
+00a42ea0   WARN SHARED_HEADER_AVAILABLE CLipSyncSampleData (engine/CLipSyncSampleData.h)
+00a42ea0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+00a42ea0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a42ea0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a42ea0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42ea0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a42ea0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBankEntry (engine/CLipSyncDataBankEntry.h)
+00a42ea0   WARN RELOC_NAME: ?RemoveFromResourceList@CResource@@QAEXXZ -> 009fc440 labelled 'CTCActivationTrigger::OnKill'
+00a42ea0   RELOCATION_MATCH PASS   BuildLipSync
+
+WINS: 3
+  009ad6e0 RELOCATION_MATCH CDefinitionManager::?LoadDef@CDefinitionManager@@IBEXK@Z
+  00a25d20 RELOCATION_MATCH CPhysicsMeshData::?BuildMesh@CPhysicsMeshData@@QAEXXZ
+  00a42ea0 RELOCATION_MATCH CLipSyncDataBankEntry::CData::BuildLipSync

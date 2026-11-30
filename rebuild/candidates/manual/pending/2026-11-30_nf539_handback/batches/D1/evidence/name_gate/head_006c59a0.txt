@@ -1,0 +1,9 @@
+006c59a0 CTCHeroOpinionDeedLog::DecriminaliseDeed RELOCATION_MATCH
+FAIL 006c59a0 self   agree_unverified ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z
+FAIL 006c77e0 +12    split_unknown    ?find@CDeedMap@@QAE?AUiterator@1@ABJ@Z   [landed: ?find@?$_Rb_tree@JU?$pair@$$CBJPAVCOpinionDeed@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCOpinionDeed]
+FAIL SHARED_HEADER_AVAILABLE (row) COpinionDeed: #include "engine/COpinionDeed.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroOpinionDeedLog: #include "engine/CTCHeroOpinionDeedLog.h"
+FAIL LOCAL_CLASS SDeedNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDeedMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

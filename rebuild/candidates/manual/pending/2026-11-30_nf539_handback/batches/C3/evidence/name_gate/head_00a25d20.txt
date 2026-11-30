@@ -1,0 +1,26 @@
+00a25d20 CPhysicsMeshData::BuildMesh RELOCATION_MATCH
+OK   009d5530 +3e    agree_pdb        ?GetData@CBankFileAsyncData@@QAEPAXXZ
+OK   009d5620 +da    split_fixable    ?Sizeof@CBankFileAsyncData@@QBEKXZ   [landed: ?Sizeof@BankFileData@@QBEKXZ]
+OK   009fbf20 +f0    split_fixable    ?SetResourceSize@CResource@@QAEXK@Z   [landed: ?SetResourceSize@CCompositeSurfaceCache_Retail@@QAEXK@Z,?SetResourceSize@CResourceNative@@QAEXK@Z,?h2@OP@@QAEHH@Z]
+FAIL 009fbfe0 +ff    split_fixable    ?AddResource@CResourceList@@QAEXPAVCResource@@@Z   [landed: ?AddResource@CResourceList@@QAEXAAVCResource@@@Z]
+OK   009fc440 +f7    split_fixable    ?RemoveFromResourceList@CResource@@QAEXXZ   [landed: ?CompleteLoad@CFrameData@@QAEXXZ,?CompleteLoad@CFrameData_009ff6b0@@QAEXXZ,?RemoveFromList@C3DMeshLODInfo_Methods@@QAEXXZ]
+OK   009fc4f0 +107   agree_pdb        ?MakeFreeSpace@CResourceList@@QAE_NK@Z
+FAIL 00a25d20 self   split_fixable    ?BuildMesh@CPhysicsMeshData@@QAEXXZ   [landed: ?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ]
+OK   00a6c900 +c2    agree_pdb        ?Sizeof@CPhysicsMesh@@QBEJXZ
+OK   00a6da40 +71    agree_pdb        ??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z
+OK   00a9b740 +4b    agree_pdb        ?LoadMeshFileCompressed@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VC3DMeshFile@@@@PBXKAAVCHandleBasedMemoryPool@@@Z
+OK   00bfe9bc +129   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +55    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?RemoveFromResourceList@CResource@@QAEXXZ -> 009fc440 labelled 'CTCActivationTrigger::OnKill'
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBankFileAsyncData: #include "engine/CBankFileAsyncData.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPhysicsMesh: #include "engine/CPhysicsMesh.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshFileLoader: #include "engine/C3DMeshFileLoader.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CResourceList: #include "engine/CResourceList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CResource: #include "engine/CResource.h"
+FAIL LOCAL_CLASS CCPPointerInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicsMeshManager: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicsMeshInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicsMeshData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

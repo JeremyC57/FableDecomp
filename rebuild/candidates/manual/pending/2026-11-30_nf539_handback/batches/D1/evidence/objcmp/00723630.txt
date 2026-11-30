@@ -1,0 +1,4 @@
+graded False ?SetPhysicsEnabled@CTCPhysicsStandard@@UAEX_N@Z -> ?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 101 101
+DEF ?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z - -> strong/code
+DEF ?SetPhysicsEnabled@CTCPhysicsStandard@@UAEX_N@Z strong/code -> -

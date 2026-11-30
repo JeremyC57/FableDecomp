@@ -1,0 +1,11 @@
+SAME ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+SAME ??0CCountedPointer_ScriptedThingBase@@QAE@XZ
+SAME ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z
+SAME ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+SAME ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+SAME ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+SAME ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+SAME ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z
+SAME ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+SAME ?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+# {'SAME': 10}

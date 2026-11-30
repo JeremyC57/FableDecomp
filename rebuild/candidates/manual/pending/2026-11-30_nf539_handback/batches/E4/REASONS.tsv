@@ -1,0 +1,3 @@
+00548590	NF539 item 4 (NF533-1 screen): char -> bool return + const, FableWin (one PDB) QBE_NXZ spelling the table binds (witness 0x00548B50); the three flags take their Ego_r type bool (NF535-5); header declares it with that mangling or not at all
+005485d0	NF539 item 4 (NF533-1 screen): char -> bool return + const, FableWin (one PDB) QBE_NXZ spelling the table binds (witness 0x00548B50); the three flags take their Ego_r type bool (NF535-5); header declares it with that mangling or not at all
+005485f0	NF539 item 4 (NF533-1 screen): char -> bool return + const, FableWin (one PDB) QBE_NXZ spelling the table binds (witness 0x00548B50); the three flags take their Ego_r type bool (NF535-5); header declares it with that mangling or not at all

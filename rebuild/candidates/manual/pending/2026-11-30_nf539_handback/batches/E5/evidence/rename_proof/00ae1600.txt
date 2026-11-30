@@ -1,0 +1,3 @@
+SAME ??$CopyVectors@PAVC4DVector@@PAV1@@@YAPAVC4DVector@@PAV0@00@Z
+SAME ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z
+# {'SAME': 2}

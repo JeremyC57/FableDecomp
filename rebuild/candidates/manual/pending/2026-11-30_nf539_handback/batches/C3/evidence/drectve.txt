@@ -1,0 +1,3 @@
+009ad6e0 drectve EQUAL
+00a25d20 drectve EQUAL
+00a42ea0 drectve EQUAL

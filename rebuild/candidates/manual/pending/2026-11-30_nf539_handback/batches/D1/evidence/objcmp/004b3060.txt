@@ -1,0 +1,4 @@
+graded False ?InitializeDaySection@CQuestManager@@QAEXXZ -> ?ActivateDayQuest@CQuestManager@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 499 499
+DEF ?ActivateDayQuest@CQuestManager@@QAEXXZ - -> strong/code
+DEF ?InitializeDaySection@CQuestManager@@QAEXXZ strong/code -> -

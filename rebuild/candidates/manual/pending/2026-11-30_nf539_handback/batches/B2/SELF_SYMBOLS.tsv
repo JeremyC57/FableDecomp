@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+006251c0	??$__partial_sort@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@000VCTestQuestNameCompare@@@Z	RELOCATION_MATCH	??$__partial_sort@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@000VCTestQuestNameCompare@@@Z	006251c0 | ??$__partial_sort@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@000VCTestQuestNameCompare@@@Z | RELOCATION_MATCH | ??$__partial_sort@
+00625440	??$__introsort_loop@PAVCTestQuest@@V1@HVCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@00HVCTestQuestNameCompare@@@Z	RELOCATION_MATCH	??$__introsort_loop@PAVCTestQuest@@V1@HVCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@00HVCTestQuestNameCompare@@@Z	-
+006238a0	??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z	RELOCATION_MATCH	??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z	-

@@ -1,0 +1,4 @@
+graded False ?InitializeNightSection@CQuestManager@@QAEXXZ -> ?ActivateNightQuest@CQuestManager@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 499 499
+DEF ?ActivateNightQuest@CQuestManager@@QAEXXZ - -> strong/code
+DEF ?InitializeNightSection@CQuestManager@@QAEXXZ strong/code -> -

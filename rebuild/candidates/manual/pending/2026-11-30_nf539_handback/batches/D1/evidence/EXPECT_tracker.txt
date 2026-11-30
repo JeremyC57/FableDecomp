@@ -1,0 +1,16 @@
+# NF539 tracker expectations (written before any NF539 tracker dry run; base1 = 04af4dcb90, agree_pdb 32,256, agree_descriptive 2,099)
+A1 (0x0055EF00): split_fixable -> agree_pdb (SPLIT_CLOSED). +1.
+B2 (0x006251C0, 0x00625440, 0x006238A0): 0x006238A0 split_fixable -> agree_pdb (SPLIT_CLOSED); the helpers stay agree_std (self unchanged). +1.
+C3 (0x009AD6E0, 0x00A25D20, 0x00A42EA0): 0 status moves (the pointer stand-in is untabled; 0x009FBFE0 stays agree_pdb; 0x00A25D20 /
+   0x00A42EA0 stay split_fixable on their own selfs). Possible CHANGED records only.
+D1 (10 selfs + binders 0x00635840, 0x00684050): agree_descriptive -> agree_pdb x10 (with the 10 descriptive_remove lines); binders unchanged. +10.
+D2 (6 selfs + binders 0x00994960, 0x009C5310, 0x007E5680, 0x0066FF20): agree_descriptive -> agree_pdb x6; binders unchanged (0x0066FF20 may read CHANGED: a new witness). +6.
+E4 (3 CUserProfileManager rows after two holds): split_fixable -> agree_pdb x3 (FableWin-only names: one PDB, noted). +3.
+E5 (10 pointer -> reference respells after four census holds): split_fixable -> agree_pdb x10. +10.
+ALL: agree_pdb 32,256 -> 32,287 (+31); agree_descriptive 2,099 -> 2,083; split_fixable -15; 0 NEW_SPLIT.
+(Amended before any tracker run: E4 shrank 5 -> 3 and E5 14 -> 10 on the compiled new-self censuses; D2 gained the untabled binder 0x0066FF20.)
+(Second amendment, after run 1 of the trackers, before run 2: run 1 read D2 +5 with two NEW_SPLITs (0x00449730 from 0x0066FF20's
+ non-const GetSpiritDefName model; 0x013BAE1D from 0x007E50C0's untabled data binding). D2 now: 0x007E50C0 / 0x007E5680 held (F539-8),
+ 0x0066FF20's GetSpiritDefName takes the PDB const, the stale GetPlayer PAU line deleted. Expected run 2: D2 agree_descriptive -> agree_pdb
+ x5 (0x0099B240, 0x009C5110, 0x009DE2A0, 0x006BC210, 0x00449CB0), 0x004498C0 SPLIT_NARROWED 4 -> 3, 0x00449730 / 0x00449B20 CHANGED
+ (a new witness, same spelling), 0 NEW_SPLIT; ALL: agree_pdb 32,256 -> 32,286 (+30), agree_descriptive 2,099 -> 2,084.)

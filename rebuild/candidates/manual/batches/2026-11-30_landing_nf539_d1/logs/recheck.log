@@ -1,0 +1,74 @@
+addr       parity           behav  name
+004b3060   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b3060   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b3060   WARN STANDIN_LEAF ?ActivateDayQuest@CQuestManager@@QAEXXZ (catalog CQuestManager::InitializeDaySection; names another function)
+004b3060   RELOCATION_MATCH PASS   InitializeDaySection
+004b3260   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b3260   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004b3260   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b3260   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b3260   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b3260   WARN STANDIN_LEAF ?DeactivateDayQuest@CQuestManager@@QAEXXZ (catalog CQuestManager::UninitializeDaySection; names another function)
+004b3260   RELOCATION_MATCH PASS   UninitializeDaySection
+004b33e0   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b33e0   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b33e0   WARN STANDIN_LEAF ?ActivateNightQuest@CQuestManager@@QAEXXZ (catalog CQuestManager::InitializeNightSection; names another function)
+004b33e0   RELOCATION_MATCH PASS   InitializeNightSection
+004b35e0   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b35e0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004b35e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b35e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b35e0   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b35e0   WARN STANDIN_LEAF ?DeactivateNightQuest@CQuestManager@@QAEXXZ (catalog CQuestManager::UninitializeNightSection; names another function)
+004b35e0   RELOCATION_MATCH PASS   UninitializeNightSection
+00635840   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CTCTargetingPlayer (engine/CTCTargetingPlayer.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00635840   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00635840   WARN RELOC_NAME: ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ -> 00802650 labelled 'CTCTargetingPlayer::ClearLockedTarget'
+00635840   RELOCATION_MATCH PASS   UninitModeZTarget
+0063a760   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0063a760   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+0063a760   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+0063a760   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0063a760   WARN STANDIN_LEAF ?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z (catalog CWorldMap::IsPassableAtBlock; names another function)
+0063a760   RELOCATION_MATCH PASS   IsPassableAtBlock
+006c3b50   WARN SHARED_HEADER_AVAILABLE CTCFadeOutAndIn (engine/CTCFadeOutAndIn.h)
+006c3b50   WARN STANDIN_LEAF ?OnRemove@CTCFadeOutAndIn@@UAEXXZ (catalog CTCFadeOutAndIn::FinalCleanup; names another function)
+006c3b50   MATCH            PASS   FinalCleanup
+00723630   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00723630   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00723630   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+00723630   WARN STANDIN_LEAF ?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z (catalog CTCPhysicsStandard::SetPhysicsEnabled; names another function)
+00723630   RELOCATION_MATCH PASS   SetPhysicsEnabled
+0077f7e0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+0077f7e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0077f7e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0077f7e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0077f7e0   WARN STANDIN_LEAF ?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ (catalog CTCHeroCentreDoorMarker::UpdateParticleTeleporter; names another function)
+0077f7e0   RELOCATION_MATCH PASS   UpdateParticleTeleporter
+00802650   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00802650   WARN SHARED_HEADER_AVAILABLE CTCTargetingPlayer (engine/CTCTargetingPlayer.h)
+00802650   WARN STANDIN_LEAF ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ (catalog CTCTargetingPlayer::ClearLockedTarget; names another function)
+00802650   RELOCATION_MATCH PASS   ClearLockedTarget
+
+WINS: 10
+  004b3060 RELOCATION_MATCH CQuestManager::?ActivateDayQuest@CQuestManager@@QAEXXZ
+  004b3260 RELOCATION_MATCH CQuestManager::?DeactivateDayQuest@CQuestManager@@QAEXXZ
+  004b33e0 RELOCATION_MATCH CQuestManager::?ActivateNightQuest@CQuestManager@@QAEXXZ
+  004b35e0 RELOCATION_MATCH CQuestManager::?DeactivateNightQuest@CQuestManager@@QAEXXZ
+  00635840 RELOCATION_MATCH CPlayer::?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  0063a760 RELOCATION_MATCH CWorldMap::?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z
+  006c3b50 MATCH CTCFadeOutAndIn::?OnRemove@CTCFadeOutAndIn@@UAEXXZ
+  00723630 RELOCATION_MATCH CTCPhysicsStandard::?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z
+  0077f7e0 RELOCATION_MATCH CTCHeroCentreDoorMarker::?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ
+  00802650 RELOCATION_MATCH CTCTargetingPlayer::?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ

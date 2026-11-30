@@ -1,0 +1,4 @@
+SAME ??0C3DVector@@QAE@ABV0@@Z
+SAME ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+SAME ?SwapToHero@CTCCoopSpirit@@AAEXXZ
+# {'SAME': 3}

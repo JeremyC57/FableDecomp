@@ -1,0 +1,11 @@
+0063a760 CWorldMap::IsPassableAtBlock RELOCATION_MATCH
+OK   004fc3c0 +4f    agree_pdb        ?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC2DCoordI@@JABV2@@Z
+OK   004fc600 +27    agree_pdb        ?IsPosInMap@CWorldMap@@QBE_NABVC3DVector@@@Z
+FAIL 0063a760 self   agree_unverified ?IsPassableAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z
+OK   0081f630 +63    agree_pdb        ?GetNavPreferredAt@CMap@@QBE_NABVC2DCoordI@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMap: #include "engine/CMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMapInfo: #include "engine/CMapInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL LOCAL_CLASS CMapInfoArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

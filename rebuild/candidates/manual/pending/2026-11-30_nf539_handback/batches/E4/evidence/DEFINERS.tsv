@@ -1,0 +1,4 @@
+address	verdict	detail
+00548590	PASS	HEAD [] new [] expected []; planted control FLAGS
+005485d0	PASS	HEAD [] new [] expected []; planted control FLAGS
+005485f0	PASS	HEAD [] new [] expected []; planted control FLAGS

@@ -1,0 +1,15 @@
+004b3060	CQuestManager	CQuestManager::ActivateDayQuest
+004b3260	CQuestManager	CQuestManager::DeactivateDayQuest
+004b33e0	CQuestManager	CQuestManager::ActivateNightQuest
+004b35e0	CQuestManager	CQuestManager::DeactivateNightQuest
+006c3b50	CTCFadeOutAndIn	CTCFadeOutAndIn::OnRemove
+00723630	CTCPhysicsStandard	CTCPhysicsStandard::EnablePhysics
+0063a760	CWorldMap	CWorldMap::GetNavPreferredAtBlock
+0077f7e0	CTCHeroCentreDoorMarker	CTCHeroCentreDoorMarker::UpdateParticleSaveLoad
+00802650	CTCTargetingPlayer	CTCTargetingPlayer::ClearPTargetLockedThing
+006c59a0	CTCHeroOpinionDeedLog	CTCHeroOpinionDeedLog::Decriminalise
+0099b240	CWideString	CWideString::GetByteLength
+009c5110	CFileInstaller	CFileInstaller::ClearBuffers
+009de2a0	CRenderManager2D	CRenderManager2D::Draw2DCircle
+006bc210	CRegion	CRegion::Initialise
+00449cb0	CPlayerManager	CPlayerManager::SwapInPlayerToMainPlayer

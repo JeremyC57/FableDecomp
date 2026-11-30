@@ -1,0 +1,2 @@
+# leaf ?FinalCleanup@CTCFadeOutAndIn@@UAEXXZ  source_a=yes  
+EQ        EQ                 0049d310 b,c,o    pickany     23 leaf=n reach=n ?IsFading@CTCFadeOutAndIn@@QBE_NXZ

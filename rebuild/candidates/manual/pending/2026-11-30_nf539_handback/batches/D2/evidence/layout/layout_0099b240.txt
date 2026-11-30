@@ -1,0 +1,12 @@
+== HEAD CWideString
+         0 | class CWideString
+         0 |   CWideStringData * PStringData
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class CWideString
+         0 |   CWideStringData * PStringData
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

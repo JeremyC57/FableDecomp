@@ -1,0 +1,14 @@
+009ad6e0 REPRODUCES ?DecompressDefinitionData@CDefinitionManager@@IBEXAAVCMemoryDataInputStream@@K@Z 009ad5f0
+009ad6e0 REPRODUCES ?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z 009ad2e0
+009ad6e0 REPRODUCES ?FrameEnd@CResourceList@@QAEXXZ 009fc150
+009ad6e0 NEWPAIR DUP_OTHER_WITNESS ?AddResource@CResourceList@@QAEXAAVCResource@@@Z 009fbfe0
+009ad6e0 LOSTPAIR ?AddResource@CResourceList@@QAEXPAVCResource@@@Z 009fbfe0
+00a25d20 REPRODUCES ??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z 00a6da40
+00a25d20 REPRODUCES ?LoadMeshFileCompressed@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VC3DMeshFile@@@@PBXKAAVCHandleBasedMemoryPool@@@Z 00a9b740
+00a25d20 NEWPAIR DUP_OTHER_WITNESS ?AddResource@CResourceList@@QAEXAAVCResource@@@Z 009fbfe0
+00a25d20 LOSTPAIR ?AddResource@CResourceList@@QAEXPAVCResource@@@Z 009fbfe0
+00a42ea0 REPRODUCES ?ReadFromFile@CLipSyncSampleData@@QAEXAAVCDataInputStream@@@Z 00a495f0
+00a42ea0 REPRODUCES ?Reset@?$CCountedPointer@VCLipSyncSampleData@@@@QAEXPAVCLipSyncSampleData@@@Z 00a44170
+00a42ea0 REPRODUCES ?Sizeof@CLipSyncSampleData@@QBEKXZ 00a43960
+00a42ea0 NEWPAIR DUP_OTHER_WITNESS ?AddResource@CResourceList@@QAEXAAVCResource@@@Z 009fbfe0
+00a42ea0 LOSTPAIR ?AddResource@CResourceList@@QAEXPAVCResource@@@Z 009fbfe0

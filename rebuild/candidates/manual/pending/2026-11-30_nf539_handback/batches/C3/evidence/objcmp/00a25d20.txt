@@ -1,0 +1,4 @@
+graded True ?BuildMesh@CPhysicsMeshData@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 312 312
+UND ?AddResource@CResourceList@@QAEXAAVCResource@@@Z - new
+UND ?AddResource@CResourceList@@QAEXPAVCResource@@@Z head -

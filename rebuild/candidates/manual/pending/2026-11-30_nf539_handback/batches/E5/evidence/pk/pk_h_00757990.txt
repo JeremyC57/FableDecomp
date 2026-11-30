@@ -1,0 +1,7 @@
+# leaf ?TransferBinaryIn@CWoundMorphs@@QAEXPAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR    NOADDR                    - -        pickany    108 leaf=n reach=n ?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ??0CEntry@CWoundMorphs@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     37 leaf=n reach=n ??0CEntryPair@CWoundMorphs@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?size@CEntryVector@CWoundMorphs@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     33 leaf=n reach=n ?GetData@CEntryVector@CWoundMorphs@@QAEPAUCEntryPair@2@XZ

@@ -1,0 +1,36 @@
+== HEAD CTestQuest
+         0 | class CTestQuest
+         0 |   class CCharString QuestName
+         0 |     CCharStringData * PStringData
+         4 |   class CCharString HSPName
+         4 |     CCharStringData * PStringData
+         8 |   long ColourIndex
+        12 |   class CCharString DisplayName
+        12 |     CCharStringData * PStringData
+        16 |   class CCharString IniFile
+        16 |     CCharStringData * PStringData
+        20 |   class CCharString OutiFile
+        20 |     CCharStringData * PStringData
+        24 |   class CCharString QuestCardDefName
+        24 |     CCharStringData * PStringData
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CTestQuest
+         0 |   class CCharString QuestName
+         0 |     CCharStringData * PStringData
+         4 |   class CCharString HSPName
+         4 |     CCharStringData * PStringData
+         8 |   long ColourIndex
+        12 |   class CCharString DisplayName
+        12 |     CCharStringData * PStringData
+        16 |   class CCharString IniFile
+        16 |     CCharStringData * PStringData
+        20 |   class CCharString OutiFile
+        20 |     CCharStringData * PStringData
+        24 |   class CCharString QuestCardDefName
+        24 |     CCharStringData * PStringData
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

@@ -1,0 +1,7 @@
+SAME ??0C2DVector@@QAE@MM@Z
+SAME ?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z
+SAME ?cos@@YAMM@Z
+SAME ?sin@@YAMM@Z
+SAME _cosf
+SAME _sinf
+# {'SAME': 6}

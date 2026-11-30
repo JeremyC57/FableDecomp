@@ -1,0 +1,6 @@
+# leaf ?DrawArc@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _cosf
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _sinf
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?cos@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?sin@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DVector@@QAE@MM@Z

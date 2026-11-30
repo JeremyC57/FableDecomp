@@ -1,0 +1,38 @@
+== HEAD CPersistContext
+         0 | class CPersistContext
+         0 |   CDefinitionManager * PDefinitionManager
+         4 |   CSymbolMap * PSymbolMap
+         8 |   CStringParser * PParser
+        12 |   void (*)(CCharString *) __attribute__((cdecl)) ErrorCallback
+        16 |   CCharString * PStringToClean
+        20 |   _Bool UseDefaults
+        21 |   _Bool UseCRCCheck
+        22 |   _Bool SingleTransfer
+        23 |   _Bool Finished
+        24 |   long Mode
+        28 |   _Bool Binary
+        32 |   CCharString * PStringToSaveTo
+        36 |   CMemoryDataInputStream * PLoadStream
+        40 |   CDataOutputStream * PSaveStream
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+
+== NEW
+         0 | class CPersistContext
+         0 |   CDefinitionManager * PDefinitionManager
+         4 |   CSymbolMap * PSymbolMap
+         8 |   CStringParser * PParser
+        12 |   void (*)(CCharString *) __attribute__((cdecl)) ErrorCallback
+        16 |   CCharString * PStringToClean
+        20 |   _Bool UseDefaults
+        21 |   _Bool UseCRCCheck
+        22 |   _Bool SingleTransfer
+        23 |   _Bool Finished
+        24 |   long Mode
+        28 |   _Bool Binary
+        32 |   CCharString * PStringToSaveTo
+        36 |   CMemoryDataInputStream * PLoadStream
+        40 |   CDataOutputStream * PSaveStream
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+

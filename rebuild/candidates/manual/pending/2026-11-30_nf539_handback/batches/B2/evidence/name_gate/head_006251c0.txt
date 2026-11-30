@@ -1,0 +1,12 @@
+006251c0 std::__partial_sort RELOCATION_MATCH
+OK   006238a0 +50    split_fixable    ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z   [landed: ??RCTestQuestNameCompare@@QBE_NPBVCTestQuest@@0@Z]
+FAIL 00624800 +b1    split_unknown    ??$__pop_heap@PAVCTestQuest@@V1@VCTestQuestNameCompare@@H@std@@YIXPAVCTestQuest@@00V1@VCTestQuestNameCompare@@PAH@Z   [landed: ?__pop_heap@@YIXPAVCTestQuest@@00V1@VCTestQuestNameCompare@@PAJ@Z,__pop_heap]
+FAIL 00624880 +17    split_unknown    ??$__make_heap@PAVCTestQuest@@VCTestQuestNameCompare@@V1@H@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@0PAH@Z   [landed: __make_heap]
+OK   00624fc0 +d5    agree_pdb        ??$sort_heap@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+OK   006251c0 self   agree_std        ??$__partial_sort@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@000VCTestQuestNameCompare@@@Z
+OK   0099ec30 +64    split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+FAIL SHARED_HEADER_AVAILABLE (row) CTestQuest: #include "engine/CTestQuest.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTestQuestNameCompare: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

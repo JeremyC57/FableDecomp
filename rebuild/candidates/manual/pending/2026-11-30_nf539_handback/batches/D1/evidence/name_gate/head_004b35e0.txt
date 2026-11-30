@@ -1,0 +1,22 @@
+004b35e0 CQuestManager::UninitializeNightSection RELOCATION_MATCH
+FAIL 00411570 +ab    split_fixable    ?Compare_00411570@@YIJPBD0@Z   [landed: ?Compare@?$CBasicString@D@@KIJPBD0@Z,?Compare@@YIJPBD0@Z,?Compare@N006d41f0@@YIHPBD0@Z]
+FAIL 004aba70 +146   split_unknown    ?Erase@CSectionSet@@QAEXPAUCSectionNode@@@Z   [landed: ?Erase@CCharStringSet@@QAEXPAUCSetNode@@@Z,?Erase@CCharStringSet@@QAEXPAUnode@1@@Z,?Erase@CRetailStringSet@@QAEXPAUSRbNode@@@Z,?Erase@CRetailTree_004aba70@@QAEX]
+OK   004af350 +7c    agree_pdb        ?GetDayOrNightOnlyStringFromFullSectionName@CQuestManager@@QBE?AVCCharString@@ABV2@@Z
+FAIL 004b2ca0 +4e    split_fixable    ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z   [landed: ?BuildLoadSections@CSectionManager@@QAEXPAUCSectionSet@@@Z,?GetActiveQuestSectionNames@CQuestManager@@QBEXAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$]
+FAIL 004b35e0 self   agree_unverified ?UninitializeNightSection@CQuestManager@@QAEXXZ
+OK   0051fc20 +d8    agree_pdb        ?DeleteThingsWithSectionName@CThingManager@@QAEXABVCCharString@@@Z
+OK   0099eae0 +c0    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ec30 +6b    split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+OK   00bfea0e +1f    agree_std        _malloc
+OK   00bfea14 +16f   agree_std        _free
+OK   013bac1c +84    agree_pdb        ?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B
+FAIL RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDayOrNightOnlySupport: #include "engine/CTCDayOrNightOnlySupport.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingManager: #include "engine/CThingManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CQuestManager: #include "engine/CQuestManager.h"
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSectionNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSectionSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

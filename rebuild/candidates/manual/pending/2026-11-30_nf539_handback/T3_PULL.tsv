@@ -1,0 +1,4 @@
+line	tag	col2	batch	row	action	note
+2974	nf374	0x00A42EA0	C3	00a42ea0	pull_and_restore	R505-1/R499-8: the row is named (col 2 or the binder list); NF539 edits it only to respell the AddResource callee, which the line does not ask for; the line stays open
+482	nf301	0x004498C0	D2	00449cb0	pull_and_restore	R505-1/R499-8: the row is named (col 2 or the binder list); NF539 edits it only to respell the registered self / its call, which the line does not ask for; the line stays open
+1028	nf304	0x004888C0	D2	00449cb0	pull_and_restore	R505-1/R499-8: the row is named (col 2 or the binder list); NF539 edits it only to respell the registered self / its call, which the line does not ask for; the line stays open

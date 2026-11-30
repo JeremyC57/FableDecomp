@@ -37,7 +37,7 @@ class CTCCreatureModeManager { public:                         // interface 0x31
     void RemoveMode(unsigned long mode);                // 0x0073ABA0
 };
 class CTCTargetingPlayer { public:                             // interface 8
-    void ClearLockedTarget();                           // 0x00802650
+    void ClearPTargetLockedThing();                     // 0x00802650
 };
 
 class CGameCameraManager { public:
@@ -91,6 +91,6 @@ void CPlayer::UninitModeZTarget(EPlayerMode mode, CProcessedInput* input)
         CTCTargetingPlayer* targeting = 0;
         if (hero->HasTC(TCI_TARGETING))
             targeting = ((CTCTargetingPlayer*)&hero->GetTC(TCI_TARGETING));
-        targeting->ClearLockedTarget();
+        targeting->ClearPTargetLockedThing();
     }
 }

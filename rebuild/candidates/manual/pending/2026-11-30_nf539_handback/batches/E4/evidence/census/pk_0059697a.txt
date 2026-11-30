@@ -1,0 +1,2 @@
+# leaf ?CreateNewProfile@CFrontEndManager@NUISystem@@IAE_NAAVCWideString@@@Z  source_a=yes  
+NEQ       NEQ                005485b0 b,o      pickany     17 leaf=n reach=n ?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ

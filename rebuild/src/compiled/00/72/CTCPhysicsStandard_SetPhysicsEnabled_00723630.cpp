@@ -1,5 +1,9 @@
-// CTCPhysicsStandard::SetPhysicsEnabled(bool enabled) -- store the PhysicsEnabled flag; enabling clears the velocity, marks the thing moving, clears OnGround/OnMesh and the thing stood on; disabling stops it (Moving off, OldMoving on)
-// Leaf: SetPhysicsEnabled
+// CTCPhysicsStandard::EnablePhysics(bool enabled) -- store the PhysicsEnabled flag; enabling clears the velocity, marks the thing moving, clears OnGround/OnMesh and the thing stood on; disabling stops it (Moving off, OldMoving on)
+// Leaf: ?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z
+// NF539 (2026-11-30; item 5): the registered descriptive self ?SetPhysicsEnabled@CTCPhysicsStandard@@UAEX_N@Z respelled to Ego_r.pdb /
+//   FableWin.pdb ?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z. Second source: vtable slot 36; engine/CTCPhysicsBase.h declares the
+//   physics virtuals EnablePhysics / IsPhysicsEnabled / EnableGravity in that order and engine/CTCPhysicsStandard.h puts EnableGravity
+//   (0x007235E0) at slot 38, so slot 36 is EnablePhysics; Ego_r tc_physics_standard.obj #15 (88 B v 99 here).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00723630, 99 bytes. CTCPhysicsStandard vtable 0x01265F84 slot 36 (catalog "vfunc_36"; the
 //   name follows the PDB bit it stores: +0x85 bit 2 = PhysicsEnabled).
@@ -18,7 +22,7 @@ class CTCPhysicsBase { public:
     virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
     virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
     virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
-    virtual void SetPhysicsEnabled(bool enabled);   // slot 36 (+0x90)
+    virtual void EnablePhysics(bool enabled);       // slot 36 (+0x90)
     void*     ParentThing;                      // +0x04 (CTCBase)
     unsigned char _pad08[0x4];
     C3DVector Position;                         // +0x0c
@@ -54,10 +58,10 @@ struct CTCPhysicsStandard : CTCPhysicsBase {
     bool PushableByHero : 1;                    //       bit 5
     bool ExcludingCreatures : 1;                //       bit 6
     bool Impassable : 1;                        //       bit 7
-    virtual void SetPhysicsEnabled(bool enabled);
+    virtual void EnablePhysics(bool enabled);
 };
 
-void CTCPhysicsStandard::SetPhysicsEnabled(bool enabled)
+void CTCPhysicsStandard::EnablePhysics(bool enabled)
 {
     PhysicsEnabled = enabled;
     if (enabled) {

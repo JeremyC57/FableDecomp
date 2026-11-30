@@ -1,0 +1,5 @@
+# leaf ??0CManager@NHeroInformationScreens@@QAE@PAVCWorld@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0CAllocator@NHeroInformationScreens@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CVector@J@NHeroInformationScreens@@QAE@XZ
+NEQ       NEQ                0066ecbe a,b,o    pickany     30 leaf=y reach=y ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z

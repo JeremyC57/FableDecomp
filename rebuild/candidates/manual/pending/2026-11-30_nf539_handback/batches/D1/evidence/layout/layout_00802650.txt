@@ -1,0 +1,22 @@
+== HEAD CTCTargetingPlayer
+         0 | class CTCTargetingPlayer
+         0 |   unsigned char[228] _pad
+       228 |   struct CBaseIntelligentPointer PTargetLockedThing
+       228 |     (CBaseIntelligentPointer vftable pointer)
+       232 |     CBaseObject * m_pItem
+       236 |   unsigned char[8] _padEC
+       244 |   _Bool LockedOntoEnemy
+           | [sizeof=248, align=4,
+           |  nvsize=248, nvalign=4]
+
+== NEW
+         0 | class CTCTargetingPlayer
+         0 |   unsigned char[228] _pad
+       228 |   struct CBaseIntelligentPointer PTargetLockedThing
+       228 |     (CBaseIntelligentPointer vftable pointer)
+       232 |     CBaseObject * m_pItem
+       236 |   unsigned char[8] _padEC
+       244 |   _Bool LockedOntoEnemy
+           | [sizeof=248, align=4,
+           |  nvsize=248, nvalign=4]
+

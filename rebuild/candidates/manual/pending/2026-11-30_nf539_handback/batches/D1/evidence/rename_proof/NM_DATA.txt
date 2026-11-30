@@ -1,0 +1,12 @@
+004b3060 nm_under_rename EQUAL nontext_sections EQUAL
+004b3260 nm_under_rename EQUAL nontext_sections EQUAL
+004b33e0 nm_under_rename EQUAL nontext_sections EQUAL
+004b35e0 nm_under_rename EQUAL nontext_sections EQUAL
+006c3b50 nm_under_rename EQUAL nontext_sections EQUAL
+00723630 nm_under_rename EQUAL nontext_sections EQUAL
+0063a760 nm_under_rename EQUAL nontext_sections EQUAL
+0077f7e0 nm_under_rename EQUAL nontext_sections EQUAL
+00802650 nm_under_rename EQUAL nontext_sections EQUAL
+00635840 nm_under_rename EQUAL nontext_sections EQUAL
+006c59a0 nm_under_rename EQUAL nontext_sections EQUAL
+00684050 nm_under_rename EQUAL nontext_sections EQUAL

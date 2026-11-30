@@ -1,0 +1,4 @@
+## set 0: 5 objects, duplicates 1 
+  DUP ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z 00625440.obj 006251c0.obj;
+## set 1: 5 objects, duplicates 0 
+## added by set 1: 0

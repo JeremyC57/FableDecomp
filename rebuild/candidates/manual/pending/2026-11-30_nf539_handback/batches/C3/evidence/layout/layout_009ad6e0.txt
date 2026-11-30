@@ -1,0 +1,36 @@
+== HEAD CResourceList
+         0 | class CResourceList
+         0 |   long m_pad0
+         4 |   class CResource Head
+         4 |     (CResource vftable pointer)
+         8 |     long IVRefCount
+        12 |     CResourceList * ResourceList
+        16 |     CResource * PrevResource
+        20 |     CResource * NextResource
+        24 |     unsigned long ResourceSize
+        28 |     unsigned long LastUsedFrame
+        32 |   unsigned long ResourceCount
+        36 |   long AllocatedMemory
+        40 |   long MaximumMemory
+        44 |   unsigned long CurrentFrame
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+
+== NEW
+         0 | class CResourceList
+         0 |   long m_pad0
+         4 |   class CResource Head
+         4 |     (CResource vftable pointer)
+         8 |     long IVRefCount
+        12 |     CResourceList * ResourceList
+        16 |     CResource * PrevResource
+        20 |     CResource * NextResource
+        24 |     unsigned long ResourceSize
+        28 |     unsigned long LastUsedFrame
+        32 |   unsigned long ResourceCount
+        36 |   long AllocatedMemory
+        40 |   long MaximumMemory
+        44 |   unsigned long CurrentFrame
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+

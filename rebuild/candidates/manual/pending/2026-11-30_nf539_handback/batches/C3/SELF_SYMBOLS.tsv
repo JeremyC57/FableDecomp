@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+009ad6e0	?LoadDef@CDefinitionManager@@IBEXK@Z	RELOCATION_MATCH	?LoadDef@CDefinitionManager@@IBEXK@Z	-
+00a25d20	?BuildMesh@CPhysicsMeshData@@QAEXXZ	RELOCATION_MATCH	?BuildMesh@CPhysicsMeshData@@QAEXXZ	00a25d20 | ?BuildMesh@CPhysicsMeshData@@QAEXXZ | RELOCATION_MATCH | BuildMesh
+00a42ea0	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ	RELOCATION_MATCH	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ	00a42ea0 | ?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ | RELOCATION_MATCH | BuildLipSync

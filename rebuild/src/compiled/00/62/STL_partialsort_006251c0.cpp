@@ -18,36 +18,26 @@
 // Element: CTestQuest (0x1C bytes, PDB member names, as the landed __pop_heap / __make_heap / sort_heap of this TU).
 extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
 
-class CCharString {
-public:
-    struct CData { char* PData; };
-    CData* PStringData;
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-    const char* GetPString() const { return PStringData == 0 ? "" : PStringData->PData; }
-};
-
-class CTestQuest {
-public:
-    CCharString QuestName;                         // +0x00
-    CCharString HSPName;                           // +0x04
-    long        ColourIndex;                       // +0x08
-    CCharString DisplayName;                       // +0x0c
-    CCharString IniFile;                           // +0x10
-    CCharString OutiFile;                          // +0x14
-    CCharString QuestCardDefName;                  // +0x18
-};
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#include "engine/CTestQuest.h"
+// NF539 (2026-11-30; item 2, F537-3 / R491-6): the comparator moves onto engine/CTestQuest.h (FABLE_RETAIL_CTESTQUEST_NAMECOMPARE) and
+//   fable_string.h (0x006238A0's three CCharString defines); the same-TU stand-in body becomes the real 0x006238A0 body, row-carried
+//   `inline` + noinline, so this object's pick-any copy of ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z reads EQ at 0x006238A0
+//   (was a 62-byte stand-in body, NEQ) and still leaves the comparator slot alone (the esi-kept word above).
 #pragma auto_inline(off)
-class CTestQuestNameCompare { public:
-    // 0x006238A0 (landed): a same-TU noinline stand-in that reads only the two quests, so VC7.1 knows the comparator
-    // slot it is called on survives the call (retail keeps the comparator word in esi across it).
-    __declspec(noinline) bool operator()(const CTestQuest& a, const CTestQuest& b) const
-    {
-        return _stricmp(a.DisplayName.GetPString(), b.DisplayName.GetPString()) < 0;
-    }
-};
+inline __declspec(noinline) bool CTestQuestNameCompare::operator()(const CTestQuest& a, const CTestQuest& b) const
+{
+    CCharString nameA(a.DisplayName);
+    if (nameA == "")
+        nameA = a.QuestName;
+    CCharString nameB(b.DisplayName);
+    if (nameB == "")
+        nameB = b.QuestName;
+    return _stricmp(nameA.GetAsCharArray(), nameB.GetAsCharArray()) < 0;
+}
 #pragma auto_inline(on)
 
 namespace std {

@@ -1,5 +1,7 @@
 // NCreatureMode::CModeScreamerAggressive::CModeScreamerAggressive(CThing* thing, CThing* target) -- CModeStandBase(thing), own vtable, the "SCREAMER_AGGRESSIVE" filter (CRC through the out-of-line 0x00404310), null effect, PTarget = target
-// Leaf: ??0CModeScreamerAggressive
+// Leaf: ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CModeScreamerAggressive@NCreatureMode@@QAE@PAVCThing@@0@Z respelled to the PDB spelling ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z (the one the
+//   table binds here; no engine header declares the two-argument ctor). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0096DD10 (`ret 8`). Vtable 0x012681EC = NCreatureMode::CModeScreamerAggressive (rtti-vtables.tsv).
 // Callees: CModeStandBase::CModeStandBase(CThing*) @ 0x00861E00 (manifest label "CTCCreatureNavigation" is propagated;
 // 0x008621A0 CModeStandBase::OnActivate sits beside it), CCharString @ 0x0099EBF0 / 0x0099E4B0 / operator= 0x0099EFB0 /
@@ -65,13 +67,13 @@ struct CModeScreamerAggressive : CModeStandBase {   // vtable 0x012681EC
     CIntelligentPointer PEffect;           // +0x74
     CIntelligentPointer PTarget;           // +0x7c
     virtual void v00();
-    CModeScreamerAggressive(CThing* thing, CThing* target);
+    CModeScreamerAggressive(CThing& thing, CThing& target);
 };
 
-CModeScreamerAggressive::CModeScreamerAggressive(CThing* thing, CThing* target)
-    : CModeStandBase(thing)
+CModeScreamerAggressive::CModeScreamerAggressive(CThing& thing, CThing& target)
+    : CModeStandBase(&thing)
     , Filter("SCREAMER_AGGRESSIVE")
-    , PTarget(target)
+    , PTarget(&target)
 {
 }
 

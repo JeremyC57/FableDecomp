@@ -1,0 +1,6 @@
+SAME ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+SAME ??0CIntelligentPointer@@QAE@PAVCThing@@@Z
+SAME ??0CIntelligentPointer@@QAE@XZ
+SAME ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z
+SAME ??1CAnimFilterOfGroup@@QAE@XZ
+# {'SAME': 5}

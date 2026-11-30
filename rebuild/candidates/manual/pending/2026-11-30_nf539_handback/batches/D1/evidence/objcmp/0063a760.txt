@@ -1,0 +1,4 @@
+graded False ?IsPassableAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z -> ?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z
+leaf_raw_equal True leaf_masked_equal True 123 123
+DEF ?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z - -> strong/code
+DEF ?IsPassableAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z strong/code -> -

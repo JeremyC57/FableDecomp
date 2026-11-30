@@ -1,0 +1,15 @@
+009c5310 CFileInstaller::InitBuffers RELOCATION_MATCH
+DEBT 009c5110 +15    agree_unverified ?FreeBuffers@CFileInstaller@@QAEXXZ
+OK   009c5310 self   agree_pdb        ?InitBuffers@CFileInstaller@@IAEXKK@Z
+FAIL 009c7850 +1e    split_unknown    ?Resize@CBufferChunkArray@@QAEXK@Z   [landed: ?resize@?$vector@VCBufferChunk@CFileInstaller@@@std@@QAEXI@Z]
+OK   009f2000 +3f    agree_pdb        ?EnterSynchronisation@CMemoryAllocator@@KIXXZ
+OK   009f2010 +58    agree_pdb        ?LeaveSynchronisation@CMemoryAllocator@@KIXXZ
+OK   009f2870 +3a    agree_pdb        ?Create@CMemoryAllocator@@KIXXZ
+OK   009f2a40 +4f    agree_pdb        ?InternalAllocate@CMemoryAllocator@@IAEPAXJK_N@Z
+OK   013caa90 +31    agree_pdb        ?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+OK   0143fdd4 +6d    agree_std        __imp__GlobalAlloc@8
+FAIL SHARED_HEADER_AVAILABLE (row) CFileInstaller: #include "engine/CFileInstaller.h"
+FAIL LOCAL_CLASS CBufferChunk: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBufferChunkArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRITICAL_SECTION_Fable: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

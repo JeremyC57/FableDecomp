@@ -1,0 +1,2 @@
+# leaf ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetTCGraphicAppearance@CThing@@QAEPAUCTCGraphicAppearance@NGraphicAppearance@@XZ

@@ -1,0 +1,132 @@
+== HEAD CTCPhysicsStandard
+         0 | struct CTCPhysicsStandard
+         0 |   class CTCPhysicsBase (primary base)
+         0 |     (CTCPhysicsBase vftable pointer)
+         4 |     void * ParentThing
+         8 |     unsigned char[4] _pad08
+        12 |     class C3DVector Position
+        12 |       float X
+        16 |       float Y
+        20 |       float Z
+        24 |     class C3DVector OldPosition
+        24 |       float X
+        28 |       float Y
+        32 |       float Z
+        36 |     long OldPositionLastFrameSet
+        40 |     class C3DVector Velocity
+        40 |       float X
+        44 |       float Y
+        48 |       float Z
+        52 |     float Radius
+        56 |     void * PhysicsDef
+    60:0-0 |     _Bool Moving
+    60:1-1 |     _Bool OldMoving
+        64 |   CThingPhysicsMeshInfo * PPhysicsMeshInfo
+        68 |   class C3DVector OffsetVector3D
+        68 |     float X
+        72 |     float Y
+        76 |     float Z
+        80 |   class CRightHandedSet RHSet
+        80 |     class C3DVector Up
+        80 |       float X
+        84 |       float Y
+        88 |       float Z
+        92 |     class C3DVector Forward
+        92 |       float X
+        96 |       float Y
+       100 |       float Z
+       104 |   class CRightHandedSet OldRHSet
+       104 |     class C3DVector Up
+       104 |       float X
+       108 |       float Y
+       112 |       float Z
+       116 |     class C3DVector Forward
+       116 |       float X
+       120 |       float Y
+       124 |       float Z
+       128 |   long RHSetLastFrameSet
+   132:0-0 |   _Bool AlwaysFacingMovementDirection
+   132:1-1 |   _Bool AngledWithGround
+   132:2-2 |   _Bool FeelsGravity
+   132:3-3 |   _Bool FeelsAirResistance
+   132:4-4 |   _Bool OnGround
+   132:5-5 |   _Bool OnMesh
+   132:6-6 |   _Bool InteractsWithThings
+   132:7-7 |   _Bool CollidesWithThings
+   133:0-0 |   _Bool CollidesWithThingsOneWay
+   133:1-1 |   _Bool CollidesWithLandscape
+   133:2-2 |   _Bool PhysicsEnabled
+   133:3-3 |   _Bool Immoveable
+   133:4-4 |   _Bool NavigationLayers
+   133:5-5 |   _Bool PushableByHero
+   133:6-6 |   _Bool ExcludingCreatures
+   133:7-7 |   _Bool Impassable
+           | [sizeof=136, align=4,
+           |  nvsize=136, nvalign=4]
+
+== NEW
+         0 | struct CTCPhysicsStandard
+         0 |   class CTCPhysicsBase (primary base)
+         0 |     (CTCPhysicsBase vftable pointer)
+         4 |     void * ParentThing
+         8 |     unsigned char[4] _pad08
+        12 |     class C3DVector Position
+        12 |       float X
+        16 |       float Y
+        20 |       float Z
+        24 |     class C3DVector OldPosition
+        24 |       float X
+        28 |       float Y
+        32 |       float Z
+        36 |     long OldPositionLastFrameSet
+        40 |     class C3DVector Velocity
+        40 |       float X
+        44 |       float Y
+        48 |       float Z
+        52 |     float Radius
+        56 |     void * PhysicsDef
+    60:0-0 |     _Bool Moving
+    60:1-1 |     _Bool OldMoving
+        64 |   CThingPhysicsMeshInfo * PPhysicsMeshInfo
+        68 |   class C3DVector OffsetVector3D
+        68 |     float X
+        72 |     float Y
+        76 |     float Z
+        80 |   class CRightHandedSet RHSet
+        80 |     class C3DVector Up
+        80 |       float X
+        84 |       float Y
+        88 |       float Z
+        92 |     class C3DVector Forward
+        92 |       float X
+        96 |       float Y
+       100 |       float Z
+       104 |   class CRightHandedSet OldRHSet
+       104 |     class C3DVector Up
+       104 |       float X
+       108 |       float Y
+       112 |       float Z
+       116 |     class C3DVector Forward
+       116 |       float X
+       120 |       float Y
+       124 |       float Z
+       128 |   long RHSetLastFrameSet
+   132:0-0 |   _Bool AlwaysFacingMovementDirection
+   132:1-1 |   _Bool AngledWithGround
+   132:2-2 |   _Bool FeelsGravity
+   132:3-3 |   _Bool FeelsAirResistance
+   132:4-4 |   _Bool OnGround
+   132:5-5 |   _Bool OnMesh
+   132:6-6 |   _Bool InteractsWithThings
+   132:7-7 |   _Bool CollidesWithThings
+   133:0-0 |   _Bool CollidesWithThingsOneWay
+   133:1-1 |   _Bool CollidesWithLandscape
+   133:2-2 |   _Bool PhysicsEnabled
+   133:3-3 |   _Bool Immoveable
+   133:4-4 |   _Bool NavigationLayers
+   133:5-5 |   _Bool PushableByHero
+   133:6-6 |   _Bool ExcludingCreatures
+   133:7-7 |   _Bool Impassable
+           | [sizeof=136, align=4,
+           |  nvsize=136, nvalign=4]
+

@@ -1,6 +1,8 @@
 // CParticleProgram::PrepareForRendering(C4DVector*, CParticleSimulation*, float, float) -- fill the render vertices: the fixed (non-simulated) positions first, then the simulated ones interpolated between the saved and current simulation states, blended towards the initial simulation when the blend is significant
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE1600, length 181 bytes (`ret 10h`; the 4-argument overload).
-// Leaf: ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@PAVCParticleSimulation@@MM@Z
+// Leaf: ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@PAVCParticleSimulation@@MM@Z respelled to the PDB spelling ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z (the one the
+//   table binds here; no engine header declares this overload). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Callees: the 8-argument vector interpolation @ 0x00A5BBA0 and NVectorMath::GFInterpolateVectors @ 0x00A5B870 (__cdecl, labels
 //          both "GFInterpolateVectors"; strides 16). Global: 1e-4f @ 0x0129BA3C (ordered greater-than test).
@@ -80,15 +82,15 @@ public:
     float               AveragePatchSize;          // +0xf8
     CArray<C3DGroup2>   SimGroups;                 // +0xfc
     CArray<C3DGroup2>   NonSimGroups;              // +0x108
-    void PrepareForRendering(C4DVector* vertices, CParticleSimulation* simulation, float simulationInterpolate, float initialBlend);
+    void PrepareForRendering(C4DVector* vertices, CParticleSimulation& simulation, float simulationInterpolate, float initialBlend);
 };
 
-void CParticleProgram::PrepareForRendering(C4DVector* vertices, CParticleSimulation* simulation, float simulationInterpolate, float initialBlend)
+void CParticleProgram::PrepareForRendering(C4DVector* vertices, CParticleSimulation& simulation, float simulationInterpolate, float initialBlend)
 {
     CopyVectors(NonSimPositions, NonSimPositions + NonSimCount, vertices);
-    NVectorMath::GFInterpolateVectors(vertices + NonSimCount, sizeof(C4DVector), simulation->SavedPositions, sizeof(C4DVector),
-                                  simulation->Positions, sizeof(C4DVector), simulation->Size, simulationInterpolate);
+    NVectorMath::GFInterpolateVectors(vertices + NonSimCount, sizeof(C4DVector), simulation.SavedPositions, sizeof(C4DVector),
+                                  simulation.Positions, sizeof(C4DVector), simulation.Size, simulationInterpolate);
     if (initialBlend > DELTA_NOTIONAL_ZERO)
         NVectorMath::GFInterpolateVectors(vertices + NonSimCount, sizeof(C4DVector), InitialSimulation.Positions, sizeof(C4DVector),
-                             simulation->Size, initialBlend);
+                             simulation.Size, initialBlend);
 }

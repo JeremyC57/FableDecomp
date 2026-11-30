@@ -1,0 +1,48 @@
+addr       parity           behav  name
+0066eab7   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0066eab7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0066eab7   WARN RELOC_NAME: ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z -> 0066ecbe labelled 'CTCEnemy::SetFaction'
+0066eab7   RELOCATION_MATCH PASS   CManager
+00741fe0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00741fe0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00741fe0   RELOCATION_MATCH PASS   CModeStrafe
+00757990   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00757990   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00757990   WARN SHARED_HEADER_AVAILABLE CWoundMorphs (engine/CWoundMorphs.h)
+00757990   WARN RELOC_NAME: ?SortEntries@@YIXPAUCEntryPair@CWoundMorphs@@0UCCompare@2@@Z -> 007597c0 labelled 'CWoundMorphs::SortMap'
+00757990   RELOCATION_MATCH PASS   TransferBinaryIn
+00785c80   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00785c80   WARN SHARED_HEADER_AVAILABLE CTCVolumeContainmentTracker (engine/CTCVolumeContainmentTracker.h)
+00785c80   RELOCATION_MATCH PASS   OnThingCarried
+00903710   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00903710   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00903710   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThing (engine/CScriptGameResourceObjectScriptedThing.h)
+00903710   RELOCATION_MATCH PASS   CScriptGameResourceObjectScriptedThing
+0096dd10   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+0096dd10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0096dd10   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+0096dd10   RELOCATION_MATCH PASS   CModeScreamerAggressive
+009bae10   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009bae10   MATCH            PASS   CPersistContext
+009bae30   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009bae30   MATCH            PASS   CPersistContext
+009bae50   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009bae50   MATCH            PASS   CPersistContext
+00ae1600   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00ae1600   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ae1600   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00ae1600   WARN SHARED_HEADER_AVAILABLE CParticleProgram (engine/CParticleProgram.h)
+00ae1600   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00ae1600   RELOCATION_MATCH PASS   PrepareForRendering
+
+WINS: 10
+  0066eab7 RELOCATION_MATCH NHeroInformationScreens::CManager::??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+  00741fe0 RELOCATION_MATCH NCreatureMode::CModeStrafe::??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z
+  00757990 RELOCATION_MATCH CWoundMorphs::?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z
+  00785c80 RELOCATION_MATCH CTCVolumeContainmentTracker::?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z
+  00903710 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z
+  0096dd10 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z
+  009bae10 MATCH CPersistContext::??0CPersistContext@@QAE@AAVCCharString@@@Z
+  009bae30 MATCH CPersistContext::??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z
+  009bae50 MATCH CPersistContext::??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z
+  00ae1600 RELOCATION_MATCH CParticleProgram::?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z

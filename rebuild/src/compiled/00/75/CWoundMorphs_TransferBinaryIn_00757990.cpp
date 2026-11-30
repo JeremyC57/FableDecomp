@@ -1,5 +1,7 @@
 // CWoundMorphs::TransferBinaryIn(CMemoryDataInputStream* stream) -- reads the entry count, resizes the morph map's vector, reads all the (location, entry) pairs as one block, re-sorts the map if it was dirty, then skips a trailing 4-byte field
-// Leaf: TransferBinaryIn
+// Leaf: ?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ?TransferBinaryIn@CWoundMorphs@@QAEXPAVCMemoryDataInputStream@@@Z respelled to the PDB spelling ?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z (the one the
+//   table binds here; engine/CWoundMorphs.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00757990, 402 bytes (+ int3 padding), `ret 4`.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, vector<pair<EBodyLocation, CEntry>>::resize(n,
 //   const T&) 0x007595F0 (manifest label vector<CVectorMap<...>>::resize, propagated), the map's sort 0x007597C0
@@ -77,22 +79,22 @@ class CWoundMorphs { public:
     CEntryVector Morphs;                                  // +0x00
     CCompare     Compare;                                 // +0x0C
     bool         Dirty;                                   // +0x0D
-    void TransferBinaryIn(CMemoryDataInputStream* stream);
+    void TransferBinaryIn(CMemoryDataInputStream& stream);
 };
 void __fastcall SortEntries(CWoundMorphs::CEntryPair* first, CWoundMorphs::CEntryPair* last, CWoundMorphs::CCompare compare);   // 0x007597C0
 
-void CWoundMorphs::TransferBinaryIn(CMemoryDataInputStream* stream)
+void CWoundMorphs::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
     unsigned long count;
-    stream->Read(&count, sizeof(count));
+    stream.Read(&count, sizeof(count));
     Morphs.resize(count, CEntryPair());
     CEntryPair* data = Morphs.GetData();
     long bytes = Morphs.size() * sizeof(CEntryPair);
     if (bytes > 0)
-        stream->Read(data, bytes);
+        stream.Read(data, bytes);
     if (Dirty) {
         SortEntries(Morphs._M_start, Morphs._M_finish, Compare);
         Dirty = false;
     }
-    stream->Read(&count, sizeof(count));
+    stream.Read(&count, sizeof(count));
 }

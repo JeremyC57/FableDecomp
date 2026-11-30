@@ -1,0 +1,4 @@
+graded False ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXPAVCThing@@@Z -> ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 55 55
+DEF ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z - -> strong/code
+DEF ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXPAVCThing@@@Z strong/code -> -

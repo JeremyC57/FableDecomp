@@ -1,0 +1,4 @@
+graded False ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ -> ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 76 76
+DEF ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ strong/code -> -
+DEF ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ - -> strong/code

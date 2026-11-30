@@ -1,0 +1,8 @@
+0099b240	NF539 item 5 (NF538 REGISTERED_OVER_PDB lead): registered descriptive self -> Ego_r / FableWin CWideString::GetByteLength (second source in the row comment and NOTES); descriptive_names.tsv line removed (DESCRIPTIVE.tsv REMOVE)
+00994960	NF539 item 5: binder of 0099b240: its row-local call respelled to the new self (unit 0099b240); self unchanged
+009c5110	NF539 item 5 (NF538 REGISTERED_OVER_PDB lead): registered descriptive self -> Ego_r / FableWin CFileInstaller::ClearBuffers (second source in the row comment and NOTES); descriptive_names.tsv line removed (DESCRIPTIVE.tsv REMOVE)
+009c5310	NF539 item 5: binder of 009c5110: its row-local call respelled to the new self (unit 009c5110); self unchanged
+009de2a0	NF539 item 5 (NF538 REGISTERED_OVER_PDB lead): registered descriptive self -> Ego_r / FableWin CRenderManager2D::Draw2DCircle (second source in the row comment and NOTES); descriptive_names.tsv line removed (DESCRIPTIVE.tsv REMOVE)
+006bc210	NF539 item 5 (NF538 REGISTERED_OVER_PDB lead): registered descriptive self -> Ego_r / FableWin CRegion::Initialise (second source in the row comment and NOTES); descriptive_names.tsv line removed (DESCRIPTIVE.tsv REMOVE)
+00449cb0	NF539 item 5 (NF538 REGISTERED_OVER_PDB lead): registered descriptive self -> Ego_r / FableWin CPlayerManager::SwapInPlayerToMainPlayer (second source in the row comment and NOTES); descriptive_names.tsv line removed (DESCRIPTIVE.tsv REMOVE)
+0066ff20	NF539 item 5: binder of 00449cb0 (untabled reference found by the compiled census): its row-local CPlayerManager call respelled to the new self (unit 00449cb0); self unchanged; its object-linking test respelled with it (tests/0066ff20_test.cpp)

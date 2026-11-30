@@ -1,0 +1,9 @@
+address	symbol	status	leaf_given	current_line
+0099b240	?GetByteLength@CWideString@@QBEJXZ	MATCH	?GetByteLength@CWideString@@QBEJXZ	0099b240 | ?GetDataSize@CWideString@@QBEJXZ | MATCH | GetDataSize
+00994960	?ReadNullTerminatedWString@CMemoryDataInputStream@@UAE?AVCWideString@@XZ	RELOCATION_MATCH	?ReadNullTerminatedWString@CMemoryDataInputStream@@UAE?AVCWideString@@XZ	-
+009c5110	?ClearBuffers@CFileInstaller@@QAEXXZ	RELOCATION_MATCH	?ClearBuffers@CFileInstaller@@QAEXXZ	009c5110 | ?FreeBuffers@CFileInstaller@@QAEXXZ | RELOCATION_MATCH | FreeBuffers
+009c5310	?InitBuffers@CFileInstaller@@IAEXKK@Z	RELOCATION_MATCH	?InitBuffers@CFileInstaller@@IAEXKK@Z	009c5310 | ?InitBuffers@CFileInstaller@@IAEXKK@Z | RELOCATION_MATCH | ?InitBuffers@CFileInstaller@@IAEXKK@Z
+009de2a0	?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z	RELOCATION_MATCH	?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z	-
+006bc210	?Initialise@CRegion@@QAEXXZ	RELOCATION_MATCH	?Initialise@CRegion@@QAEXXZ	006bc210 | ?Reset@CRegion@@QAEXXZ | RELOCATION_MATCH | Reset
+00449cb0	?SwapInPlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	RELOCATION_MATCH	?SwapInPlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	-
+0066ff20	?SwapToHero@CTCCoopSpirit@@AAEXXZ	RELOCATION_MATCH	?SwapToHero@CTCCoopSpirit@@AAEXXZ	-

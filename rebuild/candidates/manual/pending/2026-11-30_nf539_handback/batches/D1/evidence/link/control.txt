@@ -1,0 +1,11 @@
+## set 0: 14 objects, duplicates 3 
+  DUP ?Compare_00411570@@YIJPBD0@Z 004b3260.obj 004b3060.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 004b33e0.obj 004b3060.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 004b35e0.obj 004b3060.obj;
+## set 1: 15 objects, duplicates 4 
+  DUP ?Compare_00411570@@YIJPBD0@Z 004b3260.obj 004b3060.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 004b33e0.obj 004b3060.obj;
+  DUP ?Compare_00411570@@YIJPBD0@Z 004b35e0.obj 004b3060.obj;
+  DUP ?OnRemove@CTCFadeOutAndIn@@UAEXXZ plant_006c3b50.obj 006c3b50.obj;
+## added by set 1: 1
+  NEWDUP ?OnRemove@CTCFadeOutAndIn@@UAEXXZ plant_006c3b50.obj 006c3b50.obj;

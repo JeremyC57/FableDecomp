@@ -1,0 +1,6 @@
+# leaf ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@CDeedMap@@QAE@PAUSDeedNode@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??Citerator@CDeedMap@@QBEPAUSDeedNode@@XZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ??9iterator@CDeedMap@@QBE_NABU01@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@CDeedMap@@QAE?AUiterator@1@XZ
+NEQ       NEQ                006c77e0 a,b,o    strong      71 leaf=y reach=y ?find@CDeedMap@@QAE?AUiterator@1@ABJ@Z

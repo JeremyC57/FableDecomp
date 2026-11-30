@@ -1,0 +1,2 @@
+# leaf ??_GCNavQuadTreeNode@@UAEPAXI@Z  source_a=yes  
+NEQ       NEQ                00a76580 b,o      strong      11 leaf=n reach=n ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z

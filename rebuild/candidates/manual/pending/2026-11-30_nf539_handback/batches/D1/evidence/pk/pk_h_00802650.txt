@@ -1,0 +1,4 @@
+# leaf ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CIntelligentPointer@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CIntelligentPointer@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCIntelligentPointer@@UAEPAXI@Z

@@ -1,0 +1,20 @@
+== HEAD CTCHeroOnlineScoreboard
+         0 | class CTCHeroOnlineScoreboard
+         0 |   void * __vftable
+         4 |   CThing * ParentThing
+         8 |   unsigned char[88] _pad_0x08
+        96 |   NUISystem::CComponent * PConnectingMessage
+       100 |   NUISystem::CComponent * PConnectingMessage1
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+
+== NEW
+         0 | class CTCHeroOnlineScoreboard
+         0 |   void * __vftable
+         4 |   CThing * ParentThing
+         8 |   unsigned char[88] _pad_0x08
+        96 |   NUISystem::CComponent * PConnectingMessage
+       100 |   NUISystem::CComponent * PConnectingMessage1
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+

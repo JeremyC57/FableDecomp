@@ -1,0 +1,7 @@
+00625440 std::__introsort_loop<CTestQuest *, CTestQuest, int, CTestQuestNameCompare> RELOCATION_MATCH
+OK   006238a0 +70    split_fixable    ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z   [landed: ??RCTestQuestNameCompare@@QBE_NPBVCTestQuest@@0@Z]
+OK   00623c80 +112   agree_std        ??$__unguarded_partition@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIPAVCTestQuest@@PAV1@0V1@VCTestQuestNameCompare@@@Z
+OK   006251c0 +161   agree_std        ??$__partial_sort@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@000VCTestQuestNameCompare@@@Z
+OK   00625440 +129   agree_std        ??$__introsort_loop@PAVCTestQuest@@V1@HVCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@00HVCTestQuestNameCompare@@@Z
+OK   0099ec30 +109   split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+NAME_GATE PASS

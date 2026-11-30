@@ -1,0 +1,3 @@
+IDENTICAL 31 31 2 ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+IDENTICAL 6 6 1 ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z
+IDENTICAL 21 21 1 ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ

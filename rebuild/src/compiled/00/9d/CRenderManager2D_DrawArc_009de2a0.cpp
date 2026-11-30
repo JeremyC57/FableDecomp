@@ -1,5 +1,9 @@
-// CRenderManager2D::DrawArc(const C2DVector&, float, const CRGBColour&, unsigned long) -- draw a full circle of line segments (about 2/3 segment per screen pixel of half-circumference)
-// Leaf: ?DrawArc@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z
+// CRenderManager2D::Draw2DCircle(const C2DVector&, float, const CRGBColour&, unsigned long) -- draw a full circle of line segments (about 2/3 segment per screen pixel of half-circumference)
+// Leaf: ?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z
+// NF539 (2026-11-30; item 5): the registered descriptive self ?DrawArc@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z respelled
+//   to Ego_r.pdb / FableWin.pdb ?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z. Second source: the body draws a
+//   full circle (centre, radius) of line segments; Ego_r lib_render_manager_2d.obj #33 between Draw2DBoxOutline #32 and Draw2DBox #34,
+//   exactly the retail neighbours 0x009DE140 / 0x009DE3F0.
 // Retail 0x009DE2A0, 328 bytes, ret 0x10 (frame-pointer function: `and esp,-8` for the double asin argument).
 // Callees: GFVXToAX / GFVYToAY 0x009E1E10 / 0x009E1E40 (virtual-to-screen X/Y: x * width / 65536) for the centre
 // and radius, GFAXToVX / GFAYToVY 0x009E1DA0 / 0x009E1DD0 (the inverse screen-to-virtual X/Y) for each segment end,
@@ -30,10 +34,10 @@ float __fastcall GFAYToVY(float y);                // 0x009E1DD0
 class CRenderManager2D {
 public:
     bool Draw2DLine(const C2DVector& from, const C2DVector& to, const CRGBColour& colour, unsigned long flags);   // 0x009DD960
-    bool DrawArc(const C2DVector& centre, float radius, const CRGBColour& colour, unsigned long flags);
+    bool Draw2DCircle(const C2DVector& centre, float radius, const CRGBColour& colour, unsigned long flags);
 };
 
-bool CRenderManager2D::DrawArc(const C2DVector& centre, float radius, const CRGBColour& colour, unsigned long flags)
+bool CRenderManager2D::Draw2DCircle(const C2DVector& centre, float radius, const CRGBColour& colour, unsigned long flags)
 {
     float cx = GFVXToAX(centre.X);
     float cy = GFVYToAY(centre.Y);

@@ -1,0 +1,4 @@
+address	verdict	detail
+009ad6e0	PASS	HEAD ['??_7CMemoryDataInputStream@@6B@', '??_GCMemoryDataInputStream@@UAEPAXI@Z'] new ['??_7CMemoryDataInputStream@@6B@', '??_GCMemoryDataInputStream@@UAEPAXI@Z'] expected ['??_7CMemoryDataInputStream@@6B@', '??_GCMemoryDataInputStream@@UAEPAXI@Z']; planted control FLAGS
+00a25d20	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a42ea0	PASS	HEAD [] new [] expected []; planted control FLAGS

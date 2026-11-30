@@ -1,0 +1,3 @@
+SAME ?Allocate@CMemoryAllocator@@SIPAXKK@Z
+SAME ?InitBuffers@CFileInstaller@@IAEXKK@Z
+# {'SAME': 2}

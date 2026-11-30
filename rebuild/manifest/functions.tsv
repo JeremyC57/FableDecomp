@@ -4801,10 +4801,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004b2b70	GetAllActiveQuestInfo	CQuestManager	__thiscall	void	3	CQuestManager *,vector<CCharString,std::allocator<CCharString>_> *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
 004b2ca0	GetActiveQuestSectionNames	CQuestManager	unknown	undefined	0		0	yes	accepted									
 004b2fe0	OnQuestStartScreenDisplayed	CQuestManager	unknown	undefined	0		0	yes	accepted									
-004b3060	InitializeDaySection	CQuestManager	unknown	undefined	0		0	yes	accepted									
-004b3260	UninitializeDaySection	CQuestManager	unknown	undefined	0		0	yes	accepted									
-004b33e0	InitializeNightSection	CQuestManager	unknown	undefined	0		0	yes	accepted									
-004b35e0	UninitializeNightSection	CQuestManager	unknown	undefined	0		0	yes	accepted									
+004b3060	ActivateDayQuest	CQuestManager	unknown	undefined	0		0	yes	accepted									
+004b3260	DeactivateDayQuest	CQuestManager	unknown	undefined	0		0	yes	accepted									
+004b33e0	ActivateNightQuest	CQuestManager	unknown	undefined	0		0	yes	accepted									
+004b35e0	DeactivateNightQuest	CQuestManager	unknown	undefined	0		0	yes	accepted									
 004b3760	LoadMasterScriptDataFromGameState	CQuestManager	unknown	undefined	0		0	yes	accepted									
 004b3810	SetCreatureGenerationEnabledDuringScript	CQuestManager	unknown	undefined	0		0	unmeasured	accepted									
 004b3860	AddPRegion	CQuestManager::CActiveQuest	unknown	undefined	0		0	yes	accepted									
@@ -13623,7 +13623,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0063a5f0	GetThemeMinCameraSizeZOffsetAt	CWorldMap	__thiscall	float	2	CWorldMap *,C2DCoordI *	1	yes	accepted									
 0063a660	GetGroundSizeZAtBlock	CWorldMap	__thiscall	float	2	CWorldMap *,C2DCoordI *	1	yes	accepted									
 0063a6e0	GetSoundAtBlock	CWorldMap	__thiscall	float	2	CWorldMap *,C2DCoordI *	1	yes	accepted									
-0063a760	IsPassableAtBlock	CWorldMap	__thiscall	float	2	CWorldMap *,C2DCoordI *	1	yes	accepted									
+0063a760	GetNavPreferredAtBlock	CWorldMap	__thiscall	float	2	CWorldMap *,C2DCoordI *	1	yes	accepted									
 0063a7e0	GetThemeSizeZAtBlock	CWorldMap	__thiscall	float	2	CWorldMap *,C2DCoordI *	1	yes	accepted									
 0063a850	GetWaterSizeZAtBlock	CWorldMap	__thiscall	float	2	CWorldMap *,C2DCoordI *	1	yes	accepted									
 0063a910	SetGroundSizeZAtBlock	CWorldMap	__thiscall	void	3	CWorldMap *,C2DCoordI *,float	1	yes	accepted									
@@ -16716,7 +16716,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bbfd0	SaveBinary	CRegion	__thiscall	void	2	CRegion *,CDataOutputStream *	1	yes	accepted									
 006bc160	RemoveMap	CRegion	unknown	undefined	0		0	yes	accepted									
 006bc1d0	SetRegionDefName	CRegion	__thiscall	void	2	CRegion *,CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CRegion_SetRegionDefName_006bc1d0.cpp
-006bc210	Reset	CRegion	__thiscall	void	1	CV_SingingStonesScript *	1	yes	accepted									
+006bc210	Initialise	CRegion	__thiscall	void	1	CV_SingingStonesScript *	1	yes	accepted									
 006bc290	TransferGameState	CRegion	unknown	undefined	0		0	yes	accepted									
 006bc350	GetMiniMapRegionExitTextOffset	CRegion	unknown	undefined	0		0	yes	accepted									
 006bc380	GetWorldMapNameGraphic	CRegion	__thiscall	ulong	1	CRegion *	1	yes	accepted									
@@ -16862,7 +16862,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006c39a0	~vector	std::vector<C3DSkeletalBoneMorph, std::allocator<C3DSkeletalBoneMorph>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 006c3a70	Destroy_006c3a70	_unattributed	__thiscall	void	1	CChickenSign *	1	yes	accepted									
 006c3ac0	Reset	CCountedPointer<C3DSkeletalMorphTarget>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
-006c3b50	FinalCleanup	CTCFadeOutAndIn	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+006c3b50	OnRemove	CTCFadeOutAndIn	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006c3b70	FadeOut	CTCFadeOutAndIn	__thiscall	void	3	CTCFadeOutAndIn *,float,bool	1	yes	accepted									
 006c3bd0	FadeIn	CTCFadeOutAndIn	__thiscall	void	3	CTCFadeOutAndIn *,float,bool	1	yes	accepted									
 006c3c30	CTCFadeOutAndIn	CTCFadeOutAndIn	__thiscall	undefined	2	CTCFadeOutAndIn *,CThing *	0	yes	accepted									
@@ -18885,7 +18885,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007234c0	SetInteractionFlags	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00723570	ConstructFromParams	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007235e0	EnableGravity	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00723630	SetPhysicsEnabled	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00723630	EnablePhysics	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007236a0	SetScaleFromOwner	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007236c0	FillPhysicsDebugInfoForSelf	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007236e0	ResetInterpolation	CTCPhysicsStandard	__thiscall	void	1	CTCPhysicsStandard *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\72\CTCPhysicsStandard_ResetInterpolation_007236e0.cpp
@@ -21195,7 +21195,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0077f5c0	~CTCHeroCentreDoorMarker	CTCHeroCentreDoorMarker	__thiscall	void	1	CTCHeroCentreDoorMarker *	1	yes	accepted									
 0077f650	OnSerialise	CTCHeroCentreDoorMarker	__thiscall	void	3	CTCHeroCentreDoorMarker *,CPersistContext *,bool	1	yes	accepted									
 0077f750	OnInitialActivate	CTCHeroCentreDoorMarker	__thiscall	void	1	CTCHeroCentreDoorMarker *	1	yes	accepted									
-0077f7e0	UpdateParticleTeleporter	CTCHeroCentreDoorMarker	__thiscall	void	1	CTCHeroCentreDoorMarker *	1	yes	accepted									
+0077f7e0	UpdateParticleSaveLoad	CTCHeroCentreDoorMarker	__thiscall	void	1	CTCHeroCentreDoorMarker *	1	yes	accepted									
 0077f970	UpdateParticleExperience	CTCHeroCentreDoorMarker	__thiscall	void	1	CTCHeroCentreDoorMarker *	1	yes	accepted									
 0077fb00	FrameUpdate	CTCHeroCentreDoorMarker	__thiscall	void	1	CTCHeroCentreDoorMarker *	1	yes	accepted									
 0077fcb0	GetInterfaceType	CTCHeroCentreDoorMarker	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -23789,7 +23789,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00802590	SetAsTargetNextThing	CTCTargetingPlayer	__thiscall	void	1	CTCTargetingPlayer *	1	yes	accepted									
 008025d0	GetFOVToBeInToBeTargetable	CTCTargetingPlayer	unknown	undefined	0		0	yes	accepted									
 00802610	GetPTargetedThing	CTCTargetingPlayer	__thiscall	CThing *	1	CTCTargetingPlayer *	1	yes	accepted									
-00802650	ClearLockedTarget	CTCTargetingPlayer	__thiscall	void	1	CTCScriptedControl *	1	yes	accepted									
+00802650	ClearPTargetLockedThing	CTCTargetingPlayer	__thiscall	void	1	CTCScriptedControl *	1	yes	accepted									
 008026a0	OnInitialActivate	CTCTargetingPlayer	unknown	undefined	0		0	yes	accepted									
 00802890	GetTargetingRange	_global	__fastcall	float	2	CTargetingDef *,ETargetingType	1	yes	accepted									
 008028d0	GetTargetingRangeForTargetType	`anonymous namespace'	__fastcall	float	4	ulong,CTargetingDef *,CThing *,CThing *	1	yes	accepted									
@@ -33529,7 +33529,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0099b150	operator!=	CWideString	__thiscall	bool	2	CWideString const *,wchar_t const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CWideString_NotEqualWide_0099b150.cpp
 0099b1d0	operator!=	CWideString	unknown	undefined	0		0			discovered	boundary							
 0099b220	GetLength	CWideString	__thiscall	long	1	CCharString *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CCharString_GetLength_0099b220.cpp
-0099b240	GetDataSize	CWideString	__thiscall	long	1	CCharString *	1	yes	accepted									
+0099b240	GetByteLength	CWideString	__thiscall	long	1	CCharString *	1	yes	accepted									
 0099b2a0	Sizeof	CWideString	__thiscall	ulong	1	CWideString *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CWideString_Sizeof_0099b2a0.cpp
 0099b2c0	ToCharString	CWideString	unknown	undefined	0		0	yes	accepted									
 0099b3c0	AllocStringData	CWideString	__thiscall	CCharStringData *	3	CCharString *,char *,long	1	yes	accepted									
@@ -34808,7 +34808,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009ddc60	Draw2DBoxWithZ	CRenderManager2D	__thiscall	bool	5	CRenderManager2D *,C2DBoxF *,float,CRGBColour *,ulong	1	yes	accepted									
 009ddff0	Draw2DTriangle	CRenderManager2D	__thiscall	bool	6	CRenderManager2D *,C2DVector *,C2DVector *,C2DVector *,CRGBColour *,ulong	1	yes	accepted									
 009de140	Draw2DBoxOutline	CRenderManager2D	__thiscall	bool	4	CRenderManager2D *,C2DBoxF *,CRGBColour *,ulong	1	yes	accepted									
-009de2a0	DrawArc	CRenderManager2D	unknown	undefined	0		0	yes	accepted									
+009de2a0	Draw2DCircle	CRenderManager2D	unknown	undefined	0		0	yes	accepted									
 009de3f0	Draw2DBox	CRenderManager2D	__fastcall	bool	3	CWideString *,long,long	1	yes	accepted									
 009de5f0	ShareData	CCountedPointer<CScriptThing>	__thiscall	void	3	CCountedPointer<CScriptThing> *,CScriptThing *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9d\CCountedPointerCScriptThing_ShareData_009de5f0.cpp
 009de6f0	operator=	CQuickDrawTriInfo	__thiscall	undefined	2	CQuickDrawTriInfo *,CQuickDrawTriInfo *	0	yes	accepted									

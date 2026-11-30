@@ -1,0 +1,10 @@
+006238a0 D old ??RCTestQuestNameCompare@@QBE_NPBVCTestQuest@@0@Z
+006251c0 D new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+00624760 U new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+00623c10 U new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+00623f80 U new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+00623e90 U new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+006243d0 U new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+00625440 D new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+00623c80 U new ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+# objects 22

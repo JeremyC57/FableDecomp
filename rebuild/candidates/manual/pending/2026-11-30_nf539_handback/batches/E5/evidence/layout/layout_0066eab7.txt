@@ -1,0 +1,48 @@
+== HEAD NHeroInformationScreens::CManager
+         0 | class NHeroInformationScreens::CManager
+         0 |   CWorld * World
+         4 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> Screens
+         4 |     const class NHeroInformationScreens::CBase ** _M_start
+         8 |     const class NHeroInformationScreens::CBase ** _M_finish
+        12 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        16 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> InventoryScreens
+        16 |     const class NHeroInformationScreens::CBase ** _M_start
+        20 |     const class NHeroInformationScreens::CBase ** _M_finish
+        24 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        28 |   class NHeroInformationScreens::CVector<long> ScrollBarIndices
+        28 |     long * _M_start
+        32 |     long * _M_finish
+        36 |     long * _M_end_of_storage
+        40 |   long CurrentScreen
+        44 |   long LastScreen
+        48 |   long HighlightedScreen
+        52 |   _Bool OpenFlag
+        56 |   class NHeroInformationScreens::CFadeInFadeOutBase ScreenEffectFade
+        56 |     long[10] _data
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+
+== NEW
+         0 | class NHeroInformationScreens::CManager
+         0 |   CWorld * World
+         4 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> Screens
+         4 |     const class NHeroInformationScreens::CBase ** _M_start
+         8 |     const class NHeroInformationScreens::CBase ** _M_finish
+        12 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        16 |   class NHeroInformationScreens::CVector<const class NHeroInformationScreens::CBase *> InventoryScreens
+        16 |     const class NHeroInformationScreens::CBase ** _M_start
+        20 |     const class NHeroInformationScreens::CBase ** _M_finish
+        24 |     const class NHeroInformationScreens::CBase ** _M_end_of_storage
+        28 |   class NHeroInformationScreens::CVector<long> ScrollBarIndices
+        28 |     long * _M_start
+        32 |     long * _M_finish
+        36 |     long * _M_end_of_storage
+        40 |   long CurrentScreen
+        44 |   long LastScreen
+        48 |   long HighlightedScreen
+        52 |   _Bool OpenFlag
+        56 |   class NHeroInformationScreens::CFadeInFadeOutBase ScreenEffectFade
+        56 |     long[10] _data
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+

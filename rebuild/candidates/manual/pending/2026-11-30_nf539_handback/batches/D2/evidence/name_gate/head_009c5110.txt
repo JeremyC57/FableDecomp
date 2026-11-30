@@ -1,0 +1,11 @@
+009c5110 CFileInstaller::FreeBuffers RELOCATION_MATCH
+FAIL 009c5110 self   agree_unverified ?FreeBuffers@CFileInstaller@@QAEXXZ
+DEBT 009c76d0 +1a    agree_unverified ?DeallocateMemory@CBufferChunkArray@@QAEXXZ
+OK   00a62920 +12    split_fixable    ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z   [landed: ??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z]
+OK   00a629a0 +4b    split_fixable    ??1CCriticalSectionLock@@QAE@XZ   [landed: ??1CCriticalSectionLock_Retail@@QAE@XZ]
+OK   0143fdf8 +25    agree_std        __imp__GlobalFree@4
+FAIL SHARED_HEADER_AVAILABLE (row) CCriticalSectionLock: #include "engine/CCriticalSectionLock.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFileInstaller: #include "engine/CFileInstaller.h"
+FAIL LOCAL_CLASS _RTL_CRITICAL_SECTION: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBufferChunkArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

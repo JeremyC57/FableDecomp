@@ -1,0 +1,8 @@
+SAME ??0CSectionSet@@QAE@XZ
+SAME ??1CSectionSet@@QAE@XZ
+SAME ??8CCharString@@QBE_NABV0@@Z
+SAME ?Compare_00411570@@YIJPBD0@Z
+SAME ?DeactivateNightQuest@CQuestManager@@QAEXXZ
+SAME ?Increment@CSectionSet@@SAPAUCSectionNode@@PAU2@@Z
+SAME ?SameText@CCharString@@QBE_NABVCCharStringData@@@Z
+# {'SAME': 7}

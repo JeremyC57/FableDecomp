@@ -1,10 +1,14 @@
-// CRegion::Reset() -- empties the Maps list, blanks the three names and the mini-map graphic, re-enables the world-map/creature-generation/sound-theme flags and resets the mini-map scale and the offsets
-// Leaf: Reset
+// CRegion::Initialise() -- empties the Maps list, blanks the three names and the mini-map graphic, re-enables the world-map/creature-generation/sound-theme flags and resets the mini-map scale and the offsets
+// Leaf: ?Initialise@CRegion@@QAEXXZ
+// NF539 (2026-11-30; item 5): the registered descriptive self ?Reset@CRegion@@QAEXXZ respelled to Ego_r.pdb / FableWin.pdb
+//   ?Initialise@CRegion@@QAEXXZ (the only unbound same-signature CRegion member). Second source: the body sets every member to its
+//   initial value (empty Maps, blank names, flags on, default scale and offsets); Ego_r region.obj #9, 131 B v 124 here, among the
+//   retail neighbours RemoveMap #7 (0x006BC160) / TransferGameState #8 (0x006BC290).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BC210, length 124 bytes (padded to 128), `ret`.
 // Catalog label "CV_SingingStonesScript::Init" is a wrong propagation: the body sits between CRegion::SetRegionDefName
 // (0x006BC1D0) and CRegion::GetWorldMapNameGraphic (0x006BC380) and its stores fit the PDB CRegion layout (retail
 // STLport vectors are 12 bytes, so everything after VisMaps sits 8 bytes below the Ego_r.pdb offsets). No direct
-// caller or table reference was found; the PDB name is not known, "Reset" is descriptive.
+// caller or table reference was found; the name is Ego_r.pdb / FableWin.pdb's CRegion::Initialise (NF539, ruling NF539-1).
 // Callees: memmove @ 0x00BFEAE6 (the inline STLport `__copy_trivial` of vector<long>::clear), CCharString::operator=
 // (const char*) @ 0x0099EFE0 (x4, the empty literal @ 0x0122D70E).
 // Layout (retail): Maps +0x00, VisMaps +0x0c, Name +0x18, DisplayName +0x1c, RegionDefName +0x20, PDef +0x24,
@@ -58,9 +62,9 @@ class CRegion { public:
     bool        AppearOnWorldMap;                  // +0x54
     bool        CreatureGenerationEnabled;         // +0x55
     bool        SoundThemesEnabled;                // +0x56
-    void Reset();
+    void Initialise();
 };
-void CRegion::Reset()
+void CRegion::Initialise()
 {
     Maps.clear();
     Name = "";

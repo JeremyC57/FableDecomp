@@ -1,0 +1,11 @@
+0066eab7 NHeroInformationScreens::CManager::CManager RELOCATION_MATCH
+FAIL 00436560 +45    split_fixable    ??0CFadeInFadeOutBase@NHeroInformationScreens@@QAE@XZ   [landed: ??0CFadeInFadeOutBase@@QAE@XZ,??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ,??0CFadeTimer@@QAE@XZ,??0SEntry_00594df4@@QAE@XZ]
+OK   0066ea85 +4e    agree_pdb        ?InitialiseScrollBarIndices@CManager@NHeroInformationScreens@@QAEXJ@Z
+OK   0066eab7 self   agree_pdb        ??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+DEBT 0066ecbe +1f    agree_unverified ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z
+FAIL RELOC_NAME: ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z -> 0066ecbe labelled 'CTCEnemy::SetFaction'
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL LOCAL_CLASS CAllocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

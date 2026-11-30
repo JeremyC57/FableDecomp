@@ -1,5 +1,10 @@
-// CWorldMap::IsPassableAtBlock(const C2DCoordI&) -- block query: CMap::IsPassableAtBlock of the loaded map holding the block, else false
-// Leaf: IsPassableAtBlock
+// CWorldMap::GetNavPreferredAtBlock(const C2DCoordI&) -- block query: CMap::IsPassableAtBlock of the loaded map holding the block, else false
+// Leaf: ?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z
+// NF539 (2026-11-30; item 5): the registered descriptive self ?IsPassableAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z respelled to Ego_r.pdb /
+//   FableWin.pdb ?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z. Second source: the call shape; the one map query it forwards
+//   to is 0x0081F630, which the table binds as ?GetNavPreferredAt@CMap@@QBE_NABVC2DCoordI@@@Z (witness 0x0063A760, the row's own
+//   GetNavPreferredAt declaration); Ego_r world_map_tools.obj #5 (127 B v 123 here) between GetGroundSizeZAtBlock #3 and
+//   GetThemeSizeZAtBlock #6, the retail neighbours 0x0063A660 / 0x0063A7E0.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z. Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail 0x000063a760, 0x79 bytes (world-map theme/height TU, 0x0063Axxx). The block is first converted to a
 // C3DVector temporary (fild x / fild y / Z = 0, sharing the frame slot of the later local) for IsPosInMap(C3DVector) 0x004FC600; then slot 17 GetMapNumberAt(C2DCoordI)
@@ -123,10 +128,10 @@ public:
     bool IsPosInMap(const C3DVector& pos) const;                     // 0x004FC600
     C2DCoordI ConvertWorldMapCoordsToLocalCoords(long map, const C2DCoordI& pos) const; // 0x004FC3C0
     C3DVector ConvertWorldMapCoordsToLocalCoords(long map, const C3DVector& pos) const; // 0x004FC2A0
-    bool IsPassableAtBlock(const C2DCoordI& pos) const;
+    bool GetNavPreferredAtBlock(const C2DCoordI& pos) const;
 };
 
-bool CWorldMap::IsPassableAtBlock(const C2DCoordI& pos) const
+bool CWorldMap::GetNavPreferredAtBlock(const C2DCoordI& pos) const
 {
     if (IsPosInMap(C3DVector((float)pos.X, (float)pos.Y, 0.0f)))
     {

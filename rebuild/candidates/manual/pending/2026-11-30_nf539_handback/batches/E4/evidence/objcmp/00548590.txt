@@ -1,0 +1,5 @@
+graded False ?IsCameraXYInverted@CUserProfileManager@@QAEDXZ -> ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ?IsCameraXYInverted@CUserProfileManager@@QAEDXZ strong/code -> -
+DEF ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ - -> pickany/code
+DEF ?UseIsCameraXYInverted@?A0xd98940ee@@YA_NABVCUserProfileManager@@@Z - -> strong/code

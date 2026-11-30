@@ -1,0 +1,4 @@
+009bae50 CPersistContext::CPersistContext MATCH
+OK   009bae50 self   agree_pdb        ??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+NAME_GATE FAIL (1)

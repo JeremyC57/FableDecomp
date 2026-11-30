@@ -1,0 +1,13 @@
+address	verdict	detail
+004b3060	PASS	pairs HEAD 10 new 10 added 0; 
+004b3260	PASS	pairs HEAD 10 new 10 added 0; 
+004b33e0	PASS	pairs HEAD 10 new 10 added 0; 
+004b35e0	PASS	pairs HEAD 10 new 10 added 0; 
+006c3b50	PASS	pairs HEAD 0 new 0 added 0; 
+00723630	PASS	pairs HEAD 2 new 2 added 0; 
+0063a760	PASS	pairs HEAD 3 new 3 added 0; 
+0077f7e0	PASS	pairs HEAD 13 new 13 added 0; 
+00802650	PASS	pairs HEAD 5 new 5 added 0; 
+00635840	PASS	pairs HEAD 6 new 6 added 1; 
+006c59a0	PASS	pairs HEAD 1 new 1 added 0; 
+00684050	PASS	pairs HEAD 7 new 7 added 1; 

@@ -1,5 +1,10 @@
-// CTestQuestNameCompare::operator()(const CTestQuest* a, const CTestQuest* b) -- orders test quests by display name (falling back to the quest name when the display name is empty), case-insensitively
-// Leaf: ??RCTestQuestNameCompare@@QBE_NPBVCTestQuest@@0@Z
+// CTestQuestNameCompare::operator()(const CTestQuest& a, const CTestQuest& b) const -- orders test quests by display name (falling back to the quest name when the display name is empty), case-insensitively
+// Leaf: ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+// NF539 (2026-11-30; item 2, F537-3; NF537 item 4 probe): both parameters retyped `const T*` -> `const T&` (Ego_r.pdb / FableWin.pdb
+//   spelling; R489-3: no null test, reassignment or index), the spelling engine/CTestQuest.h declares under FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+//   (NF537's held note said no header declares it: it does). The local CTestQuest / comparator models give way to that header. The sort
+//   helpers 0x006251C0 / 0x00625440 compile this body in their own TUs (retail's sort TU holds it), so every definer is pick-any (NF535-1
+//   form): the body is row-carried `inline` here too, emitted through an anonymous-namespace use, and all three copies read EQ here.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006238A0, 225 bytes. `ret 8`, bool in al.
 // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30; CBasicString<char>::operator==(const char*) 0x004115A0
 //          (on the data block, inside the inline CCharString::operator==; "" @ 0x0122D70E); CCharString::operator= 0x0099EFB0; _stricmp 0x00BFEBA8
@@ -20,23 +25,26 @@ extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
 #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
-#include "fable_string.h"
-class CTestQuest { public:
-    CCharString QuestName;                      // +0x00
-    CCharString HSPName;                        // +0x04
-    long        ColourIndex;                    // +0x08
-    CCharString DisplayName;                    // +0x0c
-};
-class CTestQuestNameCompare { public:
-    bool operator()(const CTestQuest* a, const CTestQuest* b) const;
-};
-bool CTestQuestNameCompare::operator()(const CTestQuest* a, const CTestQuest* b) const
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#include "engine/CTestQuest.h"
+inline bool CTestQuestNameCompare::operator()(const CTestQuest& a, const CTestQuest& b) const
 {
-    CCharString nameA(a->DisplayName);
+    CCharString nameA(a.DisplayName);
     if (nameA == "")
-        nameA = a->QuestName;
-    CCharString nameB(b->DisplayName);
+        nameA = a.QuestName;
+    CCharString nameB(b.DisplayName);
     if (nameB == "")
-        nameB = b->QuestName;
+        nameB = b.QuestName;
     return _stricmp(nameA.GetAsCharArray(), nameB.GetAsCharArray()) < 0;
+}
+
+namespace {
+// Fidelity: scaffolding, not retail: the smallest out-of-line use of the inline operator(), compiled with inline expansion off, so this
+//   object emits ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z as a pick-any COMDAT (the NF535-1 form). Internal to this TU.
+#pragma inline_depth(0)
+bool UseTestQuestNameCompare(const CTestQuestNameCompare& compare, const CTestQuest& a, const CTestQuest& b)
+{
+    return compare(a, b);
+}
+#pragma inline_depth()
 }

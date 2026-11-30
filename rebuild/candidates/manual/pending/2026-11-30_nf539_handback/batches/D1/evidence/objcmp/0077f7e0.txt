@@ -1,0 +1,4 @@
+graded False ?UpdateParticleTeleporter@CTCHeroCentreDoorMarker@@QAEXXZ -> ?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 395 395
+DEF ?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ - -> strong/code
+DEF ?UpdateParticleTeleporter@CTCHeroCentreDoorMarker@@QAEXXZ strong/code -> -

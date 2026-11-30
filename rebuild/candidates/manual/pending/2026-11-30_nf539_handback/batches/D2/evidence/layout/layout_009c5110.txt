@@ -1,0 +1,28 @@
+== HEAD CFileInstaller
+         0 | class CFileInstaller
+         0 |   (CFileInstaller vftable pointer)
+         4 |   struct _RTL_CRITICAL_SECTION CriticalSection
+         4 |     unsigned char[24] _body
+        28 |   struct CBufferChunkArray BufferChunks
+        28 |     void * m_pFirst
+        32 |     void * m_pLast
+        36 |     void * m_pEnd
+        40 |   unsigned char * PReadBuffer
+        44 |   unsigned char * PWriteBuffer
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+
+== NEW
+         0 | class CFileInstaller
+         0 |   (CFileInstaller vftable pointer)
+         4 |   struct _RTL_CRITICAL_SECTION CriticalSection
+         4 |     unsigned char[24] _body
+        28 |   struct CBufferChunkArray BufferChunks
+        28 |     void * m_pFirst
+        32 |     void * m_pLast
+        36 |     void * m_pEnd
+        40 |   unsigned char * PReadBuffer
+        44 |   unsigned char * PWriteBuffer
+           | [sizeof=48, align=4,
+           |  nvsize=48, nvalign=4]
+

@@ -1,0 +1,13 @@
+address	verdict	detail
+004b3060	PASS	HEAD [] new [] expected []; planted control FLAGS
+004b3260	PASS	HEAD [] new [] expected []; planted control FLAGS
+004b33e0	PASS	HEAD [] new [] expected []; planted control FLAGS
+004b35e0	PASS	HEAD [] new [] expected []; planted control FLAGS
+006c3b50	PASS	HEAD [] new [] expected []; planted control FLAGS
+00723630	PASS	HEAD [] new [] expected []; planted control FLAGS
+0063a760	PASS	HEAD [] new [] expected []; planted control FLAGS
+0077f7e0	PASS	HEAD ['??_7?$CIntelligentPointer@VCThing@@@@6B@', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z'] new ['??_7?$CIntelligentPointer@VCThing@@@@6B@', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z'] expected ['??_7?$CIntelligentPointer@VCThing@@@@6B@', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z']; planted control FLAGS
+00802650	PASS	HEAD ['??_7CIntelligentPointer@@6B@', '??_GCIntelligentPointer@@UAEPAXI@Z'] new ['??_7CIntelligentPointer@@6B@', '??_GCIntelligentPointer@@UAEPAXI@Z'] expected ['??_7CIntelligentPointer@@6B@', '??_GCIntelligentPointer@@UAEPAXI@Z']; planted control FLAGS
+00635840	PASS	HEAD [] new [] expected []; planted control FLAGS
+006c59a0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00684050	PASS	HEAD [] new [] expected []; planted control FLAGS

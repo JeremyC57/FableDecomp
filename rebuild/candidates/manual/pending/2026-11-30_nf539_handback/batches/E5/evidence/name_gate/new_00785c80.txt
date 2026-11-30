@@ -1,0 +1,9 @@
+00785c80 CTCVolumeContainmentTracker::OnThingCarried RELOCATION_MATCH
+OK   004bf9e0 +2e    split_fixable    ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z   [landed: ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z]
+OK   004bfb40 +24    agree_pdb        ?SetLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitiveThemeChannelDesc@@_N1@Z
+OK   00785620 +c     agree_pdb        ?Update@CTCVolumeContainmentTracker@@QAEXXZ
+OK   00785c80 self   agree_pdb        ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveThemeChannelDesc: #include "engine/CEnginePrimitiveThemeChannelDesc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVolumeContainmentTracker: #include "engine/CTCVolumeContainmentTracker.h"
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

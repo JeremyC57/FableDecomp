@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00548590   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00548590   MATCH            PASS   IsCameraXYInverted
+005485d0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005485d0   MATCH            PASS   IsCameraPCBowYZInverted
+005485f0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005485f0   MATCH            PASS   IsGuildMasterEnabled
+
+WINS: 3
+  00548590 MATCH CUserProfileManager::?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ
+  005485d0 MATCH CUserProfileManager::?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ
+  005485f0 MATCH CUserProfileManager::?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ

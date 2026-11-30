@@ -1,0 +1,11 @@
+00ae1600 CParticleProgram::PrepareForRendering RELOCATION_MATCH
+OK   00a5b870 +a8    agree_pdb        ?GFInterpolateVectors@NVectorMath@@YAXPAVC4DVector@@KPBV2@KKM@Z
+OK   00a5bba0 +72    agree_pdb        ?GFInterpolateVectors@NVectorMath@@YAXPAVC4DVector@@KPBV2@K1KKM@Z
+OK   00ae1600 self   agree_pdb        ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z
+OK   0129ba3c +7c    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) C4DVector: #include "engine/C4DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CArray: #include "engine/CArray.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleSimulation: #include "engine/CParticleSimulation.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CParticleProgram: #include "engine/CParticleProgram.h"
+NAME_GATE FAIL (5)

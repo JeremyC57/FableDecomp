@@ -1,0 +1,12 @@
+004b3060 REPRODUCES ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z 004b2ca0
+004b3060 REPRODUCES ?GetDayOrNightOnlyStringFromFullSectionName@CQuestManager@@QBE?AVCCharString@@ABV2@@Z 004af350
+004b3260 REPRODUCES ?DeleteThingsWithSectionName@CThingManager@@QAEXABVCCharString@@@Z 0051fc20
+00723630 REPRODUCES ?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z 006af6d0
+0063a760 REPRODUCES ?GetNavPreferredAt@CMap@@QBE_NABVC2DCoordI@@@Z 0081f630
+00635840 GONE ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ 00802650
+00635840 NEWPAIR MISSING ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ 00802650
+00635840 LOSTPAIR ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ 00802650
+006c59a0 REPRODUCES ?find@CDeedMap@@QAE?AUiterator@1@ABJ@Z 006c77e0
+00684050 GONE ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z 006c59a0
+00684050 NEWPAIR MISSING ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z 006c59a0
+00684050 LOSTPAIR ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z 006c59a0

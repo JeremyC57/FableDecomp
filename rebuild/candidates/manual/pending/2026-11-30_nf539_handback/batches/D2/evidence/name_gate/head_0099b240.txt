@@ -1,0 +1,5 @@
+0099b240 CWideString::GetDataSize MATCH
+FAIL 0099b240 self   agree_unverified ?GetDataSize@CWideString@@QBEJXZ
+FAIL LOCAL_CLASS CWideStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

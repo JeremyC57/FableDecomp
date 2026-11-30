@@ -1,0 +1,62 @@
+== HEAD CWorldMap
+         0 | class CWorldMap
+         0 |   (CWorldMap vftable pointer)
+         4 |   long f4
+         8 |   void * World
+        12 |   void * Component
+        16 |   void * PThingMapManager
+        20 |   unsigned long[3] LoadedScriptedMapBrushes
+        32 |   struct CMapInfoArray Maps
+        32 |     CMapInfo * _M_start
+        36 |     CMapInfo * _M_finish
+        40 |     CMapInfo * _M_end_of_storage
+        44 |   unsigned long[3] Regions
+        56 |   unsigned long[3] RegionTime
+        68 |   void * PRegionGraph_Data
+        72 |   void * PRegionGraph_Info
+        76 |   _Bool SoundThemesDisabled
+        80 |   long Granularity
+        84 |   long GranularityShift
+        88 |   long MapPlacementPitch
+        92 |   class C2DBoxI Area
+        92 |     long TLX
+        96 |     long TLY
+       100 |     long BRX
+       104 |     long BRY
+       108 |   unsigned short * MapPlacement_start
+       112 |   unsigned short * MapPlacement_finish
+       116 |   unsigned short * MapPlacement_eos
+           | [sizeof=120, align=4,
+           |  nvsize=120, nvalign=4]
+
+== NEW
+         0 | class CWorldMap
+         0 |   (CWorldMap vftable pointer)
+         4 |   long f4
+         8 |   void * World
+        12 |   void * Component
+        16 |   void * PThingMapManager
+        20 |   unsigned long[3] LoadedScriptedMapBrushes
+        32 |   struct CMapInfoArray Maps
+        32 |     CMapInfo * _M_start
+        36 |     CMapInfo * _M_finish
+        40 |     CMapInfo * _M_end_of_storage
+        44 |   unsigned long[3] Regions
+        56 |   unsigned long[3] RegionTime
+        68 |   void * PRegionGraph_Data
+        72 |   void * PRegionGraph_Info
+        76 |   _Bool SoundThemesDisabled
+        80 |   long Granularity
+        84 |   long GranularityShift
+        88 |   long MapPlacementPitch
+        92 |   class C2DBoxI Area
+        92 |     long TLX
+        96 |     long TLY
+       100 |     long BRX
+       104 |     long BRY
+       108 |   unsigned short * MapPlacement_start
+       112 |   unsigned short * MapPlacement_finish
+       116 |   unsigned short * MapPlacement_eos
+           | [sizeof=120, align=4,
+           |  nvsize=120, nvalign=4]
+

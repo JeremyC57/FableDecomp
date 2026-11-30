@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00548590	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ	00548590 | ?IsCameraXYInverted@CUserProfileManager@@QAEDXZ | MATCH | IsCameraXYInverted
+005485d0	?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ	005485d0 | ?IsCameraPCBowYZInverted@CUserProfileManager@@QAEDXZ | MATCH | IsCameraPCBowYZInverted
+005485f0	?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ	005485f0 | ?IsGuildMasterEnabled@CUserProfileManager@@QAEDXZ | MATCH | IsGuildMasterEnabled

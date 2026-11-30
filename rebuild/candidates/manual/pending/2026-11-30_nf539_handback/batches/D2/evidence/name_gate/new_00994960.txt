@@ -1,0 +1,10 @@
+00994960 CMemoryDataInputStream::ReadNullTerminatedWString RELOCATION_MATCH
+OK   00994960 self   agree_pdb        ?ReadNullTerminatedWString@CMemoryDataInputStream@@UAE?AVCWideString@@XZ
+OK   0099b240 +1e    split_fixable    ?GetByteLength@CWideString@@QBEJXZ   [landed: ?GetDataSize@CWideString@@QBEJXZ]
+OK   0099b510 +7c    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +15    agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099b720 +73    split_fixable    ??0CWideString@@QAE@ABV0@@Z   [landed: ??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??0CWideString@N00566180@@QAE@]
+FAIL RELOC_NAME: ?GetByteLength@CWideString@@QBEJXZ -> 0099b240 labelled 'CWideString::GetDataSize'
+FAIL SHARED_HEADER_AVAILABLE (row) CMemoryDataInputStream: #include "engine/CMemoryDataInputStream.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

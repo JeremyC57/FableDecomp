@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+0055ef00	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z	0055ef00 | ?OnOkClicked@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z | RELOCATION_MATCH | OnOkClicked

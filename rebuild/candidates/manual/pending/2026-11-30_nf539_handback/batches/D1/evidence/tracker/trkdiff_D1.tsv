@@ -1,0 +1,11 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	004b3060	agree_descriptive	agree_pdb	1	1	unit:004b3060	?ActivateDayQuest@CQuestManager@@QAEXXZ (self)
+CHANGED	004b3260	agree_descriptive	agree_pdb	1	1	unit:004b3260	?DeactivateDayQuest@CQuestManager@@QAEXXZ (self)
+CHANGED	004b33e0	agree_descriptive	agree_pdb	1	1	unit:004b33e0	?ActivateNightQuest@CQuestManager@@QAEXXZ (self)
+CHANGED	004b35e0	agree_descriptive	agree_pdb	1	1	unit:004b35e0	?DeactivateNightQuest@CQuestManager@@QAEXXZ (self)
+CHANGED	0063a760	agree_descriptive	agree_pdb	1	1	unit:0063a760	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z (self)
+CHANGED	006c3b50	agree_descriptive	agree_pdb	1	1	unit:006c3b50	?OnRemove@CTCFadeOutAndIn@@UAEXXZ (self)
+CHANGED	006c59a0	agree_descriptive	agree_pdb	1	1	unit:00684050,unit:006c59a0	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z (00684050,self)
+CHANGED	00723630	agree_descriptive	agree_pdb	1	1	unit:00723630	?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z (self)
+CHANGED	0077f7e0	agree_descriptive	agree_pdb	1	1	unit:0077f7e0	?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ (self)
+CHANGED	00802650	agree_descriptive	agree_pdb	1	1	unit:00635840,unit:00802650	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ (00635840,self)

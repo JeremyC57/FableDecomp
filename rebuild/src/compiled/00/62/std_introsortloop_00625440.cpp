@@ -10,51 +10,21 @@
 //   __partial_sort 0x006251C0, itself.
 // Shape: the landed 0x006FD1E0 model: `while (last - first > __stl_threshold)`; `--depth_limit` in its own argument
 //   slot; __median inlined; the pivot CTestQuest is copy-constructed straight into the by-value argument area.
-#include "fable_compiler.h"
 extern "C" int __cdecl _stricmp(const char* a, const char* b);                   // 0x00BFEBA8
-extern "C" int __cdecl strcmp(const char* a, const char* b);
-#pragma intrinsic(strcmp)
-template <class T> class CBasicString { public:
-    T* PData;
-    bool operator==(const T* text) const;                   // 0x004115A0
-};
-class CCharStringData { public:
-    CBasicString<char> Data;
-};
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const CCharString& other);                  // 0x0099EC30
-    ~CCharString();                                         // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);       // 0x0099EFB0
-    FABLE_FORCEINLINE bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-    const char* GetAsCharArray() const { return PStringData == 0 ? EmptyText : PStringData->Data.PData; }
-    static char EmptyText[];                                // 0x0129AAF4
-};
-class CTestQuest { public:                                  // 0x1C bytes (Ego_r.pdb)
-    CCharString QuestName;                                  // +0x00
-    CCharString HSPName;                                    // +0x04
-    long        ColourIndex;                                // +0x08
-    CCharString DisplayName;                                // +0x0C
-    CCharString IniFile;                                    // +0x10
-    CCharString OutiFile;                                   // +0x14
-    CCharString QuestCardDefName;                           // +0x18
-};
-class CTestQuestNameCompare { public:                       // empty comparator (Ego_r.pdb)
-    bool operator()(const CTestQuest& a, const CTestQuest& b) const;   // 0x006238A0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#include "engine/CTestQuest.h"
+// NF539 (2026-11-30; item 2, F537-3 / R491-6): the local CBasicString / CCharStringData / CCharString / CTestQuest / comparator models
+//   give way to engine/CTestQuest.h (FABLE_RETAIL_CTESTQUEST_NAMECOMPARE) and fable_string.h with 0x006238A0's three defines, so the
+//   comparator body (still compiled in this TU under auto_inline(off), as retail's sort TU holds it) is 0x006238A0's own; it is
+//   row-carried `inline` + noinline, a pick-any copy that reads EQ at 0x006238A0 (was a STRONG 223-byte body, NEQ).
 // The comparator's body (0x006238A0) compiled in this TU under auto_inline(off), as retail's sort TU holds it: knowing
 // that the call never reads the empty comparator, VC7.1 passes the argument slot itself to the inlined __median
 // instead of a 1-byte copy. It orders by display name, or the quest name when that is empty, case-insensitively.
 #pragma auto_inline(off)
-__declspec(noinline) bool CTestQuestNameCompare::operator()(const CTestQuest& a, const CTestQuest& b) const
+inline __declspec(noinline) bool CTestQuestNameCompare::operator()(const CTestQuest& a, const CTestQuest& b) const
 {
     CCharString nameA(a.DisplayName);
     if (nameA == "")

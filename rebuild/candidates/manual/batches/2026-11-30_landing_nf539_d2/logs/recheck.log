@@ -1,0 +1,22 @@
+addr       parity           behav  name
+006bc210   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+006bc210   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+006bc210   WARN STANDIN_LEAF ?Initialise@CRegion@@QAEXXZ (catalog CRegion::Reset; names another function)
+006bc210   RELOCATION_MATCH PASS   Reset
+00994960   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00994960   WARN RELOC_NAME: ?GetByteLength@CWideString@@QBEJXZ -> 0099b240 labelled 'CWideString::GetDataSize'
+00994960   RELOCATION_MATCH PASS   ReadNullTerminatedWString
+0099b240   WARN STANDIN_LEAF ?GetByteLength@CWideString@@QBEJXZ (catalog CWideString::GetDataSize; names another function)
+0099b240   MATCH            PASS   GetDataSize
+009de2a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+009de2a0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+009de2a0   WARN SHARED_HEADER_AVAILABLE CRenderManager2D (engine/CRenderManager2D.h)
+009de2a0   WARN RELOC_ALIAS: __CIasin -> 00bfedc4 is the import thunk 'MSVCR71.DLL::_CIasin'
+009de2a0   WARN STANDIN_LEAF ?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z (catalog CRenderManager2D::DrawArc; names another function)
+009de2a0   RELOCATION_MATCH PASS   DrawArc
+
+WINS: 4
+  006bc210 RELOCATION_MATCH CRegion::?Initialise@CRegion@@QAEXXZ
+  00994960 RELOCATION_MATCH CMemoryDataInputStream::?ReadNullTerminatedWString@CMemoryDataInputStream@@UAE?AVCWideString@@XZ
+  0099b240 MATCH CWideString::?GetByteLength@CWideString@@QBEJXZ
+  009de2a0 RELOCATION_MATCH CRenderManager2D::?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z

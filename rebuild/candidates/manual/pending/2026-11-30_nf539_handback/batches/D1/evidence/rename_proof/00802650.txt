@@ -1,0 +1,5 @@
+SAME ??0CIntelligentPointer@@QAE@XZ
+SAME ??1CIntelligentPointer@@UAE@XZ
+SAME ??_GCIntelligentPointer@@UAEPAXI@Z
+SAME ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ
+# {'SAME': 4}

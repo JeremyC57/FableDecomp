@@ -1,0 +1,5 @@
+# leaf ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z  source_a=yes  
+NEQ       NEQ                0073e8f0 b,c,o    pickany     51 leaf=n reach=n ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CIntelligentPointer@@QAE@XZ
+EQ        EQ                 004a96f0 b,o      pickany     32 leaf=n reach=n ??0CIntelligentPointer@@QAE@PAVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ??1CAnimFilterOfGroup@@QAE@XZ

@@ -1,5 +1,8 @@
 // CDefinitionManager::LoadDef(unsigned long globalIndex) -- make sure instantiated def `globalIndex` is loaded: an already-loaded def is only touched in the resource list; otherwise decompress its data, create it through its class's factory, load and persist it from the stream, size it and add it to the resource list (with progress markers)
 // Leaf: ?LoadDef@CDefinitionManager@@IBEXK@Z
+// NF539 (2026-11-30; item 3, F537-7): the row-local CResourceList::AddResource respelled from the untabled pointer stand-in
+//   ?AddResource@CResourceList@@QAEXPAVCResource@@@Z to its self, Ego_r.pdb / FableWin.pdb ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+//   (engine/CResourceList.h; agree_pdb 0x009FBFE0, witness 0x00A6A670), as NF537 S4 did for 0x00A6A540: the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AD6E0, length 524 bytes, `ret 4`.
 // Callees: CResource::ListRemove @ 0x009FBFB0, CResource::ListInsert @ 0x009FBF90, CCharString::CCharString(const char*,
 //          long) @ 0x0099EBF0, NProgressDisplay::DisplayProgress(const CCharString&, float, bool, bool) @ 0x009E9F40
@@ -58,7 +61,7 @@ class CResourceList { public:
     unsigned long CurrentFrame;                              // +0x2c
     bool MakeFreeSpace(unsigned long size);                  // 0x009FC4F0
     void FrameEnd();                                         // 0x009FC150
-    void AddResource(CResource* resource);                   // 0x009FBFE0
+    void AddResource(CResource& resource);                   // 0x009FBFE0
 };
 inline void CResource::Touch()
 {
@@ -164,7 +167,7 @@ void CDefinitionManager::LoadDef(unsigned long globalIndex) const
         context.Init(stream, PersistFlag);
         info->PDef->Persist(context);
         info->PDef->SetResourceSize(size);
-        const_cast<CDefinitionManager*>(this)->AddResource(info->PDef.Object);
+        const_cast<CDefinitionManager*>(this)->AddResource(*info->PDef.Object);
         info->PDef->Touch();
         NProgressDisplay::DisplayProgress("CDefinitionManager::LoadDef 3", -1.0f, false, false);
     }

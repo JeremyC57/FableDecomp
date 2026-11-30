@@ -1,5 +1,9 @@
-// CTCTargetingPlayer::ClearLockedTarget() -- drops the player's lock-on: a temporary CIntelligentPointer set to null is copied into the locked-thing pointer (retail +0xe4) and the locked-onto-enemy flag (retail +0xf4) is cleared
-// Leaf: ClearLockedTarget
+// CTCTargetingPlayer::ClearPTargetLockedThing() -- drops the player's lock-on: a temporary CIntelligentPointer set to null is copied into the locked-thing pointer (retail +0xe4) and the locked-onto-enemy flag (retail +0xf4) is cleared
+// Leaf: ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ
+// NF539 (2026-11-30; item 5): the registered descriptive self ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ respelled to Ego_r.pdb /
+//   FableWin.pdb ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ. Second source: the member it clears, retail +0xe4, is Ego_r
+//   CTCTargetingPlayer +0xec PTargetLockedThing (CIntelligentPointer<CThing>; the two 16-byte PDB vectors before it are 12 bytes in
+//   retail), with LockedOntoEnemy; Ego_r tc_targeting_player.obj #16, 76 B = retail 76 B. Caller 0x00635840 respelled with it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00802650, length 76 bytes (+4 int3 padding).
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
 // ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is the CIntelligentPointer copy 0x01238C6C.
@@ -31,10 +35,10 @@ class CTCTargetingPlayer { public:
     CBaseIntelligentPointer PTargetLockedThing;   // +0xe4 (PDB +0xec)
     unsigned char _padEC[8];
     bool LockedOntoEnemy;                         // +0xf4 (PDB +0xfc)
-    void ClearLockedTarget();
+    void ClearPTargetLockedThing();
 };
 
-void CTCTargetingPlayer::ClearLockedTarget()
+void CTCTargetingPlayer::ClearPTargetLockedThing()
 {
     {
         CIntelligentPointer pointer;

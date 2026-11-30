@@ -1443,6 +1443,9 @@ address	set	witnessed_by_other_row	symbol
 00547980	egod	n	??_GCSwappingStateComponent@NUISystem@@W3AEPAXI@Z
 005484f0	fablewin	n	?GetDynamicSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ
 00548530	egod	n	??_GCMovie@NUISystem@@W3AEPAXI@Z
+00548590	fablewin	y	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ
+005485d0	fablewin	y	?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ
+005485f0	fablewin	y	?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ
 00548710	fablewin	y	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ
 0054a380	fablewin	y	?SetPAcceptButton@CTextSlider@NUISystem@@UAEXPAVCComponent@2@@Z
 0054a390	egod	n	??_GCTextSlider@NUISystem@@W3AEPAXI@Z

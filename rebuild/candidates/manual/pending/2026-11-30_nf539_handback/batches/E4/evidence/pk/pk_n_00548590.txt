@@ -1,0 +1,2 @@
+# leaf ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?UseIsCameraXYInverted@?A0xd98940ee@@YA_NABVCUserProfileManager@@@Z

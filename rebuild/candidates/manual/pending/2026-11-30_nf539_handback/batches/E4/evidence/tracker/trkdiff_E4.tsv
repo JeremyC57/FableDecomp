@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00548590	split_fixable	agree_pdb	2	1	unit:00548590	?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ (00548b50,self)
+SPLIT_CLOSED	005485d0	split_fixable	agree_pdb	2	1	unit:005485d0	?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ (00548b50,self)
+SPLIT_CLOSED	005485f0	split_fixable	agree_pdb	2	1	unit:005485f0	?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ (00548b50,self)

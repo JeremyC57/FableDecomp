@@ -1,0 +1,72 @@
+== HEAD CRegion
+         0 | class CRegion
+         0 |   struct CLongVector Maps
+         0 |     long * _M_start
+         4 |     long * _M_finish
+         8 |     long * _M_end_of_storage
+        12 |   struct CLongVector VisMaps
+        12 |     long * _M_start
+        16 |     long * _M_finish
+        20 |     long * _M_end_of_storage
+        24 |   class CCharString Name
+        24 |     void * PStringData
+        28 |   class CCharString DisplayName
+        28 |     void * PStringData
+        32 |   class CCharString RegionDefName
+        32 |     void * PStringData
+        36 |   void * PDef
+        40 |   class CCharString MiniMapGraphic
+        40 |     void * PStringData
+        44 |   float MiniMapScale
+        48 |   class C2DVector MiniMapOffset
+        48 |     float X
+        52 |     float Y
+        56 |   void *[3] MiniMapRegionExitTextOffsets
+        68 |   class C2DVector WorldMapOffset
+        68 |     float X
+        72 |     float Y
+        76 |   class C2DVector NameGraphicOffset
+        76 |     float X
+        80 |     float Y
+        84 |   _Bool AppearOnWorldMap
+        85 |   _Bool CreatureGenerationEnabled
+        86 |   _Bool SoundThemesEnabled
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+
+== NEW
+         0 | class CRegion
+         0 |   struct CLongVector Maps
+         0 |     long * _M_start
+         4 |     long * _M_finish
+         8 |     long * _M_end_of_storage
+        12 |   struct CLongVector VisMaps
+        12 |     long * _M_start
+        16 |     long * _M_finish
+        20 |     long * _M_end_of_storage
+        24 |   class CCharString Name
+        24 |     void * PStringData
+        28 |   class CCharString DisplayName
+        28 |     void * PStringData
+        32 |   class CCharString RegionDefName
+        32 |     void * PStringData
+        36 |   void * PDef
+        40 |   class CCharString MiniMapGraphic
+        40 |     void * PStringData
+        44 |   float MiniMapScale
+        48 |   class C2DVector MiniMapOffset
+        48 |     float X
+        52 |     float Y
+        56 |   void *[3] MiniMapRegionExitTextOffsets
+        68 |   class C2DVector WorldMapOffset
+        68 |     float X
+        72 |     float Y
+        76 |   class C2DVector NameGraphicOffset
+        76 |     float X
+        80 |     float Y
+        84 |   _Bool AppearOnWorldMap
+        85 |   _Bool CreatureGenerationEnabled
+        86 |   _Bool SoundThemesEnabled
+           | [sizeof=88, align=4,
+           |  nvsize=88, nvalign=4]
+

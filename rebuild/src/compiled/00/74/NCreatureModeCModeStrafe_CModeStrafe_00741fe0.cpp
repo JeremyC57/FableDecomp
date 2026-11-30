@@ -1,5 +1,7 @@
 // NCreatureMode::CModeStrafe::CModeStrafe(CThing*, bool) -- CModeBase(thing), empty strafe anim name, an empty-group filter, no active weapon, one aiming frame, four empty projectile-anim pointers
-// Leaf: ??0CModeStrafe
+// Leaf: ??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CModeStrafe@NCreatureMode@@QAE@PAVCThing@@_N@Z respelled to the PDB spelling ??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z (the one the
+//   table binds here; no engine header declares the CModeStrafe ctor). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Count->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00741FE0, 185 bytes (`ret 8`). Vtable 0x01268588 (NCreatureMode::CModeStrafe).
 // Callees: CModeBase::CModeBase(CThing*) 0x0073EAC0; CCharString(const char*, long) 0x0099EBF0 (twice, literal ""),
@@ -74,11 +76,11 @@ struct CModeStrafe : CModeBase {           // vtable 0x01268588
     CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimProjectilePullBack;  // +0x60
     CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimStrafeUpperBody;     // +0x68
     virtual void v00();
-    CModeStrafe(CThing* thing, bool forceAnimNoBlendIn);
+    CModeStrafe(CThing& thing, bool forceAnimNoBlendIn);
 };
 
-CModeStrafe::CModeStrafe(CThing* thing, bool forceAnimNoBlendIn)
-    : CModeBase(thing)
+CModeStrafe::CModeStrafe(CThing& thing, bool forceAnimNoBlendIn)
+    : CModeBase(&thing)
     , AnimMovementDistance(0.0f)
     , StrafeAnimName("")
     , LastUsable(true)

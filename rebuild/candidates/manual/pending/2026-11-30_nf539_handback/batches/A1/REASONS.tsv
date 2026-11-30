@@ -1,0 +1,1 @@
+0055ef00	NF539 item 1 (F537-4, HP31-1): self ?OnOkClicked@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z (in no PDB set) -> Ego_r / FableWin ?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z (table witness 0x00563130); the leaf-referenced NEQ CCountedPointer<NUISystem::CAction> copies (0x0042AA29, 0x00429F43) are HEAD-identical (evidence/hp31)

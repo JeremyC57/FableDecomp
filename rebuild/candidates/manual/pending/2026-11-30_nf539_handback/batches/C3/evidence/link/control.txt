@@ -1,0 +1,5 @@
+## set 0: 3 objects, duplicates 0 
+## set 1: 4 objects, duplicates 1 
+  DUP ?LoadDef@CDefinitionManager@@IBEXK@Z plant_009ad6e0.obj 009ad6e0.obj;
+## added by set 1: 1
+  NEWDUP ?LoadDef@CDefinitionManager@@IBEXK@Z plant_009ad6e0.obj 009ad6e0.obj;

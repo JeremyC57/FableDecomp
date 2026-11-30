@@ -1,0 +1,4 @@
+009bae30 CPersistContext::CPersistContext MATCH
+FAIL 009bae30 self   split_fixable    ??0CPersistContext@@QAE@PAVCMemoryDataInputStream@@_N@Z   [landed: ??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+NAME_GATE FAIL (2)

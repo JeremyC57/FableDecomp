@@ -1,5 +1,7 @@
 // CTCVolumeContainmentTracker::OnThingCarried(CThing*) -- make sure the tracker has run once, then push its current lighting theme channel onto the carrier's graphic appearance and flag the appearance changed
-// Leaf: ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXPAVCThing@@@Z
+// Leaf: ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXPAVCThing@@@Z respelled to the PDB spelling ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z (the one the
+//   table binds here; engine/CTCVolumeContainmentTracker.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00785C80, length 55 bytes (+ int3 padding).
 // Callees: CTCVolumeContainmentTracker::Update @ 0x00785620, CTCGraphicAppearance::SetLightingChannel(const
 // CEnginePrimitiveThemeChannelDesc&, bool, bool) @ 0x004BFB40, CTCGraphicAppearance::SetAsChanged(unsigned long)
@@ -35,15 +37,15 @@ class CTCVolumeContainmentTracker { public:
     const void*                      PDef;                  // +0x1c CDefPointer<CTCVolumeContainmentTrackerDef const>
     bool                             UpdateLightingChannels;// +0x20
     void Update();                                          // 0x00785620
-    void OnThingCarried(CThing* carrier);
+    void OnThingCarried(CThing& carrier);
 };
 
-void CTCVolumeContainmentTracker::OnThingCarried(CThing* carrier)
+void CTCVolumeContainmentTracker::OnThingCarried(CThing& carrier)
 {
     if (!PreviouslyUpdated)
         Update();
-    if (carrier->GetTCGraphicAppearance()) {
-        carrier->GetTCGraphicAppearance()->SetLightingChannel(CurrentThemeChannel, true, true);
-        carrier->GetTCGraphicAppearance()->SetAsChanged(4);
+    if (carrier.GetTCGraphicAppearance()) {
+        carrier.GetTCGraphicAppearance()->SetLightingChannel(CurrentThemeChannel, true, true);
+        carrier.GetTCGraphicAppearance()->SetAsChanged(4);
     }
 }

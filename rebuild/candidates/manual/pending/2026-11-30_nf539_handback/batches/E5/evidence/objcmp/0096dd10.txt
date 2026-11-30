@@ -1,0 +1,4 @@
+graded False ??0CModeScreamerAggressive@NCreatureMode@@QAE@PAVCThing@@0@Z -> ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z
+leaf_raw_equal True leaf_masked_equal True 137 137
+DEF ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z - -> strong/code
+DEF ??0CModeScreamerAggressive@NCreatureMode@@QAE@PAVCThing@@0@Z strong/code -> -

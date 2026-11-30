@@ -1,0 +1,8 @@
+00723630 CTCPhysicsStandard::SetPhysicsEnabled RELOCATION_MATCH
+DEBT 006af6d0 +4d    agree_unverified ?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z
+OK   006b0130 +3d    split_fixable    ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z   [landed: ?SetAsMoving@CTCPhysicsBase_Methods@@QAEX_N@Z]
+FAIL 00723630 self   agree_unverified ?SetPhysicsEnabled@CTCPhysicsStandard@@UAEX_N@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+NAME_GATE FAIL (4)

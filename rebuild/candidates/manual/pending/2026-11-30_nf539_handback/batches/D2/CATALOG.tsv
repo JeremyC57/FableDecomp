@@ -1,0 +1,6 @@
+address	catalog_name	module	note
+0099b240	CWideString::GetByteLength	CWideString	was CWideString::GetDataSize (registered best guess, descriptive_names.tsv ?GetDataSize@CWideString@@QBEJXZ): Ego_r / FableWin spelling; NF539 item 5
+009c5110	CFileInstaller::ClearBuffers	CFileInstaller	was CFileInstaller::FreeBuffers (registered best guess, descriptive_names.tsv ?FreeBuffers@CFileInstaller@@QAEXXZ): Ego_r / FableWin spelling; NF539 item 5
+009de2a0	CRenderManager2D::Draw2DCircle	CRenderManager2D	was CRenderManager2D::DrawArc (registered best guess, descriptive_names.tsv ?DrawArc@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z): Ego_r / FableWin spelling; NF539 item 5
+006bc210	CRegion::Initialise	CRegion	was CRegion::Reset (registered best guess, descriptive_names.tsv ?Reset@CRegion@@QAEXXZ): Ego_r / FableWin spelling; NF539 item 5
+00449cb0	CPlayerManager::SwapInPlayerToMainPlayer	CPlayerManager	was CPlayerManager::SwapToHero (registered best guess, descriptive_names.tsv ?SwapToHero@CPlayerManager@@QAEXJ@Z): Ego_r / FableWin spelling; NF539 item 5

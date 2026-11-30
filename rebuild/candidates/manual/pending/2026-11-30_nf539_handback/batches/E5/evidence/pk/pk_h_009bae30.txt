@@ -1,0 +1,2 @@
+# leaf ??0CPersistContext@@QAE@PAVCMemoryDataInputStream@@_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Init@CPersistContext@@QAEXPAVCMemoryDataInputStream@@_N@Z

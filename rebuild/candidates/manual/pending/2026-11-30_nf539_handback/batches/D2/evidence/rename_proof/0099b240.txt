@@ -1,0 +1,3 @@
+SAME ?GetByteLength@CWideString@@QBEJXZ
+SAME ?GetLength@CWideString@@QBEJXZ
+# {'SAME': 2}

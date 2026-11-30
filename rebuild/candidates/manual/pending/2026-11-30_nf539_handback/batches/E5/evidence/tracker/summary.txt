@@ -1,0 +1,3 @@
+total 64211 {'agree_unverified': 3617, 'agree_std': 5336, 'agree_pdb': 32266, 'split_fixable': 3998, 'split_unknown': 6222, 'rtti_identified': 2118, 'agree_descriptive': 2099, 'standin': 8395, 'rtti_conflict': 98, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 19075, 'T1': 1729, 'T2': 27} queue {'open': 1164, 'partial': 3026, 'closed': 6566, 'untracked': 2894, 'no_binding': 234}
+ 
+rows 0 units 10 table lines removed 0

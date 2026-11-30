@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0055ef00   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0055ef00   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055ef00   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0055ef00   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055ef00   RELOCATION_MATCH PASS   DisplayErrorMessage
+
+WINS: 1
+  0055ef00 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z

@@ -1,0 +1,7 @@
+# leaf ?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ  source_a=yes  
+NEQ       NEQ                00993b10 b,o      pickany      5 leaf=n reach=n ??1CDataInputStream@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CMemoryDataInputStream@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CLipSyncSampleData@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetSize@CBankFileAsyncData@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@VCLipSyncSampleData@@@@QBEPAVCLipSyncSampleData@@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ?Clear@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ

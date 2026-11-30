@@ -1,5 +1,7 @@
 // CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(CGameScriptInterface* scriptInterface) -- constructor: empty handle base, the script interface, a null PThing, ScriptID 0, NullResource true, ActionPriority 0
-// Leaf: ??0CScriptGameResourceObjectScriptedThing@
+// Leaf: ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CScriptGameResourceObjectScriptedThing@@QAE@PAVCGameScriptInterface@@@Z respelled to the PDB spelling ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z (the one the
+//   table binds here; engine/CScriptGameResourceObjectScriptedThing.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00903710, length 73 bytes.
 // Callees: CBaseObject::CBaseObject() @ 0x0099A380, CBaseIntelligentPointer::CBaseIntelligentPointer()
 // @ 0x00A01B10 and CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (PThing's inline default constructor).
@@ -60,10 +62,10 @@ class CScriptGameResourceObjectScriptedThing : public CScriptGameResourceObjectS
     bool                  NullResource;               // +0x20
     long                  ActionPriority;             // +0x24
     virtual void v00();
-    CScriptGameResourceObjectScriptedThing(CGameScriptInterface* scriptInterface);
+    CScriptGameResourceObjectScriptedThing(CGameScriptInterface& scriptInterface);
 };
 
-CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(CGameScriptInterface* scriptInterface)
-    : ScriptInterface(scriptInterface), ScriptID(0), NullResource(true), ActionPriority(0)
+CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(CGameScriptInterface& scriptInterface)
+    : ScriptInterface(&scriptInterface), ScriptID(0), NullResource(true), ActionPriority(0)
 {
 }

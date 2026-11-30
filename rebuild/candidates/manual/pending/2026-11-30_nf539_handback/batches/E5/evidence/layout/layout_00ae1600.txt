@@ -1,0 +1,122 @@
+== HEAD CParticleProgram
+         0 | class CParticleProgram
+         0 |   void * __vftable
+         4 |   unsigned char[4] _base04
+         8 |   class CParticleSimulation InitialSimulation
+         8 |     void * __vftable
+        12 |     unsigned char[8] RenderData
+        20 |     float Timestep
+        24 |     _Bool TimestepChanged
+        28 |     float TimestepMultiplier
+        32 |     unsigned long Size
+        36 |     C4DVector * Positions
+        40 |     C4DVector * LastPositions
+        44 |     C4DVector * SavedPositions
+        48 |     C4DVector * Accelerations
+        52 |     float * SimulationAlphas
+        56 |     unsigned char[80] _rest
+       136 |   unsigned char[16] ExportParticles
+       152 |   class CArray<void> RenderTris
+       152 |     void * m_pData
+       156 |     void * m_pLast
+       160 |     void * m_pEnd
+       164 |   class CArray<void> RenderQuads
+       164 |     void * m_pData
+       168 |     void * m_pLast
+       172 |     void * m_pEnd
+       176 |   class CArray<void> RenderVertices
+       176 |     void * m_pData
+       180 |     void * m_pLast
+       184 |     void * m_pEnd
+       188 |   unsigned long NonSimCount
+       192 |   C4DVector * NonSimPositions
+       196 |   class CArray<void> IndexedTextureCoords
+       196 |     void * m_pData
+       200 |     void * m_pLast
+       204 |     void * m_pEnd
+       208 |   class CArray<class C4DVector> TempVertexPositions
+       208 |     class C4DVector * m_pData
+       212 |     class C4DVector * m_pLast
+       216 |     class C4DVector * m_pEnd
+       220 |   class CArray<long> ParticleIndices
+       220 |     long * m_pData
+       224 |     long * m_pLast
+       228 |     long * m_pEnd
+       232 |   class CArray<long> VertexIndices
+       232 |     long * m_pData
+       236 |     long * m_pLast
+       240 |     long * m_pEnd
+       244 |   _Bool BezierEnable
+       248 |   float AveragePatchSize
+       252 |   class CArray<class C3DGroup2> SimGroups
+       252 |     class C3DGroup2 * m_pData
+       256 |     class C3DGroup2 * m_pLast
+       260 |     class C3DGroup2 * m_pEnd
+       264 |   class CArray<class C3DGroup2> NonSimGroups
+       264 |     class C3DGroup2 * m_pData
+       268 |     class C3DGroup2 * m_pLast
+       272 |     class C3DGroup2 * m_pEnd
+           | [sizeof=276, align=4,
+           |  nvsize=276, nvalign=4]
+
+== NEW
+         0 | class CParticleProgram
+         0 |   void * __vftable
+         4 |   unsigned char[4] _base04
+         8 |   class CParticleSimulation InitialSimulation
+         8 |     void * __vftable
+        12 |     unsigned char[8] RenderData
+        20 |     float Timestep
+        24 |     _Bool TimestepChanged
+        28 |     float TimestepMultiplier
+        32 |     unsigned long Size
+        36 |     C4DVector * Positions
+        40 |     C4DVector * LastPositions
+        44 |     C4DVector * SavedPositions
+        48 |     C4DVector * Accelerations
+        52 |     float * SimulationAlphas
+        56 |     unsigned char[80] _rest
+       136 |   unsigned char[16] ExportParticles
+       152 |   class CArray<void> RenderTris
+       152 |     void * m_pData
+       156 |     void * m_pLast
+       160 |     void * m_pEnd
+       164 |   class CArray<void> RenderQuads
+       164 |     void * m_pData
+       168 |     void * m_pLast
+       172 |     void * m_pEnd
+       176 |   class CArray<void> RenderVertices
+       176 |     void * m_pData
+       180 |     void * m_pLast
+       184 |     void * m_pEnd
+       188 |   unsigned long NonSimCount
+       192 |   C4DVector * NonSimPositions
+       196 |   class CArray<void> IndexedTextureCoords
+       196 |     void * m_pData
+       200 |     void * m_pLast
+       204 |     void * m_pEnd
+       208 |   class CArray<class C4DVector> TempVertexPositions
+       208 |     class C4DVector * m_pData
+       212 |     class C4DVector * m_pLast
+       216 |     class C4DVector * m_pEnd
+       220 |   class CArray<long> ParticleIndices
+       220 |     long * m_pData
+       224 |     long * m_pLast
+       228 |     long * m_pEnd
+       232 |   class CArray<long> VertexIndices
+       232 |     long * m_pData
+       236 |     long * m_pLast
+       240 |     long * m_pEnd
+       244 |   _Bool BezierEnable
+       248 |   float AveragePatchSize
+       252 |   class CArray<class C3DGroup2> SimGroups
+       252 |     class C3DGroup2 * m_pData
+       256 |     class C3DGroup2 * m_pLast
+       260 |     class C3DGroup2 * m_pEnd
+       264 |   class CArray<class C3DGroup2> NonSimGroups
+       264 |     class C3DGroup2 * m_pData
+       268 |     class C3DGroup2 * m_pLast
+       272 |     class C3DGroup2 * m_pEnd
+           | [sizeof=276, align=4,
+           |  nvsize=276, nvalign=4]
+

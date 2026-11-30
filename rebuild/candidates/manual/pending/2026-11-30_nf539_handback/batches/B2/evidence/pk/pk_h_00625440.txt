@@ -1,0 +1,8 @@
+# leaf ??$__introsort_loop@PAVCTestQuest@@V1@HVCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@00HVCTestQuestNameCompare@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??8CCharString@@QBE_NPBD@Z
+EQ        EQ                 00403a10 b,o      pickany     15 leaf=n reach=n ?GetAsCharArray@CCharString@@QBEPBDXZ
+NEQ       NEQ                006238a0 a,b,o    strong     223 leaf=y reach=y ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+EQ        EQ                 004a89d0 b,c,o    pickany     87 leaf=n reach=n ??0CTestQuest@@QAE@ABV0@@Z
+EQ        EQ                 004a7750 o        pickany     51 leaf=n reach=n ??1CTestQuest@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ??$partial_sort@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YAXPAVCTestQuest@@00VCTestQuestNameCompare@@@Z
+NOADDR    NOADDR                    - -        pickany    105 leaf=n reach=n ??$__median@VCTestQuest@@VCTestQuestNameCompare@@@std@@YAABVCTestQuest@@ABV1@00VCTestQuestNameCompare@@@Z

@@ -1,0 +1,3 @@
+SAME ??0C3DVector@@QAE@MMM@Z
+SAME ?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z
+# {'SAME': 2}

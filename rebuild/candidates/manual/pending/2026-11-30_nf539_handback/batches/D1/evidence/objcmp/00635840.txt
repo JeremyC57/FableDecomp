@@ -1,0 +1,4 @@
+graded True ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 370 370
+UND ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ head -
+UND ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ - new

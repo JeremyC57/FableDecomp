@@ -1,0 +1,3 @@
+DIFF ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ
+ONLY_NEW ?UseIsCameraXYInverted@?A0xd98940ee@@YA_NABVCUserProfileManager@@@Z
+# {'DIFF': 1, 'ONLY_NEW': 1}

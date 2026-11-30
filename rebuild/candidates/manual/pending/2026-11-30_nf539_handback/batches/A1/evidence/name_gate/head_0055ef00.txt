@@ -1,0 +1,17 @@
+0055ef00 CTCHeroOnlineScoreboard::DisplayErrorMessage RELOCATION_MATCH
+FAIL 0040f020 +2c    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   0041e5f2 +113   agree_pdb        ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+OK   0042aa29 +b6    agree_pdb        ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+OK   0042be50 +a8    agree_pdb        ??0CAction@NUISystem@@QAE@XZ
+FAIL 0055ef00 self   split_fixable    ?OnOkClicked@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z   [landed: ?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z]
+OK   0099ebf0 +5e    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00bfe9bc +170   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +9a    agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CObserver: #include "engine/CObserver.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventory: #include "engine/CTCInventory.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroOnlineScoreboard: #include "engine/CTCHeroOnlineScoreboard.h"
+FAIL LOCAL_CLASS CAction: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

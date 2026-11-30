@@ -1,0 +1,22 @@
+== HEAD CUserProfileManager
+         0 | class CUserProfileManager
+         0 |   char[12] pad
+        12 |   unsigned char UseNewProfileValues
+        13 |   char[7] pad_lo
+        20 |   unsigned char blo
+        21 |   char[191] pad_hi
+       212 |   unsigned char CameraPCBowYZInvertedNewProfile
+           | [sizeof=213, align=1,
+           |  nvsize=213, nvalign=1]
+
+== NEW
+         0 | class CUserProfileManager
+         0 |   char[12] pad
+        12 |   _Bool UseNewProfileValues
+        13 |   char[7] pad_lo
+        20 |   _Bool blo
+        21 |   char[191] pad_hi
+       212 |   _Bool CameraPCBowYZInvertedNewProfile
+           | [sizeof=213, align=1,
+           |  nvsize=213, nvalign=1]
+

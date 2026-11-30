@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?GetDataSize@CWideString@@QBEJXZ -> ?GetByteLength@CWideString@@QBEJXZ	0099b240	00994960	NF539 D2 unit 0099b240: re-derived from the new binder object; old-spelling census (batches/D2/evidence/census, the compiled landed sources naming the member, llvm-nm): no landed object outside the unit emits the old spelling after it

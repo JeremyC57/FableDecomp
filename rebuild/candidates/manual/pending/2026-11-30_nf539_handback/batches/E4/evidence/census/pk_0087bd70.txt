@@ -1,0 +1,17 @@
+# leaf ?Update@CRotateAround@NCameraModes@@UAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??DC3DVector@@QBE?BV0@M@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GFSin@@YINM@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GFCos@@YINM@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ?GetStaticCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@XZ
+EQ        EQ                 00548590 b,o      pickany     18 leaf=n reach=n ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetMinWorldHeight@CGameCameraManager@@QBEMXZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetMaxWorldHeight@CGameCameraManager@@QBEMXZ
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ?SetPosition@CBase@NCameraModes@@QAEXABVC3DVector@@@Z
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ?SetObservedPos@CBase@NCameraModes@@QAEXABVC3DVector@@@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?IsCameraViewPosOccluded@CBase@NCameraModes@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCameraManager@CBase@NCameraModes@@IAEAAVCGameCameraManager@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetRightStickVector@CBase@NCameraModes@@IBEABVC2DVector@@XZ

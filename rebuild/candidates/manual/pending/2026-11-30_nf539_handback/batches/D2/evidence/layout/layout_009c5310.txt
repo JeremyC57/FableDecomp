@@ -1,0 +1,36 @@
+== HEAD CFileInstaller
+         0 | class CFileInstaller
+         0 |   (CFileInstaller vftable pointer)
+         4 |   struct CRITICAL_SECTION_Fable CriticalSection
+         4 |     unsigned char[24] _body
+        28 |   struct CBufferChunkArray BufferChunks
+        28 |     CBufferChunk * m_pFirst
+        32 |     CBufferChunk * m_pLast
+        36 |     CBufferChunk * m_pEnd
+        40 |   unsigned char * PReadBuffer
+        44 |   unsigned char * PWriteBuffer
+        48 |   long AvailableBuffers
+        52 |   unsigned char[48] _pad34
+       100 |   unsigned long BufferChunkSize
+       104 |   unsigned long NoBufferChunks
+           | [sizeof=108, align=4,
+           |  nvsize=108, nvalign=4]
+
+== NEW
+         0 | class CFileInstaller
+         0 |   (CFileInstaller vftable pointer)
+         4 |   struct CRITICAL_SECTION_Fable CriticalSection
+         4 |     unsigned char[24] _body
+        28 |   struct CBufferChunkArray BufferChunks
+        28 |     CBufferChunk * m_pFirst
+        32 |     CBufferChunk * m_pLast
+        36 |     CBufferChunk * m_pEnd
+        40 |   unsigned char * PReadBuffer
+        44 |   unsigned char * PWriteBuffer
+        48 |   long AvailableBuffers
+        52 |   unsigned char[48] _pad34
+       100 |   unsigned long BufferChunkSize
+       104 |   unsigned long NoBufferChunks
+           | [sizeof=108, align=4,
+           |  nvsize=108, nvalign=4]
+

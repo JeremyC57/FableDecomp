@@ -1,0 +1,3 @@
+SAME ??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z
+SAME ?Init@CPersistContext@@QAEXPAVCMemoryDataInputStream@@_N@Z
+# {'SAME': 2}

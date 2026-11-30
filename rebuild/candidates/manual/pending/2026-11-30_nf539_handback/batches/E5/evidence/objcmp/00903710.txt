@@ -1,0 +1,4 @@
+graded False ??0CScriptGameResourceObjectScriptedThing@@QAE@PAVCGameScriptInterface@@@Z -> ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z
+leaf_raw_equal True leaf_masked_equal True 73 73
+DEF ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z - -> strong/code
+DEF ??0CScriptGameResourceObjectScriptedThing@@QAE@PAVCGameScriptInterface@@@Z strong/code -> -

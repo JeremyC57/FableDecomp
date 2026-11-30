@@ -1,0 +1,4 @@
+graded False ??0CModeStrafe@NCreatureMode@@QAE@PAVCThing@@_N@Z -> ??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 187 187
+DEF ??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z - -> strong/code
+DEF ??0CModeStrafe@NCreatureMode@@QAE@PAVCThing@@_N@Z strong/code -> -

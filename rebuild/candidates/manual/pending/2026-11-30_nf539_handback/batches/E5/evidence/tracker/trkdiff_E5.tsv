@@ -1,0 +1,11 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0066eab7	split_fixable	agree_pdb	2	1	unit:0066eab7	??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z (0043b570,self)
+SPLIT_CLOSED	00741fe0	split_fixable	agree_pdb	2	1	unit:00741fe0	??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z (007431c0,self)
+SPLIT_CLOSED	00757990	split_fixable	agree_pdb	2	1	unit:00757990	?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z (00675e20,self)
+SPLIT_CLOSED	00785c80	split_fixable	agree_pdb	2	1	unit:00785c80	?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z (00705d40,self)
+SPLIT_CLOSED	00903710	split_fixable	agree_pdb	2	1	unit:00903710	??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z (00903810,self)
+SPLIT_CLOSED	0096dd10	split_fixable	agree_pdb	2	1	unit:0096dd10	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z (0096dbc0,self)
+SPLIT_CLOSED	009bae10	split_fixable	agree_pdb	2	1	unit:009bae10	??0CPersistContext@@QAE@AAVCCharString@@@Z (004b5030,self)
+SPLIT_CLOSED	009bae30	split_fixable	agree_pdb	2	1	unit:009bae30	??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z (00521240,self)
+SPLIT_CLOSED	009bae50	split_fixable	agree_pdb	2	1	unit:009bae50	??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z (00521620,self)
+SPLIT_CLOSED	00ae1600	split_fixable	agree_pdb	2	1	unit:00ae1600	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z (00b812f0,self)

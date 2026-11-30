@@ -1,0 +1,8 @@
+0099b240 drectve EQUAL
+00994960 drectve EQUAL
+009c5110 drectve EQUAL
+009c5310 drectve EQUAL
+009de2a0 drectve EQUAL
+006bc210 drectve EQUAL
+00449cb0 drectve EQUAL
+0066ff20 drectve EQUAL

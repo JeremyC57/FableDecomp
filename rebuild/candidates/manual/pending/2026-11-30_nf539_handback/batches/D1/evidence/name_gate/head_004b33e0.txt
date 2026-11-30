@@ -1,0 +1,23 @@
+004b33e0 CQuestManager::InitializeNightSection RELOCATION_MATCH
+FAIL 00411570 +db    split_fixable    ?Compare_00411570@@YIJPBD0@Z   [landed: ?Compare@?$CBasicString@D@@KIJPBD0@Z,?Compare@@YIJPBD0@Z,?Compare@N006d41f0@@YIHPBD0@Z]
+FAIL 004aba70 +17d   split_unknown    ?Erase@CSectionSet@@QAEXPAUCSectionNode@@@Z   [landed: ?Erase@CCharStringSet@@QAEXPAUCSetNode@@@Z,?Erase@CCharStringSet@@QAEXPAUnode@1@@Z,?Erase@CRetailStringSet@@QAEXPAUSRbNode@@@Z,?Erase@CRetailTree_004aba70@@QAEX]
+FAIL 004ac380 +103   split_unknown    ?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABVCCharString@@@Z   [landed: ?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABUCSectionName@@@Z,?insert@CCharStringSet@@QAE?AUSSetInsertResult@@ABVCCharString@@@Z,?insert@CCharStringSet@@]
+OK   004af350 +ac    agree_pdb        ?GetDayOrNightOnlyStringFromFullSectionName@CQuestManager@@QBE?AVCCharString@@ABV2@@Z
+FAIL 004b2ca0 +59    split_fixable    ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z   [landed: ?BuildLoadSections@CSectionManager@@QAEXPAUCSectionSet@@@Z,?GetActiveQuestSectionNames@CQuestManager@@QBEXAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$]
+FAIL 004b33e0 self   agree_unverified ?InitializeNightSection@CQuestManager@@QAEXXZ
+FAIL 00500eb0 +166   split_fixable    ?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z   [landed: ?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z]
+OK   0099eae0 +f0    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   00bfea0e +2a    agree_std        _malloc
+OK   00bfea14 +1a4   agree_std        _free
+OK   013bac1c +b4    agree_pdb        ?NIGHT_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B
+FAIL RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDayOrNightOnlySupport: #include "engine/CTCDayOrNightOnlySupport.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CQuestManager: #include "engine/CQuestManager.h"
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSectionNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSectionInsertResult: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSectionSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (16)

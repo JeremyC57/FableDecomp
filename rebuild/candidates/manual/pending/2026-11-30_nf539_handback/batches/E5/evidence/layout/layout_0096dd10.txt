@@ -1,0 +1,42 @@
+== HEAD NCreatureMode::CModeScreamerAggressive
+         0 | struct NCreatureMode::CModeScreamerAggressive
+         0 |   struct CModeStandBase (primary base)
+         0 |     (CModeStandBase vftable pointer)
+         4 |     unsigned char[100] _body
+       104 |   class CAnimFilterOfGroup Filter
+       104 |     (CAnimFilterOfGroup vftable pointer)
+       108 |     class CCharString Group
+       108 |       CCharStringData * m_pData
+       112 |     unsigned long GroupCRC
+       116 |   struct CIntelligentPointer PEffect
+       116 |     struct CBaseIntelligentPointer (primary base)
+       116 |       (CBaseIntelligentPointer vftable pointer)
+       120 |       CBaseObject * m_pItem
+       124 |   struct CIntelligentPointer PTarget
+       124 |     struct CBaseIntelligentPointer (primary base)
+       124 |       (CBaseIntelligentPointer vftable pointer)
+       128 |       CBaseObject * m_pItem
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeScreamerAggressive
+         0 |   struct CModeStandBase (primary base)
+         0 |     (CModeStandBase vftable pointer)
+         4 |     unsigned char[100] _body
+       104 |   class CAnimFilterOfGroup Filter
+       104 |     (CAnimFilterOfGroup vftable pointer)
+       108 |     class CCharString Group
+       108 |       CCharStringData * m_pData
+       112 |     unsigned long GroupCRC
+       116 |   struct CIntelligentPointer PEffect
+       116 |     struct CBaseIntelligentPointer (primary base)
+       116 |       (CBaseIntelligentPointer vftable pointer)
+       120 |       CBaseObject * m_pItem
+       124 |   struct CIntelligentPointer PTarget
+       124 |     struct CBaseIntelligentPointer (primary base)
+       124 |       (CBaseIntelligentPointer vftable pointer)
+       128 |       CBaseObject * m_pItem
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+

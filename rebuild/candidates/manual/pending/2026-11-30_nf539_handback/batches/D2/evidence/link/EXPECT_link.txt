@@ -1,0 +1,3 @@
+# D2 definer link expectation (written before the run)
+unit (X + new v X + HEAD): 0 added duplicates (X = the batch's vftable emitters + landed rows whose self a batch object gains, gained.txt :self hits).
+control (X + new + a byte copy of the new 0x0099b240 object): exactly +1, its strong self ?GetByteLength@CWideString@@QBEJXZ (the object's pk lists no other strong copy).

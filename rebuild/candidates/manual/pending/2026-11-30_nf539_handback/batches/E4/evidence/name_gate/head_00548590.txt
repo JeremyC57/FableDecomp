@@ -1,0 +1,4 @@
+00548590 CUserProfileManager::IsCameraXYInverted MATCH
+FAIL 00548590 self   split_fixable    ?IsCameraXYInverted@CUserProfileManager@@QAEDXZ   [landed: ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+NAME_GATE FAIL (2)

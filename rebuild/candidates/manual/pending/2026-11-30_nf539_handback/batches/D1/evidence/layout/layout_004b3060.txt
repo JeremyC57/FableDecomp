@@ -1,0 +1,76 @@
+== HEAD CQuestManager
+         0 | class CQuestManager
+         0 |   class CQuestManagerDonor (base)
+         0 |     void * __vftable
+         4 |     CGameScriptThingManager * PGameScriptThingManager_Data
+         8 |     CCPPointerInfo * PGameScriptThingManager_Info
+        12 |     unsigned char[32] RuntimeQuestPersistence
+        44 |     unsigned char[12] RegisteredQuestNames
+        56 |     unsigned char[4] ActiveQuests
+        60 |     unsigned char[4] PendingQuestsToDeactivate
+        64 |     unsigned char[12] CreatureGenerationDisabledQuests
+        76 |     unsigned char[12] BetweenStartAndEndScreenQuests
+        88 |     unsigned char[4] AvailableQuestCardTypes
+        92 |     unsigned char[4] ActiveQuestCards
+        96 |     unsigned char[4] CompletedQuestCards
+       100 |     unsigned long FrameBoastsLastUpdated
+       104 |     unsigned char[4] Boasts
+       108 |     unsigned char[4] AcceptedBoasts
+       112 |     unsigned char[4] TempBoasts
+       116 |     unsigned char[4] Objectives
+       120 |     CScriptInfoManager * ScriptInfoManager
+       124 |     CWorld * World
+       128 |     CGameScriptInterface * GameInterface
+       132 |     long CurrentQuestID
+       136 |     CActiveQuest * PQuestCurrentlyRunning
+       140 |     _Bool DayActive
+       141 |     _Bool NightActive
+       142 |     _Bool WorldDestructed
+       143 |     _Bool QuestCardsNeedUpdating
+       144 |     long HeroMapNumber
+       148 |     long LastAutoSaveFrame
+       152 |     long NumberOfQuestsBetweenStartAndFinishScreens
+       156 |     unsigned char[12] QuestsWithResourcesLoadedThatAreNotActivated
+       168 |     unsigned char[8] PMostRecentValidUsedTarget
+       176 |     CCharStringData * PMostRecentValidUsedTargetName_PStringData
+           | [sizeof=180, align=1,
+           |  nvsize=180, nvalign=1]
+
+== NEW
+         0 | class CQuestManager
+         0 |   class CQuestManagerDonor (base)
+         0 |     void * __vftable
+         4 |     CGameScriptThingManager * PGameScriptThingManager_Data
+         8 |     CCPPointerInfo * PGameScriptThingManager_Info
+        12 |     unsigned char[32] RuntimeQuestPersistence
+        44 |     unsigned char[12] RegisteredQuestNames
+        56 |     unsigned char[4] ActiveQuests
+        60 |     unsigned char[4] PendingQuestsToDeactivate
+        64 |     unsigned char[12] CreatureGenerationDisabledQuests
+        76 |     unsigned char[12] BetweenStartAndEndScreenQuests
+        88 |     unsigned char[4] AvailableQuestCardTypes
+        92 |     unsigned char[4] ActiveQuestCards
+        96 |     unsigned char[4] CompletedQuestCards
+       100 |     unsigned long FrameBoastsLastUpdated
+       104 |     unsigned char[4] Boasts
+       108 |     unsigned char[4] AcceptedBoasts
+       112 |     unsigned char[4] TempBoasts
+       116 |     unsigned char[4] Objectives
+       120 |     CScriptInfoManager * ScriptInfoManager
+       124 |     CWorld * World
+       128 |     CGameScriptInterface * GameInterface
+       132 |     long CurrentQuestID
+       136 |     CActiveQuest * PQuestCurrentlyRunning
+       140 |     _Bool DayActive
+       141 |     _Bool NightActive
+       142 |     _Bool WorldDestructed
+       143 |     _Bool QuestCardsNeedUpdating
+       144 |     long HeroMapNumber
+       148 |     long LastAutoSaveFrame
+       152 |     long NumberOfQuestsBetweenStartAndFinishScreens
+       156 |     unsigned char[12] QuestsWithResourcesLoadedThatAreNotActivated
+       168 |     unsigned char[8] PMostRecentValidUsedTarget
+       176 |     CCharStringData * PMostRecentValidUsedTargetName_PStringData
+           | [sizeof=180, align=1,
+           |  nvsize=180, nvalign=1]
+

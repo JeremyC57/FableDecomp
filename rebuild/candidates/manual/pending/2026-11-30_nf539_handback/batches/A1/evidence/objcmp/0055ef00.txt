@@ -1,0 +1,4 @@
+graded False ?OnOkClicked@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z -> ?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z
+leaf_raw_equal True leaf_masked_equal True 385 385
+DEF ?DisplayErrorMessage@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z - -> strong/code
+DEF ?OnOkClicked@CTCHeroOnlineScoreboard@@QAEXABVCWideString@@@Z strong/code -> -

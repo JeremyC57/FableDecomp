@@ -1,0 +1,22 @@
+== HEAD CUserProfileManager
+         0 | class CUserProfileManager
+         0 |   char[12] pad
+        12 |   unsigned char UseNewProfileValues
+        13 |   char[11] pad_lo
+        24 |   unsigned char blo
+        25 |   char[191] pad_hi
+       216 |   unsigned char GuildMasterEnabledNewProfile
+           | [sizeof=217, align=1,
+           |  nvsize=217, nvalign=1]
+
+== NEW
+         0 | class CUserProfileManager
+         0 |   char[12] pad
+        12 |   _Bool UseNewProfileValues
+        13 |   char[11] pad_lo
+        24 |   _Bool blo
+        25 |   char[191] pad_hi
+       216 |   _Bool GuildMasterEnabledNewProfile
+           | [sizeof=217, align=1,
+           |  nvsize=217, nvalign=1]
+

@@ -1,0 +1,31 @@
+009ad6e0 CDefinitionManager::LoadDef RELOCATION_MATCH
+OK   00993b10 +200   split_pdb_multi  ??1CDataStream@@UAE@XZ   [landed: ??1CDataInputStream@@UAE@XZ]
+OK   00993b20 +90    split_fixable    ??0CDataInputStream@@QAE@XZ   [landed: ??0CBase_00993b20@@QAE@XZ]
+OK   0099eae0 +160   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +145   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL 009ad2e0 +cb    split_fixable    ?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z   [landed: ?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z]
+OK   009ad5f0 +ad    agree_pdb        ?DecompressDefinitionData@CDefinitionManager@@IBEXAAVCMemoryDataInputStream@@K@Z
+OK   009ad6e0 self   agree_pdb        ?LoadDef@CDefinitionManager@@IBEXK@Z
+OK   009baa30 +177   agree_pdb        ?Init@CPersistContext@@QAEXAAVCMemoryDataInputStream@@_N@Z
+OK   009d49b0 +bf    split_fixable    ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z   [landed: ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z]
+OK   009e9f40 +157   split_fixable    ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z   [landed: ?DisplayProgress@@YIXABVCCharString@@M_N1@Z,?DisplayProgress@@YIXABVCCharString@@_NM1@Z,?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z]
+OK   009fbf20 +18d   split_fixable    ?SetResourceSize@CResource@@QAEXK@Z   [landed: ?SetResourceSize@CCompositeSurfaceCache_Retail@@QAEXK@Z,?SetResourceSize@CResourceNative@@QAEXK@Z,?h2@OP@@QAEHH@Z]
+OK   009fbf90 +1c3   agree_pdb        ?ListInsert@CResource@@AAEXPAV1@0@Z
+OK   009fbfb0 +1b1   agree_pdb        ?ListRemove@CResource@@AAEXXZ
+OK   009fbfe0 +198   agree_pdb        ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+OK   009fc150 +f4    split_pdb_multi  ?FrameEnd@CResourceList@@QAEXXZ   [landed: ?FrameEnd@CPreallocTexturePool@@QAEXXZ]
+OK   009fc4f0 +ed    agree_pdb        ?MakeFreeSpace@CResourceList@@QAE_NK@Z
+OK   0123675c +a0    agree_pdb        ??_7CMemoryDataInputStream@@6B@
+OK   013ca828 +ba    split_fixable    ?GDefStringTable@@3VCDefStringTable@@A   [landed: ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A]
+FAIL RELOC_NAME: ?FindClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z -> 009ad2e0 labelled 'CFactionDatabase::FindFactionBySymbolName'
+FAIL SHARED_HEADER_AVAILABLE (row) CResource: #include "engine/CResource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CResourceList: #include "engine/CResourceList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefStringTable: #include "engine/CDefStringTable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInstantiatedDefInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefClassInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

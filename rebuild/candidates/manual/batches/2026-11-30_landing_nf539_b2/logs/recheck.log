@@ -1,0 +1,10 @@
+addr       parity           behav  name
+006238a0   WARN RELOC_ALIAS: __stricmp -> 00bfeba8 is the import thunk 'MSVCR71.DLL::_stricmp'
+006238a0   RELOCATION_MATCH PASS   operator()
+006251c0   RELOCATION_MATCH PASS   __partial_sort
+00625440   RELOCATION_MATCH PASS   __introsort_loop<CTestQuest *, CTestQuest, int, CTestQuestNameCompare>
+
+WINS: 3
+  006238a0 RELOCATION_MATCH CTestQuestNameCompare::??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+  006251c0 RELOCATION_MATCH std::??$__partial_sort@
+  00625440 RELOCATION_MATCH std::??$__introsort_loop@PAVCTestQuest@@V1@HVCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@00HVCTestQuestNameCompare@@@Z

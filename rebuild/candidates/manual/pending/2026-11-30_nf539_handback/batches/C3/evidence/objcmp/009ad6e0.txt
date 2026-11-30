@@ -1,0 +1,4 @@
+graded True ?LoadDef@CDefinitionManager@@IBEXK@Z
+leaf_raw_equal True leaf_masked_equal True 526 526
+UND ?AddResource@CResourceList@@QAEXAAVCResource@@@Z - new
+UND ?AddResource@CResourceList@@QAEXPAVCResource@@@Z head -

@@ -1,0 +1,30 @@
+== HEAD CTCVolumeContainmentTracker
+         0 | class CTCVolumeContainmentTracker
+         0 |   void * __vftable
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[8] PThingInside
+        20 |   class CEnginePrimitiveThemeChannelDesc CurrentThemeChannel
+        20 |     long m_channel
+        24 |   _Bool PreviouslyUpdated
+        28 |   const void * PDef
+        32 |   _Bool UpdateLightingChannels
+           | [sizeof=36, align=4,
+           |  nvsize=36, nvalign=4]
+
+== NEW
+         0 | class CTCVolumeContainmentTracker
+         0 |   void * __vftable
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+        10 |   unsigned char[8] PThingInside
+        20 |   class CEnginePrimitiveThemeChannelDesc CurrentThemeChannel
+        20 |     long m_channel
+        24 |   _Bool PreviouslyUpdated
+        28 |   const void * PDef
+        32 |   _Bool UpdateLightingChannels
+           | [sizeof=36, align=4,
+           |  nvsize=36, nvalign=4]
+

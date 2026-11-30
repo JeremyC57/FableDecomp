@@ -1,0 +1,72 @@
+== HEAD NCreatureMode::CModeStrafe
+         0 | struct NCreatureMode::CModeStrafe
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     unsigned char[24] _body
+        28 |   float AnimMovementDistance
+        32 |   class CCharString StrafeAnimName
+        32 |     CCharStringData * m_pData
+        36 |   long AnimIndex
+        40 |   _Bool LastUsable
+        44 |   class CAnimFilterOfGroup Filter
+        44 |     (CAnimFilterOfGroup vftable pointer)
+        48 |     class CCharString Group
+        48 |       CCharStringData * m_pData
+        52 |     unsigned long GroupCRC
+        56 |   long ActiveWeapon
+        60 |   long AimingNumFrames
+        64 |   long AimingCenterFrame
+        68 |   float RumbleParam
+        72 |   float PullBackAmount
+        76 |   _Bool ForceAnimNoBlendIn
+        80 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimProjectileAim
+        80 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+        84 |     CCPPointerInfo * Info
+        88 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimProjectileBuildUp
+        88 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+        92 |     CCPPointerInfo * Info
+        96 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimProjectilePullBack
+        96 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+       100 |     CCPPointerInfo * Info
+       104 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimStrafeUpperBody
+       104 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+       108 |     CCPPointerInfo * Info
+           | [sizeof=112, align=4,
+           |  nvsize=112, nvalign=4]
+
+== NEW
+         0 | struct NCreatureMode::CModeStrafe
+         0 |   struct CModeBase (primary base)
+         0 |     (CModeBase vftable pointer)
+         4 |     unsigned char[24] _body
+        28 |   float AnimMovementDistance
+        32 |   class CCharString StrafeAnimName
+        32 |     CCharStringData * m_pData
+        36 |   long AnimIndex
+        40 |   _Bool LastUsable
+        44 |   class CAnimFilterOfGroup Filter
+        44 |     (CAnimFilterOfGroup vftable pointer)
+        48 |     class CCharString Group
+        48 |       CCharStringData * m_pData
+        52 |     unsigned long GroupCRC
+        56 |   long ActiveWeapon
+        60 |   long AimingNumFrames
+        64 |   long AimingCenterFrame
+        68 |   float RumbleParam
+        72 |   float PullBackAmount
+        76 |   _Bool ForceAnimNoBlendIn
+        80 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimProjectileAim
+        80 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+        84 |     CCPPointerInfo * Info
+        88 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimProjectileBuildUp
+        88 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+        92 |     CCPPointerInfo * Info
+        96 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimProjectilePullBack
+        96 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+       100 |     CCPPointerInfo * Info
+       104 |   class CCountedPointer<class NAnimationEntryBodge::CAnimEntryLite> PAnimStrafeUpperBody
+       104 |     class NAnimationEntryBodge::CAnimEntryLite * Data
+       108 |     CCPPointerInfo * Info
+           | [sizeof=112, align=4,
+           |  nvsize=112, nvalign=4]
+

@@ -1,0 +1,6 @@
+# B2 definer link expectation (written before the run)
+unit (X + new v X + HEAD): 0 added duplicates. X = landed rows whose self a B2 object gains (gained.txt :self hits).
+  HEAD: 0x00625440 defines ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z STRONG beside 0x006251C0's pick-any copy; new: three pick-any
+  copies (all EQ at 0x006238A0), so the unit may also REMOVE a duplicate HEAD has; it must add none.
+control (X + new + byte copy of the new 0x006238A0 object): exactly +1, the strong anonymous-namespace helper
+  ?UseTestQuestNameCompare@?A0x24466c8a@@YA_NABVCTestQuestNameCompare@@ABVCTestQuest@@1@Z (the self is pick-any and adds none).

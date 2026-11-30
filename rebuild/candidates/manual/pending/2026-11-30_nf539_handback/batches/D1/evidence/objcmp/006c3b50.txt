@@ -1,0 +1,4 @@
+graded False ?FinalCleanup@CTCFadeOutAndIn@@UAEXXZ -> ?OnRemove@CTCFadeOutAndIn@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 27 27
+DEF ?FinalCleanup@CTCFadeOutAndIn@@UAEXXZ strong/code -> -
+DEF ?OnRemove@CTCFadeOutAndIn@@UAEXXZ - -> strong/code

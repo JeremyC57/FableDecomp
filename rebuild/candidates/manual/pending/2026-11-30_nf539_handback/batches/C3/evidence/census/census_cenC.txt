@@ -1,0 +1,13 @@
+009ad6e0 U old_009ad6e0 ?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+009ad6e0 U standin ?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+009fbfe0 D new_009ad6e0 ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+009fbfe0 D self ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+00a24870 U new_009ad6e0 ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+00a24870 U self ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+00a25d20 U old_009ad6e0 ?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+00a25d20 U standin ?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+00a42ea0 U old_009ad6e0 ?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+00a42ea0 U standin ?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+00a6a540 U new_009ad6e0 ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+00a6a540 U self ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+# objects 18

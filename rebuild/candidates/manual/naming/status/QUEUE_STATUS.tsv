@@ -253,7 +253,7 @@ line	tag	address	correct_symbol	status	other_spellings
 255	526	008c9fe0	?DoEffect@CCreatureAction_NymphTeleportLimboBase@@IAEXXZ	partial	DoEffect
 256	526	008574d0	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z	partial	SetCombatAnimation
 257	526	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
-258	526	00723630	?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z	open	SetPhysicsEnabled
+258	526	00723630	?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z	closed	
 259	526	00929fc0	?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharString@@@Z	partial	?FindDummy@CAIStateGroupApprenticeHeroMethods@@QAEPAVCThingGameObject@@ABVCCharString@@@Z
 260	526	00947eb0	?GetObjectWithScriptName@CAIStateGroup_GoToPub@@IAEPAVCThingObject@@ABVCCharString@@@Z	closed	
 261	526	00938a10	?GetUpFromSeat@CAIStateGroup_UsesSeat@@IAE_NXZ	closed	
@@ -400,7 +400,7 @@ line	tag	address	correct_symbol	status	other_spellings
 405	530	00f361d0	?Get3DNoise@CPerlinNoise@NFractal@@QBEMABVC3DVector@@@Z	closed	
 406	530	00b43720	?PeekThemeId@CEngineMap@@QBEJJJJ@Z	closed	
 407	530	00b43870	?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z	closed	
-408	530	00ae1600	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z	partial	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@PAVCParticleSimulation@@MM@Z
+408	530	00ae1600	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z	closed	
 409	530	00ae1260	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MMABVC3DAnimationBlendState@@2MAAVC3DAnimationManager@@PBVC3DVector@@PBVCMatrix4x4@@ABVC3DMesh2@@@Z	partial	?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@PAVCParticleSimulation@@MMPAVC3DAnimationBlendState
 410	530	00b83750	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector@@ABVC3DMesh2@@@Z	partial	?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector@@PAVC3DMesh2@@@Z
 411	530	00a25e70	?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	partial	?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z || ?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z || GetMesh
@@ -626,7 +626,7 @@ line	tag	address	correct_symbol	status	other_spellings
 631	538	0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	partial	??0CBaseClass@N_0099a2f0@@QAE@XZ || ??0CBaseObject@N_0099a2f0@@QAE@XZ
 632	538	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	partial	??0BaseIntelligentPointer@@QAE@XZ || ??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ || ??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ || ??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ || ??0CBaseIntelligentPointer@FableFill_006a3220@@QAE@XZ || ??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ || ??0CBaseIntelligentPointer@N00
 633	538	00994930	??0CMemoryDataInputStream@@QAE@PBXK@Z	closed	
-634	538	009bae30	??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z	partial	??0CPersistContext
+634	538	009bae30	??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z	closed	
 635	538	0051fd80	?LoadSingleThing@CThingManager@@AAEPAVCThing@@AAVCPersistContext@@J@Z	closed	
 636	538	0051e5a0	?ActivateAfterLoading@CThingManager@@AAEXJ@Z	closed	
 637	538	00993ca0	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	closed	

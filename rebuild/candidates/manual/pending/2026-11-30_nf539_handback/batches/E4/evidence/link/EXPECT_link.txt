@@ -1,0 +1,5 @@
+# E4 definer link expectation (written before the run; rewritten after 0x005485B0 / 0x00548610 were held and 0x00548590 moved to the pick-any form)
+unit (X + new v X + HEAD): 0 added duplicates. X = the census emitter 0x0087BD70 (pick-any ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ,
+  EQ 18 B at 0x00548590) + the binder 0x00548B50; 0x00548590's self is pick-any (NF535-1 form), so it adds no duplicate beside 0x0087BD70.
+control (X + new + a byte copy of the new 0x005485D0 object): exactly +1, its strong self ?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ.
+control2 (X + new with 0x00548590 in its HEAD-respell strong form, i.e. without `inline`): would add +1 against 0x0087BD70 (not run unless asked).

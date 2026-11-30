@@ -1,0 +1,9 @@
+# leaf ?BuildMesh@CPhysicsMeshData@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?Release@CPhysicsMesh@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ?Sizeof@?$CCountedPointer@VCBankFileAsyncData@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ?Sizeof@?$CIVCountedPointer@VCPhysicsMesh@@@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VC3DMeshFile@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Clear@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     49 leaf=n reach=n ??4?$CIVCountedPointer@VCPhysicsMesh@@@@QAEAAV0@PAVCPhysicsMesh@@@Z

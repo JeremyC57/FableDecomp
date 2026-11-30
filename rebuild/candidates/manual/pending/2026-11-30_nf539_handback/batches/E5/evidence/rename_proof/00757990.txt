@@ -1,0 +1,8 @@
+SAME ??0CEntry@CWoundMorphs@@QAE@XZ
+SAME ??0CEntryPair@CWoundMorphs@@QAE@XZ
+SAME ?GetData@CEntryVector@CWoundMorphs@@QAEPAUCEntryPair@2@XZ
+SAME ?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+SAME ?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+SAME ?TransferBinaryIn@CWoundMorphs@@QAEXAAVCMemoryDataInputStream@@@Z
+SAME ?size@CEntryVector@CWoundMorphs@@QBEKXZ
+# {'SAME': 7}

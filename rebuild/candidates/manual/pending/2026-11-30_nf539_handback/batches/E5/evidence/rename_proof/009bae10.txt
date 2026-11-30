@@ -1,0 +1,3 @@
+SAME ??0CPersistContext@@QAE@AAVCCharString@@@Z
+SAME ?Init@CPersistContext@@QAEXPAVCCharString@@PAVCDefinitionManager@@@Z
+# {'SAME': 2}

@@ -1,0 +1,10 @@
+SAME ??1?$CCountedPointer@VC3DMeshFile@@@@QAE@XZ
+SAME ??4?$CIVCountedPointer@VCPhysicsMesh@@@@QAEAAV0@PAVCPhysicsMesh@@@Z
+SAME ??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+SAME ?BuildMesh@CPhysicsMeshData@@QAEXXZ
+SAME ?Clear@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXXZ
+SAME ?Release@CPhysicsMesh@@QAEXXZ
+SAME ?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+SAME ?Sizeof@?$CCountedPointer@VCBankFileAsyncData@@@@QBEKXZ
+SAME ?Sizeof@?$CIVCountedPointer@VCPhysicsMesh@@@@QBEJXZ
+# {'SAME': 9}

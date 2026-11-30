@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00449730	agree_pdb	agree_pdb	1	1	unit:0066ff20	?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z (0066ff20,self)
+SPLIT_NARROWED	004498c0	split_fixable	split_fixable	4	3	unit:00449cb0,unit:0066ff20	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z (00449b20,self) || ?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z (0083c690) || ?sub_4498c0@@YIXPAX@Z (0049d850)
+CHANGED	00449b20	agree_pdb	agree_pdb	1	1	unit:0066ff20	?InitialisePlayerCharacterAs@CPlayerManager@@QAEXJABVCCharString@@@Z (0066ff20,self)
+CHANGED	00449cb0	agree_descriptive	agree_pdb	1	1	unit:00449cb0,unit:0066ff20	?SwapInPlayerToMainPlayer@CPlayerManager@@QAEXJ@Z (0066ff20,self)
+CHANGED	006bc210	agree_descriptive	agree_pdb	1	1	unit:006bc210	?Initialise@CRegion@@QAEXXZ (self)
+CHANGED	0099b240	agree_descriptive	agree_pdb	1	1	unit:00994960,unit:0099b240	?GetByteLength@CWideString@@QBEJXZ (00994960,self)
+CHANGED	009c5110	agree_descriptive	agree_pdb	1	1	unit:009c5110,unit:009c5310	?ClearBuffers@CFileInstaller@@QAEXXZ (009c5310,self)
+CHANGED	009de2a0	agree_descriptive	agree_pdb	1	1	unit:009de2a0	?Draw2DCircle@CRenderManager2D@@QAE_NABVC2DVector@@MABVCRGBColour@@K@Z (self)

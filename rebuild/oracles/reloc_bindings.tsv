@@ -3899,7 +3899,7 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ?WriteFill@CDataOutputStream_Methods@@QAEXJJ@Z	00994230	009942d0
 ??_7CFileDataOutputStream@@6B@	0129a6f8	00994400
 ?FlushBuffer@CBufferedFileDataOutputStream_Methods@@QAEXXZ	00994520	00994870
-?GetDataSize@CWideString@@QBEJXZ	0099b240	00994960
+?GetByteLength@CWideString@@QBEJXZ	0099b240	00994960
 ?Method_009964e0@CCallTarget_009964e0@@QAEXPAUCCallWithSelf_Retail@@PAX@Z	009964e0	00996970
 ?resize@CArrayChar@@QAEXKABD@Z	004122d0	00996cc0
 ??_7CFileDataInputStream@@6B@	0129a728	009971a0
@@ -7173,7 +7173,7 @@ __imp__WaitMessage@0	01440380	009a6370
 ?GetPressed@SInputSnapshot@@QAEGJ@Z	00c27bc0	00c44ab0
 ?GetSnapshot@CInputSource@@QAEAAUSInputSnapshot@@AAU2@JJ@Z	00c383d0	00c44ab0
 ?resize@CFloatVector@@QAEXKABM@Z	00442770	0043a380
-?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ	00802650	00635840
+?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00802650	00635840
 ?SetBoneIndex@C3DGroup2@@QAEXJ@Z	00ac4070	00ae37d0
 ?MonitorEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXXZ	00d6be20	00d6be20
 ??_7CSpawnedFuncWhisper@@6B@	012d6bf0	00d9d4f0

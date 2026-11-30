@@ -1,0 +1,5 @@
+006251c0 REPRODUCES ??$__make_heap@PAVCTestQuest@@VCTestQuestNameCompare@@V1@H@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@0PAH@Z 00624880
+006251c0 REPRODUCES ??$__pop_heap@PAVCTestQuest@@V1@VCTestQuestNameCompare@@H@std@@YIXPAVCTestQuest@@00V1@VCTestQuestNameCompare@@PAH@Z 00624800
+006251c0 REPRODUCES ??$sort_heap@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z 00624fc0
+00625440 REPRODUCES ??$__partial_sort@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@000VCTestQuestNameCompare@@@Z 006251c0
+00625440 REPRODUCES ??$__unguarded_partition@PAVCTestQuest@@V1@VCTestQuestNameCompare@@@std@@YIPAVCTestQuest@@PAV1@0V1@VCTestQuestNameCompare@@@Z 00623c80

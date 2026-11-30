@@ -1,0 +1,2 @@
+SAME ?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ
+# {'SAME': 1}

@@ -1,0 +1,4 @@
+graded False ?IsGuildMasterEnabled@CUserProfileManager@@QAEDXZ -> ?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ?IsGuildMasterEnabled@CUserProfileManager@@QAEDXZ strong/code -> -
+DEF ?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ - -> strong/code

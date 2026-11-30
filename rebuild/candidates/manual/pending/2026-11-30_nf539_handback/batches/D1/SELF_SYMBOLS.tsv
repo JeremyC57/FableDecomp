@@ -1,0 +1,13 @@
+address	symbol	status	leaf_given	current_line
+004b3060	?ActivateDayQuest@CQuestManager@@QAEXXZ	RELOCATION_MATCH	?ActivateDayQuest@CQuestManager@@QAEXXZ	004b3060 | ?InitializeDaySection@CQuestManager@@QAEXXZ | RELOCATION_MATCH | InitializeDaySection
+004b3260	?DeactivateDayQuest@CQuestManager@@QAEXXZ	RELOCATION_MATCH	?DeactivateDayQuest@CQuestManager@@QAEXXZ	004b3260 | ?UninitializeDaySection@CQuestManager@@QAEXXZ | RELOCATION_MATCH | UninitializeDaySection
+004b33e0	?ActivateNightQuest@CQuestManager@@QAEXXZ	RELOCATION_MATCH	?ActivateNightQuest@CQuestManager@@QAEXXZ	004b33e0 | ?InitializeNightSection@CQuestManager@@QAEXXZ | RELOCATION_MATCH | InitializeNightSection
+004b35e0	?DeactivateNightQuest@CQuestManager@@QAEXXZ	RELOCATION_MATCH	?DeactivateNightQuest@CQuestManager@@QAEXXZ	004b35e0 | ?UninitializeNightSection@CQuestManager@@QAEXXZ | RELOCATION_MATCH | UninitializeNightSection
+006c3b50	?OnRemove@CTCFadeOutAndIn@@UAEXXZ	MATCH	?OnRemove@CTCFadeOutAndIn@@UAEXXZ	006c3b50 | ?FinalCleanup@CTCFadeOutAndIn@@UAEXXZ | MATCH | FinalCleanup
+00723630	?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z	RELOCATION_MATCH	?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z	00723630 | ?SetPhysicsEnabled@CTCPhysicsStandard@@UAEX_N@Z | RELOCATION_MATCH | SetPhysicsEnabled
+0063a760	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z	0063a760 | ?IsPassableAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z | RELOCATION_MATCH | IsPassableAtBlock
+0077f7e0	?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ	RELOCATION_MATCH	?UpdateParticleSaveLoad@CTCHeroCentreDoorMarker@@QAEXXZ	0077f7e0 | ?UpdateParticleTeleporter@CTCHeroCentreDoorMarker@@QAEXXZ | RELOCATION_MATCH | UpdateParticleTeleporter
+00802650	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	RELOCATION_MATCH	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00802650 | ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ | RELOCATION_MATCH | ClearLockedTarget
+00635840	?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	00635840 | ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z | RELOCATION_MATCH | ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+006c59a0	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	RELOCATION_MATCH	?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c59a0 | ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z | RELOCATION_MATCH | ?DecriminaliseDeed@CTCHeroOpinionDeedLog
+00684050	?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ	RELOCATION_MATCH	?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ	-

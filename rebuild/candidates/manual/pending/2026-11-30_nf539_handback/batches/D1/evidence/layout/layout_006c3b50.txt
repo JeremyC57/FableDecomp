@@ -1,0 +1,28 @@
+== HEAD CTCFadeOutAndIn
+         0 | class CTCFadeOutAndIn
+         0 |   class CTCBase_Retail (primary base)
+         0 |     (CTCBase_Retail vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   _Bool FadingOut
+        13 |   _Bool FadingIn
+        16 |   float Alpha
+        20 |   long FramesLeftForFade
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+
+== NEW
+         0 | class CTCFadeOutAndIn
+         0 |   class CTCBase_Retail (primary base)
+         0 |     (CTCBase_Retail vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   _Bool FadingOut
+        13 |   _Bool FadingIn
+        16 |   float Alpha
+        20 |   long FramesLeftForFade
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+

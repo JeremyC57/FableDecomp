@@ -1,0 +1,4 @@
+005485d0 CUserProfileManager::IsCameraPCBowYZInverted MATCH
+OK   005485d0 self   agree_pdb        ?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+NAME_GATE FAIL (1)

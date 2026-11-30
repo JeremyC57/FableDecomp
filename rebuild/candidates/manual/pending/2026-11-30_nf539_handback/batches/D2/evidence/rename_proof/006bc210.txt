@@ -1,0 +1,8 @@
+SAME ?Initialise@CRegion@@QAEXXZ
+SAME ?Set@C2DVector@@QAEXMM@Z
+SAME ?__copy_trivial@@YAPAXPBX0PAX@Z
+SAME ?begin@CLongVector@@QAEPAJXZ
+SAME ?clear@CLongVector@@QAEXXZ
+SAME ?end@CLongVector@@QAEPAJXZ
+SAME ?erase@CLongVector@@QAEPAJPAJ0@Z
+# {'SAME': 7}

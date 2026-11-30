@@ -1,5 +1,7 @@
 // CPersistContext::CPersistContext(CMemoryDataInputStream* loadStream, bool) -- binary-load context: Mode 2, the input stream, no output stream or definition manager, CRC check off
-// Leaf: ??0CPersistContext
+// Leaf: ??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CPersistContext@@QAE@PAVCMemoryDataInputStream@@_N@Z respelled to the PDB spelling ??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z (the one the
+//   table binds here; engine/CPersistContext.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BAE30, length 29 bytes (+ int3 padding).
 // Callees: none -- the out-of-line Init(CMemoryDataInputStream*, bool) @ 0x009BAA30 (the same five stores, `ret 8`,
 // landed as 0x009BAA30) is inlined; the bool argument is not read by the release body.
@@ -38,10 +40,10 @@ class CPersistContext { public:
         PDefinitionManager = 0;
         UseCRCCheck = false;
     }
-    CPersistContext(CMemoryDataInputStream* loadStream, bool useCRCCheck);
+    CPersistContext(CMemoryDataInputStream& loadStream, bool useCRCCheck);
 };
 
-CPersistContext::CPersistContext(CMemoryDataInputStream* loadStream, bool useCRCCheck)
+CPersistContext::CPersistContext(CMemoryDataInputStream& loadStream, bool useCRCCheck)
 {
-    Init(loadStream, useCRCCheck);
+    Init(&loadStream, useCRCCheck);
 }

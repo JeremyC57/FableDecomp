@@ -1,0 +1,18 @@
+00635840 CPlayer::UninitModeZTarget RELOCATION_MATCH
+FAIL 0040f020 +150   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00487dc0 +ba    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00635840 self   agree_pdb        ?UninitModeZTarget@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+OK   00699090 +128   agree_pdb        ?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ
+OK   0073aba0 +fc    agree_pdb        ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+OK   00802650 +166   split_fixable    ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ   [landed: ?ClearLockedTarget@CTCTargetingPlayer@@QAEXXZ]
+OK   00a0d2d0 +19    agree_pdb        ?RemoveFromInterface@CAInputProcess@@QAEXXZ
+FAIL RELOC_NAME: ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ -> 00802650 labelled 'CTCTargetingPlayer::ClearLockedTarget'
+FAIL SHARED_HEADER_AVAILABLE (row) CAInputProcess: #include "engine/CAInputProcess.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTargetingPlayer: #include "engine/CTCTargetingPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameCameraManager: #include "engine/CGameCameraManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL LOCAL_CLASS CCameraManagerSource: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

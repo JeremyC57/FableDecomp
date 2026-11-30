@@ -1,0 +1,12 @@
+004b3060 drectve EQUAL
+004b3260 drectve EQUAL
+004b33e0 drectve EQUAL
+004b35e0 drectve EQUAL
+006c3b50 drectve EQUAL
+00723630 drectve EQUAL
+0063a760 drectve EQUAL
+0077f7e0 drectve EQUAL
+00802650 drectve EQUAL
+00635840 drectve EQUAL
+006c59a0 drectve EQUAL
+00684050 drectve EQUAL

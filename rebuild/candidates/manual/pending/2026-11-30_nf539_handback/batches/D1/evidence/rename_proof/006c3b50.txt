@@ -1,0 +1,3 @@
+SAME ?IsFading@CTCFadeOutAndIn@@QBE_NXZ
+SAME ?OnRemove@CTCFadeOutAndIn@@UAEXXZ
+# {'SAME': 2}

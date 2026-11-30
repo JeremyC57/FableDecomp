@@ -1,0 +1,7 @@
+0066eab7 REPRODUCES ??0CFadeInFadeOutBase@NHeroInformationScreens@@QAE@XZ 00436560
+0066eab7 REPRODUCES ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z 0066ecbe
+00741fe0 REPRODUCES ??_7CModeStrafe@NCreatureMode@@6B@ 01268588
+00903710 REPRODUCES ??_7CScriptGameResourceObjectScriptedThing@@6B@ 0128d86c
+00785c80 REPRODUCES ?Update@CTCVolumeContainmentTracker@@QAEXXZ 00785620
+00757990 REPRODUCES ?SortEntries@@YIXPAUCEntryPair@CWoundMorphs@@0UCCompare@2@@Z 007597c0
+00757990 REPRODUCES ?resize@CEntryVector@CWoundMorphs@@QAEXKABUCEntryPair@2@@Z 007595f0

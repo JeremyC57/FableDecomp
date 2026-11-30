@@ -1,5 +1,10 @@
-// CQuestManager::InitializeNightSection() -- entering the night: collect every "NightOnly" section of the current load-section set and have the world map load the things in them, then mark the night active
-// Leaf: InitializeNightSection
+// CQuestManager::ActivateNightQuest() -- entering the night: collect every "NightOnly" section of the current load-section set and have the world map load the things in them, then mark the night active
+// Leaf: ?ActivateNightQuest@CQuestManager@@QAEXXZ
+// NF539 (2026-11-30; item 5, NF538 REGISTERED_OVER_PDB lead): the registered descriptive self ?InitializeNightSection@CQuestManager@@QAEXXZ
+//   respelled to Ego_r.pdb / FableWin.pdb ?ActivateNightQuest@CQuestManager@@QAEXXZ. Second source: the body loads (CWorldMap::LoadThingsWithSectionNames) the things of the
+//   "NightOnly" sections (CTCDayOrNightOnlySupport suffix string) and sets the NightActive flag the Activate/Deactivate pair keys on;
+//   Ego_r quest_manager.obj #93 (the four Activate/Deactivate Day/Night bodies follow OnQuestStartScreenDisplayed #90 = retail
+//   0x004B2FE0 in the same order, Activate 589 / Deactivate 465 B in Ego_r v 499 / 379 here).
 // Retail 0x004B33E0, 499 bytes. The twin of the landed CQuestManager::UninitializeNightSection (0x004B3260 is the
 // day one) and of 0x004B3060 / 0x004B33E0: malloc 0x00BFEA0E / free 0x00BFEA14 (each set's header node), the set erase
 // 0x004ABA70, set insert 0x004AC380 (pair<iterator,bool> result discarded), CQuestManager::BuildLoadSections
@@ -125,10 +130,10 @@ class CQuestManager : public CQuestManagerDonor {
  public:
     void BuildLoadSections(CSectionSet* sections);   // 0x004B2CA0
     CCharString GetDayOrNightOnlyStringFromFullSectionName(const CCharString& section) const;   // 0x004AF350
-    void InitializeNightSection();
+    void ActivateNightQuest();
 };
 
-void CQuestManager::InitializeNightSection()
+void CQuestManager::ActivateNightQuest()
 {
     if (NightActive)
         return;

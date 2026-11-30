@@ -1,0 +1,8 @@
+SAME ??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ
+SAME ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+SAME ??0CModeStrafe@NCreatureMode@@QAE@AAVCThing@@_N@Z
+SAME ??1?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ
+SAME ??1CAnimFilterOfGroup@@QAE@XZ
+SAME ?GetLength@CCharString@@QBEKXZ
+SAME ?GetPString@CCharString@@QBEPBDXZ
+# {'SAME': 7}

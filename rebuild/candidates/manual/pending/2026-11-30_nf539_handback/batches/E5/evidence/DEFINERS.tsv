@@ -1,0 +1,11 @@
+address	verdict	detail
+0066eab7	PASS	HEAD [] new [] expected []; planted control FLAGS
+0096dd10	PASS	HEAD ['??_7CAnimFilterOfGroup@@6B@', '??_7CIntelligentPointer@@6B@', '??_7CModeScreamerAggressive@NCreatureMode@@6B@'] new ['??_7CAnimFilterOfGroup@@6B@', '??_7CIntelligentPointer@@6B@', '??_7CModeScreamerAggressive@NCreatureMode@@6B@'] expected ['??_7CAnimFilterOfGroup@@6B@', '??_7CIntelligentPointer@@6B@', '??_7CModeScreamerAggressive@NCreatureMode@@6B@']; planted control FLAGS
+00741fe0	PASS	HEAD ['??_7CAnimFilterOfGroup@@6B@', '??_7CModeStrafe@NCreatureMode@@6B@'] new ['??_7CAnimFilterOfGroup@@6B@', '??_7CModeStrafe@NCreatureMode@@6B@'] expected ['??_7CAnimFilterOfGroup@@6B@', '??_7CModeStrafe@NCreatureMode@@6B@']; planted control FLAGS
+00ae1600	PASS	HEAD [] new [] expected []; planted control FLAGS
+009bae10	PASS	HEAD [] new [] expected []; planted control FLAGS
+009bae30	PASS	HEAD [] new [] expected []; planted control FLAGS
+009bae50	PASS	HEAD [] new [] expected []; planted control FLAGS
+00903710	PASS	HEAD ['??_7?$CIntelligentPointer@VCThing@@@@6B@', '??_7CScriptGameResourceObjectScriptedThing@@6B@', '??_7CScriptGameResourceObjectScriptedThingBase@@6B@', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z', '??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z'] new ['??_7?$CIntelligentPointer@VCThing@@@@6B@', '??_7CScriptGameResourceObjectScriptedThing@@6B@', '??_7CScriptGameResourceObjectScriptedThingBase@@6B@', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z', '??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z'] expected ['??_7?$CIntelligentPointer@VCThing@@@@6B@', '??_7CScriptGameResourceObjectScriptedThing@@6B@', '??_7CScriptGameResourceObjectScriptedThingBase@@6B@', '??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z', '??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z', '??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z']; planted control FLAGS
+00785c80	PASS	HEAD [] new [] expected []; planted control FLAGS
+00757990	PASS	HEAD [] new [] expected []; planted control FLAGS

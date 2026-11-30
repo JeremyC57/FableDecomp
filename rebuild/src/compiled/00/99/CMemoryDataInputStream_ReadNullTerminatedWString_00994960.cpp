@@ -16,7 +16,7 @@ class CWideString { public:
     CWideString(const wchar_t* text);           // 0x0099B6B0
     CWideString(const CWideString& other);      // 0x0099B720
     ~CWideString();                             // 0x0099B510
-    long GetDataSize() const;                   // 0x0099B240: size in bytes
+    long GetByteLength() const;                 // 0x0099B240: size in bytes
 };
 
 class CMemoryDataInputStream { public:
@@ -36,7 +36,7 @@ CWideString CMemoryDataInputStream::ReadNullTerminatedWString()
 {
     long startPosition = GetPosition();
     CWideString temp((const wchar_t*)(StreamSource + startPosition));
-    long consumed = temp.GetDataSize() + 2;
+    long consumed = temp.GetByteLength() + 2;
     if (consumed > 0) {
         __int64 newPosWide = GetPosition() + (unsigned long)consumed;
         if (newPosWide >= 0 && newPosWide <= 0x7fffffff) {

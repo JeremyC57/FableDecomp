@@ -1,0 +1,8 @@
+SAME ??0CLipSyncSampleData@@QAE@XZ
+SAME ??1CDataInputStream@@UAE@XZ
+SAME ??1CMemoryDataInputStream@@UAE@XZ
+SAME ??C?$CCountedPointer@VCLipSyncSampleData@@@@QBEPAVCLipSyncSampleData@@XZ
+SAME ?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ
+SAME ?Clear@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ
+SAME ?GetSize@CBankFileAsyncData@@QBEJXZ
+# {'SAME': 7}

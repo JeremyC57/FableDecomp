@@ -1,0 +1,5 @@
+graded False ??RCTestQuestNameCompare@@QBE_NPBVCTestQuest@@0@Z -> ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+leaf_raw_equal True leaf_masked_equal True 225 225
+DEF ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z - -> pickany/code
+DEF ??RCTestQuestNameCompare@@QBE_NPBVCTestQuest@@0@Z strong/code -> -
+DEF ?UseTestQuestNameCompare@?A0x24466c8a@@YA_NABVCTestQuestNameCompare@@ABVCTestQuest@@1@Z - -> strong/code

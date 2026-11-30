@@ -1,0 +1,10 @@
+graded True ??$__introsort_loop@PAVCTestQuest@@V1@HVCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@00HVCTestQuestNameCompare@@@Z
+leaf_raw_equal True leaf_masked_equal True 364 364
+DEF ??8?$CBasicString@D@@QBE_NPBD@Z - -> pickany/code
+DEF ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z strong/code -> pickany/code
+DEF ?Compare@?$CBasicString@D@@KIJPBD0@Z - -> pickany/code
+DEF ?PeekData@?$CBasicString@D@@QBEPBDXZ - -> pickany/code
+UND ??8?$CBasicString@D@@QBE_NPBD@Z head -
+UND ?EmptyText@CCharString@@2PADA head -
+UND ?NullChar@CCharString@@1DB - new
+BODY_DIFF ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z 223 225

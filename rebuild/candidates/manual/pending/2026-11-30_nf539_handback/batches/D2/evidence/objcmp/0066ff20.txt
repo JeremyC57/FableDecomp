@@ -1,0 +1,6 @@
+graded True ?SwapToHero@CTCCoopSpirit@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 175 175
+UND ?GetSpiritDefName@CPlayerManager@@QAE?AVCCharString@@J@Z head -
+UND ?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z - new
+UND ?SwapInPlayerToMainPlayer@CPlayerManager@@QAEXJ@Z - new
+UND ?SwapToHero@CPlayerManager@@QAEXJ@Z head -

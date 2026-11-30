@@ -1,0 +1,3 @@
+SAME ??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z
+SAME ?Init@CPersistContext@@QAEXPAVCDataOutputStream@@_N@Z
+# {'SAME': 2}

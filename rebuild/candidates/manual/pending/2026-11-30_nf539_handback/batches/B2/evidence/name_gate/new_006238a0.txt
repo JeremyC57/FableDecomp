@@ -1,0 +1,10 @@
+006238a0 CTestQuestNameCompare::operator() RELOCATION_MATCH
+OK   004115a0 +37    split_fixable    ??8?$CBasicString@D@@QBE_NPBD@Z   [landed: ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z,?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z]
+OK   006238a0 self   agree_pdb        ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z
+OK   0099eae0 +cb    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ec30 +11    split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+OK   0099efb0 +45    split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   00bfeba8 +ba    agree_std        __stricmp
+OK   0129aaf4 +75    split_fixable    ?NullChar@CCharString@@1DB   [landed: ?CUnprovenGlobal_0129aaf4@@3QBDB,?Empty@NErase005dcf70@@3QBDB,?EmptyString@@3PADA,?EmptyString@X_009eb590@@3QBDB,?NullChar@CCharString@@2DB,?g_CCharStringEmptyT]
+FAIL RELOC_ALIAS: __stricmp -> 00bfeba8 is the import thunk 'MSVCR71.DLL::_stricmp'
+NAME_GATE FAIL (1)

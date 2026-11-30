@@ -1,0 +1,17 @@
+SAME ??$GetTC@UCTCVillager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAUCTCVillager@@@Z
+SAME ??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroOpinionDeedLog@@@Z
+SAME ?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ
+SAME ?DecriminaliseList@@YAXPAVCTCHeroOpinionDeedLog@@AAUCLongList@@@Z
+SAME ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+SAME ?IsCrime@@YA_NPBVCOpinionDeed@@@Z
+SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+SAME ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+SAME ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+SAME ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+SAME ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+SAME ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+SAME ?__stl_throw_out_of_range@std@@YAXPBD@Z
+SAME ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+SAME ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+SAME ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+# {'SAME': 16}

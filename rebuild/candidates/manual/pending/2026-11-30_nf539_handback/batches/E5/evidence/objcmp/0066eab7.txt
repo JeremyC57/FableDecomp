@@ -1,0 +1,4 @@
+graded False ??0CManager@NHeroInformationScreens@@QAE@PAVCWorld@@@Z -> ??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+leaf_raw_equal True leaf_masked_equal True 90 90
+DEF ??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z - -> strong/code
+DEF ??0CManager@NHeroInformationScreens@@QAE@PAVCWorld@@@Z strong/code -> -

@@ -1,0 +1,2 @@
+# leaf ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MM@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     76 leaf=n reach=n ??$CopyVectors@PAVC4DVector@@PAV1@@@YAPAVC4DVector@@PAV0@00@Z

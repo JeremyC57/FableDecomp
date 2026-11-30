@@ -1,0 +1,3 @@
+# leaf ?SwapToHero@CTCCoopSpirit@@AAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z

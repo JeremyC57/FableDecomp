@@ -1,0 +1,3 @@
+SAME ?GetTCGraphicAppearance@CThing@@QAEPAUCTCGraphicAppearance@NGraphicAppearance@@XZ
+SAME ?OnThingCarried@CTCVolumeContainmentTracker@@QAEXAAVCThing@@@Z
+# {'SAME': 2}

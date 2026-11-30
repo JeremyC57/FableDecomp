@@ -1,0 +1,4 @@
+graded False ?GetDataSize@CWideString@@QBEJXZ -> ?GetByteLength@CWideString@@QBEJXZ
+leaf_raw_equal True leaf_masked_equal True 21 21
+DEF ?GetByteLength@CWideString@@QBEJXZ - -> strong/code
+DEF ?GetDataSize@CWideString@@QBEJXZ strong/code -> -

@@ -1,0 +1,11 @@
+# leaf ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CCountedPointer_ScriptedThingBase@@QAE@XZ
+EQ        EQ                 007e72a0 b,o      pickany     26 leaf=n reach=n ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NEQ       NEQ                007e74d0 b,o      pickany      5 leaf=n reach=n ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+NEQ       ADDR_CONFLICT(NEQ) 004b6830 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NEQ       NEQ                006c4ce0 c,o      pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ        EQ                 004a9710 o        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z

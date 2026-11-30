@@ -1,5 +1,7 @@
 // CPersistContext::CPersistContext(CDataOutputStream* saveStream, bool) -- binary-save context: Mode 3, the output stream, no input stream or definition manager, CRC check off
-// Leaf: ??0CPersistContext
+// Leaf: ??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z
+// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CPersistContext@@QAE@PAVCDataOutputStream@@_N@Z respelled to the PDB spelling ??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z (the one the
+//   table binds here; engine/CPersistContext.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BAE50, length 29 bytes (+ int3 padding).
 // Callees: none -- the out-of-line Init(CDataOutputStream*, bool) @ 0x009BAA50 (the same five stores, `ret 8`) is
 // inlined; the bool argument is not read by the release body.
@@ -38,10 +40,10 @@ class CPersistContext { public:
         PDefinitionManager = 0;
         UseCRCCheck = false;
     }
-    CPersistContext(CDataOutputStream* saveStream, bool useCRCCheck);
+    CPersistContext(CDataOutputStream& saveStream, bool useCRCCheck);
 };
 
-CPersistContext::CPersistContext(CDataOutputStream* saveStream, bool useCRCCheck)
+CPersistContext::CPersistContext(CDataOutputStream& saveStream, bool useCRCCheck)
 {
-    Init(saveStream, useCRCCheck);
+    Init(&saveStream, useCRCCheck);
 }

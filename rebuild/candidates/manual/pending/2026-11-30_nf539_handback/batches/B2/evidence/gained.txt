@@ -1,0 +1,10 @@
+006251c0.obj GAINED ??8?$CBasicString@D@@QBE_NPBD@Z 004115a0:binding 004115a0:self_leaf
+006251c0.obj GAINED ??8CCharString@@QBE_NPBD@Z -
+006251c0.obj GAINED ?Compare@?$CBasicString@D@@KIJPBD0@Z 00411570:binding 00411570:self_leaf
+006251c0.obj GAINED ?GetAsCharArray@CCharString@@QBEPBDXZ 00403a10:binding
+006251c0.obj GAINED ?PeekData@?$CBasicString@D@@QBEPBDXZ -
+00625440.obj GAINED ??8?$CBasicString@D@@QBE_NPBD@Z 004115a0:binding 004115a0:self_leaf
+00625440.obj GAINED ?Compare@?$CBasicString@D@@KIJPBD0@Z 00411570:binding 00411570:self_leaf
+00625440.obj GAINED ?PeekData@?$CBasicString@D@@QBEPBDXZ -
+006238a0.obj GAINED ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z 006238a0:binding
+006238a0.obj GAINED ?UseTestQuestNameCompare@?A0x24466c8a@@YA_NABVCTestQuestNameCompare@@ABVCTestQuest@@1@Z -

@@ -1,0 +1,5 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 1 
+  DUP ?UseTestQuestNameCompare@?A0x24466c8a@@YA_NABVCTestQuestNameCompare@@ABVCTestQuest@@1@Z plant_006238a0.obj 006238a0.obj;
+## added by set 1: 1
+  NEWDUP ?UseTestQuestNameCompare@?A0x24466c8a@@YA_NABVCTestQuestNameCompare@@ABVCTestQuest@@1@Z plant_006238a0.obj 006238a0.obj;

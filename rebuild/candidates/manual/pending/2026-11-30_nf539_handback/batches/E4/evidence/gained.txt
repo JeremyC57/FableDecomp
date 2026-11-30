@@ -1,0 +1,4 @@
+005485d0.obj GAINED ?IsCameraPCBowYZInverted@CUserProfileManager@@QBE_NXZ 005485d0:binding
+005485f0.obj GAINED ?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ 005485f0:binding
+00548590.obj GAINED ?IsCameraXYInverted@CUserProfileManager@@QBE_NXZ 00548590:binding
+00548590.obj GAINED ?UseIsCameraXYInverted@?A0xd98940ee@@YA_NABVCUserProfileManager@@@Z -

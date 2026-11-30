@@ -1,5 +1,8 @@
 // CLipSyncDataBankEntry::CData::BuildLipSync() -- once the async bank read is finished, parse it into a new CLipSyncSampleData, drop the async data and register the resource with its new size
 // Leaf: BuildLipSync
+// NF539 (2026-11-30; item 3, F537-7): the row-local CResourceList::AddResource respelled from the untabled pointer stand-in
+//   ?AddResource@CResourceList@@QAEXPAVCResource@@@Z to its self, Ego_r.pdb / FableWin.pdb ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+//   (engine/CResourceList.h; agree_pdb 0x009FBFE0, witness 0x00A6A670), as NF537 S4 did for 0x00A6A540: the same pushed address.
 // NF131 (2026-11-20, q6182): the row-local CMemoryDataInputStream ctor declaration respelled in place to the PDB (const void*, unsigned long):
 //   ??0CMemoryDataInputStream@@QAE@PBXK@Z (Ego_r.pdb 0x00AFCA20 + FableWin.pdb 0x030849C0), the spelling the other landed callers of 0x00994930 bind.
 // Retry 10b (getsw sweep, FIXES B-15): the size is read through an inline getter `GetSize()`; the plain member read gives the parked register/scheduling difference.
@@ -70,7 +73,7 @@ template<class T> class CCountedPointer { public:
 };
 class CResourceList { public:
     bool MakeFreeSpace(unsigned long size);                // 0x009FC4F0
-    void AddResource(class CResource* resource);          // 0x009FBFE0
+    void AddResource(class CResource& resource);          // 0x009FBFE0
 };
 class CLipSyncDataBank { public:
     unsigned char _pad00[0x170];
@@ -107,6 +110,6 @@ void CLipSyncDataBankEntry::CData::BuildLipSync()
         SetResourceSize(size);
         RemoveFromResourceList();
         m_pBank->m_pResources->List.MakeFreeSpace(size);
-        m_pBank->m_pResources->List.AddResource(this);
+        m_pBank->m_pResources->List.AddResource(*this);
     }
 }

@@ -1,0 +1,4 @@
+005485f0 CUserProfileManager::IsGuildMasterEnabled MATCH
+FAIL 005485f0 self   split_fixable    ?IsGuildMasterEnabled@CUserProfileManager@@QAEDXZ   [landed: ?IsGuildMasterEnabled@CUserProfileManager@@QBE_NXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+NAME_GATE FAIL (2)

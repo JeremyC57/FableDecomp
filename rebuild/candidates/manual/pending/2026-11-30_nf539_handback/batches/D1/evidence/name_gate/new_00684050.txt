@@ -1,0 +1,19 @@
+00684050 CTCCreatureOpinionOfHero::DecriminaliseAllKnownCrimes RELOCATION_MATCH
+FAIL 0040f020 +2b    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00449960 +60    split_fixable    ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ   [landed: ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ]
+OK   00487dc0 +67    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00684050 self   agree_pdb        ?DecriminaliseAllKnownCrimes@CTCCreatureOpinionOfHero@@QAEXXZ
+OK   00686d50 +59    agree_pdb        ?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ
+OK   006c58f0 +15c   agree_pdb        ?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+OK   006c59a0 +11b   split_fixable    ?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z   [landed: ?DecriminaliseDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z]
+OK   007ee540 +43    agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillageMember: #include "engine/CTCVillageMember.h"
+FAIL SHARED_HEADER_AVAILABLE (row) COpinionDeed: #include "engine/COpinionDeed.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroOpinionDeedLog: #include "engine/CTCHeroOpinionDeedLog.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureOpinionOfHero: #include "engine/CTCCreatureOpinionOfHero.h"
+FAIL LOCAL_CLASS SListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CLongList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

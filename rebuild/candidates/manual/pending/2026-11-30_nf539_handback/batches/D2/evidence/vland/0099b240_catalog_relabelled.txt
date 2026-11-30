@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0099b240   MATCH            PASS   GetByteLength
+
+WINS: 1
+  0099b240 MATCH CWideString::?GetByteLength@CWideString@@QBEJXZ

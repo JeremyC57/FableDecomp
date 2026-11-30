@@ -1,0 +1,6 @@
+# leaf ??RCTestQuestNameCompare@@QBE_NPBVCTestQuest@@0@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?PeekData@?$CBasicString@D@@QBEPBDXZ
+EQ        EQ                 00411570 b,o      pickany     40 leaf=n reach=n ?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ        EQ                 00403a10 b,o      pickany     15 leaf=n reach=n ?GetAsCharArray@CCharString@@QBEPBDXZ
+EQ        EQ                 004115a0 a,b,o    pickany     88 leaf=y reach=y ??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??8CCharString@@QBE_NPBD@Z

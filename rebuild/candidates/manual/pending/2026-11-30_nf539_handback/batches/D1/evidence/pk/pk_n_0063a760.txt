@@ -1,0 +1,2 @@
+# leaf ?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
