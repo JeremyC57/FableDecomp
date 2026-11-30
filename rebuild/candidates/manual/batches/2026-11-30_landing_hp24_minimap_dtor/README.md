@@ -9,8 +9,12 @@ The landing's common checks are in `../2026-11-30_landing_hp24_melee_dtor/README
 - **Proof the form carries the gates:**
   - HP24 compiled both forms, and the objects are objeq-identical (SYMS_EQUAL / SECTIONS_EQUAL). So the pk, definer-link, callee and
     tracker results carry over.
-  - The coordinator reran the source-level gates on the alt_typed text: strict HEADER_POLICY gives 0 warnings for both rows, and
-    name_gate is in this batch's notes below.
+  - The coordinator reran the source-level gates on the landed alt_typed text:
+    - strict HEADER_POLICY: 0 warnings for both rows;
+    - name_gate, HEAD v landed: 0x00443CF0 FAIL (7) -> PASS, and 0x00444E90 FAIL (4) -> PASS. The HEAD failures were the local ElemA /
+      VBase / SubObj28 / T models, the CMiniMapDisplay header, and the stand-in selves.
+  - pk_all `--leaf` on all four landed HP24 objects (`$S/land_2026-11-30_landing_hp24_*`): 0 NEQ, and each `# leaf` line names the row's
+    self (Melee 3 EQ each, MiniMap 2 EQ each).
   - Only comments changed between HP24's alt_typed files and the landed rows (they now name `_TYPED_PASS26` / RHP24-2).
 - **The selves:**
   - 0x00443CF0: the made-up `?ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z` -> `??1CDrawMiniMap@NPlayerGui@@QAE@XZ` (Ego_r + FableWin).
