@@ -1,5 +1,8 @@
 // NCreatureMode::CModeCrouch::AnimUpdate(CAnimateThing&) -- pick the sneak animation (moving: ST_SNEAK / ST_SNEAK_UPRIGHT, standing: the _POSE variants; upright while the stealth component says the creature is viewable) and start it as the main animation unless it is already playing, then remember its name
 // Leaf: ?AnimUpdate@CModeCrouch
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z (non-const).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D8B00, 480 bytes, `ret 4`; vtable 0x01267B34 slot 2.
 // Name: FableWin.pdb CModeCrouch (slot 2 = AnimUpdate, as the landed CModeBlock::AnimUpdate 0x008D8DD0).
@@ -93,7 +96,7 @@ class CAnimationEntry { public:
     // NF113 (PRIORITY q6390): respelled in place to Ego_r.pdb 0x0063BE20 / FableWin.pdb 0x01FA0DA0 ?GetDelayTime@CAnimationEntry@@QBEJXZ
     //   (const; the body returns the delay-time component's Delay); was GetAnimationTransitionInTime, found in no name source.
     long GetDelayTime() const;   // 0x005DC1F0
-    long GetTimeToBlendIn(CThing* thing);  // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
@@ -153,7 +156,7 @@ void CModeCrouch::AnimUpdate(CAnimateThing& animate)
             CAnimationEntry* entry = const_cast<CAnimationEntry*>(reinterpret_cast<const CAnimationEntry*>(&creature->GetAnimFromName(name, 0)));
             CThing* thing = ParentThing;
             animate.SetMainAnim(CAnimInit(0x0e, 0, entry->AnimIndex, 2, true, entry->GetAnimateThingFlags(), 100),
-                entry->GetTimeToBlendIn(thing), entry->GetDelayTime());
+                entry->GetTimeToBlendIn(*thing), entry->GetDelayTime());
         }
         SneakAnimName = name;
     }
@@ -163,7 +166,7 @@ void CModeCrouch::AnimUpdate(CAnimateThing& animate)
             CAnimationEntry* entry = const_cast<CAnimationEntry*>(reinterpret_cast<const CAnimationEntry*>(&creature->GetAnimFromName(name, 0)));
             CThing* thing = ParentThing;
             animate.SetMainAnim(CAnimInit(0x0f, 0, entry->AnimIndex, 1, true, entry->GetAnimateThingFlags(), 100),
-                entry->GetTimeToBlendIn(thing), entry->GetDelayTime());
+                entry->GetTimeToBlendIn(*thing), entry->GetDelayTime());
         }
         SneakAnimName = name;
     }

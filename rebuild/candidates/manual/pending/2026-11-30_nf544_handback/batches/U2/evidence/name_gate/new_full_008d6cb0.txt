@@ -1,0 +1,16 @@
+008d6cb0 NCreatureMode::CModeSleepBed::AnimUpdate RELOCATION_MATCH
+OK   005dc230 +67    split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   005dc390 +36    agree_pdb        ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ
+FAIL 00662a00 +2a    split_fixable    ?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@J@Z   [landed: ?GetAnimFromName@CThingCreature@@QAEPAXABVCCharString@@J@Z,?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z]
+OK   0070c050 +5d    agree_pdb        ?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z
+OK   0070d580 +74    split_fixable    ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z   [landed: ?gd_sub@@YGHPAXHH@Z]
+OK   008d6cb0 self   agree_pdb        ?AnimUpdate@CModeSleepBed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimInit: #include "engine/CAnimInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimateThing: #include "engine/CAnimateThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAnimFrameInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeSleepBed: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

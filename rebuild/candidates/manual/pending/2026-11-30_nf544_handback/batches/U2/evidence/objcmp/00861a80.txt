@@ -1,0 +1,4 @@
+graded True ?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z
+leaf_raw_equal True leaf_masked_equal True 486 486
+UND ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z - new
+UND ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z head -

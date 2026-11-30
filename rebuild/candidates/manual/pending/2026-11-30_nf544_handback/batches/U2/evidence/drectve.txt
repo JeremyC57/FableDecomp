@@ -1,0 +1,12 @@
+005dc230 drectve EQUAL
+00861a80 drectve EQUAL
+008d6cb0 drectve EQUAL
+008d6e80 drectve EQUAL
+008d6f20 drectve EQUAL
+008d6da0 drectve EQUAL
+00862780 drectve EQUAL
+006929c0 drectve EQUAL
+008d6ff0 drectve EQUAL
+008d70a0 drectve EQUAL
+008d8b00 drectve EQUAL
+008d8dd0 drectve EQUAL

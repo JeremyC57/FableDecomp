@@ -1,0 +1,2 @@
+line	source	target	row	action	note
+1199	nf311	0x0093C4E0	0x0093C6D0 (R1)	pull_restore	reason text only; the IsStillRunnable call keeps its landed spelling (const_cast), pair unchanged

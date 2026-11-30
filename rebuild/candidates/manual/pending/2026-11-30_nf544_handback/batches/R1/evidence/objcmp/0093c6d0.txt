@@ -1,0 +1,4 @@
+graded False ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@QAEXPAVCTCPerceiveThing@@@Z -> ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 215 215
+DEF ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z - -> strong/code
+DEF ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@QAEXPAVCTCPerceiveThing@@@Z strong/code -> -

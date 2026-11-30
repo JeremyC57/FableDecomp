@@ -1,0 +1,2 @@
+00aa9910   RELOCATION_MATCH PASS   GetChunkInfo
+  00aa9910 RELOCATION_MATCH C3DMeshFileDummyObjectChunk::?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ

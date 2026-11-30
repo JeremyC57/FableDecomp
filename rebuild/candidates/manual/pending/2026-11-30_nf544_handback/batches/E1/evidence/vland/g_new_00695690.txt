@@ -1,0 +1,2 @@
+00695690   RELOCATION_MATCH PASS   CActionEventAddObject
+  00695690 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z

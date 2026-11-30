@@ -1,0 +1,5 @@
+00861a80   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00861a80   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+00861a80   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+00861a80   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00861a80   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)

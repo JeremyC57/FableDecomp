@@ -1,0 +1,4 @@
+# leaf ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JJJ@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??0CActionEventBase@NCreatureAction@@QAE@JJJ@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CActionEventBase@NCreatureAction@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     48 leaf=n reach=n ??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z

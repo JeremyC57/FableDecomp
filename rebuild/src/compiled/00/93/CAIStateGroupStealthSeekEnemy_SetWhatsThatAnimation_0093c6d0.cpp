@@ -1,5 +1,8 @@
 // CAIStateGroup_StealthSeekEnemy::SetWhatsThatAnimation(CTCPerceiveThing*) -- play a random WHATS_THAT animation; the
-// Leaf: SetWhatsThatAnimation
+// Leaf: ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z
+// Naming (NF544, 2026-11-30): Ego_r.pdb / FableWin.pdb: private, the perceived thing a const pointer (only read; the T3 callee
+//   IsStillRunnable 0x0093C4E0 keeps its landed spelling through a const_cast). engine/CAIStateGroup_StealthSeekEnemy.h declares no
+//   SetWhatsThatAnimation (NF533-1). Was ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@QAEXPAVCTCPerceiveThing@@@Z.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetMagnitudeSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
@@ -96,15 +99,17 @@ struct CAIStateGroup_StealthSeekEnemy : CAIStateGroupBase {
     float LastKnownEnemyPosX, LastKnownEnemyPosY, LastKnownEnemyPosZ;   // +0x1c
     CThing* GetCreature() const { return PBrain->PCreature; }
     bool IsStillRunnable(CTCPerceiveThing* perceive);   // 0x0093C4E0
-    void SetWhatsThatAnimation(CTCPerceiveThing* perceive);
+private:
+    void SetWhatsThatAnimation(const CTCPerceiveThing* perceive);
+public:
 };
 
-void CAIStateGroup_StealthSeekEnemy::SetWhatsThatAnimation(CTCPerceiveThing* perceive)
+void CAIStateGroup_StealthSeekEnemy::SetWhatsThatAnimation(const CTCPerceiveThing* perceive)
 {
     const CAnimationEntry& animation = ((CThingCreatureBase*)GetCreature())->GetRandomAnimFromName("WHATS_THAT", -1);
     long result = AIAction_PerformAction(CCreatureAction_PlayAnimation(*(CThingCreatureBase*)GetCreature(), animation, CSoundPair(),
         false, true, false, 0, 0));
-    if (result == 2 && IsStillRunnable(perceive)) {
+    if (result == 2 && IsStillRunnable(const_cast<CTCPerceiveThing*>(perceive))) {
         C3DVector diff(perceive->PosX - LastKnownEnemyPosX, perceive->PosY - LastKnownEnemyPosY,
             perceive->PosZ - LastKnownEnemyPosZ);
         if (!(diff.GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO))

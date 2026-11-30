@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 0 
+## set 1: 5 objects, duplicates 1 
+  DUP ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z planted_copy.obj 0093c6d0.obj;
+## added by set 1: 1
+  NEWDUP ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z planted_copy.obj 0093c6d0.obj;

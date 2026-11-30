@@ -1,5 +1,8 @@
-// _global::FableCheckMyDocumentsWritePermissions(const CWideString& myDocumentsPath) -- 0 when the My Documents folder is local and writable, else the CRC of the TEXT_GUI_WINLOGO error text key (redirected UNC folder, or restricted permissions)
-// Leaf: ?FableCheckMyDocumentsWritePermissions@@
+// _global::TestDirForValidFilePermissions(const CWideString& myDocumentsPath) -- 0 when the My Documents folder is local and writable, else the CRC of the TEXT_GUI_WINLOGO error text key (redirected UNC folder, or restricted permissions)
+// Leaf: ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z
+// Naming (NF544, 2026-11-30): Ego_r.pdb / FableWin.pdb ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z, the same signature (unsigned
+//   long, const CWideString&, /Gr fastcall); the landed caller 0x00402510 binds that name to this address (reloc_bindings).
+//   FableCheckMyDocumentsWritePermissions is in no name source. Was ?FableCheckMyDocumentsWritePermissions@@YIKABVCWideString@@@Z.
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00402130, 372 bytes (+12 int3), plain `ret`; the path by reference in ecx (/Gr
 // link-time __fastcall).  Replaces the landed asm_bake bootstrap with compiler-emitted C++.
@@ -92,7 +95,7 @@ public:
     static unsigned long CalcFromString(const CCharString& s) { return Calc(0, s.GetString(), s.Length()); }
 };
 
-unsigned long FableCheckMyDocumentsWritePermissions(const CWideString& myDocumentsPath)
+unsigned long TestDirForValidFilePermissions(const CWideString& myDocumentsPath)
 {
     CCharString errorText;
     if (myDocumentsPath.GetSubString(0, 2) == (const wchar16*)L"\\\\")

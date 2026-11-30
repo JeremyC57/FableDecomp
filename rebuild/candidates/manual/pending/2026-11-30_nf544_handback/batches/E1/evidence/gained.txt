@@ -1,0 +1,6 @@
+00695690.obj GAINED ??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z 00695690:binding
+00695690.obj GAINED ??0CActionEventBase@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z -
+00695400.obj GAINED ??0CActionEventBase@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z -
+00695400.obj GAINED ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z 00695400:binding
+006955f0.obj GAINED ??0CActionEventBase@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z -
+006955f0.obj GAINED ??0CActionEventExplosion@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z 006955f0:binding

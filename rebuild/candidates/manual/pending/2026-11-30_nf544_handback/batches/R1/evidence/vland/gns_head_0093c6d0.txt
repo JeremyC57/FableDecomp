@@ -1,0 +1,8 @@
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_StealthSeekEnemy (engine/CAIStateGroup_StealthSeekEnemy.h)
+0093c6d0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+0093c6d0   RELOCATION_MATCH PASS   SetWhatsThatAnimation
+  0093c6d0 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::SetWhatsThatAnimation

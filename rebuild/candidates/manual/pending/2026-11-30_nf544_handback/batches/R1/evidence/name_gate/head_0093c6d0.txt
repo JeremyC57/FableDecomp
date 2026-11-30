@@ -1,0 +1,21 @@
+0093c6d0 CAIStateGroup_StealthSeekEnemy::SetWhatsThatAnimation RELOCATION_MATCH
+OK   00662d80 +28    agree_pdb        ?GetRandomAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z
+OK   00693ef0 +6c    split_fixable    ??1CCreatureActionBase@@UAE@XZ   [landed: ??1CCreatureAction_PlayAnimationBase@@QAE@XZ]
+OK   00842570 +59    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingAICreature@@PAVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z]
+OK   008fcf40 +c8    split_fixable    ?Terminate@CAIStateGroupBase@@QAEXXZ   [landed: ?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ,?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ,?Terminate@CJumpAtFleeingMethods@@QAEXXZ,?f4@@Y]
+FAIL 0093c4e0 +80    split_fixable    ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QAE_NPAVCTCPerceiveThing@@@Z   [landed: ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@ABE_NABVCTCPerceiveThing@@@Z,?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QBE_NABVCTCPerceiveThing@@@Z,?IsS]
+FAIL 0093c6d0 self   split_fixable    ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@QAEXPAVCTCPerceiveThing@@@Z   [landed: ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z]
+OK   0097d8b0 +61    agree_pdb        ?AIAction_PerformAction@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z
+OK   0099eae0 +33    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +16    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0129ba3c +ac    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPerceiveThing: #include "engine/CTCPerceiveThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_StealthSeekEnemy: #include "engine/CAIStateGroup_StealthSeekEnemy.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointerCtor: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIntelligentPointerThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

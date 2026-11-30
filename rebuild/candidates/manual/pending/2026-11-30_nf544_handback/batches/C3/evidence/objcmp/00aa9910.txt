@@ -1,0 +1,6 @@
+graded False ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?AVCCharString@@XZ -> ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 263 263
+DEF ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?AVCCharString@@XZ strong/code -> -
+DEF ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ - -> strong/code
+UND ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?AVCCharString@@XZ head -
+UND ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ - new

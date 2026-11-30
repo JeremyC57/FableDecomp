@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00402130   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00402130   WARN RELOC_ALIAS: _wcscmp -> 00bfe94c is the import thunk 'MSVCR71.DLL::wcscmp'
+00402130   WARN RELOC_NAME: ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z -> 00403c60 labelled 'MemCmp_Unsigned16'
+00402130   WARN RELOC_ALIAS: __wfopen -> 00bfea26 is the import thunk 'MSVCR71.DLL::_wfopen'
+00402130   WARN RELOC_ALIAS: _fclose -> 00bfea20 is the import thunk 'MSVCR71.DLL::fclose'
+00402130   WARN STANDIN_LEAF ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z (catalog _global::FableCheckMyDocumentsWritePermissions; names another function)
+00402130   RELOCATION_MATCH PASS   FableCheckMyDocumentsWritePermissions
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0093c6d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_StealthSeekEnemy (engine/CAIStateGroup_StealthSeekEnemy.h)
+0093c6d0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+0093c6d0   RELOCATION_MATCH PASS   SetWhatsThatAnimation
+
+WINS: 2
+  00402130 RELOCATION_MATCH _global::?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z
+  0093c6d0 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z

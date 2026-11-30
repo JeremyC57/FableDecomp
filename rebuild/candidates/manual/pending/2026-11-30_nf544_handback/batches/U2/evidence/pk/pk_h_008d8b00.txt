@@ -1,0 +1,7 @@
+# leaf ?AnimUpdate@CModeCrouch@NCreatureMode@@UAEXAAVCAnimateThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _sqrtf
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?sqrt@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CBlendPair@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     59 leaf=n reach=n ??0CAnimInit@@QAE@JJJJ_NKJ@Z
+NOADDR    NOADDR                    - -        pickany     36 leaf=n reach=n ?IsPlayingMainAnimType@CAnimateThing@@QBE_NE@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCStealth@@@CThing@@QBE_NPAPBVCTCStealth@@J@Z

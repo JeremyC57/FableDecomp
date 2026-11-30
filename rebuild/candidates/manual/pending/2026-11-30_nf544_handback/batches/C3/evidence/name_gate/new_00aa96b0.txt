@@ -1,0 +1,9 @@
+00aa96b0 C3DMeshFileHelperPointChunk::GetChunkInfo RELOCATION_MATCH
+OK   0099eae0 +115   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +91    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099f570 +10c   agree_pdb        ??H@YI?AVCCharString@@ABV0@0@Z
+OK   0099f600 +a7    agree_pdb        ??H@YI?AVCCharString@@ABV0@PBD@Z
+OK   0099f830 +20    agree_pdb        ?GFIntToCharString@@YI?AVCCharString@@J@Z
+OK   009a08b0 +3d    agree_pdb        ?GFFloatToCharString@@YI?AVCCharString@@NJ@Z
+OK   00aa96b0 self   split_fixable    ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ   [landed: ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?AVCCharString@@XZ]
+NAME_GATE PASS

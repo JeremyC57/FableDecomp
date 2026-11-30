@@ -1,0 +1,3 @@
+address	change	symbol	target
+00aa9910	gained	?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ	00aa96b0
+00aa9910	lost	?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?AVCCharString@@XZ	00aa96b0

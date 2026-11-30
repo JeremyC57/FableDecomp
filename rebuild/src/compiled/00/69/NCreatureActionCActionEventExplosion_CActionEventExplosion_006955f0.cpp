@@ -1,4 +1,9 @@
 // NCreatureAction::CActionEventExplosion::CActionEventExplosion(long, long, long) -- inlined intermediate base taking
+// Leaf: ??0CActionEventExplosion@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+// Naming (NF544, 2026-11-30): Ego_r.pdb / FableWin.pdb: (long, CThingCreatureBase&, CGameCameraManager&), the Alloc arguments; the inlined
+//   novtable base stores ActivationFrame, &thing and &camera manager at +0x08 / +0x0c / +0x10 (Ego_r CActionEventBase: PThing,
+//   PCameraManager pointers; were three longs). engine/NCreatureActionEvents.h declares only the default constructor (NF533-1). Was
+//   ??0CActionEventExplosion@NCreatureAction@@QAE@JJJ@Z.
 // the three arguments, own vtable, a CCharString at +0x14, then -1 / false / false.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006955F0, length 68 bytes (+ int3 padding), `ret 0Ch`.
 // Callees: CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString() @ 0x0099E4B0. Vtable 0x0125C154 (rtti-vtables:
@@ -15,14 +20,16 @@ class CCharString { public:
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 
+class CThingCreatureBase;
+class CGameCameraManager;
 namespace NCreatureAction {
 struct __declspec(novtable) CActionEventBase : CBaseClass {   // abstract: no vtable store of its own
     bool m_bTriggered;                          // +0x04
     long m_actionId;                            // +0x08
-    long m_eventType;                           // +0x0c
-    long m_param;                               // +0x10
-    CActionEventBase(long actionId, long eventType, long param)
-        : CBaseClass(), m_bTriggered(false), m_actionId(actionId), m_eventType(eventType), m_param(param) { }
+    CThingCreatureBase* m_eventType;            // +0x0c PThing
+    CGameCameraManager* m_param;                // +0x10 PCameraManager
+    CActionEventBase(long actionId, CThingCreatureBase& eventType, CGameCameraManager& param)
+        : CBaseClass(), m_bTriggered(false), m_actionId(actionId), m_eventType(&eventType), m_param(&param) { }
 };
 
 struct CActionEventExplosion : CActionEventBase {          // vtable 0x0125C154
@@ -31,11 +38,11 @@ struct CActionEventExplosion : CActionEventBase {          // vtable 0x0125C154
     bool m_flag1c;                              // +0x1c
     bool m_flag1d;                              // +0x1d
     virtual void v00();
-    CActionEventExplosion(long actionId, long eventType, long param);
+    CActionEventExplosion(long actionId, CThingCreatureBase& eventType, CGameCameraManager& param);
 };
 }
 
-NCreatureAction::CActionEventExplosion::CActionEventExplosion(long actionId, long eventType, long param)
+NCreatureAction::CActionEventExplosion::CActionEventExplosion(long actionId, CThingCreatureBase& eventType, CGameCameraManager& param)
     : CActionEventBase(actionId, eventType, param)
     , m_name()
 {

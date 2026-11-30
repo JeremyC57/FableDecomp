@@ -1,6 +1,9 @@
 // NCreatureMode::CModeRockTrollVulnerable::AnimUpdate(CAnimateThing&) -- when the main animation set is empty or finished, have the troll start "VULNERABLE_LOOP" (type 0x15, update mode 1, not looping, priority 100) with the entry's blend-in time
 // Retry 10: RELOCATION_MATCH -- the CAnimInit is a temporary passed straight to SetMainAnim (a named local colours BankIndex into a callee-saved register and hoists the load).
 // Leaf: AnimUpdate
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6F20 (`ret 4`).
 // Callees: CThingCreatureBase::GetAnimFromName(const CCharString&, long) @ 0x00662A00, CAnimationEntry::GetAnimateThingFlags
 // @ 0x005DC390 / GetTimeToBlendIn @ 0x005DC230, CAnimInit::Set (the 7-argument initialiser) @ 0x0070C050,
@@ -24,7 +27,7 @@ class CAnimationEntry { public:                   // Ego_r.pdb CAnimationEntry (
     long BankIndex;                        // +0
     unsigned char _rest[0xc];              // AnimName, GroupName, Components
     unsigned long GetAnimateThingFlags() const;        // 0x005DC390
-    long GetTimeToBlendIn(CThing* thing) const;        // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 
 class CAnimFrameInfo { public:                    // 8 bytes, zeroed by its inline constructor
@@ -94,7 +97,7 @@ void CModeRockTrollVulnerable::AnimUpdate(CAnimateThing& anim)
             entry = PCreature->GetAnimFromName(name, 0L);
         }
         CThing* thing = (CThing*)ParentThing;
-        anim.SetMainAnim(CAnimInit(0x15, 0, entry->BankIndex, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(thing), 0);
+        anim.SetMainAnim(CAnimInit(0x15, 0, entry->BankIndex, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*thing), 0);
     }
 }
 

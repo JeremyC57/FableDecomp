@@ -1,0 +1,4 @@
+00aa96b0.obj GAINED ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ -
+00aa9910.obj GAINED ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ -
+00aaea90.obj GAINED ?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ -
+00aaacd0.obj GAINED ?GetChunkDescription@C3DMeshFileHelpersChunk@@UBE?BVCCharString@@XZ -

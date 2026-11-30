@@ -1,0 +1,4 @@
+graded False ?FableCheckMyDocumentsWritePermissions@@YIKABVCWideString@@@Z -> ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z
+leaf_raw_equal True leaf_masked_equal True 372 372
+DEF ?FableCheckMyDocumentsWritePermissions@@YIKABVCWideString@@@Z strong/code -> -
+DEF ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z - -> strong/code

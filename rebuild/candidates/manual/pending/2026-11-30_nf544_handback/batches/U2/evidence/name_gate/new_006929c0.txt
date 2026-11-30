@@ -1,0 +1,8 @@
+006929c0 CCreatureActionBase::GetAnimationTransitionInTime RELOCATION_MATCH
+OK   005dc230 +10    split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   006929c0 self   agree_pdb        ?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ
+OK   00a01b50 +8     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL LOCAL_CLASS Sub: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

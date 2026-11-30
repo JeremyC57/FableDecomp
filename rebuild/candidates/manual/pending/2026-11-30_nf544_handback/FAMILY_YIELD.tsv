@@ -1,0 +1,5 @@
+family	item	looked	probed	ported	held_or_not_probed	note
+GetTimeToBlendIn unit (F541-3)	2	12	12	12	0	0x005DC230 + 11 binders (the brief's 4 PAV binders + 7 found by the compiled census: 3 other old spellings); +1 agree_pdb (target closes)
+NF541 unprobed screen passes	1	21	6	5	16	ported 0x0093C6D0, 0x00402130 (R1), CActionEvent ctors x3 (E1, NF544-1); 0x00B98A50 probed clean but held (F544-12: header pick-any copies); 15 ports not probed (F544-1..11)
+P5a C3DMeshFile/C3DAnimFile chunk GetChunkInfo / GetChunkDescription	3	9	7	4	5	ported 0x00AA96B0 + 0x00AA9910 (unit), 0x00AAEA90, 0x00AAACD0; 0x00AA9AD0 / 0x00ABFBF0 probed clean but their old slot spelling is still emitted by six vftable emitters (F544-13); 0x00AC51D0 needs a header GetName (F544-14); 0x00AAF5B0 / 0x00ABAE50 not probed (F544-16)
+P5a chunk CreateNewInstance	3	11	0	0	11	retail inlines the chunk ctor; headers declare it out of line (F544-15)

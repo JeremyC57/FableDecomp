@@ -1,5 +1,8 @@
 // NCreatureMode::CModeDragonHover::AnimUpdate(CAnimateThing&) -- while the dragon is idle (no action) and its animation list is empty or the current one may be replaced, start a random loaded "ST_IDLE_SUBTLE" animation
 // Leaf: ?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z (non-const).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6FF0, 176 bytes, `ret 4`; vtable 0x0126845C slot 2.
 // Callees: CThingCreatureBase::IsPerformingAnyAction @ 0x006622A0, CCharString(const char*, long) @ 0x0099EBF0
 //   ("ST_IDLE_SUBTLE" @ 0x01276DBC), CThingCreatureBase::GetRandomLoadedAnimFromName(const CCharString&, bool) @ 0x00662FA0,
@@ -53,7 +56,7 @@ class CAnimationEntry { public:
     // NF113 (PRIORITY q6390): respelled in place to Ego_r.pdb 0x0063BE20 / FableWin.pdb 0x01FA0DA0 ?GetDelayTime@CAnimationEntry@@QBEJXZ
     //   (const; the body returns the delay-time component's Delay); was GetAnimationTransitionInTime, found in no name source.
     long GetDelayTime() const;   // 0x005DC1F0
-    long GetTimeToBlendIn(CThing* thing);  // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 
 class CAnimateThing { public:
@@ -93,6 +96,6 @@ void NCreatureMode::CModeDragonHover::AnimUpdate(CAnimateThing& animate)
     if (entry) {
         CThing* thing = ParentThing;
         animate.SetMainAnim(CAnimInit(6, 0, entry->AnimIndex, 1, true, entry->GetAnimateThingFlags(), 100),
-            entry->GetTimeToBlendIn(thing), entry->GetDelayTime());
+            entry->GetTimeToBlendIn(*thing), entry->GetDelayTime());
     }
 }

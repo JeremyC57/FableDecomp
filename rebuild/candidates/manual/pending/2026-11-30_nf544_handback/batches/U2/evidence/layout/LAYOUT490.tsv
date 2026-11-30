@@ -1,0 +1,13 @@
+address	class	verdict	detail
+005dc230	CAnimationEntry	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 16; vfptr - -> -
+00861a80	CModeStandBase	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 40; vfptr - -> -
+008d6cb0	NCreatureMode::CModeSleepBed	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 44; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]
+008d6e80	NCreatureMode::CModeForcePushed	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 8; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]
+008d6f20	NCreatureMode::CModeRockTrollVulnerable	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 52; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]
+008d6da0	NCreatureMode::CModeConversation	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 52; vfptr [('CModeBase', 0), ('', 36)] -> [('CModeBase', 0), ('', 36)]
+00862780	CModeStandBase	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 56; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]
+006929c0	CCreatureActionBase	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 120; vfptr [('', 0)] -> [('', 0)]
+008d6ff0	NCreatureMode::CModeDragonHover	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 28; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]
+008d70a0	CModeDragonFlyingBase	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 8; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]
+008d8b00	NCreatureMode::CModeCrouch	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 52; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]
+008d8dd0	NCreatureMode::CModeBlock	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 32; vfptr [('CModeBase', 0)] -> [('CModeBase', 0)]

@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ

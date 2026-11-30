@@ -1,0 +1,5 @@
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+008d8dd0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)

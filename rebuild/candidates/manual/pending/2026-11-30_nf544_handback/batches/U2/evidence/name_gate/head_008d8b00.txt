@@ -1,0 +1,25 @@
+008d8b00 NCreatureMode::CModeCrouch::AnimUpdate RELOCATION_MATCH
+FAIL 004365b0 +2a    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   005dc1f0 +1a7   agree_pdb        ?GetDelayTime@CAnimationEntry@@QBEJXZ
+FAIL 005dc230 +105   split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   005dc390 +179   agree_pdb        ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ
+OK   00662a00 +16d   split_fixable    ?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z   [landed: ?GetAnimFromName@CThingCreature@@QAEPAXABVCCharString@@J@Z,?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@J@Z]
+OK   0070c050 +1a0   agree_pdb        ?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z
+OK   0070d580 +112   split_fixable    ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z   [landed: ?gd_sub@@YGHPAXHH@Z]
+OK   008d8b00 self   agree_pdb        ?AnimUpdate@CModeCrouch@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+OK   0099e900 +143   agree_pdb        ??9CCharString@@QBE_NABV0@@Z
+OK   0099eae0 +1d2   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +136   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099efb0 +1c9   split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimInit: #include "engine/CAnimInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCStealth: #include "engine/CTCStealth.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimateThing: #include "engine/CAnimateThing.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBlendPair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeCrouch: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

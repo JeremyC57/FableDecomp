@@ -1,0 +1,1 @@
+planted control: new set + a byte copy of 00aa96b0's new object; expected added duplicates = its strong definitions: 1 line(s) in strongdefs.txt (stated before the control link)

@@ -1,0 +1,2 @@
+00aaea90   RELOCATION_MATCH PASS   GetChunkDescription
+  00aaea90 RELOCATION_MATCH C3DAnimFileHelpersChunk::?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ

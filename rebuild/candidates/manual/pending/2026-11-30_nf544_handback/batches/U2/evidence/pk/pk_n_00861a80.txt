@@ -1,0 +1,14 @@
+# leaf ?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _fabsf
+EQ        EQ                 00415a10 o        pickany      7 leaf=n reach=n ?fabs@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetDelayTime@CAnimEntryLite@NAnimationEntryBodge@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetAnimateThingFlags@CAnimEntryLite@NAnimationEntryBodge@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CAnimFrameInfo@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CAnimFrameInfo@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     59 leaf=n reach=n ??0CAnimInit@@QAE@EJJJ_NKJ@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?GetFrame@CAnimateThing@@QBE?AVCAnimFrameInfo@@XZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ?GetDelayTime@CMovementSetup@CModeStandBase@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ?GetAnimFlags@CMovementSetup@CModeStandBase@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?GetBankIndex@CMovementSetup@CModeStandBase@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ?GetTimeToBlendIn@CMovementSetup@CModeStandBase@@QBEJPAVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$Max@J@@YAABJABJ0@Z

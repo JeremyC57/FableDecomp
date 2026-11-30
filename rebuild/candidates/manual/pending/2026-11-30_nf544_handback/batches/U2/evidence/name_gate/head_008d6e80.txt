@@ -1,0 +1,18 @@
+008d6e80 NCreatureMode::CModeForcePushed::AnimUpdate RELOCATION_MATCH
+FAIL 005dc230 +83    split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   005dc390 +52    agree_pdb        ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ
+FAIL 00662a00 +3d    split_fixable    ?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@J@Z   [landed: ?GetAnimFromName@CThingCreature@@QAEPAXABVCCharString@@J@Z,?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z]
+OK   0070c050 +79    agree_pdb        ?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z
+OK   0070d580 +90    split_fixable    ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z   [landed: ?gd_sub@@YGHPAXHH@Z]
+OK   008d6e80 self   agree_pdb        ?AnimUpdate@CModeForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+OK   0099eae0 +48    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +2f    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimInit: #include "engine/CAnimInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimateThing: #include "engine/CAnimateThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAnimFrameInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeForcePushed: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

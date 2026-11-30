@@ -1,0 +1,4 @@
+graded True ?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ
+leaf_raw_equal True leaf_masked_equal True 22 22
+UND ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z - new
+UND ?Method@Foo@@QAEJJ@Z head -

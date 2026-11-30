@@ -1,0 +1,20 @@
+00861a80 CModeStandBase::SetUpMovementAnim RELOCATION_MATCH
+OK   005dc1f0 +15    agree_pdb        ?GetDelayTime@CAnimationEntry@@QBEJXZ
+OK   005dc230 +157   split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   005dc390 +106   agree_pdb        ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ
+OK   0070c050 +147   agree_pdb        ?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z
+OK   0070c280 +1bf   agree_pdb        ?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z
+OK   0070d2f0 +1d8   agree_pdb        ?AddAnim@CAnimSet@@QAEXFM@Z
+OK   0070d580 +1a6   split_fixable    ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z   [landed: ?gd_sub@@YGHPAXHH@Z]
+OK   0073a690 +161   agree_pdb        ?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z
+OK   00861a80 self   agree_pdb        ?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z
+OK   0129ba3c +67    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimInit: #include "engine/CAnimInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimateThing: #include "engine/CAnimateThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CModeStandBase: #include "engine/CModeStandBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimSet: #include "engine/CAnimSet.h"
+FAIL LOCAL_CLASS CAnimFrameInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMovementSetup: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

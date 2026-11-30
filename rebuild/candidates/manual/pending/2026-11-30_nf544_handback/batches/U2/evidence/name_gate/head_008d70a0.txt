@@ -1,0 +1,21 @@
+008d70a0 CModeDragonFlyingBase::AnimUpdate RELOCATION_MATCH
+FAIL 005dc230 +7b    split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   005dc390 +4a    agree_pdb        ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ
+OK   00662a00 +3e    split_fixable    ?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z   [landed: ?GetAnimFromName@CThingCreature@@QAEPAXABVCCharString@@J@Z,?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@J@Z]
+OK   0070c050 +71    agree_pdb        ?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z
+OK   0070c280 +10a   agree_pdb        ?SetInternalAlpha@CAnimSet@@QAEXJM_N@Z
+OK   0070c4e0 +bf    agree_pdb        ?GetFirstCombinationAnimFromType@CAnimateThing@@QAEPAVCAnimSet@@J@Z
+OK   0070d580 +88    split_fixable    ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z   [landed: ?gd_sub@@YGHPAXHH@Z]
+OK   0070d780 +f4    agree_pdb        ?AddCombinationAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ_N1@Z
+FAIL 008d70a0 self   agree_unverified ?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z
+OK   0099eae0 +113   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +30    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimInit: #include "engine/CAnimInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimSet: #include "engine/CAnimSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimateThing: #include "engine/CAnimateThing.h"
+FAIL LOCAL_CLASS CBlendPair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeDragonFlyingBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

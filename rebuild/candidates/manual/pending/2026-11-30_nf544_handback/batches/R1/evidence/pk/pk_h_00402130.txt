@@ -1,0 +1,9 @@
+# leaf ?FableCheckMyDocumentsWritePermissions@@YIKABVCWideString@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ?length@char_traits_w@@SIKPBG@Z
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?size@CBasicStringW@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?data@CBasicStringW@@QBEPBGXZ
+NOADDR    NOADDR                    - -        pickany     55 leaf=n reach=n ??8@YI_NABUCBasicStringW@@PBG@Z
+NOADDR    NOADDR                    - -        pickany     99 leaf=n reach=n ??8CWideString@@QBE_NPBG@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GetString@CCharString@@QBEPBDXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?Length@CCharString@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     46 leaf=n reach=n ?CalcFromString@CCRC@@SIKABVCCharString@@@Z

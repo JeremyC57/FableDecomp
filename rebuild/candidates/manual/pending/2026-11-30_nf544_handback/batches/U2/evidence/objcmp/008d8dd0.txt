@@ -1,0 +1,4 @@
+graded True ?AnimUpdate@CModeBlock@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 196 196
+UND ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z head -
+UND ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z - new

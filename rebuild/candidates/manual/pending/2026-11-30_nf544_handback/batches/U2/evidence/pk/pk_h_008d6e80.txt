@@ -1,0 +1,3 @@
+# leaf ?AnimUpdate@CModeForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CAnimFrameInfo@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     59 leaf=n reach=n ??0CAnimInit@@QAE@EKJJ_NKJ@Z

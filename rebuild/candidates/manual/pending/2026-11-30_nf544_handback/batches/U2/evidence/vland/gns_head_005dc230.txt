@@ -1,0 +1,7 @@
+005dc230   WARN SHARED_HEADER_AVAILABLE CGame (engine/CGame.h)
+005dc230   WARN SHARED_HEADER_AVAILABLE CAnimComponentTransitionInTime (engine/CAnimComponentTransitionInTime.h)
+005dc230   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+005dc230   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+005dc230   WARN RELOC_NAME: ?g_pApplication@@3PAUCApplication@@A -> 013b86a0 labelled 'CMainGameComponent::PMainGameComponent'
+005dc230   RELOCATION_MATCH PASS   GetTimeToBlendIn
+  005dc230 RELOCATION_MATCH CAnimationEntry::?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z

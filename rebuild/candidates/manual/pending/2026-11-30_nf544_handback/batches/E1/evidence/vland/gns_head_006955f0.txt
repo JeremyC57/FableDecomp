@@ -1,0 +1,2 @@
+006955f0   RELOCATION_MATCH PASS   CActionEventExplosion
+  006955f0 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::??0CActionEventExplosion@

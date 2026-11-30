@@ -1,0 +1,4 @@
+00aa96b0 drectve EQUAL
+00aa9910 drectve EQUAL
+00aaea90 drectve EQUAL
+00aaacd0 drectve EQUAL

@@ -10681,7 +10681,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13521	nf326	004aa900	?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	closed	
 13522	acctB_b24 PRIORITY	00415530	?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ	partial	?FableGetDefaultLanguageName_00415530@@YI?AVCCharString@@XZ
 13523	acctB_b24 PRIORITY	009bc8a0	?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z	closed	
-13524	acctB_b24 PRIORITY	00402130	?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z	partial	?FableCheckMyDocumentsWritePermissions@@
+13524	acctB_b24 PRIORITY	00402130	?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z	closed	
 13525	acctB_b24 PRIORITY	00413c50	?InitialiseConsoleVariables@@YIXXZ	closed	
 13526	acctB_b24 PRIORITY	009d81e0	?DisableVTuneCollection@@YIXXZ	closed	
 13527	acctB_b24 PRIORITY	013b861b	?GLeftAlignText@@3_NA	partial	?g_bLeftAlignText@@3_NA

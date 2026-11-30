@@ -1,0 +1,12 @@
+005dc230	?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z	?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z
+00861a80	?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z	?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z
+008d6cb0	?AnimUpdate@CModeSleepBed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeSleepBed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d6e80	?AnimUpdate@CModeForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d6f20	?AnimUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d6da0	?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+00862780	?UpdateIdleAnim@CModeStandBase@@AAEXAAVCAnimateThing@@@Z	?UpdateIdleAnim@CModeStandBase@@AAEXAAVCAnimateThing@@@Z
+006929c0	?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ	?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ
+008d6ff0	?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d70a0	?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z
+008d8b00	?AnimUpdate@CModeCrouch@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeCrouch@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+008d8dd0	?AnimUpdate@CModeBlock@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	?AnimUpdate@CModeBlock@NCreatureMode@@UAEXAAVCAnimateThing@@@Z

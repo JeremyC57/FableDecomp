@@ -1,0 +1,3 @@
+  WARN leaf '?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z' matches no symbol in 00402130.obj; graded the largest function
+00402130 _global::FableCheckMyDocumentsWritePermissions LEAF_MISMATCH(?TestDirForValidFilePermissions@@YAKABVCWideString@@@Z)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?TestDirForValidFilePermissions@@YAKABVCWideString@@@Z))

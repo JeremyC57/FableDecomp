@@ -1,0 +1,7 @@
+## set 0: 18 objects, duplicates 1 
+  DUP ??0C3DMeshFileHelperPointChunk@@QAE@XZ 00aa9da0.obj 00aa9b20.obj;
+## set 1: 19 objects, duplicates 2 
+  DUP ??0C3DMeshFileHelperPointChunk@@QAE@XZ 00aa9da0.obj 00aa9b20.obj;
+  DUP ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ planted_copy.obj 00aa96b0.obj;
+## added by set 1: 1
+  NEWDUP ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ planted_copy.obj 00aa96b0.obj;

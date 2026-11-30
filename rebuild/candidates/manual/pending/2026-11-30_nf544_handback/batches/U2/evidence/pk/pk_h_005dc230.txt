@@ -1,0 +1,3 @@
+# leaf ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     23 leaf=n reach=n ?IsActive@CBulletTime@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?GetAnimationTransitionInTime@CAnimationEntry@@QBEJXZ

@@ -1,0 +1,4 @@
+graded False ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z -> ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 88 88
+DEF ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z - -> strong/code
+DEF ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z strong/code -> -

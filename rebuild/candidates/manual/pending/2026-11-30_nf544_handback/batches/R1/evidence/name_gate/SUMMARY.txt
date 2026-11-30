@@ -1,0 +1,2 @@
+0093c6d0 HEAD: NAME_GATE FAIL (11) NEW: NAME_GATE FAIL (10)
+00402130 HEAD: NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?FableCheckMyDocumentsWritePermissions@@YAKABVCWideString@@@)) NEW: NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?TestDirForValidFilePermissions@@YAKABVCWideString@@@Z))

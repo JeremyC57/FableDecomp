@@ -1,6 +1,8 @@
 #include <stdio.h>
 // NF410: links the row's object (it defines C3DAnimFileHelpersChunk::GetChunkDescription) and checks the text the row passes to CCharString(const char*, long),
 // which retail pushes from its .rdata literal ("Helpers"); the row spells that literal now instead of the baked address.
+// NF544 (2026-11-30): the row is C3DMeshFileHelpersChunk::GetChunkDescription (its PDB self, virtual, const CCharString by value): the
+//   declaration and the qualified call follow it (asserts unchanged).
 class CCharString
 {
 public:
@@ -23,16 +25,16 @@ static bool RetailTextEquals(const void* p, const char* want)
     return *s == 0;
 }
 
-class C3DAnimFileHelpersChunk
+class C3DMeshFileHelpersChunk
 {
 public:
-    CCharString GetChunkDescription() const;
+    virtual const CCharString GetChunkDescription() const;
 };
 int main(void)
 {
     {
-        C3DAnimFileHelpersChunk* chunk = 0;   // `this` is never read
-        const CCharString r = chunk->C3DAnimFileHelpersChunk::GetChunkDescription();
+        C3DMeshFileHelpersChunk* chunk = 0;   // `this` is never read
+        const CCharString r = chunk->C3DMeshFileHelpersChunk::GetChunkDescription();
         if (g_ctorCount != 1 || r.m_text != g_seenText) { printf("FAIL_00aaacd0 identity\n"); return 1; }
         if (g_seenLength != -1) { printf("FAIL_00aaacd0 length\n"); return 1; }
         if (!RetailTextEquals(g_seenText, "Helpers")) { printf("FAIL_00aaacd0 text\n"); return 1; }

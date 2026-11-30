@@ -1,0 +1,7 @@
+00695400 NCreatureAction::CActionEventTriggerParticle::CActionEventTriggerParticle RELOCATION_MATCH
+OK   00695400 self   agree_pdb        ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+OK   0099a2d0 +4     split_fixable    ??0CBaseClass@@QAE@XZ   [landed: ??0CBase@N_0099a2d0@@QAE@XZ,??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ,??0CBaseClass@NFoot008f7bd0@@QAE@XZ,??0CBaseNative@@QAE@XZ]
+OK   0099e4b0 +2b    split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   0125c0d8 +26    agree_pdb        ??_7CActionEventTriggerParticle@NCreatureAction@@6B@
+FAIL LOCAL_CLASS CActionEventTriggerParticle: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

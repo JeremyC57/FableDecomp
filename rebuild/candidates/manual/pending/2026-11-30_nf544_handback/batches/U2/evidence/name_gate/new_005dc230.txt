@@ -1,0 +1,15 @@
+005dc230 CAnimationEntry::GetTimeToBlendIn RELOCATION_MATCH
+OK   004c5fa0 +3f    split_fixable    ?GetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QBEMXZ   [landed: ?GetTimeScale@CBulletTime@@QAEMXZ]
+OK   004c9920 +1c    agree_pdb        ?IsAffectedByBulletTime@CThing@@QBE_NXZ
+OK   005dc230 self   split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   005e0280 +8     agree_pdb        ??$GetComponent@VCAnimComponentTransitionInTime@@@CAnimationEntry@@QBEXPAPBVCAnimComponentTransitionInTime@@@Z
+OK   00bfea70 +48    agree_pdb        __ftol2
+FAIL 013b86a0 +26    split_fixable    ?g_pApplication@@3PAUCApplication@@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?PMainGameComponent@CMainGameComponent@@1PAV1@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL RELOC_NAME: ?g_pApplication@@3PAUCApplication@@A -> 013b86a0 labelled 'CMainGameComponent::PMainGameComponent'
+FAIL SHARED_HEADER_AVAILABLE (row) CGame: #include "engine/CGame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentTransitionInTime: #include "engine/CAnimComponentTransitionInTime.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBulletTimeManager: #include "engine/CBulletTimeManager.h"
+FAIL LOCAL_CLASS CBulletTime: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CApplication: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

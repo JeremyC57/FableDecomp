@@ -1,0 +1,3 @@
+0093c6d0 rc=0 0093c6d0   RELOCATION_MATCH PASS   SetWhatsThatAnimation
+00402130 rc=0 00402130   RELOCATION_MATCH PASS   FableCheckMyDocumentsWritePermissions
+ALLDONE

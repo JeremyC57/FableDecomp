@@ -1,5 +1,8 @@
 // CModeDragonFlyingBase::AnimUpdate(CAnimateThing&) -- keep the dragon's FLY_LOOP main anim and FLYING_LEG_POSE combination anim playing
 // Leaf: ?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z (non-const).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D70A0, 289 bytes, `ret 4`.
 // Shape: the blend-in thing is a named re-read of ParentThing taken right after the FLY_LOOP lookup (retail loads it into
 //   the dead `this` register ebx before the CAnimInit build); the combination anim found after AddCombinationAnim is a
@@ -10,7 +13,7 @@ class CThing;
 class CAnimationEntry { public:
     long Index;                                // +0x00
     unsigned long GetAnimateThingFlags() const;      // 0x005DC390
-    long GetTimeToBlendIn(CThing* thing);      // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
@@ -70,7 +73,7 @@ void CModeDragonFlyingBase::AnimUpdate(CAnimateThing& animate)
         CCharString flyLoop("FLY_LOOP");
         CAnimationEntry* entry = const_cast<CAnimationEntry*>(reinterpret_cast<const CAnimationEntry*>(&creature->GetAnimFromName(flyLoop, 0)));
         CThingCreatureBase* parent = ParentThing;
-        animate.SetMainAnim(CAnimInit(9, 0, entry->Index, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(parent), 0);
+        animate.SetMainAnim(CAnimInit(9, 0, entry->Index, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*parent), 0);
     }
     CCharString legPose("FLYING_LEG_POSE");
     CAnimationEntry* pose = const_cast<CAnimationEntry*>(reinterpret_cast<const CAnimationEntry*>(&creature->GetAnimFromName(legPose, 0)));

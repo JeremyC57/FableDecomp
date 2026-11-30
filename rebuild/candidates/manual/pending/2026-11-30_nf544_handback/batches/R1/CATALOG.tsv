@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00402130	_global::TestDirForValidFilePermissions	_global	was _global::FableCheckMyDocumentsWritePermissions (in no name source): Ego_r.pdb / FableWin.pdb ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z, same signature, bound to 0x00402130 by the landed caller 0x00402510; NF544 R1 (item 1)

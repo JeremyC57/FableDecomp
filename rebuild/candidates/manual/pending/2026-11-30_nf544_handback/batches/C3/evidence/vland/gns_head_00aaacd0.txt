@@ -1,0 +1,4 @@
+00aaacd0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
+00aaacd0   WARN STANDIN_LEAF ?GetChunkDescription@C3DAnimFileHelpersChunk@@QBE?AVCCharString@@XZ (catalog C3DMeshFileHelpersChunk::GetChunkDescription; names another function)
+00aaacd0   RELOCATION_MATCH PASS   GetChunkDescription
+  00aaacd0 RELOCATION_MATCH C3DMeshFileHelpersChunk::GetChunkDescription

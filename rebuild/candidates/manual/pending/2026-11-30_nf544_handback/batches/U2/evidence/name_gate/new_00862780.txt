@@ -1,0 +1,47 @@
+00862780 CModeStandBase::UpdateIdleAnim RELOCATION_MATCH
+OK   004115a0 +162   split_fixable    ??8?$CBasicString@D@@QBE_NPBD@Z   [landed: ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z,?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z]
+FAIL 004365b0 +54    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00449970 +db    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   004c73d0 +100   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   005b33f4 +24c   agree_pdb        ??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+OK   005dc1f0 +224   agree_pdb        ?GetDelayTime@CAnimationEntry@@QBEJXZ
+OK   005dc230 +22d   split_fixable    ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z   [landed: ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z,?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z,?]
+OK   005dc390 +237   agree_pdb        ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ
+OK   006622a0 +1ad   agree_pdb        ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ
+OK   00662fa0 +210   split_fixable    ?GetRandomLoadedAnimFromName@CThingCreatureBase@@QBEPBVCAnimationEntry@@ABVCCharString@@_N@Z   [landed: ?GetRandomLoadedAnimFromName@CThingAICreature@@QAEPAVCAnimationEntry@@ABVCCharString@@_N@Z]
+OK   0070c050 +2d2   agree_pdb        ?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z
+OK   0070c0a0 +17    agree_pdb        ?ResetTransistionAnimationModes@CAnimateThing@@QAEXW4EAnimUpdateMode@@0@Z
+OK   0070d580 +2f1   split_fixable    ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z   [landed: ?gd_sub@@YGHPAXHH@Z]
+OK   00733100 +6a    agree_pdb        ?IsUsingUnarmedCombatIdle@CTCCombat@@QBE_NXZ
+FAIL 0073a760 +175   split_fixable    ?GetNoFramesBeforePlayingIdleAnims@CModeBase@@QAEJW4EMode@@@Z   [landed: ?GetNoFramesBeforePlayingIdleAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z]
+FAIL 0073a7d0 +c9    split_fixable    ?GetNoFramesBeforePlayingWaveAnims@CModeBase@@QAEJW4EMode@@@Z   [landed: ?GetNoFramesBeforePlayingWaveAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z]
+OK   008300d0 +a7    split_fixable    ?GetHasInformation@CThingAICreature@@QBE_NXZ   [landed: ?HasInformationFlag@CThing@@QAE_NXZ,?HasInformationFlag@CThingCreatureFlags@@QAE_NXZ]
+OK   008300f0 +b6    agree_pdb        ?GetWaveWithInformation@CThingAICreature@@QBE_NXZ
+OK   00862780 self   agree_pdb        ?UpdateIdleAnim@CModeStandBase@@AAEXAAVCAnimateThing@@@Z
+OK   0099e4b0 +25    split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   0099e900 +274   agree_pdb        ??9CCharString@@QBE_NABV0@@Z
+OK   0099e960 +1de   split_fixable    ??9CCharString@@QBE_NPBD@Z   [landed: ??9CCharStringCmp@@QBE_NPBD@Z,??9CCharStringMethods@@QBE_NPBD@Z,?check@Str@@QAEDH@Z]
+OK   0099eae0 +1a6   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +18f   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099efb0 +19d   split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   0099efe0 +138   split_fixable    ??4CCharString@@QAEABV0@PBD@Z   [landed: ?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z,?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z,?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z]
+OK   00a01b50 +e3    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   013b86a0 +d3    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL RELOC_NAME: ?GetHasInformation@CThingAICreature@@QBE_NXZ -> 008300d0 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+FAIL RELOC_NAME: ?GetWaveWithInformation@CThingAICreature@@QBE_NXZ -> 008300f0 labelled 'CTCPhysicsStandard::CanCollideWithLandscape'
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCombat: #include "engine/CTCCombat.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimateThing: #include "engine/CAnimateThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CModeStandBase: #include "engine/CModeStandBase.h"
+FAIL LOCAL_CLASS CBasicString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (20)

@@ -1194,12 +1194,8 @@ T3	signature	C3DSkeletalMorph	1	1	engine/C3DSkeletalMorph.h	00a45260
 T3	signature	CAIFilter_ShouldStillBeWorkingInWarehouse	1	1	engine/CAIFilter_ShouldStillBeWorkingInWarehouse.h	00944470
 T3	signature	CAIStateGroup_MoveGoodsBase	1	2	engine/CAIStateGroup_MoveGoodsBase.h	00915890
 T3	signature	CAIStateGroup_OpinionReactionRoot	1	1	engine/CAIStateGroup_OpinionReactionRoot.h	00984a20
-T3	signature	CAIStateGroup_StealthSeekEnemy	1	1	engine/CAIStateGroup_StealthSeekEnemy.h	0093c6d0
 T3	signature	CAIStateGroup_UsesSeat	1	2	engine/CAIStateGroup_UsesSeat.h	009387c0
 T3	signature	CANavQuadTreeNode	1	1	engine/CANavQuadTreeNode.h	00a763f0
-T3	signature	CActionEventAddObject	1	1		00695690
-T3	signature	CActionEventExplosion	1	1		006955f0
-T3	signature	CActionEventTriggerParticle	1	1		00695400
 T3	signature	CActionInputControl	1	1	engine/CActionInputControl.h	0040ed10
 T3	signature	CActionTalkBase	1	1		00713010
 T3	signature	CAnimSet	1	2	engine/CAnimSet.h	0070d030
@@ -1427,9 +1423,9 @@ T3	other	map	17	32		00430345 00453554 004c6e00 004dd470 004df81d 004df8e9 004df9
 T3	other	sort_heap	17	17		00624fc0 0067f040 006ba830 006bf0e0 007a3b60 007fa980 0080b9f0 008182e0 0086c950 009b8ca0 009e7950 00a466f0 00a83600 00bee990 00bef350 00cb6f10 00cbc580
 T3	other	CThingCreatureBase	13	28	engine/CThingCreatureBase.h	00661a60 00661cc0 00661e70 00661ec0 00661ed0 00661ff0 00662170 006621a0 006625c0 006625e0 00662600 00665190 00666d10
 T3	other	CThing	12	29	engine/CThing.h	0048bc40 004c74f0 004c7770 004c7820 004c7930 004c79a0 004c7a70 004c7a80 004c7aa0 004c7d90 004c7e10 004c9030
-T3	other	(none)	11	18		00401296 004012bc 0040135c 00401400 00402130 004038c0 0041e61b 00698a30 008c9a40 00961ab0 00bfeed8
 T3	other	CTCInventoryTrade	11	12	engine/CTCInventoryTrade.h	0042cd3e 0042cd61 004d3075 0059b6bc 0059b6c2 0059b6c8 0059b6ce 0059b6d4 0059b6da 0059d9ad 005ac0ee
 T3	other	CUserProfileManager	11	11	engine/CUserProfileManager.h	00406770 004067b0 00406880 00407360 004075b0 00408360 00548570 00548670 005486b0 005486d0 005486f0
+T3	other	(none)	10	17		00401296 004012bc 0040135c 00401400 004038c0 0041e61b 00698a30 008c9a40 00961ab0 00bfeed8
 T3	other	list	10	26		004046b0 0042b636 0042b677 004ba4e0 004db5bb 00655a2e 0065617d 008f9f50 0090b8e0 00a37940
 T3	other	CArray	9	13	engine/CArray.h	00410f30 004d18e0 006fd0b0 007ca160 009e7c70 00a73ae0 00ad5ce0 00ae83d0 00af7210
 T3	other	CParticleEmitter	9	12	engine/CParticleEmitter.h	00aecf90 00aed020 00aed050 00aed1b0 00aed220 00aedca0 00aedcd0 00af0610 00af0650
@@ -1505,7 +1501,6 @@ T3	other	C3DMeshInfo	2	4	engine/C3DMeshInfo.h	00a24a70 00a25e70
 T3	other	CAIStateGroup_MinionReactToCrime	2	4	engine/CAIStateGroup_MinionReactToCrime.h	008fe094 00958c00
 T3	other	CASuspendableProcess	2	2	engine/CASuspendableProcess.h	00a44610 00a4b200
 T3	other	CActiveQuest	2	2		004b0310 004b9b90
-T3	other	CAnimationEntry	2	6	engine/CAnimationEntry.h	00471954 005dc230
 T3	other	CBankFileAsyncData	2	5	engine/CBankFileAsyncData.h	009d5630 009d68a0
 T3	other	CBasicString	2	6		009a0390 009a0590
 T3	other	CCombatAbilityData	2	7	engine/CCombatAbilityData.h	0044c3ee 00453f18
@@ -1618,6 +1613,7 @@ T3	other	CActionPlayCombatAnimation	1	1		00903590
 T3	other	CActionTurnToFacePosition	1	1		007185d0
 T3	other	CAnimFilterOfGroup	1	3	engine/CAnimFilterOfGroup.h	00739db0
 T3	other	CAnimatedBlock	1	1		00a8eb10
+T3	other	CAnimationEntry	1	1	engine/CAnimationEntry.h	00471954
 T3	other	CAnimationSet	1	2	engine/CAnimationSet.h	00461f3b
 T3	other	CBS_Teacher	1	1		00e57530
 T3	other	CBankFileAsync	1	2	engine/CBankFileAsync.h	009d67e0
@@ -7051,8 +7047,6 @@ T3	emit ?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z	C00a76290	1	1		00a
 T3	emit ?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z	C00b23380	1	1		00b23380
 T3	emit ?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z	C00b23390	1	1		00b23390
 T3	emit ?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTr	C00be8db0	1	1		00be8db0
-T3	emit ?GetChunkDescription@C3DMeshFileHelpersChunk@@UBE?BVCCharString@@XZ	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aaacd0
-T3	emit ?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aaea90
 T3	emit ??_GC3DAnimFileRootChunk@@UAEPAXI@Z	C3DAnimFileRootChunk	1	1	engine/C3DAnimFileRootChunk.h	00a9a2e0
 T3	emit ?GetChunkInfo@C3DAnimFileSequenceChunk@@UBE?BVCCharString@@XZ	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf5b0
 T3	emit ??_EC3DAnimFileSequenceChunk@@UAEPAXI@Z	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aafff0
@@ -7069,14 +7063,12 @@ T3	emit ?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ	C3
 T3	emit ??_GC3DMeshFileClothChunk@@UAEPAXI@Z	C3DMeshFileClothChunk	1	1	engine/C3DMeshFileClothChunk.h	00ac69d0
 T3	emit ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	C3DMeshFileConvexVolumeChunk	1	2	engine/C3DMeshFileConvexVolumeChunk.h	00aa9ad0
 T3	emit ?CreateNewInstance@C3DMeshFileConvexVolumeChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileConvexVolumeChunkFactory	1	1		00aaaa60
-T3	emit ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ	C3DMeshFileDummyObjectChunk	1	1	engine/C3DMeshFileDummyObjectChunk.h	00aa9910
 T3	emit ??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z	C3DMeshFileDummyObjectChunk	1	1	engine/C3DMeshFileDummyObjectChunk.h	00aab1a0
 T3	emit ?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileDummyObjectChunkFactory	1	1		00aaa0c0
 T3	emit ?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	C3DMeshFileEngineMaterialChunk	1	2	engine/C3DMeshFileEngineMaterialChunk.h	00ac51d0
 T3	emit ?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileEngineMaterialChunkFactory	1	1		00ac6180
 T3	emit ?GetChunkInfo@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ	C3DMeshFileGroupChunk	1	1	engine/C3DMeshFileGroupChunk.h	00abae50
 T3	emit ?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileGroupChunkFactory	1	1		00abc6e0
-T3	emit ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ	C3DMeshFileHelperPointChunk	1	2	engine/C3DMeshFileHelperPointChunk.h	00aa96b0
 T3	emit ?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileHelperPointChunk	1	1	engine/C3DMeshFileHelperPointChunk.h	00aa9da0
 T3	emit ?CreateNewInstance@C3DMeshFileMapChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileMapChunkFactory	1	1		00abffb0
 T3	emit ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	C3DMeshFileMaterialChunk	1	2	engine/C3DMeshFileMaterialChunk.h	00abfbf0

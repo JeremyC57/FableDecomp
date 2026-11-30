@@ -1,0 +1,4 @@
+graded True ?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 289 289
+UND ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z head -
+UND ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z - new

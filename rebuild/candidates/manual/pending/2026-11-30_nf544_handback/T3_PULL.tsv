@@ -1,0 +1,6 @@
+line	source	target	row	action	note
+1050	nf305	0x00662FA0	0x008D6DA0 (U2)	pull_restore	reason text only (not t3_mentions columns 2 / 3); the 0x00662FA0 call pair is unchanged HEAD v new
+1060	nf306	0x005E0280	0x005DC230 (U2)	pull_restore	reason text only; the drectve-unit binder: .drectve equal HEAD v new and the 0x005E0280 call pair unchanged
+1199	nf311	0x0093C4E0	0x0093C6D0 (R1)	pull_restore	reason text only; the IsStillRunnable call keeps its landed spelling (const_cast), pair unchanged
+1362	nf309	0x0073A760	0x00862780 (U2)	pull_restore	reason text only; pair unchanged
+1363	nf309	0x0073A7D0	0x00862780 (U2)	pull_restore	reason text only; pair unchanged

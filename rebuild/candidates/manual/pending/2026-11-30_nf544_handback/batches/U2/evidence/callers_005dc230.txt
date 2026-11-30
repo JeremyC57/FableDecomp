@@ -1,0 +1,23 @@
+# Retail call sites of 0x005DC230 (objdump of Fable.exe, call/jmp 0x5dc230) -> the containing tracked row (base1 rec):
+# 18 of 20 sites sit in landed rows: the 11 U2 binders + 0x00665860, 0x00753630, 0x008619C0, 0x008D6AC0 (all four already emit the ABV PDB spelling: census).
+# 0x008E9C2D / 0x008EA162 sit past 0x008E9B60's 16 bytes, in an unlanded function from 0x008E9B70 (no landed source in 0x008E9B70..0x008EA200; no ret before them): no landed binder.
+665b1d
+665ba1
+6929cf
+753810
+861a59
+861bd6
+8629ac
+862a61
+8d6be0
+8d6d16
+8d6e16
+8d6f02
+8d6f9a
+8d7085
+8d711a
+8d8c04
+8d8caf
+8d8e79
+8e9c2d
+8ea162

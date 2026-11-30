@@ -1,0 +1,6 @@
+006929c0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006929c0   WARN GENERIC_STRUCT module=CCreatureActionBase (use engine/CCreatureActionBase.h)
+006929c0   WARN GENERIC_STRUCT module=CCreatureActionBase (use engine/CCreatureActionBase.h)
+006929c0   WARN RELOC_NAME: ?Method@Foo@@QAEJJ@Z -> 005dc230 labelled 'CAnimationEntry::GetTimeToBlendIn'
+006929c0   RELOCATION_MATCH PASS   GetAnimationTransitionInTime
+  006929c0 RELOCATION_MATCH CCreatureActionBase::?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ

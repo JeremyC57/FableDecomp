@@ -1,0 +1,4 @@
+00aa96b0	?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ
+00aa9910	?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?AVCCharString@@XZ	?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ
+00aaea90	?GetChunkDescription@C3DAnimFileHelpersChunk@@QBE?AVCCharString@@XZ	?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ
+00aaacd0	?GetChunkDescription@C3DAnimFileHelpersChunk@@QBE?AVCCharString@@XZ	?GetChunkDescription@C3DMeshFileHelpersChunk@@UBE?BVCCharString@@XZ

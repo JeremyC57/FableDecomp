@@ -1,0 +1,6 @@
+## set 0: 18 objects, duplicates 2 
+  DUP ??0C3DMeshFileHelperPointChunk@@QAE@XZ 00aa9da0.obj 00aa9b20.obj;
+  DUP ?GetChunkDescription@C3DAnimFileHelpersChunk@@QBE?AVCCharString@@XZ 00aaacd0.obj 00aaea90.obj;
+## set 1: 18 objects, duplicates 1 
+  DUP ??0C3DMeshFileHelperPointChunk@@QAE@XZ 00aa9da0.obj 00aa9b20.obj;
+## added by set 1: 0

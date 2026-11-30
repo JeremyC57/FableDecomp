@@ -1,5 +1,8 @@
 // CModeStandBase::SetUpMovementAnim(CAnimateThing& animate, EExistingAnimStatus status, float speed, const CMovementSetup& from, const CMovementSetup& to) const -- blend between the two movement anims by where the speed falls between their maximum speeds: when the pair is already playing (and new anims are not forced) re-weight both layers; otherwise start `from` as the main anim (keeping the current frame unless the existing anim is the same pair on a non-finished state) and add `to` as the weighted blend
 // Leaf: ?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z.
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00861A80, 0x1E6 bytes (padded to 496), `ret 14h`. PDB name
 //   ?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z (private; the
@@ -28,7 +31,7 @@ class CAnimationEntry { public:
     long BankIndex;                                 // +0x00
     long GetDelayTime() const;                      // 0x005DC1F0
     unsigned long GetAnimateThingFlags() const;     // 0x005DC390
-    long GetTimeToBlendIn(CThing* thing) const;     // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 // NF192 (q6370): CAnimEntryLite from the shared engine/NAnimationEntryBodge_CAnimEntryLite.h (FABLE_RETAIL_CANIMENTRYLITE_INLINE_ACCESSORS:
 //   the two accessors inline, as this TU expands them); its GetTimeToBlendIn(const CThing&) 0x0073A690 is the Ego_r.pdb 0x00751040 /
@@ -80,7 +83,7 @@ public:
         long GetBankIndex() const { return PAnimEntry ? PAnimEntry->BankIndex : PAnimEntryLite->BankIndex; }
         long GetTimeToBlendIn(CThing* thing) const
         {
-            return PAnimEntry ? PAnimEntry->GetTimeToBlendIn(thing) : PAnimEntryLite->GetTimeToBlendIn(*thing);
+            return PAnimEntry ? PAnimEntry->GetTimeToBlendIn(*thing) : PAnimEntryLite->GetTimeToBlendIn(*thing);
         }
     };
     void*         _vptr;                            // +0x00

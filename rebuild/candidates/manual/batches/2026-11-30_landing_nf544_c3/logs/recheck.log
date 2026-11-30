@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00aa96b0   RELOCATION_MATCH PASS   GetChunkInfo
+00aa9910   RELOCATION_MATCH PASS   GetChunkInfo
+00aaacd0   RELOCATION_MATCH PASS   GetChunkDescription
+00aaea90   RELOCATION_MATCH PASS   GetChunkDescription
+
+WINS: 4
+  00aa96b0 RELOCATION_MATCH C3DMeshFileHelperPointChunk::?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ
+  00aa9910 RELOCATION_MATCH C3DMeshFileDummyObjectChunk::?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ
+  00aaacd0 RELOCATION_MATCH C3DMeshFileHelpersChunk::?GetChunkDescription@C3DMeshFileHelpersChunk@@UBE?BVCCharString@@XZ
+  00aaea90 RELOCATION_MATCH C3DAnimFileHelpersChunk::?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ

@@ -1,0 +1,2 @@
+0093c6d0.obj GAINED ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z 0093c6d0:binding
+00402130.obj GAINED ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z 00402130:binding

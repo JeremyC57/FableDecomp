@@ -1,0 +1,3 @@
+00aaea90   WARN SHARED_HEADER_AVAILABLE C3DAnimFileHelpersChunk (engine/C3DAnimFileHelpersChunk.h)
+00aaea90   RELOCATION_MATCH PASS   GetChunkDescription
+  00aaea90 RELOCATION_MATCH C3DAnimFileHelpersChunk::GetChunkDescription

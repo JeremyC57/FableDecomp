@@ -1,0 +1,5 @@
+00aa96b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileChunk (engine/CChunkedFileChunk.h)
+00aa96b0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa96b0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelperPointChunk (engine/C3DMeshFileHelperPointChunk.h)
+00aa96b0   RELOCATION_MATCH PASS   GetChunkInfo
+  00aa96b0 RELOCATION_MATCH C3DMeshFileHelperPointChunk::?GetChunkInfo@C3DMeshFileHelperPointChunk

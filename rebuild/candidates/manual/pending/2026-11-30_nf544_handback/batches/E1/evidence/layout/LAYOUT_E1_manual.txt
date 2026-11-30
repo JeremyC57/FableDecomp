@@ -1,0 +1,45 @@
+== 00695690 CActionEventAddObject HEAD v new: SAME_OFFSETS
+           0 | struct NCreatureAction::CActionEventAddObject	           0 | struct NCreatureAction::CActionEventAddObject
+           0 |   struct NCreatureAction::CActionEventBase (primary base)	           0 |   struct NCreatureAction::CActionEventBase (primary base)
+           0 |     class CBaseClass (primary base)	           0 |     class CBaseClass (primary base)
+           0 |       (CBaseClass vftable pointer)	           0 |       (CBaseClass vftable pointer)
+           4 |     _Bool m_bTriggered	           4 |     _Bool m_bTriggered
+           8 |     long m_a	           8 |     long m_a
+          12 |     long m_b	          12 |     CThingCreatureBase * m_b
+          16 |     long m_c	          16 |     CGameCameraManager * m_c
+          20 |   class CCharString m_name	          20 |   class CCharString m_name
+          20 |     CCharStringData * storage_	          20 |     CCharStringData * storage_
+          24 |   class CCharString m_param	          24 |   class CCharString m_param
+          24 |     CCharStringData * storage_	          24 |     CCharStringData * storage_
+          28 |   _Bool m_flag	          28 |   _Bool m_flag
+             | [sizeof=32, align=4,	             | [sizeof=32, align=4,
+== 00695400 CActionEventTriggerParticle HEAD v new: SAME_OFFSETS
+           0 | struct NCreatureAction::CActionEventTriggerParticle	           0 | struct NCreatureAction::CActionEventTriggerParticle
+           0 |   struct NCreatureAction::CActionEventBase (primary base)	           0 |   struct NCreatureAction::CActionEventBase (primary base)
+           0 |     class CBaseClass (primary base)	           0 |     class CBaseClass (primary base)
+           0 |       (CBaseClass vftable pointer)	           0 |       (CBaseClass vftable pointer)
+           4 |     _Bool m_bTriggered	           4 |     _Bool m_bTriggered
+           8 |     long m_a	           8 |     long m_a
+          12 |     long m_b	          12 |     CThingCreatureBase * m_b
+          16 |     long m_c	          16 |     CGameCameraManager * m_c
+          20 |   long m_d	          20 |   long m_d
+          24 |   class CCharString m_name	          24 |   class CCharString m_name
+          24 |     CCharStringData * storage_	          24 |     CCharStringData * storage_
+          28 |   class CCharString m_param	          28 |   class CCharString m_param
+          28 |     CCharStringData * storage_	          28 |     CCharStringData * storage_
+          32 |   _Bool m_flag0	          32 |   _Bool m_flag0
+== 006955f0 CActionEventExplosion HEAD v new: SAME_OFFSETS
+           0 | struct NCreatureAction::CActionEventExplosion	           0 | struct NCreatureAction::CActionEventExplosion
+           0 |   struct NCreatureAction::CActionEventBase (primary base)	           0 |   struct NCreatureAction::CActionEventBase (primary base)
+           0 |     class CBaseClass (primary base)	           0 |     class CBaseClass (primary base)
+           0 |       (CBaseClass vftable pointer)	           0 |       (CBaseClass vftable pointer)
+           4 |     _Bool m_bTriggered	           4 |     _Bool m_bTriggered
+           8 |     long m_actionId	           8 |     long m_actionId
+          12 |     long m_eventType	          12 |     CThingCreatureBase * m_eventType
+          16 |     long m_param	          16 |     CGameCameraManager * m_param
+          20 |   class CCharString m_name	          20 |   class CCharString m_name
+          20 |     void * m_pStringData	          20 |     void * m_pStringData
+          24 |   long m_index	          24 |   long m_index
+          28 |   _Bool m_flag1c	          28 |   _Bool m_flag1c
+          29 |   _Bool m_flag1d	          29 |   _Bool m_flag1d
+             | [sizeof=32, align=4,	             | [sizeof=32, align=4,

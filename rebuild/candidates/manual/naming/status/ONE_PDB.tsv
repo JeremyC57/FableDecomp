@@ -1818,6 +1818,9 @@ address	set	witnessed_by_other_row	symbol
 00692270	fablewin	n	??0CActionEventAddObject@NCreatureAction@@QAE@XZ
 006922c0	fablewin	n	??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ
 00692370	fablewin	n	?GetType@CEventCutSceneAnimEvent@NEntityEvents@@UBE?AW4EEventType@2@XZ
+00695400	fablewin	y	??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+006955f0	fablewin	y	??0CActionEventExplosion@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+00695690	fablewin	y	??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
 00695f40	fablewin	n	??1?$pair@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@QAE@XZ
 006961f0	fablewin	y	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
 006966d0	fablewin	n	??$_Destroy@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@0@@Z
@@ -4273,6 +4276,7 @@ address	set	witnessed_by_other_row	symbol
 00aa3c50	fablewin	n	?BlendWith@C3DKeyframe@@QAEXABV1@M@Z
 00aa4310	fablewin	y	?DeleteData@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@SIXPAX@Z
 00aa7320	fablewin	n	??1C3DMeshFileXUVTangentChunk@@UAE@XZ
+00aaacd0	fablewin	n	?GetChunkDescription@C3DMeshFileHelpersChunk@@UBE?BVCCharString@@XZ
 00aaaf50	fablewin	y	??$fill@PAVCPlane@@V1@@std@@YIXPAVCPlane@@0ABV1@@Z
 00aadd80	fablewin	y	??0?$vector@FV?$allocator@F@std@@@std@@QAE@I@Z
 00aade80	fablewin	y	??4?$vector@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z

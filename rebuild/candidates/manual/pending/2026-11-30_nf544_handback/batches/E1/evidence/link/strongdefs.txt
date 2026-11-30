@@ -1,0 +1,1 @@
+planted_copy.obj 1 ??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z

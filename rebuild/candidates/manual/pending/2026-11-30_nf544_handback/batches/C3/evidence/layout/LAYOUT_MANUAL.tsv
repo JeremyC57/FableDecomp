@@ -1,0 +1,5 @@
+address	class	field	head_offset	new_offset	sizeof_head	sizeof_new	note
+00aa96b0	C3DMeshFileHelperPointChunk	Position / SubMeshIndex / BoneIndex / Name	44 / 56 / 60 / 64	44 / 56 / 60 / 64	68	68	the fields the body reads; FIELD_MOVED is the base chain only (row-local C3DMeshFileChunk -> the header CChunkedFileSuperChunk, same 0x2c base)
+00aa9910	C3DMeshFileDummyObjectChunk	base GetChunkInfo + Direction	68	68	132	132	same
+00aaea90	C3DAnimFileHelpersChunk	(none read)	-	-	-	-	this unused (the row-local model was a 1-byte dummy)
+00aaacd0	C3DMeshFileHelpersChunk	(none read)	-	-	-	-	this unused; the old row-local class name no longer exists in the new source (NO_DUMP)

@@ -6,6 +6,9 @@
 //   special idle (type 0x19) over a subtle pose when it is not already looping, else (re)start the pose idle (type 6) when
 //   it changed or nothing loops; remember the pose idle name
 // Leaf: ?UpdateIdleAnim@CModeStandBase@@AAEXAAVCAnimateThing@@@Z
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QBEJPBVCThing@@@Z.
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -116,7 +119,7 @@ class CAnimationEntry { public:
     // NF113 (PRIORITY q6390): respelled in place to Ego_r.pdb 0x0063BE20 / FableWin.pdb 0x01FA0DA0 ?GetDelayTime@CAnimationEntry@@QBEJXZ
     //   (const; the body returns the delay-time component's Delay); was GetAnimationTransitionInTime, found in no name source.
     long GetDelayTime() const;          // 0x005DC1F0
-    long GetTimeToBlendIn(const CThing* thing) const;   // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;   // 0x005DC230
 };
 
 class CThingCreatureBase : public CThing { public:
@@ -251,7 +254,7 @@ void CModeStandBase::UpdateIdleAnim(CAnimateThing& anim)
             if (entry) {
                 CThing* thing = ParentThing;
                 anim.SetMainAnim(CAnimInit(0x19, 0, entry->AnimIndex, ANIM_UPDATE_FROM_SPEED, false, entry->GetAnimateThingFlags(), 100),
-                                 entry->GetTimeToBlendIn(thing), entry->GetDelayTime());
+                                 entry->GetTimeToBlendIn(*thing), entry->GetDelayTime());
             }
         } else if (poseName != ""
                    && (poseName != PoseAnimName || anim.AnimsBegin == anim.AnimsEnd || (anim.CurrentAnimFlags & 3)
@@ -262,7 +265,7 @@ void CModeStandBase::UpdateIdleAnim(CAnimateThing& anim)
                 unsigned long flags = entry->GetAnimateThingFlags();
                 CAnimInit init;
                 init.Init((unsigned char)(6), 0, entry->AnimIndex, ANIM_UPDATE_FROM_SPEED, false, flags, 100);
-                anim.SetMainAnim(init, entry->GetTimeToBlendIn(thing), entry->GetDelayTime());
+                anim.SetMainAnim(init, entry->GetTimeToBlendIn(*thing), entry->GetDelayTime());
             }
         }
     }

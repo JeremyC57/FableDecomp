@@ -1,5 +1,8 @@
 // NCreatureMode::CModeConversation::AnimUpdate(CAnimateThing&) -- while the creature is idle (no action), keep a conversation idle playing: unless the idle animation (type 0x1c) is already looping and no reset was asked for, start a random loaded "ST_IDLE" animation (blend-in at least 7 frames when switching from another type)
 // Leaf: ?AnimUpdate@CModeConversation@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z (non-const).
 // Retry 10: RELOCATION_MATCH -- `CThing* thing = ParentThing;` local for GetTimeToBlendIn plus the CAnimInit as a temporary argument of SetMainAnim.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6DA0, 220 bytes (`ret 4`).
 // Callees: CThingCreatureBase::IsPerformingAnyAction 0x006622A0, GetRandomLoadedAnimFromName(const CCharString&, bool) 0x00662FA0;
@@ -55,7 +58,7 @@ class CAnimationEntry { public:
     // NF113 (PRIORITY q6390): respelled in place to Ego_r.pdb 0x0063BE20 / FableWin.pdb 0x01FA0DA0 ?GetDelayTime@CAnimationEntry@@QBEJXZ
     //   (const; the body returns the delay-time component's Delay); was GetAnimationTransitionInTime, found in no name source.
     long GetDelayTime() const;   // 0x005DC1F0
-    long GetTimeToBlendIn(CThing* thing);  // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 
 class CAnimateThing { public:
@@ -107,7 +110,7 @@ void CModeConversation::AnimUpdate(CAnimateThing& animate)
     }
     if (entry) {
         CThing* thing = ParentThing;
-        long blendIn = entry->GetTimeToBlendIn(thing);
+        long blendIn = entry->GetTimeToBlendIn(*thing);
         if (animate.CurrentAnimType != 0x1c && blendIn < 7)
             blendIn = 7;
         animate.SetMainAnim(CAnimInit(0x1c, 0, entry->AnimIndex, 1, false, entry->GetAnimateThingFlags(), 100), blendIn, entry->GetDelayTime());

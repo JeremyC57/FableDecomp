@@ -1,6 +1,9 @@
 // NCreatureMode::CModeBlock::AnimUpdate(CAnimateThing&) -- while the creature is idle (no action), keep its main animation on the combat component's blocking animation: unless the block animation (type 0x1a) is already playing, start it with the entry's blend timings
 // Grade: RELOCATION_MATCH -- the CAnimInit is a temporary built in the SetMainAnim call (not a named local): VC then takes AnimIndex into edx and re-forms &init in eax after the two time pushes, like retail
 // Leaf: AnimUpdate
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QAEJPAVCThing@@@Z (non-const).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D8DD0, 194 bytes (`ret 4`; vtable 0x01267C3C slot 2).
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x004365B0 (the const instantiation: inlined const GetInterface,
@@ -55,7 +58,7 @@ class CAnimationEntry { public:
     // NF113 (PRIORITY q6390): respelled in place to Ego_r.pdb 0x0063BE20 / FableWin.pdb 0x01FA0DA0 ?GetDelayTime@CAnimationEntry@@QBEJXZ
     //   (const; the body returns the delay-time component's Delay); was GetAnimationTransitionInTime, found in no name source.
     long GetDelayTime() const;   // 0x005DC1F0
-    long GetTimeToBlendIn(CThing* thing);  // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 
 class CTCCombat { public:                         // interface type 0x30
@@ -94,7 +97,7 @@ void CModeBlock::AnimUpdate(CAnimateThing& animate)
                 return;
             CAnimationEntry* entry = combat->GetBlockingAnimationEntry();
             CThing* thing = ParentThing;
-            animate.SetMainAnim(CAnimInit(0x1a, 0, entry->AnimIndex, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(thing), entry->GetDelayTime());
+            animate.SetMainAnim(CAnimInit(0x1a, 0, entry->AnimIndex, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*thing), entry->GetDelayTime());
         }
     }
 }

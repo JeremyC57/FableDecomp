@@ -1,0 +1,3 @@
+address	class	verdict	detail
+0093c6d0	CAIStateGroup_StealthSeekEnemy	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 40; vfptr [('CAIStateGroupBase/CBaseClass', 0)] -> [('CAIStateGroupBase/CBaseClass', 0)]
+00402130		NO_DUMP	head ['/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF544/work/lay_R1/_lay490_00402130_head.cpp:121:39: error: expected expression'] / new ['/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF544/work/lay_R1/_lay490_00402130_new.cpp:124:39: error: expected expression']

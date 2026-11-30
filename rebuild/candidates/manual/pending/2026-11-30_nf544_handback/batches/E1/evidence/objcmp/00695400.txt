@@ -1,0 +1,6 @@
+graded False ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JJJ@Z -> ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+leaf_raw_equal True leaf_masked_equal True 65 65
+DEF ??0CActionEventBase@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z - -> pickany/code
+DEF ??0CActionEventBase@NCreatureAction@@QAE@JJJ@Z pickany/code -> -
+DEF ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z - -> strong/code
+DEF ??0CActionEventTriggerParticle@NCreatureAction@@QAE@JJJ@Z strong/code -> -

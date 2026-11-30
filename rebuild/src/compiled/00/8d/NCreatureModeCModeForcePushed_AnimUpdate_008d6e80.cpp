@@ -1,6 +1,9 @@
 // NCreatureMode::CModeForcePushed::AnimUpdate(CAnimateThing&) -- unless the force-pushed animation (type 0x1d) is playing and unfinished, start "ST_IDLE" as the main animation (type 0x1d, looping, priority 100) with the entry's blend-in time
 // Retry 10: RELOCATION_MATCH -- the CAnimInit is a temporary passed straight to SetMainAnim (a named local colours BankIndex into a callee-saved register and hoists the load).
 // Leaf: AnimUpdate
+// Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
+//   ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6E80 (`ret 4`).
 // Callees: CCharString(const char*, long) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0, CThingCreatureBase::GetAnimFromName
 // (const CCharString&, long) @ 0x00662A00, CAnimationEntry::GetAnimateThingFlags @ 0x005DC390 / GetTimeToBlendIn
@@ -24,7 +27,7 @@ class CAnimationEntry { public:                   // Ego_r.pdb CAnimationEntry (
     long BankIndex;                        // +0
     unsigned char _rest[0xc];              // AnimName, GroupName, Components
     unsigned long GetAnimateThingFlags() const;        // 0x005DC390
-    long GetTimeToBlendIn(CThing* thing) const;        // 0x005DC230
+    long GetTimeToBlendIn(const CThing& thing) const;  // 0x005DC230
 };
 
 class CAnimFrameInfo { public:                    // 8 bytes, zeroed by its inline constructor
@@ -90,7 +93,7 @@ void CModeForcePushed::AnimUpdate(CAnimateThing& anim)
             entry = parent->GetAnimFromName(name, 0L);
         }
         CThing* thing = (CThing*)ParentThing;
-        anim.SetMainAnim(CAnimInit(0x1d, 0, entry->BankIndex, 1, true, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(thing), 0);
+        anim.SetMainAnim(CAnimInit(0x1d, 0, entry->BankIndex, 1, true, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*thing), 0);
     }
 }
 

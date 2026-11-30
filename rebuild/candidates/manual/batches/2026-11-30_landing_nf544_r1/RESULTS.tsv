@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0093c6d0	ACCEPT	?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@QAEXPAVCTCPerceiveThing@@@Z	?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	NF544 R1 (item 1, NF541's unprobed screen pass): row-local respell to the PDB self
+00402130	ACCEPT	?FableCheckMyDocumentsWritePermissions@@YIKABVCWideString@@@Z	?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z	NF544 R1 (item 1, NF541's unprobed screen pass): row-local respell to the PDB self; identity: Ego_r GFMain 0x004026E0 calls TestDirForValidFilePermissions 0x004022C0 three times, retail GFMain 0x00402510 (agree_pdb) calls 0x00402130 three times (NF542-2 call-target kind), and 0x00402510 binds the name here

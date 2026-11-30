@@ -1,0 +1,6 @@
+# leaf ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CSoundPair@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroup_StealthSeekEnemy@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CCreatureAction_PlayAnimation@@UAE@XZ

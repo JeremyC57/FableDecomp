@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+0093c6d0	?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	RELOCATION_MATCH	?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	0093c6d0 | ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@QAEXPAVCTCPerceiveThing@@@Z | RELOCATION_MATCH | CAIStateGroup_StealthSeekEnemy::SetWhatsThatAnimation
+00402130	?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z	DIFFER(391v372)	?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z	00402130 | ?FableCheckMyDocumentsWritePermissions@@YIKABVCWideString@@@Z | DIFFER(391v372) | _global::FableCheckMyDocumentsWritePermissions
