@@ -20,6 +20,11 @@ namespace NPlayerGui {
 class CDrawMeleeActionButtonEffects : public CDrawBase {
 public:
     void SetFlourishEffect(long effect) { FlourishEffect = effect; }
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24
+    // HP24 opt-in: the ctor, Ego_r.pdb / FableWin.pdb ??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@
+    // NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z, retail 0x00654258 (CPlayerGui::CPlayerGui 0x0043B570 calls it at 0x0043C24A). Declaration only.
+    CDrawMeleeActionButtonEffects(CPlayerGui& playerGui, std::vector<CDrawBase*>& illustrators);   // 0x00654258
+#endif
 private:
     std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> > Effects;   // +0x28
     long FlashTimer;                                                       // +0x34
@@ -31,4 +36,13 @@ private:
 #endif
 };
 }
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24
+// HP24 opt-in (2026-11-30; rows 0x004420D0 / 0x00443010 define it first): retail sizeof 0x48. CPlayerGui::CPlayerGui 0x0043B570 news
+// 0x48 bytes (`push 48h ; call operator new` at 0x0043C232) for the ctor 0x00654258; Ego_r.pdb 80 less the two 16 -> 12-byte STLport
+// vectors (CDrawBase::PrimitiveHandles, Effects). PMeleeAbilityDef (+0x44) is a member only on the retail def model.
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#error FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24 needs FABLE_RETAIL_DEF_CLASS_BASE (PMeleeAbilityDef +0x44)
+#endif
+FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawMeleeActionButtonEffects) == 0x48);
+#endif
 #endif

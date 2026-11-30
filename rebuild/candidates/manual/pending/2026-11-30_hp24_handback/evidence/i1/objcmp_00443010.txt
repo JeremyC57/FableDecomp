@@ -1,0 +1,30 @@
+graded False ?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z -> ??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??$_Destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0@Z - -> pickany/code
+DEF ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z - -> pickany/code
+DEF ??$_Destroy@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z - -> pickany/code
+DEF ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z - -> pickany/code
+DEF ??$__destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@00@Z - -> pickany/code
+DEF ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CDrawBase@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z - -> pickany/code
+DEF ?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ - -> pickany/code
+DEF ?deallocate@?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z - -> pickany/code
+DEF ?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z strong/code -> -
+UND ??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ head -
+UND _free - new

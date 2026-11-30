@@ -199,7 +199,9 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | NF516 | 8 / 9 / 12 | 3 (+1 narrowing) | Health/Perceivers DeleteData + Reset; 0x00644644 ClearEffects duplicate closed; 0x00856240 PDB self; 0x008C74F0 held (route b) |
 | 2026-11-30 | HP23 | header lane / 3 | 3 (net, after two R495-2 splits) | CTCPhysicsStandard force helpers (F514-5); AbilityButtons + GuildSeal pairs on implicit-dtor opt-ins; row-local ~deque declaration (RHP23-2) |
 | 2026-11-30 | NF517 | 8 / 9 / 12 | 9 | 0x008C74F0 GetTrollBattle copy EQ (route b) + Option S letters (RHP18-4 lifted, R517-1 debt); CDraw2DText ctor on its header; 2DText / QAI DeleteData + Reset |
-| next | census | 12 | - | count-only: landed `??_7` slot symbols v rtti-vtables-full.tsv and reloc_bindings.tsv (two R495-2 repairs came from vftable slots) |
+| 2026-11-30 | HP24 | header lane / 3 | 3 (net, after the R495-2 repairs) | CDrawMeleeActionButtonEffects pair (HP24 opt-in); MiniMap pair on CDrawMiniMap.h _TYPED_PASS26 (RHP24-2), 0x00442610 closes; `??_7` census partial (1,200 rows) |
+| next | NF519 | 8 / 9 / 12 | - | Melee / MiniMap DeleteData + Reset (0x00443AA0, 0x00445350, 0x00445400, Melee Reset); 0x0064E83F ctor onto _TYPED_PASS26 (both slots), delete the v00 and Cleanup_ hand lines |
+| next | slot derive | tools | - | mechanical `??_7` slot derive in the witness tool (RHP24 census: the table never recorded vftable slots), piloted on HP24's 1,200 objects; state the before / after agree_pdb in HANDOFF before applying; 4,676 slots name a symbol other than the target's self |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

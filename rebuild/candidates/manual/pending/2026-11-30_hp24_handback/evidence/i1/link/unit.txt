@@ -1,0 +1,8 @@
+## set 0: 26 objects, duplicates 3 
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP ?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z head_00443010.obj 00656e6f.obj;
+## set 1: 26 objects, duplicates 2 
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## added by set 1: 0

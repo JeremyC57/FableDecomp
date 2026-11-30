@@ -1,0 +1,32 @@
+graded False ?VecDel@T@@QAEPAXI@Z -> ??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??$_Destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0@Z - -> pickany/code
+DEF ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@@Z - -> pickany/code
+DEF ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z - -> pickany/code
+DEF ??$__destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@00@Z - -> pickany/code
+DEF ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$pair@VC3DVector@@VCCharString@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CDrawBase@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CDrawMiniMap@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z - -> pickany/code
+DEF ?VecDel@T@@QAEPAXI@Z strong/code -> -
+DEF ?deallocate@?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@QAEXPAU?$pair@VC3DVector@@VCCharString@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z - -> pickany/code
+UND ??1CCharString@@QAE@XZ - new
+UND ??1CMiniMapDisplay@@UAE@XZ - new
+UND ?Dtor_00443cf0@T@@QAEXXZ head -
+UND _free - new

@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+00443cf0	NPlayerGui::CDrawMiniMap::~CDrawMiniMap	NPlayerGui::CDrawMiniMap	unit hp24_minimap_dtor: was CMiniMapDisplay::ClearPrimitiveHandles / CMiniMapDisplay (the propagated label of 0x00A46D90's body); the source file keeps its name (RHP6-7)
+00444e90	NPlayerGui::CDrawMiniMap::`scalar deleting destructor'	NPlayerGui::CDrawMiniMap	unit hp24_minimap_dtor: was _global::ScalarDeletingDtor_00444e90 / _global (the 0x00442F00 form)

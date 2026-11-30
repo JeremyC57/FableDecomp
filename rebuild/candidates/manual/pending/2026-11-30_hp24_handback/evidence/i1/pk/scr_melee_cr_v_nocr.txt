@@ -1,0 +1,11 @@
+16a17
+> EQ	EQ	004420d0	a2,b,c,o	pickany	115	115	n	y	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+99d99
+< NEQ	NEQ	004420d0	a2,b,c,o	pickany	131	115	n	y	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+252a253
+> NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+253a255
+> NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ
+284,285d285
+< NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+< NOADDR	NOADDR	-	-	pickany	35	-	n	n	?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ

@@ -1,0 +1,5 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00442610	split_fixable	agree_pdb	2	1	unit:00443cf0	??1CMiniMapDisplay@@UAE@XZ (00443cf0,self)
+CHANGED	00443cf0	agree_unverified	agree_pdb	1	1	unit:00443cf0,unit:00444e90	??1CDrawMiniMap@NPlayerGui@@QAE@XZ (00444e90,self)
+CHANGED	00444e90	standin	agree_pdb	1	1	unit:00444e90	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z (self)
+SPLIT_NARROWED	0099eae0	split_fixable	split_fixable	56	55	unit:00443cf0	??1CCharString2@@QAE@XZ (0041735a) || ??1CCharString@@QAE@XZ (00433530,008fd2ca,self) || ??1CCharString@N006d41f0@@QAE@XZ (006d41f0) || ??1CCharString@NErase005dcf70@@QAE@XZ (005dcf70) || ??1CCharString@NFactory007f1b70@@QAE@XZ (007f1b70) || ??1CCharString@NManager00820e20@@QAE@XZ (00820e20) || ??1CCharString@NUISystem@@QAE@XZ (00546140) || ??1CCharString@X_006e11f0@@QAE@XZ (006e11f0) || ??1CCharString@X_009eb590@@QAE@XZ (009eb590) || ??1CCharString@std@@QAE@XZ (004d0f80) || ??1CInstanceCountedBase@@UAE@XZ (005e0de0) || ??1CSectionName@@QAE@XZ (004ff490) || ??1CSubObj@@QAE@XZ (00455c1d) || ??1

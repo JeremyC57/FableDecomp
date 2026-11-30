@@ -1,0 +1,3 @@
+address	item	reason	route	ruling
+004420d0 00443010	1	conditional: the RHP20-1 gate reads ??1CDrawMeleeActionButtonEffects NEQ (131 v 115) in the scratch 0x0043B570 on the landed row's define set (FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF); EQ with COUNTREF dropped (leaf raw-equal). Hold hp24_melee_dtor only if RHP24-1 says the gate must read EQ on the COUNTREF set	RHP24-1	RHP20-1
+0043b570	1-2	still held (RHP19-3): QuestInfo still has a one-line model; Melee and MiniMap now read EQ in their scratches (Melee only without COUNTREF, RHP24-1)	port QuestInfo; the 0x0043B570 unit drops or scopes COUNTREF	RHP19-3 / RHP20-1 / RHP24-1

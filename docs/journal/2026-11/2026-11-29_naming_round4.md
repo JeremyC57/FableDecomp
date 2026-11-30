@@ -794,3 +794,14 @@ plus three headers; agree_pdb 31,961 -> 31,964.
 - **J1:** the 2DText and QuickAccessIcons DeleteData / Reset rows. 0x00443890, 0x00444750, 0x00444D70 and 0x00445120 move to agree_pdb.
 - **Records:** research HOLDS lines 84, 85 and 87 are closed. DEBT line 431 is closed and line 429 narrowed, and R517-1's
   CDefinitionManager line is added.
+
+**HP24 landed** (2026-11-30; `batches/2026-11-30_landing_hp24_{melee_dtor,minimap_dtor}/`, rulings RHP24-1 / RHP24-2): 4 rows plus one
+add-only header opt-in; agree_pdb 31,973 -> 31,976.
+- **Melee pair:** lands on a new HP24 opt-in (ctor declaration + `sizeof == 0x48`). The scratch-0x0043B570 `??1` NEQ is 0x0043B570's
+  TU-wide COUNTREF define (debt).
+- **MiniMap pair:** lands on CDrawMiniMap.h's existing `_TYPED_PASS26` class, not on a parallel new header. 0x00442610 closes.
+- **R495-2:** two hand lines.
+  - 0x0064E83F's `?v00@CDrawMiniMap` vftable slot: 0x00643DE5 -> split_unknown.
+  - 0x00445350's `Cleanup_` stand-in: 0x00443CF0 split until NF519.
+- **Census:** partial (1,200 of 3,551 rows). It shows the table never recorded vftable slots; a mechanical slot derive is now a plan item.
+- **NF518 launched:** AB/GS DeleteData + Reset, the two std list self respells, and 0x0043E420.

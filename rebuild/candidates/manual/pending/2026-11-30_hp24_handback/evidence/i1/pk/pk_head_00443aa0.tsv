@@ -1,0 +1,18 @@
+# leaf ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEPAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEAAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEPAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEPAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetReferenceCount@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00443010	o	pickany	30	30	n	n	??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAE@PAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z
+EQ	EQ	00444b40	b	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z

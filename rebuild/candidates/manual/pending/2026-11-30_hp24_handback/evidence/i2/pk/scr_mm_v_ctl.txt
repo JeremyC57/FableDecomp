@@ -1,0 +1,33 @@
+53a54
+> EQ	EQ	00443cf0	a2,o	pickany	115	115	n	y	??1CDrawMiniMap@NPlayerGui@@QAE@XZ
+84a86
+> EQ	EQ	00444e90	o	pickany	30	30	n	n	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z
+90a93
+> EQ	EQ	00445350	a2,o	pickany	23	23	n	y	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z
+105d107
+< NEQ	NEQ	00443cf0	o	pickany	51	115	n	n	??1CDrawMiniMap@NPlayerGui@@QAE@XZ
+111d112
+< NEQ	NEQ	00444e90	o	pickany	71	30	n	n	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z
+113d113
+< NEQ	NEQ	00445350	a2,o	pickany	63	23	n	y	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z
+142a143
+> NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ
+154a156
+> NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@QAE@XZ
+170a173
+> NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@@Z
+175a179
+> NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ
+239a244
+> NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@QAEXPAU?$pair@VC3DVector@@VCCharString@@@2@I@Z
+277a283,284
+> NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z
+> NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0@Z
+279a287
+> NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@00@Z
+281a290
+> NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z
+300a310
+> NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ
+429a440
+> NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@VC3DVector@@VCCharString@@@std@@QAE@XZ

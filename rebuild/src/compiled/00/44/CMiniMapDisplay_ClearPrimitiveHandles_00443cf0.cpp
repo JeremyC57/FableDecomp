@@ -1,62 +1,31 @@
-// Byte-exact reconstruction of CMiniMapDisplay::ClearPrimitiveHandles @ 0x00443cf0
+// NPlayerGui::CDrawMiniMap::~CDrawMiniMap() -- implicit destructor: destroy RegionExits (each region name's CCharString), the embedded CMiniMapDisplay (out of line), then CDrawBase's primitive-handle vector
+// Leaf: ??1CDrawMiniMap@NPlayerGui@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00443CF0, 115 bytes, plain `ret` (thiscall). Callers: the CCountedPointer<CDrawMiniMap> deleter 0x00445350
+//   (stored by Reset 0x00445400, which CPlayerGui::CPlayerGui 0x0043B570 calls at 0x0043BE79 on the `new` (0x160 bytes) + ctor 0x0064E83F into
+//   CPlayerGui +0x160) and the unreferenced `scalar deleting destructor' 0x00444E90.
+// Callees: ~CCharString 0x0099EAE0 (element +0xC of RegionExits), free 0x00BFEA14 (STLport allocator), ~CMiniMapDisplay 0x00442610 (MiniMap +0x28,
+//   called directly), the handles' virtual destructor (slot 0, called with 0).
+// Names: Ego_r.pdb (0x00451860) and FableWin.pdb (0x01A8CA80) ??1CDrawMiniMap@NPlayerGui@@QAE@XZ (HP20 NAME_FIXES). Was the made-up free fastcall
+//   ?ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z over a padded local record (the catalog's CMiniMapDisplay::ClearPrimitiveHandles label is
+//   the propagated name of 0x00A46D90's body), with stand-in callees ElemA_dtor / Sub28_clear.
+// Layout (engine/CDrawMiniMap.h FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26, Ego_r members, sizeof 0x160 asserted): CDrawBase::PrimitiveHandles +0x1C, MiniMap +0x28,
+//   RegionExits (vector<pair<C3DVector, CCharString> >, 16-byte elements) +0x154.
+// Shape (HP24, 2026-11-30, 0x00441EE0's form): no class declares a destructor, so VC7.1 emits the compiler-generated destructor (no vtable
+//   store, as retail) out of line for CCountedPointer<CDrawMiniMap>::DeleteData, which alone is instantiated to make the TU emit it (R499-3b).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CMINIMAPDISPLAY
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "fable_string.h"
+#include "engine/CDrawMiniMap.h"   // the existing TYPED_PASS26 class (RHP24-2)
+#include "engine/CCountedPointer.h"
 
-struct ElemA {            // 0x10 bytes, dtor operates on +0xc
-    char pad[0xc];
-    int  member_c;
-};
-
-// element of second vector: virtual, 8 bytes. slot0 = thiscall(int)
-struct VBase {
-    virtual void slot0(int x) = 0;
-    int other;           // +4 (after vptr at +0)
-};
-
-struct SubObj28 { char pad[4]; };  // subobject at this+0x28
-
-class CMiniMapDisplay { public:
-    char     pad00[0x1c];
-    VBase*   vecB_begin;   // +0x1c
-    VBase*   vecB_end;     // +0x20
-    char     pad24[0x28 - 0x24];
-    SubObj28 sub28;        // +0x28
-    char     pad2c[0x154 - 0x2c];
-    ElemA*   vecA_begin;   // +0x154
-    ElemA*   vecA_end;     // +0x158
-};
-
-// element dtor 0x99eae0 (thiscall)
-extern "C" void __fastcall ElemA_dtor(int self);
-// operator delete 0xbfea14 (cdecl)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-// subobject clear 0x442610 (thiscall)
-extern "C" void __fastcall Sub28_clear(SubObj28* self);
-
-void __fastcall ClearPrimitiveHandles(CMiniMapDisplay* self)
-{
-    ElemA* ebx = self->vecA_end;
-    ElemA* esi = self->vecA_begin;
-    if (esi != ebx) {
-        do {
-            ElemA_dtor((int)&esi->member_c);
-            esi = (ElemA*)((char*)esi + 0x10);
-        } while (esi != ebx);
-    }
-    ElemA* a = self->vecA_begin;
-    if (a) {
-        free(a);
-    }
-    Sub28_clear(&self->sub28);
-
-    VBase* ebx2 = self->vecB_end;
-    VBase* esi2 = self->vecB_begin;
-    if (esi2 != ebx2) {
-        do {
-            esi2->slot0(0);
-            esi2 = (VBase*)((char*)esi2 + 8);
-        } while (esi2 != ebx2);
-    }
-    VBase* b = self->vecB_begin;
-    if (b) {
-        free(b);
-    }
-}
+template void FABLE_FASTCALL CCountedPointer<NPlayerGui::CDrawMiniMap>::DeleteData(void*);   // 0x00445350

@@ -65384,7 +65384,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443cf0'
-        Module = 'CMiniMapDisplay'
+        Module = 'NPlayerGui::CDrawMiniMap'
         Source = '00/44/CMiniMapDisplay_ClearPrimitiveHandles_00443cf0.cpp'
         TestSource = '00/44/CMiniMapDisplay_ClearPrimitiveHandles_00443cf0_test.cpp'
         PassPattern = 'BEHAVIOUR_OK'
@@ -69916,7 +69916,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00444e90'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawMiniMap'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00444e90.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00444e90_test.cpp'
         PassPattern = 'PASS_00444e90'

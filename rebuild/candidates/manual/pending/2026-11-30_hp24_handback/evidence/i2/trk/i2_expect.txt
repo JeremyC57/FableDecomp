@@ -1,0 +1,7 @@
+HP24 item 2 tracker dry run, expected before the run (catalog lines first: 0x00443CF0 / 0x00444E90 relabelled NPlayerGui::CDrawMiniMap):
+- 0x00443CF0: agree_unverified -> agree_pdb (self ??1CDrawMiniMap@NPlayerGui@@QAE@XZ, egor + fablewin). The dry run does not see
+  0x00445350's row-local ?Cleanup_00443cf0@T@@QAEXXZ binding (no table line); after the coordinator's R495-2 re-witness (RHP23-1) it shows split.
+- 0x00444E90: standin -> agree_pdb (self ??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z, fablewin one PDB).
+- 0x00442610: split_fixable -> agree_pdb (2 -> 1 spelling: @Sub28_clear@4 goes).
+- 0x0099EAE0: split_fixable -> split_fixable (56 -> 55 spellings: @ElemA_dtor@4 goes).
+- 0 NEW_SPLIT; agree_pdb +3.

@@ -1,0 +1,15 @@
+24a25
+> EQ	EQ	00443010	o	pickany	30	30	n	n	??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z
+49a51
+> EQ	EQ	00443aa0	a2,b,c,o	pickany	23	23	n	y	?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+97c99
+< NEQ	NEQ	004420d0	b,c,o	pickany	51	115	n	n	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+---
+> NEQ	NEQ	004420d0	a2,b,c,o	pickany	131	115	n	y	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+99d100
+< NEQ	NEQ	00443010	o	pickany	71	30	n	n	??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z
+103d103
+< NEQ	NEQ	00443aa0	a2,b,c,o	pickany	63	23	n	y	?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+283a284,285
+> NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+> NOADDR	NOADDR	-	-	pickany	35	-	n	n	?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ

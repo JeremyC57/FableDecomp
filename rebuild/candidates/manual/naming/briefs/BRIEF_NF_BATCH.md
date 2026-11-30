@@ -1155,3 +1155,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Vftable slots a row's new form adds** (K1, slot 1 of `??_7CDraw2DText@NPlayerGui@@6B@`): a slot whose (symbol, target) pair the
     table already records under another witness needs no hand line. apply_table keys a binding on (symbol, target) and reports the add
     as a duplicate.
+- **HP24 (2026-11-30; coordinator via the advisor):**
+  - **RHP24-1:** the RHP20-1 scratch-0x0043B570 gate is met when every copy the unit owns reads EQ, except one whose NEQ comes from a
+    TU-wide define of 0x0043B570's own, not the header shape. The coordinator diffs the with / without-define pk TSVs over every copy:
+    only that copy may change status, and nothing may go EQ -> NEQ. The define's scope becomes 0x0043B570 debt (RHP22-3's sense).
+    (Melee `??1`, `FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF`.)
+  - **RHP24-2:** never land a parallel definition of a class that an existing header already defines under an opt-in. Land the rows on
+    the existing opt-in (MiniMap: engine/CDrawMiniMap.h `_TYPED_PASS26`). An objeq-equal object carries the pk, link and tracker results
+    over, but rerun the source-level gates (strict HEADER_POLICY, name_gate) on the landed text. The unused header stays in the
+    hand-back. Consolidating the header is later header-lane work.
+  - **Vftable slots as a class:** HP24's partial census, and a 10-slot sample whose symbol equals the target's self (all 10 absent from
+    reloc_bindings), show that the table never recorded `??_7` slot bindings. Do not hand-add them or finish the census by compiling.
+    The plan item is a mechanical slot derive in the witness tool, piloted on HP24's 1,200 objects. The before / after agree_pdb count
+    goes in HANDOFF before it is applied, because the 4,676 slots whose symbol differs from the target's self are splits the tracker
+    cannot see today.

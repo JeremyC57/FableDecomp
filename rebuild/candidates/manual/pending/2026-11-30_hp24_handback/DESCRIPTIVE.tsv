@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00443010	?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z	REMOVE	HP24 item 1: remove descriptive_names.tsv line 197 once UNITS/hp24_melee_dtor lands; the self is now ??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z (FableWin 0x01A8C6A0, one PDB: no descriptive line, owner 2026-11-30). Tracker dry run: agree_descriptive -> agree_pdb. 0x00656E6F keeps the old spelling as its own Leaf (split_unknown; it has no descriptive line)

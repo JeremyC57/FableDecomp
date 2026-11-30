@@ -1,0 +1,4 @@
+00443cf0	00443cf0	??1CCharString@@QAE@XZ	0099eae0	??1CCharString@@QAE@XZ	split_fixable	SELF
+00443cf0	00443cf0	??1CMiniMapDisplay@@UAE@XZ	00442610	??1CMiniMapDisplay@@UAE@XZ	split_fixable	SELF
+00443cf0	00443cf0	_free	00bfea14	-	closed	NO_SELF
+00443cf0	00443cf0	-	-	-	-	pairs_differ hard_new=0

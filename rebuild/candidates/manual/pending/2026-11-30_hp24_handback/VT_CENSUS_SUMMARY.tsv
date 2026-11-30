@@ -1,0 +1,38 @@
+measure	key	count
+rows	census rows (one line each at least)	1200
+rows	rows defining >= 1 ??_7	1200
+rows	rows defining none	0
+rows	rows without an object	0
+vftables	(row, ??_7) definitions	1994
+vftables	distinct ??_7 symbols	1529
+slots_by_status	BOUND	1372
+slots_by_status	BOUND_ELSEWHERE	295
+slots_by_status	NO_LINE	11994
+slots_by_status	NO_RETAIL_SLOT	100
+slots_by_status	NO_VFTABLE	39
+slots_by_status_self_kind	BOUND/-/dtor	17
+slots_by_status_self_kind	BOUND/-/other	629
+slots_by_status_self_kind	BOUND/n/dtor	27
+slots_by_status_self_kind	BOUND/n/other	60
+slots_by_status_self_kind	BOUND/y/other	639
+slots_by_status_self_kind	BOUND_ELSEWHERE/-/dtor	1
+slots_by_status_self_kind	BOUND_ELSEWHERE/-/other	127
+slots_by_status_self_kind	BOUND_ELSEWHERE/n/dtor	3
+slots_by_status_self_kind	BOUND_ELSEWHERE/n/other	164
+slots_by_status_self_kind	NO_LINE/-/dtor	353
+slots_by_status_self_kind	NO_LINE/-/other	4608
+slots_by_status_self_kind	NO_LINE/n/dtor	679
+slots_by_status_self_kind	NO_LINE/n/other	3997
+slots_by_status_self_kind	NO_LINE/y/other	2357
+slots_by_status_self_kind	NO_RETAIL_SLOT/-/dtor	6
+slots_by_status_self_kind	NO_RETAIL_SLOT/-/other	94
+slots_by_status_self_kind	NO_VFTABLE/-/dtor	9
+slots_by_status_self_kind	NO_VFTABLE/-/other	30
+distinct_pairs_by_status	BOUND	162
+distinct_pairs_by_status	BOUND_ELSEWHERE	293
+distinct_pairs_by_status	NO_LINE	3761
+distinct_pairs_by_status	NO_RETAIL_SLOT	82
+distinct_pairs_by_status	NO_VFTABLE	17
+distinct_pairs_self_differs_by_status	BOUND	39
+distinct_pairs_self_differs_by_status	BOUND_ELSEWHERE	165
+distinct_pairs_self_differs_by_status	NO_LINE	1789

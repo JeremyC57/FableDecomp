@@ -1,0 +1,11 @@
+## set 0: 49 objects, duplicates 3 
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP ?PrepareForLoad@CPlayerGui@@QAEXXZ 00438460.obj 004382c0.obj;
+## set 1: 50 objects, duplicates 4 
+  DUP ??1CDrawMiniMap@NPlayerGui@@QAE@XZ mm_plant.obj 0043b570.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP ?PrepareForLoad@CPlayerGui@@QAEXXZ 00438460.obj 004382c0.obj;
+## added by set 1: 1
+  NEWDUP ??1CDrawMiniMap@NPlayerGui@@QAE@XZ mm_plant.obj 0043b570.obj;

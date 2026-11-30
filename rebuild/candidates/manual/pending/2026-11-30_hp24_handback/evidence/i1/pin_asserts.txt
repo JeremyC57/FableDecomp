@@ -1,0 +1,3 @@
+engine/NPlayerGui_CDrawMeleeActionButtonEffects.h  pinned 0
+   !! line 46: new or changed assert, not pinned: FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawMeleeActionButtonEffects) == 0x48);
+total pinned 0

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00443cf0	ACCEPT	?ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	CDrawMiniMap destructor pair on engine/CDrawMiniMap.h _TYPED_PASS26 (RHP24-2; Ego_r real members on CDrawBase, sizeof 0x160), implicit destructor; ??1 respells the made-up self
+00444e90	ACCEPT	?VecDel@T@@QAEPAXI@Z	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z	CDrawMiniMap destructor pair on engine/CDrawMiniMap.h _TYPED_PASS26 (RHP24-2; Ego_r real members on CDrawBase, sizeof 0x160), implicit destructor; ??1 respells the made-up self

@@ -6382,8 +6382,8 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?Member599270@@YIXPAX@Z	0099a920	004016b0
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	0041bd80
 ?g_vtable@@3PAPAXA	01230ba0	0042d9a0
-@ElemA_dtor@4	0099eae0	00443cf0
-@Sub28_clear@4	00442610	00443cf0
+??1CCharString@@QAE@XZ	0099eae0	00443cf0
+??1CMiniMapDisplay@@UAE@XZ	00442610	00443cf0
 ??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00444d70
 ?Inner_Process@@YIXPAUCInner@@HPAD@Z	00450a58	004532e6
 ??0CAttitudeEnabledMap@@QAE@XZ	004534a6	00456f71
@@ -38781,3 +38781,6 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	004454e0
 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0	008c74f0
 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567	0064da8a
+??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0	00444e90
+?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f
+?Cleanup_00443cf0@T@@QAEXXZ	00443cf0	00445350

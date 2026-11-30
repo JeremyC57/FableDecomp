@@ -1,0 +1,4 @@
+HP24 both units, tracker dry run on the post-NF517 base (written before reading the result; the run was launched seconds earlier):
+- 0x00443010 agree_descriptive -> agree_pdb; 0x00443CF0 agree_unverified -> agree_pdb; 0x00444E90 standin -> agree_pdb;
+  0x00442610 split_fixable -> agree_pdb (SPLIT_CLOSED); 0x0099EAE0 split_fixable 56 -> 55 (SPLIT_NARROWED); 0x004420D0 unchanged.
+- 0 NEW_SPLIT; agree_pdb +4 over the new base.

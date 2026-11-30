@@ -652,7 +652,7 @@ address	symbol	status	leaf_given
 00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
 00441cb0	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ
 00441ee0	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ
-004420d0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMeleeActionButtonEffects
+004420d0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
 004422f0	??1list_T_004422f0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004422f0@std@@
 00442310	??1list_T_00442310@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00442310@std@@
 00442330	??1list_T_00442330@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00442330@std@@
@@ -683,7 +683,7 @@ address	symbol	status	leaf_given
 00443b20	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 00443bd0	?CGuiControlTreePane_Destructor_2@GuiControlTreePaneOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_2
 00443c10	?CGuiControlTreePane_Destructor_3@GuiControlTreePaneOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_3
-00443cf0	?ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z	RELOCATION_MATCH	ClearPrimitiveHandles
+00443cf0	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMiniMap@NPlayerGui@@QAE@XZ
 00443d70	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawQuestInfo
 004440c0	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
 00444590	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
@@ -28246,7 +28246,7 @@ address	symbol	status	leaf_given
 0087cd50	?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ
 00853120	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABVCThing@@0J@Z	RELOCATION_MATCH	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABVCThing@@0J@Z
 00442cc0	??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z
-00443010	?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z	RELOCATION_MATCH	?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z
+00443010	??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z
 00443080	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z
 004c3360	?_Dest_val_SymbolPair@@YIXPAUSymbolPair@@0@Z	RELOCATION_MATCH	?_Dest_val_SymbolPair@@YIXPAUSymbolPair@@0@Z
 00c6cad0	?ClearFilterHistory@CSalRenderPanDelay@@UAEXXZ	MATCH	?ClearFilterHistory@CSalRenderPanDelay@@UAEXXZ
@@ -28659,3 +28659,4 @@ address	symbol	status	leaf_given
 00644644	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ
 00442f00	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z
 00445390	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z
+00444e90	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z

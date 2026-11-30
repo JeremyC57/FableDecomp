@@ -1,0 +1,3 @@
+00443cf0	00443cf0	@ElemA_dtor@4	0099eae0	??1CCharString@@QAE@XZ	split_fixable	DIFF_AT_LANDED
+00443cf0	00443cf0	@Sub28_clear@4	00442610	??1CMiniMapDisplay@@UAE@XZ	split_fixable	DIFF_AT_LANDED
+00443cf0	00443cf0	_free	00bfea14	-	closed	NO_SELF

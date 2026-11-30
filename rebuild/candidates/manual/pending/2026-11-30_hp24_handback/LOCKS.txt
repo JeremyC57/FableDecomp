@@ -1,0 +1,5 @@
+# HP24 locks (all released at hand-back, 2026-11-30)
+004420d0 released (RELEASED 004420d0)
+00443010 released (RELEASED 00443010)
+00443cf0 released (RELEASED 00443cf0)
+00444e90 released (RELEASED 00444e90)

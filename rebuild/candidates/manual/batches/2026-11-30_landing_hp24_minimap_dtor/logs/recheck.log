@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00443cf0   WARN STANDIN_LEAF ??1CDrawMiniMap@NPlayerGui@@QAE@XZ (catalog CMiniMapDisplay::ClearPrimitiveHandles; names another function)
+00443cf0   RELOCATION_MATCH PASS   ClearPrimitiveHandles
+00444e90   WARN RELOC_NAME: ??1CDrawMiniMap@NPlayerGui@@QAE@XZ -> 00443cf0 labelled 'CMiniMapDisplay::ClearPrimitiveHandles'
+00444e90   RELOCATION_MATCH PASS   ScalarDeletingDtor_00444e90
+
+WINS: 2
+  00443cf0 RELOCATION_MATCH CMiniMapDisplay::??1CDrawMiniMap@NPlayerGui@@QAE@XZ
+  00444e90 RELOCATION_MATCH _global::??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z

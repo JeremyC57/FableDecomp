@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f	R495-2 (R515 vftable form; HP24 VT census): HEAD object 0x0064E83F emits ??_7CDrawMiniMap@NPlayerGui@@6B@ with slot 0 DIR32 = the made-up ?v00 (llvm-objdump .rdata); retail vftable 0x0125A634 slot 0 = 0x00643DE5 (rtti-vtables-full.tsv); no line records the pair. Retires when the ctor moves onto the PDB ClearPrimitivesIfNecessary (NF517 K1 form)

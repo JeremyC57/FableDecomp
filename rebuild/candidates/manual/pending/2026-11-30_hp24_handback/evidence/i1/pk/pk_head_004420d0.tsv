@@ -1,0 +1,8 @@
+# leaf ??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CDrawBase@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyMeleeActionButtonEffects@@YAXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z

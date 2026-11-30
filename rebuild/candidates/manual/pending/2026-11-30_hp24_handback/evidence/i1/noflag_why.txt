@@ -1,0 +1,2 @@
+00437650	src	INCLUDED	engine/NPlayerGui_CDrawMeleeActionButtonEffects.h engine/CPlayerGui.h
+00437650	test	NOT_INCLUDED	

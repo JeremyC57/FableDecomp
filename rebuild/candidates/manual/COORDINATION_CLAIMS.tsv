@@ -748,4 +748,5 @@ date	account	item	kind	status	note
 2026-11-30	A	NF516 HP21 NAME_FIXES (0x00443500, 0x00443820, 0x00444670), 0x008C74F0 Option S letters, ClearEffects duplicate + 0x00856240	naming	done	agent NF516
 2026-11-30	A	HP23 F514-5 force-helper port, CDrawAbilityButtons pair, CDrawGuildSeal pair	headers	done	agent HP23, the only agent editing rebuild/include
 2026-11-30	A	NF517 0x008C74F0 route (b) + Option S letters, ctor 0x0064DA8A onto the 2DText header, 2DText/QAI DeleteData + Reset rows	naming	done	agent NF517
-2026-11-30	A	HP24 CDrawMeleeActionButtonEffects pair, NPlayerGui MiniMap real-members header + pair, ??_7 slot census (count only)	headers	claimed	agent HP24, the only agent editing rebuild/include
+2026-11-30	A	HP24 CDrawMeleeActionButtonEffects pair, NPlayerGui MiniMap real-members header + pair, ??_7 slot census (count only)	headers	done	agent HP24, the only agent editing rebuild/include; MiniMap landed on CDrawMiniMap.h _TYPED_PASS26 (RHP24-2), census partial
+2026-11-30	A	NF518 AbilityButtons/GuildSeal DeleteData + Reset rows, std list self respells 0x00440770 / 0x00655B4E, 0x0043E420 Option S thin row of 0x00438230	naming	claimed	agent NF518

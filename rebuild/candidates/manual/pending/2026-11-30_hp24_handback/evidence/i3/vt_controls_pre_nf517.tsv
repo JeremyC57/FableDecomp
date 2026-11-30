@@ -1,0 +1,3 @@
+008c74f0	??_7CCreatureAction_RockTrollShakeAndExplode@@6B@	61	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	00856240	NO_LINE	0128154c	table_row	n	-
+008c74f0	??_7CCreatureAction_RockTrollShakeAndExplode@@6B@	64	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ	006923a0	NO_LINE	0128154c	table_row	n	-
+0064da8a	??_7CDraw2DText@@6B@	0	?v00@CDraw2DText@@UAEXXZ	-	NO_VFTABLE	-	-	-	-

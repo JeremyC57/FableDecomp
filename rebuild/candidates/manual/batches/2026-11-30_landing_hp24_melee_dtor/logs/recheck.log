@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004420d0   RELOCATION_MATCH PASS   ~CDrawMeleeActionButtonEffects
+00443010   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  004420d0 RELOCATION_MATCH NPlayerGui::CDrawMeleeActionButtonEffects::??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+  00443010 RELOCATION_MATCH NPlayerGui::CDrawMeleeActionButtonEffects::??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z

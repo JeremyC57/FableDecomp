@@ -1,0 +1,7 @@
+graded True ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+leaf_raw_equal True leaf_masked_equal True 3661 3661
+UND ?GUI_FONT_NAME@?A0x34d27305@@3VCCharString@@A - new
+UND ?GUI_FONT_NAME@?A0xe6395deb@@3VCCharString@@A head -
+BODY_DIFF ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ 35 27
+BODY_DIFF ??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ 131 115
+BODY_DIFF ?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ 35 27

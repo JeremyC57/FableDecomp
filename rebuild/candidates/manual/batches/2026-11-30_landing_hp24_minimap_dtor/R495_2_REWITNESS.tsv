@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?Cleanup_00443cf0@T@@QAEXXZ	00443cf0	00445350	R495-2 / RHP23-1 (HP24 landing re-witness): DeleteData<CDrawMiniMap> 0x00445350 binds ~CDrawMiniMap through its local stand-in; no line recorded the pair; retires when NF519 lands 0x00445350

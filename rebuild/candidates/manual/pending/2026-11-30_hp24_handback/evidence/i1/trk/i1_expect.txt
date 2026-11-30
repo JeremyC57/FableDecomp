@@ -1,0 +1,5 @@
+HP24 item 1 tracker dry run, expected before the run:
+- 0x004420D0: agree_pdb -> agree_pdb (self unchanged ??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ, fablewin).
+- 0x00443010: agree_descriptive -> agree_pdb (self ??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z, fablewin one PDB; descriptive line removed).
+- 0x00656E6F: unchanged (split_unknown; it keeps ?vector_deleting_destructor@CLandscapeBackgroundPatch@@QAEPAXI@Z and its other spelling).
+- 0 NEW_SPLIT; agree_pdb +1.

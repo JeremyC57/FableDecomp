@@ -179,6 +179,7 @@ address	set	witnessed_by_other_row	symbol
 004420d0	fablewin	y	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
 00442190	fablewin	y	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ
 00442280	fablewin	y	??1CStatBase@NPlayerGui@@QAE@XZ
+00442610	fablewin	y	??1CMiniMapDisplay@@UAE@XZ
 00442760	fablewin	y	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ
 004427d0	fablewin	y	??1?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAE@XZ
 00442870	fablewin	y	??1?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAE@XZ
@@ -190,6 +191,7 @@ address	set	witnessed_by_other_row	symbol
 00442da0	fablewin	n	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z
 00442e60	fablewin	n	??_GCDrawHighlightingTargetingCursor@NPlayerGui@@QAEPAXI@Z
 00442f00	fablewin	n	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z
+00443010	fablewin	n	??_GCDrawMeleeActionButtonEffects@NPlayerGui@@QAEPAXI@Z
 00443080	fablewin	n	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z
 004430f0	fablewin	n	??_GCDrawNPCName@NPlayerGui@@QAEPAXI@Z
 00443140	fablewin	y	??1CDraw2DText@NPlayerGui@@QAE@XZ
@@ -222,6 +224,7 @@ address	set	witnessed_by_other_row	symbol
 00444ad0	fablewin	y	?Reset@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAEXPAVCDrawProjectileTargetingCentre@NPlayerGui@@@Z
 00444c20	fablewin	y	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z
 00444dd0	fablewin	y	?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z
+00444e90	fablewin	n	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z
 00445190	fablewin	y	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z
 00445390	fablewin	n	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z
 00445620	fablewin	n	?GetType@CInputTypeXboxPadButtonEvent@@UBE?AW4EInputType@NControlSystem@@XZ

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+replace	@ElemA_dtor@4 -> ??1CCharString@@QAE@XZ	0099eae0	00443cf0	HP24 item 2: the new 0x00443CF0 object binds ~CCharString (RegionExits element +0xC) at the same target (callee pair diff); line 6385 after NF517 (6386 before) had no other witness; the pair ??1CCharString@@QAE@XZ 0099eae0 already has 2 lines (HP21-2)
+replace	@Sub28_clear@4 -> ??1CMiniMapDisplay@@UAE@XZ	00442610	00443cf0	HP24 item 2: the new 0x00443CF0 object binds ~CMiniMapDisplay (MiniMap +0x28) at the same target, the landed self of 0x00442610; line 6386 after NF517 (6387 before) had no other witness
+add	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0	00444e90	HP24 item 2: the new 0x00444E90 object binds ~CDrawMiniMap at 0x00443CF0 (HEAD bound it as the row-local ?Dtor_00443cf0@T@@QAEXXZ, no line; HP22 2DText / HP23 GS ??_G form)
