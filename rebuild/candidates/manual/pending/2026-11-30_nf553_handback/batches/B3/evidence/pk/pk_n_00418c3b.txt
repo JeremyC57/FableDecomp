@@ -1,0 +1,3 @@
+# leaf ?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CBinaryFileDataWriter@@QAE@PAVCMemoryFile@@@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CBinaryFileDataWriter@@QAE@XZ

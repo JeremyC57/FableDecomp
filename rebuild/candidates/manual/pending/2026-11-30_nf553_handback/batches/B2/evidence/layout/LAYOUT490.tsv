@@ -1,0 +1,3 @@
+address	class	verdict	detail
+0064e019	NPlayerGui::CDrawMiniMap	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 340; vfptr - -> -
+0049319c	CSubtitleRenderer	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 260; vfptr - -> -

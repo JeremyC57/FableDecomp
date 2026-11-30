@@ -1,0 +1,4 @@
+0084cf60 CEditControlCentre::OnEngineSurveyLMBHeld MATCH
+FAIL 0084cf60 self   agree_unverified ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEditControlCentre: #include "engine/CEditControlCentre.h"
+NAME_GATE FAIL (2)

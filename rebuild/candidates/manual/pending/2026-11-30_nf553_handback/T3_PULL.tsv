@@ -1,0 +1,5 @@
+tag	address	line	action	note
+nf287	0x00434840	94	pull_and_restore	column 2 is B2's unit 0x00434840 (CFadeInFadeOutBase::Open); the line is about the _Methods stand-in binder 0x0066EA46, which B2 does not touch (B2 respells 0x0064E019 / 0x0049319C Start -> Open); restore unchanged.
+nf300	0x009E97B0	529	pull_and_restore	column 4 names binder 0x00418C3B (its CMemoryFile model / FileAccessType enum); B3 changes 0x00418C3B's self calling convention only, not the CMemoryFile call; restore unchanged.
+nf303	0x00AF28C0	749	close	the stand-in table line ?CreateComponent@CPSCFactory@NParticleEngine@@...@Z (witness 0x00AF4530) is replaced by the landed PDB self ?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z (B3 TABLE_CHANGES); no stand-in line binds 0x00AF28C0 after B3.
+nf303	0x00AEAB00	931	close	the stand-in table line ?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ (witness 0x00AF4530) is replaced by the landed PDB self ?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ (B3 TABLE_CHANGES); no stand-in line binds 0x00AEAB00 after B3.

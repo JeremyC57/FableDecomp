@@ -1,0 +1,14 @@
+0064e019 NPlayerGui::CDrawMiniMap::ToggleCentering RELOCATION_MATCH
+OK   00434840 +6b    split_fixable    ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z   [landed: ?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z]
+OK   0048da30 +74    split_fixable    ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ   [landed: ?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ]
+OK   004fb150 +29    agree_pdb        ?GetLoadedRegion@CWorldMap@@QBEJXZ
+OK   004fc180 +38    split_fixable    ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z   [landed: ?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z,?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z]
+OK   00643e09 +7     agree_pdb        ?IsActive@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+OK   0064dd9a +40    agree_pdb        ?UpdateRegionExitNames@CDrawMiniMap@NPlayerGui@@IAEXABVCRegion@@@Z
+OK   0064e019 self   agree_pdb        ?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawMiniMap: #include "engine/CDrawMiniMap.h"
+NAME_GATE FAIL (5)

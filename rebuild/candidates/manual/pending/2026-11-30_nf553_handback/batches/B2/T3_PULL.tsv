@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf287	0x00434840	94	pull_and_restore	column 2 is B2's unit 0x00434840 (CFadeInFadeOutBase::Open); the line is about the _Methods stand-in binder 0x0066EA46, which B2 does not touch (B2 respells 0x0064E019 / 0x0049319C Start -> Open); restore unchanged.

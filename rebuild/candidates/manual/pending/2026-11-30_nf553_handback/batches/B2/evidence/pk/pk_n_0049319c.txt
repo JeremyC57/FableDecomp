@@ -1,0 +1,9 @@
+# leaf ?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CRGBColour@@QAE@EEEE@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?BeginClose@CFadeInFadeOutBase@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?pop@?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?empty@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?empty@?$queue@VCSetTextInfo@CSubtitleRenderer@@V?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

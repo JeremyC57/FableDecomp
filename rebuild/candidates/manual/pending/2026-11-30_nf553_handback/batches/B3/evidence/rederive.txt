@@ -1,0 +1,17 @@
+00584edc pairs 1
+00647457 REPRODUCES ?push_back@CUpdateList@CMultiStatBar@NPlayerGui@@QAEXABVCStatUpdate@23@@Z 00655f36
+00647457 pairs 1
+00418c3b REPRODUCES ??1CMemoryFile@@QAE@XZ 00412020
+00418c3b REPRODUCES ??_7CBinaryFileDataWriter@@6B@ 0122ed7c
+00418c3b REPRODUCES ??0CMemoryFile@@QAE@ABVCWideString@@JK@Z 009e97b0
+00418c3b REPRODUCES ?GetSoundDirectory@@YI?AVCWideString@@XZ 0041a2b0
+00418c3b pairs 16
+00af4530 GONE ?CreateComponent@CPSCFactory@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@2@@Z 00af28c0
+00af4530 GONE ?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ 00aeab00
+00af4530 REPRODUCES ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z 00af6010
+00af4530 REPRODUCES ?UpperBound@?$CVectorMap@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@ABJ@Z 00af6120
+00af4530 REPRODUCES ?insert@?$vector@U?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@PAU32@ABU32@@Z 00af7730
+00af4530 NEWPAIR ?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z 00af28c0
+00af4530 NEWPAIR ?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ 00aeab00
+00af4530 pairs 9
+00a77e80 pairs 0

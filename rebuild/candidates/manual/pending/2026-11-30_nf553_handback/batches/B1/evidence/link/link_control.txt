@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 0 
+## set 1: 5 objects, duplicates 1 
+  DUP ?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z planted_copy.obj 0084cf60.obj;
+## added by set 1: 1
+  NEWDUP ?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z planted_copy.obj 0084cf60.obj;

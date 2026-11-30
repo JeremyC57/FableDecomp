@@ -1,0 +1,8 @@
+graded False ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@2@ABK_N2@Z -> ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z
+leaf_raw_equal True leaf_masked_equal True 298 298
+DEF ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@2@ABK_N2@Z strong/code -> -
+DEF ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z - -> strong/code
+UND ?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z - new
+UND ?CreateComponent@CPSCFactory@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@2@@Z head -
+UND ?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ head -
+UND ?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ - new

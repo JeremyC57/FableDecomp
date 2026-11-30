@@ -1,10 +1,14 @@
 #pragma optimize("s", on)
+// Leaf: ?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ
+// NF553 (2026-11-30; F552-7 binder respell, R522-7 rename inside the row-local model): the CFadeInFadeOutBase model's 0x00434840 call is
+//   CFadeInFadeOutBase::Open, the landed self ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z (Ego_r.pdb / FableWin.pdb; the table binds it
+//   from 0x00787C35); was the stand-in Start, which no table line binds. Bytes unchanged (as NF552 did for 0x0064401C).
 // NPlayerGui::CDrawMiniMap::ToggleCentering() -- while the mini-map is active, either start the screen-position fade (after re-applying the hero's current region) or, when that fade is fully open, start closing it
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064E019, length 136 bytes.
 // Callees: CDrawMiniMap::IsActive() @ 0x00643E09, the world's virtual slot 13 PeekWorldMap (`call [eax+34h]`, twice),
 // CWorldMap::GetLoadedRegion() @ 0x004FB150 (`mov eax,[ecx+9Ch]`; manifest "CWorld::DrawGetEnvironment" is an ICF twin),
 // CWorldMap::GetRegion(long) const @ 0x004FC180 (0x58-byte regions), CDrawMiniMap::UpdateRegionExitNames(const CRegion&) @ 0x0064DD9A
-// (Ego_r.pdb order; the landed SetRegion 0x0064DFDE calls it), CFadeInFadeOutBase::Start(float, float, CRGBColour) @ 0x00434840 (manifest "CEngine::StartNewScene"
+// (Ego_r.pdb order; the landed SetRegion 0x0064DFDE calls it), CFadeInFadeOutBase::Open(float, float, CRGBColour) @ 0x00434840 (manifest "CEngine::StartNewScene"
 // is propagated), CFadeInFadeOutBase::IsOpen() @ 0x0048DA30. Constant 0.5f @ 0x0122F59C.
 // Layout: engine/CDrawMiniMap.h is the PDB layout and does not fit the shipped build (see the constructor 0x0064E83F): CDrawBase
 // World +0xc; ScreenPosFadeInOut +0x138 (CFadeInFadeOutBase: Active +0, Closing +0xc, Opening +0xd) -- local model.
@@ -38,7 +42,7 @@ class CFadeInFadeOutBase { public:                        // PDB 0x1c bytes
     float         OpenTimer;                       // +0x10
     float         CloseTimer;                      // +0x14
     unsigned long ToColour;                        // +0x18
-    void Start(float fadeInTime, float fadeOutTime, CRGBColour colour);   // 0x00434840
+    void Open(float fadeInTime, float fadeOutTime, CRGBColour colour);    // 0x00434840 (NF553: Ego_r.pdb / FableWin.pdb ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z, the landed self; was Start)
     bool IsOpen() const;                                 // 0x0048DA30
 };
 
@@ -75,7 +79,7 @@ void CDrawMiniMap::ToggleCentering()
         CFadeInFadeOutBase* fade = &ScreenPosFadeInOut;
         if (!fade->Active) {
             UpdateRegionExitNames(World->PeekWorldMap().GetRegion(World->PeekWorldMap().GetLoadedRegion()));
-            fade->Start(0.5f, 0.5f, CRGBColour(0, 0, 0, 0xff));
+            fade->Open(0.5f, 0.5f, CRGBColour(0, 0, 0, 0xff));
         }
         else if (fade->IsOpen()) {
             fade->Opening = false;

@@ -1,5 +1,9 @@
 // CNavQuadTree::GetMemoryUsage(long& nodeBytes, long& lineBytes, long& switchableBytes, long& otherBytes) -- zero the four tallies, size the region and line lists, sum the usage of every layer-0 node, then add layer 1's nodes through local tallies; returns the total
-// Leaf: ?GetMemoryUsage@CNavQuadTree
+// Leaf: ?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z
+// NF553 (2026-11-30; R489-3 self retype, const + integer sign families): the self is the Ego_r.pdb / FableWin.pdb
+//   ?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z (unsigned long tallies and result, const; engine/CNavQuadTree.h declares the same signature
+//   and the table binds it here from 0x00A15100); was ?GetMemoryUsage@CNavQuadTree@@QAEJAAJ000@Z. The node slot-15 call takes the same
+//   unsigned tallies, const (engine/CANavQuadTreeNode.h slot 15; a virtual call: no symbol). Sizes, additions and stores only, so the sign changes no byte; const changes no byte.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A77E80, length 408 bytes, `ret 10h`.
 // Callees: CANavQuadTreeNode virtual slot 15 (+0x3c) GetMemoryUsage(long&, long&, long&, long&) only.
 // Layout (retail; Ego_r.pdb CNavQuadTree with 12-byte STLport vectors and 4-byte STLport lists): NavigationLayers +0x1c
@@ -29,7 +33,7 @@ template<class T> struct CRetailVector {             // STLport vector<T> (12 by
     T* _M_finish;
     T* _M_end_of_storage;
     unsigned long size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned long i) { return _M_start[i]; }
+    const T& operator[](unsigned long i) const { return _M_start[i]; }
 };
 class C2DLineF { public: float X0, Y0, X1, Y1; };
 class CNavRegion { public: unsigned char _body[0x10]; };
@@ -38,7 +42,7 @@ class CANavQuadTreeNode { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual long GetMemoryUsage(long& nodeBytes, long& lineBytes, long& switchableBytes, long& otherBytes);   // slot 15
+    virtual unsigned long GetMemoryUsage(unsigned long& nodeBytes, unsigned long& lineBytes, unsigned long& switchableBytes, unsigned long& otherBytes) const;   // slot 15 (engine/CANavQuadTreeNode.h line 151)
 };
 
 class CNavQuadTree { public:
@@ -52,10 +56,10 @@ class CNavQuadTree { public:
     CRetailVector<CNavigationLayer>   NavigationLayers;              // +0x1c
     unsigned char                     _pad28[0x74 - 0x28];           // TransitionPoints .. RegionSeeds
     CRetailList<CNavRegion>           Regions;                       // +0x74
-    long GetMemoryUsage(long& nodeBytes, long& lineBytes, long& switchableBytes, long& otherBytes);
+    unsigned long GetMemoryUsage(unsigned long& nodeBytes, unsigned long& lineBytes, unsigned long& switchableBytes, unsigned long& otherBytes) const;
 };
 
-long CNavQuadTree::GetMemoryUsage(long& nodeBytes, long& lineBytes, long& switchableBytes, long& otherBytes)
+unsigned long CNavQuadTree::GetMemoryUsage(unsigned long& nodeBytes, unsigned long& lineBytes, unsigned long& switchableBytes, unsigned long& otherBytes) const
 {
     nodeBytes = 0;
     lineBytes = 0;
@@ -63,20 +67,20 @@ long CNavQuadTree::GetMemoryUsage(long& nodeBytes, long& lineBytes, long& switch
     otherBytes = 0;
     Regions.size();
     for (unsigned long i = 0; i < NavigationLayers.size(); ++i) {
-        CNavigationLayer& layer = NavigationLayers[i];
-        for (CRetailList<C2DLineF>* it = layer.LineLists._M_start; it != layer.LineLists._M_finish; ++it)
+        const CNavigationLayer& layer = NavigationLayers[i];
+        for (const CRetailList<C2DLineF>* it = layer.LineLists._M_start; it != layer.LineLists._M_finish; ++it)
             it->size();
     }
-    long total = 0;
-    for (CANavQuadTreeNode** it = NavigationLayers[0].Nodes._M_start; it != NavigationLayers[0].Nodes._M_finish; ++it)
+    unsigned long total = 0;
+    for (CANavQuadTreeNode* const* it = NavigationLayers[0].Nodes._M_start; it != NavigationLayers[0].Nodes._M_finish; ++it)
         total += (*it)->GetMemoryUsage(nodeBytes, lineBytes, switchableBytes, otherBytes);
     if (NavigationLayers.size() > 1) {
-        long layerNodeBytes = 0;
-        long layerLineBytes = 0;
-        long layerSwitchableBytes = 0;
-        long layerOtherBytes = 0;
-        long layerTotal = 0;
-        for (CANavQuadTreeNode** it = NavigationLayers[1].Nodes._M_start; it != NavigationLayers[1].Nodes._M_finish; ++it)
+        unsigned long layerNodeBytes = 0;
+        unsigned long layerLineBytes = 0;
+        unsigned long layerSwitchableBytes = 0;
+        unsigned long layerOtherBytes = 0;
+        unsigned long layerTotal = 0;
+        for (CANavQuadTreeNode* const* it = NavigationLayers[1].Nodes._M_start; it != NavigationLayers[1].Nodes._M_finish; ++it)
             layerTotal += (*it)->GetMemoryUsage(layerNodeBytes, layerLineBytes, layerSwitchableBytes, layerOtherBytes);
         nodeBytes += layerNodeBytes;
         lineBytes += layerLineBytes;

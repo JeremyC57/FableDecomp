@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0049319c   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0049319c   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0049319c   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0049319c   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+0049319c   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0049319c   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0049319c   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0049319c   RELOCATION_MATCH PASS   SetAsInCutscene
+0064e019   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064e019   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0064e019   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0064e019   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0064e019   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+0064e019   RELOCATION_MATCH PASS   ToggleCentering
+
+WINS: 2
+  0049319c RELOCATION_MATCH CSubtitleRenderer::?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z
+  0064e019 RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ

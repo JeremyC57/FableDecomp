@@ -1,0 +1,6 @@
+00584edc CTCInventory::AssignThingSwappingPC RELOCATION_MATCH
+OK   00584b86 +1d    agree_pdb        ?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z
+FAIL 00584edc self   split_fixable    ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAUCComponent@@0@Z   [landed: ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventory: #include "engine/CTCInventory.h"
+FAIL LOCAL_CLASS CLongVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

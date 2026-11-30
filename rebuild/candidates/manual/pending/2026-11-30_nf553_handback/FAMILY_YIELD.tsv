@@ -1,0 +1,18 @@
+family	rows	ported	held	header_lane	not_naming	no_time	note
+undemangled_screen	2	0	0	0	0	2	-
+F552	3	3	0	0	0	0	-
+NF552_method	6	0	0	0	0	6	-
+access	13	0	0	0	0	13	-
+callconv	2	1	0	0	0	1	-
+class_move	12	0	0	1	0	11	-
+class_move_Methods	25	0	0	0	0	25	-
+const	6	1	0	0	0	5	-
+int2enum	1	0	0	1	0	0	-
+none(diffclass: textblind or param-scope)	7	3	3	0	0	1	-
+nparams	1	0	0	0	0	1	-
+param_const	1	0	0	0	0	1	-
+ptr2ref	2	0	1	0	0	1	-
+ret	2	0	0	0	0	2	-
+type_model	22	0	2	0	0	20	-
+virtual	2	0	0	0	0	2	-
+# note	NF553: the rename-level routes probed went 5 of 5 in B3 (enum-from-header, forward-declared class-type, calling convention, const + integer sign, scope move with callee respell) plus item 2 (port_onto_header) and item 3 (binder respells); no virtual class move (class_move_Methods,virtual: 25 rows) was probed. Families keyed by the first diffclass token of NF551 screen551.tsv.

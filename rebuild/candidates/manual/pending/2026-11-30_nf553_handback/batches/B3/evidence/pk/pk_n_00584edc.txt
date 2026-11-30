@@ -1,0 +1,2 @@
+# leaf ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??ACLongVector@@QAEAAJK@Z

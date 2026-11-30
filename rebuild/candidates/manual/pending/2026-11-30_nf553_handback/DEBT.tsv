@@ -1,0 +1,4 @@
+id	address	debt	note
+D553-1	00af4530	pick-any ?DeleteData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@SIXPAX@Z reads NEQ at 0x00AF5CD0 (leafref n, reach y)	identical in HEAD's object (pk_h v pk_n diff empty; RHP25-2 / R525-1: HEAD's debt, not new); the row's other pick-any copies (UpperBound 0x00AF6120, Reset 0x00AF6010) read EQ
+D553-2	00584edc 00647457 00418c3b 00af4530 00a77e80 0064e019 0049319c	rows stay on row-local models (strict vland HEADER_POLICY HEAD and new, identical warning sets)	renames / retypes inside the row-local models (R522-7, R489-3); their HEAD tests are self-contained and kept
+D553-3	0084cf60	strict vland new WARN STANDIN_LEAF (catalog still CEditControlCentre::OnEngineSurveyLMBHeld)	answered by the B1 catalog relabel (CATALOG.tsv / relabel.tsv); HEAD's one warning (the row-local model) is gone

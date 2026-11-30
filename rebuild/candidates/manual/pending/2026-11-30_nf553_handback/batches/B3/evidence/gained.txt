@@ -1,0 +1,6 @@
+00584edc.obj GAINED ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z 00584edc:binding
+00647457.obj GAINED ?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z 00647457:binding
+00418c3b.obj GAINED ?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ 00418c3b:binding
+00af4530.obj GAINED ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z 00af4530:binding
+00a77e80.obj GAINED ??A?$CRetailVector@VCNavigationLayer@CNavQuadTree@@@@QBEABVCNavigationLayer@CNavQuadTree@@K@Z -
+00a77e80.obj GAINED ?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z 00a77e80:binding

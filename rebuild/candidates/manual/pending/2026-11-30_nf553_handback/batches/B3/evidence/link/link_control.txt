@@ -1,0 +1,5 @@
+## set 0: 24 objects, duplicates 0 
+## set 1: 25 objects, duplicates 1 
+  DUP ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z planted_copy.obj 00584edc.obj;
+## added by set 1: 1
+  NEWDUP ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z planted_copy.obj 00584edc.obj;

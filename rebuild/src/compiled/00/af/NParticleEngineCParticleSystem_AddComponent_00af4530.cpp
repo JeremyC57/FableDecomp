@@ -1,5 +1,11 @@
 // NParticleEngine::CParticleSystem::AddComponent(const CCharString& typeName, const unsigned long& instanceName, bool enabled, bool unused) -- create a component of the named type through the component factory, attach it to this system, wrap it in a component instance and insert it into the component map at the upper bound of its type
-// Leaf: AddComponent
+// Leaf: ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z
+// NF553 (2026-11-30; R522-7 renames inside the row-local models): CCharString is the global class (the PDB spelling
+//   ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z, Ego_r.pdb / FableWin.pdb, which the table binds
+//   here from 0x00AF4660; was the row-local NParticleEngine::CCharString, ...ABVCCharString@2@...). The two factory callees take the landed
+//   PDB selves of their rows: 0x00AEAB00 ?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ (was the stand-in static
+//   ?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ; no argument, so __fastcall v __cdecl changes no byte) and 0x00AF28C0
+//   ?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z (was ?CreateComponent@CPSCFactory@...). Bytes unchanged.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members Count->RefCount, Destroy->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF4530, 298 bytes, `ret 10h`. PDB: ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z
 //   (returns the component by reference; the fourth argument is not read by the retail body).
@@ -19,10 +25,10 @@
 //   DeleteData<NParticleEngine::CPSCBase> 0x00AF5CD0): the shared header is included at file scope here, so the later include inside
 //   namespace NParticleEngine is a no-op (it had declared NParticleEngine::CCountedPointer, ?Reset@?$CCountedPointer@...@NParticleEngine@@).
 #include "engine/CCountedPointer.h"
+class CCharString { public: void* PData; };
 namespace NParticleEngine {
 
 class CParticleSystem;
-class CCharString { public: void* PData; };
 
 class CPSCBase {
 public:
@@ -31,11 +37,11 @@ public:
     CParticleSystem* ParticleSystem;               // +0x04
 };
 
-class CPSCFactory {
+class CPSCManager {
 public:
-    static CPSCFactory* Get();                     // 0x00AEAB00
-    CPSCBase* CreateComponent(const CCharString& typeName);   // 0x00AF28C0
+    CPSCBase* AllocatePSC(const CCharString& typeName);   // 0x00AF28C0
 };
+CPSCManager& __fastcall GetPSCManager();           // 0x00AEAB00
 
 #include "engine/CCountedPointer.h"
 
@@ -97,7 +103,7 @@ public:
 
 CPSCBase& CParticleSystem::AddComponent(const CCharString& typeName, const unsigned long& instanceName, bool enabled, bool)
 {
-    CPSCBase* component = CPSCFactory::Get()->CreateComponent(typeName);
+    CPSCBase* component = GetPSCManager().AllocatePSC(typeName);
     component->ParticleSystem = this;
     CComponentInstance instance;
     instance.Component.Reset(component);

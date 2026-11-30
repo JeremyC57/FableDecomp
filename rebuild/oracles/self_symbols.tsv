@@ -225,7 +225,7 @@ address	symbol	status	leaf_given
 004175da	?OnPostDeviceReset@CMainGameComponent@@UAE_NXZ	RELOCATION_MATCH	OnPostDeviceReset
 004179ee	?ChangeMaxTextureSize@CMainGameComponent@@QAEXJ@Z	RELOCATION_MATCH	ChangeMaxTextureSize
 004189c2	?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z	RELOCATION_MATCH	Run
-00418c3b	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SAXXZ	RELOCATION_MATCH	GenerateMetFilesFromLugFiles
+00418c3b	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ	RELOCATION_MATCH	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
 00418ef7	?Write@CBinaryFileDataWriter@@UAE_NPBXK@Z	MATCH	Write
 0041919c	??$GFLimitReturn@N@@YIABNABN00@Z	MATCH	GFLimitReturn
 00419220	??0CGameEventPackage@@QAE@XZ	MATCH	??0CGameEventPackage@
@@ -5480,7 +5480,7 @@ address	symbol	status	leaf_given
 00584157	?SetThingAsQuickAccessItem@CTCInventory@@QAEXJJ_N@Z	RELOCATION_MATCH	SetThingAsQuickAccessItem
 005849ea	?IsQuickAccessItemUsable@CTCInventory@@QBE_NJ@Z	RELOCATION_MATCH	IsQuickAccessItemUsable
 00584b42	?ClosePCInventoryMenu@CTCInventory@@QAEXXZ	RELOCATION_MATCH	ClosePCInventoryMenu
-00584edc	?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAUCComponent@@0@Z	RELOCATION_MATCH	AssignThingSwappingPC
+00584edc	?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z	RELOCATION_MATCH	?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z
 00584f15	?UnAssignThingPC@CTCInventory@@QAEXKPAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	UnAssignThingPC
 0058502d	?AddContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@JJ@Z	RELOCATION_MATCH	AddContextSensitivePreferredItem
 0058509f	?OnItemAdded@CTCInventory@@MAEXJ_N0@Z	RELOCATION_MATCH	OnItemAdded
@@ -6889,7 +6889,7 @@ address	symbol	status	leaf_given
 00647357	?RemoveElement@CDrawQuestInfo@NPlayerGui@@QAEXJ@Z	RELOCATION_MATCH	RemoveElement
 006473b9	?RemoveElementsForThing@CDrawQuestInfo@NPlayerGui@@QAEXABVCThing@@@Z	RELOCATION_MATCH	RemoveElementsForThing
 00647403	?RemoveElementsFromScript@CDrawQuestInfo@NPlayerGui@@QAEXJ@Z	RELOCATION_MATCH	RemoveElementsFromScript
-00647457	?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@2@J@Z	RELOCATION_MATCH	AddStatUpdate
+00647457	?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z	RELOCATION_MATCH	?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z
 00647511	?AddObject@CAutoPickupBar@NPlayerGui@@QAEXJ@Z	RELOCATION_MATCH	AddObject
 0064a1ae	?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	Update
 0064a32e	?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	Update
@@ -6926,7 +6926,7 @@ address	symbol	status	leaf_given
 0064dab4	??0CDrawTargetInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawTargetInfo@
 0064dae0	?AddChangeText@CStatBar@NPlayerGui@@QAEXABVCRGBColour@@ABVCWideString@@J_N@Z	RELOCATION_MATCH	AddChangeText
 0064dfde	?SetRegion@CDrawMiniMap@NPlayerGui@@QAEXABVCRegion@@@Z	RELOCATION_MATCH	SetRegion
-0064e019	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	ToggleCentering
+0064e019	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ
 0064e0da	?AddMessage@CDrawGuildSeal@NPlayerGui@@QAEXABVCCharString@@J_N@Z	RELOCATION_MATCH	AddMessage
 0064e1e4	??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 0064e24f	??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
@@ -12693,7 +12693,7 @@ address	symbol	status	leaf_given
 0084ccc0	?GetNewCameraPosFromOcclusionParams@?A0xe04b05a3@@YI?AVC3DVector@@ABV2@0M0@Z	MATCH	?GetNewCameraPosFromOcclusionParams@
 0084cdf0	?UpdateFixLookDirection@CBase@NCameraModes@@IBEXABVC3DVector@@0AAV3@M@Z	RELOCATION_MATCH	UpdateFixLookDirection
 0084cf40	?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	MATCH	?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
-0084cf60	?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z	MATCH	OnEngineSurveyLMBHeld
+0084cf60	?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	MATCH	?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
 0084cf80	?TransferPersistantBaseData@CBase@NCameraModes@@QAEXABV12@@Z	MATCH	TransferPersistantBaseData
 0084d0e0	?UpdateFrustrum@C3DFrustrum@?A0x97616df8@@QAEXXZ	RELOCATION_MATCH	?UpdateFrustrum@C3DFrustrum@
 0084d270	?AllocMain@CBaseInit@@QAEPAUCBase@@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z	RELOCATION_MATCH	AllocMain
@@ -19847,7 +19847,7 @@ address	symbol	status	leaf_given
 00a77b80	?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?MakeRegion@CNavSwitchableLeafNode
 00a77c30	?SaveToFile@CNavSwitchableLeafNode@@QBEXAAVCAFile@@ABU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@_NABVC2DVector@@@Z	RELOCATION_MATCH	?SaveToFile@CNavSwitchableLeafNode
 00a77ca0	?ConvertIndexesToPointers@CNavQuadTreeNode@@UAEXAAV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	RELOCATION_MATCH	ConvertIndexesToPointers
-00a77e80	?GetMemoryUsage@CNavQuadTree@@QAEJAAJ000@Z	MATCH	?GetMemoryUsage@CNavQuadTree
+00a77e80	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z	MATCH	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z
 00a78680	??0CNavRegion@@QAE@JJ@Z	RELOCATION_MATCH	??0CNavRegion@@
 00a789f0	?AddToIndexTable@CNavQuadTreeNode@@UBEXAAJAAU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	?AddToIndexTable@CNavQuadTreeNode
 00a78dd0	?UnblockAllSwitchableNodes@CNavQuadTree@@AAEXXZ	RELOCATION_MATCH	?UnblockAllSwitchableNodes@CNavQuadTree@@AAEXXZ
@@ -20914,7 +20914,7 @@ address	symbol	status	leaf_given
 00af4240	?WriteBinary@CParticleSystem@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	WriteBinary
 00af4320	?ClearAllPrimitives@CParticleSystem@@QAEXPAVCEnginePrimitiveHandle@@@Z	MATCH	ClearAllPrimitives
 00af43b0	?GetParticleStats@CParticleSystem@NParticleEngine@@QAEXAAVCParticleStats@2@@Z	MATCH	GetParticleStats
-00af4530	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@2@ABK_N2@Z	RELOCATION_MATCH	AddComponent
+00af4530	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z	RELOCATION_MATCH	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z
 00af4e10	??0CParticleSystem@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CParticleSystem
 00af4ee0	?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z	RELOCATION_MATCH	DatabaseCopy
 00af5010	?AllocateParticle@CParticleSystem@NParticleEngine@@QAEPAVCParticle@2@XZ	RELOCATION_MATCH	AllocateParticle
@@ -28747,3 +28747,4 @@ address	symbol	status	leaf_given
 00445bd0	?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z	RELOCATION_MATCH	?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z
 004884d0	?UpdateFreeCamera@CPlayer@@QAEXXZ	RELOCATION_MATCH	?UpdateFreeCamera@CPlayer@@QAEXXZ
 004887c0	?SetupInitialPlayerMode@CPlayer@@AAEXXZ	RELOCATION_MATCH	?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+0049319c	?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z	RELOCATION_MATCH	?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z

@@ -1,0 +1,5 @@
+address	change	symbol	target
+0064e019	gained	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840
+0064e019	lost	?Start@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840
+0049319c	gained	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840
+0049319c	lost	?Start@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840

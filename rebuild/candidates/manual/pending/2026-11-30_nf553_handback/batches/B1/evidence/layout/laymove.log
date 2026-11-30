@@ -1,0 +1,2 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0084cf60	CEditControlCentre	f98	152	NCameraModes::CBase	LeftStickVector	152	SAME_OFFSET

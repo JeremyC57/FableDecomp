@@ -1,0 +1,35 @@
+cf40 matches cf60 masked: True cf60 length 24 (ret 4 at +21)
+cf40 offsets ['0x90', '0x94']
+cf60 offsets ['0x98', '0x9c']
+0042d592 0x94 0x98 agree_pdb ?SetRightStickForce@CManager@NUISystem@@UAEXAAVC2DVector@@@Z
+0042db00 0xb0 0xb4 - -
+0052f230 0x100 0x104 - -
+0052f250 0x110 0x114 - -
+0053cdff 0x1a4 0x1a8 agree_pdb ?SetNextScrollingChildPosition@CList@NUISystem@@UAEXAAVC2DVector@@@Z
+005455b0 0x190 0x194 - -
+00546b80 0x168 0x16c agree_pdb ?SetMinZoom@CZoomingComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+00546ba0 0x170 0x174 agree_pdb ?SetMaxZoom@CZoomingComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+00546bc0 0x160 0x164 agree_pdb ?SetZoomCenter@CZoomingComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+00559650 0x1bc 0x1c0 agree_pdb ?SetDeltaForActionUp@CScrollBar@NUISystem@@UAEXAAVC2DVector@@@Z
+00559670 0x1c4 0x1c8 agree_pdb ?SetDeltaForActionDown@CScrollBar@NUISystem@@UAEXAAVC2DVector@@@Z
+0055a340 0x194 0x198 agree_pdb ?SetPositionBeforeDrag@CDraggable@NUISystem@@UAEXAAVC2DVector@@@Z
+0084cf40 0x90 0x94 agree_pdb ?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
+0084cf60 0x98 0x9c agree_unverified ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z
+00ab78e0 0xd18 0xd1c rtti_identified ?CJoystickDX_SetAxes@@YIXPAUCJoystickDX@@HABVC2DVector@@@Z
+# unproven addresses in the CBase TU span (manifest functions.tsv)
+0084ccc0 agree_unverified _global::GetNewCameraPosFromOcclusionParams params=4 C3DVector *,C3DVector *,float,C3DVector *
+0084cf60 agree_unverified CEditControlCentre::OnEngineSurveyLMBHeld params=2 CEditControlCentre *,C3DVector *
+0084d080 split_fixable NCameraModes::CBase::GetCamTools params=1 CVertexBufferWin32 *
+0084d0e0 agree_unverified C3DFrustrum::UpdateFrustrum params=0 -
+0084d270 split_unknown CBaseInit::AllocMain params=3 CBaseInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_
+0084d2c0 agree_unverified CBase::UpdateSubComponents params=1 CBase *
+0084d2f0 split_fixable NCameraModes::CBase::IsCameraOcclusionFromTo params=4 CBase *,C3DVector *,C3DVector *,C3DVector *
+0084d8b0 split_fixable CBase::GetObservedThingCurrentMeshHeight params=1 CBase *
+0084e390 agree_unverified C3DFrustrum::AddPoint params=0 -
+0084e420 split_fixable NCameraModes::CBase::CBase params=0 -
+0084e900 standin _global::sub_0084e900 params=0 -
+0084eb90 split_unknown std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_> params=5 _Vector_const_iterator<std::_Vector_val<std::pair<unsigned__
+0084ed70 agree_descriptive CCountedPointer<NCameraModes::CSubComponentBase>::ShareData params=3 CCountedPointer<CScriptThing> *,CScriptThing *,CCPPointerInf
+0084f130 split_unknown _global::Move_CountedPointer_0084f130 params=0 -
+0084f1f0 standin std::list<T_0x10_0084f1f0>::list params=0 -
+0084f280 split_unknown std::for_each params=3 CCountedPointer<class_NShape::CShape> *,CCountedPointer<clas

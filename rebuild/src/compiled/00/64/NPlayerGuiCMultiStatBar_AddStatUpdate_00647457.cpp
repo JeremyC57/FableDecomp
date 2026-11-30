@@ -9,16 +9,20 @@
 // updates at +0x520 and per-type colour / graphic / effect vectors at +0x540 / +0x54c / +0x558.
 // Shape: the list walk re-reads end() each step; the merge arm jumps straight to the shared mode tail (a `goto`); the new
 // update is a 12-byte frame aggregate filled Change, Colour, Type (retail store order) before push_back.
+#include "engine/EStatUpdateType.h"
 #pragma optimize("s", on)
 #pragma optimize("y", off)
+// Leaf: ?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z
+// NF553 (2026-11-30; R489-3: the enum comes from its engine header): EStatUpdateType is the global enum of engine/EStatUpdateType.h (both
+//   PDB enum records; the header engine/NPlayerGui_CMultiStatBar.h declares AddStatUpdate(EStatUpdateType, long) with it), so the self is the
+//   Ego_r.pdb / FableWin.pdb ?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z the table binds here from 0x0064A060; was the
+//   row-local NPlayerGui::EStatUpdateType (?..@@QAEXW4EStatUpdateType@2@J@Z). Same underlying int; bytes unchanged.
 
 class CRGBColour { public:
     unsigned char B, G, R, A;              // D3DCOLOR byte order
 };
 
 namespace NPlayerGui {
-
-enum EStatUpdateType { STAT_UPDATE_NONE = 0 };
 
 template <class T> struct CVector {        // STLport vector: 12 bytes
     T* _M_start;

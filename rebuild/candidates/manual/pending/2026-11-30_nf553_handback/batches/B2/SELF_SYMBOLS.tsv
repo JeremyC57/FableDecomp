@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+0064e019	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ	0064e019 | ?ToggleCentering@CDrawMiniMap@NPlayerGui@@QAEXXZ | RELOCATION_MATCH | ToggleCentering
+0049319c	?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z	RELOCATION_MATCH	?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z	-

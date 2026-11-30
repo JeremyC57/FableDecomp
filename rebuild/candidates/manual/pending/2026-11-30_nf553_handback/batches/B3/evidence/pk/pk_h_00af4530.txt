@@ -1,0 +1,18 @@
+# leaf ?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@2@ABK_N2@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@XZ
+EQ        EQ                 00af5fd0 c,o      pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NEQ       ADDR_CONFLICT(EQ)  004371f0 c        pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                0099a470 c,o      pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@ABV0@@Z
+NEQ       NEQ                00af5e10 c,o      pickany     53 leaf=n reach=n ?ReleaseData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXXZ
+NEQ       NEQ                00af5cd0 a2,b,o   pickany      8 leaf=n reach=y ?DeleteData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@SIXPAX@Z
+EQ        EQ                 00af6120 a,b,o    pickany     83 leaf=y reach=y ?UpperBound@?$CVectorMap@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@ABJ@Z
+EQ        EQ                 00af6550 c,o      pickany     30 leaf=n reach=n ??0CComponentInstance@NParticleEngine@@QAE@XZ
+EQ        EQ                 00af6570 o        pickany     60 leaf=n reach=n ??1CComponentInstance@NParticleEngine@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     61 leaf=n reach=n ??1?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAE@XZ
+EQ        EQ                 00af6010 a,b,o    pickany    103 leaf=y reach=y ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??0CComponentInstance@NParticleEngine@@QAE@ABV01@@Z
+EQ        EQ                 00af6b90 o        pickany     81 leaf=n reach=n ??_GCComponentInstance@NParticleEngine@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??0?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAE@ABJABVCComponentInstance@1@@Z

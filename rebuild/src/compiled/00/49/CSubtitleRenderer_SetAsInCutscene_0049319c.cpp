@@ -3,12 +3,15 @@
 #pragma optimize("s", on)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0049319C, 227 bytes, `ret 4`. Ego_r.pdb `?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z`.
 // Leaf: ?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z
+// NF553 (2026-11-30; F552-7 binder respell, R522-7 rename inside the row-local model): the CFadeInFadeOutBase model's 0x00434840 call is
+//   CFadeInFadeOutBase::Open, the landed self ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z (Ego_r.pdb / FableWin.pdb; the table binds it
+//   from 0x00787C35); was the stand-in Start, which no table line binds. Bytes unchanged.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
-// Callees: PeekGuiDef @ 0x00438570 (`__fastcall`), CFadeInFadeOutBase::Start(float, float, CRGBColour) @ 0x00434840 (landed name),
+// Callees: PeekGuiDef @ 0x00438570 (`__fastcall`), CFadeInFadeOutBase::Open(float, float, CRGBColour) @ 0x00434840 (landed name),
 //   CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("" @ 0x0122D70E), ~CCharString @ 0x0099EAE0,
 //   CSubtitleRenderer::SetButton1OverrideText @ 0x0048F7C0 / SetButton2OverrideText @ 0x0048F881, CSubtitleRenderer::Clear(bool)
 //   @ 0x00492BAB, deque<CSubtitleRenderer::CSetTextInfo>::pop_front @ 0x00493CF5 (through the inline STLport queue::pop;
@@ -46,7 +49,7 @@ class CFadeInFadeOutBase { public:                            // landed layout (
     float      OpenTimer;                               // +0x10
     float      CloseTimer;                              // +0x14
     CRGBColour ToColour;                                // +0x18
-    void Start(float fadeInTime, float fadeOutTime, CRGBColour toColour);   // 0x00434840
+    void Open(float fadeInTime, float fadeOutTime, CRGBColour toColour);    // 0x00434840 (NF553: the landed self ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z; was Start)
     void BeginClose() { Opening = false; Closing = true; }   // inline: fade back out
 };
 class CCharString {
@@ -141,7 +144,7 @@ void CSubtitleRenderer::SetAsInCutscene(bool inCutscene)
     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().NotInCutscene = !inCutscene;
     if (InCutscene) {
         const CPlayerGuiDef* gui = &CPlayerGui::PeekGuiDef();
-        SkipCutsceneTimer.Start(gui->TextBoxCutsceneSecondsBeforeSkip, 0.0f, CRGBColour(0, 0, 0, 255));
+        SkipCutsceneTimer.Open(gui->TextBoxCutsceneSecondsBeforeSkip, 0.0f, CRGBColour(0, 0, 0, 255));
         SetButton1OverrideText("");
         SetButton2OverrideText("");
     } else {

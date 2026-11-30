@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+B1	0084cf60	name	OnEngineSurveyLMBHeld	SetLeftStickLookAround	rebuild/manifest/functions.tsv name (relabel.tsv; auto-re-candidates name NCameraModes::CBase::SetLeftStickLookAround, CATALOG.tsv); source file keeps its name
+B1	0084cf60	module	CEditControlCentre	NCameraModes::CBase	rebuild/manifest/functions.tsv module (relabel.tsv)

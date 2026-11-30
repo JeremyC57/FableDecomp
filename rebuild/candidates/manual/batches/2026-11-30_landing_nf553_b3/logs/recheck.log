@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00418c3b   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CMemoryFile (engine/CMemoryFile.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00418c3b   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00418c3b   RELOCATION_MATCH PASS   GenerateMetFilesFromLugFiles
+00584edc   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00584edc   RELOCATION_MATCH PASS   AssignThingSwappingPC
+00647457   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00647457   WARN SHARED_HEADER_AVAILABLE CMultiStatBar (engine/NPlayerGui_CMultiStatBar.h)
+00647457   RELOCATION_MATCH PASS   AddStatUpdate
+00a77e80   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a77e80   WARN SHARED_HEADER_AVAILABLE CNavRegion (engine/CNavRegion.h)
+00a77e80   WARN SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h)
+00a77e80   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a77e80   MATCH            PASS   GetMemoryUsage
+00af4530   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00af4530   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af4530   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00af4530   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af4530   RELOCATION_MATCH PASS   AddComponent
+
+WINS: 5
+  00418c3b RELOCATION_MATCH CMainGameComponent::?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
+  00584edc RELOCATION_MATCH CTCInventory::?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z
+  00647457 RELOCATION_MATCH NPlayerGui::CMultiStatBar::?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z
+  00a77e80 MATCH CNavQuadTree::?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z
+  00af4530 RELOCATION_MATCH NParticleEngine::CParticleSystem::?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z

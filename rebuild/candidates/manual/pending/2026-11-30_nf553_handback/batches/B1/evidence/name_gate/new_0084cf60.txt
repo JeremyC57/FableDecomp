@@ -1,0 +1,3 @@
+0084cf60 CEditControlCentre::OnEngineSurveyLMBHeld MATCH
+OK   0084cf60 self   agree_pdb        ?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
+NAME_GATE PASS

@@ -1,0 +1,5 @@
+address	change	symbol	target
+00af4530	gained	?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z	00af28c0
+00af4530	gained	?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ	00aeab00
+00af4530	lost	?CreateComponent@CPSCFactory@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@2@@Z	00af28c0
+00af4530	lost	?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ	00aeab00

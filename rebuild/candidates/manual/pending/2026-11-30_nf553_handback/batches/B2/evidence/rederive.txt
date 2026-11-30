@@ -1,0 +1,4 @@
+0064e019 REPRODUCES ?IsActive@CDrawMiniMap@NPlayerGui@@QBE_NXZ 00643e09
+0064e019 pairs 6
+0049319c REPRODUCES ?SetButton2OverrideText@CSubtitleRenderer@@QAEXABVCCharString@@@Z 0048f881
+0049319c pairs 10

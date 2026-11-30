@@ -1,0 +1,5 @@
+0064401c 00/64/NPlayerGuiCDrawMiniMap_Update_0064401c.cpp
+00644526 00/64/NPlayerGuiCDrawTargetInfo_OnEventUnsheatheWeapon_00644526.cpp
+00787c35 00/78/CTCTrapBase_SetTransitionParams_00787c35.cpp
+0066ea46 00/66/NHeroInformationScreensCManager_Open_0066ea46.cpp
+00434840 00/43/CFadeInFadeOutBase_Open_00434840.cpp

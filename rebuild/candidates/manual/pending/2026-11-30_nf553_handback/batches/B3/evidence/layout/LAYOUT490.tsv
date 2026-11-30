@@ -1,0 +1,6 @@
+address	class	verdict	detail
+00584edc	CTCInventory	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 340; vfptr - -> -
+00647457	NPlayerGui::CMultiStatBar	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 132; vfptr - -> -
+00418c3b	CMainGameComponent	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 1; vfptr - -> -
+00af4530	NParticleEngine::CParticleSystem	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 28; vfptr [('', 0)] -> [('', 0)]
+00a77e80	CNavQuadTree	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 120; vfptr - -> -

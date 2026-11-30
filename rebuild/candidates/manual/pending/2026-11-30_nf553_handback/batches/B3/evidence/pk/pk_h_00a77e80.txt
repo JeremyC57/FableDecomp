@@ -1,0 +1,5 @@
+# leaf ?GetMemoryUsage@CNavQuadTree@@QAEJAAJ000@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?size@?$CRetailVector@VCNavigationLayer@CNavQuadTree@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CRetailVector@VCNavigationLayer@CNavQuadTree@@@@QAEAAVCNavigationLayer@CNavQuadTree@@K@Z
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?size@?$CRetailList@VCNavRegion@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?size@?$CRetailList@VC2DLineF@@@@QBEKXZ

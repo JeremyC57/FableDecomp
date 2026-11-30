@@ -1,0 +1,8 @@
+CEditControlCentre_OnEngineSurveyLMBHeld_0084cf60: 0
+NPlayerGuiCDrawMiniMap_ToggleCentering_0064e019: 0
+CSubtitleRenderer_SetAsInCutscene_0049319c: 0
+CTCInventory_AssignThingSwappingPC_00584edc: 0
+NPlayerGuiCMultiStatBar_AddStatUpdate_00647457: 0
+CMainGameComponent_GenerateMetFilesFromLugFiles_00418c3b: 0
+NParticleEngineCParticleSystem_AddComponent_00af4530: 0
+CNavQuadTree_GetMemoryUsage_00a77e80: 0

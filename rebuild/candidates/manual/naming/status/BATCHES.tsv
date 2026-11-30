@@ -541,7 +541,6 @@ T1	other	GetPBestThing	2	2		0065f744 009107b0
 T1	other	IS_THING_ALIVE	2	4		0040dce0 004cc340
 T1	other	LSocketServer	2	2		0090aa10 0090b160
 T1	other	NCreatureAI	2	2	engine/NCreatureAI.h	008648a0 00864cb0
-T1	other	NParticleEngine	2	2		00aeab00 00aebea0
 T1	other	NResourceDirectoryNames	2	2		0041a2b0 0041a5b0
 T1	other	NThingShot	2	4		007c0ad0 007c0e80
 T1	other	_For_each	2	2		007f7b70 007fda80
@@ -717,7 +716,6 @@ T1	other	CObserver	1	1	engine/CObserver.h	0052da20
 T1	other	COpinionReactionManager	1	1	engine/COpinionReactionManager.h	00701750
 T1	other	COptimisedMesh	1	1	engine/COptimisedMesh.h	00acd500
 T1	other	COrbitState	1	1		00b16410
-T1	other	CPSCManager	1	1		00af28c0
 T1	other	CParticleEmitter	1	1	engine/CParticleEmitter.h	00af0380
 T1	other	CParticleEmitterInfo	1	1		00af1480
 T1	other	CParticleUpdateParamDesc	1	3		0125fee4
@@ -846,6 +844,7 @@ T1	other	NCameraModes	1	1		00874f80
 T1	other	NCombatActionHelpers	1	1		008f78e0
 T1	other	NCreatureHiding	1	1	engine/NCreatureHiding.h	0074a5d0
 T1	other	NGlobalConsole	1	1	engine/NGlobalConsole.h	01375740
+T1	other	NParticleEngine	1	1		00aebea0
 T1	other	NProgressDisplay	1	3	engine/NProgressDisplay.h	009e9f40
 T1	other	NThingMap	1	1		013ba848
 T1	other	ReadVar	1	1		00516e10
@@ -1147,14 +1146,12 @@ T3	signature	CDefinitionManager	2	3	engine/CDefinitionManager.h	009b02e0 009b047
 T3	signature	CEnginePrimitive2DSprite	2	3	engine/CEnginePrimitive2DSprite.h	0041bf60 0043fa20
 T3	signature	CEnginePrimitiveManagerRepeatedStaticMeshes	2	2	engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	00b99710 00b99d90
 T3	signature	CHitParameters	2	2	engine/CHitParameters.h	00789238 0087ff60
-T3	signature	CMultiStatBar	2	2		00647457 006543af
 T3	signature	CNavigatorManager	2	2	engine/CNavigatorManager.h	00a14ee0 00a15470
 T3	signature	CPSCSplineBase	2	3	engine/CPSCSplineBase.h	00b215a0 00b22530
 T3	signature	CStringParser	2	2	engine/CStringParser.h	009b9530 009b9570
 T3	signature	CSubtitleRenderer	2	2	engine/CSubtitleRenderer.h	0048dba6 0049166e
 T3	signature	CTCHeroAttachableAppearanceModifiers	2	3	engine/CTCHeroAttachableAppearanceModifiers.h	00706640 00706800
 T3	signature	CTCHitLocations	2	3	engine/CTCHitLocations.h	008168b0 008169b0
-T3	signature	CTCInventory	2	3	engine/CTCInventory.h	00581ddb 00584edc
 T3	signature	CTCInventoryAbilities	2	2	engine/CTCInventoryAbilities.h	005edff7 005ee288
 T3	signature	CTCInventoryMap	2	3	engine/CTCInventoryMap.h	005fae90 005fbd20
 T3	signature	CTCInventoryTrade	2	2	engine/CTCInventoryTrade.h	0059b79a 0059c447
@@ -1310,7 +1307,6 @@ T3	signature	CInputProcessManager	1	1	engine/CInputProcessManager.h	00a0d4f0
 T3	signature	CJoystick	1	1	engine/CJoystick.h	009e4420
 T3	signature	CLandscapeBackgroundTreeNode	1	2	engine/CLandscapeBackgroundTreeNode.h	00bf73a0
 T3	signature	CLevelLoader	1	1	engine/CLevelLoader.h	006c26b0
-T3	signature	CMainGameComponent	1	1	engine/CMainGameComponent.h	00418c3b
 T3	signature	CManager	1	1	engine/CManager.h	0041d03c
 T3	signature	CMap	1	1	engine/CMap.h	00820f80
 T3	signature	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a64e70
@@ -1318,9 +1314,9 @@ T3	signature	CMeshBankStateBlock	1	1	engine/CMeshBankStateBlock.h	00a2d710
 T3	signature	CMeshDataBank	1	1	engine/CMeshDataBank.h	00a23b00
 T3	signature	CModeConversation	1	1		008d92c0
 T3	signature	CModeStandBase	1	1	engine/CModeStandBase.h	0073d860
+T3	signature	CMultiStatBar	1	1		006543af
 T3	signature	CNavBlockedQuadTreeNode	1	1	engine/CNavBlockedQuadTreeNode.h	00a768c0
 T3	signature	CNavNavigableLeafNode	1	1	engine/CNavNavigableLeafNode.h	00a772d0
-T3	signature	CNavQuadTree	1	1	engine/CNavQuadTree.h	00a77e80
 T3	signature	CNavQuadTreeNode	1	1	engine/CNavQuadTreeNode.h	00a76580
 T3	signature	CNearestBuildingWithProperty	1	1		0065f056
 T3	signature	CNewFrontendGameComponent	1	1	engine/CNewFrontendGameComponent.h	0042dbfa
@@ -1328,7 +1324,6 @@ T3	signature	COpinionDeed	1	1	engine/COpinionDeed.h	006c54c0
 T3	signature	COpinionReactionManager	1	1	engine/COpinionReactionManager.h	007004b0
 T3	signature	CParticleProgram	1	1	engine/CParticleProgram.h	00ae1260
 T3	signature	CParticleSimulation	1	1	engine/CParticleSimulation.h	00adf760
-T3	signature	CParticleSystem	1	1	engine/CParticleSystem.h	00af4530
 T3	signature	CPhysicsMeshObject	1	2	engine/CPhysicsMeshObject.h	00a12cc0
 T3	signature	CPlayer	1	1	engine/CPlayer.h	00488b20
 T3	signature	CQ_HangingTreeEvilScript	1	1	engine/CQ_HangingTreeEvilScript.h	00d68f00
@@ -1366,6 +1361,7 @@ T3	signature	CTCHeroMorph	1	1	engine/CTCHeroMorph.h	0071de20
 T3	signature	CTCHeroOnlineScoreboard	1	1	engine/CTCHeroOnlineScoreboard.h	0055fc90
 T3	signature	CTCHeroRangedAttacks	1	1	engine/CTCHeroRangedAttacks.h	00789ab0
 T3	signature	CTCHeroReceiveItems	1	1	engine/CTCHeroReceiveItems.h	007ca9e0
+T3	signature	CTCInventory	1	2	engine/CTCInventory.h	00581ddb
 T3	signature	CTCInventoryQuests	1	2	engine/CTCInventoryQuests.h	0061a8a0
 T3	signature	CTCInventoryStats	1	1	engine/CTCInventoryStats.h	005cd6b7
 T3	signature	CTCKraken	1	2	engine/CTCKraken.h	007fc820

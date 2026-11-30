@@ -1,0 +1,5 @@
+00584edc drectve EQUAL
+00647457 drectve EQUAL
+00418c3b drectve EQUAL
+00af4530 drectve EQUAL
+00a77e80 drectve EQUAL

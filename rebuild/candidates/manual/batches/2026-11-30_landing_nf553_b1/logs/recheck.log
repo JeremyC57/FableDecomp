@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0084cf60   WARN STANDIN_LEAF ?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z (catalog CEditControlCentre::OnEngineSurveyLMBHeld; names another function)
+0084cf60   MATCH            PASS   OnEngineSurveyLMBHeld
+
+WINS: 1
+  0084cf60 MATCH CEditControlCentre::?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z

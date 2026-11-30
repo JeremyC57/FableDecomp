@@ -1,0 +1,4 @@
+graded False ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAUCComponent@@0@Z -> ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z
+leaf_raw_equal True leaf_masked_equal True 57 57
+DEF ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAUCComponent@@0@Z strong/code -> -
+DEF ?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z - -> strong/code

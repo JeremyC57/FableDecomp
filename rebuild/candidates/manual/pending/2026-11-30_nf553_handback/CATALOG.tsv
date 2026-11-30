@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+0084cf60	NCameraModes::CBase::SetLeftStickLookAround	NCameraModes::CBase	was CEditControlCentre::OnEngineSurveyLMBHeld (a free stand-in over a row-local CEditControlCentre view); the Ego_r.pdb / FableWin.pdb member the row now defines (NF539-1 elimination test; the landed sibling 0x0084CF40 is NCameraModes::CBase::SetRightStickLookAround)

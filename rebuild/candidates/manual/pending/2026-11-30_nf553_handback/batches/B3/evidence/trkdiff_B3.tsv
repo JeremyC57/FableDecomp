@@ -1,0 +1,8 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00418c3b	split_fixable	agree_pdb	2	1	unit:00418c3b	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ (00402510,self)
+SPLIT_CLOSED	00584edc	split_fixable	agree_pdb	2	1	unit:00584edc	?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z (0041e6d3,self)
+SPLIT_CLOSED	00647457	split_fixable	agree_pdb	2	1	unit:00647457	?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z (0064a060,self)
+SPLIT_CLOSED	00a77e80	split_fixable	agree_pdb	2	1	unit:00a77e80	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z (00a15100,self)
+SPLIT_CLOSED	00aeab00	split_fixable	agree_pdb	2	1	unit:00af4530	?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ (00af4530,self)
+SPLIT_CLOSED	00af28c0	split_fixable	agree_pdb	2	1	unit:00af4530	?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z (00af4530,self)
+SPLIT_CLOSED	00af4530	split_fixable	agree_pdb	2	1	unit:00af4530	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z (00af4660,self)

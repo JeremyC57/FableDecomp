@@ -1,0 +1,4 @@
+graded False ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z -> ?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
+leaf_raw_equal True leaf_masked_equal True 24 24
+DEF ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z strong/code -> -
+DEF ?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z - -> strong/code

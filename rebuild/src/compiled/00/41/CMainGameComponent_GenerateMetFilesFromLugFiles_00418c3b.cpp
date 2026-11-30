@@ -1,5 +1,8 @@
 // CMainGameComponent::GenerateMetFilesFromLugFiles() -- for every Data\Sound\*.lug script, compile it through the system manager's sound interface into a memory file written out as the matching .met file
-// Leaf: GenerateMetFilesFromLugFiles
+// Leaf: ?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
+// NF553 (2026-11-30; R522-7 rename inside the row-local model, calling convention only): the static member is __fastcall, the Ego_r.pdb /
+//   FableWin.pdb ?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ that engine/CMainGameComponent.h declares (b24c4 opt-in) and the
+//   table binds here from 0x00402510 (GFMain); was __cdecl (?..@@SAXXZ). The function takes no argument, so the convention changes no byte.
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00418C3B (unaligned: a /Os TU), length 399 bytes, EBP-biased frame (`lea ebp,[esp-1ECh]`) with the /GS cookie, plain `ret` (static: ecx unused).
 // Callees: GetSoundDirectory 0x0041A2B0 (__fastcall, hidden result in ecx, L"Data\\Sound\\"; labelled CUserProfileManager::GetAutoSaveFileName), operator+(CWideString, const wchar_t*) 0x0099BF30 / (CWideString, CWideString) 0x0099BE70, CWideString() 0x0099AED0 (labelled CCharString) / (const wchar_t*) 0x0099B6B0 / ~ 0x0099B510, CAFile find first 0x00999760 / next 0x00999850, SplitPath 0x00997620, CMemoryFile(path, 3, 2) 0x009E97B0 / DumpToFile 0x009E9330 / ~ 0x00412020 (labelled CTCInventoryItem::OnDie), GFGetSystemManager 0x009A4EC0, the system manager's +0x7C interface slot 51.
@@ -62,10 +65,10 @@ class CSystemManager { public:
 CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
 
 class CMainGameComponent { public:
-    static void GenerateMetFilesFromLugFiles();
+    static void __fastcall GenerateMetFilesFromLugFiles();
 };
 
-void CMainGameComponent::GenerateMetFilesFromLugFiles()
+void __fastcall CMainGameComponent::GenerateMetFilesFromLugFiles()
 {
     CWideString pattern = GetSoundDirectory() + L"*.lug";
     CAFile::CFileScanInfo handle;

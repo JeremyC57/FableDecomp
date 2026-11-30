@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+0084cf60	?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	MATCH	?SetLeftStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	0084cf60 | ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z | MATCH | OnEngineSurveyLMBHeld

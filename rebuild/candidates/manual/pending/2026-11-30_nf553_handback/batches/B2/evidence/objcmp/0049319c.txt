@@ -1,0 +1,4 @@
+graded True ?SetAsInCutscene@CSubtitleRenderer@@QAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 229 229
+UND ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z - new
+UND ?Start@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z head -

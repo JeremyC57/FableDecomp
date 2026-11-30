@@ -1,0 +1,7 @@
+0041e6d3	U	?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z
+0064a060	U	?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z
+00402510	U	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
+00aeab00	T	?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ
+00af28c0	T	?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z
+00af4660	U	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z
+00a15100	U	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z

@@ -1,0 +1,6 @@
+graded False ?GetMemoryUsage@CNavQuadTree@@QAEJAAJ000@Z -> ?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z
+leaf_raw_equal True leaf_masked_equal True 408 408
+DEF ??A?$CRetailVector@VCNavigationLayer@CNavQuadTree@@@@QAEAAVCNavigationLayer@CNavQuadTree@@K@Z pickany/code -> -
+DEF ??A?$CRetailVector@VCNavigationLayer@CNavQuadTree@@@@QBEABVCNavigationLayer@CNavQuadTree@@K@Z - -> pickany/code
+DEF ?GetMemoryUsage@CNavQuadTree@@QAEJAAJ000@Z strong/code -> -
+DEF ?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z - -> strong/code

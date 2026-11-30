@@ -25270,7 +25270,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0084cde0	IsTrackMeleeOpponentsAutoFOVChange	NCameraModes::CBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0084cdf0	UpdateFixLookDirection	NCameraModes::CBase	__thiscall	void	5	CBase *,C3DVector *,C3DVector *,C3DVector *,float	1	yes	accepted									
 0084cf40	SetRightStickLookAround	NCameraModes::CBase	__thiscall	void	2	CEditControlCentre *,C3DVector *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\CEditControlCentre_OnEngineSurveyLMBHeld_0084cf40.cpp
-0084cf60	OnEngineSurveyLMBHeld	CEditControlCentre	__thiscall	void	2	CEditControlCentre *,C3DVector *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\CEditControlCentre_OnEngineSurveyLMBHeld_0084cf60.cpp
+0084cf60	SetLeftStickLookAround	NCameraModes::CBase	__thiscall	void	2	CEditControlCentre *,C3DVector *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\CEditControlCentre_OnEngineSurveyLMBHeld_0084cf60.cpp
 0084cf80	TransferPersistantBaseData	NCameraModes::CBase	__thiscall	void	2	CBase *,CBase *	1	yes	accepted									
 0084d050	GetWorld	NCameraModes::CBase	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\CPixelShader_CountReferences_0084d050.cpp
 0084d070	GetCamera	NCameraModes::CBase	__thiscall	ulong	1	CVertexBufferWin32 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\DoSizeof_DoSizeof_0084d070.cpp

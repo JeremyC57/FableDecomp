@@ -1,0 +1,5 @@
+00584edc	?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAUCComponent@@0@Z	?AssignThingSwappingPC@CTCInventory@@QAEXJKJPAVCComponent@NUISystem@@0@Z
+00647457	?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@2@J@Z	?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z
+00418c3b	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SAXXZ	?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ
+00af4530	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@2@ABK_N2@Z	?AddComponent@CParticleSystem@NParticleEngine@@QAEAAVCPSCBase@2@ABVCCharString@@ABK_N2@Z
+00a77e80	?GetMemoryUsage@CNavQuadTree@@QAEJAAJ000@Z	?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z

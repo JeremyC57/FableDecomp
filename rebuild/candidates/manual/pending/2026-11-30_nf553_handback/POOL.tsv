@@ -1,0 +1,108 @@
+address	from	kind	status	note
+009fe550	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,type_model,param_const, header CGraphicInfoFrame.h (6 decls), carrier derives header class n
+009e4470	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass class_move,access, header CJoystick.h (2 decls), carrier derives header class n
+00418c3b	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass callconv, header CMainGameComponent.h (1 decls), carrier derives header class n
+0041d03c	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header NUISystem_CManager.h (1 decls), carrier derives header class n
+00820f80	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass ret,type_model, header CMap.h (1 decls), carrier derives header class n
+00829d90	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CMiniMapDisplay.h (3 decls), carrier derives header class n
+00a77e80	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass const,ret,type_model, header CNavQuadTree.h (2 decls), carrier derives header class n
+00a15470	NF551	method	split_fixable	not probed; screen: pass_nodecl, diffclass nparams, header - (0 decls), carrier derives header class n
+0042dbfa	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,type_model, header CNewFrontendGameComponent.h (1 decls), carrier derives header class n
+004387f0	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,const,type_model, header CPlayerGui.h (2 decls), carrier derives header class n
+006bc510	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CRegion.h (2 decls), carrier derives header class n
+007aa9e0	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,type_model, header CTCAssassinRush.h (1 decls), carrier derives header class n
+00783380	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,ptr2ref,type_model, header CTCBoastingCrowdControl.h (1 decls), carrier derives header class n
+0079d020	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass class_move, header CTCBulletTime.h (2 decls), carrier derives header class n
+0074a260	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,type_model,ptr2ref, header CTCCreatureGenerator.h (2 decls), carrier derives header class n
+00812f20	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CTCCreatureGroup.h (2 decls), carrier derives header class n
+007509d0	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CTCDiscovery.h (1 decls), carrier derives header class n
+006d4db0	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CTCFollowed.h (1 decls), carrier derives header class n
+00789e60	NF551	method	split_fixable	not probed: FABLE_RETAIL_FIRE_RANGED_WEAPON pulls engine/CTCBase.h / CMainGameComponent.h, which collide with the row-local CThing / CPlayer / CTCWeap
+0057bb8d	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,type_model, header CTCHeroStats.h (2 decls), carrier derives header class n
+0056e5de	NF551	method	split_fixable	not probed; screen: pass_nodecl, diffclass callconv,ret, header - (0 decls), carrier derives header class n
+00760870	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CTCShapeManager.h (1 decls), carrier derives header class n
+00798d90	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CTCShopKeeper.h (1 decls), carrier derives header class n
+008efa00	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CTCTavernGameCoinBase.h (1 decls), carrier derives header class n
+0065ac0e	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,type_model, header CTCVillage.h (2 decls), carrier derives header class n
+005dad10	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass class_move, header CTCWeapon.h (2 decls), carrier derives header class n
+00896d20	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0089b110	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0089f9e0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,ret, header - (0 decls), carrier derives header class n
+008a7f60	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+009fcef0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0094f730	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,access,virtual, header - (0 decls), carrier derives header class n
+00be63f0	NF551	method	rtti_identified	not probed; screen: pass_nodecl, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+00881820	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header NScreenEffect_CScreenEffectPriorityStack.h (5 decls), carrier derives header class n
+009046a0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+00904780	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+00b2b820	NF551	method	rtti_identified	not probed; screen: pass_nodecl, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+006af790	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header CTCPhysicsBase.h (6 decls), carrier derives header class y
+004c74b0	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass virtual,const,type_model, header CThing.h (2 decls), carrier derives header class n
+004ff490	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move,virtual,const,ret, header - (0 decls), carrier derives header class n
+008c5fd0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+00a66450	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+00954e30	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+00b4d2c0	NF551	method	rtti_identified	not probed; screen: pass_nodecl, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+009547d0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+00954b50	NF551	method	rtti_identified	not probed; screen: pass_nodecl, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+00895ed0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0089c560	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model,int2enum, header - (0 decls), carrier derives header class n
+0089cd70	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0089f910	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,ret,type_model, header - (0 decls), carrier derives header class n
+008a03f0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+008a08a0	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+008a0a20	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+008a0b10	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+008a9020	NF551	method	rtti_identified	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+00a87580	NF551	method	rtti_identified	not probed; screen: pass_nodecl, diffclass class_move,virtual,type_model, header - (0 decls), carrier derives header class n
+007c8660	NF551	method	split_fixable	not probed; screen: pass_nodecl, diffclass int2enum, header - (0 decls), carrier derives header class n
+00b819e0	NF551	method	rtti_identified	not probed; screen: pass_nodecl, diffclass class_move,virtual,type_model, header - (0 decls), carrier derives header class n
+00a646e0	NF551	method	split_fixable	not probed; screen: pass_nodecl, diffclass access,type_model, header - (0 decls), carrier derives header class n
+0047034b	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass const,type_model, header CSoundMap.h (1 decls), carrier derives header class n
+009b9570	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,callconv,const,nparams, header CStringParser.h (12 decls), carrier derives header class n
+0073acc0	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass type_model, header CTCCreatureModeManager.h (4 decls), carrier derives header class n
+0059b79a	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass access,ret,type_model, header CTCInventoryTrade.h (2 decls), carrier derives header class n
+00637b10	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass class_move,access,ptr2ref, header CThingMapManager.h (3 decls), carrier derives header class n
+00637e70	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass class_move,access,const,ptr2ref, header CThingMapManager.h (3 decls), carrier derives header class n
+009a6610	NF551	method	split_fixable	not probed; screen: pass_hdr_new, diffclass ret,type_model, header CSystemManager.h (1 decls), carrier derives header class n
+0069ac90	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass param_const, header CGameCameraManager.h (3 decls), carrier derives header class n
+00890040	NF551	method	rtti_conflict	not probed; screen: manual_textblind, diffclass none, header CGameScriptInterface.h (2 decls), carrier derives header class n
+00891ac0	NF551	method	rtti_conflict	not probed; screen: manual_textblind, diffclass none, header CGameScriptInterface.h (2 decls), carrier derives header class n
+00891bb0	NF551	method	rtti_conflict	not probed; screen: manual_textblind, diffclass none, header CGameScriptInterface.h (2 decls), carrier derives header class n
+00a86ea0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass const,type_model,builtin, header CIPhysicsFacesSegmentBase.h (1 decls), carrier derives header class n
+0082a390	NF551	method	split_fixable	not probed: the port needs the STLport list<const CMarkerInfo*> push_back node-allocation shape the row models by hand (malloc node, placement copy) o
+0082ba00	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass ptr2ref, header CMiniMapDisplay.h (3 decls), carrier derives header class n
+00647457	NF551	method	split_fixable	not probed; screen: manual_textblind, diffclass none, header NPlayerGui_CMultiStatBar.h (1 decls), carrier derives header class n
+00b215a0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass virtual,type_model, header CPSCSplineBase.h (2 decls), carrier derives header class n
+00ae1260	NF551	method	split_fixable	not probed; screen: manual_undemangled, diffclass , header - (0 decls), carrier derives header class n
+00af4530	NF551	method	split_fixable	not probed; screen: manual_textblind, diffclass none, header CParticleSystem.h (1 decls), carrier derives header class n
+009ba9d0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass ptr2ref,type_model,param_const, header CPersistContext.h (4 decls), carrier derives header class n
+00d80ba0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CQ_HeroSoulsArenaScript.h (11 decls), carrier derives header class n
+004b1960	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CQuestManager.h (2 decls), carrier derives header class n
+004b19f0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CQuestManager.h (2 decls), carrier derives header class n
+004b2510	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass access,type_model, header CQuestManager.h (2 decls), carrier derives header class n
+004bd420	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass const,type_model, header NGraphicAppearance_CTCGraphicAppearance.h (1 decls), carrier derives header c
+00706800	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model,int2enum, header CTCHeroAttachableAppearanceModifiers.h (3 decls), carrier derives header c
+0077dbc0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CTCHeroCentre.h (4 decls), carrier derives header class n
+0071de20	NF551	method	split_fixable	not probed; screen: hold_header_old, diffclass type_model, header CTCHeroMorph.h (2 decls), carrier derives header class n
+0057ae53	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model,int2enum, header CTCHeroStats.h (2 decls), carrier derives header class n
+00584edc	NF551	method	split_fixable	not probed; screen: manual_textblind, diffclass none, header CTCInventory.h (4 decls), carrier derives header class n
+005fae90	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass access,const,type_model, header CTCInventoryMap.h (1 decls), carrier derives header class n
+005cd6b7	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CTCInventoryStats.h (1 decls), carrier derives header class n
+006aff00	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass class_move_Methods, header CTCPhysicsBase.h (3 decls), carrier derives header class y
+00724240	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass class_move_Methods,access,type_model, header CTCPhysicsStandard.h (2 decls), carrier derives header cl
+006aee40	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CTCRegionFollower.h (2 decls), carrier derives header class n
+00a6aaa0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CTextureManager.h (2 decls), carrier derives header class n
+007f9f00	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass const,param_const, header - (0 decls), carrier derives header class n
+0063e3c0	NF551	method	split_fixable	not probed; screen: manual_hdr_other, diffclass type_model, header CWorldMap.h (2 decls), carrier derives header class n
+0063e950	NF551	method	split_fixable	not probed; screen: manual_textblind, diffclass none, header CWorldMap.h (2 decls), carrier derives header class n
+0083f9b0	NF551	method	split_fixable	not probed; screen: manual_undemangled, diffclass , header LHHttp2.h (2 decls), carrier derives header class n
+00734050	NF551	method	split_fixable	F549-5: not probed. The component the body writes (+0x50, TCI_COMBAT) is a CTCCombat read through a row-local CTCBase with a +0x50 pad, and engine/CTC
+00958c00	NF552	method	split_fixable	CAIStateGroup_MinionReactToCrime::IsGuardOnLevel() const (3 spellings; the _Methods stand-in line from 0x00958CB0 would need that binder respelled in 
+00984b40	NF552	method	split_fixable	CAIStateGroup_OpinionReactionRoot::CommentToSelfIsRunnable(): portable onto the header's _THINGREACTINGTO / GetCreature opt-ins (as the landed sibling
+009be8f0	NF552	method	split_fixable	CDisplayManager::IsValidTextureFormat(const CPixelFormat&): engine/CDisplayManager.h declares it (SHADOW_BUFFERS_PASS27) but the D3D member +0x54 / ca
+00a37160	NF552	method	split_fixable	CClass::Unregister(CClassFactory&): engine/CClass.h declares it (retail inlines CClassFactory::UnregisterAllocatedClass); a _Retail view -> header cla
+00a37300	NF552	method	split_fixable	CClassFactory::MoveAllocatedClassInLists(CClass&, long, bool): engine/CClassFactory.h declares it (_MOVEALLOCATEDCLASS); _Retail view -> header port; 
+0084cf60	NF552 F552	method	agree_unverified	F552-6: same shape as 0x0084CF40, likely SetLeftStickLookAround (NF539-1 elimination test; no table line binds it)
+0064e019	NF552 F552	binder	agree_pdb	F552-7: stand-in Start@CFadeInFadeOutBase declaration -> Open (binder respell)
+0049319c	NF552 F552	binder	agree_pdb	F552-7: stand-in Start@CFadeInFadeOutBase declaration -> Open (binder respell)

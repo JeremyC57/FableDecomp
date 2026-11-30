@@ -43803,7 +43803,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0084cf60'
-        Module = 'CEditControlCentre'
+        Module = 'NCameraModes::CBase'
         Source = '00/84/CEditControlCentre_OnEngineSurveyLMBHeld_0084cf60.cpp'
         TestSource = '00/84/CEditControlCentre_OnEngineSurveyLMBHeld_0084cf60_test.cpp'
         PassPattern = '0084cf60_TEST PASS'

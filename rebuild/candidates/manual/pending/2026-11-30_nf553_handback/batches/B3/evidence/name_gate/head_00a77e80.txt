@@ -1,0 +1,11 @@
+00a77e80 CNavQuadTree::GetMemoryUsage MATCH
+FAIL 00a77e80 self   split_fixable    ?GetMemoryUsage@CNavQuadTree@@QAEJAAJ000@Z   [landed: ?GetMemoryUsage@CNavQuadTree@@QBEKAAK000@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C2DLineF: #include "engine/C2DLineF.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CNavRegion: #include "engine/CNavRegion.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CANavQuadTreeNode: #include "engine/CANavQuadTreeNode.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CNavQuadTree: #include "engine/CNavQuadTree.h"
+FAIL LOCAL_CLASS CListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CNavigationLayer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

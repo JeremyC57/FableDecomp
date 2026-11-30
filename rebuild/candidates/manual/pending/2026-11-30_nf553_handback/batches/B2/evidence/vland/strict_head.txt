@@ -1,0 +1,3 @@
+0064e019 rc=0 0064e019   HEADER_POLICY    -      ToggleCentering
+0049319c rc=0 0049319c   HEADER_POLICY    -      SetAsInCutscene
+ALLDONE

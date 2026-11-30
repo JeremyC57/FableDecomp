@@ -26787,8 +26787,8 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ?DeleteData@?$CCountedPointer@VC3DMeshStripifier@@@@SIXPAX@Z	00a28520	00a29fc0
 ?Reset@?$CCountedPointer@VCSurface@@@@QAEXPAVCSurface@@@Z	00ab5e80	00ab5390
 ?DeleteData@?$CCountedPointer@VCSurface@@@@SIXPAX@Z	00ab5df0	00ab5e80
-?CreateComponent@CPSCFactory@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@2@@Z	00af28c0	00af4530
-?Get@CPSCFactory@NParticleEngine@@SAPAV12@XZ	00aeab00	00af4530
+?AllocatePSC@CPSCManager@NParticleEngine@@QAEPAVCPSCBase@2@ABVCCharString@@@Z	00af28c0	00af4530
+?GetPSCManager@NParticleEngine@@YIAAVCPSCManager@1@XZ	00aeab00	00af4530
 ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z	00af6010	00af4530
 ?UpperBound@?$CVectorMap@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@ABJ@Z	00af6120	00af4530
 ?insert@?$vector@U?$pair@JVCComponentInstance@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QAEPAU?$pair@JVCComponentInstance@NParticleEngine@@@2@PAU32@ABU32@@Z	00af7730	00af4530
