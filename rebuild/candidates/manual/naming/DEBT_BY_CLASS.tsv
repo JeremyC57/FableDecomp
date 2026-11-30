@@ -535,3 +535,4 @@ CCreatureAction (NF546 P1)	42 pairs	unapplied slot pairs	NF546-1 / RHP25-5	pendi
 (self_symbols)	0x008B8CB0 0x008CDD40 0x008F2FB0	missing self line	NF546-1	landed rows with a // Leaf: line but no rebuild/oracles/self_symbols.tsv line; add them (address, leaf, grade, leaf) in a repair commit
 CCreatureAction (NF546 P1)	24 rows	self-contained HEAD tests	RHP30-2	kept
 CRenderManagerCore	0x00A0ABE0 0x00A0ACA0	link lines	NF545-2	pick-any AttachTextureToStage EQ at 0x009A0CF0; adds 0 by symbol (41 landed objects already define it)
+CDisplayEngine / CBankFile	0x004349D0 0x009CBB80	still split (3 -> 2)	F548-5	each keeps a stand-in table line witnessed outside the run that landed objects still emit (?EndLetterBox@CDisplayEngine@@QAEXXZ: rewitness from 0x006E7290, then respell 0x007795A0 / 0x007796B0; ?GetAlignment@CBankFileAsync@@QBEKXZ via 0x009D6100)

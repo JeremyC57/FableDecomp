@@ -84,3 +84,5 @@ F547-5 CRenderManagerCore SetViewTransform / SetWorldTransform(const CMatrix3x4&
 F547-6 NThingMap::CThingMapManager declaration	0071a6d0 00637f40	no engine header declares the callee 0x00637F40 spelling the row binds	NF547	open
 F547-7 CWorld path overloads + NResourceDirectoryNames::GetStaticMapDir	0049ddd0 0049dec0	the three-argument overloads inline (pick-any EQ at 0x0049D550 / 0x0049D6B0) and GetStaticMapDir 0x0041A410 needs a header declaration	NF547	open
 F547-8 CResourceList::UnloadNextResource in the retail branch	009fc210 009fc4f0	declaration only, so 0x009FC210 can leave its _Methods stand-in and 0x009FC4F0 can land with it	NF547	open
+F548-3 STLport list pop_front noinline opt-in	006463f0	retail jumps to the out-of-line list<long>::pop_front 0x00655A2E; the header list inlines it (FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE shape)	NF548	open
+F548-4 CMeshDataBank +0x380 member	00a24a70	MeshesAndAnimations is opaque in engine/CMeshDataBank.h; C3DMeshInfo::PeekPhysicsMesh indexes it	NF548	open

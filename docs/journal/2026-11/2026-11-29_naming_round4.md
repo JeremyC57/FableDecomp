@@ -1043,3 +1043,9 @@ or prelude work. Both halves remain unexhausted (NF545 16, NF546 30); NF547 / NF
 because the claim was still "claimed" (nothing landed). NF547 departures: base and tracker jobs started with a shell `&` (each ran alone);
 one `rmdir` on an empty directory in its own folder; a patch to its copy of hptools/mkinc.py so it never unlinks; its own tracker diff
 deleted by mistake and regenerated. NF549's brief now names run_in_background and counts rmdir as rm.
+
+**NF548 landed** (2026-11-30, no ruling): 15 rows; agree_pdb 32,422 -> 32,431 (9 moves). F544-13 closed as one unit per class
+(GetChunkInfo definers + four vftable emitters, two table replaces). The Option S thin includers 0x00AAB6E0 / 0x00AC1E90 change only
+through the include and were graded on HEAD and after landing by hand (RELOCATION_MATCH PASS both sides, pk identical). T3 3190 pulled and
+restored byte-for-byte. The first land_all run again stopped on an open claim (GOTCHAS). NF548 departures: one `sleep 0;`; a `// Leaf:`
+comment added to two emitters; probe copies including the new owner by absolute path. NF550 started below CF; NF549 runs above.
