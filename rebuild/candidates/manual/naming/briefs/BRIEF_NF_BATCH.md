@@ -1711,3 +1711,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     "exhausted" lines above are withdrawn.
   - NF553 takes the 107 no_time method / binder rows of NF551 and NF552. The 30 `??0` / `??1` rows wait for the base-dtor design item
     (R523-1).
+- **NF553 (2026-11-30; coordinator via the advisor):**
+  - **NF553-3: accepted.** 0x00418C3B's `__cdecl` -> `__fastcall` on a no-argument static is a qualifier respell (NF540-5's kind): both
+    conventions compile to the same bytes, so the PDB spelling decides. Its catalog flags carry `/GS`, and GFMain 0x00402510 already
+    binds the `SIXXZ` spelling.
+  - **NF553-2: accepted for 0x00584EDC only.** A class-type retype is a respell when the row uses the type only as a pointer and never
+    dereferences or sizes it. It is not a pilot for 0x00760870 / 0x008EFA00, which reach into the type and stay held.
+  - **NF553-1: the three rtti_conflict rows stay held; this gates slot-named rows.** The coordinator runs a slot-label control on that
+    vftable before any row named only from its slot labels is issued:
+    - compare each slot label with a target proven on other evidence;
+    - if all agree, the three rows' own names are suspect (identity research);
+    - if the mismatches start at one slot and continue, the label table is shifted from there.
+    - For CGameScriptInterface, `refs/fse_api_manifest.json` is the second source. NF553's 16 `_Methods` virtual class moves wait in
+      HOLDS until then.
+  - **Pools:** a verdict brief on a large pool produced 113 and then 91 `no_time` lines. NF555 gets a 41-row pool with no `no_time`
+    allowed. Rows a third agent leaves unprobed go to HOLDS (the F539-5 precedent).
+  - **B1 (0x0084CF60):** named by NF539-1's elimination test and by (b): the proven SetRightStickLookAround writes RightStickVector at
+    +0x90, and Ego_r's layout places LeftStickVector right after it, which is where the row writes (+0x98).

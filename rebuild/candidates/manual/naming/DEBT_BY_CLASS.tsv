@@ -542,3 +542,4 @@ CSurface / CTexture	C1 (NF549)	link lines	NF545-2 / NF549-2	extra lines for GetD
 CTargetingPlayer et al.	0x008023C0	strict HEADER_POLICY	NF549 D549-5	stays HEADER_POLICY under strict (not worse; F549-2)
 CPlayer	0x004887C0	leaf-referenced NEQ GetAllThings copy (HP31-1)	HP31-1 / F551-6	object identical HEAD v new but for the self name (hp31cmp IDENTICAL); the GetAllThings stand-in at 0x0048D400 still emitted strong; T3 nf313 0x0048D400 records it
 COpinionReactionManager	0x00681500	pick-any self	NF543-3 / NF550-1 / F551-7	strong once 0x006D18A0 / 0x00960120 move onto the header
+NParticleEngine	0x00AF4530	reach-only NEQ (HEAD debt)	RHP25-2	ReleaseData / DeleteData of CCountedPointer<CPSCBase> pick-any NEQ at 0x00AF5E10 / 0x00AF5CD0, identical in HEAD object (D553-1)

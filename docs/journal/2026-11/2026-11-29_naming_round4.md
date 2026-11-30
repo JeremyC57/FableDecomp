@@ -1075,3 +1075,9 @@ departures: a hung foreground cl.exe stopped with TaskStop (retry compiled at on
 under HP31-1 (hp31cmp IDENTICAL). **Correction:** below CF is not exhausted; NF550 / NF552 were only issued F548-1's 49 rows, and
 NF548's screen still holds 717 rows without a verdict (NF554). NF553 runs the 107 no_time rows. NF551 departures: one read-only
 `git log` (refused by the harness); a probe wrapper without its outer timeout.
+
+**NF553 landed** (2026-11-30, NF553-1..3): 8 rows; agree_pdb 32,473 -> 32,481 (8 moves). NF553 probed 16 of 107 and left 91 no_time: the
+"verdict per row" brief does not make an agent probe a large pool. NF555 gets 41 rows with no no_time allowed; 35 more wait; 16 virtual
+class moves are held for the NF553-1 slot-label control. T3 94 / 529 pulled and restored; 749 / 931 closed into T3_CLOSED_NF553.tsv.
+NF553 departures: three foreground compiles (each alone, under timeout 900); a no-op clean.py on a missing path; one tracker sandbox
+scratch dir cleared by mistake and recreated (no gate read it).
