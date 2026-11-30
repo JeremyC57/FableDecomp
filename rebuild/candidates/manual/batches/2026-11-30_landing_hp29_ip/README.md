@@ -46,4 +46,11 @@ The hand-back is in `pending/2026-11-30_hp29_handback/`, and rulings RHP29-1..3 
   - the 15 ip rows from standin;
   - 0x0045853A and 0x00677350 from rtti_identified;
   - 0x00A98910 from split_fixable.
-- **pk / re-witness:** see below.
+- **pk_all `--leaf`:** 0 NEQ in all 18 lander objects.
+- **Re-witness (slot reader):** 0 missing pairs. The slot emitters were passed as extras, so the HAND adds are reproduced, not just
+  checked present:
+  - ip: 30 rows, control 40 of 40 (15 through a slot);
+  - defsize: 5 rows including HP28's 0x00431E40 / 0x0045851D, control 11 of 11 (8 through a slot);
+  - fade: 3 of 3.
+- **The derive's own slot adds** (ip 16, defsize 16, fade 1) are all other-spelling pairs: 0 equal their target's self. They stay
+  unapplied (RHP25-5).
