@@ -1,0 +1,2 @@
+00b2fb10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionInfo (engine/CEnginePrimitiveOcclusionInfo.h)
+00b2fb10   HEADER_POLICY    -      `scalar_deleting_destructor'

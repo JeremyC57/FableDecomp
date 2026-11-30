@@ -1,0 +1,5 @@
+00900b65 CAIStateGroup_MinionReactToCrime::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   008fe094 +4     split_fixable    ??1CAIStateGroup_MinionReactToCrime@@UAE@XZ   [landed: ?CAIStateGroup_MinionReactToCrimeFromSleep_Destruct@@YIXPAX@Z,?CAIStateGroup_MinionReactToCrime_Destruct@@YIXPAX@Z,@FableDestVal_008fe094@4]
+OK   00900b65 self   agree_pdb        ??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

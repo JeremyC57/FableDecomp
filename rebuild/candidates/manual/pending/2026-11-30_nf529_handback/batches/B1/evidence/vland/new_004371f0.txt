@@ -1,0 +1,2 @@
+004371f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+  004371f0 RELOCATION_MATCH CBaseClass::??_GCBaseClass@@UAEPAXI@Z

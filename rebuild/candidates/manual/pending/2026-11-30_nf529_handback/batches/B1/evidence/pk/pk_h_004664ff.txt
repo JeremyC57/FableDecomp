@@ -1,0 +1,1 @@
+# leaf @CResource_vector_deleting_dtor@12  source_a=yes  

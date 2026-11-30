@@ -1,0 +1,9 @@
+graded False ?CBrainDef_vector_deleting_dtor@@YIPAXPAVCBrainDef@@HI@Z -> ??_GCBrainDef@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??0CBrainDef@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CBrainDef@@6B@ - -> pickany/data
+DEF ??_GCBrainDef@@UAEPAXI@Z - -> pickany/code
+DEF ?CBrainDef_vector_deleting_dtor@@YIPAXPAVCBrainDef@@HI@Z strong/code -> -
+DEF ?EmitCBrainDefDeletingDestructor@?A0x0d2405ba@@YAXPBVCBrainDef@@@Z - -> strong/code
+UND ??2@YAPAXI@Z - new
+UND ??_GCBrainDef@@UAEPAXI@Z - new

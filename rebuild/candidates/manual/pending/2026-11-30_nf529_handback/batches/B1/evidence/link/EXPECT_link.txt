@@ -1,0 +1,11 @@
+NF529 B1 definer link expectation (RHP8-6, R504-8; stated before the run):
+X = HEAD objects of the 27 emitters (EMITTERS.tsv, PORT_SCREEN witness) + every landed row gained.txt names `:self` for a symbol a batch
+object gains (each once; batch rows excluded). unit: X + 27 HEAD v X + 27 new.
+Expected: a duplicate for each row whose gained harness symbol is a landed STRONG self: the `new` harness rows' default ctors
+(0x00A85E20 -> ??0CNavQuadTree@@QAE@XZ 0x00A7A760, 0x00B37410 -> 0x00B36CE0, 0x00B8B600 -> 0x00B8B5E0, 0x00BB1DF0 -> 0x00BB1DB0) and any copy
+ctor gained by the copy harness that a landed row defines strong (e.g. ??0CSurface@@QAE@ABV0@@Z 0x009F2D60, ??0CResource@@QAE@ABV0@@Z
+0x0046649A, ??0CConsoleCommandLine@@QAE@ABV0@@Z 0x009EA2E0, ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@ABV0@@Z 0x006A0E80,
+??0CList@NUISystem@@QAE@ABV01@@Z 0x0053B717): each such row is HELD (the four conditions: the definer link adds 0). Pick-any v pick-any adds
+nothing. Every other row: added 0.
+control: X + 27 new + a byte copy of 0x004371F0's new object: exactly +1 (its anonymous-namespace harness, its only strong symbol) on top of
+whatever the unit set already has.

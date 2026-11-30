@@ -1,0 +1,11 @@
+NF529 I1 tracker expectation (stated before the unit run; base2 = HEAD 5711ecd51c, REPO_STABLE, agree_pdb 32,108):
+- 0x0056E3E0 / 0x0069DF50 / 0x007650D0: agree_std -> agree_pdb (self now ??_G<C>@NCameraModes / @NShape, in a PDB set; one-PDB for
+  0x0056E3E0 / 0x007650D0 (Ego_d carved), FableWin for 0x0069DF50).
+- 0x0056E2D0: split_fixable (stand-in ??1CBase_0056e2d0@@QAE@XZ + MAE self) -> agree_pdb, only with BOTH NCameraModes rows (both bind it; the
+  line is keyed (symbol, target), so one row alone would keep the stand-in).
+- 0x00764F70: split_unknown, 2 spellings (stand-in ??1CBase_00764f70@@QAE@XZ + QAE self) -> still 2 spellings (FableWin ??1CShape@NShape@@UAE@XZ
+  binding + QAE self): a narrowing (R513-2), not a new split. Closes when 0x00764F70's own self is respelled UAE (FOLLOWUPS).
+- 0x009EA230: agree_pdb, unchanged (self unchanged; only the model and slot 0 change).
+- Data targets 0x0124DE5C / 0x0125C48C / 0x0126A288: spelling ??_7<C>@@6B@ -> ??_7<C>@<NS>@@6B@ (count unchanged).
+- 0 NEW_SPLIT. agree_pdb 32,108 -> 32,112 (+4) if the namespace data / 0x0056E2D0 move as stated; at least +3.
+re-run at tree acb3abef stamp (after 5711ecd51c): see evidence/tracker/trkdiff3.*

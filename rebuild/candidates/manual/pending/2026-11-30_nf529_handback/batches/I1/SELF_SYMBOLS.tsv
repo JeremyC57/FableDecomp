@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	current_line
+0056e3e0	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z	0056e3e0 | ??_GCSnapToPoint@@UAEPAXI@Z | RELOCATION_MATCH | ScalarDeletingDestructor
+0069df50	??_GCFixedDolly@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFixedDolly@NCameraModes@@UAEPAXI@Z	0069df50 | ??_GCFixedDolly@@UAEPAXI@Z | RELOCATION_MATCH | ScalarDeletingDestructor
+007650d0	??_GCTrack@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTrack@NShape@@UAEPAXI@Z	007650d0 | ??_GCTrack@@UAEPAXI@Z | RELOCATION_MATCH | ScalarDeletingDestructor
+009ea230	??_GCGenericVar@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGenericVar@@UAEPAXI@Z	(no self_symbols line; rec self_leaf ??_GCGenericVar@@UAEPAXI@Z)

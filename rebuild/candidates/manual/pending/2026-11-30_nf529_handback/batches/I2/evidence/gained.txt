@@ -1,0 +1,2 @@
+008571a0.obj GAINED ??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ -
+008571a0.obj GAINED ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ -

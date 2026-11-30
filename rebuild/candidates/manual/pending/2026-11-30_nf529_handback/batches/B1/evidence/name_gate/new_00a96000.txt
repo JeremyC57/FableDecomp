@@ -1,0 +1,5 @@
+00a96000 C3DClothPrimitive::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   00a96000 self   agree_pdb        ??_GC3DClothPrimitive@@UAEPAXI@Z
+OK   00ac3b80 +4     agree_pdb        ??1C3DClothPrimitive@@UAE@XZ
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

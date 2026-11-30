@@ -1,0 +1,3 @@
+004c3d10   WARN STANDIN_LEAF ??_GC3DAnimationInterpolator@@UAEPAXI@Z (catalog C3DAnimationInterpolator::`scalar_deleting_destructor'; names another function)
+004c3d10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+  004c3d10 RELOCATION_MATCH C3DAnimationInterpolator::??_GC3DAnimationInterpolator@@UAEPAXI@Z

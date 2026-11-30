@@ -1,0 +1,9 @@
+0069df50 CFixedDolly::ScalarDeletingDestructor RELOCATION_MATCH
+FAIL 0056e2d0 +a     split_fixable    ??1CBase_0056e2d0@@QAE@XZ   [landed: ??1CCameraPointModeBase@NCameraModes@@MAE@XZ]
+OK   0069df50 self   agree_std        ??_GCFixedDolly@@UAEPAXI@Z
+OK   00bfe9bc +17    agree_pdb        ??3@YAXPAX@Z
+OK   0125c48c +5     agree_std        ??_7CFixedDolly@@6B@
+FAIL RELOC_NAME: ??1CBase_0056e2d0@@QAE@XZ -> 0056e2d0 labelled 'NCameraModes::CCameraPointModeBase::~CCameraPointModeBase'
+FAIL LOCAL_CLASS CBase_0056e2d0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFixedDolly: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

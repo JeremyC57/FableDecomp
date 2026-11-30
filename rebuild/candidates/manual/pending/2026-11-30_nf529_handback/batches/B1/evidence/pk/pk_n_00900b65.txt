@@ -1,0 +1,13 @@
+# leaf ??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 008fd288 b,c,o    pickany     19 leaf=n reach=n ??1CAIStateGroupBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c,o      pickany     28 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                00a01c50 o        pickany     28 leaf=n reach=n ??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??0CAIStateGroupBase@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??_GCAIStateGroupBase@@UAEPAXI@Z
+NEQ       NEQ                0065d7d6 c,o      pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z
+NEQ       NEQ                0050f3a0 o        pickany     28 leaf=n reach=n ??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     71 leaf=n reach=n ??0CAIStateGroup_MinionReactToCrime@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      40 leaf=n reach=n ?EmitCAIStateGroup_MinionReactToCrimeDeletingDestructor@?A0xf9c2d5c0@@YAXPBVCAIStateGroup_MinionReactToCrime@@@Z

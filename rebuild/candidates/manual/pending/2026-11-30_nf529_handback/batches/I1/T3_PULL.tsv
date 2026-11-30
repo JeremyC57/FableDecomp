@@ -1,0 +1,2 @@
+line	tag	address	action	note
+30	nf285	0x0056E2D0	close	answered by batch I1: the two binders 0x0056E3E0 / 0x0069DF50 move off the stand-in base CBase_0056e2d0 onto NCameraModes::CCameraPointModeBase with the protected virtual destructor (??1CCameraPointModeBase@NCameraModes@@MAE@XZ, FableWin; TABLE_CHANGES replace); tracker: 0x0056E2D0 split_fixable -> agree_pdb

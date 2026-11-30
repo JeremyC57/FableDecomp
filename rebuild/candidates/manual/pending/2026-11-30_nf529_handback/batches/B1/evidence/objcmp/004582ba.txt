@@ -1,0 +1,9 @@
+graded False ?CSpecialAbilitiesUnholyPowerDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesUnholyPowerDef@@HI@Z -> ??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??0CSpecialAbilitiesUnholyPowerDef@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CSpecialAbilitiesUnholyPowerDef@@6B@ - -> pickany/data
+DEF ??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z - -> pickany/code
+DEF ?CSpecialAbilitiesUnholyPowerDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesUnholyPowerDef@@HI@Z strong/code -> -
+DEF ?EmitCSpecialAbilitiesUnholyPowerDefDeletingDestructor@?A0x7a048518@@YAXPBVCSpecialAbilitiesUnholyPowerDef@@@Z - -> strong/code
+UND ??2@YAPAXI@Z - new
+UND ??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z - new

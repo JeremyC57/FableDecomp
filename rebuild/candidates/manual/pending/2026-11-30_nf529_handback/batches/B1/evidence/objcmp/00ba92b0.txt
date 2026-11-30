@@ -1,0 +1,26 @@
+graded False ?ScalarDeletingDestructor@CEnginePrimitiveManager2DStaticMeshes@@QAEPAXI@Z -> ??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CEnginePrimitiveManager2DStaticMeshes@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CEnginePrimitiveManager2DStaticMeshes@@6B@ - -> pickany/data
+DEF ??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z - -> pickany/code
+DEF ??_H@YGXPAXIHP6EPAX0@Z@Z - -> pickany/code
+DEF ??_I@YGXPAXIHP6EX0@Z@Z - -> pickany/code
+DEF ?EmitCEnginePrimitiveManager2DStaticMeshesDeletingDestructor@?A0x8a597b5c@@YAXPBVCEnginePrimitiveManager2DStaticMeshes@@@Z - -> strong/code
+DEF ?ScalarDeletingDestructor@CEnginePrimitiveManager2DStaticMeshes@@QAEPAXI@Z strong/code -> -
+UND ??0CEnginePrimitiveManagerStaticMeshesBase@@QAE@ABV0@@Z - new
+UND ??1CEnginePrimitiveManager2DStaticMeshes@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z - new
+UND ?AddStaticShadowData@CEnginePrimitiveManagerStaticMeshesBase@@EAEXAAVCEngineInternalPrimitiveBase@@AAVCShadowSceneContext@NEngineShadowRenderer@@@Z - new
+UND ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z - new
+UND ?Dtor@CEnginePrimitiveManager2DStaticMeshes@@QAEXXZ head -
+UND ?FrameEnd@CEnginePrimitiveManager@@UAEXXZ - new
+UND ?FrameStart@CEnginePrimitiveManagerStaticMeshesBase@@UAEXXZ - new
+UND ?GetSupportedTypes@CEnginePrimitiveManager2DStaticMeshes@@UBEXAAVCEnginePrimitiveTypeList@@@Z - new
+UND ?PreloadPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z - new
+UND ?Render2DPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z - new
+UND ?RenderBoundingVolume@CEnginePrimitiveManagerOcclusionBase@@UAEXAAVCEngineSubPrimitiveBase@@@Z - new
+UND ?RenderNonsortedPrimitives@CEnginePrimitiveManager@@UAEXXZ - new
+UND ?RenderPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z - new
+UND ?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerStaticMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z - new
+UND ?RenderSubPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z - new

@@ -1,0 +1,5 @@
+00a9d2c0 C3DMeshFileLoader::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   00a9a900 +4     agree_pdb        ??1C3DMeshFileLoader@@UAE@XZ
+OK   00a9d2c0 self   agree_pdb        ??_GC3DMeshFileLoader@@UAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

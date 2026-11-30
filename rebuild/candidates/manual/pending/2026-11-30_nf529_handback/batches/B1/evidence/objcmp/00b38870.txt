@@ -1,0 +1,24 @@
+graded False ?CEnginePrimitiveOcclusionGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionGroupManager@@HI@Z -> ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CEnginePrimitiveOcclusionGroupManager@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CEnginePrimitiveOcclusionGroupManager@@6B@ - -> pickany/data
+DEF ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z - -> pickany/code
+DEF ?CEnginePrimitiveOcclusionGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionGroupManager@@HI@Z strong/code -> -
+DEF ?EmitCEnginePrimitiveOcclusionGroupManagerDeletingDestructor@?A0xc0eee3b2@@YAXPBVCEnginePrimitiveOcclusionGroupManager@@@Z - -> strong/code
+UND ??0CEnginePrimitiveManagerOcclusionBase@@QAE@ABV0@@Z - new
+UND ??1CEnginePrimitiveOcclusionGroupManager@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCEnginePrimitiveOcclusionGroupManager@@UAEPAXI@Z - new
+UND ?AddStaticShadowData@CEnginePrimitiveManager@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCShadowSceneContext@NEngineShadowRenderer@@@Z - new
+UND ?CEnginePrimitiveOcclusionGroupManager_dtor@@YIXPAVCEnginePrimitiveOcclusionGroupManager@@@Z head -
+UND ?CreateInternalPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z - new
+UND ?FrameEnd@CEnginePrimitiveManager@@UAEXXZ - new
+UND ?FrameStart@CEnginePrimitiveManager@@UAEXXZ - new
+UND ?GetSupportedTypes@CEnginePrimitiveOcclusionGroupManager@@UBEXAAVCEnginePrimitiveTypeList@@@Z - new
+UND ?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z - new
+UND ?Render2DPrimitive@CEnginePrimitiveManager@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z - new
+UND ?RenderBoundingVolume@CEnginePrimitiveManagerOcclusionBase@@UAEXAAVCEngineSubPrimitiveBase@@@Z - new
+UND ?RenderNonsortedPrimitives@CEnginePrimitiveManager@@UAEXXZ - new
+UND ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z - new
+UND ?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z - new
+UND ?RenderSubPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z - new

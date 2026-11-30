@@ -7926,7 +7926,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10032	land1115gb	009a25d0	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	closed	
 10033	land1115gb	009a3640	?InitializeStreamingFontTextureCache@?A0xfe46a155@@YIXPAVCStreamingFontDataBank@@@Z	partial	?InitializeStreamingFontTextureCache@?A0x3f209476@@YIXPAVCStreamingFontDataBank@@@Z
 10034	land1115gb	009a3c20	??0CStreamingFontBank@@QAE@PAVCStreamingFontDataBank@@K@Z	closed	
-10035	land1115gb	009a4e40	??_ECStreamingFontBank@@UAEPAXI@Z	no_binding	
+10035	land1115gb	009a4e40	??_ECStreamingFontBank@@UAEPAXI@Z	partial	??_GCStreamingFontBank@@UAEPAXI@Z
 10036	land1115gb	009e9c60	?IsValid@CDateAndTime@@QBE_NXZ	closed	
 10037	land1115gb	00a026b0	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	closed	
 10038	land1115gb	00a484b0	??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	closed	
@@ -10630,7 +10630,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13470	nf323	0084a820	?GetAnimExtraFlags@CCreatureAction_DropGenericBox@@UBEKXZ	closed	
 13471	nf323	00941ba0	?GetAnimExtraFlags@CCreatureAction_PlayHopscotch@@UBEKXZ	closed	
 13472	nf323	008565b0	?GetAnimationIndex@CCombatActionBase@@UBEJXZ	no_binding	
-13473	nf323	008571a0	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	no_binding	
+13473	nf323	008571a0	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	closed	
 13474	nf323	00865a80	?GetAnimationTransitionInTime@CCreatureAction_BeDazed@@UBEJXZ	closed	
 13475	nf323	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	open	GetWeaponTrailUsedInStrikeAction
 13476	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	open	?CCreatureAction_SpiritReturnToHero_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z

@@ -1,0 +1,2 @@
+009a4e40   WARN SHARED_HEADER_AVAILABLE CStreamingFontBank (engine/CStreamingFontBank.h)
+009a4e40   HEADER_POLICY    -      `scalar_deleting_destructor'

@@ -1,0 +1,2 @@
+NF529 I2 tracker expectation (stated before the run; base2): 0x008571A0 rtti_identified (T3 emit ...UBEJXZ) -> agree_pdb (self ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ, Ego_r + FableWin); 0x005E0280 unchanged (same binding); 0 NEW_SPLIT; agree_pdb +1.
+re-run at tree acb3abef stamp (after 5711ecd51c): see evidence/tracker/trkdiff3.*

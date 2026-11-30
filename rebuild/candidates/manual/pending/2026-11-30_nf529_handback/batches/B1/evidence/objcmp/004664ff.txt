@@ -1,0 +1,23 @@
+graded False @CResource_vector_deleting_dtor@12 -> ??_GCResource@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??0CIVCountedPointeeBase@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CResource@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1CIVCountedPointeeBase@@UAE@XZ - -> pickany/code
+DEF ??_7CIVCountedPointeeBase@@6B@ - -> pickany/data
+DEF ??_7CResource@@6B@ - -> pickany/data
+DEF ??_GCIVCountedPointeeBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCResource@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCResourceDeletingDestructor@?A0x76d4f8a5@@YAXPBVCResource@@@Z - -> strong/code
+DEF @CResource_vector_deleting_dtor@12 strong/code -> -
+UND ??2@YAPAXI@Z - new
+UND ??_GCIVCountedPointeeBase@@UAEPAXI@Z - new
+UND ??_GCResource@@UAEPAXI@Z - new
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?UnloadResource@CResource@@UAE_NXZ - new

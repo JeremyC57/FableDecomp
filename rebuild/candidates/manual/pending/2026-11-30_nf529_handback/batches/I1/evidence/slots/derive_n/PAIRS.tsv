@@ -1,0 +1,12 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0056e3e0	-	slot	??_ECCameraPointModeBase@NCameraModes@@MAEPAXI@Z	0056e2f0	missing	other_spelling	slot	agree_std	??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z	slot	??_7CCameraPointModeBase@NCameraModes@@6B@#0
+0056e3e0	-	slot	??_ECSnapToPoint@NCameraModes@@UAEPAXI@Z	0056e3e0	self_target	-	slot	-	-	slot	??_7CSnapToPoint@NCameraModes@@6B@#0
+0069df50	-	slot	??_ECCameraPointModeBase@NCameraModes@@MAEPAXI@Z	0056e2f0	missing	other_spelling	slot	agree_std	??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z	slot	??_7CCameraPointModeBase@NCameraModes@@6B@#0
+007650d0	-	slot	??_ECShape@NShape@@UAEPAXI@Z	00764fc0	other_witness	self	slot	agree_pdb	??_GCShape@NShape@@UAEPAXI@Z	slot	??_7CShape@NShape@@6B@#0
+007650d0	-	slot	??_ECTrack@NShape@@UAEPAXI@Z	007650d0	self_target	-	slot	-	-	slot	??_7CTrack@NShape@@6B@#0
+009ea230	-	slot	??_ECGenericVar@@UAEPAXI@Z	009ea230	self_target	-	slot	-	-	slot	??_7CGenericVar@@6B@#0
+009ea230	-	slot	?Init@CGenericVar@@UAEXABVCCharString@@@Z	009ea210	missing	other_spelling	slot	rtti_identified	?Init@CGenericVar@@QAEXABVCCharString@@@Z	slot	??_7CGenericVar@@6B@#1
+009ea230	-	slot	?Init@CGenericVar@@UAEXAB_N@Z	009ea1f0	missing	other_spelling	slot	rtti_identified	?Init@FableGenericVar_009ea1f0@@QAEXPBX@Z	slot	??_7CGenericVar@@6B@#2
+009ea230	-	slot	?Init@CGenericVar@@UAEXABK@Z	009ea1d0	missing	other_spelling	slot	rtti_identified	?Init@FableGenericVar_009ea1d0@@QAEXPBX@Z	slot	??_7CGenericVar@@6B@#3
+009ea230	-	slot	?Init@CGenericVar@@UAEXABJ@Z	009ea1b0	missing	other_spelling	slot	rtti_identified	?Init@FableGenericVar_009ea1b0@@QAEXPBX@Z	slot	??_7CGenericVar@@6B@#4
+009ea230	-	slot	?Init@CGenericVar@@UAEXABM@Z	009ea190	missing	other_spelling	slot	rtti_identified	?Init@FableGenericVar_009ea190@@QAEXPBX@Z	slot	??_7CGenericVar@@6B@#5

@@ -1,0 +1,2 @@
+00b3acd0   WARN SHARED_HEADER_AVAILABLE CEngineInternalAttachedPrimitive (engine/CEngineInternalAttachedPrimitive.h)
+00b3acd0   HEADER_POLICY    -      `scalar_deleting_destructor'

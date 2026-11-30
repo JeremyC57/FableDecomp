@@ -1,0 +1,17 @@
+graded False ?C3DAnimationInterpolator_scalar_deleting_destructor@@YIPAXPAVC3DAnimationInterpolator@@HI@Z -> ??_GC3DAnimationInterpolator@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0C3DAnimationInterpolator@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7C3DAnimationInterpolator@@6B@ - -> pickany/data
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_GC3DAnimationInterpolator@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ?C3DAnimationInterpolator_scalar_deleting_destructor@@YIPAXPAVC3DAnimationInterpolator@@HI@Z strong/code -> -
+DEF ?EmitC3DAnimationInterpolatorDeletingDestructor@?A0x0afd3ff3@@YAXPBVC3DAnimationInterpolator@@@Z - -> strong/code
+UND ??0C3DAnimationBlendState@@QAE@ABV0@@Z - new
+UND ??1C3DAnimationInterpolator@@UAE@XZ - new
+UND ??1CBaseClass@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GC3DAnimationInterpolator@@UAEPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND ?C3DAnimationInterpolator_dtor@@YIXPAVC3DAnimationInterpolator@@@Z head -

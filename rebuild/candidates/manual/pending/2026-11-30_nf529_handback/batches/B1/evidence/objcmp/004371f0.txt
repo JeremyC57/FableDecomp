@@ -1,0 +1,11 @@
+graded False ?ScalarDeletingDestructor@CBaseClass@@QAEPAXI@Z -> ??_GCBaseClass@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCBaseClassDeletingDestructor@?A0x15b1c22c@@YAXPBVCBaseClass@@@Z - -> strong/code
+DEF ?ScalarDeletingDestructor@CBaseClass@@QAEPAXI@Z strong/code -> -
+UND ??1CBaseClass@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND ?Dtor@CBaseClass@@QAEXXZ head -

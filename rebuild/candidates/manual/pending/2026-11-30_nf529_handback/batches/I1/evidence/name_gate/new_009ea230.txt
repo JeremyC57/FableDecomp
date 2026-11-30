@@ -1,0 +1,6 @@
+009ea230 CGenericVar::`scalar deleting destructor' RELOCATION_MATCH
+OK   0099eae0 +d     split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009ea230 self   agree_pdb        ??_GCGenericVar@@UAEPAXI@Z
+OK   00bfe9bc +1a    agree_pdb        ??3@YAXPAX@Z
+OK   0129c3e4 +8     split_fixable    ??_7CGenericVar@@6B@   [landed: ??_7CGenericVar@FableCons_009edfe0@@6B@,??_7Element@N009efa50@@6B@]
+NAME_GATE PASS

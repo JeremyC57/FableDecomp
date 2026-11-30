@@ -1,0 +1,15 @@
+# leaf ??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z  source_a=yes  
+NEQ       NEQ                0062ebc0 b,c,o    pickany     42 leaf=n reach=n ??0CCreatureActionBase@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCCreatureActionBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ       NEQ                00a01c50 o        pickany     30 leaf=n reach=n ??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@ABV0@@Z
+EQ        EQ                 0048c5c0 b,o      pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NEQ       ADDR_CONFLICT(NEQ) 004a9730 b,c      pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ       ADDR_CONFLICT(NEQ) 006a2ba0 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ       ADDR_CONFLICT(NEQ) 0080dec0 c        pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ       NEQ                0080e1a0 c,o      pickany     27 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ        EQ                 004a9710 o        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ       NEQ                006a0e80 b,c,o    pickany    113 leaf=n reach=n ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      42 leaf=n reach=n ?EmitCCreatureAction_UnsheatheItemFromInventoryDeletingDestructor@?A0x7f5d7f69@@YAXPBVCCreatureAction_UnsheatheItemFromInventory@@@Z

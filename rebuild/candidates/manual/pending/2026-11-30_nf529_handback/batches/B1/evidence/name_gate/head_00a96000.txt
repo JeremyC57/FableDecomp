@@ -1,0 +1,7 @@
+00a96000 C3DClothPrimitive::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00a96000 self   agree_unverified ?ScalarDeletingDestructor@C3DClothPrimitive@@QAEPAXI@Z
+FAIL 00ac3b80 +4     split_fixable    ?Dtor@C3DClothPrimitive@@QAEXXZ   [landed: ??1C3DClothPrimitive@@UAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL RELOC_NAME: ?Dtor@C3DClothPrimitive@@QAEXXZ -> 00ac3b80 labelled 'C3DClothPrimitive::~C3DClothPrimitive'
+FAIL SHARED_HEADER_AVAILABLE (row) C3DClothPrimitive: #include "engine/C3DClothPrimitive.h"
+NAME_GATE FAIL (4)

@@ -1,0 +1,5 @@
+# leaf ??_GCStreamingFontBank@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??0CFontBank@@QAE@ABV0@@Z
+NEQ       NEQ                009a0b30 c,o      pickany     30 leaf=n reach=n ??_GCFontBank@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany    153 leaf=n reach=n ??0CStreamingFontBank@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      42 leaf=n reach=n ?EmitCStreamingFontBankDeletingDestructor@?A0x3f6fe039@@YAXPBVCStreamingFontBank@@@Z

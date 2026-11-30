@@ -1,0 +1,8 @@
+007650d0 CTrack::ScalarDeletingDestructor RELOCATION_MATCH
+OK   00764f70 +a     split_fixable    ??1CShape@NShape@@UAE@XZ   [landed: ??1CBase_00764f70@@QAE@XZ]
+OK   007650d0 self   agree_pdb        ??_GCTrack@NShape@@UAEPAXI@Z
+OK   00bfe9bc +17    agree_pdb        ??3@YAXPAX@Z
+OK   0126a288 +5     split_fixable    ??_7CTrack@NShape@@6B@   [landed: ??_7CTrack@@6B@]
+FAIL LOCAL_CLASS CShape: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTrack: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

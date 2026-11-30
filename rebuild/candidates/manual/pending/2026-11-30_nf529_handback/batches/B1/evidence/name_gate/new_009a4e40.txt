@@ -1,0 +1,5 @@
+009a4e40 CStreamingFontBank::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   009a1090 +4     agree_pdb        ??1CStreamingFontBank@@UAE@XZ
+OK   009a4e40 self   agree_pdb        ??_GCStreamingFontBank@@UAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

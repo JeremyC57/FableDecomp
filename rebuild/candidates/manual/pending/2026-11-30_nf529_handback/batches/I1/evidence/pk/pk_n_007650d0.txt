@@ -1,0 +1,5 @@
+# leaf ??_GCTrack@NShape@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CShape@NShape@@QAE@XZ
+NEQ       NEQ                00764fc0 o        pickany     30 leaf=n reach=n ??_GCShape@NShape@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CTrack@NShape@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      24 leaf=n reach=n ?MakeOne@@YAPAXXZ

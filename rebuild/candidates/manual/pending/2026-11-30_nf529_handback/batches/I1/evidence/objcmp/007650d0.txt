@@ -1,0 +1,19 @@
+graded False ??_GCTrack@@UAEPAXI@Z -> ??_GCTrack@NShape@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ??0CBase_00764f70@@QAE@XZ pickany/code -> -
+DEF ??0CShape@NShape@@QAE@XZ - -> pickany/code
+DEF ??0CTrack@@QAE@XZ pickany/code -> -
+DEF ??0CTrack@NShape@@QAE@XZ - -> pickany/code
+DEF ??_7CBase_00764f70@@6B@ pickany/data -> -
+DEF ??_7CShape@NShape@@6B@ - -> pickany/data
+DEF ??_7CTrack@@6B@ pickany/data -> -
+DEF ??_7CTrack@NShape@@6B@ - -> pickany/data
+DEF ??_GCShape@NShape@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCTrack@@UAEPAXI@Z pickany/code -> -
+DEF ??_GCTrack@NShape@@UAEPAXI@Z - -> pickany/code
+UND ??1CBase_00764f70@@QAE@XZ head -
+UND ??1CShape@NShape@@UAE@XZ - new
+UND ??_GCShape@NShape@@UAEPAXI@Z - new
+UND ??_GCTrack@@UAEPAXI@Z head -
+UND ??_GCTrack@NShape@@UAEPAXI@Z - new
+UND ?v00@CBase_00764f70@@UAEXXZ head -

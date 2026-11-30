@@ -1,0 +1,2 @@
+00437020   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00437020   HEADER_POLICY    -      `scalar_deleting_destructor'

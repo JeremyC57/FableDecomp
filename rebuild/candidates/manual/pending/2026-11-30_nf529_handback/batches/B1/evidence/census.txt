@@ -1,0 +1,22 @@
+B1 old-spelling census (HEAD 5711ecd51c; R522-6/R522-8): for each row's HEAD self (rec self_leaf), the landed sources and oracle lines that name it
+004582ba ?CSpecialAbilitiesUnholyPowerDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesUnholyPowerDef@@HI@Z: other sources naming 'CSpecialAbilitiesUnholyPowerDef_scalar_deleting_destructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+00459aa2 ?CBrainDef_vector_deleting_dtor@@YIPAXPAVCBrainDef@@HI@Z: other sources naming 'CBrainDef_vector_deleting_dtor': 0; reloc_bindings lines: 0; descriptive lines: 0
+00900b65 ?CAIStateGroup_MinionReactToCrime_ScalarDeletingDestructor@@YIPAXPAXHI@Z: other sources naming 'CAIStateGroup_MinionReactToCrime_ScalarDeletingDestructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+00437020 ?ScalarDeletingDestructor@CEngineManager@@QAEPAXI@Z: other sources naming 'ScalarDeletingDestructor': 1252; reloc_bindings lines: 0; descriptive lines: 0
+004371f0 ?ScalarDeletingDestructor@CBaseClass@@QAEPAXI@Z: other sources naming 'ScalarDeletingDestructor': 1252; reloc_bindings lines: 0; descriptive lines: 0
+004664ff @CResource_vector_deleting_dtor@12: other sources naming 'CResource_vector_deleting_dtor': 0; reloc_bindings lines: 0; descriptive lines: 0
+004c20f0 ?C3DPositionInterpolator_scalar_deleting_destructor@@YIPAXPAVC3DPositionInterpolator@@HI@Z: other sources naming 'C3DPositionInterpolator_scalar_deleting_destructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+004c3d10 ?C3DAnimationInterpolator_scalar_deleting_destructor@@YIPAXPAVC3DAnimationInterpolator@@HI@Z: other sources naming 'C3DAnimationInterpolator_scalar_deleting_destructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+009a4e40 ?ScalarDeletingDestructor@CStreamingFontBank@@QAEPAXI@Z: other sources naming 'ScalarDeletingDestructor': 1252; reloc_bindings lines: 0; descriptive lines: 0
+00a73cc0 ?CPhysicsMesh_scalar_deleting_destructor@@YIPAXPAVCPhysicsMesh@@HI@Z: other sources naming 'CPhysicsMesh_scalar_deleting_destructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+00a96000 ?ScalarDeletingDestructor@C3DClothPrimitive@@QAEPAXI@Z: other sources naming 'ScalarDeletingDestructor': 1252; reloc_bindings lines: 0; descriptive lines: 0
+00a9d2c0 ?ScalarDeletingDestructor@C3DMeshFileLoader@@QAEPAXI@Z: other sources naming 'ScalarDeletingDestructor': 1252; reloc_bindings lines: 0; descriptive lines: 0
+00b3acd0 ?CEngineInternalAttachedPrimitive_scalar_deleting_destructor@@YIPAXPAVCEngineInternalAttachedPrimitive@@HI@Z: other sources naming 'CEngineInternalAttachedPrimitive_scalar_deleting_destructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+00b3eca0 ?CEngineResourceManager_scalar_deleting_destructor@@YIPAXPAVCEngineResourceManager@@HI@Z: other sources naming 'CEngineResourceManager_scalar_deleting_destructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+00b2fb10 ?CEnginePrimitiveOcclusionInfo_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionInfo@@HI@Z: other sources naming 'CEnginePrimitiveOcclusionInfo_scalar_deleting_destructor': 0; reloc_bindings lines: 0; descriptive lines: 0
+00437020 member-form ?ScalarDeletingDestructor@CEngineManager@@ in other sources: none
+004371f0 member-form ?ScalarDeletingDestructor@CBaseClass@@ in other sources: none
+009a4e40 member-form ?ScalarDeletingDestructor@CStreamingFontBank@@ in other sources: none
+00a96000 member-form ?ScalarDeletingDestructor@C3DClothPrimitive@@ in other sources: none
+00a9d2c0 member-form ?ScalarDeletingDestructor@C3DMeshFileLoader@@ in other sources: none
+(note: the member-form check matches single-line class bodies and qualified definitions only; the free-function stand-ins are unique names: 0 other sources. No old self spelling has a reloc_bindings / descriptive line.)

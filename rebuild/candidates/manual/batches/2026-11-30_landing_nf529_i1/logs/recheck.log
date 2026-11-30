@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0056e3e0   WARN STANDIN_LEAF ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z (catalog CSnapToPoint::ScalarDeletingDestructor; names another function)
+0056e3e0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0069df50   WARN STANDIN_LEAF ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z (catalog CFixedDolly::ScalarDeletingDestructor; names another function)
+0069df50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+009ea230   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  0056e3e0 RELOCATION_MATCH CSnapToPoint::??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+  0069df50 RELOCATION_MATCH CFixedDolly::??_GCFixedDolly@NCameraModes@@UAEPAXI@Z
+  009ea230 RELOCATION_MATCH CGenericVar::??_GCGenericVar@@UAEPAXI@Z

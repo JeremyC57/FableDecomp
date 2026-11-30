@@ -1,0 +1,6 @@
+00b3acd0 CEngineInternalAttachedPrimitive::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00b3acd0 self   agree_unverified ?CEngineInternalAttachedPrimitive_scalar_deleting_destructor@@YIPAXPAVCEngineInternalAttachedPrimitive@@HI@Z
+FAIL 00b3acf0 +4     agree_unverified ?CEngineInternalAttachedPrimitive_dtor@@YIXPAVCEngineInternalAttachedPrimitive@@@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalAttachedPrimitive: #include "engine/CEngineInternalAttachedPrimitive.h"
+NAME_GATE FAIL (3)

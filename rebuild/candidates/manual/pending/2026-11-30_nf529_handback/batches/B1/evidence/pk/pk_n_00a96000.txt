@@ -1,0 +1,5 @@
+# leaf ??_GC3DClothPrimitive@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0?$CCountedPointer@VCParticleProgram@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCParticleProgram@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??0C3DClothPrimitive@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      63 leaf=n reach=n ?EmitC3DClothPrimitiveDeletingDestructor@?A0x90aeebd3@@YAXPBVC3DClothPrimitive@@@Z

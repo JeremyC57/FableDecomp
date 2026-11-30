@@ -1,0 +1,6 @@
+004c3d10 C3DAnimationInterpolator::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 004c2e90 +4     split_fixable    ?C3DAnimationInterpolator_dtor@@YIXPAVC3DAnimationInterpolator@@@Z   [landed: ??1C3DAnimationInterpolator@@QAE@XZ,??1C3DAnimationInterpolator@@UAE@XZ]
+FAIL 004c3d10 self   agree_unverified ?C3DAnimationInterpolator_scalar_deleting_destructor@@YIPAXPAVC3DAnimationInterpolator@@HI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationInterpolator: #include "engine/C3DAnimationInterpolator.h"
+NAME_GATE FAIL (3)

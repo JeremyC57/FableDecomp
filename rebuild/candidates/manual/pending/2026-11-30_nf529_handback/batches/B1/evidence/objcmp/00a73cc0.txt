@@ -1,0 +1,20 @@
+graded False ?CPhysicsMesh_scalar_deleting_destructor@@YIPAXPAVCPhysicsMesh@@HI@Z -> ??_GCPhysicsMesh@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0C3DBoundingSphere@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C3DVector@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CIVCountedPointeeBase@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CPhysicsMesh@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1CIVCountedPointeeBase@@UAE@XZ - -> pickany/code
+DEF ??_7CIVCountedPointeeBase@@6B@ - -> pickany/data
+DEF ??_7CPhysicsMesh@@6B@ - -> pickany/data
+DEF ??_GCIVCountedPointeeBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCPhysicsMesh@@UAEPAXI@Z - -> pickany/code
+DEF ?CPhysicsMesh_scalar_deleting_destructor@@YIPAXPAVCPhysicsMesh@@HI@Z strong/code -> -
+DEF ?EmitCPhysicsMeshDeletingDestructor@?A0x0d649920@@YAXPBVCPhysicsMesh@@@Z - -> strong/code
+UND ??1CPhysicsMesh@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCIVCountedPointeeBase@@UAEPAXI@Z - new
+UND ??_GCPhysicsMesh@@UAEPAXI@Z - new
+UND ?CPhysicsMesh_dtor@@YIXPAVCPhysicsMesh@@@Z head -
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND __fltused - new

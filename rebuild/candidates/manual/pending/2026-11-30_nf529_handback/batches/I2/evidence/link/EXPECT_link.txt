@@ -1,0 +1,5 @@
+NF529 I2 definer link expectation (stated before the run): X = HEAD objects of 0x005E0280 (the GetComponent<CAnimComponentTransitionInTime>
+instance the leaf calls), 0x00859EF0 (CCombatActionBase::OnAnimationLoaded, the macro-set donor) and 0x008571C0 (GetFrameUpdateTime, the next
+CCombatActionBase override); gained.txt names no landed self. unit: added 0 (the only gained symbol is the pick-any
+??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ). control: + a byte copy of the new object: exactly +1, the row's own strong
+?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ.

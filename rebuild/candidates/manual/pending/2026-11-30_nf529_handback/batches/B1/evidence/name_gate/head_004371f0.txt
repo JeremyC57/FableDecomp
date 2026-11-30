@@ -1,0 +1,7 @@
+004371f0 CBaseClass::`scalar deleting destructor' RELOCATION_MATCH
+FAIL 004371f0 self   agree_unverified ?ScalarDeletingDestructor@CBaseClass@@QAEPAXI@Z
+FAIL 0099a2e0 +4     split_fixable    ?Dtor@CBaseClass@@QAEXXZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBaseClass@@UAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL RELOC_NAME: ?Dtor@CBaseClass@@QAEXXZ -> 0099a2e0 labelled 'CBaseClass::~CBaseClass'
+FAIL SHARED_HEADER_AVAILABLE (row) CBaseClass: #include "engine/CBaseClass.h"
+NAME_GATE FAIL (4)

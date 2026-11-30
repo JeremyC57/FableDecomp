@@ -1,0 +1,6 @@
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 0069df50.obj; graded the largest function
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 0069df50.obj; graded the largest function
+0069df50   WARN RELOC_NAME: ??1CBase_0056e2d0@@QAE@XZ -> 0056e2d0 labelled 'NCameraModes::CCameraPointModeBase::~CCameraPointModeBase'
+0069df50   WARN STANDIN_LEAF ??_GCFixedDolly@@UAEPAXI@Z (catalog CFixedDolly::ScalarDeletingDestructor; names another function)
+0069df50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+  0069df50 RELOCATION_MATCH CFixedDolly::ScalarDeletingDestructor

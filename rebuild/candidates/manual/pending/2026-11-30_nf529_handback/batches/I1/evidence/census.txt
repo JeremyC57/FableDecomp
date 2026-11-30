@@ -1,0 +1,13 @@
+Old-spelling census (NF529 I1, HEAD 5711ecd51c; R522-6 / R522-8 / NF514), text then object:
+- Text: global-namespace models (no namespace NCameraModes / NShape) of CSnapToPoint / CFixedDolly / CTrack among landed sources:
+  the three rows, 0x0069E6E0 (NCameraModes CTrack free-function stand-in) and 0x0087B6F0 (?OnInitLeaf@CFixedDolly@@QAEXXZ).
+  CBase_0056e2d0: only 0x0056E3E0 / 0x0069DF50. CBase_00764f70: only 0x007650D0. CGenericVarRoot_009ea230: only 0x009EA230.
+- Objects (ccl.py, HEAD sources): 0x0069E6E0 defines/refs ?CTrack_scalar_deleting_destructor@@YIPAXPAUCTrack@@HI@Z / ?CTrack_dtor@@...;
+  0x0087B6F0 defines ?OnInitLeaf@CFixedDolly@@QAEXXZ. Neither emits ??_7CSnapToPoint@@6B@, ??_7CFixedDolly@@6B@, ??_7CTrack@@6B@,
+  ??_GCSnapToPoint@@, ??_GCFixedDolly@@, ??_GCTrack@@, ??1CBase_0056e2d0@@QAE@XZ or ??1CBase_00764f70@@QAE@XZ.
+- Table / self / descriptive lines naming the old spellings: reloc_bindings ??_7CSnapToPoint@@6B@ 0124de5c (w 0056e3e0), ??_7CFixedDolly@@6B@
+  0125c48c (w 0069df50), ??_7CTrack@@6B@ 0126a288 (w 007650d0), ??1CBase_0056e2d0@@QAE@XZ 0056e2d0 (w 0056e3e0), ??1CBase_00764f70@@QAE@XZ
+  00764f70 (w 007650d0); self_symbols of the three rows. All emitted only by the batch rows: replaced, not rewitnessed.
+- New spellings (R508-2, sources): ??1CCameraPointModeBase@NCameraModes@@MAE@XZ, ??_7CSnapToPoint@NCameraModes@@6B@, ??_7CFixedDolly@NCameraModes@@6B@,
+  ??_7CTrack@NShape@@6B@: in no other landed source; ??1CShape@NShape@@UAE@XZ is declared (`virtual ~CShape();`) by other landed NShape
+  models (e.g. 0x00761C00, 0x007622C0, 0x00760C40, 0x00763A10) but no reloc_bindings line binds it: this unit adds the first line (-> 0x00764F70).

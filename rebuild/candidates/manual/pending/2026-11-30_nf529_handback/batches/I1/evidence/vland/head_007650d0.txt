@@ -1,0 +1,6 @@
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 007650d0.obj; graded the largest function
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 007650d0.obj; graded the largest function
+007650d0   WARN RELOC_NAME: ??1CBase_00764f70@@QAE@XZ -> 00764f70 labelled 'NShape::CShape::~CShape'
+007650d0   WARN STANDIN_LEAF ??_GCTrack@@UAEPAXI@Z (catalog CTrack::ScalarDeletingDestructor; names another function)
+007650d0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+  007650d0 RELOCATION_MATCH CTrack::ScalarDeletingDestructor

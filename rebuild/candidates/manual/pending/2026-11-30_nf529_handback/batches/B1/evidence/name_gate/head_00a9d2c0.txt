@@ -1,0 +1,7 @@
+00a9d2c0 C3DMeshFileLoader::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00a9a900 +4     split_fixable    ?Dtor@C3DMeshFileLoader@@QAEXXZ   [landed: ??1C3DMeshFileLoader@@UAE@XZ]
+FAIL 00a9d2c0 self   agree_unverified ?ScalarDeletingDestructor@C3DMeshFileLoader@@QAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL RELOC_NAME: ?Dtor@C3DMeshFileLoader@@QAEXXZ -> 00a9a900 labelled 'C3DMeshFileLoader::~C3DMeshFileLoader'
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshFileLoader: #include "engine/C3DMeshFileLoader.h"
+NAME_GATE FAIL (4)

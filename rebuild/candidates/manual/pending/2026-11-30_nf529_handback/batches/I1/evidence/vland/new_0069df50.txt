@@ -1,0 +1,3 @@
+0069df50   WARN STANDIN_LEAF ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z (catalog CFixedDolly::ScalarDeletingDestructor; names another function)
+0069df50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+  0069df50 RELOCATION_MATCH CFixedDolly::??_GCFixedDolly@NCameraModes@@UAEPAXI@Z

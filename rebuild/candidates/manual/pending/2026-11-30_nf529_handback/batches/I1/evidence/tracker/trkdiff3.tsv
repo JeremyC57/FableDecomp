@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0056e2d0	split_fixable	agree_pdb	2	1	unit:0056e3e0,unit:0069df50	??1CCameraPointModeBase@NCameraModes@@MAE@XZ (0056e3e0,self)
+CHANGED	0056e3e0	agree_std	agree_pdb	1	1	unit:0056e3e0	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z (self)
+CHANGED	0069df50	agree_std	agree_pdb	1	1	unit:0069df50	??_GCFixedDolly@NCameraModes@@UAEPAXI@Z (self)
+CHANGED	00764f70	split_unknown	split_fixable	2	2	unit:007650d0	??1CShape@NShape@@QAE@XZ (self) || ??1CShape@NShape@@UAE@XZ (007650d0)
+CHANGED	007650d0	agree_std	agree_pdb	1	1	unit:007650d0	??_GCTrack@NShape@@UAEPAXI@Z (self)
+SPLIT_CLOSED	0124de5c	split_fixable	agree_pdb	2	1	unit:0056e3e0	??_7CSnapToPoint@NCameraModes@@6B@ (0056e330)
+CHANGED	0125c48c	agree_std	agree_pdb	1	1	unit:0069df50	??_7CFixedDolly@NCameraModes@@6B@ (0069df50)
+SPLIT_CLOSED	0126a288	split_fixable	agree_pdb	2	1	unit:007650d0	??_7CTrack@NShape@@6B@ (00761f40)

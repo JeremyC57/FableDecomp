@@ -1,0 +1,6 @@
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 0056e3e0.obj; graded the largest function
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 0056e3e0.obj; graded the largest function
+0056e3e0   WARN RELOC_NAME: ??1CBase_0056e2d0@@QAE@XZ -> 0056e2d0 labelled 'NCameraModes::CCameraPointModeBase::~CCameraPointModeBase'
+0056e3e0   WARN STANDIN_LEAF ??_GCSnapToPoint@@UAEPAXI@Z (catalog CSnapToPoint::ScalarDeletingDestructor; names another function)
+0056e3e0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+  0056e3e0 RELOCATION_MATCH CSnapToPoint::ScalarDeletingDestructor

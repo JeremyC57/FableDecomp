@@ -1,0 +1,6 @@
+NF529 I1 definer link expectation (RHP8-6, R504-8; stated before the run):
+X = HEAD objects of the neighbours (never a batch row): 0x0056E2D0 (??1CCameraPointModeBase MAE), 0x0056E2F0 (??_GCCameraPointModeBase UAE),
+0x00764F70 (??1CShape QAE), 0x00764FC0 (??_GCShape UAE), 0x00761BD0 (??_7CShape witness), 0x009EA150 (??0CGenericVar), plus every landed row
+gained.txt names `:self` for a gained symbol. unit: X + 4 HEAD objects v X + 4 new objects: added 0 (the ?MakeOne@@YAPAXXZ strong triple
+among 0x0056E3E0 / 0x0069DF50 / 0x007650D0 is in HEAD and new alike). control: X + 4 new + a byte copy of 0x009EA230's new object: exactly
++1, the anonymous-namespace harness ?EmitCGenericVarDeletingDestructor@?A0x...@@YAXPBVCGenericVar@@@Z (its only strong symbol).

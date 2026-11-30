@@ -1,0 +1,6 @@
+00b2fb10 CEnginePrimitiveOcclusionInfo::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00b2fb10 self   agree_unverified ?CEnginePrimitiveOcclusionInfo_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionInfo@@HI@Z
+FAIL 00b2fb30 +4     split_fixable    ?CEnginePrimitiveOcclusionInfo_dtor@@YIXPAVCEnginePrimitiveOcclusionInfo@@@Z   [landed: ??1CEnginePrimitiveOcclusionInfo@@UAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveOcclusionInfo: #include "engine/CEnginePrimitiveOcclusionInfo.h"
+NAME_GATE FAIL (3)

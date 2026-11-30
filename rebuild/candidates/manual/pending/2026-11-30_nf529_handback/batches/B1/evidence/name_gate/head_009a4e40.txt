@@ -1,0 +1,7 @@
+009a4e40 CStreamingFontBank::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 009a1090 +4     split_fixable    ?Dtor@CStreamingFontBank@@QAEXXZ   [landed: ??1CStreamingFontBank@@UAE@XZ]
+FAIL 009a4e40 self   agree_unverified ?ScalarDeletingDestructor@CStreamingFontBank@@QAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL RELOC_NAME: ?Dtor@CStreamingFontBank@@QAEXXZ -> 009a1090 labelled 'CStreamingFontBank::~CStreamingFontBank'
+FAIL SHARED_HEADER_AVAILABLE (row) CStreamingFontBank: #include "engine/CStreamingFontBank.h"
+NAME_GATE FAIL (4)

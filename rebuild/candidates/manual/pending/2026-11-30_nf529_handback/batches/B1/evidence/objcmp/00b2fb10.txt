@@ -1,0 +1,41 @@
+graded False ?CEnginePrimitiveOcclusionInfo_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionInfo@@HI@Z -> ??_GCEnginePrimitiveOcclusionInfo@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??$_Destroy@PAK@std@@YAXPAK0@Z - -> pickany/code
+DEF ??$__destroy@PAKK@std@@YAXPAK00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@K@std@@YAPAKPBK0PAKABU__true_type@0@@Z - -> pickany/code
+DEF ??0?$CArray@K@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z - -> pickany/code
+DEF ??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z - -> pickany/code
+DEF ??0?$allocator@K@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CEnginePrimitiveOcclusionInfo@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CIVCountedPointeeBase@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CArray@K@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@K@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CIVCountedPointeeBase@@UAE@XZ - -> pickany/code
+DEF ??_7CEnginePrimitiveOcclusionInfo@@6B@ - -> pickany/data
+DEF ??_7CIVCountedPointeeBase@@6B@ - -> pickany/data
+DEF ??_GCEnginePrimitiveOcclusionInfo@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCIVCountedPointeeBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_H@YGXPAXIHP6EPAX0@Z@Z - -> pickany/code
+DEF ?CEnginePrimitiveOcclusionInfo_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionInfo@@HI@Z strong/code -> -
+DEF ?EmitCEnginePrimitiveOcclusionInfoDeletingDestructor@?A0x328ac85c@@YAXPBVCEnginePrimitiveOcclusionInfo@@@Z - -> strong/code
+DEF ?__copy_trivial@std@@YAPAXPBX0PAX@Z - -> pickany/code
+DEF ?allocate@?$allocator@K@std@@QAEPAKIPBX@Z - -> pickany/code
+DEF ?deallocate@?$allocator@K@std@@QAEXPAKI@Z - -> pickany/code
+DEF ?get_allocator@?$vector@KV?$allocator@K@std@@@std@@QBE?AV?$allocator@K@2@XZ - -> pickany/code
+DEF ?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ - -> pickany/code
+UND ??1CEnginePrimitiveOcclusionInfo@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCEnginePrimitiveOcclusionInfo@@UAEPAXI@Z - new
+UND ??_GCIVCountedPointeeBase@@UAEPAXI@Z - new
+UND ?CEnginePrimitiveOcclusionInfo_dtor@@YIXPAVCEnginePrimitiveOcclusionInfo@@@Z head -
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND _free - new
+UND _malloc - new
+UND _memmove - new

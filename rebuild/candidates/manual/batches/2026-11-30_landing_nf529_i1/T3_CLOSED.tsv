@@ -1,0 +1,2 @@
+source	address	fix	reason
+nf285	0x0056E2D0	standin_alias port	binder source read; identity not verified: stand-in base CBase_0056e2d0 for the protected virtual ~CCameraPointModeBase: port

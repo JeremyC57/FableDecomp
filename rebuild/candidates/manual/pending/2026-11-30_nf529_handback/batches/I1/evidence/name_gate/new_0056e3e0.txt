@@ -1,0 +1,8 @@
+0056e3e0 CSnapToPoint::ScalarDeletingDestructor RELOCATION_MATCH
+OK   0056e2d0 +a     split_fixable    ??1CCameraPointModeBase@NCameraModes@@MAE@XZ   [landed: ??1CBase_0056e2d0@@QAE@XZ]
+OK   0056e3e0 self   agree_pdb        ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+OK   00bfe9bc +17    agree_pdb        ??3@YAXPAX@Z
+OK   0124de5c +5     split_fixable    ??_7CSnapToPoint@NCameraModes@@6B@   [landed: ??_7CSnapToPoint@@6B@]
+FAIL LOCAL_CLASS CCameraPointModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSnapToPoint: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,7 @@
+00437020 CEngineManager::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00437020 self   agree_unverified ?ScalarDeletingDestructor@CEngineManager@@QAEPAXI@Z
+FAIL 00437040 +4     split_fixable    ?Dtor@CEngineManager@@QAEXXZ   [landed: ??1CEngineManager@@UAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL RELOC_NAME: ?Dtor@CEngineManager@@QAEXXZ -> 00437040 labelled 'CEngineManager::~CEngineManager'
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineManager: #include "engine/CEngineManager.h"
+NAME_GATE FAIL (4)

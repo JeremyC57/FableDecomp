@@ -1,0 +1,2 @@
+004c20f0   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+004c20f0   HEADER_POLICY    -      `scalar_deleting_destructor'

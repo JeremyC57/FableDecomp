@@ -1,0 +1,4 @@
+008571a0 CCombatActionBase::GetAnimationTransitionInTime RELOCATION_MATCH
+OK   005e0280 +9     agree_pdb        ??$GetComponent@VCAnimComponentTransitionInTime@@@CAnimationEntry@@QBEXPAPBVCAnimComponentTransitionInTime@@@Z
+OK   008571a0 self   agree_pdb        ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ
+NAME_GATE PASS

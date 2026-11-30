@@ -1,0 +1,5 @@
+00b3acd0 CEngineInternalAttachedPrimitive::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   00b3acd0 self   agree_pdb        ??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z
+OK   00b3acf0 +4     agree_pdb        ??1CEngineInternalAttachedPrimitive@@UAE@XZ
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

@@ -1,0 +1,2 @@
+00a96000   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00a96000   HEADER_POLICY    -      `scalar_deleting_destructor'

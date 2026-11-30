@@ -1,0 +1,10 @@
+graded False ?CSurface_scalar_deleting_destructor@@YIPAXPAVCSurface@@HI@Z -> ??_GCSurface@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ??0CSurface@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CSurface@@6B@ - -> pickany/data
+DEF ??_GCSurface@@UAEPAXI@Z - -> pickany/code
+DEF ?CSurface_scalar_deleting_destructor@@YIPAXPAVCSurface@@HI@Z strong/code -> -
+DEF ?EmitCSurfaceDeletingDestructor@?A0xbf273679@@YAXPBVCSurface@@@Z - -> strong/code
+UND ??2@YAPAXI@Z - new
+UND ??_GCSurface@@UAEPAXI@Z - new
+UND ?CSurface_vftable@@3PBXB head -

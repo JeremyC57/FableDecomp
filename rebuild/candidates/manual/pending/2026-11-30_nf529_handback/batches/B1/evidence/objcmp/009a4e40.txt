@@ -1,0 +1,24 @@
+graded False ?ScalarDeletingDestructor@CStreamingFontBank@@QAEPAXI@Z -> ??_GCStreamingFontBank@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CFontBank@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CStreamingFontBank@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7CFontBank@@6B@ - -> pickany/data
+DEF ??_7CStreamingFontBank@@6B@ - -> pickany/data
+DEF ??_GCFontBank@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCStreamingFontBank@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCStreamingFontBankDeletingDestructor@?A0x3f6fe039@@YAXPBVCStreamingFontBank@@@Z - -> strong/code
+DEF ?ScalarDeletingDestructor@CStreamingFontBank@@QAEPAXI@Z strong/code -> -
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ??1CFontBank@@UAE@XZ - new
+UND ??1CStreamingFontBank@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCFontBank@@UAEPAXI@Z - new
+UND ??_GCStreamingFontBank@@UAEPAXI@Z - new
+UND ?Dtor@CStreamingFontBank@@QAEXXZ head -
+UND ?GetFontMaxHeight@CStreamingFontBank@@UBEMXZ - new
+UND ?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PBG_N@Z - new
+UND ?Preload@CFontBank@@UBE_NABVCWideString@@_N@Z - new
+UND ?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z - new
+UND ?PrepareToRender@CStreamingFontBank@@UBEX_N@Z - new
+UND ?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z - new
+UND __purecall - new

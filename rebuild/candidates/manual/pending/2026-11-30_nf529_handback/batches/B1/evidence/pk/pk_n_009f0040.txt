@@ -1,0 +1,10 @@
+# leaf ??_GCConsole@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0CRGBColour@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CTBaseSingleton@VCConsole@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c,o      pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                009ea2e0 c,o      pickany     45 leaf=n reach=n ??0CConsoleCommandLine@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCConsoleCommandLine@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany    509 leaf=n reach=n ??0CConsole@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      42 leaf=n reach=n ?EmitCConsoleDeletingDestructor@?A0x9d9957ee@@YAXPBVCConsole@@@Z

@@ -1,0 +1,2 @@
+004c3d10   WARN SHARED_HEADER_AVAILABLE C3DAnimationInterpolator (engine/C3DAnimationInterpolator.h)
+004c3d10   HEADER_POLICY    -      `scalar_deleting_destructor'

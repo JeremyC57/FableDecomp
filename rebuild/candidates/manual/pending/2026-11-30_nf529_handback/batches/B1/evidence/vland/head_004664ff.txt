@@ -1,0 +1,2 @@
+004664ff   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004664ff   HEADER_POLICY    -      `scalar_deleting_destructor'

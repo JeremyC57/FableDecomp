@@ -1,0 +1,4 @@
+address	catalog_name	module	note
+0056e3e0	NCameraModes::CSnapToPoint::`scalar deleting destructor'	NCameraModes::CSnapToPoint	was CSnapToPoint::ScalarDeletingDestructor (module CSnapToPoint): RTTI .?AVCSnapToPoint@NCameraModes@@ and the PDB spellings put the class in NCameraModes (NF523 row_self_wrong); the compiler spelling as NF526 A1 / NF528 B2
+0069df50	NCameraModes::CFixedDolly::`scalar deleting destructor'	NCameraModes::CFixedDolly	was CFixedDolly::ScalarDeletingDestructor (module CFixedDolly): RTTI .?AVCFixedDolly@NCameraModes@@, FableWin ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z
+007650d0	NShape::CTrack::`scalar deleting destructor'	NShape::CTrack	was CTrack::ScalarDeletingDestructor (module CTrack): RTTI .?AVCTrack@NShape@@, Ego_d ??_GCTrack@NShape@@UAEPAXI@Z

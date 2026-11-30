@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+008571a0	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	RELOCATION_MATCH	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	008571a0 | ?GetAnimationTransitionInTime@CCombatActionBase@@QAEHXZ | RELOCATION_MATCH | GetAnimationTransitionInTime

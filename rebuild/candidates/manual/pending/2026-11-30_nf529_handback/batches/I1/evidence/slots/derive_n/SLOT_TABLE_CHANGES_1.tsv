@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	??_ECCameraPointModeBase@NCameraModes@@MAEPAXI@Z	0056e2f0	0056e3e0	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 0 emitted by landed row 0056e3e0 (other_spelling; target agree_std)
+add	?Init@CGenericVar@@UAEXABM@Z	009ea190	009ea230	HP26 slot witness: ??_7CGenericVar@@6B@ slot 5 emitted by landed row 009ea230 (other_spelling; target rtti_identified)
+add	?Init@CGenericVar@@UAEXABJ@Z	009ea1b0	009ea230	HP26 slot witness: ??_7CGenericVar@@6B@ slot 4 emitted by landed row 009ea230 (other_spelling; target rtti_identified)
+add	?Init@CGenericVar@@UAEXABK@Z	009ea1d0	009ea230	HP26 slot witness: ??_7CGenericVar@@6B@ slot 3 emitted by landed row 009ea230 (other_spelling; target rtti_identified)
+add	?Init@CGenericVar@@UAEXAB_N@Z	009ea1f0	009ea230	HP26 slot witness: ??_7CGenericVar@@6B@ slot 2 emitted by landed row 009ea230 (other_spelling; target rtti_identified)
+add	?Init@CGenericVar@@UAEXABVCCharString@@@Z	009ea210	009ea230	HP26 slot witness: ??_7CGenericVar@@6B@ slot 1 emitted by landed row 009ea230 (other_spelling; target rtti_identified)

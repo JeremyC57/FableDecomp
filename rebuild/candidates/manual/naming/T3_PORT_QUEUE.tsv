@@ -27,7 +27,6 @@ nf285	0x009A7AC0	standin_alias port	binder source read; identity not verified: s
 nf285	0x0099A2F0	standin_alias port	binder source read; identity not verified: stand-in N_0099a2f0::CBaseObject for the protected CBaseClassNonCopyable ctor: port
 nf285	0x008894A0	standin_alias port	binder source read; identity not verified: stand-in element Element_0088a070 (STL insert-grow row): STL-instance port
 nf285	0x00A38500	standin_alias port	binder source read; identity not verified: static-init stand-in CStatic_00a38500 for CCRCSymbolMap's ctor: port
-nf285	0x0056E2D0	standin_alias port	binder source read; identity not verified: stand-in base CBase_0056e2d0 for the protected virtual ~CCameraPointModeBase: port
 nf285	0x005BFCD9	standin_alias port	binder source read; identity not verified: CCategory ctor bound with stand-in parameter types (struct CDefPointer, CTCInventoryBase_Retail*): port
 nf285	0x0099EFE0	standin_alias port	binder source read; identity not verified: FableEffectResult_<addr>::ctor(const char*) stand-ins for CCharString::operator=(const char*), the argument a cast literal address: port onto fable_string.h
 nf285	0x00AA8400	standin_alias port	binder source read; identity not verified: stand-in class CChunkedFileSuperChunk_Retail (the binder's own dtor too): port

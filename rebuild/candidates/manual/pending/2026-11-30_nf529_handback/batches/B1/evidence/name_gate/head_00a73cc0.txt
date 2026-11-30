@@ -1,0 +1,6 @@
+00a73cc0 CPhysicsMesh::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00a6d550 +4     split_fixable    ?CPhysicsMesh_dtor@@YIXPAVCPhysicsMesh@@@Z   [landed: ??1CPhysicsMesh@@UAE@XZ]
+FAIL 00a73cc0 self   agree_unverified ?CPhysicsMesh_scalar_deleting_destructor@@YIPAXPAVCPhysicsMesh@@HI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPhysicsMesh: #include "engine/CPhysicsMesh.h"
+NAME_GATE FAIL (3)

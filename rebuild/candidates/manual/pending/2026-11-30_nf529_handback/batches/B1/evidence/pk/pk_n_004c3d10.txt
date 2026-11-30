@@ -1,0 +1,5 @@
+# leaf ??_GC3DAnimationInterpolator@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c,o      pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??0C3DAnimationInterpolator@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      63 leaf=n reach=n ?EmitC3DAnimationInterpolatorDeletingDestructor@?A0x0afd3ff3@@YAXPBVC3DAnimationInterpolator@@@Z

@@ -1,0 +1,6 @@
+# leaf ??_GC3DPositionInterpolator@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NEQ       NEQ                0099a470 c,o      pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ??0C3DPositionInterpolator@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      69 leaf=n reach=n ?EmitC3DPositionInterpolatorDeletingDestructor@?A0x2a9801b5@@YAXPBVC3DPositionInterpolator@@@Z

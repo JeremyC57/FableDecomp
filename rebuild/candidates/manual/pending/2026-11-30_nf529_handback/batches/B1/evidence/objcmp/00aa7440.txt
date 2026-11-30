@@ -1,0 +1,25 @@
+graded False ?C3DMeshFileXLoader_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileXLoader@@HI@Z -> ??_GC3DMeshFileXLoader@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C3DMeshFileLoader@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C3DMeshFileXLoader@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CChunkedFileLoader@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ - -> pickany/code
+DEF ??_7C3DMeshFileLoader@@6B@ - -> pickany/data
+DEF ??_7C3DMeshFileXLoader@@6B@ - -> pickany/data
+DEF ??_7CChunkedFileLoader@@6B@ - -> pickany/data
+DEF ??_GC3DMeshFileLoader@@UAEPAXI@Z - -> pickany/code
+DEF ??_GC3DMeshFileXLoader@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCChunkedFileLoader@@UAEPAXI@Z - -> pickany/code
+DEF ?C3DMeshFileXLoader_scalar_deleting_destructor@@YIPAXPAVC3DMeshFileXLoader@@HI@Z strong/code -> -
+DEF ?EmitC3DMeshFileXLoaderDeletingDestructor@?A0x5d1313c5@@YAXPBVC3DMeshFileXLoader@@@Z - -> strong/code
+UND ??1C3DMeshFileLoader@@UAE@XZ - new
+UND ??1C3DMeshFileXLoader@@UAE@XZ - new
+UND ??1CChunkedFileLoader@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GC3DMeshFileLoader@@UAEPAXI@Z - new
+UND ??_GC3DMeshFileXLoader@@UAEPAXI@Z - new
+UND ??_GCChunkedFileLoader@@UAEPAXI@Z - new
+UND ?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z head -

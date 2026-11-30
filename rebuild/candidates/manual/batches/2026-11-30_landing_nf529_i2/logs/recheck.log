@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008571a0   RELOCATION_MATCH PASS   GetAnimationTransitionInTime
+
+WINS: 1
+  008571a0 RELOCATION_MATCH CCombatActionBase::?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ

@@ -1324,7 +1324,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00436d30	CEngineManager	CEngineManager	__thiscall	undefined	2	CConsoleCommandBase *,CCharString *	0	yes	accepted									
 00436d60	GetAllThingsInRoughArea<CThing,std::vector<CThing*>,CThingFilter_OverlappingCircle>	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CThingFilter_HasTrackName *,CThingCompare_Nearest *,CThingTrackNode * *	1	yes	accepted									
 00436fb0	Get	CTBaseSingleton<CEngineManager>	__fastcall	CGameJoystickManager *	0		1	yes	accepted									
-00437020	`scalar_deleting_destructor'	CEngineManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CLandscapeBackgroundPatch_vectordeletingdestructor_00437020.cpp
+00437020	`scalar deleting destructor'	CEngineManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CLandscapeBackgroundPatch_vectordeletingdestructor_00437020.cpp
 00437040	~CEngineManager	CEngineManager	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CTCInventoryItem_OnDie_00437040.cpp
 00437070	`scalar deleting destructor'	CDisplayEngine	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CLandscapeBackgroundPatch_vectordeletingdestructor_00437070.cpp
 00437160	GFGetSign	_global	__thiscall	void	3	CDefaultEngineMemoryInit *,float *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CDefaultEngineMemoryInit_ApplyCustomValue_00437160.cpp
@@ -2654,7 +2654,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00458111	~CSpecialAbilitiesDivineWrathDef	CSpecialAbilitiesDivineWrathDef	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 004581f8	CSpecialAbilitiesUnholyPowerDef	CSpecialAbilitiesUnholyPowerDef	__thiscall	undefined	1	CSpecialAbilitiesDivineWrathDef *	0	yes	accepted									
 004582b4	GetSizeofClass	CSpecialAbilitiesUnholyPowerDef	__thiscall	ulong	1	CSpecialAbilitiesUnholyPowerDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSpecialAbilitiesUnholyPowerDef_GetSizeofClass_004582b4.cpp
-004582ba	`scalar_deleting_destructor'	CSpecialAbilitiesUnholyPowerDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_004582ba.cpp
+004582ba	`scalar deleting destructor'	CSpecialAbilitiesUnholyPowerDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_004582ba.cpp
 004582d6	~CSpecialAbilitiesUnholyPowerDef	CSpecialAbilitiesUnholyPowerDef	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 004583bd	CSpecialAbilitiesCreatureTintDef	CSpecialAbilitiesCreatureTintDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 004583da	GetSizeofClass	CSpecialAbilitiesCreatureTintDef	__thiscall	ulong	1	CSpecialAbilitiesCreatureTintDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSpecialAbilitiesCreatureTintDef_GetSizeofClass_004583da.cpp
@@ -2764,7 +2764,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00459a53	`scalar_deleting_destructor'	CEngineThemeDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00459a53.cpp
 00459a6f	CBrainDef	CBrainDef	__thiscall	undefined	1	CBossDef *	0	yes	accepted									
 00459a9e	GetSizeofClass	CBrainDef	__thiscall	ulong	1	CBrainDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CBrainDef_GetSizeofClass_00459a9e.cpp
-00459aa2	`scalar_deleting_destructor'	CBrainDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_vectordeletingdestructor_00459aa2.cpp
+00459aa2	`scalar deleting destructor'	CBrainDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\global_vectordeletingdestructor_00459aa2.cpp
 00459abe	~CBrainDef	CBrainDef	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 00459af3	CPlayerInventoryDef	CPlayerInventoryDef	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\45\0x00459AF3_global_CParentDefClassBase_ConstructorWithVectors.cpp				
 00459b53	GetSizeofClass	CPlayerInventoryDef	__thiscall	ulong	1	CPlayerInventoryDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CPlayerInventoryDef_GetSizeofClass_00459b53.cpp
@@ -3184,7 +3184,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0046644c	CDefClassBase	CDefClassBase	__thiscall	undefined	2	CDefClassBase *,CDefClassBase *	0	yes	accepted									
 0046649a	CResource	CResource	__thiscall	undefined	2	CResource *,CResource *	0	yes	accepted									
 004664e0	`scalar deleting destructor'	CIVCountedPointeeBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-004664ff	`scalar_deleting_destructor'	CResource	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\46\global_vectordeletingdestructor_004664ff.cpp
+004664ff	`scalar deleting destructor'	CResource	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\46\global_vectordeletingdestructor_004664ff.cpp
 0046651b	Transfer	NSpeechGainManager::CDialogueLayerDef	__fastcall	void	0		1	yes	accepted									
 0046656a	Copy	NSpeechGainManager::CDialogueLayerDef	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0046656f	_M_allocate_and_copy	std::vector<NSpeechGainManager::CDialogueLayerDef>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\46\0x0046656F_global_unknown.cpp				
@@ -5071,7 +5071,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004c2000	_Push_heap	_global	__fastcall	void	5	CMeshInfo *,int,int,CMeshInfo *,CSortPrimaryMeshesLast	1	yes	accepted									
 004c2070	CopyBackward_SElement12_004c2070	_global	__fastcall	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	4	pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 004c20d0	C3DPositionInterpolator	C3DPositionInterpolator	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-004c20f0	`scalar_deleting_destructor'	C3DPositionInterpolator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CLandscapeBackgroundPatch_vectordeletingdestructor_004c20f0.cpp
+004c20f0	`scalar deleting destructor'	C3DPositionInterpolator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CLandscapeBackgroundPatch_vectordeletingdestructor_004c20f0.cpp
 004c2110	C3DOrientationInterpolator	C3DOrientationInterpolator	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 004c2130	`scalar_deleting_destructor'	C3DOrientationInterpolator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CLandscapeBackgroundPatch_vectordeletingdestructor_004c2130.cpp
 004c22c0	Interpolate	C3DVector	__thiscall	C3DVector	2	CTCPhysicsStandard *,float	1	yes	accepted									
@@ -5125,7 +5125,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004c3bf0	__pop_heap_aux<NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesFirst>	std	__fastcall	void	4	pair<float,CSubtitledMessage::CCameraTag> *,pair<float,CSubtitledMessage::CCameraTag> *,CKeyPairCompareLess<float,CSubtitledMessage::CCameraTag>,pair<float,CSubtitledMessage::CCameraTag> *	1	yes	accepted									
 004c3c60	__pop_heap_aux<NGraphicAppearance::CMeshInfo *, NGraphicAppearance::CMeshInfo, CSortPrimaryMeshesLast>	std	__fastcall	void	4	pair<float,CSubtitledMessage::CCameraTag> *,pair<float,CSubtitledMessage::CCameraTag> *,CKeyPairCompareLess<float,CSubtitledMessage::CCameraTag>,pair<float,CSubtitledMessage::CCameraTag> *	1	yes	accepted									
 004c3cd0	`scalar_deleting_destructor'	C3DAnimationBlendState	__thiscall	void *	2	CThingHolySite *,uint	1	yes	accepted									
-004c3d10	`scalar_deleting_destructor'	C3DAnimationInterpolator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CLandscapeBackgroundPatch_vectordeletingdestructor_004c3d10.cpp
+004c3d10	`scalar deleting destructor'	C3DAnimationInterpolator	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CLandscapeBackgroundPatch_vectordeletingdestructor_004c3d10.cpp
 004c3d30	CEnginePrimitiveAnimation	CEnginePrimitiveAnimation	__thiscall	undefined	4	CEnginePrimitiveAnimation *,C3DAnimationInterpolator *,C3DPositionInterpolator *,C3DOrientationInterpolator *	0	yes	accepted									
 004c3e10	StdList_Ctor_004c3e10	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\global_StdListInitialize_004c3e10.cpp
 004c3e90	_Rb_tree	std::_Rb_tree<CUnprovenKey_004c3e90,CUnprovenValue_004c3e90,CUnprovenKeyOfValue_004c3e90,std::less<CUnprovenKey_004c3e90>,std::allocator<CUnprovenValue_004c3e90> >	unknown	undefined	0		0	yes	accepted									
@@ -10416,7 +10416,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0056e390	OnDieLeaf	NCameraModes::CSnapToPoint	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0056e3a0	IsTrackObservedThing	NCameraModes::CSnapToPoint	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0056e3b0	GetLookDirection	NCameraModes::CSnapToPoint	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0056e3e0	ScalarDeletingDestructor	CSnapToPoint	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
+0056e3e0	`scalar deleting destructor'	NCameraModes::CSnapToPoint	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 0056e410	`scalar_deleting_destructor'	CTCBoastUI	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\CLandscapeBackgroundPatch_vectordeletingdestructor_0056e410.cpp
 0056e450	~CRetailTree_erase0056de50	CRetailTree_erase0056de50	unknown	undefined	0		0	yes	accepted									
 0056e4a0	map	std::map<long, std::vector<NUISystem::CMenuEntry*>>	unknown	undefined	0		0	yes	accepted									
@@ -15978,7 +15978,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0069ded0	GetAutoGoBehindTime	NCameraModes::CStringAndCage	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0069df30	GetModeType	NCameraModes::CFixedDolly	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0069df40	OnDieLeaf	NCameraModes::CFixedDolly	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0069df50	ScalarDeletingDestructor	CFixedDolly	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
+0069df50	`scalar deleting destructor'	NCameraModes::CFixedDolly	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 0069df80	CTrack	NCameraModes::CTrack	__thiscall	undefined	4	CSnapToPoint *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *,CThing *	0	yes	accepted									
 0069dfd0	GetModeType	NCameraModes::CTrack	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0069dfe0	CScriptedControl	NCameraModes::CScriptedControl	__thiscall	undefined	2	CActionParamCCountedPointer<NUISystem::CComponent> *,CCountedPointer<NUISystem::CComponent> *	0	yes	accepted									
@@ -30548,7 +30548,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00900adb	`scalar_deleting_destructor'	CAIStateGroup_MinionReactToTrespassing	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_00900adb.cpp
 00900b25	`scalar_deleting_destructor'	CAIStateGroup_MinionReactToNoise	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900b25.cpp
 00900b41	CAIStateGroup_MinionReactToCrime	CAIStateGroup_MinionReactToCrime	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
-00900b65	`scalar_deleting_destructor'	CAIStateGroup_MinionReactToCrime	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900b65.cpp
+00900b65	`scalar deleting destructor'	CAIStateGroup_MinionReactToCrime	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900b65.cpp
 00900b81	CAIStateGroup_MinionReactToCrimeFromSleep	CAIStateGroup_MinionReactToCrimeFromSleep	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00900b93	`scalar_deleting_destructor'	CAIStateGroup_MinionReactToCrimeFromSleep	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900b93.cpp
 00900bd3	`scalar deleting destructor'	CAIStateGroup_MinionReactToApology	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900bd3.cpp
@@ -33693,7 +33693,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009a4440	operator=	CCountedPointer<CBankFileAsyncData>	__thiscall	CCountedPointer<class_CDiskFileWin32> *	2	CCountedPointer<CDiskFileWin32> *,CCountedPointer<class_CDiskFileWin32> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CCountedPointerCDiskFileWin32_operator_009a4440.cpp
 009a4490	Reset	CCountedPointer_009a42b0	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 009a4e00	CCountedPointer_Release_009a4e00	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009a4e00.cpp
-009a4e40	`scalar_deleting_destructor'	CStreamingFontBank	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CLandscapeBackgroundPatch_vectordeletingdestructor_009a4e40.cpp
+009a4e40	`scalar deleting destructor'	CStreamingFontBank	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\CLandscapeBackgroundPatch_vectordeletingdestructor_009a4e40.cpp
 009a4ec0	GFGetSystemManager	_global	__fastcall	CSystemManager *	0		1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9a\Global_GFGetSystemManager_009a4ec0.cpp
 009a4ed0	DisplayCriticalMessage	CSystemManager	__thiscall	void	2	CSystemManager *,char *	1	yes	accepted									
 009a4f20	ProcessWindowMessages	CSystemManager	__thiscall	void	1	CSystemManager *	1	yes	accepted									
@@ -37977,7 +37977,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a73c60	Sort	CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume> >	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CGuiVarTransferBool_TransferToGui_00a73c60.cpp
 00a73c80	Update	CVectorMap<long, C3DMeshVolume, CKeyPairCompareLess<long, C3DMeshVolume>>	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CTCVillage_OnInitialActivate_00a73c80.cpp
 00a73ca0	Update	CVectorMap<CCharString,C3DMeshVolume,CKeyPairCompareLess<CCharString,C3DMeshVolume> >	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CTCVillage_OnInitialActivate_00a73ca0.cpp
-00a73cc0	`scalar_deleting_destructor'	CPhysicsMesh	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CLandscapeBackgroundPatch_vectordeletingdestructor_00a73cc0.cpp
+00a73cc0	`scalar deleting destructor'	CPhysicsMesh	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CLandscapeBackgroundPatch_vectordeletingdestructor_00a73cc0.cpp
 00a73ce0	GetMember_byte0xc_00a73ce0	_global	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00a73ce0.cpp
 00a73cf0	DrawGetNoMaps	CWorldMap	__thiscall	long	1	CWorldMap *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a7\CWorldMap_DrawGetNoMaps_00a73cf0.cpp
 00a73d10	GetNavigationLevelAt	CPhysicsMesh	__thiscall	long	2	CPhysicsMesh *,C3DVector *	1	yes	accepted									
@@ -38605,7 +38605,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a95f20	`scalar deleting destructor'	CIVCountedPointer<CUnprovenPointee_00a95f20>	__thiscall	void *	2	CDefPointer<CHeroAbilityDef_const_> *,uint	1	yes	accepted									
 00a95f50	ScalarDeletingDtor_00a95f50	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a95f50.cpp
 00a95fe0	C3DClothPrimitive	C3DClothPrimitive	__thiscall	undefined	1	CCarriedReadableDef *	0	yes	accepted									
-00a96000	`scalar_deleting_destructor'	C3DClothPrimitive	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CLandscapeBackgroundPatch_vectordeletingdestructor_00a96000.cpp
+00a96000	`scalar deleting destructor'	C3DClothPrimitive	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CLandscapeBackgroundPatch_vectordeletingdestructor_00a96000.cpp
 00a96100	vector	std::vector<unsigned long>	unknown	undefined	0		0	yes	accepted									
 00a96270	GFExplicitNew<N3DPrimitive::CAnimatedBlock>	_global	unknown	undefined	0		0			discovered	gapscan							
 00a962f0	`scalar deleting destructor'	CUnprovenIVCountedRecord_00a962f0	__thiscall	void *	2	CThingHolySite *,uint	1	yes	accepted									
@@ -38769,7 +38769,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a9d0a0	CCountedPointer_Release_00a9d0a0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a9d0a0.cpp
 00a9d270	~C3DMeshFileEngineMaterialChunk	C3DMeshFileEngineMaterialChunk	__thiscall	void	1	CCreatureAction_FireMissileWeapon *	1	yes	accepted									
 00a9d2a0	`scalar deleting destructor'	C3DMeshFile	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CLandscapeBackgroundPatch_vectordeletingdestructor_00a9d2a0.cpp
-00a9d2c0	`scalar_deleting_destructor'	C3DMeshFileLoader	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CLandscapeBackgroundPatch_vectordeletingdestructor_00a9d2c0.cpp
+00a9d2c0	`scalar deleting destructor'	C3DMeshFileLoader	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CLandscapeBackgroundPatch_vectordeletingdestructor_00a9d2c0.cpp
 00a9d310	GetChunkDescription	CMirroredTextureHighlightsChunk	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a9\CMirroredTextureHighlightsChunk_GetChunkDescriptionCMirroredTextureHighlightsChu_00a9d310.cpp
 00a9d330	~CMirroredTextureHighlightsChunk	CMirroredTextureHighlightsChunk	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 00a9d360	`scalar deleting destructor'	CMirroredTextureHighlightsChunk	__thiscall	void *	2	CAInputProcess *,uint	1	yes	accepted									
@@ -41127,7 +41127,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b2fac0	GetOccludedFrames	CEnginePrimitiveOcclusionManager	__thiscall	long	2	CEnginePrimitiveOcclusionManager *,CEnginePrimitiveOcclusionInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\global_GetOccludedFrames_00b2fac0.cpp
 00b2fae0	PeekSceneFilterFlags	CEnginePrimitiveOcclusionManager	__thiscall	ulong	1	CEnginePrimitiveOcclusionManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\CEnginePrimitiveOcclusionManager_PeekSceneFilterFlags_00b2fae0.cpp
 00b2faf0	`scalar_deleting_destructor'	CEnginePrimitiveOcclusionManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\CLandscapeBackgroundPatch_vectordeletingdestructor_00b2faf0.cpp
-00b2fb10	`scalar_deleting_destructor'	CEnginePrimitiveOcclusionInfo	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\CLandscapeBackgroundPatch_vectordeletingdestructor_00b2fb10.cpp
+00b2fb10	`scalar deleting destructor'	CEnginePrimitiveOcclusionInfo	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\CLandscapeBackgroundPatch_vectordeletingdestructor_00b2fb10.cpp
 00b2fb30	~CEnginePrimitiveOcclusionInfo	CEnginePrimitiveOcclusionInfo	__thiscall	void	1	CSystemRegistry *	1	yes	accepted									
 00b2fb70	TransformScreenTo2DHomogenousSpace	CEngineCamera	__thiscall	void	2	CEngineCamera *,C2DVector *	1	yes	accepted									
 00b2fbf0	SetMember_dword0xc_00b2fbf0	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\AddExclusiveObserver_AddExclusiveObserver_00b2fbf0.cpp
@@ -41350,7 +41350,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b3ab10	~CEngineInternalAttachedPrimitiveInfo	CEngineInternalAttachedPrimitiveInfo	__thiscall	void	1	CEngineInternalAttachedPrimitiveInfo *	1	yes	accepted									
 00b3ab80	`scalar deleting destructor'	CEngineInternalAttachedPrimitiveInfo	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CLandscapeBackgroundPatch_vectordeletingdestructor_00b3ab80.cpp
 00b3abc0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
-00b3acd0	`scalar_deleting_destructor'	CEngineInternalAttachedPrimitive	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CLandscapeBackgroundPatch_vectordeletingdestructor_00b3acd0.cpp
+00b3acd0	`scalar deleting destructor'	CEngineInternalAttachedPrimitive	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CLandscapeBackgroundPatch_vectordeletingdestructor_00b3acd0.cpp
 00b3acf0	~CEngineInternalAttachedPrimitive	CEngineInternalAttachedPrimitive	__thiscall	void	1	CEngineInternalAttachedPrimitive *	1	yes	accepted									
 00b3adc0	`scalar deleting destructor'	CEnginePrimitiveAttachmentManager	unknown	undefined	0		0	yes	accepted									
 00b3afe0	OnReleaseDefaultPoolResources	CEngineResourceManager	__thiscall	void	1	CEngineResourceManager *	1	yes	accepted									
@@ -41401,7 +41401,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b3eb90	~CShaderLayoutOwner_00b3eb90	CShaderLayoutOwner_00b3eb90	__thiscall	void	1	CAIStateGroup_CarryCrateAndFollow *	1	yes	accepted									
 00b3ec80	PeekSceneFilterFlags	CEngineResourceManager	__thiscall	ulong	1	CEngineResourceManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CEngineResourceManager_PeekSceneFilterFlags_00b3ec80.cpp
 00b3ec90	FrameEnd	CEngineResourceManager	__thiscall	void	2	CEngineResourceManager *,CEngineComponentParams const &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CEngineResourceManager_FrameEnd_00b3ec90.cpp
-00b3eca0	`scalar_deleting_destructor'	CEngineResourceManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CLandscapeBackgroundPatch_vectordeletingdestructor_00b3eca0.cpp
+00b3eca0	`scalar deleting destructor'	CEngineResourceManager	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CLandscapeBackgroundPatch_vectordeletingdestructor_00b3eca0.cpp
 00b3ecc0	CStaticMapBankFile	CStaticMapBankFile	__thiscall	undefined	1	CCombatAbilityUseProjectileWeaponDef *	0	yes	accepted									
 00b3edb0	GetDataFormatVersion	CStaticMapBankFile	__thiscall	ulong	1	CStaticMapBankFile *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b3\CStaticMapBankFile_GetDataFormatVersion_00b3edb0.cpp
 00b3edc0	OnGameMapUnloaded	CEngineMap	__thiscall	void	1	CEngineMap *	1	yes	accepted									

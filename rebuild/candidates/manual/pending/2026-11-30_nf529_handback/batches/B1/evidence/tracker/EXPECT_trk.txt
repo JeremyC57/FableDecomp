@@ -1,0 +1,7 @@
+NF529 B1 tracker expectation (stated before the unit run; base2 = HEAD 5711ecd51c, agree_pdb 32,108; B1 alone, without I1):
+- the 15 rows: rtti_identified -> agree_pdb (self ??_G<T>@@UAEPAXI@Z, in a PDB set; Ego_d-only names count as proven, one PDB).
+- the TABLE adds' targets (38 callee / slot lines whose symbol is already the target's self): CHANGED for the added witness only, status kept.
+- 0x008FE094: split_unknown 3 -> 3 spellings (stand-in binder -> ??1CAIStateGroup_MinionReactToCrime@@UAE@XZ): a narrowing (R513-2), not new.
+- HAND adds (15 ??_E<T> slot-0 lines, target = the row): fold into the row's ??_G self; no new spelling.
+- 0 NEW_SPLIT; agree_pdb 32,108 -> 32,123 (+15).
+re-run at tree acb3abef stamp (after 5711ecd51c): see evidence/tracker/trkdiff3.*

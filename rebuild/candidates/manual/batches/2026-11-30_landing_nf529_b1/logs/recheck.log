@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00437020   WARN STANDIN_LEAF ??_GCEngineManager@@UAEPAXI@Z (catalog CEngineManager::`scalar_deleting_destructor'; names another function)
+00437020   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004371f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004582ba   WARN STANDIN_LEAF ??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z (catalog CSpecialAbilitiesUnholyPowerDef::`scalar_deleting_destructor'; names another function)
+004582ba   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00459aa2   WARN STANDIN_LEAF ??_GCBrainDef@@UAEPAXI@Z (catalog CBrainDef::`scalar_deleting_destructor'; names another function)
+00459aa2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004664ff   WARN STANDIN_LEAF ??_GCResource@@UAEPAXI@Z (catalog CResource::`scalar_deleting_destructor'; names another function)
+004664ff   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004c20f0   WARN STANDIN_LEAF ??_GC3DPositionInterpolator@@UAEPAXI@Z (catalog C3DPositionInterpolator::`scalar_deleting_destructor'; names another function)
+004c20f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004c3d10   WARN STANDIN_LEAF ??_GC3DAnimationInterpolator@@UAEPAXI@Z (catalog C3DAnimationInterpolator::`scalar_deleting_destructor'; names another function)
+004c3d10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900b65   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToCrime::`scalar_deleting_destructor'; names another function)
+00900b65   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009a4e40   WARN STANDIN_LEAF ??_GCStreamingFontBank@@UAEPAXI@Z (catalog CStreamingFontBank::`scalar_deleting_destructor'; names another function)
+009a4e40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a73cc0   WARN STANDIN_LEAF ??_GCPhysicsMesh@@UAEPAXI@Z (catalog CPhysicsMesh::`scalar_deleting_destructor'; names another function)
+00a73cc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a96000   WARN STANDIN_LEAF ??_GC3DClothPrimitive@@UAEPAXI@Z (catalog C3DClothPrimitive::`scalar_deleting_destructor'; names another function)
+00a96000   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a9d2c0   WARN STANDIN_LEAF ??_GC3DMeshFileLoader@@UAEPAXI@Z (catalog C3DMeshFileLoader::`scalar_deleting_destructor'; names another function)
+00a9d2c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b2fb10   WARN STANDIN_LEAF ??_GCEnginePrimitiveOcclusionInfo@@UAEPAXI@Z (catalog CEnginePrimitiveOcclusionInfo::`scalar_deleting_destructor'; names another function)
+00b2fb10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b3acd0   WARN STANDIN_LEAF ??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z (catalog CEngineInternalAttachedPrimitive::`scalar_deleting_destructor'; names another function)
+00b3acd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b3eca0   WARN STANDIN_LEAF ??_GCEngineResourceManager@@UAEPAXI@Z (catalog CEngineResourceManager::`scalar_deleting_destructor'; names another function)
+00b3eca0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  00437020 RELOCATION_MATCH CEngineManager::??_GCEngineManager@@UAEPAXI@Z
+  004371f0 RELOCATION_MATCH CBaseClass::??_GCBaseClass@@UAEPAXI@Z
+  004582ba RELOCATION_MATCH CSpecialAbilitiesUnholyPowerDef::??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z
+  00459aa2 RELOCATION_MATCH CBrainDef::??_GCBrainDef@@UAEPAXI@Z
+  004664ff RELOCATION_MATCH CResource::??_GCResource@@UAEPAXI@Z
+  004c20f0 RELOCATION_MATCH C3DPositionInterpolator::??_GC3DPositionInterpolator@@UAEPAXI@Z
+  004c3d10 RELOCATION_MATCH C3DAnimationInterpolator::??_GC3DAnimationInterpolator@@UAEPAXI@Z
+  00900b65 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z
+  009a4e40 RELOCATION_MATCH CStreamingFontBank::??_GCStreamingFontBank@@UAEPAXI@Z
+  00a73cc0 RELOCATION_MATCH CPhysicsMesh::??_GCPhysicsMesh@@UAEPAXI@Z
+  00a96000 RELOCATION_MATCH C3DClothPrimitive::??_GC3DClothPrimitive@@UAEPAXI@Z
+  00a9d2c0 RELOCATION_MATCH C3DMeshFileLoader::??_GC3DMeshFileLoader@@UAEPAXI@Z
+  00b2fb10 RELOCATION_MATCH CEnginePrimitiveOcclusionInfo::??_GCEnginePrimitiveOcclusionInfo@@UAEPAXI@Z
+  00b3acd0 RELOCATION_MATCH CEngineInternalAttachedPrimitive::??_GCEngineInternalAttachedPrimitive@@UAEPAXI@Z
+  00b3eca0 RELOCATION_MATCH CEngineResourceManager::??_GCEngineResourceManager@@UAEPAXI@Z

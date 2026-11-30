@@ -1,0 +1,3 @@
+# leaf ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z  source_a=yes  
+NEQ       NEQ                00b36ce0 b,c,o    pickany     18 leaf=n reach=n ??0CEnginePrimitiveRendererSharedData@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      43 leaf=n reach=n ?EmitCEnginePrimitiveRendererSharedDataDeletingDestructor@?A0x2b280c16@@YAXXZ

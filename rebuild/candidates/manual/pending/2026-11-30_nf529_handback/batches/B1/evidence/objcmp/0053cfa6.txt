@@ -1,0 +1,400 @@
+graded False ?CList_ScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCList@NUISystem@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??$_Construct@V?$CCountedPointer@VCComponent@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV1@@Z - -> pickany/code
+DEF ??$_Construct@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V12@@std@@YAXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@ABV10@@Z - -> pickany/code
+DEF ??$_Destroy@PAK@std@@YAXPAK0@Z - -> pickany/code
+DEF ??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z - -> pickany/code
+DEF ??$_Destroy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@0@Z - -> pickany/code
+DEF ??$_Destroy@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YAXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@YAXPAU?$pair@$$CBKVCUIState@NUISystem@@@0@@Z - -> pickany/code
+DEF ??$_Destroy@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - -> pickany/code
+DEF ??$_Destroy@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YAXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@@Z - -> pickany/code
+DEF ??$_M_insert_dispatch@U?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Nonconst_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@1@U?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@1@1ABU__false_type@1@@Z - -> pickany/code
+DEF ??$__destroy@PAKK@std@@YAXPAK00@Z - -> pickany/code
+DEF ??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z - -> pickany/code
+DEF ??$__destroy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@00@Z - -> pickany/code
+DEF ??$__destroy@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V12@@std@@YAXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAV?$CCountedPointer@VCComponent@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCComponent@NUISystem@@@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YAXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@K@std@@YAPAKPBK0PAKABU__true_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PAVCComponent@NUISystem@@@std@@YAPAPAVCComponent@NUISystem@@PBQAV12@0PAPAV12@ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PBV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@@std@@YAPAV?$CCountedPointer@VCComponent@NUISystem@@@@PBV1@0PAV1@ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PBV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@PAV12@@std@@YAPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@PBV10@0PAV10@ABU__false_type@0@@Z - -> pickany/code
+DEF ??$insert@U?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Nonconst_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@1@U?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@1@1@Z - -> pickany/code
+DEF ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Nonconst_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Nonconst_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@PAPAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@1@PAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@1@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@2@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@V1@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@PAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V12@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@ABV?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@1@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@1@@Z - -> pickany/code
+DEF ??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z - -> pickany/code
+DEF ??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z - -> pickany/code
+DEF ??0?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@IABV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@1@@Z - -> pickany/code
+DEF ??0?$_Vector_base@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@IABV?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@K@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@PAVCComponent@NUISystem@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0C2DVector@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CActionParam@NUISystem@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CComponent@NUISystem@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CList@NUISystem@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CObserver@NUISystem@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CRGBColour@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CUIInterface@NUISystem@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??1?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@V1@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V12@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@K@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1CActionParam@NUISystem@@UAE@XZ - -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??D?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QBEABW4EChangingStateComponentState@CChangingStateComponent@NUISystem@@XZ - -> pickany/code
+DEF ??E?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??_7CActionParam@NUISystem@@6B@ - -> pickany/data
+DEF ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ - -> pickany/data
+DEF ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ - -> pickany/data
+DEF ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ - -> pickany/data
+DEF ??_7CComponent@NUISystem@@6BCActionParam@1@@ - -> pickany/data
+DEF ??_7CComponent@NUISystem@@6BCObserver@1@@ - -> pickany/data
+DEF ??_7CComponent@NUISystem@@6BCUIInterface@1@@ - -> pickany/data
+DEF ??_7CList@NUISystem@@6BCActionParam@1@@ - -> pickany/data
+DEF ??_7CList@NUISystem@@6BCObserver@1@@ - -> pickany/data
+DEF ??_7CList@NUISystem@@6BCUIInterface@1@@ - -> pickany/data
+DEF ??_7CObserver@NUISystem@@6B@ - -> pickany/data
+DEF ??_7CUIInterface@NUISystem@@6B@ - -> pickany/data
+DEF ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z - -> pickany/code
+DEF ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z - -> pickany/code
+DEF ??_ECComponent@NUISystem@@W3AEPAXI@Z - -> pickany/code
+DEF ??_ECComponent@NUISystem@@WBI@AEPAXI@Z - -> pickany/code
+DEF ??_ECList@NUISystem@@W3AEPAXI@Z - -> pickany/code
+DEF ??_ECList@NUISystem@@WBI@AEPAXI@Z - -> pickany/code
+DEF ??_G?$CCountedPointer@VCComponent@NUISystem@@@@QAEPAXI@Z - -> pickany/code
+DEF ??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCActionParam@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCComponent@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCList@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCObserver@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCUIInterface@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ?CList_ScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCListDeletingDestructor@?A0xb79c2ada@@YAXPBVCList@NUISystem@@@Z - -> strong/code
+DEF ?_M_create_node@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@IAEPAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@2@ABW4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@Z - -> pickany/code
+DEF ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@Z - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?__copy_trivial@std@@YAPAXPBX0PAX@Z - -> pickany/code
+DEF ?allocate@?$allocator@K@std@@QAEPAKIPBX@Z - -> pickany/code
+DEF ?allocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEPAPAVCComponent@NUISystem@@IPBX@Z - -> pickany/code
+DEF ?allocate@?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEPAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@2@IPBX@Z - -> pickany/code
+DEF ?allocate@?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@IPBX@Z - -> pickany/code
+DEF ?allocate@?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@IPBX@Z - -> pickany/code
+DEF ?begin@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Nonconst_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@2@XZ - -> pickany/code
+DEF ?begin@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QBE?AU?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@2@XZ - -> pickany/code
+DEF ?clear@?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEXXZ - -> pickany/code
+DEF ?deallocate@?$allocator@K@std@@QAEXPAKI@Z - -> pickany/code
+DEF ?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@QAEXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@I@Z - -> pickany/code
+DEF ?end@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QBE?AU?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Const_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@2@XZ - -> pickany/code
+DEF ?get_allocator@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QBE?AV?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?get_allocator@?$vector@KV?$allocator@K@std@@@std@@QBE?AV?$allocator@K@2@XZ - -> pickany/code
+DEF ?get_allocator@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE?AV?$allocator@PAVCComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?get_allocator@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBE?AV?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@2@XZ - -> pickany/code
+DEF ?get_allocator@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QBE?AV?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@XZ - -> pickany/code
+DEF ?insert@?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@U?$_Nonconst_traits@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@2@U32@ABW4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@Z - -> pickany/code
+DEF ?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QBEIXZ - -> pickany/code
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ??1CChangingStateComponent@NUISystem@@UAE@XZ - new
+UND ??1CComponent@NUISystem@@UAE@XZ - new
+UND ??1CObserver@NUISystem@@UAE@XZ - new
+UND ??1CUIInterface@NUISystem@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCActionParam@NUISystem@@UAEPAXI@Z - new
+UND ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z - new
+UND ??_GCComponent@NUISystem@@UAEPAXI@Z - new
+UND ??_GCList@NUISystem@@UAEPAXI@Z - new
+UND ??_GCObserver@NUISystem@@UAEPAXI@Z - new
+UND ??_GCUIInterface@NUISystem@@UAEPAXI@Z - new
+UND ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnDesctruction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnDraggedDown@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnDraggedUp@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnHovered@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnInactive@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnInactive@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnLeftClicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnLeftHeld@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnLeftUnclicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnRightClicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnSelected@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddActionOnUnhovered@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddChildFront@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddNonScrollingChild@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddNonScrollingChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?AddPreAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?AddScrollingChild@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddScrollingChildAndSetOffsets@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddScrollingChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AddScrollingChildDynamicallyAndSetOffsets@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - new
+UND ?AllChildrenChangedState@CChangingStateComponent@NUISystem@@MAE_NXZ - new
+UND ?AllScrollingChildrenDeleting@CList@NUISystem@@UAE_NXZ - new
+UND ?AreThereAnyDeletions@CList@NUISystem@@UAE_NXZ - new
+UND ?CanMove@CComponent@NUISystem@@UAE?AVC2DVector@@ABV3@@Z - new
+UND ?CanMove@CList@NUISystem@@UAE?AVC2DVector@@ABV3@@Z - new
+UND ?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z - new
+UND ?ChangeColour@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z - new
+UND ?ChangeColourDelta@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z - new
+UND ?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z - new
+UND ?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z - new
+UND ?ChangePositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z - new
+UND ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z - new
+UND ?ChangeState@CChangingStateComponent@NUISystem@@UAEXKM@Z - new
+UND ?ChangeState@CComponent@NUISystem@@UAEXAAVCUIState@2@@Z - new
+UND ?ChangeState@CComponent@NUISystem@@UAEXK@Z - new
+UND ?ChangeState@CComponent@NUISystem@@UAEXKM@Z - new
+UND ?ChangeState@CList@NUISystem@@UAEXK@Z - new
+UND ?ChangeTargetPositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z - new
+UND ?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z - new
+UND ?ChangeZoomDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z - new
+UND ?ChangedState@CChangingStateComponent@NUISystem@@UAE_NXZ - new
+UND ?ChangedState@CComponent@NUISystem@@UAE_NXZ - new
+UND ?ChangedStateLastUpdate@CChangingStateComponent@NUISystem@@UAE_NXZ - new
+UND ?ClearHandle@CComponent@NUISystem@@UAEXXZ - new
+UND ?ComputeChildrenVisibility@CList@NUISystem@@MAEXXZ - new
+UND ?ComputeScrollBarPosition@CList@NUISystem@@MAEXXZ - new
+UND ?ComputeScrollBarZoom@CList@NUISystem@@MAEXXZ - new
+UND ?Die@CComponent@NUISystem@@UAEXXZ - new
+UND ?Die@CList@NUISystem@@UAEXXZ - new
+UND ?DoRecomputeOffsets@CList@NUISystem@@MAEXXZ - new
+UND ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z - new
+UND ?Draw@CUIInterface@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z - new
+UND ?ExecuteActions@CComponent@NUISystem@@UAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z - new
+UND ?ExecuteActions@CList@NUISystem@@MAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z - new
+UND ?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z - new
+UND ?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z - new
+UND ?FindChild@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z - new
+UND ?FindChildForward@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z - new
+UND ?FindChildNonRecursive@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z - new
+UND ?FindComponent@CComponent@NUISystem@@UAEPAV12@PAV12@@Z - new
+UND ?FindFirstChildOfType@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z - new
+UND ?FindFirstChildOfTypeNonRecursive@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z - new
+UND ?ForceState@CChangingStateComponent@NUISystem@@UAEXK_N@Z - new
+UND ?ForceState@CComponent@NUISystem@@UAEXK_N@Z - new
+UND ?GetAlphaOffset@CList@NUISystem@@UAEMXZ - new
+UND ?GetBoundingBox@CComponent@NUISystem@@UBE?AVC2DBoxF@@XZ - new
+UND ?GetChildren@CComponent@NUISystem@@UAEAAV?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@XZ - new
+UND ?GetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ - new
+UND ?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ - new
+UND ?GetCurrentState@CComponent@NUISystem@@UAEPAVCUIState@2@XZ - new
+UND ?GetCurrentStateIndex@CChangingStateComponent@NUISystem@@UAEKXZ - new
+UND ?GetCurrentStateIndex@CComponent@NUISystem@@UAEKXZ - new
+UND ?GetDefIndex@CComponent@NUISystem@@UBEJXZ - new
+UND ?GetDeletion@CComponent@NUISystem@@UAEAAVCDeletion@2@XZ - new
+UND ?GetDynamicSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetName@CComponent@NUISystem@@UAE?AVCCharString@@XZ - new
+UND ?GetNonScrollingChildren@CList@NUISystem@@UAEAAV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@XZ - new
+UND ?GetParent@CComponent@NUISystem@@UBEPAV12@XZ - new
+UND ?GetParentColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ - new
+UND ?GetParentPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetParentViewport@CComponent@NUISystem@@UAEPAV12@XZ - new
+UND ?GetParentZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetPositionOffset@CList@NUISystem@@UAE?AVC2DVector@@XZ - new
+UND ?GetPositionParent@CComponent@NUISystem@@UAEPAV12@XZ - new
+UND ?GetRelativeRenderPosition@CComponent@NUISystem@@UAE?AVC2DVector@@XZ - new
+UND ?GetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@XZ - new
+UND ?GetRenderColour@CComponent@NUISystem@@UBEABVCRGBColour@@XZ - new
+UND ?GetRenderLayer@CComponent@NUISystem@@UBEJXZ - new
+UND ?GetRenderPosition@CComponent@NUISystem@@UBEABVC2DVector@@XZ - new
+UND ?GetRenderZoom@CComponent@NUISystem@@UBEABVC2DVector@@XZ - new
+UND ?GetScrollBar@CList@NUISystem@@UAEPAVCComponent@2@XZ - new
+UND ?GetScrollBarOutside@CList@NUISystem@@UAEPAVCComponent@2@XZ - new
+UND ?GetScrollingChildren@CList@NUISystem@@UAEAAV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@XZ - new
+UND ?GetSelectedChild@CList@NUISystem@@UAEJXZ - new
+UND ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@K@Z - new
+UND ?GetState@CChangingStateComponent@NUISystem@@UBEPBVCUIState@2@K@Z - new
+UND ?GetStates@CComponent@NUISystem@@UAEAAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@XZ - new
+UND ?GetTargetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ - new
+UND ?GetTargetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetTargetRelativeRenderZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetTargetRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetTargetStateIndex@CChangingStateComponent@NUISystem@@UBEKXZ - new
+UND ?GetTargetStateIndex@CComponent@NUISystem@@UBEKXZ - new
+UND ?GetTargetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?GetType@CComponent@NUISystem@@UBE?AW4EType@2@XZ - new
+UND ?GetUpdateTime@CChangingStateComponent@NUISystem@@UBEMXZ - new
+UND ?GetUpdateTime@CComponent@NUISystem@@UBEMXZ - new
+UND ?GetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ - new
+UND ?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z - new
+UND ?HasState@CChangingStateComponent@NUISystem@@UAE_NK@Z - new
+UND ?HasState@CComponent@NUISystem@@UAE_NK@Z - new
+UND ?HasStateInChildren@CComponent@NUISystem@@UAE_NK@Z - new
+UND ?IgnoreAllEvents@CObserver@NUISystem@@UAEXXZ - new
+UND ?IgnoreEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z - new
+UND ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ - new
+UND ?Initialise@CComponent@NUISystem@@UAEXXZ - new
+UND ?Initialise@CList@NUISystem@@UAEXXZ - new
+UND ?InitialiseOffsets@CList@NUISystem@@UAEXK@Z - new
+UND ?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ - new
+UND ?IsAllowedToScroll@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsBastardChild@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsClickable@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsDrawFromViewport@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsIndependent@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsInverted@CList@NUISystem@@UBE_NXZ - new
+UND ?IsLayerIndependent@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z - new
+UND ?IsPCStyle@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsPositionIndependent@CChangingStateComponent@NUISystem@@UBE_NXZ - new
+UND ?IsPositionIndependent@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsPositionIsCenter@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsScrolling@CList@NUISystem@@UBE_NXZ - new
+UND ?IsUsingRelativePosition@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsUsingRelativeZoom@CComponent@NUISystem@@UBE_NXZ - new
+UND ?IsWrapping@CList@NUISystem@@UBE_NXZ - new
+UND ?IsZoomIndependent@CChangingStateComponent@NUISystem@@UBE_NXZ - new
+UND ?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ - new
+UND ?LoadAndReturnDef@CComponent@NUISystem@@UBE?AV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@XZ - new
+UND ?MakeAvailable@CComponent@NUISystem@@UAEXXZ - new
+UND ?MakeAvailableDynamically@CComponent@NUISystem@@UAEXXZ - new
+UND ?MakeUnavailable@CComponent@NUISystem@@UAEXXZ - new
+UND ?MakeUnavailableDynamically@CComponent@NUISystem@@UAEXXZ - new
+UND ?ObserveAllEvents@CObserver@NUISystem@@UAEXXZ - new
+UND ?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z - new
+UND ?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ - new
+UND ?OnActivate@CList@NUISystem@@MAEXXZ - new
+UND ?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ - new
+UND ?OnObserverRemove@CComponent@NUISystem@@UAEXXZ - new
+UND ?PositionChildDying@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?PositionParentDying@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?ProcessChangeState@CChangingStateComponent@NUISystem@@MAEXXZ - new
+UND ?ProcessChangeState@CComponent@NUISystem@@UAEXXZ - new
+UND ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z - new
+UND ?ProcessEvent@CList@NUISystem@@UAEXW4EEvent@2@@Z - new
+UND ?RemoveChild@CComponent@NUISystem@@UAEXK@Z - new
+UND ?RemoveChild@CList@NUISystem@@UAEXK@Z - new
+UND ?RemoveFromHoveredList@CComponent@NUISystem@@UAEXXZ - new
+UND ?ResetState@CComponent@NUISystem@@UAEXXZ - new
+UND ?RestoreState@CList@NUISystem@@UAEXAAVCListState@2@@Z - new
+UND ?SaveState@CList@NUISystem@@UAE?AVCListState@2@XZ - new
+UND ?ScrollDown@CList@NUISystem@@MAEXKK_N00@Z - new
+UND ?ScrollDown@CList@NUISystem@@UAEX_N0@Z - new
+UND ?ScrollDownProcess@CList@NUISystem@@MAEXXZ - new
+UND ?ScrollToFirstChild@CList@NUISystem@@UAEXXZ - new
+UND ?ScrollToLastChild@CList@NUISystem@@UAEXXZ - new
+UND ?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z - new
+UND ?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z - new
+UND ?ScrollUp@CList@NUISystem@@MAEXKK_N00@Z - new
+UND ?ScrollUp@CList@NUISystem@@UAEX_N0@Z - new
+UND ?ScrollUpProcess@CList@NUISystem@@MAEXXZ - new
+UND ?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z - new
+UND ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z - new
+UND ?SetDefaultChild@CList@NUISystem@@UAEXJ@Z - new
+UND ?SetDefaultChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z - new
+UND ?SetDeletion@CComponent@NUISystem@@UAEXVCDeletion@2@@Z - new
+UND ?SetInitialPositionDummy@CList@NUISystem@@UAEXPAVCComponent@2@@Z - new
+UND ?SetLastInputTimeToBeNow@CList@NUISystem@@UAEXXZ - new
+UND ?SetName@CComponent@NUISystem@@UAEXABVCCharString@@@Z - new
+UND ?SetNextScrollingChildAlpha@CList@NUISystem@@UAEXM@Z - new
+UND ?SetNextScrollingChildPosition@CList@NUISystem@@UAEXAAVC2DVector@@@Z - new
+UND ?SetNonScrollingChildrenStates@CList@NUISystem@@MAEXXZ - new
+UND ?SetPAcceptButton@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?SetParent@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?SetParentColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z - new
+UND ?SetParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z - new
+UND ?SetParentViewport@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?SetParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z - new
+UND ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z - new
+UND ?SetPositionParent@CComponent@NUISystem@@UAEXPAV12@@Z - new
+UND ?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z - new
+UND ?SetRecomputeOffsets@CList@NUISystem@@MAEX_N@Z - new
+UND ?SetRelativeParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z - new
+UND ?SetRelativeParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z - new
+UND ?SetRelativeRenderPosition@CComponent@NUISystem@@UAEXVC2DVector@@@Z - new
+UND ?SetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@V3@@Z - new
+UND ?SetRenderColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z - new
+UND ?SetRenderPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z - new
+UND ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z - new
+UND ?SetSelectedChild@CList@NUISystem@@UAEXJ@Z - new
+UND ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z - new
+UND ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z - new
+UND ?Update@CComponent@NUISystem@@UAEXM@Z - new
+UND ?Update@CList@NUISystem@@UAEXM@Z - new
+UND ?Update@CUIInterface@NUISystem@@UAEXM@Z - new
+UND ?UpdateColour@CComponent@NUISystem@@UAEXM@Z - new
+UND ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z - new
+UND ?UpdateStateChange@CChangingStateComponent@NUISystem@@UAEXXZ - new
+UND ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z - new
+UND __fltused - new
+UND __purecall - new
+UND _free - new
+UND _malloc - new
+UND _memmove - new

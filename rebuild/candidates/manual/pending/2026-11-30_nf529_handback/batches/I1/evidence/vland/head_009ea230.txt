@@ -1,0 +1,2 @@
+009ea230   WARN SHARED_HEADER_AVAILABLE CGenericVar (engine/CGenericVar.h)
+009ea230   HEADER_POLICY    -      `scalar deleting destructor'

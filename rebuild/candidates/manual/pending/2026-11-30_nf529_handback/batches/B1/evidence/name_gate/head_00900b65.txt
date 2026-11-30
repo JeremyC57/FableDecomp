@@ -1,0 +1,5 @@
+00900b65 CAIStateGroup_MinionReactToCrime::`scalar_deleting_destructor' RELOCATION_MATCH
+DEBT 008fe094 +4     split_unknown    ?CAIStateGroup_MinionReactToCrime_Destruct@@YIXPAX@Z   [landed: ?CAIStateGroup_MinionReactToCrimeFromSleep_Destruct@@YIXPAX@Z,@FableDestVal_008fe094@4]
+FAIL 00900b65 self   agree_unverified ?CAIStateGroup_MinionReactToCrime_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE FAIL (1)

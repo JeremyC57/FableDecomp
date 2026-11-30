@@ -1,0 +1,13 @@
+graded False ?ScalarDeletingDestructor@C3DClothPrimitive@@QAEPAXI@Z -> ??_GC3DClothPrimitive@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0?$CCountedPointer@VCParticleProgram@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C3DClothPrimitive@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1?$CCountedPointer@VCParticleProgram@@@@QAE@XZ - -> pickany/code
+DEF ??_7C3DClothPrimitive@@6B@ - -> pickany/data
+DEF ??_GC3DClothPrimitive@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitC3DClothPrimitiveDeletingDestructor@?A0x90aeebd3@@YAXPBVC3DClothPrimitive@@@Z - -> strong/code
+DEF ?ScalarDeletingDestructor@C3DClothPrimitive@@QAEPAXI@Z strong/code -> -
+UND ??1C3DClothPrimitive@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GC3DClothPrimitive@@UAEPAXI@Z - new
+UND ?Dtor@C3DClothPrimitive@@QAEXXZ head -

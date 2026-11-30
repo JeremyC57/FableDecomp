@@ -1,0 +1,2 @@
+004371f0   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+004371f0   HEADER_POLICY    -      `scalar deleting destructor'

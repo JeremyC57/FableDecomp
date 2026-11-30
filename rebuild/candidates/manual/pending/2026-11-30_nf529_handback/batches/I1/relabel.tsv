@@ -1,0 +1,4 @@
+address	module	name
+0056e3e0	NCameraModes::CSnapToPoint	NCameraModes::CSnapToPoint::`scalar deleting destructor'
+0069df50	NCameraModes::CFixedDolly	NCameraModes::CFixedDolly::`scalar deleting destructor'
+007650d0	NShape::CTrack	NShape::CTrack::`scalar deleting destructor'

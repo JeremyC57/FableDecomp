@@ -1,0 +1,9 @@
+## set 0: 10 objects, duplicates 2 
+  DUP ?MakeOne@@YAPAXXZ 0069df50.obj 0056e3e0.obj;
+  DUP ?MakeOne@@YAPAXXZ 007650d0.obj 0056e3e0.obj;
+## set 1: 11 objects, duplicates 3 
+  DUP ?EmitCGenericVarDeletingDestructor@?A0xcae90bbe@@YAXPBVCGenericVar@@@Z plant_009ea230.obj 009ea230.obj;
+  DUP ?MakeOne@@YAPAXXZ 0069df50.obj 0056e3e0.obj;
+  DUP ?MakeOne@@YAPAXXZ 007650d0.obj 0056e3e0.obj;
+## added by set 1: 1
+  NEWDUP ?EmitCGenericVarDeletingDestructor@?A0xcae90bbe@@YAXPBVCGenericVar@@@Z plant_009ea230.obj 009ea230.obj;

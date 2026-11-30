@@ -1,0 +1,7 @@
+== B1 (table: repo HEAD 5711ecd51c)
+-- TABLE_CHANGES
+{'replace': 1, 'add': 38} misses 0
+multi-target before 21 after 21 new []
+-- HAND_TABLE_CHANGES
+{'add': 15} misses 0
+multi-target before 21 after 21 new []

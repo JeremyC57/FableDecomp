@@ -1,0 +1,3 @@
+# leaf ??_GCParticleSimulationRenderData@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 00bb1db0 o        pickany     18 leaf=n reach=n ??0CParticleSimulationRenderData@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      40 leaf=n reach=n ?EmitCParticleSimulationRenderDataDeletingDestructor@?A0xbdb0bc15@@YAXXZ

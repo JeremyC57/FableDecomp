@@ -1,0 +1,15 @@
+# leaf ??_GCCachedFile@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__true_type@std@@QAE@XZ
+NEQ       NEQ                0099a300 b,o      pickany      5 leaf=n reach=n ??1CAFile@@UAE@XZ
+EQ        EQ                 0050d700 c,o      pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCAFile@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@E@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAEE@std@@YAXPAE00@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAE@std@@YAXPAE0@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$CArray@E@@QAE@XZ
+EQ        EQ                 00826380 a,b,o    pickany     95 leaf=y reach=y ??1CCachedFile@@UAE@XZ
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?EmitCCachedFileDeletingDestructor@?A0x7868ec56@@YAXPAVCCachedFile@@@Z

@@ -1,0 +1,15 @@
+graded False ?C3DPositionInterpolator_scalar_deleting_destructor@@YIPAXPAVC3DPositionInterpolator@@HI@Z -> ??_GC3DPositionInterpolator@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0C3DPositionInterpolator@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0C3DVector@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7C3DPositionInterpolator@@6B@ - -> pickany/data
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_GC3DPositionInterpolator@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ?C3DPositionInterpolator_scalar_deleting_destructor@@YIPAXPAVC3DPositionInterpolator@@HI@Z strong/code -> -
+DEF ?EmitC3DPositionInterpolatorDeletingDestructor@?A0x2a9801b5@@YAXPBVC3DPositionInterpolator@@@Z - -> strong/code
+UND ??2@YAPAXI@Z - new
+UND ??_GC3DPositionInterpolator@@UAEPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND __fltused - new

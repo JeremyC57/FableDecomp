@@ -1,0 +1,2 @@
+009ea230   RELOCATION_MATCH PASS   `scalar deleting destructor'
+  009ea230 RELOCATION_MATCH CGenericVar::??_GCGenericVar@@UAEPAXI@Z

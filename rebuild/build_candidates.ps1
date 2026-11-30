@@ -147570,7 +147570,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056e3e0'
-        Module = 'CSnapToPoint'
+        Module = 'NCameraModes::CSnapToPoint'
         Source = '00/56/CSnapToPoint_ScalarDeletingDestructor_0056e3e0.cpp'
         TestSource = '00/56/CSnapToPoint_ScalarDeletingDestructor_0056e3e0_test.cpp'
         PassPattern = '0056e3e0_TEST PASS'
@@ -147584,7 +147584,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0069df50'
-        Module = 'CFixedDolly'
+        Module = 'NCameraModes::CFixedDolly'
         Source = '00/69/CFixedDolly_ScalarDeletingDestructor_0069df50.cpp'
         TestSource = '00/69/CFixedDolly_ScalarDeletingDestructor_0069df50_test.cpp'
         PassPattern = '0069df50_TEST PASS'

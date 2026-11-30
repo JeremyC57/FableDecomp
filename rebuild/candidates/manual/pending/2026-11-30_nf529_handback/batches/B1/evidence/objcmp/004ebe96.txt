@@ -1,0 +1,61 @@
+graded False ?CCardPositionsDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCCardPositionsDef@@UAEPAXI@Z
+leaf_raw_equal False leaf_masked_equal False 38 28
+DEF ??$_Construct@VC2DVector@@V1@@std@@YAXPAVC2DVector@@ABV1@@Z - -> pickany/code
+DEF ??$_Destroy@PAVC2DVector@@@std@@YAXPAVC2DVector@@0@Z - -> pickany/code
+DEF ??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z - -> pickany/code
+DEF ??$__destroy@PAVC2DVector@@V1@@std@@YAXPAVC2DVector@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVC2DVector@@@std@@YAXPAVC2DVector@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PBVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PBV1@0PAV1@ABU__false_type@0@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAVC2DVector@@V1@V?$allocator@VC2DVector@@@std@@@std@@QAE@ABV?$allocator@VC2DVector@@@1@PAVC2DVector@@@Z - -> pickany/code
+DEF ??0?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@IABV?$allocator@VC2DVector@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@VC2DVector@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0C2DVector@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CCardPositionsDef@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVC2DVector@@V1@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VC2DVector@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ??_7CCardPositionsDef@@6B@ - -> pickany/data
+DEF ??_GCCardPositionsDef@@UAEPAXI@Z - -> pickany/code
+DEF ?CCardPositionsDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCCardPositionsDefDeletingDestructor@?A0x4bd6b765@@YAXPBVCCardPositionsDef@@@Z - -> strong/code
+DEF ?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@IPBX@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z - -> pickany/code
+DEF ?get_allocator@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBE?AV?$allocator@VC2DVector@@@2@XZ - -> pickany/code
+DEF ?size@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ - -> pickany/code
+UND ??0CParentDefClassBase@@QAE@ABV0@@Z - new
+UND ??1CCardPositionsDef@@UAE@XZ - new
+UND ??1CParentDefClassBase@@UAE@XZ head -
+UND ??2@YAPAXI@Z - new
+UND ??_GCCardPositionsDef@@UAEPAXI@Z - new
+UND ?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?DestructMember_00440d60@@YIXPAX@Z head -
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetSizeofClass@CCardPositionsDef@@UAEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CParentDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?Transfer@CCardPositionsDef@@UAEXAAVCPersistContext@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new
+UND __fltused - new
+UND _free - new
+UND _malloc - new

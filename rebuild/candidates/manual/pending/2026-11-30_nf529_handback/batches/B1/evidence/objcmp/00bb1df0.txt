@@ -1,0 +1,13 @@
+graded False ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z -> ??_GCParticleSimulationRenderData@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CParticleSimulationRenderData@@QAE@XZ - -> pickany/code
+DEF ??_7CParticleSimulationRenderData@@6B@ - -> pickany/data
+DEF ??_GCParticleSimulationRenderData@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCParticleSimulationRenderDataDeletingDestructor@?A0xbdb0bc15@@YAXXZ - -> strong/code
+DEF ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z strong/code -> -
+UND ??0CBaseClassNonCopyable@@IAE@XZ - new
+UND ??1CParticleSimulationRenderData@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCParticleSimulationRenderData@@UAEPAXI@Z - new
+UND ?Dtor@CParticleSimulationRenderData@@QAEXXZ head -
+UND ?IsBusy@CParticleSimulationRenderData@@UBE_NXZ - new

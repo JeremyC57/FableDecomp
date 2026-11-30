@@ -1,0 +1,3 @@
+00a96000   WARN STANDIN_LEAF ??_GC3DClothPrimitive@@UAEPAXI@Z (catalog C3DClothPrimitive::`scalar_deleting_destructor'; names another function)
+00a96000   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+  00a96000 RELOCATION_MATCH C3DClothPrimitive::??_GC3DClothPrimitive@@UAEPAXI@Z

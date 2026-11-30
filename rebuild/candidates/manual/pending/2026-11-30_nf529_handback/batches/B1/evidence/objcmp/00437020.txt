@@ -1,0 +1,68 @@
+graded False ?ScalarDeletingDestructor@CEngineManager@@QAEPAXI@Z -> ??_GCEngineManager@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??$_Construct@VC2DBoxI@@V1@@std@@YAXPAVC2DBoxI@@ABV1@@Z - -> pickany/code
+DEF ??$_Destroy@PAVC2DBoxI@@@std@@YAXPAVC2DBoxI@@0@Z - -> pickany/code
+DEF ??$_Destroy@VC2DBoxI@@@std@@YAXPAVC2DBoxI@@@Z - -> pickany/code
+DEF ??$_M_insert_dispatch@U?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@std@@@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXU?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@1@U?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@1@1ABU__false_type@1@@Z - -> pickany/code
+DEF ??$__destroy@PAVC2DBoxI@@V1@@std@@YAXPAVC2DBoxI@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVC2DBoxI@@@std@@YAXPAVC2DBoxI@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PBVC2DBoxI@@PAV1@@std@@YAPAVC2DBoxI@@PBV1@0PAV1@ABU__false_type@0@@Z - -> pickany/code
+DEF ??$insert@U?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@std@@@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXU?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@1@U?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@1@1@Z - -> pickany/code
+DEF ??0?$CTBaseSingleton@VCEngineManager@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@ABV?$allocator@PAVCIEngine@@@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCIEngine@@@std@@U12@V?$allocator@U?$_List_node@PAVCIEngine@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCIEngine@@@std@@@1@PAU?$_List_node@PAVCIEngine@@@1@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAVC2DBoxI@@V1@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV?$allocator@VC2DBoxI@@@1@PAVC2DBoxI@@@Z - -> pickany/code
+DEF ??0?$_Vector_base@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@IABV?$allocator@VC2DBoxI@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@PAVCIEngine@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@VC2DBoxI@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CEngineManager@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCIEngine@@@std@@U12@V?$allocator@U?$_List_node@PAVCIEngine@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVC2DBoxI@@V1@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@PAVCIEngine@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VC2DBoxI@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??D?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@std@@QBEABQAVCIEngine@@XZ - -> pickany/code
+DEF ??E?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ - -> pickany/data
+DEF ??_7CEngineManager@@6B@ - -> pickany/data
+DEF ??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCEngineManager@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCEngineManagerDeletingDestructor@?A0x0e810f16@@YAXPBVCEngineManager@@@Z - -> strong/code
+DEF ?ScalarDeletingDestructor@CEngineManager@@QAEPAXI@Z strong/code -> -
+DEF ?_M_create_node@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@IAEPAU?$_List_node@PAVCIEngine@@@2@ABQAVCIEngine@@@Z - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?allocate@?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAEPAU?$_List_node@PAVCIEngine@@@2@IPBX@Z - -> pickany/code
+DEF ?allocate@?$allocator@VC2DBoxI@@@std@@QAEPAVC2DBoxI@@IPBX@Z - -> pickany/code
+DEF ?begin@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@2@XZ - -> pickany/code
+DEF ?begin@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QBE?AU?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@2@XZ - -> pickany/code
+DEF ?clear@?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXXZ - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_List_node@PAVCIEngine@@@std@@@std@@QAEXPAU?$_List_node@PAVCIEngine@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VC2DBoxI@@@std@@QAEXPAVC2DBoxI@@I@Z - -> pickany/code
+DEF ?end@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QBE?AU?$_List_iterator@PAVCIEngine@@U?$_Const_traits@PAVCIEngine@@@std@@@2@XZ - -> pickany/code
+DEF ?get_allocator@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QBE?AV?$allocator@PAVCIEngine@@@2@XZ - -> pickany/code
+DEF ?get_allocator@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QBE?AV?$allocator@VC2DBoxI@@@2@XZ - -> pickany/code
+DEF ?insert@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE?AU?$_List_iterator@PAVCIEngine@@U?$_Nonconst_traits@PAVCIEngine@@@std@@@2@U32@ABQAVCIEngine@@@Z - -> pickany/code
+DEF ?size@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QBEIXZ - -> pickany/code
+UND ??1?$CTBaseSingleton@VCEngineManager@@@@UAE@XZ - new
+UND ??1CEngineManager@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z - new
+UND ??_GCEngineManager@@UAEPAXI@Z - new
+UND ?Dtor@CEngineManager@@QAEXXZ head -
+UND _free - new
+UND _malloc - new

@@ -1,0 +1,19 @@
+graded False ??_GCSnapToPoint@@UAEPAXI@Z -> ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ??0CBase_0056e2d0@@QAE@XZ pickany/code -> -
+DEF ??0CCameraPointModeBase@NCameraModes@@QAE@XZ - -> pickany/code
+DEF ??0CSnapToPoint@@QAE@XZ pickany/code -> -
+DEF ??0CSnapToPoint@NCameraModes@@QAE@XZ - -> pickany/code
+DEF ??_7CBase_0056e2d0@@6B@ pickany/data -> -
+DEF ??_7CCameraPointModeBase@NCameraModes@@6B@ - -> pickany/data
+DEF ??_7CSnapToPoint@@6B@ pickany/data -> -
+DEF ??_7CSnapToPoint@NCameraModes@@6B@ - -> pickany/data
+DEF ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z - -> pickany/code
+DEF ??_GCSnapToPoint@@UAEPAXI@Z pickany/code -> -
+DEF ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z - -> pickany/code
+UND ??1CBase_0056e2d0@@QAE@XZ head -
+UND ??1CCameraPointModeBase@NCameraModes@@MAE@XZ - new
+UND ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z - new
+UND ??_GCSnapToPoint@@UAEPAXI@Z head -
+UND ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z - new
+UND ?v00@CBase_0056e2d0@@UAEXXZ head -

@@ -1,0 +1,59 @@
+graded False ?CEngineResourceManager_scalar_deleting_destructor@@YIPAXPAVCEngineResourceManager@@HI@Z -> ??_GCEngineResourceManager@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??$_Destroy@PAK@std@@YAXPAK0@Z - -> pickany/code
+DEF ??$__destroy@PAKK@std@@YAXPAK00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@K@std@@YAPAKPBK0PAKABU__true_type@0@@Z - -> pickany/code
+DEF ??0?$CArray@K@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$CCountedPointer@VCShaderResource@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z - -> pickany/code
+DEF ??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z - -> pickany/code
+DEF ??0?$allocator@K@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0CAsyncLoadingProcessCallback@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CEngineComponent@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CEngineResourceManager@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CArray@K@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCShaderResource@@@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@K@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??_7CAsyncLoadingProcessCallback@@6B@ - -> pickany/data
+DEF ??_7CEngineComponent@@6B@ - -> pickany/data
+DEF ??_7CEngineResourceManager@@6BCAsyncLoadingProcessCallback@@@ - -> pickany/data
+DEF ??_7CEngineResourceManager@@6BCEngineComponent@@@ - -> pickany/data
+DEF ??_GCEngineComponent@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCEngineResourceManager@@UAEPAXI@Z - -> pickany/code
+DEF ?CEngineResourceManager_scalar_deleting_destructor@@YIPAXPAVCEngineResourceManager@@HI@Z strong/code -> -
+DEF ?EmitCEngineResourceManagerDeletingDestructor@?A0x0bba768e@@YAXPBVCEngineResourceManager@@@Z - -> strong/code
+DEF ?__copy_trivial@std@@YAPAXPBX0PAX@Z - -> pickany/code
+DEF ?allocate@?$allocator@K@std@@QAEPAKIPBX@Z - -> pickany/code
+DEF ?deallocate@?$allocator@K@std@@QAEXPAKI@Z - -> pickany/code
+DEF ?get_allocator@?$vector@KV?$allocator@K@std@@@std@@QBE?AV?$allocator@K@2@XZ - -> pickany/code
+DEF ?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ - -> pickany/code
+UND ??1CEngineComponent@@UAE@XZ - new
+UND ??1CEngineResourceManager@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCEngineComponent@@UAEPAXI@Z - new
+UND ??_GCEngineResourceManager@@UAEPAXI@Z - new
+UND ?CEngineResourceManager_dtor@@YIXPAVCEngineResourceManager@@@Z head -
+UND ?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z - new
+UND ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z - new
+UND ?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ - new
+UND ?LoadNewScene@CEngineComponent@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z - new
+UND ?OnReleaseDefaultPoolResources@CEngineComponent@@UAEXXZ - new
+UND ?OnRestoreDefaultPoolResources@CEngineComponent@@UAE_NXZ - new
+UND ?PausedWorldFrameUpdate@CEngineComponent@@UAEXXZ - new
+UND ?PeekSceneFilterFlags@CEngineResourceManager@@UBEKXZ - new
+UND ?PostLayerRender@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z - new
+UND ?PreLayerRender@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z - new
+UND ?ProcessLoading@CEngineResourceManager@@UAEXXZ - new
+UND ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z - new
+UND ?WorldFrameUpdate@CEngineComponent@@UAEX_N@Z - new
+UND __fltused - new
+UND __purecall - new
+UND _free - new
+UND _malloc - new
+UND _memmove - new

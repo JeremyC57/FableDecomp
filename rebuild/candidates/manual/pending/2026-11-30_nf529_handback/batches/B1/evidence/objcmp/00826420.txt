@@ -1,0 +1,39 @@
+graded False ?ScalarDeletingDestructor@CCachedFile@@QAEPAXI@Z -> ??_GCCachedFile@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??$_Destroy@PAE@std@@YAXPAE0@Z - -> pickany/code
+DEF ??$__destroy@PAEE@std@@YAXPAE00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CArray@E@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCAFile@@@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAEEV?$allocator@E@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@E@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CAFile@@UAE@XZ - -> pickany/code
+DEF ??1CCachedFile@@UAE@XZ - -> pickany/code
+DEF ??_7CCachedFile@@6B@ - -> pickany/data
+DEF ??_GCCachedFile@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCCachedFileDeletingDestructor@?A0x7868ec56@@YAXPAVCCachedFile@@@Z - -> strong/code
+DEF ?ScalarDeletingDestructor@CCachedFile@@QAEPAXI@Z strong/code -> -
+DEF ?deallocate@?$allocator@E@std@@QAEXPAEI@Z - -> pickany/code
+UND ??1CBaseClassNonCopyable@@MAE@XZ - new
+UND ??1CWideString@@QAE@XZ - new
+UND ??_GCCachedFile@@UAEPAXI@Z - new
+UND ?Clone@CCachedFile@@UBEPAVCAFile@@XZ - new
+UND ?Close@CCachedFile@@UAEXXZ - new
+UND ?Dtor@CCachedFile@@QAEXXZ head -
+UND ?GetAlignment@CAFile@@UBEJXZ - new
+UND ?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ - new
+UND ?GetLength@CCachedFile@@UBEJXZ - new
+UND ?GetPathname@CCachedFile@@UBE?AVCWideString@@XZ - new
+UND ?GetPosition@CCachedFile@@UBEJXZ - new
+UND ?IsIOFinished@CAFile@@UBE_NXZ - new
+UND ?IsOpen@CCachedFile@@UBE_NXZ - new
+UND ?MovePosition@CCachedFile@@UAEXJ@Z - new
+UND ?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z - new
+UND ?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z - new
+UND ?SetLength@CCachedFile@@UAEXJ@Z - new
+UND ?SetPosition@CCachedFile@@UAEXJ@Z - new
+UND ?Write@CCachedFile@@UAEXPBXJPAVCASuspendableProcess@@@Z - new
+UND _free - new

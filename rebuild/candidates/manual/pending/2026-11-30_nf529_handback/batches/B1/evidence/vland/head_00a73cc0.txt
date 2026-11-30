@@ -1,0 +1,2 @@
+00a73cc0   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a73cc0   HEADER_POLICY    -      `scalar_deleting_destructor'

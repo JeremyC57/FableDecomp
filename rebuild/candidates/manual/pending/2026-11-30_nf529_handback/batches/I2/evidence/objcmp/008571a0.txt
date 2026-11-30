@@ -1,0 +1,5 @@
+graded False ?GetAnimationTransitionInTime@CCombatActionBase@@QAEHXZ -> ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ
+leaf_raw_equal True leaf_masked_equal True 21 21
+DEF ??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ - -> pickany/code
+DEF ?GetAnimationTransitionInTime@CCombatActionBase@@QAEHXZ strong/code -> -
+DEF ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ - -> strong/code

@@ -1,0 +1,6 @@
+00b3eca0 CEngineResourceManager::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 00b3b8e0 +4     split_fixable    ?CEngineResourceManager_dtor@@YIXPAVCEngineResourceManager@@@Z   [landed: ??1CEngineResourceManager@@UAE@XZ]
+FAIL 00b3eca0 self   agree_unverified ?CEngineResourceManager_scalar_deleting_destructor@@YIPAXPAVCEngineResourceManager@@HI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineResourceManager: #include "engine/CEngineResourceManager.h"
+NAME_GATE FAIL (3)

@@ -1,0 +1,5 @@
+004c3d10 C3DAnimationInterpolator::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   004c2e90 +4     split_fixable    ??1C3DAnimationInterpolator@@UAE@XZ   [landed: ??1C3DAnimationInterpolator@@QAE@XZ]
+OK   004c3d10 self   agree_pdb        ??_GC3DAnimationInterpolator@@UAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

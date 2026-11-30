@@ -1,0 +1,3 @@
+0056e3e0   WARN STANDIN_LEAF ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z (catalog CSnapToPoint::ScalarDeletingDestructor; names another function)
+0056e3e0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+  0056e3e0 RELOCATION_MATCH CSnapToPoint::??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+# leaf ??_GC3DMeshFileLoader@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??0CChunkedFileLoader@@QAE@ABV0@@Z
+NEQ       NEQ                00aa8d10 c,o      pickany     30 leaf=n reach=n ??_GCChunkedFileLoader@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany    539 leaf=n reach=n ??0C3DMeshFileLoader@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        strong      42 leaf=n reach=n ?EmitC3DMeshFileLoaderDeletingDestructor@?A0x9c127674@@YAXPBVC3DMeshFileLoader@@@Z

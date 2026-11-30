@@ -1,0 +1,3 @@
+00900b65   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToCrime::`scalar_deleting_destructor'; names another function)
+00900b65   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+  00900b65 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z

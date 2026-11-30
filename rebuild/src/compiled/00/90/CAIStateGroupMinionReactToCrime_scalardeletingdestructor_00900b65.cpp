@@ -1,9 +1,52 @@
-#pragma optimize("s", on)
-extern void __fastcall CAIStateGroup_MinionReactToCrime_Destruct(void* stateGroup);
-void* __fastcall CAIStateGroup_MinionReactToCrime_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+// CAIStateGroup_MinionReactToCrime::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of the header class: the
+//   destructor, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00900B65, 28 bytes, thiscall, `ret 4`. Identity: slot 0 of vtable 0x0128C558, whose RTTI type
+//   descriptor is .?AVCAIStateGroup_MinionReactToCrime@@ (rtti-vtables-full.tsv).
+// Name (NF529, 2026-11-30, NF525 PORT_SCREEN port_onto_header candidate): Ego_d carved names ??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z; FableWin.pdb ??_ECAIStateGroup_MinionReactToCrime@@UAEPAXI@Z, the vftable slot spelling.
+//   Was ?CAIStateGroup_MinionReactToCrime_ScalarDeletingDestructor@@YIPAXPAXHI@Z on a row-local model; now the member VC7.1 emits for the shared
+//   header class (engine/CAIStateGroup_MinionReactToCrime.h under the existing opt-in(s) FABLE_RETAIL_BASE_OBJECT+FABLE_RETAIL_CCLASS+FABLE_RETAIL_DEF_CLASS_BASE+FABLE_RETAIL_CTHING+FABLE_RETAIL_CTHING_STATTYPEFLAGS+FABLE_RETAIL_CTHING_GETTC_EXPANDED+FABLE_RETAIL_CTHINGPHYSICAL+FABLE_RETAIL_CTHINGGAMEOBJECT+FABLE_RETAIL_CTHINGCREATUREBASE+FABLE_RETAIL_CTHINGAICREATURE+FABLE_RETAIL_CTHINGBUILDING_FORCEOPENCOUNT+FABLE_RETAIL_CINTELLIGENTPOINTER+FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN+FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT+FABLE_RETAIL_IS_THING_ALIVE+FABLE_RETAIL_CCHARSTRING+FABLE_RETAIL_CMESSAGEEVENT+FABLE_RETAIL_CMESSAGEEVENT_ORIGINATOR_ORIGINAL+FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE+FABLE_RETAIL_CAISTATEGROUPBASE+FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS+FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE+FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD+FABLE_RETAIL_CAIBRAIN_GETCREATURE+FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE+FABLE_RETAIL_CWORLD+FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER+FABLE_RETAIL_CTCBASE+FABLE_RETAIL_CTCCREATUREOPINIONOFHERO+FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_GREET+FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SETDEEDMASK+FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME, defined row-side (R522-1); no header edit).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGBUILDING_FORCEOPENCOUNT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CMESSAGEEVENT
+#define FABLE_RETAIL_CMESSAGEEVENT_ORIGINATOR_ORIGINAL
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_GREET
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SETDEEDMASK
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CAIStateGroup_MinionReactToCrime.h"
+#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
+// Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+void EmitCAIStateGroup_MinionReactToCrimeDeletingDestructor(const CAIStateGroup_MinionReactToCrime* p)
 {
-    CAIStateGroup_MinionReactToCrime_Destruct(stateGroup);
-    if (flags & 1)
-        operator delete(stateGroup);
-    return stateGroup;
+    delete new CAIStateGroup_MinionReactToCrime(*p);   // implicit copy constructor (rulings NF526-1, NF528-2)
+}
 }

@@ -1,0 +1,16 @@
+graded True ??_GCGenericVar@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 39 39
+DEF ??0CGenericVar@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CGenericVar@@QAE@XZ pickany/code -> -
+DEF ??0CGenericVarRoot_009ea230@@QAE@XZ pickany/code -> -
+DEF ??_7CGenericVarRoot_009ea230@@6B@ pickany/data -> -
+DEF ?EmitCGenericVarDeletingDestructor@?A0xcae90bbe@@YAXPBVCGenericVar@@@Z - -> strong/code
+DEF ?MakeOne_009ea230@@YAPAXXZ strong/code -> -
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ?Init@CGenericVar@@UAEXABJ@Z - new
+UND ?Init@CGenericVar@@UAEXABK@Z - new
+UND ?Init@CGenericVar@@UAEXABM@Z - new
+UND ?Init@CGenericVar@@UAEXABVCCharString@@@Z - new
+UND ?Init@CGenericVar@@UAEXAB_N@Z - new
+UND ?v00@CGenericVarRoot_009ea230@@UAEXXZ head -
+UND __fltused - new

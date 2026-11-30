@@ -20,8 +20,16 @@ void __cdecl operator delete(void* p)
     (void)p; g_delete_called = 1;
 }
 
-void * __fastcall CBrainDef_vector_deleting_dtor(
-        CBrainDef *thisptr, int edx, unsigned int flags);
+// NF529 (2026-11-30): the row is now the compiler's ??_GCBrainDef@@UAEPAXI@Z (thiscall, `ret 4`): called here through a fastcall alias
+// (this in ecx, edx unused, the flags on the stack popped by the callee: the same convention). The row object's harness also needs
+// operator new (never called by this test): a stub.
+extern "C" void* __fastcall CBrainDef_sdd_alias(CBrainDef* thisptr, int edx, unsigned int flags);
+#pragma comment(linker, "/alternatename:@CBrainDef_sdd_alias@12=??_GCBrainDef@@UAEPAXI@Z")
+#define CBrainDef_vector_deleting_dtor CBrainDef_sdd_alias
+void* __cdecl operator new(unsigned int size)
+{
+    static char block[0x100]; (void)size; return block;
+}
 
 int main() {
     void* storage[0x20] = { 0 };

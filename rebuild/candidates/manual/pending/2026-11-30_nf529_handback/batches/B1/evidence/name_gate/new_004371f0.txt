@@ -1,0 +1,5 @@
+004371f0 CBaseClass::`scalar deleting destructor' RELOCATION_MATCH
+OK   004371f0 self   agree_pdb        ??_GCBaseClass@@UAEPAXI@Z
+OK   0099a2e0 +4     split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

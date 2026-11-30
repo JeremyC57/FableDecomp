@@ -1,0 +1,12 @@
+graded False ?CEnginePrimitiveRendererSharedData_scalar_deleting_destructor@@YIPAXPAUCEnginePrimitiveRendererSharedData@@HI@Z -> ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CEnginePrimitiveRendererSharedData@@QAE@XZ - -> pickany/code
+DEF ??_7CEnginePrimitiveRendererSharedData@@6B@ - -> pickany/data
+DEF ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z - -> pickany/code
+DEF ?CEnginePrimitiveRendererSharedData_scalar_deleting_destructor@@YIPAXPAUCEnginePrimitiveRendererSharedData@@HI@Z strong/code -> -
+DEF ?EmitCEnginePrimitiveRendererSharedDataDeletingDestructor@?A0x2b280c16@@YAXXZ - -> strong/code
+UND ??0CBaseClassNonCopyable@@IAE@XZ - new
+UND ??1CEnginePrimitiveRendererSharedData@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z - new
+UND ?CEnginePrimitiveRendererSharedData_dtor@@YIXPAUCEnginePrimitiveRendererSharedData@@@Z head -

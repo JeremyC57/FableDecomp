@@ -1,4 +1,11 @@
-// CSnapToPoint::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over CBase_0056e2d0::~CBase_0056e2d0, this copy from one translation unit
+// NCameraModes::CSnapToPoint::`scalar deleting destructor'(unsigned int) -- empty virtual destructor over NCameraModes::CCameraPointModeBase::~CCameraPointModeBase, this copy from one translation unit
+// Leaf: ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+// Naming (NF529, 2026-11-30; NF523 SELF_TARGET_VERDICTS row_self_wrong; ruling R524-3, NF522 0x00BDE860 form): RTTI (0x0124DE5C .?AVCSnapToPoint@NCameraModes@@, base
+//   NCameraModes::CCameraPointModeBase@0, ghidra_out/rtti_bases.tsv) and the PDBs (Ego_d carved names ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z; FableWin.pdb ??_ECSnapToPoint@NCameraModes@@UAEPAXI@Z) put the class in namespace NCameraModes. No engine header models
+//   NCameraModes::CSnapToPoint or its base NCameraModes::CCameraPointModeBase (engine/NCameraModes_CBase.h is CBase, two levels up), so the row-local models move: the
+//   base stand-in CBase_0056e2d0 becomes NCameraModes::CCameraPointModeBase, and its `virtual void v00()` slot placeholder becomes the protected virtual destructor
+//   0x0056E2D0 (FableWin.pdb ??1CCameraPointModeBase@NCameraModes@@MAE@XZ (0x021FEFC0; protected virtual), ??_E/??_G CCameraPointModeBase MAEPAXI in FableWin / Ego_d; RTTI slot 0 of the base vftable 0x0124DDDC is its deleting destructor). Same vfptr, same size and offsets (4 bytes, one
+//   slot); slot 0 of the emitted ??_7CSnapToPoint@NCameraModes@@6B@ is now ??_ECSnapToPoint@NCameraModes@@UAEPAXI@Z. Was self ??_GCSnapToPoint@@UAEPAXI@Z, base dtor CBase_0056e2d0.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056E3E0, oracle length 36 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -9,18 +16,21 @@
 // manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
 // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
 // copy at this address. One of 12 bodies of this shape.
-struct CBase_0056e2d0 {
-    virtual void v00();
-    ~CBase_0056e2d0();                          // 0x0056E2D0
+namespace NCameraModes {
+class CCameraPointModeBase {
+protected:
+    virtual ~CCameraPointModeBase();        // 0x0056E2D0
 };
 
-struct CSnapToPoint : CBase_0056e2d0 {
+class CSnapToPoint : public CCameraPointModeBase {
+public:
     virtual ~CSnapToPoint() { }
 };
+}
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
 void* MakeOne()
 {
-    return new CSnapToPoint;
+    return new NCameraModes::CSnapToPoint;
 }

@@ -68,6 +68,8 @@ symbol	target
 ??_GCBankStateBlock@@UAEPAXI@Z	00a61f70
 ??_GCBankStateBlock@@UAEPAXI@Z	00a63320
 ??_GCBankStateBlock@@UAEPAXI@Z	00b43b30
+??_GCBaseClass@@UAEPAXI@Z	004371f0
+??_GCBaseClass@@UAEPAXI@Z	0099a470
 ??_GCCharString@@QAEPAXI@Z	004133a0
 ??_GCCharString@@QAEPAXI@Z	004509f8
 ??_GCCharString@@QAEPAXI@Z	004b75e0

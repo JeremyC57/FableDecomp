@@ -1,0 +1,101 @@
+graded False ?CCreatureAction_UnsheatheItemFromInventory_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventory@@HI@Z -> ??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseIntelligentPointer@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CCreatureActionBase@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ - -> pickany/code
+DEF ??_7?$CIntelligentPointer@VCThing@@@@6B@ - -> pickany/data
+DEF ??_7CBaseIntelligentPointer@@6B@ - -> pickany/data
+DEF ??_7CCreatureActionBase@@6B@ - -> pickany/data
+DEF ??_7CCreatureAction_UnsheatheItemFromInventory@@6B@ - -> pickany/data
+DEF ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseIntelligentPointer@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCCreatureActionBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z - -> pickany/code
+DEF ?CCreatureAction_UnsheatheItemFromInventory_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventory@@HI@Z strong/code -> -
+DEF ?EmitCCreatureAction_UnsheatheItemFromInventoryDeletingDestructor@?A0x7f5d7f69@@YAXPBVCCreatureAction_UnsheatheItemFromInventory@@@Z - -> strong/code
+UND ??0CBaseObject@@IAE@ABV0@@Z - new
+UND ??1CBaseIntelligentPointer@@UAE@XZ - new
+UND ??1CCreatureActionBase@@UAE@XZ - new
+UND ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z - new
+UND ??_GCBaseIntelligentPointer@@UAEPAXI@Z - new
+UND ??_GCCreatureActionBase@@UAEPAXI@Z - new
+UND ??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z - new
+UND ?AllowsCombinationAnims@CCreatureActionBase@@MBE_NXZ - new
+UND ?CCreatureAction_UnsheatheItemFromInventory_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventory@@@Z head -
+UND ?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ - new
+UND ?Clone@CCreatureAction_UnsheatheItemFromInventory@@EBEPAVCCreatureActionBase@@XZ - new
+UND ?EditUpdate@CCreatureActionBase@@UAEXM@Z - new
+UND ?FinishAction@CCreatureActionBase@@UAEXXZ - new
+UND ?FinishAction@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ - new
+UND ?FrameUpdate@CCreatureActionBase@@MAEXXZ - new
+UND ?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ - new
+UND ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ - new
+UND ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ - new
+UND ?GetAnimExtraFlags@CCreatureActionBase@@UBEKXZ - new
+UND ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ - new
+UND ?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ - new
+UND ?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ - new
+UND ?GetFrameUpdateTime@CCreatureActionBase@@MBEMXZ - new
+UND ?GetStrikeEventHelperName@CCreatureActionBase@@UBE?AVCCharString@@XZ - new
+UND ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ - new
+UND ?GetWeaponTrailUsedInStrikeAction@CCreatureActionBase@@UBEPAVCTCWeaponTrail@@AAJ@Z - new
+UND ?Initialise@CCreatureActionBase@@UAEXXZ - new
+UND ?Initialise@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ - new
+UND ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ - new
+UND ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsActionReadyForInterruption@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsActionReadyForInterruptionByMovement@CCreatureActionBase@@UBE_NABVC3DVector@@@Z - new
+UND ?IsActionWithStrikeEventHelperName@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsBlockCounter@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsBlockable@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsDecapitatingAttack@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsKnockdownStrike@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsMeleeFlourish@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsMovementUsingPhysics@CCreatureActionBase@@MBE_NXZ - new
+UND ?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsQueuable@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsStrikeAction@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsStrikeEvent@CCreatureActionBase@@UBE_NJ@Z - new
+UND ?IsStrikeEventActive@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsStrikeEventFinishedBeingActive@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsUsingAnimationMovement@CCreatureActionBase@@MBE_NXZ - new
+UND ?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ - new
+UND ?IsVitalStrike@CCreatureActionBase@@UBE_NXZ - new
+UND ?OnAnimationLoaded@CCreatureActionBase@@MAEXXZ - new
+UND ?OnBlowBlocked@CCreatureActionBase@@UAEX_N@Z - new
+UND ?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ - new
+UND ?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z - new
+UND ?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ - new
+UND ?PerformAction@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ - new
+UND ?PreventSneaking@CCreatureActionBase@@UBE_NXZ - new
+UND ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z - new
+UND ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z - new
+UND ?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z - new
+UND ?UpdateActionMoveToPos@CCreatureActionBase@@MAEXXZ - new
+UND ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ - new
+UND ?Validate@CBaseObject@@UBEXXZ - new
+UND ?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ - new
+UND __purecall - new

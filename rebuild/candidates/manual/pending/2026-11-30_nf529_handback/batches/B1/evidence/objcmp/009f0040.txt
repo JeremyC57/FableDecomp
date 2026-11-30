@@ -1,0 +1,28 @@
+graded False ?CConsole_scalar_deleting_destructor@@YIPAXPAVCConsole@@HI@Z -> ??_GCConsole@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0?$CTBaseSingleton@VCConsole@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CBaseClass@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CConsole@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CConsoleCommandLine@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CRGBColour@@QAE@ABV0@@Z - -> pickany/code
+DEF ??_7?$CTBaseSingleton@VCConsole@@@@6B@ - -> pickany/data
+DEF ??_7CBaseClass@@6B@ - -> pickany/data
+DEF ??_7CConsole@@6B@ - -> pickany/data
+DEF ??_7CConsoleCommandLine@@6B@ - -> pickany/data
+DEF ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCBaseClass@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCConsole@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCConsoleCommandLine@@UAEPAXI@Z - -> pickany/code
+DEF ?CConsole_scalar_deleting_destructor@@YIPAXPAVCConsole@@HI@Z strong/code -> -
+DEF ?EmitCConsoleDeletingDestructor@?A0x9d9957ee@@YAXPBVCConsole@@@Z - -> strong/code
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ??1?$CTBaseSingleton@VCConsole@@@@UAE@XZ - new
+UND ??1CBaseClass@@UAE@XZ - new
+UND ??1CConsole@@UAE@XZ - new
+UND ??1CConsoleCommandLine@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CTBaseSingleton@VCConsole@@@@UAEPAXI@Z - new
+UND ??_GCBaseClass@@UAEPAXI@Z - new
+UND ??_GCConsole@@UAEPAXI@Z - new
+UND ??_GCConsoleCommandLine@@UAEPAXI@Z - new
+UND ?CConsole_dtor@@YIXPAVCConsole@@@Z head -

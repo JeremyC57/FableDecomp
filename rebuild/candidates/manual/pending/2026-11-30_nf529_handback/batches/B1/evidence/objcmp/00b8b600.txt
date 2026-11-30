@@ -1,0 +1,12 @@
+graded False ?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z -> ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CEnginePrimitiveRenderUtil@@QAE@XZ - -> pickany/code
+DEF ??_7CEnginePrimitiveRenderUtil@@6B@ - -> pickany/data
+DEF ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z - -> pickany/code
+DEF ?EmitCEnginePrimitiveRenderUtilDeletingDestructor@?A0x0f5fff11@@YAXXZ - -> strong/code
+DEF ?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z strong/code -> -
+UND ??0CBaseClassNonCopyable@@IAE@XZ - new
+UND ??1CEnginePrimitiveRenderUtil@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z - new
+UND ?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ head -
