@@ -1,0 +1,16 @@
+addr       parity           behav  name
+006afde0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006afde0   MATCH            PASS   GetAirResistance
+008e5670   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+008e5670   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e5670   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+008e5670   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+008e5670   RELOCATION_MATCH PASS   PerformForceUpdates
+008e5fb0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e5fb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e5fb0   RELOCATION_MATCH PASS   AddToRenderList
+
+WINS: 3
+  006afde0 MATCH CTCPhysicsBase::?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+  008e5670 RELOCATION_MATCH CTCPhysicsStandard::PerformForceUpdates
+  008e5fb0 RELOCATION_MATCH CThing::AddToRenderList

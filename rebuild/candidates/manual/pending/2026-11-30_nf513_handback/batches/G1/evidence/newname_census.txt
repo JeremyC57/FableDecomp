@@ -1,0 +1,2 @@
+conflicts=0 of 1; includers=0
+006afde0	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	clean

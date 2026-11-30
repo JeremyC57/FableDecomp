@@ -1,0 +1,3 @@
+008e5670 RAW_EQUAL bytes_eq=True flags_eq=True relocs_eq_renamed=True nrel=8
+008e5fb0 RAW_EQUAL bytes_eq=True flags_eq=True relocs_eq_renamed=True nrel=2
+006afde0 NO_LEAF False True

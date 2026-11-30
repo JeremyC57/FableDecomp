@@ -1,0 +1,16 @@
+# leaf ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??9C2DCoordI@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?GetSquaredMagnitude@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?IsNonZero@C2DVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?ToC2DCoordF@C2DCoordI@@QBE?AVC2DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0C3DVector@@QAE@MMM@Z
+NEQ	NEQ	00a01c10	b	pickany	5	52	n	n	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEPAVC2DCoordI@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAEAAVC2DCoordI@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ

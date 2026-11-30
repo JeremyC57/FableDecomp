@@ -1,0 +1,3 @@
+006afde0	BAD	?GetAirResistance@CTCPhysicsBase@@QBEMXZ -> none	006afde0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+008e5670	OK	?GetAirResistance@CTCPhysicsBase@@QBEMXZ -> 006afde0	006afde0
+008e5fb0	OK	?GetAirResistance@CTCPhysicsBase@@QBEMXZ -> 006afde0	006afde0

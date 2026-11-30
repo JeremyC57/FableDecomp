@@ -1,0 +1,8 @@
+008e5fb0 CThing::AddToRenderList RELOCATION_MATCH
+OK   006afde0 +12    split_fixable    ?GetAirResistance@CTCPhysicsBase@@QBEMXZ   [landed: ?GetAirResistance@CTCPhysicsBase@@QAEMXZ,?GetAirResistance@CTCPhysicsStandard@@QAEMXZ]
+OK   008e5fb0 self   agree_pdb        ?AddToRenderList@CThing@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+NAME_GATE FAIL (4)

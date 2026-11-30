@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	007ed830	o	pickany	54	54	n	n	??_GCCreatureAction_ShowItemToThing@@UAEPAXI@Z

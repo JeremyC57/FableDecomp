@@ -25,7 +25,7 @@ class CTCPhysicsBase { public:
     virtual bool IsMoving();                         // slot 49 (+0xc4)
     unsigned char _pad04[0x28 - 0x04];
     C3DVector     Velocity;                          // +0x28
-    float GetAirResistance();                        // 0x006AFDE0
+    float GetAirResistance() const;                  // 0x006AFDE0 ?GetAirResistance@CTCPhysicsBase@@QBEMXZ (Ego_r + FableWin; NF513)
 };
 
 class CThing : public CTCPhysicsBase { public:

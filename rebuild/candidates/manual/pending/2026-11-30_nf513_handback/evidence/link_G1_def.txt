@@ -1,0 +1,11 @@
+## HEAD set (4 objects): 006afde0/work 008e5670/work 008e5fb0/work 00724010/tc_i3c
+duplicates 0
+UNRESOLVED 1 ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ
+DEFINED ?GetAirResistance@CTCPhysicsBase@@QAEMXZ in 006afde0.obj
+## new set (4 objects): 006afde0/work 008e5670/work 008e5fb0/work 00724010/tc_i3c
+duplicates 0
+UNRESOLVED 1 ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ
+DEFINED ?GetAirResistance@CTCPhysicsBase@@QBEMXZ in 006afde0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?GetAirResistance@CTCPhysicsBase@@QAEMXZ
+LK_DONE

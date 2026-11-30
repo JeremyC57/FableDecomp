@@ -1,0 +1,3 @@
+# leaf ??1CCreatureAction_ShowItemToThing@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?TUHarness_ShowItemToThing@@YAXAAVCThingCreatureBase@@AAVCThing@@1@Z

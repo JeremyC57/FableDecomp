@@ -1,0 +1,7 @@
+address	symbol	target	class	target_self
+008e5670	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006b0210	SELF	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+008e5670	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	SELF	?DELTA_NOTIONAL_ZERO@@3MB
+008e5670	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	SELF	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+008e5670	?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	0063ab10	SELF	?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z
+008e5670	?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ	006af620	SELF	?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ
+008e5fb0	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	SELF	?GetAirResistance@CTCPhysicsBase@@QBEMXZ

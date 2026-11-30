@@ -1,0 +1,8 @@
+# leaf ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJPAUCCounter@2@ABVCCharString@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CCPPointerInfo@NPlayerGui@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	00654b94	a,b	pickany	44	44	y	y	??1?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@NPlayerGui@@QBEPAUCQuestInfoElementCounter@1@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??1?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	y	?DeleteData@?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@NPlayerGui@@SIXPAX@Z
+NEQ	NEQ	00654bc0	a,b	pickany	28	25	y	y	??$?0UCQuestInfoElementCounter@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@1@@Z
+NEQ	NEQ	006570fa	a,b	pickany	65	62	y	y	??0?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementCounter@1@@Z

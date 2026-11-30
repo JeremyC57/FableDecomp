@@ -1,0 +1,71 @@
+address	leaf_src	leaf_named_by_pk (# leaf)	still_flips_at_HEAD (r449d+NPlayerGui mapping, today)	neq_copies	leafref_neq_copies (col 1 NEQ*, col 8 = y)	leafref_neq symbols @ address
+00437990	leaf_line	y:?AddHitByMelee@CPlayerGui@@QAEXAAVCThing@@0ABVC3DVector@@@Z	y	0	0	-
+004379f0	rec	y:?Hide@CPlayerGui_Methods@@QAEXXZ	y	0	0	-
+00439070	leaf_line	y:?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	y	1	0	-
+00443580	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+004436c0	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+00443740	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+00443780	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+004438f0	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+00443a20	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+00443a60	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+00443aa0	leaf_line	y:?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z	y	0	0	-
+00643d7c	leaf_line	y:?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	y	0	0	-
+00643d84	leaf_line	y:?GetPlayer@CDrawBase@NPlayerGui@@QBEABVCPlayer@@XZ	y	0	0	-
+00643f9e	rec	y:?GetAlpha@CDrawGuildSeal@NPlayerGui@@QBEMXZ	y	0	0	-
+00643ff6	leaf_line	y:?SetFine@CCrimeStatBar@NPlayerGui@@QAEXJ@Z	y	0	0	-
+00644644	leaf_line	y:?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	y	0	0	-
+0064464c	leaf_line	y:?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ	y	0	0	-
+00644ce2	rec	y:?Update@CDrawDamage@NPlayerGui@@QAEXXZ	y	0	0	-
+00645099	leaf_line	y:?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2DLayer@@@Z	y	0	0	-
+0064546f	leaf_line	y:?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z	y	1	0	-
+00645605	leaf_line	y:?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	y	0	0	-
+00645821	leaf_line	y:?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ	y	0	0	-
+00646580	leaf_line	y:?Draw@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	y	1	0	-
+00646d90	rec	y:?GetCurrentChange@CMultiStatBar@@QAEJXZ	y	0	0	-
+00646da7	leaf_line	y:?CMultiStatBar_GetCurrentChange@@YIJPAUCMultiStatBar@@@Z	y	0	0	-
+006472b2	leaf_line	y:?AddDamageChange@CDrawDamage@NPlayerGui@@QAEXM_N@Z	y	0	0	-
+00649e8b	leaf_line	y:?Draw@CDrawFishingGame@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	y	5	2	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z@004365b0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z@00410de0
+0064a3c7	rec	y:?OracleSymbolPushFront@CDrawQuestInfo@NPlayerGui@@QAEXABVCCharString@@@Z	y	0	0	-
+0064a4e9	leaf_line	y:??0CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAE@ABVCTimer@@JM@Z	y	0	0	-
+0064be45	leaf_line	y:?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ	y	2	1	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z@004365b0
+0064cc11	leaf_line	y:??0CStatBase@NPlayerGui@@QAE@PAVCPlayerGuiDef@@@Z	y	0	0	-
+0064d2c5	rec	y:??0CDrawMoney@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+0064d2e1	rec	y:??0CDrawRenown@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+0064d2fd	rec	y:??0CDrawMorality@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+0064d319	rec	y:??0CDrawCrime@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+0064d36d	rec	y:??0CDrawAutoPickups@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+0064d3da	rec	y:??0CDrawDamage@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+0064da5c	rec	y:?fn_0064da5c@@YIXPAUOH@@@Z	y	0	0	-
+0064da8a	rec	y:??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+0064e8dc	rec	y:??0CDrawScreenFade@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	y	1	0	-
+0064ed06	rec	y:??0CDrawPerceivers@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	y	1	0	-
+0064f659	rec	y:??0CDrawQuestInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	y	1	0	-
+0064f93f	rec	y:?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z	y	3	2	??$?0VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@@Z@00654b7b ??0?$CCountedPointer@VCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@@Z@006570bc
+0064f9a7	rec	y:?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJPAUCCounter@2@ABVCCharString@@M@Z	y	2	2	??$?0UCQuestInfoElementCounter@NPlayerGui@@@?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@NPlayerGui@@QAE@ABV?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@1@@Z@00654bc0 ??0?$CCountedPointer@UCQuestInfoElementCounter@NPlayerGui@@@NPlayerGui@@QAE@PAUCQuestInfoElementCounter@1@@Z@006570fa
+0064fa0f	leaf_line	y:?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	y	3	2	??$?0VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@@Z@00654bc0 ??0?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@Z@006570fa
+0064fa77	leaf_line	y:?AddCounterList@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	y	3	2	??$?0VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@@Z@00654c05 ??0?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@Z@00657138
+0064fadf	leaf_line	y:?AddTick@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@_NM@Z	y	3	2	??$?0VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@@Z@00654c4a ??0?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@Z@00657176
+00651b04	leaf_line	y:?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	y	12	4	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z@004365b0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z@00410de0 ?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@PAV3@0@Z@00440d70 ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z@00443f90
+00652fa4	leaf_line	y:?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	y	14	7	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ@00a01c10 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z@004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z@0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z@006804c0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z@00410de0 ?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@PAV3@0@Z@00440d70 ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z@00443f90
+00654258	rec	y:??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	y	1	0	-
+00654392	rec	y:??0CCrimeStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	y	0	0	-
+006543ff	leaf_line	y:??0CAutoPickupBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	y	0	0	-
+00654438	leaf_line	y:?Draw@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	y	5	0	-
+0065544c	leaf_line	y:?_M_create_node@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VSDamageValue@CDrawDamage@NPlayerGui@@@2@ABVSDamageValue@CDrawDamage@NPlayerGui@@@Z	y	0	0	-
+00655495	leaf_line	y:?_M_create_node@?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@2@ABVCStatUpdate@CMultiStatBar@NPlayerGui@@@Z	y	0	0	-
+00655b69	leaf_line	y:??0?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCChangeText@CStatBar@NPlayerGui@@@1@@Z	y	0	0	-
+00655eea	leaf_line	y:?erase@?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@U32@@Z	y	1	1	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ@0043e1c0
+00656795	leaf_line	y:??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z	y	0	0	-
+00656c77	leaf_line	y:??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@ABVCWideString@@_NM@Z	y	0	0	-
+006571b4	rec	y:?DrawExpressionList@CDrawAbilityButtons@@QAEXHH@Z	y	0	0	-
+006579b0	rec	y:??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+006579e0	leaf_line	y:?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	y	2	0	-
+00657ac0	leaf_line	y:?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	y	2	0	-
+00657ba0	leaf_line	y:?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	y	2	0	-
+00657c80	leaf_line	y:?GetExpressionButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	y	2	0	-
+00657d60	rec	y:??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	y	0	0	-
+00891c30	leaf_line	y:?RemoveAllQuestInfoElements@CGameScriptInterface@@UBEXXZ	y	0	0	-
+00c13d20	rec	y:??0CVtable_012b2644@@QAE@PAVCPlayerGui@@@Z	y	0	0	-
+007e2f00	control	y:?FrameUpdate@CTCWobble@@QAEXXZ	control (not in the 68)	1	1	?Rotate@C3DVector@@QAEXABV1@M@Z@00a13c60
+# total over the 68: 24 distinct leaf-referenced NEQ copies (row, symbol; all verdict NEQ, no NEQ_AMBIG) on 25 pk lines (0x00652FA4's ~CIntelligentPointer<CParticleEmitter> / LowerBound copies list two table addresses for one symbol) in 10 rows (would become R502-2 holds); control 0x007E2F00 (HOLDS R506-4: Rotate NEQ, leaf-referenced) reads 1 -> the reader is not blind

@@ -1,0 +1,16 @@
+# leaf ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ
+NEQ	NEQ	0062e900	a2,b,c	pickany	53	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?SetPMeleeAbility@CCombatActionBase@@IAEXV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+EQ	EQ	0087e5c0	c	pickany	43	43	n	n	??_GCCreatureAction_InterruptableMidAttackAutoTurn@@UAEPAXI@Z

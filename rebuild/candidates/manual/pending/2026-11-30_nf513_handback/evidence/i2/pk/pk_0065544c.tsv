@@ -1,0 +1,4 @@
+# leaf ?_M_create_node@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VSDamageValue@CDrawDamage@NPlayerGui@@@2@ABVSDamageValue@CDrawDamage@NPlayerGui@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?allocate@?$allocator@U?$_List_node@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VSDamageValue@CDrawDamage@NPlayerGui@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VSDamageValue@CDrawDamage@NPlayerGui@@V123@@std@@YAXPAVSDamageValue@CDrawDamage@NPlayerGui@@ABV123@@Z

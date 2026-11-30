@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@1JM_NJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	0084aae0	o	pickany	54	54	n	n	??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z

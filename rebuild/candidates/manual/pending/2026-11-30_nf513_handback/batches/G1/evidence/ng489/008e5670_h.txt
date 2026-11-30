@@ -1,0 +1,15 @@
+008e5670 CTCPhysicsStandard::PerformForceUpdates RELOCATION_MATCH
+OK   0063ab10 +68    agree_pdb        ?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z
+OK   006af620 +61    agree_pdb        ?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ
+DEBT 006afde0 +15    split_unknown    ?GetAirResistance@CTCPhysicsBase@@QAEMXZ   [landed: ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ]
+OK   006b0210 +d0    agree_pdb        ?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+OK   008e5670 self   agree_pdb        ?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ
+OK   0129ba3c +97    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorldMap: #include "engine/CWorldMap.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCPhysicsStandard: #include "engine/CTCPhysicsStandard.h"
+NAME_GATE FAIL (7)

@@ -25139,7 +25139,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z	007c0e80	008c89d0
 ?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	007bed30	008c89d0
 ?Initialise@CCreatureAction_UnsheatheWeapons@@UAEXXZ	008b7ed0	008cb620
-?GetAirResistance@CTCPhysicsBase@@QAEMXZ	006afde0	008e5670
+?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	008e5670
 ?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAUCDefPointerMelee@@PAVC3DVector@@PAVCRightHandedSet@@@Z	007c0ad0	008f3020
 ?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	0065f744	0090c1a0
 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsFreeBench@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsFreeBench@@@Z	00918110	00917e30

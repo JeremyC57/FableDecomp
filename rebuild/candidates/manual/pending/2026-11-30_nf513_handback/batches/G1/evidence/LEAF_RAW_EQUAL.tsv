@@ -1,0 +1,4 @@
+batch	address	leaf_raw	detail
+G1	006afde0	RAW_EQUAL	
+G1	008e5670	NO_LEAF	head=False new=False
+G1	008e5fb0	NO_LEAF	head=False new=False

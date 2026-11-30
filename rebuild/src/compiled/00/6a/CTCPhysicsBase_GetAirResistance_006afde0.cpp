@@ -1,4 +1,6 @@
 // CTCPhysicsBase::GetAirResistance() -- returns the float at +0x34 of the object at +0x38
+// Leaf: ?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+// Name fix (NF513, HP16 NAME_FIXES): public const, ?GetAirResistance@CTCPhysicsBase@@QBEMXZ in Ego_r.pdb and FableWin.pdb (was QAE).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006AFDE0, oracle length 7 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -15,10 +17,10 @@ struct CTarget {
 class CTCPhysicsBase { public:
     unsigned char _pad[0x38];
     CTarget* m_object;                     // +0x38
-    float GetAirResistance();
+    float GetAirResistance() const;
 };
 
-float CTCPhysicsBase::GetAirResistance()
+float CTCPhysicsBase::GetAirResistance() const
 {
     return m_object->m_value;
 }

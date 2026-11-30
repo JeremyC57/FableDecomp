@@ -1,0 +1,6 @@
+# target 0092e300: 1 rel32 sites (E8 call / E9 jmp) in 1 functions
+slot_of_other:CAIStateGroup_MinionSleep	1	0092da20
+# target 0092e810: 1 rel32 sites (E8 call / E9 jmp) in 1 functions
+slot_of_CCreatureActionBase_descendant	1	0092e7e0
+# target 0092e3e0: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+# target 00848db0: 0 rel32 sites (E8 call / E9 jmp) in 0 functions

@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11M_NJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+EQ	EQ	0084aae0	o	pickany	54	54	n	n	??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z

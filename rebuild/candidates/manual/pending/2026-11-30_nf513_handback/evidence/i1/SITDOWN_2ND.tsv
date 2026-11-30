@@ -1,0 +1,7 @@
+008a8c60	target_calls=+0x15b call ecx=[esp + 0x20]	ctor_calls=+0x14a call ecx=[esp + 0x30]	vftable_stores=-	same_object=n
+009392a0	target_calls=+0x275 call ecx=[esp + 0x54]	ctor_calls=+0x25e call ecx=[esp + 0x64]	vftable_stores=-	same_object=n
+0093b1d0	target_calls=+0x3c8 call ecx=[esp + 0x60]	ctor_calls=+0x3b1 call ecx=[esp + 0x70]	vftable_stores=-	same_object=n
+0096cd70	target_calls=+0x1e9 call ecx=[esp + 0x1c]	ctor_calls=+0x1d2 call ecx=[esp + 0x2c]	vftable_stores=-	same_object=n
+0090f830	target_calls=+0x135 call ecx=[esp + 0x1c]	ctor_calls=+0x11e call ecx=[esp + 0x2c]	vftable_stores=-	same_object=n
+00938380	target_calls=+0x168 call ecx=[esp + 0x28]	ctor_calls=+0x151 call ecx=[esp + 0x38]	vftable_stores=-	same_object=n
+00949580	target_calls=+0x2bf call ecx=[esp + 0x34]	ctor_calls=+0x2a8 call ecx=[esp + 0x48]	vftable_stores=-	same_object=n

@@ -1,0 +1,11 @@
+## HEAD set (4 objects): 006afde0/work 008e5670/work 008e5fb0/work 00724010/tc_i3c
+duplicates 0
+UNRESOLVED 1 ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ
+DEFINED ?GetAirResistance@CTCPhysicsBase@@QBEMXZ in 006afde0.obj
+## new set (5 objects): 006afde0/work 008e5670/work 008e5fb0/work 00724010/tc_i3c d/plant_G1
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: float __thiscall CTCPhysicsBase::GetAirResistance(void)const " (?GetAirResistance@CTCPhysicsBase@@QBEMXZ) already defined in 006afde0.obj; second definition ignored
+UNRESOLVED 1 ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ
+DEFINED ?GetAirResistance@CTCPhysicsBase@@QBEMXZ in 006afde0.obj
+## diff HEAD -> new
+LK_DONE

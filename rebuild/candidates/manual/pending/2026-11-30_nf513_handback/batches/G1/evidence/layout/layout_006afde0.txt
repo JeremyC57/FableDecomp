@@ -1,0 +1,14 @@
+== HEAD CTCPhysicsBase
+         0 | class CTCPhysicsBase
+         0 |   unsigned char[56] _pad
+        56 |   CTarget * m_object
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+
+== NEW
+         0 | class CTCPhysicsBase
+         0 |   unsigned char[56] _pad
+        56 |   CTarget * m_object
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+

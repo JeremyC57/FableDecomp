@@ -1,0 +1,4 @@
+# leaf ?FinishAction@CCreatureAction_PlayIntoLoopOutOfAnimation@@UAEXXZ  source_a=yes  
+EQ	EQ	0057a545	a,b,o	pickany	33	33	y	y	??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetCreature@CCreatureActionBase@@QBEPAVCThingCreatureBase@@XZ

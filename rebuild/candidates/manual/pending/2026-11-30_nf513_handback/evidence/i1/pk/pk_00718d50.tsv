@@ -1,0 +1,5 @@
+# leaf ??1CCreatureAction_PerformExpression@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCExpressionDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	54	-	n	n	?DestroyOne@@YAXPAVCCreatureAction_PerformExpression@@@Z

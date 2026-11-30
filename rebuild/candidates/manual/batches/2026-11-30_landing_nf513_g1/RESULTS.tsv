@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+006afde0	ACCEPT	?GetAirResistance@CTCPhysicsBase@@QAEMXZ	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	G1 self respell: public const (Ego_r + FableWin); row-local model only, no header declares the member; objgate ALL_EQ under the rename
+008e5670	ACCEPT	?GetAirResistance@CTCPhysicsBase@@QAEMXZ	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	G1 binder: the local CTCPhysicsBase model declares the member const (R490-5: string-equals the PDB name); table line replaced
+008e5fb0	ACCEPT	?GetAirResistance@CTCPhysicsBase@@QAEMXZ	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	G1 binder (unrecorded at HEAD, R495-2; found by the compiled census): the local model declares it const; covered by the replaced pair

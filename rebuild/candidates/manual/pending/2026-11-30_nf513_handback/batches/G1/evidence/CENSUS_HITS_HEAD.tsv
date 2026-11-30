@@ -1,0 +1,5 @@
+00662190	sec=3	?CTCPhysicsBase_GetAirResistance@@YIMPBVCTCPhysicsBase@@@Z
+006afde0	sec=3	?GetAirResistance@CTCPhysicsBase@@QAEMXZ
+00724010	sec=0	?GetAirResistance@CTCPhysicsStandard@@QAEMXZ
+008e5670	sec=0	?GetAirResistance@CTCPhysicsBase@@QAEMXZ
+008e5fb0	sec=0	?GetAirResistance@CTCPhysicsBase@@QAEMXZ

@@ -1055,3 +1055,11 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - A one-PDB self needs no descriptive line, and the expected move is agree_pdb.
   - The tracker records the set count (`pdb_sets` field, `naming/status/ONE_PDB.tsv`, the SUMMARY line).
   - The 23 descriptive lines that only said "in one PDB set" are removed. Lines with an identity caveat stay.
+- **NF513 (2026-11-30; coordinator via the advisor):**
+  - **R513-1:** a construction link counts as a second source for a destructor's class. Each caller destroys the stack object it just
+    built with that class's ctor, which stores the class's RTTI vftable. The condition: no caller stores another vftable into the object
+    between the two calls; a later store means a derived class, and the identity reopens. (SitDown 0x008ABAA0 / ctor 0x008AB9D0.)
+  - **R513-2:** a respell whose last binder needs a header opt-in lands as a narrowing, with a HOLDS line naming the header item. The
+    binder's stand-in is unresolved before and after. (0x006AFDE0; 0x00724010 goes to HP21.)
+  - **R513-3:** a base class's stand-in slot selves are step 0: they land before any derived class unit. A class that overrides one of
+    those slots does not wait on it. (Seven CCreatureActionBase slots, NF514 item 1.)

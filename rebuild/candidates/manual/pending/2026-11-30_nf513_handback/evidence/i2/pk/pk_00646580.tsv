@@ -1,0 +1,13 @@
+# leaf ?Draw@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsShowSpecialAbilityButtons@CPlayerGui@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetAsDrawing@CDrawBase@NPlayerGui@@QAEX_N@Z
+EQ	EQ	00643d0c	a,b	strong	81	81	y	y	?GFAnchorToBottomRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+NEQ	NEQ	00a01c10	b	pickany	5	52	n	n	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@I@Z

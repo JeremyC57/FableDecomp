@@ -1,0 +1,7 @@
+008a8c60	ctor_cleanup=16	object_at_ctor=0x24	object_at_target=0x24	same_object=y	window_from_ctor_call=call 008ab9d0 ; push eax ; mov ecx, esi ; call 006644f0 ; lea ecx, [esp + 0x20] ; call 008abaa0
+009392a0	ctor_cleanup=16	object_at_ctor=0x5c	object_at_target=0x5c	same_object=y	window_from_ctor_call=call 008ab9d0 ; push eax ; mov ecx, esi ; call 0097d8b0 ; cmp eax, 2 ; lea ecx, [esp + 0x54] ; setne bl ; call 008abaa0
+0093b1d0	ctor_cleanup=16	object_at_ctor=0x68	object_at_target=0x68	same_object=y	window_from_ctor_call=call 008ab9d0 ; push eax ; mov ecx, esi ; call 0097d8b0 ; cmp eax, 2 ; lea ecx, [esp + 0x60] ; setne bl ; call 008abaa0
+0096cd70	ctor_cleanup=16	object_at_ctor=0x1c	object_at_target=0x1c	same_object=y	window_from_ctor_call=call 008ab9d0 ; push eax ; mov ecx, esi ; call 0097d8b0 ; cmp eax, 2 ; lea ecx, [esp + 0x1c] ; setne bl ; call 008abaa0
+0090f830	ctor_cleanup=16	object_at_ctor=0x24	object_at_target=0x24	same_object=y	window_from_ctor_call=call 008ab9d0 ; push eax ; mov ecx, ebp ; call 0097d8b0 ; cmp eax, 2 ; lea ecx, [esp + 0x1c] ; setne bl ; call 008abaa0
+00938380	ctor_cleanup=16	object_at_ctor=0x100	object_at_target=0x100	same_object=y	window_from_ctor_call=call 008ab9d0 ; push eax ; mov ecx, esi ; call 0097d8b0 ; cmp eax, 2 ; lea ecx, [esp + 0x28] ; setne bl ; call 008abaa0
+00949580	ctor_cleanup=16	object_at_ctor=0x34	object_at_target=0x34	same_object=y	window_from_ctor_call=call 008ab9d0 ; push eax ; mov ecx, esi ; call 0097db70 ; cmp eax, 2 ; lea ecx, [esp + 0x34] ; setne bl ; call 008abaa0

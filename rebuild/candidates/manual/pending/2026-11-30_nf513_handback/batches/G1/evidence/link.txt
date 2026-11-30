@@ -1,0 +1,9 @@
+## HEAD set (3 objects): 006afde0/work 008e5670/work 008e5fb0/work
+duplicates 0
+DEFINED ?GetAirResistance@CTCPhysicsBase@@QAEMXZ in 006afde0.obj
+## new set (3 objects): 006afde0/work 008e5670/work 008e5fb0/work
+duplicates 0
+DEFINED ?GetAirResistance@CTCPhysicsBase@@QBEMXZ in 006afde0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?GetAirResistance@CTCPhysicsBase@@QAEMXZ
+LK_DONE

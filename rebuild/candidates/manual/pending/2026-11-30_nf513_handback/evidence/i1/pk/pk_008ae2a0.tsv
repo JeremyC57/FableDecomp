@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_SitDown@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCreatureAction_SitDown@@QAE@ABV0@@Z
+NEQ	NEQ	008ac330	o	pickany	30	96	n	n	??_GCCreatureAction_SitDown@@UAEPAXI@Z

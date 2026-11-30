@@ -39,7 +39,7 @@ class CTCPhysicsBase { public:
     float     Radius;                               // +0x34
     void*     PhysicsDef;                           // +0x38 CDefPointer<CPhysicsDef const>::Object
     unsigned char m_flags3c;                        // +0x3c Moving / OldMoving
-    float GetAirResistance();                       // 0x006AFDE0
+    float GetAirResistance() const;                 // 0x006AFDE0 ?GetAirResistance@CTCPhysicsBase@@QBEMXZ (Ego_r + FableWin; NF513)
 protected:
     CWorldMap& GetWorldMap();   // 0x006AF620 Ego_r.pdb (was GetWorldMap)
 public:

@@ -1,0 +1,3 @@
+006afde0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+008e5670	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ
+008e5fb0	H copies=1 neq=1 | N copies=1 neq=1	OK	leaf ?AddToRenderList@CThing@@QAEXXZ

@@ -1,0 +1,6 @@
+##### 006afde0 ALL_EQ sections=2 renames=?GetAirResistance@CTCPhysicsBase@@QAEMXZ -> ?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+
+##### 008e5670 ALL_EQ sections=6 renames=?GetAirResistance@CTCPhysicsBase@@QAEMXZ -> ?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+
+##### 008e5fb0 ALL_EQ sections=4 renames=?GetAirResistance@CTCPhysicsBase@@QAEMXZ -> ?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+

@@ -1,0 +1,25 @@
+--- a/tools/decomp_pipeline/naming_status.py	2026-11-29 18:47:39.446019917 +0000
++++ b/tools/decomp_pipeline/naming_status.py	2026-11-29 22:50:12.238761944 +0000
+@@ -531,11 +531,22 @@
+     def _not_a_second_address(t2, s2):
+         src = ent.get(t2, {}).get("Source", "")
+         return "Unwind" in os.path.basename(src) or bool(re.match(r"\?[^@]+@(?:[^@]+@)*@[0-4]", s2))
++    # NF510 (R506-2 / R509-1): an admitted file static (rebuild/oracles/file_statics.tsv: target, symbol, row, row_sha1, note) is a TU-local
++    # definition, not a second address of an external name: it is left out of the shared-name count when its row hash still matches.
++    _fs = set(); _fsp = P("rebuild", "oracles", "file_statics.tsv")
++    if os.path.exists(_fsp):
++        for _l in open(_fsp, encoding="utf-8").read().splitlines()[1:]:
++            _x = _l.split("\t")
++            if len(_x) < 4: continue
++            _t, _s, _r = _x[0].strip().lower().replace("0x", "").zfill(8), _x[1].strip(), _x[2].strip().lower().replace("0x", "").zfill(8)
++            if _t != _r or _r not in ent or rec.get(_t, {}).get("self_leaf") != _s: continue
++            if row_sha1(ent[_r]["Source"]) == _x[3].strip(): _fs.add((_s, _t))
+     single = collections.defaultdict(list)
+     for t2, r2 in rec.items():
+         if r2["status"] in ("agree_unverified", "agree_std", "agree_pdb") and r2["n_spellings"] == 1:
+             s2 = r2["self_leaf"] or r2["pdb_spelling"] or r2["spellings"].split(" (")[0]
+             if _not_a_second_address(t2, s2): continue
++            if (s2, t2) in _fs: continue
+             single[s2].append(t2)
+     # R498-2: a dynamic initializer / atexit thunk self `_$E<n>` (the compiler's TU-local symbol, correct at every address) is done when
+     # every datum its row binds is agree_pdb at the datum's own address; a row with no bound datum, or a stand-in datum, stays open.

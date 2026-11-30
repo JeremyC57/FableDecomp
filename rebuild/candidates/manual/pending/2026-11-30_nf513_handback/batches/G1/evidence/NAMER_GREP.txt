@@ -1,0 +1,34 @@
+# R512-1 namer grep (NF513): grep -rlw GetAirResistance rebuild/src rebuild/tests; rebuild/include: 0 hits
+src/compiled/00/66/CThingCreatureBase_GetDefHoverFastSpeed_00662100.cpp
+src/compiled/00/66/CThingCreatureBase_GetDefHoverMediumSpeed_006620f0.cpp
+src/compiled/00/66/CThingCreatureBase_GetDefHoverSlowSpeed_006620e0.cpp
+src/compiled/00/66/CThingCreatureBase_GetStunnedHealthThreshold_00662030.cpp
+src/compiled/00/66/CThingCreatureBase_IsPosInFOV_00665260.cpp
+src/compiled/00/66/CThingCreatureBase_IsThingInFOV_00665190.cpp
+src/compiled/00/6a/CTCPhysicsBase_GetAirResistance_006afde0.cpp
+src/compiled/00/6a/CTCPhysicsBase_GetMass_006afe00.cpp
+src/compiled/00/6b/CTCPhysicsBase_HasPositiveMass_006b14b0.cpp
+src/compiled/00/6b/CTCPhysicsBase_OnCreate_006b0780.cpp
+src/compiled/00/6d/_unattributed_GetFloatThrough_0x58_0xf0_006d6540_006d6540.cpp
+src/compiled/00/6d/_unattributed_GetFloatThrough_0x58_0xf4_006d6530_006d6530.cpp
+src/compiled/00/72/CTCPhysicsLight_OnCreate_007232e0.cpp
+src/compiled/00/72/CTCPhysicsStandard_OnCreate_00724010.cpp
+src/compiled/00/75/_unattributed_GetFloatThrough_0x14_0x44_00751b70_00751b70.cpp
+src/compiled/00/79/CTCBulletTime_GetTimeMultiplier_0079c740.cpp
+src/compiled/00/7b/CTCShotDefinitionMultiArrow_GetShotDamage_007bdcfc.cpp
+src/compiled/00/7b/NThingShotCTCShotDefinitionThrow_GetShotDamage_007bee10.cpp
+src/compiled/00/81/_unattributed_GetFloatThrough_0x08_0x2c_00810f30_00810f30.cpp
+src/compiled/00/86/global_IsKnockdownToStun_00865ac0.cpp
+src/compiled/00/8c/CCreatureActionReleaseTimeSpell_FinishAction_008cdd40.cpp
+src/compiled/00/8e/CTCPhysicsStandard_PerformForceUpdates_008e5670.cpp
+src/compiled/00/8e/CTCPhysicsStandard_PerformForceUpdates_008e5f00.cpp
+src/compiled/00/8e/CThing_AddToRenderList_008e5fb0.cpp
+src/compiled/00/8e/NCreatureModeCModeHoverBase_InitialiseMovementSpeeds_008ea500.cpp
+src/tier0/air_resistance.cpp
+tests/00/6b/CTCPhysicsBase_OnCreate_006b0780_test.cpp
+tests/00/72/CTCPhysicsStandard_EnableGravity_007235e0_test.cpp
+tests/00/72/CTCPhysicsStandard_OnCreate_00724010_test.cpp
+tests/00/8e/CTCPhysicsStandard_PerformForceUpdates_008e5670_test.cpp
+tests/00/8e/CTCPhysicsStandard_PerformForceUpdates_008e5f00_test.cpp
+tests/00/8e/CThing_AddToRenderList_008e5fb0_test.cpp
+# count: 25 rows under src/compiled, 1 src/tier0 file (not a row), 6 tests; include hits: 0

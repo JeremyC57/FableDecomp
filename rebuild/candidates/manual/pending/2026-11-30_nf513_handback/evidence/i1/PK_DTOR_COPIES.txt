@@ -1,0 +1,61 @@
+## 0057b783 ?Vomit@CTCHeroStats@@QAEXXZ source_a=yes
+   EQ EQ 0057a545 a,b,o pickany 33 leafref=y reach=y ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ
+## 00628ee0 ??1CCreatureAction_GiveItemToThing@@UAE@XZ source_a=yes
+## 0062d9e0 ??0CCreatureAction_GiveItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z source_a=yes
+   EQ EQ 0062da90 o pickany 54 leafref=n reach=n ??_GCCreatureAction_GiveItemToThing@@UAEPAXI@Z
+## 0062eb50 ??0CCreatureAction_GiveItemToThing@@QAE@ABV0@@Z source_a=yes
+   NEQ NEQ 0062da90 o pickany 30 leafref=n reach=n ??_GCCreatureAction_GiveItemToThing@@UAEPAXI@Z
+## 00718d50 ??1CCreatureAction_PerformExpression@@UAE@XZ source_a=yes
+## 0078ae30 ??0CCreatureAction_HeroLoadRangedWeapon@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z source_a=yes
+   EQ EQ 0078af00 o pickany 54 leafref=n reach=n ??_GCCreatureAction_HeroLoadRangedWeapon@@UAEPAXI@Z
+## 007ed170 ?OnActionUse@CTCCarriedActionUseGive@@UAEXAAVCThing@@@Z source_a=yes
+   EQ EQ 00628ee0 b,o pickany 33 leafref=n reach=n ??1CCreatureAction_GiveItemToThing@@UAE@XZ
+## 007ed2c0 ?OnActionUse@CTCCarriedActionUseGiveBeer@@UAEXAAVCThing@@@Z source_a=yes
+   NOADDR NOADDR - - pickany 33 leafref=n reach=n ??1CCreatureAction_Drink@@UAE@XZ
+## 007ed750 ??1CCreatureAction_ShowItemToThing@@UAE@XZ source_a=yes
+## 007ed780 ??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z source_a=yes
+   EQ EQ 007ed830 o pickany 54 leafref=n reach=n ??_GCCreatureAction_ShowItemToThing@@UAEPAXI@Z
+## 007ed870 ?OnActionUse@CTCCarriedActionUseShow@@UAEXAAVCThing@@@Z source_a=yes
+   NOADDR NOADDR - - pickany 33 leafref=n reach=n ??1CCreatureAction_ShowItem@@UAE@XZ
+## 007eda20 ??0CCreatureAction_ShowItemToThing@@QAE@ABV0@@Z source_a=yes
+   NEQ NEQ 007ed830 o pickany 30 leafref=n reach=n ??_GCCreatureAction_ShowItemToThing@@UAEPAXI@Z
+## 008427e0 ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11M_NJJ@Z source_a=yes
+   EQ EQ 0084aae0 o pickany 54 leafref=n reach=n ??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z
+## 008428b0 ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@1JM_NJJ@Z source_a=yes
+   EQ EQ 0084aae0 o pickany 54 leafref=n reach=n ??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z
+## 00843c10 ?FinishAction@CCreatureAction_PlayIntoLoopOutOfAnimation@@UAEXXZ source_a=yes
+   EQ EQ 0057a545 a,b,o pickany 33 leafref=y reach=y ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ
+## 0084bf00 ??0CCreatureAction_LearnExpression@@QAE@ABV0@@Z source_a=yes
+   NEQ NEQ 0084b270 o pickany 30 leafref=n reach=n ??_GCCreatureAction_LearnExpression@@UAEPAXI@Z
+## 0084bfa0 ??0CCreatureAction_Drink@@QAE@ABV0@@Z source_a=yes
+   NEQ NEQ 0084b2b0 o pickany 30 leafref=n reach=n ??_GCCreatureAction_Drink@@UAEPAXI@Z
+## 0087cdf0 ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@AAVCThing@@PBV2@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z source_a=yes
+   EQ EQ 0087e5c0 c pickany 43 leafref=n reach=n ??_GCCreatureAction_InterruptableMidAttackAutoTurn@@UAEPAXI@Z
+## 0087cec0 ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z source_a=yes
+   EQ EQ 0087e5c0 c pickany 43 leafref=n reach=n ??_GCCreatureAction_InterruptableMidAttackAutoTurn@@UAEPAXI@Z
+## 008a8c60 ?EntitySetAsSittingOnFloor@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z source_a=yes
+   NOADDR NOADDR - - pickany 5 leafref=n reach=n ??1CCreatureAction_GetUpFromSitting@@UAE@XZ
+## 008ae2a0 ?Clone@CCreatureAction_SitDown@@UBEPAVCCreatureActionBase@@XZ source_a=yes
+   NEQ NEQ 008ac330 o pickany 30 leafref=n reach=n ??_GCCreatureAction_SitDown@@UAEPAXI@Z
+## 008b8260 ??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0_N@Z source_a=yes
+   NOADDR NOADDR - - pickany 30 leafref=n reach=n ??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z
+## 008b8310 ??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z source_a=yes
+   NOADDR NOADDR - - pickany 30 leafref=n reach=n ??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z
+## 0092da20 ?Update@CAIStateGroup_MinionSleep@@UAEXXZ source_a=yes
+   NOADDR NOADDR - - pickany 44 leafref=n reach=n ??1CCreatureAction_GetInBed@@UAE@XZ
+   NOADDR NOADDR - - pickany 5 leafref=n reach=n ??1CCreatureAction_SheatheWeapons@@UAE@XZ
+   NOADDR NOADDR - - pickany 22 leafref=n reach=n ??1CCreatureAction_GetOutOfBed@@UAE@XZ
+   NOADDR NOADDR - - pickany 5 leafref=n reach=n ??1CCreatureAction_UnsheatheWeapons@@UAE@XZ
+   EQ EQ 0092e3e0 o pickany 65 leafref=n reach=n ??_GCCreatureAction_GetInBed@@UAEPAXI@Z
+## 0092e300 ??0CCreatureAction_GetInBed@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCAnimationEntry@@ABVCCharString@@JJ@Z source_a=yes
+   NEQ NEQ 0092e3e0 o pickany 30 leafref=n reach=n ??_GCCreatureAction_GetInBed@@UAEPAXI@Z
+## 0093a5c0 ?Eat@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ source_a=yes
+   NOADDR NOADDR - - pickany 33 leafref=n reach=n ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@XZ
+## 0093a7a0 ?Singsong@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ source_a=yes
+   EQ EQ 0057a545 b,o pickany 33 leafref=n reach=n ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ
+## 0093a8c0 ?Drink@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ source_a=yes
+   NOADDR NOADDR - - pickany 33 leafref=n reach=n ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@XZ
+## 0093b1d0 ?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ source_a=yes
+   NOADDR NOADDR - - pickany 5 leafref=n reach=n ??1CCreatureAction_SheatheWeapons@@UAE@XZ
+## 009689c0 ?LeanOnBar@CAIStateGroup_TavernKeeper@@QAE_NXZ source_a=yes
+   EQ EQ 0057a545 b,o pickany 33 leafref=n reach=n ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ

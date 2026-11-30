@@ -1,0 +1,4 @@
+address	head_fail	new_fail	gone	added	verdict
+006afde0	3	2	FAIL X self   split_unknown    ?GetAirResistance@CTCPhysicsBase@@QAEMXZ   [landed: ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ]		NO_WORSE
+008e5670	7	7			NO_WORSE
+008e5fb0	4	4			NO_WORSE

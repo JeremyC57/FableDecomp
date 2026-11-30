@@ -8251,7 +8251,7 @@ address	symbol	status	leaf_given
 006afcb0	?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	MATCH	GetMapwhoPosition
 006afd30	?IsInterruptable@@YI_NPAUS@@@Z	MATCH	IsPhysicsMeshTypeMesh
 006afd60	?FrameUpdate@CTCPhysicsBase@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
-006afde0	?GetAirResistance@CTCPhysicsBase@@QAEMXZ	MATCH	GetAirResistance
+006afde0	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	MATCH	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
 006afe00	?GetMass@CTCPhysicsBase@@QBEMXZ	MATCH	?GetMass@CTCPhysicsBase@@QBEMXZ
 006afe20	?CalculateRadius@CTCPhysicsBase_Methods@@QAEMXZ	RELOCATION_MATCH	CalculateRadius
 006aff00	?UpdateCollisionGroundIneractions@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	UpdateCollisionGroundIneractions
@@ -15312,10 +15312,10 @@ address	symbol	status	leaf_given
 008e5370	?GetPossibleCollidedWithArea@CTCPhysicsStandard@@MBE?AVC2DBoxI@@XZ	RELOCATION_MATCH	GetPossibleCollidedWithArea
 008e5480	?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	RELOCATION_MATCH	GetOnSurfaceParameters
 008e55e0	?UpdateOnSurface@CTCPhysicsStandard@@QAEXABUCThingVector@@ABVC3DVector@@@Z	RELOCATION_MATCH	UpdateOnSurface
-008e5670	?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	PerformForceUpdates
+008e5670	?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
 008e5750	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@QAE_NPAVCTCPhysicsBase@@@Z	RELOCATION_MATCH	IsCollisionWithThingToCauseResponse
 008e5f00	?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ	RELOCATION_MATCH	PerformForceUpdates
-008e5fb0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	AddToRenderList
+008e5fb0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
 008e6030	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??$?RVCThing@@@?$CFilter_Bind3@
 008e60d0	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	RELOCATION_MATCH	allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
 008e6780	?Initialise@CCreatureAction_CastStrengthMultiStrike@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_CastStrengthMultiStrike

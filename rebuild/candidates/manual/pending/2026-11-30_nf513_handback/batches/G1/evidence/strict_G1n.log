@@ -1,0 +1,12 @@
+addr       parity           behav  name
+006afde0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006afde0   HEADER_POLICY    -      GetAirResistance
+008e5670   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+008e5670   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e5670   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+008e5670   HEADER_POLICY    -      PerformForceUpdates
+008e5fb0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e5fb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e5fb0   HEADER_POLICY    -      AddToRenderList
+
+WINS: 0

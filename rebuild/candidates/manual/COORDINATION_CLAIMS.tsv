@@ -739,5 +739,6 @@ date	account	item	kind	status	note
 2026-11-29	A	HP18 TransferIn on shared headers + owner 0x0040F7E0, GetSubDef family rest + 0x007498E0, CDrawStatUpdates rest + 0x00437920	headers	done	agent HP18, the only agent editing rebuild/include
 2026-11-30	A	NF512 0x0049E740 self respell, 0x00CA3EF0 as L1 thin row, 0x00693EF0 identity table	naming	done	agent NF512
 2026-11-30	A	HP19 0x00686240 TransferIn copy, 0x0057D8BE LowerBound + binder, 0x0043B570 + implicit dtor rows	headers	done	agent HP19, the only agent editing rebuild/include
-2026-11-30	A	NF513 CCreatureAction destructor-family census, r449d NEQ count, 0x006AFDE0 GetAirResistance respell	naming	claimed	agent NF513
+2026-11-30	A	NF513 CCreatureAction destructor-family census, r449d NEQ count, 0x006AFDE0 GetAirResistance respell	naming	done	agent NF513
 2026-11-30	A	HP20 11-drawer DeleteData table, first two drawers on headers, 0x0056FAD7 LowerBound	headers	claimed	agent HP20, the only agent editing rebuild/include
+2026-11-30	A	NF514 seven CCreatureActionBase stand-in slots, 0x004437C0 DeleteData self, AddToRenderList identity table	naming	claimed	agent NF514

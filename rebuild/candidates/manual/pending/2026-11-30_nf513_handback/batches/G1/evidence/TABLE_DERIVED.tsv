@@ -1,0 +1,8 @@
+address	verdict	symbol	target	other_witnesses
+008e5670	GONE	?GetAirResistance@CTCPhysicsBase@@QAEMXZ	006afde0	
+008e5670	sidecar	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006b0210	00846090
+008e5670	sidecar	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	0040ed10
+008e5670	add	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	
+008e5670	sidecar	?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	0063ab10	00880220
+008e5670	sidecar	?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ	006af620	007233b0
+008e5fb0	add	?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	

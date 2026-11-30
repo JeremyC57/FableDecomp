@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?GetAirResistance@CTCPhysicsBase@@QAEMXZ -> ?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	008e5670	NF513 G1: the binder now references the PDB spelling (self respell unit 0x006AFDE0)

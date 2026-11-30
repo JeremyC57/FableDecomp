@@ -694,3 +694,15 @@ opt-ins; agree_pdb 31,903 -> 31,906.
 - **Today:** 3 sets 193, 2 sets 22,201, 1 set 9,538 (FableWin 6,373, Ego_d 3,164, Ego_r 1); 4,845 one-set rows have no other-row witness.
 - **Records:** CLAUDE.md, EXTRA_RULES.md and BRIEF_NF_BATCH.md carry the sentence. RHP15-1 / R509-2 are withdrawn, and the audit is
   closed.
+
+**NF513 landed** (2026-11-30; `batches/2026-11-30_landing_nf513_g1/`, rulings R513-1..3): 3 rows; agree_pdb stays 31,932.
+- **G1:** 0x006AFDE0's self and its binders 0x008E5670 / 0x008E5FB0 are respelled to the const PDB `GetAirResistance`, so 0x006AFDE0
+  narrows to T1. 0x00724010 needs a CTCPhysicsBase.h opt-in (HP21).
+- **CENSUS_CCA.tsv:** the CCreatureAction family's seven stand-in base slots come first (R513-3), and SitDown's class is settled by its
+  construction link (R513-1).
+- **R449D_NEQ.tsv:** teaching r449d the NPlayerGui mapping would make 10 of the 68 flipping rows R502-2 holds (24 leaf-referenced NEQ
+  copies). It is filed; the tools commit waits for a gap between header agents.
+- **NF514 launched** (beside HP20):
+  1. the seven base slots;
+  2. 0x004437C0's DeleteData self;
+  3. the AddToRenderList identity table.

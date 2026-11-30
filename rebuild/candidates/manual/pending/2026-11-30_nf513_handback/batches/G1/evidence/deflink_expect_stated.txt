@@ -1,0 +1,9 @@
+G1 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: HEAD objects of 0x006AFDE0, 0x008E5670, 0x008E5FB0 + the binder 0x00724010 (HEAD, unchanged; it binds the stand-in
+CTCPhysicsStandard spelling). New set: new objects of the three unit rows + the same 0x00724010 object.
+No landed row's // Leaf: is ?GetAirResistance@CTCPhysicsBase@@QBEMXZ (grep 0), so no other definer joins.
+Expected: HEAD duplicates 0, ?GetAirResistance@CTCPhysicsBase@@QAEMXZ resolved (the self, 2 refs); new duplicates 0,
+?GetAirResistance@CTCPhysicsBase@@QBEMXZ resolved (2 refs), the old QAE spelling gone; ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ
+unresolved on both sides (HEAD debt, F513-1).
+Plant: a second copy of the new self object (1 strong external definition: the self, non-COMDAT .text) -> duplicates 0 -> 1, on
+?GetAirResistance@CTCPhysicsBase@@QBEMXZ.

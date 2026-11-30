@@ -1,0 +1,4 @@
+# leaf ?Singsong@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+EQ	EQ	0057a545	b,o	pickany	33	33	n	n	??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ
