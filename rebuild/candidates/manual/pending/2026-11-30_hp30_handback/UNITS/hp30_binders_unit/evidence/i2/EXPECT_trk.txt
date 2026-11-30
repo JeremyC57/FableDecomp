@@ -1,0 +1,7 @@
+Tracker expectation (stated before the run; base30 = HEAD tree at run time v spec_all.json = binders + 0x0043B570, catalog lines first):
+- 0x00443190 / 0x004431F0 / 0x00443220 / 0x00443C50 / 0x00443CA0: self stand-in -> the PDB spelling (agree_pdb, or a narrowing where
+  the sibling stand-ins 0x004431C0 / 0x00443BD0 / 0x00443C10 share the target's family); 0x0043B570 unchanged (same self, same relpairs).
+- 0x004407B0: spelling count narrows (the binders' ?clear@?$_List_base@UCListEntry / ?clear@CStringRecordList pairs gone; 0x004431C0's
+  CListEntry pair stays: not closed). 0x0043FD80: narrows / may close (??1CPodListB, ??1CPodList@N_0043fd80 gone). 0x0043FD40 unchanged
+  agree_std. 0 NEW_SPLIT; agree_pdb +5 at most.
+Rerun (stated first): slot pairs of 0x0043B570 (unchanged HEAD v new, slots_obj) added to its relpairs both sides; expected: 0x0043CB60 / 0x00444F20 no longer change; everything else as the first run.

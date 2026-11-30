@@ -1,0 +1,7 @@
+## set 0: 13 objects, duplicates 1 
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444dd0.obj 00444d90.obj;
+## set 1: 14 objects, duplicates 2 
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444dd0.obj 00444d90.obj;
+  DUP ?EmitCStatBarDestructor@?A0x7640de06@@YAXPAVCStatBar@NPlayerGui@@@Z plant_00443190.obj 00443190.obj;
+## added by set 1: 1
+  NEWDUP ?EmitCStatBarDestructor@?A0x7640de06@@YAXPAVCStatBar@NPlayerGui@@@Z plant_00443190.obj 00443190.obj;

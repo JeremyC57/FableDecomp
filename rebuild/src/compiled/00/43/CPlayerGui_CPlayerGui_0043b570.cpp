@@ -64,6 +64,14 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
+// HP30 (2026-11-30, R523-1 / RHP27-1): the four stat bars are their shared-header classes (CStatBar / CCrimeStatBar / CMultiStatBar /
+//   CAutoPickupBar) with the implicit destructors retail inlines, so the CCountedPointer DeleteData copies 0x00444D90 / 0x00444DD0 /
+//   0x00444E10 / 0x00444E50 inline them as retail; the list bases 0x0043FD40 / 0x0043FD80 stay out of line (declared only, RHP26-3).
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_IMPLICIT_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CCRIMESTATBAR_IMPLICIT_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_IMPLICIT_DTOR
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CPlayerGui.h"
@@ -108,7 +116,12 @@ enum EEngine2DLayer;
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_HP27_DECLS
 #include "engine/NPlayerGui_CDrawHighlightingTargetingCursor.h"
 // HP25: retail calls the list<long> base destructor out of line (0x0042AB73, from ~CDrawQuestInfo 0x00443D70); declared only (RHP23-2).
+#include "engine/NPlayerGui_CCrimeStatBar.h"                  // HP30: the stat bars from their headers (ctors 0x0065431D / 0x00654392 /
+#include "engine/NPlayerGui_CMultiStatBar.h"                  //   0x006543AF / 0x006543FF)
+#include "engine/NPlayerGui_CAutoPickupBar.h"
 template<> std::_List_base<long, std::allocator<long> >::~_List_base();
+template<> std::_List_base<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate> >::~_List_base();   // 0x0043FD40
+template<> std::_List_base<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup> >::~_List_base();   // 0x0043FD80
 // HP23: the queue's deque destructor is retail's out-of-line 0x004432B0 (landed on its own fitted model, 150 bytes); declaring the explicit
 // specialization (the landed `template<> ...::~_List_base();` form) keeps this TU from emitting a second copy from the shared STLport body
 // (154 bytes, NEQ: its __destroy_aux call is not retail's fastcall form). The call names the same symbol either way.
@@ -126,10 +139,6 @@ namespace NPlayerGui {
 class CScriptScreenText { public: unsigned char _body[0x18]; };          // Text, VPos, Colour, FontName, FrameAdded
 class CScreenMessage { public: unsigned char _body[0x10]; };             // Text, FramesToShowFor, NumberOfCharactersShowing, LinesInText
 // Stat bars (ctor ??0<bar>@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z; sizes from the `new` here).
-class CStatBar { public: CStatBar(const CPlayerGuiDef& def); unsigned char _body[0x68]; };                // 0x0065431D
-class CCrimeStatBar { public: CCrimeStatBar(const CPlayerGuiDef& def); unsigned char _body[0x70]; };      // 0x00654392
-class CMultiStatBar { public: CMultiStatBar(const CPlayerGuiDef& def); unsigned char _body[0x84]; };      // 0x006543AF
-class CAutoPickupBar { public: CAutoPickupBar(const CPlayerGuiDef& def); unsigned char _body[0x7c]; };    // 0x006543FF
 // Illustrators: ??0<draw>@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@...@std@@@Z, sizes from the `new` here.
 class CDrawCombatMultiplier : public CDrawBase { public: CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E2A6
 class CDrawSpiritsHealth : public CDrawBase { public: CDrawSpiritsHealth(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D2A9

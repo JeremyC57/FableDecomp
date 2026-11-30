@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+00443190	ACCEPT	??1CRecordWithEntryList@@QAE@XZ	??1CStatBar@NPlayerGui@@QAE@XZ	HP30 item 2 (R523-1): the implicit ~CStatBar from engine/NPlayerGui_CStatBar.h (NF523's _IMPLICIT_DTOR opt-in), anonymous-namespace emission harness; RELOCATION_MATCH 38 both sides, leaf raw-equal (built sha1 equal); FableWin ??1CStatBar@NPlayerGui@@QAE@XZ
+004431f0	ACCEPT	??1CRecordWithTwoLists@@QAE@XZ	??1CMultiStatBar@NPlayerGui@@QAE@XZ	HP30 item 2: the implicit ~CMultiStatBar (CStatBar + CMultiStatBar _IMPLICIT_DTOR, _List_base<CStatUpdate> dtor declared only, RHP26-3); RELOCATION_MATCH 46 both, leaf raw-equal; Ego_r + FableWin
+00443220	ACCEPT	??1CDerived_00443220@@QAE@XZ	??1CAutoPickupBar@NPlayerGui@@QAE@XZ	HP30 item 2: the implicit ~CAutoPickupBar (engine/NPlayerGui_CAutoPickupBar.h, _List_base<CAutoPickup> dtor declared only); RELOCATION_MATCH 46 both, leaf raw-equal; Ego_r + FableWin
+00443c50	ACCEPT	??_GCRecordWithTwoLists@@QAEPAXI@Z	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z	HP30 item 2: scalar deleting dtor of the header CMultiStatBar (`delete p` harness); RELOCATION_MATCH 67 both, leaf raw-equal; Ego_r + FableWin
+00443ca0	ACCEPT	??_GCRecordWithTwoListsB@@QAEPAXI@Z	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z	HP30 item 2: scalar deleting dtor of the header CAutoPickupBar; RELOCATION_MATCH 67 both, leaf raw-equal; Ego_r + FableWin

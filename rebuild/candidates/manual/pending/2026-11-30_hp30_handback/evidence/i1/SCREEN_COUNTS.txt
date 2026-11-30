@@ -1,0 +1,12 @@
+pairs 240
+opt-in	161
+yes	56
+no	12
+inconclusive	9
+nocompile	1
+no@screen	1
+
+opt-in by macro kind (own = a macro this header tests; base = only macros other headers test)
+base	100
+base+own	51
+own	10

@@ -1,0 +1,2 @@
+TABLE_CHANGES (HEAD 66049a7e76): {'delete': 3} misses 0 multi-target before 21 after 21 new [] 
+HAND_TABLE_CHANGES (HEAD 66049a7e76): {'rewitness': 1} misses 0 multi-target before 21 after 21 new [] 

@@ -1,0 +1,2 @@
+tag	line	address	column	action
+nf432	3552	0x0043B570	4	list only (reason column: "0x0043B570 CDrawNPCName swapped slots (CTOR without VSLOTS: one macro)"); the unit does not touch the drawer slots (VSLOTS already defined at HEAD); pull and restore unchanged (R505-1)

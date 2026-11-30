@@ -196,6 +196,8 @@ address	set	witnessed_by_other_row	symbol
 00443080	fablewin	n	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z
 004430f0	fablewin	n	??_GCDrawNPCName@NPlayerGui@@QAEPAXI@Z
 00443140	fablewin	y	??1CDraw2DText@NPlayerGui@@QAE@XZ
+00443190	fablewin	n	??1CStatBar@NPlayerGui@@QAE@XZ
+004431f0	fablewin	n	??1CMultiStatBar@NPlayerGui@@QAE@XZ
 004432b0	fablewin	y	??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ
 00443580	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@SIXPAX@Z
 00443600	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@SIXPAX@Z
@@ -210,6 +212,8 @@ address	set	witnessed_by_other_row	symbol
 00443a60	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@SIXPAX@Z
 00443b00	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z
 00443bb0	fablewin	n	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
+00443c50	fablewin	n	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z
+00443ca0	fablewin	n	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z
 00444130	fablewin	y	?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z
 004441a0	fablewin	y	?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z
 00444210	fablewin	y	?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z

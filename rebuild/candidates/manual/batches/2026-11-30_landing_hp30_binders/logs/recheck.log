@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00443190   RELOCATION_MATCH PASS   StdList_Dtor_00443190
+004431f0   RELOCATION_MATCH PASS   Dtor_Catch_0047e8ccBase_004431f0
+00443220   WARN STANDIN_LEAF ??1CAutoPickupBar@NPlayerGui@@QAE@XZ (catalog CDerived_00443220::~CDerived_00443220; names another function)
+00443220   RELOCATION_MATCH PASS   ~CDerived_00443220
+00443c50   WARN STANDIN_LEAF ??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z (catalog CRecordWithTwoLists::`scalar deleting destructor'; names another function)
+00443c50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00443ca0   WARN STANDIN_LEAF ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z (catalog CRecordWithTwoListsB::`scalar deleting destructor'; names another function)
+00443ca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00443190 RELOCATION_MATCH _global::??1CStatBar@NPlayerGui@@QAE@XZ
+  004431f0 RELOCATION_MATCH _global::??1CMultiStatBar@NPlayerGui@@QAE@XZ
+  00443220 RELOCATION_MATCH CDerived_00443220::??1CAutoPickupBar@NPlayerGui@@QAE@XZ
+  00443c50 RELOCATION_MATCH _global::??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z
+  00443ca0 RELOCATION_MATCH _global::??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z

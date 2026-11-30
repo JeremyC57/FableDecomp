@@ -152,7 +152,6 @@ _helper_5b155a	0042a8bd	0042b44a
 @CActiveFile_Helper_0043f230@4	0043f230	0043fcd0
 ?Release@T@@QAEXPAX0@Z	0043f510	0043fdc0
 ?CActiveFile_Base_OnReadFinished@@YIXPAUCActiveFile@@@Z	00440730	00441670
-?clear@CStringRecordList@@QAEXXZ	004407b0	00443220
 ?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ	004407b0	00443bd0
 ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	004440c0
 ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	00444590
@@ -7487,8 +7486,7 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ	0064a32e	004383d0
 ?ClearGui@CPlayerGui@@QAEXXZ	00438230	00438400
 ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	00443140
-?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ	004407b0	00443190
-??1CPodListB@@QAE@XZ	0043fd80	00443ca0
+?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ	004407b0	004431c0
 ?LowerBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z	00447c80	00445bd0
 ?UpperBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z	00447ce0	00445bd0
 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	004498c0	00449b20
@@ -15674,7 +15672,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CActionFollowCreature_Destruct@@YIXPAX@Z	0099a300	009054a0
 ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	00441cb0	00442da0
 ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	00441ee0	00442f00
-??1CPodList@N_0043fd80@@QAE@XZ	0043fd80	00443220
 ?RealDtor@CPlayerManager@@QAEXXZ	0044a140	0044c030
 ?real_dtor@CHeroMarriageDef@@QAEXXZ	0044f81a	0044f7fe
 @CTattooDef_dtor@4	0044fa6d	0044fa51

@@ -1315,3 +1315,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - PDB / RTTI shows slot 0 is a virtual destructor;
     - the slot reader reads slot 0 as the namespaced `??_E`;
     - no other table line of the row reads NOT_REPRODUCED.
+- **HP30 (2026-11-30; coordinator via the advisor):**
+  - **RHP30-1:** a header opt-in a naming agent proposed lands in R523-2's shape, after the coordinator's own includer proof.
+  - **RHP30-2:** a row's self-contained HEAD test that copies the old models stays as debt; the lane cannot run tests. Before landing,
+    grep: a test that includes its row's source must land with the row.
+  - **RHP30-3:** header_lane pairs whose member is declared under any existing opt-in (161), or unconditionally (56), are naming-lane
+    work.
+    - A base-class macro switches the whole base branch for a TU, so probe one row per macro with VC7.1 before batching the group.
+    - HP30's clang screen classifies; the VC7.1 probe decides.
+  - **Owner, 2026-11-30, naming first:** HP30's slot went to a second naming agent, NF526. Header items are queued in
+    `naming/HEADER_QUEUE.tsv` and run as one header round when the list is worth it.

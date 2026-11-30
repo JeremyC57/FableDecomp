@@ -1,0 +1,21 @@
+graded False ??_GCRecordWithTwoListsB@@QAEPAXI@Z -> ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 67 67
+DEF ??1?$_List_base@UCListEntry@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@UCListEntry@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CAutoPickupBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CRecordWithTwoListsB@@QAE@XZ pickany/code -> -
+DEF ??1CStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCRecordWithTwoListsB@@QAEPAXI@Z pickany/code -> -
+DEF ?DeleteCRecordWithTwoListsB@@YAXPAVCRecordWithTwoListsB@@@Z strong/code -> -
+DEF ?EmitCAutoPickupBarDeletingDestructor@?A0x71798d6d@@YAXPAVCAutoPickupBar@NPlayerGui@@@Z - -> strong/code
+DEF ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z - -> pickany/code
+UND ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ - new
+UND ??1CPodListB@@QAE@XZ head -
+UND ?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ head -
+UND ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ - new

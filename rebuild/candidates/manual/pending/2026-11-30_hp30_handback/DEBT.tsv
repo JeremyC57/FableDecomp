@@ -1,0 +1,3 @@
+address	debt	note
+00444d90	?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z strong duplicate with 0x00444DD0	HEAD debt (NF523 recorded); unchanged by HP30 (link HEAD 2 -> new 1, this one stays)
+0043b570	strict WARN SHARED_HEADER_AVAILABLE x13 (row-local drawer models)	HEAD 17 -> new 13 (the four stat bars gone): not worse

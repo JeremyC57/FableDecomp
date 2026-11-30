@@ -1,0 +1,6 @@
+address	catalog_name	module	note
+00443190	NPlayerGui::CStatBar::~CStatBar	NPlayerGui::CStatBar	was StdList_Dtor_00443190 / _global (auto-re-candidates name + functions.tsv module)
+004431f0	NPlayerGui::CMultiStatBar::~CMultiStatBar	NPlayerGui::CMultiStatBar	was Dtor_Catch_0047e8ccBase_004431f0 / _global
+00443220	NPlayerGui::CAutoPickupBar::~CAutoPickupBar	NPlayerGui::CAutoPickupBar	was CDerived_00443220::~CDerived_00443220 / CDerived_00443220
+00443c50	NPlayerGui::CMultiStatBar::`scalar deleting destructor'	NPlayerGui::CMultiStatBar	was CRecordWithTwoLists::`scalar deleting destructor' / CRecordWithTwoLists
+00443ca0	NPlayerGui::CAutoPickupBar::`scalar deleting destructor'	NPlayerGui::CAutoPickupBar	was CRecordWithTwoListsB::`scalar deleting destructor' / CRecordWithTwoListsB

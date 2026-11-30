@@ -211795,7 +211795,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443220'
-        Module = 'CDerived_00443220'
+        Module = 'NPlayerGui::CAutoPickupBar'
         Source = '00/44/CDerived00443220_CDerived00443220_00443220.cpp'
         TestSource = '00/44/CDerived00443220_CDerived00443220_00443220_test.cpp'
         PassPattern = '00443220_TEST PASS'
@@ -260296,7 +260296,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443190'
-        Module = '_global'
+        Module = 'NPlayerGui::CStatBar'
         Source = '00/44/CRecordWithEntryList_CRecordWithEntryList_00443190.cpp'
         TestSource = '00/44/CRecordWithEntryList_CRecordWithEntryList_00443190_test.cpp'
         PassPattern = '00443190_TEST PASS'
@@ -260310,21 +260310,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004431f0'
-        Module = '_global'
+        Module = 'NPlayerGui::CMultiStatBar'
         Source = '00/44/CRecordWithTwoLists_CRecordWithTwoLists_004431f0.cpp'
         TestSource = '00/44/CRecordWithTwoLists_CRecordWithTwoLists_004431f0_test.cpp'
         PassPattern = '004431f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00443c50'
-        Module = '_global'
+        Module = 'NPlayerGui::CMultiStatBar'
         Source = '00/44/CRecordWithTwoLists_scalardeletingdestructor_00443c50.cpp'
         TestSource = '00/44/CRecordWithTwoLists_scalardeletingdestructor_00443c50_test.cpp'
         PassPattern = '00443c50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00443ca0'
-        Module = '_global'
+        Module = 'NPlayerGui::CAutoPickupBar'
         Source = '00/44/CRecordWithTwoListsB_scalardeletingdestructor_00443ca0.cpp'
         TestSource = '00/44/CRecordWithTwoListsB_scalardeletingdestructor_00443ca0_test.cpp'
         PassPattern = '00443ca0_TEST PASS'

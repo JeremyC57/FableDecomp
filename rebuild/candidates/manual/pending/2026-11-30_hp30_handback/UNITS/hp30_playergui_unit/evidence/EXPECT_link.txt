@@ -1,0 +1,9 @@
+Definer link expectation (stated before the run, R504-8 / RHP8-6), HEAD ad0345b2c6:
+- set = HEAD objects of the siblings 0x004431C0 / 0x00443BD0 / 0x00443C10 and the four DeleteData rows 0x00444D90 / DD0 / E10 / E50 (both sides)
+  + HEAD v new objects of 0x0043B570 and the five binders.
+- HEAD: duplicates may include the stand-in strong symbols the binders and 0x004431C0 share (??1CRecordWithEntryList if strong, the global
+  emission helpers DestroyRecordWithEntryList ...); new: those binder-side duplicates GONE, 0 added. The new binders define only pick-any
+  ??1 / ??_G stat-bar COMDATs (shared with 0x0043B570's new copies and the DeleteData rows: pick-any, no duplicate) and one
+  anonymous-namespace harness each (distinct ?A0x hash per TU).
+- control (+ a byte copy of the new 0x00443190 object): exactly 1 added, the harness ?EmitCStatBarDestructor@?A0x...@@YAXPAVCStatBar@NPlayerGui@@@Z
+  (HP29's recorded statement miss: a byte copy repeats the anonymous-namespace hash); the ??1CStatBar copy is pick-any (no duplicate).

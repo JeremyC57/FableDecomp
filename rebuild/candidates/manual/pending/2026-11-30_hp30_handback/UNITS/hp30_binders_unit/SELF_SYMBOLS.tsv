@@ -1,0 +1,6 @@
+address	symbol	status	leaf_given
+00443190	??1CStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CStatBar@NPlayerGui@@QAE@XZ
+004431f0	??1CMultiStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CMultiStatBar@NPlayerGui@@QAE@XZ
+00443220	??1CAutoPickupBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CAutoPickupBar@NPlayerGui@@QAE@XZ
+00443c50	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z
+00443ca0	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z

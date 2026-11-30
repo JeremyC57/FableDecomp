@@ -659,10 +659,10 @@ address	symbol	status	leaf_given
 00442350	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@
 00442610	??1CMiniMapDisplay@@UAE@XZ	RELOCATION_MATCH	??1CMiniMapDisplay
 004426e0	?ScalarDeletingDestructor@CMiniMapDisplay@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
-00443190	??1CRecordWithEntryList@@QAE@XZ	RELOCATION_MATCH	??1CRecordWithEntryList
+00443190	??1CStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CStatBar@NPlayerGui@@QAE@XZ
 004431c0	??1CRecordWithEntryList@@QAE@XZ	RELOCATION_MATCH	??1CRecordWithEntryList
-004431f0	??1CRecordWithTwoLists@@QAE@XZ	RELOCATION_MATCH	??1CRecordWithTwoLists
-00443220	??1CDerived_00443220@@QAE@XZ	RELOCATION_MATCH	??1CDerived_00443220
+004431f0	??1CMultiStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CMultiStatBar@NPlayerGui@@QAE@XZ
+00443220	??1CAutoPickupBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CAutoPickupBar@NPlayerGui@@QAE@XZ
 00443290	??1list_T_00443290@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00443290@std@@
 004432b0	??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$deque@U?$pair@VCCharString@@J@std@@
 00443350	?DeleteRecordWithThreeVectors@@YIXPAVCRecordWithThreeVectors@@@Z	RELOCATION_MATCH	DeleteRecordWithThreeVectors
@@ -28258,8 +28258,8 @@ address	symbol	status	leaf_given
 00c6f300	?ClearFilterHistory@CSalRenderPanDelayMMX@@UAEXXZ	MATCH	?ClearFilterHistory@CSalRenderPanDelayMMX@@UAEXXZ
 00c6f3e0	?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z	RELOCATION_MATCH	?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z
 00c6cf40	?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z	RELOCATION_MATCH	?UpdateFilters@CSalRenderPanDelay@@AAEX_N@Z
-00443c50	??_GCRecordWithTwoLists@@QAEPAXI@Z	RELOCATION_MATCH	??_GCRecordWithTwoLists@@QAEPAXI@Z
-00443ca0	??_GCRecordWithTwoListsB@@QAEPAXI@Z	RELOCATION_MATCH	??_GCRecordWithTwoListsB@@QAEPAXI@Z
+00443c50	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z
+00443ca0	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z
 00c6ebe0	?UpdateFilters@CSalRenderDisable@@AAEX_N@Z	RELOCATION_MATCH	?UpdateFilters@CSalRenderDisable@@AAEX_N@Z
 00c6ec50	?SetGain@CSalRenderDisable@@UAEXMPBM_N@Z	RELOCATION_MATCH	?SetGain@CSalRenderDisable@@UAEXMPBM_N@Z
 00c6ec80	?SetPosition@CSalRenderDisable@@UAEXMMMMPBM_N1@Z	RELOCATION_MATCH	?SetPosition@CSalRenderDisable@@UAEXMMMMPBM_N1@Z

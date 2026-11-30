@@ -1,0 +1,10 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0043fd80	split_unknown	agree_std	3	1	unit:00443220,unit:00443ca0	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ (00444e50,self)
+SPLIT_NARROWED	004407b0	split_unknown	split_unknown	4	3	unit:00443190,unit:004431f0,unit:00443220,unit:00443c50,unit:00443ca0	?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ (00443bd0) || ?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ (004431c0) || ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ (00444d90,self)
+CHANGED	00443190	standin	agree_pdb	1	1	unit:00443190	??1CStatBar@NPlayerGui@@QAE@XZ (self)
+CHANGED	004431c0	standin	agree_unverified	1	1	-	??1CRecordWithEntryList@@QAE@XZ (self)
+CHANGED	004431f0	agree_unverified	agree_pdb	1	1	unit:004431f0	??1CMultiStatBar@NPlayerGui@@QAE@XZ (self)
+CHANGED	00443220	standin	agree_pdb	1	1	unit:00443220	??1CAutoPickupBar@NPlayerGui@@QAE@XZ (self)
+CHANGED	00443c50	agree_std	agree_pdb	1	1	unit:00443c50	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z (self)
+CHANGED	00443ca0	agree_std	agree_pdb	1	1	unit:00443ca0	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z (self)
+CHANGED	013b8788	agree_unverified	agree_unverified	1	1	unit:0043b570	?GUI_FONT_NAME@?A0xd0804183@@3VCCharString@@A (0043b570,0121a330)

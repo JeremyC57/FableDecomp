@@ -1,0 +1,27 @@
+graded True ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+leaf_raw_equal True leaf_masked_equal True 3661 3661
+DEF ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CAutoPickupBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CCrimeStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CMultiStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCStatBar@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z - -> pickany/code
+UND ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ - new
+UND ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - new
+UND ??1CStatBase@NPlayerGui@@QAE@XZ - new
+UND ?GUI_FONT_NAME@?A0x4533b417@@3VCCharString@@A head -
+UND ?GUI_FONT_NAME@?A0x94569e5d@@3VCCharString@@A - new
+UND ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ - new
+BODY_DIFF ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z 8 60
+BODY_DIFF ?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z 8 52
+BODY_DIFF ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z 8 60
+BODY_DIFF ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z 8 52

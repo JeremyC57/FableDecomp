@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ	004407b0	004431c0	R522-6/8, witnessed outside the run: 0x00443190 (old witness) now binds the PDB ?clear@?$_List_base@VCChangeText..@QAEXXZ (table line under witness 0x00444D90); the landed sibling 0x004431C0 HEAD object still emits the old spelling as UND (llvm-nm). Target 0x004407B0 for that witness is inferred from retail byte identity of 0x004431C0 and 0x00443190 plus the UND, not graded

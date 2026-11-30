@@ -1,0 +1,9 @@
+address	item	verdict	where
+00443190	2	GATED (own unit)	UNITS/hp30_binders_unit
+004431f0	2	GATED (own unit)	UNITS/hp30_binders_unit
+00443220	2	GATED (own unit)	UNITS/hp30_binders_unit
+00443c50	2	GATED (own unit)	UNITS/hp30_binders_unit
+00443ca0	2	GATED (own unit)	UNITS/hp30_binders_unit
+0043b570	2	GATED (own unit; lands with HEADERS.diff: the CCrimeStatBar opt-in)	UNITS/hp30_playergui_unit
+0045951b	1	FALSE PAIR: not a Transfer respell; the row is ??_GCThingPhysicalSwitchDef (slot 0); the defect is witness 0x00454F7C's row-local slot order	evidence/i1/0045951B_SLOT_ORDER.md
+00436560	3	NOT STARTED (context); plan in NOTES.md	-

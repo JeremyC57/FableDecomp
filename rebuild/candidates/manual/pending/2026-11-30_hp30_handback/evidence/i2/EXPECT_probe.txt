@@ -1,0 +1,6 @@
+Stated before the probe run (HP30, HEAD ad0345b2c6):
+- binders (no header edit, landed opt-ins only): grade_src RELOCATION_MATCH 0x00443190 38 B, 0x004431F0 46, 0x00443220 46, 0x00443C50 67, 0x00443CA0 67
+  (NF523 probe2 read the same bodies EQ as pick-any copies).
+- 0x0043B570 new (overlay: the CCrimeStatBar opt-in): leaf RELOCATION_MATCH 3661 B, raw-equal to HEAD's leaf.
+- pk_all 0x0043B570: HEAD the four DeleteData copies NEQ (8 v 52/52/60/60); new the four EQ, the gained ??1CStatBar / ??1CCrimeStatBar /
+  ??1CMultiStatBar / ??1CAutoPickupBar / ??_G copies EQ at their addrs (addrs_i2.tsv), no other copy changes verdict.

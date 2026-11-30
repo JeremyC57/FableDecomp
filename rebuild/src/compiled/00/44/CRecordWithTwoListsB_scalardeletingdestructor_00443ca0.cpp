@@ -1,54 +1,20 @@
-// CRecordWithTwoListsB::`scalar deleting destructor'(unsigned int flags) -- implicit destructor of the 0x00443190 record family, then free the object when bit 0 is set
-// Leaf: ??_GCRecordWithTwoListsB@@QAEPAXI@Z
-// Retail: Fable.exe @ 0x00443CA0, 67 bytes, `ret 4`; no code or data references (orphaned COMDAT). Catalog label
-// CEngineSubPrimitiveText::`scalar_deleting_destructor' is wrong: the body is the inlined implicit destructor of the
-// two-list record (as 0x004431F0): the +0x68 list through its out-of-line destructor (0x0043FD80), the CWideString-entry
-// list at +0x64 (out-of-line clear 0x004407B0, `if (sentinel) free(sentinel)`), the base destructor 0x00442280; then
-// `if (flags & 1) operator delete(this)` (0x00BFE9BC). the 0x00443C50 twin uses POD-list destructor 0x0043FD40; class names are behavioural, the real ones are not
-// recoverable from the bytes.
-// Layout: base 0x64 bytes, list<entry> sentinel +0x64 (entry = 16 bytes + CWideString), second list +0x68.
-// Shape: non-virtual destructor; the `delete p` helper makes VC7.1 emit ??_G.
-// Naming (NF451, 2026-11-25; r450b done through the shared header): this record derives from NPlayerGui::CStatBase
-//   (engine/NPlayerGui_CStatBase.h, add-only no-containers view: +0x00..+0x30, the vptr and the scalar members), so the implicit
-//   base-destructor call names 0x00442280 ??1CStatBase@NPlayerGui@@QAE@XZ (FableWin.pdb only, r449c best guess); was ??1CRecordBase@@QAE@XZ.
-//   The derived model pads +0x30..+0x64 itself (the base's two STLport vectors +0x30/+0x3C, left out of the view, and the
-//   derived scalar members).
+// NPlayerGui::CAutoPickupBar scalar deleting destructor -- the inline implicit ~CAutoPickupBar, then operator delete when bit 0 of the flag is set
+// Leaf: ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00443CA0, 67 bytes, no code reference (a stat-bar COMDAT the PlayerGui TU keeps).
+// Identity: Ego_r.pdb / FableWin.pdb ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z.
+// Shape (HP30, 2026-11-30, R523-1): the class from its shared header with the implicit-destructor opt-in(s) NF523 added; the compiler
+//   emits the scalar deleting destructor as a pick-any COMDAT from the harness below (an emission helper in an anonymous namespace, not a retail function).
+// Callees: ~_List_base<CAutoPickupBar::CAutoPickup> 0x0043FD80, _List_base<CChangeText>::clear 0x004407B0, free 0x00BFEA14, ~CStatBase 0x00442280, operator delete 0x00BFE9BC.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
-#define FABLE_RETAIL_NPLAYERGUI_CSTATBASE_NO_CONTAINERS
-#include "engine/NPlayerGui_CStatBase.h"                // ~CStatBase 0x00442280 (FableWin.pdb ??1CStatBase@NPlayerGui@@QAE@XZ)
-#include <stdlib.h>
-class CWideString {
-public:
-    void* PData;
-    ~CWideString();                                      // 0x0099B510
-};
-struct CListEntry {
-    long        Key[4];                                  // +0x00
-    CWideString Name;                                    // +0x10
-};
-namespace std {
-template <class T> struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
-template <class T> class _List_base {
-public:
-    _List_node_base<T>* _M_node;                         // sentinel
-    ~_List_base() { clear(); if (_M_node) free(_M_node); }
-    void clear();                                        // 0x004407B0
-};
-template <class T> class list : public _List_base<T> {};
-}
-class CPodListB {                                        // STLport list of plain nodes
-public:
-    void* _M_node;                                       // sentinel
-    ~CPodListB();                                         // 0x0043FD80
-};
-class CRecordWithTwoListsB : public NPlayerGui::CStatBase {
-public:
-    unsigned char _body[0x64 - 0x30];                    // +0x30 (base vectors, derived scalars)
-    std::list<CListEntry> Entries;                       // +0x64
-    CPodListB              Others;                        // +0x68
-};
-void DeleteCRecordWithTwoListsB(CRecordWithTwoListsB* p)                               // emission helper, not a retail function
-{
-    delete p;
-}
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "fable_string.h"
+#include "engine/CRGBColour.h"
+#include "engine/NPlayerGui_CAutoPickupBar.h"
+namespace std { template<> _List_base<NPlayerGui::CAutoPickupBar::CAutoPickup, allocator<NPlayerGui::CAutoPickupBar::CAutoPickup> >::~_List_base(); }   // 0x0043FD80
+
+namespace { void EmitCAutoPickupBarDeletingDestructor(NPlayerGui::CAutoPickupBar* p) { delete p; } }

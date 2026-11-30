@@ -1,0 +1,7 @@
+# leaf ??1CStatBar@NPlayerGui@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      40 leaf=n reach=n ?EmitCStatBarDestructor@?A0x7640de06@@YAXPAVCStatBar@NPlayerGui@@@Z

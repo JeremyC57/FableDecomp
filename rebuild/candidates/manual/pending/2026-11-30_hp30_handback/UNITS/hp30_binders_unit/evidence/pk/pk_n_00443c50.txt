@@ -1,0 +1,10 @@
+# leaf ??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+EQ        EQ                 00443190 o        pickany     38 leaf=n reach=n ??1CStatBar@NPlayerGui@@QAE@XZ
+EQ        EQ                 004431f0 o        pickany     46 leaf=n reach=n ??1CMultiStatBar@NPlayerGui@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      62 leaf=n reach=n ?EmitCMultiStatBarDeletingDestructor@?A0xa6e340c9@@YAXPAVCMultiStatBar@NPlayerGui@@@Z

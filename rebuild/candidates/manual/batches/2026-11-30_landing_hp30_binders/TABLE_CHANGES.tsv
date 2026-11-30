@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?clear@CStringRecordList@@QAEXXZ	004407b0	00443220	0x00443220's new object binds the PDB clear (table line under witness 0x00444D90); census: the spelling is only in 0x00443220's own HEAD source and its self-contained test (text census of rebuild/src + rebuild/tests); no landed row object emits it after the unit
+delete	??1CPodList@N_0043fd80@@QAE@XZ	0043fd80	00443220	0x00443220's new object binds ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@...@QAE@XZ (table line under witness 0x00444E50); census: only 0x00443220's own source and test
+delete	??1CPodListB@@QAE@XZ	0043fd80	00443ca0	0x00443CA0's new object binds the PDB _List_base<CAutoPickup> dtor (table line under witness 0x00444E50); census: only 0x00443CA0's own source and test
