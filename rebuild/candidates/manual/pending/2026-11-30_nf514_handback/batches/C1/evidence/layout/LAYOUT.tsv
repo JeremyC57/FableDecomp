@@ -1,0 +1,5 @@
+006927d0	NO_DUMP		?	?	eDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF514/batches/C1/evidence/layout/_lay_006927d0_H.cpp:2:39: error: expected expression
+006927e0	NO_DUMP		?	?	eDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF514/batches/C1/evidence/layout/_lay_006927e0_H.cpp:2:39: error: expected expression
+006923a0	NO_DUMP	CCreatureActionBase_Methods	168	?	F514/batches/C1/evidence/layout/_lay_006923a0_N.cpp:49:39: error: unknown type name 'CCreatureActionBase_Methods'; did you mean 'CCreatureActionBase'?
+00692480	NO_DUMP	CCreatureActionBase_Methods	168	?	F514/batches/C1/evidence/layout/_lay_00692480_N.cpp:42:39: error: unknown type name 'CCreatureActionBase_Methods'; did you mean 'CCreatureActionBase'?
+008579d0	SAME	CCombatActionBase	200	200	

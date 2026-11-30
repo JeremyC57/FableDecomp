@@ -42,6 +42,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   (two loop macros + portable twin, dual-path test), owner 0x00C6B490 + Option S thin row, retail_asm; purity.py grades a thin row by its owner's
   helper calls when it keeps its own Retail-asm line. NF494 + HP1 hand-backs are in to land next.
 - **hp3 landed** (16 rows, 3 headers; `batches/2026-11-29_landing_hp3/README.md`): agree_pdb 31,473. bgtree_private held (0x00BF8810 DIFFER, never matched). Running: NF497, NF498. Next: HP4 (brief written: 0x00BF8810, 0x0042D9E0 + duplicates, CVolume.h, friend units, 0x004FE2A0, NF491 lines).
+- **nf514 landed** (`batches/2026-11-30_landing_nf514_c1/README.md`): agree_pdb 31,939. Five CCreatureActionBase slot selves; 0x004437C0 narrowed (R514-1). Running: HP21, NF515 (drawer DeleteData/Reset rows, CCreatureActionBase rest, F514-1 letters).
 - **r449d NPlayerGui mapping live** (tools commit; GOTCHAS): strict now flags local NPlayerGui drawer models (68 rows flip; 10 HOLDS). Recompute cached HEAD strict results.
 - **hp20 landed** (`batches/2026-11-30_landing_hp20_stamina_dtor/README.md`): agree_pdb 31,934. Stamina + STC dtor pairs; 0x00444050 held for HP21 (Health pair). Running: NF514, HP21 (0x00724010 GetAirResistance opt-in, CDrawHealth pair with 0x00444050, CDrawPerceivers pair).
 - **nf513 landed** (`batches/2026-11-30_landing_nf513_g1/README.md`): agree_pdb 31,932. Running: HP20, NF514 (CCreatureActionBase slots, 0x004437C0, AddToRenderList identity).

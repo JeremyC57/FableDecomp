@@ -1,0 +1,9 @@
+D1 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: HEAD object of 0x004437C0 + the HEAD census objects (work/tc_screen2) of every landed row that defines a symbol the unit
+gains and whose Leaf is that symbol or that defines the new self name: 0x0043B570 (DeleteData + ??_G + ??1CDrawStatUpdates copies),
+0x00441B90 (Leaf ??1CDrawStatUpdates), 0x00442CC0 (Leaf ??_GCDrawStatUpdates). New set: the new 0x004437C0 object + the same three.
+(0x00440C40 / 0x00CD2D0B, owners of the two ~vector addresses, have no Leaf on those names and every copy is pick-any EQ: not added.)
+Expected: duplicates HEAD 0 -> new 0 (every DSU symbol the new object defines is pick-any, as are the three others' copies); the HEAD
+stand-in UND ?Cleanup_00441b90@T@@QAEXXZ unresolved at HEAD, gone in new; @OnDie@4 defined at HEAD only.
+Plant: work/plantD1/plant_dd.obj, one STRONG external definition (an explicit specialization, non-COMDAT .text) of
+?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z -> duplicates +1 on that symbol.

@@ -1,0 +1,46 @@
+== HEAD CCreatureActionBase_Methods
+         0 | struct CCreatureActionBase_Methods
+         0 |   class CCreatureActionBase (base)
+         0 |     void * __vftable
+         4 |     unsigned char[4] _pad_0x04
+         8 |     unsigned char[8] PCreature
+        16 |     long TotalTime
+        20 |     long ActionTime
+        24 |     long AnimDelayTime
+        28 |     long FramesRunning
+        32 |     long InterruptionGroupID
+        36 |     long InterruptionPriority
+        40 |     long ActionID
+        44 |     unsigned char[8] PItemRemoved
+        52 |     long Sounds_FirstSound
+        56 |     long Sounds_LastSound
+        60 |     unsigned long PlayingSoundID
+        64 |     float RunningTimeSeconds
+        68 |     float LastRunningTimeSeconds
+        72 |     long StartFrame
+        76 |     long PauseFrame
+        80 |     long PauseTimer
+        84 |     float AnimMovementStep_X
+        88 |     float AnimMovementStep_Y
+        92 |     float AnimMovementStep_Z
+        96 |     _Bool AddedActionAnim
+        97 |     _Bool Finished
+        98 |     _Bool PerformedAction
+        99 |     _Bool Initialised
+       100 |     long NextMovementPosWorldFrame
+       104 |     float NextMovementPos_X
+       108 |     float NextMovementPos_Y
+       112 |     float NextMovementPos_Z
+       116 |     CAnimationEntry * PAnimEntry_Data
+       120 |     CCPPointerInfo * PAnimEntry_Info
+       124 |     CAnimationEntry * PPreceedingPAnimEntry_Data
+       128 |     CCPPointerInfo * PPreceedingPAnimEntry_Info
+       132 |     unsigned char[12] ActionEvents
+       144 |     unsigned char[12] CutSceneEvents
+       156 |     unsigned char[12] DependentThings
+           | [sizeof=168, align=1,
+           |  nvsize=168, nvalign=1]
+
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF514/batches/C1/evidence/layout/_lay_006923a0_N.cpp:49:39: error: unknown type name 'CCreatureActionBase_Methods'; did you mean 'CCreatureActionBase'?

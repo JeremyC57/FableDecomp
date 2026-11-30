@@ -726,4 +726,16 @@ opt-ins; agree_pdb 31,903 -> 31,906.
 - **HP21 launched** (beside NF514):
   1. 0x00724010's GetAirResistance opt-in (F513-1);
   2. the CDrawHealth pair with 0x00444050's copy;
-  3. the CDrawPerceivers pair on a new header. Rank 4 (2DText) waits on NF515's `??1` respell.
+  3. the CDrawPerceivers pair on a new header. Rank 4 (2DText) waits on its `??1` respell. That respell goes to HP22, not NF515,
+     because 2DText has no header (corrected at the NF514 landing).
+
+**NF514 landed** (2026-11-30; `batches/2026-11-30_landing_nf514_{c1,d1}/`, ruling R514-1): 6 rows; agree_pdb 31,934 -> 31,939.
+- **C1:** four CCreatureActionBase slot selves become their PDB members (SetHitDirection, SetHitPosition,
+  GetActionStartRunningTimeSeconds, UpdateActionRunningTime). UpdateActionRunningTime's binder 0x008579D0 moves with it and is its own
+  self. 9 T3 lines close.
+- **D1:** 0x004437C0 becomes DeleteData<CDrawStatUpdates>. This is a narrowing: the address stays split until NF515 respells
+  0x00444590's Reset binding. R514-1 replaces ALL_EQ for a move onto a landed explicit-instantiation form.
+- **0x00692DB0 (F514-2):** its QAE copy is EQ and not leaf-referenced, so it gets a DEBT line. F514-6's two missing function starts get
+  a HOLDS line.
+- **IDENTITY_ADDTORENDERLIST.tsv:** the route for 0x008E5FB0 / 0x008E5F00 is FableWin names behind a new CTCPhysicsStandard.h opt-in.
+  It goes to HP22, which needs two sources for which address gets which name.

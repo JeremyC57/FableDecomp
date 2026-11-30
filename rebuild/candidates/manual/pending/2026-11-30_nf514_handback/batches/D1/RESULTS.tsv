@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004437c0	ACCEPT	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	D1 self respell (HP19 NAME_FIXES): the shared free stand-in -> the PDB template static (Ego_r + FableWin) in the landed 0x00443640 DeleteData form, pick-any (RHP5-9: the three landed copies EQ 23 v 23); objgate NOT_EQ by the form change (R514-1); leaf RELOCATION_MATCH, strict PASS both sides

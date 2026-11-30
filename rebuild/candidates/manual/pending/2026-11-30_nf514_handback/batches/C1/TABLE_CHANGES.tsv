@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ -> ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480	008579d0	NF514 C1: the binder's qualified base call now references the PDB spelling (self respell unit 0x00692480, re-derived from the new object)

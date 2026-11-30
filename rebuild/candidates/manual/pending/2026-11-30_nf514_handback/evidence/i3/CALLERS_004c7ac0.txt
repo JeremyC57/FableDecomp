@@ -1,0 +1,3 @@
+# target 004c7ac0: 18 rel32 sites (E8 call / E9 jmp) in 18 functions
+not_a_vftable_slot	17	004bf9e0,004bfa20,004bfa50,004bfac0,004bfae0,004bfb00,004bfb40,004bfce0,004bfe20,004bffd0,004c00b0,004c0240,00640bb0,00640c40,00640c70,00640ca0,00640cd0
+slot_of_other:NGraphicAppearance::CTCGraphicAppearance	1	004c01e0

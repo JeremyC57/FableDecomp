@@ -1,0 +1,3 @@
+006927d0 CCreatureActionBase::SetHitDirection MATCH
+OK   006927d0 self   agree_pdb        ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z
+NAME_GATE PASS

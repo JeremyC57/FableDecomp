@@ -1,0 +1,23 @@
+## HEAD set (5 objects): 006927d0/work 006927e0/work 006923a0/work 00692480/work 008579d0/work
+duplicates 0
+UNRESOLVED 1 ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ
+DEFINED ?CCreatureActionBase_SetHitDirection@@YGXHHH@Z in 006927d0.obj
+DEFINED ?CCreatureActionBase_SetHitPosition@@YGXHHH@Z in 006927e0.obj
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ in 006923a0.obj
+DEFINED ?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ in 008579d0.obj
+DEFINED ?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ in 00692480.obj
+## new set (5 objects): 006927d0/work 006927e0/work 006923a0/work 00692480/work 008579d0/work
+duplicates 0
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ in 006923a0.obj
+DEFINED ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z in 006927d0.obj
+DEFINED ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z in 006927e0.obj
+DEFINED ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ in 008579d0.obj
+DEFINED ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ in 00692480.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CCreatureActionBase_SetHitDirection@@YGXHHH@Z
+RESOLVED_TO_GONE ?CCreatureActionBase_SetHitPosition@@YGXHHH@Z
+RESOLVED_TO_GONE ?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ
+RESOLVED_TO_GONE ?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ
+RESOLVED_TO_GONE ?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ
+GONE_UNRESOLVED ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ 
+LK_DONE

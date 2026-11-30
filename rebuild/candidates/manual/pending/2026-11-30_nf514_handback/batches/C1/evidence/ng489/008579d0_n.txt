@@ -1,0 +1,24 @@
+008579d0 CCombatActionBase::UpdateActionRunningTime RELOCATION_MATCH
+FAIL 004365b0 +7c    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004c6060 +14f   agree_pdb        ?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ
+OK   004c6170 +188   agree_pdb        ?SetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXJPAXM@Z
+OK   006627f0 +ef    split_fixable    ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z   [landed: ?Convert@TimeConverter@@QAEMH@Z]
+OK   00692480 +195   split_fixable    ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ   [landed: ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ]
+OK   00692940 +12f   agree_pdb        ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ
+OK   00697ae0 +4f    agree_pdb        ?IsUsingScriptedCameraMode@CGameCameraManager@@QBE_NXZ
+OK   008579d0 self   agree_pdb        ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
+OK   00a01b50 +2a    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea70 +166   agree_pdb        __ftol2
+OK   01375550 +a9    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameCameraManager: #include "engine/CGameCameraManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBulletTimeManager: #include "engine/CBulletTimeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL LOCAL_CLASS CTCCameraPoint: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGameCamera: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreaturePointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

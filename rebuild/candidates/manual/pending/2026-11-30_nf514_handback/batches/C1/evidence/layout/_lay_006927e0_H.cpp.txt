@@ -1,0 +1,2 @@
+void __stdcall CCreatureActionBase_SetHitPosition(int arg0, int arg1, int arg2) {}
+typedef char z488_layout_probe[sizeof()];

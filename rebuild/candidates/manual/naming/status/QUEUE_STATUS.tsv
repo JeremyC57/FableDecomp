@@ -10662,7 +10662,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13502	nf323	008422e0	?PerformAction@CCreatureAction_ShowFear@@UAEXXZ	closed	
 13503	nf323	0062d7b0	?PerformAction@CCreatureAction_StartSneaking@@UAEXXZ	closed	
 13504	nf323	00842250	?PerformAction@CCreatureAction_YellOverHere@@UAEXXZ	closed	
-13505	nf323	008579d0	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	open	?UpdateActionRunningTime@CCombatActionBase
+13505	nf323	008579d0	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	closed	
 13506	nf323	00463bdb	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	no_binding	
 13507	nf323	00860290	?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	no_binding	
 13508	nf323	01276c2c	??_7CCreatureAction_GetUpFromSitting@@6B@	partial	??_7CCreatureAction_StandUp@@6B@

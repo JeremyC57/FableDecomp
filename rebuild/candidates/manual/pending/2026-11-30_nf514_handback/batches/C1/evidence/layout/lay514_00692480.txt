@@ -1,0 +1,25 @@
+00692480 CCreatureActionBase: HEAD sizeof 168 vfptr False fields 37 | new sizeof 168 vfptr True fields 28 
+common named fields 23, moved 0: 
+  PCreature                       8 ->    8
+  TotalTime                      16 ->   16
+  ActionTime                     20 ->   20
+  AnimDelayTime                  24 ->   24
+  FramesRunning                  28 ->   28
+  InterruptionGroupID            32 ->   32
+  InterruptionPriority           36 ->   36
+  ActionID                       40 ->   40
+  PItemRemoved                   44 ->   44
+  PlayingSoundID                 60 ->   60
+  RunningTimeSeconds             64 ->   64
+  LastRunningTimeSeconds         68 ->   68
+  StartFrame                     72 ->   72
+  PauseFrame                     76 ->   76
+  PauseTimer                     80 ->   80
+  AddedActionAnim                96 ->   96
+  Finished                       97 ->   97
+  PerformedAction                98 ->   98
+  Initialised                    99 ->   99
+  NextMovementPosWorldFrame     100 ->  100
+  ActionEvents                  132 ->  132
+  CutSceneEvents                144 ->  144
+  DependentThings               156 ->  156

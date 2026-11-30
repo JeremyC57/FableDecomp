@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004437c0   RELOCATION_MATCH PASS   DeleteObject_004437c0
+
+WINS: 1
+  004437c0 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z

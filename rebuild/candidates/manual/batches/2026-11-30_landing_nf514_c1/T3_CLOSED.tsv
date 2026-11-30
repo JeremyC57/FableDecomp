@@ -1,0 +1,10 @@
+source	address	unit	reason
+alias1	0x006923A0	self respell	alias1 measured ?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ -> ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ (no object (head ('RELOCATION_MATCH', 'PASS'), new ('SRC_FAIL', 'PASS'))
+alias1	0x00692480	self respell	alias1 measured ?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ -> ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ (no object (head ('MATCH', 'PASS'), new ('SRC_FAIL', 'PASS')))
+nf318	0x006923A0	port	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ: body port: the alias body reaches its virtual callees through a made-up slot struct (CCreatureActionBaseVirtuals: slot 7 GetAnimID, slot 63 GetActionRunningTimeSeconds) a
+nf318	0x00692480	port	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ: body port + unit: the alias body calls slot 62 through the made-up CCreatureActionBaseVirtuals::GetFrameTimeStep (engine/CCreatureActionBase.h has GetFrameUpdateTime one 
+nf321	0x006923A0	held	006923a0 skipped-held ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ unit with stay-off targets: the callees 0x006F9720 AnimHasEvent and 0x006F9790 GetEventTimeInSeconds are nf309 T3_PORT_QUEUE column-2 line
+nf321	0x00692480	port	00692480 skipped-port ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ unit: the landed binder 0x008579D0 binds the non-virtual ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ and must move with the self (NF302 Q5
+nF325	0x00692480	port	00692480 skipped-port ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ NF325 order 8 (requeue, not compiled): CCreatureActionBase class model (slot 62 GetFrameUpdateTime unverified, NF321) is the CCreatureAction family
+nf324	0x006927D0	port	006927d0 skipped-port ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z triage (-): params: __stdcall self has 3 stack parameters, the member 1
+nf324	0x006927E0	port	006927e0 skipped-port ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z triage (-): params: __stdcall self has 3 stack parameters, the member 1

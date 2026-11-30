@@ -1,0 +1,12 @@
+## HEAD set (1 objects): 004437c0/work
+duplicates 0
+UNRESOLVED 1 ?Cleanup_00441b90@T@@QAEXXZ
+DEFINED @OnDie@4 in 004437c0.obj
+## new set (1 objects): 004437c0/work
+duplicates 0
+DEFINED ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ in 004437c0.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z in 004437c0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE @OnDie@4
+GONE_UNRESOLVED ?Cleanup_00441b90@T@@QAEXXZ 
+LK_DONE

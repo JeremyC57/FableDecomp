@@ -1,0 +1,5 @@
+006927d0	leafline	y:?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z	0	0	
+006927e0	leafline	y:?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z	0	0	
+006923a0	leafline	y:?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	0	0	
+00692480	leafline	y:?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	0	0	
+008579d0	leafline	y:?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	1	0	

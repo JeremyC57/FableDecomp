@@ -1,0 +1,10 @@
+##### 006927d0 ALL_EQ sections=2 renames=?CCreatureActionBase_SetHitDirection@@YGXHHH@Z -> ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z
+
+##### 006927e0 ALL_EQ sections=2 renames=?CCreatureActionBase_SetHitPosition@@YGXHHH@Z -> ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z
+
+##### 006923a0 ALL_EQ sections=3 renames=?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ -> ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+
+##### 00692480 ALL_EQ sections=2 renames=?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ -> ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ
+
+##### 008579d0 ALL_EQ sections=13 renames=?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ -> ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ | ?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ -> ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
+

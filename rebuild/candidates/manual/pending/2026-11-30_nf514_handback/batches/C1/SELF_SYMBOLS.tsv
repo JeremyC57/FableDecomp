@@ -1,0 +1,6 @@
+address	symbol	status	leaf_given	current_line
+006927d0	?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z	MATCH	?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z	006927d0 | ?CCreatureActionBase_SetHitDirection@@YGXHHH@Z | MATCH | SetHitDirection
+006927e0	?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z	MATCH	?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z	006927e0 | ?CCreatureActionBase_SetHitPosition@@YGXHHH@Z | MATCH | SetHitPosition
+006923a0	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	RELOCATION_MATCH	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0 | ?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ | RELOCATION_MATCH | GetActionStartRunningTimeSeconds
+00692480	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	MATCH	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480 | ?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ | MATCH | UpdateActionRunningTime
+008579d0	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	RELOCATION_MATCH	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	008579d0 | ?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ | RELOCATION_MATCH | ?UpdateActionRunningTime@CCombatActionBase

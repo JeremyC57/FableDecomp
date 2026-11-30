@@ -1,0 +1,3 @@
+planted copy: 006927d0.obj (row 006927d0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z

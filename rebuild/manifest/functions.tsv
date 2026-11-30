@@ -1688,7 +1688,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00443700	DeleteData	CCountedPointer<NPlayerGui::CDrawCrime>	unknown	undefined	0		0			discovered	gapscan							
 00443740	DeleteData	CCountedPointer<NPlayerGui::CDrawReceivedItems>	unknown	undefined	0		0			discovered	gapscan							
 00443780	DeleteData	CCountedPointer<NPlayerGui::CDrawFishingGame>	unknown	undefined	0		0			discovered	gapscan							
-004437c0	DeleteObject_004437c0	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_004437c0.cpp
+004437c0	DeleteData	CCountedPointer<NPlayerGui::CDrawStatUpdates>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_004437c0.cpp
 004437e0	Catch@0047e8cc	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x004437E0_global_Catch_0047e8cc.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_Catch0047e8cc_004437e0.cpp
 00443820	DeleteObject_00443820	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443820.cpp
 00443840	DeleteData	CCountedPointer<NPlayerGui::CDrawDamage>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00443840_global_CGuiControlTreePane_Destructor_1.cpp				

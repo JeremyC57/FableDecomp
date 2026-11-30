@@ -1,0 +1,1 @@
+004437c0	H copies=0 neq=0 | N copies=22 neq=0	COPIES 0->22	leaf ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z

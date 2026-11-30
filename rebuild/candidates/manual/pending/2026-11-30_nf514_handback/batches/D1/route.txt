@@ -1,0 +1,1 @@
+D1: NF514 item 2 (HP19 NAME_FIXES): 0x004437C0 self respelled from the shared stand-in @OnDie@4 to ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z (Ego_r + FableWin) in the landed 0x00443640 DeleteData form on HP19's NPlayerGui_CDrawStatUpdates.h; pick-any (RHP5-9: the three landed copies are pk EQ 23 v 23 here)

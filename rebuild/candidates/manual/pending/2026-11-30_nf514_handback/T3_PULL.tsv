@@ -1,0 +1,10 @@
+batch	queue_line	tag	address	action	why
+C1	1845	alias1	0x006923A0	close (R504-3)	the self respell it measured (SRC_FAIL then) now compiles: ALL_EQ, the PDB MBE spelling
+C1	2023	nf318	0x006923A0	close (R504-3)	body port done: the made-up slot view is gone, slots 7 / 63 by the header's names
+C1	2211	nf321	0x006923A0	close (R504-3)	the hold was the stay-off rule on the callees 0x006F9720 / 0x006F9790 (nf309 column-2 lines); the unit leaves both callee spellings and their nf309 lines unchanged (re-derived REPRODUCED); not an identity question (R499-8)
+C1	1846	alias1	0x00692480	close (R504-3)	the self respell it measured now compiles: ALL_EQ, the PDB UAE spelling
+C1	2024	nf318	0x00692480	close (R504-3)	body port + unit done: slot 62 is the header's GetFrameUpdateTime, the binder moves in the unit
+C1	2212	nf321	0x00692480	close (R504-3)	the binder 0x008579D0 moves with the self (table line replaced QAE -> UAE)
+C1	2342	nF325	0x00692480	close (R504-3)	the CCreatureActionBase class model is the header's retail branch; slot 62's name is the landed self 0x00692BC0 (RHP16-1), RTTI slot 53 for the self
+C1	2492	nf324	0x006927D0	close (R504-3)	the parameter mismatch it reports is the stand-in's form (three ints v one C3DVector: the same ret 0Ch); flattened, ALL_EQ
+C1	2493	nf324	0x006927E0	close (R504-3)	as 2492

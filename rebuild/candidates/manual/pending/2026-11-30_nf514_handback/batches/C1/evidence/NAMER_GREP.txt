@@ -1,0 +1,11 @@
+R512-1 namer grep (NF514 C1), whole word, 2026-11-30, HEAD after HP20's landing
+SetHitDirection: src 20 tests 242 include 1
+SetHitPosition: src 20 tests 242 include 1
+GetActionStartRunningTimeSeconds: src 17 tests 241 include 1
+UpdateActionRunningTime: src 21 tests 242 include 2
+CCreatureActionBase_SetHitDirection: src 1 tests 1 include 0
+CCreatureActionBase_SetHitPosition: src 1 tests 1 include 0
+include hits are declarations only: CCreatureActionBase.h (4 virtual declarations), CCombatActionBase.h (UpdateActionRunningTime x4 virtual declarations); no inline body, no macro
+row namers (union): 00667450 006923a0 00692480 006927d0 006927e0 00692db0 00692f30 00693b30 00693dc0 006ebdd0 006f56c0 006f56e0 0078b6b0 00847ac0 0084a5f0 00854b90 008579d0 0085fb30 008c4680 008c5490 008c74f0 008cbb90 008d5970 008e6940 00906380 00908a20 00908b50 
+reloc_bindings witnesses of any old or new spelling: 008579d0 (in the list)
+row-file includers of the five unit rows (src + tests): 0

@@ -669,7 +669,7 @@ address	symbol	status	leaf_given
 00443500	@OnDie@4	RELOCATION_MATCH	OnDie
 00443520	@OnDie@4	RELOCATION_MATCH	OnDie
 00443540	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
-004437c0	@OnDie@4	RELOCATION_MATCH	OnDie
+004437c0	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z
 004437e0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 00443820	@OnDie@4	RELOCATION_MATCH	OnDie
 00443890	@OnDie@4	RELOCATION_MATCH	OnDie
@@ -7826,11 +7826,11 @@ address	symbol	status	leaf_given
 00692250	?GetHook@CActionEventExplosion@NCreatureAction@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetHook@CActionEventExplosion@NCreatureAction@@
 00692270	??0CActionEventAddObject@NCreatureAction@@QAE@XZ	RELOCATION_MATCH	??0CActionEventAddObject@
 006922e0	?GetName_CARRYTHINGREMOVE@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_CARRYTHINGREMOVE
-006923a0	?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ	RELOCATION_MATCH	GetActionStartRunningTimeSeconds
+006923a0	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	RELOCATION_MATCH	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
 00692400	?InitialiseActionTime@CCreatureActionBase@@AAEXXZ	RELOCATION_MATCH	?InitialiseActionTime@CCreatureActionBase@@AAEXXZ
 00692460	?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ	MATCH	?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ
 00692470	?CCreatureActionBase_GetAnimStartFrame@@YIJPAVCCreatureActionBase@@@Z	MATCH	GetAnimStartFrame
-00692480	?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ	MATCH	UpdateActionRunningTime
+00692480	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	MATCH	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ
 006924c0	?CCreatureActionBase_GetAnimationTransitionOutTime@@YIHXZ	MATCH	GetAnimationTransitionOutTime
 006924d0	?GetAnimExtraFlags@CCreatureActionBase@@UBEKXZ	MATCH	?GetAnimExtraFlags@CCreatureActionBase@@UBEKXZ
 006924e0	?IsStrikeEvent@CCreatureActionBase@@UBE_NJ@Z	MATCH	?IsStrikeEvent@CCreatureActionBase@@UBE_NJ@Z
@@ -7872,8 +7872,8 @@ address	symbol	status	leaf_given
 006927a0	?CCreatureActionBase_IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@@YI_NXZ	MATCH	IsAllowingAnimationMovementToMoveSpeakAndWaitCameras
 006927b0	?CCreatureActionBase_IsPreventingQuickAccessItemUsage@@YI_NXZ	MATCH	IsPreventingQuickAccessItemUsage
 006927c0	?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z	MATCH	?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z
-006927d0	?CCreatureActionBase_SetHitDirection@@YGXHHH@Z	MATCH	SetHitDirection
-006927e0	?CCreatureActionBase_SetHitPosition@@YGXHHH@Z	MATCH	SetHitPosition
+006927d0	?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z	MATCH	?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z
+006927e0	?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z	MATCH	?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z
 006927f0	?OnBlowBlocked@CCreatureActionBase@@UAEX_N@Z	MATCH	?OnBlowBlocked@CCreatureActionBase@@UAEX_N@Z
 00692800	?CCreatureActionBase_OnFollowUpActionFailedToAdd@@YIXXZ	MATCH	OnFollowUpActionFailedToAdd
 00692810	?CCreatureActionBase_IsDecapitatingAttack@@YI_NXZ	MATCH	IsDecapitatingAttack
@@ -12842,7 +12842,7 @@ address	symbol	status	leaf_given
 00857220	?IsBlockable@CCombatActionBase@@MBE_NXZ	RELOCATION_MATCH	?IsBlockable@CCombatActionBase@@MBE_NXZ
 00857250	??RCThingFilter_CombatCanCollideOrInteractWithThing@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CombatCanCollideOrInteractWithThing
 008574d0	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SetCombatAnimation
-008579d0	?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ	RELOCATION_MATCH	?UpdateActionRunningTime@CCombatActionBase
+008579d0	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	RELOCATION_MATCH	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
 00857b70	?ProcessPlayerControl@CCombatActionBase@@IAEXXZ	RELOCATION_MATCH	?ProcessPlayerControl@CCombatActionBase@@IAEXXZ
 00857cb0	?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ	RELOCATION_MATCH	?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ
 00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z	RELOCATION_MATCH	GetWeaponTrailUsedInStrikeAction

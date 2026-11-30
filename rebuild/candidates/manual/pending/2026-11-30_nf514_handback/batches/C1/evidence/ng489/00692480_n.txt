@@ -1,0 +1,3 @@
+00692480 CCreatureActionBase::UpdateActionRunningTime MATCH
+OK   00692480 self   split_fixable    ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ   [landed: ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ]
+NAME_GATE PASS

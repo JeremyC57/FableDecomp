@@ -1,0 +1,10 @@
+C1 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: HEAD objects of the five unit rows + the HEAD census objects of every landed row that binds a NEW spelling outside the unit
+(rs_C1 REFS: 0x00693B30, 0x00693DC0 (CCreatureActionBase ctors, retail-branch ??_7), 0x008C74F0, 0x00906380, 0x00908A20, 0x00908B50
+(their vftables)). New set: the five new objects + the same six objects. No landed row outside the unit has a // Leaf: line equal to a
+new self (grep of the five spellings over rebuild/src: 0 Leaf hits outside the unit), so no other definer joins.
+Expected: HEAD duplicates 0; HEAD unresolved includes the four CCreatureActionBase spellings and ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
+(bound by the six census objects); new duplicates 0; those five names resolve to the unit rows; the old stand-in spellings are gone
+(nothing outside the unit bound them, REFS NONE), and ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ stays defined only by
+0x00692DB0's pick-any inline copy on both sides (not in this set). Plant: a second copy of the new 0x006927D0 object (1 strong external
+definition, ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z) -> duplicates 0 -> 1.

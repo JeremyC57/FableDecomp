@@ -1,0 +1,3 @@
+006927e0 CCreatureActionBase::SetHitPosition MATCH
+FAIL 006927e0 self   agree_unverified ?CCreatureActionBase_SetHitPosition@@YGXHHH@Z
+NAME_GATE FAIL (1)

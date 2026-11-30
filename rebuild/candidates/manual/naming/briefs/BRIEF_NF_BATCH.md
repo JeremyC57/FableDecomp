@@ -1079,3 +1079,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - Strict "not worse" is HEAD v new, so recompute any HEAD-side strict result cached before the commit.
   - The 10 flipping rows with leaf-referenced NEQ copies (24 distinct copies; R449D_NEQ.tsv) have HOLDS lines, and each header has a
     DEBT_BY_CLASS line. name_gate's fail count does not change (a flipped class moves from LOCAL_CLASS to SHARED_HEADER_AVAILABLE).
+- **NF514 (2026-11-30; coordinator via the advisor):**
+  - **R514-1:** a row that moves onto an already-landed explicit-instantiation form (0x00443640's DeleteData form) is graded by
+    R503-1's gates plus RHP19-1 in place of ALL_EQ and the `??_G` definer set. The conditions:
+    - every gained copy is pick-any and EQ or NOADDR (pk_all `--leaf`);
+    - the own row of each gained `??1` / `??_G` copy is landed;
+    - the definer FAIL is exactly those pick-any copies;
+    - gained names are PDB or std.
+  - **A respell that removes a stand-in's table line:** run pk_all `--leaf` on every object that still emits the old spelling. A
+    leaf-referenced copy keeps the name's address: add the pair as a table line and land as a narrowing. A copy that is not
+    leaf-referenced is a DEBT line (0x00692DB0).
+  - **Lanes:** the drawer `??1` respells (2DText, QuickAccessIcons, AbilityButtons, MiniMap) and F514-5's two FableWin names go to the
+    header lane (HP22). For F514-5, the address-to-name mapping needs two sources (neighbour order and the caller's call order), or
+    the names are registered descriptive.

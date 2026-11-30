@@ -1,0 +1,10 @@
+address	source	words
+00437920	00/43/CPlayerGui_AddMoralityChange_00437920.cpp	PDrawStatUpdates
+00437930	00/43/CPlayerGui_AddMoralityChange_00437930.cpp	PDrawStatUpdates
+00439070	00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070.cpp	PDrawStatUpdates
+00439e00	00/43/CPlayerGui_UpdateRenown_00439e00.cpp	PDrawStatUpdates
+00439f20	00/43/CPlayerGui_UpdateMorality_00439f20.cpp	PDrawStatUpdates
+0043a080	00/43/CPlayerGui_Update_0043a080.cpp	PDrawStatUpdates
+0043a380	00/43/CPlayerGui_InitialActivate_0043a380.cpp	PDrawStatUpdates
+0043b570	00/43/CPlayerGui_CPlayerGui_0043b570.cpp	PDrawStatUpdates
+00441b90	00/44/NPlayerGuiCDrawStatUpdates_CDrawStatUpdates_00441b90.cpp	PDrawStatUpdates

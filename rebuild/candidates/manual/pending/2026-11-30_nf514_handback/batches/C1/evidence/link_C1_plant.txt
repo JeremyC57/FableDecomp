@@ -1,0 +1,281 @@
+## HEAD set (11 objects): 006927d0/work 006927e0/work 006923a0/work 00692480/work 008579d0/work 00693b30/rs_C1 00693dc0/rs_C1 008c74f0/rs_C1 00906380/rs_C1 00908a20/rs_C1 00908b50/rs_C1
+duplicates 0
+UNRESOLVED 3 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+UNRESOLVED 1 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+UNRESOLVED 1 ??1CCombatActionBase@@UAE@XZ
+UNRESOLVED 2 ??1CCreatureActionBase@@UAE@XZ
+UNRESOLVED 4 ?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?AllowsCombinationAnims@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 2 ?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?CanAnimationTransitionOut@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 1 ?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 2 ?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 1 ?Clone@CCreatureAction_LeapBack@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 1 ?Clone@CCreatureAction_RockTrollShakeAndExplode@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 6 ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+UNRESOLVED 4 ?FinishAction@CCombatActionBase@@MAEXXZ
+UNRESOLVED 2 ?FinishAction@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?FrameUpdate@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 4 ?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ
+UNRESOLVED 2 ?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 4 ?GetActionSpeedParameter@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+UNRESOLVED 2 ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 4 ?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ
+UNRESOLVED 2 ?GetAnimExtraFlags@CCreatureActionBase@@UBEKXZ
+UNRESOLVED 4 ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+UNRESOLVED 2 ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 4 ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ
+UNRESOLVED 2 ?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 6 ?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 4 ?GetDamageMultiplier@CCombatActionBase@@UBEMXZ
+UNRESOLVED 1 ?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ
+UNRESOLVED 2 ?GetFrameUpdateTime@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 3 ?GetFrameUpdateTime@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ
+UNRESOLVED 4 ?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ
+UNRESOLVED 2 ?GetStrikeEventHelperName@CCreatureActionBase@@UBE?AVCCharString@@XZ
+UNRESOLVED 4 ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+UNRESOLVED 2 ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@UBEPAVCTCWeaponTrail@@AAJ@Z
+UNRESOLVED 2 ?GetWeaponTrailUsedInStrikeAction@CCreatureActionBase@@UBEPAVCTCWeaponTrail@@AAJ@Z
+UNRESOLVED 1 ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ
+UNRESOLVED 2 ?Initialise@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 4 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 6 ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsActionReadyForInterruption@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z
+UNRESOLVED 2 ?IsActionReadyForInterruptionByMovement@CCreatureActionBase@@UBE_NABVC3DVector@@@Z
+UNRESOLVED 4 ?IsActionWithStrikeEventHelperName@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsActionWithStrikeEventHelperName@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsBlockCounter@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsBlockCounter@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsBlockable@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsBlockable@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsDecapitatingAttack@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsDecapitatingAttack@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsKnockdownStrike@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsKnockdownStrike@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsMeleeFlourish@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsMeleeFlourish@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsMovementUsingPhysics@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsMovementUsingPhysics@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 6 ?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsQueuable@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsStrikeAction@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsStrikeAction@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z
+UNRESOLVED 2 ?IsStrikeEvent@CCreatureActionBase@@UBE_NJ@Z
+UNRESOLVED 4 ?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsStrikeEventActive@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsStrikeEventFinishedBeingActive@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToFaceTarget@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToHitProneThings@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsUsingAnimationMovement@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsUsingAnimationMovement@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 2 ?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?IsUsingForcedMovement@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsVitalStrike@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsVitalStrike@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 4 ?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
+UNRESOLVED 2 ?OnBlowBlocked@CCreatureActionBase@@UAEX_N@Z
+UNRESOLVED 6 ?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 6 ?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z
+UNRESOLVED 2 ?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?OverrideFaceWithDefault@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?PerformAction@CCombatActionBase@@UAEXXZ
+UNRESOLVED 6 ?PreventSneaking@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 1 ?Reset@CCountedPointer@@QAEXPAVCCreatureActionBase@@@Z
+UNRESOLVED 1 ?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z
+UNRESOLVED 1 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+UNRESOLVED 6 ?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z
+UNRESOLVED 4 ?UpdateActionMoveToPos@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?UpdateActionMoveToPos@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 4 ?Validate@CCreatureActionBase@@UBEXXZ
+UNRESOLVED 2 ?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?WaitForMeshToLoad@CCreatureActionBase@@UBE_NXZ
+DEFINED ??0CCreatureActionBase@@QAE@JJ@Z in 00693dc0.obj
+DEFINED ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z in 00693b30.obj
+DEFINED ??4CCountedPointer@@QAEAAU0@PAVCCreatureActionBase@@@Z in 00906380.obj
+DEFINED ??_7CCreatureActionBase@@6B@ in 00693b30.obj
+DEFINED ??_ECCreatureActionBase@@UAEPAXI@Z in 00693b30.obj
+DEFINED ??_GCCreatureActionBase@@UAEPAXI@Z in 00693b30.obj
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ in 006923a0.obj
+DEFINED ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z in 006927d0.obj
+DEFINED ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z in 006927e0.obj
+DEFINED ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ in 008579d0.obj
+DEFINED ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ in 00692480.obj
+## new set (12 objects): 006927d0/work 006927e0/work 006923a0/work 00692480/work 008579d0/work 00693b30/rs_C1 00693dc0/rs_C1 008c74f0/rs_C1 00906380/rs_C1 00908a20/rs_C1 00908b50/rs_C1 d/plant_C1
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall CCreatureActionBase::SetHitDirection(class C3DVector)" (?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z) already defined in 006927d0.obj; second definition ignored
+UNRESOLVED 3 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+UNRESOLVED 1 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+UNRESOLVED 1 ??1CCombatActionBase@@UAE@XZ
+UNRESOLVED 2 ??1CCreatureActionBase@@UAE@XZ
+UNRESOLVED 4 ?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?AllowsCombinationAnims@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 2 ?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?CanAnimationTransitionOut@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 1 ?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 2 ?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 1 ?Clone@CCreatureAction_LeapBack@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 1 ?Clone@CCreatureAction_RockTrollShakeAndExplode@@UBEPAVCCreatureActionBase@@XZ
+UNRESOLVED 6 ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+UNRESOLVED 4 ?FinishAction@CCombatActionBase@@MAEXXZ
+UNRESOLVED 2 ?FinishAction@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?FrameUpdate@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 1 ?FrameUpdate@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 4 ?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ
+UNRESOLVED 2 ?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 4 ?GetActionSpeedParameter@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+UNRESOLVED 2 ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 4 ?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ
+UNRESOLVED 2 ?GetAnimExtraFlags@CCreatureActionBase@@UBEKXZ
+UNRESOLVED 4 ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+UNRESOLVED 2 ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 4 ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ
+UNRESOLVED 2 ?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 6 ?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ
+UNRESOLVED 4 ?GetDamageMultiplier@CCombatActionBase@@UBEMXZ
+UNRESOLVED 1 ?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ
+UNRESOLVED 2 ?GetFrameUpdateTime@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 3 ?GetFrameUpdateTime@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ
+UNRESOLVED 4 ?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ
+UNRESOLVED 2 ?GetStrikeEventHelperName@CCreatureActionBase@@UBE?AVCCharString@@XZ
+UNRESOLVED 4 ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+UNRESOLVED 2 ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 4 ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@UBEPAVCTCWeaponTrail@@AAJ@Z
+UNRESOLVED 2 ?GetWeaponTrailUsedInStrikeAction@CCreatureActionBase@@UBEPAVCTCWeaponTrail@@AAJ@Z
+UNRESOLVED 1 ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ
+UNRESOLVED 2 ?Initialise@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 4 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 6 ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsActionReadyForInterruption@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z
+UNRESOLVED 2 ?IsActionReadyForInterruptionByMovement@CCreatureActionBase@@UBE_NABVC3DVector@@@Z
+UNRESOLVED 4 ?IsActionWithStrikeEventHelperName@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsActionWithStrikeEventHelperName@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsBlockCounter@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsBlockCounter@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsBlockable@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsBlockable@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsDecapitatingAttack@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsDecapitatingAttack@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsKnockdownStrike@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsKnockdownStrike@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsMeleeFlourish@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsMeleeFlourish@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsMovementUsingPhysics@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsMovementUsingPhysics@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 6 ?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsQueuable@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsStrikeAction@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsStrikeAction@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z
+UNRESOLVED 2 ?IsStrikeEvent@CCreatureActionBase@@UBE_NJ@Z
+UNRESOLVED 4 ?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsStrikeEventActive@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsStrikeEventFinishedBeingActive@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToFaceTarget@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToHitProneThings@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 6 ?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsUsingAnimationMovement@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsUsingAnimationMovement@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 2 ?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?IsUsingForcedMovement@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?IsVitalStrike@CCombatActionBase@@UBE_NXZ
+UNRESOLVED 2 ?IsVitalStrike@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 4 ?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
+UNRESOLVED 2 ?OnBlowBlocked@CCreatureActionBase@@UAEX_N@Z
+UNRESOLVED 6 ?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ
+UNRESOLVED 6 ?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z
+UNRESOLVED 2 ?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?OverrideFaceWithDefault@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 4 ?PerformAction@CCombatActionBase@@UAEXXZ
+UNRESOLVED 6 ?PreventSneaking@CCreatureActionBase@@UBE_NXZ
+UNRESOLVED 1 ?Reset@CCountedPointer@@QAEXPAVCCreatureActionBase@@@Z
+UNRESOLVED 1 ?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z
+UNRESOLVED 1 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+UNRESOLVED 6 ?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z
+UNRESOLVED 4 ?UpdateActionMoveToPos@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?UpdateActionMoveToPos@CCreatureActionBase@@MAEXXZ
+UNRESOLVED 4 ?Validate@CCreatureActionBase@@UBEXXZ
+UNRESOLVED 2 ?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ
+UNRESOLVED 4 ?WaitForMeshToLoad@CCreatureActionBase@@UBE_NXZ
+DEFINED ??0CCreatureActionBase@@QAE@JJ@Z in 00693dc0.obj
+DEFINED ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z in 00693b30.obj
+DEFINED ??4CCountedPointer@@QAEAAU0@PAVCCreatureActionBase@@@Z in 00906380.obj
+DEFINED ??_7CCreatureActionBase@@6B@ in 00693b30.obj
+DEFINED ??_ECCreatureActionBase@@UAEPAXI@Z in 00693b30.obj
+DEFINED ??_GCCreatureActionBase@@UAEPAXI@Z in 00693b30.obj
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ in 006923a0.obj
+DEFINED ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z in 006927d0.obj
+DEFINED ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z in 006927e0.obj
+DEFINED ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ in 008579d0.obj
+DEFINED ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ in 00692480.obj
+## diff HEAD -> new
+LK_DONE

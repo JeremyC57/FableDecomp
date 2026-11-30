@@ -1,0 +1,11 @@
+006923a0 CCreatureActionBase::GetActionStartRunningTimeSeconds RELOCATION_MATCH
+FAIL 006923a0 self   standin          ?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ
+FAIL 006f90b0 +12    split_fixable    ?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ   [landed: ?GetAnimManager@@YIPAUCAnimManager_Calls@@XZ,?GetAnimManager@@YIPAVCManager@NAnimationEvents@@XZ,?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ,_GetA]
+FAIL 006f9720 +21    split_fixable    ?AnimHasEvent@CAnimManager_Calls@@QAE_NKABVCCharString@@@Z   [landed: ?AnimHasEvent@CManager@NAnimationEvents@@QBE_NKABVCCharString@@@Z,?RegisterAction@ActionRegistrar@@QAEXHPAX@Z]
+FAIL 006f9790 +40    split_fixable    ?GetEventTimeInSeconds@CAnimManager_Calls@@QAEMKABVCCharString@@@Z   [landed: ?GetEventTimeInSeconds@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z]
+OK   013bac8c +19    agree_pdb        ?ACTION_LATEST_START_TIME@@3VCCharString@@B
+FAIL RELOC_NAME: ?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ -> 006f90b0 labelled '_global::GetGlobal_013babb4_006f90b0'
+FAIL LOCAL_CLASS CAnimManager_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureActionBaseVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureActionBase_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

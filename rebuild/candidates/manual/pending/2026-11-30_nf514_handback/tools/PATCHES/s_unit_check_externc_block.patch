@@ -1,0 +1,35 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/s_unit_check.py	2026-11-29 19:57:08.389431424 +0000
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/s_unit_check.py	2026-11-29 22:48:59.910413555 +0000
+@@ -41,6 +41,23 @@
+ def thin(t):
+     c = code_of(t); m = INC.findall(c)
+     return m[0] if len(m) == 1 and not re.sub(r'#[ \t]*include[ \t]+"[^"]+"', "", c).strip() else None
++def _code(t):
++    """comment-stripped text (`//` and `/* */`), string literals kept: the extern "C" read only looks at code."""
++    return re.sub(r"/\*.*?\*/", " ", re.sub(r"//[^\n]*", "", t or ""), flags=re.S)
++_NOT_TYPE = {"return", "else", "case", "do", "goto", "throw", "new", "delete", "sizeof"}
++def externc(name, t):
++    """NF510 (F509-1): `name` has C linkage in owner text t when, in its code (comments stripped), it is declared or defined after
++    `extern "C"` in one declaration (`extern "C" T __stdcall name(`), or declared / defined inside an `extern "C" { ... }` block (braces
++    matched; a declarator `T name(` / `__stdcall name(`, so a call such as `x = name(...)` or `return name(...)` does not count)."""
++    c = _code(t); nm = r"\b" + re.escape(name) + r"\s*\("
++    if re.search(r'extern\s+"C"[^;{}]*' + nm, c): return True
++    for m in re.finditer(r'extern\s+"C"\s*\{', c):
++        d, i = 1, m.end()
++        while i < len(c) and d:
++            d += {"{": 1, "}": -1}.get(c[i], 0); i += 1
++        for d2 in re.finditer(r"\b(\w+)\s*\**\s*" + nm, c[m.end():i]):   # a declarator (`T __stdcall name(`), not a call
++            if d2.group(1) not in _NOT_TYPE: return True
++    return False
+ def leaf(t):
+     m = re.search(r"^//\s*Leaf:\s*(\S+)", t or "", re.M); return m.group(1) if m else ""
+ OPS = {"4": "operator=", "8": "operator==", "9": "operator!=", "A": "operator[]", "R": "operator()", "M": "operator<", "H": "operator+",
+@@ -107,7 +124,7 @@
+         # name is complete too when the owner declares it extern "C" (`_name` __cdecl, `_name@N` __stdcall, `@name@N` __fastcall;
+         # 0x00C6B260 _salFrameFloatToInt, 2026-11-29).
+         cname = re.fullmatch(r"[_@]([A-Za-z_][A-Za-z0-9_]*)(@\d+)?", lf)
+-        cdecl = bool(cname) and re.search(r'extern\s+"C"[^;{]*\b' + re.escape(cname.group(1)) + r"\s*\(", ot) is not None
++        cdecl = bool(cname) and externc(cname.group(1), ot)
+         if not (lf.startswith("?") or re.fullmatch(r"_\$E\d+", lf) or cdecl):
+             why.append(f"{a} leaf {lf!r} is not a full symbol"); continue
+         if ds is not None and lf not in ds: why.append(f"{a} leaf not defined in the unit object")

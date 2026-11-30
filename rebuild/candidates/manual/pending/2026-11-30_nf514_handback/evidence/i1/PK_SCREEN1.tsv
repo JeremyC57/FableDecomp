@@ -1,0 +1,30 @@
+00667450	leafline	y:?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z	2	2	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z@0040dce0 ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z@00669d30 
+006923a0	rec	y:?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ	0	0	
+00692480	rec	y:?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ	0	0	
+006927d0	rec	y:?CCreatureActionBase_SetHitDirection@@YGXHHH@Z	0	0	
+006927e0	rec	y:?CCreatureActionBase_SetHitPosition@@YGXHHH@Z	0	0	
+00692db0	rec	y:?EditUpdate@CCreatureActionBase@@UAEXM@Z	0	0	
+00692f30	rec(leafline prefix GetPrecedingAction)	y:?GetPrecedingAction@CCreatureActionBase@@QBEXAAPAV1@@Z	0	0	
+00693b30	rec(leafline prefix ??0CCreatureActionBase@@)	y:??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	0	0	
+00693dc0	rec(leafline prefix ??0CCreatureActionBase@@)	y:??0CCreatureActionBase@@QAE@JJ@Z	0	0	
+006ebdd0	rec	y:?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	0	0	
+006f56c0	leafline	y:?SetHitDirection@CCombatAction_GenericStrikeResponseBase@@UAEXVC3DVector@@@Z	0	0	
+006f56e0	leafline	y:?SetHitPosition@CCombatAction_GenericStrikeResponseBase@@UAEXVC3DVector@@@Z	0	0	
+0078b6b0	rec	y:?SetWeaponLoaded@CCreatureAction_HeroLoadRangedWeapon@@QAEXXZ	0	0	
+00847ac0	leafline	y:?Initialise@CCreatureAction_Drink@@UAEXXZ	1	1	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z@005cc10e 
+0084a5f0	leafline	y:?PerformAction@CCreatureAction_PickupGameObject@@UAEXXZ	1	1	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z@005cc10e 
+00854b90	leafline	y:?FrameUpdate@CCreatureAction_SpiritAttack@@EAEXXZ	1	1	?_M_insert_overflow@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DVector@@@2@ABU32@ABU__false_type@2@I_N@Z@0076ada0 
+008579d0	rec(leafline prefix ?UpdateActionRunningTime@CCombatActionBase)	y:?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ	1	0	
+0085fb30	leafline	y:?IsAbleToBeAttacked@NCreatureMode@@YI_NABVCThing@@@Z	1	0	
+008c4680	rec	y:?Initialise@CCreatureAction_ScorpionCharge@@UAEXXZ	1	1	?GetScorpionBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCScorpionKingBattleDef@@@@@Z@008c5a50 
+008c5490	rec	y:?FinishAction@CCreatureAction_ScorpionChargeInto@@UAEXXZ	0	0	
+008c74f0	leafline	y:?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ	1	1	?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z@008c78f0 
+008cbb90	rec	y:?Initialise@CCreatureAction_SummonerFlameSlice@@UAEXXZ	0	0	
+008d5970	rec	y:?PerformAction@CCreatureAction_FireMissileTest@@UAEXXZ	0	0	
+008e6940	rec	y:?FinishAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ	0	0	
+00906380	rec	y:?OnCreate@CCombatSequence_BanditUnblockableAttack@@QAEXXZ	0	0	
+00908a20	rec	y:?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ	1	0	
+00908b50	leafline	y:?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ	1	0	
+00692870	rec	y:?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ	0	0	
+00692960	rec	y:?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z	0	0	
+00692c80	rec	y:?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ	0	0	

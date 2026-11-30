@@ -1,0 +1,12 @@
+symbol	status	addresses	locked_not_compiled
+?CCreatureActionBase_SetHitDirection@@YGXHHH@Z	NONE		
+?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z	REFS	00693b30,00693dc0,008c74f0,00906380,00908a20,00908b50	
+?CCreatureActionBase_SetHitPosition@@YGXHHH@Z	NONE		
+?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z	REFS	00693b30,00693dc0,008c74f0,00906380,00908a20,00908b50	
+?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ	NONE		
+?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	REFS	00693b30,00693dc0	
+?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ	NONE		
+?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	REFS	00693b30,00693dc0	
+?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ	REFS	00692db0	
+?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ	NONE		
+?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	REFS	008c74f0,00906380,00908a20,00908b50	

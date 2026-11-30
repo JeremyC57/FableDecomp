@@ -1,0 +1,2 @@
+004437c0	BAD	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z -> none	004437c0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004437c0	OK	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ -> 00441b90	00441b90	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

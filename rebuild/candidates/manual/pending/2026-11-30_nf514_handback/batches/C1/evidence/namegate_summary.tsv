@@ -1,0 +1,6 @@
+address	head_fail	new_fail	gone	added	verdict
+006927d0	1	0	FAIL X self   agree_unverified ?CCreatureActionBase_SetHitDirection@@YGXHHH@Z		NO_WORSE
+006927e0	1	0	FAIL X self   agree_unverified ?CCreatureActionBase_SetHitPosition@@YGXHHH@Z		NO_WORSE
+006923a0	8	5	FAIL X self   standin          ?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ | FAIL LOCAL_CLASS CCreatureActionBaseVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CCreatureActionBase_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE
+00692480	3	0	FAIL X self   split_unknown    ?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ   [landed: ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ] | FAIL LOCAL_CLASS CCreatureActionBaseVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence) | FAIL LOCAL_CLASS CCreatureActionBase_Methods: a local model; put the class in a header in the overlay (or -		NO_WORSE
+008579d0	13	12	FAIL X self   agree_unverified ?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ		NO_WORSE

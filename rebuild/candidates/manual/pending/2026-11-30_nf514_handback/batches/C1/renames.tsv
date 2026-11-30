@@ -1,0 +1,6 @@
+006927d0	?CCreatureActionBase_SetHitDirection@@YGXHHH@Z	?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z	006927d0
+006927e0	?CCreatureActionBase_SetHitPosition@@YGXHHH@Z	?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z	006927e0
+006923a0	?GetActionStartRunningTimeSeconds@CCreatureActionBase_Methods@@QAEMXZ	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0
+00692480	?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480
+008579d0	?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480
+008579d0	?UpdateActionRunningTime@CCombatActionBase@@QAEXXZ	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	008579d0

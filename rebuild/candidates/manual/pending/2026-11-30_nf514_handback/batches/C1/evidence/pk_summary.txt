@@ -1,0 +1,5 @@
+006927d0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z
+006927e0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z
+006923a0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+00692480	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ
+008579d0	H copies=9 neq=1 | N copies=9 neq=1	OK	leaf ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ

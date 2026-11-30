@@ -1,5 +1,5 @@
 // CCombatActionBase::UpdateActionRunningTime() -- while a scripted camera runs on a camera point, advance the running time scaled by the point's speed and drive bullet time; otherwise the base update
-// Leaf: ?UpdateActionRunningTime@CCombatActionBase
+// Leaf: ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -24,6 +24,10 @@
 // agentNF164 (q5102): CCreatureActionBase::GetWorld 0x00692940 takes its PDB spelling ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ (Ego_r.pdb +
 //   FableWin.pdb protected, CWorld& return; engine/CCreatureActionBase.h FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS), respelled in place on this
 //   row's local CCreatureActionBase (was ?GetPWorld@CCreatureActionBase@@QAEPAVCWorld@@XZ).
+// NF514 (R513-3 step 0, with the base self 0x00692480): the local CCreatureActionBase declares UpdateActionRunningTime virtual (its
+//   PDB letter, slot 53), so the qualified base call binds ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ (was the non-virtual
+//   QAE stand-in) and this override's self becomes its PDB ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ (R507-1: two selves).
+//   The local model emits no vftable (no constructor or destructor in this TU). Bytes unchanged.
 #include "fable_compiler.h"
 class CTCBase;
 
@@ -123,7 +127,7 @@ class CCreatureActionBase { public:
 protected:
     CWorld& GetWorld();                             // 0x00692940 (Ego_r / FableWin protected IAE; NF164 q5102)
 public:
-    void UpdateActionRunningTime();                 // 0x00692480
+    virtual void UpdateActionRunningTime();         // 0x00692480 slot 53 (Ego_r / FableWin ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ)
 };
 
 class CCombatActionBase : public CCreatureActionBase { public:
@@ -131,7 +135,7 @@ class CCombatActionBase : public CCreatureActionBase { public:
     CBaseIntelligentPointer PCameraPoint;           // +0xb0
     unsigned char _padb8[0xc4 - 0xb8];
     float m_scriptedTime;                           // +0xc4
-    void UpdateActionRunningTime();
+    virtual void UpdateActionRunningTime();         // slot 53 override (Ego_r / FableWin ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ)
 };
 
 void CCombatActionBase::UpdateActionRunningTime()

@@ -1,0 +1,6 @@
+conflicts=0 of 5; includers=0
+006927d0	?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z	UND 00693b30; UND 00693dc0; UND 008c74f0; UND 00906380; UND 00908a20; UND 00908b50
+006927e0	?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z	UND 00693b30; UND 00693dc0; UND 008c74f0; UND 00906380; UND 00908a20; UND 00908b50
+006923a0	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	UND 00693b30; UND 00693dc0
+00692480	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	UND 00693b30; UND 00693dc0
+008579d0	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	UND 008c74f0; UND 00906380; UND 00908a20; UND 00908b50

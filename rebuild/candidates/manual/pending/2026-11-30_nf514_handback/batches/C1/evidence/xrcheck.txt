@@ -1,0 +1,6 @@
+006927d0	BAD	?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z -> none	006927d0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+006927e0	BAD	?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z -> none	006927e0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+006923a0	BAD	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ -> none	006923a0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00692480	BAD	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ -> none	00692480	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+008579d0	OK	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ -> 00692480	00692480
+008579d0	BAD	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ -> none	008579d0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

@@ -1,0 +1,22 @@
+addr       parity           behav  name
+006923a0   WARN RELOC_NAME: ?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ -> 006f90b0 labelled '_global::GetGlobal_013babb4_006f90b0'
+006923a0   RELOCATION_MATCH PASS   GetActionStartRunningTimeSeconds
+00692480   MATCH            PASS   UpdateActionRunningTime
+006927d0   MATCH            PASS   SetHitDirection
+006927e0   MATCH            PASS   SetHitPosition
+008579d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008579d0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+008579d0   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+008579d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008579d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008579d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008579d0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008579d0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008579d0   RELOCATION_MATCH PASS   UpdateActionRunningTime
+
+WINS: 5
+  006923a0 RELOCATION_MATCH CCreatureActionBase::?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+  00692480 MATCH CCreatureActionBase::?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ
+  006927d0 MATCH CCreatureActionBase::?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z
+  006927e0 MATCH CCreatureActionBase::?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z
+  008579d0 RELOCATION_MATCH CCombatActionBase::?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ

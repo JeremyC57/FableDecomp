@@ -1,0 +1,2 @@
+batch	address	old_label	new_label	note
+D1	004437c0	_global::DeleteObject_004437c0	CCountedPointer<NPlayerGui::CDrawStatUpdates>::DeleteData	auto-re-candidates.tsv name relabel (RHP7-7: applied before the tracker compare), in the landed sibling 0x00443640 form; with the catalog Module relabel in batches/D1/CATALOG_FIELDS.tsv

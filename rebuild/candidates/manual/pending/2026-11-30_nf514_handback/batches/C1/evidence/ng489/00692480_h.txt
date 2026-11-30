@@ -1,0 +1,5 @@
+00692480 CCreatureActionBase::UpdateActionRunningTime MATCH
+FAIL 00692480 self   split_unknown    ?UpdateActionRunningTime@CCreatureActionBase_Methods@@QAEXXZ   [landed: ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ]
+FAIL LOCAL_CLASS CCreatureActionBaseVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureActionBase_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

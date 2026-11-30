@@ -1,0 +1,44 @@
+== HEAD CCombatActionBase
+         0 | class CCombatActionBase
+         0 |   class CCreatureActionBase (primary base)
+         0 |     (CCreatureActionBase vftable pointer)
+         4 |     unsigned char[4] _pad04
+         8 |     struct CCreaturePointer PCreature
+         8 |       class CBaseIntelligentPointer (primary base)
+         8 |         (CBaseIntelligentPointer vftable pointer)
+        12 |         CBaseObjectPointer * PData
+        16 |     unsigned char[48] _pad10
+        64 |     float RunningTimeSeconds
+        68 |     float LastRunningTimeSeconds
+        72 |     unsigned char[96] _pad48
+       168 |   unsigned char[8] _pada8
+       176 |   class CBaseIntelligentPointer PCameraPoint
+       176 |     (CBaseIntelligentPointer vftable pointer)
+       180 |     CBaseObjectPointer * PData
+       184 |   unsigned char[12] _padb8
+       196 |   float m_scriptedTime
+           | [sizeof=200, align=4,
+           |  nvsize=200, nvalign=4]
+
+== NEW
+         0 | class CCombatActionBase
+         0 |   class CCreatureActionBase (primary base)
+         0 |     (CCreatureActionBase vftable pointer)
+         4 |     unsigned char[4] _pad04
+         8 |     struct CCreaturePointer PCreature
+         8 |       class CBaseIntelligentPointer (primary base)
+         8 |         (CBaseIntelligentPointer vftable pointer)
+        12 |         CBaseObjectPointer * PData
+        16 |     unsigned char[48] _pad10
+        64 |     float RunningTimeSeconds
+        68 |     float LastRunningTimeSeconds
+        72 |     unsigned char[96] _pad48
+       168 |   unsigned char[8] _pada8
+       176 |   class CBaseIntelligentPointer PCameraPoint
+       176 |     (CBaseIntelligentPointer vftable pointer)
+       180 |     CBaseObjectPointer * PData
+       184 |   unsigned char[12] _padb8
+       196 |   float m_scriptedTime
+           | [sizeof=200, align=4,
+           |  nvsize=200, nvalign=4]
+

@@ -1,0 +1,16 @@
+address	verdict	symbol	target	other_witnesses
+006923a0	REPRODUCED	?AnimHasEvent@CAnimManager_Calls@@QAE_NKABVCCharString@@@Z	006f9720	
+006923a0	REPRODUCED	?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ	006f90b0	
+006923a0	REPRODUCED	?GetEventTimeInSeconds@CAnimManager_Calls@@QAEMKABVCCharString@@@Z	006f9790	
+006923a0	sidecar	?ACTION_LATEST_START_TIME@@3VCCharString@@B	013bac8c	0121e8e0
+008579d0	REPRODUCED	?SetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXJPAXM@Z	004c6170	
+008579d0	GONE	?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ	00692480	
+008579d0	sidecar	?ConstantFPS@CMainGameComponent@@1JA	01375550	008e72d0
+008579d0	sidecar	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	006627f0	008c3e90
+008579d0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+008579d0	sidecar	?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ	00692940	00844260
+008579d0	sidecar	?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ	004c6060	004a5a40,004c9d20
+008579d0	sidecar	?IsUsingScriptedCameraMode@CGameCameraManager@@QBE_NXZ	00697ae0	0049daa0
+008579d0	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
+008579d0	add	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480	
+008579d0	sidecar	__ftol2	00bfea70	00405f40

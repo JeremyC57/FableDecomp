@@ -1,0 +1,15 @@
+address	symbol	target	class	target_self
+006923a0	?ACTION_LATEST_START_TIME@@3VCCharString@@B	013bac8c	SELF	?ACTION_LATEST_START_TIME@@3VCCharString@@B
+006923a0	?AnimHasEvent@CAnimManager_Calls@@QAE_NKABVCCharString@@@Z	006f9720	DEBT	?AnimHasEvent@CManager@NAnimationEvents@@QBE_NKABVCCharString@@@Z
+006923a0	?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ	006f90b0	DEBT	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+006923a0	?GetEventTimeInSeconds@CAnimManager_Calls@@QAEMKABVCCharString@@@Z	006f9790	DEBT	?GetEventTimeInSeconds@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z
+008579d0	?ConstantFPS@CMainGameComponent@@1JA	01375550	SELF	?ConstantFPS@CMainGameComponent@@1JA
+008579d0	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	006627f0	SELF	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+008579d0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	SELF	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008579d0	?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ	00692940	SELF	?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ
+008579d0	?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ	004c6060	SELF	?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ
+008579d0	?IsUsingScriptedCameraMode@CGameCameraManager@@QBE_NXZ	00697ae0	SELF	?IsUsingScriptedCameraMode@CGameCameraManager@@QBE_NXZ
+008579d0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	SELF	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+008579d0	?SetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXJPAXM@Z	004c6170	SELF	?SetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXJPAXM@Z
+008579d0	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480	SELF	?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ
+008579d0	__ftol2	00bfea70	SELF	__ftol2

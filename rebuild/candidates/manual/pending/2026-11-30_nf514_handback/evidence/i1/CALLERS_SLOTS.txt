@@ -1,0 +1,25 @@
+== 00692870
+# target 00692870: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+slot 7 x102; total 102
+== 006927d0
+# target 006927d0: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+slot 41 x397; total 397
+== 006927e0
+# target 006927e0: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+slot 42 x397; total 397
+== 00692960
+# target 00692960: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+slot 44 x102; total 102
+== 00692480
+# target 00692480: 1 rel32 sites (E8 call / E9 jmp) in 1 functions
+slot_of_CCreatureActionBase_descendant	1	008579d0
+slot 53 x102; total 102
+== 00692c80
+# target 00692c80: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+slot 61 x102; total 102
+== 006923a0
+# target 006923a0: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+slot 64 x405; total 405
+== 008579d0
+# target 008579d0: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+slot 53 x303; total 303

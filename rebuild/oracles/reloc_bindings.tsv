@@ -35334,7 +35334,7 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?GetMaxNumberItems@CTCInventoryItem@@QBEJXZ	005d9050	00849380
 ?IsSpaceInInventoryForItem@CTCInventoryBase@NInventory@@QBE_NJ@Z	005bf2ed	00849380
 ?SetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXJPAXM@Z	004c6170	008579d0
-?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ	00692480	008579d0
+?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480	008579d0
 ?OnReplace@CAIStateGroup_GoToBed@@UAEXXZ	0092c740	0092d600
 ??0CCharString@@QAE@AAVCAFile@@J@Z	0099fa50	00401f30
 ??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	0099ad80	00401f30
