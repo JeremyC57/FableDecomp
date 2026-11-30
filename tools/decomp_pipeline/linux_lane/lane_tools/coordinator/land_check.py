@@ -158,7 +158,16 @@ def stage_stale(rep, run, work):
     rep.ok(f"stale: HEAD graded into headwd/ and pk_all run on all {len(A)} HEAD objects (pk_head_<addr>.tsv)")
 
 # ---------------------------------------------------------------- land
+def table_lines(f):
+    if not Path(f).exists(): return []
+    return [l.split("\t") for l in open(f).read().splitlines()[1:] if l.strip()]
+
 def stage_land(rep, run, batch, tag, extra):
+    # land_scripted keeps only TABLE_CHANGES lines whose witness (column 4) is a landed row; any other line is dropped silently
+    # (GOTCHAS 2026-11-30), so such a line must be in HAND_TABLE_CHANGES.tsv: refuse the run before landing
+    rows = set(addrs(run)); tc = table_lines(f"{run}/TABLE_CHANGES.tsv")
+    out = [f"{'\t'.join(x[:4])}" for x in tc if len(x) < 4 or x[3].lower().replace("0x", "") not in rows]
+    if out: rep.bad(f"lander: {len(out)} TABLE_CHANGES line(s) witnessed outside the run would be dropped (move them to HAND_TABLE_CHANGES.tsv)", out)
     r = sh(["python3", "-u", f"{LT}/naming_batch/agent_tools/nf484/land_scripted.py", run, batch, tag] + extra, timeout=3600)
     (rep.work / f"land_{batch}.log").write_text(r.stdout + r.stderr)
     js = [l for l in r.stdout.splitlines() if l.startswith("{") and '"landed"' in l]
@@ -166,6 +175,9 @@ def stage_land(rep, run, batch, tag, extra):
     s = json.loads(js[-1]); m = re.search(r"multi-target before (\d+) after (\d+)", r.stdout)
     if s["held"] or s["recheck_failed"]: rep.bad(f"lander: {s}", [l for l in r.stdout.splitlines() if "held" in l.lower()][:20])
     if m and int(m.group(2)) > int(m.group(1)): rep.bad(f"lander: multi-target lines {m.group(1)} -> {m.group(2)}")
+    want = collections.Counter(x[0] for x in tc)      # every line is witnessed in the run (checked above) and no row was held
+    tm = re.search(r"table: (\{[^}]*\})", r.stdout); got = collections.Counter(__import__("ast").literal_eval(tm.group(1))) if tm else collections.Counter()
+    if want != got: rep.bad(f"lander: table counts {dict(got)} differ from the TABLE_CHANGES lines {dict(want)}")
     rep.ok(f"lander: {s['landed']} landed, 0 held" + (f"; multi-target lines {m.group(1)} -> {m.group(2)}" if m else "; no table step"))
 
 # ---------------------------------------------------------------- post
@@ -236,6 +248,24 @@ def stage_rename(rep, run, batch, hw, rec):
         if hsec != nsec: bad.append(f"{b}: section bytes / relocations differ under the map")
     if bad: rep.bad(f"rename-only: {len(bad)} finding(s)", bad)
     rep.ok(f"rename-only: {len(mp)} map lines over {len(by)} binders; HEAD and new objects equal under undefined-symbol renames, each new name the target's self")
+
+def stage_hand(rep, run):
+    """every HAND_TABLE_CHANGES.tsv line must already be applied (the coordinator applies them by hand, before post)"""
+    hl = table_lines(f"{run}/HAND_TABLE_CHANGES.tsv")
+    if not hl: return
+    tab = set(tuple(l.split("\t")[:2]) for l in open(R / "rebuild/oracles/reloc_bindings.tsv").read().splitlines()[1:])
+    wit = {tuple(l.split("\t")[:2]): l.split("\t")[2] for l in open(R / "rebuild/oracles/reloc_bindings.tsv").read().splitlines()[1:] if l.count("\t") >= 2}
+    bad = []
+    for x in hl:
+        act, sym, tg = x[0], x[1], x[2].lower().replace("0x", ""); w = x[3].lower().replace("0x", "").split("->")[-1].strip() if len(x) > 3 else ""
+        if act == "add" and (sym, tg) not in tab: bad.append(f"add not in the table: {sym} {tg}")
+        elif act == "delete" and (sym, tg) in tab: bad.append(f"delete still in the table: {sym} {tg}")
+        elif act == "replace":
+            old, new = [s.strip() for s in sym.split(" -> ")]
+            if (new, tg) not in tab or (old, tg) in tab: bad.append(f"replace not applied: {sym} {tg}")
+        elif act == "rewitness" and wit.get((sym, tg)) != w: bad.append(f"rewitness not applied: {sym} {tg} -> {w} (table {wit.get((sym, tg))})")
+    if bad: rep.bad(f"hand table lines: {len(bad)} of {len(hl)} not applied (apply HAND_TABLE_CHANGES.tsv before post)", bad)
+    rep.ok(f"hand table lines: all {len(hl)} HAND_TABLE_CHANGES lines are in the table")
 
 def stage_tracker(rep, work, base, expected):
     td = Path(work) / "trk"; td.mkdir(parents=True, exist_ok=True)
@@ -308,6 +338,7 @@ def main():
             ex = [x.lower().replace("0x", "") for x in (arg("--rewitness-extra", "") or "").split(",") if x]
             want = set((arg("--stages", "pk,tracker,rename,witness") or "").split(","))
             hw = arg("--head-work", work)
+            stage_hand(rep, run)
             if "pk" in want: stage_pk(rep, run, batch, hw)
             if "tracker" in want: rec = stage_tracker(rep, work, base, exp)
             elif want & {"rename", "witness"}: rec = json.load(open(Path(work) / "trk/after.json"))
