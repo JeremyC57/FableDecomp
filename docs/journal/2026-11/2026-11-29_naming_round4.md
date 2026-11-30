@@ -841,3 +841,19 @@ opt-ins; agree_pdb 31,985 -> 31,988.
   run found two older unrecorded 0x0043B570 slots that expose made-up `??_G` selves (0x0043CB60, 0x00444F20). Both are now
   split_fixable and queued for the naming lane.
 - **Launched:** HP27 (the Damage / HTC port, the stat bars, a fresh bulk slot derive) beside NF520.
+
+**Speed levers** (2026-11-30, the owner asked "Is there a way to go faster?"): recipe rounds, reduced gates for rename-only rows, and a
+one-page rules digest are started. The landing script is still to build. A second naming agent waits on the owner.
+- `naming/briefs/RULES_DIGEST.md` replaces the full ruling history in agent briefs.
+- `naming/recipes/T1_BINDER_RESPELL.tsv` is the first recipe pool: 1,923 lines over 1,361 targets whose own self is already the PDB
+  name, reached by 1,553 binder rows under another spelling.
+- **NF521 launched** as recipe round 1, with a ten-row full-gate calibration first.
+
+**NF520 landed** (2026-11-30; `batches/2026-11-30_landing_nf520_{a1,b1}/`, rulings R520-1..3): 7 rows; agree_pdb 31,988 -> 31,996.
+- **A1:** QuestInfo DeleteData / Reset. 0x00445370 is relabelled to `CCountedPointer<NPlayerGui::CDrawQuestInfo>::DeleteData`, and
+  0x00443D70's split closes.
+- **B1:** five same_scope PDB-name slot respells on row-local models (R520-2 i / iii, DEBT lines). 0x00477288 is held: it models
+  CDefClassBase locally although the header exists.
+- **R520-3:** three `Xfer_` stand-in bindings recorded. agree_pdb is unchanged; 2 agree_std and 1 agree_unverified move to split.
+- **The QuestInfo ctor 0x0064F659** needs a header override opt-in and goes to HP28 (R520-1).
+- **SLOT_QUEUE.tsv** routes the other 63 same_scope pairs.

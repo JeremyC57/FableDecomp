@@ -1,0 +1,8 @@
+NF520 A1 definer link, stated before the run (R504-8 / RHP8-6):
+- objects: HEAD (wd_A1h) or new (wd_A1n) 0x00445370 + 0x00445470, plus the fresh HEAD census objects of 0x00443D70, 0x00444EB0, 0x0043B570
+  (rs_A1) and the other seven landed @OnDie@4 definers 0x00566150 0x004A9B70 0x004A9B50 0x004BB990 0x009C1E70 0x0041BD80 0x00668E20 (tc_cenAB).
+- expected HEAD: @OnDie@4 duplicated (8 strong definers incl. 0x00445370); new: one definer fewer (0x00445370 leaves), no new duplicate of any
+  unit name (DeleteData<CDrawQuestInfo>, ??1 / ??_G CDrawQuestInfo are pick-any in 0x00443D70 / 0x00444EB0 / 0x0043B570 and in the new object);
+  ?Cleanup_00443d70@T / ?Destroy_00445370 / ?Reset@CCountedPointer_00445370 gone, no new unresolved name.
+- plant: work/plantA1/plant_a1.obj, strongdefs505 = 2 (DeleteData<CDrawQuestInfo>, Reset<CDrawQuestInfo>): +2 duplicates exactly.
+- rerun (post-HP26, 41b73bb142): 0x0043B570 from the fresh tc_b570 compile, plus 0x00439070 (tc_c439; a PDrawQuestInfo text namer missing from rs_A1; emits no DeleteData / Reset<QI>); same expectations: HEAD 7 -> new 6 duplicates, plant +2.

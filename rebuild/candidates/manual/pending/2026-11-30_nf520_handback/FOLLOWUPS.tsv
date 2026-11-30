@@ -1,0 +1,5 @@
+id	item	note
+F520-1	0x0064F659 ctor	after R520-1's opt-in: port in K1's form; read the HEAD object's own stand-in ??_7CDrawQuestInfo@NPlayerGui@@6B@ slots with the HP26 slot reader; GuiMode (unsigned char[4] in the header) needs a spelling that emits retail's dword store; the Elements list ctor callee 0x00655B33 (split_unknown, stand-in self) changes binding
+F520-2	unrecorded stand-in callee pairs in B1 rows	?Xfer_00464b9a@CPersistContext@@QAEXPAX@Z 00464b9a, ?Xfer_004798ab@... 004798ab, ?Xfer_004e6258@... 004e6258 (witnesses 0x00464B8A / 0x0047989B / 0x004E6248; HEAD and new objects carry them): R495-2 candidates, each with its callee's own respell
+F520-3	SLOT_QUEUE.tsv port_onto_header (17)	rows whose engine header already declares the PDB slot spelling but which model the class locally: the next slot batch ports them onto the header (strict / layout / census gates)
+F520-4	SLOT_QUEUE.tsv header_lane (5)	CFrontEndDef GetSizeofClass, CObjectFamilyDef Transfer, three NUISystem::CHoverable slots: the header lane adds the declarations listed

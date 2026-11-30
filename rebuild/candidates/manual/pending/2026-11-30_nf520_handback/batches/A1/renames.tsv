@@ -1,0 +1,4 @@
+00445370	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00445370
+00445370	?Cleanup_00443d70@T@@QAEXXZ	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	00443d70
+00445470	?Reset@CCountedPointer_00445370@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z	00445470
+00445470	?Destroy_00445370@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00445370

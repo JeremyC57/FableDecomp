@@ -1,0 +1,13 @@
+           | [sizeof=16, align=4,
+         0 | class CDefClassBase
+         0 |   char[60] base_storage
+           | [sizeof=60, align=1,
+         0 | struct MemberSub
+         0 |   char[8] pad
+           | [sizeof=8, align=1,
+         0 | class CEngineLocalDetailGeneratorDef
+         0 |   class CDefClassBase (base)
+         0 |     char[60] base_storage
+        60 |   struct MemberSub sub
+        60 |     char[8] pad
+           | [sizeof=68, align=1,

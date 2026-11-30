@@ -1,0 +1,7 @@
+address	head_fail	new_fail	gone	added	verdict
+0045e2e9	4	3	FAIL X self   agree_unverified ?Transfer@COpinionDeedMaskDef@@QAEXPAVCPersistContext@@@Z		NO_WORSE
+00464b8a	6	5	FAIL X self   agree_unverified ?Transfer@CSimVoicesDef@@QAEXPAVCPersistContext@@@Z		NO_WORSE
+00477288	8	7	FAIL X self   agree_unverified ?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z		NO_WORSE
+0047989b	6	5	FAIL X self   agree_unverified ?Transfer@CEngineLocalDetailGeneratorDef@@QAEXPAVCPersistContext@@@Z		NO_WORSE
+004e6248	6	5	FAIL X self   agree_unverified ?Transfer@CIdleSchedulerDef@@QAEXPAVCPersistContext@@@Z		NO_WORSE
+0071a4e0	3	2	FAIL X self   agree_unverified ?GetActionName@CActionTalkToThing@NTCScriptedControl@@QAE?AVCCharString@@XZ		NO_WORSE

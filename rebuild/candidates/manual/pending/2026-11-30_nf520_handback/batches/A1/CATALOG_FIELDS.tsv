@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+A1	00445370	Module	_global	CCountedPointer<NPlayerGui::CDrawQuestInfo>	RHP6-7 relabel to the real class (as 0x00445350 / 0x004439C0); source file keeps its name

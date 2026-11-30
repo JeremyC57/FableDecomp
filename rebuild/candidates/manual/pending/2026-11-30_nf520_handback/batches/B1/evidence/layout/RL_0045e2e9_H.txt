@@ -1,0 +1,5 @@
+           | [sizeof=16, align=4,
+         0 | class CPersistContext (empty)
+           | [sizeof=1, align=1,
+         0 | class COpinionDeedMaskDef (empty)
+           | [sizeof=1, align=1,

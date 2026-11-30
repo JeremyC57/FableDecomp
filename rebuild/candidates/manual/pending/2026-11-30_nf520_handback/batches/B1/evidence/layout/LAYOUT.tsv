@@ -1,0 +1,6 @@
+0045e2e9	DIFF	COpinionDeedMaskDef	1	4	
+00464b8a	DIFF	CSimVoicesDef	60	60	
+00477288	DIFF	CEngineLocalDetailGeneratorDef	68	68	
+0047989b	DIFF	CEngineLocalDetailGeneratorDef	60	60	
+004e6248	DIFF	CIdleSchedulerDef	60	60	
+0071a4e0	DIFF	NTCScriptedControl::CActionTalkToThing	4	4	

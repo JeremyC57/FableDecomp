@@ -205,8 +205,10 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | NF519 | 8 / 9 / 12 | 3 | Melee / MiniMap DeleteData + Reset (0x00443CF0 split closes, T3 nf334 / 0x004420D0 closes); 0x006541D1 on the 2DText header (0x00440770 4 -> 3 spellings); item 2 moved to HP26 |
 | 2026-11-30 | HP26 | header lane / 3 | 3 | witness501 slot reader (adopted as witness501s.py); MiniMap overrides + ctor 0x0064E83F (v00 hand line goes, T3 nf378 / nf303 close); Damage / HTC probed (EQ 76), port to HP27 |
 | running | HP27 | header lane / 3 | - | Damage / HTC drawers in 0x0043B570 (+0x0043FCF0 spelling); the four stat-bar copies; fresh bulk slot derive (output only: SLOT_SELF_SAME / SLOT_OTHER) |
-| running | NF520 | 8 / 9 / 12 | - | QuestInfo DeleteData / Reset 0x00445370 / 0x00445470 (Cleanup_00443d70 line goes) and ctor 0x0064F659; first batch of same_scope PDB-name slot respells (69; folded-address and header-needing targets go to SLOT_QUEUE.tsv) (SLOT_NAME_FIXES.tsv, each with its own slot line) |
-| next | NF521 | 8 / 9 / 12 | - | the 0x0043CB60 / 0x00444F20 made-up `??_G` self respells (HOLDS); the CFadeInFadeOutBase ctor duplicate (HOLDS 00436560); next same_scope slot batch |
+| 2026-11-30 | NF520 | 8 / 9 / 12 | 8 | QuestInfo DeleteData / Reset 0x00445370 / 0x00445470 (0x00443D70 split closes); five same_scope slot respells on row-local models (R520-2); 0x00477288 held (port_onto_header); ctor 0x0064F659 to HP28 (R520-1); 63 same_scope pairs in SLOT_QUEUE.tsv |
+| running | NF521 | recipe T1 | - | recipe round 1: T1 binder respells from `naming/recipes/T1_BINDER_RESPELL.tsv` (1,923 lines / 1,361 targets), 50-row batches, reduced gates after a ten-row calibration; the `Xfer_` stand-in count |
+| next | HP28 | header lane / 3 | - | the QuestInfo ClearPrimitivesIfNecessary opt-in + ctor 0x0064F659 (R520-1); SLOT_QUEUE header_lane 5 (CFrontEndDef, CObjectFamilyDef, three NUISystem::CHoverable) |
+| next | NF522 | 8 / 9 / 12 | - | the 0x0043CB60 / 0x00444F20 made-up `??_G` self respells (HOLDS); the CFadeInFadeOutBase ctor duplicate (HOLDS 00436560); SLOT_QUEUE port_onto_header 17 (incl. 0x00477288) |
 | later | slot apply | tools | - | after the slot reader: SELF_SAME + alias pairs (0 NEW_SPLIT proof incl. alias-only targets), then group (a) / base-name pairs from a full witness pass with before / after in HANDOFF (pilot: -1,230); classify the 235 unassigned (b) pairs |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved

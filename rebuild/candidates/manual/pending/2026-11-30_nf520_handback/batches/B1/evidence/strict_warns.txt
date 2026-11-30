@@ -1,0 +1,5 @@
+0045e2e9 EQUAL: SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h);
+00464b8a EQUAL: SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h);
+00477288 EQUAL: SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h);
+0047989b EQUAL: SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h);
+004e6248 EQUAL: SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h);

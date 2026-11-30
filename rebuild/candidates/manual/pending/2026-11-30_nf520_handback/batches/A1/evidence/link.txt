@@ -1,0 +1,17 @@
+## HEAD set (2 objects): 00445370/work 00445470/work
+duplicates 0
+UNRESOLVED 1 ?Cleanup_00443d70@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_00445370@@YIXPAX@Z
+DEFINED ?Reset@CCountedPointer_00445370@@QAEXPAX@Z in 00445470.obj
+DEFINED @OnDie@4 in 00445370.obj
+## new set (2 objects): 00445370/work 00445470/work
+duplicates 0
+DEFINED ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ in 00445370.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z in 00445370.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z in 00445470.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00445370@@QAEXPAX@Z
+RESOLVED_TO_GONE @OnDie@4
+GONE_UNRESOLVED ?Cleanup_00443d70@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_00445370@@YIXPAX@Z 
+LK_DONE

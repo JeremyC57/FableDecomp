@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0045e2e9   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045e2e9   WARN RELOC_NAME: ?XferB@CPersistContext@@QAEXPAUSubB@@@Z -> 0045e30a labelled 'CPersistContext::TransferMap<bool, EOpinionDeedType>'
+0045e2e9   RELOCATION_MATCH PASS   Transfer
+00464b8a   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00464b8a   WARN RELOC_NAME: ?Xfer_00464b9a@CPersistContext@@QAEXPAX@Z -> 00464b9a labelled 'CPersistContext::Transfer<CSimVoice>'
+00464b8a   RELOCATION_MATCH PASS   Transfer
+0047989b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0047989b   WARN RELOC_NAME: ?Xfer_004798ab@CPersistContext@@QAEXPAX@Z -> 004798ab labelled 'CPersistContext::TransferVectorOfSubComponents<CEngineLocalDetailLayerDef>'
+0047989b   RELOCATION_MATCH PASS   Transfer
+004e6248   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e6248   WARN RELOC_NAME: ?Xfer_004e6258@CPersistContext@@QAEXPAX@Z -> 004e6258 labelled 'CPersistContext::TransferMap<long, EIdleStateGroup>'
+004e6248   RELOCATION_MATCH PASS   Transfer
+0071a4e0   RELOCATION_MATCH PASS   GetActionName
+
+WINS: 5
+  0045e2e9 RELOCATION_MATCH COpinionDeedMaskDef::?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z
+  00464b8a RELOCATION_MATCH CSimVoicesDef::?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z
+  0047989b RELOCATION_MATCH CEngineLocalDetailGeneratorDef::?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z
+  004e6248 RELOCATION_MATCH CIdleSchedulerDef::?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z
+  0071a4e0 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ

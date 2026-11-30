@@ -1,0 +1,9 @@
+address	symbol	target	class	target_self
+0045e2e9	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	0043314a	SELF	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0045e2e9	?XferB@CPersistContext@@QAEXPAUSubB@@@Z	0045e30a	DEBT	??$TransferMap@_NW4EOpinionDeedType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@@Z
+00464b8a	?Xfer_00464b9a@CPersistContext@@QAEXPAX@Z	00464b9a	DEBT	??$Transfer@VCSimVoice@@@CPersistContext@@QAEXAAVCSimVoice@@@Z
+00477288	?Copy@MemberSub@@QAEXPBU1@@Z	004772a7	DEBT	??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+00477288	?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z	00431ed0	DEBT	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+0047989b	?Xfer_004798ab@CPersistContext@@QAEXPAX@Z	004798ab	DEBT	??$TransferVectorOfSubComponents@VCEngineLocalDetailLayerDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@@Z
+004e6248	?Xfer_004e6258@CPersistContext@@QAEXPAX@Z	004e6258	DEBT	??$TransferMap@JW4EIdleStateGroup@@@CPersistContext@@QAEXAAV?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@@Z
+0071a4e0	??0CCharString@@QAE@PBDJ@Z	0099ebf0	SELF	??0CCharString@@QAE@PBDJ@Z

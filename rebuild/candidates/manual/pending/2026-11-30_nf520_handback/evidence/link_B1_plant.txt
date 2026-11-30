@@ -1,0 +1,23 @@
+## HEAD set (11 objects): 0045e2e9/work 00464b8a/work 00477288/work 0047989b/work 004e6248/work 0071a4e0/work 00456d25/tc_cenAB 00455e72/tc_cenAB 00455c8a/tc_cenAB 004e3f21/tc_cenAB 00717d40/tc_cenAB
+duplicates 0
+UNRESOLVED 1 ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+UNRESOLVED 4 ?PostTransfer@CDefClassBase@@UAEXXZ
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ in 0071a4e0.obj
+DEFINED ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z in 0047989b.obj
+DEFINED ?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z in 004e6248.obj
+DEFINED ?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z in 0045e2e9.obj
+DEFINED ?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z in 00464b8a.obj
+## new set (12 objects): 0045e2e9/work 00464b8a/work 00477288/work 0047989b/work 004e6248/work 0071a4e0/work 00456d25/tc_cenAB 00455e72/tc_cenAB 00455c8a/tc_cenAB 004e3f21/tc_cenAB 00717d40/tc_cenAB d/plant_B1
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall CSimVoicesDef::Transfer(class CPersistContext &)" (?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z) already defined in 00464b8a.obj; second definition ignored
+UNRESOLVED 1 ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+UNRESOLVED 4 ?PostTransfer@CDefClassBase@@UAEXXZ
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ in 0071a4e0.obj
+DEFINED ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z in 0047989b.obj
+DEFINED ?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z in 004e6248.obj
+DEFINED ?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z in 0045e2e9.obj
+DEFINED ?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z in 00464b8a.obj
+## diff HEAD -> new
+LK_DONE

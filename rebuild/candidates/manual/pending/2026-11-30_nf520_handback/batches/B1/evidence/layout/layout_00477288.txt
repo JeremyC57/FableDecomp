@@ -1,0 +1,19 @@
+== HEAD CEngineLocalDetailGeneratorDef
+         0 | class CEngineLocalDetailGeneratorDef
+         0 |   class CDefClassBase (base)
+         0 |     char[60] base_storage
+        60 |   struct MemberSub sub
+        60 |     char[8] pad
+           | [sizeof=68, align=1,
+           |  nvsize=68, nvalign=1]
+
+== NEW
+         0 | class CEngineLocalDetailGeneratorDef
+         0 |   class CDefClassBase (primary base)
+         0 |     (CDefClassBase vftable pointer)
+         4 |     char[56] base_storage
+        60 |   struct MemberSub sub
+        60 |     char[8] pad
+           | [sizeof=68, align=4,
+           |  nvsize=68, nvalign=4]
+

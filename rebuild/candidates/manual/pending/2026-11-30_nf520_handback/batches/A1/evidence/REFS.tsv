@@ -1,0 +1,8 @@
+symbol	status	addresses	locked_not_compiled
+?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	TOO_MANY	2549 sources	
+?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z	TOO_MANY	1664 sources	00445470
+@OnDie@4	TOO_MANY	222 sources	00445370
+??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	REFS	00444eb0,00443d70,0043b570	00644660
+?Cleanup_00443d70@T@@QAEXXZ	NONE		00445370
+?Destroy_00445370@@YIXPAX@Z	NONE		00445470
+?Reset@CCountedPointer_00445370@@QAEXPAX@Z	NONE		00445470

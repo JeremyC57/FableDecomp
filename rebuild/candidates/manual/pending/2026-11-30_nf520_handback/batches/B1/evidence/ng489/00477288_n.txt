@@ -1,0 +1,10 @@
+00477288 CEngineLocalDetailGeneratorDef::Copy RELOCATION_MATCH
+FAIL 00431ed0 +a     split_fixable    ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z   [landed: ??4CBase_00431ed0@@QAEAAU0@ABU0@@Z,??4CParentDefClassBase@@QAEAAV0@ABV0@@Z,?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z,?BaseCopy@CCardPositionsDef@@QAEXPBVCDefC]
+OK   00477288 self   agree_pdb        ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z
+FAIL 004772a7 +16    split_fixable    ?Copy@MemberSub@@QAEXPBU1@@Z   [landed: ??4?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@QAEAAV01@ABV01@@Z]
+FAIL RELOC_NAME: ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z -> 00431ed0 labelled 'CParentDefClassBase::operator='
+FAIL RELOC_NAME: ?Copy@MemberSub@@QAEXPBU1@@Z -> 004772a7 labelled 'std::vector<CEngineLocalDetailLayerDef, std::allocator<CEngineLocalDetailLayerDef>>::operator='
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL LOCAL_CLASS MemberSub: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineLocalDetailGeneratorDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

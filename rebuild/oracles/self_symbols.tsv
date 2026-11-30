@@ -706,10 +706,10 @@ address	symbol	status	leaf_given
 00445270	?Reset@CCountedPointer_00444e10@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 004452e0	?Reset@CCountedPointer_00444e50@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00445350	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z
-00445370	@OnDie@4	RELOCATION_MATCH	OnDie
+00445370	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
 004453e0	_Forward	RELOCATION_MATCH	sub_004453e0
 00445400	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z
-00445470	?Reset@CCountedPointer_00445370@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00445470	?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z
 004454e0	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z
 00445520	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z
 00445620	?GetType@CInputTypeXboxPadButtonEvent@@UBE?AW4EInputType@NControlSystem@@XZ	MATCH	?GetType@CInputTypeXboxPadButtonEvent@@UBE?AW4EInputType@NControlSystem@@XZ
@@ -1438,7 +1438,7 @@ address	symbol	status	leaf_given
 0045dee9	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@
 0045e182	?Copy@COpinionDeedMaskDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@COpinionDeedMaskDef@@UAEXPBVCDefClassBase@@@Z
 0045e187	??4COpinionDeedMaskDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4COpinionDeedMaskDef@
-0045e2e9	?Transfer@COpinionDeedMaskDef@@QAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
+0045e2e9	?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z
 0045e30a	??$TransferMap@_NW4EOpinionDeedType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@_NW4EOpinionDeedType@@@CPersistContext@@QAEXAAV?$map@
 0045e555	?Copy@CCombatDialogueDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CCombatDialogueDef@@UAEXPBVCDefClassBase@@@Z
 0045e620	?Copy@CVillagerInteractionsDef@@UAEXABVCParentDefClassBase@@@Z	RELOCATION_MATCH	Copy
@@ -9448,7 +9448,7 @@ address	symbol	status	leaf_given
 00719f00	?Copy_CSubtitledMessage_00719f00@@YIPAVCSubtitledMessage@@PBV1@0PAV1@ABUrandom_access_iterator_tag@@PAH@Z	RELOCATION_MATCH	Copy_CSubtitledMessage_00719f00
 00719fa0	??$_M_allocate_and_copy@PBVCSubtitledMessage@@@?$vector@VCSubtitledMessage@@@std@@QAEPAVCSubtitledMessage@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
 0071a160	??4CElement44Vector@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CElement44Vector@
-0071a4e0	?GetActionName@CActionTalkToThing@NTCScriptedControl@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetActionName@CActionTalkToThing@NTCScriptedControl@@
+0071a4e0	?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ
 0071a500	?GetTypeAsString@CActionOverheadTalkToThing_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetTypeAsString
 0071a530	?CActionTalkBase_scalar_deleting_destructor@@YIPAXPAUCActionTalkBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0071a550	?CActionTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionTalkToThing@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -28664,3 +28664,6 @@ address	symbol	status	leaf_given
 00444eb0	??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
 0043b570	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	RELOCATION_MATCH	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
 00444b40	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z
+00464b8a	?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z
+0047989b	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z
+004e6248	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z

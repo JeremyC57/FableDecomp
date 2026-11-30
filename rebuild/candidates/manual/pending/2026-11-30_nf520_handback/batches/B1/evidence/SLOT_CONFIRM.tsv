@@ -1,0 +1,7 @@
+witness	vftable_symbol	slot	slot_symbol	retail_vtable	rtti_target	target_row	verdict	in_table
+00456d25	??_7COpinionDeedMaskDef@@6B@	18	?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z	01233dec	0045e2e9	0045e2e9	REPRODUCED	n
+00455e72	??_7CSimVoicesDef@@6B@	18	?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z	012337bc	00464b8a	00464b8a	REPRODUCED	n
+00455c8a	??_7CEngineLocalDetailGeneratorDef@@6B@	19	?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	01233674	00477288	00477288	REPRODUCED	n
+00455c8a	??_7CEngineLocalDetailGeneratorDef@@6B@	18	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	01233674	0047989b	0047989b	REPRODUCED	n
+004e3f21	??_7CIdleSchedulerDef@@6B@	18	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	01243124	004e6248	004e6248	REPRODUCED	n
+00717d40	??_7CActionTalkToThing@NTCScriptedControl@@6B@	4	?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ	012659c8	0071a4e0	0071a4e0	REPRODUCED	n

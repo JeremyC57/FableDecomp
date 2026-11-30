@@ -1214,3 +1214,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     of the retail call sites).
   - **RHP26-4:** equiv_check's HEAD tree is a per-entry mirror, never a symlink to the repo include tree, so `__FILE__` expands the
     same on both sides. A comparator patch is acceptable only if a planted change in a `__FILE__`-bearing includer still flags.
+- **NF520 (2026-11-30; coordinator via the advisor):**
+  - **R520-1:** a ctor that needs an override its header lacks waits for the header lane, which adds an add-only opt-in in the MiniMap
+    `_HP26_VIRTUALS` form. Read the target override row's own Leaf first; its self may be a stand-in. (QuestInfo 0x0064F659 / 0x00644D0E,
+    to HP28.)
+  - **R520-2:** a slot respell on a row-local model with no engine header is accepted in these shapes. Each class gets a DEBT line.
+    - (i) `virtual` with a pad shrunk to keep the offsets. The layout evidence must show sizeof and every named offset unchanged, with
+      the vftable at offset 0.
+    - (iii) the R488-2 drop of an unreferenced field.
+    - (ii) putting the vfptr in a row-local model of a class that HAS an engine header needs a stated, checkable reason the header
+      cannot serve. Without one, the row goes to port_onto_header. (0x00477288 was held.)
+  - **R520-3:** unrecorded stand-in callee bindings that landed objects carry go in (R518-2); the re-witness emits them. (Three
+    `?Xfer_*@CPersistContext` lines.)
+- **The rules digest:** `briefs/RULES_DIGEST.md` (one page) replaces "read the rulings from NF487 to the end" in agent briefs. Keep it
+  current when a ruling changes a rule.
+- **Recipe rounds:** naming rounds run one mechanical recipe in 50-row batches until the yield drops, from a status file under
+  `naming/recipes/` (the first: T1_BINDER_RESPELL.tsv, 1,923 lines over 1,361 targets). Claim lines name the recipe file, not
+  addresses.

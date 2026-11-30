@@ -1,0 +1,8 @@
+address	verdict	symbol	target	other_witnesses
+00445370	GONE	?Cleanup_00443d70@T@@QAEXXZ	00443d70	
+00445370	sidecar	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	00443d70	00444eb0
+00445370	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445470	GONE	?Destroy_00445370@@YIXPAX@Z	00445370	
+00445470	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00445470	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445470	add	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00445370	

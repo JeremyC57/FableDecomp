@@ -1,0 +1,13 @@
+symbol	status	addresses	locked_not_compiled
+?Transfer@COpinionDeedMaskDef@@QAEXPAVCPersistContext@@@Z	NONE		0045e2e9
+?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z	REFS	00456d25	0045e2e9
+?Transfer@CSimVoicesDef@@QAEXPAVCPersistContext@@@Z	NONE		00464b8a
+?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z	REFS	00455e72	00464b8a
+?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z	NONE		00477288
+?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z	REFS	00455c8a	00477288
+?Transfer@CEngineLocalDetailGeneratorDef@@QAEXPAVCPersistContext@@@Z	NONE		0047989b
+?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	REFS	00455c8a	0047989b
+?Transfer@CIdleSchedulerDef@@QAEXPAVCPersistContext@@@Z	NONE		004e6248
+?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	REFS	004e3f21	004e6248
+?GetActionName@CActionTalkToThing@NTCScriptedControl@@QAE?AVCCharString@@XZ	NONE		0071a4e0
+?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ	REFS	00717d40	0071a4e0

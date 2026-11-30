@@ -1,0 +1,6 @@
+NF520 B1 definer link, stated before the run (R504-8 / RHP8-6):
+- objects: HEAD (wd_B1h) or new (wd_B1n) objects of the six rows, plus the fresh HEAD objects of the five vftable emitters 0x00456D25,
+  0x00455E72, 0x00455C8A, 0x004E3F21, 0x00717D40 (tc_cenAB; each binds the PDB slot name from its ??_7 slot).
+- expected HEAD: the six PDB slot names unresolved (no definer), no duplicate; new: all six resolved by the unit rows, the six old stand-in
+  selves gone (no binder), 0 duplicates, no new unresolved name.
+- plant: a copy of the new 0x00464B8A object, strongdefs505 = 1 (?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z): +1 duplicate exactly.

@@ -1,0 +1,13 @@
+== HEAD CSimVoicesDef
+         0 | struct CSimVoicesDef
+         0 |   char[60] pad
+           | [sizeof=60, align=1,
+           |  nvsize=60, nvalign=1]
+
+== NEW
+         0 | struct CSimVoicesDef
+         0 |   (CSimVoicesDef vftable pointer)
+         4 |   char[56] pad
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+

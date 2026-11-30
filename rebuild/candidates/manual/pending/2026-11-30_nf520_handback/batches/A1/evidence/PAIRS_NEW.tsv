@@ -1,0 +1,6 @@
+address	symbol	target	class	target_self
+00445370	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	00443d70	SELF	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ
+00445370	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445470	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00445470	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445470	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00445370	SELF	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z

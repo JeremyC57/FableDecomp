@@ -1,0 +1,8 @@
+004e6248 CIdleSchedulerDef::Transfer RELOCATION_MATCH
+FAIL 004e6248 self   agree_unverified ?Transfer@CIdleSchedulerDef@@QAEXPAVCPersistContext@@@Z
+FAIL 004e6258 +9     standin          ?Xfer_004e6258@CPersistContext@@QAEXPAX@Z
+FAIL RELOC_NAME: ?Xfer_004e6258@CPersistContext@@QAEXPAX@Z -> 004e6258 labelled 'CPersistContext::TransferMap<long, EIdleStateGroup>'
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext: #include "engine/CPersistContext.h"
+FAIL LOCAL_CLASS CIdleSchedulerDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

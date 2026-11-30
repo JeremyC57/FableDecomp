@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?Xfer_00464b9a@CPersistContext@@QAEXPAX@Z	00464b9a	00464b8a	R495-2 / R518-2 (R520-3; nf520 landing re-witness): landed row 00464b8a binds this stand-in CPersistContext transfer helper (target was agree_unverified); no line recorded the pair; the Xfer_ stand-in family is a recipe candidate (NF521 count)
+add	?Xfer_004798ab@CPersistContext@@QAEXPAX@Z	004798ab	0047989b	R495-2 / R518-2 (R520-3; nf520 landing re-witness): landed row 0047989b binds this stand-in CPersistContext transfer helper (target was agree_std); no line recorded the pair; the Xfer_ stand-in family is a recipe candidate (NF521 count)
+add	?Xfer_004e6258@CPersistContext@@QAEXPAX@Z	004e6258	004e6248	R495-2 / R518-2 (R520-3; nf520 landing re-witness): landed row 004e6248 binds this stand-in CPersistContext transfer helper (target was agree_std); no line recorded the pair; the Xfer_ stand-in family is a recipe candidate (NF521 count)

@@ -1,0 +1,7 @@
+00445370.cpp hits=0
+00445470.cpp hits=0
+00445370.cpp hits=0
+00445470.cpp hits=0
+NPlayerGuiCDrawQuestInfo_CDrawQuestInfo_00443d70.cpp hits=0
+CLandscapeBackgroundPatch_vectordeletingdestructor_00444eb0.cpp hits=0
+CPlayerGui_DrawPreparePrimitivesForEngine_00439070.cpp hits=2

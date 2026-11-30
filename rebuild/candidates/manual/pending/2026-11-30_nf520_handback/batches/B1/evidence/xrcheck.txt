@@ -1,0 +1,6 @@
+0045e2e9	BAD	?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z -> none	0045e2e9	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00464b8a	BAD	?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z -> none	00464b8a	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00477288	BAD	?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z -> none	00477288	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0047989b	BAD	?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z -> none	0047989b	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004e6248	BAD	?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z -> none	004e6248	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0071a4e0	BAD	?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ -> none	0071a4e0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

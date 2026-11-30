@@ -1,0 +1,7 @@
+           | [sizeof=16, align=4,
+         0 | class CCharString
+         0 |   char * p
+           | [sizeof=4, align=4,
+         0 | class NTCScriptedControl::CActionTalkToThing
+         0 |   (CActionTalkToThing vftable pointer)
+           | [sizeof=4, align=4,

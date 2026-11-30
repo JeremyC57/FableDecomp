@@ -1,0 +1,4 @@
+00445370	BAD	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z -> none	00445370	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445370	OK	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ -> 00443d70	00443d70	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445470	BAD	?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z -> none	00445470	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445470	OK	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z -> 00445370	00445370

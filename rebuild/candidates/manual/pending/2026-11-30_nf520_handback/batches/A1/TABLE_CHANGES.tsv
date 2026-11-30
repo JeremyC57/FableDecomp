@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?Destroy_00445370@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00445370	00445470	NF520 A1: Reset<CDrawQuestInfo> in the landed NF428 form stores the PDB DeleteData (DELETEDATA_DECL_ONLY; re-derived from the new object)
+delete	?Cleanup_00443d70@T@@QAEXXZ	00443d70	00445370	NF520 A1 (RHP23-1 / R495-2): the HP25 R495_2_REWITNESS line; the new 0x00445370 object calls the landed ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ (re-derived GONE)

@@ -1,0 +1,9 @@
+// Leaf: ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z
+// Name fix (NF520, 2026-11-30; HP25 SLOT_NAME_FIXES same_scope, RHP25-5): was the stand-in self ?Transfer@CEngineLocalDetailGeneratorDef@@QAEXPAVCPersistContext@@@Z
+//   (non-virtual, pointer parameter). Ego_r.pdb + FableWin.pdb ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z; retail vftable 0x01233674
+//   (CEngineLocalDetailGeneratorDef) slot 18 = this address (rtti-vtables-full.tsv, the only vftable holding it); the landed CEngineLocalDetailGeneratorDef vftable emitter
+//   0x00455c8a binds that spelling at its slot 18. Local model: `virtual` with the leading pad shrunk by the vfptr so +0x3c is kept
+//   (R1 / R488-1); pointer -> reference of the same type (R489-3: the body only forwards ctx). The callee keeps its HEAD spelling (debt).
+class CPersistContext { public: void Xfer_004798ab(void* sub); };
+struct CEngineLocalDetailGeneratorDef { virtual void Transfer(CPersistContext& ctx); char pad[0x38]; };
+void CEngineLocalDetailGeneratorDef::Transfer(CPersistContext& ctx){ ctx.Xfer_004798ab(reinterpret_cast<char*>(this) + 0x3c); }

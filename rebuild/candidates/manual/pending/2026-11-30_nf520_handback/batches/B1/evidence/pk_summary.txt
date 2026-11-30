@@ -1,0 +1,6 @@
+0045e2e9	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z
+00464b8a	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z
+00477288	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z
+0047989b	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z
+004e6248	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z
+0071a4e0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ

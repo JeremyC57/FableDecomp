@@ -173,7 +173,7 @@ _helper_5b155a	0042a8bd	0042b44a
 ?Destroy_00444e10@@YIXPAX@Z	00444e10	00445270
 ?Destroy_00444e50@@YIXPAX@Z	00444e50	004452e0
 ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350	00445400
-?Destroy_00445370@@YIXPAX@Z	00445370	00445470
+?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00445370	00445470
 ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	004454e0	00445520
 ??_7CInputTypeBase@@6B@	01231784	004455d0
 fpair_00a03bb0	00a03bb0	00445920
@@ -38783,8 +38783,15 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?clear@list_T_00440ec0@std@@QAEXXZ	00440770	00440ec0
 ?clear@list_T_004422f0@std@@QAEXXZ	00440770	004422f0
 ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	00443d70	00444eb0
-?Cleanup_00443d70@T@@QAEXXZ	00443d70	00445370
 ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f
 ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	00644660	0064e83f
 ??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	0043b570
 ??_ECPlayerGui@@UAEPAXI@Z	00444f20	0043b570
+?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z	0045e2e9	00456d25
+?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z	00464b8a	00455e72
+?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z	0047989b	00455c8a
+?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z	004e6248	004e3f21
+?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ	0071a4e0	00717d40
+?Xfer_00464b9a@CPersistContext@@QAEXPAX@Z	00464b9a	00464b8a
+?Xfer_004798ab@CPersistContext@@QAEXPAX@Z	004798ab	0047989b
+?Xfer_004e6258@CPersistContext@@QAEXPAX@Z	004e6258	004e6248

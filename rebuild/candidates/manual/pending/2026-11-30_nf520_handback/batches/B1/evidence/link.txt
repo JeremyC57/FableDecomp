@@ -1,0 +1,24 @@
+## HEAD set (6 objects): 0045e2e9/work 00464b8a/work 00477288/work 0047989b/work 004e6248/work 0071a4e0/work
+duplicates 0
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?GetActionName@CActionTalkToThing@NTCScriptedControl@@QAE?AVCCharString@@XZ in 0071a4e0.obj
+DEFINED ?Transfer@CEngineLocalDetailGeneratorDef@@QAEXPAVCPersistContext@@@Z in 0047989b.obj
+DEFINED ?Transfer@CIdleSchedulerDef@@QAEXPAVCPersistContext@@@Z in 004e6248.obj
+DEFINED ?Transfer@COpinionDeedMaskDef@@QAEXPAVCPersistContext@@@Z in 0045e2e9.obj
+DEFINED ?Transfer@CSimVoicesDef@@QAEXPAVCPersistContext@@@Z in 00464b8a.obj
+## new set (6 objects): 0045e2e9/work 00464b8a/work 00477288/work 0047989b/work 004e6248/work 0071a4e0/work
+duplicates 0
+DEFINED ?Copy@CEngineLocalDetailGeneratorDef@@UAEXPBVCDefClassBase@@@Z in 00477288.obj
+DEFINED ?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ in 0071a4e0.obj
+DEFINED ?Transfer@CEngineLocalDetailGeneratorDef@@UAEXAAVCPersistContext@@@Z in 0047989b.obj
+DEFINED ?Transfer@CIdleSchedulerDef@@UAEXAAVCPersistContext@@@Z in 004e6248.obj
+DEFINED ?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z in 0045e2e9.obj
+DEFINED ?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z in 00464b8a.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Copy@CEngineLocalDetailGeneratorDef@@QAEXPBVCDefClassBase@@@Z
+RESOLVED_TO_GONE ?GetActionName@CActionTalkToThing@NTCScriptedControl@@QAE?AVCCharString@@XZ
+RESOLVED_TO_GONE ?Transfer@CEngineLocalDetailGeneratorDef@@QAEXPAVCPersistContext@@@Z
+RESOLVED_TO_GONE ?Transfer@CIdleSchedulerDef@@QAEXPAVCPersistContext@@@Z
+RESOLVED_TO_GONE ?Transfer@COpinionDeedMaskDef@@QAEXPAVCPersistContext@@@Z
+RESOLVED_TO_GONE ?Transfer@CSimVoicesDef@@QAEXPAVCPersistContext@@@Z
+LK_DONE

@@ -1,0 +1,2 @@
+00445370	H copies=0 neq=0 | N copies=19 neq=0	COPIES 0->19	leaf ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
+00445470	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z

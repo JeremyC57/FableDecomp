@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00445370   RELOCATION_MATCH PASS   DeleteObject_00445370
+00445470   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z -> 00445370 labelled '_global::DeleteObject_00445370'
+00445470   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  00445370 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
+  00445470 RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawQuestInfo>::?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z

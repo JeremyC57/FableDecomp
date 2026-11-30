@@ -1,0 +1,1 @@
+A1: 2 rows + 0 definers; duplicates HEAD 0 -> new 0; NEW_UNRESOLVED 0; new names defined 3/3; HEAD unresolved stand-ins 2 -> new 0; PASS

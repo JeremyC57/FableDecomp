@@ -1,0 +1,9 @@
+address	verdict	symbol	target	other_witnesses
+0045e2e9	REPRODUCED	?XferB@CPersistContext@@QAEXPAUSubB@@@Z	0045e30a	
+0045e2e9	sidecar	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	0043314a	004330f0
+00464b8a	add	?Xfer_00464b9a@CPersistContext@@QAEXPAX@Z	00464b9a	
+00477288	REPRODUCED	?Copy@MemberSub@@QAEXPBU1@@Z	004772a7	
+00477288	sidecar	?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z	00431ed0	0046311f
+0047989b	add	?Xfer_004798ab@CPersistContext@@QAEXPAX@Z	004798ab	
+004e6248	add	?Xfer_004e6258@CPersistContext@@QAEXPAX@Z	004e6258	
+0071a4e0	sidecar	??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90

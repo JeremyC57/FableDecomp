@@ -1,0 +1,205 @@
+## HEAD set (12 objects): 00445370/work 00445470/work 00443d70/rs_A1 00444eb0/rs_A1 0043b570/rs_A1 00566150/tc_cenAB 004a9b70/tc_cenAB 004a9b50/tc_cenAB 004bb990/tc_cenAB 009c1e70/tc_cenAB 0041bd80/tc_cenAB 00668e20/tc_cenAB
+duplicates 7
+  DUP 00566150.obj : warning LNK4006: @OnDie@4 already defined in 00445370.obj; second definition ignored
+  DUP 004a9b70.obj : warning LNK4006: @OnDie@4 already defined in 00445370.obj; second definition ignored
+  DUP 004a9b50.obj : warning LNK4006: @OnDie@4 already defined in 00445370.obj; second definition ignored
+  DUP 004bb990.obj : warning LNK4006: @OnDie@4 already defined in 00445370.obj; second definition ignored
+  DUP 009c1e70.obj : warning LNK4006: @OnDie@4 already defined in 00445370.obj; second definition ignored
+  DUP 0041bd80.obj : warning LNK4006: @OnDie@4 already defined in 00445370.obj; second definition ignored
+  DUP 00668e20.obj : warning LNK4006: @OnDie@4 already defined in 00445370.obj; second definition ignored
+UNRESOLVED 1 ??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ?Cleanup_00443d70@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_00445370@@YIXPAX@Z
+UNRESOLVED 3 ?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ
+DEFINED ??0?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ in 00443d70.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@@std@@QAE@XZ in 00443d70.obj
+DEFINED ??1?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ in 00443d70.obj
+DEFINED ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ in 00443d70.obj
+DEFINED ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ in 00443d70.obj
+DEFINED ??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z in 00443d70.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z in 00443d70.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@QAEXPAVCCrimeStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QAEXPAVCDrawBettingHUD@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@QAEXPAVCDrawCrime@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QAEXPAVCDrawDamage@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@QAEXPAVCDrawExperience@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@QAEXPAVCDrawFishingGame@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawHighlightingTargetingCursor@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@QAEXPAVCDrawMoney@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@QAEXPAVCDrawMorality@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QAEXPAVCDrawNPCName@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAEXPAVCDrawProjectileTargetingCentre@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QAEXPAVCDrawReceivedItems@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@QAEXPAVCDrawRenown@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QAEXPAVCDrawTargetInfo@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z in 0043b570.obj
+DEFINED ?Reset@CCountedPointer_00445370@@QAEXPAX@Z in 00445470.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@2@I@Z in 00443d70.obj
+DEFINED @OnDie@4 in 00445370.obj
+## new set (12 objects): 00445370/work 00445470/work 00443d70/rs_A1 00444eb0/rs_A1 0043b570/rs_A1 00566150/tc_cenAB 004a9b70/tc_cenAB 004a9b50/tc_cenAB 004bb990/tc_cenAB 009c1e70/tc_cenAB 0041bd80/tc_cenAB 00668e20/tc_cenAB
+duplicates 6
+  DUP 004a9b70.obj : warning LNK4006: @OnDie@4 already defined in 00566150.obj; second definition ignored
+  DUP 004a9b50.obj : warning LNK4006: @OnDie@4 already defined in 00566150.obj; second definition ignored
+  DUP 004bb990.obj : warning LNK4006: @OnDie@4 already defined in 00566150.obj; second definition ignored
+  DUP 009c1e70.obj : warning LNK4006: @OnDie@4 already defined in 00566150.obj; second definition ignored
+  DUP 0041bd80.obj : warning LNK4006: @OnDie@4 already defined in 00566150.obj; second definition ignored
+  DUP 00668e20.obj : warning LNK4006: @OnDie@4 already defined in 00566150.obj; second definition ignored
+UNRESOLVED 1 ??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 4 ?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ
+DEFINED ??0?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ in 00445370.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@2@@std@@QAE@XZ in 00445370.obj
+DEFINED ??1?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ in 00445370.obj
+DEFINED ??1?$list@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@XZ in 00445370.obj
+DEFINED ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ in 00445370.obj
+DEFINED ??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z in 00445370.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z in 00445370.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXXZ in 00445470.obj
+DEFINED ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@QAEXPAVCCrimeStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QAEXPAVCDrawBettingHUD@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@QAEXPAVCDrawCrime@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QAEXPAVCDrawDamage@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@QAEXPAVCDrawExperience@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@QAEXPAVCDrawFishingGame@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawHighlightingTargetingCursor@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@QAEXPAVCDrawMoney@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@QAEXPAVCDrawMorality@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QAEXPAVCDrawNPCName@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAEXPAVCDrawProjectileTargetingCentre@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z in 00445470.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QAEXPAVCDrawReceivedItems@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@QAEXPAVCDrawRenown@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QAEXPAVCDrawTargetInfo@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z in 0043b570.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@2@I@Z in 00445370.obj
+DEFINED @OnDie@4 in 00566150.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00445370@@QAEXPAX@Z
+GONE_UNRESOLVED ?Cleanup_00443d70@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_00445370@@YIXPAX@Z 
+LK_DONE

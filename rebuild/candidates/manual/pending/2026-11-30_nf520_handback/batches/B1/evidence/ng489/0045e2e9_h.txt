@@ -1,0 +1,8 @@
+0045e2e9 COpinionDeedMaskDef::Transfer RELOCATION_MATCH
+DEBT 0043314a +c     split_unknown    ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z   [landed: ?Transfer@CPersistContext@@QAEXAA_N@Z]
+FAIL 0045e2e9 self   agree_unverified ?Transfer@COpinionDeedMaskDef@@QAEXPAVCPersistContext@@@Z
+DEBT 0045e30a +19    agree_unverified ?XferB@CPersistContext@@QAEXPAUSubB@@@Z
+FAIL RELOC_NAME: ?XferB@CPersistContext@@QAEXPAUSubB@@@Z -> 0045e30a labelled 'CPersistContext::TransferMap<bool, EOpinionDeedType>'
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL LOCAL_CLASS COpinionDeedMaskDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

@@ -1,0 +1,9 @@
+address	owner	state
+00445370	NF520	released at hand-back
+00445470	NF520	released at hand-back
+0045e2e9	NF520	released at hand-back
+00464b8a	NF520	released at hand-back
+00477288	NF520	released at hand-back
+0047989b	NF520	released at hand-back
+004e6248	NF520	released at hand-back
+0071a4e0	NF520	released at hand-back
