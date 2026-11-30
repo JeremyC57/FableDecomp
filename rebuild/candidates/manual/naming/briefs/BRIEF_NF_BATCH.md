@@ -1814,3 +1814,7 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **0x0071DE20 pulled before landing** (NF532-4): its gained NEQ pick-any push_back at the table address 0x005B3325 is the NF557
     case; D556-4's "accepted rider" is withdrawn. The coordinator's pre-landing NEQ scan now lists every gained NEQ copy at a table
     address, not only leaf / reach ones.
+  - **Layout (NF556's re-run, R484-1):** 39 member pairings over 13 rows, all SAME_OFFSET; three rows read no data member. Accepted:
+    0x00A5ACA0's first spec paired HEAD's `field_d` with the container and read CHECK; HEAD passes its +0 base subobject (the
+    container) to BaseCopy and `field_d` (+0x0D) is that container's CVectorMap Dirty flag, so +0 pairs with
+    NavigationContainmentVolumes (SAME_OFFSET) and Dirty reads 13 / 13 on its own line.
