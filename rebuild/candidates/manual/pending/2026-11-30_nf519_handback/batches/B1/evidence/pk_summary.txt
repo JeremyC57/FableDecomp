@@ -1,0 +1,1 @@
+006541d1	H copies=5 neq=0 | N copies=17 neq=0	COPIES 5->17	leaf ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

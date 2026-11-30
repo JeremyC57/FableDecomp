@@ -1,0 +1,1 @@
+B1 layout (clang -fdump-record-layouts-simple, new side): CDrawBase FieldOffsets bits [32,64,96,128,160,192,224] -> Drawing +0x18, PrimitiveHandles +0x1C; CDraw2DText TextPrimitives +0x28 (lay515: 40 -> 40). HEAD local model: Drawing +0x18, PrimitiveHandles +0x1C, TextPrimitives +0x28 (row comments / lay515 HEAD dump). 0 named fields moved; sizeof 0x2C both.

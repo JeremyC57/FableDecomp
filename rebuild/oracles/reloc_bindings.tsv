@@ -172,7 +172,7 @@ _helper_5b155a	0042a8bd	0042b44a
 ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70	00445120
 ?Destroy_00444e10@@YIXPAX@Z	00444e10	00445270
 ?Destroy_00444e50@@YIXPAX@Z	00444e50	004452e0
-?Destroy_00445350@@YIXPAX@Z	00445350	00445400
+?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350	00445400
 ?Destroy_00445370@@YIXPAX@Z	00445370	00445470
 ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	004454e0	00445520
 ??_7CInputTypeBase@@6B@	01231784	004455d0
@@ -35168,7 +35168,6 @@ _ONE_OVER_360	01238e00	00878b60
 ??0CRetailMessageQueue@NPlayerGui@@QAE@XZ	00656d0b	00651904
 ??_7CDrawGuildSeal@NPlayerGui@@6B@	0125a6bc	00651904
 ??0CEnginePrimitive2DText@@QAE@ABV0@@Z	00655048	006541d1
-?clear@CRetailTextList@NPlayerGui@@QAEXXZ	00440770	006541d1
 ??_7CDrawMeleeActionButtonEffects@NPlayerGui@@6B@	0125a714	00654258
 ?Reserve@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	00654258
 ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z	004a96f0	006542a4
@@ -38781,7 +38780,6 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567	0064da8a
 ??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0	00444e90
 ?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f
-?Cleanup_00443cf0@T@@QAEXXZ	00443cf0	00445350
 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	004439c0
 ?clear@list_T_00440ec0@std@@QAEXXZ	00440770	00440ec0
 ?clear@list_T_004422f0@std@@QAEXXZ	00440770	004422f0

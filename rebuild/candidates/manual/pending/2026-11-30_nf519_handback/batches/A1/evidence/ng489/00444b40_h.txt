@@ -1,0 +1,8 @@
+00444b40 CCountedPointer<NPlayerGui::CDrawMeleeActionButtonEffects>::Reset RELOCATION_MATCH
+OK   00443aa0 +50    agree_pdb        ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+OK   00444b40 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL LOCAL_CLASS CCPPointerInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

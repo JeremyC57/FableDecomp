@@ -1,0 +1,4 @@
+status changes: {('split_fixable', 'agree_pdb'): 2, ('split_unknown', 'agree_pdb'): 1}
+   00443cf0 split_fixable -> agree_pdb
+   00445350 split_unknown -> agree_pdb
+   00445400 split_fixable -> agree_pdb

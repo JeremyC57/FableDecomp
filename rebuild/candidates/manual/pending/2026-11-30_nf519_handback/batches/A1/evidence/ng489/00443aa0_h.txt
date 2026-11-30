@@ -1,0 +1,6 @@
+00443aa0 CCountedPointer<NPlayerGui::CDrawMeleeActionButtonEffects>::DeleteData RELOCATION_MATCH
+OK   004420d0 +8     agree_pdb        ??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+OK   00443aa0 self   agree_pdb        ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+OK   00bfe9bc +e     agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawMeleeActionButtonEffects: #include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"
+NAME_GATE FAIL (1)

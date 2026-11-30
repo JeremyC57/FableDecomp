@@ -1,0 +1,3 @@
+NF519 locks (2026-11-30): claimed 00443aa0 00444b40 00445350 00445400 (A1).
+NF519 locks: claimed 006541d1 (B1, item 3).
+All five RELEASED at hand-back (lock.sh NF519 <addr> release). No other lock taken; no HP25 / COORD row touched (0x0043B570 compiled read-only as a census / link-set object).

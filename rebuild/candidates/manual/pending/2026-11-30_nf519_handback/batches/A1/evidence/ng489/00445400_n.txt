@@ -1,0 +1,7 @@
+00445400 CCountedPointer<NPlayerGui::CDrawMiniMap>::Reset RELOCATION_MATCH
+OK   00445350 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00445350@@YIXPAX@Z]
+OK   00445400 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z -> 00445350 labelled '_global::DeleteObject_00445350'
+NAME_GATE FAIL (1)

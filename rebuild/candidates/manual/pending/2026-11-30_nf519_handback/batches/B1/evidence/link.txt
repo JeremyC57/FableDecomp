@@ -1,0 +1,10 @@
+## HEAD set (1 objects): 006541d1/work
+duplicates 0
+UNRESOLVED 1 ?clear@CRetailTextList@NPlayerGui@@QAEXXZ
+## new set (1 objects): 006541d1/work
+duplicates 0
+UNRESOLVED 1 ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ
+## diff HEAD -> new
+NEW_UNRESOLVED ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ (not at HEAD)
+GONE_UNRESOLVED ?clear@CRetailTextList@NPlayerGui@@QAEXXZ 
+LK_DONE

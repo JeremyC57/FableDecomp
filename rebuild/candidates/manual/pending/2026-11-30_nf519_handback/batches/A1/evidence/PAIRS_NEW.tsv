@@ -1,0 +1,11 @@
+address	symbol	target	class	target_self
+00443aa0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	004420d0	SELF	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+00443aa0	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444b40	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00444b40	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444b40	?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z	00443aa0	SELF	?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+00445350	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0	SELF	??1CDrawMiniMap@NPlayerGui@@QAE@XZ
+00445350	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445400	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00445400	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445400	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350	SELF	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z

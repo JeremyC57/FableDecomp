@@ -1,0 +1,3 @@
+class	address	kind	ruling	note
+NPlayerGui::CDraw2DText	006541d1	narrow_line_429	RHP13-1	line 429 narrows: 0x006541D1 moves onto engine/NPlayerGui_CDraw2DText.h (its CDraw2DText / CEnginePrimitive2DText / CEnginePrimitiveHandle SHARED_HEADER_AVAILABLE lines go); it stays strict HEADER_POLICY on its row-local CEnginePrimitiveRenderer / CEnginePrimitivePrepareInfo models (HEAD debt)
+NPlayerGui::CDrawMeleeActionButtonEffects	00443aa0	narrow_line_399	RHP6-1	line 399 (r449d local-model rows) narrows 12 -> 11: 0x00443AA0 drops its row-local bodiless CDrawMeleeActionButtonEffects for the header (strict HEADER_POLICY -> PASS)

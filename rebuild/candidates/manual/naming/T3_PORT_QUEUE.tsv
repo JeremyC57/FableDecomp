@@ -2845,7 +2845,6 @@ nf334	0x0070D2F0	identity research	0070d2f0 binder calls a different function or
 nf334	0x0045641A	port	0045641a destructor family: binders call X_Destruct / ??_G row-stub stand-ins for the PDB destructor; flat shared header (vm=0); class port (NF334 D1)
 nf334	0x004E3CB3	port	004e3cb3 destructor family: binders call X_Destruct / ??_G row-stub stand-ins for the PDB destructor; flat shared header (vm=0); class port (NF334 D1)
 nf334	0x004DF84E	identity research	004df84e binder calls a different function or a free stand-in at the target: fold, propagated self label or wrong binder (NF334 D3; label_trust.py first)
-nf334	0x004420D0	port	004420d0 destructor family: binders call X_Destruct / ??_G row-stub stand-ins for the PDB destructor; flat shared header (vm=0); class port (NF334 D1)
 nf334	0x00AEEF40	identity research	00aeef40 binder calls a different function or a free stand-in at the target: fold, propagated self label or wrong binder (NF334 D3; label_trust.py first)
 nf334	0x00458B9D	port	00458b9d destructor family: binders call X_Destruct / ??_G row-stub stand-ins for the PDB destructor; flat shared header (vm=0); class port (NF334 D1)
 nf334	0x0044F81A	port	0044f81a destructor family: binders call X_Destruct / ??_G row-stub stand-ins for the PDB destructor; flat shared header (vm=0); class port (NF334 D1)

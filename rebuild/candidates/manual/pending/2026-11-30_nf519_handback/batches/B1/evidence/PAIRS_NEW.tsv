@@ -1,0 +1,5 @@
+address	symbol	target	class	target_self
+006541d1	??0CEnginePrimitive2DText@@QAE@ABV0@@Z	00655048	SELF	??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+006541d1	??1CWideString@@QAE@XZ	0099b510	SELF	??1CWideString@@QAE@XZ
+006541d1	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	SELF	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ
+006541d1	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	SELF	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z

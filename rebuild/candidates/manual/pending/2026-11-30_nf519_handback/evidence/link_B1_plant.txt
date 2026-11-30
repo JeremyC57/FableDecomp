@@ -1,0 +1,39 @@
+## HEAD set (10 objects): 006541d1/work 0041c780/tc_defB1 0041c7a0/tc_defB1 0041c7c0/tc_defB1 00440770/tc_defB1 00443140/tc_defB1 00646567/tc_defB1 00655048/tc_defB1 0099b510/tc_defB1 00443f90/tc_defB1
+duplicates 0
+DEFINED ??0?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 006541d1.obj
+DEFINED ??0?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 006541d1.obj
+DEFINED ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z in 006541d1.obj
+DEFINED ??9_List_iterator_base@std@@QBE_NABU01@@Z in 006541d1.obj
+DEFINED ??D?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QBEAAVCEnginePrimitive2DText@@XZ in 006541d1.obj
+DEFINED ??E?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@std@@QAEAAU01@XZ in 006541d1.obj
+DEFINED ??E?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QAEAAU01@XZ in 006541d1.obj
+DEFINED ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 006541d1.obj
+DEFINED ?ReferenceListIteratorIncr@?A0x2839045c@@YAP8_List_iterator_base@std@@AEXXZXZ in 0041c7a0.obj
+DEFINED ?ReferenceListIteratorNotEqual@?A0x38063016@@YAP8_List_iterator_base@std@@BE_NABU23@@ZXZ in 0041c7c0.obj
+DEFINED ?_M_incr@_List_iterator_base@std@@QAEXXZ in 006541d1.obj
+DEFINED ?begin@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+DEFINED ?begin@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+DEFINED ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ in 00440770.obj
+DEFINED ?end@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+DEFINED ?end@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+## new set (11 objects): 006541d1/work 0041c780/tc_defB1 0041c7a0/tc_defB1 0041c7c0/tc_defB1 00440770/tc_defB1 00443140/tc_defB1 00646567/tc_defB1 00655048/tc_defB1 0099b510/tc_defB1 00443f90/tc_defB1 d/plant_B1
+duplicates 1
+  DUP ted_copy.obj : warning LNK4006: "public: void __thiscall NPlayerGui::CDraw2DText::Draw(class CEnginePrimitivePrepareInfo const &)" (?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z) already defined in 006541d1.obj; second definition ignored
+DEFINED ??0?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 006541d1.obj
+DEFINED ??0?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QAE@PAU_List_node_base@1@@Z in 006541d1.obj
+DEFINED ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z in 006541d1.obj
+DEFINED ??9_List_iterator_base@std@@QBE_NABU01@@Z in 006541d1.obj
+DEFINED ??D?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QBEAAVCEnginePrimitive2DText@@XZ in 006541d1.obj
+DEFINED ??E?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@std@@QAEAAU01@XZ in 006541d1.obj
+DEFINED ??E?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QAEAAU01@XZ in 006541d1.obj
+DEFINED ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z in 006541d1.obj
+DEFINED ?ReferenceListIteratorIncr@?A0x2839045c@@YAP8_List_iterator_base@std@@AEXXZXZ in 0041c7a0.obj
+DEFINED ?ReferenceListIteratorNotEqual@?A0x38063016@@YAP8_List_iterator_base@std@@BE_NABU23@@ZXZ in 0041c7c0.obj
+DEFINED ?_M_incr@_List_iterator_base@std@@QAEXXZ in 006541d1.obj
+DEFINED ?begin@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+DEFINED ?begin@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+DEFINED ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ in 00440770.obj
+DEFINED ?end@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+DEFINED ?end@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@2@XZ in 006541d1.obj
+## diff HEAD -> new
+LK_DONE

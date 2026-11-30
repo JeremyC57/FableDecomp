@@ -1,0 +1,4 @@
+00443aa0	?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+00444b40	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z
+00445350	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z
+00445400	?Reset@CCountedPointer_00445350@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z

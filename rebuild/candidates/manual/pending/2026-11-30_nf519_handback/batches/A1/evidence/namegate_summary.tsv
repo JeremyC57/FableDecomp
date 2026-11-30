@@ -1,0 +1,5 @@
+address	head_fail	new_fail	gone	added	verdict
+00443aa0	1	0	FAIL SHARED_HEADER_AVAILABLE (row) CDrawMeleeActionButtonEffects: #include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"		NO_WORSE
+00444b40	2	0	FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h" | FAIL LOCAL_CLASS CCPPointerInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE
+00445350	0	0			NO_WORSE
+00445400	5	1	FAIL X +50    standin          ?Destroy_00445350@@YIXPAX@Z | FAIL X self   split_fixable    ?Reset@CCountedPointer_00445350@@QAEXPAX@Z   [landed: ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NP | FAIL RELOC_NAME: ?Destroy_00445350@@YIXPAX@Z -> X labelled '_global::DeleteObject_00445350' | FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the over	FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z -> X labelled '_global::DeleteObject_00445350'	NO_WORSE

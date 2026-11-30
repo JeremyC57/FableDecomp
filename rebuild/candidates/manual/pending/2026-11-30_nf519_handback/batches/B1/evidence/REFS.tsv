@@ -1,0 +1,4 @@
+symbol	status	addresses	locked_not_compiled
+?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	TOO_MANY	3777 sources	006541d1,00dc0300
+?clear@CRetailTextList@NPlayerGui@@QAEXXZ	NONE		006541d1
+?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	NOT_COMPILED	0042ec7c	006541d1

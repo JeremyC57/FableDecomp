@@ -1759,7 +1759,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00445200	Reset	CCountedPointer<NPlayerGui::CCrimeStatBar>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00445270	Reset	CCountedPointer<NPlayerGui::CMultiStatBar>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004452e0	Reset	CCountedPointer<NPlayerGui::CAutoPickupBar>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
-00445350	DeleteObject_00445350	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00445350.cpp
+00445350	DeleteData	CCountedPointer<NPlayerGui::CDrawMiniMap>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00445350.cpp
 00445370	DeleteObject_00445370	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00445370.cpp
 00445390	`scalar deleting destructor'	NPlayerGui::CDrawGuildSeal	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00445390.cpp
 004453e0	sub_004453e0	_global	unknown	undefined	0		0			discovered	gapscan							

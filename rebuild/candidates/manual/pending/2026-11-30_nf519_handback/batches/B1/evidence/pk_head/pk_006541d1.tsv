@@ -1,0 +1,6 @@
+# leaf ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?empty@CRetailTextList@NPlayerGui@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?size@CRetailTextList@NPlayerGui@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CEnginePrimitive2DText@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z

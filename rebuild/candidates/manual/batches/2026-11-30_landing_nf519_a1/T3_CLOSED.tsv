@@ -1,0 +1,2 @@
+address	tag	reason
+004420d0	nf334	CLOSED by nf519_a1: T3_PORT_QUEUE line 2848 `nf334	0x004420D0	port	004420d0 destructor family: binders call X_Destruct / ??_G row-stub stand-ins for the PDB destructor; flat shared header (vm=0); class port (NF334 D1)`; the last row-local binder DeleteData<Melee> 0x00443AA0 now binds the PDB ??1 through the HP24 header form

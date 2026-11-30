@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006541d1   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+006541d1   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+006541d1   RELOCATION_MATCH PASS   Draw
+
+WINS: 1
+  006541d1 RELOCATION_MATCH NPlayerGui::CDraw2DText::?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

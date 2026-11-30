@@ -1,0 +1,4 @@
+00443aa0 CCountedPointer<NPlayerGui::CDrawMeleeActionButtonEffects> -> CCountedPointer<NPlayerGui::CDrawMeleeActionButtonEffects>: HEAD sizeof 8 vfptr False fields 2 | new sizeof 8 vfptr False fields 2 
+common named fields 2, moved 0: 
+  Data                            0 ->    0
+  Info                            4 ->    4

@@ -1,0 +1,2 @@
+batch	address	old_label	new_label	note
+A1	00445350	_global::DeleteObject_00445350	CCountedPointer<NPlayerGui::CDrawMiniMap>::DeleteData	auto-re-candidates.tsv name relabel (RHP7-7: applied before the tracker compare), NF518 A1 0x004439C0 form; with the Module relabel in CATALOG_FIELDS.tsv

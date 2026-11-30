@@ -93279,7 +93279,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00445350'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CDrawMiniMap>'
         Source = '00/44/CTCMapwho_OnDie_00445350.cpp'
         TestSource = '00/44/CTCMapwho_OnDie_00445350_test.cpp'
         PassPattern = 'PASS_00445350'

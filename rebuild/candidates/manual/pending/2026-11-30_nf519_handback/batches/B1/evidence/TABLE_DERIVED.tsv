@@ -1,0 +1,6 @@
+address	verdict	symbol	target	other_witnesses
+006541d1	REPRODUCED	??0CEnginePrimitive2DText@@QAE@ABV0@@Z	00655048	
+006541d1	GONE	?clear@CRetailTextList@NPlayerGui@@QAEXXZ	00440770	
+006541d1	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+006541d1	sidecar	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	00443140,00646567
+006541d1	sidecar	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	0064e1be

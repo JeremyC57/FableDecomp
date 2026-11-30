@@ -1,0 +1,2 @@
+conflicts=0 of 1; includers=0
+006541d1	?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	UNREAD 0042ec7c

@@ -825,3 +825,10 @@ three add-only opt-ins; agree_pdb 31,982 -> 31,982 net.
 - **Slot-derive pilot (count only):** 4,135 candidate pairs over 1,400 objects. Applied blindly, they would take agree_pdb 31,982 ->
   30,752. RHP25-5: nothing is applied until the witness tool reads vftable slots.
 - **NF519 item 2 (the MiniMap ctor)** moves to the header lane: the typed class lacks both virtual overrides.
+
+**NF519 landed** (2026-11-30; `batches/2026-11-30_landing_nf519_{a1,b1}/`, no rulings): 5 rows; agree_pdb 31,982 -> 31,985.
+- **A1:** the Melee and MiniMap DeleteData / Reset rows on the landed pair forms. 0x00443CF0's split closes, and T3 nf334 / 0x004420D0
+  closes.
+- **B1:** 0x006541D1 CDraw2DText::Draw is on its header. 0x00440770 goes to 3 spellings, leaving only the held `list_T_` binders.
+- **Item 2** (the MiniMap ctor) moved to HP26. NF519's F519-1 found that 0x00643DE5's own self is a stand-in, so HP26 now ports
+  0x00643DE5 / 0x00644660 with the ctor.

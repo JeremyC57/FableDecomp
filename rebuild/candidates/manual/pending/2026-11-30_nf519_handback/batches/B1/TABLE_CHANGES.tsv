@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?clear@CRetailTextList@NPlayerGui@@QAEXXZ	00440770	006541d1	NF519 B1 (F518-1): the new 0x006541D1 object binds the std ?clear@?$_List_base@VCEnginePrimitive2DText@@...@std@@QAEXXZ at 0x00440770 instead (re-derived: the stand-in GONE; the std pair is a sidecar, already witnessed by 0x00443140 / 0x00646567)

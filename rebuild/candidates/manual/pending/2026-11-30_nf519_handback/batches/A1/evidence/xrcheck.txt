@@ -1,0 +1,4 @@
+00445350	BAD	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z -> none	00445350	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445350	OK	??1CDrawMiniMap@NPlayerGui@@QAE@XZ -> 00443cf0	00443cf0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445400	BAD	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z -> none	00445400	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445400	OK	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z -> 00445350	00445350

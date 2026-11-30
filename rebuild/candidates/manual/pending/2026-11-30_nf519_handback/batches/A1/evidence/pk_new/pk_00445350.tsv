@@ -1,0 +1,25 @@
+# leaf ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@QAEXPAU?$pair@VC3DVector@@VCCharString@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@VC3DVector@@VCCharString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z
+EQ	EQ	009d83e0	o	pickany	33	33	n	n	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@U?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0ABU__false_type@0@@Z
+EQ	EQ	00440c40	b	pickany	50	50	n	n	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@U12@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CDrawBase@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAU?$pair@VC3DVector@@VCCharString@@@std@@@std@@YAXPAU?$pair@VC3DVector@@VCCharString@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@U?$pair@VC3DVector@@VCCharString@@@std@@V?$allocator@U?$pair@VC3DVector@@VCCharString@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00443cf0	a,a2,b,c,o	pickany	115	115	y	y	??1CDrawMiniMap@NPlayerGui@@QAE@XZ
+EQ	EQ	00444e90	c,o	pickany	30	30	n	n	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z

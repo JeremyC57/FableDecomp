@@ -1,0 +1,6 @@
+NF519 A1 tracker expectation (stated 2026-11-30, before the run; A = post-NF518 tree base agree_pdb 31,982, B = overlay of batches/A1 with CATALOG.tsv first)
+- 0x00445350 split_unknown -> agree_pdb (self @OnDie@4 -> ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z; 0x00445400's stored deleter respelled to it; 1 spelling)
+- 0x00445400 split_fixable -> agree_pdb (self -> ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z = 0x0043B570's binding)
+- 0x00443CF0 split_fixable -> agree_pdb (the ?Cleanup_00443cf0@T@@QAEXXZ line (witness 0x00445350) deleted; ??1CDrawMiniMap only)
+- 0x00443AA0, 0x00444B40, 0x004420D0 stay agree_pdb (selves and bindings unchanged).
+- No other rec changes (@OnDie@4 stays a self of other drawer deleters: no side effect expected); 0 new splits; agree_pdb 31,982 -> 31,985.

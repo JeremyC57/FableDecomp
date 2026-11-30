@@ -1,0 +1,14 @@
+gained.t	??0?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	-	std	-
+gained.t	??0?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	-	std	-
+gained.t	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	-	std	0041c780
+gained.t	??9_List_iterator_base@std@@QBE_NABU01@@Z	-	std	0041c7c0
+gained.t	??D?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QBEAAVCEnginePrimitive2DText@@XZ	-	std	-
+gained.t	??E?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@std@@QAEAAU01@XZ	-	std	-
+gained.t	??E?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@std@@QAEAAU01@XZ	-	std	-
+gained.t	?_M_incr@_List_iterator_base@std@@QAEXXZ	-	std	0041c7a0
+gained.t	?begin@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@2@XZ	-	std	-
+gained.t	?begin@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@2@XZ	-	std	-
+gained.t	?empty@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBE_NXZ	fablewin	std	-
+gained.t	?end@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@2@XZ	-	std	-
+gained.t	?end@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Const_traits@VCEnginePrimitive2DText@@@std@@@2@XZ	-	std	-
+gained.t	?size@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QBEIXZ	fablewin	std	-

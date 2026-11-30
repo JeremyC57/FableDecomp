@@ -1,0 +1,3 @@
+line	address	note
+93	00445350 00445400 00443aa0	NF519 A1: DeleteData / Reset<CDrawMiniMap> and DeleteData<Melee> on the landed pair forms; the Cleanup_00443cf0 hand line deleted; nf334 / 0x004420D0 closed
+89	00440770	NF519 B1 (F518-1) narrows it again: 0x006541D1 now binds the std spelling (4 -> 3 spellings); keep the line, reworded to the remaining held binders 0x00440EC0 / 0x004422F0 (F518-2, R518-2), not closed

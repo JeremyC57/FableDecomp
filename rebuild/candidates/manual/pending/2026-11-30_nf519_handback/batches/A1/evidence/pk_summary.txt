@@ -1,0 +1,4 @@
+00443aa0	H copies=17 neq=0 | N copies=24 neq=0	COPIES 17->24	leaf ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z
+00444b40	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z
+00445350	H copies=0 neq=0 | N copies=24 neq=0	COPIES 0->24	leaf ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z
+00445400	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z

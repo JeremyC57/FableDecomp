@@ -1,0 +1,5 @@
+NF519 B1 tracker expectation (stated 2026-11-30, before the run; A = post-HP25 tree, base agree_pdb 31,982; B = overlay of batches/B1)
+- 0x00440770 stays split_unknown, 4 -> 3 spellings: ?clear@CRetailTextList@NPlayerGui@@QAEXXZ (0x006541D1) goes; left: the std self
+  (self, 0x00443140, 0x00646567, now 0x006541D1) and the two held hand-line stand-ins list_T_00440ec0 / list_T_004422f0 (R518-2). A narrowing.
+- 0x006541D1 stays agree_pdb (self unchanged).
+- No other rec changes; 0 new splits; agree_pdb unchanged by B1.

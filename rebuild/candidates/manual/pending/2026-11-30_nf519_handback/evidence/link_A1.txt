@@ -1,0 +1,17 @@
+## HEAD set (4 objects): 00443aa0/work 00444b40/work 00445350/work 00445400/work
+duplicates 0
+UNRESOLVED 1 ?Cleanup_00443cf0@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_00445350@@YIXPAX@Z
+DEFINED ?Reset@CCountedPointer_00445350@@QAEXPAX@Z in 00445400.obj
+DEFINED @OnDie@4 in 00445350.obj
+## new set (4 objects): 00443aa0/work 00444b40/work 00445350/work 00445400/work
+duplicates 0
+DEFINED ??1CDrawMiniMap@NPlayerGui@@QAE@XZ in 00445350.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z in 00445350.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z in 00445400.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00445350@@QAEXPAX@Z
+RESOLVED_TO_GONE @OnDie@4
+GONE_UNRESOLVED ?Cleanup_00443cf0@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_00445350@@YIXPAX@Z 
+LK_DONE

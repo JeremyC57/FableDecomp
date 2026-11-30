@@ -1,0 +1,19 @@
+A1 definer link (RHP8-6), stated before the run (NF519, 2026-11-30).
+Set (one object per TU, unchanged on both sides except the 4 unit objects): the 4 unit objects (HEAD work/wd_A1h, new work/wd_A1n) +
+the landed definers of every landed self the new objects gain (0x004420D0 ??1Melee, 0x00443010 ??_GMelee, 0x00443CF0 ??1MiniMap,
+0x00444E90 ??_GMiniMap, 0x009D83E0 ??_G pair<C3DVector,CCharString>, 0x00440C40 ~vector<CEnginePrimitiveHandle>) + the census emitter of
+the unit names 0x0043B570 + 0x004A9B50 (another landed strong @OnDie@4 definer; 0x00443B00, first listed, no longer defines it) + the callee rows 0x00442610 (~CMiniMapDisplay),
+0x0099EAE0 (~CCharString). Census objects: work/tc_cenA1/wd, work/tc_defA1/wd.
+strongdefs505: HEAD unit objects 0x00443AA0 0, 0x00444B40 0, 0x00445350 1 (@OnDie@4), 0x00445400 1 (the stand-in Reset); new 0 each
+(explicit instantiations are pick-any).
+Expected: HEAD duplicated names = HEAD debt plus @OnDie@4 (0x00445350 v 0x004A9B50); new = the same HEAD debt without @OnDie@4
+(no new duplicated name); @OnDie@4 stays defined (0x004A9B50), the stand-in UNDs (?Cleanup_00443cf0@T, ?Destroy_00445350) gone; no new
+unresolved name.
+Plant (work/plantA1/plant_a1.obj: four strong explicit specializations, strongdefs505 = 4): exactly +4 duplicates, on DeleteData<Melee>,
+DeleteData<MiniMap>, Reset<Melee>, Reset<MiniMap>.
+
+Rerun after HP25 (ad0b64e8c9), stated again before the run: the same 14-object set, every census object rebuilt post-HP25 (work/tc_cen2A1/wd,
+including the changed 0x0043B570); unit objects work/wd_A1h / wd_A1n rebuilt post-HP25. Expected as above: HEAD duplicated names =
+{@OnDie@4 (0x00445350 v 0x004A9B50)} plus any HEAD debt the new 0x0043B570 brings; new = that HEAD debt without @OnDie@4 (no new duplicated
+name); ?Cleanup_00443cf0@T / ?Destroy_00445350 GONE_UNRESOLVED; no new unresolved name. Plant (strongdefs505 = 4): exactly +4, on the four
+unit names. (The pre-HP25 run's files are kept as evidence/link_A1_*_preHP25.txt.)

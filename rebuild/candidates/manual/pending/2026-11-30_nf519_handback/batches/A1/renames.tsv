@@ -1,0 +1,4 @@
+00445350	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350
+00445350	?Cleanup_00443cf0@T@@QAEXXZ	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0
+00445400	?Reset@CCountedPointer_00445350@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z	00445400
+00445400	?Destroy_00445350@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350

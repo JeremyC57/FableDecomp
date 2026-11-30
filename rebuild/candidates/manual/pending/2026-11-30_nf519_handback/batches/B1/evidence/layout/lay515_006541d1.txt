@@ -1,0 +1,3 @@
+006541d1 NPlayerGui::CDraw2DText -> NPlayerGui::CDraw2DText: HEAD sizeof 44 vfptr False fields 5 | new sizeof 44 vfptr True fields 1 
+common named fields 1, moved 0: 
+  TextPrimitives                 40 ->   40

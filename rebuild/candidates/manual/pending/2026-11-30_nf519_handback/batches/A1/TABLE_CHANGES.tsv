@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?Destroy_00445350@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350	00445400	NF519 A1: Reset<CDrawMiniMap> in the landed NF428 form stores the PDB DeleteData (DELETEDATA_DECL_ONLY; re-derived from the new object)
+delete	?Cleanup_00443cf0@T@@QAEXXZ	00443cf0	00445350	NF519 A1 (RHP23-1 / R495-2): the HP24 R495_2_REWITNESS line; the new 0x00445350 object calls the landed ??1CDrawMiniMap@NPlayerGui@@QAE@XZ (re-derived GONE)

@@ -1,0 +1,11 @@
+symbol	status	addresses	locked_not_compiled
+?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z	TOO_MANY	2545 sources	00443aa0,00444b40
+?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	TOO_MANY	2545 sources	00443aa0,00444b40
+?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z	TOO_MANY	1661 sources	00443aa0,00444b40,00445400
+?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z	TOO_MANY	1661 sources	00443aa0,00444b40,00445400
+@OnDie@4	TOO_MANY	221 sources	00443aa0,00445350
+??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	REFS	00443010,004420d0,0043b570	00443aa0,00444b40
+??1CDrawMiniMap@NPlayerGui@@QAE@XZ	REFS	00443cf0,00444e90,0043b570	
+?Cleanup_00443cf0@T@@QAEXXZ	NONE		00445350
+?Destroy_00445350@@YIXPAX@Z	NONE		00445400
+?Reset@CCountedPointer_00445350@@QAEXPAX@Z	NONE		00445400

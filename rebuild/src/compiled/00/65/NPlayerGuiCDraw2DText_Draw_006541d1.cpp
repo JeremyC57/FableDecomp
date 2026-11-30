@@ -1,45 +1,35 @@
-// Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle>
-//   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds
-//   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
-//   resize; the self row and 29 landed callers bind it).
-// Naming (NF491 sr491): self ?Draw@CDraw2DText@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z -> ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (ptr2cref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+// NPlayerGui::CDraw2DText::Draw(const CEnginePrimitivePrepareInfo&) -- hand every queued 2D text primitive to the renderer (one primitive handle each), then empty the queue
+// Leaf: ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006541D1, length 135 bytes; frame-pointer size TU (HEAD's pragmas, placed after the
+//   includes: HEAD had stlport/fable_containers.h above them, so the header's inline bodies compile in the default mode like their owner rows;
+//   above the includes, the /Os _List_iterator_base copies read NEQ at 0x0041C780 / 0x0041C7A0 / 0x0041C7C0).
+// Callees: vector<CEnginePrimitiveHandle>::resize @ 0x00443F90, CEnginePrimitive2DText::CEnginePrimitive2DText(const CEnginePrimitive2DText&)
+//   @ 0x00655048, the renderer's AddPrimitive (slot 23, `call [eax+5Ch]`, on the prepare info's +0x34 pointer), CWideString::~CWideString()
+//   @ 0x0099B510 (the copy's only non-trivial member), the list's clear() @ 0x00440770.
+// Names: Ego_r.pdb + FableWin.pdb ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (self unchanged).
+// Port (NF519, 2026-11-30; F518-1, the K1 / 0x00646567 form): was a row-local CDraw2DText with a VC6-style list model CRetailTextList
+//   (and local CWideString / CEnginePrimitiveHandle / CEnginePrimitive2DText), whose clear() bound 0x00440770 as the stand-in
+//   ?clear@CRetailTextList@NPlayerGui@@QAEXXZ. Now HP22's engine/NPlayerGui_CDraw2DText.h (Ego_r CDraw2DText::TextPrimitives is
+//   list<CEnginePrimitive2DText>, +0x28) on CDrawBase's retail branch (HANDLES, IMPLICIT_DTOR, VSLOTS): the list's clear() out of line
+//   (STLP_LIST_CLEAR_OUTOFLINE, as 0x00443140 / 0x00646567), so the call binds the std spelling 0x00440770 carries. The renderer and the
+//   prepare info keep HEAD's row-local models (unchanged debt).
+// Shape: the list is reached through a pointer local; size() walks the nodes (STLport 4.6 list: no stored count; the count is a named
+//   local taken BEFORE the handle-vector pointer local, else the lea is hoisted above the walk); each node is copied into a frame
+//   primitive whose destructor runs per pass.
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST        // the retail size() (STLport 4.6 distance loop, inlined)
 #include "stlport/fable_containers.h"
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/NPlayerGui_CDraw2DText.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-// NPlayerGui::CDraw2DText::Draw(CEnginePrimitivePrepareInfo*) -- hand every queued 2D text primitive to the renderer (one primitive handle each), then empty the queue
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006541D1, length 135 bytes.
-// Callees: vector<CEnginePrimitiveHandle>::Resize(long) @ 0x00443F90, CEnginePrimitive2DText::CEnginePrimitive2DText(const
-// CEnginePrimitive2DText&) @ 0x00655048, the renderer's AddPrimitive (slot 23, `call [eax+5Ch]`, on the prepare info's +0x34
-// pointer), CWideString::~CWideString() @ 0x0099B510 (the copy's only non-trivial member), list<CEnginePrimitive2DText>::clear()
-// @ 0x00440770 (manifest "CGuiControlTreePane::SortTreeRecursively" is propagated; the landed ClearPrimitivesIfNecessary 0x00646567
-// calls it on the same list).
-// Layout: CDrawBase Drawing +0x18, PrimitiveHandles +0x1c; PDB CDraw2DText TextPrimitives +0x2c -> retail +0x28 (VC6 list, one
-// sentinel pointer); CEnginePrimitive2DText (PDB 44 bytes): Pos +0xc, Layer +0x18, Scale +0x1c, Colour +0x20, Text +0x24, PFont +0x28.
-// Shape: frame-pointer size TU; the list is reached through a pointer local (edi); size() walks the nodes (VC6 list, no stored
-// count; the count is a named local taken BEFORE the handle-vector pointer local, else the lea is hoisted above the walk);
-// the handle vector is cached in a frame slot ([ebp-8]) and indexed as `*(begin() + i)` (the 8-byte stride kept as a
-// running offset in [ebp-4], begin() re-read per pass); each node is copied into a frame primitive whose destructor runs per pass.
-class CWideString { public:
-    unsigned short* m_pData;
-    ~CWideString();                                // 0x0099B510
-};
-
-class CEnginePrimitiveHandle { public:                    // 8 bytes
-    void* _vtable;
-    void* m_pData;
-};
-
-class CEnginePrimitive2DText { public:                    // PDB 44 bytes
-    unsigned char _base[0xc];                      // CEnginePrimitive base
-    float         Pos[3];                          // +0x0c C3DVector
-    long          Layer;                           // +0x18 EEngine2DLayer
-    float         Scale;                           // +0x1c
-    unsigned long Colour;                          // +0x20 CRGBColour
-    CWideString   Text;                            // +0x24
-    void*         PFont;                           // +0x28 CFontBank*
-    CEnginePrimitive2DText(const CEnginePrimitive2DText& other);   // 0x00655048
-};
 
 class CEnginePrimitiveRenderer { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -54,47 +44,19 @@ class CEnginePrimitivePrepareInfo { public:
     CEnginePrimitiveRenderer* Renderer;            // +0x34
 };
 
-namespace NPlayerGui {
-
-
-struct CRetailTextList {                           // VC6 Dinkumware list<CEnginePrimitive2DText>: one sentinel pointer
-    struct node { node* next; node* prev; CEnginePrimitive2DText value; };
-    node* head;
-    bool empty() const { return head->next == head; }
-    unsigned long size() const
-    {
-        unsigned long count = 0;
-        for (node* n = head->next; n != head; n = n->next)
-            ++count;
-        return count;
-    }
-    void clear();                                  // 0x00440770
-};
-
-class CDraw2DText { public:
-    void*               _vtable;                   // +0x00
-    unsigned char       _base04[0x18 - 4];         // GUI pointers
-    bool                Drawing;                   // +0x18
-    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;          // +0x1c
-    CRetailTextList     TextPrimitives;            // +0x28
-    void Draw(const CEnginePrimitivePrepareInfo& info);
-};
-
-void CDraw2DText::Draw(const CEnginePrimitivePrepareInfo& info)
+void NPlayerGui::CDraw2DText::Draw(const CEnginePrimitivePrepareInfo& info)
 {
-    CRetailTextList* texts = &TextPrimitives;
+    std::list<CEnginePrimitive2DText>* texts = &TextPrimitives;
     if (!texts->empty()) {
         Drawing = true;
         unsigned long count = texts->size();
         std::vector<CEnginePrimitiveHandle>* handles = &PrimitiveHandles;
         handles->resize(count);
         unsigned long i = 0;
-        for (CRetailTextList::node* n = texts->head->next; n != texts->head; n = n->next, ++i) {
-            CEnginePrimitive2DText primitive(n->value);
+        for (std::list<CEnginePrimitive2DText>::iterator n = texts->begin(); n != texts->end(); ++n, ++i) {
+            CEnginePrimitive2DText primitive(*n);
             info.Renderer->AddPrimitive(&(*handles)[i], &primitive, 0x40);
         }
         texts->clear();
     }
-}
-
 }

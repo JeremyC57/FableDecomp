@@ -1,0 +1,10 @@
+== HEAD NPlayerGui::VCDrawMeleeActionButtonEffects::?$CCountedPointer
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF519/batches/A1/evidence/layout/_lay_00444b40_H.cpp:52:51: error: no member named 'VCDrawMeleeActionButtonEffects' in namespace 'NPlayerGui'
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF519/batches/A1/evidence/layout/_lay_00444b40_H.cpp:52:83: error: expected unqualified-id
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF519/batches/A1/evidence/layout/_lay_00444b40_H.cpp:52:100: error: expected ':'
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF519/batches/A1/evidence/layout/_lay_00444b40_N.cpp:16:51: error: no member named 'VCDrawMeleeActionButtonEffects' in namespace 'NPlayerGui'
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF519/batches/A1/evidence/layout/_lay_00444b40_N.cpp:16:83: error: expected unqualified-id
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF519/batches/A1/evidence/layout/_lay_00444b40_N.cpp:16:100: error: expected ':'

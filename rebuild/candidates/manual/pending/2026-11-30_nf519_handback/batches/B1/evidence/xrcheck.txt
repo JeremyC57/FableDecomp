@@ -1,0 +1,1 @@
+006541d1	OK	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ -> 00440770	00440770

@@ -1,0 +1,5 @@
+00445350 _global::DeleteObject_00445350 RELOCATION_MATCH
+OK   00443cf0 +8     split_fixable    ??1CDrawMiniMap@NPlayerGui@@QAE@XZ   [landed: ?Cleanup_00443cf0@T@@QAEXXZ]
+OK   00445350 self   split_fixable    ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00445350@@YIXPAX@Z]
+OK   00bfe9bc +e     agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

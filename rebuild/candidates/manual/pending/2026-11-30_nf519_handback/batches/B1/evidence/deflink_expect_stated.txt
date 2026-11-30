@@ -1,0 +1,9 @@
+B1 definer link (RHP8-6), stated before the run (NF519, 2026-11-30).
+Set: the unit object (HEAD work/wd_B1h, new work/wd_B1n) + the owner rows of every gained copy that has an address (0x0041C780, 0x0041C7A0,
+0x0041C7C0: the optimised _List_iterator_base COMDATs) + the definer of the respelled callee 0x00440770 (std clear) + the other binders of
+0x00440770's std spelling 0x00443140, 0x00646567 + the callee rows 0x00655048 (copy ctor), 0x0099B510 (~CWideString), 0x00443F90 (resize).
+strongdefs505: HEAD 1, new 1 (the self ?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z).
+Expected: no new duplicated name (the 15 gained std copies are pick-any; the three with owners are pick-any on both sides); HEAD's UND
+?clear@CRetailTextList@NPlayerGui@@QAEXXZ (unresolved: no object defines it) GONE_UNRESOLVED; the std clear resolved by 0x00440770 on both
+sides; no new unresolved name.
+Plant (a copy of the new 0x006541D1 object, strongdefs505 = 1): exactly +1 duplicate, on ?Draw@CDraw2DText@NPlayerGui@@...

@@ -1,0 +1,2 @@
+line	tag	address	action	reason
+2848	nf334	0x004420D0	close	A1 answers it: the last binder on a row-local model, DeleteData<Melee> 0x00443AA0, moves onto the HP24 header form (the ??_G row stub went with HP24); after A1 every binder of 0x004420D0 binds ??1CDrawMeleeActionButtonEffects through engine/NPlayerGui_CDrawMeleeActionButtonEffects.h (T3_CLOSED, R504-3)

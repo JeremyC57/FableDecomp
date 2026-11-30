@@ -1,0 +1,13 @@
+address	verdict	symbol	target	other_witnesses
+00443aa0	sidecar	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	004420d0	00443010
+00443aa0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444b40	REPRODUCED	?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z	00443aa0	
+00444b40	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00444b40	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445350	GONE	?Cleanup_00443cf0@T@@QAEXXZ	00443cf0	
+00445350	sidecar	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0	00444e90
+00445350	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445400	GONE	?Destroy_00445350@@YIXPAX@Z	00445350	
+00445400	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00445400	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445400	add	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350	
