@@ -1,0 +1,8 @@
+0064e24f NPlayerGui::CDrawStamina::CDrawStamina RELOCATION_MATCH
+OK   00436560 +39    split_fixable    ??0CFadeInFadeOutBase@@QAE@XZ   [landed: ??0CFadeInFadeOutBase@NHeroInformationScreens@@QAE@XZ,??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ,??0CFadeTimer@@QAE@XZ,??0SEntry_00594df4@@QAE@XZ]
+OK   00443f90 +43    agree_pdb        ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+OK   0064cc65 +d     split_fixable    ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z   [landed: ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z,??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z]
+OK   0064e24f self   agree_pdb        ??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   00657037 +4c    split_fixable    ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z   [landed: ?Reserve@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z,?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z]
+OK   0125a618 +15    agree_pdb        ??_7CDrawStamina@NPlayerGui@@6B@
+NAME_GATE PASS

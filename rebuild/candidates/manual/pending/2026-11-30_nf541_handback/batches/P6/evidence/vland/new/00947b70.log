@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00947b70   RELOCATION_MATCH PASS   CCreatureAction_PickUpTankard
+
+WINS: 1
+  00947b70 RELOCATION_MATCH CCreatureAction_PickUpTankard::??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

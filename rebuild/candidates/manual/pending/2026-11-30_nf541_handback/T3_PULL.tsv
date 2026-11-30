@@ -1,0 +1,11 @@
+batch	line	tag	address	action	note
+P6	3154	nf386	0x009E21D0	none	names 0x0064499C / 0x0064560D in its reason text only, as binders of GFACoordToVCoord (already respelled to the reference form in both rows); P6 changes only their Draw self; the line is not answered
+P6	1354	nf309	0x008883C0	none	names 0x006B4900 in its reason text only (a stand-in binder of 0x008883C0); P6 changes only the CEnvironment ctor self; not answered
+P6	1355	nf309	0x00888260	none	as line 1354 (0x00888260); not answered
+P6	357	nf295	0x00693030	none	names 0x008430B0 in its note (the CCreatureActionBase binders already moved, NF373 b3); P6 changes only the PerformExpression ctor self; not answered
+P6	516	nf300	0x00B84990	none	names 0x00B849F0 as a SortList binder; P6 changes only RenderType's self (ESubPrimitiveType); not answered
+P6	82	nf287	0x00b8fe60	none	names 0x00B936E0 as the CPrimitiveMethods::RemoveFromList binder; P6 changes only CheckVisibilityResults' self; not answered
+U3	150	HOLDS	0x0064E1E4 0x0064E24F	close	HOLDS.tsv line 150 (NF536-3): answered if NF541-1 is accepted: 0x00657037 defines the two-argument STLport resize pick-any, EQ at 0x00656F6D, and its self is the PDB one-argument resize the ctors bind
+U3	74	HEADER_QUEUE	0x00657037	none	F536-13 names 0x00657037 for its un-namespaced ??_E; U3 makes the TU's CIntelligentPointer copies namespaced (??_G EQ at 0x006548A5); the queue item (six NPlayerGui ctor rows) stays queued, not edited
+R2	160	HOLDS	0x00BB6B50	close	HOLDS.tsv line 160 (NF540-4: "its own self respell goes to NF541 item 2"): answered by R2
+R2	157	HOLDS	0x00B50C80	none	0x00BB6B50's strong stand-in AddWeatherMask body stays (header lane, NF540-4); line 157 stays open

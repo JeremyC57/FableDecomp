@@ -1,0 +1,4 @@
+graded True ??_GCCreatureAction_PerformExpression@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z - -> strong/code
+DEF ??0CCreatureAction_PerformExpression@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z strong/code -> -

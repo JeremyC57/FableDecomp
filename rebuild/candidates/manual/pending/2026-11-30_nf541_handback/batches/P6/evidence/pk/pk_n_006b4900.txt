@@ -1,0 +1,24 @@
+# leaf ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??1CEnvironmentThemePriorityStackEntry@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ??_GCEnvironmentThemePriorityStackEntry@@QAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__false_type@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CPriorityStackArray@@QAE@XZ
+NEQ       NEQ                006b7130 a,b,o    strong     263 leaf=y reach=y ?_M_insert_overflow@CPriorityStackArray@@QAEXPAUCEnvironmentThemePriorityStack@@ABU2@ABU__false_type@@I_N@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CVectorRaw@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CEnvironmentThemeResourcePallette@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ        EQ                 004038c0 b,o      pickany     48 leaf=n reach=n ??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CEnvironmentSpellEffectInterpolator@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$scoped_ptr@VCEnvironmentSpellEffectInterface@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$scoped_ptr@VCEnvironmentSpellEffectInterpolator@@@@QAE@XZ
+EQ        ADDR_CONFLICT(EQ)  004b6830 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ        EQ                 006c4ce0 c,o      pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ        EQ                 004a9710 o        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     42 leaf=n reach=n ?_Destroy@@YAXPAUCEnvironmentThemePriorityStackEntry@@0@Z
+NOADDR    NOADDR                    - -        pickany     58 leaf=n reach=n ??1CEnvironmentThemePriorityStack@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     59 leaf=n reach=n ?push_back@CPriorityStackArray@@QAEXABUCEnvironmentThemePriorityStack@@@Z
+NOADDR    NOADDR                    - -        pickany     38 leaf=n reach=n ??0CEnvironmentGameTickState@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     36 leaf=n reach=n ??_GCEnvironmentSpellEffectInterpolator@@QAEPAXI@Z

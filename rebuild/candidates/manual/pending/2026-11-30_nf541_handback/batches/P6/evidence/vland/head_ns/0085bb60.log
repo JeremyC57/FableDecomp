@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0085bb60   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0085bb60   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0085bb60   RELOCATION_MATCH PASS   CCreatureActionHeroJump
+
+WINS: 1
+  0085bb60 RELOCATION_MATCH CCreatureActionHeroJump::??0CCreatureActionHeroJump@

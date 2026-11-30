@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00657037   WARN RELOC_NAME: ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@@@@@Z -> 00656f6d labelled 'CArray<std::pair<long,long>_>::push_back'
+00657037   RELOCATION_MATCH PASS   resize
+
+WINS: 1
+  00657037 RELOCATION_MATCH std::vector<CIntelligentPointer<CParticleEmitter> >::resize

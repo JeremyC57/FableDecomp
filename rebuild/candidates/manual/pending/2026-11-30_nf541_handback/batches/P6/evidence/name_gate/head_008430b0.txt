@@ -1,0 +1,27 @@
+008430b0 CCreatureAction_PerformExpression::CCreatureAction_PerformExpression RELOCATION_MATCH
+OK   005fa740 +120   split_fixable    ??9CDefString@@QBE_NPBD@Z   [landed: ?Assign@CExprField@@QAEXPBD@Z]
+FAIL 006924b0 +156   split_fixable    ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z   [landed: ?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z,?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThi]
+OK   00693030 +15e   split_fixable    ?SetAnimation@CCreatureActionBase@@IAEXABVCAnimationEntry@@MM@Z   [landed: ?SetAnimation@CCombatActionBase@@QAEXPBVCAnimationEntry@@MM@Z,?SetAnimation@CCreatureActionBase@@QAEXPBVCAnimationEntry@@MM@Z]
+FAIL 00693b30 +55    split_fixable    ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z   [landed: ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z,??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationE]
+FAIL 008430b0 self   split_fixable    ??0CCreatureAction_PerformExpression@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z   [landed: ??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z]
+OK   0099eae0 +167   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009d49b0 +13d   split_fixable    ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z   [landed: ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z]
+OK   00a01b10 +80    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +109   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +92    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   01238c6c +8d    split_fixable    ??_7?$CIntelligentPointer@VCThing@@@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+OK   012743dc +64    agree_pdb        ??_7CCreatureAction_PerformExpression@@6B@
+OK   013ca828 +138   split_fixable    ?GDefStringTable@@3VCDefStringTable@@A   [landed: ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A]
+FAIL RELOC_NAME: ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+FAIL SHARED_HEADER_AVAILABLE (row) CDefString: #include "engine/CDefString.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefStringTable: #include "engine/CDefStringTable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointeeBase: #include "engine/CDefPointeeBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CExpressionDef: #include "engine/CExpressionDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PerformExpression: #include "engine/CCreatureAction_PerformExpression.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

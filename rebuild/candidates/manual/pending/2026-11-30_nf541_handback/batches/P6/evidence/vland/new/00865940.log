@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00865940   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00865940   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00865940   HEADER_POLICY    -      CCreatureAction_BeStunned
+
+WINS: 0

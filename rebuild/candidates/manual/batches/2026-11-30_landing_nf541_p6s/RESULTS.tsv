@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006b4900	ACCEPT	??0CEnvironment@@QAE@PAVCGameDefinitionManager@@@Z	??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CEnvironment.h:189 CEnvironment(const CGameDefinitionManager&)

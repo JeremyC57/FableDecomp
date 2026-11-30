@@ -1,0 +1,6 @@
+NF541 P6 definer link with the Option S thin row 0x0084B600 in both sets, stated before the run (advisor check, R503-1 / R500-3).
+strongdefs541: the thin row's HEAD object and 0x008430B0's HEAD object each define one strong symbol, the old PerformExpression ctor
+(PAVCThingCreatureBase); the two new objects each define the new one (AAVCThingCreatureBase). The thin row re-includes the owner's body, so
+the pair duplicates at HEAD already. unit: 21 HEAD + thin HEAD (22) v 21 new + thin new (22) -> duplicates 1 = 1; the duplicated name
+changes from the old ctor to the new ctor (one NEWDUP line naming the new ctor, the old one gone), no other duplicate.
+control: the 22 new objects + a byte copy of 0x00947B70's new object -> exactly +1 over the 22-object set (2 total).

@@ -1,0 +1,4 @@
+graded False ?CheckVisibilityResults@CEngineSceneGridCell@@QAE_NJKK_N@Z -> ?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z
+leaf_raw_equal True leaf_masked_equal True 181 181
+DEF ?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z - -> strong/code
+DEF ?CheckVisibilityResults@CEngineSceneGridCell@@QAE_NJKK_N@Z strong/code -> -

@@ -1,5 +1,8 @@
-// CEnvironment::CEnvironment(CGameDefinitionManager* defs) -- build the environment: priority channels, tick states, theme pallette, spell-effect interface / interpolator and rain-splash pointer; seed the lightning and sunlight values from the environment defs, build the themes, then give each of the six channels a five-entry stack and blend the day theme into both tick states
-// Leaf: ??0CEnvironment
+// CEnvironment::CEnvironment(const CGameDefinitionManager& defs) -- build the environment: priority channels, tick states, theme pallette, spell-effect interface / interpolator and rain-splash pointer; seed the lightning and sunlight values from the environment defs, build the themes, then give each of the six channels a five-entry stack and blend the day theme into both tick states
+// Leaf: ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/CEnvironment.h declares (NF533-1); the definitions are a const
+//   reference and the row-local DefinitionManager member a const pointer (read only; R489-3). Was
+//   ??0CEnvironment@@QAE@PAVCGameDefinitionManager@@@Z.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Layout: retail CEnvironment (not Ego_r.pdb): CBaseObject polymorphic root, PriorityStackChannels a 12-byte vector at +0x48, tick states
@@ -147,7 +150,7 @@ struct CEnvironmentDefs {
 class CGameDefinitionManager { public: unsigned char _pad[0xd8]; CEnvironmentDefs* Environment; };
 class CEnvironment : public CBaseObject { public:
     virtual void v001();
-    CGameDefinitionManager* DefinitionManager;                 // +0x04
+    const CGameDefinitionManager* DefinitionManager;           // +0x04
     float SunlightAttenuatorAngleFadeStart;                    // +0x08
     float SunlightAttenuatorAngleFadeEnd;                      // +0x0c
     long  RegionTheme;                                         // +0x10
@@ -176,12 +179,12 @@ class CEnvironment : public CBaseObject { public:
     scoped_ptr<CEnvironmentSpellEffectInterface> SpellEffectInterface;    // +0x1960
     scoped_ptr<CEnvironmentSpellEffectInterpolator> SpellEffectInterpolator;   // +0x1964
     CIntelligentPointer<CThing> PRainSplashParticle;           // +0x1968
-    CEnvironment(CGameDefinitionManager* defs);
+    CEnvironment(const CGameDefinitionManager& defs);
     void BuildThemes();                                        // 0x006B3350
 };
 
-CEnvironment::CEnvironment(CGameDefinitionManager* defs)
-    : DefinitionManager(defs)
+CEnvironment::CEnvironment(const CGameDefinitionManager& defs)
+    : DefinitionManager(&defs)
 {
     LightningStartTime = -1.0;
     GameTickState.WindDirection = C3DVector(1.0f, 0.0f, 0.0f);

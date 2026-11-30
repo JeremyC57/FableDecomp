@@ -1,0 +1,10 @@
+# leaf ??_GCCreatureAction_PerformExpression@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 00415dd0 b,o      pickany     25 leaf=n reach=n ??BCDefString@@QBE?AVCCharString@@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CSoundPair@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetCreature@CCreatureActionBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??0?$CDefPointer@$$CBVCExpressionDef@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCExpressionDef@@@@QBEPBVCExpressionDef@@XZ
+EQ        EQ                 004a96f0 b,c,o    pickany     32 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+EQ        EQ                 004a9710 o        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ        EQ                 008430b0 b,o      strong     607 leaf=n reach=n ??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z

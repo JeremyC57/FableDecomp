@@ -1,0 +1,9 @@
+00947b70 CCreatureAction_PickUpTankard::CCreatureAction_PickUpTankard RELOCATION_MATCH
+DEBT 008440c0 +28    split_unknown    ??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@J@Z   [landed: ??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@W4EPickUpMode@@@Z]
+OK   00947b70 self   agree_pdb        ??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+OK   0099eae0 +31    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +10    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   01292d6c +37    agree_pdb        ??_7CCreatureAction_PickUpTankard@@6B@
+FAIL LOCAL_CLASS CCreatureAction_PickUpThingAtTable: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureAction_PickUpTankard: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

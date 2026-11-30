@@ -1,0 +1,2 @@
+graded True ??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 169 169

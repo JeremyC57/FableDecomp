@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008e4490   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4490   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4490   RELOCATION_MATCH PASS   CCreatureAction_TrollVulnerableOutOf
+
+WINS: 1
+  008e4490 RELOCATION_MATCH CCreatureAction_TrollVulnerableOutOf::??0CCreatureAction_TrollVulnerableOutOf@@QAE@AAVCThingCreatureBase@@@Z

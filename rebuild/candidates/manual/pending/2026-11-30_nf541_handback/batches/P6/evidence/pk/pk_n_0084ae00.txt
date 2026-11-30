@@ -1,0 +1,3 @@
+# leaf ??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     10 leaf=n reach=n ??0CEventBase_NEntityEvents@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CIntelligentPointer@@QAE@PAX@Z

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00bb6b50   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bb6b50   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bb6b50   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00bb6b50   WARN SHARED_HEADER_AVAILABLE CWeatherMask (engine/CWeatherMask.h)
+00bb6b50   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00bb6b50   WARN SHARED_HEADER_AVAILABLE CEngineWeatherRenderer (engine/CEngineWeatherRenderer.h)
+00bb6b50   RELOCATION_MATCH PASS   RenderSubPrimitive
+
+WINS: 1
+  00bb6b50 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z

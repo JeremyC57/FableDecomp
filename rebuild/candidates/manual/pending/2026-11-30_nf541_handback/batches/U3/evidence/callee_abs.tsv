@@ -1,0 +1,15 @@
+row	symbol	target	self_at_target	verdict
+00657037	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	-	TARGET_OPEN:split_fixable
+00657037	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	-	TARGET_OPEN:split_fixable
+00657037	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@	0125a26c	-	TARGET_OPEN:split_fixable
+00657037	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z	00656f6d	?resize@CArrayPair@@QAEXIABUPair@@@Z	TARGET_OPEN:split_unknown
+0064e1e4	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAUCRetailDrawList@1@@Z	TARGET_OPEN:split_fixable
+0064e1e4	??0CFadeInFadeOutBase@@QAE@XZ	00436560	-	TARGET_OPEN:split_fixable
+0064e1e4	??_7CDrawHealth@NPlayerGui@@6B@	0125a60c	-	NO_SELF
+0064e1e4	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z	00657037	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXI@Z	TARGET_OPEN:split_unknown
+0064e1e4	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	-	NO_SELF
+0064e24f	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAUCRetailDrawList@1@@Z	TARGET_OPEN:split_fixable
+0064e24f	??0CFadeInFadeOutBase@@QAE@XZ	00436560	-	TARGET_OPEN:split_fixable
+0064e24f	??_7CDrawStamina@NPlayerGui@@6B@	0125a618	-	NO_SELF
+0064e24f	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z	00657037	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXI@Z	TARGET_OPEN:split_unknown
+0064e24f	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	-	NO_SELF

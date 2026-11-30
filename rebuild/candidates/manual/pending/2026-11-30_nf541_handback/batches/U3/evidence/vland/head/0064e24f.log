@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0064e24f   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0064e24f   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+0064e24f   WARN SHARED_HEADER_AVAILABLE CDrawStamina (engine/NPlayerGui_CDrawStamina.h)
+0064e24f   HEADER_POLICY    -      CDrawStamina
+
+WINS: 0

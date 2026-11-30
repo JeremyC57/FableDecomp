@@ -1,0 +1,17 @@
+008eda90 CCombatAction_FallStunned::CCombatAction_FallStunned RELOCATION_MATCH
+OK   004115a0 +71    split_fixable    ??8?$CBasicString@D@@QBE_NPBD@Z   [landed: ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z,?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z]
+OK   008574d0 +5c    agree_pdb        ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z
+FAIL 00857f30 +2f    split_fixable    ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z   [landed: ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z]
+FAIL 008eda90 self   split_fixable    ??0CCombatAction_FallStunned@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z   [landed: ??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z]
+OK   0099eae0 +9a    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +85    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   012880e4 +3a    agree_pdb        ??_7CCombatAction_FallStunned@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL LOCAL_CLASS CBasicString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCombatAction_FallStunned: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

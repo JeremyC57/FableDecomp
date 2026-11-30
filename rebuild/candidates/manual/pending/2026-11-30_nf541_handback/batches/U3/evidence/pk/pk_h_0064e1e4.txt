@@ -1,0 +1,13 @@
+# leaf ??0CDrawHealth@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__false_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CRetailEmitterVector@NPlayerGui@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z
+NEQ       NEQ                00440c40 b,o      pickany     30 leaf=n reach=n ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ??1CDrawBase@NPlayerGui@@QAE@XZ

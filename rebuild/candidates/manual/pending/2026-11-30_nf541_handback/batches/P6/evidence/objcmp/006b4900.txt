@@ -1,0 +1,4 @@
+graded False ??0CEnvironment@@QAE@PAVCGameDefinitionManager@@@Z -> ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z
+leaf_raw_equal True leaf_masked_equal True 824 824
+DEF ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z - -> strong/code
+DEF ??0CEnvironment@@QAE@PAVCGameDefinitionManager@@@Z strong/code -> -

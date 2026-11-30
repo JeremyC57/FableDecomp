@@ -1,4 +1,7 @@
-// CCreatureActionHeroJump::CCreatureActionHeroJump(CThingCreatureBase*) -- base CCombatActionBase(owner, 2, zeroed CSoundPair)
+// CCreatureActionHeroJump::CCreatureActionHeroJump(CThingCreatureBase&) -- base CCombatActionBase(owner, 2, zeroed CSoundPair)
+// Leaf: ??0CCreatureActionHeroJump@@QAE@AAVCThingCreatureBase@@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb; the owner is a reference (was a pointer, only dereferenced; R489-3). No engine
+//   header declares this constructor (NF533-1). Was ??0CCreatureActionHeroJump@@QAE@PAVCThingCreatureBase@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085BB60, oracle length 50 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -26,10 +29,10 @@ class CCombatActionBase { public:
 
 class CCreatureActionHeroJump : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureActionHeroJump(CThingCreatureBase* owner);
+    CCreatureActionHeroJump(CThingCreatureBase& owner);
 };
 
-CCreatureActionHeroJump::CCreatureActionHeroJump(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 2, CSoundPair())
+CCreatureActionHeroJump::CCreatureActionHeroJump(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 2, CSoundPair())
 {
 }

@@ -5785,7 +5785,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7760	land1011bk	0042b248	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	partial	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z
 7761	land1011bl	006b2660	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	partial	?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z
 7764	land1011bm	00662170	?GetCombatType@CThingCreatureBase@@QBEJXZ	partial	CountReferences
-7765	land1011bm	004c3000	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z	partial	??0CEngineMeshEffectOutlineSmooth
+7765	land1011bm	004c3000	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z	closed	
 7766	land1011bm	0070ec30	?ClearAllAnims@CAnimateThing@@QAEXXZ	closed	
 7767	land1011bm	0070d920	?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z	closed	
 7768	land1011bm	0070c050	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z	closed	
@@ -10831,7 +10831,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13717	nf431	013bae25	?SpotTheAdditionBeaten@CTCAIScratchpad@@2_NA	open	?g_SpotTheAdditionBeaten@@3_NA || ?g_bTavernScoreReported@@3_NA || ?g_spotTheAdditionBeaten@@3EA
 13718	nf431	013833d4	?TradingPriceMult@CTCAIScratchpad@@2MA	open	?g_TradingPriceMult@@3MA || ?g_sellPriceScale_013833d4@@3MB || ?g_tradingPriceMult@@3HA
 13719	nf432	0064cc65	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	partial	??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z || ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
-13720	nf432	0064560d	?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	partial	Draw
+13720	nf432	0064560d	?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	closed	
 13721	nf433	004349d0	?EndLetterBoxMode@CDisplayEngine@@QAEXXZ	partial	?EndLetterBox@CDisplayEngine@@QAEXXZ
 13722	nf433	004b3810	?SetCreatureGenerationEnabledDuringScript@CQuestManager@@QAEXABVCCharString@@_N@Z	closed	
 13723	nf433	00654593	?DisplayMiniGameInfo@CDrawQuestInfo@NPlayerGui@@QAEX_NW4EMiniGameType@@J@Z	partial	?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z || ?DisplayMiniGameInfo@CDrawQuestInfo@@QAEX_NJJ@Z

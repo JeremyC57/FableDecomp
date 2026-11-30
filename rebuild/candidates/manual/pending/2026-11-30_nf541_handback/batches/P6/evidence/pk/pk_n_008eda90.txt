@@ -1,0 +1,3 @@
+# leaf ??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??8CCharString@@QBE_NPBD@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CSoundPair@@QAE@XZ

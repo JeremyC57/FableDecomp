@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0084ae00   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0084ae00   HEADER_POLICY    -      CEventReceivedMoney
+
+WINS: 0

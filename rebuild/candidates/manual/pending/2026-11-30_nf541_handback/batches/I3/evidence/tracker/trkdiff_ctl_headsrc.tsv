@@ -1,0 +1,3 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00550880	agree_pdb	agree_pdb	1	1	-	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ (self)
+CHANGED	00a3be10	agree_pdb	agree_pdb	1	1	-	?Validate@C3DAnimationState@@UAEXXZ (self)

@@ -1,0 +1,12 @@
+address	class	verdict	detail
+004c3000	CEngineMeshEffectOutlineSmooth	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 28; vfptr [('CEngineMeshEffectOutlineBase', 0)] -> [('CEngineMeshEffectOutlineBase', 0)]
+006b4900	CEnvironment	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 6512; vfptr [('N_0099a2f0::CBaseObject', 0), ('CBaseIntelligentPointer', 6504)] -> [('N_0099a2f0::CBaseObject', 0), ('CBaseIntelligentPointer', 6504)]
+008430b0	CCreatureAction_PerformExpression	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 200; vfptr [('CCreatureActionBase', 0), ('CCreatureActionBase/CBaseIntelligentPointer', 8), ('CBaseIntelligentPointer', 172)] -> [('CCreatureActionBase', 0), ('CCreatureActionBase/CBaseIntelligentPointer', 8), ('CBaseIntelligentPointer', 172)]
+0084ae00	NEntityEvents::CEventReceivedMoney	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 20; vfptr [('CEventBase_NEntityEvents', 0), ('CBaseIntelligentPointer', 8)] -> [('CEventBase_NEntityEvents', 0), ('CBaseIntelligentPointer', 8)]
+0085bb60	CCreatureActionHeroJump	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 4; vfptr [('CCombatActionBase', 0)] -> [('CCombatActionBase', 0)]
+00865940	CCreatureAction_BeStunned	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 172; vfptr [('CCreatureActionBase', 0)] -> [('CCreatureActionBase', 0)]
+008cbd50	CCreatureAction_SummonerSummonOutOf	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 4; vfptr [('CCombatActionBase', 0)] -> [('CCombatActionBase', 0)]
+008e4490	CCreatureAction_TrollVulnerableOutOf	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 276; vfptr [('CCombatActionBase', 0)] -> [('CCombatActionBase', 0)]
+008e4640	CCreatureAction_ScorpionTailPlunge	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 276; vfptr [('CCombatActionBase', 0)] -> [('CCombatActionBase', 0)]
+008eda90	CCombatAction_FallStunned	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 276; vfptr [('CCombatActionBase', 0)] -> [('CCombatActionBase', 0)]
+00947b70	CCreatureAction_PickUpTankard	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 180; vfptr [('CCreatureAction_PickUpThingAtTable', 0)] -> [('CCreatureAction_PickUpThingAtTable', 0)]

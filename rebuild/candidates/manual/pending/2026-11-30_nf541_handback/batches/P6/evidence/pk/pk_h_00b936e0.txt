@@ -1,0 +1,4 @@
+# leaf ?CheckVisibilityResults@CEngineSceneGridCell@@QAE_NJKK_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?IsPrimitiveOccluded@CEnginePrimitiveOcclusionManager@@QAE_NAAVCEnginePrimitiveOcclusionInfo@@@Z
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?IsVisible@CEnginePrimitiveOcclusionManagerMethods@@QAE_NPAVCEnginePrimitiveOcclusionInfo@@@Z
+NOADDR    NOADDR                    - -        static      40 leaf=n reach=n ?IsLayerVisible@@YA_NPAUCNativeOcclusionBase@@J@Z

@@ -1,5 +1,7 @@
-// CEngineSubPrimitiveRenderer::RenderType(int type, bool clear) -- bookmark the render state, update the alpha comparison, dispatch the type's sorted list (bounding-volume pass through each primitive's manager, else the one- or two-pass list render), optionally clear it
-// Leaf: ?RenderType@CEngineSubPrimitiveRenderer@@QAEXH_N@Z
+// CEngineSubPrimitiveRenderer::RenderType(ESubPrimitiveType type, bool clear) -- bookmark the render state, update the alpha comparison, dispatch the type's sorted list (bounding-volume pass through each primitive's manager, else the one- or two-pass list render), optionally clear it
+// Leaf: ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/CEngineSubPrimitiveRenderer.h declares (NF533-1); the type is
+//   ESubPrimitiveType from engine/CEngineRenderEnums.h (R489-3; was int). Was ?RenderType@CEngineSubPrimitiveRenderer@@QAEXH_N@Z.
 // Callees (bounding-volume pass): the virtual CEnginePrimitiveManager::RenderBoundingVolume(CEngineSubPrimitiveBase&), vtable
 //   slot 6 (+0x18) (Ego_r.pdb ?RenderBoundingVolume@CEnginePrimitiveManager@@UAEXAAVCEngineSubPrimitiveBase@@@Z), called
 //   through the primitive's manager pointer (+0x14) as an ordinary virtual call (the landed source read the slot through a
@@ -15,6 +17,7 @@
 #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_SCOPED_FORCEINLINE
 #include "engine/CRenderManager.h"
 #include "engine/CRenderStateCaptureBlock.h"
+#include "engine/CEngineRenderEnums.h"
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
 class CEngineSubPrimitiveBase;
 class CEnginePrimitiveManager { public:virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();
@@ -26,12 +29,12 @@ struct CSubList {CSubSortElement* Begin;CSubSortElement* End;CSubSortElement* Ca
 class CEngineSubPrimitiveRenderer { public:
  unsigned char Prefix[0x18];CSubList Lists[15];
  void SortList(CSubList&,bool);void RenderList(CSubList&,int);void RenderListTwoPass(CSubList&,int,int);void DeleteList(CSubList&);
- void RenderType(int,bool);
+ void RenderType(ESubPrimitiveType,bool);
 };
 #ifdef _MSC_VER
 typedef char List24[sizeof(CSubList)==24?1:-1];
 #endif
-void CEngineSubPrimitiveRenderer::RenderType(int type,bool clear){
+void CEngineSubPrimitiveRenderer::RenderType(ESubPrimitiveType type,bool clear){
  CRenderStateScopedCaptureBlock capture_block;NEngineInternal::GPRenderManager->SetAlphaTestFunc(ALPHA_TEST_GREATER);
  CSubList& list=Lists[type];if(list.Enable){if(list.Sorted)SortList(list,list.Stable);
  if(list.BoundingVolumePass){unsigned size=list.Size();for(unsigned i=0;i<size;++i){CEngineSubPrimitiveBase* p=list.Begin[i].Primitive;p->Manager->RenderBoundingVolume(*p);}}

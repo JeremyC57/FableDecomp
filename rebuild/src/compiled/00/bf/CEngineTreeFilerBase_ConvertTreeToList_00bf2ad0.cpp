@@ -1,4 +1,8 @@
 // CEngineTreeFilerBase::ConvertTreeToList(CNodeHeader*) -- flatten a key tree into a singly linked list of its leaves (in depth-first order), freeing every interior node on the way; a leaf root is returned as a one-element list
+// Leaf: ?ConvertTreeToList@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/CEngineTreeFiler.h declares (NF533-1): ConvertTreeToList is
+//   private and CNodeHeader is the class's nested struct (the row-local struct moves inside CEngineTreeFilerBase; no member, offset or type
+//   changes). Was ?ConvertTreeToList@CEngineTreeFilerBase@@QAEPAUCNodeHeader@@PAU2@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF2AD0, length 115 bytes (+ int3 padding).
 // Callees: operator delete @ 0x00BFE9BC (interior nodes are PODs: no destructor call).
 // Node layout as the landed sibling CEngineTreeFilerBase::DeleteTree @ 0x00BF29E0: leaf flag byte +0x00, +0x08 link
@@ -12,6 +16,7 @@
 // if/else swaps esi/edi; separate `= 0` initialisers in first/last order swap the two zeroing instructions).
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
 
+struct CEngineTreeFilerBase {
 struct CNodeHeader {
     unsigned char m_isLeaf;                        // +0x00
     unsigned char _pad01[7];
@@ -21,12 +26,11 @@ struct CNodeHeader {
     unsigned char _pad14[4];
     CNodeHeader*  m_pParent;                       // +0x18
 };
-
-struct CEngineTreeFilerBase {
+private:
     CNodeHeader* ConvertTreeToList(CNodeHeader* root);
 };
 
-CNodeHeader* CEngineTreeFilerBase::ConvertTreeToList(CNodeHeader* root)
+CEngineTreeFilerBase::CNodeHeader* CEngineTreeFilerBase::ConvertTreeToList(CNodeHeader* root)
 {
     CNodeHeader* parent;
     CNodeHeader* first;

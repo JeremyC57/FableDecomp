@@ -1,0 +1,5 @@
+00bf2a10 CEngineTreeFilerBase::AddNode MATCH
+FAIL 00bf2a10 self   split_fixable    ?AddNode@CEngineTreeFilerBase@@QAEXPAUCNodeHeader@@0@Z   [landed: ?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z]
+FAIL LOCAL_CLASS CNodeHeader: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineTreeFilerBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

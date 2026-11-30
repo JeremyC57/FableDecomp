@@ -1,0 +1,6 @@
+00bf2ad0 CEngineTreeFilerBase::ConvertTreeToList RELOCATION_MATCH
+FAIL 00bf2ad0 self   split_fixable    ?ConvertTreeToList@CEngineTreeFilerBase@@QAEPAUCNodeHeader@@PAU2@@Z   [landed: ?ConvertTreeToList@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@@Z]
+OK   00bfe9bc +5d    agree_pdb        ??3@YAXPAX@Z
+FAIL LOCAL_CLASS CNodeHeader: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineTreeFilerBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

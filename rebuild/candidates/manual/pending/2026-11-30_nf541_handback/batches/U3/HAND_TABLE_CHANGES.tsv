@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	00651a7e	NF541 U3 (as NF540 U2; R522-6 / R522-8): 0x0064E1E4 and 0x0064E24F no longer emit this stand-in spelling; the landed 0x00651A7E, 0x00652F0A and 0x0065431D still do (llvm-nm U, NF541 census of 494 HEAD sources: 0x00651A7E, 0x00652F0A, 0x0065431D): rewitnessed, not deleted

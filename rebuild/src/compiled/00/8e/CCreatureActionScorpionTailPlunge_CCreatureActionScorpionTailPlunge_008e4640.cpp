@@ -1,6 +1,11 @@
-// CCreatureAction_ScorpionTailPlunge::CCreatureAction_ScorpionTailPlunge(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "SWORD_SWING")), own vtable (0x01286494), then SetCombatAnimation("TAIL_PLUNGE")
+// CCreatureAction_ScorpionTailPlunge::CCreatureAction_ScorpionTailPlunge(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, "SWORD_SWING")), own vtable (0x01286494), then SetCombatAnimation("TAIL_PLUNGE")
 // Label: the manifest row says CCreatureAction_BriarRoseShotFarInto (propagated); the stored vtable 0x01286494 is CCreatureAction_ScorpionTailPlunge (rtti-vtables.tsv).
-// Leaf: ??0CCreatureAction_ScorpionTailPlunge
+// Leaf: ??0CCreatureAction_ScorpionTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb; owner and target are CThingCreatureBase references (were CThingCreatureBase* /
+//   CThing*, forwarded only; R489-3). No engine header declares the class (NF533-1). The target reaches the
+//   base ctor's CThing* parameter through a reinterpret_cast (CThingCreatureBase derives from CThing at offset 0; the types stay
+//   forward-declared, as HEAD's model). Was
+//   ??0CCreatureAction_ScorpionTailPlunge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E4640, length 124 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (twice), GetSoundPair @ 0x008561A0 (`__fastcall`: ecx hidden
 // result, edx owner; the name on the stack), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&)
@@ -38,11 +43,11 @@ public:
 
 class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase { public:   // vtable 0x01286494
     virtual void v00();
-    CCreatureAction_ScorpionTailPlunge(CThingCreatureBase* owner, CThing* target);
+    CCreatureAction_ScorpionTailPlunge(CThingCreatureBase& owner, CThingCreatureBase& target);
 };
 
-CCreatureAction_ScorpionTailPlunge::CCreatureAction_ScorpionTailPlunge(CThingCreatureBase* owner, CThing* target)
-    : CCombatActionBase(owner, target, 150, GetSoundPair(*owner, "SWORD_SWING"))
+CCreatureAction_ScorpionTailPlunge::CCreatureAction_ScorpionTailPlunge(CThingCreatureBase& owner, CThingCreatureBase& target)
+    : CCombatActionBase(&owner, reinterpret_cast<CThing*>(&target), 150, GetSoundPair(owner, "SWORD_SWING"))
 {
     SetCombatAnimation("TAIL_PLUNGE");
 }

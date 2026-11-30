@@ -1,0 +1,2 @@
+# leaf ??0CCreatureAction_BeStunned@@QAE@PAVCThingCreatureBase@@_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CSoundPair@@QAE@XZ

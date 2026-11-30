@@ -1,0 +1,63 @@
+# NF541 item 1 probe matrix (0x00657037; compile-only VC7.1, catalog flags none; objcmp v HEAD; pk_all --leaf --addrs). No bytes.
+# A = NF540 U2 form (RESIZE_VALUE_DECL_ONLY, y off + s on + trailing y on); B = RESIZE_OUTOFLINE (two-arg body visible, noinline) + NF540 pragmas;
+# C = B without y off / trailing restore; D = B + ORIGINAL_RESIZE_INSERT_CHAIN_PASS22; E = C + PASS22; F = A without y off / trailing restore;
+# G = C + ERASE_RANGE_OUTOFLINE (erase declared only); H = B + ERASE_RANGE_OUTOFLINE
+== A: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+== B: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+   NEQ     0065533c    15 leaf=leaf=n reach=n ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+   NOADDR  -           26 leaf=leaf=n reach=y ??$__destroy_aux@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPoint
+   NEQ     006557fb    41 leaf=leaf=n reach=y ??$__copy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer
+   NOADDR  -           24 leaf=leaf=n reach=y ??$_Destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VC
+   NEQ     00656202    52 leaf=leaf=n reach=y ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointe
+   EQ      00656f6d    62 leaf=leaf=y reach=y ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPoint
+== C: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+   NEQ     0065533c    15 leaf=leaf=n reach=n ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+   NOADDR  -           26 leaf=leaf=n reach=y ??$__destroy_aux@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPoint
+   NEQ     006557fb    41 leaf=leaf=n reach=y ??$__copy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer
+   NOADDR  -           24 leaf=leaf=n reach=y ??$_Destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VC
+   NEQ     00656202    52 leaf=leaf=n reach=y ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointe
+   EQ      00656f6d    62 leaf=leaf=y reach=y ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPoint
+== D: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+   NEQ     0065533c    15 leaf=leaf=n reach=n ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+   NOADDR  -           26 leaf=leaf=n reach=y ??$__destroy_aux@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPoint
+   NEQ     006557fb    41 leaf=leaf=n reach=y ??$__copy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer
+   NOADDR  -           24 leaf=leaf=n reach=y ??$_Destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VC
+   NEQ     00656202    52 leaf=leaf=n reach=y ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointe
+   EQ      00656f6d    62 leaf=leaf=y reach=y ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPoint
+== E: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+   NEQ     0065533c    15 leaf=leaf=n reach=n ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+   NOADDR  -           26 leaf=leaf=n reach=y ??$__destroy_aux@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPoint
+   NEQ     006557fb    41 leaf=leaf=n reach=y ??$__copy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer
+   NOADDR  -           24 leaf=leaf=n reach=y ??$_Destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VC
+   NEQ     00656202    52 leaf=leaf=n reach=y ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointe
+   EQ      00656f6d    62 leaf=leaf=y reach=y ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPoint
+== F: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+== G: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+   EQ      00656f6d    62 leaf=leaf=y reach=y ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPoint
+== H: leaf_raw_equal True leaf_masked_equal True 50 50
+   NEQ     00a01c10     5 leaf=leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+   EQ      00654893    18 leaf=leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+   EQ      006548a5    28 leaf=leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+   EQ      00656f6d    62 leaf=leaf=y reach=y ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPoint
+# retail 0x00656F6D call targets (rel32 decode): +27 -> 0x00656202 (landed ?erase@?$vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>> agree_std), +52 -> 0x006568F2 (_M_fill_insert stand-in row)

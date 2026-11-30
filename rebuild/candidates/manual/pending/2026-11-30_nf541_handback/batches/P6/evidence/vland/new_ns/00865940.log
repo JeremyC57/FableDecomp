@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00865940   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00865940   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00865940   WARN RELOC_NAME: ?GetRandomLoadedAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+00865940   RELOCATION_MATCH PASS   CCreatureAction_BeStunned
+
+WINS: 1
+  00865940 RELOCATION_MATCH CCreatureAction_BeStunned::??0CCreatureAction_BeStunned@@QAE@AAVCThingCreatureBase@@_N@Z

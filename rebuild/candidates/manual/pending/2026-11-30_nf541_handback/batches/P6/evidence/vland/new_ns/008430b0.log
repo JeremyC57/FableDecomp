@@ -1,0 +1,15 @@
+addr       parity           behav  name
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CExpressionDef (engine/CExpressionDef.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PerformExpression (engine/CCreatureAction_PerformExpression.h)
+008430b0   WARN RELOC_NAME: ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+008430b0   RELOCATION_MATCH PASS   CCreatureAction_PerformExpression
+
+WINS: 1
+  008430b0 RELOCATION_MATCH CCreatureAction_PerformExpression::??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z

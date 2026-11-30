@@ -1,0 +1,2 @@
+00865940 rc=0 00865940   HEADER_POLICY    -      CCreatureAction_BeStunned
+ALLDONE

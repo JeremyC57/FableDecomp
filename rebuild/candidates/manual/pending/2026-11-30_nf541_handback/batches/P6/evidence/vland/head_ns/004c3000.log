@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004c3000   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004c3000   RELOCATION_MATCH PASS   CEngineMeshEffectOutlineSmooth
+
+WINS: 1
+  004c3000 RELOCATION_MATCH CEngineMeshEffectOutlineSmooth::??0CEngineMeshEffectOutlineSmooth

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0064560d   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CDrawScriptScreenText (engine/NPlayerGui_CDrawScriptScreenText.h)
+0064560d   HEADER_POLICY    -      Draw
+
+WINS: 0

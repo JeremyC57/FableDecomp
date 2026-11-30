@@ -1,0 +1,3 @@
+NF541 R2 definer link, stated before the run (RHP8-6 / R504-8). X = HEAD object of the emitter 0x00BB6A30 (EMITTERS.tsv). unit: X+HEAD v X+new
+-> 0 new duplicates (the object only renames its self). control: X+new + a byte copy of 0x00BB6B50's new object -> exactly +2 (its two
+NODUPLICATES symbols: the respelled RenderSubPrimitive and HEAD's strong stand-in AddWeatherMask; tools/strongdefs541.py).

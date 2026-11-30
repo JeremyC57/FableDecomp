@@ -1,0 +1,7 @@
+batch	line	tag	address	action	note
+P6	3154	nf386	0x009E21D0	none	names 0x0064499C / 0x0064560D in its reason text only, as binders of GFACoordToVCoord (already respelled to the reference form in both rows); P6 changes only their Draw self; the line is not answered
+P6	1354	nf309	0x008883C0	none	names 0x006B4900 in its reason text only (a stand-in binder of 0x008883C0); P6 changes only the CEnvironment ctor self; not answered
+P6	1355	nf309	0x00888260	none	as line 1354 (0x00888260); not answered
+P6	357	nf295	0x00693030	none	names 0x008430B0 in its note (the CCreatureActionBase binders already moved, NF373 b3); P6 changes only the PerformExpression ctor self; not answered
+P6	516	nf300	0x00B84990	none	names 0x00B849F0 as a SortList binder; P6 changes only RenderType's self (ESubPrimitiveType); not answered
+P6	82	nf287	0x00b8fe60	none	names 0x00B936E0 as the CPrimitiveMethods::RemoveFromList binder; P6 changes only CheckVisibilityResults' self; not answered

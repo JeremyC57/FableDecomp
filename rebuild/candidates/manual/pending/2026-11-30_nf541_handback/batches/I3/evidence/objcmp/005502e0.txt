@@ -1,0 +1,2 @@
+graded True ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+leaf_raw_equal True leaf_masked_equal True 1288 1288

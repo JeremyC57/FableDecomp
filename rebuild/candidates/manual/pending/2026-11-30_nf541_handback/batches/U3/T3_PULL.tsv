@@ -1,0 +1,3 @@
+batch	line	tag	address	action	note
+U3	150	HOLDS	0x0064E1E4 0x0064E24F	close	HOLDS.tsv line 150 (NF536-3): answered if NF541-1 is accepted: 0x00657037 defines the two-argument STLport resize pick-any, EQ at 0x00656F6D, and its self is the PDB one-argument resize the ctors bind
+U3	74	HEADER_QUEUE	0x00657037	none	F536-13 names 0x00657037 for its un-namespaced ??_E; U3 makes the TU's CIntelligentPointer copies namespaced (??_G EQ at 0x006548A5); the queue item (six NPlayerGui ctor rows) stays queued, not edited

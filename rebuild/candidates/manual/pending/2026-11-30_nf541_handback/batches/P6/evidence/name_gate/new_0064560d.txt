@@ -1,0 +1,31 @@
+0064560d NPlayerGui::CDrawScriptScreenText::Draw RELOCATION_MATCH
+OK   004057a0 +113   agree_pdb        ?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+OK   004115a0 +6c    split_fixable    ??8?$CBasicString@D@@QBE_NPBD@Z   [landed: ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z,?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z]
+OK   00438010 +190   split_fixable    ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z   [landed: ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z]
+DEBT 004380a0 +183   agree_unverified ?GetText@SScriptLine@@QBE?AVCWideString@@XZ
+DEBT 004381b0 +14f   agree_unverified ?IsHighlighted@SScriptLine@@QBE_NXZ
+OK   00438570 +ee    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0064560d self   agree_pdb        ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   0099b510 +1bd   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   009e21d0 +121   split_fixable    ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z   [landed: ?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z]
+OK   009e2c80 +106   agree_pdb        ?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z
+DEBT 013b838c +84    agree_unverified ?PFontManager@@3PAVCFontManager@@A
+FAIL RELOC_NAME: ?IsHighlighted@SScriptLine@@QBE_NXZ -> 004381b0 labelled 'CScreenMessage::IsHardCoded'
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CList: #include "engine/CList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGuiDef: #include "engine/CPlayerGuiDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawScriptScreenText: #include "engine/NPlayerGui_CDrawScriptScreenText.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBasicString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SScriptScreenText: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SScriptTextNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SScriptLine: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SScriptLineNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CListIter: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGameUI: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGuiResources: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (18)

@@ -578,6 +578,7 @@ address	set	witnessed_by_other_row	symbol
 004c20d0	fablewin	n	??0C3DPositionInterpolator@@QAE@XZ
 004c2110	fablewin	n	??0C3DOrientationInterpolator@@QAE@XZ
 004c24c0	fablewin	y	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+004c3000	fablewin	y	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z
 004c42d0	fablewin	n	??0?$map@PAXVCRGBColour@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@3@@std@@QAE@XZ
 004c4b30	fablewin	y	??$sort_heap@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0VCSortPrimaryMeshesFirst@@@Z
 004c4bd0	fablewin	y	??$sort_heap@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesLast@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0VCSortPrimaryMeshesLast@@@Z
@@ -3242,6 +3243,7 @@ address	set	witnessed_by_other_row	symbol
 008e3a20	fablewin	n	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ
 008e43a0	fablewin	y	??0CCombatAction_RecoverFromDazed@@QAE@AAVCThingCreatureBase@@@Z
 008e4420	fablewin	y	??0CCreatureAction_TrollVulnerableInto@@QAE@AAVCThingCreatureBase@@@Z
+008e4490	fablewin	y	??0CCreatureAction_TrollVulnerableOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008e4500	fablewin	n	??0CCreatureAction_IceTrollIcicleAssaultLoop@@QAE@AAVCThingCreatureBase@@@Z
 008e4560	fablewin	n	??0CCreatureAction_IceTrollIcicleAssaultOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008e4750	fablewin	n	?IsToEvadeAllHits@CCreatureAction_ScorpionSummon@@UBE_NXZ
@@ -3854,6 +3856,7 @@ address	set	witnessed_by_other_row	symbol
 00945de0	fablewin	y	??RCIsCookingPot@?A0xaf7c6789@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
 00946520	fablewin	y	??RCIsFreeCookingPot@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
 00946c60	fablewin	y	??RCIsCandleNeedingChanging@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
+00947b70	fablewin	y	??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 0094b3a0	fablewin	y	??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@PAVCModeSitBase@NCreatureMode@@@Z
 0094b5b0	fablewin	n	?GetType@CModeSitTavernStool@NCreatureMode@@UBEKXZ
 0094b5c0	fablewin	n	?GetAnimFilter@CModeSitTavernStool@NCreatureMode@@UBEABVCAnimFilterBase@@XZ

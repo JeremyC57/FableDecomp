@@ -1,0 +1,4 @@
+# leaf ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EEE@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ?Set@CRGBColour@@QAEXEEEE@Z
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ??0CRGBColour@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     97 leaf=n reach=n ??0CEngineMeshEffectOutlineBase@@QAE@MMABVCRGBColour@@EEE@Z

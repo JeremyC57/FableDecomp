@@ -1,0 +1,2 @@
+graded True ??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z
+leaf_raw_equal True leaf_masked_equal True 607 607

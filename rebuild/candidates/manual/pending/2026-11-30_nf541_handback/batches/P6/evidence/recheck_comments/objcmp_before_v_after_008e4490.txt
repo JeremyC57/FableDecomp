@@ -1,0 +1,2 @@
+graded True ??0CCreatureAction_TrollVulnerableOutOf@@QAE@AAVCThingCreatureBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 87 87

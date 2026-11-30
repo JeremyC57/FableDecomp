@@ -1,3 +1,7 @@
+// Leaf: ?Draw@CDrawMoney@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb; the prepare info is a const reference (was a pointer, forwarded only; R489-3: never
+//   null-tested, reassigned or indexed). The row-local CStatBar slot-0 model takes the same const reference (a virtual call: no
+//   relocation). No engine header declares CDrawMoney (NF533-1). Was ?Draw@CDrawMoney@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pInfo->Info are the header CCountedPointer's (same offsets).
 #pragma optimize("s", on)
 // NPlayerGui::CDrawMoney::Draw(CEnginePrimitivePrepareInfo*) -- mark the drawer as drawing, give the money stat bar its gold graphic and gain effect from the GUI def and draw it at the money position with the GUI alpha
@@ -19,7 +23,7 @@ class C2DVector { public: float X, Y; };
 namespace NPlayerGui {
 
 class CStatBar { public:                                  // NPlayerGui::CStatBar (PDB 120 bytes; retail 8 lower: CStatBase's vectors are 12 bytes)
-    virtual void Draw(CEnginePrimitivePrepareInfo* info, CGraphicDataBank* bank, const C2DVector& pos,
+    virtual void Draw(const CEnginePrimitivePrepareInfo& info, CGraphicDataBank* bank, const C2DVector& pos,
                       const C2DVector& textOffset, const CRGBColour& textColour, unsigned char alpha, bool forceOpen);   // slot 0
     unsigned char _base[0x48 - 4];                 // CStatBase
     unsigned long GraphicFrame;                    // +0x48
@@ -69,10 +73,10 @@ class CDrawMoney { public:
     void*             Component;                   // +0x10
     CGraphicDataBank* Bank;                        // +0x14
     bool              Drawing;                     // +0x18
-    void Draw(CEnginePrimitivePrepareInfo* info);
+    void Draw(const CEnginePrimitivePrepareInfo& info);
 };
 
-void CDrawMoney::Draw(CEnginePrimitivePrepareInfo* info)
+void CDrawMoney::Draw(const CEnginePrimitivePrepareInfo& info)
 {
     Drawing = true;
     const CPlayerGuiDef* def = &CPlayerGui::PeekGuiDef();

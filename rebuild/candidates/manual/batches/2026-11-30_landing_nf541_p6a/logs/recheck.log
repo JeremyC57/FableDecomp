@@ -1,0 +1,77 @@
+addr       parity           behav  name
+004c3000   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004c3000   RELOCATION_MATCH PASS   CEngineMeshEffectOutlineSmooth
+006441f6   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+006441f6   RELOCATION_MATCH PASS   Draw
+006442ae   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006442ae   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+006442ae   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+006442ae   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006442ae   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+006442ae   RELOCATION_MATCH PASS   Draw
+0064483d   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064483d   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0064483d   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+0064483d   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0064483d   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0064483d   RELOCATION_MATCH PASS   Draw
+0064499c   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DSprite (engine/CEnginePrimitive2DSprite.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+0064499c   WARN SHARED_HEADER_AVAILABLE CDrawPerceivers (engine/NPlayerGui_CDrawPerceivers.h)
+0064499c   RELOCATION_MATCH PASS   Draw
+0064560d   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0064560d   WARN SHARED_HEADER_AVAILABLE CDrawScriptScreenText (engine/NPlayerGui_CDrawScriptScreenText.h)
+0064560d   WARN RELOC_NAME: ?IsHighlighted@SScriptLine@@QBE_NXZ -> 004381b0 labelled 'CScreenMessage::IsHardCoded'
+0064560d   RELOCATION_MATCH PASS   Draw
+006571d0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006571d0   RELOCATION_MATCH PASS   Draw
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CExpressionDef (engine/CExpressionDef.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008430b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PerformExpression (engine/CCreatureAction_PerformExpression.h)
+008430b0   WARN RELOC_NAME: ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+008430b0   RELOCATION_MATCH PASS   CCreatureAction_PerformExpression
+0084ae00   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0084ae00   RELOCATION_MATCH PASS   CEventReceivedMoney
+0085bb60   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0085bb60   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0085bb60   RELOCATION_MATCH PASS   CCreatureActionHeroJump
+
+WINS: 10
+  004c3000 RELOCATION_MATCH CEngineMeshEffectOutlineSmooth::??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z
+  006441f6 RELOCATION_MATCH NPlayerGui::CDrawMoney::?Draw@CDrawMoney@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  006442ae RELOCATION_MATCH NPlayerGui::CDrawCrime::?Draw@CDrawCrime@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0064483d RELOCATION_MATCH NPlayerGui::CDrawRenown::?Draw@CDrawRenown@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0064499c RELOCATION_MATCH NPlayerGui::CDrawPerceivers::?Draw@CDrawPerceivers@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0064560d RELOCATION_MATCH NPlayerGui::CDrawScriptScreenText::?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  006571d0 RELOCATION_MATCH NPlayerGui::CDrawMouseCursor::?Draw@CDrawMouseCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  008430b0 RELOCATION_MATCH CCreatureAction_PerformExpression::??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z
+  0084ae00 RELOCATION_MATCH NEntityEvents::CEventReceivedMoney::??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z
+  0085bb60 RELOCATION_MATCH CCreatureActionHeroJump::??0CCreatureActionHeroJump@@QAE@AAVCThingCreatureBase@@@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0084b600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0084b600 RELOCATION_MATCH CCreatureAction_PerformExpression::??_GCCreatureAction_PerformExpression@@UAEPAXI@Z

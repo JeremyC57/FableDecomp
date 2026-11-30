@@ -1,0 +1,4 @@
+# leaf ?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?Key@CNodeHeader@CEngineTreeFilerBase@@QAEPAKXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?Children@CNodeHeader@CEngineTreeFilerBase@@QAEPAPAU12@XZ
+NOADDR    NOADDR                    - -        pickany     37 leaf=n reach=n ?GetIndex@CNodeHeader@CEngineTreeFilerBase@@QAEKPAU12@@Z

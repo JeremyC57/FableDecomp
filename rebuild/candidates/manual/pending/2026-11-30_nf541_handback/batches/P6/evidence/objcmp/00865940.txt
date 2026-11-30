@@ -1,0 +1,4 @@
+graded False ??0CCreatureAction_BeStunned@@QAE@PAVCThingCreatureBase@@_N@Z -> ??0CCreatureAction_BeStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 114 114
+DEF ??0CCreatureAction_BeStunned@@QAE@AAVCThingCreatureBase@@_N@Z - -> strong/code
+DEF ??0CCreatureAction_BeStunned@@QAE@PAVCThingCreatureBase@@_N@Z strong/code -> -

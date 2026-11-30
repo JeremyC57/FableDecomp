@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008e4640   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4640   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4640   HEADER_POLICY    -      CCreatureAction_ScorpionTailPlunge
+
+WINS: 0

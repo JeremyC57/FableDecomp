@@ -1,0 +1,9 @@
+addr       parity           behav  name
+006441f6   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006441f6   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+006441f6   HEADER_POLICY    -      Draw
+
+WINS: 0

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0084b600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0084b600 RELOCATION_MATCH CCreatureAction_PerformExpression::??_GCCreatureAction_PerformExpression@@UAEPAXI@Z

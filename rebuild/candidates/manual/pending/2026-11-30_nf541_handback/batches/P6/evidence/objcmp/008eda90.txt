@@ -1,0 +1,4 @@
+graded False ??0CCombatAction_FallStunned@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z -> ??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 169 169
+DEF ??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z - -> strong/code
+DEF ??0CCombatAction_FallStunned@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z strong/code -> -

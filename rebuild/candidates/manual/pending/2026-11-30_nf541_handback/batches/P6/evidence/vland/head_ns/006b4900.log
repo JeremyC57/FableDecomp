@@ -1,0 +1,18 @@
+addr       parity           behav  name
+006b4900   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CBlendedEnvironmentTheme (engine/CBlendedEnvironmentTheme.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemePriorityStackEntry (engine/CEnvironmentThemePriorityStackEntry.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemePriorityStack (engine/CEnvironmentThemePriorityStack.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemeResourcePallette (engine/CEnvironmentThemeResourcePallette.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentSpellEffectInterface (engine/CEnvironmentSpellEffectInterface.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentSpellEffectInterpolator (engine/CEnvironmentSpellEffectInterpolator.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+006b4900   WARN RELOC_NAME: ??0CBaseObject@N_0099a2f0@@QAE@XZ -> 0099a2f0 labelled 'CBaseClassNonCopyable::CBaseClassNonCopyable'
+006b4900   WARN RELOC_NAME: ??1CEnvironmentSpellEffectSubState@@QAE@XZ -> 008814c0 labelled 'NScreenEffect::CScreenEffectPriorityStack::~CScreenEffectPriorityStack'
+006b4900   WARN RELOC_NAME: ??0CEnvironmentThemePriorityStack@@QAE@ABU0@@Z -> 006b6840 labelled 'std::vector::vector'
+006b4900   RELOCATION_MATCH PASS   CEnvironment
+
+WINS: 1
+  006b4900 RELOCATION_MATCH CEnvironment::??0CEnvironment

@@ -1,0 +1,31 @@
+0064499c NPlayerGui::CDrawPerceivers::Draw RELOCATION_MATCH
+OK   00405f00 +2a8   agree_pdb        ?GFIntToWideString@@YI?AVCWideString@@J@Z
+OK   00437860 +12    agree_pdb        ?IsMiniMapActive@CPlayerGui@@QBE_NXZ
+OK   00437880 +22    agree_pdb        ?GetMiniMapRingAlpha@CPlayerGui@@QBEEXZ
+OK   00438010 +330   split_fixable    ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z   [landed: ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z]
+OK   00438570 +37    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0048da62 +2d1   agree_pdb        ?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z
+OK   00493ac2 +1ec   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+OK   00643ca1 +129   agree_pdb        ?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+OK   00643d5d +1c5   agree_pdb        ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+FAIL 0064499c self   split_fixable    ?Draw@CDrawPerceivers@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z   [landed: ?Draw@CDrawPerceivers@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z]
+OK   0099b510 +338   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   009e21d0 +2e8   split_fixable    ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z   [landed: ?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z]
+OK   00bfea70 +15e   agree_pdb        __ftol2
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFontBank: #include "engine/CFontBank.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitive2DSprite: #include "engine/CEnginePrimitive2DSprite.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveRenderer: #include "engine/CEnginePrimitiveRenderer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitivePrepareInfo: #include "engine/CEnginePrimitivePrepareInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGuiDef: #include "engine/CPlayerGuiDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawPerceivers: #include "engine/NPlayerGui_CDrawPerceivers.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS LongVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGameUI: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGuiResources: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CHandleVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

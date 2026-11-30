@@ -1,0 +1,13 @@
+00bb6b50 CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive RELOCATION_MATCH
+OK   00b50c80 +7c    agree_pdb        ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+OK   00bb6b50 self   agree_pdb        ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+DEBT 01436e44 +76    split_unknown    ?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A   [landed: ?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) C3DBoundingSphere: #include "engine/C3DBoundingSphere.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DBoundingBox: #include "engine/C3DBoundingBox.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWeatherMask: #include "engine/CWeatherMask.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSubPrimitiveBase: #include "engine/CEngineSubPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineWeatherRenderer: #include "engine/CEngineWeatherRenderer.h"
+FAIL LOCAL_CLASS CEngineInternalPrimitiveWeatherMask: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEnginePrimitiveManagerWeatherMask: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

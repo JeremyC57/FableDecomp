@@ -1,4 +1,7 @@
-// CCreatureAction_SummonerSummonOutOf::CCreatureAction_SummonerSummonOutOf(CThingCreatureBase*) -- base CCombatActionBase(owner, 50, zeroed CSoundPair)
+// CCreatureAction_SummonerSummonOutOf::CCreatureAction_SummonerSummonOutOf(CThingCreatureBase&) -- base CCombatActionBase(owner, 50, zeroed CSoundPair)
+// Leaf: ??0CCreatureAction_SummonerSummonOutOf@@QAE@AAVCThingCreatureBase@@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb; the owner is a reference (was a pointer, only dereferenced; R489-3). No engine
+//   header declares this constructor (NF533-1). Was ??0CCreatureAction_SummonerSummonOutOf@@QAE@PAVCThingCreatureBase@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CBD50, oracle length 50 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -26,10 +29,10 @@ class CCombatActionBase { public:
 
 class CCreatureAction_SummonerSummonOutOf : public CCombatActionBase { public:
     virtual void v00();
-    CCreatureAction_SummonerSummonOutOf(CThingCreatureBase* owner);
+    CCreatureAction_SummonerSummonOutOf(CThingCreatureBase& owner);
 };
 
-CCreatureAction_SummonerSummonOutOf::CCreatureAction_SummonerSummonOutOf(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 50, CSoundPair())
+CCreatureAction_SummonerSummonOutOf::CCreatureAction_SummonerSummonOutOf(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 50, CSoundPair())
 {
 }

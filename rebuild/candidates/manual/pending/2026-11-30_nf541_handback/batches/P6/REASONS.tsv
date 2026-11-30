@@ -1,0 +1,22 @@
+004c3000	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CEngineMeshEffect.h:96 (float, float, const CRGBColour&, unsigned char, long, long)
+006441f6	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; CDrawMoney forward-declared only
+006442ae	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; CDrawCrime forward-declared only (engine/CPlayerGui.h)
+0064483d	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; CDrawRenown forward-declared only
+0064499c	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/NPlayerGui_CDrawPerceivers.h:22 Draw(const CEnginePrimitivePrepareInfo&)
+0064560d	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/NPlayerGui_CDrawScriptScreenText.h:20 Draw(const CEnginePrimitivePrepareInfo&)
+006571d0	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; CDrawMouseCursor forward-declared only
+006b4900	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CEnvironment.h:189 CEnvironment(const CGameDefinitionManager&)
+008430b0	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CCreatureAction_PerformExpression.h:11 (CThingCreatureBase&, CThing*, const CDefPointer<const CExpressionDef>&, long x4)
+0084ae00	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; no header names CEventReceivedMoney
+0085bb60	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; engine/_quarantine/CCreatureActionHeroJump.h declares no ctor
+00865940	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; engine/_quarantine/CCreatureAction_BeStunned.h declares no ctor
+008cbd50	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; no header names CCreatureAction_SummonerSummonOutOf
+008e4490	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; no header names CCreatureAction_TrollVulnerableOutOf
+008e4640	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; no header names CCreatureAction_ScorpionTailPlunge
+008eda90	NF541 P6 (item 4; NF533-1 undeclared, R489-3): self respell inside the row-local model to the PDB spelling; no header names CCombatAction_FallStunned
+00947b70	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CCreatureAction_Tankard.h:38 (CThingCreatureBase&, CThing&)
+00b849f0	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CEngineSubPrimitiveRenderer.h:20 RenderType(ESubPrimitiveType, bool)
+00b936e0	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CEngineSceneGridCell.h:28 private CheckVisibilityResults(EEngineOcclusionLayer, ulong, ulong, bool)
+00bf2a10	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CEngineTreeFiler.h:108 private AddNode(CNodeHeader*, CNodeHeader*)
+00bf2ad0	NF541 P6 (item 4; NF533-1 declared_new, R489-3): self respell inside the row-local model to the PDB spelling; engine/CEngineTreeFiler.h:109 private ConvertTreeToList(CNodeHeader*)
+0084b600	NF541 P6 (Option S, R503-1 / R500-3): thin row #including 0x008430B0's source (leaf ??_GCCreatureAction_PerformExpression, unchanged); its source is unchanged, its object now carries the respelled ctor

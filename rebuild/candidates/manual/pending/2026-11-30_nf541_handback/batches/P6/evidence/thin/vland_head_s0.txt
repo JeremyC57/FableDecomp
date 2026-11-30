@@ -1,0 +1,2 @@
+0084b600 rc=0 0084b600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+ALLDONE

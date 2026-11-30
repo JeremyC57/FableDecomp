@@ -283428,7 +283428,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00657037'
-        Module = 'std::vector<CIntelligentPointer<CParticleEmitter> >'
+        Module = 'std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >'
         Source = '00/65/stdvectorCIntelligentPointerCParticleEmitter_resize_00657037.cpp'
         TestSource = '00/65/stdvectorCIntelligentPointerCParticleEmitter_resize_00657037_test.cpp'
         PassPattern = '00657037_TEST PASS'

@@ -1,0 +1,3 @@
+00657037	NF541 U3 (item 1; NF540-1 / NF540-2 / NF536-3): onto stlport/fable_containers.h + NParticleEngine::CParticleEmitter (NF540 U2's port); the two-argument resize defined pick-any from the STLport header (RESIZE_OUTOFLINE + ERASE_RANGE_OUTOFLINE), EQ 62 B at 0x00656F6D; optimize("y", off) and the trailing restore dropped
+0064e1e4	NF541 U3: NF536 B1's CDrawHealth ctor onto its headers, unchanged from NF540 U2; binds 0x00657037's new self
+0064e24f	NF541 U3: NF536 B1's CDrawStamina ctor onto its headers, unchanged from NF540 U2; binds 0x00657037's new self

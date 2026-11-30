@@ -1,0 +1,2 @@
+graded True ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z
+leaf_raw_equal True leaf_masked_equal True 824 824

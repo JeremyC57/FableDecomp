@@ -1,0 +1,2 @@
+004c3000 rc=0 004c3000   HEADER_POLICY    -      CEngineMeshEffectOutlineSmooth
+ALLDONE

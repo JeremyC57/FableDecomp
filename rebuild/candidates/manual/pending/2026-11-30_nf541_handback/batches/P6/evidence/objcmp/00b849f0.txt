@@ -1,0 +1,4 @@
+graded False ?RenderType@CEngineSubPrimitiveRenderer@@QAEXH_N@Z -> ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 301 301
+DEF ?RenderType@CEngineSubPrimitiveRenderer@@QAEXH_N@Z strong/code -> -
+DEF ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z - -> strong/code

@@ -1,0 +1,6 @@
+## set 0: 22 objects, duplicates 1 
+  DUP ??0CCreatureAction_PerformExpression@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z h.obj 008430b0.obj;
+## set 1: 22 objects, duplicates 1 
+  DUP ??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z n.obj 008430b0.obj;
+## added by set 1: 1
+  NEWDUP ??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z n.obj 008430b0.obj;

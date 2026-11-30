@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0064e24f   RELOCATION_MATCH PASS   CDrawStamina
+
+WINS: 1
+  0064e24f RELOCATION_MATCH NPlayerGui::CDrawStamina::??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

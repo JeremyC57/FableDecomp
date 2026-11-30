@@ -1,5 +1,8 @@
-// CCombatAction_FallStunned::CCombatAction_FallStunned(CThingCreatureBase*, CThing*, const CCharString&) -- fall-stunned combat action: base (owner, the thing or else the owner, action code 250, empty sound pair), then the animation name, defaulting when empty
-// Leaf: ??0CCombatAction_FallStunned
+// CCombatAction_FallStunned::CCombatAction_FallStunned(CThingCreatureBase&, CThingCreatureBase*, const CCharString&) -- fall-stunned combat action: base (owner, the thing or else the owner, action code 250, empty sound pair), then the animation name, defaulting when empty
+// Leaf: ??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb; the owner is a reference and the other creature a CThingCreatureBase pointer (it is
+//   null-tested: stays a pointer). No engine header declares the class (NF533-1). Was
+//   ??0CCombatAction_FallStunned@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008EDA90, 176 bytes incl. padding (`ret 0Ch`). Own vtable 0x012880E4.
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30,
 //          CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0 (manifest "CTCInGameMenu::SetPDef" is propagated),
@@ -61,11 +64,11 @@ public:
 
 class CCombatAction_FallStunned : public CCombatActionBase { public:   // vtable 0x012880E4
     virtual void v00();
-    CCombatAction_FallStunned(CThingCreatureBase* owner, CThing* thing, const CCharString& animName);
+    CCombatAction_FallStunned(CThingCreatureBase& owner, CThingCreatureBase* thing, const CCharString& animName);
 };
 
-CCombatAction_FallStunned::CCombatAction_FallStunned(CThingCreatureBase* owner, CThing* thing, const CCharString& animName)
-    : CCombatActionBase(owner, thing ? thing : owner, 250, CSoundPair())
+CCombatAction_FallStunned::CCombatAction_FallStunned(CThingCreatureBase& owner, CThingCreatureBase* thing, const CCharString& animName)
+    : CCombatActionBase(&owner, thing ? thing : &owner, 250, CSoundPair())
 {
     if (animName == "") {
         CCharString name("RESPONSE_GENERIC_HIT_BACK_KNOCKDOWN", -1);

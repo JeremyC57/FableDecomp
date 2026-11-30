@@ -381,10 +381,10 @@ T1	signature	LHNetworkLib	1	1		0083ebd0
 T1	signature	NProgressDisplay	1	1	engine/NProgressDisplay.h	009ea060
 T1	signature	deque	1	1		0059b4fe
 T1	signature	pair	1	1		005e0e20
-T1	other	vector	126	190		00410460 00412a50 00414ea0 00431f90 0043cac0 004406d0 004433f0 00454886 00456263 0045bc09 0045c64d 00460c41 004624c6 00462cb0 00462e78 0046eabd 0046eecf 0046f565 00471e44 0047876b 0047ba50 0047bb90 00485d30 00486024 004ad520 004ae040 004cc290 004cc9b0 004d07a0 004e201f 004e24ba 004ea398 004f9408 00514160 00514eb0 0051b4c0 0051bcd0 005290e0 0052c6a0 00535470 00535ad0 005947b6 005b3325 005bb346 005bba5b 005bbdf1 005d85de 005e24d0 00624a30 0062ed40 0062f590 00639810 00656806 0066e630 0066e6d0 006714b0 00673e10 006741e0 00674300 00674400 00674520 006753f0 00675980 0067d450 00681340 00696fe0 006b58f0 006e22f0 006e6a30 006f19f0 006f43c0 006fc2d0 00708830 007101a0 00710700 00719470 007398b0 00739b40 0074da40 0076fb00 0077e580 00787340 0078915c 0081df50 00824dd0 0082c980 0086ea80 008ac970 008adf90 0098ccc0 009b4d80 009b4f30 009b8350 009cb1f0 009cb2a0 009f9930 00a016f0 00a01820 00a2b970 00a2c210 00a2c2b0 00a2c360 00a38150 00a5ae00 00a5e9c0 00a80b80 00a80ee0 00a83170 00a83a30 00a83d70 00a84940 00a8d750 00aa9330 00aafd90 00ad26d0 00ad2730 00aeca80 00bbdd40 00bc5e90 00bcc3b0 00beeb80 00d34f00 00f25d20 00f25f90 00f280a0 00f28810
+T1	other	vector	127	192		00410460 00412a50 00414ea0 00431f90 0043cac0 004406d0 004433f0 00454886 00456263 0045bc09 0045c64d 00460c41 004624c6 00462cb0 00462e78 0046eabd 0046eecf 0046f565 00471e44 0047876b 0047ba50 0047bb90 00485d30 00486024 004ad520 004ae040 004cc290 004cc9b0 004d07a0 004e201f 004e24ba 004ea398 004f9408 00514160 00514eb0 0051b4c0 0051bcd0 005290e0 0052c6a0 00535470 00535ad0 005947b6 005b3325 005bb346 005bba5b 005bbdf1 005d85de 005e24d0 00624a30 0062ed40 0062f590 00639810 00656806 00657037 0066e630 0066e6d0 006714b0 00673e10 006741e0 00674300 00674400 00674520 006753f0 00675980 0067d450 00681340 00696fe0 006b58f0 006e22f0 006e6a30 006f19f0 006f43c0 006fc2d0 00708830 007101a0 00710700 00719470 007398b0 00739b40 0074da40 0076fb00 0077e580 00787340 0078915c 0081df50 00824dd0 0082c980 0086ea80 008ac970 008adf90 0098ccc0 009b4d80 009b4f30 009b8350 009cb1f0 009cb2a0 009f9930 00a016f0 00a01820 00a2b970 00a2c210 00a2c2b0 00a2c360 00a38150 00a5ae00 00a5e9c0 00a80b80 00a80ee0 00a83170 00a83a30 00a83d70 00a84940 00a8d750 00aa9330 00aafd90 00ad26d0 00ad2730 00aeca80 00bbdd40 00bc5e90 00bcc3b0 00beeb80 00d34f00 00f25d20 00f25f90 00f280a0 00f28810
 T1	other	GetSubDef	56	87		0042b0a2 0042b248 004dc858 00580034 005936c2 005da180 005da300 0065f604 0065f7b4 00669580 00696130 006a2fa0 006cd2f0 006d3d00 006d3dc0 006d3ef0 0071f930 00722d30 0072ef60 0073dbe0 0074d160 0074f7d0 00751190 00778900 0077d080 007815a0 00787060 00788e53 0079c4b0 007b44e0 007b5680 007bb920 007be7ea 007df9e0 007e1230 007e1d30 007e5820 007e8200 007ea960 007f16b0 007f1ee0 007f5560 007f87a0 0087c490 008c33e0 008c3510 008c5a50 008c78f0 008c79b0 008c7a70 008cbff0 008cd0d0 008e3240 008e3300 008f00f0 00956590
 T1	other	CCountedPointer	29	66	engine/CCountedPointer.h	00403d20 00413590 0041915a 00429c15 00450142 0048c5c0 004b6ad0 0056c050 005c07e4 005c0800 005c1946 00654b0a 00654b94 00654c1e 00654c63 00695880 006e7ab0 007044b0 00704580 008ab1e0 00a29d20 00a36ec0 00aa4460 00ae9450 00ae94a0 00b3e4a0 00b3e510 00cb8d30 00ce10b0
-T1	other	CIntelligentPointer	22	60	engine/CIntelligentPointer.h	004a96f0 004a9760 0050f380 00655145 0065e0f8 00668b60 01231c4c 01237f1c 01238c6c 0123e7d8 0123e7e0 01244344 0125a26c 0125a858 0125a894 0125a8a4 0125aaec 0125c29c 0127b4d8 0128b080 0128b088 0128b0b0
+T1	other	CIntelligentPointer	22	59	engine/CIntelligentPointer.h	004a96f0 004a9760 0050f380 00655145 0065e0f8 00668b60 01231c4c 01237f1c 01238c6c 0123e7d8 0123e7e0 01244344 0125a26c 0125a858 0125a894 0125a8a4 0125aaec 0125c29c 0127b4d8 0128b080 0128b088 0128b0b0
 T1	other	(none)	20	35		004978a0 00cbfb7d 0129a168 0129ba40 0129cb44 013961e8 013961f0 013b7cd8 013b8384 013b8388 013b861b 013b8648 013b864f 013ca828 013cb498 013cd550 013d2880 01437450 01437884 0143e8f8
 T1	other	list	19	24		0042b687 00463871 004ba390 004c3460 00517720 00519420 0055c4c0 005791b5 00579a1c 00618da0 0062f610 00655ece 006604eb 0067cf40 006db9d0 0076ff90 0084ace0 009d7b00 00da0ed0
 T1	other	map	17	21		004df86c 00518e80 005692b0 005698a0 005bbbf3 0062ee80 006bd6a0 006f33a0 00721640 00802190 008267c0 0082fb90 00991350 009913d0 00a96e40 00ad6140 00cd3d2e
@@ -487,6 +487,7 @@ T1	other	CDrawAbilityButtonsPC	2	2		00657ba0 00657c80
 T1	other	CDynamicObjectHeap	2	2	engine/CDynamicObjectHeap.h	00af8780 00b48c70
 T1	other	CEngineLandscapeMap	2	1		00bdc020 00bdc180
 T1	other	CEngineScene	2	3	engine/CEngineScene.h	00b93290 00b94060
+T1	other	CEngineSubPrimitiveRenderer	2	2	engine/CEngineSubPrimitiveRenderer.h	00b842b0 00b849f0
 T1	other	CEntityScriptBase	2	3	engine/CEntityScriptBase.h	00f35b10 00f35b40
 T1	other	CFrameData	2	3		009ff220 0129c89c
 T1	other	CGameScriptInterface	2	4	engine/CGameScriptInterface.h	006e7510 006e7530
@@ -649,7 +650,6 @@ T1	other	CEngineShadowRenderer	1	1	engine/CEngineShadowRenderer.h	00b38890
 T1	other	CEngineSimulationManager	1	1	engine/CEngineSimulationManager.h	00b81cf0
 T1	other	CEngineSubPrimitiveBase	1	4	engine/CEngineSubPrimitiveBase.h	00beb550
 T1	other	CEngineSubPrimitiveBoundingBox	1	1	engine/CEngineSubPrimitiveBoundingBox.h	00b98b10
-T1	other	CEngineSubPrimitiveRenderer	1	1	engine/CEngineSubPrimitiveRenderer.h	00b842b0
 T1	other	CEngineTextureMorphSet	1	1		006ca950
 T1	other	CEngineVertexBufferPool	1	1	engine/CEngineVertexBufferPool.h	012a69ec
 T1	other	CEntityRuntimePersistence	1	1		00520330
@@ -1160,11 +1160,8 @@ T3	signature	CCreatureAction_CastWillEnflameSpell	2	3	engine/CCreatureAction_Cas
 T3	signature	CCreatureAction_FinishFireballSpell	2	2	engine/CCreatureAction_FinishFireballSpell.h	008bce10 008bce50
 T3	signature	CCreatureAction_SheatheItemToInventory	2	3	engine/CCreatureAction_SheatheItemToInventory.h	0069ef80 0069ffd0
 T3	signature	CDefinitionManager	2	3	engine/CDefinitionManager.h	009b02e0 009b0470
-T3	signature	CDrawMouseCursor	2	2		006571d0 00658240
-T3	signature	CDrawPerceivers	2	2		0064499c 0064ed06
 T3	signature	CEnginePrimitive2DSprite	2	3	engine/CEnginePrimitive2DSprite.h	0041bf60 0043fa20
 T3	signature	CEnginePrimitiveManagerRepeatedStaticMeshes	2	2	engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	00b99710 00b99d90
-T3	signature	CEngineTreeFilerBase	2	2		00bf2a10 00bf2ad0
 T3	signature	CGraphicInfoFrame	2	2	engine/CGraphicInfoFrame.h	009fd3f0 009fe550
 T3	signature	CHandleBasedMemoryPool	2	2	engine/CHandleBasedMemoryPool.h	00a02020 00a02c00
 T3	signature	CMultiStatBar	2	2		00647457 006543af
@@ -1223,7 +1220,6 @@ T3	signature	CCharString	1	1		0099ec70
 T3	signature	CChunkedFileSuperChunk	1	1	engine/CChunkedFileSuperChunk.h	00aa8360
 T3	signature	CClassFactory	1	1	engine/CClassFactory.h	00a37360
 T3	signature	CCombatActionBase	1	2	engine/CCombatActionBase.h	00857f30
-T3	signature	CCombatAction_FallStunned	1	1		008eda90
 T3	signature	CCombatAction_GenericResponseToDrain	1	1	engine/CCombatAction_GenericResponseToDrain.h	0066a690
 T3	signature	CCombatAction_GenericResponseToExplosion	1	1	engine/CCombatAction_GenericResponseToExplosion.h	0066a5b0
 T3	signature	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_GenericStrikeResponseBase.h	008678b0
@@ -1232,10 +1228,8 @@ T3	signature	CCompositeBlendDesc	1	1	engine/CCompositeBlendDesc.h	006caba0
 T3	signature	CCompressorZlib	1	1	engine/CCompressorZlib.h	00a3ab90
 T3	signature	CCounter	1	1	engine/CCounter.h	00d90670
 T3	signature	CCreatureActionBase	1	2	engine/CCreatureActionBase.h	00693b30
-T3	signature	CCreatureActionHeroJump	1	1		0085bb60
 T3	signature	CCreatureAction_AimMissileWeapon	1	2	engine/CCreatureAction_AimMissileWeapon.h	00718650
 T3	signature	CCreatureAction_BanditKingThrowWeapons	1	1	engine/CCreatureAction_BanditKingThrowWeapons.h	008c7fd0
-T3	signature	CCreatureAction_BeStunned	1	1		00865940
 T3	signature	CCreatureAction_BeingForcePushed	1	1	engine/CCreatureAction_BeingForcePushed.h	008bd0b0
 T3	signature	CCreatureAction_BlockBase	1	1	engine/CCreatureAction_BlockBase.h	00855af0
 T3	signature	CCreatureAction_BlockRespond	1	1	engine/CCreatureAction_BlockRespond.h	00855b50
@@ -1258,15 +1252,12 @@ T3	signature	CCreatureAction_JackScream	1	1	engine/CCreatureAction_JackScream.h	
 T3	signature	CCreatureAction_JackShotFloat	1	1	engine/CCreatureAction_JackShotFloat.h	00976f30
 T3	signature	CCreatureAction_OnGenerate	1	1	engine/CCreatureAction_OnGenerate.h	0074dbb0
 T3	signature	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	007ee7e0
-T3	signature	CCreatureAction_PerformExpression	1	1	engine/CCreatureAction_PerformExpression.h	008430b0
-T3	signature	CCreatureAction_PickUpTankard	1	1		00947b70
 T3	signature	CCreatureAction_PlayCombatAnimation	1	3	engine/CCreatureAction_PlayCombatAnimation.h	008b7f80
 T3	signature	CCreatureAction_RiseUp	1	1	engine/CCreatureAction_RiseUp.h	0074dac0
 T3	signature	CCreatureAction_ScorpionCharge	1	1	engine/CCreatureAction_ScorpionCharge.h	008c4ea0
 T3	signature	CCreatureAction_ScorpionPrepareTailPlunge	1	1	engine/CCreatureAction_ScorpionPrepareTailPlunge.h	0097c920
 T3	signature	CCreatureAction_ScorpionRecover	1	1	engine/CCreatureAction_ScorpionRecover.h	008e4770
 T3	signature	CCreatureAction_ScorpionSummon	1	1	engine/CCreatureAction_ScorpionSummon.h	008e46d0
-T3	signature	CCreatureAction_ScorpionTailPlunge	1	1		008e4640
 T3	signature	CCreatureAction_ScorpionUnblockableLeftTurnAttack	1	1	engine/CCreatureAction_ScorpionUnblockableLeftTurnAttack.h	0097c760
 T3	signature	CCreatureAction_ScorpionUnblockableRightTurnAttack	1	1	engine/CCreatureAction_ScorpionUnblockableRightTurnAttack.h	0097c830
 T3	signature	CCreatureAction_SitDown	1	2	engine/CCreatureAction_SitDown.h	008ab9d0
@@ -1275,11 +1266,9 @@ T3	signature	CCreatureAction_SnapDragonFast	1	1	engine/CCreatureAction_SnapDrago
 T3	signature	CCreatureAction_SpiritHitResponse	1	1	engine/CCreatureAction_SpiritHitResponse.h	00854610
 T3	signature	CCreatureAction_StabbedToDeath	1	1	engine/CCreatureAction_StabbedToDeath.h	0087e7a0
 T3	signature	CCreatureAction_StartBlocking	1	1	engine/CCreatureAction_StartBlocking.h	00855be0
-T3	signature	CCreatureAction_SummonerSummonOutOf	1	1		008cbd50
 T3	signature	CCreatureAction_TeleportOut	1	1	engine/CCreatureAction_TeleportOut.h	008bcfb0
 T3	signature	CCreatureAction_TrollGetProjectile	1	1	engine/CCreatureAction_TrollGetProjectile.h	009082d0
 T3	signature	CCreatureAction_TrollThrowProjectile	1	2	engine/CCreatureAction_TrollThrowProjectile.h	008c7400
-T3	signature	CCreatureAction_TrollVulnerableOutOf	1	1		008e4490
 T3	signature	CCreatureAction_UndeadReturnToEarth	1	1	engine/CCreatureAction_UndeadReturnToEarth.h	008ec6a0
 T3	signature	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	1	1	engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h	0069f1f0
 T3	signature	CCreatureAction_VillagerAttackKnockdown	1	1	engine/CCreatureAction_VillagerAttackKnockdown.h	0097cf90
@@ -1290,17 +1279,13 @@ T3	signature	CDateAndTime	1	1	engine/CDateAndTime.h	009e9ad0
 T3	signature	CDefClassInit	1	1	engine/CDefClassInit.h	0042dae0
 T3	signature	CDisplayManager	1	2	engine/CDisplayManager.h	009be2d0
 T3	signature	CDrawAbilityButtonsPC	1	1		006579b0
-T3	signature	CDrawCrime	1	1		006442ae
 T3	signature	CDrawGuildSeal	1	1		00651904
-T3	signature	CDrawHealth	1	1		0064e1e4
 T3	signature	CDrawMeleeActionButtonEffects	1	1		00654258
-T3	signature	CDrawMoney	1	1		006441f6
+T3	signature	CDrawMouseCursor	1	1		00658240
+T3	signature	CDrawPerceivers	1	1		0064ed06
 T3	signature	CDrawQuestInfo	1	1		0064f9a7
 T3	signature	CDrawQuickAccessIconsPC	1	1		00657d60
-T3	signature	CDrawRenown	1	1		0064483d
 T3	signature	CDrawScreenFade	1	1		0064e8dc
-T3	signature	CDrawScriptScreenText	1	1		0064560d
-T3	signature	CDrawStamina	1	1		0064e24f
 T3	signature	CDrawTargetInfo	1	1		0064dab4
 T3	signature	CEngineComponent	1	1	engine/CEngineComponent.h	00b59730
 T3	signature	CEngineInternalPrimitiveAnimatedMesh	1	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00b83750
@@ -1309,7 +1294,6 @@ T3	signature	CEngineLandscapeMap	1	1		00bdcbb0
 T3	signature	CEngineLocalDetailGenerator	1	1	engine/CEngineLocalDetailGenerator.h	00b59800
 T3	signature	CEngineLocalDetailObjectDef	1	1	engine/CEngineLocalDetailObjectDef.h	00477964
 T3	signature	CEngineManager	1	1	engine/CEngineManager.h	00640320
-T3	signature	CEngineMeshEffectOutlineSmooth	1	1		004c3000
 T3	signature	CEnginePrimitiveAnimatingMesh	1	1	engine/CEnginePrimitiveAnimatingMesh.h	007088f0
 T3	signature	CEnginePrimitiveManager2DSprites	1	1	engine/CEnginePrimitiveManager2DSprites.h	00bad040
 T3	signature	CEnginePrimitiveManagerDecal	1	1		00bba480
@@ -1327,7 +1311,6 @@ T3	signature	CEnginePrimitiveParticleSprite	1	1	engine/CEnginePrimitiveParticleS
 T3	signature	CEnginePrimitiveWeaponTrail	1	1	engine/CEnginePrimitiveWeaponTrail.h	007703b0
 T3	signature	CEngineResourceManager	1	1	engine/CEngineResourceManager.h	00b3b240
 T3	signature	CEngineSceneGrid	1	1		00b92250
-T3	signature	CEngineSceneGridCell	1	1	engine/CEngineSceneGridCell.h	00b936e0
 T3	signature	CEngineScreenEffectColourFilter	1	1	engine/CEngineScreenEffectColourFilter.h	00b5a1d0
 T3	signature	CEngineSubPrimitiveAnimatedMesh	1	1	engine/CEngineSubPrimitiveAnimatedMesh.h	00bce740
 T3	signature	CEngineSubPrimitiveBase	1	1	engine/CEngineSubPrimitiveBase.h	00b98a50
@@ -1336,12 +1319,10 @@ T3	signature	CEngineSubPrimitiveStaticMesh	1	1	engine/CEngineSubPrimitiveStaticM
 T3	signature	CEngineVertexBufferPool	1	1	engine/CEngineVertexBufferPool.h	00bf3380
 T3	signature	CEngineWeatherRenderer	1	1	engine/CEngineWeatherRenderer.h	00b50c80
 T3	signature	CEngineWorldMap	1	1	engine/CEngineWorldMap.h	00b423f0
-T3	signature	CEnvironment	1	1	engine/CEnvironment.h	006b4900
 T3	signature	CEnvironmentSpellEffectInterface	1	1	engine/CEnvironmentSpellEffectInterface.h	008859f0
 T3	signature	CEventExpressionPerformedTo	1	3		0084b010
 T3	signature	CEventHitThing	1	1		008110a0
 T3	signature	CEventReceivedItem	1	1		0084ae80
-T3	signature	CEventReceivedMoney	1	1		0084ae00
 T3	signature	CFileInstaller	1	2	engine/CFileInstaller.h	009c3a60
 T3	signature	CGPUScratchBufferTextureManager	1	1	engine/CGPUScratchBufferTextureManager.h	00f37390
 T3	signature	CGameEventPackage	1	1	engine/CGameEventPackage.h	009f1650
@@ -1550,7 +1531,6 @@ T3	other	CEngineLandscapeMap	2	2		00bdc040 00bdc060
 T3	other	CEngineLandscapeMemoryManager	2	5	engine/CEngineLandscapeMemoryManager.h	00bd9ac0 00bd9af0
 T3	other	CEngineResourceManager	2	2	engine/CEngineResourceManager.h	00b3b0c0 00b3b6d0
 T3	other	CEngineScreenEffectOutlineGlow	2	2	engine/CEngineScreenEffectOutlineGlow.h	00b89140 00b89a20
-T3	other	CEngineSubPrimitiveRenderer	2	4	engine/CEngineSubPrimitiveRenderer.h	00b84290 00b849f0
 T3	other	CEnvironment	2	2	engine/CEnvironment.h	006b2be0 006b2bf0
 T3	other	CEnvironmentThemePriorityStackEntry	2	3	engine/CEnvironmentThemePriorityStackEntry.h	008861d0 00886400
 T3	other	CEventHitBase	2	2		00810f00 00810f10
@@ -1716,6 +1696,7 @@ T3	other	CEngineSceneGrid	1	2		00b919c0
 T3	other	CEngineScreenEffectColourFilter	1	1	engine/CEngineScreenEffectColourFilter.h	00b5a160
 T3	other	CEngineScreenEffectDisplacementRenderer	1	1	engine/CEngineScreenEffectDisplacementRenderer.h	00b87680
 T3	other	CEngineSimulationManager	1	2	engine/CEngineSimulationManager.h	00b83fa0
+T3	other	CEngineSubPrimitiveRenderer	1	1	engine/CEngineSubPrimitiveRenderer.h	00b84290
 T3	other	CEngineTreeFilerBase	1	3		00bf29e0
 T3	other	CEngineWaterBackgroundSubPatch	1	1	engine/CEngineWaterBackgroundSubPatch.h	00bfd3b0
 T3	other	CEntityRuntimePersistence	1	1		0052c4b0
@@ -4115,7 +4096,7 @@ T3	standin	list_T_0xc_00cdb710	1	1		00cdb710
 T3	standin	map_T_0043024e	1	1		0043024e
 T3	standin	remove_copy	1	1		007f7940
 T3	-	(none)	1654	3271		00401490 00405ba0 00405bc0 00406df0 004088e0 0040e130 0040e2d0 0040e350 0040e9a0 0040f390 0040f5b0 00412020 00414ef0 00415fd3 0041627f 0041cf2c 0041cfb2 0042899b 004292c0 00429ab9 00429b02 00429b52 0042a8bd 0042ab33 0042ac52 0042ae0e 0042b402 0042b6dc 0042bef2 00430022 0043006f 00433040 00436830 00436900 00436a80 00437500 0043f510 0043f560 00440180 00440550 004437e0 004438b0 00443980 004439e0 00443ac0 00443b20 00447390 004477c0 00448300 004493b0 004495d0 0044b970 004506ed 0045071a 00450855 0045087c 004508a9 004509d9 00450a14 00450a3c 00450ace 00450d90 00450dab 00450e6e 00450e92 00450ebb 00450edf 00450f08 00450f2c 00450f50 00450f79 00450fac 00450fd5 00450ff9 00451022 00451046 0045106f 004510e8 0045110c 00451135 00451159 00451182 004511a6 004511cf 004511f3 0045121c 00451269 004512b6 004512da 00451303 0045151c 0045185f 004518a0 00451981 004519c2 00451a03 00451a44 00451c83 004522f4 00452b4d 0045322c 004532c3 004532e6 00453327 0045334a 00453483 00453607 00453630 00453b15 00453bc4 00453e51 00453ef1 004543af 00454404 00454586 0045460a 00454961 00455d44 004560a9 004563c9 00456531 004567db 004568bc 00456903 00456dc0 0045704a 004570b7 0045720a 004572a7 004576db 0045775a 004579c2 00457ae4 00457b72 00457e03 00457e77 00457ed6 004583fa 00458476 0045855a 004588e2 00458a4f 0045a133 0045bbb7 0045bce4 0045bcf2 0045c75b 0045ce22 0045d175 00460c33 00460d67 00460ea7 00461009 0046131b 00461eaf 00462595 00462ca2 00462f42 00462f50 0046324a 00463f6a 0046420b 00465a57 0046638b 00466f54 00467445 00469149 004699c9 0046b81d 0046bd11 0046c2d2 0046cac2 0046ccfc 0046ee0a 0046f191 0046f68c 00471a4f 00471c79 00471df4 00471f52 00472033 004720f1 0047232b 00472e58 00473023 004753b1 00476505 004773ce 00478469 004786ac 00478743 00478a02 00478ebc 0047931e 00479875 00479c94 0047a6e7 0047b630 0047bca0 0047c600
-T3	-	vector	568	1257		0040f6b0 004110d0 00411a10 00411db0 00411f10 004122d0 004125a0 004129f0 0043212b 00432ff0 0043336a 00436ac0 00440990 00440f00 004413c0 004416e0 00442350 00442770 004428f0 0044be80 004516e7 0045bbc5 0045cd9b 0045d125 0045f008 00460bec 00461136 00464226 0046496f 00464ace 004658df 00465a72 00466281 0046656f 00466de5 00466e1e 00467686 004676bb 00468fa5 004699e4 00469e3e 00469e74 00469fc8 0046ad17 0046ad59 0046b30c 0046c18c 0046c5f8 0046cd17 0046eb9e 00470019 0047005b 00470bf0 0047197a 00471f97 00472346 004763af 00476f9b 00476ff7 00477169 00478dd6 0047a1e9 0047bd70 0047c030 0047c140 00485468 00485aa7 00485b6c 00485f3a 00486189 0048d0d0 00493ff8 004941f2 0049b5a0 0049c370 004ac0f0 004ac530 004ac610 004b8770 004ba640 004bb400 004d0830 004d08a0 004d1250 004d1460 004d1940 004d2720 004d2760 004e3526 004e6088 004e70cf 004e7279 004e741d 004e8898 004e8a87 004e8c1a 004e9ad3 004e9bb7 004ea40b 004eaad0 004eacbb 004eae1e 004eafe8 004eb41f 004ebca9 004ebd8d 004ebf32 004ec01c 004ed353 004edab7 004edb3e 004edd13 004f963d 004f9fa3 004fa434 00512630 005149f0 00514f40 00515320 00515bc0 00515cc0 005179c0 005196a0 00519800 0051b770 0051c110 0051cf10 0051d030 0051d350 0052a960 0052b3d0 0052b9d0 005359d0 00535b10 0053c7ef 00543b70 005479a0 00566cd0 00567560 00568150 005686c0 00568a90 00569450 00569550 00569940 00569d90 00569e30 0057fd32 0058044a 00580a7b 0059310d 00593139 00594782 00594a73 00594cee 00594d36 005b3275 005baae3 005bc0fb 005c276c 005c2aa9 005e1420 005e29d0 005e2b30 005e3110 005e31f0 005e36b0 005e39e0 005f83d7 005f9495 005f9633 005f9a3c 005f9bfe 005f9c4f 005fa1ba 00616d50 00617370 00617fd0 006182f0 00618550 00618860 00619000 006249e0 00624e40 0062e190 00632f80 00632ff0 00639090 00639170 006392b0 006393d0 00640670 006422b0 00642440 00656d5e 00657037 0066c3f0 0066e260 0066ed1d 00672660
+T3	-	vector	567	1254		0040f6b0 004110d0 00411a10 00411db0 00411f10 004122d0 004125a0 004129f0 0043212b 00432ff0 0043336a 00436ac0 00440990 00440f00 004413c0 004416e0 00442350 00442770 004428f0 0044be80 004516e7 0045bbc5 0045cd9b 0045d125 0045f008 00460bec 00461136 00464226 0046496f 00464ace 004658df 00465a72 00466281 0046656f 00466de5 00466e1e 00467686 004676bb 00468fa5 004699e4 00469e3e 00469e74 00469fc8 0046ad17 0046ad59 0046b30c 0046c18c 0046c5f8 0046cd17 0046eb9e 00470019 0047005b 00470bf0 0047197a 00471f97 00472346 004763af 00476f9b 00476ff7 00477169 00478dd6 0047a1e9 0047bd70 0047c030 0047c140 00485468 00485aa7 00485b6c 00485f3a 00486189 0048d0d0 00493ff8 004941f2 0049b5a0 0049c370 004ac0f0 004ac530 004ac610 004b8770 004ba640 004bb400 004d0830 004d08a0 004d1250 004d1460 004d1940 004d2720 004d2760 004e3526 004e6088 004e70cf 004e7279 004e741d 004e8898 004e8a87 004e8c1a 004e9ad3 004e9bb7 004ea40b 004eaad0 004eacbb 004eae1e 004eafe8 004eb41f 004ebca9 004ebd8d 004ebf32 004ec01c 004ed353 004edab7 004edb3e 004edd13 004f963d 004f9fa3 004fa434 00512630 005149f0 00514f40 00515320 00515bc0 00515cc0 005179c0 005196a0 00519800 0051b770 0051c110 0051cf10 0051d030 0051d350 0052a960 0052b3d0 0052b9d0 005359d0 00535b10 0053c7ef 00543b70 005479a0 00566cd0 00567560 00568150 005686c0 00568a90 00569450 00569550 00569940 00569d90 00569e30 0057fd32 0058044a 00580a7b 0059310d 00593139 00594782 00594a73 00594cee 00594d36 005b3275 005baae3 005bc0fb 005c276c 005c2aa9 005e1420 005e29d0 005e2b30 005e3110 005e31f0 005e36b0 005e39e0 005f83d7 005f9495 005f9633 005f9a3c 005f9bfe 005f9c4f 005fa1ba 00616d50 00617370 00617fd0 006182f0 00618550 00618860 00619000 006249e0 00624e40 0062e190 00632f80 00632ff0 00639090 00639170 006392b0 006393d0 00640670 006422b0 00642440 00656d5e 0066c3f0 0066e260 0066ed1d 00672660 00675530
 T3	-	_Rb_tree	310	701		0042a82b 0042ad34 0042ad91 0042ade5 0042ae58 0042ae90 0042b4f3 0042b52b 0042bcb5 0042c058 0042c1c1 0042c940 0042ce7a 0043020a 00431606 004316cf 004507fb 004636cf 0046ece7 0047536c 004753d4 00475453 0047547d 004754c6 00475861 004758e3 004759ad 00475bf6 00475c5e 00475cdd 00475d07 00475d50 0047c6a0 0047c8c0 00485e5c 004aa650 004aba70 004ac380 004ad690 004c2950 004c4430 004c4490 004c4890 004c4c70 004c4f70 004c6960 004c6bc0 004cf810 004da27f 004da43b 004da468 004dbb20 004dd2b1 004e4bee 005114f0 00512da0 00513940 00514c10 00516af0 00519970 0051a2f0 0051af80 0051b1e0 00527910 00527950 00527d20 00527d80 00528650 005286d0 00528930 0052a200 0052a2d0 0052afb0 0052dca0 0052e230 00534c60 00534df0 00535240 00553690 00553a00 005577a0 00567980 00568500 0056a0a0 0056a370 0056d440 0056d4f0 0056d5c0 0056deb0 00579435 00579d18 00579d55 0057fe4a 0057fed6 00580b59 0058119b 0059339a 00593ce4 00593d76 0059af2a 0059af83 005b18aa 005b18d7 005b1a43 005b1a8d 005b1ac5 005ba986 005bb85a 005bbe32 005cbf72 005cc04a 005d8446 005d8561 005d8676 005e1f30 005e8c00 005f840c 005f8444 005f8992 005f89b7 005f8c1f 005f9714 00613ae0 00614a10 00615820 00616f90 006196d0 00619b40 00623560 00624240 00630a10 00638ee0 00639250 00639590 0067a7c0 0067a800 0067a840 0067ba30 0067baf0 0067bbb0 0067d0f0 0067d250 0067d3b0 00696970 0069d3d0 006b9e00 006c77e0 006db450 006e6ea0 006e7c40 006efc70 006f0c70 006f0cf0 006f1070 006f1360 006f1ef0 006f2200 006f2760 006f27b0 006f2940 006f4c20 006f5320 0070adb0 0070afe0 0071fac0 007203a0 00738eb0 00755e80 00769650 00769fe0 0076a700 00776aa0 00777120 00777170 00777790 00777ba0 00781670 00782e90 00792300 007929a0 00792c40 00797840 00797ca0 00797f40 0079f150 0079f210 0079f330 007acc50 007ae0e0 007ae1d0 007c2b30 007e8fe0 007e99f0 007e9ae0 007e9de0 00812790 00813200 00813530 00813580 00813640
 T3	-	std	111	239		004936ba 004ba100 004d0460 004d0660 004d0f10 004d0f80 004e823b 00513a00 0051c590 0051cd80 00527bb0 00543810 00543870 00566430 00566ea0 005790c3 005924d0 005ba146 005f79bd 00623700 00661287 00673c60 00673ca0 00673cf0 00673d30 00674fa0 00675310 00675850 0067c9f0 006a2dc0 006a3130 006a31d0 006a3440 006a34a0 006a3b90 006a3bf0 006b6f50 006b6ff0 006b7b70 006b7bb0 006be700 006e1d80 006e1f80 006e65a0 006e68a0 006efec0 006fbae0 007094d0 00720270 00720310 007379d0 0073d720 00742360 00743ec0 00748c10 00748c90 00749170 00749530 00758220 007588a0 00758910 00758b70 00759420 00768fc0 00769000 0076bd70 0076bdd0 0076f700 0076f780 0076f7d0 0076f8e0 007702b0 007705a0 00770670 00776bc0 0077e2e0 00786da0 007fa290 00806910 00807320 0081b730 0081b800 0081bbd0 0081d450 0081d4d0 0088ac20 009267a0 009b8070 009c6d60 009e62e0 009e6d10 009f6c90 00a004d0 00a00750 00a00840 00a00a90 00a00b20 00a31280 00a31ec0 00a31f20 00a32020 00a32170 00a323d0 00a32500 00a329b0 00a32a70 00a32cc0 00a37af0 00a5e900 00b28f60 00b2efb0
 T3	-	__uninitialized_copy	64	163		0040ded0 00433d8a 004400c0 0044b120 0045493e 0045bcc1 0045efe5 00462f1f 0047b830 004c2ad0 0051ac00 00527fc0 0052bb40 0052bbe0 005654b0 00568e70 005b1479 005baf28 005bbc93 005c10cc 00613dd0 006b56f0 006b6710 006cac20 006d3770 006f40a0 006fb1c0 00708b60 00709c90 0070aa50 00737750 00748a40 007586e0 007d22f0 007dc500 00818180 0082cb70 0085db50 0086d530 00885ca0 00889300 00889700 0088a410 008e33d0 008f67c0 009b2550 009b7320 009ca190 009d23f0 009e11a0 009ee0a0 00a0e3d0 00a48670 00a6ee30 00a74ca0 00a82730 00a83030 00a83340 00ad16c0 00ad1990 00ad75f0 00ada7e0 00ae4ea0 00bdb750
@@ -7680,7 +7661,6 @@ T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInter
 T3	emit ?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimit	CEnginePrimitiveManagerWeaponTrails	1	1		00bcd490
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEPAVCEngineInter	CEnginePrimitiveManagerWeaponTrails	1	1		00bcd600
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineIntern	CEnginePrimitiveManagerWeatherMask	1	1		00bb6a50
-T3	emit ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimiti	CEnginePrimitiveManagerWeatherMask	1	1		00bb6b50
 T3	emit ?RenderPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAE?AW4ERendered@@AAVCEn	CEnginePrimitiveOcclusionGroupManager_Methods	1	1		00bacc50
 T3	emit ?FrameStart@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z	CEnginePrimitiveOcclusionManager_Methods	1	1		00b2f7c0
 T3	emit ??_ECEnginePrimitiveRenderUtil@@UAEPAXI@Z	CEnginePrimitiveRenderUtil	1	1	engine/CEnginePrimitiveRenderUtil.h	00b8b600

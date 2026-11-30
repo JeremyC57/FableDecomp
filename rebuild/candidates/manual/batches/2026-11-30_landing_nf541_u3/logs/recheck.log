@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0064e1e4   RELOCATION_MATCH PASS   CDrawHealth
+0064e24f   RELOCATION_MATCH PASS   CDrawStamina
+00657037   WARN RELOC_NAME: ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z -> 00656f6d labelled 'CArray<std::pair<long,long>_>::push_back'
+00657037   RELOCATION_MATCH PASS   resize
+
+WINS: 3
+  0064e1e4 RELOCATION_MATCH NPlayerGui::CDrawHealth::??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064e24f RELOCATION_MATCH NPlayerGui::CDrawStamina::??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  00657037 RELOCATION_MATCH std::vector<CIntelligentPointer<CParticleEmitter> >::?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z

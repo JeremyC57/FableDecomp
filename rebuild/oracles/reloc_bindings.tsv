@@ -8789,7 +8789,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?__linear_insert@@YIXPAUSNamedRecord14@@0U1@USNamedRecordCompare@@@Z	00a70f40	00a717a0
 ?clear@COpinionSourceList@@QAEXXZ	0043f230	004ac800
 ??1CWideStringRecordVector@@QAE@XZ	004ae040	004ae3e0
-??_7?$CIntelligentPointer@VCParticleEmitter@@@@6B@	0125a26c	00657037
 ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	0065fbe1	006600ec
 ?DestroyRange@@YIXPAUCCombatRing@@0ABUSNonscalarPtrIteratorTag@@@Z	006f44e0	006f48a0
 ?Erase@CAttackerTree@@QAEXPAUnode@1@@Z	006efc70	006f48a0
@@ -13872,7 +13871,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	0065196c
 ?resize@CRetailCoordVector@NPlayerGui@@QAEXKABVC2DCoordI@@@Z	00656fab	00652f0a
 ??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ	00440c40	0065688f
-?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@@@@@Z	00656f6d	00657037
+?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z	00656f6d	00657037
 ??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	00651a7e	006579b0
 ??0CDrawQuickAccessIcons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	00652f0a	00657d60
 ??ACRetailHandleMap@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@J@Z	00485d30	00657d60
@@ -31786,7 +31785,7 @@ __imp__recvfrom@24	01440518	008f9320
 ?_M_create_node@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@VCWideString@@J@std@@@2@ABU?$pair@VCWideString@@J@2@@Z	005d84d1	005d8626
 ?CacheDef@CTCInventoryItem@@CI_NJ@Z	005d94b0	005d96f0
 ??_7CDrawHealth@NPlayerGui@@6B@	0125a60c	0064e1e4
-?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	0064e1e4
+?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	00657037	00651a7e
 ??0CRetailList_0064ed06@@QAE@ABUCRetailAllocator@@@Z	00655ad8	0064ed06
 ??_7CDrawPerceivers@NPlayerGui@@6B@	0125a670	0064ed06
 ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	00493ac2	0064f6dc
@@ -40808,3 +40807,4 @@ __purecall	00bfea08	00418b7a
 ?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z	00449cb0	0066ff20
 ?GetSpiritDefName@CPlayerManager@@QBE?AVCCharString@@J@Z	00449730	0066ff20
 ?InitialisePlayerCharacterAs@CPlayerManager@@QAEXJABVCCharString@@@Z	00449b20	0066ff20
+?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z	00657037	0064e1e4

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+006b4900   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CBlendedEnvironmentTheme (engine/CBlendedEnvironmentTheme.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemePriorityStackEntry (engine/CEnvironmentThemePriorityStackEntry.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemePriorityStack (engine/CEnvironmentThemePriorityStack.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentThemeResourcePallette (engine/CEnvironmentThemeResourcePallette.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentSpellEffectInterface (engine/CEnvironmentSpellEffectInterface.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironmentSpellEffectInterpolator (engine/CEnvironmentSpellEffectInterpolator.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006b4900   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+006b4900   HEADER_POLICY    -      CEnvironment
+
+WINS: 0

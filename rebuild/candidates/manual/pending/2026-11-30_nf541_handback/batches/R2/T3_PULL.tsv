@@ -1,0 +1,3 @@
+batch	line	tag	address	action	note
+R2	160	HOLDS	0x00BB6B50	close	HOLDS.tsv line 160 (NF540-4: "its own self respell goes to NF541 item 2"): answered by R2
+R2	157	HOLDS	0x00B50C80	none	0x00BB6B50's strong stand-in AddWeatherMask body stays (header lane, NF540-4); line 157 stays open

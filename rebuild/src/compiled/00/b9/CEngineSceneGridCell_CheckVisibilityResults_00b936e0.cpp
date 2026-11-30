@@ -1,5 +1,10 @@
 // CEngineSceneGridCell::CheckVisibilityResults -- retain visible primitives and detach newly visible group primitives. Retail00b936e0 complete181bytes; ignored args preserve ABI. Shared fields native, calleeB2FAC0 occluded count, B8FE60 remove, B92450 delete group. Shared flattened primitive headers restore native fields; virtual-only interface restores slot27. No cell/handle header. Callee00b2fa40 resets occlusion record through manager01436e58.
+// Leaf: ?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/CEngineSceneGridCell.h declares (NF533-1): private, the layer
+//   an EEngineOcclusionLayer from engine/EEngineOcclusionLayer.h (R489-3; was long). Was
+//   ?CheckVisibilityResults@CEngineSceneGridCell@@QAE_NJKK_N@Z.
 #include "fable_compiler.h"
+#include "engine/EEngineOcclusionLayer.h"
 #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
 #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_OCCLUDED
 #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SET
@@ -40,11 +45,11 @@ struct CEnginePrimitiveOcclusionManagerMethods:CEnginePrimitiveOcclusionManager 
  FABLE_FORCEINLINE bool IsVisible(CEnginePrimitiveOcclusionInfo* info){if(IsPrimitiveOccluded(*info))return false;return true;}   // FableWin.pdb inline IsPrimitiveOccluded
 };
 extern CEnginePrimitiveOcclusionManagerMethods* g_pPrimitiveOcclusionManager; //01436e58
-class CEngineSceneGridCell { public:CEngineSceneGridCell* Parent;CEngineInternalPrimitiveBase* FirstPrimitive;float BoundingBox[6],DrawDistance;CEnginePrimitiveHandle GroupPrimitiveHandle[2];long LocalCount;unsigned long TotalCount,RenderMask,OccludedLayers;unsigned char Flags,OccludedFrames,PreloadFrames;void DeleteOcclusionGroup(long layer,bool reset);bool CheckVisibilityResults(long layer,unsigned long,unsigned long,bool force);};
+class CEngineSceneGridCell { public:CEngineSceneGridCell* Parent;CEngineInternalPrimitiveBase* FirstPrimitive;float BoundingBox[6],DrawDistance;CEnginePrimitiveHandle GroupPrimitiveHandle[2];long LocalCount;unsigned long TotalCount,RenderMask,OccludedLayers;unsigned char Flags,OccludedFrames,PreloadFrames;void DeleteOcclusionGroup(long layer,bool reset);private:bool CheckVisibilityResults(EEngineOcclusionLayer layer,unsigned long,unsigned long,bool force);public:};
 struct CPrimitiveMethods:CEngineInternalPrimitiveBase {void RemoveFromList();}; //00b8fe60
 struct CNativeOcclusionGroup {CNativeOcclusionBase Base;CEngineSceneGridCell* GridCell;void* Grid;unsigned long GridX,GridY,FramesRendered;};
 static FABLE_FORCEINLINE bool IsLayerVisible(CNativeOcclusionBase* p,long layer){if(layer!=-1){CEnginePrimitiveOcclusionInfo* info=p->OcclusionInfo[layer];if(info && g_pPrimitiveOcclusionManager->IsVisible(info))return true;}return false;}
-bool CEngineSceneGridCell::CheckVisibilityResults(long layer,unsigned long,unsigned long,bool force){
+bool CEngineSceneGridCell::CheckVisibilityResults(EEngineOcclusionLayer layer,unsigned long,unsigned long,bool force){
  bool visible=false;
  for(CEngineInternalPrimitiveBase* p=FirstPrimitive;p;){
   CEngineInternalPrimitiveBase* next=p->NextPrimitive;

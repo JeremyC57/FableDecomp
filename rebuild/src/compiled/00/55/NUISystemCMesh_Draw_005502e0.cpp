@@ -92,9 +92,8 @@ CEnginePrimitive2DStaticMesh::CEnginePrimitive2DStaticMesh(unsigned __int64 uid,
 //   which the 0x00550A70 row's respelled self would duplicate. It is now defined `inline` and kept out of line (a pick-any COMDAT that
 //   reads EQ at 0x00550A70; 0x0064E978 emits one too). That retail compiled it inline is not proven (DEBT); a declaration-only form
 //   moves this leaf (1300 v 1288 bytes), so the body stays visible.
-#ifdef _MSC_VER
-__declspec(noinline)
-#endif
+// NF541 (NF540-3): plain `inline`, as the landed 0x0064E978 spells the same constructor; VC7.1 still keeps it out of line here (the
+//   object is byte- and symbol-identical to the `__declspec(noinline) inline` form; the copy reads EQ, 265 bytes, at 0x00550A70).
 inline CEnginePrimitive2DAnimatingMesh::CEnginePrimitive2DAnimatingMesh(unsigned __int64 uid, unsigned long mesh_index, const C3DAnimationBlendState& anim,
     const C2DBoxF& clip_box, const C3DBoundingSphere& bounding_sphere, const C3DOrientationInterpolator& orient,
     EEngineInterpolationSet interp_set, unsigned char alpha, CRGBColour tint_colour)

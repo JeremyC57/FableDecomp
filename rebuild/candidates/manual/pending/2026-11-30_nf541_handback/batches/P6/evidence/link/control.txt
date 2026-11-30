@@ -1,0 +1,5 @@
+## set 0: 21 objects, duplicates 0 
+## set 1: 22 objects, duplicates 1 
+  DUP ??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z plant_00947b70.obj 00947b70.obj;
+## added by set 1: 1
+  NEWDUP ??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z plant_00947b70.obj 00947b70.obj;

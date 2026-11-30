@@ -1,0 +1,1 @@
+plant_005502e0.obj 3 ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z

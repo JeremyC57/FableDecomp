@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0064e1e4   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0064e1e4   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+0064e1e4   WARN SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+0064e1e4   RELOCATION_MATCH PASS   CDrawHealth
+
+WINS: 1
+  0064e1e4 RELOCATION_MATCH NPlayerGui::CDrawHealth::??0CDrawHealth@

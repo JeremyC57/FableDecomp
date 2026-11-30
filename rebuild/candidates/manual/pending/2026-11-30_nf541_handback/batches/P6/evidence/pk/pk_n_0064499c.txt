@@ -1,0 +1,8 @@
+# leaf ?Draw@CDrawPerceivers@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C2DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DVector@@QAE@MM@Z
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ??HC2DVector@@QBE?AV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CRGBColour@@QAE@EEEE@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@LongVector@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     10 leaf=n reach=n ?GetFont@CDrawPerceivers@NPlayerGui@@QAEPAVCFontBank@@XZ
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$Min@J@@YAABJABJ0@Z

@@ -1,5 +1,8 @@
-// CEngineMeshEffectOutlineSmooth::CEngineMeshEffectOutlineSmooth(float width, float fade, const CRGBColour& colour, unsigned char a, unsigned char b, unsigned char c) -- the smooth mesh-outline effect: the outline base's fields (ref 1, no owner, widths, colour, three option bytes) under the smooth vtable
-// Leaf: ??0CEngineMeshEffectOutlineSmooth
+// CEngineMeshEffectOutlineSmooth::CEngineMeshEffectOutlineSmooth(float width, float fade, const CRGBColour& colour, unsigned char a, long b, long c) -- the smooth mesh-outline effect: the outline base's fields (ref 1, no owner, widths, colour, three option bytes) under the smooth vtable
+// Leaf: ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z
+// Naming (NF541, 2026-11-30): FableWin.pdb (one PDB set: used as proven, owner 2026-11-30; not in Ego_r), the spelling engine/CEngineMeshEffect.h declares (NF533-1): the last two arguments
+//   are long (texture alpha reference / bias; were unsigned char), narrowed into the base's byte fields. Was
+//   ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EEE@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C3000, length 103 bytes (112 with padding). No calls.
 // Label: the manifest's "CEnginePrimitive2DText::CEnginePrimitive2DText" is propagated; the two vtable stores name the class
 // (rtti-vtables.tsv): 0x01239848 = CEngineMeshEffectOutlineBase (the inlined base constructor), 0x01239854 =
@@ -39,12 +42,12 @@ struct CEngineMeshEffectOutlineBase {              // vtable 0x01239848
 
 struct CEngineMeshEffectOutlineSmooth : CEngineMeshEffectOutlineBase {   // vtable 0x01239854
     virtual void v00();
-    CEngineMeshEffectOutlineSmooth(float width, float fade, const CRGBColour& colour, unsigned char a, unsigned char b,
-                                   unsigned char c);
+    CEngineMeshEffectOutlineSmooth(float width, float fade, const CRGBColour& colour, unsigned char a, long b,
+                                   long c);
 };
 
 CEngineMeshEffectOutlineSmooth::CEngineMeshEffectOutlineSmooth(float width, float fade, const CRGBColour& colour,
-                                                               unsigned char a, unsigned char b, unsigned char c)
-    : CEngineMeshEffectOutlineBase(width, fade, colour, a, b, c)
+                                                               unsigned char a, long b, long c)
+    : CEngineMeshEffectOutlineBase(width, fade, colour, a, (unsigned char)b, (unsigned char)c)
 {
 }

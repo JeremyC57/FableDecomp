@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0064e1e4   RELOCATION_MATCH PASS   CDrawHealth
+
+WINS: 1
+  0064e1e4 RELOCATION_MATCH NPlayerGui::CDrawHealth::??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

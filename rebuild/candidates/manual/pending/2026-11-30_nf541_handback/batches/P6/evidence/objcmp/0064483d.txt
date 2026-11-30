@@ -1,0 +1,4 @@
+graded False ?Draw@CDrawRenown@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z -> ?Draw@CDrawRenown@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 103 103
+DEF ?Draw@CDrawRenown@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - -> strong/code
+DEF ?Draw@CDrawRenown@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z strong/code -> -

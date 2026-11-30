@@ -1,5 +1,8 @@
-// NPlayerGui::CDrawPerceivers::Draw(CEnginePrimitivePrepareInfo*) -- draw the perceivers eye: when the GUI shows perceivers with a non-zero alpha, ease the frame interpolation toward the perceived state (rate frame time / (fade time * 0.5), clamped at the target) while throbbing the scale up to the definition maximum, or relax the throb back to 1 once settled; draw the allegiance back sprite (neutral, friendly for 1, enemy for 2) and the eye frame picked by interpolation * 0.5 across the frame list, then, when things perceive the hero, their count (capped at 99) centred under the eye in the default font
-// Leaf: Draw
+// NPlayerGui::CDrawPerceivers::Draw(const CEnginePrimitivePrepareInfo&) -- draw the perceivers eye: when the GUI shows perceivers with a non-zero alpha, ease the frame interpolation toward the perceived state (rate frame time / (fade time * 0.5), clamped at the target) while throbbing the scale up to the definition maximum, or relax the throb back to 1 once settled; draw the allegiance back sprite (neutral, friendly for 1, enemy for 2) and the eye frame picked by interpolation * 0.5 across the frame list, then, when things perceive the hero, their count (capped at 99) centred under the eye in the default font
+// Leaf: ?Draw@CDrawPerceivers@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/NPlayerGui_CDrawPerceivers.h declares (NF533-1); the prepare
+//   info is a const reference (was a pointer; R489-3: never null-tested, reassigned or indexed). Was
+//   ?Draw@CDrawPerceivers@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064499C, length 838 bytes (biased ebp frame `lea ebp,[esp-0x74]`, `ret 4`).
 // Callees: CGameUI 0x00437860 (shows perceivers) / 0x00437880 (perceiver alpha) / Draw2DText 0x00438010, PeekGuiDef 0x00438570,
 //   GFAnchorToTopRight 0x00643CA1, _ftol 0x00BFEA70, faded alpha 0x00643D5D, CEnginePrimitive2DSprite 0x00493AC2, renderer slot 23,
@@ -118,10 +121,10 @@ class CDrawPerceivers { public:
     float          ThrobScale;                      // +0x34
     long           ThingCount;                      // +0x38
     CFontBank* GetFont() { return Resources->DefaultFont; }
-    void Draw(CEnginePrimitivePrepareInfo* info);
+    void Draw(const CEnginePrimitivePrepareInfo& info);
 };
 
-void CDrawPerceivers::Draw(CEnginePrimitivePrepareInfo* info)
+void CDrawPerceivers::Draw(const CEnginePrimitivePrepareInfo& info)
 {
     if (!((CPlayerGui*)PlayerGui)->IsMiniMapActive())
         return;
@@ -133,21 +136,21 @@ void CDrawPerceivers::Draw(CEnginePrimitivePrepareInfo* info)
     float target = (float)State;
     if (FrameInterp != target) {
         if (FrameInterp < target) {
-            FrameInterp += info->FrameTime / (def->FadeTime * 0.5f);
+            FrameInterp += info.FrameTime / (def->FadeTime * 0.5f);
             if (FrameInterp > target)
                 FrameInterp = target;
         } else if (FrameInterp > target) {
-            FrameInterp -= info->FrameTime / (def->FadeTime * 0.5f);
+            FrameInterp -= info.FrameTime / (def->FadeTime * 0.5f);
             if (FrameInterp < target)
                 FrameInterp = target;
         }
         if (ThrobScale < def->MaxThrobScale) {
-            ThrobScale += info->FrameTime / def->ThrobTime;
+            ThrobScale += info.FrameTime / def->ThrobTime;
             if (ThrobScale > def->MaxThrobScale)
                 ThrobScale = def->MaxThrobScale;
         }
     } else if (ThrobScale > 1.0f) {
-        ThrobScale -= info->FrameTime / def->ThrobTime;
+        ThrobScale -= info.FrameTime / def->ThrobTime;
         if (ThrobScale < 1.0f)
             ThrobScale = 1.0f;
     }
@@ -160,10 +163,10 @@ void CDrawPerceivers::Draw(CEnginePrimitivePrepareInfo* info)
         back = def->EnemyBackGraphic;
     CEnginePrimitive2DSprite backSprite(0, C2DVector(pos.X, pos.Y), (EEngine2DLayer)0x45, back, 0, (EEnginePrimitiveBlendMode)2, (EEngineInterpolationSet)0, 0.0f, 0.0f, ((NPlayerGui::CDrawBase*)this)->ScaleAlpha(alpha), 0xff, 0xff, 0xff, 2,
                                         C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
-    info->Renderer->AddPrimitive(&Handles.Start[0], backSprite, 0xc0);
+    info.Renderer->AddPrimitive(&Handles.Start[0], backSprite, 0xc0);
     CEnginePrimitive2DSprite eyeSprite(0, C2DVector(pos.X, pos.Y), (EEngine2DLayer)0x44, def->PerceiverFrames.Start[frame], 0, (EEnginePrimitiveBlendMode)2, (EEngineInterpolationSet)0, 0.0f, 0.0f, ((NPlayerGui::CDrawBase*)this)->ScaleAlpha(alpha), 0xff,
                                        0xff, 0xff, 2, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
-    info->Renderer->AddPrimitive(&Handles.Start[1], eyeSprite, 0xc0);
+    info.Renderer->AddPrimitive(&Handles.Start[1], eyeSprite, 0xc0);
     if (ThingCount > 0) {
         CWideString text = GFIntToWideString(Min(ThingCount, 99L));
         C2DVector textPos = pos + def->CountOffset;

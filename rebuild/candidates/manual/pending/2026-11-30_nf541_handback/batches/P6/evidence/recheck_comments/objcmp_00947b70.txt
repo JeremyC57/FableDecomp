@@ -1,0 +1,4 @@
+graded False ??0CCreatureAction_PickUpTankard@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> ??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 66 66
+DEF ??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z - -> strong/code
+DEF ??0CCreatureAction_PickUpTankard@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z strong/code -> -

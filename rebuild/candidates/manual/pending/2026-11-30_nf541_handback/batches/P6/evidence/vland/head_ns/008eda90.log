@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008eda90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008eda90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008eda90   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008eda90   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008eda90   RELOCATION_MATCH PASS   CCombatAction_FallStunned
+
+WINS: 1
+  008eda90 RELOCATION_MATCH CCombatAction_FallStunned::??0CCombatAction_FallStunned

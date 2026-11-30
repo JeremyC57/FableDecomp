@@ -1,5 +1,8 @@
-// NPlayerGui::CDrawScriptScreenText::Draw(CEnginePrimitivePrepareInfo*) -- draw the script-driven screen text: when the player GUI shows script text, draw every free-positioned script text entry (its own font, or the GUI resources' default font when the font name is empty) and then the scrolling script lines from the GUI definition's origin, highlighted lines in grey (0x80,0x80,0x80,0xff) and the rest in the definition colour, advancing the pen by the line step times each entry's line count until the definition's maximum line count is reached
-// Leaf: Draw
+// NPlayerGui::CDrawScriptScreenText::Draw(const CEnginePrimitivePrepareInfo&) -- draw the script-driven screen text: when the player GUI shows script text, draw every free-positioned script text entry (its own font, or the GUI resources' default font when the font name is empty) and then the scrolling script lines from the GUI definition's origin, highlighted lines in grey (0x80,0x80,0x80,0xff) and the rest in the definition colour, advancing the pen by the line step times each entry's line count until the definition's maximum line count is reached
+// Leaf: ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/NPlayerGui_CDrawScriptScreenText.h declares (NF533-1); the
+//   prepare info is a const reference (was a pointer; R489-3: never null-tested, reassigned or indexed). Was
+//   ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064560D, length 532 bytes (`ret 4`); frame-pointer /Os UI draw TU.
 // Callees: CGameUI::Draw2DText 0x00438010, CFontBankManager::GetFont 0x009E2C80 (@ 0x013B838C, counted-pointer result, dtor 0x004057A0),
 //   CBasicString<char>::operator==(const char*) 0x004115A0, PeekGuiDef 0x00438570, GFACoordToVCoord 0x009E21D0, script line
@@ -146,10 +149,10 @@ class CDrawScriptScreenText { public:
     CGuiResources* Resources;                       // +0x10
     void*          Bank;                            // +0x14
     bool           Drawing;                         // +0x18
-    void Draw(CEnginePrimitivePrepareInfo* info);
+    void Draw(const CEnginePrimitivePrepareInfo& info);
 };
 
-void CDrawScriptScreenText::Draw(CEnginePrimitivePrepareInfo* info)
+void CDrawScriptScreenText::Draw(const CEnginePrimitivePrepareInfo& info)
 {
     CGameUI* gui = PlayerGui;
     if (!gui->ShowScriptText)

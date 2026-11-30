@@ -1,0 +1,15 @@
+# leaf ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C2DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??0C2DVector@@QAE@MM@Z
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??8CCharString@@QBE_NPBD@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CRGBColour@@QAE@EEEE@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?begin@?$CList@USScriptTextNode@@@@QBEPAUSScriptTextNode@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?end@?$CList@USScriptTextNode@@@@QBEPAUSScriptTextNode@@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?empty@?$CList@USScriptTextNode@@@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?empty@?$CList@USScriptLineNode@@@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??E?$CListIter@USScriptLineNode@@@@QAEAAU0@XZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??9?$CListIter@USScriptLineNode@@@@QBE_NABU0@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??0?$CListIter@USScriptLineNode@@@@QAE@PAUSScriptLineNode@@@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ?ibegin@?$CList@USScriptLineNode@@@@QBE?AU?$CListIter@USScriptLineNode@@@@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ?iend@?$CList@USScriptLineNode@@@@QBE?AU?$CListIter@USScriptLineNode@@@@XZ

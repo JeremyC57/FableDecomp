@@ -1,0 +1,2 @@
+# leaf ?Draw@CDrawCrime@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@VCStatBar@NPlayerGui@@@NPlayerGui@@QBEPAVCStatBar@1@XZ

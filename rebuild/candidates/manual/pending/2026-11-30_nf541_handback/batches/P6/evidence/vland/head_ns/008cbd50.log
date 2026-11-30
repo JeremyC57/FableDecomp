@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008cbd50   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008cbd50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cbd50   RELOCATION_MATCH PASS   CCreatureAction_SummonerSummonOutOf
+
+WINS: 1
+  008cbd50 RELOCATION_MATCH CCreatureAction_SummonerSummonOutOf::??0CCreatureAction_SummonerSummonOutOf@

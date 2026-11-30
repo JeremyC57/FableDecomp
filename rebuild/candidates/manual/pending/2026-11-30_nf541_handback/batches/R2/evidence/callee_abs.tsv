@@ -1,0 +1,3 @@
+row	symbol	target	self_at_target	verdict
+00bb6b50	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z	00b50c80	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z	TARGET_OPEN:split_fixable
+00bb6b50	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A	01436e44	-	TARGET_OPEN:split_unknown

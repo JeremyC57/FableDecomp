@@ -1,0 +1,2 @@
+# leaf ??0CCreatureActionHeroJump@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CSoundPair@@QAE@XZ

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00bb6b50	ACCEPT	?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z	?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	NF541 R2 (item 2; NF540-4, R489-3): own self respell on HEAD's stand-in body; ERenderPassType from engine/CEngineRenderEnums.h

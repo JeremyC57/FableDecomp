@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005502e0	ACCEPT	?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	NF541 I3 (item 3; NF540-3): the CEnginePrimitive2DAnimatingMesh ctor copy plain inline (0x0064E978's form); object identical to HEAD; copy EQ 265 B at 0x00550A70

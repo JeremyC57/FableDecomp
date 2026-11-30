@@ -1,0 +1,18 @@
+00b936e0 CEngineSceneGridCell::CheckVisibilityResults RELOCATION_MATCH
+OK   00b2fac0 +55    agree_pdb        ?GetOccludedFrames@CEnginePrimitiveOcclusionManager@@QAEJAAVCEnginePrimitiveOcclusionInfo@@@Z
+FAIL 00b8fe60 +77    split_fixable    ?RemoveFromList@CPrimitiveMethods@@QAEXXZ   [landed: ?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ]
+DEBT 00b92450 +87    agree_unverified ?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z
+FAIL 00b936e0 self   split_fixable    ?CheckVisibilityResults@CEngineSceneGridCell@@QAE_NJKK_N@Z   [landed: ?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z]
+FAIL 01436e58 +4d    split_fixable    ?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A   [landed: ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A,?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveOcclusionManager: #include "engine/CEnginePrimitiveOcclusionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSceneGridCell: #include "engine/CEngineSceneGridCell.h"
+FAIL LOCAL_CLASS CPersistentPrimitiveMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CNativeOcclusionBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPrimitiveVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEnginePrimitiveOcclusionManagerMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPrimitiveMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CNativeOcclusionGroup: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

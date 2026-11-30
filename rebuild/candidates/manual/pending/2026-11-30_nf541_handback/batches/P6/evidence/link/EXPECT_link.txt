@@ -1,0 +1,4 @@
+NF541 P6 definer link, stated before the run (RHP8-6 / R504-8). X = none (no emitter rows; gained.txt has no :self hit). unit: the 21 HEAD
+objects v the 21 new objects -> 0 new duplicates (each object only renames its own strong self; census: no other landed object defines a new
+self). control: the 21 new objects + a byte copy of 0x00947B70's new object -> exactly +1 (its one NODUPLICATES symbol, the respelled
+CCreatureAction_PickUpTankard ctor; tools/strongdefs541.py).

@@ -1,0 +1,2 @@
+008e4490 rc=0 008e4490   HEADER_POLICY    -      CCreatureAction_TrollVulnerableOutOf
+ALLDONE

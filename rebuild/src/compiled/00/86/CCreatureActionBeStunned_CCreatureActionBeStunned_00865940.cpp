@@ -1,4 +1,8 @@
-// CCreatureAction_BeStunned::CCreatureAction_BeStunned(CThingCreatureBase*, bool) -- base CCreatureActionBase(owner, -1.0, 0.0, the owner's random loaded "KNOCKDOWN_IDLE" animation, zeroed CSoundPair, 0, 0), own vtable (0x01276E24), the flag byte at +0xa8 from the argument
+// CCreatureAction_BeStunned::CCreatureAction_BeStunned(CThingCreatureBase&, bool) -- base CCreatureActionBase(owner, -1.0, 0.0, the owner's random loaded "KNOCKDOWN_IDLE" animation, zeroed CSoundPair, 0, 0), own vtable (0x01276E24), the flag byte at +0xa8 from the argument
+// Leaf: ??0CCreatureAction_BeStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb; the owner is a reference (was a pointer, forwarded only; R489-3).
+//   engine/_quarantine/CCreatureAction_BeStunned.h declares no constructor (NF533-1). Was
+//   ??0CCreatureAction_BeStunned@@QAE@PAVCThingCreatureBase@@_N@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00865940, length 114 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, the random-loaded-animation lookup @ 0x006924B0
 // (`__fastcall`: ecx owner, edx name; a thunk onto CThingCreatureBase::GetRandomLoadedAnimFromName(name, true) @ 0x00662FA0),
@@ -34,11 +38,11 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
 class CCreatureAction_BeStunned : public CCreatureActionBase { public:   // vtable 0x01276E24
     bool m_stunnedByHero;                   // +0xa8: the flag argument (read back by Initialise @ 0x008EDA10's sibling)
     virtual void v00();
-    CCreatureAction_BeStunned(CThingCreatureBase* owner, bool stunnedByHero);
+    CCreatureAction_BeStunned(CThingCreatureBase& owner, bool stunnedByHero);
 };
 
-CCreatureAction_BeStunned::CCreatureAction_BeStunned(CThingCreatureBase* owner, bool stunnedByHero)
-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomLoadedAnimation(owner, "KNOCKDOWN_IDLE"), CSoundPair(), 0, 0)
+CCreatureAction_BeStunned::CCreatureAction_BeStunned(CThingCreatureBase& owner, bool stunnedByHero)
+    : CCreatureActionBase(&owner, -1.0f, 0.0f, GetRandomLoadedAnimation(&owner, "KNOCKDOWN_IDLE"), CSoundPair(), 0, 0)
     , m_stunnedByHero(stunnedByHero)
 {
 }

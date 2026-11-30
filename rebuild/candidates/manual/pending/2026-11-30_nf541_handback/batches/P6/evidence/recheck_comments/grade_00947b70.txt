@@ -1,0 +1,2 @@
+00947b70 rc=0 00947b70   RELOCATION_MATCH PASS   CCreatureAction_PickUpTankard
+ALLDONE

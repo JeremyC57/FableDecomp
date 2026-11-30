@@ -1,0 +1,44 @@
+addr       parity           behav  name
+00865940   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00865940   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00865940   WARN RELOC_NAME: ?GetRandomLoadedAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+00865940   RELOCATION_MATCH PASS   CCreatureAction_BeStunned
+008cbd50   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008cbd50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cbd50   RELOCATION_MATCH PASS   CCreatureAction_SummonerSummonOutOf
+008e4490   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4490   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4490   RELOCATION_MATCH PASS   CCreatureAction_TrollVulnerableOutOf
+008e4640   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4640   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4640   RELOCATION_MATCH PASS   CCreatureAction_ScorpionTailPlunge
+008eda90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008eda90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008eda90   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008eda90   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008eda90   RELOCATION_MATCH PASS   CCombatAction_FallStunned
+00947b70   RELOCATION_MATCH PASS   CCreatureAction_PickUpTankard
+00b849f0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00b849f0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00b849f0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00b849f0   RELOCATION_MATCH PASS   RenderType
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionManager (engine/CEnginePrimitiveOcclusionManager.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEngineSceneGridCell (engine/CEngineSceneGridCell.h)
+00b936e0   RELOCATION_MATCH PASS   CheckVisibilityResults
+00bf2a10   MATCH            PASS   AddNode
+00bf2ad0   RELOCATION_MATCH PASS   ConvertTreeToList
+
+WINS: 10
+  00865940 RELOCATION_MATCH CCreatureAction_BeStunned::??0CCreatureAction_BeStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+  008cbd50 RELOCATION_MATCH CCreatureAction_SummonerSummonOutOf::??0CCreatureAction_SummonerSummonOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e4490 RELOCATION_MATCH CCreatureAction_TrollVulnerableOutOf::??0CCreatureAction_TrollVulnerableOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e4640 RELOCATION_MATCH CCreatureAction_ScorpionTailPlunge::??0CCreatureAction_ScorpionTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z
+  008eda90 RELOCATION_MATCH CCombatAction_FallStunned::??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z
+  00947b70 RELOCATION_MATCH CCreatureAction_PickUpTankard::??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00b849f0 RELOCATION_MATCH CEngineSubPrimitiveRenderer::?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z
+  00b936e0 RELOCATION_MATCH CEngineSceneGridCell::?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z
+  00bf2a10 MATCH CEngineTreeFilerBase::?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z
+  00bf2ad0 RELOCATION_MATCH CEngineTreeFilerBase::?ConvertTreeToList@CEngineTreeFilerBase@@AAEPAUCNodeHeader@1@PAU21@@Z

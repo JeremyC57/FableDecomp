@@ -1,0 +1,16 @@
+00b849f0 CEngineSubPrimitiveRenderer::RenderType RELOCATION_MATCH
+OK   00a05840 +122   split_fixable    ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ   [landed: ?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ,?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z]
+DEBT 00b842d0 +107   agree_unverified ?RenderList@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@H@Z
+DEBT 00b84320 +f9    agree_unverified ?RenderListTwoPass@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@HH@Z
+DEBT 00b84400 +117   split_unknown    ?DeleteList@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@@Z   [landed: ?Helper@ConsAlloc@@QAEXPAUPair24@@@Z]
+FAIL 00b84990 +ba    split_fixable    ?SortList@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@_N@Z   [landed: ?SortList@CEngineSubPrimitiveRenderer@@AAEXAAV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@_N@Z]
+FAIL 00b849f0 self   split_fixable    ?RenderType@CEngineSubPrimitiveRenderer@@QAEXH_N@Z   [landed: ?RenderList@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z,?RenderType@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z,?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimiti]
+OK   01396dd8 +30    agree_pdb        ?D3DAlphaFuncModeTable@CRenderStateManager@@0PAKA
+OK   013cb508 +1     split_fixable    ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A   [landed: ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A,?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A,?g_pRenderStateManager@@3PAVCRenderStateManager]
+OK   01436e18 +2a    split_fixable    ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A   [landed: ?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A,?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A,?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManager: #include "engine/CEnginePrimitiveManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSubPrimitiveBase: #include "engine/CEngineSubPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSubPrimitiveRenderer: #include "engine/CEngineSubPrimitiveRenderer.h"
+FAIL LOCAL_CLASS CSubSortElement: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSubList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

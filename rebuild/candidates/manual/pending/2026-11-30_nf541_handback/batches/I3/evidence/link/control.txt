@@ -1,0 +1,9 @@
+## set 0: 1 objects, duplicates 0 
+## set 1: 2 objects, duplicates 3 
+  DUP ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z plant_005502e0.obj 005502e0.obj;
+  DUP ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z plant_005502e0.obj 005502e0.obj;
+  DUP ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z plant_005502e0.obj 005502e0.obj;
+## added by set 1: 3
+  NEWDUP ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z plant_005502e0.obj 005502e0.obj;
+  NEWDUP ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z plant_005502e0.obj 005502e0.obj;
+  NEWDUP ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z plant_005502e0.obj 005502e0.obj;

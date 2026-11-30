@@ -1,0 +1,4 @@
+graded False ?Draw@CDrawMouseCursor@NPlayerGui@@QAEXJ@Z -> ?Draw@CDrawMouseCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 21 21
+DEF ?Draw@CDrawMouseCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - -> strong/code
+DEF ?Draw@CDrawMouseCursor@NPlayerGui@@QAEXJ@Z strong/code -> -

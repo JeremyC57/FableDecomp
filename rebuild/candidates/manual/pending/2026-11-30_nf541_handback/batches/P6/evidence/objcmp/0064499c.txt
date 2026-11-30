@@ -1,0 +1,4 @@
+graded False ?Draw@CDrawPerceivers@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z -> ?Draw@CDrawPerceivers@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 838 838
+DEF ?Draw@CDrawPerceivers@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - -> strong/code
+DEF ?Draw@CDrawPerceivers@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z strong/code -> -

@@ -1,0 +1,8 @@
+# leaf ?RenderType@CEngineSubPrimitiveRenderer@@QAEXH_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     46 leaf=n reach=n ?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+NOADDR    NOADDR                    - -        pickany     37 leaf=n reach=n ?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??0CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?Size@CSubList@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany    102 leaf=n reach=n ?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR    NOADDR                    - -        pickany    114 leaf=n reach=n ?SetAlphaTestFunc@CRenderStateManager@@QAEXW4ALPHA_TEST_FUNC@@@Z

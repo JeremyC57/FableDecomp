@@ -1,0 +1,4 @@
+graded False ??0CCreatureActionHeroJump@@QAE@PAVCThingCreatureBase@@@Z -> ??0CCreatureActionHeroJump@@QAE@AAVCThingCreatureBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 50 50
+DEF ??0CCreatureActionHeroJump@@QAE@AAVCThingCreatureBase@@@Z - -> strong/code
+DEF ??0CCreatureActionHeroJump@@QAE@PAVCThingCreatureBase@@@Z strong/code -> -

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+006571d0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006571d0   RELOCATION_MATCH PASS   Draw
+
+WINS: 1
+  006571d0 RELOCATION_MATCH NPlayerGui::CDrawMouseCursor::?Draw@CDrawMouseCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

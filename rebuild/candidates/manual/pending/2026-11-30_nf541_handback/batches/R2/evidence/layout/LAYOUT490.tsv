@@ -1,0 +1,2 @@
+address	class	verdict	detail
+00bb6b50	CEnginePrimitiveManagerWeatherMask	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 4; vfptr [('', 0)] -> [('', 0)]

@@ -1,0 +1,5 @@
+00bf2a10 CEngineTreeFilerBase::AddNode MATCH
+OK   00bf2a10 self   agree_pdb        ?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z
+FAIL LOCAL_CLASS CEngineTreeFilerBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CNodeHeader: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

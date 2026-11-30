@@ -1,0 +1,7 @@
+## set 0: 2 objects, duplicates 0 
+## set 1: 3 objects, duplicates 2 
+  DUP ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z plant_00bb6b50.obj 00bb6b50.obj;
+  DUP ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z plant_00bb6b50.obj 00bb6b50.obj;
+## added by set 1: 2
+  NEWDUP ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z plant_00bb6b50.obj 00bb6b50.obj;
+  NEWDUP ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z plant_00bb6b50.obj 00bb6b50.obj;

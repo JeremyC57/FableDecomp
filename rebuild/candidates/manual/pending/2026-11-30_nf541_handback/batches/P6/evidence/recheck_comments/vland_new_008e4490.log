@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008e4490   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4490   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4490   HEADER_POLICY    -      CCreatureAction_TrollVulnerableOutOf
+
+WINS: 0

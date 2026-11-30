@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0084ae00   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0084ae00   RELOCATION_MATCH PASS   CEventReceivedMoney
+
+WINS: 1
+  0084ae00 RELOCATION_MATCH NEntityEvents::CEventReceivedMoney::??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z

@@ -1,0 +1,22 @@
+005502e0 NUISystem::CMesh::Draw RELOCATION_MATCH
+OK   0041d1b4 +2a5   agree_pdb        ?GetMeshBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCMeshDataBank@@@@XZ
+OK   0041e5f2 +29e   agree_pdb        ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+OK   00429bf9 +2c0   agree_pdb        ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
+OK   004c2dd0 +315   agree_pdb        ??0C3DAnimationBlendState@@QAE@XZ
+OK   004c2df0 +3e9   agree_pdb        ??1C3DAnimationBlendState@@UAE@XZ
+OK   005502e0 self   agree_pdb        ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+OK   005508d0 +38d   agree_pdb        ??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z
+OK   00550940 +43a   agree_pdb        ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+OK   00550a00 +3e0   agree_pdb        ??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ
+OK   00550a70 +3b4   agree_pdb        ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+OK   0099a2e0 +3bd   split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   009cc190 +2b5   split_fixable    ?EntryExists@CBankFile@@QBE_NK@Z   [landed: ?EntryExists@CDataBank@NGameText@@QAE_NK@Z,?EntryExists@CLipSyncDataBank@@QAE_NJ@Z,?EntryExists@CLipSyncDataBank@@QBE_NK@Z]
+OK   009cc210 +2f5   agree_pdb        ?GetEntryDataType@CBankFile@@QBEKK@Z
+OK   00a24270 +2e9   agree_pdb        ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z
+OK   00a3c260 +345   agree_pdb        ?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z
+OK   01249f50 +334   agree_pdb        ??_7C3DAnimationState@@6B@
+OK   01375cd4 +1d4   agree_pdb        ?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA
+OK   013b8768 +1be   agree_pdb        ?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA
+OK   013b876c +1cc   agree_pdb        ?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA
+FAIL RELOC_CONFLICT: ??0C3DAnimationBlendState@@QAE@XZ -> 004c2dd0 here, 00c59ba0 in landed 00c72600
+NAME_GATE FAIL (1)

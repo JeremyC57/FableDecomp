@@ -1,0 +1,4 @@
+graded False ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z -> ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 532 532
+DEF ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z - -> strong/code
+DEF ?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z strong/code -> -

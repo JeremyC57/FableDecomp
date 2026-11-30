@@ -1,0 +1,4 @@
+graded False ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EEE@Z -> ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z
+leaf_raw_equal True leaf_masked_equal True 103 103
+DEF ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EEE@Z strong/code -> -
+DEF ??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z - -> strong/code

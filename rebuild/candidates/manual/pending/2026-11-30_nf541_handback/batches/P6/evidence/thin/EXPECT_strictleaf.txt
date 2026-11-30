@@ -1,0 +1,4 @@
+NF541 thin row 0x0084B600 under LANDVERIFY_STRICT_LEAF=1 (the lander's S-member grade), stated before the run: HEAD (repo text) and new
+(the same thin text including P6's 008430b0.cpp), each with strict headers on (s1) and off (s0): RELOCATION_MATCH PASS, graded symbol
+??_GCCreatureAction_PerformExpression@@UAEPAXI@Z (its own Leaf) on all four. The earlier _s0 / _s1 grades were strict headers off / on
+without strict leaf.

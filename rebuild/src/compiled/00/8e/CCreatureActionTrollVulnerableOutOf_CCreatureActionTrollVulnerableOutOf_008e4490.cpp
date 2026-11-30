@@ -1,4 +1,7 @@
-// CCreatureAction_TrollVulnerableOutOf::CCreatureAction_TrollVulnerableOutOf(CThingCreatureBase*) -- base CCombatActionBase(owner, 50, zeroed CSoundPair), own vtable (0x01285F44, rtti-vtables.tsv), then the animation name "VULNERABLE_OUTOF"
+// CCreatureAction_TrollVulnerableOutOf::CCreatureAction_TrollVulnerableOutOf(CThingCreatureBase&) -- base CCombatActionBase(owner, 50, zeroed CSoundPair), own vtable (0x01285F44, rtti-vtables.tsv), then the animation name "VULNERABLE_OUTOF"
+// Leaf: ??0CCreatureAction_TrollVulnerableOutOf@@QAE@AAVCThingCreatureBase@@@Z
+// Naming (NF541, 2026-11-30): FableWin.pdb (one PDB set: used as proven, owner 2026-11-30; not in Ego_r); the owner is a reference (was a pointer, only dereferenced; R489-3). No engine
+//   header declares this constructor (NF533-1). Was ??0CCreatureAction_TrollVulnerableOutOf@@QAE@PAVCThingCreatureBase@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E4490, length 87 bytes.
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
 // CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literal "VULNERABLE_OUTOF"), CCombatActionBase::SetCombatAnimation
@@ -33,11 +36,11 @@ public:
 
 class CCreatureAction_TrollVulnerableOutOf : public CCombatActionBase { public:             // vtable 0x01285F44; adds no data
     virtual void v00();
-    CCreatureAction_TrollVulnerableOutOf(CThingCreatureBase* owner);
+    CCreatureAction_TrollVulnerableOutOf(CThingCreatureBase& owner);
 };
 
-CCreatureAction_TrollVulnerableOutOf::CCreatureAction_TrollVulnerableOutOf(CThingCreatureBase* owner)
-    : CCombatActionBase(*owner, 50, CSoundPair())
+CCreatureAction_TrollVulnerableOutOf::CCreatureAction_TrollVulnerableOutOf(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 50, CSoundPair())
 {
     {
         CCharString name("VULNERABLE_OUTOF");         // conversion-constructor length default (-1), re-addressed with lea

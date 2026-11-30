@@ -1,0 +1,10 @@
+graded False ?AddNode@CEngineTreeFilerBase@@QAEXPAUCNodeHeader@@0@Z -> ?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z
+leaf_raw_equal True leaf_masked_equal True 188 188
+DEF ?AddNode@CEngineTreeFilerBase@@AAEXPAUCNodeHeader@1@0@Z - -> strong/code
+DEF ?AddNode@CEngineTreeFilerBase@@QAEXPAUCNodeHeader@@0@Z strong/code -> -
+DEF ?Children@CNodeHeader@@QAEPAPAU1@XZ pickany/code -> -
+DEF ?Children@CNodeHeader@CEngineTreeFilerBase@@QAEPAPAU12@XZ - -> pickany/code
+DEF ?GetIndex@CNodeHeader@@QAEKPAU1@@Z pickany/code -> -
+DEF ?GetIndex@CNodeHeader@CEngineTreeFilerBase@@QAEKPAU12@@Z - -> pickany/code
+DEF ?Key@CNodeHeader@@QAEPAKXZ pickany/code -> -
+DEF ?Key@CNodeHeader@CEngineTreeFilerBase@@QAEPAKXZ - -> pickany/code

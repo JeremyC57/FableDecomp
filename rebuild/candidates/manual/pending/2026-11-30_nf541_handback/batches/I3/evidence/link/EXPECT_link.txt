@@ -1,0 +1,3 @@
+NF541 I3 definer link, stated before the run (RHP8-6 / R504-8). X = none beyond the gained-self rows (the new object is byte- and symbol-identical
+to HEAD's). unit: X+HEAD v X+new -> 0 new duplicates. control: X+new + a byte copy of 0x005502E0's new object -> exactly +3 (its NODUPLICATES
+symbols: ?Draw@CMesh@NUISystem, ??0CEnginePrimitive2DStaticMesh, ??0C3DAnimationInterpolator; tools/strongdefs541.py).

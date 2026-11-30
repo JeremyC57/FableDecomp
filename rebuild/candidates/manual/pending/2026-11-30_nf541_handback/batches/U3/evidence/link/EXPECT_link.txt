@@ -1,0 +1,4 @@
+NF541 U3 definer link, stated before the run (RHP8-6 / R504-8). X = HEAD objects of the EMITTERS.tsv rows + every landed row whose self a U3
+object gains (gained.txt :self hits: 0x00654893 ??0, 0x006548A5 ??_G). unit: X+HEAD v X+new -> 0 new duplicates (every gained copy is pick-any:
+the two-argument resize, the namespaced ??0 / ??_G / ??_7, vector members; the one-argument resize is an explicit instantiation, pick-any).
+control: X+new + a byte copy of 0x0064E1E4's new object -> exactly +1 (its only NODUPLICATES symbol, the CDrawHealth ctor; tools/strongdefs541.py).

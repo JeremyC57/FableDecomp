@@ -14134,7 +14134,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00656ffe	CallIfNonNull_00656ffe	_global	unknown	undefined	0		0			discovered	gapscan							
 00657016	CallIfNonNull_00657016	_global	unknown	undefined	0		0			discovered	gapscan							
 00657022	OnDie	CTCMapwho	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\CTCMapwho_OnDie_00657022.cpp
-00657037	resize	std::vector<CIntelligentPointer<CParticleEmitter> >	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
+00657037	resize	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >	__fastcall	void	2	allocator<std::pair<CCharString,CScriptInfo>_> *,pair<CCharString,CScriptInfo> *	1	yes	accepted									
 00657069	resize	std::vector<C2DCoordI, std::allocator<C2DCoordI>>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 0065707e	CCountedPointer_00656fe9	CCountedPointer_00656fe9	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									
 006570bc	CCountedPointer	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer>	__thiscall	undefined	2	CCountedPointer<NUISystem::CAction> *,CAction *	0	yes	accepted									

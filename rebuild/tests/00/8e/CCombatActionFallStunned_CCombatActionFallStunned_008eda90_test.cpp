@@ -3,6 +3,8 @@
 // when the name is empty.
 // NF420 (2026-11-25): LINKED test -- it links the row object (the constructor is declared here, not defined); the callees are defined
 // under the row's own spellings and record what they receive, so the test asserts the literal; a mutated literal fails.
+// NF541 (2026-11-30): the constructor declaration follows the row's PDB self (owner by reference, the other creature a
+//   CThingCreatureBase pointer); the asserts are unchanged.
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -25,7 +27,7 @@ class CCombatActionBase { public:
 };
 class CCombatAction_FallStunned : public CCombatActionBase { public:
     virtual void v00();
-    CCombatAction_FallStunned(CThingCreatureBase* owner, CThing* thing, const CCharString& animName);
+    CCombatAction_FallStunned(CThingCreatureBase& owner, CThingCreatureBase* thing, const CCharString& animName);
 };
 static char g_anim[64]; static CThing* g_target = 0; static long g_code = 0; static int g_bad = 0; static CCharStringData g_data[4]; static int g_n = 0;
 template <> bool CBasicString<char>::operator==(const char* text) const { return strcmp(PData, text) == 0; }
@@ -41,12 +43,12 @@ void CCombatActionBase::SetCombatAnimation(const CCharString& name) { strcpy(g_a
 // (none)
 int main()
 {
-    static double raw[0x118 / 8]; CThingCreatureBase owner; CThing other;
+    static double raw[0x118 / 8]; CThingCreatureBase owner; CThingCreatureBase other;
     CCharString empty("", -1); empty.PStringData = 0;                          // a null-data (empty) name
-    new (raw) CCombatAction_FallStunned(&owner, 0, empty);
+    new (raw) CCombatAction_FallStunned(owner, 0, empty);
     bool ok = strcmp(g_anim, "RESPONSE_GENERIC_HIT_BACK_KNOCKDOWN") == 0 && g_target == &owner && g_code == 250;
     CCharString given("RESPONSE_CUSTOM", -1);
-    new (raw) CCombatAction_FallStunned(&owner, &other, given);
+    new (raw) CCombatAction_FallStunned(owner, &other, given);
     ok = ok && strcmp(g_anim, "RESPONSE_CUSTOM") == 0 && g_target == &other && !g_bad;
     if (ok) printf("008eda90_TEST PASS\n");
     else printf("FAIL anim=%s code=%ld bad=%d\n", g_anim, g_code, g_bad);

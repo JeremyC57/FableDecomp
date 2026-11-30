@@ -1,4 +1,10 @@
 // CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive(CEngineSubPrimitiveBase&, ERenderPassType) -- copies the parent weather-mask primitive's sphere, box, inverse transform and scale into a CWeatherMask and hands it with the primitive's flags to the weather renderer
+// Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+// Naming (NF541, 2026-11-30; NF540-4, R489-3): Ego_r.pdb / FableWin.pdb ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngine
+//   SubPrimitiveBase@@W4ERenderPassType@@@Z (the catalog signature); the pass type is the ERenderPassType enum from engine/CEngineRenderEnums.h
+//   (was `long`; unused). No engine header declares CEnginePrimitiveManagerWeatherMask, so the row-local model is respelled (NF533-1). The
+//   AddWeatherMask stand-in body is HEAD's, unchanged (the 0x00B50C80 unit is header-lane work, NF540-4). Was
+//   ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB6B50, length 136 bytes (+ int3 padding).
 // Signature from the catalog (mangled): ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
@@ -13,6 +19,7 @@
 // POD block (`rep movsd`), the scale a dword move; the flags argument is loaded before the matrix copy ends.
 
 #include "engine/C3DVector.h"
+#include "engine/CEngineRenderEnums.h"
 class C3DBoundingSphere { public: C3DVector Center; float Radius; };
 class C3DBoundingBox { public: C3DVector Min; C3DVector Max; };
 class CMatrix3x4 { public: float m[12]; };                      // XAxis, YAxis, ZAxis, Position: a POD block
@@ -62,10 +69,10 @@ __declspec(noinline) void CEngineWeatherRenderer::AddWeatherMask(const CWeatherM
 extern CEngineWeatherRenderer* g_pEngineWeatherRenderer;  // 0x01436E44
 
 class CEnginePrimitiveManagerWeatherMask { public:
-    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, long passType);
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType passType);
 };
 
-void CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, long passType)
+void CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType passType)
 {
     CEngineInternalPrimitiveWeatherMask* primitive = subPrimitive.Parent;
     CWeatherMask mask(primitive->BSphere, primitive->BBox, primitive->InvTransform, primitive->Scale);
