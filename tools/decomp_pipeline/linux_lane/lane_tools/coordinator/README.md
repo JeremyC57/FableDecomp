@@ -87,10 +87,13 @@ rulings and applying table lines stay with the coordinator.
 - `pre <run> --claim TAG --work DIR [--handback DIR]`:
   - the screen (oracle.tsv, binaries, files over 400 KB, hex dumps; `--handback` screens the copy to be committed);
   - holds (the claim is done; T3 columns 2 / 3, live locks and open claims);
-  - staleness (an orig/ file per row equal to HEAD; head/payload.json equal to a fresh payload, entry by entry).
+  - staleness (an orig/ file per row equal to HEAD; head/payload.json equal to a fresh payload, entry by entry);
+  - HEAD graded into `headwd/`, with pk_all on every HEAD object (`pk_head_<addr>.tsv`). post reads these through `--head-work`.
 - `land <run> <batch> <tag> --work DIR`: land_scripted. It fails on any held or failed row, or on more multi-target lines afterwards.
 - `post <run> <batch> --work DIR --base REC.json --expected EXPECTED_MOVES.tsv`:
-  - pk_all `--leaf` on every landed object;
+  - pk_all `--leaf` on every landed object. It fails on a leaf-referenced NEQ or a reach-only NEQ that HEAD's object lacks; a reach-only
+    NEQ also NEQ in HEAD is listed as debt (RHP25-2). Controls: HP27's four stat-bar copies read debt against HEAD's pk output, and a
+    hold once one is removed from it;
   - the rename-only object test (`RENAME_MAP.tsv`);
   - the tracker against moves written before the run;
   - the slot-reader re-witness, with apply_table `--dry` on the derived adds.

@@ -10,11 +10,12 @@ usage (repo root, lane env sourced, S set; every grade runs under timeout 900, o
                  that names 0x<addr>; and the claim whose item starts with TAG must be done / released
       3 stale    orig/ against HEAD (rows/ -> rebuild/src/compiled/*_<addr>.cpp, *_test -> rebuild/tests/*_<addr>_test.cpp), and
                  head/payload.json against a fresh recheck.py payload, entry by entry, for the rows.txt addresses
-      with RENAME_MAP.tsv in the run: also grade the HEAD payload (vland) into DIR/headwd, for post's rename-only check
+      and grade the HEAD payload (vland) into DIR/headwd with pk_all on every HEAD object (pk_head_<addr>.tsv), for post
   land_check.py land <run> <batch> <tag> --work DIR [land_scripted options...]
       4 lander   land_scripted.py; fails on held > 0, recheck_failed > 0, or more multi-target lines after than before
   land_check.py post <run> <batch> --work DIR --base REC.json --expected EXPECTED_MOVES.tsv [--rewitness-extra a,b,...]
                      [--stages pk,tracker,rename,witness] [--table FILE (witness: a reloc_bindings copy, for planted controls)]
+                     [--head-work DIR (the pre run's --work: HEAD objects and pk_head_<addr>.tsv; default --work)]
       5 pk       pk_all --leaf=<new self> --tsv on every landed object: the `# leaf` line must name the self; every NEQ is listed and
                  fails the stage (leaf-referenced NEQ = hold, reach-only = debt only if HEAD has it too: the coordinator decides)
       5b rename  (RENAME_MAP.tsv: binder, target, old, new) per line: `old` undefined in the HEAD object and absent from the new one,
@@ -142,11 +143,19 @@ def stage_stale(rep, run, work):
     diff = [a for a in A if fresh[a] != theirs[a]]
     if diff: rep.bad(f"stale: head/payload.json differs from a fresh payload for {len(diff)} row(s)", diff)
     rep.ok(f"stale: orig/ equals HEAD ({n} files); head/payload.json equals a fresh payload for all {len(A)} rows")
-    if (Path(run) / "RENAME_MAP.tsv").exists():
-        e = dict(os.environ, LANDVERIFY_WORK=str(Path(work) / "headwd"))
-        r = sh(["python3", "-u", f"{LT}/vland.py", str(hd / "payload.json"), str(hd / "oracle.tsv"), "--recheck-landed"], env=e, timeout=900)
-        (Path(work) / "head_vland.log").write_text(r.stdout + r.stderr)
-        rep.ok("stale: HEAD payload graded into headwd/ for the rename-only check")
+    # HEAD's own objects: post compares every NEQ copy against them (RHP25-2) and the rename-only check reads them
+    e = dict(os.environ, LANDVERIFY_WORK=str(Path(work) / "headwd"))
+    r = sh(["python3", "-u", f"{LT}/vland.py", str(hd / "payload.json"), str(hd / "oracle.tsv"), "--recheck-landed"], env=e, timeout=900)
+    (Path(work) / "head_vland.log").write_text(r.stdout + r.stderr)
+    res = results(run) if Path(run, "RESULTS.tsv").exists() else {}; miss = []
+    for a in A:
+        o = glob.glob(f"{work}/headwd/**/{a}.obj", recursive=True)
+        if not o: miss.append(a); continue
+        lf = res[a][2] if a in res else ""
+        cmd = ["python3", f"{LT}/pk_all/pk_all.py", o[0], a, "--tsv"] + ([f"--leaf={lf}"] if lf else [])
+        (Path(work) / f"pk_head_{a}.tsv").write_text(sh(cmd, timeout=900).stdout)
+    if miss: rep.bad(f"stale: no HEAD object for {len(miss)} row(s) (timed out? rerun alone)", miss)
+    rep.ok(f"stale: HEAD graded into headwd/ and pk_all run on all {len(A)} HEAD objects (pk_head_<addr>.tsv)")
 
 # ---------------------------------------------------------------- land
 def stage_land(rep, run, batch, tag, extra):
@@ -168,18 +177,29 @@ def landed_obj(batch, a):
     o = glob.glob(f"{S}/land_{batch}/wd*/**/{a}.obj", recursive=True)
     return o[0] if o else None
 
-def stage_pk(rep, run, batch):
-    res = results(run); bad = []
+def stage_pk(rep, run, batch, hw):
+    """a leaf-referenced NEQ copy is a hold (R502-2); a reach-only NEQ is debt when HEAD's own object has it NEQ too, else a hold
+    (RHP25-2): HEAD's pk output comes from `pre` (pk_head_<addr>.tsv in --head-work)"""
+    res = results(run); bad = []; debt = []
     for a, r in res.items():
         o = landed_obj(batch, a); lf = r[3]
         if not o: bad.append(f"{a}: no landed object"); continue
         t = sh(["python3", f"{LT}/pk_all/pk_all.py", o, a, f"--leaf={lf}", "--tsv"], timeout=900).stdout
         (rep.work / f"pk_{a}.tsv").write_text(t)
         if not any(l.startswith(f"# leaf {lf}") for l in t.splitlines()): bad.append(f"{a}: `# leaf` line does not name {lf}")
-        neq = [l for l in t.splitlines() if l.startswith("NEQ")]
-        bad += [f"{a}: {l}" for l in neq]
+        hp = Path(hw) / f"pk_head_{a}.tsv"
+        if not hp.exists(): bad.append(f"{a}: no HEAD pk output ({hp}; run pre with this --work)"); continue
+        hneq = {l.split("\t")[2] for l in hp.read_text().splitlines() if l.startswith("NEQ")}
+        for l in t.splitlines():
+            if not l.startswith("NEQ"): continue
+            f = l.split("\t")
+            if len(f) > 7 and f[7] == "y": bad.append(f"{a}: leaf-referenced NEQ {l}")
+            elif f[2] in hneq: debt.append(f"{a}: reach-only NEQ, also NEQ in HEAD (debt): {l}")
+            else: bad.append(f"{a}: reach-only NEQ that HEAD's object does not have: {l}")
+    for d in debt: rep.note(d)
     if bad: rep.bad(f"pk_all --leaf: {len(bad)} finding(s)", bad)
-    rep.ok(f"pk_all --leaf on all {len(res)} landed objects: 0 NEQ, each `# leaf` line names the row's self")
+    rep.ok(f"pk_all --leaf on all {len(res)} landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ; "
+           f"{len(debt)} reach-only NEQ, each also NEQ in HEAD's object (debt, listed in UNEXPECTED.txt)")
 
 def obj_syms(o):
     """GNU objdump -t on a COFF object: `[ n](sec k)(fl ..)(ty ..)(scl c) (nx x) 0xvalue name`; section 0 = undefined"""
@@ -194,13 +214,13 @@ def obj_sections(o):
     secs = sorted({l.split()[1] for l in sh(["objdump", "-h", o]).stdout.splitlines() if re.match(r"^\s*\d+ ", l)} - set())
     return "".join(sh(["objdump", "-s", "-r", "-j", s, o]).stdout.split("\n", 3)[-1] for s in secs if "debug" not in s.lower())
 
-def stage_rename(rep, run, batch, work, rec):
+def stage_rename(rep, run, batch, hw, rec):
     mp = [l.split("\t") for l in open(f"{run}/RENAME_MAP.tsv").read().splitlines()[1:] if l.strip()]
     by = collections.defaultdict(list)
     for b, t, old, new in (x[:4] for x in mp): by[b.lower()].append((t.lower(), old, new))
     bad = []
     for b, ls in by.items():
-        ho = glob.glob(f"{work}/headwd/**/{b}.obj", recursive=True); no = landed_obj(batch, b)
+        ho = glob.glob(f"{hw}/headwd/**/{b}.obj", recursive=True); no = landed_obj(batch, b)
         if not ho or not no: bad.append(f"{b}: object missing (head {bool(ho)}, new {bool(no)})"); continue
         hs, ns_ = obj_syms(ho[0]), obj_syms(no)
         for t, old, new in ls:
@@ -286,10 +306,11 @@ def main():
             if not base or not exp: print("--base and --expected are required"); sys.exit(2)
             ex = [x.lower().replace("0x", "") for x in (arg("--rewitness-extra", "") or "").split(",") if x]
             want = set((arg("--stages", "pk,tracker,rename,witness") or "").split(","))
-            if "pk" in want: stage_pk(rep, run, batch)
+            hw = arg("--head-work", work)
+            if "pk" in want: stage_pk(rep, run, batch, hw)
             if "tracker" in want: rec = stage_tracker(rep, work, base, exp)
-            else: rec = json.load(open(Path(work) / "trk/after.json"))
-            if "rename" in want and (Path(run) / "RENAME_MAP.tsv").exists(): stage_rename(rep, run, batch, work, rec)
+            elif want & {"rename", "witness"}: rec = json.load(open(Path(work) / "trk/after.json"))
+            if "rename" in want and (Path(run) / "RENAME_MAP.tsv").exists(): stage_rename(rep, run, batch, hw, rec)
             if "witness" in want: stage_witness(rep, run, work, str(Path(work) / "trk/after.json"), ex, arg("--table"))
     except Fail:
         rep.write(); print(f"STOPPED at {cmd}: see {work}/UNEXPECTED.txt"); sys.exit(1)
