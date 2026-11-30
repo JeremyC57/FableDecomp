@@ -73,7 +73,7 @@ T1	standin_alias	CV_TempleOfLightScript	2	1	engine/CV_TempleOfLightScript.h	00ed
 T1	standin_alias	GFSerialiseMapBinaryOut	2	2		004314c8 00475a51
 T1	standin_alias	AttackParticleAndEndPoints	1	1	engine/AttackParticleAndEndPoints.h	00769040
 T1	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a56ff0
-T1	standin_alias	C3DAnimation2	1	1	engine/C3DAnimation2.h	00a555c0
+T1	standin_alias	C3DAnimation2	1	2	engine/C3DAnimation2.h	00a555c0
 T1	standin_alias	C3DAnimationInfo	1	1	engine/C3DAnimationInfo.h	00a2b4e0
 T1	standin_alias	C3DAnimationStats	1	1	engine/C3DAnimationStats.h	00a50bf0
 T1	standin_alias	CACompressor	1	1	engine/CACompressor.h	0129b424
@@ -142,10 +142,10 @@ T1	standin_alias	CEngineInternalPrimitiveBase	1	1	engine/CEngineInternalPrimitiv
 T1	standin_alias	CEngineInternalPrimitiveMorphInfo	1	1	engine/CEngineInternalPrimitiveMorphInfo.h	00becde0
 T1	standin_alias	CEngineInterpolationInfo	1	1	engine/CEngineInterpolationInfo.h	0042fa30
 T1	standin_alias	CEnginePrimitiveOcclusionManager	1	1	engine/CEnginePrimitiveOcclusionManager.h	00c34320
-T1	standin_alias	CEnginePrimitiveRenderer	1	1	engine/CEnginePrimitiveRenderer.h	00b38d10
+T1	standin_alias	CEnginePrimitiveRenderer	1	2	engine/CEnginePrimitiveRenderer.h	00b38d10
 T1	standin_alias	CEngineSimulationManager	1	1	engine/CEngineSimulationManager.h	00b817d0
 T1	standin_alias	CEngineSubPrimitiveBase	1	1	engine/CEngineSubPrimitiveBase.h	0143bac4
-T1	standin_alias	CEngineSubPrimitiveRenderer	1	1	engine/CEngineSubPrimitiveRenderer.h	00b866a0
+T1	standin_alias	CEngineSubPrimitiveRenderer	1	2	engine/CEngineSubPrimitiveRenderer.h	00b866a0
 T1	standin_alias	CEngineVSConstantLayoutBasic	1	1	engine/CEngineVSConstantLayoutBasic.h	00bdbb70
 T1	standin_alias	CEntityScriptBase	1	1	engine/CEntityScriptBase.h	012c3224
 T1	standin_alias	CEnvironmentSpellEffectInterface	1	1	engine/CEnvironmentSpellEffectInterface.h	00885070
@@ -7232,12 +7232,12 @@ T3	emit ?CanRelocateData@C3DMesh2@@UBE_NJ@Z	C3DMesh2_Retail	1	1		00a8ca00
 T3	emit ?CreateNewInstance@C3DMeshFileBoneChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileBoneChunkFactory	1	1		00ab9f00
 T3	emit ?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileClothChunk	1	1	engine/C3DMeshFileClothChunk.h	00ac66e0
 T3	emit ??_GC3DMeshFileClothChunk@@UAEPAXI@Z	C3DMeshFileClothChunk	1	1	engine/C3DMeshFileClothChunk.h	00ac69d0
-T3	emit ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	C3DMeshFileConvexVolumeChunk	1	1	engine/C3DMeshFileConvexVolumeChunk.h	00aa9ad0
+T3	emit ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	C3DMeshFileConvexVolumeChunk	1	2	engine/C3DMeshFileConvexVolumeChunk.h	00aa9ad0
 T3	emit ?CreateNewInstance@C3DMeshFileConvexVolumeChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileConvexVolumeChunkFactory	1	1		00aaaa60
 T3	emit ?GetChunkInfo@C3DMeshFileDummyObjectChunk@@UBE?BVCCharString@@XZ	C3DMeshFileDummyObjectChunk	1	1	engine/C3DMeshFileDummyObjectChunk.h	00aa9910
 T3	emit ??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z	C3DMeshFileDummyObjectChunk	1	1	engine/C3DMeshFileDummyObjectChunk.h	00aab1a0
 T3	emit ?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileDummyObjectChunkFactory	1	1		00aaa0c0
-T3	emit ?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	C3DMeshFileEngineMaterialChunk	1	1	engine/C3DMeshFileEngineMaterialChunk.h	00ac51d0
+T3	emit ?GetChunkInfo@C3DMeshFileEngineMaterialChunk@@UBE?BVCCharString@@XZ	C3DMeshFileEngineMaterialChunk	1	2	engine/C3DMeshFileEngineMaterialChunk.h	00ac51d0
 T3	emit ?CreateNewInstance@C3DMeshFileEngineMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileEngineMaterialChunkFactory	1	1		00ac6180
 T3	emit ?GetChunkInfo@C3DMeshFileGroupChunk@@UBE?BVCCharString@@XZ	C3DMeshFileGroupChunk	1	1	engine/C3DMeshFileGroupChunk.h	00abae50
 T3	emit ?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileGroupChunkFactory	1	1		00abc6e0
@@ -7245,7 +7245,7 @@ T3	emit ?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ	C3DMesh
 T3	emit ?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileHelperPointChunk	1	1	engine/C3DMeshFileHelperPointChunk.h	00aa9da0
 T3	emit ??_GC3DMeshFileLoader@@UAEPAXI@Z	C3DMeshFileLoader	1	1	engine/C3DMeshFileLoader.h	00a9d2c0
 T3	emit ?CreateNewInstance@C3DMeshFileMapChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileMapChunkFactory	1	1		00abffb0
-T3	emit ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	C3DMeshFileMaterialChunk	1	1	engine/C3DMeshFileMaterialChunk.h	00abfbf0
+T3	emit ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	C3DMeshFileMaterialChunk	1	2	engine/C3DMeshFileMaterialChunk.h	00abfbf0
 T3	emit ?CreateNewInstance@C3DMeshFileMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFileMaterialChunkFactory	1	1		00ac0fc0
 T3	emit ?GetChunkDescription@C3DMeshFileMaterialListChunk@@UBE?BVCCharString@@XZ	C3DMeshFileMaterialListChunk_Methods	1	1		00ac1270
 T3	emit ?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFilePartitionChunkFactory	1	1		00ac29c0
@@ -8103,7 +8103,7 @@ T3	emit ?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	CParticleAtta
 T3	emit ??_GCParticleSimulationRenderData@@UAEPAXI@Z	CParticleSimulationRenderData	1	1	engine/CParticleSimulationRenderData.h	00bb1df0
 T3	emit ?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@	CPatchEdges	1	1		00be63f0
 T3	emit ?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	CPersistable_004de0bd	1	1		004de0bd
-T3	RTTI names ??_ECPhysicsFacesSegmentBranch@@MAEPAXI@Z	CPhysicsFacesSegmentBranch	1	1	engine/CPhysicsFacesSegmentBranch.h	00a86f60
+T3	RTTI names ??_ECPhysicsFacesSegmentBranch@@MAEPAXI@Z	CPhysicsFacesSegmentBranch	1	2	engine/CPhysicsFacesSegmentBranch.h	00a86f60
 T3	emit ??_ECCreatureAction_GiveItemToThing@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0062da90	1	1		0062da90
 T3	emit ??_GCCreatureAction_HeroLoadRangedWeapon@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0078af00	1	1		0078af00
 T3	emit ??_GCCreatureAction_ShowItemToThing@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_007ed830	1	1		007ed830
@@ -8111,7 +8111,7 @@ T3	emit ??_ECCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z	CPhysicsMeshIn
 T3	emit ??_ECCreatureAction_LearnExpression@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0084b270	1	1		0084b270
 T3	emit ??_ECCreatureAction_Drink@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0084b2b0	1	1		0084b2b0
 T3	emit ??_ECCreatureAction_DowseFire@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0084b3e0	1	1		0084b3e0
-T3	RTTI names ??_ECPixelShaderData@@EAEPAXI@Z	CPixelShaderData	1	1		00a5ed00
+T3	RTTI names ??_ECPixelShaderData@@EAEPAXI@Z	CPixelShaderData	1	2		00a5ed00
 T3	emit ??_GCPlayerManager@@UAEPAXI@Z	CPlayerManager	1	1	engine/CPlayerManager.h	0044c030
 T3	emit ?IsActive@CProgressDisplay@@UBE_NXZ	CProgressDisplay	1	1	engine/CProgressDisplay.h	0049b460
 T3	emit ?LogReaction@CReactionFrequencyTraits_ControlledCount@@UAEXABVCThingAICreature@@	CReactionFrequencyTraits_ControlledCount_LogReaction	1	1		006feed0
@@ -8172,7 +8172,7 @@ T3	emit ?IsOpenDoor@CScriptThing@@UBE_NXZ	CScriptThing	1	1	engine/CScriptThing.h
 T3	emit ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	CScriptThing	1	1	engine/CScriptThing.h	004ab0c0
 T3	emit ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	CScriptThing	1	1	engine/CScriptThing.h	004abe60
 T3	emit ?CreateCRC@CShaderBankStateBlock@@UAEKXZ	CShaderBankStateBlock	1	1		00a62580
-T3	RTTI names ??_ECShaderBase@@MAEPAXI@Z	CShaderBase	1	1	engine/CShaderBase.h	00987d10
+T3	RTTI names ??_ECShaderBase@@MAEPAXI@Z	CShaderBase	1	2	engine/CShaderBase.h	00987d10
 T3	emit ??_ECShaderConstantRange@@UAEPAXI@Z	CShaderConstantRange	1	1	engine/CShaderConstantRange.h	0098c390
 T3	emit ??_ECShaderRenderManager@@UAEPAXI@Z	CShaderRenderManager	1	1	engine/CShaderRenderManager.h	0098de90
 T3	emit ?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z	CShopItemDef_Methods	1	1		004e069f
@@ -8217,7 +8217,7 @@ T3	emit ??_ECThingVillageDef@@UAEPAXI@Z	CThingVillageDef	1	1	engine/CThingVillag
 T3	emit ?GenerateTriangleListAndStrip@CTriangleStripifier2@@UAEXABV?$CArray@VC3DTriangle	CTriangleStripifier2	1	1	engine/CTriangleStripifier2.h	00f3f3a0
 T3	emit ?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	CVertexBufferWin32	1	1	engine/CVertexBufferWin32.h	00a63240
 T3	emit ?PeekName@CVertexShaderConstantLayout@@UBE?AVCCharString@@XZ	CVertexShaderConstantLayout	1	1	engine/CVertexShaderConstantLayout.h	0098d6f0
-T3	RTTI names ??_ECVertexShaderData@@EAEPAXI@Z	CVertexShaderData	1	1		00a630d0
+T3	RTTI names ??_ECVertexShaderData@@EAEPAXI@Z	CVertexShaderData	1	2		00a630d0
 T3	emit ??_ECVertexShaderInput@@UAEPAXI@Z	CVertexShaderInput	1	1	engine/CVertexShaderInput.h	00ab4690
 T3	emit ??_GCVillagePeopleDef@@UAEPAXI@Z	CVillagePeopleDef_shim	1	1		00453af9
 T3	emit ?IsCreatureAssignedToTask@CVillageTaskCarryCrate@@UBE_NABVCThing@@@Z	CVillageTaskCarryCrate	1	1	engine/CVillageTaskCarryCrate.h	00860500
