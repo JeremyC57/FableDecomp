@@ -16,6 +16,12 @@ public:
     // ??_7CObjectFamilyDef@@6B@ 0x01234A84 slot 18 = 0x0046C294, rtti-vtables-full.tsv). Declaration only; no layout change.
     virtual void Transfer(CPersistContext& context);                    // 0x0046C294 (slot 18)
 #endif
+#ifdef FABLE_RETAIL_COBJECTFAMILYDEF_HP29_DECLS
+    // HP29 opt-in (2026-11-30, SLOT_PDB_CLASSES header_lane, row 0x0045853A; T3 nf324): FableWin.pdb ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ
+    // (one PDB), the def's override of CDefClassBase::GetSizeofClass (virtual slot 20; retail ??_7CObjectFamilyDef@@6B@ 0x01234A84 slot 20 =
+    // 0x0045853A, rtti-vtables-full.tsv). Declaration only; no layout change.
+    virtual unsigned long GetSizeofClass();                             // 0x0045853A (slot 20)
+#endif
 private:
     std::vector<CObjectFamilyEntry> Objects;
 };

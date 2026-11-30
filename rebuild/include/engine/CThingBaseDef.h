@@ -15,6 +15,12 @@
 // of +0x42 (`shr dl,6 ; and dl,1`), 0x006A5DC0 / 0x006A609C. CThingComponentSet / CDefString stay opaque (no shared header).
 class CThingBaseDef : public CParentDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
+    // HP29 opt-in (2026-11-30, SLOT_PDB_CLASSES header_lane, row 0x00677350; T3 nf324): FableWin.pdb ?GetSizeofClass@CThingBaseDef@@UAEKXZ
+    // (one PDB), the def's override of CDefClassBase::GetSizeofClass (virtual slot 20; retail ??_7CThingBaseDef@@6B@ 0x0125B664 slot 20 = 0x00677350,
+    // rtti-vtables-full.tsv). Declaration only; no layout change. In the FABLE_RETAIL_CTHINGBASEDEF branch (the retail member model).
+    virtual unsigned long GetSizeofClass();                             // 0x00677350 (slot 20)
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
     virtual void Transfer(class CPersistContext& persist);
 #endif

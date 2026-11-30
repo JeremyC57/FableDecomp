@@ -144,6 +144,22 @@ public:
     // only; no layout change.
     CFadeInFadeOutBase();                                    // 0x00436560
 #endif
+#ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_HP29_INLINE_CTOR
+    // HP29 opt-in (2026-11-30, R522-5; for row 0x0082A460 CMiniMapDisplay::CMiniMapDisplay, which retail builds MarkerFlashFade +0x24 in
+    // place, no call to 0x00436560): Ego_r.pdb / FableWin.pdb ??0CFadeInFadeOutBase@@QAE@XZ with the body of the landed out-of-line copy
+    // 0x00436560 (Active, CloseTimer, OpenTimer, Opening, Closing, then ToColour from an opaque-black CRGBColour temporary copied as one
+    // dword). Inline: an includer that emits it emits the pick-any COMDAT, never a strong definition. Needs the typed ToColour
+    // (FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN or _FADE). Exclusive with _HP26_CTOR. No layout change.
+    CFadeInFadeOutBase()
+    {
+        Active = false;
+        CloseTimer = 0.0f;
+        OpenTimer = 0.0f;
+        Opening = false;
+        Closing = false;
+        ToColour = CRGBColour(0, 0, 0, 255);
+    }
+#endif
 };
 #pragma pack(pop)
 
