@@ -1862,3 +1862,12 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **0x009A6610 stays held:** its identity, not just its name, is untied (the Ego_r twin has no sound-manager construction at that
     point), so the best-guess name rule does not apply.
   - **EXPECTED_MOVES:** the coordinator dropped B2's `00958c00 split_fixable split_fixable` line (a narrowing, not a move).
+  - **B1 spot check (coordinator, after landing; pe.py):** 0x00921270 = Ego_r 0x00944100
+    `CAIStateGroup_MinionFollowThing::Initialise` (both call the base Initialise, both `ret 0x14`). The leaf 0x008565D0 has the same
+    body as the agree_pdb 0x008565C0 (IsMeleeFlourish), and so do their Ego_r twins 0x00836490 / 0x00836480, so the slot decides: in all
+    six vftables of each exe the IsKnockdownStrike body sits two slots before IsMeleeFlourish (retail 0x01259C20 / 0x01259C28, Ego_r
+    0x01053920 / 0x01053928, ...). Both hold.
+  - **NF561 pool correction:** 8 of its 16 slot rows were NF554 `nodecl` rows (header lane); the coordinator swapped them for 8
+    `hdr_new_slot` rows before NF561 locked them. Pool builders filter on `nf554_held_bins.tsv` bin `hdr_new_slot`.
+  - **push_back rows, next probe:** NF559 tried pragma and placement forms only; a no-copy form (e.g. VC7.1's `extern template`
+    declaration of the `vector<long>` instance, or a declaration-only push_back) is untried.
