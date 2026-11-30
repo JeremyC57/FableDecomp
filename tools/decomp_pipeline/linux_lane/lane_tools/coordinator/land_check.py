@@ -216,9 +216,18 @@ def stage_pk(rep, run, batch, hw):
         hp = Path(hw) / f"pk_head_{a}.tsv"
         if not hp.exists(): bad.append(f"{a}: no HEAD pk output ({hp}; run pre with this --work)"); continue
         hneq = {l.split("\t")[2] for l in hp.read_text().splitlines() if l.startswith("NEQ")}
+        # R524-1: copies the new object gained over HEAD's (by symbol). A gained copy that is not EQ and reads reach y is a hold;
+        # leafref n / reach n gained copies (NOADDR included) may land and are listed as notes
+        hsyms = {l.split("\t")[9] for l in hp.read_text().splitlines() if l.count("\t") >= 9 and not l.startswith("#")}
+        for l in t.splitlines():
+            f = l.split("\t")
+            if l.startswith("#") or len(f) < 10 or f[9] in hsyms: continue
+            if f[0] != "EQ" and (f[8] == "y" or f[7] == "y"): bad.append(f"{a}: gained copy, not EQ, reachable (R524-1): {l}")
+            elif f[0] != "EQ": rep.note(f"{a}: gained copy, not EQ, leafref n / reach n (R524-1, may land): {l}")
         for l in t.splitlines():
             if not l.startswith("NEQ"): continue
             f = l.split("\t")
+            if len(f) > 9 and f[9] not in hsyms: continue      # gained: handled above
             if len(f) > 7 and f[7] == "y": bad.append(f"{a}: leaf-referenced NEQ {l}")
             elif f[2] in hneq: debt.append(f"{a}: reach-only NEQ, also NEQ in HEAD (debt): {l}")
             else: bad.append(f"{a}: reach-only NEQ that HEAD's object does not have: {l}")
