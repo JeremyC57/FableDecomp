@@ -786,5 +786,6 @@ date	account	item	kind	status	note
 2026-11-30	A	NF544 naming below CF: NF541 unprobed screen passes, the GetTimeToBlendIn unit, P5a rows onto existing headers	naming	done	agent NF544
 2026-11-30	A	NF545 naming at CF and above: P5a class moves from the NF542 screen, header-taking drops, other-definer units, F543-4 / F543-5	naming	done	agent NF545
 2026-11-30	A	NF546 naming below CF: P5a rows onto existing headers from the NF544 screen, NF544 item-1 ports	naming	done	agent NF546
-2026-11-30	A	NF547 naming at CF and above: NF545 leads with their definers, the CStringParser elimination row, the rest of the NF545 screen, other-definer units	naming	claimed	agent NF547
+2026-11-30	A	NF547 naming at CF and above: NF545 leads with their definers, the CStringParser elimination row, the rest of the NF545 screen, other-definer units	naming	done	agent NF547
 2026-11-30	A	NF548 naming below CF: the rest of the NF546 screen, the F544-13 unit, NF544 item-1 ports	naming	claimed	agent NF548
+2026-11-30	A	NF549 naming at CF and above: the CHandleBasedMemoryPool Option S unit, the remaining CTCPerceiveThing setters, unprobed CSurface and self-only rows	naming	claimed	agent NF549

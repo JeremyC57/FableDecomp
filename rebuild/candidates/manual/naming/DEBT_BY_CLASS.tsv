@@ -534,3 +534,4 @@ CTCHeroRangedAttacks	0x00789B00 0x00789C90	row-local view	NF545	CHeroCombatDefCa
 CCreatureAction (NF546 P1)	42 pairs	unapplied slot pairs	NF546-1 / RHP25-5	pending/2026-11-30_nf546_handback/batches/P1/DERIVED_UNAPPLIED_SLOT_PAIRS.tsv: 13 base-vftable-only pairs (left to the base witness), 29 ??_E or non-self spellings at rtti_identified targets
 (self_symbols)	0x008B8CB0 0x008CDD40 0x008F2FB0	missing self line	NF546-1	landed rows with a // Leaf: line but no rebuild/oracles/self_symbols.tsv line; add them (address, leaf, grade, leaf) in a repair commit
 CCreatureAction (NF546 P1)	24 rows	self-contained HEAD tests	RHP30-2	kept
+CRenderManagerCore	0x00A0ABE0 0x00A0ACA0	link lines	NF545-2	pick-any AttachTextureToStage EQ at 0x009A0CF0; adds 0 by symbol (41 landed objects already define it)

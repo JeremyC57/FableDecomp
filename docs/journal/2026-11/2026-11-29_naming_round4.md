@@ -1038,3 +1038,8 @@ three of them target landed rows with no self_symbols line (0x008B8CB0 / 0x008CD
 rtti-vtables-full, the PDB sets and the table. The re-witness derived 42 more pairs; all stay unapplied (13 base-vftable-only,
 29 ??_E or non-self spellings), listed in the pending copy. Held: 0x00868500 (F546-1), 0x0066A880 (F546-7); F546-2..6 / -8 are header
 or prelude work. Both halves remain unexhausted (NF545 16, NF546 30); NF547 / NF548 continue them.
+
+**NF547 landed** (2026-11-30, NF547-1 / NF547-2): 15 rows; agree_pdb 32,408 -> 32,422 (14 moves). The first land_all run stopped at pre
+because the claim was still "claimed" (nothing landed). NF547 departures: base and tracker jobs started with a shell `&` (each ran alone);
+one `rmdir` on an empty directory in its own folder; a patch to its copy of hptools/mkinc.py so it never unlinks; its own tracker diff
+deleted by mistake and regenerated. NF549's brief now names run_in_background and counts rmdir as rm.

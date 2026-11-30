@@ -1667,3 +1667,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
       - the table binds no other spelling to that address.
     - The missing self lines are a separate repair (FOLLOWUP).
     - The 13 pairs that sit only in a base vftable and the 6 `??_E` pairs are not added; they are DEBT.
+- **NF547 / NF548 (2026-11-30; coordinator via the advisor):**
+  - **NF547-2: accepted; U1 lands.** NF540-3's test is the owner's leaf staying raw-equal while its object changes only strong ->
+    pick-any for those symbols. The owner's qualifier follows the bytes:
+    - `__declspec(noinline) inline` where retail called the body out of line;
+    - plain `inline` where retail inlined it. 0x00744ED0 OnCreate stays 157 bytes raw-equal.
+    The landing's own pk reads both copies EQ at 0x00744500 / 0x00744540 (NF539-2).
+  - **NF547-1: held this round; routed as an Option S unit.** One retail .obj slice is one TU (GOTCHAS 528 / 529).
+    - The owner 0x00A02DF0 PartialDefragment holds all four bodies strong, in retail address order, on `engine/CHandleBasedMemoryPool.h`.
+    - The three addresses become thin rows.
+    - To land, it must show the owner's leaf raw-equal, each body EQ at its own address, and a link that adds 0.
+    - "PartialDefragment unchanged, rows thin" is refused: no object would define the thin rows' PDB selves.
+    - If no owner form is raw-equal, it becomes a design item beside P7's.
+  - **NF548:** no ruling needed.
+    - F1 (F544-13) is one unit per class: each definer with its vftable emitters.
+    - Its Option S thin includers 0x00AAB6E0 / 0x00AC1E90 change only through the include. The coordinator regrades them by hand
+      before the commit (vland, pk `--leaf` against HEAD's, slot witness), since land_check covers only `rows.txt`.
