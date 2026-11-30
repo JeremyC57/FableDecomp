@@ -50,6 +50,13 @@ protected:
     void UpdateOpenStatusTriggerTypeScript();                            // 0x007310C0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCDOOR_HP31_DECLS
+    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x00730580 / 0x00731170): the CTCBase overrides of slots 4 and 1 of the
+    // retail vtable 0x01266DE4 (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb ?OnCreate@CTCDoor@@UAEXXZ
+    // and ?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z (both public). Declarations only: no layout change, no new slot.
+    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x00731170
+    virtual void OnCreate();                                             //  4 0x00730580
+#endif
     long                     Jammed;                                     // +0x0c
     bool                     CurrentOpen;                                // +0x10
     bool                     OldOpen;                                    // +0x11

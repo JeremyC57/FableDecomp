@@ -16,6 +16,13 @@ public:
     CMenuEntry(long);
     CMenuEntry(const CMenuEntry&);
     virtual ~CMenuEntry();
+#ifdef FABLE_RETAIL_CMENUENTRY_HP31_DECLS
+    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x0053D130 / 0x0053D140): the CClickable overrides of slots 146 / 149 of the
+    // retail vtable 0x0124662C (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb
+    // ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ / ?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ (public). Declarations only.
+    virtual void OnLeftClicked();                                   // slot 146, 0x0053D130
+    virtual void OnRightUnclicked();                                // slot 149, 0x0053D140
+#endif
 #ifdef FABLE_RETAIL_CMENUENTRY_VSLOTS
 // agentFAM04 (2026-11-11): retail CComponent override missing here (vtable 0x0124662C slot 64, Ego_r / FableWin ?RemoveChild@CMenuEntry@NUISystem@@UAEXK@Z). Declaration only.
 public:
@@ -87,5 +94,5 @@ protected:
     std::list<CCountedPointer<CAction> >* PActionsOnVisible;        // +0x1b8
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CMenuEntry) == 0x1bc);
+FABLE_STATIC_ASSERT_AT(90, sizeof(NUISystem::CMenuEntry) == 0x1bc);
 #endif

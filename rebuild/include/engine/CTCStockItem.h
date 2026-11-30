@@ -36,6 +36,9 @@ FABLE_STATIC_ASSERT(sizeof(CTCStockItem)==28);
 // `mov cl,[eax+0Ch] ; test cl,cl`, 0x006ACAA6). Ego_r.pdb member names; Price / PrimHandle kept opaque.
 #include "engine/CTCBase.h"
 #include "engine/ETCInterfaceType.h"
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
+class CTCShop;
+#endif
 class CTCStockItem : public CTCBase {
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_STOCK_ITEM; }
@@ -45,6 +48,19 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CTCSTOCKITEM_SETASFORSALE
     void SetAsForSale(bool for_sale) { ForSale = for_sale; }    // ?SetAsForSale@CTCStockItem@@QAEX_N@Z (inline)
+#endif
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
+    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x007F4E80 / 0x007F4ED0 / 0x007F5050): the CTCBase overrides of slots 4, 6
+    // and 1 of the retail vtable 0x01240C1C (rtti-vtables-full: each address in that one slot only) and the public const GetShopTC
+    // 0x007F4FC0 (the landed row's self), Ego_r.pdb / FableWin.pdb ?OnCreate@CTCStockItem@@UAEXXZ, ?OnInitialActivate@CTCStockItem@@UAEXXZ,
+    // ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ and the protected ?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z.
+    // Declarations only: no layout change, no new slot.
+    virtual void OnCreate();                                             //  4 0x007F4E80
+    virtual void OnInitialActivate();                                    //  6 0x007F5050
+    CTCShop* GetShopTC() const;                                          // 0x007F4FC0
+protected:
+    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007F4ED0
+public:
 #endif
 private:
     bool          ForSale;                                   // +0x0c

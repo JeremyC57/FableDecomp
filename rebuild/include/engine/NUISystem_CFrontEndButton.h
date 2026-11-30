@@ -18,6 +18,14 @@ public:
     CFrontEndButton(const CFrontEndButton&);
     virtual ~CFrontEndButton();
     void GetDataFromDef();
+#ifdef FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
+    // Add-only opt-in (header agent HP31, 2026-11-30, row 0x0054DB40): the CClickable override of slot 149 of the retail vtable
+    // 0x01249554 (rtti-vtables-full: that one slot only), Ego_r.pdb / FableWin.pdb ?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ
+    // (protected). Declaration only.
+protected:
+    virtual void OnRightUnclicked();                                // slot 149, 0x0054DB40
+public:
+#endif
 #ifdef FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
     // Retail opt-in (chunk 849, row 0x0041D21B NUISystem::CManager::CreateComponent: `push 0x1b4 ; call operator new` before the
     // constructor 0x0054E0B0): the Ego_r.pdb data members (struct_layouts_egor.tsv) 0x30 lower in retail (STLport 4.6 container sizes),
@@ -31,6 +39,6 @@ protected:
 };
 }
 #ifdef FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CFrontEndButton) == 0x1b4);
+FABLE_STATIC_ASSERT_AT(34, sizeof(NUISystem::CFrontEndButton) == 0x1b4);
 #endif
 #endif

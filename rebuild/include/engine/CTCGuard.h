@@ -23,6 +23,11 @@ class COpinionDeed;
 // Declared callable interface only; no instance is constructed or sized by this row.
 class CTCGuard:public CTCBase {public:
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_GUARD;}
+#ifdef FABLE_RETAIL_CTCGUARD_HP31_DECLS
+ // Add-only opt-in (header agent HP31, 2026-11-30, row 0x007B5010): the CTCBase override of slot 8 of the retail vtable 0x0126D80C
+ // (rtti-vtables-full: that one slot only), FableWin.pdb ?HasFrameUpdate@CTCGuard@@UBE_NXZ (one PDB set: used as proven). Declaration only.
+ virtual bool HasFrameUpdate() const; // slot 8, 0x007B5010
+#endif
 #ifdef FABLE_RETAIL_GUARD_BRIBE_FIXTURE_PASS27
     CTCGuard(CThing&);
 #endif

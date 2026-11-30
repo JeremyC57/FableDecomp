@@ -65,6 +65,14 @@ enum EThemePaintType { THEME_PAINT_ENGINE = 0, THEME_PAINT_ATMOS = 1 };
 // (ghidra_out/rtti_bases.tsv); every Ego_r.pdb data member in order (struct_layouts_egor.tsv), composites without a shared header
 // opaque at retail STLport sizes; sizeof 0x1D40.
 class CMap:public CIDrawMap,public CBaseClassNonCopyable {
+#ifdef FABLE_RETAIL_CMAP_HP31_DECLS
+    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x00827850 / 0x00827860): the CIDrawMap overrides of slots 1 and 2 of CMap's
+    // retail vtable 0x0127252C (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb
+    // ?DrawGetHeightMapSizeX@CMap@@UBEJXZ / ?DrawGetHeightMapSizeY@CMap@@UBEJXZ (public). Declarations only: no layout change, no new slot.
+public:
+    virtual long DrawGetHeightMapSizeX() const;                          // 1 0x00827850
+    virtual long DrawGetHeightMapSizeY() const;                          // 2 0x00827860
+#endif
 protected:
 #ifdef FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
     boost::scoped_ptr<CCachedVolumes> CachedVolumes;

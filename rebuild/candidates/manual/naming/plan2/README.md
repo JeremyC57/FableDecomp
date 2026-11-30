@@ -57,3 +57,7 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
 - **What it freed:** 1 of the 118 T3-screened port_onto_header targets (NF525's screen plus NF527's 7).
   - So the other 267 stale-candidate lines (debt, pick-any, cluster, identity kinds) are not worth a per-line read now.
   - A T3 line that reappears as a binder is reopened.
+
+## Owner override (2026-11-30)
+- Two naming agents at all times. Header rounds (package H) run only when the owner asks. HEADER_QUEUE items wait until then. A naming
+  agent that finds a needed header change writes it to FOLLOWUPS, and the coordinator queues it.
