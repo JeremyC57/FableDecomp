@@ -1008,3 +1008,10 @@ counts as the listed call-target kind when the retail caller is proven; it showe
 proposed Swap (a correction note sits in NF539's pending copy). NF542's screen (275 rows, 233 header-test passes, a planted control that
 flips 174 of 176) is the pool NF543 works from. Departures recorded for NF542: one refused command containing `rm`, one `cp` naming
 /dev/null, an unquoted heredoc. NF543 started.
+
+**NF541 landed** (2026-11-30, NF541-1..3): 27 rows; agree_pdb 32,306 -> 32,329 (23 moves). The particle-emitter resize unit held since
+NF536 lands: its object defines the two-argument STLport resize, EQ at 0x00656F6D. NF541's header-tested screen ported 21 of 23 probes, so
+the below-`CF` half is not exhausted (the 40-row screen line is withdrawn for the owner's stop rule); NF544 continues it with P5a rows onto
+existing headers. The coordinator now writes the landing marker by hand before pre-landing edits (NF541 caught NF542's descriptive edit
+with no marker). NF541's P6 payload was over the screen's 400 KB limit, so P6 landed as three runs. Departures recorded for NF541: a
+queued `rm -f` stopped before it ran, `sleep 0`, a shell `&`.
