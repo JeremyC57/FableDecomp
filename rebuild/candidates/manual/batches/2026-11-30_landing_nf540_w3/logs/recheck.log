@@ -1,0 +1,18 @@
+addr       parity           behav  name
+005502e0   WARN RELOC_CONFLICT: ??0C3DAnimationBlendState@@QAE@XZ -> 004c2dd0 here, 00c59ba0 in landed 00c72600
+005502e0   RELOCATION_MATCH PASS   Draw
+00550a70   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE C3DAnimationInterpolator (engine/C3DAnimationInterpolator.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00550a70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DAnimatingMesh (engine/CEnginePrimitive2DAnimatingMesh.h)
+00550a70   RELOCATION_MATCH PASS   CEnginePrimitive2DAnimatingMesh
+
+WINS: 2
+  005502e0 RELOCATION_MATCH NUISystem::CMesh::?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  00550a70 RELOCATION_MATCH CEnginePrimitive2DAnimatingMesh::??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z

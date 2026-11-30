@@ -1,0 +1,11 @@
+graded False ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXUCCountedPointer_00be03a0@@@Z -> ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXV?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z
+leaf_raw_equal True leaf_masked_equal True 90 90
+DEF ??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ - -> pickany/code
+DEF ??1CCountedPointer_00be03a0@@QAE@XZ pickany/code -> -
+DEF ??4?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEAAV0@ABV0@@Z - -> pickany/code
+DEF ??4CCountedPointer_00be03a0@@QAEAAU0@ABU0@@Z pickany/code -> -
+DEF ?Release@CCountedPointer_00be03a0@@QAEXXZ pickany/code -> -
+DEF ?ReleaseData@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXXZ - -> pickany/code
+DEF ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXUCCountedPointer_00be03a0@@@Z strong/code -> -
+DEF ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXV?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z - -> strong/code
+DEF ?ShareData@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@PAVCCPPointerInfo@@@Z - -> pickany/code

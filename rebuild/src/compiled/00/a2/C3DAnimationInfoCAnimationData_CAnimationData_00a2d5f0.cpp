@@ -1,4 +1,9 @@
 // C3DAnimationInfo::CAnimationData::CAnimationData(unsigned long size) -- base CResource(), own vtable, an empty retail map, four zeroed members, the size
+// Leaf: ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z
+// Naming (NF540, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z (the argument is the owning const C3DAnimationInfo*,
+//   stored in AnimInfo +0x38), the spelling the landed 0x00A26730 binds here; engine/C3DAnimationInfo.h declares
+//   `CAnimationData(const C3DAnimationInfo*);` with `const C3DAnimationInfo* AnimInfo;`. The row-local model is respelled (the parameter
+//   and the +0x38 member typed as the header has them; same size and offset). Was ??0CAnimationData@C3DAnimationInfo@@QAE@K@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2D5F0, length 66 bytes.
 // Callees: CResource::CResource @ 0x009FBEC0, malloc @ 0x00BFEA0E (the map's 0x1c-byte head node).
 // This class's vtable is 0x0129CE50 (rtti-vtables.tsv: C3DAnimationInfo::CAnimationData).
@@ -45,16 +50,16 @@ class C3DAnimationInfo { public:
         CRetailTree_node0x1c m_tracks;      // +0x1c {head, size}
         unsigned char        _pad[4];       // +0x24 (map comparator/allocator slot, untouched)
         SAnimationBuffers    m_buffers;     // +0x28
-        unsigned long        m_size;        // +0x38
+        const C3DAnimationInfo* AnimInfo;   // +0x38
         virtual void v00();
-        CAnimationData(unsigned long size);
+        CAnimationData(const C3DAnimationInfo* anim_info);
     };
 };
 
-C3DAnimationInfo::CAnimationData::CAnimationData(unsigned long size)
+C3DAnimationInfo::CAnimationData::CAnimationData(const C3DAnimationInfo* anim_info)
     : CResource()
     , m_tracks()
     , m_buffers()
 {
-    m_size = size;
+    AnimInfo = anim_info;
 }

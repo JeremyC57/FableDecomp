@@ -1,0 +1,124 @@
+== HEAD CEnginePrimitive2DAnimatingMesh
+         0 | struct CEnginePrimitive2DAnimatingMesh
+         0 |   class CEnginePrimitive (base)
+         0 |     long Type
+         4 |     long InterpolationSet
+         8 |     class CEnginePrimitiveThemeChannelDesc ThemeChannelDesc
+         8 |       unsigned char ChannelIndex0
+         9 |       unsigned char ChannelIndex1
+        10 |       unsigned char ChannelBlendFactor
+        11 |       unsigned char Pad
+        12 |   class C2DBoxF ClipBox
+        12 |     float TLX
+        16 |     float TLY
+        20 |     float BRX
+        24 |     float BRY
+        28 |   unsigned long MeshIndex
+        32 |   unsigned char Alpha
+        36 |   class C3DOrientationInterpolator Orientation
+        36 |     class CBaseClass (primary base)
+        36 |       (CBaseClass vftable pointer)
+        40 |     class CRightHandedSet StartOrientation
+        40 |       class C3DVector Up
+        40 |         float X
+        44 |         float Y
+        48 |         float Z
+        52 |       class C3DVector Forward
+        52 |         float X
+        56 |         float Y
+        60 |         float Z
+        64 |     class CRightHandedSet EndOrientation
+        64 |       class C3DVector Up
+        64 |         float X
+        68 |         float Y
+        72 |         float Z
+        76 |       class C3DVector Forward
+        76 |         float X
+        80 |         float Y
+        84 |         float Z
+        88 |   class C3DAnimationInterpolator Anim
+        88 |     class CBaseClass (primary base)
+        88 |       (CBaseClass vftable pointer)
+        92 |     class C3DAnimationBlendState StartState
+        92 |       class CBaseClass (primary base)
+        92 |         (CBaseClass vftable pointer)
+        96 |       CAnimationResource * Animation
+       100 |     class C3DAnimationBlendState EndState
+       100 |       class CBaseClass (primary base)
+       100 |         (CBaseClass vftable pointer)
+       104 |       CAnimationResource * Animation
+       108 |   class C3DBoundingSphere BoundingSphere
+       108 |     float X
+       112 |     float Y
+       116 |     float Z
+       120 |     float Radius
+       124 |   struct CMeshTint TintColour
+       124 |     unsigned char B
+       125 |     unsigned char G
+       126 |     unsigned char R
+       127 |     unsigned char A
+           | [sizeof=128, align=4,
+           |  nvsize=128, nvalign=4]
+
+== NEW
+         0 | struct CEnginePrimitive2DAnimatingMesh
+         0 |   class CEnginePrimitive (base)
+         0 |     long Type
+         4 |     long InterpolationSet
+         8 |     class CEnginePrimitiveThemeChannelDesc ThemeChannelDesc
+         8 |       unsigned char ChannelIndex0
+         9 |       unsigned char ChannelIndex1
+        10 |       unsigned char ChannelBlendFactor
+        11 |       unsigned char Pad
+        12 |   class C2DBoxF ClipBox
+        12 |     float TLX
+        16 |     float TLY
+        20 |     float BRX
+        24 |     float BRY
+        28 |   unsigned long MeshIndex
+        32 |   unsigned char Alpha
+        36 |   class C3DOrientationInterpolator Orientation
+        36 |     class CBaseClass (primary base)
+        36 |       (CBaseClass vftable pointer)
+        40 |     class CRightHandedSet StartOrientation
+        40 |       class C3DVector Up
+        40 |         float X
+        44 |         float Y
+        48 |         float Z
+        52 |       class C3DVector Forward
+        52 |         float X
+        56 |         float Y
+        60 |         float Z
+        64 |     class CRightHandedSet EndOrientation
+        64 |       class C3DVector Up
+        64 |         float X
+        68 |         float Y
+        72 |         float Z
+        76 |       class C3DVector Forward
+        76 |         float X
+        80 |         float Y
+        84 |         float Z
+        88 |   class C3DAnimationInterpolator Anim
+        88 |     class CBaseClass (primary base)
+        88 |       (CBaseClass vftable pointer)
+        92 |     class C3DAnimationBlendState StartState
+        92 |       class CBaseClass (primary base)
+        92 |         (CBaseClass vftable pointer)
+        96 |       CAnimationResource * Animation
+       100 |     class C3DAnimationBlendState EndState
+       100 |       class CBaseClass (primary base)
+       100 |         (CBaseClass vftable pointer)
+       104 |       CAnimationResource * Animation
+       108 |   class C3DBoundingSphere BoundingSphere
+       108 |     float X
+       112 |     float Y
+       116 |     float Z
+       120 |     float Radius
+       124 |   struct CMeshTint TintColour
+       124 |     unsigned char B
+       125 |     unsigned char G
+       126 |     unsigned char R
+       127 |     unsigned char A
+           | [sizeof=128, align=4,
+           |  nvsize=128, nvalign=4]
+

@@ -1,0 +1,10 @@
+006e8730	SAME	CCombatManager	36	36	
+00a3c310	SAME	C3DAnimationBlendState	8	8	
+00a9f0d0	SAME	C3DAnimationManager	8	8	
+0091d820	SAME	CAIStateGroup_EnemyCreatureBase	28	28	
+0095a890	SAME	CAIStateGroup_HoverHornetQueen	104	104	
+009eb690	SAME	CConsole	68	68	
+009eb8e0	SAME	CConsole	68	68	
+00be03a0	DIFF	CEngineStaticMapFileBlockManager	8	8	
+009b05f0	SAME	CDefinitionManager	192	192	
+00a2d5f0	DIFF	C3DAnimationInfo::CAnimationData	60	60	

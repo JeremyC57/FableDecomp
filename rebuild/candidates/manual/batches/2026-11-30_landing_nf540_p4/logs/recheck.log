@@ -1,0 +1,52 @@
+addr       parity           behav  name
+006e8730   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e8730   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006e8730   RELOCATION_MATCH PASS   PickBestSequenceFromIndexList
+0091d820   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0091d820   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+0091d820   RELOCATION_MATCH PASS   Initialise
+0095a890   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+0095a890   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverHornetQueen (engine/CAIStateGroup_HoverHornetQueen.h)
+0095a890   RELOCATION_MATCH PASS   Initialise
+009eb690   WARN SHARED_HEADER_AVAILABLE CGenericVar (engine/CGenericVar.h)
+009eb690   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009eb690   RELOCATION_MATCH PASS   ConsoleCommandList
+009eb8e0   WARN SHARED_HEADER_AVAILABLE CGenericVar (engine/CGenericVar.h)
+009eb8e0   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009eb8e0   RELOCATION_MATCH PASS   ConsoleVariableList
+00a2d5f0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a2d5f0   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+00a2d5f0   RELOCATION_MATCH PASS   CAnimationData
+00a3c310   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00a3c310   WARN RELOC_NAME: ?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z -> 00a3d380 labelled 'std::vector::push_back'
+00a3c310   RELOCATION_MATCH PASS   AddCombinationBlend
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE CLipSyncPhoneme (engine/CLipSyncPhoneme.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE CLipSyncFrameData (engine/CLipSyncFrameData.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE C3DAnimationState (engine/C3DAnimationState.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE C3DAnimationStateAlpha (engine/C3DAnimationStateAlpha.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE C3DAnimationManager (engine/C3DAnimationManager.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a9f0d0   RELOCATION_MATCH PASS   AddLipSyncAnimation
+00be03a0   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00be03a0   RELOCATION_MATCH PASS   SetBankFileEntry
+
+WINS: 9
+  006e8730 RELOCATION_MATCH CCombatManager::?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z
+  0091d820 RELOCATION_MATCH CAIStateGroup_EnemyCreatureBase::?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  0095a890 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?Initialise@CAIStateGroup_HoverHornetQueen@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  009eb690 RELOCATION_MATCH CConsole::?ConsoleCommandList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  009eb8e0 RELOCATION_MATCH CConsole::?ConsoleVariableList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00a2d5f0 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z
+  00a3c310 RELOCATION_MATCH C3DAnimationBlendState::?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z
+  00a9f0d0 RELOCATION_MATCH C3DAnimationManager::?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z
+  00be03a0 RELOCATION_MATCH CEngineStaticMapFileBlockManager::?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXV?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z

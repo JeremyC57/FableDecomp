@@ -1,0 +1,36 @@
+009b05f0 CDefinitionManager::CheckDependencies RELOCATION_MATCH
+OK   00997620 +58    agree_pdb        ?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z
+FAIL 00999c50 +f5    split_fixable    ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z   [landed: ?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z]
+FAIL 00999cb0 +1a7   split_fixable    ?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z   [landed: ?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z]
+OK   0099aed0 +2c    split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099b2c0 +120   agree_pdb        ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+OK   0099b510 +1bc   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099be70 +74    agree_pdb        ??H@YI?AVCWideString@@ABV0@0@Z
+DEBT 0099bf30 +8a    agree_unverified ??H@YI?AVCWideString@@ABV0@PBG@Z
+OK   0099eae0 +180   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ec30 +131   split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+OK   0099ed10 +127   split_fixable    ?GetAsLowerCase@CCharString@@QBE?AV1@XZ   [landed: ?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ,?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ]
+OK   009b05f0 self   agree_pdb        ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+FAIL 009b71b0 +173   split_unknown    ?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z   [landed: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXPAU?$pair@VCCharString@@K@2@ABU32@ABU__false_type@2@I_N@Z,?_M_insert_overflow@?$vector@U?$pa]
+FAIL 009b8ef0 +1e5   split_unknown    ?SortFileChecksums@@YIXPAUCFileChecksum@@0UCKeyPairCompareLess@@@Z   [landed: ??$sort@PAU?$pair@VCCharString@@K@std@@V?$CKeyPairCompareLess@VCCharString@@K@@@std@@YIXPAU?$pair@VCCharString@@K@0@0V?$CKeyPairCompareLess@VCCharString@@K@@@Z,]
+OK   00a60c90 +aa    agree_pdb        ??0CChecksumCacheFile@@QAE@J@Z
+OK   00a60ce0 +290   agree_pdb        ??1CChecksumCacheFile@@QAE@XZ
+OK   00a60d40 +b8    agree_pdb        ?Open@CChecksumCacheFile@@QAEXABVCWideString@@@Z
+OK   00a60fb0 +10b   agree_pdb        ?GetChecksum@CChecksumCacheFile@@QAEKABVCWideString@@@Z
+OK   00bfea14 +284   agree_std        _free
+OK   0129a168 +234   split_fixable    ?CRC32TAB@@3QBKB   [landed: ?g_CRCTable@@3PAKA]
+DEBT 0138e189 +17    split_unknown    ?g_bCheckDefDependencies@@3_NA   [landed: ?g_bDefsCompiling@@3_NA]
+FAIL RELOC_NAME: ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z -> 00999c50 labelled 'CAFile::StartFileScan'
+FAIL RELOC_NAME: ?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z -> 009b71b0 labelled 'std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>>::_M_insert_overflow'
+FAIL RELOC_NAME: ?SortFileChecksums@@YIXPAUCFileChecksum@@0UCKeyPairCompareLess@@@Z -> 009b8ef0 labelled '_global::Sort_SElement8_009b8ef0'
+FAIL SHARED_HEADER_AVAILABLE (row) CAFile: #include "engine/CAFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChecksumCacheFile: #include "engine/CChecksumCacheFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileScanState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SScalarTag: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileChecksum: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CKeyPairCompareLess: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileChecksumMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

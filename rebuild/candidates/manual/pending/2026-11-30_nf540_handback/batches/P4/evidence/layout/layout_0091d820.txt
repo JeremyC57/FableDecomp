@@ -1,0 +1,18 @@
+== HEAD CAIStateGroup_EnemyCreatureBase
+         0 | struct CAIStateGroup_EnemyCreatureBase
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     unsigned char[16] _pad
+        20 |   unsigned char[8] PTargetThing
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | struct CAIStateGroup_EnemyCreatureBase
+         0 |   class CAIStateGroupBase (primary base)
+         0 |     (CAIStateGroupBase vftable pointer)
+         4 |     unsigned char[16] _pad
+        20 |   unsigned char[8] PTargetThing
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

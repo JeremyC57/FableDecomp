@@ -1,0 +1,11 @@
+005502e0	D	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+005502e0	U	??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ
+00550a00	D	??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ
+00550a70	D	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@JEVCRGBColour@@@Z
+005bc1b0	U	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+005bc216	U	??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ
+0064e978	D	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+0064e978	D	??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ
+00b50c80	D	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z
+00bb6b50	D	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+00bb6b50	U	?FindRef_CEngineWeatherRenderer_AddWeatherMask_0@@YAPAXXZ

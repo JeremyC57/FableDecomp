@@ -1,0 +1,14 @@
+== HEAD C3DAnimationManager
+         0 | class C3DAnimationManager
+         0 |   (C3DAnimationManager vftable pointer)
+         4 |   CAnimationBank * Bank
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class C3DAnimationManager
+         0 |   (C3DAnimationManager vftable pointer)
+         4 |   CAnimationBank * Bank
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

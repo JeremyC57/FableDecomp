@@ -1,0 +1,1 @@
+007634e0	NF540 I1 (item 1, F538-1; NF532-1 / NF538-2): row-carried inline ~CShape so the TU's pick-any ??_GCShape reads EQ 63 B at 0x00764FC0 (was NEQ 30 B); self unchanged

@@ -8,8 +8,13 @@
 //   RegisteredConsoleInputs, inline CCharString::operator==(const char*) (null-block arm `strcmp(text, "") == 0`),
 //   the type temporary destroyed before the branch, the input's Name (+4) sent to the user.
 // Layout: retail CConsole RegisteredConsoleInputs header +0x40 (as the landed 0x009EB590 / 0x009EB430).
-// Leaf: ?ConsoleVariableList@CConsole@@SIXAAV1@ABU?$vector@VCGenericVar@@@std@@@Z
+// Leaf: ?ConsoleVariableList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+// Naming (NF540, 2026-11-30): Ego_r.pdb / FableWin.pdb ?ConsoleVariableList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (the parameter is the
+//   allocator-qualified STLport std::vector<CGenericVar>), the spelling the landed 0x009ED190 binds here (engine/CConsole.h declares
+//   neither member: NF533-1, row-local respell). The local allocator-less `std::vector` struct stand-in is replaced by stlport/fable_containers.h (the parameter is unused).
+//   Was ?ConsoleVariableList@CConsole@@SIXAAV1@ABU?$vector@VCGenericVar@@@std@@@Z.
 #include "fable_compiler.h"
+#include "stlport/fable_containers.h"
 extern "C" int __cdecl strcmp(const char* a, const char* b);
 #pragma intrinsic(strcmp)
 
@@ -49,7 +54,6 @@ class CGenericVar { public:                                // PDB 0x1c bytes
     bool          ValBool;
     float         ValFloat;
 };
-namespace std { template <class T> struct vector { T* _M_start; T* _M_finish; T* _M_end_of_storage; }; }
 
 class CConsoleInputBase { public:
     virtual ~CConsoleInputBase();

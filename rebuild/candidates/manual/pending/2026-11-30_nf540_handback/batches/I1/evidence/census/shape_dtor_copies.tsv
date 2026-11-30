@@ -1,0 +1,11 @@
+00761f40	EQ	EQ	00764f70	a2,b,c,o	pickany	43	43	n	n	??1CShape@NShape@@UAE@XZ
+00761f40	EQ	EQ	00764fc0	o	pickany	63	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+00764f70	EQ	EQ	00764fc0	o	pickany	63	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+00765080	EQ	EQ	00764f70	b,c,o	pickany	43	43	n	n	??1CShape@NShape@@UAE@XZ
+00765080	EQ	EQ	00764fc0	o	pickany	63	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+00765370	EQ	EQ	00764f70	b,c,o	pickany	43	43	n	n	??1CShape@NShape@@UAE@XZ
+00765370	EQ	EQ	00764fc0	o	pickany	63	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+00765370	EQ	EQ	00765080	o	pickany	63	63	n	n	??_GCClosedShapeBase@NShape@@UAEPAXI@Z
+007634e0	NEQ	NEQ	00764fc0	o	pickany	30	63	n	n	??_GCShape@NShape@@UAEPAXI@Z
+007634e0	NEQ	NEQ	00765080	o	pickany	30	63	n	n	??_GCClosedShapeBase@NShape@@UAEPAXI@Z
+007634e0	NEQ	NEQ	00765370	o	pickany	30	63	n	n	??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z

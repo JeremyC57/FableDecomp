@@ -1,0 +1,6 @@
+NF540 W3 tracker expectation (written before the run):
+- 0x00B50C80 split_fixable -> agree_pdb (old J self gone; 0x00BB6B50 binds the K spelling).
+- 0x00550A70 split_fixable -> agree_pdb (old JE self gone; 0x005BC1B0 binds the W4E spelling).
+- 0x00BB6B50 rtti_identified -> agree_pdb (self becomes the Ego_r / FableWin W4ERenderPassType spelling; no binder).
+- 0x005502E0 agree_pdb stays.
+- agree_pdb +3 (32,256 -> 32,259); 0 NEW_SPLIT.

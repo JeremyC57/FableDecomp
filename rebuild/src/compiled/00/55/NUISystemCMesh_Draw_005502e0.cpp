@@ -88,7 +88,14 @@ CEnginePrimitive2DStaticMesh::CEnginePrimitive2DStaticMesh(unsigned __int64 uid,
 {
 }
 
-CEnginePrimitive2DAnimatingMesh::CEnginePrimitive2DAnimatingMesh(unsigned __int64 uid, unsigned long mesh_index, const C3DAnimationBlendState& anim,
+// NF540 (F538-3; the NF535-1 / NF537-3 pick-any form): this TU defined the CEnginePrimitive2DAnimatingMesh constructor 0x00550A70 strongly,
+//   which the 0x00550A70 row's respelled self would duplicate. It is now defined `inline` and kept out of line (a pick-any COMDAT that
+//   reads EQ at 0x00550A70; 0x0064E978 emits one too). That retail compiled it inline is not proven (DEBT); a declaration-only form
+//   moves this leaf (1300 v 1288 bytes), so the body stays visible.
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+inline CEnginePrimitive2DAnimatingMesh::CEnginePrimitive2DAnimatingMesh(unsigned __int64 uid, unsigned long mesh_index, const C3DAnimationBlendState& anim,
     const C2DBoxF& clip_box, const C3DBoundingSphere& bounding_sphere, const C3DOrientationInterpolator& orient,
     EEngineInterpolationSet interp_set, unsigned char alpha, CRGBColour tint_colour)
     : CEnginePrimitive(ENGINE_PRIMITIVE_2D_ANIMATING_MESH, uid, interp_set), ClipBox(clip_box), MeshIndex(mesh_index),

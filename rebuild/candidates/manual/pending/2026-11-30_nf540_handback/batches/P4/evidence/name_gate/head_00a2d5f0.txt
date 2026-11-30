@@ -1,0 +1,12 @@
+00a2d5f0 C3DAnimationInfo::CAnimationData::CAnimationData RELOCATION_MATCH
+OK   009fbec0 +5     split_fixable    ??0CResource@@QAE@XZ   [landed: ??0CResourceNative@@QAE@XZ]
+FAIL 00a2d5f0 self   split_fixable    ??0CAnimationData@C3DAnimationInfo@@QAE@K@Z   [landed: ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z]
+OK   00bfea0e +17    agree_std        _malloc
+OK   0129ce50 +b     agree_pdb        ??_7CAnimationData@C3DAnimationInfo@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CResource: #include "engine/CResource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationInfo: #include "engine/C3DAnimationInfo.h"
+FAIL LOCAL_CLASS CRetailTree_node0x1c: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SAnimationBuffers: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAnimationData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

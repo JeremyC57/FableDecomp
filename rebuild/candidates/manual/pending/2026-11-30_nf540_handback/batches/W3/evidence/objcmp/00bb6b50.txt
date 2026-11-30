@@ -1,0 +1,7 @@
+graded False ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z -> ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+leaf_raw_equal True leaf_masked_equal True 136 136
+DEF ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z strong/code -> pickany/code
+DEF ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z strong/code -> -
+DEF ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z - -> strong/code
+UND ?FindRef_CEngineWeatherRenderer_AddWeatherMask_0@@YAPAXXZ head -
+BODY_DIFF ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z 8 59

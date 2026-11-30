@@ -1,0 +1,4 @@
+# leaf ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCParticleEmitter@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCParticleEmitter@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??_G?$CIntelligentPointer@VCParticleEmitter@@@@UAEPAXI@Z

@@ -1,0 +1,28 @@
+graded False ??0CDrawHealth@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z -> ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 107 107
+DEF ??$_Destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0@Z - -> pickany/code
+DEF ??$_Destroy@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z - -> pickany/code
+DEF ??$__destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@1@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z - -> pickany/code
+DEF ??0?$_Vector_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@1@@Z - -> pickany/code
+DEF ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - -> strong/code
+DEF ??0CDrawHealth@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z strong/code -> -
+DEF ??0CRetailEmitterVector@NPlayerGui@@QAE@XZ pickany/code -> -
+DEF ??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ?deallocate@?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@I@Z - -> pickany/code
+UND ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z - new
+UND ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z head -
+UND ??0CFadeInFadeOutBase@@QAE@XZ - new
+UND ??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ head -
+UND ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z head -
+UND ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z - new
+UND ?v00@CDrawHealth@NPlayerGui@@UAEXXZ head -

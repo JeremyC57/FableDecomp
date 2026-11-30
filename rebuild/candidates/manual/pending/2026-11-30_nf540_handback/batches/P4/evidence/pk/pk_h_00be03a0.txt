@@ -1,0 +1,4 @@
+# leaf ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXUCCountedPointer_00be03a0@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?Release@CCountedPointer_00be03a0@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     71 leaf=n reach=n ??4CCountedPointer_00be03a0@@QAEAAU0@ABU0@@Z
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1CCountedPointer_00be03a0@@QAE@XZ

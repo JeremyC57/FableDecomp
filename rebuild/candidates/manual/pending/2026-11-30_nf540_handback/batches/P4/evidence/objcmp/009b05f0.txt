@@ -1,0 +1,8 @@
+graded False ?CheckDependencies@CDefinitionManager@@QAEXABUCWideStringVector@@@Z -> ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 705 705
+DEF ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z - -> strong/code
+DEF ?CheckDependencies@CDefinitionManager@@QAEXABUCWideStringVector@@@Z strong/code -> -
+DEF ?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ - -> pickany/code
+DEF ?begin@CWideStringVector@@QBEPBVCWideString@@XZ pickany/code -> -
+DEF ?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ - -> pickany/code
+DEF ?end@CWideStringVector@@QBEPBVCWideString@@XZ pickany/code -> -

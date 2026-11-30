@@ -1,0 +1,5 @@
+00be03a0 CEngineStaticMapFileBlockManager::SetBankFileEntry RELOCATION_MATCH
+OK   00be03a0 self   agree_pdb        ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXV?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z
+OK   00bfe9bc +28    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineStaticMapFileBlockManager: #include "engine/CEngineStaticMapFileBlockManager.h"
+NAME_GATE FAIL (1)

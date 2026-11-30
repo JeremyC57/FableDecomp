@@ -1,0 +1,7 @@
+## set 0: 38 objects, duplicates 2 
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444dd0.obj 00444d90.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## set 1: 38 objects, duplicates 2 
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444dd0.obj 00444d90.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## added by set 1: 0

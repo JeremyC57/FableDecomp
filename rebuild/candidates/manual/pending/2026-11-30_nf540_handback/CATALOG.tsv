@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00657037	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >::resize	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >	was std::vector<CIntelligentPointer<CParticleEmitter> >::resize: Ego_r / FableWin ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@...@std@@@std@@QAEXI@Z (the element class is NParticleEngine::CParticleEmitter); NF536-3

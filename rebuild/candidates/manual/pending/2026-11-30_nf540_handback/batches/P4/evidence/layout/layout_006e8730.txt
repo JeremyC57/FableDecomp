@@ -1,0 +1,14 @@
+== HEAD CCombatManager
+         0 | class CCombatManager
+         0 |   unsigned char[32] _pad
+        32 |   CWorld_Calls * World
+           | [sizeof=36, align=4,
+           |  nvsize=36, nvalign=4]
+
+== NEW
+         0 | class CCombatManager
+         0 |   unsigned char[32] _pad
+        32 |   CWorld_Calls * World
+           | [sizeof=36, align=4,
+           |  nvsize=36, nvalign=4]
+

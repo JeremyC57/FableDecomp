@@ -1,0 +1,3 @@
+NF540 P4 definer link, expectation written before the run (RHP8-6 / R504-8), 2026-11-30 (run 2: 0x006E8730 in the pick-any form; X adds 0x006EAE20 via XTRA):
+- unit (X + HEAD objects v X + new objects): 0 duplicates added over HEAD (run 1 without 0x006EAE20 in X read +0; with it, the strong 0x006E8730 added 1, evidence/attempts/link_run1_unit_with_006eae20.txt).
+- control (X + new v X + new + a byte copy of the 00a3c310 new object): exactly +1 duplicate, ?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z (its only strong definition).

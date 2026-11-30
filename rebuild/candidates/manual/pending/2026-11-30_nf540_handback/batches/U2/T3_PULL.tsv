@@ -1,0 +1,3 @@
+batch	line	tag	address	action	note
+U2	150	HOLDS	0x0064E1E4 0x0064E24F	close	HOLDS.tsv line 150 (NF536-3: "unit with 0x00657037's respell"): answered; 0x00657037's self is now the PDB one-argument resize the ctors bind
+U2	74	HEADER_QUEUE	0x00657037	none	F536-13 names 0x00657037 for its un-namespaced ??_E?$CIntelligentPointer@VCParticleEmitter@@@@; U2 makes that copy namespaced (EQ ??_G at 0x006548A5); the queue item (six other NPlayerGui ctor rows) stays queued, not edited

@@ -1,0 +1,1 @@
+NF540 I1 tracker expectation (written before the run): 0x007634E0 agree_pdb -> agree_pdb (self unchanged; only a gained pick-any ~CShape); no other record changes; 0 NEW_SPLIT; agree_pdb 32,256 unchanged.

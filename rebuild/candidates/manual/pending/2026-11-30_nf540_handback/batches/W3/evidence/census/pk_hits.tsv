@@ -1,0 +1,5 @@
+005502e0	EQ	EQ	00550a70	a,b,o	strong	265	265	y	y	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+00550a70	# leaf ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@JEVCRGBColour@@@Z  source_a=yes  
+0064e978	EQ	EQ	00550a70	a,b,o	pickany	265	265	y	y	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+00b50c80	# leaf ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z  source_a=yes  
+00bb6b50	NEQ	NEQ	00b50c80	a,b,o	strong	8	59	y	y	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z

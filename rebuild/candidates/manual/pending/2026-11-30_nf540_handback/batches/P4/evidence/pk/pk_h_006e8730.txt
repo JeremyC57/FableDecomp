@@ -1,0 +1,4 @@
+# leaf ?PickBestSequenceFromIndexList@CCombatManager@@QAEJABUCLongVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     47 leaf=n reach=n ?WorldRandomRange@@YAKAAKK@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@CLongVector@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??ACLongVector@@QBEJJ@Z

@@ -1,0 +1,70 @@
+== HEAD CAIStateGroup_HoverHornetQueen
+         0 | struct CAIStateGroup_HoverHornetQueen
+         0 |   struct CAIStateGroup_EnemyCreatureBase (primary base)
+         0 |     class CAIStateGroupBase (primary base)
+         0 |       (CAIStateGroupBase vftable pointer)
+         4 |       CAIBrain * PBrain
+         8 |       long ScriptAIPriority
+        12 |       void * Name_PStringData
+        16 |       unsigned char Terminated
+        17 |       unsigned char Priority
+        18 |       unsigned char Enabled
+        19 |       unsigned char _pad_0x13
+        20 |     unsigned char[8] PTargetThing
+        28 |   class C3DVector StartPos
+        28 |     float X
+        32 |     float Y
+        36 |     float Z
+        40 |   class C3DVector ArenaCentrePos
+        40 |     float X
+        44 |     float Y
+        48 |     float Z
+        52 |   _Bool bOneTime
+        53 |   unsigned char[3] _pad35
+        56 |   CThing * PEmitter
+        60 |   CThing * PEmitter2
+        64 |   unsigned char[12] Things
+        76 |   long CurrentCirclePoint
+        80 |   unsigned char[12] CircleMarkers
+        92 |   long EnemyKnockDownFrame
+        96 |   _Bool TimingCritical
+        97 |   unsigned char[3] _pad61
+       100 |   long RouteDirection
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+
+== NEW
+         0 | struct CAIStateGroup_HoverHornetQueen
+         0 |   struct CAIStateGroup_EnemyCreatureBase (primary base)
+         0 |     class CAIStateGroupBase (primary base)
+         0 |       (CAIStateGroupBase vftable pointer)
+         4 |       CAIBrain * PBrain
+         8 |       long ScriptAIPriority
+        12 |       void * Name_PStringData
+        16 |       unsigned char Terminated
+        17 |       unsigned char Priority
+        18 |       unsigned char Enabled
+        19 |       unsigned char _pad_0x13
+        20 |     unsigned char[8] PTargetThing
+        28 |   class C3DVector StartPos
+        28 |     float X
+        32 |     float Y
+        36 |     float Z
+        40 |   class C3DVector ArenaCentrePos
+        40 |     float X
+        44 |     float Y
+        48 |     float Z
+        52 |   _Bool bOneTime
+        53 |   unsigned char[3] _pad35
+        56 |   CThing * PEmitter
+        60 |   CThing * PEmitter2
+        64 |   unsigned char[12] Things
+        76 |   long CurrentCirclePoint
+        80 |   unsigned char[12] CircleMarkers
+        92 |   long EnemyKnockDownFrame
+        96 |   _Bool TimingCritical
+        97 |   unsigned char[3] _pad61
+       100 |   long RouteDirection
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+

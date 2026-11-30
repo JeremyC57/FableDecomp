@@ -1,0 +1,6 @@
+# leaf ?ConsoleCommandList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??8CCharString@@QBE_NPBD@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetName@CConsoleInputBase@@QBEABVCCharString@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??CCInputPointer@@QBEPAVCConsoleInputBase@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??CCInputIterator@@QBEPAUSInputNode@@XZ
+NOADDR    NOADDR                    - -        pickany     62 leaf=n reach=n ??ECInputIterator@@QAEAAU0@XZ

@@ -1,0 +1,4 @@
+00bb6b50 SAME CEnginePrimitiveManagerWeatherMask sizeof 4 -> 4 []
+00b50c80 SAME CEngineWeatherRenderer sizeof 1924 -> 1924 []
+005502e0 SAME NUISystem::CMesh sizeof 420 -> 420 []
+00550a70 SAME CEnginePrimitive2DAnimatingMesh sizeof 128 -> 128 []

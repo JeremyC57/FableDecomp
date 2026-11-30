@@ -1,5 +1,10 @@
 // CAIStateGroup_HoverHornetQueen::Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&) -- remember the queen's start position, run the enemy-creature base initialiser, reset the phase state and put
-// Leaf: ?Initialise@CAIStateGroup_HoverHornetQueen@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z
+// Leaf: ?Initialise@CAIStateGroup_HoverHornetQueen@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+// Naming (NF540, 2026-11-30; unit 0091d820): Ego_r.pdb / FableWin.pdb ?Initialise@CAIStateGroup_HoverHornetQueen@@UAEXAAVCAIBrain@@
+//   AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (virtual; EScriptAIPriority from engine/EScriptAIPriority.h, was `typedef
+//   long`). The row-local EnemyCreatureBase / HoverHornetQueen declarations take `virtual` (the classes already carry the vfptr; no
+//   member, slot use or layout change: the base call is qualified, no vftable is emitted), so the base call binds 0x0091D820's PDB
+//   spelling. Was ?Initialise@CAIStateGroup_HoverHornetQueen@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z.
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // the boss component (interface 0xad) back to phase 0.
@@ -127,7 +132,8 @@ struct CAIStateGroupBaseW : CAIStateGroupBase {
 
 #include "engine/C3DVector.h"
 class CCharString;
-typedef long EScriptAIPriority;
+#define FABLE_RETAIL_PHASE1_GUARD_PASS29
+#include "engine/EScriptAIPriority.h"
 
 class CThingPhysical { public:
     const C3DVector& PeekPos() const;             // 0x006A4D00
@@ -141,7 +147,7 @@ class CTCBoss { public:                                // interface 0xad
 
 struct CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase {
     unsigned char PTargetThing[8];              // +0x14 CIntelligentPointer<CThingCreatureBase>
-    void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority,
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority,
                     const CCharString& name);   // 0x0091D820
 };
 
@@ -159,7 +165,7 @@ struct CAIStateGroup_HoverHornetQueen : CAIStateGroup_EnemyCreatureBase {
     bool TimingCritical;                        // +0x60
     unsigned char _pad61[3];
     long RouteDirection;                        // +0x64 eWaspDirection
-    void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority,
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long id, EScriptAIPriority priority,
                     const CCharString& name);
 };
 

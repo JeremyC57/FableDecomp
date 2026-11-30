@@ -1,0 +1,7 @@
+## set 0: 5 objects, duplicates 1 
+  DUP ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z 005502e0.obj 0064e978.obj;
+## set 1: 6 objects, duplicates 2 
+  DUP ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z 005502e0.obj 0064e978.obj;
+  DUP ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z 00550a70.obj 0064e978.obj;
+## added by set 1: 1
+  NEWDUP ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z 00550a70.obj 0064e978.obj;

@@ -1,0 +1,94 @@
+FLAGS: /Os
+rc 0
+005502e0_demote.cpp
+
+DEF: ??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z ??0C2DBoxF@@QAE@ABV0@@Z ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z ??0C2DExtentsF@@QAE@MM@Z ??0C2DVector@@QAE@ABV0@@Z ??0C3DAnimationBlendState@@QAE@ABV0@@Z ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z ??0C3DAnimationState@@QAE@KM@Z ??0C3DAnimationStateBase@@QAE@XZ ??0C3DBoundingSphere@@QAE@ABVC3DVector@@M@Z ??0C3DOrientationInterpolator@@QAE@ABV0@@Z ??0C3DVector@@QAE@ABV0@@Z ??0C3DVector@@QAE@MMM@Z ??0CBaseClass@@QAE@ABV0@@Z ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z ??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z ??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ ??0CIVCountedPointeeBase@@QAE@XZ ??0CRGBColour@@QAE@ABV0@@Z ??0CRGBColour@@QAE@EEEE@Z ??0CRightHandedSet@@QAE@ABV0@@Z ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ ??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ ??1C3DAnimationBlendState@@UAE@XZ ??1C3DAnimationState@@UAE@XZ ??1C3DAnimationStateBase@@UAE@XZ ??1C3DOrientationInterpolator@@UAE@XZ ??1CEnginePrimitive2DStaticMesh@@QAE@XZ ??1CIVCountedPointeeBase@@UAE@XZ ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ ??_7C3DAnimationBlendState@@6B@ ??_7C3DAnimationInterpolator@@6B@ ??_7C3DAnimationState@@6B@ ??_7C3DAnimationStateBase@@6B@ ??_7C3DOrientationInterpolator@@6B@ ??_7CBaseClass@@6B@ ??_7CIVCountedPointeeBase@@6B@ ??_GC3DAnimationBlendState@@UAEPAXI@Z ??_GC3DAnimationInterpolator@@UAEPAXI@Z ??_GC3DAnimationState@@UAEPAXI@Z ??_GC3DAnimationStateBase@@UAEPAXI@Z ??_GC3DOrientationInterpolator@@UAEPAXI@Z ??_GCBaseClass@@UAEPAXI@Z ??_GCIVCountedPointeeBase@@UAEPAXI@Z ?AddRef@CIVCountedPointeeBase@@QBEXXZ ?Clear@CEnginePrimitiveHandle@@QAEXXZ ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z ?GFFloatToLongNear@@YIJM@Z ?Get@?$CCountedPointer@VCMeshDataBank@@@@QBEPAVCMeshDataBank@@XZ ?GetBackBufferWidth@CUIScreenUnitConverter@NUISystem@@SIMXZ ?GetDataType@CMeshDataBankEntry@@QBEKXZ ?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ ?GetRefCount@CIVCountedPointeeBase@@QBEJXZ ?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ ?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ ?Release@CIVCountedPointeeBase@@QBEJXZ ?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z __real@00000000 __real@3f000000 __real@4f800000 
+UND: ??0C3DAnimationBlendState@@QAE@XZ ??0C3DOrientationInterpolator@@QAE@ABVCRightHandedSet@@0@Z ??0CBaseClass@@QAE@XZ ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z ??1CBaseClass@@UAE@XZ ??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ ??3@YAXPAX@Z ??_GC3DAnimationBlendState@@UAEPAXI@Z ??_GC3DAnimationInterpolator@@UAEPAXI@Z ??_GC3DAnimationState@@UAEPAXI@Z ??_GC3DAnimationStateBase@@UAEPAXI@Z ??_GC3DOrientationInterpolator@@UAEPAXI@Z ??_GCBaseClass@@UAEPAXI@Z ??_GCIVCountedPointeeBase@@UAEPAXI@Z ?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA ?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA ?Delete@CIVCountedPointeeBase@@UBEXXZ ?EntryExists@CBankFile@@QBE_NK@Z ?FindDominantAnimation@C3DAnimationState@@UBEABV1@XZ ?FindFirstAnimation@C3DAnimationState@@UBEABV1@XZ ?GetEntryDataType@CBankFile@@QBEKK@Z ?GetInstance@CManager@NUISystem@@SIPAV12@XZ ?GetMeshBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCMeshDataBank@@@@XZ ?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ ?IsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@0_NA ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z ?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z ?Validate@C3DAnimationState@@UAEXXZ __fltused __purecall 
+# leaf ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 1300 bytes v retail 1288; no single object block of the retail length)
+EQ        EQ                 0041cc14 b,o      pickany     23 leaf=n reach=n ?GetBackBufferWidth@CUIScreenUnitConverter@NUISystem@@SIMXZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0C2DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CRGBColour@@QAE@EEEE@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0CRGBColour@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CIVCountedPointeeBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CIVCountedPointeeBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+EQ        ADDR_CONFLICT(EQ)  004c2f50 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  004c2fe0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  004c3070 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00550820 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005508b0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005df5d0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dfeb0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dfed0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dfef0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dff10 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dff30 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dff50 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dff70 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dff90 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dffb0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dffd0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005dfff0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  005e0010 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  0070fe30 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  0077c280 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00b49ad0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00b49af0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00b8ffe0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00b90000 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bb1850 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bb1870 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bb1890 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bb6ca0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bb9960 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bbbb80 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bc2100 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bc3b20 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bc5320 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        ADDR_CONFLICT(EQ)  00bc99c0 c        pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ        EQ                 00bce340 c,o      pickany     31 leaf=n reach=n ??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1C3DAnimationStateBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0C3DAnimationStateBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??_GC3DAnimationStateBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1C3DAnimationState@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0C2DBoxF@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DExtentsF@@QAE@MM@Z
+EQ        EQ                 0041a7e0 b,o      pickany     39 leaf=n reach=n ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0C3DBoundingSphere@@QAE@ABVC3DVector@@M@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GFFloatToLongNear@@YIJM@Z
+EQ        EQ                 0042918c a2,b,o   pickany     44 leaf=n reach=y ?ReleaseData@?$CCountedPointer@VCMeshDataBank@@@@QAEXXZ
+EQ        EQ                 00429bf9 b,o      pickany      5 leaf=y reach=y ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NEQ       ADDR_CONFLICT(EQ)  004371f0 c        pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                0099a470 c,o      pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1C3DOrientationInterpolator@@UAE@XZ
+EQ        EQ                 0049cf80 b,o      pickany     43 leaf=n reach=n ??0CRightHandedSet@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ??1CEnginePrimitive2DStaticMesh@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CCountedPointer@VCMeshDataBank@@@@QBEPAVCMeshDataBank@@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GetDataType@CMeshDataBankEntry@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0C3DAnimationState@@QAE@KM@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??_GC3DAnimationState@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     87 leaf=n reach=n ??0C3DOrientationInterpolator@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GC3DOrientationInterpolator@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ
+EQ        EQ                 0041be70 b,o      pickany     57 leaf=n reach=n ?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??0C3DAnimationBlendState@@QAE@ABV0@@Z
+EQ        EQ                 004c2df0 b,o      pickany     35 leaf=y reach=y ??1C3DAnimationBlendState@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     56 leaf=n reach=n ??_GC3DAnimationBlendState@@UAEPAXI@Z
+EQ        EQ                 00550940 b,o      strong     192 leaf=y reach=y ??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z
+EQ        EQ                 00550a20 c,o      strong      65 leaf=n reach=n ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z
+NEQ       NEQ                004c3d10 c,o      pickany     48 leaf=n reach=n ??_GC3DAnimationInterpolator@@UAEPAXI@Z
+PROBEDONE

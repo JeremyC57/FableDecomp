@@ -1,0 +1,6 @@
+0091d820 CAIStateGroup_EnemyCreatureBase::Initialise RELOCATION_MATCH
+OK   008fcec0 +1f    split_fixable    ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z   [landed: ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z,?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J]
+OK   0091d820 self   split_fixable    ?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z   [landed: ?Initialise@CAIStateGroup_EnemyCreatureBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z,?base_init@@YIXPAUC@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_EnemyCreatureBase: #include "engine/CAIStateGroup_EnemyCreatureBase.h"
+NAME_GATE FAIL (2)

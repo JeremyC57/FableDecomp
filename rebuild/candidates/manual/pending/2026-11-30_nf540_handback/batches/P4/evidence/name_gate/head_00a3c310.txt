@@ -1,0 +1,9 @@
+00a3c310 C3DAnimationBlendState::AddCombinationBlend RELOCATION_MATCH
+OK   00a3c1a0 +4     agree_pdb        ?MakeOwnCopyOfData@C3DAnimationBlendState@@AAEXXZ
+FAIL 00a3c310 self   split_fixable    ?AddCombinationBlend@C3DAnimationBlendState@@QAEXPAVC3DAnimationStateAlpha@@@Z   [landed: ?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z]
+DEBT 00a3d380 +14    agree_unverified ?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z
+FAIL RELOC_NAME: ?Bar@BlendSub@@QAEXPAVC3DAnimationStateAlpha@@@Z -> 00a3d380 labelled 'std::vector::push_back'
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationBlendState: #include "engine/C3DAnimationBlendState.h"
+FAIL LOCAL_CLASS BlendSub: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS MemberFour: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

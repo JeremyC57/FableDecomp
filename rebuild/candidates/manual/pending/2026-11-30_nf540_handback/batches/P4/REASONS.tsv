@@ -1,0 +1,10 @@
+006e8730	NF540 P4 (F538-8; NF533-1): STLport vector<long>, private const; pick-any form (0x006EAE20 defines it FABLE_FORCEINLINE)
+00a3c310	NF540 P4 (F538-7; NF533-1, R489-3): pointer -> const reference
+00a9f0d0	NF540 P4: binder of 0x00A3C310 respelled to the const-reference callee
+0091d820	NF540 P4 (F538-7; NF533-1, R489-3): EScriptAIPriority from engine/EScriptAIPriority.h; base call to the PDB spelling
+0095a890	NF540 P4: binder of 0x0091D820 (virtual + EScriptAIPriority; RULINGS_NEEDED NF540-5); its own self becomes the PDB spelling
+009eb690	NF540 P4 (F538-8; NF533-1): STLport vector<CGenericVar>
+009eb8e0	NF540 P4 (F538-8; NF533-1): STLport vector<CGenericVar>
+00be03a0	NF540 P4 (F538-8; NF533-1): onto engine/CCountedPointer.h (CCountedPointer<CBankFileAsyncEntry> by value)
+009b05f0	NF540 P4 (F538-8; NF533-1): STLport vector<CWideString>, protected
+00a2d5f0	NF540 P4 (F538-8; NF533-1): const C3DAnimationInfo* argument stored in AnimInfo (the header's member)

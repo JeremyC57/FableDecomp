@@ -1,0 +1,6 @@
+NF540 P4 tracker expectation (written before the run):
+- split_fixable -> agree_pdb: 0x006E8730, 0x00A3C310, 0x009EB690, 0x009EB8E0, 0x00BE03A0, 0x009B05F0, 0x00A2D5F0 (7).
+- 0x0095A890 rtti_identified -> agree_pdb (self becomes the Ego_r / FableWin UAE ... W4EScriptAIPriority spelling).
+- 0x0091D820 stays split_fixable: 4 spellings -> 2 (the QAE and the UAE ...JJ stand-ins go; the PDB self and ?base_init@@YIXPAUC@@@Z, bound by 0x0096A250 (F540-2), remain).
+- 0x00A9F0D0 agree_pdb stays.
+- agree_pdb +8 (32,256 -> 32,264); 0 NEW_SPLIT.

@@ -1,0 +1,21 @@
+# leaf ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@JEVCRGBColour@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+EQ        EQ                 0049cf80 b,o      pickany     43 leaf=n reach=n ??0CRightHandedSet@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CBaseClass@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1C3DOrientationInterpolator@@UAE@XZ
+NEQ       ADDR_CONFLICT(EQ)  004371f0 c        pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NEQ       NEQ                0099a470 c,o      pickany     30 leaf=n reach=n ??_GCBaseClass@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??0C3DAnimationBlendState@@QAE@ABV0@@Z
+NEQ       NEQ                004c2df0 b,o      pickany      5 leaf=n reach=n ??1C3DAnimationBlendState@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     61 leaf=n reach=n ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@@Z
+NEQ       NEQ                004c2e90 b,o      pickany     27 leaf=n reach=n ??1C3DAnimationInterpolator@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0C2DBoxF@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ?Set@CMeshTint@@QAEXEEEE@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ??0CEnginePrimitive@@QAE@JJ@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     87 leaf=n reach=n ??0C3DOrientationInterpolator@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GC3DOrientationInterpolator@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GC3DAnimationBlendState@@UAEPAXI@Z
+NEQ       NEQ                004c3d10 c,o      pickany     48 leaf=n reach=n ??_GC3DAnimationInterpolator@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ??0CMeshTint@@QAE@ABVCRGBColour@@@Z

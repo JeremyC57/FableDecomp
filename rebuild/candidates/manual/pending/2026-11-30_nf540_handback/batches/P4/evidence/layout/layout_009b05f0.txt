@@ -1,0 +1,18 @@
+== HEAD CDefinitionManager
+         0 | class CDefinitionManager
+         0 |   unsigned char[184] _pad000
+       184 |   class CWideString CompiledFileName
+       184 |     void * PStringData
+       188 |   unsigned long DependencyCheckCRC
+           | [sizeof=192, align=4,
+           |  nvsize=192, nvalign=4]
+
+== NEW
+         0 | class CDefinitionManager
+         0 |   unsigned char[184] _pad000
+       184 |   class CWideString CompiledFileName
+       184 |     void * PStringData
+       188 |   unsigned long DependencyCheckCRC
+           | [sizeof=192, align=4,
+           |  nvsize=192, nvalign=4]
+

@@ -1,0 +1,16 @@
+graded False ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXI@Z -> ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z
+leaf_raw_equal True leaf_masked_equal True 50 50
+DEF ??0?$CIntelligentPointer@VCParticleEmitter@@@@QAE@XZ pickany/code -> -
+DEF ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CIntelligentPointer@VCParticleEmitter@@@@UAE@XZ pickany/code -> -
+DEF ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ - -> pickany/code
+DEF ??_7?$CIntelligentPointer@VCParticleEmitter@@@@6B@ pickany/data -> -
+DEF ??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@ - -> pickany/data
+DEF ??_G?$CIntelligentPointer@VCParticleEmitter@@@@UAEPAXI@Z pickany/code -> -
+DEF ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z - -> pickany/code
+DEF ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXI@Z pickany/code -> -
+DEF ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z - -> pickany/code
+UND ??_G?$CIntelligentPointer@VCParticleEmitter@@@@UAEPAXI@Z head -
+UND ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z - new
+UND ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@@@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@@@@@Z head -
+UND ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z - new

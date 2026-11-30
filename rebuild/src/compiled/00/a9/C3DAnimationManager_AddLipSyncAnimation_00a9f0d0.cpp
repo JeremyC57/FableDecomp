@@ -3,7 +3,7 @@
 // Ego_r.pdb: ?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z.
 // Callees: CCharString copy ctor 0x0099EC30 / ~CCharString 0x0099EAE0, the phoneme animation lookup 0x00A26530
 // (thiscall on the manager's +4 bank, (set, phoneme) -> animation index; manifest "animation_entry_search", its only
-// caller is this function), C3DAnimationBlendState::AddCombinationBlend(C3DAnimationStateAlpha*) 0x00A3C310;
+// caller is this function), C3DAnimationBlendState::AddCombinationBlend(const C3DAnimationStateAlpha&) 0x00A3C310;
 // vtables C3DAnimationStateAlpha 0x01265128 / CIVCountedPointeeBase 0x012354D0; 0.5 double pool 0x012316F0.
 // Shape: `for (i < size())` over the 12-byte CLipSyncPhoneme array (/12 by `imul 2AAAAAABh`), each phoneme copied
 // into a local (implicit copy ctor: Symbol by call, ID and Weight by dword), the symbol copied again into a
@@ -12,7 +12,8 @@
 // C3DAnimationStateAlpha(index, 0.0f, Weight * 0.5) whose implicit dtor leaves only the base's vtable store.
 // Layout: Ego_r.pdb CLipSyncPhoneme {Symbol, ID, Weight}; C3DAnimationStateAlpha (0x14): CIVCountedPointeeBase
 // {vptr, IVRefCount +4}, AnimationIndex +8, AnimationTime +0xc, AlphaWeight +0x10; retail CArray is 12 bytes.
-// Leaf: AddLipSyncAnimation@C3DAnimationManager
+// Leaf: ?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z
+// Naming (NF540, 2026-11-30): the AddCombinationBlend callee is respelled to its Ego_r.pdb const-reference form (unit 00a3c310).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 class CCharString { public:
     void* m_pData;
@@ -52,7 +53,7 @@ class C3DAnimationStateAlpha : public C3DAnimationState { public:
 };
 
 class C3DAnimationBlendState { public:
-    void AddCombinationBlend(C3DAnimationStateAlpha* state);   // 0x00A3C310
+    void AddCombinationBlend(const C3DAnimationStateAlpha& state);   // 0x00A3C310 (Ego_r.pdb: const reference; NF540)
 };
 
 struct CAnimationBank {
@@ -79,7 +80,7 @@ void C3DAnimationManager::AddLipSyncAnimation(C3DAnimationBlendState& blend, con
         }
         if (index) {
             C3DAnimationStateAlpha state(index, 0.0f, phoneme.Weight * 0.5);
-            blend.AddCombinationBlend(&state);
+            blend.AddCombinationBlend(state);
         }
     }
 }

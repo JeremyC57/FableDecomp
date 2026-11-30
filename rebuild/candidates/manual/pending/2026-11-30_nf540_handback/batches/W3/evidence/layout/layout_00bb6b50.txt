@@ -1,0 +1,12 @@
+== HEAD CEnginePrimitiveManagerWeatherMask
+         0 | class CEnginePrimitiveManagerWeatherMask
+         0 |   (CEnginePrimitiveManagerWeatherMask vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class CEnginePrimitiveManagerWeatherMask
+         0 |   (CEnginePrimitiveManagerWeatherMask vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

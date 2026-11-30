@@ -1,0 +1,6 @@
+## TABLE_CHANGES
+{'add': 1, 'replace': 1, 'delete': 1} misses 0
+multi-target before 21 after 21 new []
+## HAND_TABLE_CHANGES
+{'rewitness': 1} misses 0
+multi-target before 21 after 21 new []

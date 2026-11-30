@@ -1457,7 +1457,7 @@ address	set	witnessed_by_other_row	symbol
 0054ff10	fablewin	n	?GetValue@CText@NUISystem@@UAEABVCWideString@@XZ
 0054ff90	fablewin	n	?MakeAvailable@CText@NUISystem@@UAEXXZ
 00550010	egod	n	??_GCText@NUISystem@@W3AEPAXI@Z
-00550880	fablewin	n	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
+00550880	fablewin	y	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
 00550c10	egod	n	??_GCMesh@NUISystem@@W3AEPAXI@Z
 00553ee0	fablewin	n	??0?$map@W4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@W4ETableSprites@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@5@@std@@QAE@XZ
 00553fd0	egod	n	??_GCTable@NUISystem@@W3AEPAXI@Z

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007634e0	ACCEPT	?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ	?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ	NF540 I1 (item 1, F538-1; NF532-1 / NF538-2): row-carried inline ~CShape so the TU's pick-any ??_GCShape reads EQ 63 B at 0x00764FC0 (was NEQ 30 B); self unchanged

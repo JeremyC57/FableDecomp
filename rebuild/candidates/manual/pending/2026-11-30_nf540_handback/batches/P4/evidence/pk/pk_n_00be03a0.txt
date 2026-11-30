@@ -1,0 +1,5 @@
+# leaf ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXV?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z  source_a=yes  
+EQ        EQ                 009c9fc0 b,o      pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ?ReleaseData@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     67 leaf=n reach=n ?ShareData@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@PAVCCPPointerInfo@@@Z
+EQ        EQ                 00a5f6d0 b,o      pickany     72 leaf=n reach=n ??4?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEAAV0@ABV0@@Z

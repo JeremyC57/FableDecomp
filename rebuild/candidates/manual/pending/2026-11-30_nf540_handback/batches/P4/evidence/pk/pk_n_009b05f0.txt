@@ -1,0 +1,18 @@
+# leaf ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0SScalarTag@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??0CFileChecksum@@QAE@ABVCCharString@@ABK@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CFileChecksumMap@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@CFileChecksumMap@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??ACFileChecksumMap@@QAEAAUCFileChecksum@@K@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ?Sort@CFileChecksumMap@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??0CFileChecksum@@QAE@ABU0@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CFileChecksum@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     67 leaf=n reach=n ?UpdateCRC@@YAKKPBXK@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCFileChecksum@@QAEPAXI@Z
+NEQ       NEQ                009b71b0 a,b,o    strong     203 leaf=y reach=y ?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ??1CFileChecksumMap@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     72 leaf=n reach=n ?push_back@CFileChecksumMap@@QAEXABUCFileChecksum@@@Z
+NOADDR    NOADDR                    - -        pickany    135 leaf=n reach=n ?Add@CFileChecksumMap@@QAEXABVCCharString@@ABK@Z

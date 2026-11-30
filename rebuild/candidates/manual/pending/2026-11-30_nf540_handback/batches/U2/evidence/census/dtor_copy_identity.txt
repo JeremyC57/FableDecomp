@@ -1,0 +1,12 @@
+== 00657037.obj
+00000000 <??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ>:
+       0: e9 00 00 00 00               	jmp	0x5 <??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ+0x5>
+			00000001:  IMAGE_REL_I386_REL32	??1CBaseIntelligentPointer@@UAE@XZ
+== 00652fa4.obj
+00000000 <??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ>:
+       0: e9 00 00 00 00               	jmp	0x5 <??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ+0x5>
+			00000001:  IMAGE_REL_I386_REL32	??1CBaseIntelligentPointer@@UAE@XZ
+== 006445ba.obj
+00000000 <??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ>:
+       0: e9 00 00 00 00               	jmp	0x5 <??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ+0x5>
+			00000001:  IMAGE_REL_I386_REL32	??1CBaseIntelligentPointer@@UAE@XZ

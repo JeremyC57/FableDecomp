@@ -1,0 +1,19 @@
+007634e0 NShape::CBasicShape::UpdateSubdivisions RELOCATION_MATCH
+OK   006f0810 +14c   split_pdb_multi  ??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z   [landed: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z,??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z,??0?$CRetailVector@VC3DVector@@@@QAE@ABU0@@Z,??0CPointVector@@QAE@ABU0]
+OK   0075b8d0 +b5    split_pdb_multi  ??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z   [landed: ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z,??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z,??4CPointVector@@QAEAAU0@ABU0@@Z]
+OK   00760a70 +162   agree_pdb        ?GetUpDirection@CSubdivisionTriangle@NShape@@AAEXXZ
+OK   00763060 +ec    agree_pdb        ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z
+OK   007634e0 self   agree_pdb        ?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
+OK   00763a20 +189   agree_pdb        ?DeleteData@?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@SIXPAX@Z
+OK   00764bc0 +22    agree_std        ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+OK   00764ee0 +33    agree_std        ??$__destroy_aux@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@@std@@YIXPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@0ABU__false_type@0@@Z
+OK   007659f0 +1c9   agree_std        ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@V?$allocator@V?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@ABV3@ABU__false_type@2@I_N@Z
+OK   00765b70 +69    agree_std        ?_M_insert_overflow@?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@std@@IAEXPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z
+OK   00bfe9bc +1dd   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea14 +21f   agree_std        _free
+OK   00bfea1a +126   agree_pdb        ??2@YAPAXI@Z
+OK   0126a208 +147   agree_pdb        ??_7CShape@NShape@@6B@
+OK   0126a240 +15d   agree_pdb        ??_7CSubdivisionTriangle@NShape@@6B@
+FAIL RELOC_NAME: ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00764bc0 labelled '_global::Move_CountedPointer_00764bc0'
+FAIL RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@@std@@YIXPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@0ABU__false_type@0@@Z -> 00764ee0 labelled 'std::__destroy_aux<CCountedPointer<NShape::CSubdivisionTriangle>*>'
+NAME_GATE FAIL (2)

@@ -1,0 +1,1 @@
+007634e0.obj GAINED ??1CShape@NShape@@UAE@XZ 00764f70:binding 00764f70:self_leaf

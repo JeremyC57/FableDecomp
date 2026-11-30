@@ -1,0 +1,9 @@
+006e8730 CCombatManager::PickBestSequenceFromIndexList RELOCATION_MATCH
+OK   00497890 +2d    split_fixable    ?GFROR13@@YIJK@Z   [landed: ?GFROR13@@YIKK@Z]
+OK   0049d810 +13    split_fixable    ?GetWorldSeed@CWorld@@QBEPAKXZ   [landed: ?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ]
+FAIL 006e8730 self   split_fixable    ?PickBestSequenceFromIndexList@CCombatManager@@QAEJABUCLongVector@@@Z   [landed: ?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatManager: #include "engine/CCombatManager.h"
+FAIL LOCAL_CLASS CLongVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWorld_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

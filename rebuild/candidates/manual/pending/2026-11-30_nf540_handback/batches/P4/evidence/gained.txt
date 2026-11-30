@@ -1,0 +1,19 @@
+006e8730.obj GAINED ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z 0040f220:binding
+006e8730.obj GAINED ?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z 006e8730:binding
+006e8730.obj GAINED ?Use@CCombatManagerEmit@?A0xbecce4c4@@SAJABVCCombatManager@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z -
+006e8730.obj GAINED ?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ -
+006e8730.obj GAINED ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ -
+00a3c310.obj GAINED ?AddCombinationBlend@C3DAnimationBlendState@@QAEXABVC3DAnimationStateAlpha@@@Z 00a3c310:binding
+0091d820.obj GAINED ?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z 0091d820:binding
+0095a890.obj GAINED ?Initialise@CAIStateGroup_HoverHornetQueen@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z -
+009eb690.obj GAINED ?ConsoleCommandList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z 009eb690:binding
+009eb8e0.obj GAINED ?ConsoleVariableList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z 009eb8e0:binding
+00be03a0.obj GAINED ??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ 009c9fc0:binding 009c9fc0:self_leaf
+00be03a0.obj GAINED ??4?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEAAV0@ABV0@@Z 00a5f6d0:binding 00a5f6d0:self_leaf
+00be03a0.obj GAINED ?ReleaseData@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXXZ -
+00be03a0.obj GAINED ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXV?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z 00be03a0:binding
+00be03a0.obj GAINED ?ShareData@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@PAVCCPPointerInfo@@@Z -
+009b05f0.obj GAINED ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z 009b05f0:binding
+009b05f0.obj GAINED ?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ -
+009b05f0.obj GAINED ?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ -
+00a2d5f0.obj GAINED ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z 00a2d5f0:binding

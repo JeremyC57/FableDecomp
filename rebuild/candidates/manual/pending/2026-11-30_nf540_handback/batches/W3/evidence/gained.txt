@@ -1,0 +1,6 @@
+00bb6b50.obj GAINED ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z -
+00b50c80.obj GAINED ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z 00b50c80:binding
+00b50c80.obj GAINED ?UseAddWeatherMask@?A0x2fafe73f@@YAXAAVCEngineWeatherRenderer@@ABVCWeatherMask@@@Z -
+00550a70.obj GAINED ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z 00550a70:binding
+00550a70.obj GAINED ??2@YAPAXIPAX@Z 00405c10:binding
+00550a70.obj GAINED ?EmitAnimatingMeshConstructor@?A0xca47580c@@YAXPAXABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@VCRGBColour@@@Z -

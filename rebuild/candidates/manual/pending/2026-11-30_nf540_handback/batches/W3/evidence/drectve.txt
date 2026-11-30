@@ -1,0 +1,4 @@
+00bb6b50 drectve EQUAL
+00b50c80 drectve EQUAL
+005502e0 drectve EQUAL
+00550a70 drectve EQUAL

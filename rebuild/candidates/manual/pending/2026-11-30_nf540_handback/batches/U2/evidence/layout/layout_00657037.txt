@@ -1,0 +1,10 @@
+== HEAD VCParticleEmitter::V?$CIntelligentPointer::?$vector
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF540/batches/U2/evidence/layout/_lay_00657037_H.cpp:33:39: error: use of undeclared identifier 'VCParticleEmitter'
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF540/batches/U2/evidence/layout/_lay_00657037_H.cpp:33:60: error: use of undeclared identifier '$CIntelligentPointer'
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF540/batches/U2/evidence/layout/_lay_00657037_H.cpp:33:82: error: expected unqualified-id
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF540/batches/U2/evidence/layout/_lay_00657037_N.cpp:38:39: error: use of undeclared identifier 'VCParticleEmitter'
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF540/batches/U2/evidence/layout/_lay_00657037_N.cpp:38:60: error: use of undeclared identifier '$CIntelligentPointer'
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF540/batches/U2/evidence/layout/_lay_00657037_N.cpp:38:82: error: expected unqualified-id

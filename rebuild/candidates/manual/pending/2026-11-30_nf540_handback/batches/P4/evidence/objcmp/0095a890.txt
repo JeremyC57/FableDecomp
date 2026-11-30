@@ -1,0 +1,6 @@
+graded False ?Initialise@CAIStateGroup_HoverHornetQueen@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z -> ?Initialise@CAIStateGroup_HoverHornetQueen@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 163 163
+DEF ?Initialise@CAIStateGroup_HoverHornetQueen@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z strong/code -> -
+DEF ?Initialise@CAIStateGroup_HoverHornetQueen@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z - -> strong/code
+UND ?Initialise@CAIStateGroup_EnemyCreatureBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z head -
+UND ?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z - new

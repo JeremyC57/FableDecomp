@@ -1,0 +1,12 @@
+FLAGS: 
+rc 0
+00bb6b50_demote.cpp
+
+DEF: ??0C3DBoundingBox@@QAE@ABV0@@Z ??0C3DBoundingSphere@@QAE@ABV0@@Z ??0C3DVector@@QAE@ABV0@@Z ??0CWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@ABM@Z ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z 
+UND: ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z ?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A __fltused 
+# leaf ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0C3DBoundingSphere@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     43 leaf=n reach=n ??0C3DBoundingBox@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     97 leaf=n reach=n ??0CWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@ABM@Z
+PROBEDONE

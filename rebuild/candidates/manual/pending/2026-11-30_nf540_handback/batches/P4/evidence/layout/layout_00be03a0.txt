@@ -1,0 +1,16 @@
+== HEAD CEngineStaticMapFileBlockManager
+         0 | class CEngineStaticMapFileBlockManager
+         0 |   struct CCountedPointer_00be03a0 m_bankFileEntry
+         0 |     void * m_pObject
+         4 |     SCountBlock_00be03a0 * m_pCount
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CEngineStaticMapFileBlockManager
+         0 |   class CCountedPointer<class CBankFileAsyncEntry> m_bankFileEntry
+         0 |     class CBankFileAsyncEntry * Data
+         4 |     CCPPointerInfo * Info
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

@@ -1,0 +1,9 @@
+## set 0: 38 objects, duplicates 2 
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444dd0.obj 00444d90.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## set 1: 39 objects, duplicates 3 
+  DUP ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z plant_0064e1e4.obj 0064e1e4.obj;
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444dd0.obj 00444d90.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## added by set 1: 1
+  NEWDUP ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z plant_0064e1e4.obj 0064e1e4.obj;

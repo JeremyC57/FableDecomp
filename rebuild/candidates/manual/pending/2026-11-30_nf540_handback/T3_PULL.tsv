@@ -1,0 +1,8 @@
+batch	line	tag	address	action	note
+I1	3182	T3_PORT_QUEUE	0x00762440	none	nf395 names 0x007634E0 only in its reason text (the __destroy_aux NoDuplicates clash, fixed earlier by NF397's PICKANY opt-in in the landed row); I1 adds only the inline ~CShape, which the line does not ask for
+I1	3184	T3_PORT_QUEUE	0x00762440	none	nf395 ruling Q1 ("ask when 007634e0 is fixed"): text only; not answered by I1
+I1	3185	T3_PORT_QUEUE	0x00764BC0	none	nf397 identity follow-up names 007634e0 as the __copy witness: text only; I1 does not touch __copy
+U2	150	HOLDS	0x0064E1E4 0x0064E24F	close	HOLDS.tsv line 150 (NF536-3: "unit with 0x00657037's respell"): answered; 0x00657037's self is now the PDB one-argument resize the ctors bind
+U2	74	HEADER_QUEUE	0x00657037	none	F536-13 names 0x00657037 for its un-namespaced ??_E?$CIntelligentPointer@VCParticleEmitter@@@@; U2 makes that copy namespaced (EQ ??_G at 0x006548A5); the queue item (six other NPlayerGui ctor rows) stays queued, not edited
+W3	157	HOLDS	0x00B50C80	close	HOLDS.tsv line 157 (0x00BB6B50 strong stand-in body of the new self): answered in the pick-any form (RULINGS_NEEDED NF540-4)
+W3	158	HOLDS	0x00550A70	close	HOLDS.tsv line 158 (0x005502E0 strong / 0x0064E978 pick-any definers): answered in the pick-any form (RULINGS_NEEDED NF540-3)

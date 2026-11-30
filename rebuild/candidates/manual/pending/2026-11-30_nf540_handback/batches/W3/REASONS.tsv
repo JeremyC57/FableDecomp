@@ -1,0 +1,4 @@
+00bb6b50	NF540 W3 (item 3, F538-2; NF535-1 / NF537-3 form, RULINGS_NEEDED NF540-4): the AddWeatherMask stand-in body replaced by 0x00B50C80's body as a pick-any copy (EQ 59 B); self -> the Ego_r / FableWin ERenderPassType spelling
+00b50c80	NF540 W3: NF538's respell (unsigned long argument) in the pick-any form with an emitting use
+005502e0	NF540 W3 (F538-3; NF540-3): the CEnginePrimitive2DAnimatingMesh ctor kept out of line as a pick-any copy (EQ 265 B at 0x00550A70); self unchanged
+00550a70	NF540 W3: NF538's respell (EEngineInterpolationSet) in the pick-any form with an emitting use

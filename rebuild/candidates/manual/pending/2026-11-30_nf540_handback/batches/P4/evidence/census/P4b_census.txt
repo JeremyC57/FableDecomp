@@ -1,0 +1,6 @@
+# P4b census (HEAD, 37 sources naming CheckDependencies or CAnimationData; llvm-nm DEF/UND, compile failures: 0)
+009b05f0	D	?CheckDependencies@CDefinitionManager@@QAEXABUCWideStringVector@@@Z
+009b08c0	U	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+00a26730	U	??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z
+00a2d5f0	D	??0CAnimationData@C3DAnimationInfo@@QAE@K@Z
+# Result: old spellings defined only by the rows themselves (009b05f0, 00a2d5f0); the new spellings referenced (U) only by their binders 009b08c0 / 00a26730; no other definer.

@@ -1,0 +1,16 @@
+== HEAD CEngineWeatherRenderer
+         0 | class CEngineWeatherRenderer
+         0 |   unsigned char[1644] _pad0
+      1644 |   CWeatherMask[3] WeatherMaskList
+      1920 |   long CurrentMask
+           | [sizeof=1924, align=4,
+           |  nvsize=1924, nvalign=4]
+
+== NEW
+         0 | class CEngineWeatherRenderer
+         0 |   unsigned char[1644] _pad0
+      1644 |   CWeatherMask[3] WeatherMaskList
+      1920 |   long CurrentMask
+           | [sizeof=1924, align=4,
+           |  nvsize=1924, nvalign=4]
+

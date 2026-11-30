@@ -1,0 +1,6 @@
+# leaf ?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     47 leaf=n reach=n ?WorldRandomRange@@YAKAAKK@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+EQ        EQ                 0040f220 b,o      pickany     12 leaf=n reach=n ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?Use@CCombatManagerEmit@?A0xbecce4c4@@SAJABVCCombatManager@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z

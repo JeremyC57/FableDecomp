@@ -1,0 +1,16 @@
+009eb8e0 CConsole::ConsoleVariableList RELOCATION_MATCH
+OK   004115a0 +55    split_fixable    ??8?$CBasicString@D@@QBE_NPBD@Z   [landed: ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z,?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z]
+OK   0099eae0 +60    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009eb260 +72    split_fixable    ?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z   [landed: ?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z]
+FAIL 009eb8e0 self   split_fixable    ?ConsoleVariableList@CConsole@@SIXAAV1@ABU?$vector@VCGenericVar@@@std@@@Z   [landed: ?ConsoleVariableList@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CGenericVar: #include "engine/CGenericVar.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CConsole: #include "engine/CConsole.h"
+FAIL LOCAL_CLASS CBasicString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CConsoleInputBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInputPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SInputNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInputIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

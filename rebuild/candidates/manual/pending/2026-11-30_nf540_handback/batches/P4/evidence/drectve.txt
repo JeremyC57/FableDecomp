@@ -1,0 +1,10 @@
+006e8730 drectve EQUAL
+00a3c310 drectve EQUAL
+00a9f0d0 drectve EQUAL
+0091d820 drectve EQUAL
+0095a890 drectve EQUAL
+009eb690 drectve EQUAL
+009eb8e0 drectve EQUAL
+00be03a0 drectve EQUAL
+009b05f0 drectve EQUAL
+00a2d5f0 drectve EQUAL

@@ -1,0 +1,8 @@
+graded True ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+leaf_raw_equal False leaf_masked_equal False 1288 1300
+DEF ??0C3DBoundingSphere@@QAE@ABV0@@Z pickany/code -> -
+DEF ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z strong/code -> -
+DEF ??1C3DAnimationInterpolator@@UAE@XZ pickany/code -> -
+UND ??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z - new
+BODY_DIFF ??_GC3DAnimationInterpolator@@UAEPAXI@Z 30 48
+BODY_DIFF ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z 1288 1300

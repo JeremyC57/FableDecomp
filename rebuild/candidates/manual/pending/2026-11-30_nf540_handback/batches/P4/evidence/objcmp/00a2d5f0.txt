@@ -1,0 +1,4 @@
+graded False ??0CAnimationData@C3DAnimationInfo@@QAE@K@Z -> ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z
+leaf_raw_equal True leaf_masked_equal True 82 82
+DEF ??0CAnimationData@C3DAnimationInfo@@QAE@K@Z strong/code -> -
+DEF ??0CAnimationData@C3DAnimationInfo@@QAE@PBV1@@Z - -> strong/code

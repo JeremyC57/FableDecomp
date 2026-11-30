@@ -564,6 +564,7 @@ T1	other	C3DMeshFileXTextureIndexChunk	1	1	engine/C3DMeshFileXTextureIndexChunk.
 T1	other	C3DMeshObject	1	1	engine/C3DMeshObject.h	00a358f0
 T1	other	C3DMeshPartitionElement	1	1	engine/C3DMeshPartitionElement.h	00ac27a0
 T1	other	CAIBrain	1	1	engine/CAIBrain.h	0088bcb0
+T1	other	CAIStateGroup_EnemyCreatureBase	1	1	engine/CAIStateGroup_EnemyCreatureBase.h	0091d820
 T1	other	CAIStateGroup_FlyingThingBase	1	2	engine/CAIStateGroup_FlyingThingBase.h	009130d0
 T1	other	CAIStateGroup_GoToPub	1	1	engine/CAIStateGroup_GoToPub.h	009498b0
 T1	other	CAIStateGroup_HoverMovementBase	1	7	engine/CAIStateGroup_HoverMovementBase.h	0128a1dc
@@ -1028,7 +1029,6 @@ T3	standin_alias	CEnginePrimitiveOcclusionManager	1	1	engine/CEnginePrimitiveOcc
 T3	standin_alias	CEnginePrimitiveTypeInfo	1	1	engine/CEnginePrimitiveTypeInfo.h	00b8fad0
 T3	standin_alias	CEngineScreenEffectGlowRenderer	1	1	engine/CEngineScreenEffectGlowRenderer.h	00b61690
 T3	standin_alias	CEngineSkyRenderer	1	2	engine/CEngineSkyRenderer.h	00b66190
-T3	standin_alias	CEngineStaticMapFileBlockManager	1	1	engine/CEngineStaticMapFileBlockManager.h	00be03a0
 T3	standin_alias	CEngineTreeFilerBase	1	3		00bf2880
 T3	standin_alias	CEngineWaterBackgroundSubPatch	1	1	engine/CEngineWaterBackgroundSubPatch.h	00bfd290
 T3	standin_alias	CEnvironmentSpellEffectInterpolator	1	1	engine/CEnvironmentSpellEffectInterpolator.h	006b84b0
@@ -1141,7 +1141,6 @@ T3	signature	CTCTavernGame	4	4	engine/CTCTavernGame.h	005e9b70 005eadc0 005eaf30
 T3	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	006619f0 00661ef0 00662620 00663ba0
 T3	signature	CThingManager	4	5	engine/CThingManager.h	0051ebd0 00521ae0 00522600 00525cd0
 T3	signature	CAIStateGroupBase	3	6	engine/CAIStateGroupBase.h	0097dcb0 009804a0 009812c0
-T3	signature	CCombatManager	3	4	engine/CCombatManager.h	006e8730 006e8c30 006ed9e0
 T3	signature	CCreatureAction_PlayAnimation	3	6	engine/CCreatureAction_PlayAnimation.h	008424f0 00842570 008425e0
 T3	signature	CDefinitionManager	3	4	engine/CDefinitionManager.h	009b02e0 009b0470 009b05f0
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
@@ -1158,7 +1157,7 @@ T3	signature	TransferVectorOfSubComponents	3	3		00f33b90 00f349f0 00f351f0
 T3	signature	C3DAnimationTransitionState	2	3	engine/C3DAnimationTransitionState.h	007105a0 00a3be70
 T3	signature	CAIStateGroup_JackDragon	2	2	engine/CAIStateGroup_JackDragon.h	00950a30 00950c30
 T3	signature	CAIStateGroup_MinionReactToPlayerInteraction	2	3	engine/CAIStateGroup_MinionReactToPlayerInteraction.h	0092ecd0 0092ed40
-T3	signature	CConsole	2	2	engine/CConsole.h	009eb690 009eb8e0
+T3	signature	CCombatManager	2	3	engine/CCombatManager.h	006e8c30 006ed9e0
 T3	signature	CCreatureAction_CastAssassinRush	2	2	engine/CCreatureAction_CastAssassinRush.h	008ce040 008ce100
 T3	signature	CCreatureAction_CastWillEnflameSpell	2	3	engine/CCreatureAction_CastWillEnflameSpell.h	008bb450 008bb500
 T3	signature	CCreatureAction_FinishFireballSpell	2	2	engine/CCreatureAction_FinishFireballSpell.h	008bce10 008bce50
@@ -1197,7 +1196,6 @@ T3	signature	(none)	1	1		0042e3ce
 T3	signature	AddEngineComponent	1	1		00b2a010
 T3	signature	C2DBoxI	1	1	engine/C2DBoxI.h	004fab40
 T3	signature	C2DLineF	1	1	engine/C2DLineF.h	00a57bd0
-T3	signature	C3DAnimationBlendState	1	2	engine/C3DAnimationBlendState.h	00a3c310
 T3	signature	C3DMesh2	1	1	engine/C3DMesh2.h	00a8b5f0
 T3	signature	C3DMeshFileGroupChunk	1	1	engine/C3DMeshFileGroupChunk.h	00abc370
 T3	signature	C3DMeshInfo	1	1	engine/C3DMeshInfo.h	00a248f0
@@ -1217,7 +1215,6 @@ T3	signature	CActionEventTriggerParticle	1	1		00695400
 T3	signature	CActionInputControl	1	1	engine/CActionInputControl.h	0040ed10
 T3	signature	CActionTalkBase	1	1		00713010
 T3	signature	CAnimSet	1	2	engine/CAnimSet.h	0070d030
-T3	signature	CAnimationData	1	1		00a2d5f0
 T3	signature	CAppearanceModifierDef	1	1	engine/CAppearanceModifierDef.h	0057a43e
 T3	signature	CAutoPickupBar	1	1		006543ff
 T3	signature	CBankFileEntryUpdateData	1	1	engine/CBankFileEntryUpdateData.h	009cc6f0
@@ -1317,7 +1314,6 @@ T3	signature	CEngineLocalDetailGenerator	1	1	engine/CEngineLocalDetailGenerator.
 T3	signature	CEngineLocalDetailObjectDef	1	1	engine/CEngineLocalDetailObjectDef.h	00477964
 T3	signature	CEngineManager	1	1	engine/CEngineManager.h	00640320
 T3	signature	CEngineMeshEffectOutlineSmooth	1	1		004c3000
-T3	signature	CEnginePrimitive2DAnimatingMesh	1	1	engine/CEnginePrimitive2DAnimatingMesh.h	00550a70
 T3	signature	CEnginePrimitiveAnimatingMesh	1	1	engine/CEnginePrimitiveAnimatingMesh.h	007088f0
 T3	signature	CEnginePrimitiveManager2DSprites	1	1	engine/CEnginePrimitiveManager2DSprites.h	00bad040
 T3	signature	CEnginePrimitiveManagerDecal	1	1		00bba480
@@ -1654,7 +1650,6 @@ T3	other	C3DMeshFileVerticesChunk	1	1	engine/C3DMeshFileVerticesChunk.h	00abc420
 T3	other	CAIBrain	1	1	engine/CAIBrain.h	0088b6e0
 T3	other	CAIStateGroupInfo	1	1	engine/CAIStateGroupInfo.h	008fe93b
 T3	other	CAIStateGroup_EatAtTavern	1	1		0096d2d0
-T3	other	CAIStateGroup_EnemyCreatureBase	1	3	engine/CAIStateGroup_EnemyCreatureBase.h	0091d820
 T3	other	CAIStateGroup_OpinionReactionRoot	1	1	engine/CAIStateGroup_OpinionReactionRoot.h	00984b40
 T3	other	CAIStateGroup_SeekEnemy	1	1	engine/CAIStateGroup_SeekEnemy.h	0093b8b0
 T3	other	CAIStateGroup_StealthSeekEnemy	1	3	engine/CAIStateGroup_StealthSeekEnemy.h	0093c4e0
@@ -7216,7 +7211,6 @@ T3	emit ?Update@CAIStateGroup_GoToBed@@UAEXXZ	CAIStateGroup_GoToBed	1	1	engine/C
 T3	emit ?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ	CAIStateGroup_Guildmaster	1	1	engine/CAIStateGroup_Guildmaster.h	00977770
 T3	emit ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ	CAIStateGroup_Guildmaster	1	1	engine/CAIStateGroup_Guildmaster.h	00977a30
 T3	emit ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods	1	1		0091e480
-T3	emit ?Initialise@CAIStateGroup_HoverHornetQueen@@UAEXAAVCAIBrain@@AAVCThingAICreature	CAIStateGroup_HoverHornetQueen	1	1	engine/CAIStateGroup_HoverHornetQueen.h	0095a890
 T3	emit ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen	1	1	engine/CAIStateGroup_HoverHornetQueen.h	0095c1f0
 T3	emit ?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		00903137
 T3	emit ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		0095ab30

@@ -39,6 +39,12 @@ template<> FABLE_FORCEINLINE C3DVector* __uninitialized_fill_n(C3DVector* first,
 #include "engine/NShape_CSubdivisionTriangle.h"
 #include "engine/NShape_STLHelpers.h"
 #include "stlport/fable_algorithm.h"
+// Inline (NF540, F538-1; NF532-1 / NF538-2): retail has no out-of-line ~CShape (three copies: 0x00761BD0, 0x00764F70, 0x00765050);
+//   this TU's pick-any ??_GCShape@NShape@@UAEPAXI@Z (0x00764FC0, 63 bytes) inlines it, so the row carries the inline body the
+//   header declares without one (engine/NShape_CClosedShapeBase.h `virtual ~CShape();`), as 0x00764F70 and 0x00761F40 do.
+inline NShape::CShape::~CShape()
+{
+}
 // Fidelity: FableWin and Ego_d agree on the frame slots for it_start, it_anchor and it_begin.
 // FableWin 025D456C and 025D45B3 advance it_start twice. The second returned iterator is it_anchor.
 // FableWin 025D4657 passes it_begin to find_if, then 025D46B1 advances it_begin after the call.

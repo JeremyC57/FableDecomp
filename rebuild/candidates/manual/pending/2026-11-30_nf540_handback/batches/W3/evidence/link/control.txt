@@ -1,0 +1,7 @@
+## set 0: 5 objects, duplicates 1 
+  DUP ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z 005502e0.obj 0064e978.obj;
+## set 1: 6 objects, duplicates 2 
+  DUP ??0C3DAnimationInterpolator@@QAE@ABVC3DAnimationBlendState@@0@Z 005502e0.obj 0064e978.obj;
+  DUP ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z plant_00bb6b50.obj 00bb6b50.obj;
+## added by set 1: 1
+  NEWDUP ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z plant_00bb6b50.obj 00bb6b50.obj;

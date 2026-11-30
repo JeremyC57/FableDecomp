@@ -1,0 +1,10 @@
+graded False ?PickBestSequenceFromIndexList@CCombatManager@@QAEJABUCLongVector@@@Z -> ?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 87 87
+DEF ??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z - -> pickany/code
+DEF ??ACLongVector@@QBEJJ@Z pickany/code -> -
+DEF ?PickBestSequenceFromIndexList@CCombatManager@@ABEJABV?$vector@JV?$allocator@J@std@@@std@@@Z - -> pickany/code
+DEF ?PickBestSequenceFromIndexList@CCombatManager@@QAEJABUCLongVector@@@Z strong/code -> -
+DEF ?Use@CCombatManagerEmit@?A0xbecce4c4@@SAJABVCCombatManager@@ABV?$vector@JV?$allocator@J@std@@@std@@@Z - -> strong/code
+DEF ?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ - -> pickany/code
+DEF ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@CLongVector@@QBEJXZ pickany/code -> -

@@ -14827,7 +14827,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0095a2c0
 ?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c720	0095a7d0
 ?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@UCIsHitEventHitByRanged@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c680	0095a7d0
-?Initialise@CAIStateGroup_EnemyCreatureBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	0091d820	0095a890
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0095aa60
 ?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ	008fcf90	0095aa60
 ?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ	008fcf90	0095b5a0
@@ -15077,7 +15076,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0C3DMeshFile@@AAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z	00a9ae60	00a9b640
 ?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z	00a9cb50	00a9b640
 ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z	00a9cb20	00a9b640
-?AddCombinationBlend@C3DAnimationBlendState@@QAEXPAVC3DAnimationStateAlpha@@@Z	00a3c310	00a9f0d0
 ??0COptimisedMesh@@QAE@PAVC3DMeshFile@@@Z	00ace600	00aa4210
 ?Reset@?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAEXPAVC3DOptimisedMeshBase@@@Z	00aa4460	00aa4210
 ?WriteToFile@@YIXABVCVertexCompressionParams@@AAVCDataOutputStream@@@Z	00aa4d20	00aa58c0
@@ -40806,3 +40804,5 @@ __purecall	00bfea08	00418b7a
 ?IsUnknownType@CChunkedFileRawDataChunk@@UBEHXZ	00aa7740	00aa8830
 ?ReadFromFile@CChunkedFileRawDataChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa77a0	00aa8830
 ?WriteToFile@CChunkedFileRawDataChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa7830	00aa8830
+?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ	00550880	005502e0
+?Validate@C3DAnimationState@@UAEXXZ	00a3be10	005502e0

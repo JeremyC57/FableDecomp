@@ -1,0 +1,2 @@
+# leaf ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z  source_a=yes  
+NOADDR    NOADDR                    - -        strong      17 leaf=n reach=n ?UseAddWeatherMask@?A0x2fafe73f@@YAXAAVCEngineWeatherRenderer@@ABVCWeatherMask@@@Z

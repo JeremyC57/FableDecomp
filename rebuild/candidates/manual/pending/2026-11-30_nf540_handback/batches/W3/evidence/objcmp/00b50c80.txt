@@ -1,0 +1,5 @@
+graded False ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z -> ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+leaf_raw_equal True leaf_masked_equal True 59 59
+DEF ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z strong/code -> -
+DEF ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z - -> pickany/code
+DEF ?UseAddWeatherMask@?A0x2fafe73f@@YAXAAVCEngineWeatherRenderer@@ABVCWeatherMask@@@Z - -> strong/code

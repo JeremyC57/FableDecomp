@@ -1,0 +1,7 @@
+00be03a0 CEngineStaticMapFileBlockManager::SetBankFileEntry RELOCATION_MATCH
+FAIL 00be03a0 self   split_fixable    ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXUCCountedPointer_00be03a0@@@Z   [landed: ?SetBankFileEntry@CEngineStaticMapFileBlockManager@@QAEXV?$CCountedPointer@VCBankFileAsyncEntry@@@@@Z]
+OK   00bfe9bc +28    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineStaticMapFileBlockManager: #include "engine/CEngineStaticMapFileBlockManager.h"
+FAIL LOCAL_CLASS SCountBlock_00be03a0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedPointer_00be03a0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

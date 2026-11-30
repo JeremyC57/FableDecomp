@@ -1,0 +1,6 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00550880	agree_pdb	agree_pdb	1	1	-	?GetType@C3DAnimationState@@UBE?AW4EType@C3DAnimationStateBase@@XZ (005502e0,self)
+SPLIT_CLOSED	00550a70	split_fixable	agree_pdb	2	1	unit:005502e0,unit:00550a70	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet (005bc1b0,self)
+CHANGED	00a3be10	agree_pdb	agree_pdb	1	1	-	?Validate@C3DAnimationState@@UAEXXZ (005502e0,self)
+SPLIT_CLOSED	00b50c80	split_fixable	agree_pdb	2	1	unit:00b50c80,unit:00bb6b50	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z (00bb6b50,self)
+CHANGED	00bb6b50	rtti_identified	agree_pdb	1	1	unit:00bb6b50	?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z (self)

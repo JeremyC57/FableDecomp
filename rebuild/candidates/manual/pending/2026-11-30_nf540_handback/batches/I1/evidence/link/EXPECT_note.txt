@@ -1,0 +1,4 @@
+NF540 note on I1's control (written after the run): EXPECT_link.txt said "exactly +1". The run added 4: the plant duplicates every strong
+definition in 0x007634E0's object, which is the leaf plus the three same-TU strong copies the landed row carries (FractureShape 0x00763060,
+IsLineIntersectingWithOthersInList 0x00760020, IsTriangleWithPointsInside 0x00760190; land1122p26 / auth9). The expectation miscounted the
+object's strong symbols; the control is not vacuous (4 NEWDUP lines, all strong symbols of the planted object, evidence/link/control.txt).

@@ -1,0 +1,5 @@
+NF540 U2 tracker expectation (written before the run):
+- 0x0064E1E4 split_fixable -> agree_pdb; 0x0064E24F split_fixable -> agree_pdb (old stand-in selfs gone; the PDB spelling bound by 0x0043B570 is the self).
+- 0x00657037 split_unknown stays split (spellings before: Reserve@CRetailEmitterVector (0x00654258), Resize@CRetailEmitterVector (rewitnessed to 0x00651A7E), the stand-in self; after: Reserve, Resize, the PDB self (also bound by 0x0064E1E4 / 0x0064E24F): 3 -> 3, a narrowing toward PDB, not a new split (R513-2 / R516-2)). Possibly split_unknown -> split_fixable.
+- 0x00656F6D split_unknown stays (2 spellings -> 2: the callee respelled, CArrayPair self kept).
+- agree_pdb +2 (32,256 -> 32,258); 0 NEW_SPLIT.

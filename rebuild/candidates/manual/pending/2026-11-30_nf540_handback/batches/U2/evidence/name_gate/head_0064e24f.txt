@@ -1,0 +1,12 @@
+0064e24f NPlayerGui::CDrawStamina::CDrawStamina RELOCATION_MATCH
+FAIL 00436560 +39    split_fixable    ??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ   [landed: ??0CFadeInFadeOutBase@@QAE@XZ,??0CFadeInFadeOutBase@NHeroInformationScreens@@QAE@XZ,??0CFadeTimer@@QAE@XZ,??0SEntry_00594df4@@QAE@XZ]
+OK   00443f90 +43    agree_pdb        ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+FAIL 0064cc65 +d     split_fixable    ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z   [landed: ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z,??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@s]
+FAIL 0064e24f self   split_fixable    ??0CDrawStamina@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z   [landed: ??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z]
+DEBT 00657037 +4c    split_unknown    ?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z   [landed: ?Reserve@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z]
+OK   0125a618 +15    agree_pdb        ??_7CDrawStamina@NPlayerGui@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawStamina: #include "engine/NPlayerGui_CDrawStamina.h"
+FAIL LOCAL_CLASS CRetailEmitterVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

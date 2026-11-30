@@ -1,0 +1,3 @@
+NF540 U2 definer link, expectation written before the run (RHP8-6 / R504-8), 2026-11-30:
+- unit (X + HEAD objects v X + new objects): 0 duplicates added over HEAD.
+- control (X + new v X + new + a byte copy of the 0064e1e4 new object): exactly +1 duplicate, the planted copy's strong self (not vacuous: 0064e1e4 defines its self strongly).

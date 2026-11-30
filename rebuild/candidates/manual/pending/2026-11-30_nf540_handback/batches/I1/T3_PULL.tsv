@@ -1,0 +1,4 @@
+batch	line	tag	address	action	note
+I1	3182	T3_PORT_QUEUE	0x00762440	none	nf395 names 0x007634E0 only in its reason text (the __destroy_aux NoDuplicates clash, fixed earlier by NF397's PICKANY opt-in in the landed row); I1 adds only the inline ~CShape, which the line does not ask for
+I1	3184	T3_PORT_QUEUE	0x00762440	none	nf395 ruling Q1 ("ask when 007634e0 is fixed"): text only; not answered by I1
+I1	3185	T3_PORT_QUEUE	0x00764BC0	none	nf397 identity follow-up names 007634e0 as the __copy witness: text only; I1 does not touch __copy

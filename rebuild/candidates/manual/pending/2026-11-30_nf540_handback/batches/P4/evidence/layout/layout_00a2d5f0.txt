@@ -1,0 +1,36 @@
+== HEAD C3DAnimationInfo::CAnimationData
+         0 | class C3DAnimationInfo::CAnimationData
+         0 |   class CResource (primary base)
+         0 |     (CResource vftable pointer)
+         4 |     unsigned char[24] _body
+        28 |   struct CRetailTree_node0x1c m_tracks
+        28 |     node * head
+        32 |     unsigned long size
+        36 |   unsigned char[4] _pad
+        40 |   struct SAnimationBuffers m_buffers
+        40 |     void * m_pFrames
+        44 |     void * m_pKeys
+        48 |     void * m_pEvents
+        52 |     void * m_pOwner
+        56 |   unsigned long m_size
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+
+== NEW
+         0 | class C3DAnimationInfo::CAnimationData
+         0 |   class CResource (primary base)
+         0 |     (CResource vftable pointer)
+         4 |     unsigned char[24] _body
+        28 |   struct CRetailTree_node0x1c m_tracks
+        28 |     node * head
+        32 |     unsigned long size
+        36 |   unsigned char[4] _pad
+        40 |   struct SAnimationBuffers m_buffers
+        40 |     void * m_pFrames
+        44 |     void * m_pKeys
+        48 |     void * m_pEvents
+        52 |     void * m_pOwner
+        56 |   const C3DAnimationInfo * AnimInfo
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+
