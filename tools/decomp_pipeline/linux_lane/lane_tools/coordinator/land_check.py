@@ -218,6 +218,7 @@ def stage_rename(rep, run, batch, hw, rec):
     mp = [l.split("\t") for l in open(f"{run}/RENAME_MAP.tsv").read().splitlines()[1:] if l.strip()]
     by = collections.defaultdict(list)
     for b, t, old, new in (x[:4] for x in mp): by[b.lower()].append((t.lower(), old, new))
+    for a in results(run): by.setdefault(a, [])     # a landed row with no map line must be object-equal under the empty map
     bad = []
     for b, ls in by.items():
         ho = glob.glob(f"{hw}/headwd/**/{b}.obj", recursive=True); no = landed_obj(batch, b)
