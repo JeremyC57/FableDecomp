@@ -80,3 +80,26 @@ then NA107 onward. The owner paused in-house chunk launches on 2026-11-02 after 
 `python3 reserved_check.py <payload.json | rows-dir | rows.tsv>` before every landing and before cutting a chunk: it reports rows that are in any
 `pending/*/RESERVED.tsv` (working tree and origin/FullDecomp-B) and rows that mention a reserved address. A reserved row is never landed here;
 a row that defines a stand-in body for a reserved function is held back.
+
+## Landing checks (2026-11-30)
+`land_check.py` runs a land_scripted run dir's landing checks as fixed stages. It stops at the first failure and fixes nothing. Git,
+rulings and applying table lines stay with the coordinator.
+- `pre <run> --claim TAG --work DIR [--handback DIR]`:
+  - the screen (oracle.tsv, binaries, files over 400 KB, hex dumps; `--handback` screens the copy to be committed);
+  - holds (the claim is done; T3 columns 2 / 3, live locks and open claims);
+  - staleness (an orig/ file per row equal to HEAD; head/payload.json equal to a fresh payload, entry by entry).
+- `land <run> <batch> <tag> --work DIR`: land_scripted. It fails on any held or failed row, or on more multi-target lines afterwards.
+- `post <run> <batch> --work DIR --base REC.json --expected EXPECTED_MOVES.tsv`:
+  - pk_all `--leaf` on every landed object;
+  - the rename-only object test (`RENAME_MAP.tsv`);
+  - the tracker against moves written before the run;
+  - the slot-reader re-witness, with apply_table `--dry` on the derived adds.
+- **Controls passed before adoption:**
+  - It stops on each of these: a stale orig/, an open claim, a live lock, a changed payload entry, a missing orig/ file, a planted hex
+    dump, and a planted wrong table line.
+  - `post` on NF520 A1 passes, with exactly the 11 expected moves.
+- Headers are not covered. Check a header diff by hand.
+- **Helpers moved in from scratch:**
+  - `witness501s.py`, the slot reader (`RV_A` = its work dir);
+  - `relabel_tab.py` (`addr module name`, a catalog relabel);
+  - `objeq.sh` (`OBJEQ_WORK` = a scratch dir).

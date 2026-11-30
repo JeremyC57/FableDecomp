@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""land_check.py (coordinator, 2026-11-30): the landing checks for one land_scripted run dir, as fixed stages. It stops at the first
+failure and never fixes anything. Git, rulings and applying table lines stay with the coordinator.
+
+usage (repo root, lane env sourced, S set; every grade runs under timeout 900, one heavy compile at a time):
+  land_check.py pre  <run> --claim TAG --work DIR [--handback DIR]   (--handback: also screen the whole hand-back folder to be committed)
+      1 screen   the run dir: oracle.tsv, .obj / .exe / .pdb / .lib / .dll, files over 400 KB, hex byte dumps (spaced or unspaced,
+                 either case) in text files
+      2 holds    every rows.txt address: T3_PORT_QUEUE columns 2 / 3, a live lock, the newest COORDINATION_CLAIMS line of an open claim
+                 that names 0x<addr>; and the claim whose item starts with TAG must be done / released
+      3 stale    orig/ against HEAD (rows/ -> rebuild/src/compiled/*_<addr>.cpp, *_test -> rebuild/tests/*_<addr>_test.cpp), and
+                 head/payload.json against a fresh recheck.py payload, entry by entry, for the rows.txt addresses
+      with RENAME_MAP.tsv in the run: also grade the HEAD payload (vland) into DIR/headwd, for post's rename-only check
+  land_check.py land <run> <batch> <tag> --work DIR [land_scripted options...]
+      4 lander   land_scripted.py; fails on held > 0, recheck_failed > 0, or more multi-target lines after than before
+  land_check.py post <run> <batch> --work DIR --base REC.json --expected EXPECTED_MOVES.tsv [--rewitness-extra a,b,...]
+                     [--stages pk,tracker,rename,witness] [--table FILE (witness: a reloc_bindings copy, for planted controls)]
+      5 pk       pk_all --leaf=<new self> --tsv on every landed object: the `# leaf` line must name the self; every NEQ is listed and
+                 fails the stage (leaf-referenced NEQ = hold, reach-only = debt only if HEAD has it too: the coordinator decides)
+      5b rename  (RENAME_MAP.tsv: binder, target, old, new) per line: `old` undefined in the HEAD object and absent from the new one,
+                 `new` undefined in the new object, `new` == the target's self_leaf in the fresh rec dump, and the two objects equal
+                 (symbol names and every non-debug section's bytes + relocations) once the map is applied to HEAD's
+      6 tracker  naming_status --dump-rec into DIR/trk; every status move against --base must be in EXPECTED_MOVES.tsv
+                 (`address from to`, written BEFORE the run), and every expected move must happen
+      7 witness  witness501s (slot reader) pre / one / derive / control on the landed rows (+ extras), compile-only, then
+                 apply_table --dry on each derived add file; missing pairs are listed for the coordinator, not applied
+Output: DIR/REPORT_<stage>.md (the README "coordinator's checks" lines) and DIR/UNEXPECTED.txt (what needs a ruling). Exit 0 = pass,
+1 = a check failed (stop), 2 = usage."""
+import os, re, sys, json, glob, subprocess, collections
+from pathlib import Path
+
+R = Path("/home/user/FableDecomp"); LT = "tools/decomp_pipeline/linux_lane/lane_tools"
+C = f"{LT}/coordinator"; S = os.environ.get("S", "")
+HEX_SPACED = re.compile(r"(?:\b[0-9a-fA-F]{2} ){15}[0-9a-fA-F]{2}\b")
+HEX_RUN = re.compile(r"\b[0-9a-fA-F]{64,}\b")
+BAD_EXT = {".obj", ".exe", ".pdb", ".lib", ".dll"}
+
+def arg(name, default=None):
+    a = sys.argv
+    return a[a.index(name) + 1] if name in a else default
+
+def addrs(run):
+    return [l.strip().lower().replace("0x", "") for l in open(f"{run}/rows.txt") if l.strip()]
+
+class Fail(Exception): pass
+
+class Report:
+    def __init__(self, work, stage):
+        self.work = Path(work); self.work.mkdir(parents=True, exist_ok=True); self.stage = stage; self.lines = []; self.unexp = []
+    def ok(self, s): self.lines.append("- " + s); print("OK  ", s)
+    def bad(self, s, items=()):
+        self.lines.append("- FAIL: " + s); print("FAIL", s)
+        for i in list(items)[:40]: print("     ", i)
+        self.unexp += [f"{self.stage}: {s}"] + [f"  {i}" for i in items]; raise Fail(s)
+    def note(self, s): self.unexp.append(f"{self.stage}: {s}"); print("NOTE", s)
+    def write(self):
+        (self.work / f"REPORT_{self.stage}.md").write_text("\n".join(self.lines) + "\n")
+        with open(self.work / "UNEXPECTED.txt", "a") as f:
+            for u in self.unexp: f.write(u + "\n")
+
+def sh(cmd, env=None, timeout=None):
+    full = (["timeout", str(timeout)] if timeout else []) + cmd
+    return subprocess.run(full, capture_output=True, text=True, env=env, cwd=R)
+
+# ---------------------------------------------------------------- pre
+def stage_screen(rep, run):
+    hits = []
+    for p in Path(run).rglob("*"):
+        if not p.is_file(): continue
+        rel = str(p.relative_to(run))
+        if p.name.lower() == "oracle.tsv": hits.append(f"oracle.tsv {rel}")
+        if p.suffix.lower() in BAD_EXT: hits.append(f"binary {rel}")
+        if p.stat().st_size > 400_000: hits.append(f"size {p.stat().st_size} {rel}")
+        if p.suffix.lower() in BAD_EXT: continue
+        try: t = p.read_text(errors="strict")
+        except (UnicodeDecodeError, OSError): hits.append(f"not text {rel}"); continue
+        if HEX_SPACED.search(t): hits.append(f"spaced hex dump {rel}")
+        if any(not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", m.group(0)) for m in HEX_RUN.finditer(t)): hits.append(f"hex run {rel}")
+    if hits: rep.bad(f"screen: {len(hits)} finding(s)", hits)
+    rep.ok(f"screen ({run}): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps")
+
+def t3_mentions():
+    q = [l.split("\t") for l in open(R / "rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv").read().splitlines()[1:]]
+    m = collections.defaultdict(list)
+    for r in q:
+        if len(r) > 2:
+            for x in {r[1].lower().replace("0x", "")} | {x.lower() for x in re.findall(r"0x([0-9a-fA-F]{8})", r[1] + " " + r[2])}:
+                m[x].append(r[0])
+    return m
+
+def newest_claims():
+    newest = {}
+    for l in open(R / "rebuild/candidates/manual/COORDINATION_CLAIMS.tsv").read().splitlines():
+        f = l.split("\t")
+        if len(f) > 4: newest[(f[1], f[2])] = f
+    return list(newest.values())
+
+def stage_holds(rep, run, tag):
+    A = addrs(run); t3 = t3_mentions(); out = []
+    claims = newest_claims()
+    mine = [f for f in claims if f[2].startswith(tag + " ")]
+    if not mine: rep.bad(f"holds: no claim line starts with {tag!r}")
+    openm = [f for f in mine if f[4] not in ("done", "released")]
+    if openm: rep.bad(f"holds: claim {tag} is still {openm[0][4]} (set it to done first)")
+    for a in A:
+        if a in t3: out.append(f"{a} T3 {','.join(t3[a])}")
+        o = Path(S) / "w22/nflocks" / a / "owner"
+        if o.exists() and o.read_text().strip() != "released": out.append(f"{a} lock {o.read_text().strip()}")
+        for f in claims:
+            if f[4] not in ("done", "released") and re.search(r"0x" + a, f[2], re.I): out.append(f"{a} open claim {f[2][:60]}")
+    if out: rep.bad(f"holds: {len(out)} row(s) would be held", out)
+    rep.ok(f"holds: claim {tag} done; no T3 line, live lock or open claim names any of the {len(A)} rows")
+
+def head_path(bn):
+    pat = f"rebuild/tests/*_{bn}.cpp" if bn.endswith("_test") else f"rebuild/src/compiled/*_{bn}.cpp"
+    r = sh(["git", "ls-files", pat]).stdout.split()
+    return r[0] if len(r) == 1 else None
+
+def entries(p):
+    d = json.load(open(p)); d = d.get("result", d)
+    for v in d.values():
+        if isinstance(v, list): return {str(x.get("address", "")).lower().replace("0x", ""): x for x in v if isinstance(x, dict)}
+    return {}
+
+def stage_stale(rep, run, work):
+    bad = []; n = 0
+    have = {f.stem for f in Path(run, "orig").rglob("*.cpp")}
+    nocov = [a for a in addrs(run) if a not in have]
+    if nocov: rep.bad(f"stale: {len(nocov)} rows.txt address(es) have no orig/<addr>.cpp", nocov)
+    for f in sorted(Path(run, "orig").rglob("*.cpp")):
+        bn = f.stem; hp = head_path(bn); n += 1
+        if not hp: bad.append(f"{bn}: no unique HEAD path"); continue
+        h = subprocess.run(["git", "show", f"HEAD:{hp}"], capture_output=True, cwd=R).stdout
+        if h != f.read_bytes(): bad.append(f"{bn}: orig differs from HEAD {hp}")
+    if bad: rep.bad(f"stale: {len(bad)} of {n} orig files", bad)
+    A = addrs(run); hd = Path(work) / "head"; hd.mkdir(parents=True, exist_ok=True)
+    r = sh(["python3", f"{LT}/recheck.py", str(hd)] + A, timeout=900)
+    if r.returncode: rep.bad("stale: recheck.py failed", r.stderr.splitlines()[-5:])
+    fresh, theirs = entries(hd / "payload.json"), entries(Path(run) / "head/payload.json")
+    absent = [f"{a} (fresh {a in fresh}, hand-back {a in theirs})" for a in A if a not in fresh or a not in theirs]
+    if absent: rep.bad(f"stale: {len(absent)} row(s) missing from a payload", absent)
+    diff = [a for a in A if fresh[a] != theirs[a]]
+    if diff: rep.bad(f"stale: head/payload.json differs from a fresh payload for {len(diff)} row(s)", diff)
+    rep.ok(f"stale: orig/ equals HEAD ({n} files); head/payload.json equals a fresh payload for all {len(A)} rows")
+    if (Path(run) / "RENAME_MAP.tsv").exists():
+        e = dict(os.environ, LANDVERIFY_WORK=str(Path(work) / "headwd"))
+        r = sh(["python3", "-u", f"{LT}/vland.py", str(hd / "payload.json"), str(hd / "oracle.tsv"), "--recheck-landed"], env=e, timeout=900)
+        (Path(work) / "head_vland.log").write_text(r.stdout + r.stderr)
+        rep.ok("stale: HEAD payload graded into headwd/ for the rename-only check")
+
+# ---------------------------------------------------------------- land
+def stage_land(rep, run, batch, tag, extra):
+    r = sh(["python3", "-u", f"{LT}/naming_batch/agent_tools/nf484/land_scripted.py", run, batch, tag] + extra, timeout=3600)
+    (rep.work / f"land_{batch}.log").write_text(r.stdout + r.stderr)
+    js = [l for l in r.stdout.splitlines() if l.startswith("{") and '"landed"' in l]
+    if not js: rep.bad("lander: no summary line", r.stderr.splitlines()[-8:])
+    s = json.loads(js[-1]); m = re.search(r"multi-target before (\d+) after (\d+)", r.stdout)
+    if s["held"] or s["recheck_failed"]: rep.bad(f"lander: {s}", [l for l in r.stdout.splitlines() if "held" in l.lower()][:20])
+    if m and int(m.group(2)) > int(m.group(1)): rep.bad(f"lander: multi-target lines {m.group(1)} -> {m.group(2)}")
+    rep.ok(f"lander: {s['landed']} landed, 0 held" + (f"; multi-target lines {m.group(1)} -> {m.group(2)}" if m else "; no table step"))
+
+# ---------------------------------------------------------------- post
+def results(run):
+    rs = [l.split("\t") for l in open(f"{run}/RESULTS.tsv").read().splitlines()[1:] if l.strip()]
+    return {r[0].lower(): r for r in rs if len(r) > 3 and r[1] == "ACCEPT"}
+
+def landed_obj(batch, a):
+    o = glob.glob(f"{S}/land_{batch}/wd*/**/{a}.obj", recursive=True)
+    return o[0] if o else None
+
+def stage_pk(rep, run, batch):
+    res = results(run); bad = []
+    for a, r in res.items():
+        o = landed_obj(batch, a); lf = r[3]
+        if not o: bad.append(f"{a}: no landed object"); continue
+        t = sh(["python3", f"{LT}/pk_all/pk_all.py", o, a, f"--leaf={lf}", "--tsv"], timeout=900).stdout
+        (rep.work / f"pk_{a}.tsv").write_text(t)
+        if not any(l.startswith(f"# leaf {lf}") for l in t.splitlines()): bad.append(f"{a}: `# leaf` line does not name {lf}")
+        neq = [l for l in t.splitlines() if l.startswith("NEQ")]
+        bad += [f"{a}: {l}" for l in neq]
+    if bad: rep.bad(f"pk_all --leaf: {len(bad)} finding(s)", bad)
+    rep.ok(f"pk_all --leaf on all {len(res)} landed objects: 0 NEQ, each `# leaf` line names the row's self")
+
+def obj_syms(o):
+    """GNU objdump -t on a COFF object: `[ n](sec k)(fl ..)(ty ..)(scl c) (nx x) 0xvalue name`; section 0 = undefined"""
+    d = {}
+    for l in sh(["objdump", "-t", o]).stdout.splitlines():
+        m = re.match(r"^\[\s*\d+\]\(sec\s+(-?\d+)\).*?\(scl\s+(\d+)\)\s*\(nx\s+\d+\)\s+0x[0-9a-f]+\s+(\S+)$", l)
+        if not m or m.group(3).lower().endswith(".cpp"): continue
+        d[m.group(3)] = "UND" if m.group(1) == "0" else "DEF"
+    return d
+
+def obj_sections(o):
+    secs = sorted({l.split()[1] for l in sh(["objdump", "-h", o]).stdout.splitlines() if re.match(r"^\s*\d+ ", l)} - set())
+    return "".join(sh(["objdump", "-s", "-r", "-j", s, o]).stdout.split("\n", 3)[-1] for s in secs if "debug" not in s.lower())
+
+def stage_rename(rep, run, batch, work, rec):
+    mp = [l.split("\t") for l in open(f"{run}/RENAME_MAP.tsv").read().splitlines()[1:] if l.strip()]
+    by = collections.defaultdict(list)
+    for b, t, old, new in (x[:4] for x in mp): by[b.lower()].append((t.lower(), old, new))
+    bad = []
+    for b, ls in by.items():
+        ho = glob.glob(f"{work}/headwd/**/{b}.obj", recursive=True); no = landed_obj(batch, b)
+        if not ho or not no: bad.append(f"{b}: object missing (head {bool(ho)}, new {bool(no)})"); continue
+        hs, ns_ = obj_syms(ho[0]), obj_syms(no)
+        for t, old, new in ls:
+            if hs.get(old) != "UND": bad.append(f"{b}: {old} not undefined in HEAD")
+            if old in ns_ and old != new: bad.append(f"{b}: {old} still in the new object")
+            if ns_.get(new) != "UND": bad.append(f"{b}: {new} not undefined in the new object")
+            if (rec.get(t) or {}).get("self_leaf") != new: bad.append(f"{b}: {new} is not target {t}'s self ({(rec.get(t) or {}).get('self_leaf')})")
+        m = {old: new for _, old, new in ls}
+        if sorted(m.get(k, k) for k in hs) != sorted(ns_): bad.append(f"{b}: symbol names differ under the map")
+        hsec, nsec = obj_sections(ho[0]), obj_sections(no)
+        for old, new in sorted(m.items(), key=lambda x: -len(x[0])): hsec = hsec.replace(old, new)
+        if hsec != nsec: bad.append(f"{b}: section bytes / relocations differ under the map")
+    if bad: rep.bad(f"rename-only: {len(bad)} finding(s)", bad)
+    rep.ok(f"rename-only: {len(mp)} map lines over {len(by)} binders; HEAD and new objects equal under undefined-symbol renames, each new name the target's self")
+
+def stage_tracker(rep, work, base, expected):
+    td = Path(work) / "trk"; td.mkdir(parents=True, exist_ok=True)
+    r = sh(["python3", "tools/decomp_pipeline/naming_status.py", "--out", str(td / "out"), "--dump-rec", str(td / "after.json")], timeout=900)
+    if r.returncode: rep.bad("tracker: naming_status failed", r.stderr.splitlines()[-5:])
+    a, b = json.load(open(base)), json.load(open(td / "after.json"))
+    st = lambda x: x.get("status") if isinstance(x, dict) else x
+    moves = {k: (st(a.get(k)), st(b.get(k))) for k in set(a) | set(b) if st(a.get(k)) != st(b.get(k))}
+    exp = {}
+    for l in open(expected).read().splitlines():
+        f = l.split()
+        if len(f) >= 3 and not l.startswith("#"): exp[f[0].lower()] = (f[1], f[2])
+    un = [f"{k} {v[0]} -> {v[1]} (not expected)" for k, v in sorted(moves.items()) if exp.get(k) != v]
+    miss = [f"{k} {v[0]} -> {v[1]} (expected, not observed)" for k, v in sorted(exp.items()) if moves.get(k) != v]
+    if un or miss: rep.bad(f"tracker: {len(moves)} moves, {len(un)} unexpected, {len(miss)} missing", un + miss)
+    c = collections.Counter(st(x) for x in b.values())
+    rep.ok(f"tracker against {Path(base).name}: exactly the {len(moves)} expected moves; agree_pdb {c['agree_pdb']}, agree_std {c['agree_std']}")
+    return b
+
+def stage_witness(rep, run, work, rec_path, extra, table=None):
+    A = sorted(set(results(run)) | set(extra)); tag = "lc_" + re.sub(r"\W", "_", Path(run).name).lower()
+    lst = Path(work) / "rw.txt"; lst.write_text("\n".join(A) + "\n")
+    e = dict(os.environ, RV_A=str(Path(work) / "rv"), W501_COMPILE_ONLY="1", W501_OWNER="COORD")
+    W = f"{C}/witness501s.py"; log = open(Path(work) / "rw.log", "w")
+    log.write(sh(["python3", "-I", "-B", W, "pre", tag, str(lst)], env=e, timeout=900).stdout)
+    for a in A: log.write(sh(["python3", "-I", "-B", W, "one", tag, a], env=e, timeout=900).stdout)
+    dd = Path(work) / "derive"
+    tb = ["--table", table] if table else []
+    d = sh(["python3", "-I", "-B", W, "derive", tag, rec_path, "--out", str(dd)] + tb, env=e, timeout=900)
+    c = sh(["python3", "-I", "-B", W, "control", tag, rec_path] + tb, env=e, timeout=900)
+    (Path(work) / "rw_control.log").write_text(c.stdout + c.stderr); log.write(d.stdout + d.stderr)
+    summ = (dd / "summary.txt").read_text() if (dd / "summary.txt").exists() else ""
+    m = re.search(r"rows with >= 1 missing pair: (\d+) of (\d+)", summ)
+    if not m or int(m.group(2)) != len(A):
+        rep.bad(f"re-witness: derive read {m.group(2) if m else 'no'} rows of {len(A)} listed (a failed `one` call?)", summ.splitlines()[:5])
+    # control prints NOT_REPRODUCED / REPRODUCED_SLOT lines, then one summary dict {'reproduced', 'reproduced_leaf', 'reproduced_slot',
+    # 'not_reproduced', 'table_lines'}; a crash or an empty run must not pass
+    import ast
+    tail = [l for l in c.stdout.splitlines() if l.startswith("{")]
+    if c.returncode or not tail: rep.bad(f"re-witness control: exit {c.returncode}, no summary line", c.stderr.splitlines()[-5:])
+    tot = ast.literal_eval(tail[-1]); nrep, nnot, ntab = tot.get("reproduced", 0), tot.get("not_reproduced", 0), tot.get("table_lines", 0)
+    if nrep < 1: rep.bad("re-witness control: 0 table lines reproduced (a vacuous control)")
+    adds = sorted(glob.glob(str(dd / "*TABLE_CHANGES_*.tsv"))); dry = []
+    for f in adds:
+        r = sh(["python3", f"{LT}/naming_batch/apply_table.py", f, "--dry"]); dry.append(f"{Path(f).name}: {r.stdout.strip()[:200]}")
+    rep.ok(f"re-witness (slot reader, {len(A)} rows): rows with a missing pair {m.group(1) if m else '?'} of {m.group(2) if m else '?'}; control {nrep} of {ntab} table lines reproduced ({tot.get('reproduced_slot', 0)} through a slot), {nnot} not")
+    for x in dry: rep.note("derived add file (apply_table --dry): " + x)
+    if nnot or nrep != ntab: rep.bad(f"re-witness control: {nnot} table line(s) of the rows NOT_REPRODUCED", [l for l in c.stdout.splitlines() if "NOT_REPRODUCED" in l])
+
+def main():
+    if len(sys.argv) < 3 or sys.argv[1] not in ("pre", "land", "post"): print(__doc__); sys.exit(2)
+    if not S: print("S is not set"); sys.exit(2)
+    os.chdir(R); cmd, run = sys.argv[1], sys.argv[2]; work = arg("--work")
+    if not work: print("--work DIR is required"); sys.exit(2)
+    rep = Report(work, cmd)
+    try:
+        if cmd == "pre":
+            tag = arg("--claim")
+            if not tag: print("--claim TAG is required"); sys.exit(2)
+            stage_screen(rep, run)
+            if arg("--handback"): stage_screen(rep, arg("--handback"))
+            stage_holds(rep, run, tag); stage_stale(rep, run, work)
+        elif cmd == "land":
+            batch, tag = sys.argv[3], sys.argv[4]
+            extra = [x for x in sys.argv[5:] if x not in ("--work", work)]
+            stage_land(rep, run, batch, tag, extra)
+        else:
+            batch = sys.argv[3]; base, exp = arg("--base"), arg("--expected")
+            if not base or not exp: print("--base and --expected are required"); sys.exit(2)
+            ex = [x.lower().replace("0x", "") for x in (arg("--rewitness-extra", "") or "").split(",") if x]
+            want = set((arg("--stages", "pk,tracker,rename,witness") or "").split(","))
+            if "pk" in want: stage_pk(rep, run, batch)
+            if "tracker" in want: rec = stage_tracker(rep, work, base, exp)
+            else: rec = json.load(open(Path(work) / "trk/after.json"))
+            if "rename" in want and (Path(run) / "RENAME_MAP.tsv").exists(): stage_rename(rep, run, batch, work, rec)
+            if "witness" in want: stage_witness(rep, run, work, str(Path(work) / "trk/after.json"), ex, arg("--table"))
+    except Fail:
+        rep.write(); print(f"STOPPED at {cmd}: see {work}/UNEXPECTED.txt"); sys.exit(1)
+    rep.write(); print(f"PASS {cmd}: {work}/REPORT_{cmd}.md")
+
+if __name__ == "__main__":
+    main()
