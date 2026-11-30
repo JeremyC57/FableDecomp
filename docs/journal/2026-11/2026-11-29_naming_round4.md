@@ -1002,3 +1002,9 @@ The coordinator's HP31-1 objdump compare had a bug (it read a prefix column as t
 two swapped pick-any helpers (leafref n / reach n), which HP31-1 allows, so that row is re-landed alone.
 Departures recorded for NF539: a recursive delete inside its own folder (changed at once), a 70-second busy wait, two `sleep 0`, shell `&`
 chains, and screening copies made before "HEAD moved" (none used for a gate).
+
+**NF542 landed** (2026-11-30, NF542-1..3): 20 rows; agree_pdb 32,292 -> 32,306 (14 moves). NF542-2: a call target read in the PDB builds
+counts as the listed call-target kind when the retail caller is proven; it showed 0x00449CB0 is UpgradePlayerToMainPlayer, not NF539's
+proposed Swap (a correction note sits in NF539's pending copy). NF542's screen (275 rows, 233 header-test passes, a planted control that
+flips 174 of 176) is the pool NF543 works from. Departures recorded for NF542: one refused command containing `rm`, one `cp` naming
+/dev/null, an unquoted heredoc. NF543 started.
