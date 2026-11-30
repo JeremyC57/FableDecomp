@@ -1049,3 +1049,9 @@ deleted by mistake and regenerated. NF549's brief now names run_in_background an
 through the include and were graded on HEAD and after landing by hand (RELOCATION_MATCH PASS both sides, pk identical). T3 3190 pulled and
 restored byte-for-byte. The first land_all run again stopped on an open claim (GOTCHAS). NF548 departures: one `sleep 0;`; a `// Leaf:`
 comment added to two emitters; probe copies including the new owner by absolute path. NF550 started below CF; NF549 runs above.
+
+**NF550 landed** (2026-11-30, NF550-1): 8 rows; agree_pdb 32,431 -> 32,436 (5 moves). 0x00439070 stops emitting its NEQ
+IsScreenFullyFadedOut copy, so 0x004A9210 lands (HOLDS 175 closed); WriteUBYTE lands pick-any (NF550-1). HOLDS line 54 lost 0x00439070
+(stale: HP18 put it on the header). Below CF is exhausted by the owner's test (8 < 15). NF550 departures: one clang tool (laymove548.py)
+run beside a background compile; the marker was checked before base / orig / tracker but not before each lock; its own grader for the
+/d2inlT63 row (witness501s does read catalog flags, so land_check's witness stage covered it).

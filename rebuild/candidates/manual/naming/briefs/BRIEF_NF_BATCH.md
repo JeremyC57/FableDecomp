@@ -1683,3 +1683,12 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - F1 (F544-13) is one unit per class: each definer with its vftable emitters.
     - Its Option S thin includers 0x00AAB6E0 / 0x00AC1E90 change only through the include. The coordinator regrades them by hand
       before the commit (vland, pk `--leaf` against HEAD's, slot witness), since land_check covers only `rows.txt`.
+- **NF550 / NF549 (2026-11-30; coordinator via the advisor):**
+  - **NF550-1: accepted under NF543-3.** 0x00993E50 lands in the pick-any form. The coordinator's own pk `--addrs` on HEAD's 0x00996BE0
+    object reads its WriteUBYTE copy EQ at 0x00993E50 (15 / 15). The compiled census shows no other definer (NF532-3), and the link adds 0
+    by symbol (the strong form added 1).
+    - DEBT: retail's shape is a strong self. The row goes strong when 0x00996BE0 moves onto `engine/CDataOutputStream.h`.
+  - **Below `CF` is exhausted** by the owner's test: NF550 ported 8 rows.
+    - F548-1's family: 19 of 49 looked at; the other 30 are unvisited and listed in the plan.
+    - F544-1..6 / 8..11 went unprobed through three agents. They go to HOLDS and are not re-issued (the F539-5 precedent).
+    - F544-7 (the CDraw ctors) is HEADER_QUEUE F550-10.
