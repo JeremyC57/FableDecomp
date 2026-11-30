@@ -75,6 +75,19 @@ def pdb_names():
     return s | {norm(x) for x in s if x.startswith("??_E")}
 
 
+def pdb_sets():
+    """{name: frozenset of the PDB sets that hold it} over the same names as pdb_names() ("egor", "fablewin", "egod"; the ??_E -> ??_G alias
+    carries its sets). Owner ruling 2026-11-30 ("One pdb, use the name but note that it is one"): a name in one set counts as agree_pdb
+    and is noted, through the `pdb_sets` record field and status/ONE_PDB.tsv, not demoted."""
+    d = collections.defaultdict(set)
+    for fn, lab in (("egor_pdb_names.tsv", "egor"), ("fablewin_pdb_names.tsv", "fablewin")):
+        for r in read_tsv(P("ghidra_out", fn)):
+            if len(r) > 1: d[r[1]].add(lab)
+    for x in egod_names(): d[x].add("egod")
+    for x in [x for x in d if x.startswith("??_E")]: d[norm(x)] |= d[x]
+    return {k: frozenset(v) for k, v in d.items()}
+
+
 def landed_rows():
     ps = open(P("rebuild", "build_candidates.ps1"), encoding="utf-8-sig", errors="replace").read()
     ent = {}
@@ -674,6 +687,20 @@ def main():
             r2.update(status="rtti_conflict", tier="T3", fix="RTTI names " + rn[:80]); status[t2] = "rtti_conflict"
         elif r2["status"] in ("agree_unverified", "agree_descriptive", "standin", "split_unknown"):
             r2.update(status="rtti_identified", tier="T3", fix="emit " + rn[:80]); status[t2] = "rtti_identified"
+    # One-PDB note (owner 2026-11-30): every agree_pdb record names the PDB sets that hold its spelling; one-set rows are listed in
+    # ONE_PDB.tsv with whether a landed row other than the address itself witnesses a binding of that spelling (a retail call site).
+    psets = pdb_sets(); one_pdb = []
+    for t2, r2 in rec.items():
+        if r2["status"] != "agree_pdb": continue
+        s2 = r2.get("pdb_spelling") or (r2.get("names") or [""])[0]
+        ss = psets.get(s2, frozenset())
+        r2["pdb_sets"] = ",".join(sorted(ss))
+        if len(ss) == 1:
+            other = any(w != t2 for w in by.get(t2, {}).get(s2, ()))
+            one_pdb.append((t2, next(iter(ss)), "y" if other else "n", s2))
+    with open(os.path.join(a.out, "ONE_PDB.tsv"), "w") as o:
+        o.write("address\tset\twitnessed_by_other_row\tsymbol\n")
+        for x in sorted(one_pdb): o.write("\t".join(x) + "\n")
     cols = ["target", "status", "tier", "fix", "klass", "n_spellings", "pdb_spelling", "self_leaf", "landed", "catalog", "source", "spellings", "rtti"]
     if a.dump_rec:
         import json as _json
@@ -740,6 +767,11 @@ def main():
                   "rtti_conflict", "rtti_identified", "unmeasured"]:
             o.write("| %s | %d | %.2f%% | %s |\n" % (k, c[k], 100.0 * c[k] / max(total, 1), mean[k]))
         o.write("| **total** | **%d** | | done (agree_pdb + agree_std): **%d (%.2f%%)**; named incl. best-guess (+ agree_descriptive): **%d (%.2f%%)** |\n\n" % (total, done, 100.0 * done / max(total, 1), done + c["agree_descriptive"], 100.0 * (done + c["agree_descriptive"]) / max(total, 1)))
+        nset = collections.Counter(len(r["pdb_sets"].split(",")) if r.get("pdb_sets") else 0 for r in rec.values() if r["status"] == "agree_pdb")
+        oneby = collections.Counter(x[1] for x in one_pdb); onew = sum(1 for x in one_pdb if x[2] == "n")
+        o.write("agree_pdb by the number of PDB sets holding the spelling (owner 2026-11-30: a one-PDB name is used and noted, "
+                "`ONE_PDB.tsv`): 3 sets %d, 2 sets %d, 1 set %d (%s), 0 sets %d; one-set without a binding witnessed by another row: %d.\n\n" %
+                (nset[3], nset[2], nset[1], ", ".join("%s %d" % kv for kv in sorted(oneby.items())), nset[0], onew))
         o.write("| Tier | Open addresses | Batches (by class) | What the fix touches |\n|---|---:|---:|---|\n")
         tm = dict(T0="catalog / file rename only, no compile", T1="callers' spellings only (the row already defines the PDB name, or there is no landed row)",
                   T2="the row's own leaf, access / virtual / const letters only (zero line delta)",
