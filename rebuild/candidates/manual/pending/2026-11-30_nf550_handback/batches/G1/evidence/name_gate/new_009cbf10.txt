@@ -1,0 +1,3 @@
+009cbf10 CBankFile::GetBankPathname MATCH
+OK   009cbf10 self   agree_pdb        ?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ
+NAME_GATE PASS

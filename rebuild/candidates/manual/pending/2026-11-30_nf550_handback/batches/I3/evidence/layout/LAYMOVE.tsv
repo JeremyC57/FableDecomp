@@ -1,0 +1,4 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+004a9210	CDisplayEngine	fadeActive	188	CDisplayEngine	ScreenFadeOutInfo+Active	188	SAME_OFFSET
+004a9210	CDisplayEngine	flagC8	200	CDisplayEngine	ScreenFadeOutInfo+Closing	200	SAME_OFFSET
+004a9210	CDisplayEngine	flagC9	201	CDisplayEngine	ScreenFadeOutInfo+Opening	201	SAME_OFFSET

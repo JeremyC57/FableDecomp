@@ -1,0 +1,4 @@
+00993e50 WriteCBYTE MATCH
+FAIL 00993e50 self   split_fixable    ?WriteCBYTE@CDataStream@@QAEXD@Z   [landed: ?WriteUBYTE@CDataOutputStream@@QAEXE@Z,?WriteUChar@CDataOutputStream@@QAEXE@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CDataStream: #include "engine/CDataStream.h"
+NAME_GATE FAIL (2)

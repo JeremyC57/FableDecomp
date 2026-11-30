@@ -1,0 +1,3 @@
+00993e50	CDataOutputStream	WriteUBYTE
+00aae4d0	C3DAnimFileHelpersChunk	HasMovementVector
+00aae920	C3DAnimFileMovementVectorChunk	HasMovementTrack

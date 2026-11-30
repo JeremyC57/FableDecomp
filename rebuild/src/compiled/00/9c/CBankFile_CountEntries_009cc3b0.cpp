@@ -1,70 +1,23 @@
-// CBankFile::CountEntries() -- how many of the Size slots hold a live entry
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC3B0.
-// Callees: CPackedUIntArray::operator[] @ 0x00A629F0 (through the inlined EntryExists @ 0x009CC190).
-//
-// Retail bytes:  push ebp ; push esi ; mov esi,ecx ; mov eax,[esi+4] ; push edi ; xor ebp,ebp ; xor edi,edi ; test eax,eax ; jbe E ; push ebx ; xor ebx,ebx ; L: test ebx,ebx ; je X ; cmp edi,eax ; jae X ; mov eax,[esi+6Ch] ; test eax,eax ; je R ; lea eax,[edi-1] ; push eax ; lea ecx,[esi+68h] ; call operator[] ; test eax,eax ; setne al ; jmp T ; R: mov ecx,[esi+20h] ; mov al,[ecx+ebx+9] ; T: test al,al ; je X ; inc ebp ; X: mov eax,[esi+4] ; inc edi ; add ebx,0Ch ; cmp edi,eax ; jb L ; pop ebx ; E: pop edi ; pop esi ; mov eax,ebp ; pop ebp ; ret
-// Unsigned count up to Size with EntryExists inlined (the `index != 0` test is taken on the
-// strength-reduced record offset in ebx, Size is re-read after the opaque call each turn).
-// Retail CBankFile layout (see the landed CBankFile::Align @ 0x009CBB90): in the shipped binary every
-// CArray / std::vector / map is 4 bytes smaller than in Ego_r.pdb (engine/CBankFile.h), so from +0x38
-// on each member sits 0x10 lower than the PDB offset.  The PDB member names are kept at their retail
-// offsets; the header itself cannot be included because its offsets disagree with the bytes.
-struct CDiskFileCalls;
-class CBankFileEntryUpdateData;
+// CBankFile::CountEntries() const -- how many of the Size entry slots hold a live entry
+// Leaf: ?CountEntries@CBankFile@@QBEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009CC3B0. An unsigned count up to Size (+0x04) with EntryExists (0x009CC190) expanded in place:
+//   the `index != 0` test is taken on the strength-reduced record offset, PackedValid (+0x68) is asked GetSize (+0x6C) and, when packed,
+//   CPackedUIntArray::operator[] @ 0x00A629F0 on index - 1; otherwise RuntimeData[index].Valid (+0x20 begin, +9 in the 12-byte record).
+// Header port (NF550, 2026-11-30; PLAN2 P5a, NF524 port_onto_header / R522-7): the CBankFile_Retail stand-in view replaced by the shared
+//   engine/CBankFile.h, which now carries the retail layout (sizeof 0x110, PackedValid +0x68 asserted), with the switches of the landed
+//   caller 0x009CEC60 that this body needs: FABLE_RETAIL_CBANKFILE_UPDATE_PASS27 (declares CountEntries), _FILENAMEINDICES (typed
+//   RuntimeData) and _ADDENTRYMULTIPLEFILES (the inline EntryExists body of 0x009CC190). Defined on the real class in the Ego_r.pdb /
+//   FableWin.pdb spelling ?CountEntries@CBankFile@@QBEKXZ, which the table already binds to this address (witness 0x009CEC60). Was
+//   ?CountEntries@CBankFile_Retail@@QBEKXZ.
+#define FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CBankFile.h"
 
-struct CRuntimeData {                   // CBankFile::CRuntimeData, 12 bytes, RuntimeData[0] is unused
-    unsigned long DataOffset;           // +0x00
-    unsigned long DataSize;             // +0x04
-    unsigned char DataType;             // +0x08
-    bool          Valid;                // +0x09
-    unsigned char _pad[2];
-};
-
-struct CPackedUIntArray {               // 16 bytes; m_pData == 0 means "not packed, use RuntimeData"
-    unsigned long  m_bitsPerValue;      // +0x00
-    unsigned long* m_pData;             // +0x04
-    unsigned long  m_count;             // +0x08
-    unsigned long  m_capacity;          // +0x0c
-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
-    bool IsPacked() const { return m_pData != 0; }
-};
-
-#include "engine/CArray.h"
-
-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
-    void*                     __vftable;            // +0x00
-    unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
-    unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
-    unsigned char             Checksums[0x0c];      // +0x14 CArray<unsigned long>
-    CArray<CRuntimeData>      RuntimeData;          // +0x20 1-based: entry i is RuntimeData[i]
-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c 0-based
-    CPackedUIntArray          PackedDataOffset;     // +0x38 0-based: entry i is [i-1]
-    CPackedUIntArray          PackedDataSize;       // +0x48
-    CPackedUIntArray          PackedDataType;       // +0x58
-    CPackedUIntArray          PackedValid;          // +0x68
-    unsigned long             OpenFlags;            // +0x78
-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
-    void*                     BankFile_Info;        // +0x80
-    void*                     Filename_PStringData; // +0x84 CWideString
-    void*                     BankHandle_PStringData; // +0x88 CCharString
-    bool                      RetailMode;           // +0x8c
-    bool                      ReadOnly;             // +0x8d
-    bool                      WrittenToFile;        // +0x8e
-    bool                      Solid;                // +0x8f
-    bool EntryExists(unsigned long index) const      // 0x009CC190, inlined
-    {
-        if (index != 0 && index < Size) {
-            if (PackedValid.IsPacked())
-                return PackedValid[index - 1] != 0;
-            return RuntimeData[index].Valid;
-        }
-        return false;
-    }
-    unsigned long CountEntries() const;   // 0x009CC3B0
-};
-
-unsigned long CBankFile_Retail::CountEntries() const
+unsigned long CBankFile::CountEntries() const
 {
     unsigned long count = 0;
     for (unsigned long index = 0; index < Size; ++index) {

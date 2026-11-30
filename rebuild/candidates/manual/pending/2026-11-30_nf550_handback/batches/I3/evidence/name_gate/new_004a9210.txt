@@ -1,0 +1,3 @@
+004a9210 CDisplayEngine::IsScreenFullyFadedOut MATCH
+OK   004a9210 self   split_fixable    ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ   [landed: ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ]
+NAME_GATE PASS

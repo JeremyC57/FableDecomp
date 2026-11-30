@@ -1,0 +1,5 @@
+graded False ?EndRender@CDisplayManagerEndRenderView@@QAEXXZ -> ?EndRender@CDisplayManager@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 43 43
+DEF ??C?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ - -> pickany/code
+DEF ?EndRender@CDisplayManager@@QAEXXZ - -> strong/code
+DEF ?EndRender@CDisplayManagerEndRenderView@@QAEXXZ strong/code -> -

@@ -3,6 +3,7 @@ T1	access	(none)	2	1		013bacb4 013bacb8
 T1	access	CBankFile	1	1	engine/CBankFile.h	009d0880
 T1	access	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d5200
 T1	access	CComponent	1	1		00531ec0
+T1	access	CDisplayEngine	1	1	engine/CDisplayEngine.h	004a9210
 T1	access	CDrawQuestInfo	1	1		0064a37b
 T1	access	CEnginePrimitiveManager	1	1	engine/CEnginePrimitiveManager.h	00bacda0
 T1	access	CEnginePrimitiveOcclusionInfo	1	1	engine/CEnginePrimitiveOcclusionInfo.h	00b2f8b0
@@ -441,6 +442,7 @@ T1	other	CBaseClass	3	9	engine/CBaseClass.h	0099a2d0 0099a2e0 01231710
 T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
 T1	other	CCombatSequenceBase	3	7	engine/CCombatSequenceBase.h	008b0650 008b0a60 008b0b10
 T1	other	CCompressorZlib	3	2	engine/CCompressorZlib.h	00a3a7d0 00a3a9c0 00a3aa00
+T1	other	CDataOutputStream	3	3	engine/CDataOutputStream.h	00993e50 00993eb0 00993fd0
 T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
 T1	other	CEngineComponent	3	5	engine/CEngineComponent.h	00b59710 00b59750 012a2544
 T1	other	CEngineInternalPrimitiveBase	3	10	engine/CEngineInternalPrimitiveBase.h	00b8fd40 00b8ff00 0143b8e0
@@ -479,7 +481,6 @@ T1	other	CCombatWheel	2	2		006e8850 006e9200
 T1	other	CComponent	2	5		0052f1b0 00533b50
 T1	other	CCreatureAction_DropWeapon	2	2	engine/CCreatureAction_DropWeapon.h	007ecfd0 00845ce0
 T1	other	CCylinder	2	2		00a593f0 00a59fd0
-T1	other	CDataOutputStream	2	2	engine/CDataOutputStream.h	00993eb0 00993fd0
 T1	other	CDecal	2	1	engine/CDecal.h	00af7c10 00af8ad0
 T1	other	CDefClassBase	2	4	engine/CDefClassBase.h	0042d9e0 00431f10
 T1	other	CDiskFileWin32	2	1	engine/CDiskFileWin32.h	0099a920 0122d06c
@@ -893,9 +894,9 @@ T3	standin_alias	map	15	15		0042bf35 0042d191 0045338b 00453447 00453465 004534c
 T3	standin_alias	GetPBestThing	11	11		004a9da0 004a9e50 004ac2c0 0065f6da 00782670 00783110 009223a0 0093b640 0093f930 00941450 00986d90
 T3	standin_alias	GetPFirstThing	10	10		00512ed0 00512f60 00615750 006d3fb0 00777000 00783090 00799c40 007ee660 008abdf0 00986e30
 T3	standin_alias	CTCInventoryBase	9	9		005bc4b6 005bc4df 005bc505 005bc6b3 005bc9c8 005bca87 005bccf1 005bce49 005c024a
-T3	standin_alias	CBankFile	8	9	engine/CBankFile.h	009cbe10 009cbf10 009cc210 009cc350 009cc3b0 009ccb20 009cccd0 009d0380
 T3	standin_alias	CWorldMap	7	7	engine/CWorldMap.h	004fb310 004fb330 004fb4d0 004fcbb0 004fcfc0 004fe630 004ff390
 T3	standin_alias	fill	7	7		00526d70 00819280 008192b0 0086a3f0 0086a4f0 0086ef60 009fff90
+T3	standin_alias	CBankFile	6	7	engine/CBankFile.h	009cbe10 009cc210 009cc350 009ccb20 009cccd0 009d0380
 T3	standin_alias	GetAllLeafThings	6	6		00516830 00617970 006186f0 00618790 006d4600 00947780
 T3	standin_alias	GetEvent	6	6		006c7f30 0094f890 00953000 00953090 0095d920 0096bb70
 T3	standin_alias	CCategory	5	7	engine/CCategory.h	005bc934 005bcf61 005bdec1 005bf2c6 005bfcd9
@@ -1446,7 +1447,6 @@ T3	other	CTCWeapon	6	9	engine/CTCWeapon.h	004d3c91 005da540 005da5a0 005da7f0 00
 T3	other	CWorld	6	7	engine/CWorld.h	0049c9b0 0049d850 0049d9b0 0049e7c0 004a08d0 004ae8d0
 T3	other	CAnimateThing	5	7	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900 0070d920
 T3	other	CCharString	5	5		00403a00 00403a10 0099e500 0099ef90 0099f390
-T3	other	CDisplayManager	5	5	engine/CDisplayManager.h	009be800 009be8f0 009bef50 009bf160 009bf220
 T3	other	CEnvironmentSpellEffectInterpolator	5	6	engine/CEnvironmentSpellEffectInterpolator.h	006b8310 006b8350 006b8370 006b8550 006b8730
 T3	other	CScriptBase	5	23	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d60 00cb7e50
 T3	other	CScriptGameResourceObjectScriptedThingBase	5	6	engine/CScriptGameResourceObjectScriptedThingBase.h	007e7310 007e7400 007e7430 007e7440 007e7460
@@ -1455,7 +1455,7 @@ T3	other	CThingAICreature	5	9	engine/CThingAICreature.h	00512210 00512260 008300
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
 T3	other	CCombatRing	4	5		006e8790 006e87d0 006e8b60 006ebee0
 T3	other	CDefinitionManager	4	5	engine/CDefinitionManager.h	009acca0 009ad2e0 009ad9e0 009ada10
-T3	other	CDisplayEngine	4	5	engine/CDisplayEngine.h	00434ad0 00434dc0 00435000 004a9210
+T3	other	CDisplayManager	4	4	engine/CDisplayManager.h	009be800 009be8f0 009bf160 009bf220
 T3	other	CEdgeStipVertexArray	4	4	engine/CEdgeStipVertexArray.h	00bfbe40 00bfbf40 00bfc040 00bfc140
 T3	other	CGameCameraManager	4	8	engine/CGameCameraManager.h	00697710 00697e20 00698b20 00699560
 T3	other	CInputEvent	4	7	engine/CInputEvent.h	00a03b60 00a03b90 00a03ba0 00a03bb0
@@ -1472,6 +1472,7 @@ T3	other	CBase	3	5		0066e734 0084cf40 0084d8b0
 T3	other	CCombatWheel	3	4		006e8520 006e8560 006ec7d0
 T3	other	CComponent	3	5		0052e830 005303f0 00535c10
 T3	other	CCreatureActionBase	3	11	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
+T3	other	CDisplayEngine	3	3	engine/CDisplayEngine.h	00434ad0 00434dc0 00435000
 T3	other	CDrawQuestInfo	3	5		006463f0 0064f6dc 00654593
 T3	other	CGameJoystickManager	3	4	engine/CGameJoystickManager.h	0049bb30 0049bb40 0049bb50
 T3	other	COpinionReactionManager	3	9	engine/COpinionReactionManager.h	006feae0 00700780 007008c0
@@ -1589,8 +1590,6 @@ T3	other	?8VCThingMarker	1	1		0065d700
 T3	other	?8VCThingObject	1	1		0065d6b6
 T3	other	?8VCThingTrackNode	1	1		0065d6db
 T3	other	AIAction_WaitForMessageCallback	1	2		0091a670
-T3	other	C3DAnimFileHelpersChunk	1	1	engine/C3DAnimFileHelpersChunk.h	00aae4d0
-T3	other	C3DAnimFileMovementVectorChunk	1	1	engine/C3DAnimFileMovementVectorChunk.h	00aae920
 T3	other	C3DAnimationBlendState	1	2	engine/C3DAnimationBlendState.h	00c59ba0
 T3	other	C3DMeshFileVerticesChunk	1	1	engine/C3DMeshFileVerticesChunk.h	00abc420
 T3	other	CAIStateGroupInfo	1	1	engine/CAIStateGroupInfo.h	008fe93b
@@ -1646,7 +1645,6 @@ T3	other	CCreatureAction_UnsheatheItemFromInventory	1	3	engine/CCreatureAction_U
 T3	other	CCreatureInteraction	1	1	engine/CCreatureInteraction.h	008631b0
 T3	other	CDF_ThreeSuits	1	1		00e72f00
 T3	other	CDataBank	1	2		009cb840
-T3	other	CDataOutputStream	1	2	engine/CDataOutputStream.h	00993e50
 T3	other	CDateAndTime	1	3	engine/CDateAndTime.h	009e9ab0
 T3	other	CDefString	1	1	engine/CDefString.h	0042d9d0
 T3	other	CDisplayEngineInit	1	1		00419270

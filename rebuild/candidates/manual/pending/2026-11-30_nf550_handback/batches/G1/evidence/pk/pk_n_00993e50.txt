@@ -1,0 +1,2 @@
+# leaf ?WriteUBYTE@CDataOutputStream@@QAEXE@Z  source_a=yes  
+NOADDR    NOADDR                    - -        strong      12 leaf=n reach=n ?UseWriteUBYTE@?A0x88fbd015@@YAXAAVCDataOutputStream@@@Z

@@ -33336,7 +33336,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00993ca0	ReadWithSrcChunkOverflow	CDataInputStream	__thiscall	void	3	CDataInputStream *,uchar *,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CDataInputStream_ReadWithSrcChunkOverflow_00993ca0.cpp
 00993e00	CDataOutputStream	CDataOutputStream	__thiscall	undefined	1	CDataOutputStream *	0	yes	accepted									
 00993e30	WriteEBOOL	CDataOutputStream	__thiscall	void	2	CDataOutputStream *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CDataOutputStream_WriteEBOOL_00993e30.cpp
-00993e50	WriteCBYTE	_global	__thiscall	void	2	CDataOutputStream *,char	1	yes	accepted									
+00993e50	WriteUBYTE	CDataOutputStream	__thiscall	void	2	CDataOutputStream *,char	1	yes	accepted									
 00993e80	WriteUWORD	CDataOutputStream	__thiscall	void	2	CDataOutputStream *,char	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CDataOutputStream_WriteCBYTE_00993e80.cpp
 00993e90	WriteSWORD	CDataOutputStream	__thiscall	void	2	CDataOutputStream *,char	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CDataOutputStream_WriteCBYTE_00993e90.cpp
 00993ea0	WriteULONG	CDataOutputStream	__thiscall	void	2	CDataOutputStream *,char	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CDataOutputStream_WriteCBYTE_00993ea0.cpp
@@ -39077,14 +39077,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aae2c0	ReadFromFile	C3DAnimFileMovementVectorChunk	__thiscall	void	4	C3DAnimFileMovementVectorChunk *,CDataInputStream *,ulong,CChunkedFileLoader *	1	yes	accepted									
 00aae400	CreateNewInstance	C3DAnimFileMovementVectorChunk	__thiscall	CChunkedFileChunk *	1	C3DAnimFileMovementVectorChunk *	1	yes	accepted									
 00aae440	ReadFromFile	C3DAnimFileTimingEventChunk	__thiscall	void	4	C3DAnimFileTimingEventChunk *,CDataInputStream *,ulong,CChunkedFileLoader *	1	yes	accepted									
-00aae4d0	HasMovementVector	C3DAnimFileRootChunk	__thiscall	bool	1	C3DAnimFileObjectChunk *	1	yes	accepted									
+00aae4d0	HasMovementVector	C3DAnimFileHelpersChunk	__thiscall	bool	1	C3DAnimFileObjectChunk *	1	yes	accepted									
 00aae520	GetMovementVector	C3DAnimFileHelpersChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	1	C3DMeshFileSubMeshChunk *	1	yes	accepted									
 00aae5b0	GetMovementVector	C3DAnimFileHelpersChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	1	C3DMeshFileSubMeshChunk *	1	yes	accepted									
 00aae640	FindFirstEvent	C3DAnimFileHelpersChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	1	C3DMeshFileSubMeshChunk *	1	yes	accepted									
 00aae6d0	FindNextEvent	C3DAnimFileHelpersChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	2	C3DMeshFileSubMeshChunk *,CCountedPointer<class_C3DMeshFileBoneChunk_const_> *	1	yes	accepted									
 00aae7b0	FindFirstEvent	C3DAnimFileHelpersChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	1	C3DMeshFileSubMeshChunk *	1	yes	accepted									
 00aae840	FindNextEvent	C3DAnimFileHelpersChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	2	C3DMeshFileSubMeshChunk *,CCountedPointer<class_C3DMeshFileBoneChunk_const_> *	1	yes	accepted									
-00aae920	HasSequences	C3DAnimFileRootChunk	__thiscall	bool	1	C3DAnimFileObjectChunk *	1	yes	accepted									
+00aae920	HasMovementTrack	C3DAnimFileMovementVectorChunk	__thiscall	bool	1	C3DAnimFileObjectChunk *	1	yes	accepted									
 00aae970	GetMovementTrack	C3DAnimFileMovementVectorChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	1	C3DMeshFileSubMeshChunk *	1	yes	accepted									
 00aaea00	GetMovementTrack	C3DAnimFileMovementVectorChunk	__thiscall	CCountedPointer<C3DMeshFileBoneChunk_const_>	1	C3DMeshFileSubMeshChunk *	1	yes	accepted									
 00aaea90	GetChunkDescription	C3DAnimFileHelpersChunk	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\aa\C3DAnimFileHelpersChunk_GetChunkDescriptionC3DAnimFileHelpersChunkUBEBVC_00aaea90.cpp

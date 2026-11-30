@@ -1,0 +1,4 @@
+009bef50 CDisplayManager::EndRender RELOCATION_MATCH
+OK   009bef50 self   agree_pdb        ?EndRender@CDisplayManager@@QAEXXZ
+OK   00a0b520 +7     agree_pdb        ?EndRender@CRenderManagerCore@@QAEXXZ
+NAME_GATE PASS

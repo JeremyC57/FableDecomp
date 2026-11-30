@@ -1,0 +1,4 @@
+009cc3b0 CBankFile::CountEntries RELOCATION_MATCH
+OK   009cc3b0 self   agree_pdb        ?CountEntries@CBankFile@@QBEKXZ
+OK   00a629f0 +2a    agree_pdb        ??ACPackedUIntArray@@QBEKK@Z
+NAME_GATE PASS

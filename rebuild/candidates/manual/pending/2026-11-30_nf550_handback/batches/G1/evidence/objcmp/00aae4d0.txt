@@ -1,0 +1,4 @@
+graded False ?HasMovementVector@C3DAnimFileRootChunk@@QBE_NXZ -> ?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 71 71
+DEF ?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ - -> strong/code
+DEF ?HasMovementVector@C3DAnimFileRootChunk@@QBE_NXZ strong/code -> -

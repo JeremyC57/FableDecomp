@@ -1,0 +1,5 @@
+00aae920 C3DAnimFileRootChunk::HasSequences RELOCATION_MATCH
+OK   00aa7f40 +f     agree_pdb        ?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z
+OK   00aae920 self   agree_pdb        ?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ
+OK   00bfe9bc +39    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

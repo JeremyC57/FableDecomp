@@ -1,0 +1,7 @@
+address	symbol	target	verdict
+00aae4d0	??3@YAXPAX@Z	00bfe9bc	TABLE
+00aae4d0	?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z	00aa7f40	TABLE
+00aae920	??3@YAXPAX@Z	00bfe9bc	TABLE
+00aae920	?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z	00aa7f40	TABLE
+009bef50	?EndRender@CRenderManagerCore@@QAEXXZ	00a0b520	TABLE
+009cc3b0	??ACPackedUIntArray@@QBEKK@Z	00a629f0	TABLE

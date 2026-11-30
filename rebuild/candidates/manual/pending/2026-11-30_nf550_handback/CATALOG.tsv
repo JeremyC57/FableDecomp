@@ -1,0 +1,4 @@
+address	catalog_name	module	note
+00993e50	CDataOutputStream::WriteUBYTE	CDataOutputStream	was WriteCBYTE (CDataStream stand-in); the Ego_r.pdb / FableWin.pdb name the row now defines (self), which the table binds to this address from the landed caller 0x00AAF650
+00aae4d0	C3DAnimFileHelpersChunk::HasMovementVector	C3DAnimFileHelpersChunk	was C3DAnimFileRootChunk::HasMovementVector; the PDB name the row now defines (self), which the table binds to this address from the landed caller 0x00A4EBB0
+00aae920	C3DAnimFileMovementVectorChunk::HasMovementTrack	C3DAnimFileMovementVectorChunk	was C3DAnimFileRootChunk::HasSequences; the PDB name the row now defines (self), which the table binds to this address from the landed caller 0x00A4FE60

@@ -1,0 +1,6 @@
+family	item	looked	probed	ported	held_or_not_probed	note
+table-bound class-move accessors (F548-1: PDB spelling already bound from a landed caller)	1	19	7	6	13	G1: 00993e50 00aae4d0 00aae920 009bef50 009cc3b0 009cbf10; 005bcf61 probed clean but held (F550-1: a landed object still references the old spelling); looked, not probed: 00644424 0088bb60 0086f590 008b0610 009bf160 009bf220 005bdec1 00b31ff0 009d5630 009be8f0 00a37160 00643e9a (header or callee gaps, F550-2..9)
+F548-1 ??0 / ??1 rows and access/callconv/type_model re-authors	1	0	0	0	30	not reached (R523-1 / P7 rows last; re-authors after the cheap ones)
+item 3: 0x00439070 + NF548 held_rows/A2 (0x004A9210)	3	2	2	2	0	I3: 00439070 spells the alpha-form test in place (no IsScreenFullyFadedOut copy, leaf raw-equal 2613 with /d2inlT63); 004a9210 lands in the pick-any form with it
+F544-7 CDraw ctor family (NF541 U3 form)	2	4	0	0	4	no per-class header / ctor declaration (F550-10)
+F544-1..6, 8..11	2	0	0	0	11	not attempted (budget; F550-11)

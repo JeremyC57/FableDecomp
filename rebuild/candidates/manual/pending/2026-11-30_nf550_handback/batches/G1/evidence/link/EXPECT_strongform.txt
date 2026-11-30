@@ -1,0 +1,1 @@
+EXPECT (stated before the link): set 0 = HEAD 00993e50 object + 00996be0; set 1 = the strong-form 00993e50 object (probe p1) + 00996be0. If MSVC's linker rejects a strong (/Gy nodup COMDAT) definition beside 00996be0's select-any copy, set 1 adds 1 duplicate (?WriteUBYTE@CDataOutputStream@@QAEXE@Z); else 0.

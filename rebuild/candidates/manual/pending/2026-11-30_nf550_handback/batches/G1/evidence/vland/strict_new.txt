@@ -1,0 +1,7 @@
+00993e50 rc=0 00993e50   MATCH            PASS   WriteCBYTE
+00aae4d0 rc=0 00aae4d0   RELOCATION_MATCH PASS   HasMovementVector
+00aae920 rc=0 00aae920   RELOCATION_MATCH PASS   HasSequences
+009bef50 rc=0 009bef50   RELOCATION_MATCH PASS   EndRender
+009cc3b0 rc=0 009cc3b0   RELOCATION_MATCH PASS   CountEntries
+009cbf10 rc=0 009cbf10   MATCH            PASS   GetBankPathname
+ALLDONE

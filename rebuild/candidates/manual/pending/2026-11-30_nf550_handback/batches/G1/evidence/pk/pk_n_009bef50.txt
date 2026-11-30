@@ -1,0 +1,2 @@
+# leaf ?EndRender@CDisplayManager@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCRenderManager@@@boost@@QBEPAVCRenderManager@@XZ

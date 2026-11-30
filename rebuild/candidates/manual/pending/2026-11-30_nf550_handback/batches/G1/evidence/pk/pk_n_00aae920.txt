@@ -1,0 +1,2 @@
+# leaf ?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ

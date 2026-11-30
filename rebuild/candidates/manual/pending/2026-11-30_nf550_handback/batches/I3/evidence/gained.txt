@@ -1,0 +1,2 @@
+004a9210.obj GAINED ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ 004a9210:binding
+004a9210.obj GAINED ?UseIsScreenFullyFadedOut@?A0xce2f75c0@@YA_NABVCDisplayEngine@@@Z -

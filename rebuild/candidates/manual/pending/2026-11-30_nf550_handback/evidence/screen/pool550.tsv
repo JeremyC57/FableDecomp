@@ -1,0 +1,1331 @@
+target	category	klass	header	includers	status	hdr_declares	n_spell	verdict
+00894300	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	pass
+0062f6f0	B2_emit_class_move_dtor		CCombatActionBase	429	rtti_identified	y	1	pass
+008565b0	B1_emit_same_class_member	CCombatActionBase	CCombatActionBase	429	rtti_identified	y	1	pass
+008565d0	B1_emit_same_class_member	CCombatActionBase	CCombatActionBase	429	rtti_identified	y	1	pass
+00856b10	E2_self_class_move	CCombatActionBase	CCombatActionBase	429	split_fixable	y	2	pass
+00993e50	E2_self_class_move	CDataOutputStream	CDataOutputStream	390	split_fixable	y	3	pass
+0088cf00	B2_emit_class_move_dtor		CAIBrain	379	rtti_identified	y	1	pass
+0088bb60	E2_self_class_move	CAIBrain	CAIBrain	379	split_fixable	y	2	pass
+00535c10	E2_self_class_move	CComponent	NUISystem_CComponent	157	split_fixable	y	2	pass
+0042d9d0	E2_self_class_move	CDefString	CDefString	157	split_fixable	y	2	pass
+009be800	E2_self_class_move	CDisplayManager	CDisplayManager	147	split_fixable	n	2	pass
+009be8f0	E2_self_class_move	CDisplayManager	CDisplayManager	147	split_fixable	y	2	pass
+009bef50	E2_self_class_move	CDisplayManager	CDisplayManager	147	split_fixable	y	2	pass
+009bf160	E2_self_class_move	CDisplayManager	CDisplayManager	147	split_fixable	y	2	pass
+009bf220	E2_self_class_move	CDisplayManager	CDisplayManager	147	split_fixable	y	2	pass
+0043f450	E2_self_class_move	CEnginePrimitiveHandle	CEnginePrimitiveHandle	137	split_fixable	y	2	pass
+004b0310	E2_self_class_move	CActiveQuest	CQuestManager	134	split_fixable	y	2	pass
+004b9b90	E2_self_class_move	CActiveQuest	CQuestManager	134	split_fixable	y	2	pass
+009cb840	E2_self_class_move	CDataBank	NGameText_CDataBank	133	split_fixable	y	2	pass
+00b31c70	B1_emit_same_class_dtor	CEngineCamera	CEngineCamera	106	rtti_identified	n	1	pass
+00471954	E2_self_class_move	CAnimationEntry	CAnimationEntry	97	split_fixable	y	2	pass
+00454647	B2_emit_class_move_dtor		CSpecialEffectsDef	83	rtti_identified	y	1	pass
+0053fd00	E2_self_class_move	CAction	NUISystem_CAction	82	split_fixable	y	2	pass
+009cbc20	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+009cbc50	B1_emit_same_class_member	CBankFile	CBankFile	82	rtti_identified	y	1	pass
+009cbe10	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+009cbf10	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+009cc210	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+009cc350	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	n	2	pass
+009cc3b0	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+009cc410	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+009cccd0	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+009d0380	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	pass
+00434ad0	E2_self_class_move	CDisplayEngine	CDisplayEngine	81	split_fixable	n	2	pass
+00434dc0	E2_self_class_move	CDisplayEngine	CDisplayEngine	81	split_fixable	n	2	pass
+00435000	E2_self_class_move	CDisplayEngine	CDisplayEngine	81	split_fixable	y	2	pass
+0069c1b0	B1_emit_same_class_member	CAIGameCameraBase	CAIGameCameraBase	79	rtti_identified	y	1	pass
+00b4a4a0	B2_emit_class_move_dtor		CEngineLightingManager	76	rtti_identified	n	2	pass
+00b44eb0	B1_emit_same_class_member	CEngineLightingManager	CEngineLightingManager	76	rtti_identified	y	1	pass
+00b481e0	B1_emit_same_class_member	CEngineLightingManager	CEngineLightingManager	76	rtti_identified	y	1	pass
+00a379e0	B2_emit_class_move_dtor		CClass	75	rtti_identified	y	1	pass
+00a37160	E2_self_class_move	CClass	CClass	75	split_fixable	y	2	pass
+00a372d0	E2_self_class_move	CClass	CClass	75	split_fixable	y	2	pass
+00b8fee0	E2_self_class_move	CEngineInternalPrimitiveBase	CEngineInternalPrimitiveBase	71	split_fixable	n	2	pass
+00a2b6b0	B2_emit_class_move_dtor		C3DMeshInfo	68	rtti_identified	n	1	pass
+006b7360	B2_emit_class_move_dtor		CEnvironment	61	rtti_identified	y	1	pass
+006b7320	B2_emit_class_move_member	C006b7320	CEnvironment	61	rtti_identified	y	1	pass
+006b63c0	E2_self_class_move	CEnvironmentGameTickState	CEnvironment	61	split_fixable	op	2	pass
+009ff580	B2_emit_class_move_member		CGraphicDataBank	60	rtti_identified	y	1	pass
+009ff8b0	B2_emit_class_move_member	C	CGraphicDataBank	60	rtti_identified	y	1	pass
+0084cf40	E2_self_class_move	CBase	NCameraModes_CBase	60	split_fixable	y	2	pass
+0084d8b0	E2_self_class_move	CBase	NCameraModes_CBase	60	split_fixable	y	2	pass
+00401690	B1_emit_same_class_member	CDiskFileWin32	CDiskFileWin32	59	rtti_identified	y	1	pass
+00b31ff0	E2_self_class_move	CEnginePrimitiveRenderer	CEnginePrimitiveRenderer	56	split_fixable	y	2	pass
+00459e2a	B2_emit_class_move_dtor		CPlayerGuiDef	54	rtti_identified	n	1	pass
+00b44440	B1_emit_same_class_dtor	CEngineWorldMap	CEngineWorldMap	53	rtti_identified	y	1	pass
+008d4720	B2_emit_class_move_dtor		CGameScriptThing	52	rtti_identified	y	1	pass
+00a8ca00	B2_emit_class_move_member	C3DMesh2_Retail	C3DMesh2	52	rtti_identified	n	1	pass
+004e3d2e	B2_emit_class_move_dtor		CWeaponDef	47	rtti_identified	n	1	pass
+00863110	B2_emit_class_move_dtor		CModeStandBase	47	rtti_identified	y	1	pass
+00a2e700	E2_self_class_move	C3DMeshVolume	C3DMeshVolume	47	split_fixable	n	2	pass
+00a2e730	E2_self_class_move	C3DMeshVolume	C3DMeshVolume	47	split_fixable	n	2	pass
+00b23d00	B1_emit_same_class_member	CEngine	CEngine	46	rtti_identified	y	1	pass
+00b23ec0	B1_emit_same_class_member	CEngine	CEngine	46	rtti_identified	y	1	pass
+00b24000	B1_emit_same_class_member	CEngine	CEngine	46	rtti_identified	y	1	pass
+00b24030	B1_emit_same_class_member	CEngine	CEngine	46	rtti_identified	y	1	pass
+0064f6dc	E2_self_class_move	CDrawQuestInfo	NPlayerGui_CDrawQuestInfo	45	split_fixable	n	2	pass
+00bacdd0	E2_self_class_move	CEnginePrimitiveManager	CEnginePrimitiveManager	45	split_fixable	y	3	pass
+0070d100	E2_self_class_move	CAnimateThing	CAnimateThing	44	split_fixable	y	2	pass
+0070d900	E2_self_class_move	CAnimateThing	CAnimateThing	44	split_fixable	n	2	pass
+00b4b880	B2_emit_class_move_member		CEngineShadowRenderer	43	rtti_identified	y	1	pass
+00687df0	B2_emit_class_move_dtor		CInputProcessGameBase	41	rtti_identified	n	1	pass
+0084aac0	B2_emit_class_move_dtor		CCreatureAction_PlayAnimation	41	rtti_identified	y	1	pass
+00455de3	B1_emit_same_class_dtor	CCombatTypeDef	CCombatTypeDef	40	rtti_identified	n	1	pass
+00493617	E2_self_class_move	CEmbeddedHighlight	CSubtitleRenderer	39	split_fixable	y	3	pass
+004936ec	E2_self_class_move	CEmbeddedHighlight	CSubtitleRenderer	39	split_fixable	op	2	pass
+00bdaf60	B2_emit_class_move_dtor		CEngineLandscapeMemoryManager	37	rtti_identified	y	2	pass
+00bd9ac0	E2_self_class_move	CEngineLandscapeMemoryManager	CEngineLandscapeMemoryManager	37	split_fixable	n	2	pass
+0044fa51	B2_emit_class_move_dtor		CTattooDef	36	rtti_identified	n	1	pass
+0044faba	B2_emit_class_move_dtor		CHairCardDef	31	rtti_identified	n	1	pass
+00aa7690	B1_emit_same_class_member	CChunkedFileChunk	CChunkedFileChunk	31	rtti_identified	y	1	pass
+006768d0	B2_emit_class_move_dtor		CCreatureDef	30	rtti_identified	n	1	pass
+004da78b	B2_emit_class_move_dtor		CCarryableDef	28	rtti_identified	n	1	pass
+0055ac90	E2_self_class_move	CClickable	NUISystem_CClickable	26	split_fixable	y	2	pass
+008b8700	B2_emit_class_move_dtor		CCreatureAction_PlayCombatAnimation	24	rtti_identified	n	1	pass
+004563fe	B1_emit_same_class_dtor	CAppearanceModifierDef	CAppearanceModifierDef	24	rtti_identified	n	1	pass
+006b8350	E2_self_class_move	CEnvironmentSpellEffectInterpolator	CEnvironmentSpellEffectInterpolator	24	split_fixable	y	2	pass
+006b8370	E2_self_class_move	CEnvironmentSpellEffectInterpolator	CEnvironmentSpellEffectInterpolator	24	split_fixable	n	2	pass
+006b84b0	E2_self_class_move	CEnvironmentSpellEffectInterpolator	CEnvironmentSpellEffectInterpolator	24	split_fixable	y	2	pass
+009c6020	E2_self_class_move	CBufferChunk	CFileInstaller	23	split_fixable	y	2	pass
+00e72f00	E2_self_class_move	CDF_ThreeSuits	CV_DemonDoorsScript	23	split_fixable	y	2	pass
+00ba6ef0	B1_emit_same_class_member	CEnginePrimitiveManagerStaticMeshesBase	CEnginePrimitiveManagerStaticMeshesBase	23	rtti_identified	y	1	pass
+00ba7820	B1_emit_same_class_member	CEnginePrimitiveManagerStaticMeshesBase	CEnginePrimitiveManagerStaticMeshesBase	23	rtti_identified	y	1	pass
+007acaa0	B2_emit_class_move_dtor		CAIScratchpadDef	22	rtti_identified	n	1	pass
+00b2faf0	B2_emit_class_move_dtor		CEnginePrimitiveOcclusionManager	22	rtti_identified	n	1	pass
+00a4c1c0	E2_self_class_move	C3DAnimation2	C3DAnimation2	22	split_fixable	n	2	pass
+00a4e150	B1_emit_same_class_member	C3DAnimation2	C3DAnimation2	22	rtti_identified	y	1	pass
+009d81a0	B1_emit_same_class_dtor	CBankFileAsync	CBankFileAsync	22	rtti_identified	y	1	pass
+00b2fac0	E2_self_class_move	CEnginePrimitiveOcclusionManager	CEnginePrimitiveOcclusionManager	22	split_fixable	y	2	pass
+00a17590	B2_emit_class_move_member		CNavigatorManager	21	rtti_identified	y	1	pass
+00be8db0	B2_emit_class_move_member	C00be8db0	CLandscapeBackgroundPatch	20	rtti_identified	n	1	pass
+00810f00	E2_self_class_move	CEventHitBase	NEntityEvents_CEventHitBase	20	split_fixable	n	2	pass
+00810f10	E2_self_class_move	CEventHitBase	NEntityEvents_CEventHitBase	20	split_fixable	n	2	pass
+00902f9d	B2_emit_class_move_dtor		CAIStateGroup_CreatureUseCoverBase	19	rtti_identified	y	1	pass
+009705d0	B1_emit_same_class_member	CAIStateGroup_CreatureUseCoverBase	CAIStateGroup_CreatureUseCoverBase	19	rtti_identified	y	1	pass
+00970600	B1_emit_same_class_member	CAIStateGroup_CreatureUseCoverBase	CAIStateGroup_CreatureUseCoverBase	19	rtti_identified	y	1	pass
+00970760	E2_self_class_move	CAIStateGroup_CreatureUseCoverBase	CAIStateGroup_CreatureUseCoverBase	19	split_fixable	y	2	pass
+004588c6	B2_emit_class_move_dtor		CCombatSequenceDef	18	rtti_identified	n	1	pass
+00a577b0	E2_self_class_move	C2DLineF	C2DLineF	18	split_fixable	y	2	pass
+009500a0	B1_emit_same_class_member	CAIStateGroup_JackDragon	CAIStateGroup_JackDragon	18	rtti_identified	y	1	pass
+009d5440	B1_emit_same_class_member	CBankFileAsyncData	CBankFileAsyncData	18	rtti_identified	y	1	pass
+009d5630	E2_self_class_move	CBankFileAsyncData	CBankFileAsyncData	18	split_fixable	y	2	pass
+00643e9a	E2_self_class_move	CDrawMiniMap	CDrawMiniMap	18	split_fixable	y	2	pass
+00ba80f0	B1_emit_same_class_dtor	CEngineInternalPrimitiveStaticMesh	CEngineInternalPrimitiveStaticMesh	18	rtti_identified	y	1	pass
+0054dae0	E2_self_class_move	CActionParamString	NUISystem_CActionParamString	17	split_fixable	y	2	pass
+00a758e0	B1_emit_same_class_dtor	CContainmentVolume	CContainmentVolume	17	rtti_identified	y	1	pass
+00b28cf0	B1_emit_same_class_dtor	CEngineStateBlocks	CEngineStateBlocks	17	rtti_identified	n	1	pass
+006cdb00	B2_emit_class_move_member		CGroundNavigatorExternalInterface	16	rtti_identified	y	1	pass
+006cdb10	B2_emit_class_move_member		CGroundNavigatorExternalInterface	16	rtti_identified	y	1	pass
+006ce710	B2_emit_class_move_dtor		CGroundNavigatorExternalInterface	16	rtti_identified	n	1	pass
+00901152	B2_emit_class_move_dtor		CAIStateGroup_OpinionReactionRoot	16	rtti_identified	n	1	pass
+006cb5f0	B2_emit_class_move_member	C	CGroundNavigatorExternalInterface	16	rtti_identified	y	1	pass
+00984b40	E2_self_class_move	CAIStateGroup_OpinionReactionRoot	CAIStateGroup_OpinionReactionRoot	16	split_fixable	y	2	pass
+00985420	E2_self_class_move	CAIStateGroup_OpinionReactionRoot	CAIStateGroup_OpinionReactionRoot	16	split_fixable	y	2	pass
+00b83fa0	E2_self_class_move	CEngineSimulationManager	CEngineSimulationManager	16	split_fixable	n	2	pass
+004d84a6	B2_emit_class_move_dtor		CStockItemDef	15	rtti_identified	n	1	pass
+006c27d0	B2_emit_class_move_member		CLevelLoader	15	rtti_identified	n	1	pass
+006c2e90	B2_emit_class_move_dtor		CLevelLoader	15	rtti_identified	y	1	pass
+00a39dc0	B2_emit_class_move_member		CWADFile	15	rtti_identified	y	1	pass
+00e403d0	E2_self_class_move	CBordelloLady	CV_BordelloScript	15	split_fixable	y	2	pass
+00b2ad90	E2_self_class_move	CEngineSurfaceCompositionManager	CEngineSurfaceCompositionManager	15	split_fixable	n	2	pass
+00a353f0	B1_emit_same_class_dtor	C3DMeshStats	C3DMeshStats	14	rtti_identified	y	1	pass
+00f079d0	E2_self_class_move	CAT_BanditAlly	CQ_AmbushTradersScript	14	split_fixable	y	2	pass
+00540dd0	E2_self_class_move	CEditBox	NUISystem_CEditBox	14	split_fixable	y	2	pass
+00beda90	B1_emit_same_class_dtor	CEnginePrimitiveManagerMeshBase	CEnginePrimitiveManagerMeshBase	14	rtti_identified	y	1	pass
+004d7eda	B2_emit_class_move_dtor		CPerceivedThingDef	13	rtti_identified	y	1	pass
+004e2349	B2_emit_class_move_dtor		CQuestCardDef	13	rtti_identified	n	1	pass
+00901da9	B2_emit_class_move_dtor		CAIStateGroup_ApprenticeHero	13	rtti_identified	n	1	pass
+00be25d0	B2_emit_class_move_dtor		CEnginePrimitive2DViewportManager	13	rtti_identified	y	1	pass
+0044ff31	B1_emit_same_class_dtor	CAugmentationDef	CAugmentationDef	13	rtti_identified	y	1	pass
+006f1750	B2_emit_class_move_dtor		CCombatSequenceGeneric	12	rtti_identified	y	1	pass
+008b8820	B2_emit_class_move_dtor		CCreatureAction_UnsheatheWeapons	12	rtti_identified	y	1	pass
+00b9c6f0	B2_emit_class_move_dtor		CEngineInternalPrimitiveOcclusionBase	12	rtti_identified	y	1	pass
+00b9e570	B2_emit_class_move_member	C	CEngineInternalPrimitiveMorphedStaticMesh	12	rtti_identified	n	1	pass
+00a0d400	B2_emit_class_move_member	C00a0d400	CAInputProcess	12	rtti_identified	y	1	pass
+0045d57d	E2_self_class_move	CCameraManagerSetDef	CCameraManagerSetDef	12	split_fixable	op	2	pass
+0044c3ee	E2_self_class_move	CCombatAbilityData	CCombatAbilityData	12	split_fixable	y	5	pass
+00cdb3c0	E2_self_class_move	CCrateTeamManager	CQ_OrchardFarmRaidScript	12	split_fixable	y	2	pass
+00b90390	B1_emit_same_class_member	CEngineInternalPrimitiveOcclusionBase	CEngineInternalPrimitiveOcclusionBase	12	rtti_identified	y	2	pass
+004573e1	B2_emit_class_move_dtor		CSpecialAbilitiesBerserkDef	11	rtti_identified	n	1	pass
+004d7f91	B2_emit_class_move_dtor		CTrophyDef	11	rtti_identified	n	1	pass
+004e11dc	B2_emit_class_move_dtor		CTavernGameSpotTheAdditionDef	11	rtti_identified	n	1	pass
+00901734	B2_emit_class_move_dtor		CAIStateGroup_TavernServer	11	rtti_identified	n	1	pass
+00aafff0	B1_emit_same_class_dtor	C3DAnimFileSequenceChunk	C3DAnimFileSequenceChunk	11	rtti_identified	y	1	pass
+00a4cd70	E2_self_class_move	C3DAnimationSequenceData	C3DAnimationSequenceData	11	split_fixable	n	2	pass
+00ac4080	E2_self_class_move	C3DGroup2	C3DGroup2	11	split_fixable	n	2	pass
+00ac40a0	E2_self_class_move	C3DGroup2	C3DGroup2	11	split_fixable	n	2	pass
+00ac41d0	E2_self_class_move	C3DGroup2	C3DGroup2	11	split_fixable	n	2	pass
+00966a90	B1_emit_same_class_member	CAIStateGroup_TavernServer	CAIStateGroup_TavernServer	11	rtti_identified	n	1	pass
+00a44610	E2_self_class_move	CASuspendableProcess	CASuspendableProcess	11	split_fixable	y	2	pass
+00450003	B1_emit_same_class_dtor	CBriarRoseDef	CBriarRoseDef	11	rtti_identified	y	1	pass
+005bcf61	E2_self_class_move	CCategory	CCategory	11	split_fixable	y	2	pass
+005bdec1	E2_self_class_move	CCategory	CCategory	11	split_fixable	y	2	pass
+004549b2	G3_rtti_conflict_class_unit	CCombatAbilityBlockingData	CCombatAbilityBlockingData	11	rtti_conflict	y	1	pass
+00739760	E2_self_class_move	CCombatAbilityBlockingData	CCombatAbilityBlockingData	11	split_fixable	y	2	pass
+0069f4f0	B1_emit_same_class_member	CCreatureAction_SheatheItemToInventory	CCreatureAction_SheatheItemToInventory	11	rtti_identified	y	1	pass
+008abaa0	E2_self_class_move	CCreatureAction_SitDown	CCreatureAction_SitDown	11	split_fixable	y	2	pass
+00beaa50	B2_emit_class_move_member	CEngineLandscapePatch	CWaterPatchMesh	11	rtti_identified	y	1	pass
+004575e0	B2_emit_class_move_dtor		CSpecialAbilitiesBulletTimeDef	10	rtti_identified	n	1	pass
+0074db90	B2_emit_class_move_member		CCreatureAction_RiseUp	10	rtti_identified	n	1	pass
+0074ddd0	B2_emit_class_move_dtor		CCreatureAction_RiseUp	10	rtti_identified	y	1	pass
+008b76a0	B2_emit_class_move_member		CCreatureAction_RiseUp	10	rtti_identified	n	1	pass
+009017d6	B2_emit_class_move_dtor		CAIStateGroup_TavernKeeper	10	rtti_identified	n	1	pass
+00903079	B2_emit_class_move_dtor		CAIStateGroup_JackOfBladesBase	10	rtti_identified	n	1	pass
+00903408	B2_emit_class_move_dtor		CAIStateGroup_CreatureTakeCover	10	rtti_identified	n	1	pass
+00bd94c0	B2_emit_class_move_dtor		CEngineInternalPrimitiveAnimatedMesh	10	rtti_identified	n	1	pass
+00710600	E2_self_class_move	C3DAnimationBlendState	C3DAnimationBlendState	10	split_fixable	op	2	pass
+00abbe90	B1_emit_same_class_member	C3DMeshFileTrianglesChunk	C3DMeshFileTrianglesChunk	10	rtti_identified	n	1	pass
+0097aae0	B1_emit_same_class_member	CAIStateGroup_CreatureTakeCover	CAIStateGroup_CreatureTakeCover	10	rtti_identified	y	1	pass
+009681a0	B1_emit_same_class_member	CAIStateGroup_TavernKeeper	CAIStateGroup_TavernKeeper	10	rtti_identified	y	1	pass
+009681e0	B1_emit_same_class_member	CAIStateGroup_TavernKeeper	CAIStateGroup_TavernKeeper	10	rtti_identified	y	1	pass
+0074db70	B1_emit_same_class_member	CCreatureAction_RiseUp	CCreatureAction_RiseUp	10	rtti_identified	n	1	pass
+00bcfc50	B1_emit_same_class_member	CEngineInternalPrimitiveAnimatedMesh	CEngineInternalPrimitiveAnimatedMesh	10	rtti_identified	n	1	pass
+00bd93c0	B1_emit_same_class_member	CEngineInternalPrimitiveAnimatedMesh	CEngineInternalPrimitiveAnimatedMesh	10	rtti_identified	n	1	pass
+00bcfcb0	B2_emit_class_move_member	CEngineInternalPrimitiveAnimatedMesh_Methods	CEngineInternalPrimitiveAnimatedMesh	10	rtti_identified	y	1	pass
+00b619b0	B1_emit_same_class_member	CEngineScreenEffectGlowRenderer	CEngineScreenEffectGlowRenderer	10	rtti_identified	n	1	pass
+0052c4b0	E2_self_class_move	CEntityRuntimePersistence	NThingManager_CEntityRuntimePersistence	10	split_fixable	n	2	pass
+004d8427	B2_emit_class_move_dtor		CShopItemDef	9	rtti_identified	n	1	pass
+004d856b	B2_emit_class_move_dtor		CGiftDef	9	rtti_identified	n	1	pass
+004d883c	B2_emit_class_move_dtor		CExpressionSubDef	9	rtti_identified	n	1	pass
+004e2154	B2_emit_class_move_dtor		CVillageDef	9	rtti_identified	y	1	pass
+004ec0d4	B2_emit_class_move_dtor		CCardDef	9	rtti_identified	y	1	pass
+006a0880	B2_emit_class_move_dtor		CCreatureAction_UseObject	9	rtti_identified	y	1	pass
+006f7fb0	B2_emit_class_move_dtor		CCreatureAction_InterruptableMidAttack	9	rtti_identified	n	1	pass
+007ee870	B2_emit_class_move_dtor		CCreatureAction_OpenChest	9	rtti_identified	y	1	pass
+009033c8	B2_emit_class_move_dtor		CAIStateGroup_CreatureAdvanceInCover	9	rtti_identified	n	1	pass
+0090343a	B2_emit_class_move_dtor		CAIStateGroup_ScorpionKing	9	rtti_identified	n	1	pass
+00731aa0	B2_emit_class_move_member	C00731aa0	CTCSpotLight	9	rtti_identified	n	1	pass
+00a76290	B2_emit_class_move_member	C00a76290	CNavBlockedQuadTreeNode	9	rtti_identified	y	1	pass
+00979260	B1_emit_same_class_member	CAIStateGroup_CreatureAdvanceInCover	CAIStateGroup_CreatureAdvanceInCover	9	rtti_identified	y	1	pass
+0095c1f0	B1_emit_same_class_member	CAIStateGroup_HoverHornetQueen	CAIStateGroup_HoverHornetQueen	9	rtti_identified	n	1	pass
+008b0610	E2_self_class_move	CCombatSequenceBase	CCombatSequenceBase	9	split_fixable	y	2	pass
+008b0640	E2_self_class_move	CCombatSequenceBase	CCombatSequenceBase	9	split_fixable	n	2	pass
+008b0750	E2_self_class_move	CCombatSequenceBase	CCombatSequenceBase	9	split_fixable	n	2	pass
+008b0780	E2_self_class_move	CCombatSequenceBase	CCombatSequenceBase	9	split_fixable	n	2	pass
+008c8180	B1_emit_same_class_member	CCreatureAction_BanditKingLunge	CCreatureAction_BanditKingLunge	9	rtti_identified	y	1	pass
+00842bc0	B1_emit_same_class_member	CCreatureAction_OpenChest	CCreatureAction_OpenChest	9	rtti_identified	n	1	pass
+008448e0	B1_emit_same_class_member	CCreatureAction_OpenChest	CCreatureAction_OpenChest	9	rtti_identified	y	1	pass
+006290e0	E2_self_class_move	CCreatureAction_UseObject	CCreatureAction_UseObject	9	split_fixable	y	2	pass
+0044f90f	B1_emit_same_class_dtor	CCreatureStatsDef	CCreatureStatsDef	9	rtti_identified	y	1	pass
+00b9c710	B1_emit_same_class_dtor	CEngineInternalPrimitiveRepeatedStaticMesh	CEngineInternalPrimitiveRepeatedStaticMesh	9	rtti_identified	y	1	pass
+00bbceb0	B1_emit_same_class_member	CEnginePrimitiveManagerParticleGroup	CEnginePrimitiveManagerParticleGroup	9	rtti_identified	y	1	pass
+008861d0	E2_self_class_move	CEnvironmentThemePriorityStackEntry	CEnvironmentThemePriorityStackEntry	9	split_fixable	y	2	pass
+0083af30	E2_self_class_move	CEventHitBy	NEntityEvents_CEventHitBy	9	split_fixable	y	2	pass
+004120c0	B2_emit_class_move_dtor		CMemoryFile	8	rtti_identified	y	1	pass
+004e281f	B2_emit_class_move_dtor		CHeroSuitDef	8	rtti_identified	n	1	pass
+004ebb00	B2_emit_class_move_dtor		CHeroExperienceDef	8	rtti_identified	n	1	pass
+0074ddf0	B2_emit_class_move_dtor		CCreatureAction_OnGenerate	8	rtti_identified	y	1	pass
+008bddc0	B2_emit_class_move_dtor		CCreatureAction_CastPhysicalShieldSpell	8	rtti_identified	y	1	pass
+008be130	B2_emit_class_move_dtor		CCreatureAction_TeleportOut	8	rtti_identified	n	1	pass
+008edb90	B2_emit_class_move_dtor		CCreatureAction_Die	8	rtti_identified	y	1	pass
+008fee2d	B2_emit_class_move_dtor		CAIStateGroup_MinionGossip	8	rtti_identified	n	1	pass
+009007ab	B2_emit_class_move_dtor		CAIStateGroup_MazeDefensiveMeleeCombat	8	rtti_identified	n	1	pass
+0090157a	B2_emit_class_move_dtor		CAIStateGroup_StealStealableItem	8	rtti_identified	n	1	pass
+009031fa	B2_emit_class_move_dtor		CAIStateGroup_CreatureFindCover	8	rtti_identified	n	1	pass
+0097c9c0	B2_emit_class_move_dtor		CCreatureAction_ScorpionUnblockableLeftTurnAttack	8	rtti_identified	y	1	pass
+0097c9e0	B2_emit_class_move_dtor		CCreatureAction_ScorpionUnblockableRightTurnAttack	8	rtti_identified	y	1	pass
+00a37300	E2_self_class_move	CClassFactory	CClassFactory	8	split_fixable	y	2	pass
+008b3f10	B1_emit_same_class_dtor	CCombatSequence_ScorpionLungeAttack	CCombatSequence_ScorpionLungeAttack	8	rtti_identified	n	1	pass
+0044f969	E2_self_class_move	CContextSensitiveItemDef	CContextSensitiveItemDef	8	split_fixable	y	2	pass
+0044f98d	B1_emit_same_class_dtor	CContextSensitiveItemDef	CContextSensitiveItemDef	8	rtti_identified	n	1	pass
+00453c20	E2_self_class_move	CContextSensitiveItemDef	CContextSensitiveItemDef	8	split_fixable	op	2	pass
+008edbd0	B1_emit_same_class_member	CCreatureAction_Die	CCreatureAction_Die	8	rtti_identified	y	1	pass
+0084ac70	B1_emit_same_class_dtor	CCreatureAction_PlayAnimationWithLookTurning	CCreatureAction_PlayAnimationWithLookTurning	8	rtti_identified	y	1	pass
+00ba8010	B1_emit_same_class_member	CEngineInternalPrimitiveMeshBase	CEngineInternalPrimitiveMeshBase	8	rtti_identified	y	1	pass
+00ba8070	B1_emit_same_class_member	CEngineInternalPrimitiveMeshBase	CEngineInternalPrimitiveMeshBase	8	rtti_identified	n	1	pass
+00bec8b0	B1_emit_same_class_member	CEngineInternalPrimitiveMeshBase	CEngineInternalPrimitiveMeshBase	8	rtti_identified	y	1	pass
+004ead02	B2_emit_class_move_member		CTavernGameShoveHaPennyDef	7	rtti_identified	n	1	pass
+0066a730	B2_emit_class_move_dtor		CCombatAction_GenericResponseToExplosion	7	rtti_identified	y	1	pass
+006f84a0	B2_emit_class_move_dtor		CCombatAction_GenericStrikeResponseBase	7	rtti_identified	y	1	pass
+007f06b0	B2_emit_class_move_dtor		CCombatAction_GenericStrikeResponseKnockdownRecoverBase	7	rtti_identified	n	1	pass
+0084b3b0	B2_emit_class_move_dtor		CCreatureAction_PickUpGenericBox	7	rtti_identified	n	1	pass
+00860100	B2_emit_class_move_dtor		CCreatureAction_GetOutOfBed	7	rtti_identified	y	1	pass
+008b5530	B2_emit_class_move_dtor		CCombatSequence_WillPhysicalShieldNonMelee	7	rtti_identified	n	1	pass
+008c0040	B2_emit_class_move_dtor		CCreatureAction_UnblockableMidAttack	7	rtti_identified	n	1	pass
+008c5cb0	B2_emit_class_move_dtor		CCreatureAction_ScorpionChargeStrike	7	rtti_identified	n	1	pass
+008ced20	B2_emit_class_move_dtor		CCreatureAction_CastAssassinRush	7	rtti_identified	n	1	pass
+008e4cc0	B2_emit_class_move_dtor		CCreatureAction_ScorpionSummon	7	rtti_identified	y	1	pass
+008fee6d	B2_emit_class_move_dtor		CAIStateGroup_BanditGossip	7	rtti_identified	n	1	pass
+00900384	B2_emit_class_move_dtor		CAIStateGroup_TrollBase	7	rtti_identified	n	1	pass
+00900c54	B2_emit_class_move_dtor		CAIStateGroup_HoverAttack	7	rtti_identified	n	1	pass
+00901422	B2_emit_class_move_dtor		CAIStateGroup_VersusEnemyBase	7	rtti_identified	n	1	pass
+00901619	B2_emit_class_move_dtor		CAIStateGroup_RecoverStealableItem	7	rtti_identified	n	1	pass
+0090169a	B2_emit_class_move_dtor		CAIStateGroup_CarryCrateAndFollow	7	rtti_identified	n	1	pass
+00901892	B2_emit_class_move_dtor		CAIStateGroup_WhisperRetreat	7	rtti_identified	n	1	pass
+00901cb7	B2_emit_class_move_dtor		CAIStateGroup_BanditPlayDice	7	rtti_identified	n	1	pass
+00908480	B2_emit_class_move_dtor		CCreatureAction_TrollAngryGroundPound	7	rtti_identified	n	1	pass
+0095cc40	B2_emit_class_move_dtor		CCreatureAction_WaspQueenPrimaryAttack	7	rtti_identified	n	1	pass
+009a6e80	B2_emit_class_move_dtor		CDriveManager	7	rtti_identified	y	1	pass
+00abcf40	B1_emit_same_class_member	C3DMeshFilePrimitiveChunk	C3DMeshFilePrimitiveChunk	7	rtti_identified	y	1	pass
+00abeeb0	B1_emit_same_class_dtor	C3DMeshFilePrimitiveChunk	C3DMeshFilePrimitiveChunk	7	rtti_identified	n	1	pass
+00928e20	B1_emit_same_class_member	CAIStateGroup_BanditPlayDice	CAIStateGroup_BanditPlayDice	7	rtti_identified	y	1	pass
+00929220	B1_emit_same_class_member	CAIStateGroup_BanditPlayDice	CAIStateGroup_BanditPlayDice	7	rtti_identified	y	1	pass
+0092d7c0	B1_emit_same_class_member	CAIStateGroup_GoToBed	CAIStateGroup_GoToBed	7	rtti_identified	y	1	pass
+00958c00	E2_self_class_move	CAIStateGroup_MinionReactToCrime	CAIStateGroup_MinionReactToCrime	7	split_fixable	y	3	pass
+0096a7a0	B1_emit_same_class_member	CAIStateGroup_WhisperRetreat	CAIStateGroup_WhisperRetreat	7	rtti_identified	y	1	pass
+0066a670	E2_self_class_move	CCombatAction_GenericResponseToExplosion	CCombatAction_GenericResponseToExplosion	7	split_fixable	y	2	pass
+0066a510	E2_self_class_move	CCombatAction_GenericStrikeResponseBase	CCombatAction_GenericStrikeResponseBase	7	split_fixable	y	2	pass
+006f5720	B1_emit_same_class_member	CCombatAction_GenericStrikeResponseBase	CCombatAction_GenericStrikeResponseBase	7	rtti_identified	n	1	pass
+00865e70	B1_emit_same_class_member	CCombatAction_GenericStrikeResponseBase	CCombatAction_GenericStrikeResponseBase	7	rtti_identified	n	1	pass
+00865b30	B1_emit_same_class_member	CCombatAction_GenericStrikeResponseKnockdownRecoverBase	CCombatAction_GenericStrikeResponseKnockdownRecoverBase	7	rtti_identified	n	1	pass
+006e8790	E2_self_class_move	CCombatRing	CDefendingCombatantInfo	7	split_fixable	y	2	pass
+006e87d0	E2_self_class_move	CCombatRing	CDefendingCombatantInfo	7	split_fixable	y	2	pass
+006ebee0	E2_self_class_move	CCombatRing	CDefendingCombatantInfo	7	split_fixable	y	2	pass
+008b5480	B1_emit_same_class_dtor	CCombatSequence_WillPhysicalShield	CCombatSequence_WillPhysicalShield	7	rtti_identified	n	1	pass
+00909830	B2_emit_class_move_member	CCombatSequence_WillPhysicalShieldNonMelee_Retail	CCombatSequence_WillPhysicalShieldNonMelee	7	rtti_identified	y	1	pass
+00909780	B2_emit_class_move_member	CCombatSequence_WillPhysicalShield_Retail	CCombatSequence_WillPhysicalShield	7	rtti_identified	y	1	pass
+006e8560	E2_self_class_move	CCombatWheel	CDefendingCombatantInfo	7	split_fixable	y	2	pass
+006ec7d0	E2_self_class_move	CCombatWheel	CDefendingCombatantInfo	7	split_fixable	y	2	pass
+00b8cfd0	B1_emit_same_class_dtor	CEngineEnvironment	CEngineEnvironment	7	rtti_identified	n	1	pass
+00bbbf00	B1_emit_same_class_member	CEngineInternalPrimitiveParticleGroup	CEngineInternalPrimitiveParticleGroup	7	rtti_identified	y	1	pass
+00bbc430	B1_emit_same_class_member	CEngineInternalPrimitiveParticleGroup	CEngineInternalPrimitiveParticleGroup	7	rtti_identified	y	1	pass
+00bd27f0	B1_emit_same_class_member	CEnginePrimitiveManagerAnimatedMeshesBase	CEnginePrimitiveManagerAnimatedMeshesBase	7	rtti_identified	y	1	pass
+00bd6df0	B1_emit_same_class_member	CEnginePrimitiveManagerAnimatedMeshesBase	CEnginePrimitiveManagerAnimatedMeshesBase	7	rtti_identified	y	1	pass
+00450b79	B2_emit_class_move_dtor		CThingMultiArrowShotDef	6	rtti_identified	n	1	pass
+004576bf	B2_emit_class_move_dtor		CSpecialAbilitiesForcePushDef	6	rtti_identified	n	1	pass
+004d8fbb	B2_emit_class_move_dtor		CTavernGameCoinGolfDef	6	rtti_identified	n	1	pass
+006f7e40	B2_emit_class_move_dtor		CCreatureAction_ScreamerDrainOutOf	6	rtti_identified	n	1	pass
+006f7fd0	B2_emit_class_move_dtor		CCreatureAction_LeapBack	6	rtti_identified	n	1	pass
+008800a0	B2_emit_class_move_dtor		CCombatAction_StabThing	6	rtti_identified	n	1	pass
+008b6520	B2_emit_class_move_member		CCreatureAction_ProjectileCrouch	6	rtti_identified	n	1	pass
+008b87c0	B2_emit_class_move_dtor		CCreatureAction_ProjectileCrouch	6	rtti_identified	y	1	pass
+008be1f0	B2_emit_class_move_dtor		CCreatureAction_ReleaseAndLoopDivineWrathSpell	6	rtti_identified	n	1	pass
+008be270	B2_emit_class_move_dtor		CCreatureAction_ReleaseAndLoopUnholyPowerSpell	6	rtti_identified	n	1	pass
+008c0000	B2_emit_class_move_dtor		CCreatureAction_GenericFireProjectileWeapon	6	rtti_identified	n	1	pass
+008c5c90	B2_emit_class_move_dtor		CCreatureAction_ScorpionCharge	6	rtti_identified	n	1	pass
+008c7d00	B2_emit_class_move_dtor		CCreatureAction_TrollThrowProjectile	6	rtti_identified	n	1	pass
+008ced00	B2_emit_class_move_dtor		CCreatureAction_ReleaseTimeSpell	6	rtti_identified	n	1	pass
+008fef2f	B2_emit_class_move_dtor		CAIStateGroup_MinionKidGroupTag	6	rtti_identified	n	1	pass
+008ff514	B2_emit_class_move_dtor		CAIStateGroup_SeekEnemy	6	rtti_identified	n	1	pass
+008ffda8	B2_emit_class_move_dtor		CAIStateGroup_WorkSawingWood	6	rtti_identified	n	1	pass
+008ffebc	B2_emit_class_move_dtor		CAIStateGroup_IdleAtHome	6	rtti_identified	n	1	pass
+009003b6	B2_emit_class_move_dtor		CAIStateGroup_EarthTroll	6	rtti_identified	n	1	pass
+00900576	B2_emit_class_move_dtor		CAIStateGroup_BalverineJumpAtFleeingEnemy	6	rtti_identified	n	1	pass
+00900841	B2_emit_class_move_dtor		CAIStateGroup_MazeTutorialBattleTeleport	6	rtti_identified	n	1	pass
+009009ce	B2_emit_class_move_dtor		CAIStateGroupBehaviourBase	6	rtti_identified	n	1	pass
+00900d7c	B2_emit_class_move_dtor		CAIStateGroup_HoverHornetQueenTakeDamage	6	rtti_identified	n	1	pass
+00900e46	B2_emit_class_move_dtor		CAIStateGroup_CreatureRangedCombat2	6	rtti_identified	n	1	pass
+00901466	B2_emit_class_move_dtor		CAIStateGroup_VersusScorpionKing	6	rtti_identified	n	1	pass
+009014b4	B2_emit_class_move_dtor		CAIStateGroup_MinionFollowThing	6	rtti_identified	n	1	pass
+009018f3	B2_emit_class_move_dtor		CAIStateGroup_Thunder	6	rtti_identified	n	1	pass
+00903312	B2_emit_class_move_dtor		CAIStateGroup_Guildmaster	6	rtti_identified	n	1	pass
+0090348f	B2_emit_class_move_dtor		CAIStateGroup_WhisperPotionCombat	6	rtti_identified	n	1	pass
+009538e0	B2_emit_class_move_dtor		CCreatureAction_SnapDragon	6	rtti_identified	y	1	pass
+00953900	B2_emit_class_move_dtor		CCreatureAction_SnapDragonFast	6	rtti_identified	y	1	pass
+00956900	B2_emit_class_move_dtor		CCombatAction_WillShieldInto	6	rtti_identified	n	1	pass
+00aaee70	B2_emit_class_move_dtor		C3DAnimFileHelpersChunk	6	rtti_identified	y	1	pass
+00ab0a10	B2_emit_class_move_dtor		C3DAnimFileObjectChunk	6	rtti_identified	y	1	pass
+00ac6290	B2_emit_class_move_dtor		C3DMeshFileEngineMaterialChunk	6	rtti_identified	y	1	pass
+00bd96f0	B2_emit_class_move_dtor		CEngineInternalPrimitive2DAnimatedMesh	6	rtti_identified	n	1	pass
+00a00940	B2_emit_class_move_member	C	CGraphicBankStateBlock	6	rtti_identified	y	1	pass
+00aae4d0	E2_self_class_move	C3DAnimFileHelpersChunk	C3DAnimFileHelpersChunk	6	split_fixable	y	2	pass
+0091eb60	B1_emit_same_class_member	CAIStateGroup_CreatureRangedCombat2	CAIStateGroup_CreatureRangedCombat2	6	rtti_identified	y	1	pass
+00977770	B1_emit_same_class_member	CAIStateGroup_Guildmaster	CAIStateGroup_Guildmaster	6	rtti_identified	y	1	pass
+00977a30	B1_emit_same_class_member	CAIStateGroup_Guildmaster	CAIStateGroup_Guildmaster	6	rtti_identified	y	1	pass
+00917330	B1_emit_same_class_member	CAIStateGroup_IdleAtHome	CAIStateGroup_IdleAtHome	6	rtti_identified	y	1	pass
+00953fe0	B1_emit_same_class_member	CAIStateGroup_MazeTutorialBattleTeleport	CAIStateGroup_MazeTutorialBattleTeleport	6	rtti_identified	n	1	pass
+00921270	B1_emit_same_class_member	CAIStateGroup_MinionFollowThing	CAIStateGroup_MinionFollowThing	6	rtti_identified	y	1	pass
+009212c0	B1_emit_same_class_member	CAIStateGroup_MinionFollowThing	CAIStateGroup_MinionFollowThing	6	rtti_identified	y	1	pass
+00934920	B1_emit_same_class_member	CAIStateGroup_MinionKidGroupTag	CAIStateGroup_MinionKidGroupTag	6	rtti_identified	y	1	pass
+00931010	B1_emit_same_class_member	CAIStateGroup_MinionReactToCriminal	CAIStateGroup_MinionReactToCriminal	6	rtti_identified	n	1	pass
+009635c0	B1_emit_same_class_member	CAIStateGroup_VersusScorpionKing	CAIStateGroup_VersusScorpionKing	6	rtti_identified	y	1	pass
+00963810	E2_self_class_move	CAIStateGroup_VersusScorpionKing	CAIStateGroup_VersusScorpionKing	6	split_fixable	y	2	pass
+00a5b260	B1_emit_same_class_member	CCachedFile	CCachedFile	6	rtti_identified	y	1	pass
+00453815	E2_self_class_move	CCarrySlotDef	CCarrySlotDef	6	split_fixable	op	2	pass
+008b4140	B1_emit_same_class_dtor	CCombatSequence_TrollOpeningGroundPound	CCombatSequence_TrollOpeningGroundPound	6	rtti_identified	n	1	pass
+008b5250	B1_emit_same_class_dtor	CCombatSequence_WillEnflame	CCombatSequence_WillEnflame	6	rtti_identified	n	1	pass
+009096e0	B2_emit_class_move_member	CCombatSequence_WillEnflame_Retail	CCombatSequence_WillEnflame	6	rtti_identified	y	1	pass
+008b5310	B1_emit_same_class_dtor	CCombatSequence_WillForcePush	CCombatSequence_WillForcePush	6	rtti_identified	n	1	pass
+008c55b0	B1_emit_same_class_member	CCreatureAction_ScorpionCharge	CCreatureAction_ScorpionCharge	6	rtti_identified	y	1	pass
+008f5060	B1_emit_same_class_member	CCreatureAction_SnapDragon	CCreatureAction_SnapDragon	6	rtti_identified	y	1	pass
+008f5220	B1_emit_same_class_member	CCreatureAction_SnapDragonFast	CCreatureAction_SnapDragonFast	6	rtti_identified	y	1	pass
+008c67a0	B1_emit_same_class_member	CCreatureAction_TrollThrowProjectile	CCreatureAction_TrollThrowProjectile	6	rtti_identified	y	1	pass
+0064639c	E2_self_class_move	CDrawPerceivers	NPlayerGui_CDrawPerceivers	6	split_fixable	y	2	pass
+0064da5c	E2_self_class_move	CDrawQuickAccessIcons	NPlayerGui_CDrawQuickAccessIcons	6	split_fixable	n	2	pass
+0045011b	B1_emit_same_class_dtor	CExplosiveTrailDef	CExplosiveTrailDef	6	rtti_identified	n	1	pass
+0045782f	B2_emit_class_move_dtor		CSpecialAbilitiesPhysicalShieldDef	5	rtti_identified	n	1	pass
+00459321	B2_emit_class_move_dtor		CThingBuildingDef	5	rtti_identified	n	1	pass
+004d837e	B2_emit_class_move_dtor		CEnemyDef	5	rtti_identified	n	1	pass
+004d8ad4	B2_emit_class_move_dtor		COverheadDisplayDef	5	rtti_identified	n	1	pass
+004d8ee9	B2_emit_class_move_dtor		CGoldDef	5	rtti_identified	n	1	pass
+004d94ec	B2_emit_class_move_dtor		CTCVolumeContainmentTrackerDef	5	rtti_identified	n	1	pass
+004eb8a1	B2_emit_class_move_dtor		CMultiStaticMeshEntryDef	5	rtti_identified	n	1	pass
+0066a710	B2_emit_class_move_dtor		CCombatAction_GenericResponseToDecapitation	5	rtti_identified	n	1	pass
+006a91d0	B2_emit_class_move_dtor		CInputProcessControlSpirit	5	rtti_identified	n	1	pass
+006f8030	B2_emit_class_move_dtor		CCreatureAction_CombatBoast	5	rtti_identified	n	1	pass
+008bdd60	B2_emit_class_move_dtor		CCreatureAction_CastWillEnflameSpell	5	rtti_identified	y	1	pass
+008bde00	B2_emit_class_move_dtor		CCreatureAction_ReleasePhysicalShieldSpell	5	rtti_identified	n	1	pass
+008be150	B2_emit_class_move_dtor		CCreatureAction_TeleportIn	5	rtti_identified	n	1	pass
+008bffc0	B2_emit_class_move_dtor		CCreatureAction_GenericAimProjectileWeapon	5	rtti_identified	n	1	pass
+008c5cf0	B2_emit_class_move_dtor		CCreatureAction_WaspQueenDiveAttack	5	rtti_identified	n	1	pass
+008c9d70	B2_emit_class_move_dtor		CCreatureAction_HobbeLungeAttack	5	rtti_identified	n	1	pass
+008caa00	B2_emit_class_move_dtor		CCreatureAction_NymphShot	5	rtti_identified	n	1	pass
+008cd2a0	B2_emit_class_move_dtor		CCreatureAction_BalverineLungeAttack	5	rtti_identified	n	1	pass
+008ec790	B2_emit_class_move_dtor		CCreatureAction_UndeadReturnToEarth	5	rtti_identified	y	1	pass
+008f56a0	B2_emit_class_move_dtor		CCreatureAction_DragonFlight	5	rtti_identified	n	1	pass
+008fed75	B2_emit_class_move_dtor		CAIStateGroup_MinionGuardReactToBribe	5	rtti_identified	n	1	pass
+008ff3b2	B2_emit_class_move_dtor		CAIStateGroup_SitRoundCampfire	5	rtti_identified	n	1	pass
+008ffdf2	B2_emit_class_move_dtor		CAIStateGroup_WorkHammerAnvil	5	rtti_identified	n	1	pass
+008fffe2	B2_emit_class_move_dtor		CAIStateGroup_PrepareMeal	5	rtti_identified	n	1	pass
+00900873	B2_emit_class_move_dtor		CAIStateGroup_MazeTutorialBattleRespondToLightning	5	rtti_identified	n	1	pass
+009008a5	B2_emit_class_move_dtor		CAIStateGroup_MazeTutorialBattleUseShield	5	rtti_identified	n	1	pass
+00900adb	B2_emit_class_move_dtor		CAIStateGroup_MinionReactToTrespassing	5	rtti_identified	n	1	pass
+00900b25	B2_emit_class_move_dtor		CAIStateGroup_MinionReactToNoise	5	rtti_identified	n	1	pass
+00900c19	B2_emit_class_move_dtor		CAIStateGroup_HoverWander	5	rtti_identified	n	1	pass
+00900c8f	B2_emit_class_move_dtor		CAIStateGroup_HoverAttackUnlessTargetIsFleeing	5	rtti_identified	n	1	pass
+00900d06	B2_emit_class_move_dtor		CAIStateGroup_HoverKeepInArea	5	rtti_identified	n	1	pass
+00900d41	B2_emit_class_move_dtor		CAIStateGroup_HoverAttackArea	5	rtti_identified	n	1	pass
+00900f86	B2_emit_class_move_dtor		CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	5	rtti_identified	n	1	pass
+0090129c	B2_emit_class_move_dtor		CAIStateGroup_BanditKingLunge	5	rtti_identified	n	1	pass
+009013d4	B2_emit_class_move_dtor		CAIStateGroup_IceTrollIcicleAssault	5	rtti_identified	n	1	pass
+00901a2d	B2_emit_class_move_dtor		CAIStateGroup_ServeFoodAtHome	5	rtti_identified	n	1	pass
+00901a6d	B2_emit_class_move_dtor		CAIStateGroup_ServeFoodAtTavern	5	rtti_identified	n	1	pass
+009026cb	B2_emit_class_move_dtor		CAIStateGroup_MazeTeleport	5	rtti_identified	n	1	pass
+00903296	B2_emit_class_move_dtor		CAIStateGroup_JackOfBladesStage2	5	rtti_identified	n	1	pass
+00906fe0	B2_emit_class_move_member		CCombatSequence_KingScorpionTailPlunge	5	rtti_identified	y	1	pass
+00908460	B2_emit_class_move_dtor		CCreatureAction_TrollWhackGroundBase	5	rtti_identified	n	1	pass
+009084f0	B2_emit_class_move_dtor		CCreatureAction_TrollSwipe	5	rtti_identified	n	1	pass
+00918ee0	B2_emit_class_move_dtor		CAIStateGroup_Gaze	5	rtti_identified	n	1	pass
+009539e0	B2_emit_class_move_dtor		CCreatureAction_DragonFireBlastBase	5	rtti_identified	y	1	pass
+009773c0	B2_emit_class_move_dtor		CCreatureAction_JackFlash	5	rtti_identified	n	1	pass
+0097ca00	B2_emit_class_move_dtor		CCreatureAction_ScorpionPrepareTailPlunge	5	rtti_identified	y	1	pass
+0097d130	B2_emit_class_move_dtor		CCreatureAction_VillagerAttackKnockdown	5	rtti_identified	n	1	pass
+00a23c20	B2_emit_class_move_member		C3DMeshLODInfo	5	rtti_identified	n	1	pass
+00aa49d0	B2_emit_class_move_member		C3DAnimFileXSequenceChunk	5	rtti_identified	y	1	pass
+00aab110	B2_emit_class_move_dtor		C3DMeshFileHelpersChunk	5	rtti_identified	n	1	pass
+00aaeeb0	B2_emit_class_move_dtor		C3DAnimFileMovementVectorChunk	5	rtti_identified	y	1	pass
+00aae920	E2_self_class_move	C3DAnimFileMovementVectorChunk	C3DAnimFileMovementVectorChunk	5	split_fixable	y	2	pass
+00aab1a0	B1_emit_same_class_dtor	C3DMeshFileDummyObjectChunk	C3DMeshFileDummyObjectChunk	5	rtti_identified	n	1	pass
+00a254a0	B2_emit_class_move_member	C3DMeshLODInfo_Methods	C3DMeshLODInfo	5	rtti_identified	n	1	pass
+0091a570	B1_emit_same_class_dtor	CAIStateGroup_BuyFromSeller	CAIStateGroup_BuyFromSeller	5	rtti_identified	n	1	pass
+00918ac0	B1_emit_same_class_member	CAIStateGroup_Gaze	CAIStateGroup_Gaze	5	rtti_identified	y	1	pass
+00956460	B1_emit_same_class_member	CAIStateGroup_MazeTutorialBattleUseShield	CAIStateGroup_MazeTutorialBattleUseShield	5	rtti_identified	y	1	pass
+0044f7c3	B1_emit_same_class_dtor	CActionUseDef	CActionUseDef	5	rtti_identified	n	1	pass
+0045389e	E2_self_class_move	CActionUseDef	CActionUseDef	5	split_fixable	op	2	pass
+00471832	E2_self_class_move	CAnimationSet	CAnimationSet	5	split_fixable	op	2	pass
+0044f9d3	B1_emit_same_class_dtor	CBonusItemDef	CBonusItemDef	5	rtti_identified	n	1	pass
+00da2a20	E2_self_class_move	CBriarRose	CQ_MinionCampScript	5	split_fixable	y	2	pass
+008b50e0	B1_emit_same_class_dtor	CCombatSequence_BattleCharge	CCombatSequence_BattleCharge	5	rtti_identified	n	1	pass
+008b3fb0	B1_emit_same_class_dtor	CCombatSequence_KingScorpionTailPlunge	CCombatSequence_KingScorpionTailPlunge	5	rtti_identified	n	1	pass
+008b5190	B1_emit_same_class_dtor	CCombatSequence_WillLightning	CCombatSequence_WillLightning	5	rtti_identified	n	1	pass
+00909640	B2_emit_class_move_member	CCombatSequence_WillLightning_Retail	CCombatSequence_WillLightning	5	rtti_identified	y	1	pass
+008ec700	B1_emit_same_class_member	CCreatureAction_UndeadReturnToEarth	CCreatureAction_UndeadReturnToEarth	5	rtti_identified	y	1	pass
+00baa820	B1_emit_same_class_member	CEnginePrimitiveManagerRepeatedZSprites	CEnginePrimitiveManagerRepeatedZSprites	5	rtti_identified	y	1	pass
+00babf70	B1_emit_same_class_member	CEnginePrimitiveManagerRepeatedZSprites	CEnginePrimitiveManagerRepeatedZSprites	5	rtti_identified	y	1	pass
+00bca8b0	B1_emit_same_class_member	CEnginePrimitiveManagerSpriteTrails	CEnginePrimitiveManagerSpriteTrails	5	rtti_identified	y	1	pass
+00bcb800	B1_emit_same_class_member	CEnginePrimitiveManagerSpriteTrails	CEnginePrimitiveManagerSpriteTrails	5	rtti_identified	y	1	pass
+004545ee	B2_emit_class_move_dtor		CDegradableDef	4	rtti_identified	y	1	pass
+004563ad	B2_emit_class_move_dtor		CTextureReplacementDef	4	rtti_identified	n	1	pass
+004d7bc5	B2_emit_class_move_dtor		CWifeDef	4	rtti_identified	n	1	pass
+004d8108	B2_emit_class_move_dtor		CLookDef	4	rtti_identified	y	1	pass
+004d906b	B2_emit_class_move_dtor		CDecapitationDef	4	rtti_identified	n	1	pass
+004d9701	B2_emit_class_move_dtor		CBettingDef	4	rtti_identified	n	1	pass
+004da809	B2_emit_class_move_dtor		CBedDef	4	rtti_identified	n	1	pass
+0069f740	B2_emit_class_move_member		CCreatureAction_SheatheItemToInventory_ForEnflame	4	rtti_identified	n	1	pass
+0074dd70	B2_emit_class_move_member		CCreatureAction_UndeadIdleUnderground	4	rtti_identified	n	1	pass
+0074de30	B2_emit_class_move_dtor		CCreatureAction_UndeadIdleUnderground	4	rtti_identified	n	1	pass
+007eb0e0	B2_emit_class_move_dtor		CCreatureAction_PickupGameObject	4	rtti_identified	y	1	pass
+0084b240	B2_emit_class_move_dtor		CCreatureAction_BlowHorn	4	rtti_identified	y	1	pass
+00855db0	B2_emit_class_move_dtor		CCreatureAction_BlockCounter	4	rtti_identified	n	1	pass
+00880080	B2_emit_class_move_dtor		CCombatAction_KickThingOnGround	4	rtti_identified	n	1	pass
+008b8740	B2_emit_class_move_dtor		CCreatureAction_LeapLong	4	rtti_identified	n	1	pass
+008be070	B2_emit_class_move_dtor		CCreatureAction_CastWillLightningSpell	4	rtti_identified	n	1	pass
+008c0020	B2_emit_class_move_dtor		CCreatureAction_GenericLeaderCommand	4	rtti_identified	y	1	pass
+008c0100	B2_emit_class_move_dtor		CCreatureAction_BodgeSideStrike	4	rtti_identified	n	1	pass
+008c3b10	B2_emit_class_move_dtor		CCombatAction_StrikeResponseJackOfBladesIntoRush	4	rtti_identified	n	1	pass
+008ca960	B2_emit_class_move_dtor		CCreatureAction_NymphTeleportLimboBase	4	rtti_identified	n	1	pass
+008cc4c0	B2_emit_class_move_dtor		CCreatureAction_SummonerUnsheatheStrike	4	rtti_identified	n	1	pass
+008ced70	B2_emit_class_move_dtor		CCreatureAction_BuildUpBattleCharge	4	rtti_identified	n	1	pass
+008cfb20	B2_emit_class_move_dtor		CCreatureAction_TentacleStrikeGetHit	4	rtti_identified	n	1	pass
+008e8cd0	B2_emit_class_move_dtor		CCreatureAction_BriarRoseConcentrateInto	4	rtti_identified	y	1	pass
+008ec210	B2_emit_class_move_member		CCreatureAction_UndeadIdleUnderground	4	rtti_identified	n	1	pass
+008f56e0	B2_emit_class_move_dtor		CCreatureAction_DragonSwoop	4	rtti_identified	n	1	pass
+008fed2b	B2_emit_class_move_dtor		CAIStateGroup_MinionGuardReactToCriminal	4	rtti_identified	n	1	pass
+008feef7	B2_emit_class_move_dtor		CAIStateGroup_MinionKidAnnoy	4	rtti_identified	n	1	pass
+008ff074	B2_emit_class_move_dtor		CAIStateGroup_MinionWatchFires	4	rtti_identified	n	1	pass
+008ff2d0	B2_emit_class_move_dtor		CAIStateGroup_MinionSitAtInn	4	rtti_identified	n	1	pass
+008ff562	B2_emit_class_move_dtor		CAIStateGroup_SeekScriptTarget	4	rtti_identified	n	1	pass
+008ff5b0	B2_emit_class_move_dtor		CAIStateGroup_StealthSeekEnemy	4	rtti_identified	n	1	pass
+008ff9d6	B2_emit_class_move_dtor		CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose	4	rtti_identified	n	1	pass
+008ffaf4	B2_emit_class_move_dtor		CAIStateGroup_VillageTaskPickCrops	4	rtti_identified	n	1	pass
+008ffcd4	B2_emit_class_move_dtor		CAIStateGroup_WorkAtSchool	4	rtti_identified	n	1	pass
+00900216	B2_emit_class_move_member		CAIStateGroup_SitInPub	4	rtti_identified	y	1	pass
+0090021b	B2_emit_class_move_dtor		CAIStateGroup_SitInPub	4	rtti_identified	n	1	pass
+00900313	B2_emit_class_move_dtor		CAIStateGroup_HandyMan	4	rtti_identified	n	1	pass
+0090043a	B2_emit_class_move_dtor		CAIStateGroup_FollowPlayer	4	rtti_identified	n	1	pass
+00900776	B2_emit_class_move_dtor		CAIStateGroup_MazeRangedCombat	4	rtti_identified	n	1	pass
+009007dd	B2_emit_class_move_dtor		CAIStateGroup_MazeShieldedChase	4	rtti_identified	n	1	pass
+0090080f	B2_emit_class_move_dtor		CAIStateGroup_MazeTutorialBattle	4	rtti_identified	n	1	pass
+00900937	B2_emit_class_move_dtor		CAIStateGroup_BriarRoseWillUse	4	rtti_identified	n	1	pass
+00900dc2	B2_emit_class_move_dtor		CAIStateGroup_MinionLeaveRegion	4	rtti_identified	n	1	pass
+00900fd4	B2_emit_class_move_dtor		CAIStateGroup_ReactToDeadLeader	4	rtti_identified	n	1	pass
+009012ea	B2_emit_class_move_dtor		CAIStateGroup_BanditKingThrowWeapons	4	rtti_identified	n	1	pass
+00901cf7	B2_emit_class_move_dtor		CAIStateGroup_BanditPlot	4	rtti_identified	n	1	pass
+00901e69	B2_emit_class_move_dtor		CAIStateGroup_AvoidRegionExit	4	rtti_identified	n	1	pass
+00901ead	B2_emit_class_move_dtor		CAIStateGroup_SummonerSummon	4	rtti_identified	n	1	pass
+00902604	B2_emit_class_move_dtor		CAIStateGroup_RockTroll	4	rtti_identified	n	1	pass
+009084a0	B2_emit_class_move_dtor		CCreatureAction_TrollProjectileAttack	4	rtti_identified	n	1	pass
+00918f30	B2_emit_class_move_dtor		CAIStateGroup_GazeOutside	4	rtti_identified	n	1	pass
+00918f70	B2_emit_class_move_dtor		CAIStateGroup_GazeAtHome	4	rtti_identified	n	1	pass
+00918f90	B2_emit_class_move_dtor		CAIStateGroup_GazeAtWork	4	rtti_identified	n	1	pass
+009538b0	B2_emit_class_move_dtor		CCreatureAction_DragonRearUpFull	4	rtti_identified	y	1	pass
+00953940	B2_emit_class_move_dtor		CCreatureAction_DragonLand	4	rtti_identified	n	1	pass
+00957340	B2_emit_class_move_dtor		CCreatureAction_BriarRoseIntoInvulnerable	4	rtti_identified	n	1	pass
+0095cc80	B2_emit_class_move_dtor		CCreatureAction_QueenHornetShootBabies	4	rtti_identified	y	1	pass
+0096c760	B2_emit_class_move_dtor		CCreatureAction_ThunderLightningStorm	4	rtti_identified	y	1	pass
+009773e0	B2_emit_class_move_dtor		CCreatureAction_JackShotFloat	4	rtti_identified	n	1	pass
+00977400	B2_emit_class_move_dtor		CCreatureAction_JackShotNear	4	rtti_identified	n	1	pass
+00977420	B2_emit_class_move_dtor		CCreatureAction_JackShotFar	4	rtti_identified	n	1	pass
+009774c0	B2_emit_class_move_dtor		CCreatureAction_JackFloatUp	4	rtti_identified	n	1	pass
+00a6b590	B2_emit_class_move_dtor		CManagedTextureData	4	rtti_identified	y	1	pass
+00bb18b0	B2_emit_class_move_dtor		CEnginePrimitiveManagerSprites	4	rtti_identified	y	1	pass
+00bb6dc0	B2_emit_class_move_member		CEngineInternalPrimitiveParticleDecalGroup	4	rtti_identified	y	1	pass
+00bd2b70	B2_emit_class_move_member	C	CEngineInternalPrimitiveMorphedAnimatedMesh	4	rtti_identified	n	1	pass
+00bd2d50	B2_emit_class_move_member	C	CEngineInternalPrimitive2DMorphedAnimatedMesh	4	rtti_identified	n	1	pass
+00ac69d0	B1_emit_same_class_dtor	C3DMeshFileClothChunk	C3DMeshFileClothChunk	4	rtti_identified	n	1	pass
+00aa7160	B1_emit_same_class_dtor	C3DMeshFileXBoundingBoxChunk	C3DMeshFileXBoundingBoxChunk	4	rtti_identified	n	1	pass
+009292b0	B1_emit_same_class_member	CAIStateGroup_BanditPlot	CAIStateGroup_BanditPlot	4	rtti_identified	y	1	pass
+0093afc0	B1_emit_same_class_member	CAIStateGroup_BanditSitRoundCampfire	CAIStateGroup_BanditSitRoundCampfire	4	rtti_identified	n	1	pass
+00956ce0	B1_emit_same_class_member	CAIStateGroup_BriarRoseWillUse	CAIStateGroup_BriarRoseWillUse	4	rtti_identified	n	1	pass
+00918b50	B1_emit_same_class_member	CAIStateGroup_GazeAtWork	CAIStateGroup_GazeAtWork	4	rtti_identified	n	1	pass
+00954470	B1_emit_same_class_member	CAIStateGroup_MazeRangedCombat	CAIStateGroup_MazeRangedCombat	4	rtti_identified	n	1	pass
+00954900	B1_emit_same_class_member	CAIStateGroup_MazeShieldedChase	CAIStateGroup_MazeShieldedChase	4	rtti_identified	y	1	pass
+00932990	B1_emit_same_class_member	CAIStateGroup_MinionGuardReactToCriminal	CAIStateGroup_MinionGuardReactToCriminal	4	rtti_identified	y	1	pass
+009365e0	B1_emit_same_class_member	CAIStateGroup_MinionWatchFires	CAIStateGroup_MinionWatchFires	4	rtti_identified	y	1	pass
+009429c0	B1_emit_same_class_member	CAIStateGroup_WorkAtSchool	CAIStateGroup_WorkAtSchool	4	rtti_identified	n	1	pass
+005dbf50	B1_emit_same_class_member	CAnimComponentStrikeResponseAnim	CAnimComponentStrikeResponseAnim	4	rtti_identified	y	1	pass
+005dbee0	B1_emit_same_class_member	CAnimComponentStrikeSpeedMultiplier	CAnimComponentStrikeSpeedMultiplier	4	rtti_identified	y	1	pass
+004dffc3	E2_self_class_move	CBedDef	CBedDef	4	split_fixable	op	2	pass
+00461b98	B1_emit_same_class_member	CCombatAbilityBlockLightWeaponAttackDef	CCombatAbilityBlockLightWeaponAttackDef	4	rtti_identified	n	1	pass
+00461d2c	B1_emit_same_class_member	CCombatAbilityBlockProjectileWeaponAttackDef	CCombatAbilityBlockProjectileWeaponAttackDef	4	rtti_identified	n	1	pass
+00463bdb	B2_emit_class_move_member	CCombatAbilityFlourishCounterAttackDef	CCombatAbilityBlockUnarmedAttackDef	4	rtti_identified	n	1	pass
+00453f3f	B1_emit_same_class_member	CCombatAbilityGetHitCounterAttackDef	CCombatAbilityGetHitCounterAttackDef	4	rtti_identified	n	1	pass
+0087ebd0	B1_emit_same_class_member	CCombatAction_KickThingOnGround	CCombatAction_KickThingOnGround	4	rtti_identified	y	1	pass
+008c3c10	B1_emit_same_class_member	CCombatAction_StrikeResponseJackOfBladesIntoRush	CCombatAction_StrikeResponseJackOfBladesIntoRush	4	rtti_identified	n	1	pass
+008b4f50	B1_emit_same_class_dtor	CCombatSequence2StrikeCombo	CCombatSequence2StrikeCombo	4	rtti_identified	n	1	pass
+008b35f0	B1_emit_same_class_dtor	CCombatSequence_BanditUnblockableAttack	CCombatSequence_BanditUnblockableAttack	4	rtti_identified	n	1	pass
+00906330	B2_emit_class_move_member	CCombatSequence_BanditUnblockableAttack_Retail	CCombatSequence_BanditUnblockableAttack	4	rtti_identified	y	1	pass
+008b3e60	B1_emit_same_class_dtor	CCombatSequence_FodderCombatIdle	CCombatSequence_FodderCombatIdle	4	rtti_identified	n	1	pass
+008b47e0	B1_emit_same_class_dtor	CCombatSequence_VillagerCombo	CCombatSequence_VillagerCombo	4	rtti_identified	n	1	pass
+008b4860	B1_emit_same_class_dtor	CCombatSequence_VillagerComboUnblockable	CCombatSequence_VillagerComboUnblockable	4	rtti_identified	n	1	pass
+00629060	E2_self_class_move	CCreatureAction_ActivateQuest	CCreatureAction_ActivateQuest	4	split_fixable	y	2	pass
+008cd820	B1_emit_same_class_member	CCreatureAction_BattleChargeImpact	CCreatureAction_BattleChargeImpact	4	rtti_identified	y	1	pass
+00848db0	B1_emit_same_class_member	CCreatureAction_GetInBed	CCreatureAction_GetInBed	4	rtti_identified	y	1	pass
+008c0fb0	B1_emit_same_class_member	CCreatureAction_JackFloatUp	CCreatureAction_JackFloatUp	4	rtti_identified	y	1	pass
+0084b620	G3_rtti_conflict_class_unit	CCreatureAction_PerformExpressionExtended	CCreatureAction_PerformExpressionExtended	4	rtti_conflict	y	1	pass
+0057a545	E2_self_class_move	CCreatureAction_PlayIntoLoopOutOfAnimation	CCreatureAction_PlayIntoLoopOutOfAnimation	4	split_fixable	y	2	pass
+006a0c90	B1_emit_same_class_member	CCreatureAction_SheatheItemToInventory_ForEnflame	CCreatureAction_SheatheItemToInventory_ForEnflame	4	rtti_identified	n	1	pass
+008cf610	B1_emit_same_class_member	CCreatureAction_TentacleRise	CCreatureAction_TentacleRise	4	rtti_identified	y	1	pass
+008cf700	B1_emit_same_class_member	CCreatureAction_TentacleStrikeInto	CCreatureAction_TentacleStrikeInto	4	rtti_identified	y	1	pass
+004e1225	B1_emit_same_class_member	CDecapitationDef	CDecapitationDef	4	rtti_identified	y	1	pass
+0044fe5f	B1_emit_same_class_dtor	CDragonActionSwoopDef	CDragonActionSwoopDef	4	rtti_identified	n	1	pass
+00bb6d70	B1_emit_same_class_member	CEngineInternalPrimitiveParticleDecalGroup	CEngineInternalPrimitiveParticleDecalGroup	4	rtti_identified	y	1	pass
+00be1a80	B1_emit_same_class_member	CEnginePrimitiveManager2DParticleGroup	CEnginePrimitiveManager2DParticleGroup	4	rtti_identified	y	1	pass
+00bacf90	B1_emit_same_class_member	CEnginePrimitiveManagerSprites	CEnginePrimitiveManagerSprites	4	rtti_identified	y	1	pass
+00b94a30	E2_self_class_move	CEngineScene	CEngineScene	4	split_fixable	n	2	pass
+00bdb220	B1_emit_same_class_dtor	CEngineVSConstantLayoutRepeatedMesh	CEngineVSConstantLayoutRepeatedMesh	4	rtti_identified	y	1	pass
+00bea760	B1_emit_same_class_dtor	CEngineWaterSettings	CEngineWaterSettings	4	rtti_identified	y	1	pass
+0044f6ba	B2_emit_class_move_dtor		CPhysicsDef	3	rtti_identified	n	1	pass
+00457c84	B2_emit_class_move_dtor		CSpecialAbilitiesLightningSpellDef	3	rtti_identified	n	1	pass
+004d7b7f	B2_emit_class_move_dtor		CBuyHouseDef	3	rtti_identified	n	1	pass
+004d7c0b	B2_emit_class_move_dtor		CDoorDef	3	rtti_identified	n	1	pass
+004d80c2	B2_emit_class_move_dtor		CExplodingObjectDef	3	rtti_identified	n	1	pass
+004d8695	B2_emit_class_move_dtor		CHighlightItemDef	3	rtti_identified	n	1	pass
+004d8920	B2_emit_class_move_dtor		COccupiableDef	3	rtti_identified	n	1	pass
+004d8a48	B2_emit_class_move_dtor		CActivateQuestDef	3	rtti_identified	n	1	pass
+004d8a8e	B2_emit_class_move_dtor		CCrateStackDef	3	rtti_identified	n	1	pass
+004d8c05	B2_emit_class_move_dtor		CTavernDef	3	rtti_identified	n	1	pass
+004d8d34	B2_emit_class_move_dtor		CFireballSpellLevelDef	3	rtti_identified	n	1	pass
+004d91bc	B2_emit_class_move_dtor		CHeroSpecialMovementDef	3	rtti_identified	n	1	pass
+004d9202	B2_emit_class_move_dtor		CResurrectionItemDef	3	rtti_identified	n	1	pass
+004d928e	B2_emit_class_move_dtor		CAICreatureWillPowerIndicatorDef	3	rtti_identified	n	1	pass
+004d92c6	B2_emit_class_move_dtor		CCarriedReadableDef	3	rtti_identified	n	1	pass
+004d940a	B2_emit_class_move_dtor		CSummonDef	3	rtti_identified	n	1	pass
+004d9489	B2_emit_class_move_dtor		CCameraCollisionDef	3	rtti_identified	n	1	pass
+004d98ec	B2_emit_class_move_dtor		CHasNameDef	3	rtti_identified	n	1	pass
+004da7d1	B2_emit_class_move_dtor		CVillageMemberDef	3	rtti_identified	n	1	pass
+004e0fb2	B2_emit_class_move_dtor		CTurncoatDef	3	rtti_identified	n	1	pass
+004e13c3	B2_emit_class_move_dtor		CKrakenDef	3	rtti_identified	y	1	pass
+004eac59	B2_emit_class_move_dtor		CPrizeScoreDef	3	rtti_identified	n	1	pass
+0062db90	B2_emit_class_move_dtor		CCreatureAction_PlayerInteractionGreet	3	rtti_identified	n	1	pass
+0062dff0	B2_emit_class_move_dtor		CCreatureAction_TavernGameMasterInteraction	3	rtti_identified	n	1	pass
+0066a760	B2_emit_class_move_dtor		CCombatAction_GenericResponseToDrain	3	rtti_identified	n	1	pass
+0067c330	B2_emit_class_move_dtor		CReactionMatch_Sphere	3	rtti_identified	n	1	pass
+0069f7f0	B2_emit_class_move_member		CCreatureAction_SheatheItemToInventory_ForDivineWrath	3	rtti_identified	y	1	pass
+0069f8a0	B2_emit_class_move_member		CCreatureAction_SheatheItemToInventory_ForUnholyPower	3	rtti_identified	y	1	pass
+006a08d0	B2_emit_class_move_dtor		CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	3	rtti_identified	n	1	pass
+006a0970	B2_emit_class_move_dtor		CCreatureAction_SheatheItemToInventory_ForDivineWrath	3	rtti_identified	n	1	pass
+006f81a0	B2_emit_class_move_dtor		CCreatureAction_SummonerFlameSlice	3	rtti_identified	n	1	pass
+008550c0	B2_emit_class_move_dtor		CCreatureAction_SpiritHitResponse	3	rtti_identified	n	1	pass
+00855d20	B2_emit_class_move_dtor		CCreatureAction_BlockBase	3	rtti_identified	n	1	pass
+00855d90	B2_emit_class_move_dtor		CCreatureAction_BlockRespond	3	rtti_identified	n	1	pass
+0085bc40	B2_emit_class_move_dtor		CCreatureActionHero180RunningTurn	3	rtti_identified	n	1	pass
+00868330	B2_emit_class_move_dtor		CCombatAction_GenericStrikeResponse	3	rtti_identified	n	1	pass
+008b8780	B2_emit_class_move_dtor		CCreatureAction_GoUnderground	3	rtti_identified	y	1	pass
+008b87e0	B2_emit_class_move_dtor		CCreatureAction_Charge	3	rtti_identified	n	1	pass
+008bdd00	B2_emit_class_move_dtor		CCreatureAction_CastWillForceSpell	3	rtti_identified	y	1	pass
+008be0d0	B2_emit_class_move_dtor		CCreatureAction_CastWillFireballSpell	3	rtti_identified	n	1	pass
+008be110	B2_emit_class_move_dtor		CCreatureAction_FinishFireballSpell	3	rtti_identified	y	1	pass
+008be170	B2_emit_class_move_dtor		CCreatureAction_BeingForcePushed	3	rtti_identified	y	1	pass
+008bffe0	B2_emit_class_move_dtor		CCreatureAction_GenericLoadProjectileWeapon	3	rtti_identified	n	1	pass
+008c0060	B2_emit_class_move_dtor		CCreatureAction_DiagonalStrafeBL	3	rtti_identified	n	1	pass
+008c0080	B2_emit_class_move_dtor		CCreatureAction_DiagonalStrafeBR	3	rtti_identified	n	1	pass
+008c00a0	B2_emit_class_move_dtor		CCreatureAction_StrafeForward	3	rtti_identified	n	1	pass
+008c00c0	B2_emit_class_move_dtor		CCreatureAction_StrafeBackward	3	rtti_identified	n	1	pass
+008c3b90	B2_emit_class_move_dtor		CCreatureAction_BriarRoseShotFarOutof	3	rtti_identified	y	1	pass
+008c93e0	B2_emit_class_move_dtor		CCreatureAction_BanditKingThrowWeapons	3	rtti_identified	n	1	pass
+008c9670	B2_emit_class_move_dtor		CCreatureAction_BanditKingAttack	3	rtti_identified	n	1	pass
+008ca980	B2_emit_class_move_dtor		CCreatureAction_NymphSummonInto	3	rtti_identified	n	1	pass
+008caa20	B2_emit_class_move_dtor		CCreatureAction_NymphIdleAfterShot	3	rtti_identified	n	1	pass
+008cd2c0	B2_emit_class_move_dtor		CCreatureAction_BalverineBreakOffFromCombat	3	rtti_identified	n	1	pass
+008cd2e0	B2_emit_class_move_dtor		CCreatureAction_BalverineBreakOffFromCombatLong	3	rtti_identified	n	1	pass
+008ced50	B2_emit_class_move_dtor		CCreatureAction_CastBattleCharge	3	rtti_identified	n	1	pass
+008e4ce0	B2_emit_class_move_dtor		CCreatureAction_ScorpionRecover	3	rtti_identified	y	1	pass
+008e4d00	B2_emit_class_move_dtor		CCreatureAction_ForcePushOutOf	3	rtti_identified	n	1	pass
+008e6e30	B2_emit_class_move_dtor		CCreatureAction_CastStrengthBerserk	3	rtti_identified	y	1	pass
+008e6e70	B2_emit_class_move_dtor		CCreatureAction_CastStrengthMultiStrike	3	rtti_identified	y	1	pass
+008ff9a4	B2_emit_class_move_dtor		CAIStateGroup_MeleeCombatNearby2	3	rtti_identified	n	1	pass
+008ffd1e	B2_emit_class_move_dtor		CAIStateGroup_MoveGoodsBase	3	rtti_identified	n	1	pass
+0090002f	B2_emit_class_move_dtor		CAIStateGroup_LightHomeCandle	3	rtti_identified	n	1	pass
+00900060	B2_emit_class_move_dtor		CAIStateGroup_LightWorkCandle	3	rtti_identified	n	1	pass
+0090120a	B2_emit_class_move_dtor		CAIStateGroup_BeetleToggleHover	3	rtti_identified	n	1	pass
+0090124e	B2_emit_class_move_dtor		CAIStateGroup_BanditKingCharge	3	rtti_identified	n	1	pass
+00901338	B2_emit_class_move_dtor		CAIStateGroup_IceTrollIcicleAttack	3	rtti_identified	n	1	pass
+00901386	B2_emit_class_move_dtor		CAIStateGroup_IceTrollPoundGroundAttack	3	rtti_identified	n	1	pass
+00902140	B2_emit_class_move_dtor		CAIStateGroup_MinionSitOnSeat	3	rtti_identified	n	1	pass
+009021dd	B2_emit_class_move_dtor		CAIStateGroup_MinionSitOutside	3	rtti_identified	n	1	pass
+00902c67	B2_emit_class_move_dtor		CAIStateGroup_EatAtHome	3	rtti_identified	n	1	pass
+00902ed3	B2_emit_class_move_dtor		CAIStateGroup_SummonerLightningAttack	3	rtti_identified	n	1	pass
+00902f2d	B2_emit_class_move_dtor		CAIStateGroup_SummonerCharge	3	rtti_identified	n	1	pass
+00906f00	B2_emit_class_move_dtor		CCreatureAction_BanditKingAdvance	3	rtti_identified	n	1	pass
+00906f20	B2_emit_class_move_dtor		CCreatureAction_BanditKingBackOff	3	rtti_identified	n	1	pass
+009084d0	B2_emit_class_move_dtor		CCreatureAction_TrollTunnel	3	rtti_identified	n	1	pass
+00940680	B2_emit_class_move_dtor		CCreatureAction_PickCrop	3	rtti_identified	y	1	pass
+00946630	B2_emit_class_move_member		CAIStateGroup_LightWorkCandle	3	rtti_identified	y	1	pass
+00953a20	B2_emit_class_move_dtor		CCreatureAction_DragonFireBlastLeft	3	rtti_identified	n	1	pass
+00956920	B2_emit_class_move_dtor		CCombatAction_WillEnflameInto	3	rtti_identified	n	1	pass
+009774a0	B2_emit_class_move_dtor		CCreatureAction_JackDeathInto	3	rtti_identified	n	1	pass
+009774e0	B2_emit_class_move_dtor		CCreatureAction_JackFall	3	rtti_identified	n	1	pass
+00ac1900	B2_emit_class_move_dtor		C3DMeshFileMaterialListChunk	3	rtti_identified	n	1	pass
+00ac3960	B2_emit_class_move_dtor		C3DMeshFilePartitionChunk	3	rtti_identified	n	1	pass
+00bc67d0	B2_emit_class_move_dtor		CEngineInternalPrimitiveGroup	3	rtti_identified	n	1	pass
+00bfc860	B2_emit_class_move_dtor		CPatchTesselationEdgeStrip	3	rtti_identified	n	1	pass
+00961790	B1_emit_same_class_member	CAIStateGroup_BanditKingCharge	CAIStateGroup_BanditKingCharge	3	rtti_identified	y	1	pass
+00960760	B1_emit_same_class_member	CAIStateGroup_DeedReactionRoot	CAIStateGroup_DeedReactionRoot	3	rtti_identified	y	1	pass
+0096f730	B1_emit_same_class_member	CAIStateGroup_SummonerCharge	CAIStateGroup_SummonerCharge	3	rtti_identified	y	1	pass
+0096f6f0	B1_emit_same_class_member	CAIStateGroup_SummonerLightningAttack	CAIStateGroup_SummonerLightningAttack	3	rtti_identified	y	1	pass
+00946f30	B1_emit_same_class_member	CAIStateGroup_WanderAroundShops	CAIStateGroup_WanderAroundShops	3	rtti_identified	y	1	pass
+004d7b5b	E2_self_class_move	CBuyHouseDef	CBuyHouseDef	3	split_fixable	n	2	pass
+004d9465	E2_self_class_move	CCameraCollisionDef	CCameraCollisionDef	3	split_fixable	n	2	pass
+004d92b0	E2_self_class_move	CCarriedReadableDef	CCarriedReadableDef	3	split_fixable	n	2	pass
+008b4ed0	B1_emit_same_class_dtor	CCombatSequenceJacksCombo	CCombatSequenceJacksCombo	3	rtti_identified	n	1	pass
+008b4fd0	B1_emit_same_class_dtor	CCombatSequenceUnblockableFacing	CCombatSequenceUnblockableFacing	3	rtti_identified	n	1	pass
+008b49e0	B1_emit_same_class_dtor	CCombatSequenceWhisperAdvance	CCombatSequenceWhisperAdvance	3	rtti_identified	n	1	pass
+00909ba0	B1_emit_same_class_member	CCombatSequenceWhisperAdvance	CCombatSequenceWhisperAdvance	3	rtti_identified	y	1	pass
+008b4ae0	B1_emit_same_class_dtor	CCombatSequenceWhisperAttackBigCombo	CCombatSequenceWhisperAttackBigCombo	3	rtti_identified	n	1	pass
+008b4a60	B1_emit_same_class_dtor	CCombatSequenceWhisperAttackCombo	CCombatSequenceWhisperAttackCombo	3	rtti_identified	n	1	pass
+008b4ce0	B1_emit_same_class_dtor	CCombatSequenceWhisperBoast	CCombatSequenceWhisperBoast	3	rtti_identified	n	1	pass
+008b4e50	B1_emit_same_class_dtor	CCombatSequenceWhisperIdles	CCombatSequenceWhisperIdles	3	rtti_identified	n	1	pass
+008b4960	B1_emit_same_class_dtor	CCombatSequenceWhisperLunge	CCombatSequenceWhisperLunge	3	rtti_identified	n	1	pass
+008b4d50	B1_emit_same_class_dtor	CCombatSequenceWhisperSortYourselfOut	CCombatSequenceWhisperSortYourselfOut	3	rtti_identified	n	1	pass
+008b4dd0	B1_emit_same_class_dtor	CCombatSequenceWhisperStrafeAround	CCombatSequenceWhisperStrafeAround	3	rtti_identified	n	1	pass
+008b4be0	B1_emit_same_class_dtor	CCombatSequenceWhisperStrikeStrafeBack	CCombatSequenceWhisperStrikeStrafeBack	3	rtti_identified	n	1	pass
+008b4c60	B1_emit_same_class_dtor	CCombatSequenceWhisperTooCloseLeapBack	CCombatSequenceWhisperTooCloseLeapBack	3	rtti_identified	n	1	pass
+008b38d0	B1_emit_same_class_dtor	CCombatSequence_BanditAttackNear	CCombatSequence_BanditAttackNear	3	rtti_identified	n	1	pass
+008b3850	B1_emit_same_class_dtor	CCombatSequence_BanditAttackSide	CCombatSequence_BanditAttackSide	3	rtti_identified	n	1	pass
+008b3b40	B1_emit_same_class_dtor	CCombatSequence_BanditKingAdvance	CCombatSequence_BanditKingAdvance	3	rtti_identified	n	1	pass
+008b3ac0	B1_emit_same_class_dtor	CCombatSequence_BanditKingAttack	CCombatSequence_BanditKingAttack	3	rtti_identified	n	1	pass
+008b3bc0	B1_emit_same_class_dtor	CCombatSequence_BanditKingBackOff	CCombatSequence_BanditKingBackOff	3	rtti_identified	n	1	pass
+008b3cc0	B1_emit_same_class_dtor	CCombatSequence_FodderMainAttack	CCombatSequence_FodderMainAttack	3	rtti_identified	n	1	pass
+008b3dc0	B1_emit_same_class_dtor	CCombatSequence_FodderSecondaryAttack	CCombatSequence_FodderSecondaryAttack	3	rtti_identified	n	1	pass
+008b3d40	B1_emit_same_class_dtor	CCombatSequence_FodderUnblockableMainAttack	CCombatSequence_FodderUnblockableMainAttack	3	rtti_identified	n	1	pass
+008b40b0	B1_emit_same_class_dtor	CCombatSequence_TrollDoubleSwipeNonMelee	CCombatSequence_TrollDoubleSwipeNonMelee	3	rtti_identified	n	1	pass
+008b41c0	B1_emit_same_class_dtor	CCombatSequence_TrollProjectileAttack	CCombatSequence_TrollProjectileAttack	3	rtti_identified	n	1	pass
+008b4490	B1_emit_same_class_dtor	CCombatSequence_TrollRockThrowRock	CCombatSequence_TrollRockThrowRock	3	rtti_identified	n	1	pass
+008b45f0	B1_emit_same_class_dtor	CCombatSequence_VillagerAttack	CCombatSequence_VillagerAttack	3	rtti_identified	n	1	pass
+00434280	B1_emit_same_class_member	CConfigOptionsDefaultsDef	CConfigOptionsDefaultsDef	3	rtti_identified	n	1	pass
+008c8080	B1_emit_same_class_member	CCreatureAction_BanditKingAttack	CCreatureAction_BanditKingAttack	3	rtti_identified	y	1	pass
+008cda30	B1_emit_same_class_member	CCreatureAction_BattleChargeMiss	CCreatureAction_BattleChargeMiss	3	rtti_identified	y	1	pass
+008bac40	B1_emit_same_class_member	CCreatureAction_FinishFireballSpell	CCreatureAction_FinishFireballSpell	3	rtti_identified	y	1	pass
+00845900	B1_emit_same_class_member	CCreatureAction_PlayerInteractionGreet	CCreatureAction_PlayerInteractionGreet	3	rtti_identified	y	1	pass
+006a0990	B1_emit_same_class_dtor	CCreatureAction_SheatheItemToInventory_ForUnholyPower	CCreatureAction_SheatheItemToInventory_ForUnholyPower	3	rtti_identified	n	1	pass
+008cafa0	B1_emit_same_class_member	CCreatureAction_SummonerFlameSlice	CCreatureAction_SummonerFlameSlice	3	rtti_identified	y	1	pass
+006a0ef0	B1_emit_same_class_member	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	3	rtti_identified	n	1	pass
+00bc6130	B1_emit_same_class_member	CEngineInternalPrimitiveGroup	CEngineInternalPrimitiveGroup	3	rtti_identified	n	1	pass
+00bc61c0	B1_emit_same_class_member	CEngineInternalPrimitiveGroup	CEngineInternalPrimitiveGroup	3	rtti_identified	n	1	pass
+00bc65d0	B1_emit_same_class_member	CEngineInternalPrimitiveGroup	CEngineInternalPrimitiveGroup	3	rtti_identified	n	1	pass
+00bacbd0	B1_emit_same_class_member	CEngineInternalPrimitiveOcclusionGroup	CEngineInternalPrimitiveOcclusionGroup	3	rtti_identified	n	1	pass
+00bc2400	B1_emit_same_class_member	CEngineInternalPrimitiveParticleMeshGroup	CEngineInternalPrimitiveParticleMeshGroup	3	rtti_identified	n	1	pass
+00bbf320	B1_emit_same_class_member	CEngineInternalPrimitiveParticleSpriteGroup	CEngineInternalPrimitiveParticleSpriteGroup	3	rtti_identified	n	1	pass
+00bbf360	B1_emit_same_class_member	CEngineInternalPrimitiveParticleSpriteGroup	CEngineInternalPrimitiveParticleSpriteGroup	3	rtti_identified	n	1	pass
+00bac6e0	B1_emit_same_class_dtor	CEngineInternalPrimitiveRepeatedZSprite	CEngineInternalPrimitiveRepeatedZSprite	3	rtti_identified	n	1	pass
+00bcdf50	B1_emit_same_class_member	CEnginePrimitiveManagerFlareSprites	CEnginePrimitiveManagerFlareSprites	3	rtti_identified	y	1	pass
+00bd7cb0	B1_emit_same_class_dtor	CEngineSubPrimitiveAnimatedMesh	CEngineSubPrimitiveAnimatedMesh	3	rtti_identified	y	1	pass
+004e05ad	E2_self_class_move	CExplodingObjectDef	CExplodingObjectDef	3	split_fixable	op	2	pass
+004d7c51	B2_emit_class_move_dtor		CKickableDef	2	rtti_identified	n	1	pass
+004d7f20	B2_emit_class_move_dtor		CStealthDef	2	rtti_identified	n	1	pass
+004d8714	B2_emit_class_move_dtor		CHeroCentreDef	2	rtti_identified	n	1	pass
+004d89ca	B2_emit_class_move_dtor		CInterestingToVillagersDef	2	rtti_identified	y	1	pass
+004d8b1a	B2_emit_class_move_dtor		CTavernTableDef	2	rtti_identified	n	1	pass
+004d8d7a	B2_emit_class_move_dtor		CThingDrainLifeShotDef	2	rtti_identified	n	1	pass
+004d8f2f	B2_emit_class_move_dtor		CCoinGameObstacleDef	2	rtti_identified	y	1	pass
+004d9130	B2_emit_class_move_dtor		CFishDef	2	rtti_identified	n	1	pass
+004da895	B2_emit_class_move_dtor		CCreatureNavigationDef	2	rtti_identified	n	1	pass
+004e015e	B2_emit_class_move_dtor		CBuyableHouseDef	2	rtti_identified	n	1	pass
+004e0a00	B2_emit_class_move_member		CHeroCentreDef	2	rtti_identified	y	1	pass
+004e30ac	B2_emit_class_move_dtor		CExplosionDef	2	rtti_identified	n	1	pass
+004eba84	B2_emit_class_move_dtor		CAnimatingObjectDef	2	rtti_identified	n	1	pass
+0050f070	B2_emit_class_move_dtor		CWADBank	2	rtti_identified	y	1	pass
+0062dc70	B2_emit_class_move_dtor		CCreatureAction_PlayerInteractionInsult	2	rtti_identified	n	1	pass
+0062dd50	B2_emit_class_move_dtor		CCreatureAction_PlayerInteractionThreaten	2	rtti_identified	n	1	pass
+0062de30	B2_emit_class_move_dtor		CCreatureAction_PlayerInteractionBribe	2	rtti_identified	n	1	pass
+0062df10	B2_emit_class_move_dtor		CCreatureAction_PlayerInteractionFlirt	2	rtti_identified	n	1	pass
+006f7f00	B2_emit_class_move_dtor		CCombatAction_StrikeResponseScorpionKing	2	rtti_identified	n	1	pass
+006f80f0	B2_emit_class_move_dtor		CCreatureAction_BanditKingGetHit	2	rtti_identified	n	1	pass
+006f8160	B2_emit_class_move_dtor		CCreatureAction_NymphGetHit	2	rtti_identified	n	1	pass
+006f8180	B2_emit_class_move_dtor		CCreatureAction_NymphGetHitDie	2	rtti_identified	n	1	pass
+007186e0	B2_emit_class_move_dtor		CCreatureAction_AimMissileWeapon	2	rtti_identified	y	1	pass
+00739a50	B2_emit_class_move_member		CCreatureAction_BlockBroken	2	rtti_identified	y	1	pass
+007eb540	B2_emit_class_move_dtor		CCreatureAction_PlayerInteractionViewQuests	2	rtti_identified	n	1	pass
+0084b300	B2_emit_class_move_dtor		CCreatureAction_UseLamp	2	rtti_identified	n	1	pass
+0084b330	B2_emit_class_move_dtor		CCreatureAction_UseWallMount	2	rtti_identified	y	1	pass
+0084b430	B2_emit_class_move_dtor		CCreatureAction_FillBucket	2	rtti_identified	n	1	pass
+0085c310	B2_emit_class_move_dtor		CCombatAction_ControlledStrafeJump	2	rtti_identified	n	1	pass
+008b8720	B2_emit_class_move_dtor		CCreatureAction_PlayCombatAnimationWithLooking	2	rtti_identified	n	1	pass
+008b8760	B2_emit_class_move_dtor		CCreatureAction_MidAttackSide	2	rtti_identified	n	1	pass
+008bdf40	B2_emit_class_move_dtor		CCreatureAction_CastWillGhostSwordSpell	2	rtti_identified	n	1	pass
+008be010	B2_emit_class_move_dtor		CCreatureAction_CastWillSummonSpell	2	rtti_identified	n	1	pass
+008c00e0	B2_emit_class_move_dtor		CCreatureAction_Ambush	2	rtti_identified	n	1	pass
+008c96d0	B2_emit_class_move_dtor		CCreatureAction_BanditKingUnstuck	2	rtti_identified	n	1	pass
+008e4540	B2_emit_class_move_member		CCreatureAction_IceTrollIcicleAssaultLoop	2	rtti_identified	y	1	pass
+008e4c40	B2_emit_class_move_dtor		CCreatureAction_IceTrollIcicleAssaultLoop	2	rtti_identified	n	1	pass
+008e4dc0	B2_emit_class_move_dtor		CCreatureAction_DragonStrafeOutOf	2	rtti_identified	n	1	pass
+008fe105	B2_emit_class_move_dtor		CAIStateGroup_HoverMovementBase	2	rtti_identified	n	1	pass
+008feb4f	B2_emit_class_move_dtor		CAIStateGroup_MinionWander	2	rtti_identified	n	1	pass
+008fec05	B2_emit_class_move_dtor		CAIStateGroup_MinionWorkInInn	2	rtti_identified	n	1	pass
+008fef9d	B2_emit_class_move_dtor		CAIStateGroup_PerformAction	2	rtti_identified	n	1	pass
+008ff3fc	B2_emit_class_move_dtor		CAIStateGroup_MinionGuardHeardYellForHelp	2	rtti_identified	y	1	pass
+008ff486	B2_emit_class_move_dtor		CAIStateGroup_MinionGuardReactToBodyFoundMessage	2	rtti_identified	n	1	pass
+008ff932	B2_emit_class_move_dtor		CAIStateGroup_BirdStartled	2	rtti_identified	n	1	pass
+008ffe7c	B2_emit_class_move_dtor		CAIStateGroup_ThrowLogsOnFire	2	rtti_identified	n	1	pass
+008fff18	B2_emit_class_move_dtor		CAIStateGroup_CleanHouse	2	rtti_identified	n	1	pass
+0090062b	B2_emit_class_move_dtor		CAIStateGroup_NymphAttack	2	rtti_identified	n	1	pass
+00901e29	B2_emit_class_move_dtor		CAIStateGroup_OnHeroPush	2	rtti_identified	n	1	pass
+00907590	B2_emit_class_move_dtor		CCreatureAction_FodderIdle	2	rtti_identified	n	1	pass
+00908590	B2_emit_class_move_dtor		CCreatureAction_WalkInto	2	rtti_identified	n	1	pass
+009352b0	B2_emit_class_move_member		CAIStateGroup_PerformAction	2	rtti_identified	n	1	pass
+00953920	B2_emit_class_move_dtor		CCreatureAction_DragonRoar	2	rtti_identified	y	1	pass
+0097d150	B2_emit_class_move_dtor		CCreatureAction_VillagerAdvance	2	rtti_identified	n	1	pass
+0097d170	B2_emit_class_move_dtor		CCreatureAction_VillagerBackOff	2	rtti_identified	n	1	pass
+00bcc320	B2_emit_class_move_dtor		CEngineInternalPrimitiveSpriteTrail	2	rtti_identified	y	1	pass
+0092bf30	B2_emit_class_move_member	C	CAIStateGroup_MinionWander	2	rtti_identified	y	1	pass
+008fe93b	E2_self_class_move	CAIStateGroupInfo	CAIStateGroupInfo	2	split_fixable	y	2	pass
+00917af0	B1_emit_same_class_member	CAIStateGroup_CleanHouse	CAIStateGroup_CleanHouse	2	rtti_identified	n	1	pass
+0091d7f0	B1_emit_same_class_member	CAIStateGroup_HoverMovementBase	CAIStateGroup_HoverMovementBase	2	rtti_identified	y	1	pass
+00941210	B1_emit_same_class_member	CAIStateGroup_KidWatchHopscotch	CAIStateGroup_KidWatchHopscotch	2	rtti_identified	y	1	pass
+00903590	E2_self_class_move	CActionPlayCombatAnimation	NTCScriptedControl_CActionPlayCombatAnimation	2	split_fixable	y	2	pass
+004ebbf2	B1_emit_same_class_member	CAnimatingObjectDef	CAnimatingObjectDef	2	rtti_identified	n	1	pass
+004e10a8	B1_emit_same_class_member	CCoinGameObstacleDef	CCoinGameObstacleDef	2	rtti_identified	y	1	pass
+006f8500	B1_emit_same_class_member	CCombatAction_StrikeResponseScorpionKing	CCombatAction_StrikeResponseScorpionKing	2	rtti_identified	n	1	pass
+008b5050	B1_emit_same_class_dtor	CCombatSequenceNonInterruptable2StrikeCombo	CCombatSequenceNonInterruptable2StrikeCombo	2	rtti_identified	n	1	pass
+008b4b60	B1_emit_same_class_dtor	CCombatSequenceWhisperAttack360	CCombatSequenceWhisperAttack360	2	rtti_identified	n	1	pass
+008b36d0	B1_emit_same_class_dtor	CCombatSequence_BanditAdvanceFar	CCombatSequence_BanditAdvanceFar	2	rtti_identified	n	1	pass
+008b3750	B1_emit_same_class_dtor	CCombatSequence_BanditAttackFar	CCombatSequence_BanditAttackFar	2	rtti_identified	n	1	pass
+008b37d0	B1_emit_same_class_dtor	CCombatSequence_BanditAttackMiddle	CCombatSequence_BanditAttackMiddle	2	rtti_identified	n	1	pass
+008b3a30	B1_emit_same_class_dtor	CCombatSequence_BanditBoast	CCombatSequence_BanditBoast	2	rtti_identified	n	1	pass
+008b3c40	B1_emit_same_class_dtor	CCombatSequence_BanditKingSpinAround	CCombatSequence_BanditKingSpinAround	2	rtti_identified	n	1	pass
+008b3570	B1_emit_same_class_dtor	CCombatSequence_GenericLeader	CCombatSequence_GenericLeader	2	rtti_identified	n	1	pass
+008b3500	B1_emit_same_class_dtor	CCombatSequence_GenericRangedAttack	CCombatSequence_GenericRangedAttack	2	rtti_identified	n	1	pass
+008b4230	B1_emit_same_class_dtor	CCombatSequence_TrollBurrowPursue	CCombatSequence_TrollBurrowPursue	2	rtti_identified	n	1	pass
+008b4030	B1_emit_same_class_dtor	CCombatSequence_TrollDoubleSwipe	CCombatSequence_TrollDoubleSwipe	2	rtti_identified	n	1	pass
+008b4400	B1_emit_same_class_dtor	CCombatSequence_TrollRockAdvance	CCombatSequence_TrollRockAdvance	2	rtti_identified	n	1	pass
+008b4310	B1_emit_same_class_dtor	CCombatSequence_TrollRockPursue	CCombatSequence_TrollRockPursue	2	rtti_identified	n	1	pass
+008b4390	B1_emit_same_class_dtor	CCombatSequence_TrollRockPursueNoZone	CCombatSequence_TrollRockPursueNoZone	2	rtti_identified	n	1	pass
+008b4760	B1_emit_same_class_dtor	CCombatSequence_VillagerAdvance	CCombatSequence_VillagerAdvance	2	rtti_identified	n	1	pass
+008b4660	B1_emit_same_class_dtor	CCombatSequence_VillagerBackOff	CCombatSequence_VillagerBackOff	2	rtti_identified	n	1	pass
+008b48e0	B1_emit_same_class_dtor	CCombatSequence_VillagerNearAttack	CCombatSequence_VillagerNearAttack	2	rtti_identified	n	1	pass
+008b46e0	B1_emit_same_class_dtor	CCombatSequence_VillagerStepIn	CCombatSequence_VillagerStepIn	2	rtti_identified	n	1	pass
+006f8830	B1_emit_same_class_member	CCreatureAction_BanditKingGetHit	CCreatureAction_BanditKingGetHit	2	rtti_identified	n	1	pass
+008c80e0	B1_emit_same_class_member	CCreatureAction_BanditKingStuck	CCreatureAction_BanditKingStuck	2	rtti_identified	y	1	pass
+008c8f70	B1_emit_same_class_member	CCreatureAction_BanditKingStuck	CCreatureAction_BanditKingStuck	2	rtti_identified	y	1	pass
+008c8130	B1_emit_same_class_member	CCreatureAction_BanditKingUnstuck	CCreatureAction_BanditKingUnstuck	2	rtti_identified	y	1	pass
+00739cc0	B1_emit_same_class_dtor	CCreatureAction_BlockBroken	CCreatureAction_BlockBroken	2	rtti_identified	n	1	pass
+0087c8b0	B1_emit_same_class_member	CCreatureAction_InterruptableMidAttackAutoTurn	CCreatureAction_InterruptableMidAttackAutoTurn	2	rtti_identified	y	1	pass
+0087cd50	B1_emit_same_class_member	CCreatureAction_InterruptableMidAttackAutoTurn	CCreatureAction_InterruptableMidAttackAutoTurn	2	rtti_identified	y	1	pass
+008ca310	B1_emit_same_class_member	CCreatureAction_NymphGetHit	CCreatureAction_NymphGetHit	2	rtti_identified	n	1	pass
+006f8980	B1_emit_same_class_member	CCreatureAction_NymphGetHitDie	CCreatureAction_NymphGetHitDie	2	rtti_identified	n	1	pass
+008c9f40	B1_emit_same_class_member	CCreatureAction_NymphGetHitDie	CCreatureAction_NymphGetHitDie	2	rtti_identified	n	1	pass
+008b88a0	B1_emit_same_class_member	CCreatureAction_PlayCombatAnimationWithLooking	CCreatureAction_PlayCombatAnimationWithLooking	2	rtti_identified	n	1	pass
+0074df80	B1_emit_same_class_member	CCreatureAction_UndeadRiseUp	CCreatureAction_UndeadRiseUp	2	rtti_identified	n	1	pass
+008ec470	B1_emit_same_class_member	CCreatureAction_UndeadRiseUp	CCreatureAction_UndeadRiseUp	2	rtti_identified	n	1	pass
+007df380	E2_self_class_move	CCreatureAction_UseWallMount	CCreatureAction_UseWallMount	2	split_fixable	y	2	pass
+004e001a	E2_self_class_move	CCreatureNavigationDef	CCreatureNavigationDef	2	split_fixable	op	2	pass
+00be1df0	B1_emit_same_class_member	CEngineInternalPrimitive2DViewport	CEngineInternalPrimitive2DViewport	2	rtti_identified	n	1	pass
+00be2310	B1_emit_same_class_member	CEngineInternalPrimitive2DViewport	CEngineInternalPrimitive2DViewport	2	rtti_identified	n	1	pass
+00be23f0	B1_emit_same_class_member	CEngineInternalPrimitive2DViewport	CEngineInternalPrimitive2DViewport	2	rtti_identified	n	1	pass
+00bb16e0	B1_emit_same_class_member	CEngineInternalPrimitiveSprite	CEngineInternalPrimitiveSprite	2	rtti_identified	n	1	pass
+00bcbc00	B1_emit_same_class_member	CEngineInternalPrimitiveSpriteTrail	CEngineInternalPrimitiveSpriteTrail	2	rtti_identified	y	1	pass
+00708a30	E2_self_class_move	CEnginePrimitiveAnimatingMesh	CEnginePrimitiveAnimatingMesh	2	split_fixable	y	2	pass
+00bc68b0	B1_emit_same_class_member	CEnginePrimitiveManagerText	CEnginePrimitiveManagerText	2	rtti_identified	n	1	pass
+00bdb310	B1_emit_same_class_dtor	CEngineVSConstantLayoutLightsBones	CEngineVSConstantLayoutLightsBones	2	rtti_identified	y	1	pass
+004e3096	E2_self_class_move	CExplosionDef	CExplosionDef	2	split_fixable	n	2	pass
+004d7d23	B2_emit_class_move_dtor		CHeroDef	1	rtti_identified	n	1	pass
+004d84ec	B2_emit_class_move_dtor		CTimeAppearanceFadeDef	1	rtti_identified	n	1	pass
+004d87bd	B2_emit_class_move_dtor		CShipDef	1	rtti_identified	n	1	pass
+004d8a10	B2_emit_class_move_dtor		CGuardDef	1	rtti_identified	n	1	pass
+004d8f75	B2_emit_class_move_dtor		CTavernGameCoinBaseDef	1	rtti_identified	n	1	pass
+004d9248	B2_emit_class_move_dtor		CKrakenTentacleDef	1	rtti_identified	n	1	pass
+004d964d	B2_emit_class_move_dtor		CWillResponseDef	1	rtti_identified	n	1	pass
+004d980d	B2_emit_class_move_dtor		COracleMinigameDef	1	rtti_identified	n	1	pass
+004d9845	B2_emit_class_move_dtor		CFireheartMinigameDef	1	rtti_identified	n	1	pass
+004d98a6	B2_emit_class_move_dtor		CLightningOrbDef	1	rtti_identified	n	1	pass
+004daa32	B2_emit_class_move_dtor		CReadableDef	1	rtti_identified	n	1	pass
+004e3c97	B2_emit_class_move_dtor		CContainerRewardHeroDef	1	rtti_identified	n	1	pass
+0084ac40	B2_emit_class_move_dtor		CCreatureAction_ShopkeeperGetOut	1	rtti_identified	n	1	pass
+0084b360	B2_emit_class_move_dtor		CCreatureAction_ShopkeeperPutAway	1	rtti_identified	y	1	pass
+0084b460	B2_emit_class_move_dtor		CCreatureAction_ShowLove	1	rtti_identified	n	1	pass
+0084b4d0	B2_emit_class_move_dtor		CCreatureAction_Hammer	1	rtti_identified	n	1	pass
+0084b570	B2_emit_class_move_dtor		CCreatureAction_PickUpJugToFill	1	rtti_identified	n	1	pass
+0084b5a0	B2_emit_class_move_dtor		CCreatureAction_PutDownJugFromFilling	1	rtti_identified	n	1	pass
+008cc450	B2_emit_class_move_dtor		CCreatureAction_SummonerLightningOrbInto	1	rtti_identified	y	1	pass
+008cecc0	B2_emit_class_move_dtor		CCreatureAction_CastTimeSpell	1	rtti_identified	n	1	pass
+008e4c80	B2_emit_class_move_dtor		CCreatureAction_ScorpionTailWithdraw	1	rtti_identified	n	1	pass
+008e6e90	B2_emit_class_move_dtor		CCreatureAction_CastStrengthMultiStrikeProper	1	rtti_identified	n	1	pass
+00900a51	B2_emit_class_move_dtor		CAIStateGroup_MinionBehaviourCrowdBase	1	rtti_identified	n	1	pass
+00901c77	B2_emit_class_move_dtor		CAIStateGroup_SetupWares	1	rtti_identified	n	1	pass
+009032e0	B2_emit_class_move_dtor		CAIStateGroup_JackOfBladesStage3	1	rtti_identified	n	1	pass
+00910c90	B2_emit_class_move_dtor		CCreatureAction_DeclarePlayerACriminal	1	rtti_identified	y	1	pass
+00916610	B2_emit_class_move_dtor		CCreatureAction_PickUpGoods	1	rtti_identified	n	1	pass
+00933fa0	B2_emit_class_move_dtor		CCreatureAction_KickCreature	1	rtti_identified	n	1	pass
+00945d20	B2_emit_class_move_dtor		CCreatureAction_GetItemOutOfPocket	1	rtti_identified	n	1	pass
+00953960	B2_emit_class_move_dtor		CCreatureAction_DragonTakeOffIntoFlying	1	rtti_identified	n	1	pass
+00971820	B2_emit_class_move_dtor		CCreatureAction_DuckAndCover	1	rtti_identified	y	1	pass
+00a87120	B2_emit_class_move_dtor		CPhysicsFacesSegmentLeaf	1	rtti_identified	y	1	pass
+00bdb060	B2_emit_class_move_dtor		CEngineVSConstantLayoutParticles	1	rtti_identified	y	1	pass
+00a5ee40	B2_emit_class_move_member	C	CStreamingFontBankStateBlock	1	rtti_identified	n	1	pass
+00957bb0	B1_emit_same_class_member	CAIStateGroup_MinionBehaviourCrowdBase	CAIStateGroup_MinionBehaviourCrowdBase	1	rtti_identified	y	1	pass
+009357f0	B1_emit_same_class_member	CAIStateGroup_MinionFaceHero	CAIStateGroup_MinionFaceHero	1	rtti_identified	n	1	pass
+00927ea0	B1_emit_same_class_member	CAIStateGroup_SetupWares	CAIStateGroup_SetupWares	1	rtti_identified	y	1	pass
+009454b0	B1_emit_same_class_member	CAIStateGroup_SitForMeal	CAIStateGroup_SitForMeal	1	rtti_identified	n	1	pass
+00945620	B1_emit_same_class_member	CAIStateGroup_SitForMeal	CAIStateGroup_SitForMeal	1	rtti_identified	n	1	pass
+00945cb0	B1_emit_same_class_member	CAIStateGroup_SitForMeal	CAIStateGroup_SitForMeal	1	rtti_identified	n	1	pass
+00905180	E2_self_class_move	CActionFollowCreature	NTCScriptedControl_CActionFollowCreature	1	split_fixable	y	2	pass
+0099ae50	E2_self_class_move	CBBBFileException	CBBBFileException	1	split_fixable	y	2	pass
+00e57530	E2_self_class_move	CBS_Teacher	CV_BookCollectingScript	1	split_fixable	y	2	pass
+009d1e70	E2_self_class_move	CBankFileException	CBankFileException	1	split_fixable	y	2	pass
+00efe9f0	E2_self_class_move	CBenTestScriptsScript	CBenTestScriptsScript	1	split_fixable	n	2	pass
+0067cdb0	B1_emit_same_class_member	CBlurredAttitudesDef	CBlurredAttitudesDef	1	rtti_identified	y	1	pass
+004d805c	E2_self_class_move	CChestDef	CChestDef	1	split_fixable	n	2	pass
+004549ce	B1_emit_same_class_dtor	CCombatAbilityBlockDefBase	CCombatAbilityBlockDefBase	1	rtti_identified	n	1	pass
+008b39b0	B1_emit_same_class_dtor	CCombatSequence_BanditIdleMiddle	CCombatSequence_BanditIdleMiddle	1	rtti_identified	n	1	pass
+008b3940	B1_emit_same_class_dtor	CCombatSequence_BanditIdleNear	CCombatSequence_BanditIdleNear	1	rtti_identified	n	1	pass
+008b3660	B1_emit_same_class_dtor	CCombatSequence_NonInterruptableBoxStrafe	CCombatSequence_NonInterruptableBoxStrafe	1	rtti_identified	n	1	pass
+009064b0	B1_emit_same_class_member	CCombatSequence_NonInterruptableBoxStrafe	CCombatSequence_NonInterruptableBoxStrafe	1	rtti_identified	y	1	pass
+008b42a0	B1_emit_same_class_dtor	CCombatSequence_TrollBurrowPursueNoZone	CCombatSequence_TrollBurrowPursueNoZone	1	rtti_identified	n	1	pass
+008b4500	B1_emit_same_class_dtor	CCombatSequence_TrollRockIdle	CCombatSequence_TrollRockIdle	1	rtti_identified	n	1	pass
+008b4570	B1_emit_same_class_dtor	CCombatSequence_TrollRockShuffleBack	CCombatSequence_TrollRockShuffleBack	1	rtti_identified	n	1	pass
+008b53d0	B1_emit_same_class_dtor	CCombatSequence_WillForcePushLongRange	CCombatSequence_WillForcePushLongRange	1	rtti_identified	n	1	pass
+009ea530	E2_self_class_move	CConsole	CConsole	1	split_fixable	n	3	pass
+009eac80	E2_self_class_move	CConsole	CConsole	1	split_fixable	n	2	pass
+009eb590	E2_self_class_move	CConsole	CConsole	1	split_fixable	n	2	pass
+009ec710	E2_self_class_move	CConsole	CConsole	1	split_fixable	n	2	pass
+004e249b	B1_emit_same_class_member	CContainerRewardHeroDef	CContainerRewardHeroDef	1	rtti_identified	n	1	pass
+004e8987	B1_emit_same_class_member	CContainerRewardHeroDef	CContainerRewardHeroDef	1	rtti_identified	n	1	pass
+004df6f4	B2_emit_class_move_member	CContextSensitiveItemDef	CFireheartMinigameDef	1	rtti_identified	y	1	pass
+008492b0	B1_emit_same_class_member	CCreatureAction_DeclarePlayerACriminal	CCreatureAction_DeclarePlayerACriminal	1	rtti_identified	y	1	pass
+008f47e0	B1_emit_same_class_member	CCreatureAction_DragonTakeOffIntoFlying	CCreatureAction_DragonTakeOffIntoFlying	1	rtti_identified	y	1	pass
+00848730	B1_emit_same_class_member	CCreatureAction_PickUpGoods	CCreatureAction_PickUpGoods	1	rtti_identified	y	1	pass
+0084a350	B1_emit_same_class_member	CCreatureAction_PickUpJugToFill	CCreatureAction_PickUpJugToFill	1	rtti_identified	y	1	pass
+0084a4a0	B1_emit_same_class_member	CCreatureAction_PutDownJugFromFilling	CCreatureAction_PutDownJugFromFilling	1	rtti_identified	y	1	pass
+00927dd0	E2_self_class_move	CCreatureAction_ShopkeeperPutAway	CCreatureAction_ShopkeeperPutAway	1	split_fixable	y	2	pass
+00719c30	E2_self_class_move	CCreatureAction_SummonerLightningOrbInto	CCreatureAction_SummonerLightningOrbInto	1	split_fixable	y	2	pass
+00640040	E2_self_class_move	CDisplayViewManager	CDisplayViewManager	1	split_fixable	y	2	pass
+00644424	E2_self_class_move	CDrawSpiritScores	NPlayerGui_CDrawSpiritScores	1	split_fixable	y	2	pass
+00bad8a0	B1_emit_same_class_member	CEngineInternalPrimitive2DSprite	CEngineInternalPrimitive2DSprite	1	rtti_identified	n	1	pass
+00bb6ce0	B1_emit_same_class_member	CEngineInternalPrimitiveParticleDecal	CEngineInternalPrimitiveParticleDecal	1	rtti_identified	n	1	pass
+00bbf2b0	B1_emit_same_class_member	CEngineInternalPrimitiveParticleSprite	CEngineInternalPrimitiveParticleSprite	1	rtti_identified	n	1	pass
+00bbf300	B1_emit_same_class_member	CEngineInternalPrimitiveParticleSprite	CEngineInternalPrimitiveParticleSprite	1	rtti_identified	n	1	pass
+00ba8210	B1_emit_same_class_dtor	CEngineInternalPrimitiveStaticMeshFromFile	CEngineInternalPrimitiveStaticMeshFromFile	1	rtti_identified	n	1	pass
+00bc6810	B1_emit_same_class_member	CEngineInternalPrimitiveText	CEngineInternalPrimitiveText	1	rtti_identified	n	1	pass
+00bd6b90	B1_emit_same_class_member	CEnginePrimitiveManager2DAnimatedMeshes	CEnginePrimitiveManager2DAnimatedMeshes	1	rtti_identified	y	1	pass
+00bd7a00	B1_emit_same_class_member	CEnginePrimitiveManager2DAnimatedMeshes	CEnginePrimitiveManager2DAnimatedMeshes	1	rtti_identified	y	1	pass
+00bd86a0	B1_emit_same_class_dtor	CEnginePrimitiveManager2DAnimatedMeshes	CEnginePrimitiveManager2DAnimatedMeshes	1	rtti_identified	y	1	pass
+00b9e8c0	B1_emit_same_class_member	CEnginePrimitiveManager2DStaticMeshes	CEnginePrimitiveManager2DStaticMeshes	1	rtti_identified	y	1	pass
+00b1b4d0	E2_self_class_move	CEnginePrimitiveParticleDecalGroup	CEnginePrimitiveParticleDecalGroup	1	split_fixable	y	2	pass
+00bdbf20	B1_emit_same_class_dtor	CEngineVSConstantLayoutBasic	CEngineVSConstantLayoutBasic	1	rtti_identified	y	1	pass
+00bdb5a0	B1_emit_same_class_dtor	CEngineVSConstantLayoutLights	CEngineVSConstantLayoutLights	1	rtti_identified	y	1	pass
+0086f590	E2_self_class_move	CExpressionSet	CExpressionSet	1	split_fixable	y	2	pass
+004d7c97	B2_emit_class_move_dtor		CLightDef	0	rtti_identified	n	1	pass
+004d7cdd	B2_emit_class_move_dtor		CSpotLightDef	0	rtti_identified	n	1	pass
+004d93c4	B2_emit_class_move_dtor		CNymphDef	0	rtti_identified	n	1	pass
+004e0a32	B2_emit_class_move_dtor		CFireEffectCreationSet	0	rtti_identified	n	1	pass
+004e0dcf	B2_emit_class_move_dtor		CFishingDef	0	rtti_identified	n	1	pass
+004e3e6d	B2_emit_class_move_dtor		CReplaceableMeshDef	0	rtti_identified	n	1	pass
+004e5eec	B2_emit_class_move_dtor		CTrapDef	0	rtti_identified	n	1	pass
+008fe62d	B2_emit_class_move_dtor		CAIStateGroup_ServeFood	0	rtti_identified	n	1	pass
+00900744	B2_emit_class_move_dtor		CAIStateGroup_MazeBase	0	rtti_identified	n	1	pass
+00bd9920	B2_emit_class_move_dtor		CEngineInternalPrimitiveAnimatedMeshFromFile	0	rtti_identified	n	1	pass
+00a632f0	B2_emit_class_move_member	C	CFontBankStateBlock	0	rtti_identified	n	1	pass
+00922fa0	B1_emit_same_class_member	CAIStateGroup_ServeFood	CAIStateGroup_ServeFood	0	rtti_identified	y	1	pass
+007185d0	E2_self_class_move	CActionTurnToFacePosition	NTCScriptedControl_CActionTurnToFacePosition	0	split_fixable	y	2	pass
+0045cc79	E2_self_class_move	CAppearanceModifierGraphics	CAppearanceModifierGraphics	0	split_fixable	op	2	pass
+0046fe8a	E2_self_class_move	CAppearanceModifierGraphics	CAppearanceModifierGraphics	0	split_fixable	n	2	pass
+0046fedb	E2_self_class_move	CAppearanceModifierGraphics	CAppearanceModifierGraphics	0	split_fixable	n	2	pass
+0046fee9	E2_self_class_move	CAppearanceModifierGraphics	CAppearanceModifierGraphics	0	split_fixable	n	2	pass
+00a61880	E2_self_class_move	CBusyResourceManager	CBusyResourceManager	0	split_fixable	y	2	pass
+00a61a80	E2_self_class_move	CBusyResourceManager	CBusyResourceManager	0	split_fixable	n	2	pass
+00a61b10	E2_self_class_move	CBusyResourceManager	CBusyResourceManager	0	split_fixable	y	2	pass
+00a5aca0	E2_self_class_move	CCachedVolumes	CCachedVolumes	0	split_fixable	y	2	pass
+007f06d0	B1_emit_same_class_member	CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath	CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath	0	rtti_identified	n	1	pass
+00af6690	E2_self_class_move	CComponentInstance	CComponentInstance	0	split_fixable	op	2	pass
+00b806c0	B1_emit_same_class_member	CEngineSimulationBase	CEngineSimulationBase	0	rtti_identified	y	1	pass
+006f8aa0	E2_self_class_move	CEvent	NAnimationEvents_CEvent	0	split_fixable	y	2	pass
+004aa8a0	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aaa90	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aaaa0	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aaab0	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aaac0	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aac10	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aace0	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aad00	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004aaf80	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+004ab040	B2_emit_class_move_member		CScriptThing	4723	rtti_identified	y	1	t3col;in_flight;t3q
+0088e500	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0088fa80	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0088faa0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0088fad0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0088fc00	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0088fc40	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0088fc50	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+008901e0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00890250	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+008902e0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00890960	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+008913c0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00891490	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00891c80	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00892ea0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00892ee0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00893f80	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+00898bb0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0089dff0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+0089e4c0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+008a0eb0	B2_emit_class_move_member		CGameScriptInterface	1737	rtti_identified	y	1	t3col;t3q
+006925a0	E2_self_class_move	CCreatureActionBase	CCreatureActionBase	705	split_fixable	y	7	t3col;t3q
+006925e0	E2_self_class_move	CCreatureActionBase	CCreatureActionBase	705	split_fixable	y	5	t3col;t3q
+0042da10	B2_emit_class_move_member		CDefClassBase	525	rtti_identified	y	1	t3col;in_flight;t3q
+008fcf90	E2_self_class_move	CAIStateGroupBase	CAIStateGroupBase	486	split_fixable	y	12	t3col;t3q
+00856190	B2_emit_class_move_member		CCombatActionBase	429	rtti_identified	y	1	t3col;in_flight;t3q
+008562e0	B2_emit_class_move_member		CCombatActionBase	429	rtti_identified	y	1	t3col;in_flight;t3q
+008562f0	B2_emit_class_move_member		CCombatActionBase	429	rtti_identified	y	2	t3col;in_flight;t3q
+00856300	B2_emit_class_move_member		CCombatActionBase	429	rtti_identified	y	1	t3col;in_flight;t3q
+007e72c0	B2_emit_class_move_member		CScriptGameResourceObjectScriptedThingBase	414	rtti_identified	y	1	t3col;in_flight;t3q
+007e7370	B2_emit_class_move_member		CScriptGameResourceObjectScriptedThingBase	414	rtti_identified	y	1	t3col;in_flight;t3q
+0088b6e0	E2_self_class_move	CAIBrain	CAIBrain	379	split_fixable	y	2	not_open;agent:NF548
+009acca0	E2_self_class_move	CDefinitionManager	CDefinitionManager	287	split_fixable	y	2	hold;holds
+009ad2e0	E2_self_class_move	CDefinitionManager	CDefinitionManager	287	split_fixable	y	3	t3col;t3q
+004fb2d0	B2_emit_class_move_member		CWorldMap	215	rtti_identified	y	1	t3col;t3q
+0051cdd0	B2_emit_class_move_member		CWorldMap	215	rtti_identified	y	1	t3col;t3q
+0051ce00	B2_emit_class_move_member		CWorldMap	215	rtti_identified	y	1	t3col;t3q
+0051ce20	B2_emit_class_move_member		CWorldMap	215	rtti_identified	y	1	t3col;t3q
+0051ce40	B2_emit_class_move_member		CWorldMap	215	rtti_identified	y	1	t3col;t3q
+00b233d0	B2_emit_class_move_member		CIEngine	187	rtti_identified	y	1	t3col;in_flight;t3q
+00b233e0	B2_emit_class_move_member		CIEngine	187	rtti_identified	y	1	t3col;in_flight;t3q
+00b23430	B2_emit_class_move_member		CIEngine	187	rtti_identified	y	1	t3col;in_flight;t3q
+00b23440	B2_emit_class_move_member		CIEngine	187	rtti_identified	y	1	t3col;in_flight;t3q
+00b23480	B2_emit_class_move_member		CIEngine	187	rtti_identified	y	1	t3col;in_flight;t3q
+00b235e0	B2_emit_class_move_member		CIEngine	187	rtti_identified	y	1	t3col;in_flight;t3q
+00b3b7c0	B1_emit_same_class_member	CEngineResourceManager	CEngineResourceManager	165	rtti_identified	n	1	agent:NF532
+0052e830	E2_self_class_move	CComponent	NUISystem_CComponent	157	split_fixable	y	3	t3col;t3q
+005303f0	E2_self_class_move	CComponent	NUISystem_CComponent	157	split_fixable	n	2	t3col;t3q
+00b2fbf0	E2_self_class_move	CEngineCamera	CEngineCamera	106	split_fixable	y	2	not_open;agent:NF548
+00993c80	B2_emit_class_move_member		CDataInputStream	97	rtti_identified	y	1	t3col;t3q
+00739db0	E2_self_class_move	CAnimFilterOfGroup	CAnimFilterOfGroup	95	split_fixable	y	4	t3col;t3q
+0073e9a0	B1_emit_same_class_member	CAnimFilterOfGroup	CAnimFilterOfGroup	95	rtti_identified	y	1	in_flight;holds
+009cbbf0	B2_emit_class_move_member		CBankFile	82	rtti_identified	y	1	t3col;t3q
+009cbc10	B2_emit_class_move_member		CBankFile	82	rtti_identified	y	1	t3col;t3q
+009cbb80	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	2	agent:NF548
+009cbb90	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	3	t3col;t3q
+009cc190	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	5	t3col;t3q
+009cc1d0	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	3	t3col;t3q
+009cc9f0	B1_emit_same_class_member	CBankFile	CBankFile	82	rtti_identified	y	1	t3col;t3q
+009ccb20	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	3	t3col;t3q
+009ce360	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	5	t3col;t3q
+009cea70	E2_self_class_move	CBankFile	CBankFile	82	split_fixable	y	4	t3col;t3q
+004349d0	E2_self_class_move	CDisplayEngine	CDisplayEngine	81	split_fixable	y	2	agent:NF548
+004349f0	E2_self_class_move	CDisplayEngine	CDisplayEngine	81	split_fixable	y	2	not_open;agent:NF548
+004a9210	E2_self_class_move	CDisplayEngine	CDisplayEngine	81	split_fixable	y	3	holds
+006970b0	B2_emit_class_move_member		CAIGameCameraBase	79	rtti_identified	y	1	t3col;in_flight;t3q
+006970c0	B2_emit_class_move_member		CAIGameCameraBase	79	rtti_identified	y	1	t3col;in_flight;t3q
+00b47980	B1_emit_same_class_member	CEngineLightingManager	CEngineLightingManager	76	rtti_identified	n	1	t3col;t3q
+009fbef0	B2_emit_class_move_member		CResource	75	rtti_identified	y	1	t3col;in_flight;not_open;agent:NF531/NF532
+009fbf00	B2_emit_class_move_member		CResource	75	rtti_identified	y	1	t3col;in_flight;not_open;agent:NF531/NF532
+00b3a990	B2_emit_class_move_member		CEngineInternalPrimitiveBase	71	rtti_identified	y	1	t3col;t3q;agent:NF532
+00b3aa60	B2_emit_class_move_member		CEngineInternalPrimitiveBase	71	rtti_identified	y	1	t3col;t3q;agent:NF532
+00b3aa70	B2_emit_class_move_member		CEngineInternalPrimitiveBase	71	rtti_identified	y	1	t3col;t3q;agent:NF532
+00b3aa90	B2_emit_class_move_member		CEngineInternalPrimitiveBase	71	rtti_identified	y	1	t3col;t3q;agent:NF532
+00b8fda0	B2_emit_class_move_member		CEngineInternalPrimitiveBase	71	rtti_identified	y	1	t3col;t3q;agent:NF532
+00b8fdb0	B2_emit_class_move_member		CEngineInternalPrimitiveBase	71	rtti_identified	y	1	t3col;t3q;agent:NF532
+00a24a70	E2_self_class_move	C3DMeshInfo	C3DMeshInfo	68	split_fixable	y	2	hq;agent:NF548
+006b2be0	E2_self_class_move	CEnvironment	CEnvironment	61	split_fixable	y	2	not_open;agent:NF548
+006b2bf0	E2_self_class_move	CEnvironment	CEnvironment	61	split_fixable	y	2	not_open;agent:NF548
+009fd990	B2_emit_class_move_member		CGraphicDataBank	60	rtti_identified	y	1	t3col;t3q
+008cfe00	B2_emit_class_move_member		CGameScriptThing	52	rtti_identified	y	1	t3col;t3q
+008cff30	B2_emit_class_move_member		CGameScriptThing	52	rtti_identified	y	1	t3col;t3q
+008d0820	B2_emit_class_move_member		CGameScriptThing	52	rtti_identified	y	1	t3col;t3q
+008d4690	B2_emit_class_move_member		CGameScriptThing	52	rtti_identified	y	1	t3col;t3q
+00b23d80	B2_emit_class_move_member		CEngine	46	rtti_identified	y	1	t3col;in_flight;t3q
+006463f0	E2_self_class_move	CDrawQuestInfo	NPlayerGui_CDrawQuestInfo	45	split_fixable	y	2	hq;agent:NF548
+00647308	E2_self_class_move	CDrawQuestInfo	NPlayerGui_CDrawQuestInfo	45	split_fixable	y	2	not_open;agent:NF548
+0070d8c0	E2_self_class_move	CAnimateThing	CAnimateThing	44	split_fixable	y	3	t3col;t3q
+0070d8e0	E2_self_class_move	CAnimateThing	CAnimateThing	44	split_fixable	y	3	t3col;t3q
+0070d920	E2_self_class_move	CAnimateThing	CAnimateThing	44	split_fixable	y	2	t3col;t3q
+00827870	B2_emit_class_move_member		CMap	38	rtti_identified	n	1	t3col;t3q
+00b8d0b0	E2_self_class_move	CEngineOcclusionManager	CEngineOcclusionManager	37	split_fixable	y	4	t3col;t3q
+009d5100	B2_emit_class_move_member		CMovableResource	32	rtti_identified	y	1	t3col;in_flight;t3q
+00a265b0	B1_emit_same_class_member	C3DAnimationInfo	C3DAnimationInfo	32	rtti_identified	y	1	t3col;t3q
+00a2bd70	B1_emit_same_class_dtor	C3DAnimationInfo	C3DAnimationInfo	32	rtti_identified	y	1	t3col;t3q
+00aa7630	B2_emit_class_move_member		CChunkedFileChunk	31	rtti_identified	y	1	t3col;in_flight;t3q
+00aa7640	B2_emit_class_move_member		CChunkedFileChunk	31	rtti_identified	y	1	t3col;in_flight;t3q
+006768c0	B2_emit_class_move_member		CCreatureDef	30	rtti_identified	n	1	t3col;t3q
+0055acf0	E2_self_class_move	CClickable	NUISystem_CClickable	26	split_fixable	y	2	agent:NF525
+0055af60	E2_self_class_move	CClickable	NUISystem_CClickable	26	split_fixable	y	2	agent:NF525
+00a19ac0	B2_emit_class_move_member		CNavigatorBase	25	rtti_identified	y	1	t3col;t3q
+00a19b50	B2_emit_class_move_member		CANavQuadTreeNode	25	rtti_identified	y	1	t3col;in_flight;t3q;hq
+00a19b60	B2_emit_class_move_member		CANavQuadTreeNode	25	rtti_identified	y	1	t3col;in_flight;t3q;hq
+00a62f70	B2_emit_class_move_member		CMovableResourceMemoryPool	25	rtti_identified	y	1	t3col;in_flight;t3q
+004546d5	B2_emit_class_move_member		CAppearanceModifierDef	24	rtti_identified	n	1	t3col;t3q
+00aa76b0	B2_emit_class_move_member		CChunkedFileSuperChunk	22	rtti_identified	y	1	t3col;in_flight;t3q
+00aa76c0	B2_emit_class_move_member		CChunkedFileSuperChunk	22	rtti_identified	y	1	t3col;in_flight;t3q
+00aa8460	B2_emit_class_move_member	CChunkedFileSuperChunk_Retail	CChunkedFileSuperChunk	22	rtti_identified	y	1	t3col;in_flight;t3q
+004e0701	B2_emit_class_move_member		CShopDef	19	rtti_identified	y	1	t3col;t3q
+00b8ffc0	B2_emit_class_move_member		CEnginePersistentPrimitiveBase	19	rtti_identified	y	1	t3col;t3q
+00b8ffd0	B2_emit_class_move_member		CEnginePersistentPrimitiveBase	19	rtti_identified	y	1	t3col;t3q
+009d68a0	E2_self_class_move	CBankFileAsyncData	CBankFileAsyncData	18	split_fixable	y	5	t3col;t3q
+00643e2e	E2_self_class_move	CDrawMiniMap	CDrawMiniMap	18	split_fixable	n	2	t3col;t3q
+0064401c	E2_self_class_move	CDrawMiniMap	CDrawMiniMap	18	split_fixable	y	2	t3col;t3q;agent:NF548
+00b59760	E2_self_class_move	CEngineComponent	CEngineComponent	17	split_fixable	n	2	t3col;t3q
+0045859d	B2_emit_class_move_member		CArmourDef	16	rtti_identified	n	1	t3col;t3q
+0095ede0	B2_emit_class_move_member		CAIStateGroup_OpinionReactionRoot	16	rtti_identified	n	1	t3col;t3q
+00a75c00	B2_emit_class_move_member		CNavSwitchableLeafNode	16	rtti_identified	n	1	t3col;in_flight;t3q;hq
+004d4110	B2_emit_class_move_member		CStockItemDef	15	rtti_identified	n	1	t3col;t3q
+00a39c10	B2_emit_class_move_member		CWADFile	15	rtti_identified	y	1	t3col;t3q
+00b2ad60	B2_emit_class_move_member		CEngineSurfaceCompositionManager	15	rtti_identified	n	1	t3col;t3q
+00c10940	E2_self_class_move	CCardPositionsDef	CCardPositionsDef	15	split_fixable	y	3	t3col;t3q
+009e9ab0	E2_self_class_move	CDateAndTime	CDateAndTime	14	split_fixable	y	4	t3col;t3q
+009e9c60	E2_self_class_move	CDateAndTime	CDateAndTime	14	split_fixable	y	2	not_open;agent:NF548
+00be1b90	B2_emit_class_move_member		CEnginePrimitive2DViewportManager	13	rtti_identified	y	1	t3col;t3q
+00be2260	B2_emit_class_move_member		CEnginePrimitive2DViewportManager	13	rtti_identified	y	1	t3col;t3q
+00be2280	B2_emit_class_move_member		CEnginePrimitive2DViewportManager	13	rtti_identified	y	1	t3col;t3q
+0092a8a0	B1_emit_same_class_member	CAIStateGroup_ApprenticeHero	CAIStateGroup_ApprenticeHero	13	rtti_identified	y	1	t3col;t3q
+00868350	B2_emit_class_move_dtor	CBase_0062e900_Derived_00868350	CCombatAction_GenericStrikeResponseKnockdown	13	rtti_identified	y	1	t3col;t3q
+006f0750	B2_emit_class_move_member		CCombatSequenceGeneric	12	rtti_identified	y	1	t3col;in_flight;t3q
+00a75a80	B2_emit_class_move_member		CNavNavigableLeafNode	12	rtti_identified	y	1	t3col;in_flight;t3q;hq
+00a75b40	B2_emit_class_move_member		CNavNavigableLeafNode	12	rtti_identified	y	1	t3col;t3q
+00a7f2b0	B2_emit_class_move_member		CNavNavigableLeafNode	12	rtti_identified	y	1	t3col;t3q
+00b9c650	B2_emit_class_move_member		CEngineInternalPrimitiveOcclusionBase	12	rtti_identified	y	1	t3col;t3q
+00453f18	E2_self_class_move	CCombatAbilityData	CCombatAbilityData	12	split_fixable	op	4	t3col;t3q
+00baa370	B1_emit_same_class_member	CEngineInternalPrimitiveMorphedStaticMesh	CEngineInternalPrimitiveMorphedStaticMesh	12	rtti_identified	y	1	agent:NF546
+00b9bfa0	B1_emit_same_class_member	CEnginePrimitiveManagerRepeatedStaticMeshes	CEnginePrimitiveManagerRepeatedStaticMeshes	12	rtti_identified	y	1	agent:NF536
+0065eef1	B2_emit_class_move_member		CVillageTaskPatrol	11	rtti_identified	y	1	t3col;t3q
+00a62110	B2_emit_class_move_member		CShaderDataBank	11	rtti_identified	n	1	t3col;t3q
+00a673a0	B2_emit_class_move_member		CMouse	11	rtti_identified	y	1	t3col;t3q
+00aaf5b0	B1_emit_same_class_member	C3DAnimFileSequenceChunk	C3DAnimFileSequenceChunk	11	rtti_identified	y	1	agent:NF544
+00aaf800	E2_self_class_move	C3DAnimFileSequenceChunk	C3DAnimFileSequenceChunk	11	split_fixable	y	2	hold;holds
+005bc934	E2_self_class_move	CCategory	CCategory	11	split_fixable	y	2	t3col;t3q
+005bc99c	E2_self_class_move	CCategory	CCategory	11	split_fixable	y	3	t3col;t3q
+005bfcd9	E2_self_class_move	CCategory	CCategory	11	split_fixable	y	3	t3col;t3q
+00bcea10	B2_emit_class_move_member		CEngineInternalPrimitiveAnimatedMesh	10	rtti_identified	n	1	t3col;t3q
+00c59ba0	E2_self_class_move	C3DAnimationBlendState	C3DAnimationBlendState	10	split_fixable	y	2	t3col;t3q
+005cc091	E2_self_class_move	CCreatureAction_UnsheatheItemFromInventory	CCreatureAction_UnsheatheItemFromInventory	10	split_fixable	y	4	t3col;t3q
+00452bb4	B2_emit_class_move_member		CCombatAbilityUseProjectileWeaponDef	9	rtti_identified	n	1	t3col;t3q
+004d4b97	B2_emit_class_move_member		CExpressionSubDef	9	rtti_identified	n	1	t3col;t3q
+004de545	B2_emit_class_move_member		CGiftDef	9	rtti_identified	n	1	t3col;t3q
+004ec0f0	B2_emit_class_move_member		CCardDef	9	rtti_identified	y	1	t3col;t3q
+006f06e0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+006f06f0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+006f0700	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+006f0710	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+006f0720	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+006f0730	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+006f0740	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+00860fc0	B2_emit_class_move_member		CVillageTaskSecuritySweep	9	rtti_identified	y	1	t3col;in_flight;t3q
+008b3290	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+008b32a0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+008b32b0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+008b32c0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+008b32d0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+008b32e0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+008b32f0	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+008b3300	B2_emit_class_move_member		CCombatSequenceBase	9	rtti_identified	y	1	t3col;t3q
+00903134	B2_emit_class_move_member		CAIStateGroup_HoverHornetQueen	9	rtti_identified	n	1	t3col;t3q
+00994470	B2_emit_class_move_member		CFileDataOutputStream	9	rtti_identified	y	1	t3col;t3q
+00a66ac0	B2_emit_class_move_member		CKeyboard	9	rtti_identified	y	1	t3col;t3q
+00a76270	B2_emit_class_move_member		CNavBlockedQuadTreeNode	9	rtti_identified	y	1	t3col;t3q
+00a7d920	B2_emit_class_move_member		CNavBlockedQuadTreeNode	9	rtti_identified	y	1	t3col;t3q
+00a7d930	B2_emit_class_move_member		CNavBlockedQuadTreeNode	9	rtti_identified	y	1	t3col;t3q
+00a7d940	B2_emit_class_move_member		CNavBlockedQuadTreeNode	9	rtti_identified	y	1	t3col;t3q
+00a7d970	B2_emit_class_move_member		CNavBlockedQuadTreeNode	9	rtti_identified	y	1	t3col;t3q
+00a7d980	B2_emit_class_move_member		CNavBlockedQuadTreeNode	9	rtti_identified	y	1	t3col;t3q
+00ab7900	B2_emit_class_move_member		CJoystickDX	9	rtti_identified	n	1	t3col;t3q
+00ab7930	B2_emit_class_move_member		CJoystickDX	9	rtti_identified	n	1	t3col;t3q
+00ab7940	B2_emit_class_move_member		CJoystickDX	9	rtti_identified	n	1	t3col;t3q
+00b98d50	B2_emit_class_move_member		CEngineInternalPrimitiveRepeatedStaticMesh	9	rtti_identified	n	1	t3col;t3q
+00ba81b0	B2_emit_class_move_dtor		CEngineInternalPrimitive2DStaticMesh	9	rtti_identified	y	1	t3col;t3q
+00bbcf30	B2_emit_class_move_member		CEnginePrimitiveManagerParticleGroup	9	rtti_identified	y	1	t3col;in_flight;t3q
+00bf6b40	B2_emit_class_move_member		CLandscapeBackgroundTreeNode	9	rtti_identified	y	1	t3col;t3q
+00abc420	E2_self_class_move	C3DMeshFileVerticesChunk	C3DMeshFileVerticesChunk	9	split_fixable	y	2	agent:NF548
+0095a890	B1_emit_same_class_member	CAIStateGroup_HoverHornetQueen	CAIStateGroup_HoverHornetQueen	9	rtti_identified	n	1	not_open;agent:NF538/NF540
+008c7f40	B1_emit_same_class_member	CCreatureAction_BanditKingLunge	CCreatureAction_BanditKingLunge	9	rtti_identified	y	1	not_open;agent:NF546
+006f8640	B1_emit_same_class_member	CCreatureAction_InterruptableMidAttack	CCreatureAction_InterruptableMidAttack	9	rtti_identified	y	1	not_open;agent:NF546
+006404b0	E2_self_class_move	CEngineManager	CEngineManager	9	split_fixable	n	3	t3col;t3q
+00886400	E2_self_class_move	CEnvironmentThemePriorityStackEntry	CEnvironmentThemePriorityStackEntry	9	split_fixable	y	3	t3col;t3q
+00412070	B2_emit_class_move_member		CMemoryFile	8	rtti_identified	y	1	t3col;t3q
+0045655e	B2_emit_class_move_member		CCameraModeDef	8	rtti_identified	n	1	t3col;t3q
+004e091a	B2_emit_class_move_member		CHeroSuitDef	8	rtti_identified	n	1	t3col;t3q
+0065ee50	B2_emit_class_move_member		CVillageTaskHorn	8	rtti_identified	y	1	t3col;t3q
+0065ef86	B2_emit_class_move_member		CVillageTaskPickCrops	8	rtti_identified	y	1	t3col;t3q
+007108e0	B2_emit_class_move_dtor		C3DAnimationTransitionState	8	rtti_identified	n	1	t3col;t3q
+009e97f0	B2_emit_class_move_member		CMemoryFile	8	rtti_identified	y	1	t3col;t3q
+00a5ee90	B2_emit_class_move_member		CStreamingFontDataBank	8	rtti_identified	n	1	t3col;t3q
+00ab9f00	B2_emit_class_move_member	C3DMeshFileBoneChunkFactory	C3DMeshFileBoneChunk	8	rtti_identified	y	1	agent:NF544
+00ab9b50	B2_emit_class_move_member	C3DMeshFileSubMeshChunkFactory	C3DMeshFileSubMeshChunk	8	rtti_identified	y	1	agent:NF544
+0090cb80	B1_emit_same_class_member	CAIStateGroup_MinionGossip	CAIStateGroup_MinionGossip	8	rtti_identified	y	1	t3col;t3q
+0084c4e0	B1_emit_same_class_member	CCreatureAction_PlayAnimationWithLookTurning	CCreatureAction_PlayAnimationWithLookTurning	8	rtti_identified	y	1	agent:NF546
+006f5700	B2_emit_class_move_member		CCombatAction_GenericStrikeResponseBase	7	rtti_identified	n	1	t3col;t3q
+00842c20	B2_emit_class_move_member		CCreatureAction_PerformExpression	7	rtti_identified	y	1	t3col;t3q
+00842c30	B2_emit_class_move_member		CCreatureAction_PerformExpression	7	rtti_identified	y	1	t3col;t3q
+00be8d50	B2_emit_class_move_member		CLandscapeBackgroundSubNodeBase	7	rtti_identified	n	1	t3col;t3q
+00be8d60	B2_emit_class_move_member		CLandscapeBackgroundSubNodeBase	7	rtti_identified	n	1	t3col;t3q
+00be8d70	B2_emit_class_move_member		CLandscapeBackgroundSubNodeBase	7	rtti_identified	n	1	t3col;t3q
+00be8d80	B2_emit_class_move_member		CLandscapeBackgroundSubNodeBase	7	rtti_identified	n	1	t3col;t3q
+0096a250	B2_emit_class_move_member	C	CAIStateGroup_WhisperRetreat	7	rtti_identified	y	1	agent:NF540
+00a9a2e0	B1_emit_same_class_dtor	C3DAnimFileRootChunk	C3DAnimFileRootChunk	7	rtti_identified	y	1	t3col;in_flight;t3q
+00abfbf0	B1_emit_same_class_member	C3DMeshFileMaterialChunk	C3DMeshFileMaterialChunk	7	rtti_identified	y	1	not_open;holds;agent:NF544/NF548
+00ac0fc0	B2_emit_class_move_member	C3DMeshFileMaterialChunkFactory	C3DMeshFileMaterialChunk	7	rtti_identified	y	1	agent:NF544/NF546/NF548
+00abd0d0	B1_emit_same_class_member	C3DMeshFilePrimitiveChunk	C3DMeshFilePrimitiveChunk	7	rtti_identified	y	1	agent:NF544
+0093d720	B1_emit_same_class_member	CAIStateGroup_MeleeCombatNearbyBase	CAIStateGroup_MeleeCombatNearbyBase	7	rtti_identified	y	1	t3col;t3q
+006e8b60	E2_self_class_move	CCombatRing	CDefendingCombatantInfo	7	split_fixable	y	2	t3col;t3q
+006e8520	E2_self_class_move	CCombatWheel	CDefendingCombatantInfo	7	split_fixable	y	2	t3col;t3q
+006f86e0	B1_emit_same_class_member	CCreatureAction_CombatIdle	CCreatureAction_CombatIdle	7	rtti_identified	y	1	not_open;agent:NF546
+00908750	B1_emit_same_class_member	CCreatureAction_TrollAngryGroundPound	CCreatureAction_TrollAngryGroundPound	7	rtti_identified	y	1	not_open;agent:NF546
+00459704	B2_emit_class_move_member		CSimBuildingDef	6	rtti_identified	y	1	t3col;t3q
+00550890	B2_emit_class_move_member		C3DAnimationState	6	rtti_identified	y	1	t3col;t3q
+005508a0	B2_emit_class_move_member		C3DAnimationState	6	rtti_identified	y	1	t3col;t3q
+008263e0	B2_emit_class_move_member		CCachedFile	6	rtti_identified	y	1	t3col;t3q
+00826400	B2_emit_class_move_member		CCachedFile	6	rtti_identified	y	1	t3col;t3q
+00a18f20	B2_emit_class_move_member		CNavigatorFlyer	6	rtti_identified	y	1	t3col;t3q
+00a18f30	B2_emit_class_move_member		CNavigatorFlyer	6	rtti_identified	y	1	t3col;t3q
+00a42790	B2_emit_class_move_member		CLipSyncDataBank	6	rtti_identified	n	1	t3col;t3q
+00a5b200	B2_emit_class_move_member		CCachedFile	6	rtti_identified	y	1	t3col;t3q
+00bbddc0	B2_emit_class_move_member		CEnginePrimitiveManagerParticleSpriteTrailGroup	6	rtti_identified	n	1	t3col;t3q
+00bbea30	B2_emit_class_move_member		CEnginePrimitiveManagerParticleSpriteTrailGroup	6	rtti_identified	y	1	t3col;t3q
+00bcea30	B2_emit_class_move_member		CEngineInternalPrimitive2DAnimatedMesh	6	rtti_identified	n	1	t3col;t3q
+00aaea90	B1_emit_same_class_member	C3DAnimFileHelpersChunk	C3DAnimFileHelpersChunk	6	rtti_identified	y	1	not_open;agent:NF544
+00aa9ad0	B1_emit_same_class_member	C3DMeshFileConvexVolumeChunk	C3DMeshFileConvexVolumeChunk	6	rtti_identified	y	1	not_open;holds;agent:NF544/NF548
+00aaaa60	B2_emit_class_move_member	C3DMeshFileConvexVolumeChunkFactory	C3DMeshFileConvexVolumeChunk	6	rtti_identified	y	1	agent:NF544/NF546/NF548
+00ac51d0	B1_emit_same_class_member	C3DMeshFileEngineMaterialChunk	C3DMeshFileEngineMaterialChunk	6	rtti_identified	y	1	agent:NF544
+00ac6180	B2_emit_class_move_member	C3DMeshFileEngineMaterialChunkFactory	C3DMeshFileEngineMaterialChunk	6	rtti_identified	y	1	agent:NF544
+00abae50	B1_emit_same_class_member	C3DMeshFileGroupChunk	C3DMeshFileGroupChunk	6	rtti_identified	y	1	agent:NF544
+00abc6e0	B2_emit_class_move_member	C3DMeshFileGroupChunkFactory	C3DMeshFileGroupChunk	6	rtti_identified	y	1	agent:NF544
+00957940	B1_emit_same_class_member	CAIStateGroupBehaviourBase	CAIStateGroupBehaviourBase	6	rtti_identified	y	1	agent:NF531
+008263f0	B1_emit_same_class_member	CCachedFile	CCachedFile	6	rtti_identified	y	1	not_open;agent:NF546
+00953cc0	B1_emit_same_class_member	CCreatureAction_DragonHoverOutOf	CCreatureAction_DragonHoverOutOf	6	rtti_identified	y	1	not_open;agent:NF546
+008bec00	B1_emit_same_class_member	CCreatureAction_ReleaseAndLoopDivineWrathSpell	CCreatureAction_ReleaseAndLoopDivineWrathSpell	6	rtti_identified	y	1	not_open;agent:NF546
+008becc0	B1_emit_same_class_member	CCreatureAction_ReleaseAndLoopUnholyPowerSpell	CCreatureAction_ReleaseAndLoopUnholyPowerSpell	6	rtti_identified	y	1	not_open;agent:NF546
+008ceee0	B1_emit_same_class_member	CCreatureAction_ReleaseTimeSpell	CCreatureAction_ReleaseTimeSpell	6	rtti_identified	y	1	not_open;agent:NF546
+0042d9a0	B1_emit_same_class_dtor	CDefPointeeBase	CDefPointeeBase	6	rtti_identified	y	1	in_flight
+0044c561	B2_emit_class_move_member		CCombatAbilityFlourishCounterAttackDef	5	rtti_identified	n	1	t3col;t3q
+0045fede	B2_emit_class_move_member		CSpecialAbilitiesPhysicalShieldDef	5	rtti_identified	n	1	t3col;t3q
+004d3ddb	B2_emit_class_move_member		CEnemyDef	5	rtti_identified	n	1	t3col;t3q
+004d584f	B2_emit_class_move_member		CGoldDef	5	rtti_identified	n	1	t3col;t3q
+004ebbec	B2_emit_class_move_member		CObjectAugmentationsDef	5	rtti_identified	y	1	t3col;t3q
+005db2c0	B2_emit_class_move_member		CAnimComponentCombatComboChain	5	rtti_identified	y	1	t3col;in_flight;t3q
+005df610	B2_emit_class_move_member		CAnimComponentTransitionInTime	5	rtti_identified	y	1	t3col;in_flight;t3q
+005df6d0	B2_emit_class_move_member		CAnimComponentCombatComboChain	5	rtti_identified	y	1	t3col;in_flight;t3q
+00701a40	B2_emit_class_move_member		CReactionFrequencyTraits_ControlledCount	5	rtti_identified	y	1	t3col;in_flight;t3q
+0070fe20	B2_emit_class_move_member		C3DAnimationStateAlpha	5	rtti_identified	n	1	t3col;t3q
+00a3be20	B2_emit_class_move_member		C3DAnimationStateAlpha	5	rtti_identified	n	1	t3col;t3q
+00baa4d0	B2_emit_class_move_member		CEnginePrimitiveManagerRepeatedZSprites	5	rtti_identified	n	1	t3col;t3q
+00babf30	B2_emit_class_move_member		CEnginePrimitiveManagerRepeatedZSprites	5	rtti_identified	y	1	t3col;t3q
+00bacd10	B2_emit_class_move_member		CEnginePrimitiveOcclusionGroupManager	5	rtti_identified	y	1	t3col;in_flight;t3q
+00bca910	B2_emit_class_move_member		CEnginePrimitiveManagerSpriteTrails	5	rtti_identified	y	1	t3col;in_flight;t3q
+00aaacd0	B2_emit_class_move_member	C3DAnimFileHelpersChunk	C3DMeshFileHelpersChunk	5	rtti_identified	y	1	not_open;agent:NF544
+00aa9910	B1_emit_same_class_member	C3DMeshFileDummyObjectChunk	C3DMeshFileDummyObjectChunk	5	rtti_identified	y	1	not_open;agent:NF544
+00aaa0c0	B2_emit_class_move_member	C3DMeshFileDummyObjectChunkFactory	C3DMeshFileDummyObjectChunk	5	rtti_identified	y	1	agent:NF544
+00aa96b0	B1_emit_same_class_member	C3DMeshFileHelperPointChunk	C3DMeshFileHelperPointChunk	5	rtti_identified	y	1	not_open;agent:NF544
+00aa9da0	B1_emit_same_class_member	C3DMeshFileHelperPointChunk	C3DMeshFileHelperPointChunk	5	rtti_identified	y	1	agent:NF544
+00461f3b	E2_self_class_move	CAnimationSet	CAnimationSet	5	split_fixable	n	3	t3col;t3q
+009573a0	B1_emit_same_class_member	CCreatureAction_BriarRoseShotFarInto	CCreatureAction_BriarRoseShotFarInto	5	rtti_identified	y	1	not_open;agent:NF546
+0097d1c0	B1_emit_same_class_member	CCreatureAction_VillagerAttackKnockdown	CCreatureAction_VillagerAttackKnockdown	5	rtti_identified	y	1	agent:NF546
+00baced0	B1_emit_same_class_member	CEnginePrimitiveManager2DSprites	CEnginePrimitiveManager2DSprites	5	rtti_identified	y	1	agent:NF536
+00bacfd0	B1_emit_same_class_member	CEnginePrimitiveManager2DSprites	CEnginePrimitiveManager2DSprites	5	rtti_identified	y	1	agent:NF536
+00453e80	B2_emit_class_move_member		CCombatAbilityBlockUnarmedAttackDef	4	rtti_identified	n	1	t3col;t3q
+00453e9a	B2_emit_class_move_member		CCombatAbilityBlockLightWeaponAttackDef	4	rtti_identified	n	1	t3col;t3q
+00458c46	B2_emit_class_move_member		CMeleeCombatAbilityDef	4	rtti_identified	y	1	t3col;not_open;agent:NF531
+00461d0d	B2_emit_class_move_member		CCombatAbilityBlockHeavyWeaponAttackDef	4	rtti_identified	n	1	t3col;t3q
+0046244c	B2_emit_class_move_member		CMeleeCombatAbilityDef	4	rtti_identified	y	1	t3col;t3q;holds;hq;agent:NF531
+00478827	B2_emit_class_move_member		CAbilityTrackLevelDef	4	rtti_identified	y	1	t3col;not_open;agent:NF531
+005db470	B2_emit_class_move_member		CAnimComponentStrikeSpeedMultiplier	4	rtti_identified	y	1	t3col;in_flight;t3q;agent:NF524
+005df650	B2_emit_class_move_member		CAnimComponentDelayTime	4	rtti_identified	y	1	t3col;in_flight;t3q
+005df710	B2_emit_class_move_member		CAnimComponentCombatRecoil	4	rtti_identified	y	1	t3col;in_flight;t3q
+005df840	B2_emit_class_move_member		CAnimComponentSetCreatureMode	4	rtti_identified	y	1	t3col;in_flight;t3q
+005df8e0	B2_emit_class_move_member		CAnimComponentStrikeSpeedMultiplier	4	rtti_identified	y	1	t3col;in_flight;t3q
+00701a20	B2_emit_class_move_member		CReactionFrequencyTraits_LinearTime	4	rtti_identified	y	1	t3col;in_flight;t3q
+00701a30	B2_emit_class_move_member		CReactionFrequencyTraits_PeriodicFrequency	4	rtti_identified	y	1	t3col;in_flight;t3q
+00842c40	B2_emit_class_move_member		CCreatureAction_PerformExpressionExtended	4	rtti_identified	y	1	t3col;t3q
+008601b0	B2_emit_class_move_member		CCreatureAction_GetUpFromSitting	4	rtti_identified	y	1	t3col;in_flight;t3q
+008601c0	B2_emit_class_move_member		CCreatureAction_GetUpFromSitting	4	rtti_identified	y	1	t3col;in_flight;t3q
+008601d0	B2_emit_class_move_member		CCreatureAction_GetUpFromSitting	4	rtti_identified	y	1	in_flight
+00861020	B2_emit_class_move_member		CVillageTaskCarryCrate	4	rtti_identified	y	1	t3col;t3q
+008c3a70	B2_emit_class_move_member		CCombatAction_StrikeResponseJackOfBladesIntoRush	4	rtti_identified	n	1	t3col;t3q
+008c3a80	B2_emit_class_move_member		CCombatAction_StrikeResponseJackOfBladesIntoRush	4	rtti_identified	n	1	t3col;t3q
+008c3a90	B2_emit_class_move_member		CCombatAction_StrikeResponseJackOfBladesIntoRush	4	rtti_identified	n	1	t3col;t3q
+00932980	B2_emit_class_move_member		CAIStateGroup_MinionGuardReactToCriminal	4	rtti_identified	y	1	t3col;t3q
+009425e0	B2_emit_class_move_member		CAIStateGroup_WorkAtSchool	4	rtti_identified	n	1	t3col;t3q
+00a63340	B2_emit_class_move_member		CFontDataBank	4	rtti_identified	n	1	t3col;t3q
+00a63420	B2_emit_class_move_member		CFontDataBank	4	rtti_identified	n	1	t3col;t3q
+00bb1600	B2_emit_class_move_member		CEnginePrimitiveManagerSprites	4	rtti_identified	y	1	t3col;t3q
+00bd9a40	B2_emit_class_move_dtor		CEngineInternalPrimitiveMorphedAnimatedMesh	4	rtti_identified	n	1	t3col;t3q
+00bd9a70	B2_emit_class_move_dtor		CEngineInternalPrimitive2DMorphedAnimatedMesh	4	rtti_identified	n	1	t3col;t3q
+00bf8cc0	B2_emit_class_move_member		CLandscapeBackgroundSubNodeSplitBranch	4	rtti_identified	n	1	t3col;t3q
+00bf8cd0	B2_emit_class_move_member		CLandscapeBackgroundSubNodeSplitBranch	4	rtti_identified	n	1	t3col;t3q
+00ac66e0	B1_emit_same_class_member	C3DMeshFileClothChunk	C3DMeshFileClothChunk	4	rtti_identified	y	1	agent:NF544
+0094b740	B1_emit_same_class_member	CAIStateGroup_SitInPub	CAIStateGroup_SitInPub	4	rtti_identified	y	1	t3col;t3q
+006df970	B2_emit_class_move_dtor	CBase_005cc091_Derived_006df970	CCreatureAction_UnsheatheToShowToSheatheTrophy	4	rtti_identified	y	1	t3col;in_flight;t3q
+008ced90	B2_emit_class_move_dtor	CBase_0062e900_Derived_008ced90	CCreatureAction_BattleChargeImpact	4	rtti_identified	n	1	t3col;t3q
+008b35b0	B1_emit_same_class_member	CCombatSequence_BanditUnblockableAttack	CCombatSequence_BanditUnblockableAttack	4	rtti_identified	y	1	not_open;agent:NF546
+008b47a0	B1_emit_same_class_member	CCombatSequence_VillagerCombo	CCombatSequence_VillagerCombo	4	rtti_identified	y	1	not_open;agent:NF546
+00860290	B1_emit_same_class_member	CCreatureAction_GetUpFromSitting	CCreatureAction_GetUpFromSitting	4	rtti_identified	y	1	t3col;t3q
+008b6530	B1_emit_same_class_member	CCreatureAction_GetUpFromSitting	CCreatureAction_GetUpFromSitting	4	rtti_identified	y	1	not_open;agent:NF546
+008b8900	B1_emit_same_class_member	CCreatureAction_LeapLong	CCreatureAction_LeapLong	4	rtti_identified	y	1	agent:NF546
+0084a860	B1_emit_same_class_member	CCreatureAction_PlayIntoLoopOutOfAnimation	CCreatureAction_PlayIntoLoopOutOfAnimation	4	rtti_identified	y	1	not_open;agent:NF546
+006f8330	B1_emit_same_class_member	CCreatureAction_ScreamerAdvance	CCreatureAction_ScreamerAdvance	4	rtti_identified	y	1	not_open;agent:NF546
+006f8360	B1_emit_same_class_member	CCreatureAction_ScreamerBackOff	CCreatureAction_ScreamerBackOff	4	rtti_identified	y	1	not_open;agent:NF546
+009085b0	B1_emit_same_class_member	CCreatureAction_TrollProjectileAttack	CCreatureAction_TrollProjectileAttack	4	rtti_identified	y	1	agent:NF546
+00bd9820	B1_emit_same_class_member	CEngineInternalPrimitive2DMorphedAnimatedMesh	CEngineInternalPrimitive2DMorphedAnimatedMesh	4	rtti_identified	y	1	agent:NF546
+00bd9a30	B1_emit_same_class_member	CEngineInternalPrimitiveMorphedAnimatedMesh	CEngineInternalPrimitiveMorphedAnimatedMesh	4	rtti_identified	y	1	agent:NF546
+004d458a	B2_emit_class_move_member		CHighlightItemDef	3	rtti_identified	n	1	t3col;t3q
+004d5211	B2_emit_class_move_member		CTavernDef	3	rtti_identified	y	1	t3col;t3q
+004d538e	B2_emit_class_move_member		CFireballSpellLevelDef	3	rtti_identified	n	1	t3col;t3q
+004def3d	B2_emit_class_move_member		CHeroSpecialMovementDef	3	rtti_identified	n	1	t3col;t3q
+004e0e79	B2_emit_class_move_member		CActivateQuestDef	3	rtti_identified	y	1	t3col;t3q
+004e38e4	B2_emit_class_move_member		CThunderBattleDef	3	rtti_identified	y	1	t3col;t3q
+004eac7b	B2_emit_class_move_member		CPrizeScoreDef	3	rtti_identified	y	1	t3col;t3q
+0066a6d0	B2_emit_class_move_member		CCombatAction_GenericResponseToDrain	3	rtti_identified	n	1	agent:NF546
+006f5550	B2_emit_class_move_member		CCreatureAction_ScreamerDrainAttack	3	rtti_identified	n	1	t3col;t3q
+006f5560	B2_emit_class_move_member		CCreatureAction_ScreamerDrainAttack	3	rtti_identified	n	1	t3col;t3q
+006f5570	B2_emit_class_move_member		CCreatureAction_ScreamerDrainAttack	3	rtti_identified	n	1	t3col;t3q
+009000ef	B2_emit_class_move_member		CAIStateGroup_WanderAroundShops	3	rtti_identified	y	1	t3col;t3q
+00902134	B2_emit_class_move_member		CAIStateGroup_MinionSitOnSeat	3	rtti_identified	y	1	t3col;t3q
+0090292b	B2_emit_class_move_member		CAIStateGroup_HoverWanderAroundThing	3	rtti_identified	n	1	t3col;t3q
+00908d80	B2_emit_class_move_member		CCombatSequenceWhisperAttackBigCombo	3	rtti_identified	y	1	t3col;t3q
+00a19ce0	B2_emit_class_move_member		CSB	3	rtti_identified	y	1	t3col;in_flight;t3q
+00a19cf0	B2_emit_class_move_member		CSB	3	rtti_identified	y	1	t3col;in_flight;t3q
+00b6c980	B2_emit_class_move_member		CLandscapePatchTesselator	3	rtti_identified	y	1	t3col;in_flight;t3q
+00baa410	B2_emit_class_move_member		CEngineInternalPrimitiveRepeatedZSprite	3	rtti_identified	n	1	t3col;t3q
+00bc5fb0	B2_emit_class_move_member		CEngineInternalPrimitiveGroup	3	rtti_identified	y	1	t3col;t3q
+00bce030	B2_emit_class_move_member		CEnginePrimitiveManagerFlareSprites	3	rtti_identified	y	1	t3col;t3q
+009624d0	B1_emit_same_class_member	CAIStateGroup_IceTrollPoundGroundAttack	CAIStateGroup_IceTrollPoundGroundAttack	3	rtti_identified	y	1	t3col;t3q
+00939060	B1_emit_same_class_member	CAIStateGroup_MinionSitOutside	CAIStateGroup_MinionSitOutside	3	rtti_identified	y	1	t3col;t3q
+0066e734	E2_self_class_move	CBase	NHeroInformationScreens_CBase	3	split_fixable	y	4	t3col;t3q
+008cedd0	B2_emit_class_move_dtor	CBase_0062e900_Derived_008cedd0	CCreatureAction_BattleChargeMiss	3	rtti_identified	n	1	t3col;t3q
+00aa7370	B2_emit_class_move_dtor	CChunkedFileChunkBuffers_00aa7370	C3DMeshFileXUVTangentChunk	3	rtti_identified	n	1	t3col;t3q
+0066a880	B1_emit_same_class_member	CCombatAction_GenericResponseToDrain	CCombatAction_GenericResponseToDrain	3	rtti_identified	y	1	holds;agent:NF546
+00868500	B1_emit_same_class_member	CCombatAction_GenericStrikeResponse	CCombatAction_GenericStrikeResponse	3	rtti_identified	y	1	holds;agent:NF546
+008b4e90	B1_emit_same_class_member	CCombatSequenceJacksCombo	CCombatSequenceJacksCombo	3	rtti_identified	y	1	not_open;agent:NF546
+008b4a20	B1_emit_same_class_member	CCombatSequenceWhisperAttackCombo	CCombatSequenceWhisperAttackCombo	3	rtti_identified	y	1	not_open;agent:NF546
+008b3890	B1_emit_same_class_member	CCombatSequence_BanditAttackNear	CCombatSequence_BanditAttackNear	3	rtti_identified	y	1	not_open;agent:NF546
+008b3b80	B1_emit_same_class_member	CCombatSequence_BanditKingBackOff	CCombatSequence_BanditKingBackOff	3	rtti_identified	y	1	not_open;agent:NF546
+008b3d00	B1_emit_same_class_member	CCombatSequence_FodderUnblockableMainAttack	CCombatSequence_FodderUnblockableMainAttack	3	rtti_identified	y	1	not_open;agent:NF546
+008b4180	B1_emit_same_class_member	CCombatSequence_TrollProjectileAttack	CCombatSequence_TrollProjectileAttack	3	rtti_identified	y	1	not_open;agent:NF546
+008b45b0	B1_emit_same_class_member	CCombatSequence_VillagerAttack	CCombatSequence_VillagerAttack	3	rtti_identified	y	1	not_open;agent:NF546
+00906f40	B1_emit_same_class_member	CCreatureAction_BanditKingAdvance	CCreatureAction_BanditKingAdvance	3	rtti_identified	y	1	not_open;agent:NF546
+008c97e0	B1_emit_same_class_member	CCreatureAction_BanditKingAttack	CCreatureAction_BanditKingAttack	3	rtti_identified	y	1	agent:NF546
+00906f70	B1_emit_same_class_member	CCreatureAction_BanditKingBackOff	CCreatureAction_BanditKingBackOff	3	rtti_identified	y	1	not_open;agent:NF546
+00953eb0	B1_emit_same_class_member	CCreatureAction_DragonFireBlastForward	CCreatureAction_DragonFireBlastForward	3	rtti_identified	y	1	agent:NF546
+00953d30	B1_emit_same_class_member	CCreatureAction_DragonFireBlastLeft	CCreatureAction_DragonFireBlastLeft	3	rtti_identified	y	1	agent:NF546
+006a0cc0	B1_emit_same_class_member	CCreatureAction_SheatheItemToInventory_ForDivineWrath	CCreatureAction_SheatheItemToInventory_ForDivineWrath	3	rtti_identified	y	1	agent:NF546
+006a0cf0	B1_emit_same_class_member	CCreatureAction_SheatheItemToInventory_ForUnholyPower	CCreatureAction_SheatheItemToInventory_ForUnholyPower	3	rtti_identified	y	1	agent:NF546
+00908600	B1_emit_same_class_member	CCreatureAction_TrollTunnel	CCreatureAction_TrollTunnel	3	rtti_identified	y	1	not_open;agent:NF546
+00454993	B2_emit_class_move_member		CHitLocationsDef	2	rtti_identified	y	1	t3col;t3q
+00459a9e	B2_emit_class_move_member		CBrainDef	2	rtti_identified	n	1	t3col;t3q;agent:NF532
+00497850	B2_emit_class_move_member		CAProgressDisplay	2	rtti_identified	y	1	t3col;t3q
+00497860	B2_emit_class_move_member		CAProgressDisplay	2	rtti_identified	y	1	t3col;t3q
+004d4fe6	B2_emit_class_move_member		CInterestingToVillagersDef	2	rtti_identified	y	1	t3col;t3q
+004d597b	B2_emit_class_move_member		CCoinGameObstacleDef	2	rtti_identified	y	1	t3col;t3q
+004dd9fe	B2_emit_class_move_member		CCreatureNavigationDef	2	rtti_identified	n	1	t3col;t3q
+004e0ee3	B2_emit_class_move_member		CTavernTableDef	2	rtti_identified	y	1	t3col;t3q
+0050b450	B2_emit_class_move_member		CWADBank	2	rtti_identified	n	1	t3col;t3q
+0074dcb0	B2_emit_class_move_member		CCreatureAction_UndeadRiseUp	2	rtti_identified	n	1	t3col;t3q
+0074dcc0	B2_emit_class_move_member		CCreatureAction_UndeadRiseUp	2	rtti_identified	n	1	t3col;t3q
+0074dcd0	B2_emit_class_move_member		CCreatureAction_UndeadRiseUp	2	rtti_identified	n	1	t3col;t3q
+0074dcf0	B2_emit_class_move_member		CCreatureAction_UndeadRiseUp	2	rtti_identified	n	1	t3col;t3q
+008fdb67	B2_emit_class_move_member		CAIStateGroup_CleanHouse	2	rtti_identified	n	1	t3col;t3q
+00908d90	B2_emit_class_move_member		CCombatSequenceWhisperAttack360	2	rtti_identified	y	1	t3col;t3q
+00917110	B2_emit_class_move_member		CAIStateGroup_ThrowLogsOnFire	2	rtti_identified	n	1	t3col;t3q
+00994510	B2_emit_class_move_member		CBufferedFileDataOutputStream	2	rtti_identified	y	1	t3col;t3q
+00a21f90	B2_emit_class_move_member		CSBCCorridor	2	rtti_identified	y	1	t3col;in_flight;t3q
+00bacec0	B2_emit_class_move_member		CEngineInternalPrimitive2DClockSprite	2	rtti_identified	n	1	t3col;t3q
+00be1b80	B2_emit_class_move_member		CEngineInternalPrimitive2DViewport	2	rtti_identified	n	1	t3col;t3q
+00ab9ce0	B2_emit_class_move_member	C3DMeshFileTransformationChunkFactory	C3DMeshFileTransformationChunk	2	rtti_identified	y	1	agent:NF544
+00940bd0	B1_emit_same_class_member	CAIStateGroup_KidWatchHopscotch	CAIStateGroup_KidWatchHopscotch	2	rtti_identified	y	1	holds;agent:NF530
+008c9690	B2_emit_class_move_dtor	CBase_0062e900_Derived_008c9690	CCreatureAction_BanditKingStuck	2	rtti_identified	n	1	t3col;t3q
+008c98e0	B1_emit_same_class_member	CCreatureAction_BanditKingUnstuck	CCreatureAction_BanditKingUnstuck	2	rtti_identified	y	1	agent:NF546
+00bb1760	B2_emit_class_move_dtor	CEngineSubPrimitiveGameMesh	CEngineSubPrimitive2DSprite	2	rtti_identified	y	1	t3col;in_flight;t3q
+00bdb2f0	B1_emit_same_class_member	CEngineVSConstantLayoutLightsBones	CEngineVSConstantLayoutLightsBones	2	rtti_identified	y	1	not_open;agent:NF546
+00453aae	B2_emit_class_move_member		CSpecialAbilitiesDrainLifeDataDef	1	rtti_identified	n	1	t3col;t3q
+0045473a	B2_emit_class_move_member		CVillagePeopleDef	1	rtti_identified	n	1	t3col;t3q;agent:NF531
+004600c6	B2_emit_class_move_member		CSpecialAbilitiesDrainLifeDef	1	rtti_identified	n	1	t3col;t3q
+004d5991	B2_emit_class_move_member		CTavernGameCoinBaseDef	1	rtti_identified	y	1	t3col;t3q
+004d5de7	B2_emit_class_move_member		CKrakenTentacleDef	1	rtti_identified	n	1	t3col;t3q
+004d7ae5	B2_emit_class_move_member		CReadableDef	1	rtti_identified	n	1	t3col;t3q
+004ddeaa	B2_emit_class_move_member		CHeroDef	1	rtti_identified	y	1	t3col;t3q
+004de50c	B2_emit_class_move_member		CTimeAppearanceFadeDef	1	rtti_identified	y	1	t3col;t3q
+004e00a3	B2_emit_class_move_member		CReadableDef	1	rtti_identified	n	1	t3col;t3q
+004e0331	B2_emit_class_move_member		CHeroDef	1	rtti_identified	y	1	t3col;t3q
+004e2497	B2_emit_class_move_member		CContainerRewardHeroDef	1	rtti_identified	n	1	t3col;t3q
+004e4648	B2_emit_class_move_member		CWhisperBattleDef	1	rtti_identified	n	1	t3col;t3q
+0067c3b0	B2_emit_class_move_member		COpinionReactionManagerDef	1	rtti_identified	n	1	t3col;t3q
+008b5370	B2_emit_class_move_member		CCombatSequence_WillForcePushLongRange	1	rtti_identified	n	1	t3col;t3q
+008b5380	B2_emit_class_move_member		CCombatSequence_WillForcePushLongRange	1	rtti_identified	n	1	t3col;t3q
+008b5390	B2_emit_class_move_member		CCombatSequence_WillForcePushLongRange	1	rtti_identified	n	1	t3col;t3q
+008b53a0	B2_emit_class_move_member		CCombatSequence_WillForcePushLongRange	1	rtti_identified	n	1	t3col;t3q
+008b53b0	B2_emit_class_move_member		CCombatSequence_WillForcePushLongRange	1	rtti_identified	n	1	t3col;t3q
+008b53c0	B2_emit_class_move_member		CCombatSequence_WillForcePushLongRange	1	rtti_identified	n	1	t3col;t3q
+008e6e20	B2_emit_class_move_member		CCreatureAction_CastStrengthMultiStrikeProper	1	rtti_identified	y	1	t3col;in_flight;t3q
+00a20860	B2_emit_class_move_member		CSBGoal	1	rtti_identified	n	1	t3col;t3q
+00a20910	B2_emit_class_move_member		CSBCAgents	1	rtti_identified	n	1	t3col;t3q
+00a211c0	B2_emit_class_move_member		CSBIAgents	1	rtti_identified	n	1	t3col;t3q
+00a211d0	B2_emit_class_move_member		CSBIAgents	1	rtti_identified	n	1	t3col;t3q
+00a86100	B2_emit_class_move_member		CPhysicsFacesSegmentLeaf	1	rtti_identified	y	1	t3col;t3q
+00ab4700	B2_emit_class_move_member		CMouseDX	1	rtti_identified	y	1	t3col;t3q
+00ba7770	B2_emit_class_move_member		CEnginePrimitiveManager2DStaticMeshes	1	rtti_identified	y	1	t3col;t3q
+00baceb0	B2_emit_class_move_member		CEngineInternalPrimitive2DSprite	1	rtti_identified	n	1	t3col;t3q
+007e71d0	E2_self_class_move	CActionMoveTo	NTCScriptedControl_CActionMoveTo	1	split_fixable	y	2	t3col;t3q
+009eb260	E2_self_class_move	CConsole	CConsole	1	split_fixable	n	3	t3col;t3q
+008cee70	B1_emit_same_class_member	CCreatureAction_CastTimeSpell	CCreatureAction_CastTimeSpell	1	rtti_identified	y	1	agent:NF546
+008cabe0	B1_emit_same_class_member	CCreatureAction_SummonerLightningOrbInto	CCreatureAction_SummonerLightningOrbInto	1	rtti_identified	n	1	t3col;t3q
+00bb6420	B1_emit_same_class_member	CEngineParticleSimulationRenderData	CEngineParticleSimulationRenderData	1	rtti_identified	y	1	t3col;t3q
+00bdbf00	B1_emit_same_class_member	CEngineVSConstantLayoutBasic	CEngineVSConstantLayoutBasic	1	rtti_identified	y	1	not_open;agent:NF546
+00bdb580	B1_emit_same_class_member	CEngineVSConstantLayoutLights	CEngineVSConstantLayoutLights	1	rtti_identified	y	1	not_open;agent:NF546
+00bdb040	B1_emit_same_class_member	CEngineVSConstantLayoutParticles	CEngineVSConstantLayoutParticles	1	rtti_identified	y	1	not_open;agent:NF546
+0044c4a0	B2_emit_class_move_member		CCombatAbilityMeleeAttackData	0	rtti_identified	y	1	t3col;t3q
+0044c4ca	B2_emit_class_move_member		CCombatAbilityStrafingData	0	rtti_identified	y	1	t3col;t3q
+0044c4f8	B2_emit_class_move_member		CCombatAbilityProjectileAttackData	0	rtti_identified	y	1	t3col;t3q
+004d33d8	B2_emit_class_move_member		CLightDef	0	rtti_identified	n	1	t3col;t3q
+004d341e	B2_emit_class_move_member		CSpotLightDef	0	rtti_identified	n	1	t3col;t3q
+004d6177	B2_emit_class_move_member		CNymphDef	0	rtti_identified	n	1	t3col;t3q
+004de912	B2_emit_class_move_member		CFishingDef	0	rtti_identified	n	1	t3col;t3q
+004e088a	B2_emit_class_move_member		CExperienceDef	0	rtti_identified	n	1	t3col;t3q
+004e3e69	B2_emit_class_move_member		CReplaceableMeshDef	0	rtti_identified	n	1	t3col;t3q
+004e5f51	B2_emit_class_move_member		CReplaceableMeshDef	0	rtti_identified	n	1	t3col;t3q
+007f0630	B2_emit_class_move_member		CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath	0	rtti_identified	n	1	t3col;t3q
+00a3a2c0	B2_emit_class_move_member		CWADBankStateBlock	0	rtti_identified	y	1	t3col;t3q
+00a3a2d0	B2_emit_class_move_member		CWADBankStateBlock	0	rtti_identified	y	1	t3col;t3q
+00a632d0	B2_emit_class_move_member		CFontBankStateBlock	0	rtti_identified	n	1	t3col;t3q
+00a88910	B2_emit_class_move_member		CSBAgents	0	rtti_identified	n	1	t3col;t3q
+00b900a0	B2_emit_class_move_member		CEngineSceneEnumeratorResetVisibilityRatio	0	rtti_identified	n	1	t3col;t3q
+00bcea50	B2_emit_class_move_member		CEngineInternalPrimitiveAnimatedMeshFromFile	0	rtti_identified	n	1	t3col;t3q

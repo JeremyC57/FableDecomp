@@ -1,0 +1,10 @@
+graded False ?CountEntries@CBankFile_Retail@@QBEKXZ -> ?CountEntries@CBankFile@@QBEKXZ
+leaf_raw_equal True leaf_masked_equal True 83 83
+DEF ??A?$CArray@UCRuntimeData@@@@QBEABUCRuntimeData@@I@Z pickany/code -> -
+DEF ??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z - -> pickany/code
+DEF ?CountEntries@CBankFile@@QBEKXZ - -> strong/code
+DEF ?CountEntries@CBankFile_Retail@@QBEKXZ strong/code -> -
+DEF ?EntryExists@CBankFile@@QBE_NK@Z - -> pickany/code
+DEF ?EntryExists@CBankFile_Retail@@QBE_NK@Z pickany/code -> -
+DEF ?GetSize@CPackedUIntArray@@QBEKXZ - -> pickany/code
+DEF ?IsPacked@CPackedUIntArray@@QBE_NXZ pickany/code -> -

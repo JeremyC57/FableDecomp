@@ -1,0 +1,3 @@
+00439070 rc=0 00439070   HEADER_POLICY    -      DrawPreparePrimitivesForEngine
+004a9210 rc=0 004a9210   HEADER_POLICY    -      IsScreenFullyFadedOut
+ALLDONE

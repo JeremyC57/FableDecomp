@@ -1,0 +1,3 @@
+00993e50 WriteCBYTE MATCH
+OK   00993e50 self   split_fixable    ?WriteUBYTE@CDataOutputStream@@QAEXE@Z   [landed: ?WriteUChar@CDataOutputStream@@QAEXE@Z]
+NAME_GATE PASS

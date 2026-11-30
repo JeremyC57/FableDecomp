@@ -126927,7 +126927,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00993e50'
-        Module = 'CDataStream'
+        Module = 'CDataOutputStream'
         Source = '00/99/CDataStream_WriteCBYTE_00993e50.cpp'
         TestSource = '00/99/CDataStream_WriteCBYTE_00993e50_test.cpp'
         PassPattern = 'WRITE_CBYTE PASS'
@@ -185756,14 +185756,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aae4d0'
-        Module = 'C3DAnimFileRootChunk'
+        Module = 'C3DAnimFileHelpersChunk'
         Source = '00/aa/C3DAnimFileRootChunk_HasMovementVector_00aae4d0.cpp'
         TestSource = '00/aa/C3DAnimFileRootChunk_HasMovementVector_00aae4d0_test.cpp'
         PassPattern = '00aae4d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00aae920'
-        Module = 'C3DAnimFileRootChunk'
+        Module = 'C3DAnimFileMovementVectorChunk'
         Source = '00/aa/C3DAnimFileRootChunk_HasSequences_00aae920.cpp'
         TestSource = '00/aa/C3DAnimFileRootChunk_HasSequences_00aae920_test.cpp'
         PassPattern = '00aae920_TEST PASS'

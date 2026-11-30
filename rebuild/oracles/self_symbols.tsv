@@ -17438,7 +17438,7 @@ address	symbol	status	leaf_given
 00993bc0	?SetPosition@CDataInputStream@@UAEXK@Z	MATCH	?SetPosition@CDataInputStream@@UAEXK@Z
 00993c10	?SetPositionAssumeWithinSourceChunk@CDataInputStream_Methods@@QAEXK@Z	MATCH	SetPositionAssumeWithinSourceChunk
 00993e30	?WriteEBOOL@CDataOutputStream@@QAEX_N@Z	MATCH	WriteEBOOL
-00993e50	?WriteCBYTE@CDataStream@@QAEXD@Z	MATCH	WriteCBYTE
+00993e50	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	MATCH	?WriteUBYTE@CDataOutputStream@@QAEXE@Z
 00993f00	?WriteNullTerminatedWString@CDataOutputStream@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	WriteNullTerminatedWString
 00993f30	?WriteColour@CDataOutputStream@@QAEXABVCRGBColour@@@Z	MATCH	WriteColour
 00993f60	?WritePixelFormat@CDataOutputStream_Methods@@QAEXPAUCPixelFormat_Calls@@@Z	RELOCATION_MATCH	WritePixelFormat
@@ -17877,7 +17877,7 @@ address	symbol	status	leaf_given
 009becb0	?GetAVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	MATCH	GetAVisibleTelevisionScreenArea
 009bece0	?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	RELOCATION_MATCH	GetVVisibleTelevisionScreenArea
 009beeb0	?SwapScreens@CDisplayManager@@QAE_NXZ	RELOCATION_MATCH	?SwapScreens@CDisplayManager@@QAE_NXZ
-009bef50	?EndRender@CDisplayManagerEndRenderView@@QAEXXZ	RELOCATION_MATCH	EndRender
+009bef50	?EndRender@CDisplayManager@@QAEXXZ	RELOCATION_MATCH	?EndRender@CDisplayManager@@QAEXXZ
 009bef80	?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z	RELOCATION_MATCH	SetViewport
 009bf160	?SetRenderTarget@CDisplayManagerSetRenderTargetView@@QAE_NAAVCRenderTarget@@@Z	RELOCATION_MATCH	SetRenderTarget
 009bf220	?SetRenderTargetAsBackScreen@CDisplayManagerBackScreenView@@QAE_NXZ	RELOCATION_MATCH	SetRenderTargetAsBackScreen
@@ -17989,7 +17989,7 @@ address	symbol	status	leaf_given
 009cbd90	?WriteBankWarning@CBankFile_Retail@@QAEXABVCCharString@@@Z	MATCH	WriteBankWarning
 009cbe10	?ConvertPathToFilename@CBankFile_Retail@@QBE?AVCCharString@@ABV2@@Z	RELOCATION_MATCH	ConvertPathToFilename
 009cbee0	??1CArrayBuffer_009cbee0@@QAE@XZ	RELOCATION_MATCH	??1CArrayBuffer_009cbee0
-009cbf10	?GetBankPathname@CBankFile_Retail@@QAE?AVCWideString@@XZ	MATCH	GetBankPathname
+009cbf10	?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ	MATCH	?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ
 009cbf60	?OpenMapDialog@CMapsAndRegionsDialog@@QAEXJJJ@Z	MATCH	OpenMapDialog
 009cbf90	?MakeWritable@CBankFile_Retail@@QAEXXZ	MATCH	MakeWritable
 009cc0b0	?GetRandomValidationValue@CBankFile@@AAEKXZ	RELOCATION_MATCH	?GetRandomValidationValue@CBankFile@@AAEKXZ
@@ -17998,7 +17998,7 @@ address	symbol	status	leaf_given
 009cc210	?GetEntryDataType@CBankFile_Retail@@QBEKK@Z	RELOCATION_MATCH	GetEntryDataType
 009cc300	?EntrySetUpdate@CBankFile_Retail@@QAE_NK_N@Z	MATCH	EntrySetUpdate
 009cc350	?GetMaxEntryIndex@CBankFile_Retail@@QBEJXZ	RELOCATION_MATCH	GetMaxEntryIndex
-009cc3b0	?CountEntries@CBankFile_Retail@@QBEKXZ	RELOCATION_MATCH	CountEntries
+009cc3b0	?CountEntries@CBankFile@@QBEKXZ	RELOCATION_MATCH	?CountEntries@CBankFile@@QBEKXZ
 009cc410	?LookupValue@CDataBank@NGameText@@QAEPAXK@Z	RELOCATION_MATCH	FindIndexBySymbolCRC
 009cc450	?GetTotalDataSize@CBankFile_Retail@@QBEKXZ	RELOCATION_MATCH	GetTotalDataSize
 009cc4c0	?GetUnusedSpace@CBankFile_Retail@@QAEKXZ	RELOCATION_MATCH	GetUnusedSpace
@@ -20315,8 +20315,8 @@ address	symbol	status	leaf_given
 00aae2a0	??0C3DAnimFileMovementVectorChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimFileMovementVectorChunk@
 00aae2c0	?ReadFromFile@C3DAnimFileMovementVectorChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile@C3DAnimFileMovementVectorChunk
 00aae440	?ReadFromFile@C3DAnimFileTimingEventChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	RELOCATION_MATCH	ReadFromFile
-00aae4d0	?HasMovementVector@C3DAnimFileRootChunk@@QBE_NXZ	RELOCATION_MATCH	HasMovementVector
-00aae920	?HasSequences@C3DAnimFileRootChunk@@QBE_NXZ	RELOCATION_MATCH	HasSequences
+00aae4d0	?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ	RELOCATION_MATCH	?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ
+00aae920	?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ	RELOCATION_MATCH	?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ
 00aaea90	?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ
 00aaeab0	?GetChunkDescription@C3DAnimFileTimingEventChunk_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetChunkDescription
 00aaee70	?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -28735,3 +28735,4 @@ address	symbol	status	leaf_given
 006b2be0	?GetSnowStrength@CEnvironment@@QBEMXZ	MATCH	?GetSnowStrength@CEnvironment@@QBEMXZ
 006b2bf0	?GetMistStrength@CEnvironment@@QBEMXZ	MATCH	?GetMistStrength@CEnvironment@@QBEMXZ
 0088b6e0	?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ	MATCH	?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ
+004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ	MATCH	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ

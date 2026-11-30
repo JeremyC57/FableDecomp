@@ -1,0 +1,8 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_NARROWED	004a9210	split_fixable	split_fixable	3	2	unit:004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ (00644179) || ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ (004a2f10,self)
+SPLIT_NARROWED	00993e50	split_fixable	split_fixable	3	2	unit:00993e50	?WriteUBYTE@CDataOutputStream@@QAEXE@Z (00aaf650,self) || ?WriteUChar@CDataOutputStream@@QAEXE@Z (00a8e710)
+SPLIT_CLOSED	009bef50	split_fixable	agree_pdb	2	1	unit:009bef50	?EndRender@CDisplayManager@@QAEXXZ (00f38930,self)
+SPLIT_CLOSED	009cbf10	split_fixable	agree_pdb	2	1	unit:009cbf10	?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ (009d56c0,self)
+SPLIT_CLOSED	009cc3b0	split_fixable	agree_pdb	2	1	unit:009cc3b0	?CountEntries@CBankFile@@QBEKXZ (009cec60,self)
+SPLIT_CLOSED	00aae4d0	split_fixable	agree_pdb	2	1	unit:00aae4d0	?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ (00a4ebb0,self)
+SPLIT_CLOSED	00aae920	split_fixable	agree_pdb	2	1	unit:00aae920	?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ (00a4fe60,self)

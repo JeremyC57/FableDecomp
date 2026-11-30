@@ -1,0 +1,9 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+009bef50	CDisplayManagerEndRenderView	renderManagerCore08	8	CDisplayManager	PRenderManager	8	SAME_OFFSET
+009bef50	CDisplayManagerEndRenderView	displayDevice58	88	CDisplayManager	D3DDevice	88	SAME_OFFSET
+009bef50	CDisplayManagerEndRenderView	renderActive214	532	CDisplayManager	Rendering	532	SAME_OFFSET
+009bef50	CDisplayManagerEndRenderView	renderPending215	533	CDisplayManager	CanBeginRender	533	SAME_OFFSET
+009cc3b0	CBankFile_Retail	Size	4	CBankFile	Size	4	SAME_OFFSET
+009cc3b0	CBankFile_Retail	RuntimeData	32	CBankFile	RuntimeData	32	SAME_OFFSET
+009cc3b0	CBankFile_Retail	PackedValid	104	CBankFile	PackedValid	104	SAME_OFFSET
+009cbf10	CBankFile_Retail	BankFile_Data	124	CBankFile	BankFile_Data	124	SAME_OFFSET

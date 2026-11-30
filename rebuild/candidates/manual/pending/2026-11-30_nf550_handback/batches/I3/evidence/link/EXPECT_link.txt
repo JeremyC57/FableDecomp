@@ -1,0 +1,2 @@
+census definers in the link: 00435530 004a2f10 004a3740 0064401c 00648820 006495a8 006d0830 006d1e30 007ec710 
+planted control: new set + a byte copy of 00439070's new object; expected added duplicates = its strong definitions: 1 line(s) in strongdefs.txt (stated before the control link)

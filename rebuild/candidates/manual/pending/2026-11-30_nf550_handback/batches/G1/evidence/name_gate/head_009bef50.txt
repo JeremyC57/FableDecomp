@@ -1,0 +1,7 @@
+009bef50 CDisplayManager::EndRender RELOCATION_MATCH
+FAIL 009bef50 self   split_fixable    ?EndRender@CDisplayManagerEndRenderView@@QAEXXZ   [landed: ?EndRender@CDisplayManager@@QAEXXZ]
+OK   00a0b520 +7     agree_pdb        ?EndRender@CRenderManagerCore@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderManagerCore: #include "engine/CRenderManagerCore.h"
+FAIL LOCAL_CLASS FableDisplayDevice: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDisplayManagerEndRenderView: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

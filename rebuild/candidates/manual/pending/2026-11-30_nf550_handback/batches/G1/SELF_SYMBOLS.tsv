@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given	current_line
+00993e50	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	MATCH	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	00993e50 | ?WriteCBYTE@CDataStream@@QAEXD@Z | MATCH | WriteCBYTE
+00aae4d0	?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ	RELOCATION_MATCH	?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ	00aae4d0 | ?HasMovementVector@C3DAnimFileRootChunk@@QBE_NXZ | RELOCATION_MATCH | HasMovementVector
+00aae920	?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ	RELOCATION_MATCH	?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ	00aae920 | ?HasSequences@C3DAnimFileRootChunk@@QBE_NXZ | RELOCATION_MATCH | HasSequences
+009bef50	?EndRender@CDisplayManager@@QAEXXZ	RELOCATION_MATCH	?EndRender@CDisplayManager@@QAEXXZ	009bef50 | ?EndRender@CDisplayManagerEndRenderView@@QAEXXZ | RELOCATION_MATCH | EndRender
+009cc3b0	?CountEntries@CBankFile@@QBEKXZ	RELOCATION_MATCH	?CountEntries@CBankFile@@QBEKXZ	009cc3b0 | ?CountEntries@CBankFile_Retail@@QBEKXZ | RELOCATION_MATCH | CountEntries
+009cbf10	?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ	MATCH	?GetBankPathname@CBankFile@@QBE?AVCWideString@@XZ	009cbf10 | ?GetBankPathname@CBankFile_Retail@@QAE?AVCWideString@@XZ | MATCH | GetBankPathname

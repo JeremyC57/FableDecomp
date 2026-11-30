@@ -1,0 +1,3 @@
+00439070 rc=0 00439070   RELOCATION_MATCH PASS   DrawPreparePrimitivesForEngine
+004a9210 rc=0 004a9210   MATCH            PASS   IsScreenFullyFadedOut
+ALLDONE

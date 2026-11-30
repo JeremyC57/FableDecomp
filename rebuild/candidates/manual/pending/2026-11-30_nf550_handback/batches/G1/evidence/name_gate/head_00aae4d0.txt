@@ -1,0 +1,10 @@
+00aae4d0 C3DAnimFileRootChunk::HasMovementVector RELOCATION_MATCH
+OK   00aa7f40 +f     agree_pdb        ?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z
+FAIL 00aae4d0 self   split_fixable    ?HasMovementVector@C3DAnimFileRootChunk@@QBE_NXZ   [landed: ?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ]
+OK   00bfe9bc +39    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileChunk: #include "engine/CChunkedFileChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileSuperChunk: #include "engine/CChunkedFileSuperChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimFileRootChunk: #include "engine/C3DAnimFileRootChunk.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

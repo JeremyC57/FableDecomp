@@ -9,6 +9,13 @@
 // ctor body visible (FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_TEXTURE_POS_CTOR_BODY: FableWin COMDAT 0x01A7E8F0 in this TU; the text grades MATCH against
 // 0x0043FA20 on its own): c2 then sees that pos is not captured, which frees pos's frame slot for the GetHeight C2DExtentsI temp (0x00439943);
 // the frame counter static named from the anniversary PDB (one weak source).
+// NF550 (2026-11-30; F548-8, RHP5-9): the screen-fade test is spelled IsScreenFadeOut() && GetScreenFadeOutAlpha() == 255 in place, not
+//   through CDisplayEngine::IsScreenFullyFadedOut. Retail inlines that alpha form here (0x00439395..0x004393B2: Active +0xBC, then
+//   GetFadeInOutAlpha 0x004348D0 * 255 compared with 0xFF), while the out-of-line IsScreenFullyFadedOut 0x004A9210 tests Active / Opening /
+//   Closing: one inline name cannot carry both bodies, so this TU did not call it. FableWin.pdb agrees: GetScreenFadeOutAlpha's COMDAT
+//   (0x01A7EB70) sits in this TU's run beside GetWidth / GetHeight (0x01A7EC70 / 0x01A7ECA0), while IsScreenFullyFadedOut's is far off
+//   (0x01B389F0). The object no longer emits the 45-byte alpha-form IsScreenFullyFadedOut copy that read
+//   NEQ at 0x004A9210.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -206,7 +213,7 @@ void CPlayerGui::DrawPreparePrimitivesForEngine(const CEnginePrimitivePrepareInf
         if (Component->PeekDisplayEngine().IsLetterBoxMode())
             PDrawLetterBoxBlackBars->Draw(info);
         bool drawHud = true;
-        if (PDrawScreenFade->IsDrawing() && Component->PeekDisplayEngine().IsScreenFullyFadedOut())
+        if (PDrawScreenFade->IsDrawing() && Component->PeekDisplayEngine().IsScreenFadeOut() && Component->PeekDisplayEngine().GetScreenFadeOutAlpha() == 255)
             drawHud = false;
         else if (SubtitleRenderer.IsInCutscene())
             drawHud = false;

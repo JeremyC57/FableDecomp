@@ -1,0 +1,10 @@
+NF550 G1, layout (R484-1) for the rows layout541 cannot pair (FIELD_MOVED / NO_DUMP in layout.log):
+- 00993e50: no data member is read. The body is `Write(&value, 1)` on `this`: virtual slot 4 (+0x10) of the stream. HEAD's CDataStream
+  stand-in had four pure virtuals then WriteRaw at slot 4; engine/CDataOutputStream.h has ~CDataStream / SetPosition / GetPosition / Close
+  then Write at slot 4 (as the landed sibling 0x00993E30). layout541's FIELD_MOVED is the header's CBaseClassNonCopyable / CBaseClass base
+  (empty, at +0); no field offset changes. Leaf raw-equal 15 / 15 (`call [eax+10h]`).
+- 00aae4d0 / 00aae920: no data member is read. `this` is passed unchanged to CChunkedFileSuperChunk::FindFirstSubChunkOfType (a base
+  member at offset 0 of both the HEAD stand-in C3DAnimFileRootChunk and the header classes C3DAnimFileHelpersChunk /
+  C3DAnimFileMovementVectorChunk, both FABLE_STATIC_ASSERT-sized by their headers). NO_DUMP is laymove's sizeof on the old class name.
+  Leaf raw-equal 71 / 71.
+- 009bef50 / 009cc3b0 / 009cbf10: LAYMOVE.tsv (laymove548), SAME_OFFSET for every field the HEAD body reads.

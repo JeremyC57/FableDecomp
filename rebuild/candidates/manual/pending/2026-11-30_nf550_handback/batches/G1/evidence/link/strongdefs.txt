@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?UseWriteUBYTE@?A0x88fbd015@@YAXAAVCDataOutputStream@@@Z

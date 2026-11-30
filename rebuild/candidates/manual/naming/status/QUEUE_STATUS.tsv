@@ -754,7 +754,7 @@ line	tag	address	correct_symbol	status	other_spellings
 759	561	0049d4e0	?IsHeroStateFileValid@CWorld@@IBE_NABVCWideString@@@Z	closed	
 760	561	004a21f0	?LoadGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	closed	
 761	561	004a2d70	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	closed	
-762	561	004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ	partial	?CDisplayEngine_IsScreenFullyFadedOut@@YIHPAVCDisplayEngine@@@Z || ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ
+762	561	004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ	partial	?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ
 763	561	004ab640	??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@QAEXPBDAAW4ESaveType@CWorld@@ABW412@@Z	closed	
 764	561	004c8310	??1CThing@@MAE@XZ	partial	??1CThing@@UAE@XZ
 765	561	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment

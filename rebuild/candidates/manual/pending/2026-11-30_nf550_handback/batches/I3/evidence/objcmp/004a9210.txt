@@ -1,0 +1,5 @@
+graded False ?CDisplayEngine_IsScreenFullyFadedOut@@YIHPAVCDisplayEngine@@@Z -> ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 39 39
+DEF ?CDisplayEngine_IsScreenFullyFadedOut@@YIHPAVCDisplayEngine@@@Z strong/code -> -
+DEF ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ - -> pickany/code
+DEF ?UseIsScreenFullyFadedOut@?A0xce2f75c0@@YA_NABVCDisplayEngine@@@Z - -> strong/code

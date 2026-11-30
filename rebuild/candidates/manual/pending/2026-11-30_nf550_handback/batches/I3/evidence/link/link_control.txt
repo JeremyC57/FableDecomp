@@ -1,0 +1,7 @@
+## set 0: 11 objects, duplicates 0 
+## set 1: 12 objects, duplicates 2 
+  DUP ?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z planted_copy.obj 00439070.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ planted_copy.obj 00439070.obj;
+## added by set 1: 2
+  NEWDUP ?DrawPreparePrimitivesForEngine@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z planted_copy.obj 00439070.obj;
+  NEWDUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ planted_copy.obj 00439070.obj;

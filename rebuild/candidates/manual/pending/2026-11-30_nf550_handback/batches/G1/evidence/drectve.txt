@@ -1,0 +1,6 @@
+00993e50 drectve EQUAL
+00aae4d0 drectve EQUAL
+00aae920 drectve EQUAL
+009bef50 drectve EQUAL
+009cc3b0 drectve EQUAL
+009cbf10 drectve EQUAL
