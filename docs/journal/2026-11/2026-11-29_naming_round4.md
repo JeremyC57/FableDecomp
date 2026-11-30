@@ -723,3 +723,7 @@ opt-ins; agree_pdb 31,903 -> 31,906.
   68 equal LIST68. HP18's 221 predates HP19/HP20: their five destructor rows now include their headers.
 - **Records:** 10 HOLDS lines (24 distinct leaf-referenced NEQ copies) and 29 per-header DEBT lines. name_gate's count is unchanged.
   No agent-held row flips (0x004437C0 does not).
+- **HP21 launched** (beside NF514):
+  1. 0x00724010's GetAirResistance opt-in (F513-1);
+  2. the CDrawHealth pair with 0x00444050's copy;
+  3. the CDrawPerceivers pair on a new header. Rank 4 (2DText) waits on NF515's `??1` respell.
